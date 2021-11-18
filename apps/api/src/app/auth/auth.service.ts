@@ -8,7 +8,8 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { User } from '../users/user.entity';
 import { UsersService } from '../users/users.service';
-import { AuthModuleOptions, AUTH_MODULE_OPTIONS } from './auth-module-options';
+import type { AuthModuleOptions } from './auth-module-options';
+import { AUTH_MODULE_OPTIONS } from './auth-module-options';
 
 export interface AuthTokenPayload {
   id: number;

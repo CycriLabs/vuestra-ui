@@ -1,3 +1,3 @@
 export { AuthApi } from './lib/auth-api';
-export { AuthCredentialsDto } from './lib/auth-credentials';
-export { AuthTokenDto } from './lib/auth-token';
+export type { AuthCredentialsDto } from './lib/auth-credentials';
+export type { AuthTokenDto } from './lib/auth-token';
