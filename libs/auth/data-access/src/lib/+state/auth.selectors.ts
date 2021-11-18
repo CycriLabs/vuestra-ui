@@ -1,17 +1,15 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
-import { AuthPartialState, AUTH_FEATURE_KEY, State } from './auth.reducer';
+import { AUTH_FEATURE_KEY, State } from './auth.reducer';
 
-const getAuthState = createFeatureSelector<AuthPartialState, State>(
-  AUTH_FEATURE_KEY
-);
-const isLoggedIn = createSelector(getAuthState, state => !!state.token);
-const getToken = createSelector(getAuthState, state => state.token);
-const isLoading = createSelector(getAuthState, state => state.loading);
-const getError = createSelector(getAuthState, state => state.error);
+const selectAuthState = createFeatureSelector<State>(AUTH_FEATURE_KEY);
+const selectLoggedIn = createSelector(selectAuthState, state => !!state.token);
+const selectToken = createSelector(selectAuthState, state => state.token);
+const selectLoading = createSelector(selectAuthState, state => state.loading);
+const selectError = createSelector(selectAuthState, state => state.error);
 
 export const authQuery = {
-  isLoggedIn,
-  isLoading,
-  getToken,
-  getError,
+  selectLoggedIn,
+  selectToken,
+  selectLoading,
+  selectError,
 };
