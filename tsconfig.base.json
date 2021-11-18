@@ -16,30 +16,30 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@eam-js/auth/api": ["libs/auth/api/src/index.ts"],
+      "@eam-js/auth/data-access": ["libs/auth/data-access/src/index.ts"],
+      "@eam-js/auth/feature-shell": ["libs/auth/feature-shell/src/index.ts"],
+      "@eam-js/auth/ui": ["libs/auth/ui/src/index.ts"],
       "@eam-js/components/*": ["libs/components/src/lib/*"],
-      "@eam-js/projects/feature-shell": [
-        "libs/projects/feature-shell/src/index.ts"
+      "@eam-js/core": ["libs/core/src/index.ts"],
+      "@eam-js/dashboard/feature-shell": [
+        "libs/dashboard/feature-shell/src/index.ts"
       ],
       "@eam-js/projects/api": ["libs/projects/api/src/index.ts"],
       "@eam-js/projects/data-access": [
         "libs/projects/data-access/src/index.ts"
       ],
-      "@eam-js/projects/ui": ["libs/projects/ui/src/index.ts"],
-      "@eam-js/utilities": ["libs/utilities/src/index.ts"],
-      "@eam-js/core": ["libs/core/src/index.ts"],
-      "@eam-js/users/ui": ["libs/users/ui/src/index.ts"],
-      "@eam-js/users/feature-shell": ["libs/users/feature-shell/src/index.ts"],
-      "@eam-js/auth/feature-shell": ["libs/auth/feature-shell/src/index.ts"],
-      "@eam-js/dashboard/feature-shell": [
-        "libs/dashboard/feature-shell/src/index.ts"
+      "@eam-js/projects/feature-shell": [
+        "libs/projects/feature-shell/src/index.ts"
       ],
+      "@eam-js/projects/ui": ["libs/projects/ui/src/index.ts"],
       "@eam-js/settings/feature-shell": [
         "libs/settings/feature-shell/src/index.ts"
       ],
-      "@eam-js/auth/api": ["libs/auth/api/src/index.ts"],
-      "@eam-js/auth/data-access": ["libs/auth/data-access/src/index.ts"],
-      "@eam-js/auth/ui": ["libs/auth/ui/src/index.ts"],
-      "@eam-js/users/api": ["libs/users/api/src/index.ts"]
+      "@eam-js/users/api": ["libs/users/api/src/index.ts"],
+      "@eam-js/users/feature-shell": ["libs/users/feature-shell/src/index.ts"],
+      "@eam-js/users/ui": ["libs/users/ui/src/index.ts"],
+      "@eam-js/utilities": ["libs/utilities/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
