@@ -27,7 +27,8 @@ export class LocalStorageService {
   }
 
   getSavedState<T>(storageKey: string): T {
-    return JSON.parse(this.storage.getItem(storageKey));
+    const item = this.storage.getItem(storageKey);
+    return item ? JSON.parse(item) : null;
   }
 
   removeSavedState(storageKey: string) {

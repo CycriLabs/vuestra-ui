@@ -77,9 +77,10 @@ export class NavigationService {
       navigationViews.pipe(map(views => this.computeUrlToNavNodesMap(views))),
       this.location.currentPath,
     ]).pipe(
-      map(([navMap, url]) => {
-        return navMap.get(url) || { '': { view: '', url: url, nodes: [] } };
-      }),
+      map(
+        ([navMap, url]) =>
+          navMap.get(url) || { '': { view: '', url: url, nodes: [] } }
+      ),
       publishReplay(1)
     );
     (currentNodes as ConnectableObservable<CurrentNodes>).connect();
@@ -113,7 +114,7 @@ export class NavigationService {
       if (!navMap.has(cleanedUrl)) {
         navMap.set(cleanedUrl, {});
       }
-      const navMapItem = navMap.get(cleanedUrl);
+      const navMapItem = navMap.get(cleanedUrl)!;
       navMapItem[view] = { url, view, nodes };
     }
 

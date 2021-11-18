@@ -20,7 +20,7 @@ export interface BreadCrumb {
 export class BreadcrumbComponent implements OnInit {
   @Input() rootLabel = 'Home';
 
-  breadcrumbs: BreadCrumb[];
+  breadcrumbs: BreadCrumb[] = [];
 
   constructor(private readonly activatedRoute: ActivatedRoute) {}
 
@@ -33,7 +33,7 @@ export class BreadcrumbComponent implements OnInit {
     url: string = '',
     breadcrumbs: BreadCrumb[] = []
   ): BreadCrumb[] {
-    const label = route.routeConfig // FIXME: error when data is not available
+    const label = route.routeConfig?.data
       ? route.routeConfig.data['label']
       : this.rootLabel;
     const path = route.routeConfig ? route.routeConfig.path : '';

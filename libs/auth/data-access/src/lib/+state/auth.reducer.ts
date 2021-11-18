@@ -7,7 +7,7 @@ import { loadTokenAction, signOutAction } from './auth.action';
 export const AUTH_FEATURE_KEY = 'auth';
 
 export interface State {
-  token: AuthTokenDto;
+  token: AuthTokenDto | null;
   loading: boolean;
   error: any;
 }

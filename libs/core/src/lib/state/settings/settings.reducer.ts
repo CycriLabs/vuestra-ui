@@ -16,22 +16,34 @@ export const initialState: SettingsState = {
 
 const reducer = createReducer(
   initialState,
-  on(actionReloadSettings, (state, action) => ({
-    ...state,
-    ...action.settings,
-  })),
-  on(actionSettingsChangeTheme, (state, action) => ({
-    ...state,
-    theme: action.theme,
-  })),
-  on(actionSettingsChangeAutoNightMode, (state, action) => ({
-    ...state,
-    autoNightMode: action.autoNightMode,
-  })),
-  on(actionSettingsChangeHour, (state, action) => ({
-    ...state,
-    hour: action.hour,
-  }))
+  on(
+    actionReloadSettings,
+    (state, action): SettingsState => ({
+      ...state,
+      ...action.settings,
+    })
+  ),
+  on(
+    actionSettingsChangeTheme,
+    (state, action): SettingsState => ({
+      ...state,
+      theme: action.theme,
+    })
+  ),
+  on(
+    actionSettingsChangeAutoNightMode,
+    (state, action): SettingsState => ({
+      ...state,
+      autoNightMode: action.autoNightMode,
+    })
+  ),
+  on(
+    actionSettingsChangeHour,
+    (state, action): SettingsState => ({
+      ...state,
+      hour: action.hour,
+    })
+  )
 );
 
 export function settingsReducer(

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProjectDto, ProjectType } from '@eam-js/projects/api';
@@ -13,7 +13,7 @@ import { map, startWith } from 'rxjs/operators';
   styleUrls: ['./create-project.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CreateProjectComponent implements OnInit {
+export class CreateProjectComponent {
   loading$ = this.projectsApiService.loading$;
   error$ = new Subject<string>();
   filteredOptions$: Observable<ProjectType[]>;
@@ -31,11 +31,9 @@ export class CreateProjectComponent implements OnInit {
     private readonly projectsApiService: ProjectsApiService,
     private readonly router: Router,
     private readonly activatedRoute: ActivatedRoute
-  ) {}
-
-  ngOnInit() {
+  ) {
     this.filteredOptions$ = this.createProjectForm
-      .get('type')
+      .get('type')!
       .valueChanges.pipe(
         startWith(''),
         map(value => (typeof value === 'string' ? value : value.name)),

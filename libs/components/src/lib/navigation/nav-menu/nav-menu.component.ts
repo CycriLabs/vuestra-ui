@@ -15,8 +15,8 @@ import { CurrentNode, NavigationNode } from '../navigation.model';
   host: { class: 'eamx-nav-menu' },
 })
 export class NavMenuComponent {
-  @Input() currentNode: CurrentNode;
-  @Input() nodes: NavigationNode[];
+  @Input() currentNode: CurrentNode | null = null;
+  @Input() nodes: NavigationNode[] = [];
 
   get filteredNodes() {
     return this.nodes ? this.nodes.filter(n => !n.hidden) : [];

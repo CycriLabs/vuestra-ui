@@ -5,7 +5,7 @@ import {
   ofType,
   ROOT_EFFECTS_INIT,
 } from '@ngrx/effects';
-import { select, Store } from '@ngrx/store';
+import { Store } from '@ngrx/store';
 import { map, tap, withLatestFrom } from 'rxjs/operators';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
 import { ThemeManagerService } from '../../theme-manager.service';
@@ -35,7 +35,7 @@ export class SettingsEffects {
     () =>
       this.actions$.pipe(
         ofType(actionSettingsChangeAutoNightMode, actionSettingsChangeTheme),
-        withLatestFrom(this.store$.pipe(select(selectSettings))),
+        withLatestFrom(this.store.select(selectSettings)),
         tap(([, settings]) =>
           this.localStorageService.setSavedState<SettingsState>(
             settings,
@@ -50,7 +50,7 @@ export class SettingsEffects {
     () =>
       this.actions$.pipe(
         ofType(actionSettingsChangeTheme, actionReloadSettings),
-        withLatestFrom(this.store$.pipe(select(selectEffectiveTheme))),
+        withLatestFrom(this.store.select(selectEffectiveTheme)),
         tap(([, theme]) => this.themeManagerService.setTheme(theme))
       ),
     { dispatch: false }
@@ -58,7 +58,7 @@ export class SettingsEffects {
 
   constructor(
     private readonly actions$: Actions,
-    private readonly store$: Store,
+    private readonly store: Store,
     private readonly localStorageService: LocalStorageService,
     private readonly themeManagerService: ThemeManagerService
   ) {}

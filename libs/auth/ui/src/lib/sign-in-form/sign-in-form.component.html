@@ -2,7 +2,7 @@
   <mat-card-title>Sign In</mat-card-title>
   <mat-card-content>
     <p *ngIf="errorMessage" class="mat-text warn">
-      {{ errorMessage | json }}
+      {{ errorMessage }}
     </p>
 
     <form class="form--full-width" [formGroup]="form" (ngSubmit)="onSubmit()">

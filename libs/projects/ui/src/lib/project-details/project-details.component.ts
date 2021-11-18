@@ -8,5 +8,5 @@ import { ProjectDto } from '@eam-js/projects/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectDetailsComponent {
-  @Input() project: ProjectDto;
+  @Input() project: ProjectDto| null = null;
 }

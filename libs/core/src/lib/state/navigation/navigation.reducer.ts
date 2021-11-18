@@ -11,13 +11,19 @@ export const initialState: NavigationState = {
 
 const reducer = createReducer(
   initialState,
-  on(actionReloadNavigation, (state, action) => ({
-    ...state,
-    ...action.navigation,
-  })),
-  on(actionNavigationToggle, state => ({
-    showSidenav: !state.showSidenav,
-  }))
+  on(
+    actionReloadNavigation,
+    (state, action): NavigationState => ({
+      ...state,
+      ...action.navigation,
+    })
+  ),
+  on(
+    actionNavigationToggle,
+    (state): NavigationState => ({
+      showSidenav: !state.showSidenav,
+    })
+  )
 );
 
 export function navigationReducer(

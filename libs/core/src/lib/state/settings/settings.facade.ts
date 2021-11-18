@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { select, Store } from '@ngrx/store';
+import { Store } from '@ngrx/store';
 import {
   actionSettingsChangeAutoNightMode,
   actionSettingsChangeTheme,
@@ -8,15 +8,15 @@ import { selectSettings } from './settings.selectors';
 
 @Injectable({ providedIn: 'root' })
 export class SettingsFacade {
-  settings$ = this.store$.pipe(select(selectSettings));
+  settings$ = this.store.select(selectSettings);
 
-  constructor(private store$: Store) {}
+  constructor(private store: Store) {}
 
   selectTheme(theme: string) {
-    this.store$.dispatch(actionSettingsChangeTheme({ theme }));
+    this.store.dispatch(actionSettingsChangeTheme({ theme }));
   }
 
   setAutoNightMode(autoNightMode: boolean) {
-    this.store$.dispatch(actionSettingsChangeAutoNightMode({ autoNightMode }));
+    this.store.dispatch(actionSettingsChangeAutoNightMode({ autoNightMode }));
   }
 }

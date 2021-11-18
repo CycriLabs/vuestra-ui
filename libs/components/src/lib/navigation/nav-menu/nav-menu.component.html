@@ -2,6 +2,6 @@
   class="nav-item"
   *ngFor="let node of filteredNodes"
   [node]="node"
-  [selectedNodes]="currentNode?.nodes"
+  [selectedNodes]="currentNode?.nodes || []"
 >
 </eamx-nav-item>
