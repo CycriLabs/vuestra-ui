@@ -19,60 +19,34 @@
       }
     }
   },
-  "projects": {
-    "eam-js": {
-      "tags": ["type:app"]
+  "targetDependencies": {
+    "build": [
+      {
+        "target": "build",
+        "projects": "dependencies"
+      }
+    ]
+  },
+  "cli": {
+    "defaultCollection": "@nrwl/angular"
+  },
+  "defaultProject": "eam-js",
+  "generators": {
+    "@nrwl/angular:application": {
+      "unitTestRunner": "jest",
+      "e2eTestRunner": "cypress"
     },
-    "api": {
-      "tags": ["type:app"]
+    "@nrwl/angular:library": {
+      "unitTestRunner": "jest",
+      "style": "scss"
     },
-    "components": {
-      "tags": ["type:ui"]
+    "@nrwl/angular:component": {
+      "styleext": "scss"
     },
-    "projects-feature-shell": {
-      "tags": ["type:feature"]
-    },
-    "projects-api": {
-      "tags": ["type:api"]
-    },
-    "projects-data-access": {
-      "tags": ["type:data-access"]
-    },
-    "projects-ui": {
-      "tags": ["type:ui"]
-    },
-    "utilities": {
-      "tags": ["type:util"]
-    },
-    "core": {
-      "tags": ["type:lib"]
-    },
-    "users-api": {
-      "tags": ["type:api"]
-    },
-    "users-ui": {
-      "tags": ["type:ui"]
-    },
-    "users-feature-shell": {
-      "tags": ["type:feature"]
-    },
-    "auth-api": {
-      "tags": ["type:api"]
-    },
-    "auth-data-access": {
-      "tags": ["type:data-access"]
-    },
-    "auth-ui": {
-      "tags": ["type:ui"]
-    },
-    "auth-feature-shell": {
-      "tags": ["type:feature"]
-    },
-    "dashboard-feature-shell": {
-      "tags": ["type:feature"]
-    },
-    "settings-feature-shell": {
-      "tags": ["type:feature"]
+    "@schematics/angular": {
+      "component": {
+        "changeDetection": "OnPush"
+      }
     }
   }
 }

@@ -8,13 +8,17 @@ on:
     branches-ignore:
       - master
 
+concurrency:
+  group: build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        node-version: [12.x]
+        node-version: [14.x]
 
     steps:
       - uses: actions/checkout@v1
@@ -35,7 +39,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
 
       - name: Install Dependencies
-        run: npm install
+        run: npm i --prefer-offline --no-audit
 
       - name: Lint
         run: npm run nx -- affected --target=lint --parallel --maxParallel=5 --base=origin/master

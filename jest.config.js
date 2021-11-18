@@ -1,5 +1,8 @@
+const { getJestProjects } = require('@nrwl/jest');
+
 module.exports = {
   projects: [
+    ...getJestProjects(),
     '<rootDir>/apps/eam-js',
     '<rootDir>/apps/api',
     '<rootDir>/libs/projects/feature-shell',

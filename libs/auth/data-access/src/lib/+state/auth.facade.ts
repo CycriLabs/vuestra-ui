@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { select, Store } from '@ngrx/store';
+import { Store } from '@ngrx/store';
 import { SignInData } from '../sign-in-data';
 import { signInRedirectAction } from './auth-api.actions';
 import { signInAction } from './auth-page.actions';
@@ -8,21 +8,21 @@ import { authQuery } from './auth.selectors';
 
 @Injectable()
 export class AuthFacade {
-  loggedIn$ = this.store$.pipe(select(authQuery.isLoggedIn));
-  loading$ = this.store$.pipe(select(authQuery.isLoading));
-  error$ = this.store$.pipe(select(authQuery.getError));
+  loggedIn$ = this.store.select(authQuery.selectLoggedIn);
+  loading$ = this.store.select(authQuery.selectLoading);
+  error$ = this.store.select(authQuery.selectError);
 
-  constructor(private readonly store$: Store) {}
+  constructor(private readonly store: Store) {}
 
   signIn(signInData: SignInData) {
-    this.store$.dispatch(signInAction({ signInData }));
+    this.store.dispatch(signInAction({ signInData }));
   }
 
   goToSignIn() {
-    this.store$.dispatch(signInRedirectAction());
+    this.store.dispatch(signInRedirectAction());
   }
 
   signOut() {
-    this.store$.dispatch(signOutAction());
+    this.store.dispatch(signOutAction());
   }
 }

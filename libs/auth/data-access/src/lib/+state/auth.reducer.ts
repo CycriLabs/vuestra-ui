@@ -24,22 +24,31 @@ export const initialState: State = {
 
 const authReducer = createReducer<State>(
   initialState,
-  on(loadTokenAction, (state, { token }) => ({ ...state, token })),
-  on(signInAction, state => ({ ...state, loading: true })),
-  on(signInSuccessAction, (_, { token }) => ({
-    token,
-    loading: false,
-    error: null,
-  })),
-  on(signInFailureAction, (state, { error }) => ({
-    ...state,
-    loading: false,
-    error,
-  })),
-  on(signOutAction, state => ({
-    ...state,
-    token: null,
-  }))
+  on(loadTokenAction, (state, { token }): State => ({ ...state, token })),
+  on(signInAction, (state): State => ({ ...state, loading: true })),
+  on(
+    signInSuccessAction,
+    (_, { token }): State => ({
+      token,
+      loading: false,
+      error: null,
+    })
+  ),
+  on(
+    signInFailureAction,
+    (state, { error }): State => ({
+      ...state,
+      loading: false,
+      error,
+    })
+  ),
+  on(
+    signOutAction,
+    (state): State => ({
+      ...state,
+      token: null,
+    })
+  )
 );
 
 export function reducer(state: State | undefined, action: Action) {
