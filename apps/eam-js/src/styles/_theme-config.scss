@@ -1,4 +1,9 @@
-@import 'constants';
-@import '~@angular/material/theming';
-@import 'components/src/lib/theming';
-@import './2-theming/theming-dir';
+@use '@angular/material' as mat;
+@use 'components/src/lib/theming' as components;
+@use './2-theming/theming-dir' as app-theme;
+
+@mixin theme($theme) {
+  @include mat.all-component-themes($theme);
+  @include components.theme($theme);
+  @include app-theme.theme($theme);
+}

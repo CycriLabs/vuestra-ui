@@ -22,18 +22,16 @@ export const reducers: ActionReducerMap<State> = {
   router: routerReducer,
 };
 
-export const selectAppState = createFeatureSelector<State, AppState>('app');
+export const selectAppState = createFeatureSelector< AppState>('app');
 
-export const selectSettingsState = createFeatureSelector<State, SettingsState>(
+export const selectSettingsState = createFeatureSelector< SettingsState>(
   'settings'
 );
 
 export const selectNavigationState = createFeatureSelector<
-  State,
   NavigationState
 >('navigation');
 
 export const selectRouterState = createFeatureSelector<
-  State,
   RouterReducerState<RouterStateUrl>
 >('router');

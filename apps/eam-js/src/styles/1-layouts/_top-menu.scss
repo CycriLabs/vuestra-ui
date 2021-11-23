@@ -1,4 +1,5 @@
-// VARIABLES
+@use '../constants' as c;
+
 $hamburgerShownMargin: 0 8px 0 0;
 
 .app-toolbar.mat-toolbar {
@@ -11,7 +12,7 @@ $hamburgerShownMargin: 0 8px 0 0;
   z-index: 10;
 
   .nav-link:focus {
-    background: rgba($white, 0.15);
+    background: rgba(c.$white, 0.15);
   }
 }
 
