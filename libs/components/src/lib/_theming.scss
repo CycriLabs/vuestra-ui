@@ -1,11 +1,11 @@
-@import './heading/heading-theme';
-@import './label/label-theme';
-@import './navigation/navigation-theme';
-@import './text-editor/text-editor-theme';
+@use './heading/heading-theme' as heading;
+@use './label/label-theme' as label;
+@use './navigation/navigation-theme' as navigation;
+@use './text-editor/text-editor-theme' as text-editor;
 
-@mixin eamx-components-theme($theme) {
-  @include eamx-heading-theme($theme);
-  @include eamx-label-theme($theme);
-  @include eamx-navigation-theme($theme);
-  @include eamx-text-editor-theme($theme);
+@mixin theme($theme) {
+  @include heading.theme($theme);
+  @include label.theme($theme);
+  @include navigation.theme($theme);
+  @include text-editor.theme($theme);
 }

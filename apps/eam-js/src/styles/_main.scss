@@ -1,17 +1,7 @@
-@use '~@angular/material' as mat;
-@import 'mixins';
-@import '~@angular/material/theming';
+@use '@angular/material' as mat;
+@use 'mixins';
+@use 'light';
+@use './0-base/base-dir';
+@use './1-layouts/layouts-dir';
 
-$app-typography: mat.define-typography-config(
-  $font-family:
-    'Roboto, "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif',
-);
-
-// specify theme
-@include mat.core($app-typography);
-
-@import 'light';
-
-// import directories
-@import './0-base/base-dir';
-@import './1-layouts/layouts-dir';
+@include mat.core(base-dir.$app-typography);

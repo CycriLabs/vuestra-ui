@@ -1,4 +1,10 @@
-@use '~@angular/material' as mat;
+@use '@angular/material' as mat;
+
+$app-typography: mat.define-typography-config(
+  $font-family:
+    'Roboto, "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif',
+);
+
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

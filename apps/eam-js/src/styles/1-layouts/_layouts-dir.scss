@@ -1,7 +1,7 @@
-@import '@material/layout-grid/mdc-layout-grid';
-@import 'content-layout';
-@import 'layout-global';
-@import 'sidenav';
-@import 'top-menu';
-@import 'form';
-@import 'dialog';
+@forward '@material/layout-grid/mdc-layout-grid';
+@forward 'content-layout';
+@forward 'layout-global';
+@forward 'sidenav';
+@forward 'top-menu';
+@forward 'form';
+@forward 'dialog';

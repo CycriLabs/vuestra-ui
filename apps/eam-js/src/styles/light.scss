@@ -1,5 +1,5 @@
-@use '~@angular/material' as mat;
-@import 'theme-config';
+@use '@angular/material' as mat;
+@use 'theme-config';
 
 $background-color: #f3f3f4;
 
@@ -19,6 +19,4 @@ $theme: map_merge(
   )
 );
 
-@include mat.all-component-themes($theme);
-@include eamx-components-theme($theme);
-@include app-theme($theme);
+@include theme-config.theme($theme);

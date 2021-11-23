@@ -1,8 +1,10 @@
-@use '~@angular/material' as mat;
-@mixin eamx-text-editor-theme($theme) {
-  $primary: map-get($theme, primary);
-  $foreground: map-get($theme, foreground);
-  $background: map-get($theme, background);
+@use 'sass:map';
+@use '@angular/material' as mat;
+
+@mixin theme($theme) {
+  $primary: map.get($theme, primary);
+  $foreground: map.get($theme, foreground);
+  $background: map.get($theme, background);
 
   $label-color: mat.get-color-from-palette($foreground, secondary-text);
 
