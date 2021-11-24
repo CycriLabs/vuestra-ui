@@ -4,11 +4,9 @@
   below to our support team.
 </p>
 <eamx-error-container
-  [errors]="errors$ | async"
+  [errors]="(errors$ | async) || []"
   (clearAll)="onClearAll()"
 ></eamx-error-container>
 <div>
-  <a mat-raised-button color="primary" routerLink="/">
-    Take Me Home
-  </a>
+  <a mat-raised-button color="primary" routerLink="/"> Take Me Home </a>
 </div>

@@ -1,8 +1,8 @@
-<button mat-icon-button *ngIf="!user" (click)="signIn.emit()">
+<button mat-icon-button *ngIf="!loggedIn" (click)="signIn.emit()">
   <mat-icon>lock</mat-icon>
 </button>
 
-<button mat-icon-button *ngIf="user" [matMenuTriggerFor]="menu">
+<button mat-icon-button *ngIf="loggedIn" [matMenuTriggerFor]="menu">
   <mat-icon>account_circle</mat-icon>
 </button>
 

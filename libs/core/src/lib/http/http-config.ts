@@ -1,7 +1,7 @@
 import { InjectionToken } from '@angular/core';
 
-export interface HTTPConfig {
+export interface HttpConfig {
   baseUrl: string;
 }
 
-export const HTTP_CONFIG = new InjectionToken<HTTPConfig>('http-config');
+export const HTTP_CONFIG = new InjectionToken<HttpConfig>('http-config');

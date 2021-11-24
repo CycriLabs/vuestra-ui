@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Inject, Injectable, Optional } from '@angular/core';
 import { Observable } from 'rxjs';
-import { HTTPConfig, HTTP_CONFIG } from './http-config';
+import { HttpConfig, HTTP_CONFIG } from './http-config';
 
 interface RequestOptions {
   headers?:
@@ -27,7 +27,7 @@ declare type TextRequestOptions = RequestOptions & { responseType?: 'text' };
 export class RESTClient {
   public constructor(
     private readonly http: HttpClient,
-    @Optional() @Inject(HTTP_CONFIG) private readonly httpConfig?: HTTPConfig
+    @Optional() @Inject(HTTP_CONFIG) private readonly httpConfig?: HttpConfig
   ) {}
 
   get(endpoint: string, options?: TextRequestOptions): Observable<string>;
@@ -73,6 +73,6 @@ export class RESTClient {
   }
 
   private getUrl(endpoint: string): string {
-    return `${this.httpConfig.baseUrl || ''}/${endpoint}`;
+    return `${this.httpConfig?.baseUrl || ''}/${endpoint}`;
   }
 }

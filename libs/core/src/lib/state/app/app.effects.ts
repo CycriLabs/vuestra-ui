@@ -7,7 +7,7 @@ import {
   ROOT_EFFECTS_INIT,
 } from '@ngrx/effects';
 import { ROUTER_NAVIGATED } from '@ngrx/router-store';
-import { select, Store } from '@ngrx/store';
+import { Store } from '@ngrx/store';
 import { map, tap, withLatestFrom } from 'rxjs/operators';
 import { routerSelectors } from '../router/router.selectors';
 import { actionSetViewTitle } from './app.actions';
@@ -16,7 +16,7 @@ const DEFAULT_APP_TITLE = 'Enterprise Administration & Management';
 
 @Injectable()
 export class AppEffects {
-  private originalAppTitle: string;
+  private originalAppTitle = DEFAULT_APP_TITLE;
 
   init$ = createEffect(
     () =>
@@ -32,9 +32,7 @@ export class AppEffects {
   updateViewTitle$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ROUTER_NAVIGATED),
-      withLatestFrom(
-        this.store$.pipe(select(routerSelectors.selectCurrentRoute))
-      ),
+      withLatestFrom(this.store.select(routerSelectors.selectCurrentRoute)),
       map(([, currentRoute]) => currentRoute.data.label || ''),
       tap(viewTitle => this.setTitle(viewTitle)),
       map(viewTitle => actionSetViewTitle({ viewTitle }))
@@ -43,7 +41,7 @@ export class AppEffects {
 
   constructor(
     private readonly actions$: Actions,
-    private readonly store$: Store,
+    private readonly store: Store,
     private readonly title: Title
   ) {}
 

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import {
   ConfirmationDialogComponent,
   ConfirmationDialogData,
@@ -18,6 +18,7 @@ export class ConfirmationService {
           data,
         }
       )
-      .afterClosed();
+      .afterClosed()
+      .pipe(map(result => !!result));
   }
 }

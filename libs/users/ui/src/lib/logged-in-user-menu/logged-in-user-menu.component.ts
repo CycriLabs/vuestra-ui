@@ -13,7 +13,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoggedInUserMenuComponent {
-  @Input() user = false;
+  @Input() loggedIn = false;
 
   @Output() signIn = new EventEmitter<void>();
   @Output() signOut = new EventEmitter<void>();

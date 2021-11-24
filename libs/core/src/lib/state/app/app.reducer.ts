@@ -8,7 +8,10 @@ export const initialState: AppState = {
 
 const reducer = createReducer(
   initialState,
-  on(actionSetViewTitle, (state, { viewTitle }) => ({ ...state, viewTitle }))
+  on(
+    actionSetViewTitle,
+    (state, { viewTitle }): AppState => ({ ...state, viewTitle })
+  )
 );
 
 export function appReducer(state: AppState | undefined, action: Action) {

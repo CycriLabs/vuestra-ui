@@ -31,17 +31,17 @@ export class ThemeManagerService {
     }
   }
 
-  private _removeTheme(el: Element) {
+  private _removeTheme(el: Element | null) {
     if (el) {
       this.document.head.removeChild(el);
     }
   }
 
-  private _getExistingLinkElement(key: string) {
+  private _getExistingLinkElement(key: string): Element | null {
     return this.document.head.querySelector(`#${key}`);
   }
 
-  private _createLinkElement(href: string, key: string) {
+  private _createLinkElement(href: string, key: string): Promise<unknown> {
     return new Promise(resolve => {
       const linkEl = this._renderer.createElement('link');
       this._renderer.setAttribute(linkEl, 'rel', 'stylesheet');

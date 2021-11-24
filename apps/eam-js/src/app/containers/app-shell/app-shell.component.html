@@ -3,17 +3,17 @@
     <mat-icon>menu</mat-icon>
   </button>
 
-  <a class="nav-title nav-link" routerLink="/" *ngIf="isSideBySide">
+  <a *ngIf="isSideBySide" class="nav-title nav-link" routerLink="/">
     Enterprise Administration & Management
   </a>
-  <span class="nav-sub-title" *ngIf="isSideBySide">
+  <span *ngIf="isSideBySide" class="nav-sub-title">
     {{ viewTitle$ | async }}
   </span>
 
   <div class="flex-spacer"></div>
 
   <logged-in-user-menu
-    [user]="loggedIn$ | async"
+    [loggedIn]="(loggedIn$ | async) ?? false"
     (signIn)="onSignIn()"
     (signOut)="onSignOut()"
   ></logged-in-user-menu>
@@ -27,7 +27,7 @@
   >
     <eamx-nav-menu
       class="nav-menu"
-      [nodes]="sideNavNodes$ | async"
+      [nodes]="(sideNavNodes$ | async) ?? []"
       [currentNode]="currentSideNavNode$ | async"
     ></eamx-nav-menu>
   </mat-sidenav>

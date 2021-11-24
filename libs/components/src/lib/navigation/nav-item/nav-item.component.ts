@@ -18,19 +18,22 @@ import { NavigationNode } from '../navigation.model';
   host: { class: 'eamx-nav-item' },
 })
 export class NavItemComponent implements OnChanges {
-  @Input() node: NavigationNode;
+  @Input() node: NavigationNode | null = null;
   @Input() level = 1;
   @Input() isParentExpanded = true;
-  @Input() selectedNodes: NavigationNode[];
+  @Input() selectedNodes: NavigationNode[] = [];
 
   isExpanded = false;
   isSelected = false;
-  nodeChildren: NavigationNode[];
+  nodeChildren: NavigationNode[] = [];
 
-  childrenContainerClasses: { [index: string]: boolean };
-  itemClasses: { [index: string]: boolean };
+  childrenContainerClasses: { [index: string]: boolean } = {};
+  itemClasses: { [index: string]: boolean } = {};
 
-  constructor(private elementRef: ElementRef, private renderer: Renderer2) {}
+  constructor(
+    private readonly elementRef: ElementRef,
+    private readonly renderer: Renderer2
+  ) {}
 
   ngOnChanges(): void {
     this.nodeChildren =
@@ -39,7 +42,7 @@ export class NavItemComponent implements OnChanges {
         : [];
 
     if (this.selectedNodes) {
-      const ix = this.selectedNodes.indexOf(this.node);
+      const ix = this.node ? this.selectedNodes.indexOf(this.node) : -1;
       this.isSelected = ix !== -1; // this node is the selected node or its ancestor
       this.isExpanded = this.isParentExpanded && this.isSelected;
     } else {

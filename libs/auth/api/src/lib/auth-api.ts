@@ -1,8 +1,8 @@
 export class AuthApi {
-  static BASE = 'auth';
-  static SIGN_IN = 'sign-in';
+  static readonly base = 'auth';
+  static readonly signIn = 'sign-in';
 
   get signInEndpoint() {
-    return `${AuthApi.BASE}/${AuthApi.SIGN_IN}`;
+    return `${AuthApi.base}/${AuthApi.signIn}`;
   }
 }

@@ -31,7 +31,7 @@ export class SignInFormComponent {
 
   private _loading = false;
 
-  @Input() errorMessage: string | null;
+  @Input() errorMessage = '';
 
   @Output() signIn = new EventEmitter<SignInData>();
 

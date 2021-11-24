@@ -1,14 +1,14 @@
 export interface NavigationNode {
+  title: string;
   url?: string;
-  title?: string;
   tooltip?: string;
   hidden?: boolean;
   children?: NavigationNode[];
 }
 
-export interface NavigationResponse {
-  [name: string]: NavigationNode[];
-}
+export type NavigationResponse = { __versionInfo: VersionInfo } & {
+  [name: string]: NavigationNode[] | VersionInfo;
+};
 
 export interface NavigationViews {
   [name: string]: NavigationNode[];

@@ -1,6 +1,6 @@
 <sign-in-form
   class="sign-in-form"
-  [loading]="loading$ | async"
+  [loading]="(loading$ | async) ?? false"
   [errorMessage]="error$ | async"
   (signIn)="onSignIn($event)"
 ></sign-in-form>

@@ -22,8 +22,8 @@
       </button>
     </div>
     <project-list
-      [loading]="loading$ | async"
-      [projects]="projects$ | async"
+      [loading]="(loading$ | async) ?? false"
+      [projects]="(projects$ | async ) ?? []"
       (delete)="onDelete($event)"
     ></project-list>
   </mat-card-content>

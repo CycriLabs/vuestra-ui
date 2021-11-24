@@ -16,7 +16,7 @@ import { ApplicationError } from '../application-error';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ErrorContainerComponent implements OnChanges {
-  @Input() errors: ApplicationError[];
+  @Input() errors: ApplicationError[] = [];
 
   @Output() clearAll = new EventEmitter<void>();
 

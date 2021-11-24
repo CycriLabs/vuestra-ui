@@ -15,7 +15,7 @@ import { ProjectDto } from '@eam-js/projects/api';
 })
 export class ProjectListComponent {
   @Input() loading = false;
-  @Input() projects: ProjectDto[];
+  @Input() projects: ProjectDto[] = [];
 
   @Output() delete = new EventEmitter<ProjectDto>();
 
