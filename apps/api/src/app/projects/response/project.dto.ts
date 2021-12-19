@@ -2,21 +2,28 @@ import { ProjectDto, ProjectType } from '@eam-js/projects/api';
 import { ApiProperty } from '@nestjs/swagger';
 import { UserDtoImpl } from '../../users/response/user.dto';
 
-export class ProjectDtoImpl implements ProjectDto {
+export class ProjectDtoImpl implements Partial<ProjectDto> {
   @ApiProperty()
-  readonly id: number;
+  readonly id?: number;
+
   @ApiProperty()
-  readonly name: string;
+  readonly name?: string;
+
   @ApiProperty()
-  readonly description: string;
+  readonly description?: string;
+
   @ApiProperty({ enum: Object.values(ProjectType) })
-  readonly type: ProjectType;
+  readonly type?: ProjectType;
+
   @ApiProperty()
-  readonly createdAt: string;
+  readonly createdAt?: string;
+
   @ApiProperty()
-  readonly updatedAt: string;
+  readonly updatedAt?: string;
+
   @ApiProperty()
-  readonly isActive: boolean;
+  readonly isActive?: boolean;
+
   @ApiProperty()
   readonly creator?: UserDtoImpl;
 }

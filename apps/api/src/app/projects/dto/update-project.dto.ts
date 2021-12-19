@@ -6,15 +6,15 @@ export class UpdateProjectDto {
   @IsString()
   @IsOptional()
   @MaxLength(100)
-  name: string;
+  name?: string;
 
   @ApiProperty({ type: 'string' })
   @IsString()
   @IsOptional()
-  description: string;
+  description?: string;
 
   @ApiProperty({ type: 'boolean' })
   @IsBoolean()
   @IsOptional()
-  isActive: boolean;
+  isActive?: boolean;
 }

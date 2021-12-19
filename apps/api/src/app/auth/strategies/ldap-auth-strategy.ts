@@ -1,4 +1,4 @@
-import * as ActiveDirectory from 'activedirectory';
+import ActiveDirectory from 'activedirectory2';
 import { AuthStrategy } from './auth-strategy';
 
 export interface LdapAuthOptions {

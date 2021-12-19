@@ -21,24 +21,24 @@ export class Project extends BaseEntity {
   @IsString({ always: true })
   @MaxLength(100, { always: true })
   @Column({ type: 'varchar', length: 100, nullable: false, unique: true })
-  name: string;
+  name?: string;
 
   @IsOptional({ always: true })
   @Column({ type: 'text', nullable: true })
-  description: string;
+  description?: string;
 
   @IsOptional({ groups: [UPDATE] })
   @IsDefined({ groups: [CREATE] })
   @IsIn(Object.values(ProjectType))
   @Column({ type: 'varchar', nullable: false })
-  type: ProjectType;
+  type?: ProjectType;
 
   @IsOptional({ always: true })
   @IsBoolean({ always: true })
   @Column({ type: 'boolean', default: true })
-  isActive: boolean;
+  isActive?: boolean;
 
   @OneToOne(() => User)
   @JoinColumn()
-  creator: User;
+  creator?: User;
 }

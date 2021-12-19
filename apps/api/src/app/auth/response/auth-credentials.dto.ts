@@ -3,8 +3,8 @@ import { ApiProperty } from '@nestjs/swagger';
 
 export class AuthCredentialsDtoImpl implements AuthCredentialsDto {
   @ApiProperty()
-  username: string;
+  username!: string;
 
   @ApiProperty()
-  password: string;
+  password!: string;
 }

@@ -55,7 +55,7 @@ export class AuthService {
     }
   }
 
-  async validateUser(payload: AuthTokenPayload): Promise<User> {
+  async validateUser(payload: AuthTokenPayload): Promise<User | undefined> {
     return await this.usersService.getUser(payload.id);
   }
 }

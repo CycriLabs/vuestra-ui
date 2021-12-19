@@ -5,11 +5,11 @@ export class CreateProjectDto {
   @ApiProperty({ type: 'string' })
   @IsString()
   @MaxLength(100)
-  name: string;
+  name!: string;
 
   @ApiProperty({ type: 'string' })
   @IsString()
-  description: string;
+  description!: string;
 
   @ApiProperty({ type: 'boolean' })
   @IsBoolean()

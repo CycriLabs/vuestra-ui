@@ -5,11 +5,11 @@ import { AuthService } from './auth.service';
 import { AuthCredentialsDtoImpl, AuthTokenDtoImpl } from './response';
 
 @ApiTags('auth')
-@Controller(AuthApi.BASE)
+@Controller(AuthApi.base)
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  @Post(AuthApi.SIGN_IN)
+  @Post(AuthApi.signIn)
   async signIn(
     @Body() authCredentials: AuthCredentialsDtoImpl
   ): Promise<AuthTokenDtoImpl> {

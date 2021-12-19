@@ -3,7 +3,8 @@ import { ApiProperty } from '@nestjs/swagger';
 
 export class UserDtoImpl implements UserDto {
   @ApiProperty()
-  readonly id: number;
+  readonly id!: number;
+
   @ApiProperty()
-  readonly name: string;
+  readonly name!: string;
 }
