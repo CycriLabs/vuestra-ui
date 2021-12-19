@@ -11,7 +11,12 @@
 <mat-card class="wrapper-content">
   <mat-card-content>
     <div class="search-bar">
-      <button mat-stroked-button color="primary" (click)="refresh()">
+      <button
+        mat-stroked-button
+        eamxDebounceClick
+        color="primary"
+        (debounceClick)="refresh()"
+      >
         <mat-icon>refresh</mat-icon>
       </button>
       <mat-form-field>
@@ -23,7 +28,7 @@
     </div>
     <project-list
       [loading]="(loading$ | async) ?? false"
-      [projects]="(projects$ | async ) ?? []"
+      [projects]="(projects$ | async) ?? []"
       (delete)="onDelete($event)"
     ></project-list>
   </mat-card-content>
