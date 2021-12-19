@@ -41,7 +41,7 @@ export class BreadcrumbComponent implements OnInit {
       label,
       url: `${url}${path}/`,
     };
-    const newBreadcrumbs = [...breadcrumbs, breadcrumb];
+    const newBreadcrumbs = label ? [...breadcrumbs, breadcrumb] : breadcrumbs;
     if (route.firstChild) {
       return this._buildBreadCrumb(
         route.firstChild,
