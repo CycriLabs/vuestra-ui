@@ -1,3 +1,33 @@
+# [0.5.0](https://github.com/MarcScheib/eam-js/compare/0.4.0...0.5.0) (2021-12-23)
+
+
+### Bug Fixes
+
+* **api:** fix user impl imports ([ddd4c01](https://github.com/MarcScheib/eam-js/commit/ddd4c014687b98e83000dab3eae8b90d842e2e92))
+* **components:** fix using breadcrumbs without label ([d5bf09b](https://github.com/MarcScheib/eam-js/commit/d5bf09bd292287d591df7e8514406f36eb297c03))
+* **core:** add theming support again ([cda811f](https://github.com/MarcScheib/eam-js/commit/cda811f8a29acb253207cbcfd6f56ae3e3a262c2))
+
+
+### Features
+
+* **api:** add creator relation to projects ([a91134d](https://github.com/MarcScheib/eam-js/commit/a91134d86d3f0a2cf54d1cb2bea46128eeac6e4d))
+* **api:** add GET users endpoints ([68d8a11](https://github.com/MarcScheib/eam-js/commit/68d8a119cd29b279b45f5ebecd584879b0184792))
+* **components:** add debounce click directive ([7069031](https://github.com/MarcScheib/eam-js/commit/70690315aa9e2de9866f76c77b150064fa487b8e))
+* **components:** add theming to label ([459b267](https://github.com/MarcScheib/eam-js/commit/459b2677bc45d08f8036fa2ae83afdca166df40c))
+* **core:** auto load persisted theme ([9234801](https://github.com/MarcScheib/eam-js/commit/923480189d5a020d2ec23c727e74810989411090))
+* **core:** ensure module is loaded once only ([4d759b4](https://github.com/MarcScheib/eam-js/commit/4d759b4962da65d9fc080098b6de6d9f5f980865))
+* **core:** persist nav state to local storage ([474a1f5](https://github.com/MarcScheib/eam-js/commit/474a1f5d772792b8ffb1bea1308eb4f045b64aa7))
+* **eam-js:** add issue navigation entry ([d527fad](https://github.com/MarcScheib/eam-js/commit/d527fad6efa921ff0050909b285b5fe2b2c020fa))
+* **projects:** add combo box for project type ([a14bc17](https://github.com/MarcScheib/eam-js/commit/a14bc17c820313c7e3b0380a6eb6b48ffc13524d))
+* **projects:** add project type ([d2afba0](https://github.com/MarcScheib/eam-js/commit/d2afba0c57138a8ef6459e763088be9fd4e024f4))
+* **projects:** add status component ([6302429](https://github.com/MarcScheib/eam-js/commit/63024297b8709efde37b737554c877a43ecf260f))
+* **projects:** confirm project deletion in overview ([ee3db2f](https://github.com/MarcScheib/eam-js/commit/ee3db2f32785d6024477393e33f87f240b6c67d0))
+* **projects:** debounce project refresh ([0cfddad](https://github.com/MarcScheib/eam-js/commit/0cfddad548b111eb3d3398383feabcd57a85a1b0))
+* **projects:** extract project view into ui components ([c732db6](https://github.com/MarcScheib/eam-js/commit/c732db6c320a1a8693908a85ec1768c8bb05c500))
+* **users:** add api lib ([424f965](https://github.com/MarcScheib/eam-js/commit/424f965eae2e90f2c0d1a88f89deb64cc207bbfc))
+
+
+
 <a name="0.4.0"></a>
 
 # [0.4.0](https://github.com/MarcScheib/eam-js/compare/0.3.0...0.4.0) (2020-02-19)
