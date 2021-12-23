@@ -1,5 +1,10 @@
 import { HttpClientModule } from '@angular/common/http';
-import { ModuleWithProviders, NgModule } from '@angular/core';
+import {
+  ModuleWithProviders,
+  NgModule,
+  Optional,
+  SkipSelf,
+} from '@angular/core';
 import {
   DefaultDataServiceConfig,
   EntityDataModule,
@@ -9,6 +14,7 @@ import { EffectsModule } from '@ngrx/effects';
 import { RouterState, StoreRouterConnectingModule } from '@ngrx/router-store';
 import { StoreModule } from '@ngrx/store';
 import { StoreDevtoolsModule } from '@ngrx/store-devtools';
+import { EnsureModuleLoadedOnceGuard } from './ensure-module-loaded-once-guard';
 import { PluralHttpUrlGenerator } from './entity-data/plural-http-url-generator';
 import { AppEffects } from './state/app/app.effects';
 import { reducers } from './state/core.state';
@@ -39,7 +45,7 @@ import { SettingsEffects } from './state/settings/settings.effects';
     }),
   ],
 })
-export class CoreModule {
+export class CoreModule extends EnsureModuleLoadedOnceGuard {
   static forRoot(): ModuleWithProviders<CoreModule> {
     return {
       ngModule: CoreModule,
@@ -54,5 +60,9 @@ export class CoreModule {
         { provide: HttpUrlGenerator, useClass: PluralHttpUrlGenerator },
       ],
     };
+  }
+
+  constructor(@Optional() @SkipSelf() parentModule: CoreModule) {
+    super(parentModule);
   }
 }
