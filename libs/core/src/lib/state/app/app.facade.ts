@@ -4,7 +4,7 @@ import { appQuery } from './app.selectors';
 
 @Injectable({ providedIn: 'root' })
 export class AppFacade {
-  viewTitle$ = this.store.select(appQuery.getViewTitle);
+  viewTitle$ = this.store.select(appQuery.selectViewTitle);
 
   constructor(private store: Store) {}
 }
