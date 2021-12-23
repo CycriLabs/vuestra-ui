@@ -14,7 +14,6 @@ import { AppEffects } from './state/app/app.effects';
 import { reducers } from './state/core.state';
 import { NavigationEffects } from './state/navigation/navigation.effects';
 import { SettingsEffects } from './state/settings/settings.effects';
-import { windowProvider, WINDOW_TOKEN } from './window';
 
 @NgModule({
   imports: [
@@ -23,8 +22,10 @@ import { windowProvider, WINDOW_TOKEN } from './window';
       runtimeChecks: {
         strictActionImmutability: true,
         strictStateImmutability: true,
-        strictActionSerializability: false,
-        strictStateSerializability: false,
+        strictActionSerializability: true,
+        strictStateSerializability: true,
+        strictActionTypeUniqueness: true,
+        strictActionWithinNgZone: true,
       },
     }),
     EffectsModule.forRoot([AppEffects, NavigationEffects, SettingsEffects]),
@@ -51,7 +52,6 @@ export class CoreModule {
           },
         },
         { provide: HttpUrlGenerator, useClass: PluralHttpUrlGenerator },
-        { provide: WINDOW_TOKEN, useFactory: windowProvider },
       ],
     };
   }

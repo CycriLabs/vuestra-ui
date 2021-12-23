@@ -1,6 +1,6 @@
 import { InjectionToken } from '@angular/core';
 
-export const WINDOW_TOKEN = new InjectionToken<Window>('Window');
-export function windowProvider() {
-  return window;
-}
+export const WINDOW_TOKEN = new InjectionToken<Window>('Window', {
+  providedIn: 'root',
+  factory: () => window,
+});
