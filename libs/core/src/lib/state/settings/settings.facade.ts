@@ -4,11 +4,11 @@ import {
   actionSettingsChangeAutoNightMode,
   actionSettingsChangeTheme,
 } from './settings.actions';
-import { selectSettings } from './settings.selectors';
+import { selectSettingsState } from './settings.reducer';
 
 @Injectable({ providedIn: 'root' })
 export class SettingsFacade {
-  settings$ = this.store.select(selectSettings);
+  settings$ = this.store.select(selectSettingsState);
 
   constructor(private store: Store) {}
 

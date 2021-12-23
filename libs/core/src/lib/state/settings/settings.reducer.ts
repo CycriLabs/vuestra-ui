@@ -1,4 +1,4 @@
-import { Action, createReducer, on } from '@ngrx/store';
+import { createFeature, createReducer, on } from '@ngrx/store';
 import {
   actionReloadSettings,
   actionSettingsChangeAutoNightMode,
@@ -14,41 +14,47 @@ export const initialState: SettingsState = {
   hour: 0,
 };
 
-const reducer = createReducer(
-  initialState,
-  on(
-    actionReloadSettings,
-    (state, action): SettingsState => ({
-      ...state,
-      ...action.settings,
-    })
+const feature = createFeature({
+  name: 'settings',
+  reducer: createReducer(
+    initialState,
+    on(
+      actionReloadSettings,
+      (state, action): SettingsState => ({
+        ...state,
+        ...action.settings,
+      })
+    ),
+    on(
+      actionSettingsChangeTheme,
+      (state, action): SettingsState => ({
+        ...state,
+        theme: action.theme,
+      })
+    ),
+    on(
+      actionSettingsChangeAutoNightMode,
+      (state, action): SettingsState => ({
+        ...state,
+        autoNightMode: action.autoNightMode,
+      })
+    ),
+    on(
+      actionSettingsChangeHour,
+      (state, action): SettingsState => ({
+        ...state,
+        hour: action.hour,
+      })
+    )
   ),
-  on(
-    actionSettingsChangeTheme,
-    (state, action): SettingsState => ({
-      ...state,
-      theme: action.theme,
-    })
-  ),
-  on(
-    actionSettingsChangeAutoNightMode,
-    (state, action): SettingsState => ({
-      ...state,
-      autoNightMode: action.autoNightMode,
-    })
-  ),
-  on(
-    actionSettingsChangeHour,
-    (state, action): SettingsState => ({
-      ...state,
-      hour: action.hour,
-    })
-  )
-);
+});
 
-export function settingsReducer(
-  state: SettingsState | undefined,
-  action: Action
-) {
-  return reducer(state, action);
-}
+export const {
+  name: settingsStateName,
+  reducer: settingsReducer,
+  selectSettingsState,
+  selectTheme,
+  selectNightTheme,
+  selectAutoNightMode,
+  selectHour,
+} = feature;

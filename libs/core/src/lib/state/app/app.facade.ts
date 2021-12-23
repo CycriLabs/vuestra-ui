@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { appQuery } from './app.selectors';
+import { selectViewTitle } from './app.reducer';
 
 @Injectable({ providedIn: 'root' })
 export class AppFacade {
-  viewTitle$ = this.store.select(appQuery.selectViewTitle);
+  viewTitle$ = this.store.select(selectViewTitle);
 
   constructor(private store: Store) {}
 }

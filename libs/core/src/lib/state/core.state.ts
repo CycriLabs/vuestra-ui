@@ -4,7 +4,10 @@ import { appReducer, AppState, appStateName } from './app/app.reducer';
 import { navigationReducer } from './navigation/navigation.reducer';
 import { NavigationState } from './navigation/navigation.state';
 import { RouterStateUrl } from './router/router.state';
-import { settingsReducer } from './settings/settings.reducer';
+import {
+  settingsReducer,
+  settingsStateName,
+} from './settings/settings.reducer';
 import { SettingsState } from './settings/settings.state';
 
 export interface State {
@@ -24,7 +27,7 @@ export const reducers: ActionReducerMap<State> = {
 export const selectAppState = createFeatureSelector<AppState>(appStateName);
 
 export const selectSettingsState =
-  createFeatureSelector<SettingsState>('settings');
+  createFeatureSelector<SettingsState>(settingsStateName);
 
 export const selectNavigationState =
   createFeatureSelector<NavigationState>('navigation');

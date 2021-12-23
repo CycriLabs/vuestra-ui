@@ -1,30 +1,10 @@
 import { createSelector } from '@ngrx/store';
-import { selectSettingsState } from '../core.state';
-
-export const selectSettings = createSelector(
-  selectSettingsState,
-  state => state
-);
-
-export const selectTheme = createSelector(
-  selectSettings,
-  settings => settings.theme
-);
-
-export const selectNightTheme = createSelector(
-  selectSettings,
-  settings => settings.nightTheme
-);
-
-export const selectAutoNightMode = createSelector(
-  selectSettings,
-  settings => settings.autoNightMode
-);
-
-export const selectHour = createSelector(
-  selectSettings,
-  settings => settings.hour
-);
+import {
+  selectAutoNightMode,
+  selectHour,
+  selectNightTheme,
+  selectTheme,
+} from './settings.reducer';
 
 export const selectIsNightHour = createSelector(
   selectAutoNightMode,

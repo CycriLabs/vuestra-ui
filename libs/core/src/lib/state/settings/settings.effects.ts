@@ -14,7 +14,8 @@ import {
   actionSettingsChangeAutoNightMode,
   actionSettingsChangeTheme,
 } from './settings.actions';
-import { selectEffectiveTheme, selectSettings } from './settings.selectors';
+import { selectSettingsState } from './settings.reducer';
+import { selectEffectiveTheme } from './settings.selectors';
 import { SettingsState } from './settings.state';
 
 @Injectable()
@@ -22,12 +23,10 @@ export class SettingsEffects {
   loadSettings$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ROOT_EFFECTS_INIT),
-      map(() => {
-        const settings = this.localStorageService.getSavedState<SettingsState>(
-          'settings'
-        );
-        return actionReloadSettings({ settings });
-      })
+      map(() =>
+        this.localStorageService.getSavedState<SettingsState>('settings')
+      ),
+      map(settings => actionReloadSettings({ settings }))
     )
   );
 
@@ -35,7 +34,7 @@ export class SettingsEffects {
     () =>
       this.actions$.pipe(
         ofType(actionSettingsChangeAutoNightMode, actionSettingsChangeTheme),
-        withLatestFrom(this.store.select(selectSettings)),
+        withLatestFrom(this.store.select(selectSettingsState)),
         tap(([, settings]) =>
           this.localStorageService.setSavedState<SettingsState>(
             settings,

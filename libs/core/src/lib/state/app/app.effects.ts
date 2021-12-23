@@ -22,9 +22,10 @@ export class AppEffects {
     () =>
       this.actions$.pipe(
         ofType(ROOT_EFFECTS_INIT),
-        tap(() => {
-          this.originalAppTitle = this.title.getTitle() || DEFAULT_APP_TITLE;
-        })
+        tap(
+          () =>
+            (this.originalAppTitle = this.title.getTitle() || DEFAULT_APP_TITLE)
+        )
       ),
     { dispatch: false }
   );
