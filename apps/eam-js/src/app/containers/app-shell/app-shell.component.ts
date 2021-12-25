@@ -7,7 +7,8 @@ import {
 } from '@angular/core';
 import { AuthFacade } from '@eam-js/auth/data-access';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { AppFacade, NavigationFacade } from '@eam-js/core';
+import { NavigationFacade } from '@eam-js/components/navigation';
+import { AppFacade } from '@eam-js/core';
 
 @Component({
   selector: 'app-shell',

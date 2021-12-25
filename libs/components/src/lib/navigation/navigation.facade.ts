@@ -1,24 +1,25 @@
 import { Injectable } from '@angular/core';
 import { NavigationService } from '@eam-js/components/navigation';
-import { Store } from '@ngrx/store';
+import { BehaviorSubject } from 'rxjs';
 import { pluck } from 'rxjs/operators';
-import { actionNavigationToggle } from './navigation.actions';
-import { navigationQuery } from './navigation.selectors';
 
 @Injectable({ providedIn: 'root' })
 export class NavigationFacade {
-  isSidenavOpen$ = this.store.select(navigationQuery.isShowSidenav);
+  private _isSidenavOpen$ = new BehaviorSubject<boolean>(true);
+
+  isSidenavOpen$ = this._isSidenavOpen$.asObservable();
   sideNavNodes$ = this.navigationService.navigationViews.pipe(pluck('SideNav'));
   currentSideNavNode$ = this.navigationService.currentNodes.pipe(
     pluck('SideNav')
   );
 
-  constructor(
-    private readonly store: Store,
-    private readonly navigationService: NavigationService
-  ) {}
+  constructor(private readonly navigationService: NavigationService) {}
 
   toggleSidenav() {
-    this.store.dispatch(actionNavigationToggle());
+    this._isSidenavOpen$.next(!this._isSidenavOpen$.value);
+  }
+
+  hideSidenav() {
+    this._isSidenavOpen$.next(false);
   }
 }
