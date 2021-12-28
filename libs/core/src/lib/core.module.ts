@@ -13,7 +13,7 @@ import {
 import { EffectsModule } from '@ngrx/effects';
 import { RouterState, StoreRouterConnectingModule } from '@ngrx/router-store';
 import { StoreModule } from '@ngrx/store';
-import { StoreDevtoolsModule } from '@ngrx/store-devtools';
+import { storeDevtoolsModule } from './build-specifics';
 import { EnsureModuleLoadedOnceGuard } from './ensure-module-loaded-once-guard';
 import { PluralHttpUrlGenerator } from './entity-data/plural-http-url-generator';
 import { AppEffects } from './state/app/app.effects';
@@ -36,10 +36,7 @@ import { SettingsEffects } from './state/settings/settings.effects';
     }),
     EffectsModule.forRoot([AppEffects, NavigationEffects, SettingsEffects]),
     EntityDataModule.forRoot({}),
-    StoreDevtoolsModule.instrument({
-      name: 'StableNet Store DevTools',
-      logOnly: true, // TODO: env
-    }),
+    storeDevtoolsModule,
     StoreRouterConnectingModule.forRoot({
       routerState: RouterState.Minimal,
     }),
