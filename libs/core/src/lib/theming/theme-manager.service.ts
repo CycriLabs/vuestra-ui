@@ -1,6 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { Inject, Injectable, Renderer2, RendererFactory2 } from '@angular/core';
-import { THEMES } from './state/settings/settings.state';
+import { THEMES } from './themes';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeManagerService {

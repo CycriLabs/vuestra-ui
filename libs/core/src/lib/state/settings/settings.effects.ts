@@ -8,15 +8,14 @@ import {
 import { Store } from '@ngrx/store';
 import { map, tap, withLatestFrom } from 'rxjs/operators';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
-import { ThemeManagerService } from '../../theme-manager.service';
+import { ThemeManagerService } from '../../theming';
 import {
   actionReloadSettings,
   actionSettingsChangeAutoNightMode,
   actionSettingsChangeTheme,
 } from './settings.actions';
-import { selectSettingsState } from './settings.reducer';
+import { selectSettingsState, SettingsState } from './settings.reducer';
 import { selectEffectiveTheme } from './settings.selectors';
-import { SettingsState } from './settings.state';
 
 @Injectable()
 export class SettingsEffects {

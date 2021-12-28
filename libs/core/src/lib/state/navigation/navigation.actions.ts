@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { NavigationState } from './navigation.state';
+import { NavigationState } from './navigation.reducer';
 
 export const actionNavigationToggle = createAction(
   '[Navigation] Toggle Sidenav'

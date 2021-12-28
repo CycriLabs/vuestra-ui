@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { SettingsState } from './settings.state';
+import { SettingsState } from './settings.reducer';
 
 export const actionSettingsChangeTheme = createAction(
   '[Settings] Change Theme',

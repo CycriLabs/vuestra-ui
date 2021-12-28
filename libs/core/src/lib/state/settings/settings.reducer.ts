@@ -1,16 +1,23 @@
 import { createFeature, createReducer, on } from '@ngrx/store';
+import { ThemeName } from '../../theming';
 import {
   actionReloadSettings,
   actionSettingsChangeAutoNightMode,
   actionSettingsChangeHour,
   actionSettingsChangeTheme,
 } from './settings.actions';
-import { SettingsState, ThemeName } from './settings.state';
+
+export interface SettingsState {
+  theme: string;
+  nightTheme: string;
+  autoNightMode: boolean;
+  hour: number;
+}
 
 export const initialState: SettingsState = {
-  theme: ThemeName.LIGHT,
+  theme: ThemeName.light,
   autoNightMode: false,
-  nightTheme: ThemeName.DARK,
+  nightTheme: ThemeName.dark,
   hour: 0,
 };
 

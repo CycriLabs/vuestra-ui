@@ -1,34 +1,40 @@
-import { Action, createReducer, on } from '@ngrx/store';
+import { createFeature, createReducer, on } from '@ngrx/store';
 import {
   actionNavigationToggle,
   actionReloadNavigation,
 } from './navigation.actions';
-import { NavigationState } from './navigation.state';
+
+export interface NavigationState {
+  showSidenav: boolean;
+}
 
 export const initialState: NavigationState = {
   showSidenav: true,
 };
 
-const reducer = createReducer(
-  initialState,
-  on(
-    actionReloadNavigation,
-    (state, action): NavigationState => ({
-      ...state,
-      ...action.navigation,
-    })
+const navigationFeature = createFeature({
+  name: 'navigation',
+  reducer: createReducer(
+    initialState,
+    on(
+      actionReloadNavigation,
+      (state, action): NavigationState => ({
+        ...state,
+        ...action.navigation,
+      })
+    ),
+    on(
+      actionNavigationToggle,
+      (state): NavigationState => ({
+        showSidenav: !state.showSidenav,
+      })
+    )
   ),
-  on(
-    actionNavigationToggle,
-    (state): NavigationState => ({
-      showSidenav: !state.showSidenav,
-    })
-  )
-);
+});
 
-export function navigationReducer(
-  state: NavigationState | undefined,
-  action: Action
-) {
-  return reducer(state, action);
-}
+export const {
+  name: navigationStateName,
+  reducer: navigationReducer,
+  selectNavigationState,
+  selectShowSidenav,
+} = navigationFeature;

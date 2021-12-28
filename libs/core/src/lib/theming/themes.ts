@@ -1,6 +1,6 @@
 export enum ThemeName {
-  LIGHT = 'LIGHT',
-  DARK = 'DARK',
+  light = 'LIGHT',
+  dark = 'DARK',
 }
 
 export interface Theme {
@@ -11,22 +11,15 @@ export interface Theme {
 }
 
 export const THEMES: { [key: string]: Theme } = {
-  [ThemeName.LIGHT]: {
-    value: ThemeName.LIGHT,
+  [ThemeName.light]: {
+    value: ThemeName.light,
     name: 'Light',
     href: 'themes-light.css',
     default: true,
   },
-  [ThemeName.DARK]: {
-    value: ThemeName.DARK,
+  [ThemeName.dark]: {
+    value: ThemeName.dark,
     name: 'Dark',
     href: 'themes-dark.css',
   },
 };
-
-export interface SettingsState {
-  theme: string;
-  nightTheme: string;
-  autoNightMode: boolean;
-  hour: number;
-}

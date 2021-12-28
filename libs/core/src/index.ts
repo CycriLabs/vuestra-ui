@@ -4,5 +4,5 @@ export { AuthHeaderInterceptor, HTTP_CONFIG, RESTClient } from './lib/http';
 export { LocalStorageService } from './lib/local-storage/local-storage.service';
 export { AppFacade } from './lib/state/app/app.facade';
 export { SettingsFacade } from './lib/state/settings/settings.facade';
-export { THEMES } from './lib/state/settings/settings.state';
+export { THEMES } from './lib/theming';
 export { WINDOW_TOKEN } from './lib/window';

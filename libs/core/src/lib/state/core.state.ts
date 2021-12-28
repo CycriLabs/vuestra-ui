@@ -1,14 +1,17 @@
 import { routerReducer, RouterReducerState } from '@ngrx/router-store';
 import { ActionReducerMap, createFeatureSelector } from '@ngrx/store';
-import { appReducer, AppState, appStateName } from './app/app.reducer';
-import { navigationReducer } from './navigation/navigation.reducer';
-import { NavigationState } from './navigation/navigation.state';
+import { appReducer, AppState } from './app/app.reducer';
+import {
+  navigationReducer,
+  NavigationState,
+  selectNavigationState,
+} from './navigation/navigation.reducer';
 import { RouterStateUrl } from './router/router.state';
 import {
+  selectSettingsState,
   settingsReducer,
-  settingsStateName,
+  SettingsState,
 } from './settings/settings.reducer';
-import { SettingsState } from './settings/settings.state';
 
 export interface State {
   app: AppState;
@@ -24,13 +27,8 @@ export const reducers: ActionReducerMap<State> = {
   router: routerReducer,
 };
 
-export const selectAppState = createFeatureSelector<AppState>(appStateName);
-
-export const selectSettingsState =
-  createFeatureSelector<SettingsState>(settingsStateName);
-
-export const selectNavigationState =
-  createFeatureSelector<NavigationState>('navigation');
+export { selectSettingsState };
+export { selectNavigationState };
 
 export const selectRouterState =
   createFeatureSelector<RouterReducerState<RouterStateUrl>>('router');

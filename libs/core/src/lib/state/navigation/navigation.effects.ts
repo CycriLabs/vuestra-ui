@@ -5,7 +5,7 @@ import {
   ofType,
   ROOT_EFFECTS_INIT,
 } from '@ngrx/effects';
-import { select, Store } from '@ngrx/store';
+import { Store } from '@ngrx/store';
 import { map, tap, withLatestFrom } from 'rxjs/operators';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
 import { selectNavigationState } from '../core.state';
@@ -13,19 +13,17 @@ import {
   actionNavigationToggle,
   actionReloadNavigation,
 } from './navigation.actions';
-import { NavigationState } from './navigation.state';
+import { NavigationState } from './navigation.reducer';
 
 @Injectable()
 export class NavigationEffects {
   loadNavigation$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ROOT_EFFECTS_INIT),
-      map(() => {
-        const navigation = this.localStorageService.getSavedState<NavigationState>(
-          'navigation'
-        );
-        return actionReloadNavigation({ navigation });
-      })
+      map(() =>
+        this.localStorageService.getSavedState<NavigationState>('navigation')
+      ),
+      map(navigation => actionReloadNavigation({ navigation }))
     )
   );
 
@@ -33,7 +31,7 @@ export class NavigationEffects {
     () =>
       this.actions$.pipe(
         ofType(actionNavigationToggle),
-        withLatestFrom(this.store$.pipe(select(selectNavigationState))),
+        withLatestFrom(this.store.select(selectNavigationState)),
         tap(([, navigation]) =>
           this.localStorageService.setSavedState<NavigationState>(
             navigation,
@@ -45,7 +43,7 @@ export class NavigationEffects {
   );
 
   constructor(
-    private readonly store$: Store,
+    private readonly store: Store,
     private readonly actions$: Actions,
     private readonly localStorageService: LocalStorageService
   ) {}

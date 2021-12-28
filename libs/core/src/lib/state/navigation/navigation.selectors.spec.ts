@@ -1,7 +1,7 @@
-import { navigationQuery } from './navigation.selectors';
+import { NavigationState, selectShowSidenav } from './navigation.reducer';
 
 describe('Navigation Selectors', () => {
-  let storeState;
+  let storeState: { navigation: NavigationState };
 
   beforeEach(() => {
     storeState = {
@@ -13,7 +13,7 @@ describe('Navigation Selectors', () => {
 
   describe('Navigation Selectors', () => {
     it('isShowSidenav() should return side navigation state', () => {
-      const result = navigationQuery.isShowSidenav(storeState);
+      const result = selectShowSidenav(storeState);
 
       expect(result).toBe(true);
     });
