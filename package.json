@@ -57,7 +57,6 @@
     "@angular/platform-browser": "13.1.1",
     "@angular/platform-browser-dynamic": "13.1.1",
     "@angular/router": "13.1.1",
-    "@material/layout-grid": "^13.0.0",
     "@nestjs/common": "^8.2.4",
     "@nestjs/core": "^8.2.4",
     "@nestjs/jwt": "^8.0.0",

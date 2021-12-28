@@ -2,34 +2,17 @@
   <mat-card-header>
     <mat-card-title>{{ project?.name }}</mat-card-title>
   </mat-card-header>
+
   <mat-card-content>
-    <div class="mdc-layout-grid project-details-grid">
-      <div class="mdc-layout-grid__inner">
-        <div class="mdc-layout-grid__cell mdc-layout-grid__cell--span-2">
-          Status
-        </div>
-        <div class="mdc-layout-grid__cell mdc-layout-grid__cell--span-4">
-          <project-status
-            [active]="project?.isActive ?? false"
-          ></project-status>
-        </div>
-        <div class="mdc-layout-grid__cell mdc-layout-grid__cell--span-2">
-          Created
-        </div>
-        <div class="mdc-layout-grid__cell mdc-layout-grid__cell--span-4">
-          {{ project?.createdAt | date: 'medium' }}
-        </div>
-      </div>
-      <div class="mdc-layout-grid__inner">
-        <div class="mdc-layout-grid__cell mdc-layout-grid__cell--span-2"></div>
-        <div class="mdc-layout-grid__cell mdc-layout-grid__cell--span-4"></div>
-        <div class="mdc-layout-grid__cell mdc-layout-grid__cell--span-2">
-          Updated
-        </div>
-        <div class="mdc-layout-grid__cell mdc-layout-grid__cell--span-4">
-          {{ project?.updatedAt | date: 'medium' }}
-        </div>
-      </div>
-    </div>
+    <mat-grid-list cols="2" rowHeight="20px">
+      <mat-grid-tile>Status</mat-grid-tile>
+      <mat-grid-tile>
+        <project-status [active]="project?.isActive ?? false"></project-status>
+      </mat-grid-tile>
+      <mat-grid-tile>Created</mat-grid-tile>
+      <mat-grid-tile>{{ project?.createdAt | date: 'medium' }}</mat-grid-tile>
+      <mat-grid-tile>Updated</mat-grid-tile>
+      <mat-grid-tile>{{ project?.updatedAt | date: 'medium' }}</mat-grid-tile>
+    </mat-grid-list>
   </mat-card-content>
 </mat-card>

@@ -1,0 +1,21 @@
+@use '../mixins/map';
+@use './display';
+@use './flex';
+@use './interaction';
+@use './overflow';
+@use './position';
+@use './sizing';
+@use './spacing';
+@use './text';
+
+$utilities: map.collect(
+  display.$utilities,
+  flex.$utilities,
+  interaction.$utilities,
+  overflow.$utilities,
+  position.$utilities,
+  sizing.$utilities,
+  spacing.$margin-utilities,
+  spacing.$padding-utilities,
+  text.$utilities
+);

@@ -1,0 +1,16 @@
+// Options
+//
+// Quickly modify global styling by enabling or disabling optional features.
+$enable-important-utilities: true !default;
+
+// Spacing
+//
+// Control the default styling of most elements by modifying these
+// variables. Mostly focused on spacing.
+$spacer: 4px !default;
+$spacers: (
+  0: 0,
+  1: $spacer,
+  2: $spacer * 2,
+  3: $spacer * 4,
+) !default;

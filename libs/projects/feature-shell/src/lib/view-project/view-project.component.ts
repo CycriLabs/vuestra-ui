@@ -12,7 +12,6 @@ import { map, share, switchMap } from 'rxjs/operators';
 @Component({
   selector: 'view-project',
   templateUrl: './view-project.component.html',
-  styleUrls: ['./view-project.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ViewProjectComponent {

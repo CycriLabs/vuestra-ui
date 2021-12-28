@@ -11,13 +11,13 @@
   </eamx-heading-actions>
 </eamx-heading>
 
-<div class="mdc-layout-grid" *ngIf="project$ | async as project">
-  <div class="mdc-layout-grid__inner">
-    <div class="mdc-layout-grid__cell mdc-layout-grid__cell--span-9">
-      <project-details [project]="project"></project-details>
-    </div>
-    <div class="mdc-layout-grid__cell mdc-layout-grid__cell--span-3">
-      <project-description [project]="project"></project-description>
-    </div>
-  </div>
+<div class="d-flex p-3" *ngIf="project$ | async as project">
+  <project-details
+    class="flex-grow-2 mr-3"
+    [project]="project"
+  ></project-details>
+  <project-description
+    class="flex-grow-1"
+    [project]="project"
+  ></project-description>
 </div>
