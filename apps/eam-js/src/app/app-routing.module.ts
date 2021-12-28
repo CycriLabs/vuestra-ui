@@ -2,15 +2,12 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ErrorViewComponent } from '@eam-js/components/error';
 import { DataRoutes } from '@eam-js/core';
-import { NotFoundComponent } from './containers/not-found/not-found.component';
 
 export const routes: DataRoutes = [
   {
     path: 'auth',
     loadChildren: () =>
-      import('@eam-js/auth/feature-shell').then(
-        m => m.AuthFeatureShellModule,
-      ),
+      import('@eam-js/auth/feature-shell').then(m => m.AuthFeatureShellModule),
   },
   {
     path: 'dashboard',
@@ -66,19 +63,17 @@ export const routes: DataRoutes = [
   },
   {
     path: '**',
-    component: NotFoundComponent,
-    data: {
-      label: '404 Not Found',
-    },
+    loadChildren: () =>
+      import('@eam-js/components/not-found').then(m => m.NotFoundModule),
   },
 ];
 
 @NgModule({
   imports: [
     RouterModule.forRoot(routes, {
-    useHash: true,
-    relativeLinkResolution: 'legacy'
-}),
+      useHash: true,
+      relativeLinkResolution: 'legacy',
+    }),
   ],
   exports: [RouterModule],
 })
