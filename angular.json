@@ -579,6 +579,84 @@
       },
       "tags": ["type:feature"]
     },
+    "tickets-api": {
+      "projectType": "library",
+      "root": "libs/tickets/api",
+      "sourceRoot": "libs/tickets/api/src",
+      "prefix": "eam-js",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/tickets/api"],
+          "options": {
+            "jestConfig": "libs/tickets/api/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/tickets/api/src/**/*.ts",
+              "libs/tickets/api/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "tickets-data-access": {
+      "projectType": "library",
+      "root": "libs/tickets/data-access",
+      "sourceRoot": "libs/tickets/data-access/src",
+      "prefix": "eam-js",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/tickets/data-access"],
+          "options": {
+            "jestConfig": "libs/tickets/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/tickets/data-access/src/**/*.ts",
+              "libs/tickets/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "tickets-feature-shell": {
+      "projectType": "library",
+      "root": "libs/tickets/feature-shell",
+      "sourceRoot": "libs/tickets/feature-shell/src",
+      "prefix": "eam-js",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/tickets/feature-shell"],
+          "options": {
+            "jestConfig": "libs/tickets/feature-shell/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/tickets/feature-shell/src/**/*.ts",
+              "libs/tickets/feature-shell/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
     "users-api": {
       "projectType": "library",
       "root": "libs/users/api",

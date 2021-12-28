@@ -13,7 +13,12 @@
     {
       "title": "Issues",
       "tooltip": "Issue Management",
-      "url": "issue"
+      "url": "issues"
+    },
+    {
+      "title": "Tickets",
+      "tooltip": "Ticket Management",
+      "url": "tickets"
     },
     {
       "title": "Customers",
