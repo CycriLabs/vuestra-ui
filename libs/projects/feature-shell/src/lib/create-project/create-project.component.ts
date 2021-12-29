@@ -3,8 +3,7 @@ import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProjectDto, ProjectType } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
-import { DataServiceError } from '@ngrx/data';
-import { Observable, Subject } from 'rxjs';
+import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 
 @Component({
@@ -14,7 +13,7 @@ import { map, startWith } from 'rxjs/operators';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateProjectComponent {
-  loading$ = this.projectsApiService.loading$;
+  loading$ = new BehaviorSubject<boolean>(false);
   error$ = new Subject<string>();
   filteredOptions$: Observable<ProjectType[]>;
 
@@ -46,10 +45,10 @@ export class CreateProjectComponent {
       return;
     }
 
-    this.projectsApiService.add(this.createProjectForm.value).subscribe(
-      project => this._goToProject(project),
-      err => this.error$.next(getErrorMessage(err))
-    );
+    this.projectsApiService.create(this.createProjectForm.value).subscribe({
+      next: project => this._goToProject(project),
+      error: err => this.error$.next(getErrorMessage(err)),
+    });
   }
 
   private _goToProject(project: ProjectDto) {
@@ -71,7 +70,7 @@ export class CreateProjectComponent {
   }
 }
 
-function getErrorMessage(err: DataServiceError): string {
+function getErrorMessage(err: any): string {
   if (err.message) {
     return err.message;
   }

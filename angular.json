@@ -203,6 +203,32 @@
       },
       "tags": ["type:ui"]
     },
+    "common-http": {
+      "projectType": "library",
+      "root": "libs/common/http",
+      "sourceRoot": "libs/common/http/src",
+      "prefix": "eam-js",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/common/http"],
+          "options": {
+            "jestConfig": "libs/common/http/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/common/http/src/**/*.ts",
+              "libs/common/http/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
     "common-logging": {
       "projectType": "library",
       "root": "libs/common/logging",

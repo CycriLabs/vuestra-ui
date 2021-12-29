@@ -1,21 +1,10 @@
-import { HttpClientModule } from '@angular/common/http';
-import {
-  ModuleWithProviders,
-  NgModule,
-  Optional,
-  SkipSelf,
-} from '@angular/core';
-import {
-  DefaultDataServiceConfig,
-  EntityDataModule,
-  HttpUrlGenerator,
-} from '@ngrx/data';
+import { NgModule, Optional, SkipSelf } from '@angular/core';
+import { HttpModule } from '@eam-js/common/http';
 import { EffectsModule } from '@ngrx/effects';
 import { RouterState, StoreRouterConnectingModule } from '@ngrx/router-store';
 import { StoreModule } from '@ngrx/store';
 import { storeDevtoolsModule } from './build-specifics';
 import { EnsureModuleLoadedOnceGuard } from './ensure-module-loaded-once-guard';
-import { PluralHttpUrlGenerator } from './entity-data/plural-http-url-generator';
 import { AppEffects } from './state/app/app.effects';
 import { reducers } from './state/core.state';
 import { NavigationEffects } from './state/navigation/navigation.effects';
@@ -23,7 +12,7 @@ import { SettingsEffects } from './state/settings/settings.effects';
 
 @NgModule({
   imports: [
-    HttpClientModule,
+    HttpModule,
     StoreModule.forRoot(reducers, {
       runtimeChecks: {
         strictActionImmutability: true,
@@ -35,7 +24,6 @@ import { SettingsEffects } from './state/settings/settings.effects';
       },
     }),
     EffectsModule.forRoot([AppEffects, NavigationEffects, SettingsEffects]),
-    EntityDataModule.forRoot({}),
     storeDevtoolsModule,
     StoreRouterConnectingModule.forRoot({
       routerState: RouterState.Minimal,
@@ -43,22 +31,6 @@ import { SettingsEffects } from './state/settings/settings.effects';
   ],
 })
 export class CoreModule extends EnsureModuleLoadedOnceGuard {
-  static forRoot(): ModuleWithProviders<CoreModule> {
-    return {
-      ngModule: CoreModule,
-      providers: [
-        {
-          provide: DefaultDataServiceConfig,
-          useValue: {
-            root: 'http://localhost:3333/api',
-            timeout: 3000,
-          },
-        },
-        { provide: HttpUrlGenerator, useClass: PluralHttpUrlGenerator },
-      ],
-    };
-  }
-
   constructor(@Optional() @SkipSelf() parentModule: CoreModule) {
     super(parentModule);
   }

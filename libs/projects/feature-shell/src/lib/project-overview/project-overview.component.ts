@@ -6,6 +6,7 @@ import {
 } from '@eam-js/components/confirmation-dialog';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
+import { BehaviorSubject } from 'rxjs';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -14,8 +15,8 @@ import { ProjectsApiService } from '@eam-js/projects/data-access';
   styleUrls: ['./project-overview.component.scss'],
 })
 export class ProjectOverviewComponent implements OnInit {
-  loading$ = this.projectsApiService.loading$;
-  projects$ = this.projectsApiService.entities$;
+  projects$ = new BehaviorSubject<ProjectDto[]>([]);
+  loading$ = new BehaviorSubject<boolean>(false);
 
   constructor(
     private readonly dialogSvc: MatDialog,
@@ -27,7 +28,9 @@ export class ProjectOverviewComponent implements OnInit {
   }
 
   refresh() {
-    this.projectsApiService.getAll();
+    this.projectsApiService
+      .read()
+      .subscribe(entities => this.projects$.next(entities));
   }
 
   search() {
@@ -48,7 +51,8 @@ export class ProjectOverviewComponent implements OnInit {
       .afterClosed()
       .subscribe(confirmed => {
         if (confirmed) {
-          this.projectsApiService.delete(project).subscribe({
+          this.projectsApiService.delete(project.id).subscribe({
+            next: () => this.refresh(),
             error: err => console.log(err),
           });
         }

@@ -17,7 +17,7 @@ import { map, share, switchMap } from 'rxjs/operators';
 export class ViewProjectComponent {
   project$ = this.route.paramMap.pipe(
     map(params => params.get('id')),
-    switchMap(id => this.projectsApiService.getByKey(id)),
+    switchMap(id => this.projectsApiService.readById(Number(id))),
     share()
   );
 
@@ -49,10 +49,10 @@ export class ViewProjectComponent {
       .afterClosed()
       .subscribe(confirmed => {
         if (confirmed) {
-          this.projectsApiService.delete(project).subscribe(
-            () => this._goToOverview(),
-            err => console.log(err)
-          );
+          this.projectsApiService.delete(project.id).subscribe({
+            next: () => this._goToOverview(),
+            error: err => console.log(err),
+          });
         }
       });
   }

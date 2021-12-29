@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ProjectsDataAccessModule } from '@eam-js/projects/data-access';
-import { EntityDefinitionService } from '@ngrx/data';
 import { CreateProjectComponent } from './create-project/create-project.component';
 import { CreateProjectModule } from './create-project/create-project.module';
 import { ProjectOverviewComponent } from './project-overview/project-overview.component';
@@ -37,8 +36,4 @@ import { ViewProjectModule } from './view-project/view-project.module';
     ViewProjectModule,
   ],
 })
-export class ProjectsFeatureShellModule {
-  constructor(readonly eds: EntityDefinitionService) {
-    eds.registerMetadataMap({ Project: {} });
-  }
-}
+export class ProjectsFeatureShellModule {}
