@@ -34,13 +34,11 @@
   "defaultProject": "eam-js",
   "generators": {
     "@nrwl/angular:application": {
-      "style": "scss",
       "linter": "eslint",
       "unitTestRunner": "jest",
       "e2eTestRunner": "cypress"
     },
     "@nrwl/angular:library": {
-      "style": "scss",
       "linter": "eslint",
       "unitTestRunner": "jest"
     },

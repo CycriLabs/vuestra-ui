@@ -203,6 +203,58 @@
       },
       "tags": ["type:ui"]
     },
+    "common-logging": {
+      "projectType": "library",
+      "root": "libs/common/logging",
+      "sourceRoot": "libs/common/logging/src",
+      "prefix": "eam-js",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/common/logging"],
+          "options": {
+            "jestConfig": "libs/common/logging/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/common/logging/src/**/*.ts",
+              "libs/common/logging/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "common-time": {
+      "projectType": "library",
+      "root": "libs/common/time",
+      "sourceRoot": "libs/common/time/src",
+      "prefix": "eam-js",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/common/time"],
+          "options": {
+            "jestConfig": "libs/common/time/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/common/time/src/**/*.ts",
+              "libs/common/time/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
     "components": {
       "projectType": "library",
       "root": "libs/components",
