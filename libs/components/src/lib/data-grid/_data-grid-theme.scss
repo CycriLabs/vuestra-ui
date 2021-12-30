@@ -1,0 +1,11 @@
+// @license
+// Copyright Infosim GmbH & Co. KG
+@use 'sass:map';
+@use '@angular/material' as mat;
+@use '@ag-grid-community/core/dist/styles/ag-theme-material/sass/ag-theme-material-mixin' as ag-grid;
+
+@mixin theme($theme) {
+  .ag-theme-material {
+    @include ag-grid.ag-theme-material();
+  }
+}

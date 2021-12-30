@@ -47,6 +47,9 @@
     "prepare": "husky install"
   },
   "dependencies": {
+    "@ag-grid-community/angular": "^26.2.0",
+    "@ag-grid-community/client-side-row-model": "^26.2.0",
+    "@ag-grid-community/infinite-row-model": "^26.2.0",
     "@angular/animations": "13.1.1",
     "@angular/cdk": "13.1.1",
     "@angular/common": "13.1.1",
