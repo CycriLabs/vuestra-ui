@@ -1,0 +1,14 @@
+@import '~@ag-grid-community/core/dist/styles/ag-grid.min.css';
+
+.eamx-data-grid {
+  height: 100%;
+
+  // Inerhit background color from parent element.
+  // This is important for tables in e.g. dialogs which may have a different
+  // background color compared to the global page background
+  .ag-root-wrapper,
+  .ag-header,
+  .ag-row-even:not(.ag-row-hover):not(.ag-row-selected) {
+    background-color: inherit;
+  }
+}

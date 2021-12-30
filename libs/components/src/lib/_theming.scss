@@ -1,9 +1,11 @@
+@use './data-grid/data-grid-theme' as data-grid;
 @use './heading/heading-theme' as heading;
 @use './label/label-theme' as label;
 @use './navigation/navigation-theme' as navigation;
 @use './text-editor/text-editor-theme' as text-editor;
 
 @mixin theme($theme) {
+  @include data-grid.theme($theme);
   @include heading.theme($theme);
   @include label.theme($theme);
   @include navigation.theme($theme);
