@@ -504,6 +504,110 @@
       },
       "tags": ["type:app"]
     },
+    "issues-api": {
+      "projectType": "library",
+      "root": "libs/issues/api",
+      "sourceRoot": "libs/issues/api/src",
+      "prefix": "eam-js",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/issues/api"],
+          "options": {
+            "jestConfig": "libs/issues/api/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/issues/api/src/**/*.ts",
+              "libs/issues/api/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "issues-data-access": {
+      "projectType": "library",
+      "root": "libs/issues/data-access",
+      "sourceRoot": "libs/issues/data-access/src",
+      "prefix": "eam-js",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/issues/data-access"],
+          "options": {
+            "jestConfig": "libs/issues/data-access/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/issues/data-access/src/**/*.ts",
+              "libs/issues/data-access/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "issues-feature-shell": {
+      "projectType": "library",
+      "root": "libs/issues/feature-shell",
+      "sourceRoot": "libs/issues/feature-shell/src",
+      "prefix": "eam-js",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/issues/feature-shell"],
+          "options": {
+            "jestConfig": "libs/issues/feature-shell/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/issues/feature-shell/src/**/*.ts",
+              "libs/issues/feature-shell/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
+    "issues-shared": {
+      "projectType": "library",
+      "root": "libs/issues/shared",
+      "sourceRoot": "libs/issues/shared/src",
+      "prefix": "eam-js",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/issues/shared"],
+          "options": {
+            "jestConfig": "libs/issues/shared/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/issues/shared/src/**/*.ts",
+              "libs/issues/shared/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
     "projects-api": {
       "root": "libs/projects/api",
       "sourceRoot": "libs/projects/api/src",

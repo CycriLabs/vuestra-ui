@@ -32,6 +32,12 @@
       "@eam-js/dashboard/feature-shell": [
         "libs/dashboard/feature-shell/src/index.ts"
       ],
+      "@eam-js/issues/api": ["libs/issues/api/src/index.ts"],
+      "@eam-js/issues/data-access": ["libs/issues/data-access/src/index.ts"],
+      "@eam-js/issues/feature-shell": [
+        "libs/issues/feature-shell/src/index.ts"
+      ],
+      "@eam-js/issues/shared": ["libs/issues/shared/src/index.ts"],
       "@eam-js/projects/api": ["libs/projects/api/src/index.ts"],
       "@eam-js/projects/data-access": [
         "libs/projects/data-access/src/index.ts"

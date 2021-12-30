@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClientService } from '@eam-js/common/http';
 import { ProjectDto } from '@eam-js/projects/api';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Injectable()
 export class ProjectsApiService {

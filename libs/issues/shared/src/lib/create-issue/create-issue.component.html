@@ -1,0 +1,18 @@
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+  <mat-form-field class="form--full-width">
+    <mat-label>Short Summary</mat-label>
+    <input matInput type="text" formControlName="title" />
+    <mat-hint align="start">
+      <strong>Concisely summarize the issue in one or two sentences.</strong>
+    </mat-hint>
+  </mat-form-field>
+
+  <eamx-text-editor
+    formControlName="description"
+    placeholder="Describe the issue..."
+  ></eamx-text-editor>
+
+  <div class="form--button-container">
+    <button mat-raised-button type="submit" color="primary">Create</button>
+  </div>
+</form>
