@@ -56,4 +56,14 @@ export class ViewProjectComponent {
         }
       });
   }
+
+  async createIssue(project: ProjectDto) {
+    const module = await import('@eam-js/issues/shared');
+    this.dialogSvc
+      .open(module.CreateIssueModule.getComponent())
+      .afterClosed()
+      .subscribe({
+        next: result => console.log(result),
+      });
+  }
 }
