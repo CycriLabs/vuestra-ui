@@ -1,8 +1,32 @@
 import { Injectable } from '@angular/core';
-import { ColDef, ValueFormatterParams } from './interfaces';
+import { CollectionDto, CollectionRequestDto } from '@eam-js/common/http';
+import { Observable } from 'rxjs';
+import {
+  ColDef,
+  IDatasource,
+  IGetRowsParams,
+  ValueFormatterParams,
+} from './interfaces';
 
 @Injectable()
 export class DataGridBuilderService<T> {
+  createDatasource(
+    dataFetcher: (
+      requestParams: CollectionRequestDto
+    ) => Observable<CollectionDto<T>>
+  ): IDatasource {
+    return {
+      getRows: (rowParams: IGetRowsParams) => {
+        dataFetcher({
+          limit: rowParams.endRow - rowParams.startRow,
+          offset: rowParams.startRow,
+        }).subscribe(result =>
+          rowParams.successCallback(result.data, result.total)
+        );
+      },
+    };
+  }
+
   model(...colDefs: ColDef[]): ColDef[] {
     return colDefs.map(colDef =>
       colDef.colId ? colDef : { ...colDef, colId: colDef.field }
