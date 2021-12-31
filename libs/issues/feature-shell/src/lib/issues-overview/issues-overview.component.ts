@@ -1,10 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import {
-  ColDef,
-  DataGridBuilderService,
-  IDatasource,
-  IGetRowsParams,
-} from '@eam-js/components/data-grid';
+import { ColDef, DataGridBuilderService } from '@eam-js/components/data-grid';
 import { IssueDto } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
 
@@ -18,21 +13,9 @@ export class IssuesOverviewComponent {
     this.dataGridBuilderService.numeric('id', 'ID'),
     this.dataGridBuilderService.simple('title', 'Title')
   );
-  datasource: IDatasource = {
-    rowCount: undefined,
-
-    getRows: (params: IGetRowsParams) => {
-      this.issuesApiService
-        .read({
-          limit: String(params.endRow - params.startRow),
-          offset: String(params.startRow),
-        })
-        .subscribe(result => {
-          console.log(result);
-          params.successCallback((result as any).data, (result as any).total);
-        });
-    },
-  };
+  datasource = this.dataGridBuilderService.createDatasource(params =>
+    this.issuesApiService.read(params)
+  );
 
   constructor(
     private readonly dataGridBuilderService: DataGridBuilderService<IssueDto>,
