@@ -5,7 +5,7 @@ import { AuthDataAccessModule } from '@eam-js/auth/data-access';
 import { API_CONTEXT, BASE_URI } from '@eam-js/common/http';
 import { LoggingModule } from '@eam-js/common/logging';
 import { ErrorsModule } from '@eam-js/components/error';
-import { AuthHeaderInterceptor, CoreModule } from '@eam-js/core';
+import { CoreModule } from '@eam-js/core';
 import { environment } from '../environments/environment';
 import { AppRoutingModule } from './app-routing.module';
 import { AppShellComponent } from './containers/app-shell/app-shell.component';
@@ -32,11 +32,6 @@ import { AppShellModule } from './containers/app-shell/app-shell.module';
     {
       provide: API_CONTEXT,
       useValue: '',
-    },
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: AuthHeaderInterceptor,
-      multi: true,
     },
   ],
   bootstrap: [AppShellComponent],
