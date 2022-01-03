@@ -31,6 +31,14 @@ export class AuthService {
     return this.options.strategy.authenticate(username, password);
   }
 
+  async retrieveUserById(id: number): Promise<User> {
+    const user = await this.usersService.getUser(id);
+    if (user) {
+      return user;
+    }
+    throw new Error(`User with ID ${id} not found.`);
+  }
+
   async retrieveUser(username: string): Promise<User> {
     const user = await this.usersService.getUserByName(username);
     if (user) {
