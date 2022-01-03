@@ -4,7 +4,7 @@
  **/
 import { NestFactory } from '@nestjs/core';
 import * as compression from 'compression';
-import * as helmet from 'helmet';
+import helmet from 'helmet';
 import { AppModule } from './app/app.module';
 import { environment } from './environments/environment';
 import { setupSwagger } from './swagger';
