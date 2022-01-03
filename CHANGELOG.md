@@ -1,3 +1,28 @@
+# [0.6.0](https://github.com/MarcScheib/eam-js/compare/0.5.0...0.6.0) (2022-01-03)
+
+
+### Features
+
+* **api/users:** add user profile endpoint ([e740ecc](https://github.com/MarcScheib/eam-js/commit/e740ecc070f8e8d295094be8d78fad7e69d42406))
+* **api:** use entity auto-loading for orm module ([360274c](https://github.com/MarcScheib/eam-js/commit/360274cd880f5312610c46f9195a9687daf6d453))
+* **auth:** add auth configuration ([c6eb80e](https://github.com/MarcScheib/eam-js/commit/c6eb80e8b890effd7f675040f90b81830a570428))
+* **auth:** add auto-sign-out on 401 http error ([3150af2](https://github.com/MarcScheib/eam-js/commit/3150af2649b1f26a41716bd2a76e15fea1539b8b))
+* **auth:** add jwt token to api requests ([3580f2f](https://github.com/MarcScheib/eam-js/commit/3580f2f5def26b3a991cdfe58657bf595d356758))
+* **common:** add http lib ([b02e54f](https://github.com/MarcScheib/eam-js/commit/b02e54f8bd30e3b38e92736445dff36b7c7d247b))
+* **common:** add logging lib ([d83190e](https://github.com/MarcScheib/eam-js/commit/d83190ef856a7cf1c566ecff5790f9018fe8e84e))
+* **common:** improve typing of http client ([8dc9ce3](https://github.com/MarcScheib/eam-js/commit/8dc9ce3f097f36b76c384a747ff6385c90ea549c))
+* **components:** add data grid component ([3366c62](https://github.com/MarcScheib/eam-js/commit/3366c62cbfb07a858f64b2238e87b632d9397965))
+* **issues:** add basic issues api and views ([ac6ec21](https://github.com/MarcScheib/eam-js/commit/ac6ec2169d1fcae070a367492bb1be4efe48f71f))
+* **tickets:** add tickets libs ([eca2e7e](https://github.com/MarcScheib/eam-js/commit/eca2e7e2203705f4844d844f616b91a26c17de27))
+* **users:** add data-access lib ([f2fc79c](https://github.com/MarcScheib/eam-js/commit/f2fc79cfdece392d8ef235434bfdca081f4f011a))
+
+
+### Performance Improvements
+
+* **core:** load ngrx devtools in dev mode only ([b9da9b2](https://github.com/MarcScheib/eam-js/commit/b9da9b220837fa2de62806a5a6d418835490e99e))
+
+
+
 # [0.5.0](https://github.com/MarcScheib/eam-js/compare/0.4.0...0.5.0) (2021-12-23)
 
 
