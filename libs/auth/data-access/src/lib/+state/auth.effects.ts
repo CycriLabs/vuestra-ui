@@ -4,7 +4,14 @@ import { AuthTokenDto } from '@eam-js/auth/api';
 import { LocalStorageService } from '@eam-js/core';
 import { Actions, createEffect, ofType, OnInitEffects } from '@ngrx/effects';
 import { of } from 'rxjs';
-import { catchError, exhaustMap, filter, map, tap } from 'rxjs/operators';
+import {
+  catchError,
+  exhaustMap,
+  filter,
+  map,
+  switchMap,
+  tap,
+} from 'rxjs/operators';
 import { AuthApiService } from '../auth-api.service';
 import {
   signInFailureAction,
@@ -43,6 +50,15 @@ export class AuthEffects implements OnInitEffects {
         )
       )
     )
+  );
+
+  loadUser$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(loadTokenAction),
+        switchMap(() => this.authService.readUser().pipe(tap(console.log)))
+      ),
+    { dispatch: false }
   );
 
   persistToken$ = createEffect(

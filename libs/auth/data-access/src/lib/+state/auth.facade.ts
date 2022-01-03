@@ -11,6 +11,7 @@ export class AuthFacade {
   loggedIn$ = this.store.select(authQuery.selectLoggedIn);
   loading$ = this.store.select(authQuery.selectLoading);
   error$ = this.store.select(authQuery.selectError);
+  tokenContext$ = this.store.select(authQuery.selectToken);
 
   constructor(private readonly store: Store) {}
 
