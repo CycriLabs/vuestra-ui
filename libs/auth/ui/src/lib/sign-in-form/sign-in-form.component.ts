@@ -16,6 +16,11 @@ import { SignInData } from '@eam-js/auth/data-access';
 })
 export class SignInFormComponent {
   @Input()
+  set keepToken(keepToken: boolean) {
+    this.form.patchValue({ keepToken });
+  }
+
+  @Input()
   set loading(isLoading: boolean) {
     if (isLoading) {
       this.form.disable();

@@ -16,4 +16,8 @@ export class SignInPageComponent {
   onSignIn($event: SignInData) {
     this.authFacade.signIn($event);
   }
+
+  get keepToken() {
+    return this.authFacade.authConfig.keepToken;
+  }
 }
