@@ -8,6 +8,7 @@ import { AuthFacade } from './+state/auth.facade';
 import { authFeature } from './+state/auth.reducer';
 import { AuthApiService } from './auth-api.service';
 import { AuthConfiguration, AUTH_CONFIG, defaultConfig } from './auth-config';
+import { AuthErrorInterceptor } from './auth-error.interceptor';
 import { AuthHeaderInterceptor } from './auth-header.interceptor';
 
 @NgModule({
@@ -33,6 +34,11 @@ export class AuthDataAccessModule {
         {
           provide: HTTP_INTERCEPTORS,
           useClass: AuthHeaderInterceptor,
+          multi: true,
+        },
+        {
+          provide: HTTP_INTERCEPTORS,
+          useClass: AuthErrorInterceptor,
           multi: true,
         },
       ],
