@@ -1,5 +1,6 @@
 <sign-in-form
   class="sign-in-form"
+  [keepToken]="keepToken"
   [loading]="(loading$ | async) ?? false"
   [errorMessage]="error$ | async"
   (signIn)="onSignIn($event)"

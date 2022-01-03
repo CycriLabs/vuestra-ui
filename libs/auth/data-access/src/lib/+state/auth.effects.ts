@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthTokenDto } from '@eam-js/auth/api';
 import { LocalStorageService } from '@eam-js/core';
@@ -13,6 +13,7 @@ import {
   tap,
 } from 'rxjs/operators';
 import { AuthApiService } from '../auth-api.service';
+import { AuthConfiguration, AUTH_CONFIG } from '../auth-config';
 import {
   signInFailureAction,
   signInRedirectAction,
@@ -25,16 +26,12 @@ import {
   signOutAction,
 } from './auth.action';
 
-const TOKEN_STORAGE_KEY = 'AUTH_TOKEN';
-
 @Injectable()
 export class AuthEffects implements OnInitEffects {
   init$ = createEffect(() =>
     this.actions$.pipe(
       ofType(authEffectsInitAction),
-      map(() =>
-        this.localStorage.getSavedState<AuthTokenDto>(TOKEN_STORAGE_KEY)
-      ),
+      map(() => this.localStorage.getSavedState<AuthTokenDto>(this.storageKey)),
       map(token => loadTokenAction({ token }))
     )
   );
@@ -69,7 +66,7 @@ export class AuthEffects implements OnInitEffects {
         tap(action =>
           this.localStorage.setSavedState<AuthTokenDto>(
             action.token,
-            TOKEN_STORAGE_KEY
+            this.storageKey
           )
         )
       ),
@@ -89,7 +86,7 @@ export class AuthEffects implements OnInitEffects {
     () =>
       this.actions$.pipe(
         ofType(signOutAction),
-        tap(() => this.localStorage.removeSavedState(TOKEN_STORAGE_KEY))
+        tap(() => this.localStorage.removeSavedState(this.storageKey))
       ),
     { dispatch: false }
   );
@@ -98,7 +95,7 @@ export class AuthEffects implements OnInitEffects {
     () =>
       this.actions$.pipe(
         ofType(signInRedirectAction, signOutAction),
-        tap(() => this.router.navigate(['/auth/sign-in']))
+        tap(() => this.router.navigate([this.authConfig.signInRoute]))
       ),
     { dispatch: false }
   );
@@ -107,10 +104,15 @@ export class AuthEffects implements OnInitEffects {
     private readonly actions$: Actions,
     private readonly router: Router,
     private readonly authService: AuthApiService,
-    private readonly localStorage: LocalStorageService
+    private readonly localStorage: LocalStorageService,
+    @Inject(AUTH_CONFIG) private readonly authConfig: AuthConfiguration
   ) {}
 
   ngrxOnInitEffects() {
     return authEffectsInitAction();
+  }
+
+  get storageKey(): string {
+    return this.authConfig.storageKey;
   }
 }

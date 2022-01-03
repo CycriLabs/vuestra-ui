@@ -4,7 +4,7 @@ import { HttpClientService } from '@eam-js/common/http';
 import { UserDto } from '@eam-js/users/api';
 import { Observable } from 'rxjs';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class AuthApiService extends AuthApi {
   constructor(private readonly http: HttpClientService) {
     super();
