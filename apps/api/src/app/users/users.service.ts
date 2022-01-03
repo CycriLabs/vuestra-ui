@@ -10,10 +10,6 @@ export class UsersService extends TypeOrmCrudService<User> {
     super(repo);
   }
 
-  async findAll(): Promise<User[]> {
-    return await this.repo.find();
-  }
-
   async getUser(id: number): Promise<User | undefined> {
     return await this.repo.findOne({
       select: ['id', 'name'],
