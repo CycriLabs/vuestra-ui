@@ -5,7 +5,7 @@ import { EffectsModule } from '@ngrx/effects';
 import { StoreModule } from '@ngrx/store';
 import { AuthEffects } from './+state/auth.effects';
 import { AuthFacade } from './+state/auth.facade';
-import { AUTH_FEATURE_KEY, reducer } from './+state/auth.reducer';
+import { authFeature } from './+state/auth.reducer';
 import { AuthApiService } from './auth-api.service';
 import { AuthConfiguration, AUTH_CONFIG, defaultConfig } from './auth-config';
 import { AuthHeaderInterceptor } from './auth-header.interceptor';
@@ -13,7 +13,7 @@ import { AuthHeaderInterceptor } from './auth-header.interceptor';
 @NgModule({
   imports: [
     CommonModule,
-    StoreModule.forFeature(AUTH_FEATURE_KEY, reducer),
+    StoreModule.forFeature(authFeature),
     EffectsModule.forFeature([AuthEffects]),
   ],
 })
