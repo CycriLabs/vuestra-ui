@@ -8,7 +8,7 @@ import {
   IsString,
   MaxLength,
 } from 'class-validator';
-import { Column, Entity, JoinColumn, OneToOne } from 'typeorm';
+import { Column, Entity, ManyToOne } from 'typeorm';
 import { BaseEntity } from '../base-entity';
 import { User } from '../users/user.entity';
 
@@ -38,7 +38,6 @@ export class Project extends BaseEntity {
   @Column({ type: 'boolean', default: true })
   isActive?: boolean;
 
-  @OneToOne(() => User)
-  @JoinColumn()
+  @ManyToOne(() => User)
   creator?: User;
 }
