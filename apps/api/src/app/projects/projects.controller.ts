@@ -1,15 +1,25 @@
-import { Controller } from '@nestjs/common';
+import { Controller, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { Crud } from '@nestjsx/crud';
+import {
+  Crud,
+  CrudAuth,
+  CrudController,
+  CrudRequest,
+  Override,
+  ParsedBody,
+  ParsedRequest,
+} from '@nestjsx/crud';
+import { JWTGuard } from '../auth/jwt.guard';
+import { User } from '../users/user.entity';
 import { dto } from './dto';
+import { Project } from './project.entity';
 import { ProjectsService } from './projects.service';
 import { serialize } from './response';
-import { ProjectDtoImpl } from './response/project.dto';
 
 @ApiTags('projects')
 @Crud({
   model: {
-    type: ProjectDtoImpl,
+    type: Project,
   },
   dto,
   serialize,
@@ -19,7 +29,23 @@ import { ProjectDtoImpl } from './response/project.dto';
     },
   },
 })
+@CrudAuth({
+  property: 'user',
+  persist: (user: User) => ({
+    creator: user,
+  }),
+})
 @Controller('projects')
-export class ProjectsController {
+export class ProjectsController implements CrudController<Project> {
   constructor(public readonly service: ProjectsService) {}
+
+  get base(): CrudController<Project> {
+    return this;
+  }
+
+  @Override()
+  @UseGuards(JWTGuard)
+  createOne(@ParsedRequest() req: CrudRequest, @ParsedBody() body: Project) {
+    return this.base.createOneBase?.(req, body);
+  }
 }
