@@ -9,6 +9,10 @@
       <mat-grid-tile>
         <project-status [active]="project?.isActive ?? false"></project-status>
       </mat-grid-tile>
+      <ng-container *ngIf="project?.creator">
+        <mat-grid-tile>Created by</mat-grid-tile>
+        <mat-grid-tile>{{ project?.creator?.name }}</mat-grid-tile>
+      </ng-container>
       <mat-grid-tile>Created</mat-grid-tile>
       <mat-grid-tile>{{ project?.createdAt | date: 'medium' }}</mat-grid-tile>
       <mat-grid-tile>Updated</mat-grid-tile>

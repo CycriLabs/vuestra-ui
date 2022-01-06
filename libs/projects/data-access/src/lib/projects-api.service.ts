@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClientService } from '@eam-js/common/http';
+import { CollectionRequestDto, HttpClientService } from '@eam-js/common/http';
 import { ProjectDto } from '@eam-js/projects/api';
 import { Observable } from 'rxjs';
 
@@ -11,12 +11,15 @@ export class ProjectsApiService {
     return this.http.post<ProjectDto>('projects', project);
   }
 
-  read(): Observable<ProjectDto[]> {
-    return this.http.get<ProjectDto[]>('projects');
+  read(collectionParams?: CollectionRequestDto): Observable<ProjectDto[]> {
+    return this.http.get<ProjectDto[]>('projects', { collectionParams });
   }
 
-  readById(id: number): Observable<ProjectDto> {
-    return this.http.get<ProjectDto>(`projects/${id}`);
+  readById(
+    id: number,
+    collectionParams?: CollectionRequestDto
+  ): Observable<ProjectDto> {
+    return this.http.get<ProjectDto>(`projects/${id}`, { collectionParams });
   }
 
   delete(id: number): Observable<any> {

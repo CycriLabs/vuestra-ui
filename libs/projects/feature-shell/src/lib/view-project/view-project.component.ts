@@ -17,7 +17,11 @@ import { map, share, switchMap } from 'rxjs/operators';
 export class ViewProjectComponent {
   project$ = this.route.paramMap.pipe(
     map(params => params.get('id')),
-    switchMap(id => this.projectsApiService.readById(Number(id))),
+    switchMap(id =>
+      this.projectsApiService.readById(Number(id), {
+        join: { field: 'creator', select: ['name'] },
+      })
+    ),
     share()
   );
 
