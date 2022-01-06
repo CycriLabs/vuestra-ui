@@ -53,7 +53,7 @@ export class AuthEffects implements OnInitEffects {
     () =>
       this.actions$.pipe(
         ofType(loadTokenAction),
-        switchMap(() => this.authService.readUser().pipe(tap(console.log)))
+        switchMap(() => this.authService.readUser())
       ),
     { dispatch: false }
   );
