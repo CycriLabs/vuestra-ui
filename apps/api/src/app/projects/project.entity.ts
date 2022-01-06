@@ -6,7 +6,7 @@ import {
   IsIn,
   IsOptional,
   IsString,
-  MaxLength,
+  Length,
 } from 'class-validator';
 import { Column, Entity, ManyToOne } from 'typeorm';
 import { BaseEntity } from '../base-entity';
@@ -19,7 +19,7 @@ export class Project extends BaseEntity {
   @IsOptional({ groups: [UPDATE] })
   @IsDefined({ groups: [CREATE] })
   @IsString({ always: true })
-  @MaxLength(100, { always: true })
+  @Length(2, 100, { always: true })
   @Column({ type: 'varchar', length: 100, nullable: false, unique: true })
   name?: string;
 
