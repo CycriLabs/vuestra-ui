@@ -1,3 +1,5 @@
+import { CreateQueryParams } from '@nestjsx/crud-request';
+
 export interface CollectionDto<T> {
   count: number;
   data: T[];
@@ -6,7 +8,4 @@ export interface CollectionDto<T> {
   total: number;
 }
 
-export interface CollectionRequestDto {
-  limit?: number;
-  offset?: number;
-}
+export { CreateQueryParams as CollectionRequestDto };
