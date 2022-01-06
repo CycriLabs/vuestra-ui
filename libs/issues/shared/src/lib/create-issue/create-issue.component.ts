@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { IssuesApiService } from '@eam-js/issues/data-access';
+import { ProjectDto } from '@eam-js/projects/api';
 
 @Component({
   selector: 'create-issue',
@@ -15,7 +17,8 @@ export class CreateIssueComponent {
 
   constructor(
     private readonly formBuilder: FormBuilder,
-    private readonly issuesApiService: IssuesApiService
+    private readonly issuesApiService: IssuesApiService,
+    @Inject(MAT_DIALOG_DATA) private readonly data: { project: ProjectDto }
   ) {}
 
   onSubmit() {
@@ -28,6 +31,7 @@ export class CreateIssueComponent {
       .create({
         title: this.formGroup.value.title,
         description: this.formGroup.value.description,
+        project: { id: this.data.project.id },
       })
       .subscribe(result => console.log('jup saved', result));
   }
