@@ -1,8 +1,9 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CollectionRequestDto } from '..';
 import { HttpConfiguration } from './configuration';
+import { CollectionRequestDto } from './interfaces';
+import { RequestQueryBuilder } from './request-query-builder';
 
 interface RequestOptions {
   headers?:
@@ -34,28 +35,28 @@ export class HttpClientService {
   private filterCollectionRequest(
     props: CollectionRequestDto
   ): CollectionRequestDto {
-    return Object.keys(props).reduce((acc, keyName) => {
-      const key = keyName as keyof CollectionRequestDto;
-      if (props[key] !== undefined) {
-        acc[key] = props[key];
-      }
-      return acc;
-    }, {} as CollectionRequestDto);
+    const filteredProps = { ...props };
+    (Object.keys(filteredProps) as Array<keyof CollectionRequestDto>).forEach(
+      key => filteredProps[key] === undefined && delete filteredProps[key]
+    );
+    return filteredProps;
   }
 
   private createCollectionParams(props?: CollectionRequestDto): HttpParams {
     const filtered = props ? this.filterCollectionRequest(props) : undefined;
     return new HttpParams({
-      fromObject: filtered
-        ? {
-            limit: 100,
-            offset: 0,
-            ...filtered,
-          }
-        : {
-            limit: 100,
-            offset: 0,
-          },
+      fromString: RequestQueryBuilder.create(
+        filtered
+          ? {
+              limit: 100,
+              offset: 0,
+              ...filtered,
+            }
+          : {
+              limit: 100,
+              offset: 0,
+            }
+      ).buildQuery(),
     });
   }
 
