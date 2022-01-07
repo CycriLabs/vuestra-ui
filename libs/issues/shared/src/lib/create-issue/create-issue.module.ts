@@ -19,8 +19,4 @@ import { CreateIssueComponent } from './create-issue.component';
   exports: [CreateIssueComponent],
   declarations: [CreateIssueComponent],
 })
-export class CreateIssueModule {
-  static getComponent(): typeof CreateIssueComponent {
-    return CreateIssueComponent;
-  }
-}
+export class CreateIssueModule {}

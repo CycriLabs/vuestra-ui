@@ -64,7 +64,9 @@ export class ViewProjectComponent {
   async createIssue(project: ProjectDto) {
     const module = await import('@eam-js/issues/shared');
     this.dialogSvc
-      .open(module.CreateIssueModule.getComponent(), { data: { project } })
+      .open(module.CreateIssueDialogModule.getComponent(), {
+        data: { project },
+      })
       .afterClosed()
       .subscribe({
         next: result => console.log(result),
