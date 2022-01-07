@@ -10,8 +10,10 @@ import { IssuesApiService } from '@eam-js/issues/data-access';
 })
 export class IssuesOverviewComponent {
   columnDefs: ColDef[] = this.dataGridBuilderService.model(
-    this.dataGridBuilderService.numeric('id', 'ID'),
-    this.dataGridBuilderService.simple('title', 'Title')
+    this.dataGridBuilderService.simple('title', 'Title'),
+    this.dataGridBuilderService.date('createdAt', 'Created'),
+    this.dataGridBuilderService.date('updatedAt', 'Updated'),
+    this.dataGridBuilderService.numeric('id', 'ID')
   );
   datasource = this.dataGridBuilderService.createDatasource(params =>
     this.issuesApiService.read(params)
