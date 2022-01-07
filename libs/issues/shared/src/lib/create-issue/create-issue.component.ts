@@ -6,6 +6,7 @@ import {
   Output,
 } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
+import { ToastService } from '@eam-js/components/toast';
 import { IssueDto } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
 import { ProjectDto } from '@eam-js/projects/api';
@@ -27,7 +28,8 @@ export class CreateIssueComponent {
 
   constructor(
     private readonly formBuilder: FormBuilder,
-    private readonly issuesApiService: IssuesApiService
+    private readonly issuesApiService: IssuesApiService,
+    private readonly toastService: ToastService
   ) {}
 
   onSubmit() {
@@ -42,6 +44,10 @@ export class CreateIssueComponent {
         description: this.formGroup.value.description,
         project: { id: this.project?.id },
       })
-      .subscribe(result => this.created.emit(result));
+      .subscribe({
+        next: result => this.created.emit(result),
+        error: (err: Error) =>
+          this.toastService.error({ message: err.message }),
+      });
   }
 }
