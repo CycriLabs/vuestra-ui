@@ -15,6 +15,7 @@ import {
 import { AuthApiService } from '../auth-api.service';
 import { AuthConfiguration, AUTH_CONFIG } from '../auth-config';
 import {
+  setLoggedInUserAction,
   signInFailureAction,
   signInRedirectAction,
   signInSuccessAction,
@@ -49,13 +50,16 @@ export class AuthEffects implements OnInitEffects {
     )
   );
 
-  loadUser$ = createEffect(
-    () =>
-      this.actions$.pipe(
-        ofType(loadTokenAction),
-        switchMap(() => this.authService.readUser())
-      ),
-    { dispatch: false }
+  loadUser$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(loadTokenAction),
+      switchMap(() =>
+        this.authService.readUser().pipe(
+          map(user => setLoggedInUserAction({ user })),
+          catchError(error => of(error))
+        )
+      )
+    )
   );
 
   persistToken$ = createEffect(

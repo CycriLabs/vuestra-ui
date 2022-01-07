@@ -1,6 +1,11 @@
 import { AuthTokenDto } from '@eam-js/auth/api';
+import { UserDto } from '@eam-js/users/api';
 import { createFeature, createReducer, on } from '@ngrx/store';
-import { signInFailureAction, signInSuccessAction } from './auth-api.actions';
+import {
+  setLoggedInUserAction,
+  signInFailureAction,
+  signInSuccessAction,
+} from './auth-api.actions';
 import { signInAction } from './auth-page.actions';
 import { loadTokenAction, signOutAction } from './auth.action';
 
@@ -8,12 +13,14 @@ export interface State {
   token: AuthTokenDto | null;
   loading: boolean;
   error: any;
+  user: UserDto | null;
 }
 
 export const initialState: State = {
   token: null,
   loading: false,
   error: null,
+  user: null,
 };
 
 export const authFeature = createFeature({
@@ -28,6 +35,7 @@ export const authFeature = createFeature({
         token,
         loading: false,
         error: null,
+        user: null,
       })
     ),
     on(
@@ -44,6 +52,13 @@ export const authFeature = createFeature({
         ...state,
         token: null,
       })
+    ),
+    on(
+      setLoggedInUserAction,
+      (state, { user }): State => ({
+        ...state,
+        user,
+      })
     )
   ),
 });
@@ -55,4 +70,5 @@ export const {
   selectToken,
   selectLoading,
   selectError,
+  selectUser,
 } = authFeature;

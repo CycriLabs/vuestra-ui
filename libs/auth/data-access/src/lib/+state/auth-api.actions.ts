@@ -1,4 +1,5 @@
 import { AuthTokenDto } from '@eam-js/auth/api';
+import { UserDto } from '@eam-js/users/api';
 import { createAction, props } from '@ngrx/store';
 
 export const signInSuccessAction = createAction(
@@ -12,3 +13,8 @@ export const signInFailureAction = createAction(
 );
 
 export const signInRedirectAction = createAction('[Auth/API] Sign In Redirect');
+
+export const setLoggedInUserAction = createAction(
+  '[Auth/API] Set Logged In User',
+  props<{ user: UserDto }>()
+);
