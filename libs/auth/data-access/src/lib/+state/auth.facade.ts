@@ -5,7 +5,12 @@ import { SignInData } from '../sign-in-data';
 import { signInRedirectAction } from './auth-api.actions';
 import { signInAction } from './auth-page.actions';
 import { signOutAction } from './auth.action';
-import { selectError, selectLoading, selectToken } from './auth.reducer';
+import {
+  selectError,
+  selectLoading,
+  selectToken,
+  selectUser,
+} from './auth.reducer';
 import { selectLoggedIn } from './auth.selectors';
 
 @Injectable()
@@ -14,6 +19,7 @@ export class AuthFacade {
   loading$ = this.store.select(selectLoading);
   error$ = this.store.select(selectError);
   tokenContext$ = this.store.select(selectToken);
+  user$ = this.store.select(selectUser);
 
   constructor(
     private readonly store: Store,
