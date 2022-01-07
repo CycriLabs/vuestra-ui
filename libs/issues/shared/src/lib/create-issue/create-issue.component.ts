@@ -1,6 +1,12 @@
-import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+} from '@angular/core';
 import { FormBuilder } from '@angular/forms';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { IssueDto } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
 import { ProjectDto } from '@eam-js/projects/api';
 
@@ -10,6 +16,10 @@ import { ProjectDto } from '@eam-js/projects/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateIssueComponent {
+  @Input() project: ProjectDto | null = null;
+
+  @Output() created = new EventEmitter<IssueDto>();
+
   formGroup = this.formBuilder.group({
     title: [],
     description: [],
@@ -17,8 +27,7 @@ export class CreateIssueComponent {
 
   constructor(
     private readonly formBuilder: FormBuilder,
-    private readonly issuesApiService: IssuesApiService,
-    @Inject(MAT_DIALOG_DATA) private readonly data: { project: ProjectDto }
+    private readonly issuesApiService: IssuesApiService
   ) {}
 
   onSubmit() {
@@ -31,8 +40,8 @@ export class CreateIssueComponent {
       .create({
         title: this.formGroup.value.title,
         description: this.formGroup.value.description,
-        project: { id: this.data.project.id },
+        project: { id: this.project?.id },
       })
-      .subscribe(result => console.log('jup saved', result));
+      .subscribe(result => this.created.emit(result));
   }
 }
