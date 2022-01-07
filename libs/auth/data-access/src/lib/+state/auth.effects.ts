@@ -56,7 +56,9 @@ export class AuthEffects implements OnInitEffects {
       switchMap(() =>
         this.authService.readUser().pipe(
           map(user => setLoggedInUserAction({ user })),
-          catchError(error => of(error))
+          catchError((error: Error) =>
+            of(signInFailureAction({ error: error.message }))
+          )
         )
       )
     )
