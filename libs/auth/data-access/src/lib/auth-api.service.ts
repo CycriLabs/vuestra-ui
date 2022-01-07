@@ -11,10 +11,13 @@ export class AuthApiService extends AuthApi {
   }
 
   signIn(authCredentials: AuthCredentialsDto): Observable<AuthTokenDto> {
-    return this.http.post<AuthTokenDto>(super.signInEndpoint, authCredentials);
+    return this.http.post<AuthTokenDto>(
+      AuthApi.signInEndpoint,
+      authCredentials
+    );
   }
 
   readUser(): Observable<UserDto> {
-    return this.http.get<UserDto>(super.userEndpoint);
+    return this.http.get<UserDto>(AuthApi.userEndpoint);
   }
 }

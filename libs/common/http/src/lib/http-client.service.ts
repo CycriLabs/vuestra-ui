@@ -68,6 +68,7 @@ export class HttpClientService {
       .keys()
       .filter(key => params.get(key))
       .reduce(
+        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         (acc, key) => acc.append(key, params.get(key)!),
         collectionParams
       );

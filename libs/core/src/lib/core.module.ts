@@ -12,7 +12,7 @@ import { SettingsEffects } from './state/settings/settings.effects';
 
 @NgModule({
   imports: [
-    HttpModule,
+    HttpModule.forRoot(),
     StoreModule.forRoot(reducers, {
       runtimeChecks: {
         strictActionImmutability: true,

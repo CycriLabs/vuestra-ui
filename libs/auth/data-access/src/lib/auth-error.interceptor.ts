@@ -43,6 +43,6 @@ export class AuthErrorInterceptor implements HttpInterceptor {
   }
 
   private isAuthEndpoint(request: HttpRequest<any>): boolean {
-    return request.url.includes(AuthApi.base);
+    return request.url.includes(AuthApi.signInEndpoint);
   }
 }
