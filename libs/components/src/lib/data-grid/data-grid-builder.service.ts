@@ -1,3 +1,4 @@
+import { formatDate as ngFormatDate } from '@angular/common';
 import { Injectable } from '@angular/core';
 import { CollectionDto, CollectionRequestDto } from '@eam-js/common/http';
 import { Observable } from 'rxjs';
@@ -7,6 +8,26 @@ import {
   IGetRowsParams,
   ValueFormatterParams,
 } from './interfaces';
+
+function formatNumber(params: ValueFormatterParams) {
+  if (params.value === undefined || params.value === null) {
+    return '';
+  }
+  const numb = Number(params.value);
+
+  if (isNaN(numb)) {
+    return '';
+  }
+  return Number(numb.toFixed(2)).toString();
+}
+
+function formatDate(params: ValueFormatterParams): string {
+  if (!params.value || params.data?.error) {
+    return '';
+  }
+
+  return ngFormatDate(params.value, 'yyyy-MM-dd HH:mm:ss ZZZ', 'en-US');
+}
 
 @Injectable()
 export class DataGridBuilderService<T> {
@@ -52,19 +73,15 @@ export class DataGridBuilderService<T> {
       ...this.simple(field, headerName),
       type: 'numericColumn',
       filter: 'agNumberColumnFilter',
-      valueFormatter: params => this._formatNumber(params),
+      valueFormatter: formatNumber,
     };
   }
 
-  private _formatNumber(params: ValueFormatterParams) {
-    if (params.value === undefined || params.value === null) {
-      return '';
-    }
-    const numb = Number(params.value);
-
-    if (isNaN(numb)) {
-      return '';
-    }
-    return Number(numb.toFixed(2)).toString();
+  date<K extends keyof T & string>(field: K, headerName: string): ColDef {
+    return {
+      ...this.simple(field, headerName),
+      filter: 'agDateColumnFilter',
+      valueFormatter: formatDate,
+    };
   }
 }
