@@ -44,7 +44,9 @@ export class AuthEffects implements OnInitEffects {
       exhaustMap(({ username, password, keepToken }) =>
         this.authService.signIn({ username, password }).pipe(
           map(token => signInSuccessAction({ token, keepToken })),
-          catchError(error => of(signInFailureAction({ error })))
+          catchError((error: Error) =>
+            of(signInFailureAction({ error: error.message }))
+          )
         )
       )
     )
