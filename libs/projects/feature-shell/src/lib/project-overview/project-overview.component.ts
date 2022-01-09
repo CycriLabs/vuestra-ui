@@ -6,13 +6,12 @@ import {
 } from '@eam-js/components/confirmation-dialog';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, exhaustMap, filter } from 'rxjs';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'project-overview',
   templateUrl: './project-overview.component.html',
-  styleUrls: ['./project-overview.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectOverviewComponent implements OnInit {
   projects$ = new BehaviorSubject<ProjectDto[]>([]);
@@ -24,17 +23,32 @@ export class ProjectOverviewComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.refresh();
+    this.onSearch();
   }
 
-  refresh() {
+  onRefresh() {
+    this.onSearch();
+  }
+
+  onSearch(value?: string) {
     this.projectsApiService
-      .read()
-      .subscribe(entities => this.projects$.next(entities));
-  }
-
-  search() {
-    console.log('search');
+      .read({
+        ...(value
+          ? {
+              filter: [
+                {
+                  field: 'name',
+                  operator: '$cont',
+                  value,
+                },
+              ],
+            }
+          : {}),
+      })
+      .subscribe({
+        next: entities => this.projects$.next(entities.data),
+        error: err => console.log(err),
+      });
   }
 
   onDelete(project: ProjectDto) {
@@ -49,13 +63,13 @@ export class ProjectOverviewComponent implements OnInit {
         }
       )
       .afterClosed()
-      .subscribe(confirmed => {
-        if (confirmed) {
-          this.projectsApiService.delete(project.id).subscribe({
-            next: () => this.refresh(),
-            error: err => console.log(err),
-          });
-        }
+      .pipe(
+        filter(confirmed => !!confirmed),
+        exhaustMap(() => this.projectsApiService.delete(project.id))
+      )
+      .subscribe({
+        next: () => this.onRefresh(),
+        error: err => console.log(err),
       });
   }
 }

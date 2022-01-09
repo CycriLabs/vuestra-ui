@@ -3,15 +3,13 @@ import { NgModule } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialogModule } from '@angular/material/dialog';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
 import { RouterModule } from '@angular/router';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
-import { DebounceClickModule } from '@eam-js/components/debounce-click';
 import { HeadingModule } from '@eam-js/components/heading';
 import { ProjectListModule } from '@eam-js/projects/ui';
 import { ProjectOverviewComponent } from './project-overview.component';
+import { ProjectSearchModule } from './project-search/project-search.module';
 
 @NgModule({
   imports: [
@@ -20,12 +18,10 @@ import { ProjectOverviewComponent } from './project-overview.component';
     MatButtonModule,
     MatCardModule,
     MatDialogModule,
-    MatFormFieldModule,
-    MatInputModule,
     MatIconModule,
     BreadcrumbModule,
-    DebounceClickModule,
     HeadingModule,
+    ProjectSearchModule,
     ProjectListModule,
   ],
   declarations: [ProjectOverviewComponent],
