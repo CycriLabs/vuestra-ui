@@ -1,4 +1,4 @@
-import { CreateQueryParams } from '@nestjsx/crud-request';
+import { CreateQueryParams } from './request-query-builder';
 
 export interface CollectionDto<T> {
   count: number;
