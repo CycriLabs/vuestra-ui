@@ -1,0 +1,22 @@
+<form class="mb-3 d-flex align-items-center">
+  <button
+    mat-stroked-button
+    eamxDebounceClick
+    type="button"
+    color="primary"
+    (debounceClick)="onRefresh()"
+  >
+    <mat-icon>refresh</mat-icon>
+  </button>
+  <mat-form-field class="w-100 mx-3">
+    <input #searchValue matInput placeholder="Search for projects..." />
+  </mat-form-field>
+  <button
+    mat-stroked-button
+    type="submit"
+    color="primary"
+    (click)="onSearch(searchValue.value)"
+  >
+    <mat-icon>search</mat-icon> Search
+  </button>
+</form>

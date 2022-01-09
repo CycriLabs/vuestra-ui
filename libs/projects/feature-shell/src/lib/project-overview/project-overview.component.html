@@ -3,29 +3,17 @@
   <eamx-breadcrumb></eamx-breadcrumb>
   <eamx-heading-actions>
     <a mat-stroked-button color="primary" [routerLink]="['create']">
-      <mat-icon>create</mat-icon> Create Project
+      <mat-icon>create</mat-icon> Create
     </a>
   </eamx-heading-actions>
 </eamx-heading>
 
-<mat-card class="wrapper-content">
+<mat-card class="m-3">
   <mat-card-content>
-    <div class="search-bar">
-      <button
-        mat-stroked-button
-        eamxDebounceClick
-        color="primary"
-        (debounceClick)="refresh()"
-      >
-        <mat-icon>refresh</mat-icon>
-      </button>
-      <mat-form-field>
-        <input matInput placeholder="Search for projects..." />
-      </mat-form-field>
-      <button mat-stroked-button color="primary" (click)="search()">
-        Search
-      </button>
-    </div>
+    <project-search
+      (search)="onSearch($event)"
+      (refresh)="onRefresh()"
+    ></project-search>
     <project-list
       [loading]="(loading$ | async) ?? false"
       [projects]="(projects$ | async) ?? []"
