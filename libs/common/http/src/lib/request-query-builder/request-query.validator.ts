@@ -18,9 +18,10 @@ import {
   isUndefined,
 } from './utils';
 
-export const comparisonOperatorsList = Object.keys(CondOperator).filter(key =>
-  isNaN(Number(key))
-);
+export const comparisonOperatorsList: string[] = Object.keys(CondOperator)
+  .filter(key => isNaN(Number(key)))
+  // @ts-ignore
+  .map(key => CondOperator[key]);
 
 export const sortOrdersList = ['ASC', 'DESC'];
 
