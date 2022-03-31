@@ -8,8 +8,10 @@ export class NavigationFacade {
   private _isSidenavOpen$ = new BehaviorSubject<boolean>(true);
 
   isSidenavOpen$ = this._isSidenavOpen$.asObservable();
-  sideNavNodes$ = this.navigationService.navigationViews.pipe(pluck('SideNav'));
-  currentSideNavNode$ = this.navigationService.currentNodes.pipe(
+  sideNavNodes$ = this.navigationService.navigationViews$.pipe(
+    pluck('SideNav')
+  );
+  currentSideNavNode$ = this.navigationService.currentNodes$.pipe(
     pluck('SideNav')
   );
 

@@ -1,5 +1,5 @@
 export interface NavigationNode {
-  title: string;
+  title?: string;
   url?: string;
   tooltip?: string;
   hidden?: boolean;

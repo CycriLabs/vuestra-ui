@@ -52,9 +52,10 @@ describe('ConsoleLogger', () => {
 
   it('should log messages', () => {
     logger.log('Should be cached.');
+
     expect(consoleLogSpy).toHaveBeenCalledTimes(1);
     expect(consoleLogSpy).toHaveBeenCalledWith(
-      '%c2000-02-01T11:35:00.000Z [LOG]',
+      '%c2000-02-01T12:35:00.000Z [log]',
       'color:gray',
       'Should be cached.'
     );
@@ -63,9 +64,10 @@ describe('ConsoleLogger', () => {
 
   it('should log error messages', () => {
     logger.error('Should be cached.');
+
     expect(consoleLogSpy).toHaveBeenCalledTimes(1);
     expect(consoleLogSpy).toHaveBeenCalledWith(
-      '%c2000-02-01T11:35:00.000Z [ERROR]',
+      '%c2000-02-01T12:35:00.000Z [error]',
       'color:red',
       'Should be cached.'
     );
@@ -74,9 +76,10 @@ describe('ConsoleLogger', () => {
 
   it('should log warn messages', () => {
     logger.warn('Should be cached.');
+
     expect(consoleLogSpy).toHaveBeenCalledTimes(1);
     expect(consoleLogSpy).toHaveBeenCalledWith(
-      '%c2000-02-01T11:35:00.000Z [WARN]',
+      '%c2000-02-01T12:35:00.000Z [warn]',
       'color:red',
       'Should be cached.'
     );
@@ -85,9 +88,10 @@ describe('ConsoleLogger', () => {
 
   it('should log debug messages', () => {
     logger.debug('Should be cached.');
+
     expect(consoleLogSpy).toHaveBeenCalledTimes(1);
     expect(consoleLogSpy).toHaveBeenCalledWith(
-      '%c2000-02-01T11:35:00.000Z [DEBUG]',
+      '%c2000-02-01T12:35:00.000Z [debug]',
       'color:teal',
       'Should be cached.'
     );
@@ -96,9 +100,10 @@ describe('ConsoleLogger', () => {
 
   it('should log info messages', () => {
     logger.info('Should be cached.');
+
     expect(consoleLogSpy).toHaveBeenCalledTimes(1);
     expect(consoleLogSpy).toHaveBeenCalledWith(
-      '%c2000-02-01T11:35:00.000Z [INFO]',
+      '%c2000-02-01T12:35:00.000Z [info]',
       'color:gray',
       'Should be cached.'
     );
@@ -107,6 +112,7 @@ describe('ConsoleLogger', () => {
 
   it('should not log trace messages, log level is higher', () => {
     logger.trace('Should be cached.');
+
     expect(consoleLogSpy).toHaveBeenCalledTimes(0);
     consoleLogSpy.calls.reset();
   });
@@ -120,7 +126,7 @@ describe('ConsoleLogger', () => {
 
     expect(consoleLogSpy).toHaveBeenCalledTimes(1);
     expect(consoleLogSpy).toHaveBeenCalledWith(
-      '%c2000-02-01T11:35:00.000Z [INFO]',
+      '%c2000-02-01T12:35:00.000Z [info]',
       'color:gray',
       'Circular object in message.',
       node

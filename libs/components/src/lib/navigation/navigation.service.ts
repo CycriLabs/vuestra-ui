@@ -19,9 +19,9 @@ export const NAVIGATION_PATH = new InjectionToken<string>('NavigationPath', {
 
 @Injectable({ providedIn: 'root' })
 export class NavigationService {
-  navigationViews: Observable<NavigationViews>;
-  versionInfo: Observable<VersionInfo>;
-  currentNodes: Observable<CurrentNodes>;
+  navigationViews$: Observable<NavigationViews>;
+  versionInfo$: Observable<VersionInfo>;
+  currentNodes$: Observable<CurrentNodes>;
 
   constructor(
     private readonly http: HttpClient,
@@ -29,9 +29,9 @@ export class NavigationService {
     @Inject(NAVIGATION_PATH) private readonly navigationPath: string
   ) {
     const navigationInfo = this.fetchNavigationInfo();
-    this.navigationViews = this.getNavigationViews(navigationInfo);
-    this.currentNodes = this.getCurrentNodes(this.navigationViews);
-    this.versionInfo = this.getVersionInfo(navigationInfo);
+    this.navigationViews$ = this.getNavigationViews(navigationInfo);
+    this.currentNodes$ = this.getCurrentNodes(this.navigationViews$);
+    this.versionInfo$ = this.getVersionInfo(navigationInfo);
   }
 
   private fetchNavigationInfo(): Observable<NavigationResponse> {
