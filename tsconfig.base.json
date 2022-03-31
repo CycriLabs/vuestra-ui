@@ -26,6 +26,9 @@
       "@eam-js/auth/ui": ["libs/auth/ui/src/index.ts"],
       "@eam-js/common/http": ["libs/common/http/src/index.ts"],
       "@eam-js/common/logging": ["libs/common/logging/src/index.ts"],
+      "@eam-js/common/logging/testing": [
+        "libs/common/logging/testing/src/index.ts"
+      ],
       "@eam-js/common/time": ["libs/common/time/src/index.ts"],
       "@eam-js/components/*": ["libs/components/src/lib/*"],
       "@eam-js/core": ["libs/core/src/index.ts"],

@@ -255,6 +255,32 @@
       },
       "tags": []
     },
+    "common-logging-testing": {
+      "projectType": "library",
+      "root": "libs/common/logging/testing",
+      "sourceRoot": "libs/common/logging/testing/src",
+      "prefix": "eam-js",
+      "architect": {
+        "test": {
+          "builder": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/common/logging/testing"],
+          "options": {
+            "jestConfig": "libs/common/logging/testing/jest.config.js",
+            "passWithNoTests": true
+          }
+        },
+        "lint": {
+          "builder": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/common/logging/testing/src/**/*.ts",
+              "libs/common/logging/testing/src/**/*.html"
+            ]
+          }
+        }
+      },
+      "tags": []
+    },
     "common-time": {
       "projectType": "library",
       "root": "libs/common/time",
