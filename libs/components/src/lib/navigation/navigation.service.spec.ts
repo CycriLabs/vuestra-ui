@@ -56,7 +56,7 @@ describe('NavigationService', () => {
 
     it('should expose the server response', () => {
       const viewsEvents: NavigationViews[] = [];
-      navService.navigationViews.subscribe(views => viewsEvents.push(views));
+      navService.navigationViews$.subscribe(views => viewsEvents.push(views));
 
       expect(viewsEvents).toEqual([]);
       httpMock.expectOne({}).flush({ TopBar: [{ url: 'a' }] });
@@ -65,7 +65,7 @@ describe('NavigationService', () => {
 
     it('navigationViews observable should complete', () => {
       let completed = false;
-      navService.navigationViews.subscribe({
+      navService.navigationViews$.subscribe({
         complete: () => (completed = true),
       });
 
@@ -77,15 +77,15 @@ describe('NavigationService', () => {
 
     it('should return the same object to all subscribers', () => {
       let views1: NavigationViews | undefined;
-      navService.navigationViews.subscribe(views => (views1 = views));
+      navService.navigationViews$.subscribe(views => (views1 = views));
 
       let views2: NavigationViews | undefined;
-      navService.navigationViews.subscribe(views => (views2 = views));
+      navService.navigationViews$.subscribe(views => (views2 = views));
 
       httpMock.expectOne({}).flush({ TopBar: [{ url: 'a' }] });
 
       let views3: NavigationViews | undefined;
-      navService.navigationViews.subscribe(views => (views3 = views));
+      navService.navigationViews$.subscribe(views => (views3 = views));
 
       expect(views2).toBe(views1);
       expect(views3).toBe(views1);
@@ -106,7 +106,7 @@ describe('NavigationService', () => {
     ];
 
     beforeEach(() => {
-      navService.navigationViews.subscribe(views => (view = views['sideNav']));
+      navService.navigationViews$.subscribe(views => (view = views['sideNav']));
       httpMock.expectOne({}).flush({ sideNav });
     });
 
@@ -162,7 +162,7 @@ describe('NavigationService', () => {
 
     beforeEach(() => {
       router = TestBed.inject(Router);
-      navService.currentNodes.subscribe(selected => (currentNodes = selected));
+      navService.currentNodes$.subscribe(selected => (currentNodes = selected));
       httpMock.expectOne({}).flush(navJson);
     });
 
@@ -253,7 +253,7 @@ describe('NavigationService', () => {
     let versionInfo: VersionInfo;
 
     beforeEach(() => {
-      navService.versionInfo.subscribe(info => (versionInfo = info));
+      navService.versionInfo$.subscribe(info => (versionInfo = info));
       httpMock.expectOne({}).flush({
         __versionInfo: expectedVersionInfo,
       });

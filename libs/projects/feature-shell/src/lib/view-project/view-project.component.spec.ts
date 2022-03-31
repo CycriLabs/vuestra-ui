@@ -1,4 +1,5 @@
 import { RouterTestingModule } from '@angular/router/testing';
+import { LoggingTestingModule } from '@eam-js/common/logging/testing';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { ViewProjectComponent } from './view-project.component';
@@ -8,7 +9,7 @@ describe('ViewProjectComponent', () => {
   let spectator: Spectator<ViewProjectComponent>;
   const createComponent = createComponentFactory({
     component: ViewProjectComponent,
-    imports: [RouterTestingModule, ViewProjectModule],
+    imports: [RouterTestingModule, LoggingTestingModule, ViewProjectModule],
     mocks: [ProjectsApiService],
     declareComponent: false,
   });

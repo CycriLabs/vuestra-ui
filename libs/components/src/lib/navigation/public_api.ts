@@ -1,3 +1,4 @@
+export { NavigationFacade } from './navigation.facade';
 export {
   CurrentNode,
   CurrentNodes,
@@ -5,5 +6,3 @@ export {
   NavigationViews,
 } from './navigation.model';
 export { NavigationModule } from './navigation.module';
-export { NavigationService } from './navigation.service';
-export { NavigationFacade } from './navigation.facade';

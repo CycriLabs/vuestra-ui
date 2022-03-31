@@ -1,4 +1,5 @@
 const nxPreset = require('@nrwl/jest/preset');
+
 module.exports = {
   ...nxPreset,
   testMatch: ['**/+(*.)+(spec|test).+(ts|js)?(x)'],
@@ -8,4 +9,6 @@ module.exports = {
   resolver: '@nrwl/jest/plugins/resolver',
   moduleFileExtensions: ['ts', 'js', 'html'],
   coverageReporters: ['html'],
+  testRunner: 'jest-jasmine2',
+  testEnvironment: 'jsdom',
 };
