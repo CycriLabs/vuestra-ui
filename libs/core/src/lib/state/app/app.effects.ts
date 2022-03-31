@@ -2,13 +2,14 @@ import { Injectable } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import {
   Actions,
+  concatLatestFrom,
   createEffect,
   ofType,
   ROOT_EFFECTS_INIT,
 } from '@ngrx/effects';
 import { ROUTER_NAVIGATED } from '@ngrx/router-store';
 import { Store } from '@ngrx/store';
-import { map, tap, withLatestFrom } from 'rxjs/operators';
+import { map, tap } from 'rxjs/operators';
 import { routerSelectors } from '../router/router.selectors';
 import { actionSetViewTitle } from './app.actions';
 
@@ -33,7 +34,9 @@ export class AppEffects {
   updateViewTitle$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ROUTER_NAVIGATED),
-      withLatestFrom(this.store.select(routerSelectors.selectCurrentRoute)),
+      concatLatestFrom(() =>
+        this.store.select(routerSelectors.selectCurrentRoute)
+      ),
       map(([, currentRoute]) => currentRoute.data.label || ''),
       tap(viewTitle => this.setTitle(viewTitle)),
       map(viewTitle => actionSetViewTitle({ viewTitle }))

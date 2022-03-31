@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import {
   Actions,
+  concatLatestFrom,
   createEffect,
   ofType,
   ROOT_EFFECTS_INIT,
 } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { map, tap, withLatestFrom } from 'rxjs/operators';
+import { map, tap } from 'rxjs/operators';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
 import { ThemeManagerService } from '../../theming';
 import {
@@ -33,7 +34,7 @@ export class SettingsEffects {
     () =>
       this.actions$.pipe(
         ofType(actionSettingsChangeAutoNightMode, actionSettingsChangeTheme),
-        withLatestFrom(this.store.select(selectSettingsState)),
+        concatLatestFrom(() => this.store.select(selectSettingsState)),
         tap(([, settings]) =>
           this.localStorageService.setSavedState<SettingsState>(
             settings,
@@ -48,7 +49,7 @@ export class SettingsEffects {
     () =>
       this.actions$.pipe(
         ofType(actionSettingsChangeTheme, actionReloadSettings),
-        withLatestFrom(this.store.select(selectEffectiveTheme)),
+        concatLatestFrom(() => this.store.select(selectEffectiveTheme)),
         tap(([, theme]) => this.themeManagerService.setTheme(theme))
       ),
     { dispatch: false }

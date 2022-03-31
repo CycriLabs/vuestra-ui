@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import {
   Actions,
+  concatLatestFrom,
   createEffect,
   ofType,
   ROOT_EFFECTS_INIT,
 } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { map, tap, withLatestFrom } from 'rxjs/operators';
+import { map, tap } from 'rxjs/operators';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
 import { selectNavigationState } from '../core.state';
 import {
@@ -31,7 +32,7 @@ export class NavigationEffects {
     () =>
       this.actions$.pipe(
         ofType(actionNavigationToggle),
-        withLatestFrom(this.store.select(selectNavigationState)),
+        concatLatestFrom(() => this.store.select(selectNavigationState)),
         tap(([, navigation]) =>
           this.localStorageService.setSavedState<NavigationState>(
             navigation,
