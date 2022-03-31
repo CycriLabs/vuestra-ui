@@ -5,9 +5,9 @@ import {
   HttpRequest,
 } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { AuthFacade } from '@eam-js/auth/data-access';
 import { HttpConfiguration } from '@eam-js/common/http';
 import { first, mergeMap, Observable } from 'rxjs';
+import { AuthFacade } from './+state/auth.facade';
 
 @Injectable()
 export class AuthHeaderInterceptor implements HttpInterceptor {

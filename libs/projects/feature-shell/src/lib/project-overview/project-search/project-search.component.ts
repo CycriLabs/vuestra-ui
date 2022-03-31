@@ -15,7 +15,6 @@ export class ProjectSearchComponent {
   @Output() refresh = new EventEmitter<void>();
 
   onSearch(value: string) {
-    console.log('called?');
     this.search.emit(value);
   }
 

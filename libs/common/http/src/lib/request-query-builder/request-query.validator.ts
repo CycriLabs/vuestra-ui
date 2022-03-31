@@ -20,6 +20,7 @@ import {
 
 export const comparisonOperatorsList: string[] = Object.keys(CondOperator)
   .filter(key => isNaN(Number(key)))
+  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore
   .map(key => CondOperator[key]);
 

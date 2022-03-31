@@ -15,7 +15,6 @@ import {
 export class HeadingTitleComponent {}
 
 @Directive({
-  // tslint:disable-next-line:directive-selector
   selector: 'eamx-heading-actions',
   host: { class: 'eamx-heading-actions' },
 })
