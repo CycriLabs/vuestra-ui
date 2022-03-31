@@ -4,7 +4,6 @@ import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { SettingsFacade, THEMES } from '@eam-js/core';
 
 @Component({
-  // tslint:disable-next-line:component-selector
   selector: 'settings',
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.scss'],

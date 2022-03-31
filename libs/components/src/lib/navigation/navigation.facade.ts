@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { NavigationService } from '@eam-js/components/navigation';
 import { BehaviorSubject } from 'rxjs';
 import { pluck } from 'rxjs/operators';
+import { NavigationService } from './navigation.service';
 
 @Injectable({ providedIn: 'root' })
 export class NavigationFacade {

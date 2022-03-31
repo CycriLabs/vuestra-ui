@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Logger } from '@eam-js/common/logging';
 import {
   ConfirmationDialogComponent,
   ConfirmationDialogData,
@@ -30,7 +31,8 @@ export class ViewProjectComponent {
     private readonly router: Router,
     private readonly dialogSvc: MatDialog,
     private readonly projectsApiService: ProjectsApiService,
-    private readonly activatedRoute: ActivatedRoute
+    private readonly activatedRoute: ActivatedRoute,
+    private readonly logger: Logger
   ) {}
 
   private _goToOverview() {
@@ -55,7 +57,7 @@ export class ViewProjectComponent {
         if (confirmed) {
           this.projectsApiService.delete(project.id).subscribe({
             next: () => this._goToOverview(),
-            error: err => console.log(err),
+            error: err => this.logger.error(err),
           });
         }
       });
@@ -69,7 +71,7 @@ export class ViewProjectComponent {
       })
       .afterClosed()
       .subscribe({
-        next: result => console.log(result),
+        next: result => this.logger.info(result),
       });
   }
 }

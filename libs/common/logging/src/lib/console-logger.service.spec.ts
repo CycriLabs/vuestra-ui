@@ -13,10 +13,12 @@ describe('ConsoleLogger', () => {
 
   beforeAll(() => {
     originalConsole = console;
+    // eslint-disable-next-line no-console
     console.log = jest.fn();
   });
 
   afterAll(() => {
+    // eslint-disable-next-line no-global-assign
     console = originalConsole;
   });
 

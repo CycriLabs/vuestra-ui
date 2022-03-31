@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { HttpParams } from '@angular/common/http';
 import { CreateQueryParams } from './interfaces';
 import {
@@ -151,6 +150,7 @@ export class RequestQueryBuilder {
     if (!isNil(j)) {
       const param = this.initDefaultQueryObjectParam('join', []);
       this._queryObject[param] = [
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore
         ...this._queryObject[param],
         ...(Array.isArray(j) && !isString(j[0])

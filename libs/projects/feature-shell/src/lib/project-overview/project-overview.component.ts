@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { Logger } from '@eam-js/common/logging';
 import {
   ConfirmationDialogComponent,
   ConfirmationDialogData,
@@ -19,7 +20,8 @@ export class ProjectOverviewComponent implements OnInit {
 
   constructor(
     private readonly dialogSvc: MatDialog,
-    private readonly projectsApiService: ProjectsApiService
+    private readonly projectsApiService: ProjectsApiService,
+    private readonly logger: Logger
   ) {}
 
   ngOnInit() {
@@ -47,7 +49,7 @@ export class ProjectOverviewComponent implements OnInit {
       })
       .subscribe({
         next: entities => this.projects$.next(entities.data),
-        error: err => console.log(err),
+        error: err => this.logger.error(err),
       });
   }
 
@@ -69,7 +71,7 @@ export class ProjectOverviewComponent implements OnInit {
       )
       .subscribe({
         next: () => this.onRefresh(),
-        error: err => console.log(err),
+        error: err => this.logger.error(err),
       });
   }
 }

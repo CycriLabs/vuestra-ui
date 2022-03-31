@@ -30,6 +30,7 @@ export class ConsoleLogger extends Logger {
   }
 
   constructor(
+    // eslint-disable-next-line @typescript-eslint/ban-types
     @Inject(PLATFORM_ID) private readonly platformId: Object,
     @Inject(CURRENT_DATE_FACTORY)
     private readonly _currentDateFactory: () => Date,
@@ -104,7 +105,7 @@ export class ConsoleLogger extends Logger {
     }
 
     const color = ConsoleLogger.getColor(level);
-    // tslint:disable-next-line:no-console
+    // eslint-disable-next-line no-console
     console.log(
       `%c${this.timestamp()} [${LoggingLevel[level]}]`,
       `color:${color}`,
@@ -130,7 +131,7 @@ export class ConsoleLogger extends Logger {
         );
         break;
       case LoggingLevel.info:
-        // tslint:disable-next-line no-console
+        // eslint-disable-next-line no-console, no-restricted-syntax
         console.info(
           `${this.timestamp()} [${LoggingLevel[level]}] `,
           message,
@@ -138,7 +139,7 @@ export class ConsoleLogger extends Logger {
         );
         break;
       default:
-        // tslint:disable-next-line:no-console
+        // eslint-disable-next-line no-console
         console.log(
           `${this.timestamp()} [${LoggingLevel[level]}] `,
           message,
