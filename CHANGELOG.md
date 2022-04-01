@@ -1,20 +1,55 @@
-# [0.6.0](https://github.com/MarcScheib/eam-js/compare/0.5.0...0.6.0) (2022-01-03)
+# [0.7.0](https://github.com/MarcScheib/eam-js/compare/0.6.0...0.7.0) (2022-04-01)
+
+
+### Bug Fixes
+
+* **auth:** handle sign in error correct in effects ([353d539](https://github.com/MarcScheib/eam-js/commit/353d539c11c09a8c56585fd49831558f48838649))
+* **common:** fix comparison operator validation ([ac88f0c](https://github.com/MarcScheib/eam-js/commit/ac88f0c3630afa379a0501152061845be52fd896))
 
 
 ### Features
 
-* **api/users:** add user profile endpoint ([e740ecc](https://github.com/MarcScheib/eam-js/commit/e740ecc070f8e8d295094be8d78fad7e69d42406))
-* **api:** use entity auto-loading for orm module ([360274c](https://github.com/MarcScheib/eam-js/commit/360274cd880f5312610c46f9195a9687daf6d453))
-* **auth:** add auth configuration ([c6eb80e](https://github.com/MarcScheib/eam-js/commit/c6eb80e8b890effd7f675040f90b81830a570428))
-* **auth:** add auto-sign-out on 401 http error ([3150af2](https://github.com/MarcScheib/eam-js/commit/3150af2649b1f26a41716bd2a76e15fea1539b8b))
-* **auth:** add jwt token to api requests ([3580f2f](https://github.com/MarcScheib/eam-js/commit/3580f2f5def26b3a991cdfe58657bf595d356758))
+* **api/projects:** add min length to project title ([c6e3b5d](https://github.com/MarcScheib/eam-js/commit/c6e3b5d3df9326c6cbf59551ecef97ddf18f19c3))
+* **api/projects:** add user project relation ([02fe5f4](https://github.com/MarcScheib/eam-js/commit/02fe5f4466c68485359b4c8e14889746c0fff5aa))
+* **common:** add http request builder ([9dbd936](https://github.com/MarcScheib/eam-js/commit/9dbd93670855b0fa8f5c3bb31e07ae7da486c003))
+* **common:** add logging testing lib ([e4dc9ed](https://github.com/MarcScheib/eam-js/commit/e4dc9ed34f7fcef93c9f609e3bc4d7a26e08c712))
+* **common:** expose http error ([4309024](https://github.com/MarcScheib/eam-js/commit/43090249ab63a4a3c9dd302d3e1402eee7f499fe))
+* **common:** handle http error message globally ([e4f6b46](https://github.com/MarcScheib/eam-js/commit/e4f6b46f227d9e37521a61938f127b9330a36e11))
+* **components:** add date column to data grid ([d600203](https://github.com/MarcScheib/eam-js/commit/d600203da43121467c4e0ef7bb766c9478713a99))
+* **components:** add skeleton component ([51601ef](https://github.com/MarcScheib/eam-js/commit/51601ef474b8c9d31998596bd32d636d51f942b7))
+* **components:** add toast component ([2d0b10b](https://github.com/MarcScheib/eam-js/commit/2d0b10b5afabaafc0f793ea73b1c358f691c3827))
+* **issues:** add user and project relation ([e1db7da](https://github.com/MarcScheib/eam-js/commit/e1db7dab5245fe3635e60c3c4be051f21002da05))
+* **issues:** close new issue dialog on success ([22e2322](https://github.com/MarcScheib/eam-js/commit/22e2322b901e49991132629846915edb7e75e131))
+* **issues:** handle issue creation errors via toasts ([42a9333](https://github.com/MarcScheib/eam-js/commit/42a93334efae564e97cc23cf8edc39d1ab21ccb7))
+* **issues:** show created/updated column in issues overview ([fec07a5](https://github.com/MarcScheib/eam-js/commit/fec07a5ff552b1a55d5e4d766cd8e9728fbe026d))
+* **projects:** add creator to projects view ([9a065bf](https://github.com/MarcScheib/eam-js/commit/9a065bf27ebfb70193661588511f806db20d205d))
+* **projects:** add project list search ([4f56cb3](https://github.com/MarcScheib/eam-js/commit/4f56cb37e0b817bd2f8d1bf2411c14a347ae9322))
+* **users:** add basic user profile support ([23dbd10](https://github.com/MarcScheib/eam-js/commit/23dbd1008d507a1d24bf51d864ca38020e1810ce))
+
+
+### Performance Improvements
+
+* **auth:** do not fetch user with missing token ([6abdab9](https://github.com/MarcScheib/eam-js/commit/6abdab9fadfa5c1002aef999de2906501dfc1b82))
+
+
+
+# [0.6.0](https://github.com/MarcScheib/eam-js/compare/0.5.0...0.6.0) (2022-04-01)
+
+
+### Features
+
+* **api/users:** add user profile endpoint ([b233071](https://github.com/MarcScheib/eam-js/commit/b2330712561fb8f79963bf2a1b29a7aa0cdf57e8))
+* **api:** use entity auto-loading for orm module ([8d87ce2](https://github.com/MarcScheib/eam-js/commit/8d87ce2e6582bf4d93f9ceb2a2bee69988ff5530))
+* **auth:** add auth configuration ([33e4844](https://github.com/MarcScheib/eam-js/commit/33e4844b9cb416dbd178713fe0887c318e030fce))
+* **auth:** add auto-sign-out on 401 http error ([245e49b](https://github.com/MarcScheib/eam-js/commit/245e49b45b605017797994b6c2194bc1a88b89df))
+* **auth:** add jwt token to api requests ([661c13a](https://github.com/MarcScheib/eam-js/commit/661c13a2fac6189dbf8220ec07f3e8903105041c))
 * **common:** add http lib ([b02e54f](https://github.com/MarcScheib/eam-js/commit/b02e54f8bd30e3b38e92736445dff36b7c7d247b))
 * **common:** add logging lib ([d83190e](https://github.com/MarcScheib/eam-js/commit/d83190ef856a7cf1c566ecff5790f9018fe8e84e))
-* **common:** improve typing of http client ([8dc9ce3](https://github.com/MarcScheib/eam-js/commit/8dc9ce3f097f36b76c384a747ff6385c90ea549c))
-* **components:** add data grid component ([3366c62](https://github.com/MarcScheib/eam-js/commit/3366c62cbfb07a858f64b2238e87b632d9397965))
-* **issues:** add basic issues api and views ([ac6ec21](https://github.com/MarcScheib/eam-js/commit/ac6ec2169d1fcae070a367492bb1be4efe48f71f))
+* **common:** improve typing of http client ([c11c385](https://github.com/MarcScheib/eam-js/commit/c11c385082304e43ca2c49cf83a5d60a26b44e14))
+* **components:** add data grid component ([2927e91](https://github.com/MarcScheib/eam-js/commit/2927e914668c91ca7fddc37a17bb6877529fd276))
+* **issues:** add basic issues api and views ([bed429d](https://github.com/MarcScheib/eam-js/commit/bed429dec71369cfd0286775f78c62e2ea69b6da))
 * **tickets:** add tickets libs ([eca2e7e](https://github.com/MarcScheib/eam-js/commit/eca2e7e2203705f4844d844f616b91a26c17de27))
-* **users:** add data-access lib ([f2fc79c](https://github.com/MarcScheib/eam-js/commit/f2fc79cfdece392d8ef235434bfdca081f4f011a))
+* **users:** add data-access lib ([7669ba6](https://github.com/MarcScheib/eam-js/commit/7669ba6979e60d4315728a2d9653f89ced4858f8))
 
 
 ### Performance Improvements
@@ -53,117 +88,124 @@
 
 
 
-<a name="0.4.0"></a>
-
 # [0.4.0](https://github.com/MarcScheib/eam-js/compare/0.3.0...0.4.0) (2020-02-19)
+
 
 ### Bug Fixes
 
-- **api:** fix jwt strategy imports ([ed05ea2](https://github.com/MarcScheib/eam-js/commit/ed05ea2))
-- **eam-js:** fix navigation mapping ([deec152](https://github.com/MarcScheib/eam-js/commit/deec152))
+* **api:** fix jwt strategy imports ([ed05ea2](https://github.com/MarcScheib/eam-js/commit/ed05ea2708e49db68c7b063461b34647285b3f85))
+* **eam-js:** fix navigation mapping ([deec152](https://github.com/MarcScheib/eam-js/commit/deec152467d620ff6820a6bc86310678fc9f59f0))
+
 
 ### Features
 
-- add dark theme and improve app theming ([0b27c49](https://github.com/MarcScheib/eam-js/commit/0b27c49))
-- **auth:** add api lib ([10ae6f5](https://github.com/MarcScheib/eam-js/commit/10ae6f5))
-- **auth:** add basic auth state ([347fd2e](https://github.com/MarcScheib/eam-js/commit/347fd2e))
-- **auth:** add data-access lib ([baa58bf](https://github.com/MarcScheib/eam-js/commit/baa58bf))
-- **auth:** add interface for sign in page data ([5189d0d](https://github.com/MarcScheib/eam-js/commit/5189d0d))
-- **auth:** add sign in form ui ([b51b809](https://github.com/MarcScheib/eam-js/commit/b51b809))
-- **auth:** add sign out functionality ([e399fab](https://github.com/MarcScheib/eam-js/commit/e399fab))
-- **auth:** add token only for stored tokens ([37f558a](https://github.com/MarcScheib/eam-js/commit/37f558a))
-- **auth:** add ui lib ([7c50cbb](https://github.com/MarcScheib/eam-js/commit/7c50cbb))
-- **auth:** connect sign in form to state & service ([8ee850e](https://github.com/MarcScheib/eam-js/commit/8ee850e))
-- **auth:** replace sign in dialog by page ([ae8b79e](https://github.com/MarcScheib/eam-js/commit/ae8b79e))
-- **auth:** use rest client in service ([979d61b](https://github.com/MarcScheib/eam-js/commit/979d61b))
-- **components:** add confirmation dialog ([5efbb32](https://github.com/MarcScheib/eam-js/commit/5efbb32))
-- **components:** add service for confirmations ([6a97757](https://github.com/MarcScheib/eam-js/commit/6a97757))
-- **components:** add space to heading actions ([73c86ff](https://github.com/MarcScheib/eam-js/commit/73c86ff))
-- **core:** add http utilities ([c6af21a](https://github.com/MarcScheib/eam-js/commit/c6af21a))
-- **core:** add theme switching ([b0fc6e6](https://github.com/MarcScheib/eam-js/commit/b0fc6e6))
-- **core:** add theme switching ([8dd3c21](https://github.com/MarcScheib/eam-js/commit/8dd3c21))
-- **core:** expose local storage svc ([d9d22b0](https://github.com/MarcScheib/eam-js/commit/d9d22b0))
-- **eam-js:** add button container form style ([56593ea](https://github.com/MarcScheib/eam-js/commit/56593ea))
-- **eam-js:** add confirmation to sign out ([bc56e8d](https://github.com/MarcScheib/eam-js/commit/bc56e8d))
-- **eam-js:** add http config ([588c039](https://github.com/MarcScheib/eam-js/commit/588c039))
-- **eam-js:** connect auth module to app ([ce53911](https://github.com/MarcScheib/eam-js/commit/ce53911))
-- **eam-js:** handle user state in menu ([69b30c8](https://github.com/MarcScheib/eam-js/commit/69b30c8))
-- **projects:** add delete to view project ([8b746c1](https://github.com/MarcScheib/eam-js/commit/8b746c1))
-- **projects:** redirect to created project ([67ec36d](https://github.com/MarcScheib/eam-js/commit/67ec36d))
+* add dark theme and improve app theming ([0b27c49](https://github.com/MarcScheib/eam-js/commit/0b27c49696d4f15c589d8ca136afad479829181b))
+* **auth:** add api lib ([10ae6f5](https://github.com/MarcScheib/eam-js/commit/10ae6f50eb6ba3a041cf153cd14624ea80de1a29))
+* **auth:** add basic auth state ([347fd2e](https://github.com/MarcScheib/eam-js/commit/347fd2ec083abcb619d64855a0cdbdfe0d697da1))
+* **auth:** add data-access lib ([baa58bf](https://github.com/MarcScheib/eam-js/commit/baa58bf912809375e063a5c7f473db1ce2599c79))
+* **auth:** add interface for sign in page data ([5189d0d](https://github.com/MarcScheib/eam-js/commit/5189d0d2f4c2de765fd4bb6d46513d08c176987f))
+* **auth:** add sign in form ui ([b51b809](https://github.com/MarcScheib/eam-js/commit/b51b8091cc42d4f4f8bb240401b2c40538b0df6a))
+* **auth:** add sign out functionality ([e399fab](https://github.com/MarcScheib/eam-js/commit/e399fab97f94b4ae5377876bbbdb31e704fcb0fc))
+* **auth:** add token only for stored tokens ([37f558a](https://github.com/MarcScheib/eam-js/commit/37f558ae40600e8d6f06686be1cfb0dc88924fda))
+* **auth:** add ui lib ([7c50cbb](https://github.com/MarcScheib/eam-js/commit/7c50cbbcb6137a19b211bfb561b7ffa367e9e9b5))
+* **auth:** connect sign in form to state & service ([8ee850e](https://github.com/MarcScheib/eam-js/commit/8ee850ec1ea67130e984e0d2edf6863c93428873))
+* **auth:** replace sign in dialog by page ([ae8b79e](https://github.com/MarcScheib/eam-js/commit/ae8b79e467a0ad0a1ff0b44704e8d3c84669c508))
+* **auth:** use rest client in service ([979d61b](https://github.com/MarcScheib/eam-js/commit/979d61b5e98b2aa4f5e3cc4f04fb3a2b861c14e9))
+* **components:** add confirmation dialog ([5efbb32](https://github.com/MarcScheib/eam-js/commit/5efbb32405ddcea18da8f1ed811588fbba5749b4))
+* **components:** add service for confirmations ([6a97757](https://github.com/MarcScheib/eam-js/commit/6a977573ae914f96ae77a44258e40c72df012d15))
+* **components:** add space to heading actions ([73c86ff](https://github.com/MarcScheib/eam-js/commit/73c86ff7e35b826b2c89faa5e580b88daf54566b))
+* **core:** add http utilities ([c6af21a](https://github.com/MarcScheib/eam-js/commit/c6af21aff6ff0780b374a74ebc532fb60d7820dd))
+* **core:** add theme switching ([b0fc6e6](https://github.com/MarcScheib/eam-js/commit/b0fc6e648aba3911594f595984f93d6ffe5efbb6))
+* **core:** add theme switching ([8dd3c21](https://github.com/MarcScheib/eam-js/commit/8dd3c21d40d9617f77432bf2d97282b625d7f129))
+* **core:** expose local storage svc ([d9d22b0](https://github.com/MarcScheib/eam-js/commit/d9d22b05e33a30e47eeeaced1a3465dece19a7b5))
+* **eam-js:** add button container form style ([56593ea](https://github.com/MarcScheib/eam-js/commit/56593ea848282609638b5851707e9908b151a65f))
+* **eam-js:** add confirmation to sign out ([bc56e8d](https://github.com/MarcScheib/eam-js/commit/bc56e8dfb835221c0b0742ad0c14440924e086bd))
+* **eam-js:** add http config ([588c039](https://github.com/MarcScheib/eam-js/commit/588c039e277ff8255345fecccbc7627a72b284a8))
+* **eam-js:** connect auth module to app ([ce53911](https://github.com/MarcScheib/eam-js/commit/ce53911d91c2444f4a7d981e5c544bf0dfb4f0d6))
+* **eam-js:** handle user state in menu ([69b30c8](https://github.com/MarcScheib/eam-js/commit/69b30c837c0a932796981a7aa25924adab8e0ff0))
+* **projects:** add delete to view project ([8b746c1](https://github.com/MarcScheib/eam-js/commit/8b746c149d50012f5f1406e1580d5e3e60d7cc71))
+* **projects:** redirect to created project ([67ec36d](https://github.com/MarcScheib/eam-js/commit/67ec36d53495c6efb2a5c7e59251694bf9cb2e3b))
 
-<a name="0.3.0"></a>
+
 
 # [0.3.0](https://github.com/MarcScheib/eam-js/compare/0.2.0...0.3.0) (2020-02-04)
 
+
 ### Bug Fixes
 
-- **core:** set night hour correctly in reducer ([b9d0d42](https://github.com/MarcScheib/eam-js/commit/b9d0d42))
-- **eam-js:** set encapsulation to none for correct route styles ([3959c2d](https://github.com/MarcScheib/eam-js/commit/3959c2d))
+* **core:** set night hour correctly in reducer ([b9d0d42](https://github.com/MarcScheib/eam-js/commit/b9d0d42d635612d0f91fe7ad4a03e482dfb4f4cc))
+* **eam-js:** set encapsulation to none for correct route styles ([3959c2d](https://github.com/MarcScheib/eam-js/commit/3959c2d16089788a420655360fc76518f9726c9d))
+
 
 ### Features
 
-- **api:** add compression and security middlewares ([2ff8bfa](https://github.com/MarcScheib/eam-js/commit/2ff8bfa))
-- **api:** remove employees module ([a456611](https://github.com/MarcScheib/eam-js/commit/a456611))
-- **auth:** add auth lib with sign in ([d721867](https://github.com/MarcScheib/eam-js/commit/d721867))
-- **components:** add text editor based on quill ([984b2bc](https://github.com/MarcScheib/eam-js/commit/984b2bc))
-- **core:** add app state ([5f4b107](https://github.com/MarcScheib/eam-js/commit/5f4b107))
-- **core:** add route interface with labels ([7d7cc7b](https://github.com/MarcScheib/eam-js/commit/7d7cc7b))
-- **core:** add settings facade ([4414b0e](https://github.com/MarcScheib/eam-js/commit/4414b0e))
-- **core:** add state saving/loading to local storage ([f6f3fe2](https://github.com/MarcScheib/eam-js/commit/f6f3fe2))
-- **core:** add states ([39a2fbf](https://github.com/MarcScheib/eam-js/commit/39a2fbf))
-- **core:** add title service ([292a199](https://github.com/MarcScheib/eam-js/commit/292a199))
-- **dashboard:** add dashboard feature ([9266989](https://github.com/MarcScheib/eam-js/commit/9266989))
-- **eam-js:** add state hydration to navigation ([411f209](https://github.com/MarcScheib/eam-js/commit/411f209))
-- **eam-js:** include settings feature ([23c58c1](https://github.com/MarcScheib/eam-js/commit/23c58c1))
-- **projects:** add dates and description to project view ([679ec26](https://github.com/MarcScheib/eam-js/commit/679ec26))
-- **projects:** add view project component ([f06ecb4](https://github.com/MarcScheib/eam-js/commit/f06ecb4))
-- **projects:** connect view project to service ([a178ed9](https://github.com/MarcScheib/eam-js/commit/a178ed9))
-- **projects:** use text editor for description ([436509c](https://github.com/MarcScheib/eam-js/commit/436509c))
-- **settings:** add settings lib and view ([e70353d](https://github.com/MarcScheib/eam-js/commit/e70353d))
-- **users:** add feature with profile view ([084a6ac](https://github.com/MarcScheib/eam-js/commit/084a6ac))
-- **users:** add logged in user menu ([c30aa14](https://github.com/MarcScheib/eam-js/commit/c30aa14))
+* **api:** add compression and security middlewares ([2ff8bfa](https://github.com/MarcScheib/eam-js/commit/2ff8bfa4412c997c5279f2922e7d4200d6f5aee0))
+* **api:** remove employees module ([a456611](https://github.com/MarcScheib/eam-js/commit/a456611a306729fc6a4ffce17bf427c0a98ab8ab))
+* **auth:** add auth lib with sign in ([d721867](https://github.com/MarcScheib/eam-js/commit/d72186795bef04179d75a9f7a50066b996a9d7d4))
+* **components:** add text editor based on quill ([984b2bc](https://github.com/MarcScheib/eam-js/commit/984b2bc81d893a5e690550af8c7791cc2b441085))
+* **core:** add app state ([5f4b107](https://github.com/MarcScheib/eam-js/commit/5f4b107b39aa76518a5fe95ebbc56942eecf62b2))
+* **core:** add route interface with labels ([7d7cc7b](https://github.com/MarcScheib/eam-js/commit/7d7cc7b3b1601a14a5f55360595f3078f8ffbdf8))
+* **core:** add settings facade ([4414b0e](https://github.com/MarcScheib/eam-js/commit/4414b0ee1812dad20375a8c3cb894b43ebfecabb))
+* **core:** add state saving/loading to local storage ([f6f3fe2](https://github.com/MarcScheib/eam-js/commit/f6f3fe27a7ef4aa6d8ca4db74d69d34d1423c1c1))
+* **core:** add states ([39a2fbf](https://github.com/MarcScheib/eam-js/commit/39a2fbfe852e064e35e490df0dae1d4807f124ef))
+* **core:** add title service ([292a199](https://github.com/MarcScheib/eam-js/commit/292a199b6e89aa857c06d98b7f147375ff52d7ad))
+* **dashboard:** add dashboard feature ([9266989](https://github.com/MarcScheib/eam-js/commit/9266989a68203a2f03a5300785f8bda2f32f30e1))
+* **eam-js:** add state hydration to navigation ([411f209](https://github.com/MarcScheib/eam-js/commit/411f20925f9c45575be08021ceea92de829486b5))
+* **eam-js:** include settings feature ([23c58c1](https://github.com/MarcScheib/eam-js/commit/23c58c1876f2db359b5232a181d931a223e3590a))
+* **projects:** add dates and description to project view ([679ec26](https://github.com/MarcScheib/eam-js/commit/679ec26d4d06d40f3b7fe5a6d01c348d056a2880))
+* **projects:** add view project component ([f06ecb4](https://github.com/MarcScheib/eam-js/commit/f06ecb44874afef46e7d42116dafd1ed24ab201c))
+* **projects:** connect view project to service ([a178ed9](https://github.com/MarcScheib/eam-js/commit/a178ed9e4ac95981e716258a5228955448f545d8))
+* **projects:** use text editor for description ([436509c](https://github.com/MarcScheib/eam-js/commit/436509c3146e2f349e6d7e3927c0707c7766907d))
+* **settings:** add settings lib and view ([e70353d](https://github.com/MarcScheib/eam-js/commit/e70353d1aede984a1682040d69a626e28b9d7260))
+* **users:** add feature with profile view ([084a6ac](https://github.com/MarcScheib/eam-js/commit/084a6ac9429b7eb8d74350e7b9fe2f447e1830ae))
+* **users:** add logged in user menu ([c30aa14](https://github.com/MarcScheib/eam-js/commit/c30aa14e891446c976fd18929334817e60ac26c5))
 
-<a name="0.2.0"></a>
+
 
 # [0.2.0](https://github.com/MarcScheib/eam-js/compare/0.1.0...0.2.0) (2020-01-03)
 
-### Features
-
-- **api:** add endpoints ([051250a](https://github.com/MarcScheib/eam-js/commit/051250a))
-- **api:** add swager and projects endpoints ([63a2a46](https://github.com/MarcScheib/eam-js/commit/63a2a46))
-- **api:** add timestamps to projects ([b48d027](https://github.com/MarcScheib/eam-js/commit/b48d027))
-- **components:** add breadcrumbs ([a20f6f2](https://github.com/MarcScheib/eam-js/commit/a20f6f2))
-- **components:** add components lib ([6909e5d](https://github.com/MarcScheib/eam-js/commit/6909e5d))
-- **components:** add error component ([5256a95](https://github.com/MarcScheib/eam-js/commit/5256a95))
-- **components:** add label component ([3c84498](https://github.com/MarcScheib/eam-js/commit/3c84498))
-- **components:** add loading indicator ([16cf7a4](https://github.com/MarcScheib/eam-js/commit/16cf7a4))
-- **components:** add theming to navigation ([ecc4597](https://github.com/MarcScheib/eam-js/commit/ecc4597))
-- **eam-js:** add dashboard link to nav ([1cecf55](https://github.com/MarcScheib/eam-js/commit/1cecf55))
-- **eam-js:** add error handler and page ([074e0e8](https://github.com/MarcScheib/eam-js/commit/074e0e8))
-- **project:** add data access lib ([20cad2d](https://github.com/MarcScheib/eam-js/commit/20cad2d))
-- **projects:** add api lib ([69848eb](https://github.com/MarcScheib/eam-js/commit/69848eb))
-- **projects:** add create project form ([d0f4276](https://github.com/MarcScheib/eam-js/commit/d0f4276))
-- **projects:** add create projects component ([d074bef](https://github.com/MarcScheib/eam-js/commit/d074bef))
-- **projects:** add projects heading ([ecb7aae](https://github.com/MarcScheib/eam-js/commit/ecb7aae))
-- **projects:** add projects input to list ([ef0f50a](https://github.com/MarcScheib/eam-js/commit/ef0f50a))
-- **projects:** add search bar ([26dfc00](https://github.com/MarcScheib/eam-js/commit/26dfc00))
-- **projects:** add success/error handling to create project ([ef626e5](https://github.com/MarcScheib/eam-js/commit/ef626e5))
-- **projects:** add ui lib ([1541378](https://github.com/MarcScheib/eam-js/commit/1541378))
-- **projects:** rename feature to overview shell ([4e1ad6e](https://github.com/MarcScheib/eam-js/commit/4e1ad6e))
-- **projects:** show breadcrumbs ([22869ad](https://github.com/MarcScheib/eam-js/commit/22869ad))
-- **projects:** show loading indicator for project list ([919c0fd](https://github.com/MarcScheib/eam-js/commit/919c0fd))
-- **utilities:** add utilities lib ([0d3d1e4](https://github.com/MarcScheib/eam-js/commit/0d3d1e4))
-
-<a name="0.1.0"></a>
-
-# [0.1.0](https://github.com/MarcScheib/eam-js/compare/818170e...0.1.0) (2019-10-10)
 
 ### Features
 
-- **api:** add database access ([818170e](https://github.com/MarcScheib/eam-js/commit/818170e))
-- **common:** add navigation path token ([dd4a06e](https://github.com/MarcScheib/eam-js/commit/dd4a06e))
-- **eam:** add navigation ([e26d870](https://github.com/MarcScheib/eam-js/commit/e26d870))
-- **eam:** add navigation state ([6ac2d6e](https://github.com/MarcScheib/eam-js/commit/6ac2d6e))
-- **eam:** add routing ([44e2b55](https://github.com/MarcScheib/eam-js/commit/44e2b55))
-- **eam:** add theme and layout ([6ded863](https://github.com/MarcScheib/eam-js/commit/6ded863))
-- **projects:** add feature shell ([6f1a04d](https://github.com/MarcScheib/eam-js/commit/6f1a04d))
+* **api:** add endpoints ([051250a](https://github.com/MarcScheib/eam-js/commit/051250aec637200d7af9c7ed5757e7a74a40d6b6))
+* **api:** add swager and projects endpoints ([63a2a46](https://github.com/MarcScheib/eam-js/commit/63a2a4612ef5ce017a4e02a8b2d78aadca02eac8))
+* **api:** add timestamps to projects ([b48d027](https://github.com/MarcScheib/eam-js/commit/b48d0276ab6b9a990edef520be6cf9cd472fd497))
+* **components:** add breadcrumbs ([a20f6f2](https://github.com/MarcScheib/eam-js/commit/a20f6f2f8fd28e3ccb052794e8ccb72cd1d438d6))
+* **components:** add components lib ([6909e5d](https://github.com/MarcScheib/eam-js/commit/6909e5db26948def6ec96fbfd92e1cb9d22c7231))
+* **components:** add error component ([5256a95](https://github.com/MarcScheib/eam-js/commit/5256a95afd7c9f1494ab6091870bf11e4a5626e3))
+* **components:** add label component ([3c84498](https://github.com/MarcScheib/eam-js/commit/3c84498bc8cd0efd75cc33ab1ad218d993fb691f))
+* **components:** add loading indicator ([16cf7a4](https://github.com/MarcScheib/eam-js/commit/16cf7a4ab9b4deef754571e6397b08e3e6a1d609))
+* **components:** add theming to navigation ([ecc4597](https://github.com/MarcScheib/eam-js/commit/ecc459761b4f74627624a69df30d65ea9b1bd54b))
+* **eam-js:** add dashboard link to nav ([1cecf55](https://github.com/MarcScheib/eam-js/commit/1cecf55a08a5c4fb2284873345f3a71c22b76431))
+* **eam-js:** add error handler and page ([074e0e8](https://github.com/MarcScheib/eam-js/commit/074e0e88c6987db686a1f5c8bc3d54762f431ebe))
+* **project:** add data access lib ([20cad2d](https://github.com/MarcScheib/eam-js/commit/20cad2d65846f5b5362d39fc557630979a0dff24))
+* **projects:** add api lib ([69848eb](https://github.com/MarcScheib/eam-js/commit/69848eb389477d7e3f14aab8e9c3f7879846bc81))
+* **projects:** add create project form ([d0f4276](https://github.com/MarcScheib/eam-js/commit/d0f4276eb567f799b8e0385ac16a3dd189f7cacf))
+* **projects:** add create projects component ([d074bef](https://github.com/MarcScheib/eam-js/commit/d074befc5add2ecae8ec31a9f665b15fe384e97b))
+* **projects:** add projects heading ([ecb7aae](https://github.com/MarcScheib/eam-js/commit/ecb7aae482c61f21ed353c7b8577f15e6631a4a0))
+* **projects:** add projects input to list ([ef0f50a](https://github.com/MarcScheib/eam-js/commit/ef0f50a3f16f63a854c9b0c78c33463c50eaf345))
+* **projects:** add search bar ([26dfc00](https://github.com/MarcScheib/eam-js/commit/26dfc0003d0d087dc1d4fa957e3db004057da6c9))
+* **projects:** add success/error handling to create project ([ef626e5](https://github.com/MarcScheib/eam-js/commit/ef626e51269c229f422df7a89c247b813c7b0cf3))
+* **projects:** add ui lib ([1541378](https://github.com/MarcScheib/eam-js/commit/1541378cc6b2c8ad3b81c909409bcae0a51a180d))
+* **projects:** rename feature to overview shell ([4e1ad6e](https://github.com/MarcScheib/eam-js/commit/4e1ad6eb78d4dab35bd32ba3368aa82aea6af852))
+* **projects:** show breadcrumbs ([22869ad](https://github.com/MarcScheib/eam-js/commit/22869ada65c4c0aa4e3ccb955571c4339ee214ca))
+* **projects:** show loading indicator for project list ([919c0fd](https://github.com/MarcScheib/eam-js/commit/919c0fda34bd1bb1943c7bfc159cac605905f1ef))
+* **utilities:** add utilities lib ([0d3d1e4](https://github.com/MarcScheib/eam-js/commit/0d3d1e4f8bf87d3cd9c4a39930a640dc3c35d63c))
+
+
+
+# [0.1.0](https://github.com/MarcScheib/eam-js/compare/818170e029968245dc116274ba7ff21f164c2b08...0.1.0) (2019-10-10)
+
+
+### Features
+
+* **api:** add database access ([818170e](https://github.com/MarcScheib/eam-js/commit/818170e029968245dc116274ba7ff21f164c2b08))
+* **common:** add navigation path token ([dd4a06e](https://github.com/MarcScheib/eam-js/commit/dd4a06e6a409444bf998e804d5b1d7466f07d8a7))
+* **eam:** add navigation ([e26d870](https://github.com/MarcScheib/eam-js/commit/e26d870b25902c8a2160a8c773eb9c3c76b9249a))
+* **eam:** add navigation state ([6ac2d6e](https://github.com/MarcScheib/eam-js/commit/6ac2d6e5427d577ef3e747e3a1287e4470232a40))
+* **eam:** add routing ([44e2b55](https://github.com/MarcScheib/eam-js/commit/44e2b55978b29f6e770b8c5831e5c3dd343ae8cb))
+* **eam:** add theme and layout ([6ded863](https://github.com/MarcScheib/eam-js/commit/6ded863c362ad74bbf467dd8da8af8e5be8af8cf))
+* **projects:** add feature shell ([6f1a04d](https://github.com/MarcScheib/eam-js/commit/6f1a04dea12fa23915f82b04586e32819a24c21a))
+
+
+
