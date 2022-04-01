@@ -2,6 +2,7 @@
 @use './heading/heading-theme' as heading;
 @use './label/label-theme' as label;
 @use './navigation/navigation-theme' as navigation;
+@use './skeleton/skeleton-theme';
 @use './text-editor/text-editor-theme' as text-editor;
 
 @mixin theme($theme) {
@@ -9,5 +10,6 @@
   @include heading.theme($theme);
   @include label.theme($theme);
   @include navigation.theme($theme);
+  @include skeleton-theme.theme($theme);
   @include text-editor.theme($theme);
 }

@@ -1,0 +1,112 @@
+.eamx-skeleton {
+  --eamx-skeleton-speed: 1500ms;
+  border-radius: 4px;
+
+  &--anim {
+    cursor: wait;
+  }
+
+  /*
+    maintain size even with border
+    for types that have height specified
+   */
+  box-sizing: border-box;
+
+  &:before {
+    content: '\00a0';
+  }
+
+  &--type {
+    &-text {
+      transform: scale(1, 0.5);
+    }
+
+    &-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+
+    &-circle,
+    &-eamx-avatar {
+      height: 48px;
+      width: 48px;
+      border-radius: 50%;
+    }
+
+    &-eamx-btn {
+      width: 90px;
+      height: 36px;
+    }
+
+    &-eamx-badge {
+      width: 70px;
+      height: 16px;
+    }
+
+    &-eamx-chip {
+      width: 90px;
+      height: 28px;
+      border-radius: 16px;
+    }
+
+    &-eamx-toolbar {
+      height: 50px;
+    }
+
+    &-eamx-checkbox,
+    &-eamx-radio {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    &-eamx-toggle {
+      width: 56px;
+      height: 40px;
+      border-radius: 7px;
+    }
+
+    &-eamx-slider,
+    &-eamx-range {
+      height: 40px;
+    }
+
+    &-eamx-input {
+      height: 56px;
+    }
+  }
+
+  &--square {
+    border-radius: 0;
+  }
+
+  &--anim-wave {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+
+    &:after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 0;
+    }
+  }
+
+  &--anim-wave:after {
+    animation: eamx-skeleton--wave var(--eamx-skeleton-speed) linear 0.5s infinite;
+  }
+}
+
+@keyframes eamx-skeleton--wave {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
