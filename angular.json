@@ -988,38 +988,6 @@
         }
       },
       "tags": ["type:ui"]
-    },
-    "utilities": {
-      "projectType": "library",
-      "root": "libs/utilities",
-      "sourceRoot": "libs/utilities/src",
-      "prefix": "",
-      "architect": {
-        "lint": {
-          "builder": "@nrwl/linter:eslint",
-          "options": {
-            "lintFilePatterns": [
-              "libs/utilities/src/**/*.ts",
-              "libs/utilities/src/**/*.html"
-            ]
-          },
-          "outputs": ["{options.outputFile}"]
-        },
-        "test": {
-          "builder": "@nrwl/jest:jest",
-          "options": {
-            "jestConfig": "libs/utilities/jest.config.js",
-            "passWithNoTests": true
-          },
-          "outputs": ["coverage/libs/utilities"]
-        }
-      },
-      "schematics": {
-        "@nrwl/angular:component": {
-          "styleext": "scss"
-        }
-      },
-      "tags": ["type:util"]
     }
   }
 }
