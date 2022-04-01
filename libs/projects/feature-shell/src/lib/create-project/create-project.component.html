@@ -6,7 +6,7 @@
 <mat-card class="wrapper-content">
   <mat-card-content>
     <form class="w-100" [formGroup]="createProjectForm" (ngSubmit)="create()">
-      <p *ngIf="error$ | async as error" class="mat-text warn">
+      <p *ngIf="error$ | async as error" class="mat-text-warn">
         {{ error }}
       </p>
 

@@ -7,15 +7,15 @@
   $warn: map.get($theme, warn);
 
   .mat-text {
-    &.primary {
+    &-primary {
       color: mat.get-color-from-palette($primary);
     }
 
-    &.accent {
+    &-accent {
       color: mat.get-color-from-palette($accent);
     }
 
-    &.warn {
+    &-warn {
       color: mat.get-color-from-palette($warn);
     }
   }
