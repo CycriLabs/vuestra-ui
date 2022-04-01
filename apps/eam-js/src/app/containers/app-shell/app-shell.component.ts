@@ -3,7 +3,6 @@ import {
   Component,
   HostListener,
   OnInit,
-  ViewEncapsulation,
 } from '@angular/core';
 import { AuthFacade } from '@eam-js/auth/data-access';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
@@ -15,7 +14,6 @@ import { AppFacade } from '@eam-js/core';
   templateUrl: './app-shell.component.html',
   styleUrls: ['./app-shell.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.None,
 })
 export class AppShellComponent implements OnInit {
   loggedIn$ = this.authFacade.loggedIn$;
