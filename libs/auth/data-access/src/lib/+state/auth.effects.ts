@@ -55,6 +55,7 @@ export class AuthEffects implements OnInitEffects {
   loadUser$ = createEffect(() =>
     this.actions$.pipe(
       ofType(loadTokenAction),
+      filter(({ token }) => !!token),
       switchMap(() =>
         this.authService.readUser().pipe(
           map(user => setLoggedInUserAction({ user })),

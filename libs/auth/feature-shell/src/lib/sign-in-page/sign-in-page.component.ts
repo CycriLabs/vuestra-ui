@@ -6,6 +6,7 @@ import { AuthFacade, SignInData } from '@eam-js/auth/data-access';
   templateUrl: './sign-in-page.component.html',
   styleUrls: ['./sign-in-page.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'p-3' },
 })
 export class SignInPageComponent {
   loading$ = this.authFacade.loading$;
