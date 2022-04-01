@@ -11,7 +11,6 @@ import { SignInData } from '@eam-js/auth/data-access';
 @Component({
   selector: 'sign-in-form',
   templateUrl: './sign-in-form.component.html',
-  styleUrls: ['./sign-in-form.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignInFormComponent {

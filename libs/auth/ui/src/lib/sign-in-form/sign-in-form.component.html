@@ -5,8 +5,8 @@
       {{ errorMessage }}
     </p>
 
-    <form class="form--full-width" [formGroup]="form" (ngSubmit)="onSubmit()">
-      <mat-form-field class="form--input-full-width">
+    <form class="w-100" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <mat-form-field class="w-100">
         <input
           matInput
           type="text"
@@ -15,7 +15,7 @@
           cdkFocusInitial
         />
       </mat-form-field>
-      <mat-form-field class="form--input-full-width">
+      <mat-form-field class="w-100">
         <input
           matInput
           type="password"

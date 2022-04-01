@@ -5,20 +5,16 @@
 
 <mat-card class="wrapper-content">
   <mat-card-content>
-    <form
-      class="form--full-width"
-      [formGroup]="createProjectForm"
-      (ngSubmit)="create()"
-    >
+    <form class="w-100" [formGroup]="createProjectForm" (ngSubmit)="create()">
       <p *ngIf="error$ | async as error" class="mat-text warn">
         {{ error }}
       </p>
 
-      <mat-form-field class="form--input-full-width">
+      <mat-form-field class="w-100">
         <input matInput type="text" placeholder="Name" formControlName="name" />
       </mat-form-field>
 
-      <mat-form-field class="form--input-full-width">
+      <mat-form-field class="w-100">
         <mat-label>Type</mat-label>
         <input
           matInput
