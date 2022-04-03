@@ -1,5 +1,5 @@
 import { ProjectType } from '@eam-js/projects/api';
-import { CrudValidationGroups } from '@nestjsx/crud';
+import { CrudValidationGroups } from '@rewiko/crud';
 import {
   IsBoolean,
   IsDefined,

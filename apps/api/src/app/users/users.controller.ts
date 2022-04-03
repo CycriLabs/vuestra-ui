@@ -1,6 +1,6 @@
 import { Controller } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
-import { Crud } from '@nestjsx/crud';
+import { Crud } from '@rewiko/crud';
 import { serialize } from './response';
 import { UserDtoImpl } from './response/user.dto';
 import { UsersService } from './users.service';

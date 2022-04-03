@@ -8,7 +8,7 @@ import {
   Override,
   ParsedBody,
   ParsedRequest,
-} from '@nestjsx/crud';
+} from '@rewiko/crud';
 import { JWTGuard } from '../auth/jwt.guard';
 import { User } from '../users/user.entity';
 import { dto } from './dto';

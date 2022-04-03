@@ -1,4 +1,4 @@
-import { SerializeOptions } from '@nestjsx/crud';
+import { SerializeOptions } from '@rewiko/crud';
 import { IssueDtoImpl } from './issue.dto';
 
 export { IssueDtoImpl };
