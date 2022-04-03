@@ -1,4 +1,4 @@
-import { DtoOptions } from '@nestjsx/crud';
+import { DtoOptions } from '@rewiko/crud';
 import { CreateProjectDto } from './create-project.dto';
 import { UpdateProjectDto } from './update-project.dto';
 

@@ -1,4 +1,4 @@
-import { SerializeOptions } from '@nestjsx/crud';
+import { SerializeOptions } from '@rewiko/crud';
 import { UserDtoImpl } from './user.dto';
 
 export const serialize: SerializeOptions = {
