@@ -14,7 +14,9 @@
             "outputPath": "dist/apps/api",
             "main": "apps/api/src/main.ts",
             "tsConfig": "apps/api/tsconfig.app.json",
-            "assets": ["apps/api/src/assets"],
+            "assets": [
+              "apps/api/src/assets"
+            ],
             "buildLibsFromSource": true
           },
           "configurations": {
@@ -38,7 +40,9 @@
               ]
             }
           },
-          "outputs": ["{options.outputPath}"]
+          "outputs": [
+            "{options.outputPath}"
+          ]
         },
         "serve": {
           "builder": "@nrwl/node:node",
@@ -62,7 +66,9 @@
               "apps/api/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -70,10 +76,14 @@
             "jestConfig": "apps/api/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/apps/api"]
+          "outputs": [
+            "coverage/apps/api"
+          ]
         }
       },
-      "tags": ["type:app"]
+      "tags": [
+        "type:app"
+      ]
     },
     "auth-api": {
       "projectType": "library",
@@ -89,7 +99,9 @@
               "libs/auth/api/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -97,7 +109,9 @@
             "jestConfig": "libs/auth/api/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/auth/api"]
+          "outputs": [
+            "coverage/libs/auth/api"
+          ]
         }
       },
       "schematics": {
@@ -105,7 +119,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:api"]
+      "tags": [
+        "type:api"
+      ]
     },
     "auth-data-access": {
       "projectType": "library",
@@ -121,7 +137,9 @@
               "libs/auth/data-access/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -129,7 +147,9 @@
             "jestConfig": "libs/auth/data-access/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/auth/data-access"]
+          "outputs": [
+            "coverage/libs/auth/data-access"
+          ]
         }
       },
       "schematics": {
@@ -137,7 +157,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:data-access"]
+      "tags": [
+        "type:data-access"
+      ]
     },
     "auth-feature-shell": {
       "projectType": "library",
@@ -153,7 +175,9 @@
               "libs/auth/feature-shell/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -161,7 +185,9 @@
             "jestConfig": "libs/auth/feature-shell/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/auth/feature-shell"]
+          "outputs": [
+            "coverage/libs/auth/feature-shell"
+          ]
         }
       },
       "schematics": {
@@ -169,7 +195,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:feature"]
+      "tags": [
+        "type:feature"
+      ]
     },
     "auth-ui": {
       "projectType": "library",
@@ -185,7 +213,9 @@
               "libs/auth/ui/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -193,7 +223,9 @@
             "jestConfig": "libs/auth/ui/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/auth/ui"]
+          "outputs": [
+            "coverage/libs/auth/ui"
+          ]
         }
       },
       "schematics": {
@@ -201,7 +233,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:ui"]
+      "tags": [
+        "type:ui"
+      ]
     },
     "common-http": {
       "projectType": "library",
@@ -211,7 +245,9 @@
       "architect": {
         "test": {
           "builder": "@nrwl/jest:jest",
-          "outputs": ["coverage/libs/common/http"],
+          "outputs": [
+            "coverage/libs/common/http"
+          ],
           "options": {
             "jestConfig": "libs/common/http/jest.config.js",
             "passWithNoTests": true
@@ -237,7 +273,9 @@
       "architect": {
         "test": {
           "builder": "@nrwl/jest:jest",
-          "outputs": ["coverage/libs/common/logging"],
+          "outputs": [
+            "coverage/libs/common/logging"
+          ],
           "options": {
             "jestConfig": "libs/common/logging/jest.config.js",
             "passWithNoTests": true
@@ -263,7 +301,9 @@
       "architect": {
         "test": {
           "builder": "@nrwl/jest:jest",
-          "outputs": ["coverage/libs/common/logging/testing"],
+          "outputs": [
+            "coverage/libs/common/logging/testing"
+          ],
           "options": {
             "jestConfig": "libs/common/logging/testing/jest.config.js",
             "passWithNoTests": true
@@ -289,7 +329,9 @@
       "architect": {
         "test": {
           "builder": "@nrwl/jest:jest",
-          "outputs": ["coverage/libs/common/time"],
+          "outputs": [
+            "coverage/libs/common/time"
+          ],
           "options": {
             "jestConfig": "libs/common/time/jest.config.js",
             "passWithNoTests": true
@@ -321,7 +363,9 @@
               "libs/components/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -329,7 +373,9 @@
             "jestConfig": "libs/components/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/components"]
+          "outputs": [
+            "coverage/libs/components"
+          ]
         }
       },
       "schematics": {
@@ -337,7 +383,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:ui"]
+      "tags": [
+        "type:ui"
+      ]
     },
     "core": {
       "projectType": "library",
@@ -353,7 +401,9 @@
               "libs/core/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -361,7 +411,9 @@
             "jestConfig": "libs/core/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/core"]
+          "outputs": [
+            "coverage/libs/core"
+          ]
         }
       },
       "schematics": {
@@ -369,7 +421,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:lib"]
+      "tags": [
+        "type:lib"
+      ]
     },
     "dashboard-feature-shell": {
       "projectType": "library",
@@ -385,7 +439,9 @@
               "libs/dashboard/feature-shell/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -393,7 +449,9 @@
             "jestConfig": "libs/dashboard/feature-shell/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/dashboard/feature-shell"]
+          "outputs": [
+            "coverage/libs/dashboard/feature-shell"
+          ]
         }
       },
       "schematics": {
@@ -401,7 +459,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:feature"]
+      "tags": [
+        "type:feature"
+      ]
     },
     "eam-js": {
       "projectType": "application",
@@ -422,7 +482,10 @@
             "main": "apps/eam-js/src/main.ts",
             "polyfills": "apps/eam-js/src/polyfills.ts",
             "tsConfig": "apps/eam-js/tsconfig.app.json",
-            "assets": ["apps/eam-js/src/favicon.ico", "apps/eam-js/src/assets"],
+            "assets": [
+              "apps/eam-js/src/favicon.ico",
+              "apps/eam-js/src/assets"
+            ],
             "styles": [
               "node_modules/modern-normalize/modern-normalize.css",
               "node_modules/material-design-icons-iconfont/dist/material-design-icons.css",
@@ -435,7 +498,9 @@
               }
             ],
             "stylePreprocessorOptions": {
-              "includePaths": ["libs/"]
+              "includePaths": [
+                "libs/"
+              ]
             },
             "scripts": [],
             "vendorChunk": true,
@@ -489,7 +554,9 @@
               ]
             }
           },
-          "outputs": ["{options.outputPath}"]
+          "outputs": [
+            "{options.outputPath}"
+          ]
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
@@ -517,7 +584,9 @@
               "apps/eam-js/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -525,10 +594,14 @@
             "jestConfig": "apps/eam-js/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/apps/eam-js"]
+          "outputs": [
+            "coverage/apps/eam-js"
+          ]
         }
       },
-      "tags": ["type:app"]
+      "tags": [
+        "type:app"
+      ]
     },
     "issues-api": {
       "projectType": "library",
@@ -538,7 +611,9 @@
       "architect": {
         "test": {
           "builder": "@nrwl/jest:jest",
-          "outputs": ["coverage/libs/issues/api"],
+          "outputs": [
+            "coverage/libs/issues/api"
+          ],
           "options": {
             "jestConfig": "libs/issues/api/jest.config.js",
             "passWithNoTests": true
@@ -564,7 +639,9 @@
       "architect": {
         "test": {
           "builder": "@nrwl/jest:jest",
-          "outputs": ["coverage/libs/issues/data-access"],
+          "outputs": [
+            "coverage/libs/issues/data-access"
+          ],
           "options": {
             "jestConfig": "libs/issues/data-access/jest.config.js",
             "passWithNoTests": true
@@ -590,7 +667,9 @@
       "architect": {
         "test": {
           "builder": "@nrwl/jest:jest",
-          "outputs": ["coverage/libs/issues/feature-shell"],
+          "outputs": [
+            "coverage/libs/issues/feature-shell"
+          ],
           "options": {
             "jestConfig": "libs/issues/feature-shell/jest.config.js",
             "passWithNoTests": true
@@ -616,7 +695,9 @@
       "architect": {
         "test": {
           "builder": "@nrwl/jest:jest",
-          "outputs": ["coverage/libs/issues/shared"],
+          "outputs": [
+            "coverage/libs/issues/shared"
+          ],
           "options": {
             "jestConfig": "libs/issues/shared/jest.config.js",
             "passWithNoTests": true
@@ -648,7 +729,9 @@
               "libs/projects/api/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -656,10 +739,14 @@
             "jestConfig": "libs/projects/api/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/projects/api"]
+          "outputs": [
+            "coverage/libs/projects/api"
+          ]
         }
       },
-      "tags": ["type:api"]
+      "tags": [
+        "type:api"
+      ]
     },
     "projects-data-access": {
       "projectType": "library",
@@ -675,7 +762,9 @@
               "libs/projects/data-access/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -683,7 +772,9 @@
             "jestConfig": "libs/projects/data-access/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/projects/data-access"]
+          "outputs": [
+            "coverage/libs/projects/data-access"
+          ]
         }
       },
       "schematics": {
@@ -691,7 +782,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:data-access"]
+      "tags": [
+        "type:data-access"
+      ]
     },
     "projects-feature-shell": {
       "projectType": "library",
@@ -707,7 +800,9 @@
               "libs/projects/feature-shell/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -715,7 +810,9 @@
             "jestConfig": "libs/projects/feature-shell/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/projects/feature-shell"]
+          "outputs": [
+            "coverage/libs/projects/feature-shell"
+          ]
         }
       },
       "schematics": {
@@ -723,7 +820,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:feature"]
+      "tags": [
+        "type:feature"
+      ]
     },
     "projects-ui": {
       "projectType": "library",
@@ -739,7 +838,9 @@
               "libs/projects/ui/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -747,7 +848,9 @@
             "jestConfig": "libs/projects/ui/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/projects/ui"]
+          "outputs": [
+            "coverage/libs/projects/ui"
+          ]
         }
       },
       "schematics": {
@@ -755,7 +858,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:ui"]
+      "tags": [
+        "type:ui"
+      ]
     },
     "settings-feature-shell": {
       "projectType": "library",
@@ -771,7 +876,9 @@
               "libs/settings/feature-shell/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -779,7 +886,9 @@
             "jestConfig": "libs/settings/feature-shell/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/settings/feature-shell"]
+          "outputs": [
+            "coverage/libs/settings/feature-shell"
+          ]
         }
       },
       "schematics": {
@@ -787,7 +896,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:feature"]
+      "tags": [
+        "type:feature"
+      ]
     },
     "tickets-api": {
       "projectType": "library",
@@ -797,7 +908,9 @@
       "architect": {
         "test": {
           "builder": "@nrwl/jest:jest",
-          "outputs": ["coverage/libs/tickets/api"],
+          "outputs": [
+            "coverage/libs/tickets/api"
+          ],
           "options": {
             "jestConfig": "libs/tickets/api/jest.config.js",
             "passWithNoTests": true
@@ -823,7 +936,9 @@
       "architect": {
         "test": {
           "builder": "@nrwl/jest:jest",
-          "outputs": ["coverage/libs/tickets/data-access"],
+          "outputs": [
+            "coverage/libs/tickets/data-access"
+          ],
           "options": {
             "jestConfig": "libs/tickets/data-access/jest.config.js",
             "passWithNoTests": true
@@ -849,7 +964,9 @@
       "architect": {
         "test": {
           "builder": "@nrwl/jest:jest",
-          "outputs": ["coverage/libs/tickets/feature-shell"],
+          "outputs": [
+            "coverage/libs/tickets/feature-shell"
+          ],
           "options": {
             "jestConfig": "libs/tickets/feature-shell/jest.config.js",
             "passWithNoTests": true
@@ -881,7 +998,9 @@
               "libs/users/api/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -889,7 +1008,9 @@
             "jestConfig": "libs/users/api/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/users/api"]
+          "outputs": [
+            "coverage/libs/users/api"
+          ]
         }
       },
       "schematics": {
@@ -897,7 +1018,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:api"]
+      "tags": [
+        "type:api"
+      ]
     },
     "users-data-access": {
       "projectType": "library",
@@ -907,7 +1030,9 @@
       "architect": {
         "test": {
           "builder": "@nrwl/jest:jest",
-          "outputs": ["coverage/libs/users/data-access"],
+          "outputs": [
+            "coverage/libs/users/data-access"
+          ],
           "options": {
             "jestConfig": "libs/users/data-access/jest.config.js",
             "passWithNoTests": true
@@ -939,7 +1064,9 @@
               "libs/users/feature-shell/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -947,7 +1074,9 @@
             "jestConfig": "libs/users/feature-shell/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/users/feature-shell"]
+          "outputs": [
+            "coverage/libs/users/feature-shell"
+          ]
         }
       },
       "schematics": {
@@ -955,7 +1084,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:feature"]
+      "tags": [
+        "type:feature"
+      ]
     },
     "users-ui": {
       "projectType": "library",
@@ -971,7 +1102,9 @@
               "libs/users/ui/src/**/*.html"
             ]
           },
-          "outputs": ["{options.outputFile}"]
+          "outputs": [
+            "{options.outputFile}"
+          ]
         },
         "test": {
           "builder": "@nrwl/jest:jest",
@@ -979,7 +1112,9 @@
             "jestConfig": "libs/users/ui/jest.config.js",
             "passWithNoTests": true
           },
-          "outputs": ["coverage/libs/users/ui"]
+          "outputs": [
+            "coverage/libs/users/ui"
+          ]
         }
       },
       "schematics": {
@@ -987,7 +1122,9 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:ui"]
+      "tags": [
+        "type:ui"
+      ]
     }
   }
 }
