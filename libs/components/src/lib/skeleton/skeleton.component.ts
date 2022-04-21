@@ -56,6 +56,7 @@ export class SkeletonComponent implements OnChanges {
   @Input() size?: string;
   @Input() width?: string;
   @Input() height?: string;
+  @Input() className?: string;
 
   style = {};
   classes = {
@@ -65,6 +66,7 @@ export class SkeletonComponent implements OnChanges {
     [`eamx-skeleton--anim-${this.animation}`]: this.animation !== 'none',
     ['eamx-skeleton--square']: this.square === true,
     ['eamx-skeleton--bordered']: this.bordered === true,
+    [`${this.className}`]: !!this.className,
   };
 
   ngOnChanges({
@@ -75,27 +77,35 @@ export class SkeletonComponent implements OnChanges {
     animation,
     square,
     bordered,
+    className,
   }: SimpleChanges): void {
     if (size || width || height) {
-      const calculatedSize =
-        this.size !== void 0
-          ? [this.size, this.size]
-          : [this.width, this.height];
-      this.style = {
-        width: calculatedSize[0],
-        height: calculatedSize[1],
-      };
+      this.updateStyle();
     }
 
-    if (type || animation || square || bordered) {
-      this.classes = {
-        ['eamx-skeleton']: true,
-        [`eamx-skeleton--type-${this.type}`]: true,
-        [`eamx-skeleton--anim`]: this.animation !== 'none',
-        [`eamx-skeleton--anim-${this.animation}`]: this.animation !== 'none',
-        ['eamx-skeleton--square']: this.square === true,
-        ['eamx-skeleton--bordered']: this.bordered === true,
-      };
+    if (type || animation || square || bordered || className) {
+      this.updateClasses();
     }
+  }
+
+  updateStyle() {
+    const calculatedSize =
+      this.size !== void 0 ? [this.size, this.size] : [this.width, this.height];
+    this.style = {
+      width: calculatedSize[0],
+      height: calculatedSize[1],
+    };
+  }
+
+  updateClasses() {
+    this.classes = {
+      ['eamx-skeleton']: true,
+      [`eamx-skeleton--type-${this.type}`]: true,
+      [`eamx-skeleton--anim`]: this.animation !== 'none',
+      [`eamx-skeleton--anim-${this.animation}`]: this.animation !== 'none',
+      ['eamx-skeleton--square']: this.square === true,
+      ['eamx-skeleton--bordered']: this.bordered === true,
+      [`${this.className}`]: !!this.className,
+    };
   }
 }
