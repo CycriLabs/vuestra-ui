@@ -1,27 +1,27 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { Logger } from '@eam-js/common/logging';
 import {
   ConfirmationDialogComponent,
   ConfirmationDialogData,
 } from '@eam-js/components/confirmation-dialog';
 import { ProjectDto } from '@eam-js/projects/api';
-import { ProjectsApiService } from '@eam-js/projects/data-access';
-import { BehaviorSubject, exhaustMap, filter } from 'rxjs';
+import { filter } from 'rxjs';
+import { ProjectOverviewStore } from './project-overview.store';
 
 @Component({
   selector: 'project-overview',
   templateUrl: './project-overview.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [ProjectOverviewStore],
 })
 export class ProjectOverviewComponent implements OnInit {
-  projects$ = new BehaviorSubject<ProjectDto[]>([]);
-  loading$ = new BehaviorSubject<boolean>(false);
+  projects$ = this.store.projects$;
+  loading$ = this.store.loading$;
+  loaded$ = this.store.loaded$;
 
   constructor(
     private readonly dialogSvc: MatDialog,
-    private readonly projectsApiService: ProjectsApiService,
-    private readonly logger: Logger
+    private readonly store: ProjectOverviewStore
   ) {}
 
   ngOnInit() {
@@ -33,24 +33,7 @@ export class ProjectOverviewComponent implements OnInit {
   }
 
   onSearch(value?: string) {
-    this.projectsApiService
-      .read({
-        ...(value
-          ? {
-              filter: [
-                {
-                  field: 'name',
-                  operator: '$cont',
-                  value,
-                },
-              ],
-            }
-          : {}),
-      })
-      .subscribe({
-        next: entities => this.projects$.next(entities.data),
-        error: err => this.logger.error(err),
-      });
+    this.store.search$(value || '');
   }
 
   onDelete(project: ProjectDto) {
@@ -65,13 +48,7 @@ export class ProjectOverviewComponent implements OnInit {
         }
       )
       .afterClosed()
-      .pipe(
-        filter(confirmed => !!confirmed),
-        exhaustMap(() => this.projectsApiService.delete(project.id))
-      )
-      .subscribe({
-        next: () => this.onRefresh(),
-        error: err => this.logger.error(err),
-      });
+      .pipe(filter(confirmed => !!confirmed))
+      .subscribe(() => this.store.delete$(project));
   }
 }

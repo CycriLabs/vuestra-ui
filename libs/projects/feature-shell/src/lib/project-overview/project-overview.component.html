@@ -16,6 +16,7 @@
     ></project-search>
     <project-list
       [loading]="(loading$ | async) ?? false"
+      [loaded]="(loaded$ | async) ?? false"
       [projects]="(projects$ | async) ?? []"
       (delete)="onDelete($event)"
     ></project-list>

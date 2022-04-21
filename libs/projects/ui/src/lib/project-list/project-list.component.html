@@ -1,7 +1,10 @@
-<div *ngIf="projects?.length; else noProjects">
-  <eamx-loading-indicator [loading]="loading"></eamx-loading-indicator>
-
-  <table mat-table [dataSource]="projects" class="project-table">
+<ng-container *ngIf="!loaded || !!projects?.length; else noProjects">
+  <table
+    *eamxSkeleton="loading; repeat: 4; className: 'mb-2'; height: '36px'"
+    mat-table
+    [dataSource]="projects"
+    class="project-table"
+  >
     <ng-container matColumnDef="ative">
       <td mat-cell *matCellDef="let element">
         <project-status [active]="element.isActive"></project-status>
@@ -37,7 +40,7 @@
 
     <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
   </table>
-</div>
+</ng-container>
 
 <ng-template #noProjects>
   <p>There are no projects available.</p>

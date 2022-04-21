@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
+import { ToastModule } from '@eam-js/components/toast';
 import { ProjectListModule } from '@eam-js/projects/ui';
 import { ProjectOverviewComponent } from './project-overview.component';
 import { ProjectSearchModule } from './project-search/project-search.module';
@@ -21,6 +22,7 @@ import { ProjectSearchModule } from './project-search/project-search.module';
     MatIconModule,
     BreadcrumbModule,
     HeadingModule,
+    ToastModule,
     ProjectSearchModule,
     ProjectListModule,
   ],
