@@ -1,0 +1,33 @@
+import { Directive, Input, Renderer2 } from '@angular/core';
+import { MatButton } from '@angular/material/button';
+
+const LOADING_CLASS = 'snx-loading-button';
+
+@Directive({
+  selector: `button[mat-button][loading],
+    button[mat-raised-button][loading],
+    button[mat-stroked-button][loading]`,
+})
+export class LoadingButtonDirective {
+  @Input() set loading(value: boolean) {
+    this._setState(value);
+  }
+
+  constructor(
+    private readonly matButton: MatButton,
+    private readonly renderer: Renderer2
+  ) {}
+
+  private _setState(isLoading: boolean) {
+    if (!this.matButton) {
+      return;
+    }
+    const nativeElement = this.matButton._elementRef.nativeElement;
+    this.matButton.disabled = isLoading;
+    if (isLoading) {
+      this.renderer.addClass(nativeElement, LOADING_CLASS);
+    } else {
+      this.renderer.removeClass(nativeElement, LOADING_CLASS);
+    }
+  }
+}
