@@ -28,7 +28,10 @@ export const authFeature = createFeature({
   reducer: createReducer<State>(
     initialState,
     on(loadTokenAction, (state, { token }): State => ({ ...state, token })),
-    on(signInAction, (state): State => ({ ...state, loading: true })),
+    on(
+      signInAction,
+      (state): State => ({ ...state, error: null, loading: true })
+    ),
     on(
       signInSuccessAction,
       (_, { token }): State => ({
