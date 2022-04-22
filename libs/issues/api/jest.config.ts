@@ -1,6 +1,6 @@
 module.exports = {
-  displayName: 'issues-data-access',
-  preset: '../../../jest.preset.js',
+  displayName: 'issues-api',
+
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
   globals: {
     'ts-jest': {
@@ -8,7 +8,7 @@ module.exports = {
       stringifyContentPathRegex: '\\.(html|svg)$',
     },
   },
-  coverageDirectory: '../../../coverage/libs/issues/data-access',
+  coverageDirectory: '../../../coverage/libs/issues/api',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': 'jest-preset-angular',
   },
@@ -18,4 +18,5 @@ module.exports = {
     'jest-preset-angular/build/serializers/ng-snapshot',
     'jest-preset-angular/build/serializers/html-comment',
   ],
+  preset: '..\\..\\..\\jest.preset.ts',
 };

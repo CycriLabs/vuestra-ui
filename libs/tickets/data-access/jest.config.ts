@@ -1,23 +1,21 @@
 module.exports = {
-  preset: '../../../jest.preset.js',
-  coverageDirectory: '../../../coverage/libs/auth/feature-shell',
+  displayName: 'tickets-data-access',
 
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
   globals: {
     'ts-jest': {
-      stringifyContentPathRegex: '\\.(html|svg)$',
-
       tsconfig: '<rootDir>/tsconfig.spec.json',
+      stringifyContentPathRegex: '\\.(html|svg)$',
     },
   },
-  displayName: 'auth-feature-shell',
+  coverageDirectory: '../../../coverage/libs/tickets/data-access',
+  transform: {
+    '^.+\\.(ts|js|html)$': 'jest-preset-angular',
+  },
   snapshotSerializers: [
     'jest-preset-angular/build/serializers/no-ng-attributes',
     'jest-preset-angular/build/serializers/ng-snapshot',
     'jest-preset-angular/build/serializers/html-comment',
   ],
-  transform: {
-    '^.+.(ts|mjs|js|html)$': 'jest-preset-angular',
-  },
-  transformIgnorePatterns: ['node_modules/(?!.*.mjs$)'],
+  preset: '..\\..\\..\\jest.preset.ts',
 };

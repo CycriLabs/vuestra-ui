@@ -1,6 +1,5 @@
 module.exports = {
-  preset: '../../../jest.preset.js',
-  coverageDirectory: '../../../coverage/libs/users/feature-shell',
+  coverageDirectory: '../../../coverage/libs/auth/ui',
 
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
   globals: {
@@ -10,7 +9,7 @@ module.exports = {
       tsconfig: '<rootDir>/tsconfig.spec.json',
     },
   },
-  displayName: 'users-feature-shell',
+  displayName: 'auth-ui',
   snapshotSerializers: [
     'jest-preset-angular/build/serializers/no-ng-attributes',
     'jest-preset-angular/build/serializers/ng-snapshot',
@@ -20,4 +19,5 @@ module.exports = {
     '^.+.(ts|mjs|js|html)$': 'jest-preset-angular',
   },
   transformIgnorePatterns: ['node_modules/(?!.*.mjs$)'],
+  preset: '..\\..\\..\\jest.preset.ts',
 };
