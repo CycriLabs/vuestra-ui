@@ -7,6 +7,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { AutofocusModule } from '@eam-js/components/autofocus';
+import { LoadingButtonModule } from '@eam-js/components/loading-button';
 import { NotificationModule } from '@eam-js/components/notification';
 import { SignInFormComponent } from './sign-in-form.component';
 
@@ -20,6 +21,7 @@ import { SignInFormComponent } from './sign-in-form.component';
     MatFormFieldModule,
     MatInputModule,
     AutofocusModule,
+    LoadingButtonModule,
     NotificationModule,
   ],
   declarations: [SignInFormComponent],
