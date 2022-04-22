@@ -28,8 +28,8 @@ export class ProjectOverviewComponent implements OnInit {
     this.onSearch();
   }
 
-  onRefresh() {
-    this.onSearch();
+  onRefresh(value?: string) {
+    this.onSearch(value);
   }
 
   onSearch(value?: string) {
