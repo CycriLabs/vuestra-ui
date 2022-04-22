@@ -4,6 +4,8 @@ import { ModuleRegistry } from '@ag-grid-community/core';
 import { InfiniteRowModelModule } from '@ag-grid-community/infinite-row-model';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { LinkComponent } from './components/link.component';
 import { DataGridBuilderService } from './data-grid-builder.service';
 import { DataGridComponent } from './data-grid.component';
 
@@ -13,8 +15,8 @@ ModuleRegistry.registerModules([
 ]);
 
 @NgModule({
-  imports: [CommonModule, AgGridModule],
-  declarations: [DataGridComponent],
+  imports: [CommonModule, RouterModule, AgGridModule],
+  declarations: [LinkComponent, DataGridComponent],
   exports: [DataGridComponent],
   providers: [DataGridBuilderService],
 })

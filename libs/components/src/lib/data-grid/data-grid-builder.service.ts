@@ -2,6 +2,7 @@ import { formatDate as ngFormatDate } from '@angular/common';
 import { Injectable } from '@angular/core';
 import { CollectionDto, CollectionRequestDto } from '@eam-js/common/http';
 import { Observable } from 'rxjs';
+import { LinkComponent } from './components/link.component';
 import {
   ColDef,
   IDatasource,
@@ -82,6 +83,22 @@ export class DataGridBuilderService<T> {
       ...this.simple(field, headerName),
       filter: 'agDateColumnFilter',
       valueFormatter: formatDate,
+    };
+  }
+
+  link<K extends keyof T & string>(
+    field: K,
+    headerName: string,
+    linkCreator?: (row: any) => string,
+    blank?: boolean
+  ): ColDef {
+    return {
+      ...this.simple(field, headerName),
+      cellRenderer: LinkComponent,
+      cellRendererParams: {
+        linkCreator,
+        blank,
+      },
     };
   }
 }

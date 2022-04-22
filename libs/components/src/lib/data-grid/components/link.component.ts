@@ -1,0 +1,25 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ICellRendererAngularComp, ICellRendererParams } from '../interfaces';
+
+@Component({
+  template: `<a [routerLink]="link">{{ value }}</a>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class LinkComponent implements ICellRendererAngularComp {
+  value = '';
+  link = '';
+
+  agInit(
+    params: ICellRendererParams & {
+      linkCreator?: (row: any) => string;
+    }
+  ): void {
+    this.value = params?.value ?? '';
+    this.link =
+      params.linkCreator && params.data ? params.linkCreator(params.data) : '';
+  }
+
+  refresh(): boolean {
+    return false;
+  }
+}

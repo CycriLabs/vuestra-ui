@@ -8,6 +8,7 @@ export {
 } from '@ag-grid-community/angular';
 export {
   ColDef,
+  ICellRendererParams,
   IDatasource,
   IGetRowsParams,
   ValueFormatterParams,
