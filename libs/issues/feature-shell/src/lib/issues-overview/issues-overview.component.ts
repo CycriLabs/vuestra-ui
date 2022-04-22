@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ColDef, DataGridBuilderService } from '@eam-js/components/data-grid';
+import { DataGridBuilderService } from '@eam-js/components/data-grid';
 import { IssueDto } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
 
@@ -9,7 +9,7 @@ import { IssuesApiService } from '@eam-js/issues/data-access';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssuesOverviewComponent {
-  columnDefs: ColDef[] = this.dataGridBuilderService.model(
+  columnDefs = this.dataGridBuilderService.model(
     this.dataGridBuilderService.simple('title', 'Title'),
     this.dataGridBuilderService.date('createdAt', 'Created'),
     this.dataGridBuilderService.date('updatedAt', 'Updated'),
