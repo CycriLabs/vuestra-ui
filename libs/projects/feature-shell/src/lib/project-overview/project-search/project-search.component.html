@@ -13,9 +13,10 @@
   </mat-form-field>
   <button
     mat-stroked-button
+    eamxDebounceClick
     type="submit"
     color="primary"
-    (click)="onSearch(searchValue.value)"
+    (debounceClick)="onSearch(searchValue.value)"
   >
     <mat-icon>search</mat-icon> Search
   </button>
