@@ -7,7 +7,7 @@ import {
 import { IssueDto } from '@eam-js/issues/api';
 import { Observable } from 'rxjs';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class IssuesApiService {
   constructor(private readonly http: HttpClientService) {}
 
