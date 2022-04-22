@@ -6,6 +6,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { NotificationModule } from '@eam-js/components/notification';
 import { SignInFormComponent } from './sign-in-form.component';
 
 @NgModule({
@@ -17,6 +18,7 @@ import { SignInFormComponent } from './sign-in-form.component';
     MatCheckboxModule,
     MatFormFieldModule,
     MatInputModule,
+    NotificationModule,
   ],
   declarations: [SignInFormComponent],
   exports: [SignInFormComponent],
