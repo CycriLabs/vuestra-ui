@@ -1,8 +1,10 @@
 import { NgModule } from '@angular/core';
+import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
+import { HeadingModule } from '@eam-js/components/heading';
 import { ViewIssueComponent } from './view-issue.component';
 
 @NgModule({
-  imports: [],
+  imports: [BreadcrumbModule, HeadingModule],
   exports: [ViewIssueComponent],
   declarations: [ViewIssueComponent],
 })
