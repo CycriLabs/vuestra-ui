@@ -4,7 +4,46 @@
   as ag-grid;
 
 @mixin theme($theme) {
+  $primary: map.get($theme, primary);
+  $accent: map.get($theme, accent);
+  $warn: map.get($theme, warn);
+  $background: map.get($theme, background);
+  $foreground: map.get($theme, foreground);
+  $is-dark-theme: map.get($theme, is-dark);
+
+  $background-color: mat.get-color-from-palette($background, background);
+  $background-color-odd: mat.get-color-from-palette($background, hover, 0.03);
+  $background-color-hover: if($is-dark-theme, #454545, #d9d9d9);
+  $text-color: mat.get-color-from-palette($foreground, text);
+  $border-color: mat.get-color-from-palette($foreground, divider);
+  $selected-row: if(
+    $is-dark-theme,
+    mat.get-color-from-palette($primary, 600),
+    mat.get-color-from-palette($primary, 50)
+  );
+
+  $primary-color: mat.get-color-from-palette($primary);
+  $accent-color: mat.get-color-from-palette($accent);
+
   .ag-theme-material {
-    @include ag-grid.ag-theme-material();
+    @include ag-grid.ag-theme-material(
+      (
+        foreground-color: $text-color,
+        background-color: $background-color,
+        odd-row-background-color: $background-color-odd,
+        header-background-color: $background-color,
+        subheader-background-color: $background-color,
+        subheader-toolbar-background-color: $background-color,
+        control-panel-background-color: $background-color,
+        selected-row-background-color: $selected-row,
+        row-hover-color: $background-color-hover,
+        range-selection-border-color: $primary-color,
+        border-color: $border-color,
+        row-border-color: $border-color,
+        material-primary-color: $primary-color,
+        material-accent-color: $accent-color,
+        range-selection-highlight-color: $selected-row,
+      )
+    );
   }
 }
