@@ -6,9 +6,9 @@ import {
 } from '@angular/core';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'eamx-heading-title',
   templateUrl: 'heading-title.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-heading-title' },
   encapsulation: ViewEncapsulation.None,
 })
@@ -21,10 +21,10 @@ export class HeadingTitleComponent {}
 export class HeadingActionsDirective {}
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'eamx-heading',
   templateUrl: './heading.component.html',
   styleUrls: ['./heading.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-heading' },
   encapsulation: ViewEncapsulation.None,
 })
