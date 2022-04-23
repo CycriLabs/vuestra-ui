@@ -1,17 +1,17 @@
 import { Inject, Injectable } from '@angular/core';
+import { SignInData } from '@eam-js/auth/api';
 import { Store } from '@ngrx/store';
-import { AuthConfiguration, AUTH_CONFIG } from '../auth-config';
-import { SignInData } from '../sign-in-data';
-import { signInRedirectAction } from './auth-api.actions';
-import { signInAction } from './auth-page.actions';
-import { signOutAction } from './auth.action';
 import {
   selectError,
   selectLoading,
+  selectLoggedIn,
   selectToken,
   selectUser,
-} from './auth.reducer';
-import { selectLoggedIn } from './auth.selectors';
+  signInAction,
+  signInRedirectAction,
+  signOutAction,
+} from './+state';
+import { AuthConfiguration, AUTH_CONFIG } from './auth-config';
 
 @Injectable()
 export class AuthFacade {

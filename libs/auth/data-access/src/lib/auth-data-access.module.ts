@@ -3,13 +3,12 @@ import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { ModuleWithProviders, NgModule } from '@angular/core';
 import { EffectsModule } from '@ngrx/effects';
 import { StoreModule } from '@ngrx/store';
-import { AuthEffects } from './+state/auth.effects';
-import { AuthFacade } from './+state/auth.facade';
-import { authFeature } from './+state/auth.reducer';
+import { AuthEffects, authFeature } from './+state';
 import { AuthApiService } from './auth-api.service';
 import { AuthConfiguration, AUTH_CONFIG, defaultConfig } from './auth-config';
 import { AuthErrorInterceptor } from './auth-error.interceptor';
 import { AuthHeaderInterceptor } from './auth-header.interceptor';
+import { AuthFacade } from './auth.facade';
 
 @NgModule({
   imports: [
