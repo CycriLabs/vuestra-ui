@@ -227,7 +227,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:util"]
     },
     "common-logging": {
       "projectType": "library",
@@ -253,7 +253,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:util"]
     },
     "common-logging-testing": {
       "projectType": "library",
@@ -279,7 +279,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:util"]
     },
     "common-time": {
       "projectType": "library",
@@ -305,7 +305,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:util"]
     },
     "components": {
       "projectType": "library",
@@ -369,7 +369,7 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:lib"]
+      "tags": ["type:util"]
     },
     "dashboard-api": {
       "projectType": "library",
@@ -395,7 +395,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:api"]
     },
     "dashboard-data-access": {
       "projectType": "library",
@@ -421,7 +421,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:data-access"]
     },
     "dashboard-feature-shell": {
       "projectType": "library",
@@ -606,7 +606,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:api"]
     },
     "issues-data-access": {
       "projectType": "library",
@@ -632,7 +632,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:data-access"]
     },
     "issues-feature-shell": {
       "projectType": "library",
@@ -658,7 +658,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:feature"]
     },
     "issues-shared": {
       "projectType": "library",
@@ -684,7 +684,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:shared-feature"]
     },
     "projects-api": {
       "root": "libs/projects/api",
@@ -865,7 +865,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:api"]
     },
     "tickets-data-access": {
       "projectType": "library",
@@ -891,7 +891,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:data-access"]
     },
     "tickets-feature-shell": {
       "projectType": "library",
@@ -917,7 +917,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:feature"]
     },
     "users-api": {
       "projectType": "library",
@@ -975,7 +975,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:data-access"]
     },
     "users-feature-shell": {
       "projectType": "library",
@@ -1065,7 +1065,7 @@
           }
         }
       },
-      "tags": []
+      "tags": ["type:util"]
     }
   }
 }
