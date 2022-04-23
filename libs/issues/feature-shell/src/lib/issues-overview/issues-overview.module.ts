@@ -1,10 +1,21 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { DataGridModule } from '@eam-js/components/data-grid';
+import { HeadingModule } from '@eam-js/components/heading';
 import { IssuesOverviewComponent } from './issues-overview.component';
 
 @NgModule({
-  imports: [CommonModule, DataGridModule],
+  imports: [
+    CommonModule,
+    MatButtonModule,
+    MatIconModule,
+    BreadcrumbModule,
+    DataGridModule,
+    HeadingModule,
+  ],
   declarations: [IssuesOverviewComponent],
 })
 export class IssuesOverviewModule {}

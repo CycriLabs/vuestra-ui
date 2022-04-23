@@ -7,6 +7,7 @@ import { IssuesApiService } from '@eam-js/issues/data-access';
   selector: 'issues-overview',
   templateUrl: 'issues-overview.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'd-flex flex-column' },
 })
 export class IssuesOverviewComponent {
   columnDefs = this.dataGridBuilderService.model(
