@@ -7,7 +7,6 @@ import {
 import { AuthFacade } from '@eam-js/auth/data-access';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { NavigationFacade } from '@eam-js/components/navigation';
-import { AppFacade } from '@eam-js/core';
 
 @Component({
   selector: 'app-shell',
@@ -17,7 +16,6 @@ import { AppFacade } from '@eam-js/core';
 })
 export class AppShellComponent implements OnInit {
   loggedIn$ = this.authFacade.loggedIn$;
-  viewTitle$ = this.appFacade.viewTitle$;
   isSidenavOpen$ = this.navigationFacade.isSidenavOpen$;
   sideNavNodes$ = this.navigationFacade.sideNavNodes$;
   currentSideNavNode$ = this.navigationFacade.currentSideNavNode$;
@@ -26,7 +24,6 @@ export class AppShellComponent implements OnInit {
   private readonly sideBySideWidth = 992;
 
   constructor(
-    private readonly appFacade: AppFacade,
     private readonly authFacade: AuthFacade,
     private readonly navigationFacade: NavigationFacade,
     private readonly confirmationService: ConfirmationService
