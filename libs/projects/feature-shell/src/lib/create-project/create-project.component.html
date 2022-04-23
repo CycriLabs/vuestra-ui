@@ -3,12 +3,16 @@
   <eamx-breadcrumb></eamx-breadcrumb>
 </eamx-heading>
 
-<mat-card class="wrapper-content">
+<mat-card class="m-3">
   <mat-card-content>
     <form class="w-100" [formGroup]="createProjectForm" (ngSubmit)="create()">
-      <p *ngIf="error$ | async as error" class="mat-text-warn">
+      <eamx-notification
+        *ngIf="error$ | async as error"
+        class="mb-3"
+        type="error"
+      >
         {{ error }}
-      </p>
+      </eamx-notification>
 
       <mat-form-field class="w-100">
         <input matInput type="text" placeholder="Name" formControlName="name" />
@@ -37,14 +41,16 @@
         placeholder="Describe the project..."
       ></eamx-text-editor>
 
-      <button
-        type="submit"
-        mat-raised-button
-        color="primary"
-        [disabled]="loading$ | async"
-      >
-        Create Project
-      </button>
+      <div class="text-end">
+        <button
+          mat-raised-button
+          type="submit"
+          color="primary"
+          [disabled]="loading$ | async"
+        >
+          Create Project
+        </button>
+      </div>
     </form>
   </mat-card-content>
 </mat-card>

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { HttpError } from '@eam-js/common/http';
 import { ProjectDto, ProjectType } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
@@ -9,7 +10,6 @@ import { map, startWith } from 'rxjs/operators';
 @Component({
   selector: 'create-project',
   templateUrl: './create-project.component.html',
-  styleUrls: ['./create-project.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateProjectComponent {
@@ -47,7 +47,7 @@ export class CreateProjectComponent {
 
     this.projectsApiService.create(this.createProjectForm.value).subscribe({
       next: project => this._goToProject(project),
-      error: err => this.error$.next(getErrorMessage(err)),
+      error: (err: HttpError) => this.error$.next(err.message),
     });
   }
 
@@ -68,12 +68,4 @@ export class CreateProjectComponent {
       option => option.toLowerCase().indexOf(filterValue) === 0
     );
   }
-}
-
-function getErrorMessage(err: any): string {
-  if (err.message) {
-    return err.message;
-  }
-
-  return 'An error occurred.';
 }
