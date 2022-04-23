@@ -13,6 +13,14 @@
             "allow": [],
             "depConstraints": [
               {
+                "sourceTag": "type:app",
+                "notDependOnLibsWithTags": ["type:app"]
+              },
+              {
+                "sourceTag": "type:api",
+                "onlyDependOnLibsWithTags": ["type:api"]
+              },
+              {
                 "sourceTag": "type:data-access",
                 "onlyDependOnLibsWithTags": [
                   "type:api",
@@ -23,6 +31,18 @@
               {
                 "sourceTag": "type:feature",
                 "notDependOnLibsWithTags": ["type:app", "type:feature"]
+              },
+              {
+                "sourceTag": "type:shared-feature",
+                "notDependOnLibsWithTags": ["type:app", "type:feature"]
+              },
+              {
+                "sourceTag": "type:ui",
+                "onlyDependOnLibsWithTags": ["type:api", "type:ui", "type:util"]
+              },
+              {
+                "sourceTag": "type:util",
+                "onlyDependOnLibsWithTags": ["type:util"]
               },
               {
                 "sourceTag": "*",
