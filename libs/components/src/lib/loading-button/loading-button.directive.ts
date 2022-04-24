@@ -1,3 +1,4 @@
+import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { Directive, Input, Renderer2 } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 
@@ -9,8 +10,8 @@ const LOADING_CLASS = 'snx-loading-button';
     button[mat-stroked-button][loading]`,
 })
 export class LoadingButtonDirective {
-  @Input() set loading(value: boolean) {
-    this._setState(value);
+  @Input() set loading(value: boolean | null) {
+    this._setState(coerceBooleanProperty(value));
   }
 
   constructor(
