@@ -77,10 +77,7 @@ export class NavigationService {
       navigationViews.pipe(map(views => this.computeUrlToNavNodesMap(views))),
       this.location.currentPath,
     ]).pipe(
-      map(
-        ([navMap, url]) =>
-          navMap.get(url) || { '': { view: '', url: url, nodes: [] } }
-      ),
+      map(([navMap, url]) => this.findSelectedNode(navMap, url)),
       publishReplay(1)
     );
     (currentNodes as ConnectableObservable<CurrentNodes>).connect();
@@ -132,5 +129,26 @@ export class NavigationService {
       // add period if no trailing punctuation
       node.tooltip = title + (/[a-zA-Z0-9]$/.test(title) ? '.' : '');
     }
+  }
+
+  private findSelectedNode(
+    navMap: Map<string, CurrentNodes>,
+    url: string
+  ): CurrentNodes {
+    if (navMap.has(url)) {
+      return navMap.get(url)!;
+    }
+
+    const urlParts = url.split('/');
+    if (urlParts.length > 1) {
+      for (let i = urlParts.length - 1; i > 0; i--) {
+        const urlPrefix = urlParts.slice(0, i).join('/');
+        if (navMap.has(urlPrefix)) {
+          return navMap.get(urlPrefix)!;
+        }
+      }
+    }
+
+    return { '': { url, view: '', nodes: [] } };
   }
 }
