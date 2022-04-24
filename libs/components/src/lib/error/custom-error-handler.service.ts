@@ -22,5 +22,7 @@ export class CustomErrorHandler implements ErrorHandler {
         this.router.navigate(['error']);
       });
     }
+
+    console.error(error);
   }
 }

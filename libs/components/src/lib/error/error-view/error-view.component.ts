@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ErrorService } from '../error.service';
 
@@ -10,9 +11,16 @@ import { ErrorService } from '../error.service';
 export class ErrorViewComponent {
   errors$ = this.errorService.errors$;
 
-  constructor(private readonly errorService: ErrorService) {}
+  constructor(
+    private readonly errorService: ErrorService,
+    private readonly location: Location
+  ) {}
 
   onClearAll() {
     this.errorService.clearAll();
+  }
+
+  onGoBack() {
+    this.location.back();
   }
 }

@@ -8,5 +8,8 @@
   (clearAll)="onClearAll()"
 ></eamx-error-container>
 <div>
-  <a mat-raised-button color="primary" routerLink="/"> Take Me Home </a>
+  <a mat-stroked-button class="mr-3" color="primary" routerLink="/">
+    Take Me Home
+  </a>
+  <a mat-stroked-button color="primary" (click)="onGoBack()">Take Me Back</a>
 </div>
