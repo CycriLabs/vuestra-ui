@@ -4,14 +4,14 @@ import {
   CollectionRequestDto,
   HttpClientService,
 } from '@eam-js/common/http';
-import { ProjectDto } from '@eam-js/projects/api';
+import { CreateProjectDto, ProjectDto } from '@eam-js/projects/api';
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsApiService {
   constructor(private readonly http: HttpClientService) {}
 
-  create(project: ProjectDto): Observable<ProjectDto> {
+  create(project: CreateProjectDto): Observable<ProjectDto> {
     return this.http.post<ProjectDto>('projects', project);
   }
 
