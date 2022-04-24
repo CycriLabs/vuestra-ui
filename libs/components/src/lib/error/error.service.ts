@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Logger } from '@eam-js/common/logging';
 import { BehaviorSubject } from 'rxjs';
 import { ApplicationError } from './application-error';
 
@@ -8,6 +9,8 @@ const ERROR_CACHE_SIZE = 10;
 export class ErrorService {
   errors$ = new BehaviorSubject<ApplicationError[]>([]);
 
+  constructor(private readonly logger: Logger) {}
+
   log(error: any) {
     const applicationError = {
       timestamp: Date.now(),
@@ -15,7 +18,7 @@ export class ErrorService {
       error,
     };
 
-    console.error(applicationError);
+    this.logger.error(applicationError);
 
     this.errors$.next([
       applicationError,
