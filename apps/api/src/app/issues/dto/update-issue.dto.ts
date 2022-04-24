@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsOptional, IsString, MaxLength } from 'class-validator';
 
-export class UpdateIssueDto {
+export class UpdateIssueDtoImpl {
   @ApiProperty({ type: 'string' })
   @IsString()
   @IsOptional()

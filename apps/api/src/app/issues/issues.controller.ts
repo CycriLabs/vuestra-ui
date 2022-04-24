@@ -26,6 +26,7 @@ import { serialize } from './response';
   query: {
     join: {
       creator: {},
+      project: {},
     },
   },
 })

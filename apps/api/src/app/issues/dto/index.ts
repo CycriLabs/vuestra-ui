@@ -1,9 +1,9 @@
 import { DtoOptions } from '@rewiko/crud';
-import { CreateIssueDto } from './create-issue.dto';
-import { UpdateIssueDto } from './update-issue.dto';
+import { CreateIssueDtoImpl } from './create-issue.dto';
+import { UpdateIssueDtoImpl } from './update-issue.dto';
 
 export const dto: DtoOptions = {
-  create: CreateIssueDto,
-  replace: CreateIssueDto,
-  update: UpdateIssueDto,
+  create: CreateIssueDtoImpl,
+  replace: CreateIssueDtoImpl,
+  update: UpdateIssueDtoImpl,
 };

@@ -33,7 +33,7 @@ export class CreateIssueComponent {
   ) {}
 
   onSubmit() {
-    if (this.formGroup.invalid) {
+    if (this.formGroup.invalid || !this.project) {
       this.formGroup.markAllAsTouched();
       return;
     }
@@ -42,7 +42,7 @@ export class CreateIssueComponent {
       .create({
         title: this.formGroup.value.title,
         description: this.formGroup.value.description,
-        project: { id: this.project?.id },
+        project: { id: this.project.id },
       })
       .subscribe({
         next: result => this.created.emit(result),

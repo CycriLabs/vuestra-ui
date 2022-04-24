@@ -4,7 +4,7 @@ import {
   CollectionRequestDto,
   HttpClientService,
 } from '@eam-js/common/http';
-import { IssueDto } from '@eam-js/issues/api';
+import { CreateIssueDto, IssueDto } from '@eam-js/issues/api';
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
@@ -19,7 +19,7 @@ export class IssuesApiService {
     });
   }
 
-  create(issue: any): Observable<IssueDto> {
+  create(issue: CreateIssueDto): Observable<IssueDto> {
     return this.http.post<IssueDto>('issues', issue);
   }
 }
