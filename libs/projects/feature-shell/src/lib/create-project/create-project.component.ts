@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { HttpError } from '@eam-js/common/http';
 import { ProjectDto, ProjectType } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
+import { indicate } from '@eam-js/utilities/rxjs';
 import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 
@@ -11,6 +12,7 @@ import { map, startWith } from 'rxjs/operators';
   selector: 'create-project',
   templateUrl: './create-project.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'd-flex flex-column' },
 })
 export class CreateProjectComponent {
   loading$ = new BehaviorSubject<boolean>(false);
@@ -35,20 +37,27 @@ export class CreateProjectComponent {
       .get('type')!
       .valueChanges.pipe(
         startWith(''),
-        map(value => (typeof value === 'string' ? value : value.name)),
+        map(value => (typeof value === 'string' ? value : value?.name)),
         map(name => (name ? this._filter(name) : this.options.slice()))
       );
   }
 
-  create() {
+  onReset() {
+    this.createProjectForm.reset();
+  }
+
+  onCreate() {
     if (!this.createProjectForm.valid) {
       return;
     }
 
-    this.projectsApiService.create(this.createProjectForm.value).subscribe({
-      next: project => this._goToProject(project),
-      error: (err: HttpError) => this.error$.next(err.message),
-    });
+    this.projectsApiService
+      .create(this.createProjectForm.value)
+      .pipe(indicate(loading => this.loading$.next(loading)))
+      .subscribe({
+        next: project => this._goToProject(project),
+        error: (err: HttpError) => this.error$.next(err.message),
+      });
   }
 
   private _goToProject(project: ProjectDto) {

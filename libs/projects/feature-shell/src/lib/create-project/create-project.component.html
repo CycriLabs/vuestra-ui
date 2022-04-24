@@ -3,54 +3,74 @@
   <eamx-breadcrumb></eamx-breadcrumb>
 </eamx-heading>
 
-<mat-card class="m-3">
-  <mat-card-content>
-    <form class="w-100" [formGroup]="createProjectForm" (ngSubmit)="create()">
-      <eamx-notification
-        *ngIf="error$ | async as error"
-        class="mb-3"
-        type="error"
+<div class="overflow-auto">
+  <mat-card class="m-3">
+    <mat-card-content>
+      <form
+        class="w-100"
+        [formGroup]="createProjectForm"
+        (ngSubmit)="onCreate()"
       >
-        {{ error }}
-      </eamx-notification>
-
-      <mat-form-field class="w-100">
-        <input matInput type="text" placeholder="Name" formControlName="name" />
-      </mat-form-field>
-
-      <mat-form-field class="w-100">
-        <mat-label>Type</mat-label>
-        <input
-          matInput
-          type="text"
-          formControlName="type"
-          [matAutocomplete]="auto"
-        />
-        <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn">
-          <mat-option
-            *ngFor="let option of filteredOptions$ | async"
-            [value]="option"
-          >
-            {{ option }}
-          </mat-option>
-        </mat-autocomplete>
-      </mat-form-field>
-
-      <eamx-text-editor
-        formControlName="description"
-        placeholder="Describe the project..."
-      ></eamx-text-editor>
-
-      <div class="text-end">
-        <button
-          mat-raised-button
-          type="submit"
-          color="primary"
-          [disabled]="loading$ | async"
+        <eamx-notification
+          *ngIf="error$ | async as error"
+          class="mb-3"
+          type="error"
         >
-          Create Project
-        </button>
-      </div>
-    </form>
-  </mat-card-content>
-</mat-card>
+          {{ error }}
+        </eamx-notification>
+
+        <mat-form-field class="w-100">
+          <input
+            matInput
+            type="text"
+            placeholder="Name"
+            formControlName="name"
+          />
+        </mat-form-field>
+
+        <mat-form-field class="w-100">
+          <mat-label>Type</mat-label>
+          <input
+            matInput
+            type="text"
+            formControlName="type"
+            [matAutocomplete]="auto"
+          />
+          <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn">
+            <mat-option
+              *ngFor="let option of filteredOptions$ | async"
+              [value]="option"
+            >
+              {{ option }}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+
+        <eamx-text-editor
+          formControlName="description"
+          placeholder="Describe the project..."
+        ></eamx-text-editor>
+
+        <div class="form--button-container">
+          <button
+            mat-stroked-button
+            color="primary"
+            [disabled]="loading$ | async"
+            (click)="onReset()"
+          >
+            Reset
+          </button>
+
+          <button
+            mat-raised-button
+            type="submit"
+            color="primary"
+            [loading]="loading$ | async"
+          >
+            Create
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

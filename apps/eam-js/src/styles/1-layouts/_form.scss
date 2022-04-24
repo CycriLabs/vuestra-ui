@@ -5,4 +5,8 @@
 .form--button-container {
   display: flex;
   justify-content: flex-end;
+
+  button:not(:last-child) {
+    margin-right: 16px;
+  }
 }
