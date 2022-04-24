@@ -18,10 +18,25 @@ export class IssuesOverviewComponent {
     ),
     this.dataGridBuilderService.date('createdAt', 'Created'),
     this.dataGridBuilderService.date('updatedAt', 'Updated'),
+    {
+      ...this.dataGridBuilderService.simple('creator', 'Creator'),
+      valueGetter: 'data?.creator?.name',
+    },
+    {
+      ...this.dataGridBuilderService.link(
+        'project',
+        'Project',
+        data => `/projects/${data.project?.id}`
+      ),
+      valueGetter: 'data?.project?.name',
+    },
     this.dataGridBuilderService.numeric('id', 'ID')
   );
   datasource = this.dataGridBuilderService.createDatasource(params =>
-    this.issuesApiService.read(params)
+    this.issuesApiService.read({
+      ...params,
+      join: [{ field: 'creator' }, { field: 'project' }],
+    })
   );
 
   constructor(
