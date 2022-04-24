@@ -14,14 +14,11 @@ export class NavigationFacade {
   currentSideNavNode$ = this.navigationService.currentNodes$.pipe(
     pluck('SideNav')
   );
+  loading$ = this.navigationService.loading$;
 
   constructor(private readonly navigationService: NavigationService) {}
 
   toggleSidenav() {
     this._isSidenavOpen$.next(!this._isSidenavOpen$.value);
-  }
-
-  hideSidenav() {
-    this._isSidenavOpen$.next(false);
   }
 }

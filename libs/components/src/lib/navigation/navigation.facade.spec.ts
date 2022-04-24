@@ -37,22 +37,4 @@ describe('NavigationFacade', () => {
       }
     });
   });
-
-  describe('hideSidenav()', () => {
-    it('should hide the side nav', async () => {
-      try {
-        let result = await readFirst(facade.isSidenavOpen$);
-
-        expect(result).toBe(true);
-
-        facade.hideSidenav();
-
-        result = await readFirst(facade.isSidenavOpen$);
-
-        expect(result).toBe(false);
-      } catch (err) {
-        fail(err);
-      }
-    });
-  });
 });

@@ -1,6 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Inject, Injectable, InjectionToken } from '@angular/core';
-import { combineLatest, ConnectableObservable, Observable } from 'rxjs';
+import { indicate } from '@eam-js/utilities/rxjs';
+import {
+  BehaviorSubject,
+  combineLatest,
+  ConnectableObservable,
+  Observable,
+} from 'rxjs';
 import { map, publishLast, publishReplay } from 'rxjs/operators';
 import { LocationService } from './location.service';
 import {
@@ -8,7 +14,6 @@ import {
   NavigationNode,
   NavigationResponse,
   NavigationViews,
-  VersionInfo,
 } from './navigation.model';
 
 export const DEFAULT_NAVIGATION_PATH = 'assets/navigation.json';
@@ -20,8 +25,8 @@ export const NAVIGATION_PATH = new InjectionToken<string>('NavigationPath', {
 @Injectable({ providedIn: 'root' })
 export class NavigationService {
   navigationViews$: Observable<NavigationViews>;
-  versionInfo$: Observable<VersionInfo>;
   currentNodes$: Observable<CurrentNodes>;
+  loading$ = new BehaviorSubject<boolean>(false);
 
   constructor(
     private readonly http: HttpClient,
@@ -31,24 +36,17 @@ export class NavigationService {
     const navigationInfo = this.fetchNavigationInfo();
     this.navigationViews$ = this.getNavigationViews(navigationInfo);
     this.currentNodes$ = this.getCurrentNodes(this.navigationViews$);
-    this.versionInfo$ = this.getVersionInfo(navigationInfo);
   }
 
   private fetchNavigationInfo(): Observable<NavigationResponse> {
     const navigationInfo = this.http
       .get<NavigationResponse>(this.navigationPath)
-      .pipe(publishLast());
+      .pipe(
+        indicate(loading => this.loading$.next(loading)),
+        publishLast()
+      );
     (navigationInfo as ConnectableObservable<NavigationResponse>).connect();
     return navigationInfo;
-  }
-
-  private getVersionInfo(navigationInfo: Observable<NavigationResponse>) {
-    const versionInfo = navigationInfo.pipe(
-      map(response => response.__versionInfo),
-      publishLast()
-    );
-    (versionInfo as ConnectableObservable<VersionInfo>).connect();
-    return versionInfo;
   }
 
   private getNavigationViews(

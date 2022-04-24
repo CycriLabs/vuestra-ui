@@ -1,7 +1,20 @@
-<eamx-nav-item
-  class="nav-item"
-  *ngFor="let node of filteredNodes"
-  [node]="node"
-  [selectedNodes]="currentNode?.nodes || []"
->
-</eamx-nav-item>
+<ng-container *ngIf="loading$ | async; else navigation">
+  <div class="d-flex flex-column">
+    <div
+      *ngFor="let i of [1, 2, 3, 4, 5, 6, 7, 8]"
+      class="d-flex justify-content-between align-items-center mb-2 p-2"
+    >
+      <eamx-skeleton width="200px" height="16px"></eamx-skeleton>
+      <eamx-skeleton type="circle" size="16px"></eamx-skeleton>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #navigation>
+  <eamx-nav-item
+    *ngFor="let node of filteredNodes$ | async"
+    [node]="node"
+    [selectedNodes]="(currentNode$ | async)?.nodes || []"
+  >
+  </eamx-nav-item>
+</ng-template>

@@ -1,10 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   ViewEncapsulation,
 } from '@angular/core';
-import { CurrentNode, NavigationNode } from '../navigation.model';
+import { map } from 'rxjs/operators';
+import { NavigationFacade } from '../navigation.facade';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,10 +15,11 @@ import { CurrentNode, NavigationNode } from '../navigation.model';
   host: { class: 'eamx-nav-menu' },
 })
 export class NavMenuComponent {
-  @Input() currentNode: CurrentNode | null = null;
-  @Input() nodes: NavigationNode[] = [];
+  filteredNodes$ = this.navigationFacade.sideNavNodes$.pipe(
+    map(nodes => nodes.filter(n => !n.hidden))
+  );
+  currentNode$ = this.navigationFacade.currentSideNavNode$;
+  loading$ = this.navigationFacade.loading$;
 
-  get filteredNodes() {
-    return this.nodes ? this.nodes.filter(n => !n.hidden) : [];
-  }
+  constructor(private readonly navigationFacade: NavigationFacade) {}
 }

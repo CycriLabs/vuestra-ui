@@ -17,8 +17,6 @@ import { NavigationFacade } from '@eam-js/components/navigation';
 export class AppShellComponent implements OnInit {
   loggedIn$ = this.authFacade.loggedIn$;
   isSidenavOpen$ = this.navigationFacade.isSidenavOpen$;
-  sideNavNodes$ = this.navigationFacade.sideNavNodes$;
-  currentSideNavNode$ = this.navigationFacade.currentSideNavNode$;
 
   isSideBySide = false;
   private readonly sideBySideWidth = 992;
@@ -38,7 +36,7 @@ export class AppShellComponent implements OnInit {
     this.isSideBySide = width > this.sideBySideWidth;
   }
 
-  toggleSidenav() {
+  onToggleSidenav() {
     this.navigationFacade.toggleSidenav();
   }
 

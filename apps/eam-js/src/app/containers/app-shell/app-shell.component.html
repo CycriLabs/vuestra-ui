@@ -1,5 +1,5 @@
 <mat-toolbar color="primary" class="app-toolbar">
-  <button mat-button class="hamburger" (click)="toggleSidenav()">
+  <button mat-button class="hamburger" (click)="onToggleSidenav()">
     <mat-icon>menu</mat-icon>
   </button>
 
@@ -16,17 +16,16 @@
   ></logged-in-user-menu>
 </mat-toolbar>
 
-<mat-sidenav-container class="app-sidenav-container">
+<mat-sidenav-container
+  class="app-sidenav-container"
+  (backdropClick)="onToggleSidenav()"
+>
   <mat-sidenav
     class="app-sidenav"
     [opened]="isSidenavOpen$ | async"
     [mode]="mode"
   >
-    <eamx-nav-menu
-      class="mt-3"
-      [nodes]="(sideNavNodes$ | async) ?? []"
-      [currentNode]="currentSideNavNode$ | async"
-    ></eamx-nav-menu>
+    <eamx-nav-menu class="mt-3"></eamx-nav-menu>
   </mat-sidenav>
 
   <mat-sidenav-content>
