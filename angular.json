@@ -227,7 +227,7 @@
           }
         }
       },
-      "tags": ["type:util"]
+      "tags": ["type:lib"]
     },
     "common-logging": {
       "projectType": "library",
@@ -253,7 +253,7 @@
           }
         }
       },
-      "tags": ["type:util"]
+      "tags": ["type:lib"]
     },
     "common-logging-testing": {
       "projectType": "library",
@@ -279,7 +279,7 @@
           }
         }
       },
-      "tags": ["type:util"]
+      "tags": ["type:lib"]
     },
     "common-time": {
       "projectType": "library",
@@ -305,7 +305,7 @@
           }
         }
       },
-      "tags": ["type:util"]
+      "tags": ["type:lib"]
     },
     "components": {
       "projectType": "library",
@@ -337,7 +337,7 @@
           "styleext": "scss"
         }
       },
-      "tags": ["type:ui"]
+      "tags": ["type:lib"]
     },
     "core": {
       "projectType": "library",
@@ -1065,7 +1065,7 @@
           }
         }
       },
-      "tags": ["type:util"]
+      "tags": ["type:lib"]
     }
   }
 }

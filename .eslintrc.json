@@ -25,7 +25,8 @@
                 "onlyDependOnLibsWithTags": [
                   "type:api",
                   "type:data-access",
-                  "type:util"
+                  "type:util",
+                  "type:lib"
                 ]
               },
               {
@@ -38,11 +39,15 @@
               },
               {
                 "sourceTag": "type:ui",
-                "onlyDependOnLibsWithTags": ["type:api", "type:ui", "type:util"]
+                "onlyDependOnLibsWithTags": ["type:api", "type:ui", "type:util", "type:lib"]
               },
               {
                 "sourceTag": "type:util",
-                "onlyDependOnLibsWithTags": ["type:util"]
+                "onlyDependOnLibsWithTags": ["type:util", "type:lib"]
+              },
+              {
+                "sourceTag": "type:lib",
+                "onlyDependOnLibsWithTags": ["type:lib"]
               },
               {
                 "sourceTag": "*",
