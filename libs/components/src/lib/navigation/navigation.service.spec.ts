@@ -10,7 +10,6 @@ import {
   CurrentNodes,
   NavigationNode,
   NavigationViews,
-  VersionInfo,
 } from './navigation.model';
 import { NavigationModule } from './navigation.module';
 import {
@@ -245,22 +244,6 @@ describe('NavigationService', () => {
 
       router.navigate(['c#foo?bar=1&baz=2']);
       expect(currentNodes).toEqual(cnode);
-    });
-  });
-
-  describe('versionInfo', () => {
-    const expectedVersionInfo = { raw: '4.0.0' } as VersionInfo;
-    let versionInfo: VersionInfo;
-
-    beforeEach(() => {
-      navService.versionInfo$.subscribe(info => (versionInfo = info));
-      httpMock.expectOne({}).flush({
-        __versionInfo: expectedVersionInfo,
-      });
-    });
-
-    it('should extract the version info', () => {
-      expect(versionInfo).toEqual(expectedVersionInfo);
     });
   });
 });
