@@ -1,10 +1,20 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  EventEmitter,
   Input,
+  Output,
   ViewEncapsulation,
 } from '@angular/core';
-import { ColDef, IDatasource, RowModelType } from './interfaces';
+import {
+  ColDef,
+  GetRowIdFunc,
+  GridApi,
+  GridReadyEvent,
+  IDatasource,
+  RowModelType,
+  RowSelectionType,
+} from './interfaces';
 
 @Component({
   selector: 'eamx-data-grid',
@@ -19,4 +29,21 @@ export class DataGridComponent {
   @Input() columnDefs: ColDef[] | null | undefined = undefined;
   @Input() rowData: any[] | undefined = undefined;
   @Input() datasource: IDatasource | undefined = undefined;
+  @Input() rowSelection: RowSelectionType | undefined = undefined;
+  @Input() getRowId: GetRowIdFunc | undefined = undefined;
+
+  @Output() selectionChanged = new EventEmitter<any[]>();
+
+  private gridApi?: GridApi = undefined;
+
+  onGridReady(params: GridReadyEvent) {
+    this.gridApi = params.api;
+  }
+
+  onSelectionChanged() {
+    if (this.gridApi) {
+      const selectedRows = this.gridApi.getSelectedRows();
+      this.selectionChanged.emit(selectedRows);
+    }
+  }
 }

@@ -18,7 +18,7 @@
   $border-color: mat.get-color-from-palette($foreground, divider);
   $selected-row: if(
     $is-dark-theme,
-    mat.get-color-from-palette($primary, 600),
+    mat.get-color-from-palette($primary, 600, 0.2),
     mat.get-color-from-palette($primary, 50)
   );
 

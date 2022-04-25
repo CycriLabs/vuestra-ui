@@ -4,4 +4,8 @@
   [columnDefs]="columnDefs"
   [rowData]="rowData"
   [datasource]="datasource"
+  [rowSelection]="rowSelection"
+  [getRowId]="getRowId"
+  (gridReady)="onGridReady($event)"
+  (selectionChanged)="onSelectionChanged()"
 ></ag-grid-angular>

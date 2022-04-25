@@ -8,6 +8,10 @@ export {
 } from '@ag-grid-community/angular';
 export {
   ColDef,
+  GetRowIdFunc,
+  GetRowIdParams,
+  GridApi,
+  GridReadyEvent,
   ICellRendererParams,
   IDatasource,
   IGetRowsParams,
@@ -15,3 +19,4 @@ export {
 } from '@ag-grid-community/core';
 
 export type RowModelType = 'clientSide' | 'infinite';
+export type RowSelectionType = 'single' | 'multiple';
