@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { DataGridModule } from '@eam-js/components/data-grid';
 import { HeadingModule } from '@eam-js/components/heading';
+import { ToastModule } from '@eam-js/components/toast';
 import { IssuesOverviewComponent } from './issues-overview.component';
 
 @NgModule({
@@ -15,6 +16,7 @@ import { IssuesOverviewComponent } from './issues-overview.component';
     BreadcrumbModule,
     DataGridModule,
     HeadingModule,
+    ToastModule,
   ],
   declarations: [IssuesOverviewComponent],
 })

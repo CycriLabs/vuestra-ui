@@ -1,5 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { DataGridBuilderService } from '@eam-js/components/data-grid';
+import { HttpError } from '@eam-js/common/http';
+import {
+  DataGridBuilderService,
+  GetRowIdParams,
+  GridApi,
+  GridReadyEvent,
+} from '@eam-js/components/data-grid';
+import { ToastService } from '@eam-js/components/toast';
 import { IssueDto } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
 
@@ -38,9 +45,48 @@ export class IssuesOverviewComponent {
       join: [{ field: 'creator' }, { field: 'project' }],
     })
   );
+  getRowId = (params: GetRowIdParams) => params.data.id;
+
+  private selection: IssueDto[] = [];
+  private gridApi?: GridApi = undefined;
 
   constructor(
     private readonly dataGridBuilderService: DataGridBuilderService<IssueDto>,
-    private readonly issuesApiService: IssuesApiService
+    private readonly issuesApiService: IssuesApiService,
+    private readonly toastService: ToastService
   ) {}
+
+  onDelete() {
+    if (this.selectionCount > 0) {
+      const issue = this.selection[0];
+      this.issuesApiService.delete(issue.id).subscribe({
+        next: () => {
+          if (this.gridApi) {
+            this.gridApi.purgeInfiniteCache();
+          }
+          this.toastService.success({
+            title: 'Delete Issue',
+            message: `Deleted issue '${issue.title}' successfully.`,
+          });
+        },
+        error: (err: HttpError) =>
+          this.toastService.error({
+            title: 'Delete Issue',
+            message: `Deleting issue '${issue.title}' failed. ${err.message}`,
+          }),
+      });
+    }
+  }
+
+  onGridReady($event: GridReadyEvent) {
+    this.gridApi = $event.api;
+  }
+
+  onSelectionChanged($event: IssueDto[]) {
+    this.selection = $event;
+  }
+
+  get selectionCount() {
+    return this.selection.length;
+  }
 }
