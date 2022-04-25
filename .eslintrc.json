@@ -39,7 +39,12 @@
               },
               {
                 "sourceTag": "type:ui",
-                "onlyDependOnLibsWithTags": ["type:api", "type:ui", "type:util", "type:lib"]
+                "onlyDependOnLibsWithTags": [
+                  "type:api",
+                  "type:ui",
+                  "type:util",
+                  "type:lib"
+                ]
               },
               {
                 "sourceTag": "type:util",
@@ -108,7 +113,7 @@
             "accessibility": "explicit"
           }
         ],
-        "@typescript-eslint/member-ordering": "error",
+        "@typescript-eslint/member-ordering": "off",
         "@typescript-eslint/naming-convention": "warn",
         "@typescript-eslint/no-empty-function": "off",
         "@typescript-eslint/no-empty-interface": "error",
