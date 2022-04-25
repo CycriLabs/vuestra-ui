@@ -32,12 +32,14 @@ export class DataGridComponent {
   @Input() rowSelection: RowSelectionType | undefined = undefined;
   @Input() getRowId: GetRowIdFunc | undefined = undefined;
 
+  @Output() gridReady = new EventEmitter<GridReadyEvent>();
   @Output() selectionChanged = new EventEmitter<any[]>();
 
   private gridApi?: GridApi = undefined;
 
-  onGridReady(params: GridReadyEvent) {
-    this.gridApi = params.api;
+  onGridReady($event: GridReadyEvent) {
+    this.gridApi = $event.api;
+    this.gridReady.emit($event);
   }
 
   onSelectionChanged() {
