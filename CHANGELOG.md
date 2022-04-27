@@ -1,3 +1,48 @@
+# [0.8.0](https://github.com/MarcScheib/eam-js/compare/0.7.0...0.8.0) (2022-04-27)
+
+
+### Bug Fixes
+
+* **components:** fix error handler running outside of ng zone ([69f5509](https://github.com/MarcScheib/eam-js/commit/69f5509b8cfceeaca3636f7e96467dc7f5283740))
+* **components:** fix highlighting child routes in navigation ([fb0cb34](https://github.com/MarcScheib/eam-js/commit/fb0cb34548b359c6b8b5280fc6e6814e01cdc22a))
+* **core:** fix potential parsing errors in local storage service ([a72505f](https://github.com/MarcScheib/eam-js/commit/a72505f15b5d83f160eff3c344377818421939df))
+* **projects:** keep search value on project refresh ([e36cb69](https://github.com/MarcScheib/eam-js/commit/e36cb69d500683b9e6e81a07c948f73d05f77b9a))
+
+
+### Features
+
+* **auth:** add loading indication to sign in form ([a446e75](https://github.com/MarcScheib/eam-js/commit/a446e75fb225b6b4723f41cb02b25240bc054434))
+* **auth:** autofocus sign in form ([348249d](https://github.com/MarcScheib/eam-js/commit/348249de4b4b0710b7c4ca9ba4ce739651dd20aa))
+* **auth:** encode/decode auth token in local storage ([b065b25](https://github.com/MarcScheib/eam-js/commit/b065b250c14fd6602c97c3ebe135db1c14426f66))
+* **common:** improve logging of errors ([83e7273](https://github.com/MarcScheib/eam-js/commit/83e72738281e4888efaa03f9eebd4eef6fc2185b))
+* **components:** add a skeleton directive ([cfa11b0](https://github.com/MarcScheib/eam-js/commit/cfa11b0bf574bee1a7f158f70473b992b556d861))
+* **components:** add autofocus directive ([d6bddd1](https://github.com/MarcScheib/eam-js/commit/d6bddd1b765de499134da2ce4d100f59ac7359ae))
+* **components:** add boolean coercion to loading button ([48ba602](https://github.com/MarcScheib/eam-js/commit/48ba602223c5cbec781b0fbf682e9dee92b122bf))
+* **components:** add grid ready event ([5c5c8a9](https://github.com/MarcScheib/eam-js/commit/5c5c8a939a45cd288880752fd0a5a6bff7b4df34))
+* **components:** add link component to data-grid ([5103c2d](https://github.com/MarcScheib/eam-js/commit/5103c2d3c1e99a04129422d1f89e0752c1b729c0))
+* **components:** add loading button indicator ([02c5fe0](https://github.com/MarcScheib/eam-js/commit/02c5fe08d8af1f6f923fcc96a7c18dff5993cd36))
+* **components:** add loading indication to navigation ([a3aaa96](https://github.com/MarcScheib/eam-js/commit/a3aaa96997c0aed34352267f8f83471748d72f6f))
+* **components:** add notification component ([97f445e](https://github.com/MarcScheib/eam-js/commit/97f445ee98054afef8e3fe6b89967fa64f725f6f))
+* **components:** add selection support to data grid ([9cb2fd4](https://github.com/MarcScheib/eam-js/commit/9cb2fd426bf35993b29432246c78888c633c23cd))
+* **components:** add stack trace to error logging and back button ([c9781ce](https://github.com/MarcScheib/eam-js/commit/c9781ce65bc2eb01fdb8cdc7c249cd94d9237319))
+* **core:** add optional encoding to local storage service ([9942e4b](https://github.com/MarcScheib/eam-js/commit/9942e4bf545287f60167a34cd35edd21b5b9e3a7))
+* **dashboards:** add api & data-access libs ([2d7bcaa](https://github.com/MarcScheib/eam-js/commit/2d7bcaab84f05756418004df110a8f1c4bd59cdd))
+* **eam-js:** remove title from top bar ([d58eb29](https://github.com/MarcScheib/eam-js/commit/d58eb2966bd31d0836b41191cb77c1cdd0c8552b))
+* **issues:** add 'view issues' header ([f3b7380](https://github.com/MarcScheib/eam-js/commit/f3b738065527a85ca0a226fb8e2ac11d5a2f782e))
+* **issues:** add deletion feature ([5499bdd](https://github.com/MarcScheib/eam-js/commit/5499bdd16f53d17cbcb2e181792b57ddaa0dc641))
+* **issues:** add header to issue overview ([a48251f](https://github.com/MarcScheib/eam-js/commit/a48251faf5c169831ca23b2cfaaa5351f0dfcc99))
+* **issues:** add user & project column to overview ([366aa9e](https://github.com/MarcScheib/eam-js/commit/366aa9e03b762cf29f2f3a8de6764f11e0c00317))
+* **issues:** add view link to issue overview ([d6f6270](https://github.com/MarcScheib/eam-js/commit/d6f62707c7445e8a1d3ae653beddd8c24aaf0aed))
+* **issues:** improve user feedback during issue creation ([46d64f3](https://github.com/MarcScheib/eam-js/commit/46d64f3db418008050825f1b024baa8ae2247100))
+* **projects:** add skeleton loading to project list ([8309621](https://github.com/MarcScheib/eam-js/commit/8309621248a1cce0999506b43c732972bd44c652))
+* **projects:** improve layout and loading indication ([23ea89e](https://github.com/MarcScheib/eam-js/commit/23ea89e49a8b72bd328805c8e30de7acc2d7a833))
+* **projects:** improve user experience on project CRUD methods ([210ff0a](https://github.com/MarcScheib/eam-js/commit/210ff0a4c36b7b6aa2c700d4e53b110542042fcc))
+* **utilities:** add defined rxjs operator ([a3a50e7](https://github.com/MarcScheib/eam-js/commit/a3a50e7afff6116740017f121784f46e61875ead))
+* **utilities:** add truthy rxjs operator ([cefeece](https://github.com/MarcScheib/eam-js/commit/cefeece74b8514a27c5b65d48cbca1f5be2456bb))
+* **utils:** add rxjs operators ([b6d6542](https://github.com/MarcScheib/eam-js/commit/b6d65421ca9ad5c0f966f962530b0317de996390))
+
+
+
 # [0.7.0](https://github.com/MarcScheib/eam-js/compare/0.6.0...0.7.0) (2022-04-01)
 
 
