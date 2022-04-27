@@ -93,7 +93,10 @@ export class ConsoleLogger extends Logger {
 
     if (typeof message === 'object') {
       try {
-        message = JSON.stringify(message, null, 2);
+        message =
+          level === LoggingLevel.error
+            ? message.toString()
+            : JSON.stringify(message, null, 2);
       } catch (e) {
         additional = [message, ...additional];
         message = 'Circular object in message.';
