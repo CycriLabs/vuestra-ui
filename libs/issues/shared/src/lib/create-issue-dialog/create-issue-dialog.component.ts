@@ -18,6 +18,10 @@ export class CreateIssueDialogComponent {
     this.dialogRef.close(issue);
   }
 
+  onCancel() {
+    this.dialogRef.close();
+  }
+
   get project() {
     return this.data.project;
   }

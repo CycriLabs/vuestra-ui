@@ -1,1 +1,5 @@
-<create-issue [project]="project" (created)="onCreated($event)"></create-issue>
+<create-issue
+  [project]="project"
+  (created)="onCreated($event)"
+  (cancel)="onCancel()"
+></create-issue>

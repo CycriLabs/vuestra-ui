@@ -10,6 +10,8 @@ import { ToastService } from '@eam-js/components/toast';
 import { IssueDto } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
 import { ProjectDto } from '@eam-js/projects/api';
+import { indicate } from '@eam-js/utilities/rxjs';
+import { BehaviorSubject } from 'rxjs';
 
 @Component({
   selector: 'create-issue',
@@ -20,6 +22,9 @@ export class CreateIssueComponent {
   @Input() project: ProjectDto | null = null;
 
   @Output() created = new EventEmitter<IssueDto>();
+  @Output() cancel = new EventEmitter<void>();
+
+  loading$ = new BehaviorSubject<boolean>(false);
 
   formGroup = this.formBuilder.group({
     title: [],
@@ -44,10 +49,15 @@ export class CreateIssueComponent {
         description: this.formGroup.value.description,
         project: { id: this.project.id },
       })
+      .pipe(indicate(loading => this.loading$.next(loading)))
       .subscribe({
         next: result => this.created.emit(result),
         error: (err: Error) =>
           this.toastService.error({ message: err.message }),
       });
+  }
+
+  onCancel() {
+    this.cancel.emit();
   }
 }

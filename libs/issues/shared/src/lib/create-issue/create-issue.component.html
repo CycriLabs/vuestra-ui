@@ -13,6 +13,21 @@
   ></eamx-text-editor>
 
   <div class="form--button-container">
-    <button mat-raised-button type="submit" color="primary">Create</button>
+    <button
+      mat-stroked-button
+      type="button"
+      color="primary"
+      (click)="onCancel()"
+    >
+      Cancel
+    </button>
+    <button
+      mat-raised-button
+      type="submit"
+      color="primary"
+      [loading]="loading$ | async"
+    >
+      Create
+    </button>
   </div>
 </form>
