@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@angular/core';
 import { Logger } from '@eam-js/common/logging';
 import { WINDOW_TOKEN } from '../window';
+import { Encoder, ENCODER_TOKEN } from './encoder';
 
 @Injectable({ providedIn: 'root' })
 export class LocalStorageService {
@@ -8,6 +9,7 @@ export class LocalStorageService {
 
   constructor(
     private readonly logger: Logger,
+    @Inject(ENCODER_TOKEN) private readonly encoder: Encoder,
     @Inject(WINDOW_TOKEN) window: Window
   ) {
     try {
@@ -26,14 +28,20 @@ export class LocalStorageService {
     }
   }
 
-  setSavedState<T>(state: T, storageKey: string): void {
-    this.storage.setItem(storageKey, JSON.stringify(state));
+  setSavedState<T>(state: T, storageKey: string, encode = false): void {
+    const value = JSON.stringify(state);
+    this.storage.setItem(
+      storageKey,
+      encode ? this.encoder.encode(value) : value
+    );
   }
 
-  getSavedState<T>(storageKey: string): T | null {
+  getSavedState<T>(storageKey: string, decode = false): T | null {
     const item = this.storage.getItem(storageKey);
     try {
-      return item ? JSON.parse(item) : null;
+      return item
+        ? JSON.parse(decode ? this.encoder.decode(item) : item || 'null')
+        : null;
     } catch (err: unknown) {
       this.logger.error(
         `Could no parse local storage key '${storageKey}' with value '${item}'.`,
