@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpError } from '@eam-js/common/http';
+import { ToastService } from '@eam-js/components/toast';
 import { ProjectDto, ProjectType } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
@@ -29,17 +30,30 @@ export class CreateProjectComponent {
 
   constructor(
     private readonly formBuilder: FormBuilder,
-    private readonly projectsApiService: ProjectsApiService,
     private readonly router: Router,
-    private readonly activatedRoute: ActivatedRoute
+    private readonly activatedRoute: ActivatedRoute,
+    private readonly projectsApiService: ProjectsApiService,
+    private readonly toastService: ToastService
   ) {
     this.filteredOptions$ = this.createProjectForm
       .get('type')!
       .valueChanges.pipe(
         startWith(''),
         map(value => (typeof value === 'string' ? value : value?.name)),
-        map(name => (name ? this._filter(name) : this.options.slice()))
+        map(name => (name ? this.filter(name) : this.options.slice()))
       );
+  }
+
+  private filter(name: string): ProjectType[] {
+    const filterValue = name.toLowerCase();
+
+    return this.options.filter(
+      option => option.toLowerCase().indexOf(filterValue) === 0
+    );
+  }
+
+  displayFn(type: ProjectType): string {
+    return type || '';
   }
 
   onReset() {
@@ -55,26 +69,22 @@ export class CreateProjectComponent {
       .create(this.createProjectForm.value)
       .pipe(indicate(loading => this.loading$.next(loading)))
       .subscribe({
-        next: project => this._goToProject(project),
+        next: project => this.projectCreated(project),
         error: (err: HttpError) => this.error$.next(err.message),
       });
   }
 
-  private _goToProject(project: ProjectDto) {
+  private projectCreated(project: ProjectDto) {
+    this.toastService.success({
+      title: 'Create Project',
+      message: `Project '${project.name}' was created successfully.`,
+    });
+    this.goToProject(project);
+  }
+
+  private goToProject(project: ProjectDto) {
     this.router.navigate(['..', project.id], {
       relativeTo: this.activatedRoute,
     });
-  }
-
-  displayFn(type: ProjectType): string {
-    return type || '';
-  }
-
-  private _filter(name: string): ProjectType[] {
-    const filterValue = name.toLowerCase();
-
-    return this.options.filter(
-      option => option.toLowerCase().indexOf(filterValue) === 0
-    );
   }
 }

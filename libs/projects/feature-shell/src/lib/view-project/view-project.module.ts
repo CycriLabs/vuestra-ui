@@ -7,6 +7,7 @@ import { RouterModule } from '@angular/router';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { ConfirmationDialogModule } from '@eam-js/components/confirmation-dialog';
 import { HeadingModule } from '@eam-js/components/heading';
+import { ToastModule } from '@eam-js/components/toast';
 import {
   ProjectDescriptionModule,
   ProjectDetailsModule,
@@ -23,6 +24,7 @@ import { ViewProjectComponent } from './view-project.component';
     BreadcrumbModule,
     ConfirmationDialogModule,
     HeadingModule,
+    ToastModule,
     ProjectDescriptionModule,
     ProjectDetailsModule,
   ],

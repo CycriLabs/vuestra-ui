@@ -1,14 +1,18 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
+import { HttpError } from '@eam-js/common/http';
 import { Logger } from '@eam-js/common/logging';
 import {
   ConfirmationDialogComponent,
   ConfirmationDialogData,
 } from '@eam-js/components/confirmation-dialog';
+import { ToastService } from '@eam-js/components/toast';
+import { IssueDto } from '@eam-js/issues/api';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
-import { map, share, switchMap } from 'rxjs/operators';
+import { defined, truthy } from '@eam-js/utilities/rxjs';
+import { exhaustMap, map, share, switchMap } from 'rxjs/operators';
 
 @Component({
   selector: 'view-project',
@@ -32,14 +36,9 @@ export class ViewProjectComponent {
     private readonly dialogSvc: MatDialog,
     private readonly projectsApiService: ProjectsApiService,
     private readonly activatedRoute: ActivatedRoute,
-    private readonly logger: Logger
+    private readonly logger: Logger,
+    private readonly toastService: ToastService
   ) {}
-
-  private _goToOverview() {
-    this.router.navigate(['..'], {
-      relativeTo: this.activatedRoute,
-    });
-  }
 
   delete(project: ProjectDto) {
     this.dialogSvc
@@ -53,14 +52,32 @@ export class ViewProjectComponent {
         }
       )
       .afterClosed()
-      .subscribe(confirmed => {
-        if (confirmed) {
-          this.projectsApiService.delete(project.id).subscribe({
-            next: () => this._goToOverview(),
-            error: err => this.logger.error(err),
-          });
-        }
+      .pipe(
+        truthy(),
+        exhaustMap(() => this.projectsApiService.delete(project.id))
+      )
+      .subscribe({
+        next: () => this.projectDeleted(),
+        error: (err: HttpError) =>
+          this.toastService.error({
+            title: 'Delete Project',
+            message: `The project could not be deleted. ${err.message}`,
+          }),
       });
+  }
+
+  private projectDeleted() {
+    this.toastService.success({
+      title: 'Delete Project',
+      message: 'The project was deleted successfully.',
+    });
+    this.goToOverview();
+  }
+
+  private goToOverview() {
+    this.router.navigate(['..'], {
+      relativeTo: this.activatedRoute,
+    });
   }
 
   async createIssue(project: ProjectDto) {
@@ -70,8 +87,13 @@ export class ViewProjectComponent {
         data: { project },
       })
       .afterClosed()
+      .pipe(defined())
       .subscribe({
-        next: result => this.logger.info(result),
+        next: (result: IssueDto) =>
+          this.toastService.success({
+            title: 'Issue Created',
+            message: `The issue '${result.title}' was created successfully.`,
+          }),
       });
   }
 }
