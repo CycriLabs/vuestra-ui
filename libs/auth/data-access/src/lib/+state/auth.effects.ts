@@ -33,7 +33,9 @@ export class AuthEffects implements OnInitEffects {
   init$ = createEffect(() =>
     this.actions$.pipe(
       ofType(authEffectsInitAction),
-      map(() => this.localStorage.getSavedState<AuthTokenDto>(this.storageKey)),
+      map(() =>
+        this.localStorage.getSavedState<AuthTokenDto>(this.storageKey, true)
+      ),
       defined(),
       map(token => loadTokenAction({ token }))
     )
@@ -77,7 +79,8 @@ export class AuthEffects implements OnInitEffects {
         tap(action =>
           this.localStorage.setSavedState<AuthTokenDto>(
             action.token,
-            this.storageKey
+            this.storageKey,
+            true
           )
         )
       ),
