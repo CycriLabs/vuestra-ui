@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { defined } from '@eam-js/utilities/rxjs';
 import {
   Actions,
   concatLatestFrom,
@@ -24,6 +25,7 @@ export class NavigationEffects {
       map(() =>
         this.localStorageService.getSavedState<NavigationState>('navigation')
       ),
+      defined(),
       map(navigation => actionReloadNavigation({ navigation }))
     )
   );

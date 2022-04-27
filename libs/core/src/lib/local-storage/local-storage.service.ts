@@ -1,11 +1,15 @@
 import { Inject, Injectable } from '@angular/core';
+import { Logger } from '@eam-js/common/logging';
 import { WINDOW_TOKEN } from '../window';
 
 @Injectable({ providedIn: 'root' })
 export class LocalStorageService {
   private readonly storage: Storage;
 
-  constructor(@Inject(WINDOW_TOKEN) window: Window) {
+  constructor(
+    private readonly logger: Logger,
+    @Inject(WINDOW_TOKEN) window: Window
+  ) {
     try {
       this.storage = window.localStorage;
     } catch {
@@ -22,16 +26,24 @@ export class LocalStorageService {
     }
   }
 
-  setSavedState<T>(state: T, storageKey: string) {
+  setSavedState<T>(state: T, storageKey: string): void {
     this.storage.setItem(storageKey, JSON.stringify(state));
   }
 
-  getSavedState<T>(storageKey: string): T {
+  getSavedState<T>(storageKey: string): T | null {
     const item = this.storage.getItem(storageKey);
-    return item ? JSON.parse(item) : null;
+    try {
+      return item ? JSON.parse(item) : null;
+    } catch (err: unknown) {
+      this.logger.error(
+        `Could no parse local storage key '${storageKey}' with value '${item}'.`,
+        (err as Error).stack
+      );
+    }
+    return null;
   }
 
-  removeSavedState(storageKey: string) {
+  removeSavedState(storageKey: string): void {
     this.storage.removeItem(storageKey);
   }
 }

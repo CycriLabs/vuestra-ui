@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthTokenDto } from '@eam-js/auth/api';
 import { LocalStorageService } from '@eam-js/core';
+import { defined } from '@eam-js/utilities/rxjs';
 import { Actions, createEffect, ofType, OnInitEffects } from '@ngrx/effects';
 import { of } from 'rxjs';
 import {
@@ -33,6 +34,7 @@ export class AuthEffects implements OnInitEffects {
     this.actions$.pipe(
       ofType(authEffectsInitAction),
       map(() => this.localStorage.getSavedState<AuthTokenDto>(this.storageKey)),
+      defined(),
       map(token => loadTokenAction({ token }))
     )
   );
