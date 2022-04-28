@@ -1,0 +1,150 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  forwardRef,
+  Input,
+  OnDestroy,
+  Output,
+} from '@angular/core';
+import {
+  ControlValueAccessor,
+  FormControl,
+  NG_VALUE_ACCESSOR,
+} from '@angular/forms';
+import type { CollectionDto, CollectionRequestDto } from '@eam-js/common/http';
+import { indicate } from '@eam-js/utilities/rxjs';
+import { BehaviorSubject, Observable, of, Subscription } from 'rxjs';
+import { filter, map, pluck } from 'rxjs/operators';
+import { ScrollToEndEvent } from '../select/select.component';
+
+const DEFAULT_VALUE_ACCESSOR: any = {
+  provide: NG_VALUE_ACCESSOR,
+  useExisting: forwardRef(() => CollectionSelectComponent),
+  multi: true,
+};
+
+const EMPTY_COLLECTION$ = of({
+  data: [],
+  count: 0,
+  total: 0,
+  pageCount: 0,
+  page: 0,
+});
+
+export type DataLoader<T> = (
+  params: CollectionRequestDto
+) => Observable<CollectionDto<T>>;
+
+@Component({
+  selector: 'eamx-collection-select',
+  templateUrl: './collection-select.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [DEFAULT_VALUE_ACCESSOR],
+})
+export class CollectionSelectComponent<T>
+  implements OnDestroy, ControlValueAccessor
+{
+  @Input() dataLoader: DataLoader<T> = () => EMPTY_COLLECTION$;
+  @Input() placeholder = '';
+  @Input() bindLabel = 'name';
+  @Input() filterProperty = 'name';
+  @Input() orderByProperty = 'name';
+  @Input() showClear = true;
+  @Input() loadingText = '';
+  @Input() noResultText = '';
+  @Input() multiSelect = false;
+  @Input() focus = false;
+
+  @Input() set selected(option: T) {
+    if (option) {
+      // do not emit event when set via the input to avoid duplicate
+      // fetch events in the parent component
+      this.optionControl.setValue(option, { emitEvent: false });
+    }
+  }
+
+  @Output() selectOption: Observable<T[] | null>;
+
+  items$ = new BehaviorSubject<T[]>([]);
+  loading$ = new BehaviorSubject<boolean>(false);
+  error$ = new BehaviorSubject<string>('');
+  optionControl = new FormControl();
+
+  private onChange: (value: any) => void = () => {};
+  private formSubscription = Subscription.EMPTY;
+
+  constructor() {
+    this.selectOption = this.optionControl.valueChanges.pipe(
+      filter(value => !!value),
+      map(value => (this.multiSelect ? value : [value]))
+    );
+    this.formSubscription = this.selectOption.subscribe(value =>
+      this.onChange(value)
+    );
+  }
+
+  ngOnDestroy(): void {
+    this.formSubscription.unsubscribe();
+  }
+
+  onSearch(searchValue: string) {
+    this.items$.next([]);
+    this.fetchMore({ searchValue, offset: 0 });
+  }
+
+  onScrollToEnd({ itemSize, searchValue }: ScrollToEndEvent) {
+    this.fetchMore({ offset: itemSize, searchValue });
+  }
+
+  private fetchMore({
+    offset,
+    searchValue,
+  }: {
+    offset: number;
+    searchValue?: string;
+  }) {
+    this.dataLoader({
+      offset,
+      limit: 10,
+      ...(searchValue
+        ? {
+            filter: [
+              {
+                field: 'name',
+                operator: '$cont',
+                value: searchValue,
+              },
+            ],
+          }
+        : {}),
+      sort: { field: this.orderByProperty, order: 'ASC' },
+    })
+      .pipe(
+        indicate(loading => this.loading$.next(loading)),
+        pluck('data')
+      )
+      .subscribe({
+        next: data => {
+          this.items$.next([...this.items$.getValue(), ...data]);
+          this.error$.next('');
+        },
+        error: err => this.error$.next(err.message),
+      });
+  }
+
+  registerOnChange(fn: (value: any) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(): void {}
+
+  setDisabledState(): void {}
+
+  writeValue(value: T): void {
+    if (!value) {
+      return;
+    }
+
+    this.optionControl.setValue(value);
+  }
+}
