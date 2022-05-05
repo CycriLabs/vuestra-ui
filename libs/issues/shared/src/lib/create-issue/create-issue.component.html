@@ -1,4 +1,12 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+  <eamx-collection-select
+    placeholder="Project"
+    [dataLoader]="projectLoader"
+  ></eamx-collection-select>
+  <eamx-select placeholder="Issue Type" [items]="typeOptions"></eamx-select>
+
+  <mat-divider class="my-3"></mat-divider>
+
   <mat-form-field class="w-100">
     <mat-label>Short Summary</mat-label>
     <input matInput type="text" formControlName="title" />

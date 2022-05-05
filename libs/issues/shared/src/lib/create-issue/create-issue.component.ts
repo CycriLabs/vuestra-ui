@@ -6,10 +6,12 @@ import {
   Output,
 } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
+import { DataLoader } from '@eam-js/components/collection-select';
 import { ToastService } from '@eam-js/components/toast';
-import { IssueDto } from '@eam-js/issues/api';
+import { IssueDto, IssueType, IssueTypeNames } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
 import { ProjectDto } from '@eam-js/projects/api';
+import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { BehaviorSubject } from 'rxjs';
 
@@ -25,15 +27,23 @@ export class CreateIssueComponent {
   @Output() cancel = new EventEmitter<void>();
 
   loading$ = new BehaviorSubject<boolean>(false);
+  
+  projectLoader: DataLoader<ProjectDto> = params =>
+    this.projectsApiService.read(params);
 
   formGroup = this.formBuilder.group({
     title: [],
     description: [],
   });
+  typeOptions = Object.values(IssueType).map(type => ({
+    value: type,
+    label: IssueTypeNames[type],
+  }));
 
   constructor(
     private readonly formBuilder: FormBuilder,
     private readonly issuesApiService: IssuesApiService,
+    private readonly projectsApiService: ProjectsApiService,
     private readonly toastService: ToastService
   ) {}
 
