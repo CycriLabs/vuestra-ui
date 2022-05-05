@@ -6,5 +6,5 @@ module.exports = {
   coverageDirectory: '../../../coverage/libs/projects/api',
   globals: { 'ts-jest': { tsconfig: '<rootDir>/tsconfig.spec.json' } },
   displayName: 'projects-api',
-  preset: '..\\..\\..\\jest.preset.ts',
+  preset: '../../../jest.preset.ts',
 };
