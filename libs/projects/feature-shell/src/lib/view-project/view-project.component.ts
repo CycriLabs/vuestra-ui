@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpError } from '@eam-js/common/http';
-import { Logger } from '@eam-js/common/logging';
 import {
   ConfirmationDialogComponent,
   ConfirmationDialogData,
@@ -34,10 +33,8 @@ export class ViewProjectComponent {
     private readonly route: ActivatedRoute,
     private readonly router: Router,
     private readonly dialogSvc: MatDialog,
-    private readonly projectsApiService: ProjectsApiService,
-    private readonly activatedRoute: ActivatedRoute,
-    private readonly logger: Logger,
-    private readonly toastService: ToastService
+    private readonly toastService: ToastService,
+    private readonly projectsApiService: ProjectsApiService
   ) {}
 
   delete(project: ProjectDto) {
@@ -75,9 +72,7 @@ export class ViewProjectComponent {
   }
 
   private goToOverview() {
-    this.router.navigate(['..'], {
-      relativeTo: this.activatedRoute,
-    });
+    this.router.navigate(['..'], { relativeTo: this.route });
   }
 
   async createIssue(project: ProjectDto) {
