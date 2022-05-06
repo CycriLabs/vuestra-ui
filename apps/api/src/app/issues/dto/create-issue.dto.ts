@@ -1,6 +1,6 @@
-import { CreateIssueDto } from '@eam-js/issues/api';
+import { CreateIssueDto, IssueType } from '@eam-js/issues/api';
 import { ApiProperty } from '@nestjs/swagger';
-import { IsString, MaxLength } from 'class-validator';
+import { ArrayContains, IsString, MaxLength } from 'class-validator';
 
 export class CreateIssueDtoImpl implements CreateIssueDto {
   @ApiProperty({ type: 'string' })
@@ -14,4 +14,8 @@ export class CreateIssueDtoImpl implements CreateIssueDto {
 
   @ApiProperty({ type: 'object' })
   project!: { id: number };
+
+  @ApiProperty({ type: 'enum' })
+  @ArrayContains(Object.values(IssueType))
+  type!: IssueType;
 }

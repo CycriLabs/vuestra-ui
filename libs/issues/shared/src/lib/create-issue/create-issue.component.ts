@@ -27,13 +27,14 @@ export class CreateIssueComponent {
   @Output() cancel = new EventEmitter<void>();
 
   loading$ = new BehaviorSubject<boolean>(false);
-  
+
   projectLoader: DataLoader<ProjectDto> = params =>
     this.projectsApiService.read(params);
 
   formGroup = this.formBuilder.group({
     title: [],
     description: [],
+    type: [IssueType.FEATURE],
   });
   typeOptions = Object.values(IssueType).map(type => ({
     value: type,
@@ -57,6 +58,7 @@ export class CreateIssueComponent {
       .create({
         title: this.formGroup.value.title,
         description: this.formGroup.value.description,
+        type: this.formGroup.value.type,
         project: { id: this.project.id },
       })
       .pipe(indicate(loading => this.loading$.next(loading)))

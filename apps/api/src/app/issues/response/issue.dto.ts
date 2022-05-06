@@ -1,4 +1,4 @@
-import { IssueDto } from '@eam-js/issues/api';
+import { IssueDto, IssueType } from '@eam-js/issues/api';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class IssueDtoImpl implements Partial<IssueDto> {
@@ -10,4 +10,7 @@ export class IssueDtoImpl implements Partial<IssueDto> {
 
   @ApiProperty()
   readonly description?: string;
+
+  @ApiProperty()
+  readonly type?: IssueType;
 }

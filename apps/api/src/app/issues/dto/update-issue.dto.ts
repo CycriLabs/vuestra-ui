@@ -1,5 +1,11 @@
+import { IssueType } from '@eam-js/issues/api';
 import { ApiProperty } from '@nestjs/swagger';
-import { IsOptional, IsString, MaxLength } from 'class-validator';
+import {
+  ArrayContains,
+  IsOptional,
+  IsString,
+  MaxLength,
+} from 'class-validator';
 
 export class UpdateIssueDtoImpl {
   @ApiProperty({ type: 'string' })
@@ -12,4 +18,9 @@ export class UpdateIssueDtoImpl {
   @IsString()
   @IsOptional()
   description?: string;
+
+  @ApiProperty({ type: 'enum' })
+  @ArrayContains(Object.values(IssueType))
+  @IsOptional()
+  type?: IssueType;
 }
