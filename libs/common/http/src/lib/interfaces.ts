@@ -1,4 +1,4 @@
-import { CreateQueryParams } from './request-query-builder';
+import { CreateEntityParams, CreateQueryParams } from './request-query-builder';
 
 export interface CollectionDto<T> {
   count: number;
@@ -9,3 +9,4 @@ export interface CollectionDto<T> {
 }
 
 export { CreateQueryParams as CollectionRequestDto };
+export { CreateEntityParams as EntityRequestDto };

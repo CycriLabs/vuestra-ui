@@ -9,6 +9,13 @@ import {
   SCondition,
 } from '../types';
 
+export interface CreateEntityParams {
+  fields?: QueryFields;
+  join?: QueryJoin | QueryJoinArr | Array<QueryJoin | QueryJoinArr>;
+  resetCache?: boolean;
+  includeDeleted?: number;
+}
+
 export interface CreateQueryParams {
   fields?: QueryFields;
   search?: SCondition;
