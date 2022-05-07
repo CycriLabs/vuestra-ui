@@ -13,7 +13,7 @@ const random = (min: number, max: number) =>
 
 @Directive({ selector: '[eamxSkeleton]' })
 export class SkeletonDirective implements OnChanges {
-  @Input('eamxSkeleton') loading = false;
+  @Input('eamxSkeleton') loading: boolean | null = false;
   @Input('eamxSkeletonRepeat') repeat = 1;
   @Input('eamxSkeletonType') type: SkeletonTypes = 'rect';
   @Input('eamxSkeletonWidth') width?: string;
