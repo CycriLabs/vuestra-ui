@@ -18,7 +18,10 @@
       >
         <mat-icon>navigate_next</mat-icon>
       </button>
-      <span>Occurred on {{ errors[index].timestamp | date }}.</span>
+      <span>
+        Occurred on
+        {{ errors[index].timestamp | date: 'yyyy-MM-dd HH:mm:ss' }}.
+      </span>
     </div>
     <div>
       <p>{{ errors[index].message }}</p>

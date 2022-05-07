@@ -14,9 +14,13 @@
         <mat-grid-tile>{{ project?.creator?.name }}</mat-grid-tile>
       </ng-container>
       <mat-grid-tile>Created</mat-grid-tile>
-      <mat-grid-tile>{{ project?.createdAt | date: 'medium' }}</mat-grid-tile>
+      <mat-grid-tile>{{
+        project?.createdAt | date: 'yyyy-MM-dd HH:mm:ss'
+      }}</mat-grid-tile>
       <mat-grid-tile>Updated</mat-grid-tile>
-      <mat-grid-tile>{{ project?.updatedAt | date: 'medium' }}</mat-grid-tile>
+      <mat-grid-tile>{{
+        project?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss'
+      }}</mat-grid-tile>
     </mat-grid-list>
   </mat-card-content>
 </mat-card>
