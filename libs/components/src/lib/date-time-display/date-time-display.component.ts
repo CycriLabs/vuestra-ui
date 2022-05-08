@@ -1,0 +1,12 @@
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+
+@Component({
+  selector: 'eamx-date-time',
+  template: `{{ date | date: format }}`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'd-block' },
+})
+export class DateTimeDisplayComponent {
+  @Input() date?: Date | string | number = '';
+  @Input() format?: string = 'yyyy-MM-dd HH:mm:ss';
+}
