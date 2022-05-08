@@ -1,94 +1,34 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { ActivatedRoute, Router } from '@angular/router';
-import { HttpError } from '@eam-js/common/http';
-import {
-  ConfirmationDialogComponent,
-  ConfirmationDialogData,
-} from '@eam-js/components/confirmation-dialog';
-import { ToastService } from '@eam-js/components/toast';
-import { IssueDto } from '@eam-js/issues/api';
+import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { ProjectDto } from '@eam-js/projects/api';
-import { ProjectsApiService } from '@eam-js/projects/data-access';
-import { defined, truthy } from '@eam-js/utilities/rxjs';
-import { exhaustMap, map, share, switchMap } from 'rxjs/operators';
+import { truthy } from '@eam-js/utilities/rxjs';
+import { ViewProjectStore } from './view-project.store';
 
 @Component({
   selector: 'view-project',
   templateUrl: './view-project.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [ViewProjectStore],
 })
 export class ViewProjectComponent {
-  project$ = this.route.paramMap.pipe(
-    map(params => params.get('id')),
-    switchMap(id =>
-      this.projectsApiService.readById(Number(id), {
-        join: { field: 'creator', select: ['name'] },
-      })
-    ),
-    share()
-  );
+  project$ = this.store.project$;
 
   constructor(
-    private readonly route: ActivatedRoute,
-    private readonly router: Router,
-    private readonly dialogSvc: MatDialog,
-    private readonly toastService: ToastService,
-    private readonly projectsApiService: ProjectsApiService
+    private readonly store: ViewProjectStore,
+    private readonly confirmationSvc: ConfirmationService
   ) {}
 
-  delete(project: ProjectDto) {
-    this.dialogSvc
-      .open<ConfirmationDialogComponent, ConfirmationDialogData, boolean>(
-        ConfirmationDialogComponent,
-        {
-          data: {
-            title: 'Delete Project',
-            message: `Are you sure you want to delete the project '${project.name}'?`,
-          },
-        }
-      )
-      .afterClosed()
-      .pipe(
-        truthy(),
-        exhaustMap(() => this.projectsApiService.delete(project.id))
-      )
-      .subscribe({
-        next: () => this.projectDeleted(),
-        error: (err: HttpError) =>
-          this.toastService.error({
-            title: 'Delete Project',
-            message: `The project could not be deleted. ${err.message}`,
-          }),
-      });
-  }
-
-  private projectDeleted() {
-    this.toastService.success({
-      title: 'Delete Project',
-      message: 'The project was deleted successfully.',
-    });
-    this.goToOverview();
-  }
-
-  private goToOverview() {
-    this.router.navigate(['..'], { relativeTo: this.route });
-  }
-
-  async createIssue(project: ProjectDto) {
-    const module = await import('@eam-js/issues/shared');
-    this.dialogSvc
-      .open(module.CreateIssueDialogModule.getComponent(), {
-        data: { project },
+  onDelete(project: ProjectDto) {
+    this.confirmationSvc
+      .open({
+        title: 'Delete Project',
+        message: `Are you sure you want to delete the project '${project.name}'?`,
       })
-      .afterClosed()
-      .pipe(defined())
-      .subscribe({
-        next: (result: IssueDto) =>
-          this.toastService.success({
-            title: 'Issue Created',
-            message: `The issue '${result.title}' was created successfully.`,
-          }),
-      });
+      .pipe(truthy())
+      .subscribe(() => this.store.delete$());
+  }
+
+  async onCreateIssue(project: ProjectDto) {
+    this.store.createIssue(project);
   }
 }

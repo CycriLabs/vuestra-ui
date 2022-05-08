@@ -5,10 +5,10 @@
     <button mat-stroked-button color="primary" disabled [routerLink]="['edit']">
       <mat-icon>edit</mat-icon> Edit
     </button>
-    <button mat-stroked-button color="primary" (click)="delete(project)">
+    <button mat-stroked-button color="primary" (click)="onDelete(project)">
       <mat-icon>delete</mat-icon> Delete
     </button>
-    <button mat-stroked-button color="primary" (click)="createIssue(project)">
+    <button mat-stroked-button color="primary" (click)="onCreateIssue(project)">
       <mat-icon>add</mat-icon> Issue
     </button>
   </eamx-heading-actions>

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
+  EntityRequestDto,
   HttpClientService,
 } from '@eam-js/common/http';
 import { CreateProjectDto, ProjectDto } from '@eam-js/projects/api';
@@ -23,9 +24,9 @@ export class ProjectsApiService {
     });
   }
 
-  readById(
+  readOne(
     id: number,
-    collectionParams?: CollectionRequestDto
+    collectionParams?: EntityRequestDto
   ): Observable<ProjectDto> {
     return this.http.get<ProjectDto>(`projects/${id}`, { collectionParams });
   }
