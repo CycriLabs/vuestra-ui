@@ -1,9 +1,15 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { AttributeListModule } from '@eam-js/components/attribute-list';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
+import { ConfirmationDialogModule } from '@eam-js/components/confirmation-dialog';
+import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
 import { HeadingModule } from '@eam-js/components/heading';
 import { SkeletonModule } from '@eam-js/components/skeleton';
+import { ToastModule } from '@eam-js/components/toast';
 import { ReactiveComponentModule } from '@ngrx/component';
 import { ViewIssueComponent } from './view-issue.component';
 
@@ -11,10 +17,16 @@ import { ViewIssueComponent } from './view-issue.component';
   imports: [
     CommonModule,
     ReactiveComponentModule,
+    MatButtonModule,
     MatCardModule,
+    MatIconModule,
+    AttributeListModule,
     BreadcrumbModule,
+    ConfirmationDialogModule,
+    DateTimeDisplayModule,
     HeadingModule,
     SkeletonModule,
+    ToastModule,
   ],
   declarations: [ViewIssueComponent],
   exports: [ViewIssueComponent],

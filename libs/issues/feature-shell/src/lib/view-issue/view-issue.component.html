@@ -4,32 +4,69 @@
       <span *eamxSkeleton="loading$ | async">{{ issue?.title }}</span>
     </eamx-heading-title>
     <eamx-breadcrumb></eamx-breadcrumb>
+    <eamx-heading-actions>
+      <button mat-stroked-button color="primary" (click)="onDelete(issue!)">
+        <mat-icon>delete</mat-icon> Delete
+      </button>
+    </eamx-heading-actions>
   </eamx-heading>
 
-  <div class="d-flex p-3">
-    <div class="flex-grow-2">
-      <mat-card>
-        <mat-card-header>
-          <mat-card-title>Details</mat-card-title>
-        </mat-card-header>
-        <mat-card-content> </mat-card-content>
-      </mat-card>
+  <ng-container *ngrxLet="loading$ as loading">
+    <div class="d-flex p-3">
+      <div class="flex-grow-3 mr-3">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>Details</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <eamx-attribute-list class="w-50">
+              <eamx-attribute key="Type">
+                <span *eamxSkeleton="loading">{{ issue?.type }}</span>
+              </eamx-attribute>
+              <eamx-attribute key="Name">
+                <span *eamxSkeleton="loading">{{ issue?.title }}</span>
+              </eamx-attribute>
+            </eamx-attribute-list>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <div class="flex-grow-1">
+        <mat-card class="mb-3">
+          <mat-card-header>
+            <mat-card-title>People</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <eamx-attribute-list>
+              <eamx-attribute key="Creator">
+                <span *eamxSkeleton="loading">{{ issue?.creator?.name }}</span>
+              </eamx-attribute>
+            </eamx-attribute-list>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>Dates</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <eamx-attribute-list>
+              <eamx-attribute key="Created">
+                <eamx-date-time
+                  *eamxSkeleton="loading"
+                  [date]="issue?.createdAt"
+                ></eamx-date-time>
+              </eamx-attribute>
+              <eamx-attribute key="Updated">
+                <eamx-date-time
+                  *eamxSkeleton="loading"
+                  [date]="issue?.updatedAt"
+                ></eamx-date-time>
+              </eamx-attribute>
+            </eamx-attribute-list>
+          </mat-card-content>
+        </mat-card>
+      </div>
     </div>
-  
-    <div class="flex-grow-1">
-      <mat-card>
-        <mat-card-header>
-          <mat-card-title>Dates</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
-          <div *eamxSkeleton="loading$ | async">
-            {{ issue?.createdAt | date: 'yyyy-MM-dd HH:mm:ss' }}
-          </div>
-          <div *eamxSkeleton="loading$ | async">
-            {{ issue?.updatedAt | date: 'yyyy-MM-dd HH:mm:ss' }}
-          </div>
-        </mat-card-content>
-      </mat-card>
-    </div>
-  </div>
+  </ng-container>
 </ng-container>
