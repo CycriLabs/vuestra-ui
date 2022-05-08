@@ -45,6 +45,6 @@ export class TextEditorComponent implements ControlValueAccessor {
   }
 
   registerOnTouched(fn: () => void): void {
-    this.quillEditor.onModelChange(fn);
+    this.quillEditor.registerOnTouched(fn);
   }
 }

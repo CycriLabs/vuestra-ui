@@ -3,12 +3,25 @@
 
 @mixin theme($theme) {
   $primary: map.get($theme, primary);
+  $warn: map.get($theme, warn);
   $foreground: map.get($theme, foreground);
   $background: map.get($theme, background);
+  $warn-color: mat.get-color-from-palette($warn, text);
 
   $label-color: mat.get-color-from-palette($foreground, secondary-text);
 
   .eamx-text-editor {
+    &.ng-invalid.ng-touched {
+      .ql-container,
+      .ql-toolbar {
+        border-color: $warn-color;
+      }
+
+      .ql-editor.ql-blank::before {
+        color: $warn-color;
+      }
+    }
+
     .ql-snow.ql-toolbar {
       .ql-stroke,
       .ql-fill {
