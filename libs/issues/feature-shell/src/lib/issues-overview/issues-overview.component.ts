@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HttpError } from '@eam-js/common/http';
+import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import {
   DataGridBuilderService,
   GetRowIdParams,
@@ -9,6 +10,7 @@ import {
 import { ToastService } from '@eam-js/components/toast';
 import { IssueDto } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
+import { truthy } from '@eam-js/utilities/rxjs';
 
 @Component({
   selector: 'issues-overview',
@@ -51,12 +53,23 @@ export class IssuesOverviewComponent {
   private gridApi?: GridApi = undefined;
 
   constructor(
+    private readonly confirmationSvc: ConfirmationService,
     private readonly dataGridBuilderService: DataGridBuilderService<IssueDto>,
-    private readonly issuesApiService: IssuesApiService,
-    private readonly toastService: ToastService
+    private readonly toastService: ToastService,
+    private readonly issuesApiService: IssuesApiService
   ) {}
 
   onDelete() {
+    this.confirmationSvc
+      .open({
+        title: 'Delete Issues',
+        message: `Do you want to delete ${this.selectionCount} issue(s)?`,
+      })
+      .pipe(truthy())
+      .subscribe(() => this.deleteIssues());
+  }
+
+  private deleteIssues() {
     if (this.selectionCount > 0) {
       const issue = this.selection[0];
       this.issuesApiService.delete(issue.id).subscribe({
