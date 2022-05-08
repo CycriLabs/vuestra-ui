@@ -7,7 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { CollectionSelectModule } from '@eam-js/components/collection-select';
 import { LoadingButtonModule } from '@eam-js/components/loading-button';
-import { SelectModule } from '@eam-js/components/select/select.module';
+import { SelectModule } from '@eam-js/components/select';
 import { TextEditorModule } from '@eam-js/components/text-editor';
 import { CreateIssueComponent } from './create-issue.component';
 

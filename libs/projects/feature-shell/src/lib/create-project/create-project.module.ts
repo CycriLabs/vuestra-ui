@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -12,6 +11,7 @@ import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { LoadingButtonModule } from '@eam-js/components/loading-button';
 import { NotificationModule } from '@eam-js/components/notification';
+import { SelectModule } from '@eam-js/components/select';
 import { TextEditorModule } from '@eam-js/components/text-editor';
 import { ToastModule } from '@eam-js/components/toast';
 import { CreateProjectComponent } from './create-project.component';
@@ -21,7 +21,6 @@ import { CreateProjectComponent } from './create-project.component';
     CommonModule,
     ReactiveFormsModule,
     RouterModule,
-    MatAutocompleteModule,
     MatButtonModule,
     MatCardModule,
     MatFormFieldModule,
@@ -31,6 +30,7 @@ import { CreateProjectComponent } from './create-project.component';
     HeadingModule,
     LoadingButtonModule,
     NotificationModule,
+    SelectModule,
     TextEditorModule,
     ToastModule,
   ],

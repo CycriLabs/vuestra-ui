@@ -3,11 +3,14 @@ import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpError } from '@eam-js/common/http';
 import { ToastService } from '@eam-js/components/toast';
-import { ProjectDto, ProjectType } from '@eam-js/projects/api';
+import {
+  ProjectDto,
+  ProjectType,
+  ProjectTypeNames,
+} from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
-import { BehaviorSubject, Observable, Subject } from 'rxjs';
-import { map, startWith } from 'rxjs/operators';
+import { BehaviorSubject, Subject } from 'rxjs';
 
 @Component({
   selector: 'create-project',
@@ -18,9 +21,11 @@ import { map, startWith } from 'rxjs/operators';
 export class CreateProjectComponent {
   loading$ = new BehaviorSubject<boolean>(false);
   error$ = new Subject<string>();
-  filteredOptions$: Observable<ProjectType[]>;
 
-  options = Object.values(ProjectType);
+  typeOptions = Object.values(ProjectType).map(type => ({
+    value: type,
+    label: ProjectTypeNames[type],
+  }));
 
   createProjectForm = this.formBuilder.group({
     name: ['', Validators.required],
@@ -34,27 +39,7 @@ export class CreateProjectComponent {
     private readonly activatedRoute: ActivatedRoute,
     private readonly projectsApiService: ProjectsApiService,
     private readonly toastService: ToastService
-  ) {
-    this.filteredOptions$ = this.createProjectForm
-      .get('type')!
-      .valueChanges.pipe(
-        startWith(''),
-        map(value => (typeof value === 'string' ? value : value?.name)),
-        map(name => (name ? this.filter(name) : this.options.slice()))
-      );
-  }
-
-  private filter(name: string): ProjectType[] {
-    const filterValue = name.toLowerCase();
-
-    return this.options.filter(
-      option => option.toLowerCase().indexOf(filterValue) === 0
-    );
-  }
-
-  displayFn(type: ProjectType): string {
-    return type || '';
-  }
+  ) {}
 
   onReset() {
     this.createProjectForm.reset();
@@ -62,6 +47,7 @@ export class CreateProjectComponent {
 
   onCreate() {
     if (!this.createProjectForm.valid) {
+      this.createProjectForm.markAllAsTouched();
       return;
     }
 
