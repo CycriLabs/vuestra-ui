@@ -1,7 +1,18 @@
 <ng-container *ngrxLet="issue$ as issue">
   <eamx-heading>
     <eamx-heading-title>
-      <span *eamxSkeleton="loading$ | async">{{ issue?.title }}</span>
+      <div class="d-flex">
+        <a
+          *eamxSkeleton="loading$ | async; width: '200px'"
+          [routerLink]="['/projects', issue?.project?.id]"
+        >
+          {{ issue?.project?.name }}
+        </a>
+        <span class="mx-2">/</span>
+        <span *eamxSkeleton="loading$ | async; width: '200px'">
+          {{ issue?.id }}: {{ issue?.title }}
+        </span>
+      </div>
     </eamx-heading-title>
     <eamx-breadcrumb></eamx-breadcrumb>
     <eamx-heading-actions>

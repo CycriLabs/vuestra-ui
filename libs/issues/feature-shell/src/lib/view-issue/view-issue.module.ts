@@ -3,6 +3,7 @@ import { NgModule } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
 import { AttributeListModule } from '@eam-js/components/attribute-list';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { ConfirmationDialogModule } from '@eam-js/components/confirmation-dialog';
@@ -17,6 +18,7 @@ import { ViewIssueComponent } from './view-issue.component';
   imports: [
     CommonModule,
     ReactiveComponentModule,
+    RouterModule,
     MatButtonModule,
     MatCardModule,
     MatIconModule,
