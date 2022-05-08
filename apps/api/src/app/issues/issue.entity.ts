@@ -33,4 +33,7 @@ export class Issue extends BaseEntity {
 
   @ManyToOne(() => User)
   creator?: User;
+
+  @ManyToOne(() => User)
+  assignee?: User;
 }

@@ -25,6 +25,7 @@ import { serialize } from './response';
   serialize,
   query: {
     join: {
+      assignee: {},
       creator: {},
       project: {},
     },

@@ -11,4 +11,5 @@ export interface IssueDto {
   type: IssueType;
   project?: ProjectDto;
   creator?: UserDto;
+  assignee?: UserDto;
 }

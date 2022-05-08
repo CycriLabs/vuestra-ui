@@ -38,7 +38,11 @@ export class ViewIssueStore extends ComponentStore<State> {
       switchMap(id =>
         this.issuesApiService
           .readOne(id, {
-            join: [{ field: 'creator' }, { field: 'project' }],
+            join: [
+              { field: 'creator' },
+              { field: 'project' },
+              { field: 'assignee' },
+            ],
           })
           .pipe(
             indicate(loading => super.patchState({ loading })),
