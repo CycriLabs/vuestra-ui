@@ -49,7 +49,10 @@
           </mat-card-header>
           <mat-card-content>
             <eamx-attribute-list>
-              <eamx-attribute key="Creator">
+              <eamx-attribute key="Assignee">
+                <span *eamxSkeleton="loading">{{ issue?.assignee?.name }}</span>
+              </eamx-attribute>
+              <eamx-attribute key="Author">
                 <span *eamxSkeleton="loading">{{ issue?.creator?.name }}</span>
               </eamx-attribute>
             </eamx-attribute-list>
