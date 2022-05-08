@@ -1,9 +1,13 @@
 <ng-select
   appendTo="body"
   [bindLabel]="bindLabel"
+  [bindValue]="bindValue"
   [items]="items"
   [placeholder]="placeholder"
+  [readonly]="disabled"
   [virtualScroll]="virtualScroll"
+  (change)="onChange($event)"
+  (blur)="onBlur($event)"
   (search)="onSearch($event)"
   (scrollToEnd)="onScrollToEnd()"
 ></ng-select>

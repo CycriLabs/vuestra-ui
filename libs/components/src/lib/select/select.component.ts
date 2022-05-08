@@ -2,9 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   EventEmitter,
+  forwardRef,
   Input,
   Output,
 } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 export interface ScrollToEndEvent {
   itemSize: number;
@@ -15,10 +17,18 @@ export interface ScrollToEndEvent {
   selector: 'eamx-select',
   templateUrl: 'select.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => SelectComponent),
+      multi: true,
+    },
+  ],
   host: { class: 'd-block' },
 })
-export class SelectComponent {
+export class SelectComponent implements ControlValueAccessor {
   @Input() bindLabel = '';
+  @Input() bindValue = '';
   @Input() items: any[] | null = [];
   @Input() placeholder = '';
   @Input() virtualScroll = false;
@@ -26,9 +36,21 @@ export class SelectComponent {
   @Output() search = new EventEmitter<string>();
   @Output() scrollToEnd = new EventEmitter<ScrollToEndEvent>();
 
-  private lastSearchTerm = '';
+  disabled = false;
+  value?: any;
 
-  constructor() {}
+  private lastSearchTerm = '';
+  private onChangeFn: (value: any) => void = () => {};
+  private onTouchedFn: (value: any) => void = () => {};
+
+  onChange($event: any) {
+    const value = this.bindValue ? $event[this.bindValue] : $event;
+    this.onChangeFn(value);
+  }
+
+  onBlur($event: any) {
+    this.onTouchedFn($event);
+  }
 
   onSearch({ term }: { term: string; items: any[] }) {
     if (term !== this.lastSearchTerm) {
@@ -42,5 +64,21 @@ export class SelectComponent {
       itemSize: this.items?.length || 0,
       searchValue: this.lastSearchTerm,
     });
+  }
+
+  writeValue(obj: any): void {
+    this.value = obj;
+  }
+
+  registerOnChange(fn: any): void {
+    this.onChangeFn = fn;
+  }
+
+  registerOnTouched(fn: any): void {
+    this.onTouchedFn = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled = isDisabled;
   }
 }

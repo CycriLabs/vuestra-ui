@@ -3,9 +3,11 @@
 @mixin theme($theme) {
   $is-dark-theme: map-get($theme, is-dark);
   $primary: map-get($theme, primary);
+  $warn: map-get($theme, warn);
   $foreground: map-get($theme, foreground);
 
   $primary-color: mat.get-color-from-palette($primary);
+  $warn-color: mat.get-color-from-palette($warn, text);
 
   $ng-select-highlight: $primary-color !default;
   $ng-select-primary-text: rgba(black, 0.87) !default;
@@ -20,6 +22,16 @@
     divider,
     if($is-dark-theme, 0.7, 0.42)
   );
+
+  eamx-select.ng-invalid.ng-touched .ng-select-container {
+    .ng-placeholder {
+      color: $warn-color;
+    }
+
+    &:after {
+      border-color: $warn-color;
+    }
+  }
 
   .ng-select {
     line-height: 24px !important;
