@@ -38,13 +38,17 @@ export class ViewProjectStore extends ComponentStore<State> {
   readonly read$ = super.effect(() =>
     this.id$.pipe(
       switchMap(id =>
-        this.projectsApiService.readOne(id).pipe(
-          indicate(loading => super.patchState({ loading })),
-          tapResponse(
-            project => super.patchState({ project, error: '' }),
-            (error: HttpError) => super.patchState({ error: error.message })
+        this.projectsApiService
+          .readOne(id, {
+            join: { field: 'creator' },
+          })
+          .pipe(
+            indicate(loading => super.patchState({ loading })),
+            tapResponse(
+              project => super.patchState({ project, error: '' }),
+              (error: HttpError) => super.patchState({ error: error.message })
+            )
           )
-        )
       )
     )
   );

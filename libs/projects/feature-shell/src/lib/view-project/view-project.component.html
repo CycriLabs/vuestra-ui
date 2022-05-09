@@ -1,26 +1,52 @@
-<eamx-heading *ngIf="project$ | async as project">
-  <eamx-heading-title>Projects</eamx-heading-title>
-  <eamx-breadcrumb></eamx-breadcrumb>
-  <eamx-heading-actions>
-    <button mat-stroked-button color="primary" disabled [routerLink]="['edit']">
-      <mat-icon>edit</mat-icon> Edit
-    </button>
-    <button mat-stroked-button color="primary" (click)="onDelete(project)">
-      <mat-icon>delete</mat-icon> Delete
-    </button>
-    <button mat-stroked-button color="primary" (click)="onCreateIssue(project)">
-      <mat-icon>add</mat-icon> Issue
-    </button>
-  </eamx-heading-actions>
-</eamx-heading>
+<ng-container *ngrxLet="project$ as project">
+  <eamx-heading>
+    <eamx-heading-title>
+      <span *eamxSkeleton="loading$ | async; width: '200px'">
+        {{ project?.name }}
+      </span>
+    </eamx-heading-title>
+    <eamx-breadcrumb></eamx-breadcrumb>
+    <eamx-heading-actions *ngrxLet="loading$ as loading">
+      <button
+        *eamxSkeleton="loading; type: 'eamx-btn'"
+        mat-stroked-button
+        color="primary"
+        disabled
+        [routerLink]="['edit']"
+      >
+        <mat-icon>edit</mat-icon> Edit
+      </button>
+      <button
+        *eamxSkeleton="loading; type: 'eamx-btn'"
+        mat-stroked-button
+        color="primary"
+        [disabled]="!project"
+        (click)="onDelete(project!)"
+      >
+        <mat-icon>delete</mat-icon> Delete
+      </button>
+      <button
+        *eamxSkeleton="loading; type: 'eamx-btn'"
+        mat-stroked-button
+        color="primary"
+        [disabled]="!project"
+        (click)="onCreateIssue(project!)"
+      >
+        <mat-icon>add</mat-icon> Issue
+      </button>
+    </eamx-heading-actions>
+  </eamx-heading>
 
-<div class="d-flex p-3" *ngIf="project$ | async as project">
-  <project-details
-    class="flex-grow-2 mr-3"
-    [project]="project"
-  ></project-details>
-  <project-description
-    class="flex-grow-1"
-    [project]="project"
-  ></project-description>
-</div>
+  <div *ngrxLet="loading$ as loading" class="d-flex p-3">
+    <project-details
+      class="flex-grow-2 mr-3"
+      [project]="project"
+      [loading]="loading"
+      ></project-details>
+      <project-description
+      class="flex-grow-1"
+      [project]="project"
+      [loading]="loading"
+    ></project-description>
+  </div>
+</ng-container>

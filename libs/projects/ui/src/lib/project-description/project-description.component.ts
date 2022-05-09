@@ -8,4 +8,5 @@ import { ProjectDto } from '@eam-js/projects/api';
 })
 export class ProjectDescriptionComponent {
   @Input() project: ProjectDto | null = null;
+  @Input() loading = false;
 }

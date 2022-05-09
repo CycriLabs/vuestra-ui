@@ -12,6 +12,7 @@ import { ViewProjectStore } from './view-project.store';
 })
 export class ViewProjectComponent {
   project$ = this.store.project$;
+  loading$ = this.store.loading$;
 
   constructor(
     private readonly store: ViewProjectStore,
