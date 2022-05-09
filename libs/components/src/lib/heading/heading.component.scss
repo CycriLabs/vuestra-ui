@@ -15,6 +15,9 @@ $eamx-heading-padding: 16px !default;
   z-index: 1000;
 
   .eamx-heading-actions {
+    display: flex;
+
+    eamx-skeleton:not(:last-child),
     a:not(:last-child),
     button:not(:last-child) {
       margin-right: 8px;
