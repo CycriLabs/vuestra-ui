@@ -1,0 +1,8 @@
+.p-avatar-group {
+  display: flex;
+  align-items: center;
+
+  .eamx-avatar + .eamx-avatar {
+    margin-left: -1rem;
+  }
+}
