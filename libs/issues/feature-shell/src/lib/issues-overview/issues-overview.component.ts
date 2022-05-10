@@ -11,6 +11,7 @@ import { ToastService } from '@eam-js/components/toast';
 import { IssueDto } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'issues-overview',
@@ -71,21 +72,24 @@ export class IssuesOverviewComponent {
 
   private deleteIssues() {
     if (this.selectionCount > 0) {
-      const issue = this.selection[0];
-      this.issuesApiService.delete(issue.id).subscribe({
+      const requests = this.selection.map(issue =>
+        this.issuesApiService.delete(issue.id)
+      );
+      forkJoin(requests).subscribe({
         next: () => {
           if (this.gridApi) {
             this.gridApi.purgeInfiniteCache();
+            this.gridApi.deselectAll();
           }
           this.toastService.success({
-            title: 'Delete Issue',
-            message: `Deleted issue '${issue.title}' successfully.`,
+            title: 'Delete Issue(s)',
+            message: `Deleted ${this.selectionCount} issue(s) successfully.`,
           });
         },
         error: (err: HttpError) =>
           this.toastService.error({
-            title: 'Delete Issue',
-            message: `Deleting issue '${issue.title}' failed. ${err.message}`,
+            title: 'Delete Issue(s)',
+            message: `Deleting issue(s) failed. ${err.message}`,
           }),
       });
     }
