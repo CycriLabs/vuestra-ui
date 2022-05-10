@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
-export interface BreadCrumb {
+interface Breadcrumb {
   label: string;
   url: string;
 }
@@ -20,30 +20,45 @@ export interface BreadCrumb {
 export class BreadcrumbComponent implements OnInit {
   @Input() rootLabel = 'Home';
 
-  breadcrumbs: BreadCrumb[] = [];
+  breadcrumbs: Breadcrumb[] = [];
 
   constructor(private readonly activatedRoute: ActivatedRoute) {}
 
   ngOnInit() {
-    this.breadcrumbs = this._buildBreadCrumb(this.activatedRoute.root);
+    this.breadcrumbs = this.setupBreadcrumbs(this.activatedRoute.root);
   }
 
-  private _buildBreadCrumb(
+  private setupBreadcrumbs(activatedRoute: ActivatedRoute): Breadcrumb[] {
+    const rootBreadcrumb = this.getRootBreadcrumb();
+    return this.buildBreadcrumb(activatedRoute, rootBreadcrumb.url, [
+      rootBreadcrumb,
+    ]);
+  }
+
+  private getRootBreadcrumb(): Breadcrumb {
+    return {
+      label: this.rootLabel,
+      url: '',
+    };
+  }
+
+  private buildBreadcrumb(
     route: ActivatedRoute,
     url: string = '',
-    breadcrumbs: BreadCrumb[] = []
-  ): BreadCrumb[] {
+    breadcrumbs: Breadcrumb[] = []
+  ): Breadcrumb[] {
     const label = route.routeConfig?.data
       ? route.routeConfig.data['label']
-      : this.rootLabel;
+      : '';
     const path = route.routeConfig ? route.routeConfig.path : '';
     const breadcrumb = {
       label,
       url: `${url}${path}/`,
     };
     const newBreadcrumbs = label ? [...breadcrumbs, breadcrumb] : breadcrumbs;
+
     if (route.firstChild) {
-      return this._buildBreadCrumb(
+      return this.buildBreadcrumb(
         route.firstChild,
         breadcrumb.url,
         newBreadcrumbs
