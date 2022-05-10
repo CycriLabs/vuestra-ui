@@ -1,0 +1,38 @@
+.avatar {
+  border-radius: 4px;
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+
+  &.avatar-image {
+    background-color: transparent;
+  }
+
+  &.avatar-circle {
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  &.avatar-lg {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.5rem;
+
+    .avatar-icon {
+      font-size: 1.5rem;
+    }
+  }
+
+  &.avatar-xl {
+    width: 4rem;
+    height: 4rem;
+    font-size: 2rem;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
