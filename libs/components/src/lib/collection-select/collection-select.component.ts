@@ -72,6 +72,7 @@ export class CollectionSelectComponent<T>
 
   private onChange: (value: any) => void = () => {};
   private formSubscription = Subscription.EMPTY;
+  private loaderSubscription = Subscription.EMPTY;
 
   constructor() {
     this.selectOption = this.optionControl.valueChanges.pipe(
@@ -103,7 +104,8 @@ export class CollectionSelectComponent<T>
     offset: number;
     searchValue?: string;
   }) {
-    this.dataLoader({
+    this.loaderSubscription.unsubscribe();
+    this.loaderSubscription = this.dataLoader({
       offset,
       limit: 10,
       ...(searchValue
