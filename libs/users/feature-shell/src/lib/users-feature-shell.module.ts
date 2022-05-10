@@ -1,11 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { AuthGuardService } from '@eam-js/auth/data-access';
 
 const routes: Routes = [
   {
     path: 'profile',
     loadChildren: () =>
       import('./profile/profile.module').then(m => m.ProfileModule),
+    canActivate: [AuthGuardService],
   },
   {
     path: '',
