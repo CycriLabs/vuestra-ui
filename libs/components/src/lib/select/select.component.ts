@@ -7,6 +7,7 @@ import {
   Output,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { BehaviorSubject, debounceTime, defer } from 'rxjs';
 
 export interface ScrollToEndEvent {
   itemSize: number;
@@ -33,19 +34,19 @@ export class SelectComponent implements ControlValueAccessor {
   @Input() placeholder = '';
   @Input() virtualScroll = false;
 
-  @Output() search = new EventEmitter<string>();
+  @Output() search = defer(() => this.searchTerm$).pipe(debounceTime(200));
   @Output() scrollToEnd = new EventEmitter<ScrollToEndEvent>();
 
   disabled = false;
   value?: any;
 
-  private lastSearchTerm = '';
+  private searchTerm$ = new BehaviorSubject<string>('');
   private onChangeFn: (value: any) => void = () => {};
   private onTouchedFn: (value: any) => void = () => {};
 
   onOpen() {
     if (this.items?.length === 0) {
-      this.search.emit('');
+      this.searchTerm$.next('');
     }
   }
 
@@ -59,16 +60,15 @@ export class SelectComponent implements ControlValueAccessor {
   }
 
   onSearch({ term }: { term: string; items: any[] }) {
-    if (term !== this.lastSearchTerm) {
-      this.lastSearchTerm = term;
-      this.search.emit(term);
+    if (term !== this.searchTerm$.value) {
+      this.searchTerm$.next(term);
     }
   }
 
   onScrollToEnd() {
     this.scrollToEnd.emit({
       itemSize: this.items?.length || 0,
-      searchValue: this.lastSearchTerm,
+      searchValue: this.searchTerm$.value,
     });
   }
 
