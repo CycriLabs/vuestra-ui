@@ -1,3 +1,19 @@
-<ng-container *ngIf="user$ | async; let user">
-  {{ user.name }}
-</ng-container>
+<eamx-heading>
+  <eamx-heading-title>Profile</eamx-heading-title>
+  <eamx-breadcrumb></eamx-breadcrumb>
+</eamx-heading>
+
+<div *ngrxLet="user$ as user" class="d-flex p-3">
+  <div>
+    <div class="profile-image">
+      <eamx-avatar
+        [label]="(user?.name?.[0] | uppercase)!"
+        size="xl"
+        shape="circle"
+      ></eamx-avatar>
+    </div>
+    <div class="profile-info">
+      <h2 class="mat-h2 m-0">{{ user?.name }}</h2>
+    </div>
+  </div>
+</div>
