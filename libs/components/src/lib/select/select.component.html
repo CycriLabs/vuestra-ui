@@ -6,6 +6,7 @@
   [placeholder]="placeholder"
   [readonly]="disabled"
   [virtualScroll]="virtualScroll"
+  (open)="onOpen()"
   (change)="onChange($event)"
   (blur)="onBlur($event)"
   (search)="onSearch($event)"

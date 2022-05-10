@@ -43,6 +43,12 @@ export class SelectComponent implements ControlValueAccessor {
   private onChangeFn: (value: any) => void = () => {};
   private onTouchedFn: (value: any) => void = () => {};
 
+  onOpen() {
+    if (this.items?.length === 0) {
+      this.search.emit('');
+    }
+  }
+
   onChange($event: any) {
     const value = this.bindValue && $event ? $event[this.bindValue] : $event;
     this.onChangeFn(value);
