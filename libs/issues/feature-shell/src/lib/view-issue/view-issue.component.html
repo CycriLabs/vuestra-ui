@@ -38,6 +38,16 @@
                 <span *eamxSkeleton="loading">{{ issue?.title }}</span>
               </eamx-attribute>
             </eamx-attribute-list>
+            <p
+              *eamxSkeleton="
+                loading;
+                width: 'rand';
+                repeat: 5;
+                className: 'mb-1'
+              "
+            >
+              {{ issue?.description }}
+            </p>
           </mat-card-content>
         </mat-card>
       </div>
