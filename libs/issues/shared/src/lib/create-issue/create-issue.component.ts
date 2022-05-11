@@ -5,7 +5,7 @@ import {
   Input,
   Output,
 } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { FormBuilder, Validators } from '@angular/forms';
 import { DataLoader } from '@eam-js/components/collection-select';
 import { ToastService } from '@eam-js/components/toast';
 import { IssueDto, IssueType, IssueTypeNames } from '@eam-js/issues/api';
@@ -32,9 +32,9 @@ export class CreateIssueComponent {
     this.projectsApiService.read(params);
 
   formGroup = this.formBuilder.group({
-    title: [],
-    description: [],
-    type: [IssueType.FEATURE],
+    title: ['', Validators.required],
+    description: ['', Validators.required],
+    type: [IssueType.FEATURE, Validators.required],
   });
   typeOptions = Object.values(IssueType).map(type => ({
     value: type,

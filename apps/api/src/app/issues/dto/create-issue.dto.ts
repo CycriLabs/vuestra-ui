@@ -1,6 +1,11 @@
 import { CreateIssueDto, IssueType } from '@eam-js/issues/api';
 import { ApiProperty } from '@nestjs/swagger';
-import { ArrayContains, IsString, MaxLength } from 'class-validator';
+import {
+  ArrayContains,
+  IsNotEmpty,
+  IsString,
+  MaxLength,
+} from 'class-validator';
 
 export class CreateIssueDtoImpl implements CreateIssueDto {
   @ApiProperty({ type: 'string' })
@@ -10,6 +15,7 @@ export class CreateIssueDtoImpl implements CreateIssueDto {
 
   @ApiProperty({ type: 'string' })
   @IsString()
+  @IsNotEmpty()
   description!: string;
 
   @ApiProperty({ type: 'object' })
