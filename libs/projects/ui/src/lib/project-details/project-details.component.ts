@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { ProjectDto } from '@eam-js/projects/api';
+import { ProjectDto, ProjectTypeNames } from '@eam-js/projects/api';
 
 @Component({
   selector: 'project-details',
@@ -9,4 +9,8 @@ import { ProjectDto } from '@eam-js/projects/api';
 export class ProjectDetailsComponent {
   @Input() project: ProjectDto | null = null;
   @Input() loading = false;
+
+  get type() {
+    return this.project?.type ? ProjectTypeNames[this.project.type] || '' : '';
+  }
 }
