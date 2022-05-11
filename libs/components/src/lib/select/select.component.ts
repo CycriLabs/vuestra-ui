@@ -5,8 +5,10 @@ import {
   forwardRef,
   Input,
   Output,
+  ViewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { NgSelectComponent } from '@ng-select/ng-select';
 import { BehaviorSubject, debounceTime, defer } from 'rxjs';
 
 export interface ScrollToEndEvent {
@@ -28,6 +30,9 @@ export interface ScrollToEndEvent {
   host: { class: 'd-block' },
 })
 export class SelectComponent implements ControlValueAccessor {
+  @ViewChild(NgSelectComponent, { static: true })
+  selectComponent!: NgSelectComponent;
+
   @Input() bindLabel = '';
   @Input() bindValue = '';
   @Input() items: any[] | null = [];
@@ -37,26 +42,12 @@ export class SelectComponent implements ControlValueAccessor {
   @Output() search = defer(() => this.searchTerm$).pipe(debounceTime(200));
   @Output() scrollToEnd = new EventEmitter<ScrollToEndEvent>();
 
-  disabled = false;
-  value?: any;
-
   private searchTerm$ = new BehaviorSubject<string>('');
-  private onChangeFn: (value: any) => void = () => {};
-  private onTouchedFn: (value: any) => void = () => {};
 
   onOpen() {
     if (this.items?.length === 0) {
       this.searchTerm$.next('');
     }
-  }
-
-  onChange($event: any) {
-    const value = this.bindValue && $event ? $event[this.bindValue] : $event;
-    this.onChangeFn(value);
-  }
-
-  onBlur($event: any) {
-    this.onTouchedFn($event);
   }
 
   onSearch({ term }: { term: string; items: any[] }) {
@@ -73,18 +64,18 @@ export class SelectComponent implements ControlValueAccessor {
   }
 
   writeValue(obj: any): void {
-    this.value = obj;
-  }
-
-  registerOnChange(fn: any): void {
-    this.onChangeFn = fn;
-  }
-
-  registerOnTouched(fn: any): void {
-    this.onTouchedFn = fn;
+    this.selectComponent.writeValue(obj);
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this.disabled = isDisabled;
+    this.selectComponent.setDisabledState(isDisabled);
+  }
+
+  registerOnChange(fn: (modelValue: any) => void): void {
+    this.selectComponent.registerOnChange(fn);
+  }
+
+  registerOnTouched(fn: () => void): void {
+    this.selectComponent.registerOnTouched(fn);
   }
 }
