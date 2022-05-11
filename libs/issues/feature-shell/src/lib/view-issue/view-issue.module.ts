@@ -12,6 +12,7 @@ import { HeadingModule } from '@eam-js/components/heading';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import { ToastModule } from '@eam-js/components/toast';
 import { ReactiveComponentModule } from '@ngrx/component';
+import { IssueDetailsModule } from './issue-details/issue-details.module';
 import { ViewIssueComponent } from './view-issue.component';
 
 @NgModule({
@@ -29,6 +30,7 @@ import { ViewIssueComponent } from './view-issue.component';
     HeadingModule,
     SkeletonModule,
     ToastModule,
+    IssueDetailsModule
   ],
   declarations: [ViewIssueComponent],
   exports: [ViewIssueComponent],

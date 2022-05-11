@@ -25,30 +25,7 @@
   <ng-container *ngrxLet="loading$ as loading">
     <div class="d-flex p-3">
       <div class="flex-grow-3 mr-3">
-        <mat-card>
-          <mat-card-header>
-            <mat-card-title>Details</mat-card-title>
-          </mat-card-header>
-          <mat-card-content>
-            <eamx-attribute-list class="w-50">
-              <eamx-attribute key="Type">
-                <span *eamxSkeleton="loading">{{ issue?.type }}</span>
-              </eamx-attribute>
-              <eamx-attribute key="Name">
-                <span *eamxSkeleton="loading">{{ issue?.title }}</span>
-              </eamx-attribute>
-            </eamx-attribute-list>
-            <div
-              *eamxSkeleton="
-                loading;
-                width: 'rand';
-                repeat: 5;
-                className: 'mb-1'
-              "
-              [innerHTML]="issue?.description"
-            ></div>
-          </mat-card-content>
-        </mat-card>
+        <issue-details [issue]="issue" [loading]="loading"></issue-details>
       </div>
 
       <div class="flex-grow-1">
