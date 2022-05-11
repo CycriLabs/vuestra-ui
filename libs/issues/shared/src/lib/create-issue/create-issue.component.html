@@ -3,8 +3,13 @@
     placeholder="Project"
     [dataLoader]="projectLoader"
   ></eamx-collection-select>
-  
-  <eamx-select placeholder="Issue Type" [items]="typeOptions"></eamx-select>
+
+  <eamx-select
+    placeholder="Issue Type"
+    bindValue="value"
+    formControlName="type"
+    [items]="typeOptions"
+  ></eamx-select>
 
   <mat-divider class="my-3"></mat-divider>
 
