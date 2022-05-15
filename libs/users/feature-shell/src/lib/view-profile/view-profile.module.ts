@@ -4,8 +4,8 @@ import { AvatarModule } from '@eam-js/components/avatar';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { ReactiveComponentModule } from '@ngrx/component';
-import { ProfileRoutingModule } from './profile-routing.module';
-import { ProfileComponent } from './profile.component';
+import { ViewProfileRoutingModule } from './view-profile-routing.module';
+import { ViewProfileComponent } from './view-profile.component';
 
 @NgModule({
   imports: [
@@ -14,8 +14,8 @@ import { ProfileComponent } from './profile.component';
     AvatarModule,
     BreadcrumbModule,
     HeadingModule,
-    ProfileRoutingModule,
+    ViewProfileRoutingModule,
   ],
-  declarations: [ProfileComponent],
+  declarations: [ViewProfileComponent],
 })
-export class ProfileModule {}
+export class ViewProfileModule {}

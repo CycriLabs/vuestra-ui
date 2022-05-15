@@ -15,7 +15,7 @@ import { NavigationFacade } from '@eam-js/components/navigation';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppShellComponent implements OnInit {
-  loggedIn$ = this.authFacade.loggedIn$;
+  user$ = this.authFacade.user$;
   isSidenavOpen$ = this.navigationFacade.isSidenavOpen$;
 
   isSideBySide = false;

@@ -5,6 +5,7 @@ import {
   Input,
   Output,
 } from '@angular/core';
+import { UserDto } from '@eam-js/users/api';
 
 @Component({
   selector: 'logged-in-user-menu',
@@ -13,8 +14,12 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoggedInUserMenuComponent {
-  @Input() loggedIn = false;
+  @Input() user: UserDto | null = null;
 
   @Output() signIn = new EventEmitter<void>();
   @Output() signOut = new EventEmitter<void>();
+
+  get loggedIn() {
+    return !!this.user;
+  }
 }

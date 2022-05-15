@@ -5,6 +5,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { RouterModule } from '@angular/router';
+import { ReactiveComponentModule } from '@ngrx/component';
 import { LoggedInUserMenuComponent } from './logged-in-user-menu.component';
 
 @NgModule({
@@ -15,6 +16,7 @@ import { LoggedInUserMenuComponent } from './logged-in-user-menu.component';
     MatDividerModule,
     MatIconModule,
     MatMenuModule,
+    ReactiveComponentModule,
   ],
   declarations: [LoggedInUserMenuComponent],
   exports: [LoggedInUserMenuComponent],

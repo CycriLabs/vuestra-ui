@@ -10,7 +10,7 @@
   <div class="flex-grow-1"></div>
 
   <logged-in-user-menu
-    [loggedIn]="(loggedIn$ | async) ?? false"
+    [user]="user$ | async"
     (signIn)="onSignIn()"
     (signOut)="onSignOut()"
   ></logged-in-user-menu>

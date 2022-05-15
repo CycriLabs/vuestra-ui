@@ -6,7 +6,9 @@ const routes: Routes = [
   {
     path: 'profile',
     loadChildren: () =>
-      import('./profile/profile.module').then(m => m.ProfileModule),
+      import('./view-profile/view-profile.module').then(
+        m => m.ViewProfileModule
+      ),
     canActivate: [AuthGuardService],
   },
   {
