@@ -1,7 +1,6 @@
 import { Action } from '@ngrx/store';
 import {
   actionSettingsChangeAutoNightMode,
-  actionSettingsChangeHour,
   actionSettingsChangeTheme,
 } from './settings.actions';
 import { initialState, settingsReducer } from './settings.reducer';
@@ -25,13 +24,5 @@ describe('SettingsReducer', () => {
     });
     const state = settingsReducer(undefined, action);
     expect(state.autoNightMode).toEqual(true);
-  });
-
-  it('should update hour', () => {
-    const action = actionSettingsChangeHour({
-      hour: 7,
-    });
-    const state = settingsReducer(undefined, action);
-    expect(state.hour).toEqual(7);
   });
 });

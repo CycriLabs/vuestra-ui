@@ -2,7 +2,6 @@ import { createFeature, createReducer, on } from '@ngrx/store';
 import {
   actionReloadSettings,
   actionSettingsChangeAutoNightMode,
-  actionSettingsChangeHour,
   actionSettingsChangeNightTheme,
   actionSettingsChangeTheme,
 } from './settings.actions';
@@ -50,7 +49,7 @@ const feature = createFeature({
         ...state,
         nightTheme: action.nightTheme,
       })
-    ),
+    )
   ),
 });
 

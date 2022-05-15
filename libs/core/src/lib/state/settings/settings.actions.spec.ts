@@ -1,6 +1,5 @@
 import {
   actionSettingsChangeAutoNightMode,
-  actionSettingsChangeHour,
   actionSettingsChangeTheme,
 } from './settings.actions';
 
@@ -21,14 +20,5 @@ describe('Settings Actions', () => {
 
     expect(action.type).toEqual(actionSettingsChangeAutoNightMode.type);
     expect(action.autoNightMode).toEqual(true);
-  });
-
-  it('should create ActionSettingsChangeHour action', () => {
-    const action = actionSettingsChangeHour({
-      hour: 7,
-    });
-
-    expect(action.type).toEqual(actionSettingsChangeHour.type);
-    expect(action.hour).toEqual(7);
   });
 });
