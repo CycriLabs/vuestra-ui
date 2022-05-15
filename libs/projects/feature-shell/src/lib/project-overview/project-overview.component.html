@@ -15,9 +15,7 @@
       (refresh)="onRefresh($event)"
     ></project-search>
     <project-list
-      [loading]="(loading$ | async) ?? false"
-      [loaded]="(loaded$ | async) ?? false"
-      [projects]="(projects$ | async) ?? []"
+      [view]="view$ | async"
       (delete)="onDelete($event)"
     ></project-list>
   </mat-card-content>

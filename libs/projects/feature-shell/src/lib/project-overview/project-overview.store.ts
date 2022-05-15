@@ -23,10 +23,12 @@ const initialState: State = {
 
 @Injectable()
 export class ProjectOverviewStore extends ComponentStore<State> {
-  loaded$ = super.select(state => state.loaded);
-  loading$ = super.select(state => state.loading);
-  error$ = super.select(state => state.error);
-  projects$ = super.select(state => state.entities);
+  view$ = super.select(state => ({
+    data: state.entities,
+    loading: state.loading,
+    loaded: state.loaded,
+    error: state.error,
+  }));
 
   readonly search$ = super.effect((searchValue$: Observable<string>) =>
     searchValue$.pipe(
@@ -48,7 +50,12 @@ export class ProjectOverviewStore extends ComponentStore<State> {
           .pipe(
             indicate(loading => super.patchState({ loading })),
             tapResponse(
-              entities => super.patchState({ entities: entities.data }),
+              entities =>
+                super.patchState({
+                  entities: entities.data,
+                  loaded: true,
+                  error: '',
+                }),
               (err: HttpError) => super.patchState({ error: err.message })
             )
           )

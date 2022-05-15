@@ -5,6 +5,7 @@ import {
   Input,
   Output,
 } from '@angular/core';
+import { ViewState } from '@eam-js/components/view-container';
 import { ProjectDto } from '@eam-js/projects/api';
 
 @Component({
@@ -14,9 +15,7 @@ import { ProjectDto } from '@eam-js/projects/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectListComponent {
-  @Input() loading = false;
-  @Input() loaded = false;
-  @Input() projects: ProjectDto[] = [];
+  @Input() view: ViewState<ProjectDto[]> | null = null;
 
   @Output() delete = new EventEmitter<ProjectDto>();
 

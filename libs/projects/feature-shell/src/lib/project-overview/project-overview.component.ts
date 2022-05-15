@@ -15,9 +15,7 @@ import { ProjectOverviewStore } from './project-overview.store';
   providers: [ProjectOverviewStore],
 })
 export class ProjectOverviewComponent implements OnInit {
-  projects$ = this.store.projects$;
-  loading$ = this.store.loading$;
-  loaded$ = this.store.loaded$;
+  view$ = this.store.view$;
 
   constructor(
     private readonly dialogSvc: MatDialog,
