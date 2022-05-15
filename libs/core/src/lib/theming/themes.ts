@@ -1,25 +1,30 @@
-export enum ThemeName {
-  light = 'LIGHT',
-  dark = 'DARK',
-}
-
 export interface Theme {
-  readonly value: string;
   readonly name: string;
-  readonly href: string;
-  readonly default?: boolean;
+  readonly displayName: string;
+  readonly isDark?: boolean;
+  readonly isDefault?: boolean;
 }
 
-export const THEMES: { [key: string]: Theme } = {
-  [ThemeName.light]: {
-    value: ThemeName.light,
-    name: 'Light',
-    href: 'themes-light.css',
-    default: true,
+export const THEMES: Theme[] = [
+  {
+    name: 'deeppurple-amber',
+    displayName: 'Deep Purple & Amber',
+    isDefault: true,
+    isDark: false,
   },
-  [ThemeName.dark]: {
-    value: ThemeName.dark,
-    name: 'Dark',
-    href: 'themes-dark.css',
+  {
+    name: 'indigo-pink',
+    displayName: 'Indigo & Pink',
+    isDark: false,
   },
-};
+  {
+    name: 'pink-bluegrey',
+    displayName: 'Pink & Blue-grey',
+    isDark: true,
+  },
+  {
+    name: 'purple-green',
+    displayName: 'Purple & Green',
+    isDark: true,
+  },
+];

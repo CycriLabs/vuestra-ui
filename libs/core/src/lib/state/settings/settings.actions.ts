@@ -11,6 +11,11 @@ export const actionSettingsChangeAutoNightMode = createAction(
   props<{ autoNightMode: boolean }>()
 );
 
+export const actionSettingsChangeNightTheme = createAction(
+  '[Settings] Change Night Theme',
+  props<{ nightTheme: string }>()
+);
+
 export const actionSettingsChangeHour = createAction(
   '[Settings] Change Hours',
   props<{ hour: number }>()

@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Inject, Injectable } from '@angular/core';
+import { CURRENT_DATE_FACTORY, DateFactory } from '@eam-js/common/time';
 import { defined } from '@eam-js/utilities/rxjs';
 import {
   Actions,
@@ -8,16 +9,17 @@ import {
   ROOT_EFFECTS_INIT,
 } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { map, tap } from 'rxjs/operators';
+import { map, switchMap, tap } from 'rxjs/operators';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
 import { ThemeManagerService } from '../../theming';
 import {
   actionReloadSettings,
   actionSettingsChangeAutoNightMode,
+  actionSettingsChangeNightTheme,
   actionSettingsChangeTheme,
 } from './settings.actions';
 import { selectSettingsState, SettingsState } from './settings.reducer';
-import { selectEffectiveTheme } from './settings.selectors';
+import { selectEffectiveTheme, selectIsNightHour } from './settings.selectors';
 
 @Injectable()
 export class SettingsEffects {
@@ -35,7 +37,11 @@ export class SettingsEffects {
   persistSettings$ = createEffect(
     () =>
       this.actions$.pipe(
-        ofType(actionSettingsChangeAutoNightMode, actionSettingsChangeTheme),
+        ofType(
+          actionSettingsChangeAutoNightMode,
+          actionSettingsChangeTheme,
+          actionSettingsChangeNightTheme
+        ),
         concatLatestFrom(() => this.store.select(selectSettingsState)),
         tap(([, settings]) =>
           this.localStorageService.setSavedState<SettingsState>(
@@ -51,7 +57,7 @@ export class SettingsEffects {
     () =>
       this.actions$.pipe(
         ofType(actionSettingsChangeTheme, actionReloadSettings),
-        concatLatestFrom(() => this.store.select(selectEffectiveTheme)),
+        concatLatestFrom(() => this.getEffectTheme()),
         tap(([, theme]) => this.themeManagerService.setTheme(theme))
       ),
     { dispatch: false }
@@ -61,6 +67,19 @@ export class SettingsEffects {
     private readonly actions$: Actions,
     private readonly store: Store,
     private readonly localStorageService: LocalStorageService,
-    private readonly themeManagerService: ThemeManagerService
+    private readonly themeManagerService: ThemeManagerService,
+    @Inject(CURRENT_DATE_FACTORY)
+    private readonly currentDateFactory: DateFactory
   ) {}
+
+  private getEffectTheme() {
+    const currentHour = this.currentDateFactory().getHours();
+    return this.store
+      .select(selectIsNightHour(currentHour))
+      .pipe(
+        switchMap(isNightHour =>
+          this.store.select(selectEffectiveTheme(isNightHour))
+        )
+      );
+  }
 }

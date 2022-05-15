@@ -1,55 +1,21 @@
-import { DOCUMENT } from '@angular/common';
-import { Inject, Injectable, Renderer2, RendererFactory2 } from '@angular/core';
+import { Injectable } from '@angular/core';
+import { StyleManager } from './style-manager.service';
 import { THEMES } from './themes';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeManagerService {
-  private readonly _renderer: Renderer2;
+  constructor(private readonly styleManager: StyleManager) {}
 
-  constructor(
-    readonly rendererFactory: RendererFactory2,
-    @Inject(DOCUMENT) private readonly document: Document
-  ) {
-    this._renderer = rendererFactory.createRenderer(null, null);
-  }
-
-  setTheme(themeKey: string) {
-    const theme = THEMES[themeKey];
+  setTheme(themeName: string) {
+    const theme = THEMES.find(currentTheme => currentTheme.name === themeName);
     if (!theme) {
       return;
     }
 
-    const key = 'theme';
-    const el = this._getExistingLinkElement(key);
-    if (theme.default) {
-      this._removeTheme(el);
+    if (theme.isDefault) {
+      this.styleManager.removeStyle('theme');
     } else {
-      const href = theme.href;
-      this._createLinkElement(href, key).then(() => {
-        this._removeTheme(el);
-      });
+      this.styleManager.setStyle('theme', `${theme.name}.css`);
     }
-  }
-
-  private _removeTheme(el: Element | null) {
-    if (el) {
-      this.document.head.removeChild(el);
-    }
-  }
-
-  private _getExistingLinkElement(key: string): Element | null {
-    return this.document.head.querySelector(`#${key}`);
-  }
-
-  private _createLinkElement(href: string, key: string): Promise<unknown> {
-    return new Promise(resolve => {
-      const linkEl = this._renderer.createElement('link');
-      this._renderer.setAttribute(linkEl, 'rel', 'stylesheet');
-      this._renderer.setAttribute(linkEl, 'type', 'text/css');
-      this._renderer.setAttribute(linkEl, 'href', href);
-      this._renderer.setAttribute(linkEl, 'id', key);
-      this._renderer.setProperty(linkEl, 'onload', resolve);
-      this._renderer.appendChild(this.document.head, linkEl);
-    });
   }
 }

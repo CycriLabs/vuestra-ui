@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { MatSelectChange } from '@angular/material/select';
-import { MatSlideToggleChange } from '@angular/material/slide-toggle';
-import { SettingsFacade, THEMES } from '@eam-js/core';
+import { SettingsFacade } from '@eam-js/core';
 
 @Component({
   selector: 'settings',
@@ -12,15 +10,17 @@ import { SettingsFacade, THEMES } from '@eam-js/core';
 export class SettingsComponent {
   settings$ = this.settingsFacade.settings$;
 
-  themes = THEMES;
-
   constructor(private readonly settingsFacade: SettingsFacade) {}
 
-  onThemeSelect($event: MatSelectChange) {
-    this.settingsFacade.selectTheme($event.value);
+  onThemeSelect($event: string) {
+    this.settingsFacade.selectTheme($event);
   }
 
-  onAutoNightModeToggle($event: MatSlideToggleChange) {
-    this.settingsFacade.setAutoNightMode($event.checked);
+  onNightThemeSelect($event: string) {
+    this.settingsFacade.selectNightTheme($event);
+  }
+
+  onAutoNightModeToggle($event: boolean) {
+    this.settingsFacade.setAutoNightMode($event);
   }
 }

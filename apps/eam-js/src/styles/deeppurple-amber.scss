@@ -1,0 +1,10 @@
+@use '@angular/material' as mat;
+@use 'theme-config';
+
+$primary: mat.define-palette(mat.$deep-purple-palette, 800);
+$accent: mat.define-palette(mat.$amber-palette);
+$warn: mat.define-palette(mat.$red-palette);
+$theme: mat.define-light-theme($primary, $accent, $warn);
+
+@include mat.all-component-themes($theme);
+@include theme-config.theme($theme);

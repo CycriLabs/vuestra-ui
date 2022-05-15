@@ -102,7 +102,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:api"]
@@ -134,7 +134,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:data-access"]
@@ -166,7 +166,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:feature"]
@@ -198,7 +198,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:ui"]
@@ -334,7 +334,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:lib"]
@@ -366,7 +366,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:util"]
@@ -450,7 +450,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:feature"]
@@ -481,8 +481,18 @@
               "apps/eam-js/src/utilities.scss",
               "apps/eam-js/src/styles.scss",
               {
-                "bundleName": "themes-dark",
-                "input": "apps/eam-js/src/styles/dark.scss",
+                "bundleName": "pink-bluegrey",
+                "input": "apps/eam-js/src/styles/pink-bluegrey.scss",
+                "inject": false
+              },
+              {
+                "bundleName": "indigo-pink",
+                "input": "apps/eam-js/src/styles/indigo-pink.scss",
+                "inject": false
+              },
+              {
+                "bundleName": "purple-green",
+                "input": "apps/eam-js/src/styles/purple-green.scss",
                 "inject": false
               }
             ],
@@ -740,7 +750,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:data-access"]
@@ -772,7 +782,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:feature"]
@@ -804,7 +814,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:ui"]
@@ -836,7 +846,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:feature"]
@@ -946,7 +956,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:api"]
@@ -1004,7 +1014,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:feature"]
@@ -1036,7 +1046,7 @@
       },
       "schematics": {
         "@nrwl/angular:component": {
-          "styleext": "scss"
+          "style": "scss"
         }
       },
       "tags": ["type:ui"]

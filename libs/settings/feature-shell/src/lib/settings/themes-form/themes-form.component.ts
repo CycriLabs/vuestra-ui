@@ -1,0 +1,45 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+} from '@angular/core';
+import { FormControl } from '@angular/forms';
+import { MatSlideToggleChange } from '@angular/material/slide-toggle';
+import { THEMES } from '@eam-js/core';
+import { Observable } from 'rxjs';
+
+@Component({
+  selector: 'themes-form',
+  templateUrl: './themes-form.component.html',
+  styleUrls: ['./themes-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ThemesFormComponent {
+  @Input() set theme(value: string) {
+    this.themeControl.patchValue(value);
+  }
+  @Input() autoNightMode = false;
+  @Input() set nightTheme(value: string) {
+    this.nightThemeControl.patchValue(value);
+  }
+
+  @Output() selectTheme: Observable<string>;
+  @Output() selectNightTheme: Observable<string>;
+  @Output() toggleAutoNightMode = new EventEmitter<boolean>();
+
+  themes = THEMES;
+  nightThemes = THEMES.filter(theme => theme.isDark);
+  themeControl = new FormControl('');
+  nightThemeControl = new FormControl('');
+
+  constructor() {
+    this.selectTheme = this.themeControl.valueChanges;
+    this.selectNightTheme = this.nightThemeControl.valueChanges;
+  }
+
+  onAutoNightModeToggle($event: MatSlideToggleChange) {
+    this.toggleAutoNightMode.emit($event.checked);
+  }
+}

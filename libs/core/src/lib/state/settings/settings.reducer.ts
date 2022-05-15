@@ -1,24 +1,22 @@
 import { createFeature, createReducer, on } from '@ngrx/store';
-import { ThemeName } from '../../theming';
 import {
   actionReloadSettings,
   actionSettingsChangeAutoNightMode,
   actionSettingsChangeHour,
+  actionSettingsChangeNightTheme,
   actionSettingsChangeTheme,
 } from './settings.actions';
 
 export interface SettingsState {
   theme: string;
-  nightTheme: string;
   autoNightMode: boolean;
-  hour: number;
+  nightTheme: string;
 }
 
 export const initialState: SettingsState = {
-  theme: ThemeName.light,
+  theme: '',
   autoNightMode: false,
-  nightTheme: ThemeName.dark,
-  hour: 0,
+  nightTheme: '',
 };
 
 const feature = createFeature({
@@ -47,12 +45,12 @@ const feature = createFeature({
       })
     ),
     on(
-      actionSettingsChangeHour,
+      actionSettingsChangeNightTheme,
       (state, action): SettingsState => ({
         ...state,
-        hour: action.hour,
+        nightTheme: action.nightTheme,
       })
-    )
+    ),
   ),
 });
 
@@ -63,5 +61,4 @@ export const {
   selectTheme,
   selectNightTheme,
   selectAutoNightMode,
-  selectHour,
 } = feature;
