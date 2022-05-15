@@ -19,7 +19,11 @@ export class ViewIssueComponent {
     private readonly confirmationSvc: ConfirmationService
   ) {}
 
-  onDelete(issue: IssueDto) {
+  onDelete(issue: IssueDto | null) {
+    if (!issue) {
+      return;
+    }
+
     this.confirmationSvc
       .open({
         title: 'Delete Issue',
