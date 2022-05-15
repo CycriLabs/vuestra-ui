@@ -6,6 +6,7 @@ import { ViewProfileComponent } from './view-profile.component';
 
 const routes: DataRoutes = [
   { path: ':id', component: ViewProfileComponent, data: { label: 'Profile' } },
+  { path: '', component: ViewProfileComponent, data: { label: 'Profile' } },
 ];
 
 @NgModule({

@@ -4,7 +4,7 @@ import { AuthGuardService } from '@eam-js/auth/data-access';
 
 const routes: Routes = [
   {
-    path: 'profile',
+    path: 'profiles',
     loadChildren: () =>
       import('./view-profile/view-profile.module').then(
         m => m.ViewProfileModule
@@ -13,7 +13,7 @@ const routes: Routes = [
   },
   {
     path: '',
-    redirectTo: 'profile',
+    redirectTo: 'profiles',
     pathMatch: 'full',
   },
 ];

@@ -10,6 +10,10 @@ export class CoreFacade {
 
   constructor(private store: Store) {}
 
+  hasRouteParam(param: string) {
+    return this.store.select(routerSelectors.selectRouteParam(param));
+  }
+
   selectRouteParam(param: string) {
     return this.store
       .select(routerSelectors.selectRouteParam(param))
