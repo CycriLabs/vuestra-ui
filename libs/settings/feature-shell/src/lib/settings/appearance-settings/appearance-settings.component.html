@@ -1,0 +1,10 @@
+<ng-container *ngIf="settings$ | async as settings">
+  <themes-form
+    [theme]="settings.theme"
+    [nightTheme]="settings.nightTheme"
+    [autoNightMode]="settings.autoNightMode"
+    (selectTheme)="onThemeSelect($event)"
+    (selectNightTheme)="onNightThemeSelect($event)"
+    (toggleAutoNightMode)="onAutoNightModeToggle($event)"
+  ></themes-form>
+</ng-container>

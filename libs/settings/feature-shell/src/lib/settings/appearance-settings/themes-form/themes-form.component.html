@@ -1,0 +1,38 @@
+<h2 class="mat-h2 mb-0">Themes</h2>
+
+<mat-divider class="mb-3"></mat-divider>
+
+<div class="icon-form-field">
+  <mat-icon color="primary">color_lens</mat-icon>
+  <eamx-select
+    class="flex-grow-1"
+    placeholder="Theme"
+    bindLabel="displayName"
+    bindValue="name"
+    [items]="themes"
+    [formControl]="themeControl"
+  ></eamx-select>
+</div>
+
+<div class="icon-form-field">
+  <mat-icon color="primary">wb_incandescent</mat-icon>
+  <mat-slide-toggle
+    color="primary"
+    [checked]="autoNightMode"
+    (change)="onAutoNightModeToggle($event)"
+  >
+    Auto night mode (from 21:00 to 7:00)
+  </mat-slide-toggle>
+</div>
+
+<div class="icon-form-field">
+  <mat-icon color="primary">color_lens</mat-icon>
+  <eamx-select
+    class="flex-grow-1"
+    placeholder="Night Theme"
+    bindLabel="displayName"
+    bindValue="name"
+    [items]="nightThemes"
+    [formControl]="nightThemeControl"
+  ></eamx-select>
+</div>

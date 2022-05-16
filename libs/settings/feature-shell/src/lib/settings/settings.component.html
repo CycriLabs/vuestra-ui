@@ -8,13 +8,16 @@
   </eamx-heading-actions>
 </eamx-heading>
 
-<div *ngIf="settings$ | async as settings" class="wrapper-content">
-  <themes-form
-    [theme]="settings.theme"
-    [nightTheme]="settings.nightTheme"
-    [autoNightMode]="settings.autoNightMode"
-    (selectTheme)="onThemeSelect($event)"
-    (selectNightTheme)="onNightThemeSelect($event)"
-    (toggleAutoNightMode)="onAutoNightModeToggle($event)"
-  ></themes-form>
+<div class="p-3">
+  <user-avatar-info *ngrxLet="user$ as user" [user]="user"></user-avatar-info>
+
+  <div class="grid">
+    <div class="col-fixed" style="width: 300px">
+      <settings-menu></settings-menu>
+    </div>
+
+    <div class="col">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
 </div>

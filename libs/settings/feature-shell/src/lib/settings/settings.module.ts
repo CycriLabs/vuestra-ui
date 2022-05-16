@@ -4,17 +4,43 @@ import { MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
+import { UserAvatarInfoModule } from '@eam-js/users/ui';
+import { ReactiveComponentModule } from '@ngrx/component';
+import { SettingsMenuModule } from './settings-menu/settings-menu.module';
 import { SettingsComponent } from './settings.component';
-import { ThemesFormModule } from './themes-form/themes-form.module';
+
+const routes = [
+  {
+    path: '',
+    component: SettingsComponent,
+    children: [
+      {
+        path: 'appearance',
+        loadChildren: () =>
+          import('./appearance-settings/appearance-settings.module').then(
+            m => m.AppearanceSettingsModule
+          ),
+        data: { label: 'Apperance' },
+      },
+      {
+        path: '',
+        redirectTo: 'appearance',
+        pathMatch: 'full',
+      },
+    ],
+  },
+];
 
 @NgModule({
   imports: [
     CommonModule,
-    RouterModule,
+    RouterModule.forChild(routes),
     MatButtonModule,
+    ReactiveComponentModule,
     BreadcrumbModule,
     HeadingModule,
-    ThemesFormModule,
+    UserAvatarInfoModule,
+    SettingsMenuModule,
   ],
   declarations: [SettingsComponent],
 })

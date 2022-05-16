@@ -1,26 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { SettingsFacade } from '@eam-js/core';
+import { AuthFacade } from '@eam-js/auth/data-access';
 
 @Component({
   selector: 'settings',
   templateUrl: './settings.component.html',
-  styleUrls: ['./settings.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsComponent {
-  settings$ = this.settingsFacade.settings$;
+  user$ = this.authFacade.user$;
 
-  constructor(private readonly settingsFacade: SettingsFacade) {}
-
-  onThemeSelect($event: string) {
-    this.settingsFacade.selectTheme($event);
-  }
-
-  onNightThemeSelect($event: string) {
-    this.settingsFacade.selectNightTheme($event);
-  }
-
-  onAutoNightModeToggle($event: boolean) {
-    this.settingsFacade.setAutoNightMode($event);
-  }
+  constructor(private readonly authFacade: AuthFacade) {}
 }
