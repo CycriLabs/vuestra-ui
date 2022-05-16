@@ -1,3 +1,59 @@
+# [0.9.0](https://github.com/MarcScheib/eam-js/compare/0.8.0...0.9.0) (2022-05-16)
+
+
+### Bug Fixes
+
+* **auth:** load/clear user upon sign in/out ([0e74c77](https://github.com/MarcScheib/eam-js/commit/0e74c779d19dc1aacc4583294eaf569723ee760c))
+* **components:** emit search event on open for empty item list ([6d3f11e](https://github.com/MarcScheib/eam-js/commit/6d3f11e57661e00056e90f77d6d34c257f833a2e)), closes [#48](https://github.com/MarcScheib/eam-js/issues/48)
+* **components:** fix breadcrumbs for lazy loaded unlabeled routes ([20c8ef6](https://github.com/MarcScheib/eam-js/commit/20c8ef6c62675dbf316b7c59f9705d1f7d974645))
+* **components:** fix select change event on clear ([3a33ca3](https://github.com/MarcScheib/eam-js/commit/3a33ca37ff63a50ce8b06007996745e1f1d4d12c))
+* **projects:** fix empty project list and error display ([0b0449f](https://github.com/MarcScheib/eam-js/commit/0b0449fe0a9f4b7b569c48fab57c668daf2297b6)), closes [#35](https://github.com/MarcScheib/eam-js/issues/35)
+
+
+### Features
+
+* add new themes & auto-night mode ([5af6315](https://github.com/MarcScheib/eam-js/commit/5af6315083c7426764fe0254797c2aed68e54151)), closes [#43](https://github.com/MarcScheib/eam-js/issues/43)
+* **api:** add assignees to issues ([f3035d9](https://github.com/MarcScheib/eam-js/commit/f3035d97fbeb7982eb1e0d6af144e80dff388c6f)), closes [#45](https://github.com/MarcScheib/eam-js/issues/45)
+* **auth:** add auth route guard ([f0d78a2](https://github.com/MarcScheib/eam-js/commit/f0d78a29d86b4d0586e7cd34621c05803452b256))
+* **common:** add entity api params interfacing ([2dad0d0](https://github.com/MarcScheib/eam-js/commit/2dad0d075a61d2c46394afe84abee10c98bc2da2))
+* **components:** add a date-time display component ([03dd8b6](https://github.com/MarcScheib/eam-js/commit/03dd8b671c809f72269da7dfb0aca0e5e1ce52ff))
+* **components:** add an attribution list component ([08478fd](https://github.com/MarcScheib/eam-js/commit/08478fd3fdce67575bb3696e96f924b667607f2e))
+* **components:** add avatar component ([56b70ea](https://github.com/MarcScheib/eam-js/commit/56b70eafeb8781f8f400763235ae7212eab92fa2))
+* **components:** add avatar-group component ([e51f0a5](https://github.com/MarcScheib/eam-js/commit/e51f0a515e5386da158b77ad5fb0f5ae69970392))
+* **components:** add control value accessor interface to select component ([f1b32c5](https://github.com/MarcScheib/eam-js/commit/f1b32c5ebd2b24d1b2e88327f93dda02575a0e69))
+* **components:** add invalid state to text editor ([90ce03c](https://github.com/MarcScheib/eam-js/commit/90ce03c0e0fa8aab2a46ed879d68248a58059503))
+* **components:** add pre-selection support to select component ([799896c](https://github.com/MarcScheib/eam-js/commit/799896c22412c7c37d5cbb765f15dd1cf321c2d8))
+* **components:** add select component ([53d0f27](https://github.com/MarcScheib/eam-js/commit/53d0f2759db2ee2246e3617f9631c75a74a1176c))
+* **components:** add view container component ([c7bc694](https://github.com/MarcScheib/eam-js/commit/c7bc694cfeffb1167f280333ea89bb6294a240cf))
+* **components:** allow null values for skeleton directive ([918faf1](https://github.com/MarcScheib/eam-js/commit/918faf193a635cb28e026f954d0adf9672e44d0f))
+* **core:** add route param selection to facade ([7e789c9](https://github.com/MarcScheib/eam-js/commit/7e789c98c6197bd0ab2d9d14a6f65b90714ab314))
+* **issues:** add assignee to 'View Issue' page ([95622e1](https://github.com/MarcScheib/eam-js/commit/95622e14afc9e564ea2c436a49a13a0bd23cc43f))
+* **issues:** add confirmation dialog to issue overview delete action ([4bf784b](https://github.com/MarcScheib/eam-js/commit/4bf784b5f4c2114058161c69c661a2e23f86fe9c)), closes [#38](https://github.com/MarcScheib/eam-js/issues/38)
+* **issues:** add first details to 'View Issue' ([4a4166a](https://github.com/MarcScheib/eam-js/commit/4a4166a663723b3febf9b110a4cea7074a800c48))
+* **issues:** add issue type & project selection to 'Create Issue' component ([48de158](https://github.com/MarcScheib/eam-js/commit/48de158410c46bb793be63466dae4f77a46ba4fa))
+* **issues:** add multi-select/-delete to issues overview ([b6a4982](https://github.com/MarcScheib/eam-js/commit/b6a4982f66937b8adc1aabe8bedd634a6b47c385)), closes [#46](https://github.com/MarcScheib/eam-js/issues/46)
+* **issues:** add project info to 'View Issue' headling ([422cd3a](https://github.com/MarcScheib/eam-js/commit/422cd3a1318d0c6a557973d1198250dc987d2439)), closes [#40](https://github.com/MarcScheib/eam-js/issues/40)
+* **issues:** bind selected issue type ([c366375](https://github.com/MarcScheib/eam-js/commit/c366375acc67564556f69a1b5c42d89924b45fd9))
+* **issues:** extend 'View Issues' by actions and properties ([892c331](https://github.com/MarcScheib/eam-js/commit/892c33139ce2cb03c01e21ffda38e6281f4b213e))
+* **issues:** set issue description to required ([95ec86a](https://github.com/MarcScheib/eam-js/commit/95ec86a7a1a874b64d97e54df75e5c99a93b39a0))
+* **issues:** show description in 'View Issue' page ([1be1c0c](https://github.com/MarcScheib/eam-js/commit/1be1c0c9172939d70fc603ad30cc66778285686b))
+* **issues:** store issue type in database ([c83ebef](https://github.com/MarcScheib/eam-js/commit/c83ebefefb73adbcf99073f21b0a419b5237ec11))
+* **projects:** add project type to project details ([529f812](https://github.com/MarcScheib/eam-js/commit/529f812a32c45b0ddae7949210cf1f8f654a704d))
+* **projects:** add store to 'View Project' ([f6c91d5](https://github.com/MarcScheib/eam-js/commit/f6c91d5a91475e91785e761723075b4cafda510f)), closes [#36](https://github.com/MarcScheib/eam-js/issues/36)
+* **settings:** add sub setting pages with menu and routing ([e4f0159](https://github.com/MarcScheib/eam-js/commit/e4f015978228092f99eabc0554b8e4c6729b897c)), closes [#49](https://github.com/MarcScheib/eam-js/issues/49)
+* **users:** add initial profile page ([70b6e76](https://github.com/MarcScheib/eam-js/commit/70b6e76fc9bb5d69be1a187781421c9f050b5026)), closes [#44](https://github.com/MarcScheib/eam-js/issues/44)
+* **users:** add user avatar info component ([93879fe](https://github.com/MarcScheib/eam-js/commit/93879feeab865a63835ace0383acf7d1a0b5f38b))
+* **users:** protect profile page against unauthenticated user ([8bd2a5f](https://github.com/MarcScheib/eam-js/commit/8bd2a5faba48989c87a804bb1e6953add2e2d536))
+* **utilities:** add isNumber rxjs operator ([96d4476](https://github.com/MarcScheib/eam-js/commit/96d4476872cfdea7c3522f7335fd301eb3c9ae15))
+
+
+### Performance Improvements
+
+* **components:** debounce select search output ([c5059b1](https://github.com/MarcScheib/eam-js/commit/c5059b19632c5e22b28e24f1473782711b2a696c))
+* **components:** unsubscribe from data loader in collection select ([b0e97c1](https://github.com/MarcScheib/eam-js/commit/b0e97c1e47af9ad4c35370b45c8785bc8225bb4a))
+
+
+
 # [0.8.0](https://github.com/MarcScheib/eam-js/compare/0.7.0...0.8.0) (2022-04-27)
 
 
