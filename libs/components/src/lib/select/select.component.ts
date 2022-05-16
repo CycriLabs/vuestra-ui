@@ -6,6 +6,7 @@ import {
   Input,
   Output,
   ViewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgSelectComponent } from '@ng-select/ng-select';
@@ -19,7 +20,9 @@ export interface ScrollToEndEvent {
 @Component({
   selector: 'eamx-select',
   templateUrl: 'select.component.html',
+  styleUrls: ['select.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
