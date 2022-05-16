@@ -58,7 +58,7 @@ export class AuthEffects implements OnInitEffects {
 
   loadUser$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(loadTokenAction),
+      ofType(loadTokenAction, signInSuccessAction),
       filter(({ token }) => !!token),
       switchMap(() =>
         this.authService.readUser().pipe(
@@ -68,6 +68,13 @@ export class AuthEffects implements OnInitEffects {
           )
         )
       )
+    )
+  );
+
+  clearUser$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(signOutAction),
+      map(() => setLoggedInUserAction({ user: null }))
     )
   );
 

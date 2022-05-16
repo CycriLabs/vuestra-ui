@@ -16,5 +16,5 @@ export const signInRedirectAction = createAction('[Auth/API] Sign In Redirect');
 
 export const setLoggedInUserAction = createAction(
   '[Auth/API] Set Logged In User',
-  props<{ user: UserDto }>()
+  props<{ user: UserDto | null }>()
 );
