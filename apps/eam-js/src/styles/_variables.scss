@@ -14,3 +14,16 @@ $spacers: (
   2: $spacer * 2,
   3: $spacer * 4,
 ) !default;
+
+$separator: '\\:' !default;
+$gutter: 8px;
+$sm: 576px !default;
+$md: 768px !default;
+$lg: 992px !default;
+$xl: 1200px !default;
+$breakpoints: (
+  'sm': $sm,
+  'md': $md,
+  'lg': $lg,
+  'xl': $xl,
+) !default;
