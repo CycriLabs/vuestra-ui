@@ -4,16 +4,5 @@
 </eamx-heading>
 
 <div *ngrxLet="user$ as user" class="d-flex p-3">
-  <div>
-    <div class="profile-image">
-      <eamx-avatar
-        [label]="(user?.name?.[0] | uppercase)!"
-        size="xl"
-        shape="circle"
-      ></eamx-avatar>
-    </div>
-    <div class="profile-info">
-      <h2 class="mat-h2 m-0">{{ user?.name }}</h2>
-    </div>
-  </div>
+  <user-avatar-info [user]="user"></user-avatar-info>
 </div>
