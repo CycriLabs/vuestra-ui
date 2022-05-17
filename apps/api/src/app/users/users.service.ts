@@ -12,14 +12,12 @@ export class UsersService extends TypeOrmCrudService<User> {
 
   async getUser(id: number): Promise<User | undefined> {
     return await this.repo.findOne({
-      select: ['id', 'name'],
       where: [{ id }],
     });
   }
 
   async getUserByName(name: string): Promise<User | undefined> {
     return await this.repo.findOne({
-      select: ['id', 'name'],
       where: [{ name }],
     });
   }
