@@ -109,6 +109,18 @@ export class HttpClientService {
     );
   }
 
+  patch<T>(
+    endpoint: string,
+    body?: any | null,
+    options?: JsonRequestOptions
+  ): Observable<T> {
+    return this.http.patch<T>(
+      this.createUri(endpoint),
+      body,
+      this.createOptions(options)
+    );
+  }
+
   delete<T>(endpoint: string, options?: JsonRequestOptions): Observable<T> {
     return this.http.delete<T>(
       this.createUri(endpoint),
