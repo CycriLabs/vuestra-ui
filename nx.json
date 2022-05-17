@@ -48,6 +48,12 @@
       "style": "scss",
       "changeDetection": "OnPush"
     },
+    "@nrwl/angular:scam": {
+      "style": "scss",
+      "changeDetection": "OnPush",
+      "export": false,
+      "inlineScam": false
+    },
     "@schematics/angular": {
       "component": {
         "changeDetection": "OnPush"
