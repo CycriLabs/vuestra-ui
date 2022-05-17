@@ -10,4 +10,8 @@ export class UsersApiService {
   readById(id: number): Observable<UserDto> {
     return this.http.get<UserDto>(`users/${id}`);
   }
+
+  update(id: number, body: Partial<UserDto>): Observable<UserDto> {
+    return this.http.patch<UserDto>(`users/${id}`, body);
+  }
 }

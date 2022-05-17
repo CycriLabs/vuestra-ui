@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@angular/core';
 import { SignInData } from '@eam-js/auth/api';
+import { UserDto } from '@eam-js/users/api';
 import { Store } from '@ngrx/store';
 import {
   selectError,
@@ -11,6 +12,7 @@ import {
   signInRedirectAction,
   signOutAction,
 } from './+state';
+import { setLoggedInUserAction } from './+state/auth-api.actions';
 import { AuthConfiguration, AUTH_CONFIG } from './auth-config';
 
 @Injectable()
@@ -36,5 +38,9 @@ export class AuthFacade {
 
   signOut() {
     this.store.dispatch(signOutAction());
+  }
+
+  updateUser(user: UserDto) {
+    this.store.dispatch(setLoggedInUserAction({ user }));
   }
 }

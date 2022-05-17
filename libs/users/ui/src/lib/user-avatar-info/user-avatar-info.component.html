@@ -6,6 +6,12 @@
     [label]="(user?.name?.[0] | uppercase)!"
   ></eamx-avatar>
   <div>
-    <h2 class="mat-h2 m-0">{{ user?.name }}</h2>
+    <h2 class="mat-h2 m-0">
+      {{ user?.name }}
+      <span class="mat-small text-muted">{{ user?.fullName }}</span>
+    </h2>
+    <span *ngIf="user?.location" class="d-flex align-items-center mat-small">
+      <mat-icon>location_pin</mat-icon> {{ user?.location }}
+    </span>
   </div>
 </div>
