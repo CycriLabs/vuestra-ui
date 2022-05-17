@@ -1,7 +1,9 @@
 @use 'sass:map';
 @use '@angular/material' as mat;
+@use '../constants' as c;
 
 @mixin theme($theme) {
+  $is-dark-theme: map.get($theme, is-dark);
   $primary: map.get($theme, primary);
   $accent: map.get($theme, accent);
   $warn: map.get($theme, warn);
@@ -27,5 +29,9 @@
   .app-toolbar a,
   .app-toolbar .nav-title {
     color: mat.get-color-from-palette($primary, default-contrast);
+  }
+
+  .text-muted {
+    color: if($is-dark-theme, c.$lightgray, c.$mediumgray);
   }
 }
