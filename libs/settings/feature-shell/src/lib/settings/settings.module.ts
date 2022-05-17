@@ -5,7 +5,6 @@ import { RouterModule } from '@angular/router';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { UserAvatarInfoModule } from '@eam-js/users/ui';
-import { ReactiveComponentModule } from '@ngrx/component';
 import { SettingsMenuModule } from './settings-menu/settings-menu.module';
 import { SettingsComponent } from './settings.component';
 
@@ -14,6 +13,14 @@ const routes = [
     path: '',
     component: SettingsComponent,
     children: [
+      {
+        path: 'public-profile',
+        loadChildren: () =>
+          import(
+            './public-profile-settings/public-profile-settings.module'
+          ).then(m => m.PublicProfileSettingsModule),
+        data: { label: 'Public profile' },
+      },
       {
         path: 'appearance',
         loadChildren: () =>
@@ -24,7 +31,7 @@ const routes = [
       },
       {
         path: '',
-        redirectTo: 'appearance',
+        redirectTo: 'public-profile',
         pathMatch: 'full',
       },
     ],
@@ -36,7 +43,6 @@ const routes = [
     CommonModule,
     RouterModule.forChild(routes),
     MatButtonModule,
-    ReactiveComponentModule,
     BreadcrumbModule,
     HeadingModule,
     UserAvatarInfoModule,

@@ -1,7 +1,7 @@
 <mat-list>
   <mat-list-item>
     <mat-icon mat-list-icon>person</mat-icon>
-    <a mat-line>Public profile</a>
+    <a mat-line [routerLink]="['public-profile']">Public profile</a>
   </mat-list-item>
   <mat-list-item>
     <mat-icon mat-list-icon>style</mat-icon>
@@ -11,8 +11,13 @@
   <mat-divider></mat-divider>
 
   <div mat-subheader>Access</div>
+
   <mat-list-item>
     <mat-icon mat-list-icon>location_city</mat-icon>
     <a mat-line>Organizations</a>
+  </mat-list-item>
+  <mat-list-item>
+    <mat-icon mat-list-icon>password</mat-icon>
+    <a mat-line>Password</a>
   </mat-list-item>
 </mat-list>

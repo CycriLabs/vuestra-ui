@@ -9,7 +9,10 @@
 </eamx-heading>
 
 <div class="p-3">
-  <user-avatar-info *ngrxLet="user$ as user" [user]="user"></user-avatar-info>
+  <user-avatar-info
+    class="d-block p-3"
+    [user]="user$ | async"
+  ></user-avatar-info>
 
   <div class="grid">
     <div class="col-fixed" style="width: 300px">
