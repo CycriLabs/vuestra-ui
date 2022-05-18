@@ -11,7 +11,7 @@ export class AvatarComponent {
   @Input() label?: string;
   @Input() icon?: string;
   @Input() image?: string;
-  @Input() size: 'nm' | 'lg' | 'xl' = 'nm';
+  @Input() size: 's' | 'm' | 'l' | 'xl' = 'm';
   @Input() shape: 'square' | 'circle' = 'square';
   @Input() style: any;
   @Input() styleClass = '';
@@ -21,7 +21,8 @@ export class AvatarComponent {
       avatar: true,
       'avatar-image': this.image != null,
       'avatar-circle': this.shape === 'circle',
-      'avatar-lg': this.size === 'lg',
+      'avatar-s': this.size === 's',
+      'avatar-l': this.size === 'l',
       'avatar-xl': this.size === 'xl',
     };
   }

@@ -15,9 +15,14 @@
     overflow: hidden;
   }
 
-  &.avatar-lg {
-    width: 3rem;
-    height: 3rem;
+  &.avatar-s {
+    height: 20px;
+    width: 20px;
+  }
+
+  &.avatar-l {
+    height: 48px;
+    width: 48px;
     font-size: 1.5rem;
 
     .avatar-icon {
@@ -26,8 +31,8 @@
   }
 
   &.avatar-xl {
-    width: 4rem;
-    height: 4rem;
+    height: 200px;
+    width: 200px;
     font-size: 2rem;
   }
 
