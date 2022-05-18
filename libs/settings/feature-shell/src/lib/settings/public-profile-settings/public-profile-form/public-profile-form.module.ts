@@ -21,4 +21,4 @@ import { PublicProfileFormComponent } from './public-profile-form.component';
   declarations: [PublicProfileFormComponent],
   exports: [PublicProfileFormComponent],
 })
-export class PublicProfileFormComponentModule {}
+export class PublicProfileFormModule {}
