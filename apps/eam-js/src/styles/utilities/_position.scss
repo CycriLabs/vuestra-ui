@@ -1,6 +1,26 @@
+@use '../variables';
+
 $utilities: (
   'position': (
     property: position,
     values: static relative absolute fixed sticky,
+  ),
+  'top': (
+    property: top,
+    values: variables.$position-values,
+  ),
+  'bottom': (
+    property: bottom,
+    values: variables.$position-values,
+  ),
+  'start': (
+    property: left,
+    class: start,
+    values: variables.$position-values,
+  ),
+  'end': (
+    property: right,
+    class: end,
+    values: variables.$position-values,
   ),
 );

@@ -15,6 +15,16 @@ $spacers: (
   3: $spacer * 4,
 ) !default;
 
+// Position
+//
+// Define the edge positioning anchors of the position utilities.
+$position-values: (
+  0: 0,
+  50: 50%,
+  100: 100%,
+) !default;
+
+// Grid
 $separator: '\\:' !default;
 $gutter: 8px;
 $sm: 576px !default;
