@@ -1,5 +1,13 @@
-import { Controller, UseGuards } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import {
+  Controller,
+  Param,
+  Post,
+  UploadedFile,
+  UseGuards,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import {
   Crud,
   CrudController,
@@ -8,7 +16,11 @@ import {
   ParsedBody,
   ParsedRequest,
 } from '@rewiko/crud';
+import { diskStorage } from 'multer';
+import * as path from 'path';
+import { v4 as uuidv4 } from 'uuid';
 import { JWTGuard } from '../auth/jwt.guard';
+import { imageFileFilter } from '../file-filter.utils';
 import { IsOwnEntityGuard } from './is-own-entity.guard';
 import { serialize } from './response';
 import { UserDtoImpl } from './response/user.dto';
@@ -37,5 +49,38 @@ export class UsersController implements CrudController<User> {
   @UseGuards(JWTGuard, IsOwnEntityGuard)
   updateOne(@ParsedRequest() req: CrudRequest, @ParsedBody() body: User) {
     return this.base.updateOneBase?.(req, body);
+  }
+
+  @Post(':id/avatars')
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        avatar: {
+          type: 'string',
+          format: 'binary',
+        },
+      },
+    },
+  })
+  @UseInterceptors(
+    FileInterceptor('avatar', {
+      storage: diskStorage({
+        destination: './assets/avatars',
+        filename: (_, file, cb) => {
+          const filename = uuidv4();
+          const extension = path.parse(file.originalname).ext;
+          cb(null, `${filename}${extension}`);
+        },
+      }),
+      fileFilter: imageFileFilter,
+    })
+  )
+  uploadAvatar(
+    @Param('id') id: number,
+    @UploadedFile() avatar: Express.Multer.File
+  ): Promise<User | undefined> {
+    return this.service.updateAvatar(id, avatar.filename);
   }
 }

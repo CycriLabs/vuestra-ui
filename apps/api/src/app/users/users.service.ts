@@ -25,4 +25,9 @@ export class UsersService extends TypeOrmCrudService<User> {
   async create(user: Partial<User>): Promise<User> {
     return await this.repo.save(user);
   }
+
+  async updateAvatar(id: number, avatar: string): Promise<User | undefined> {
+    await this.repo.update(id, { avatar });
+    return this.getUser(id);
+  }
 }

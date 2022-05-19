@@ -15,4 +15,8 @@ export class User extends BaseEntity {
   @IsOptional({ always: true })
   @Column({ nullable: true, length: 40 })
   location?: string;
+
+  @IsOptional({ always: true })
+  @Column({ nullable: true, length: 50 })
+  avatar?: string;
 }
