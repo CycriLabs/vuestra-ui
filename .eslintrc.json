@@ -141,7 +141,7 @@
         "id-blacklist": "off",
         "id-match": "off",
         "import/no-deprecated": "warn",
-        "import/order": "error",
+        "import/order": "off",
         "no-bitwise": "error",
         "no-caller": "error",
         "no-console": [
