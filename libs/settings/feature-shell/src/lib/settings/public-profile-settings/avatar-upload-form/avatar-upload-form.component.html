@@ -1,8 +1,18 @@
 <div class="mat-small text-muted mb-2">Profile picture</div>
 
-<eamx-avatar
-  class="d-block mr-3"
-  size="xl"
-  shape="circle"
-  [label]="(user?.name?.[0] | uppercase)!"
-></eamx-avatar>
+<div class="position-relative">
+  <eamx-avatar
+    class="d-block mr-3"
+    size="xl"
+    shape="circle"
+    [label]="(user?.name?.[0] | uppercase)!"
+  ></eamx-avatar>
+
+  <button
+    mat-flat-button
+    color="primary"
+    class="position-absolute ml-2 mb-2 left-0 bottom-0"
+  >
+    <mat-icon>edit</mat-icon> Edit
+  </button>
+</div>
