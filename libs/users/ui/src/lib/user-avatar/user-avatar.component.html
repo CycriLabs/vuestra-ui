@@ -1,0 +1,6 @@
+<eamx-avatar
+  shape="circle"
+  [size]="size"
+  [label]="!user?.avatar ? (user?.name?.[0] | uppercase)! : undefined"
+  [image]="imageUrl"
+></eamx-avatar>
