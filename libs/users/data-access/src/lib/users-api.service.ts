@@ -14,4 +14,10 @@ export class UsersApiService {
   update(id: number, body: Partial<UserDto>): Observable<UserDto> {
     return this.http.patch<UserDto>(`users/${id}`, body);
   }
+
+  uploadAvatar(id: number, file: File): Observable<UserDto> {
+    const data = new FormData();
+    data.append('avatar', file);
+    return this.http.post<UserDto>(`users/${id}/avatars`, data);
+  }
 }

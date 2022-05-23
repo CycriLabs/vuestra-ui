@@ -4,8 +4,10 @@
  **/
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import * as compression from 'compression';
 import helmet from 'helmet';
+import { join } from 'path';
 import { AppModule } from './app/app.module';
 import { environment } from './environments/environment';
 import { setupSwagger } from './swagger';
@@ -13,10 +15,13 @@ import { setupSwagger } from './swagger';
 const globalPrefix = 'api';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     cors: true,
   });
   app.useGlobalPipes(new ValidationPipe());
+  app.useStaticAssets(join(__dirname, '..', '..', '..', 'assets', 'avatars'), {
+    prefix: '/avatars/',
+  });
   app.setGlobalPrefix(globalPrefix);
   app.use(helmet());
   app.use(compression());
