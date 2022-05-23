@@ -3,4 +3,5 @@ export interface UserDto {
   name: string;
   fullName?: string;
   location?: string;
+  avatar?: string;
 }

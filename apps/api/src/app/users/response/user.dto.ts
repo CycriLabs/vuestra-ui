@@ -16,4 +16,7 @@ export class UserDtoImpl implements Partial<UserDto> {
   @ApiProperty()
   @MaxLength(40)
   readonly location?: string;
+
+  @ApiProperty()
+  readonly avatar?: string;
 }
