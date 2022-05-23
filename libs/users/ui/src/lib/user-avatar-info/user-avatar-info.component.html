@@ -1,12 +1,12 @@
 <div class="d-flex align-items-center">
-  <eamx-avatar
-    class="d-block mr-3"
-    size="l"
+  <user-avatar
+    class="d-block"
     shape="circle"
-    [label]="(user?.name?.[0] | uppercase)!"
-  ></eamx-avatar>
+    [size]="size"
+    [user]="user"
+  ></user-avatar>
 
-  <div>
+  <div class="ml-3">
     <h2 class="mat-h2 m-0">
       {{ user?.name }}
       <span class="mat-small text-muted">{{ user?.fullName }}</span>

@@ -8,4 +8,5 @@ import { UserDto } from '@eam-js/users/api';
 })
 export class UserAvatarInfoComponent {
   @Input() user: UserDto | null = null;
+  @Input() size: 's' | 'm' | 'l' | 'xl' = 'm';
 }

@@ -2,9 +2,11 @@
   <mat-icon>lock</mat-icon>
 </button>
 
-<button mat-icon-button *ngIf="loggedIn" [matMenuTriggerFor]="menu">
-  <mat-icon>account_circle</mat-icon>
-</button>
+<user-avatar
+  *ngIf="loggedIn"
+  [user]="user"
+  [matMenuTriggerFor]="menu"
+></user-avatar>
 
 <mat-menu #menu="matMenu">
   <button mat-menu-item [routerLink]="['users/profiles']">

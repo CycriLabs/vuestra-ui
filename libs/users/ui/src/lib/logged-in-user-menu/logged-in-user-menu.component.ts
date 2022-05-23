@@ -12,6 +12,7 @@ import { UserDto } from '@eam-js/users/api';
   templateUrl: './logged-in-user-menu.component.html',
   styleUrls: ['./logged-in-user-menu.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'd-flex' },
 })
 export class LoggedInUserMenuComponent {
   @Input() user: UserDto | null = null;
