@@ -1,17 +1,13 @@
 <div class="mat-small text-muted mb-2">Profile picture</div>
 
 <div class="position-relative">
-  <eamx-avatar
-    class="d-block mr-3"
-    size="xl"
-    shape="circle"
-    [label]="(user?.name?.[0] | uppercase)!"
-  ></eamx-avatar>
+  <user-avatar class="d-block mr-3" size="xl" [user]="user"></user-avatar>
 
   <button
-    mat-flat-button
+    mat-raised-button
     color="primary"
     class="position-absolute ml-2 mb-2 left-0 bottom-0"
+    (click)="openAvatarUploadDialog()"
   >
     <mat-icon>edit</mat-icon> Edit
   </button>
