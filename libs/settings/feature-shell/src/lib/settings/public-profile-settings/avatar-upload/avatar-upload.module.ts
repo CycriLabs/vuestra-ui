@@ -5,7 +5,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { UserAvatarModule } from '@eam-js/users/ui';
 import { AvatarUploadDialogModule } from '../avatar-upload-dialog/avatar-upload-dialog.module';
-import { AvatarUploadFormComponent } from './avatar-upload-form.component';
+import { AvatarUploadComponent } from './avatar-upload.component';
 
 @NgModule({
   imports: [
@@ -16,7 +16,7 @@ import { AvatarUploadFormComponent } from './avatar-upload-form.component';
     UserAvatarModule,
     AvatarUploadDialogModule,
   ],
-  declarations: [AvatarUploadFormComponent],
-  exports: [AvatarUploadFormComponent],
+  declarations: [AvatarUploadComponent],
+  exports: [AvatarUploadComponent],
 })
-export class AvatarUploadFormModule {}
+export class AvatarUploadModule {}

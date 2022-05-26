@@ -3,7 +3,7 @@ import { NgModule } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { RouterModule } from '@angular/router';
 import { ToastModule } from '@eam-js/components/toast';
-import { AvatarUploadFormModule } from './avatar-upload-form/avatar-upload-form.module';
+import { AvatarUploadModule } from './avatar-upload/avatar-upload.module';
 import { PublicProfileFormModule } from './public-profile-form/public-profile-form.module';
 import { PublicProfileSettingsComponent } from './public-profile-settings.component';
 
@@ -20,7 +20,7 @@ import { PublicProfileSettingsComponent } from './public-profile-settings.compon
     MatDividerModule,
     ToastModule,
     PublicProfileFormModule,
-    AvatarUploadFormModule,
+    AvatarUploadModule,
   ],
   declarations: [PublicProfileSettingsComponent],
 })

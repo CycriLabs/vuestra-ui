@@ -4,6 +4,7 @@ import {
   ElementRef,
   ViewChild,
 } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AuthFacade } from '@eam-js/auth/data-access';
 import { UsersApiService } from '@eam-js/users/data-access';
@@ -25,7 +26,8 @@ export class AvatarUploadDialogComponent {
   constructor(
     private readonly sanitizer: DomSanitizer,
     private readonly authFacade: AuthFacade,
-    private readonly usersApiService: UsersApiService
+    private readonly usersApiService: UsersApiService,
+    private readonly dialogRef: MatDialogRef<AvatarUploadDialogComponent>
   ) {}
 
   onFileInput(fileList: FileList | null) {
@@ -45,8 +47,15 @@ export class AvatarUploadDialogComponent {
             this.usersApiService.uploadAvatar(user?.id, this.file!)
           )
         )
-        .subscribe(user => this.authFacade.updateUser(user));
+        .subscribe(user => {
+          this.authFacade.updateUser(user);
+          this.dialogRef.close();
+        });
     }
+  }
+
+  onCancel() {
+    this.dialogRef.close();
   }
 
   private updatePreview(file: File) {
