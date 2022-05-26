@@ -2,6 +2,7 @@ import {
   Controller,
   Param,
   Post,
+  Req,
   UploadedFile,
   UseGuards,
   UseInterceptors,
@@ -24,6 +25,7 @@ import { imageFileFilter } from '../file-filter.utils';
 import { IsOwnEntityGuard } from './is-own-entity.guard';
 import { serialize } from './response';
 import { UserDtoImpl } from './response/user.dto';
+import { AVATARS_DIR } from './user-constants';
 import { User } from './user.entity';
 import { UsersService } from './users.service';
 
@@ -67,7 +69,7 @@ export class UsersController implements CrudController<User> {
   @UseInterceptors(
     FileInterceptor('avatar', {
       storage: diskStorage({
-        destination: './assets/avatars',
+        destination: AVATARS_DIR,
         filename: (_, file, cb) => {
           const filename = uuidv4();
           const extension = path.parse(file.originalname).ext;
@@ -77,10 +79,13 @@ export class UsersController implements CrudController<User> {
       fileFilter: imageFileFilter,
     })
   )
-  uploadAvatar(
+  @UseGuards(JWTGuard, IsOwnEntityGuard)
+  async uploadAvatar(
     @Param('id') id: number,
-    @UploadedFile() avatar: Express.Multer.File
+    @UploadedFile() avatar: Express.Multer.File,
+    @Req() request: any
   ): Promise<User | undefined> {
+    await this.service.removeAvatarAsset(request.user);
     return this.service.updateAvatar(id, avatar.filename);
   }
 }
