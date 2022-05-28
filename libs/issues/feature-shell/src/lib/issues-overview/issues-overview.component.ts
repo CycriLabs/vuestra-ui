@@ -10,6 +10,7 @@ import {
 import { ToastService } from '@eam-js/components/toast';
 import { IssueDto } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
+import { UserAvatarGridCellComponent } from '@eam-js/users/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { forkJoin } from 'rxjs';
 
@@ -30,7 +31,7 @@ export class IssuesOverviewComponent {
     this.dataGridBuilderService.date('updatedAt', 'Updated'),
     {
       ...this.dataGridBuilderService.simple('creator', 'Creator'),
-      valueGetter: 'data?.creator?.name',
+      cellRenderer: UserAvatarGridCellComponent,
     },
     {
       ...this.dataGridBuilderService.link(
