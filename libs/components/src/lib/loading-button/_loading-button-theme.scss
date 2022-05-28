@@ -4,7 +4,7 @@
 @mixin theme($theme) {
   $primary: map.get($theme, primary);
 
-  .snx-loading-button.mat-button-base {
+  .eamx-loading-button.mat-button-base {
     color: transparent !important;
 
     &:before {

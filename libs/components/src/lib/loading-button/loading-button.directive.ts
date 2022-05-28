@@ -2,7 +2,7 @@ import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { Directive, Input, Renderer2 } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 
-const LOADING_CLASS = 'snx-loading-button';
+const LOADING_CLASS = 'eamx-loading-button';
 
 @Directive({
   selector: `button[mat-button][loading],
