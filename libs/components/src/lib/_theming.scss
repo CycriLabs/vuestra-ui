@@ -4,6 +4,7 @@
 @use './label/label-theme' as label;
 @use './loading-button/loading-button-theme' as loading-button;
 @use './navigation/navigation-theme' as navigation;
+@use './popover/popover-theme' as popover;
 @use './select/select-theme' as select;
 @use './skeleton/skeleton-theme' as skeleton;
 @use './text-editor/text-editor-theme' as text-editor;
@@ -15,6 +16,7 @@
   @include label.theme($theme);
   @include loading-button.theme($theme);
   @include navigation.theme($theme);
+  @include popover.theme($theme);
   @include select.theme($theme);
   @include skeleton.theme($theme);
   @include text-editor.theme($theme);

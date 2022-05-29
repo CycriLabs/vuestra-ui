@@ -1,0 +1,13 @@
+@use 'sass:map';
+@use '@angular/material' as mat;
+
+@mixin theme($theme) {
+  $background: map.get($theme, background);
+  $foreground: map.get($theme, foreground);
+
+  .eamx-popover-container {
+    @include mat.overridable-elevation(1);
+    background: mat.get-color-from-palette($background, dialog);
+    color: mat.get-color-from-palette($foreground, text);
+  }
+}
