@@ -6,6 +6,7 @@ import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { ConfirmationDialogModule } from '@eam-js/components/confirmation-dialog';
 import { DataGridModule } from '@eam-js/components/data-grid';
 import { HeadingModule } from '@eam-js/components/heading';
+import { PopoverModule } from '@eam-js/components/popover';
 import { ToastModule } from '@eam-js/components/toast';
 import { IssuesOverviewComponent } from './issues-overview.component';
 
@@ -18,6 +19,7 @@ import { IssuesOverviewComponent } from './issues-overview.component';
     ConfirmationDialogModule,
     DataGridModule,
     HeadingModule,
+    PopoverModule,
     ToastModule,
   ],
   declarations: [IssuesOverviewComponent],

@@ -32,7 +32,7 @@ export class PopoverTriggerDirective implements OnDestroy {
 
   private _popover: TemplateRef<any> | null = null;
 
-  @Input() eamxPopoverWidth = '100px';
+  @Input() eamxPopoverWidth = '';
   @Input() eamxPopoverPosition?: ConnectionPositionPair[];
 
   private popoverRef?: PopoverRef<any>;

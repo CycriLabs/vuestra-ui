@@ -1,1 +1,9 @@
-<user-avatar [user]="user"></user-avatar>
+<user-avatar
+  class="cursor-pointer"
+  [user]="user"
+  [eamxPopoverTriggerFor]="userPopover"
+></user-avatar>
+
+<ng-template #userPopover>
+  <user-popover class="d-block" [user]="user"></user-popover>
+</ng-template>
