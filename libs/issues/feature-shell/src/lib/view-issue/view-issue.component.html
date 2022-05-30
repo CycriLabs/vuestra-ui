@@ -68,6 +68,18 @@
                   [date]="issue?.updatedAt"
                 ></eamx-date-time>
               </eamx-attribute>
+              <eamx-attribute key="Start Date">
+                <eamx-date-time
+                  *eamxSkeleton="loading"
+                  [date]="issue?.startDate"
+                ></eamx-date-time>
+              </eamx-attribute>
+              <eamx-attribute key="Due Date">
+                <eamx-date-time
+                  *eamxSkeleton="loading"
+                  [date]="issue?.dueDate"
+                ></eamx-date-time>
+              </eamx-attribute>
             </eamx-attribute-list>
           </mat-card-content>
         </mat-card>
