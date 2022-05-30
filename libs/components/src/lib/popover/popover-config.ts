@@ -10,4 +10,5 @@ export class PopoverConfig<D = any> {
   width?: string = '';
   height?: string = '';
   position?: ConnectionPositionPair[];
+  disableClose?: boolean = false;
 }

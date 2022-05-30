@@ -1,9 +1,9 @@
+import { FocusOrigin } from '@angular/cdk/a11y';
 import { TemplateRef, Type } from '@angular/core';
 
 export type PopoverContent = TemplateRef<any> | Type<any>;
-export type PopoverCloseEventType = 'backdropClick' | 'close';
 
 export interface PopoverCloseEvent<R> {
-  type: PopoverCloseEventType;
+  type: FocusOrigin;
   result?: R;
 }
