@@ -1,4 +1,5 @@
 {
+  "sideEffects": false,
   "name": "eam-js",
   "description": "Administrate and manage your enterprise employees/customers/projects/issues",
   "keywords": [
