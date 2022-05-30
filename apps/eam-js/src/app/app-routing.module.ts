@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ErrorViewComponent } from '@eam-js/components/error';
 import { DataRoutes } from '@eam-js/core';
 
 export const routes: DataRoutes = [
@@ -61,7 +60,10 @@ export const routes: DataRoutes = [
   },
   {
     path: 'error',
-    component: ErrorViewComponent,
+    loadChildren: () =>
+      import('./containers/error-route/error-route.module').then(
+        m => m.ErrorRouteModule
+      ),
     data: {
       label: 'Error',
     },
