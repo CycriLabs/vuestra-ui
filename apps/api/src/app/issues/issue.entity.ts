@@ -1,4 +1,4 @@
-import { IssueType } from '@eam-js/issues/api';
+import { IssuePriority, IssueType } from '@eam-js/issues/api';
 import { CrudValidationGroups } from '@rewiko/crud';
 import { IsDefined, IsIn, IsOptional, IsString, Length } from 'class-validator';
 import { Column, Entity, ManyToOne } from 'typeorm';
@@ -26,6 +26,19 @@ export class Issue extends BaseEntity {
   @IsIn(Object.values(IssueType))
   @Column({ type: 'varchar', nullable: false })
   type?: IssueType;
+
+  @IsOptional({ groups: [CREATE, UPDATE] })
+  @IsIn(Object.values(IssuePriority))
+  @Column({ type: 'varchar', nullable: false })
+  priority?: IssuePriority;
+
+  @IsOptional({ groups: [CREATE, UPDATE] })
+  @Column({ type: 'timestamp', nullable: true })
+  startDate?: Date;
+
+  @IsOptional({ groups: [CREATE, UPDATE] })
+  @Column({ type: 'timestamp', nullable: true })
+  dueDate?: Date;
 
   @IsDefined({ groups: [CREATE] })
   @ManyToOne(() => Project)

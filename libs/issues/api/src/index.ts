@@ -1,4 +1,5 @@
 export type { CreateIssueDto } from './lib/create-issue';
 export type { IssueDto } from './lib/issue';
+export { IssuePriority, IssuePriorityNames } from './lib/issue-priority';
 export { IssueType, IssueTypeNames } from './lib/issue-type';
 export { IssuesApi } from './lib/issues-api';

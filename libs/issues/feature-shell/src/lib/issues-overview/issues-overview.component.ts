@@ -27,10 +27,17 @@ export class IssuesOverviewComponent {
       'Title',
       data => `/issues/${data.id}`
     ),
+    this.dataGridBuilderService.simple('priority', 'Priority'),
     this.dataGridBuilderService.date('createdAt', 'Created'),
     this.dataGridBuilderService.date('updatedAt', 'Updated'),
+    this.dataGridBuilderService.date('startDate', 'Start Date'),
+    this.dataGridBuilderService.date('dueDate', 'Due Date'),
     {
       ...this.dataGridBuilderService.simple('creator', 'Creator'),
+      cellRenderer: UserAvatarGridCellComponent,
+    },
+    {
+      ...this.dataGridBuilderService.simple('assignee', 'Assignee'),
       cellRenderer: UserAvatarGridCellComponent,
     },
     {
@@ -46,7 +53,7 @@ export class IssuesOverviewComponent {
   datasource = this.dataGridBuilderService.createDatasource(params =>
     this.issuesApiService.read({
       ...params,
-      join: [{ field: 'creator' }, { field: 'project' }],
+      join: [{ field: 'creator' }, { field: 'assignee' }, { field: 'project' }],
     })
   );
   getRowId = (params: GetRowIdParams) => params.data.id;
