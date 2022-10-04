@@ -5,7 +5,7 @@ import {
   Input,
   Output,
 } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { THEMES } from '@eam-js/core';
 import { Observable } from 'rxjs';
@@ -31,8 +31,8 @@ export class ThemesFormComponent {
 
   themes = THEMES;
   nightThemes = THEMES.filter(theme => theme.isDark);
-  themeControl = new FormControl('');
-  nightThemeControl = new FormControl('');
+  themeControl = new UntypedFormControl('');
+  nightThemeControl = new UntypedFormControl('');
 
   constructor() {
     this.selectTheme = this.themeControl.valueChanges;

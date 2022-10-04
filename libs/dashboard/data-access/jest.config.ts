@@ -1,3 +1,4 @@
+/* eslint-disable */
 export default {
   displayName: 'dashboard-data-access',
   preset: '../../../jest.preset.js',

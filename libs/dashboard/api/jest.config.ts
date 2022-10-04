@@ -1,3 +1,4 @@
+/* eslint-disable */
 export default {
   displayName: 'dashboard-api',
   preset: '../../../jest.preset.js',

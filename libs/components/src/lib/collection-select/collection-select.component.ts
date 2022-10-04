@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import {
   ControlValueAccessor,
-  FormControl,
+  UntypedFormControl,
   NG_VALUE_ACCESSOR,
 } from '@angular/forms';
 import type { CollectionDto, CollectionRequestDto } from '@eam-js/common/http';
@@ -68,7 +68,7 @@ export class CollectionSelectComponent<T>
   items$ = new BehaviorSubject<T[]>([]);
   loading$ = new BehaviorSubject<boolean>(false);
   error$ = new BehaviorSubject<string>('');
-  optionControl = new FormControl();
+  optionControl = new UntypedFormControl();
 
   private onChange: (value: any) => void = () => {};
   private formSubscription = Subscription.EMPTY;

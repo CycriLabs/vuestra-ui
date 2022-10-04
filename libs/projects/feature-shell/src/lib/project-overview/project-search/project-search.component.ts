@@ -4,7 +4,7 @@ import {
   EventEmitter,
   Output,
 } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 
 @Component({
   selector: 'project-search',
@@ -15,7 +15,7 @@ export class ProjectSearchComponent {
   @Output() search = new EventEmitter<string>();
   @Output() refresh = new EventEmitter<string>();
 
-  searchValue = new FormControl('');
+  searchValue = new UntypedFormControl('');
 
   onSearch() {
     this.search.emit(this.searchValue.value);

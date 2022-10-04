@@ -5,7 +5,7 @@ import {
   Input,
   Output,
 } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormBuilder, Validators } from '@angular/forms';
 import { DataLoader } from '@eam-js/components/collection-select';
 import { ToastService } from '@eam-js/components/toast';
 import { IssueDto, IssueType, IssueTypeNames } from '@eam-js/issues/api';
@@ -42,7 +42,7 @@ export class CreateIssueComponent {
   }));
 
   constructor(
-    private readonly formBuilder: FormBuilder,
+    private readonly formBuilder: UntypedFormBuilder,
     private readonly issuesApiService: IssuesApiService,
     private readonly projectsApiService: ProjectsApiService,
     private readonly toastService: ToastService

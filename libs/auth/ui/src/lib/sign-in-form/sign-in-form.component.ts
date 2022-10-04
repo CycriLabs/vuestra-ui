@@ -5,7 +5,7 @@ import {
   Input,
   Output,
 } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormBuilder, Validators } from '@angular/forms';
 import { SignInData } from '@eam-js/auth/api';
 
 @Component({
@@ -45,7 +45,7 @@ export class SignInFormComponent {
     keepToken: [false],
   });
 
-  constructor(private readonly formBuilder: FormBuilder) {}
+  constructor(private readonly formBuilder: UntypedFormBuilder) {}
 
   onSubmit() {
     if (!this.form.valid) {

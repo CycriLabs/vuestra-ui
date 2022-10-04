@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpError } from '@eam-js/common/http';
 import { ToastService } from '@eam-js/components/toast';
@@ -34,7 +34,7 @@ export class CreateProjectComponent {
   });
 
   constructor(
-    private readonly formBuilder: FormBuilder,
+    private readonly formBuilder: UntypedFormBuilder,
     private readonly router: Router,
     private readonly activatedRoute: ActivatedRoute,
     private readonly projectsApiService: ProjectsApiService,

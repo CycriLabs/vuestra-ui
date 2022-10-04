@@ -1,14 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { UserAvatarInfoModule } from '@eam-js/users/ui';
 import { SettingsMenuModule } from './settings-menu/settings-menu.module';
 import { SettingsComponent } from './settings.component';
 
-const routes = [
+const routes: Routes = [
   {
     path: '',
     component: SettingsComponent,

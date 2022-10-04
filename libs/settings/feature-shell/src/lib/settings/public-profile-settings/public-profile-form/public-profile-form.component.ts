@@ -5,7 +5,7 @@ import {
   Input,
   Output,
 } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { UserDto } from '@eam-js/users/api';
 
 @Component({
@@ -27,10 +27,10 @@ export class PublicProfileFormComponent {
 
   @Output() update = new EventEmitter<Partial<UserDto>>();
 
-  formGroup = new FormGroup({
-    id: new FormControl(-1),
-    fullName: new FormControl('', Validators.maxLength(40)),
-    location: new FormControl('', Validators.maxLength(40)),
+  formGroup = new UntypedFormGroup({
+    id: new UntypedFormControl(-1),
+    fullName: new UntypedFormControl('', Validators.maxLength(40)),
+    location: new UntypedFormControl('', Validators.maxLength(40)),
   });
 
   onSubmit() {
