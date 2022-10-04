@@ -84,7 +84,7 @@ export class UsersController implements CrudController<User> {
     @Param('id') id: number,
     @UploadedFile() avatar: Express.Multer.File,
     @Req() request: any
-  ): Promise<User | undefined> {
+  ): Promise<User | null> {
     await this.service.removeAvatarAsset(request.user);
     return this.service.updateAvatar(id, avatar.filename);
   }

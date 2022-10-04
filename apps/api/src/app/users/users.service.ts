@@ -14,13 +14,13 @@ export class UsersService extends TypeOrmCrudService<User> {
     super(repo);
   }
 
-  async getUser(id: number): Promise<User | undefined> {
+  async getUser(id: number): Promise<User | null> {
     return await this.repo.findOne({
       where: [{ id }],
     });
   }
 
-  async getUserByName(name: string): Promise<User | undefined> {
+  async getUserByName(name: string): Promise<User | null> {
     return await this.repo.findOne({
       where: [{ name }],
     });
@@ -30,7 +30,7 @@ export class UsersService extends TypeOrmCrudService<User> {
     return await this.repo.save(user);
   }
 
-  async updateAvatar(id: number, avatar: string): Promise<User | undefined> {
+  async updateAvatar(id: number, avatar: string): Promise<User | null> {
     await this.repo.update(id, { avatar });
     return this.getUser(id);
   }
