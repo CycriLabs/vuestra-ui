@@ -1,0 +1,31 @@
+{
+  "projectType": "library",
+  "sourceRoot": "libs/settings/feature-shell/src",
+  "prefix": "",
+  "targets": {
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/settings/feature-shell/src/**/*.ts",
+          "libs/settings/feature-shell/src/**/*.html"
+        ]
+      },
+      "outputs": ["{options.outputFile}"]
+    },
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "options": {
+        "jestConfig": "libs/settings/feature-shell/jest.config.ts",
+        "passWithNoTests": true
+      },
+      "outputs": ["{workspaceRoot}/coverage/libs/settings/feature-shell"]
+    }
+  },
+  "generators": {
+    "@nrwl/angular:component": {
+      "style": "scss"
+    }
+  },
+  "tags": ["type:feature"]
+}

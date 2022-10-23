@@ -1,0 +1,25 @@
+{
+  "projectType": "library",
+  "sourceRoot": "libs/tickets/feature-shell/src",
+  "prefix": "eam-js",
+  "targets": {
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/libs/tickets/feature-shell"],
+      "options": {
+        "jestConfig": "libs/tickets/feature-shell/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/tickets/feature-shell/src/**/*.ts",
+          "libs/tickets/feature-shell/src/**/*.html"
+        ]
+      }
+    }
+  },
+  "tags": ["type:feature"]
+}

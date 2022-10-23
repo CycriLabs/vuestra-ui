@@ -1,0 +1,25 @@
+{
+  "projectType": "library",
+  "sourceRoot": "libs/issues/api/src",
+  "prefix": "eam-js",
+  "targets": {
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/libs/issues/api"],
+      "options": {
+        "jestConfig": "libs/issues/api/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/issues/api/src/**/*.ts",
+          "libs/issues/api/src/**/*.html"
+        ]
+      }
+    }
+  },
+  "tags": ["type:api"]
+}

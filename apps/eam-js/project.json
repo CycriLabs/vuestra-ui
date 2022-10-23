@@ -1,0 +1,136 @@
+{
+  "projectType": "application",
+  "generators": {
+    "@nrwl/angular:component": {
+      "style": "scss"
+    }
+  },
+  "sourceRoot": "apps/eam-js/src",
+  "prefix": "",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:browser",
+      "options": {
+        "outputPath": "dist/apps/eam-js",
+        "index": "apps/eam-js/src/index.html",
+        "main": "apps/eam-js/src/main.ts",
+        "polyfills": "apps/eam-js/src/polyfills.ts",
+        "tsConfig": "apps/eam-js/tsconfig.app.json",
+        "assets": ["apps/eam-js/src/favicon.ico", "apps/eam-js/src/assets"],
+        "styles": [
+          "node_modules/modern-normalize/modern-normalize.css",
+          "node_modules/material-design-icons-iconfont/dist/material-design-icons.css",
+          "apps/eam-js/src/utilities.scss",
+          "apps/eam-js/src/styles.scss",
+          {
+            "bundleName": "pink-bluegrey",
+            "input": "apps/eam-js/src/styles/pink-bluegrey.scss",
+            "inject": false
+          },
+          {
+            "bundleName": "indigo-pink",
+            "input": "apps/eam-js/src/styles/indigo-pink.scss",
+            "inject": false
+          },
+          {
+            "bundleName": "purple-green",
+            "input": "apps/eam-js/src/styles/purple-green.scss",
+            "inject": false
+          }
+        ],
+        "stylePreprocessorOptions": {
+          "includePaths": ["libs/"]
+        },
+        "scripts": [],
+        "vendorChunk": true,
+        "extractLicenses": false,
+        "buildOptimizer": false,
+        "sourceMap": true,
+        "optimization": false,
+        "namedChunks": true
+      },
+      "configurations": {
+        "production": {
+          "fileReplacements": [
+            {
+              "replace": "apps/eam-js/src/environments/environment.ts",
+              "with": "apps/eam-js/src/environments/environment.prod.ts"
+            },
+            {
+              "replace": "libs/core/src/lib/build-specifics/index.ts",
+              "with": "libs/core/src/lib/build-specifics/index.prod.ts"
+            }
+          ],
+          "optimization": true,
+          "outputHashing": "all",
+          "sourceMap": false,
+          "namedChunks": false,
+          "extractLicenses": true,
+          "vendorChunk": false,
+          "buildOptimizer": true,
+          "budgets": [
+            {
+              "type": "bundle",
+              "name": "main",
+              "baseline": "600kb",
+              "warning": "100kb",
+              "error": "200kb"
+            },
+            {
+              "type": "bundle",
+              "name": "polyfills",
+              "baseline": "30kb",
+              "warning": "10kb",
+              "error": "20kb"
+            },
+            {
+              "type": "bundle",
+              "name": "styles",
+              "baseline": "250kb",
+              "warning": "50kb",
+              "error": "100kb"
+            }
+          ]
+        }
+      },
+      "outputs": ["{options.outputPath}"]
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "options": {
+        "browserTarget": "eam-js:build",
+        "proxyConfig": "apps/eam-js/proxy.conf.json"
+      },
+      "configurations": {
+        "production": {
+          "browserTarget": "eam-js:build:production"
+        }
+      }
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "browserTarget": "eam-js:build"
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "apps/eam-js/src/**/*.ts",
+          "apps/eam-js/src/**/*.html"
+        ]
+      },
+      "outputs": ["{options.outputFile}"]
+    },
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "options": {
+        "jestConfig": "apps/eam-js/jest.config.ts",
+        "passWithNoTests": true
+      },
+      "outputs": ["{workspaceRoot}/coverage/apps/eam-js"]
+    }
+  },
+  "tags": ["type:app"]
+}

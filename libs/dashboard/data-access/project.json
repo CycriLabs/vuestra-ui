@@ -1,0 +1,25 @@
+{
+  "projectType": "library",
+  "sourceRoot": "libs/dashboard/data-access/src",
+  "prefix": "eam-js",
+  "targets": {
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/libs/dashboard/data-access"],
+      "options": {
+        "jestConfig": "libs/dashboard/data-access/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/dashboard/data-access/**/*.ts",
+          "libs/dashboard/data-access/**/*.html"
+        ]
+      }
+    }
+  },
+  "tags": ["type:data-access"]
+}

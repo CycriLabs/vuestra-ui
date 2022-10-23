@@ -1,0 +1,25 @@
+{
+  "projectType": "library",
+  "sourceRoot": "libs/utilities/rxjs/src",
+  "prefix": "eam-js",
+  "targets": {
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/libs/utilities/rxjs"],
+      "options": {
+        "jestConfig": "libs/utilities/rxjs/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/utilities/rxjs/src/**/*.ts",
+          "libs/utilities/rxjs/src/**/*.html"
+        ]
+      }
+    }
+  },
+  "tags": ["type:lib"]
+}
