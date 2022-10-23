@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15.0-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASS:-root}
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./postgres-init-user-db.sql:/docker-entrypoint-initdb.d/init-users.sql:Z

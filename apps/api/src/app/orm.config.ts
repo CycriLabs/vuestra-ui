@@ -3,6 +3,6 @@ import { environment } from '../environments/environment';
 
 export const ormConfig: TypeOrmModuleOptions = {
   ...environment.db,
-  type: 'mysql',
+  type: 'postgres',
   autoLoadEntities: true,
 };

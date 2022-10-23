@@ -4,14 +4,14 @@ export const environment = {
     baseDN: '',
     url: '',
     username: '',
-    password: ''
+    password: '',
   },
   db: {
     host: 'localhost',
-    port: 3306,
-    username: 'root',
+    port: 5432,
+    username: 'postgres',
     password: 'root',
     database: 'db',
-    synchronize: true
-  }
+    synchronize: true,
+  },
 };
