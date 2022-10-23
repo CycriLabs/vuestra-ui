@@ -42,6 +42,7 @@
           "includePaths": ["libs/"]
         },
         "scripts": [],
+        "allowedCommonJsDependencies": ["quill"],
         "vendorChunk": true,
         "extractLicenses": false,
         "buildOptimizer": false,
