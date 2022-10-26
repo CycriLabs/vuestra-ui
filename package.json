@@ -62,6 +62,7 @@
     "@angular/platform-browser-dynamic": "14.2.4",
     "@angular/router": "14.2.4",
     "@nestjs/common": "9.0.0",
+    "@nestjs/config": "^2.2.0",
     "@nestjs/core": "9.0.0",
     "@nestjs/jwt": "^9.0.0",
     "@nestjs/passport": "^9.0.0",
@@ -158,4 +159,3 @@
     ]
   }
 }
-
