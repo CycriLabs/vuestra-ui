@@ -7,6 +7,16 @@ services:
       POSTGRES_USER: ${DB_USER:-postgres}
       POSTGRES_PASSWORD: ${DB_PASS:-root}
     ports:
-      - '5432:5432'
+      - ${DB_PORT:-5432}:5432
     volumes:
       - ./postgres-init-user-db.sql:/docker-entrypoint-initdb.d/init-users.sql:Z
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:19.0.3
+    environment:
+      KEYCLOAK_ADMIN: ${KC_USER:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KC_PASSWORD:-admin}
+    command:
+      - start-dev
+    ports:
+      - ${KC_PORT:-8080}:8080
