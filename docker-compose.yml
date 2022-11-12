@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   postgres:
-    image: postgres:15.0-alpine
+    image: postgres:15.1-alpine
     environment:
       POSTGRES_USER: ${DB_USER:-postgres}
       POSTGRES_PASSWORD: ${DB_PASS:-root}
@@ -12,7 +12,7 @@ services:
       - ./postgres-init-user-db.sql:/docker-entrypoint-initdb.d/init-users.sql:Z
 
   keycloak:
-    image: quay.io/keycloak/keycloak:19.0.3
+    image: quay.io/keycloak/keycloak:20.0.1
     environment:
       KEYCLOAK_ADMIN: ${KC_USER:-admin}
       KEYCLOAK_ADMIN_PASSWORD: ${KC_PASSWORD:-admin}
