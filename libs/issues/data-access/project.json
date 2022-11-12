@@ -1,4 +1,5 @@
 {
+  "name": "issues-data-access",
   "projectType": "library",
   "sourceRoot": "libs/issues/data-access/src",
   "prefix": "eam-js",

@@ -1,4 +1,5 @@
 {
+  "name": "auth-data-access",
   "projectType": "library",
   "sourceRoot": "libs/auth/data-access/src",
   "prefix": "",

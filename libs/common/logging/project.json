@@ -1,4 +1,5 @@
 {
+  "name": "common-logging",
   "projectType": "library",
   "sourceRoot": "libs/common/logging/src",
   "prefix": "eam-js",

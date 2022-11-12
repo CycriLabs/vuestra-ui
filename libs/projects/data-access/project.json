@@ -1,4 +1,5 @@
 {
+  "name": "projects-data-access",
   "projectType": "library",
   "sourceRoot": "libs/projects/data-access/src",
   "prefix": "",

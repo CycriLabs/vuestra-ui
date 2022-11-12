@@ -1,4 +1,5 @@
 {
+  "name": "tickets-data-access",
   "projectType": "library",
   "sourceRoot": "libs/tickets/data-access/src",
   "prefix": "eam-js",

@@ -1,4 +1,5 @@
 {
+  "name": "issues-api",
   "projectType": "library",
   "sourceRoot": "libs/issues/api/src",
   "prefix": "eam-js",

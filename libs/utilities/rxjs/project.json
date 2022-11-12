@@ -1,4 +1,5 @@
 {
+  "name": "utilities-rxjs",
   "projectType": "library",
   "sourceRoot": "libs/utilities/rxjs/src",
   "prefix": "eam-js",

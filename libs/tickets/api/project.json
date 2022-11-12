@@ -1,4 +1,5 @@
 {
+  "name": "tickets-api",
   "projectType": "library",
   "sourceRoot": "libs/tickets/api/src",
   "prefix": "eam-js",

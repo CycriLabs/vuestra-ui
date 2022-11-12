@@ -1,4 +1,5 @@
 {
+  "name": "projects-api",
   "sourceRoot": "libs/projects/api/src",
   "projectType": "library",
   "generators": {},

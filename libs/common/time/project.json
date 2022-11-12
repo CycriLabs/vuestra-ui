@@ -1,4 +1,5 @@
 {
+  "name": "common-time",
   "projectType": "library",
   "sourceRoot": "libs/common/time/src",
   "prefix": "eam-js",

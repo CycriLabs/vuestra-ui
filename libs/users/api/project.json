@@ -1,4 +1,5 @@
 {
+  "name": "users-api",
   "projectType": "library",
   "sourceRoot": "libs/users/api/src",
   "prefix": "",

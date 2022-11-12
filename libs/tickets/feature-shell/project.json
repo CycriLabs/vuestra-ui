@@ -1,4 +1,5 @@
 {
+  "name": "tickets-feature-shell",
   "projectType": "library",
   "sourceRoot": "libs/tickets/feature-shell/src",
   "prefix": "eam-js",

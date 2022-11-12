@@ -1,4 +1,5 @@
 {
+  "name": "dashboard-feature-shell",
   "projectType": "library",
   "sourceRoot": "libs/dashboard/feature-shell/src",
   "prefix": "",

@@ -1,4 +1,5 @@
 {
+  "name": "projects-ui",
   "projectType": "library",
   "sourceRoot": "libs/projects/ui/src",
   "prefix": "",

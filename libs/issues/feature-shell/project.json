@@ -1,4 +1,5 @@
 {
+  "name": "issues-feature-shell",
   "projectType": "library",
   "sourceRoot": "libs/issues/feature-shell/src",
   "prefix": "eam-js",

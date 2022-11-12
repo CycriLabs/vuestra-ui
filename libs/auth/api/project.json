@@ -1,4 +1,5 @@
 {
+  "name": "auth-api",
   "projectType": "library",
   "sourceRoot": "libs/auth/api/src",
   "prefix": "",

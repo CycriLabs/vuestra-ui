@@ -1,4 +1,5 @@
 {
+  "name": "settings-feature-shell",
   "projectType": "library",
   "sourceRoot": "libs/settings/feature-shell/src",
   "prefix": "",

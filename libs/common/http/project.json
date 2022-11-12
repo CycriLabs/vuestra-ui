@@ -1,4 +1,5 @@
 {
+  "name": "common-http",
   "projectType": "library",
   "sourceRoot": "libs/common/http/src",
   "prefix": "eam-js",

@@ -1,4 +1,5 @@
 {
+  "name": "dashboard-data-access",
   "projectType": "library",
   "sourceRoot": "libs/dashboard/data-access/src",
   "prefix": "eam-js",

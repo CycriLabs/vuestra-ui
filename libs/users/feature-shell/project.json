@@ -1,4 +1,5 @@
 {
+  "name": "users-feature-shell",
   "projectType": "library",
   "sourceRoot": "libs/users/feature-shell/src",
   "prefix": "",

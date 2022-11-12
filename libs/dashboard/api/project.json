@@ -1,4 +1,5 @@
 {
+  "name": "dashboard-api",
   "projectType": "library",
   "sourceRoot": "libs/dashboard/api/src",
   "prefix": "eam-js",

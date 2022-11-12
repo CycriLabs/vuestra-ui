@@ -1,4 +1,5 @@
 {
+  "name": "auth-feature-shell",
   "projectType": "library",
   "sourceRoot": "libs/auth/feature-shell/src",
   "prefix": "",
