@@ -13,19 +13,24 @@ worksflows in [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
 
 ## Running the Application
 
-All services are built and tested with NodeJS 16.14.0. It is recommended to run
+All services are built and tested with NodeJS 16.17.0. It is recommended to run
 each of them with same version.
+
+The application is backed by Keycloak for identity & authentication management. As a database, Postgres is used. The environment can brought up via docker.
+In the root directory, run the following:
+
+```
+docker-compose up -d
+```
 
 Currently, there are two services: an API backend and the frontend.
 
 ### API Backend
 
-The `start:custom` script assumes you have created a custom environment file
-called `environment.custom.ts` in `apps/api/src/environments`. You can start the
-API backend via:
+You can start the API backend via:
 
 ```
-npm run start:custom -- api
+npm run start -- api
 ```
 
 This serves the API at `http://localhost:3333/api`. In addition, a Swagger UI is
