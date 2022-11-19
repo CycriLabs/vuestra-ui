@@ -5,5 +5,5 @@ $primary: mat.define-palette(mat.$purple-palette);
 $accent: mat.define-palette(mat.$green-palette, A200, A100, A400);
 $theme: mat.define-dark-theme($primary, $accent);
 
-@include mat.all-component-colors($theme);
+@include mat.all-legacy-component-colors($theme);
 @include theme-config.theme($theme);

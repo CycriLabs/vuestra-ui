@@ -1,4 +1,6 @@
+import { DATE_PIPE_DEFAULT_OPTIONS } from '@angular/common';
 import { NgModule } from '@angular/core';
+import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AuthDataAccessModule } from '@eam-js/auth/data-access';
 import { API_CONTEXT, BASE_URI } from '@eam-js/common/http';
@@ -40,6 +42,14 @@ import { AppShellModule } from './containers/app-shell/app-shell.module';
     {
       provide: API_CONTEXT,
       useValue: '',
+    },
+    {
+      provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
+      useValue: { appearance: 'outline' },
+    },
+    {
+      provide: DATE_PIPE_DEFAULT_OPTIONS,
+      useValue: { dateFormat: 'yyyy-MM-dd HH:mm:ss' },
     },
   ],
   bootstrap: [AppShellComponent],

@@ -1,5 +1,7 @@
-<create-issue
-  [project]="project"
-  (created)="onCreated($event)"
-  (cancel)="onCancel()"
-></create-issue>
+<div mat-dialog-content>
+  <create-issue
+    [project]="project"
+    (created)="onCreated($event)"
+    (cancel)="onCancel()"
+  ></create-issue>
+</div>

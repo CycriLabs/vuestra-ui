@@ -5,4 +5,4 @@
 @use './0-base/base-dir';
 @use './1-layouts/layouts-dir';
 
-@include mat.core(base-dir.$app-typography);
+@include mat.core();

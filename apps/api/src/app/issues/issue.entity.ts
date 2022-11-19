@@ -29,7 +29,7 @@ export class Issue extends BaseEntity {
 
   @IsOptional({ groups: [CREATE, UPDATE] })
   @IsIn(Object.values(IssuePriority))
-  @Column({ type: 'varchar', nullable: false })
+  @Column({ type: 'varchar', nullable: true })
   priority?: IssuePriority;
 
   @IsOptional({ groups: [CREATE, UPDATE] })
