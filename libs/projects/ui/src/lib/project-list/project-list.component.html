@@ -17,9 +17,7 @@
         <td mat-cell *matCellDef="let element" class="project-name">
           <a [routerLink]="element.id">{{ element.name }}</a>
           <br />
-          <small>
-            Created on {{ element.createdAt | date: 'yyyy-MM-dd HH:mm:ss' }}
-          </small>
+          <small> Created on {{ element.createdAt | date }} </small>
         </td>
       </ng-container>
 

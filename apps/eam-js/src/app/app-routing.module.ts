@@ -83,9 +83,8 @@ export const routes: DataRoutes = [
 @NgModule({
   imports: [
     RouterModule.forRoot(routes, {
-      useHash: true,
-      relativeLinkResolution: 'legacy',
-    }),
+    useHash: true
+}),
   ],
   exports: [RouterModule],
 })

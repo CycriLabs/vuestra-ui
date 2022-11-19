@@ -13,14 +13,14 @@ import {
   ProjectDescriptionModule,
   ProjectDetailsModule,
 } from '@eam-js/projects/ui';
-import { ReactiveComponentModule } from '@ngrx/component';
+import { LetModule } from '@ngrx/component';
 import { ViewProjectComponent } from './view-project.component';
 
 @NgModule({
   imports: [
     CommonModule,
     RouterModule,
-    ReactiveComponentModule,
+    LetModule,
     MatButtonModule,
     MatCardModule,
     MatIconModule,
