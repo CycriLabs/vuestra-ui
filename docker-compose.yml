@@ -14,8 +14,8 @@ services:
   keycloak:
     image: quay.io/keycloak/keycloak:20.0.1
     environment:
-      KEYCLOAK_ADMIN: ${KC_USER:-admin}
-      KEYCLOAK_ADMIN_PASSWORD: ${KC_PASSWORD:-admin}
+      KEYCLOAK_ADMIN: ${KC_USER:-keycloak}
+      KEYCLOAK_ADMIN_PASSWORD: ${KC_PASSWORD:-root}
     command:
       - start-dev
     ports:
@@ -28,7 +28,7 @@ services:
     depends_on:
       - postgres
     environment:
-      PGADMIN_DEFAULT_EMAIL: ${PGA_USER:-admin@cycrilabs.com}
-      PGADMIN_DEFAULT_PASSWORD: ${PGA_PASSWORD:-admin}
+      PGADMIN_DEFAULT_EMAIL: ${PGA_USER:-pgadmin@cycrilabs.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGA_PASSWORD:-root}
     ports:
-      - ${PGA_PORT:-6060}:80
+      - ${PGA_PORT:-6080}:80
