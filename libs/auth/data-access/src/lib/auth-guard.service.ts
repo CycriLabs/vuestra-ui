@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { CanActivate } from '@angular/router';
-import { Observable } from 'rxjs';
-import { map, take } from 'rxjs/operators';
+import { map, Observable, take } from 'rxjs';
 import { AuthFacade } from './auth.facade';
 
 @Injectable({ providedIn: 'root' })

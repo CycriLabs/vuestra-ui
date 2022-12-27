@@ -10,8 +10,7 @@ import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { defined, indicate, isNumber } from '@eam-js/utilities/rxjs';
 import { ComponentStore, tapResponse } from '@ngrx/component-store';
 import { concatLatestFrom } from '@ngrx/effects';
-import { Observable } from 'rxjs';
-import { exhaustMap, switchMap } from 'rxjs/operators';
+import { exhaustMap, Observable, switchMap } from 'rxjs';
 
 interface State {
   project: ProjectDto | null;

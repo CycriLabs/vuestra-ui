@@ -9,7 +9,7 @@ import {
   ROOT_EFFECTS_INIT,
 } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { map, switchMap, tap } from 'rxjs/operators';
+import { map, switchMap, tap } from 'rxjs';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
 import { ThemeManagerService } from '../../theming';
 import {

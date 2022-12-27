@@ -5,9 +5,11 @@ import {
   BehaviorSubject,
   combineLatest,
   ConnectableObservable,
+  map,
   Observable,
+  publishLast,
+  publishReplay,
 } from 'rxjs';
-import { map, publishLast, publishReplay } from 'rxjs/operators';
 import { LocationService } from './location.service';
 import {
   CurrentNodes,

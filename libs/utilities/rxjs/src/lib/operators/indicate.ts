@@ -1,5 +1,4 @@
-import { Observable } from 'rxjs';
-import { finalize } from 'rxjs/operators';
+import { finalize, Observable } from 'rxjs';
 import { prepare } from './prepare';
 
 export function indicate<T>(

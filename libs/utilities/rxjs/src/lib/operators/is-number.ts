@@ -1,5 +1,11 @@
-import { Observable, OperatorFunction, pipe, UnaryFunction } from 'rxjs';
-import { filter, map } from 'rxjs/operators';
+import {
+  filter,
+  map,
+  Observable,
+  OperatorFunction,
+  pipe,
+  UnaryFunction,
+} from 'rxjs';
 
 export function isNumber<T>(): UnaryFunction<
   Observable<T | null | undefined>,

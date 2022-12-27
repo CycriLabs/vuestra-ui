@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { pluck } from 'rxjs/operators';
+import { BehaviorSubject, map } from 'rxjs';
 import { NavigationService } from './navigation.service';
 
 @Injectable({ providedIn: 'root' })
@@ -9,10 +8,10 @@ export class NavigationFacade {
 
   isSidenavOpen$ = this._isSidenavOpen$.asObservable();
   sideNavNodes$ = this.navigationService.navigationViews$.pipe(
-    pluck('SideNav')
+    map(views => views['SideNav'])
   );
   currentSideNavNode$ = this.navigationService.currentNodes$.pipe(
-    pluck('SideNav')
+    map(nodes => nodes['SideNav'])
   );
   loading$ = this.navigationService.loading$;
 

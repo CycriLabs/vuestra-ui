@@ -1,5 +1,10 @@
-import { Observable, OperatorFunction, pipe, UnaryFunction } from 'rxjs';
-import { filter } from 'rxjs/operators';
+import {
+  filter,
+  Observable,
+  OperatorFunction,
+  pipe,
+  UnaryFunction,
+} from 'rxjs';
 
 export function truthy<T>(): UnaryFunction<
   Observable<T | null | undefined>,

@@ -6,7 +6,7 @@ import { UserDto } from '@eam-js/users/api';
 import { UsersApiService } from '@eam-js/users/data-access';
 import { indicate, isNumber } from '@eam-js/utilities/rxjs';
 import { ComponentStore, tapResponse } from '@ngrx/component-store';
-import { map, switchMap } from 'rxjs/operators';
+import { map, switchMap } from 'rxjs';
 
 interface State {
   entity: UserDto | null;

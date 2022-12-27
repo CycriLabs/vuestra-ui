@@ -3,7 +3,7 @@ import {
   Component,
   ViewEncapsulation,
 } from '@angular/core';
-import { map } from 'rxjs/operators';
+import { map } from 'rxjs';
 import { NavigationFacade } from '../navigation.facade';
 
 @Component({

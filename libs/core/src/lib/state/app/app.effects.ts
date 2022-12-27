@@ -9,7 +9,7 @@ import {
 } from '@ngrx/effects';
 import { ROUTER_NAVIGATED } from '@ngrx/router-store';
 import { Store } from '@ngrx/store';
-import { map, tap } from 'rxjs/operators';
+import { map, tap } from 'rxjs';
 import { routerSelectors } from '../router/router.selectors';
 import { actionSetViewTitle } from './app.actions';
 

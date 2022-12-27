@@ -8,8 +8,7 @@ import { IssuesApiService } from '@eam-js/issues/data-access';
 import { indicate, isNumber } from '@eam-js/utilities/rxjs';
 import { ComponentStore, tapResponse } from '@ngrx/component-store';
 import { concatLatestFrom } from '@ngrx/effects';
-import { Observable } from 'rxjs';
-import { exhaustMap, switchMap } from 'rxjs/operators';
+import { exhaustMap, Observable, switchMap } from 'rxjs';
 
 interface State {
   issue: IssueDto | null;

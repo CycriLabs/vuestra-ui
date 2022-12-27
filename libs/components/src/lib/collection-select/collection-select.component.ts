@@ -8,13 +8,19 @@ import {
 } from '@angular/core';
 import {
   ControlValueAccessor,
-  UntypedFormControl,
   NG_VALUE_ACCESSOR,
+  UntypedFormControl,
 } from '@angular/forms';
 import type { CollectionDto, CollectionRequestDto } from '@eam-js/common/http';
 import { indicate } from '@eam-js/utilities/rxjs';
-import { BehaviorSubject, Observable, of, Subscription } from 'rxjs';
-import { filter, map, pluck } from 'rxjs/operators';
+import {
+  BehaviorSubject,
+  filter,
+  map,
+  Observable,
+  of,
+  Subscription,
+} from 'rxjs';
 import { ScrollToEndEvent } from '../select/select.component';
 
 const DEFAULT_VALUE_ACCESSOR: any = {
@@ -123,7 +129,7 @@ export class CollectionSelectComponent<T>
     })
       .pipe(
         indicate(loading => this.loading$.next(loading)),
-        pluck('data')
+        map(collection => collection.data)
       )
       .subscribe({
         next: data => {

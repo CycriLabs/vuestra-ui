@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
-import { ReplaySubject } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { map, ReplaySubject } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class LocationService {

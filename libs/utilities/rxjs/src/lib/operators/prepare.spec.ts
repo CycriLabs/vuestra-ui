@@ -1,6 +1,5 @@
 import { fakeAsync, tick } from '@angular/core/testing';
-import { asyncScheduler, scheduled } from 'rxjs';
-import { delay } from 'rxjs/operators';
+import { asyncScheduler, delay, scheduled } from 'rxjs';
 import { prepare } from './prepare';
 
 describe('prepare operator', () => {
