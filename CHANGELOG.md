@@ -1,3 +1,46 @@
+# [0.10.0](https://github.com/MarcScheib/eam-js/compare/0.9.0...0.10.0) (2022-12-27)
+
+
+### Bug Fixes
+
+* **users:** fix typing of user dto ([eab9f5a](https://github.com/MarcScheib/eam-js/commit/eab9f5a7bbc7175272375ac4cbc1aed3238907a3))
+* **users:** fix user avatar alignment ([fd527ba](https://github.com/MarcScheib/eam-js/commit/fd527bac5c4a7ac792d8764bc2615a1008d5bf99)), closes [#55](https://github.com/MarcScheib/eam-js/issues/55)
+
+
+### Features
+
+* **api:** add avatar upload ([6409029](https://github.com/MarcScheib/eam-js/commit/6409029a281de1c28e912da26c287c9838502104))
+* **api:** add updating the own user ([79416a0](https://github.com/MarcScheib/eam-js/commit/79416a07652732fb1c06d7033977b1ff466489d2))
+* **api:** add user avatar & upload to api ([1f6c95a](https://github.com/MarcScheib/eam-js/commit/1f6c95ad0335a4e1b45b0a4ebf147b58049f589a))
+* **api:** cleanup old avatar of user on update ([4d8b830](https://github.com/MarcScheib/eam-js/commit/4d8b830a28f7480013be233733bb224d164ce543))
+* **api:** disable case sensitive checks for image upload filter ([2bb274d](https://github.com/MarcScheib/eam-js/commit/2bb274dce6a88adc4e7c51d8e237986ec6bd55fc))
+* **api:** enable rest api validations ([5104f6f](https://github.com/MarcScheib/eam-js/commit/5104f6fa3e4a87f40487dd6ae94ce7a05d9c828a))
+* **api:** provide user avatars via static access ([3439fbd](https://github.com/MarcScheib/eam-js/commit/3439fbd14a31ec7c94f31f4970c4e1e9b1b5c0b3))
+* **api:** use .env file for db connection config ([85d4a68](https://github.com/MarcScheib/eam-js/commit/85d4a688b1ebd6b832608fd5f9bb6a4ce956dc93))
+* **common:** add path method to http client ([fd84069](https://github.com/MarcScheib/eam-js/commit/fd8406936662a287993388d7000c9e19fa118651))
+* **components:** add close via ESC to popover ([aa9dd2e](https://github.com/MarcScheib/eam-js/commit/aa9dd2ef0f52f2e52c100d812c63a11f883ada72)), closes [#57](https://github.com/MarcScheib/eam-js/issues/57)
+* **compponents:** add popover component ([58e1353](https://github.com/MarcScheib/eam-js/commit/58e1353a26010297e1c56625ed3e37edeef658f8))
+* **issues:** add start & due date to 'View Issue' ([0b7a3a2](https://github.com/MarcScheib/eam-js/commit/0b7a3a26b1b22c985c302e0d501cec5240396e64))
+* **issues:** add user info popover ([ba284c8](https://github.com/MarcScheib/eam-js/commit/ba284c84df499268aed7685bcb9af01affa9dccf))
+* **issues:** extend issues by additional properties ([eb8f942](https://github.com/MarcScheib/eam-js/commit/eb8f942b509b337eb6b6965b1fdf3e9774c84962)), closes [#56](https://github.com/MarcScheib/eam-js/issues/56)
+* **issues:** show user avatar in overview ([5cf9648](https://github.com/MarcScheib/eam-js/commit/5cf9648014b671bd66a5e9c1072b2cd5a9049b26))
+* **settings:** add avatar upload form prototype ([1019637](https://github.com/MarcScheib/eam-js/commit/101963757522b77b175794ec3118eabe068deb44))
+* **settings:** add cancel button to avatar upload ([1415a70](https://github.com/MarcScheib/eam-js/commit/1415a7087e842af55f7d2de427d32421576afc08))
+* **settings:** add public profile form settings ([54352be](https://github.com/MarcScheib/eam-js/commit/54352be81d9037e006936ccaeb6e4d9b96ac1d46))
+* **settings:** add user avatar upload dialog ([a11426a](https://github.com/MarcScheib/eam-js/commit/a11426af132c1db2c45d7a089a061de61263ebc0))
+* **users:** add data-grid user avatar cell ([e42ed31](https://github.com/MarcScheib/eam-js/commit/e42ed31b927d6ed83eaf8114e833f9e2c2804c23))
+* **users:** add user avatar component ([3f07cae](https://github.com/MarcScheib/eam-js/commit/3f07cae6c7343ff9639ad1e40fe6e62a3674c795))
+* **users:** extend user by full name & location ([d4c4966](https://github.com/MarcScheib/eam-js/commit/d4c49667b93d81df7173b5175c9825bc68198d67))
+* **users:** use user avatar in toolbar and info component ([9b1efcc](https://github.com/MarcScheib/eam-js/commit/9b1efcc6395725defaa26dac60b03f89711616b1))
+
+
+### Performance Improvements
+
+* **eam-js:** move error view to lazy loaded route ([0869225](https://github.com/MarcScheib/eam-js/commit/08692254b063f0565a13d08b4626ed7141182e5b))
+* set side effects to false to improve webpack tree shaking ([77323d3](https://github.com/MarcScheib/eam-js/commit/77323d34cb07a35210ff9d96e1dadea3d22ad4d1))
+
+
+
 # [0.9.0](https://github.com/MarcScheib/eam-js/compare/0.8.0...0.9.0) (2022-05-16)
 
 
