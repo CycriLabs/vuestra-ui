@@ -1,8 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-import { readFirst } from '@nrwl/angular/testing';
-import { of } from 'rxjs';
+import { firstValueFrom, Observable, of } from 'rxjs';
 import { NavigationFacade } from './navigation.facade';
 import { NavigationService } from './navigation.service';
+
+function readFirst<T>(o: Observable<T>): Promise<T> {
+  return firstValueFrom(o);
+}
 
 describe('NavigationFacade', () => {
   let facade: NavigationFacade;
