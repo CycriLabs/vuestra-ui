@@ -48,9 +48,9 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@ag-grid-community/angular": "^28.2.1",
-    "@ag-grid-community/client-side-row-model": "^28.2.1",
-    "@ag-grid-community/infinite-row-model": "^28.2.1",
+    "@ag-grid-community/angular": "^29.0.0",
+    "@ag-grid-community/client-side-row-model": "^29.0.0",
+    "@ag-grid-community/infinite-row-model": "^29.0.0",
     "@angular/animations": "15.1.0",
     "@angular/cdk": "15.1.0",
     "@angular/common": "15.1.0",
@@ -110,8 +110,8 @@
     "@angular/cli": "~15.1.0",
     "@angular/compiler-cli": "15.1.0",
     "@angular/language-service": "15.1.0",
-    "@commitlint/cli": "^17.4.0",
-    "@commitlint/config-conventional": "^17.4.0",
+    "@commitlint/cli": "^17.4.2",
+    "@commitlint/config-conventional": "^17.4.2",
     "@nestjs/schematics": "9.0.0",
     "@nestjs/testing": "9.0.0",
     "@ngneat/spectator": "^13.0.0",
