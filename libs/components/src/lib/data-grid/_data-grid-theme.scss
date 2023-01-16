@@ -1,7 +1,6 @@
 @use 'sass:map';
 @use '@angular/material' as mat;
-@use '@ag-grid-community/core/dist/styles/ag-theme-material/sass/ag-theme-material-mixin'
-  as ag-grid;
+@use '@ag-grid-community/styles' as ag-grid;
 
 @mixin theme($theme) {
   $primary: map.get($theme, primary);
@@ -26,8 +25,9 @@
   $accent-color: mat.get-color-from-palette($accent);
 
   .ag-theme-material {
-    @include ag-grid.ag-theme-material(
+    @include ag-grid.grid-styles(
       (
+        theme: material,
         foreground-color: $text-color,
         background-color: $background-color,
         odd-row-background-color: $background-color-odd,
