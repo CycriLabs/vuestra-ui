@@ -4,7 +4,6 @@ export default {
   projects: [
     ...getJestProjects(),
     '<rootDir>/apps/eam-js',
-    '<rootDir>/apps/api',
     '<rootDir>/libs/projects/feature-shell',
     '<rootDir>/libs/projects/api',
     '<rootDir>/libs/components',

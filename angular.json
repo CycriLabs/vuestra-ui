@@ -1,7 +1,6 @@
 {
   "version": 2,
   "projects": {
-    "api": "apps/api",
     "auth-api": "libs/auth/api",
     "auth-data-access": "libs/auth/data-access",
     "auth-feature-shell": "libs/auth/feature-shell",
