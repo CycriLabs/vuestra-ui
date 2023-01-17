@@ -4,5 +4,5 @@ export interface CreateIssueDto {
   title: string;
   description: string;
   type: IssueType;
-  project: { id: number };
+  project: { slug: string };
 }

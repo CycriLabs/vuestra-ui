@@ -9,21 +9,21 @@
     <table mat-table [dataSource]="v.data" class="project-table">
       <ng-container matColumnDef="ative">
         <td mat-cell *matCellDef="let element">
-          <project-status [active]="element.isActive"></project-status>
+          <project-status [active]="element.active"></project-status>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="name">
         <td mat-cell *matCellDef="let element" class="project-name">
-          <a [routerLink]="element.id">{{ element.name }}</a>
+          <a [routerLink]="element.slug">{{ element.title }}</a>
           <br />
-          <small> Created on {{ element.createdAt | date }} </small>
+          <small> Created on {{ element.created | date }} </small>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="actions" class="project-actions">
         <td mat-cell *matCellDef="let element">
-          <a mat-stroked-button color="primary" [routerLink]="element.id">
+          <a mat-stroked-button color="primary" [routerLink]="element.slug">
             <mat-icon>pageview</mat-icon>
             View
           </a>

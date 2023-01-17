@@ -25,13 +25,13 @@ export class ProjectsApiService {
   }
 
   readOne(
-    id: number,
+    slug: string,
     collectionParams?: EntityRequestDto
   ): Observable<ProjectDto> {
-    return this.http.get<ProjectDto>(`projects/${id}`, { collectionParams });
+    return this.http.get<ProjectDto>(`projects/${slug}`, { collectionParams });
   }
 
-  delete(id: number): Observable<any> {
-    return this.http.delete<ProjectDto>(`projects/${id}`);
+  delete(slug: string): Observable<any> {
+    return this.http.delete<ProjectDto>(`projects/${slug}`);
   }
 }

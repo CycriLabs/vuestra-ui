@@ -59,7 +59,7 @@ export class CreateIssueComponent {
         title: this.formGroup.value.title,
         description: this.formGroup.value.description,
         type: this.formGroup.value.type,
-        project: { id: this.project.id },
+        project: { slug: this.project.slug },
       })
       .pipe(indicate(loading => this.loading$.next(loading)))
       .subscribe({

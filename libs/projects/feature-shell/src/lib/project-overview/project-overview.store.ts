@@ -66,7 +66,7 @@ export class ProjectOverviewStore extends ComponentStore<State> {
   readonly delete$ = super.effect((project$: Observable<ProjectDto>) =>
     project$.pipe(
       exhaustMap(project =>
-        this.projectsApiService.delete(project.id).pipe(
+        this.projectsApiService.delete(project.slug).pipe(
           tapResponse(
             () => this.search$(''),
             (err: HttpError) =>

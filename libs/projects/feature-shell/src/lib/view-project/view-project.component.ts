@@ -23,7 +23,7 @@ export class ViewProjectComponent {
     this.confirmationSvc
       .open({
         title: 'Delete Project',
-        message: `Are you sure you want to delete the project '${project.name}'?`,
+        message: `Are you sure you want to delete the project '${project.title}'?`,
       })
       .pipe(truthy())
       .subscribe(() => this.store.delete$());

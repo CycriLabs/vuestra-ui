@@ -12,25 +12,25 @@
         <eamx-attribute key="Status">
           <project-status
             *eamxSkeleton="loading"
-            [active]="project?.isActive ?? false"
+            [active]="project?.active ?? false"
           ></project-status>
         </eamx-attribute>
       </eamx-attribute-list>
 
       <eamx-attribute-list class="w-50">
         <eamx-attribute key="Creator">
-          <span *eamxSkeleton="loading">{{ project?.creator?.name }}</span>
+          <span *eamxSkeleton="loading">{{ project?.creator }}</span>
         </eamx-attribute>
         <eamx-attribute key="Created">
           <eamx-date-time
             *eamxSkeleton="loading"
-            [date]="project?.createdAt"
+            [date]="project?.created"
           ></eamx-date-time>
         </eamx-attribute>
         <eamx-attribute key="Updated">
           <eamx-date-time
             *eamxSkeleton="loading"
-            [date]="project?.updatedAt"
+            [date]="project?.updated"
           ></eamx-date-time>
         </eamx-attribute>
       </eamx-attribute-list>

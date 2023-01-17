@@ -41,7 +41,7 @@ export class ProjectOverviewComponent implements OnInit {
         {
           data: {
             title: 'Delete Project',
-            message: `Are you sure you want to delete the project '${project.name}'?`,
+            message: `Are you sure you want to delete the project '${project.title}'?`,
           },
         }
       )

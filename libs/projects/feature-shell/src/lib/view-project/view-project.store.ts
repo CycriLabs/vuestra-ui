@@ -30,7 +30,7 @@ const initialState: State = {
 
 @Injectable()
 export class ViewProjectStore extends ComponentStore<State> {
-  id$ = this.coreFacade.selectRouteParam('id').pipe(isNumber());
+  id$ = this.coreFacade.selectRouteParam('id');
   project$ = super.select(state => state.project);
   loading$ = super.select(state => state.loading);
 

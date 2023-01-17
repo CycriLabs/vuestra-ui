@@ -63,13 +63,13 @@ export class CreateProjectComponent {
   private projectCreated(project: ProjectDto) {
     this.toastService.success({
       title: 'Create Project',
-      message: `Project '${project.name}' was created successfully.`,
+      message: `Project '${project.title}' was created successfully.`,
     });
     this.goToProject(project);
   }
 
   private goToProject(project: ProjectDto) {
-    this.router.navigate(['..', project.id], {
+    this.router.navigate(['..', project.slug], {
       relativeTo: this.activatedRoute,
     });
   }

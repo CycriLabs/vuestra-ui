@@ -2,7 +2,7 @@
   <eamx-heading>
     <eamx-heading-title>
       <span *eamxSkeleton="loading$ | async; width: '200px'">
-        {{ project?.name }}
+        {{ project?.title }}
       </span>
     </eamx-heading-title>
     <eamx-breadcrumb></eamx-breadcrumb>
@@ -42,8 +42,8 @@
       class="flex-grow-2 mr-3"
       [project]="project"
       [loading]="loading"
-      ></project-details>
-      <project-description
+    ></project-details>
+    <project-description
       class="flex-grow-1"
       [project]="project"
       [loading]="loading"
