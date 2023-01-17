@@ -5,7 +5,7 @@
 export const environment = {
   production: false,
   loggerLevel: 0,
-  baseUrlRest: 'http://localhost:3333/api',
+  baseUrlRest: 'http://localhost:3000',
 };
 
 /*
