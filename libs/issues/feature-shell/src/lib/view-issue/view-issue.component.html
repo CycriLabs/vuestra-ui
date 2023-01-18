@@ -4,9 +4,9 @@
       <div class="d-flex">
         <a
           *eamxSkeleton="loading$ | async; width: '200px'"
-          [routerLink]="['/projects', issue?.project?.id]"
+          [routerLink]="['/projects', issue?.project?.slug]"
         >
-          {{ issue?.project?.name }}
+          {{ issue?.project?.title }}
         </a>
         <span class="mx-2">/</span>
         <span *eamxSkeleton="loading$ | async; width: '200px'">
