@@ -5,6 +5,9 @@
     "auth-data-access": "libs/auth/data-access",
     "auth-feature-shell": "libs/auth/feature-shell",
     "auth-ui": "libs/auth/ui",
+    "blog-api": "libs/blog/api",
+    "blog-data-access": "libs/blog/data-access",
+    "blog-feature-shell": "libs/blog/feature-shell",
     "common-http": "libs/common/http",
     "common-logging": "libs/common/logging",
     "common-logging-testing": "libs/common/logging/testing",
@@ -32,5 +35,6 @@
     "users-feature-shell": "libs/users/feature-shell",
     "users-ui": "libs/users/ui",
     "utilities-rxjs": "libs/utilities/rxjs"
-  }
+  },
+  "defaultProject": "eam-js"
 }
