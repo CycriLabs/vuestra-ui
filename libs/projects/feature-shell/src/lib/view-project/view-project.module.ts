@@ -10,8 +10,8 @@ import { HeadingModule } from '@eam-js/components/heading';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import { ToastModule } from '@eam-js/components/toast';
 import {
-  ProjectDescriptionModule,
-  ProjectDetailsModule,
+  ProjectDescriptionComponent,
+  ProjectDetailsComponent,
 } from '@eam-js/projects/ui';
 import { LetModule } from '@ngrx/component';
 import { ViewProjectComponent } from './view-project.component';
@@ -29,8 +29,8 @@ import { ViewProjectComponent } from './view-project.component';
     HeadingModule,
     SkeletonModule,
     ToastModule,
-    ProjectDescriptionModule,
-    ProjectDetailsModule,
+    ProjectDescriptionComponent,
+    ProjectDetailsComponent,
   ],
   declarations: [ViewProjectComponent],
 })

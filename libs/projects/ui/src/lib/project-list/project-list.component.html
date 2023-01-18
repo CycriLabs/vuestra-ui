@@ -42,7 +42,9 @@
     </table>
   </ng-template>
 
-  <ng-template #emptyTmp> No projects available </ng-template>
+  <ng-template #emptyTmp>
+    <eamx-notification type="info">No projects available</eamx-notification>
+  </ng-template>
 
   <ng-template #loadingTmp>
     <div
@@ -50,5 +52,7 @@
     ></div>
   </ng-template>
 
-  <ng-template #errorTmp let-v="view">{{ v.error }}</ng-template>
+  <ng-template #errorTmp let-v="view">
+    <eamx-notification type="error">{{ v.error }}</eamx-notification>
+  </ng-template>
 </eamx-view-container>
