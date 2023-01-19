@@ -9,6 +9,11 @@ export const routes: DataRoutes = [
       import('@eam-js/auth/feature-shell').then(m => m.AuthFeatureShellModule),
   },
   {
+    path: 'blog',
+    loadChildren: () => import('@eam-js/blog/feature-shell'),
+    title: 'Blog',
+  },
+  {
     path: 'dashboard',
     loadChildren: () =>
       import('@eam-js/dashboard/feature-shell').then(
@@ -83,8 +88,8 @@ export const routes: DataRoutes = [
 @NgModule({
   imports: [
     RouterModule.forRoot(routes, {
-    useHash: true
-}),
+      useHash: true,
+    }),
   ],
   exports: [RouterModule],
 })
