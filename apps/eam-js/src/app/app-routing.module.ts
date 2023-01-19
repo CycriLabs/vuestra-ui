@@ -19,9 +19,7 @@ export const routes: DataRoutes = [
       import('@eam-js/dashboard/feature-shell').then(
         m => m.DashboardFeatureShellModule
       ),
-    data: {
-      label: 'Dashboard',
-    },
+    title: 'Dashboard',
   },
   {
     path: 'projects',
@@ -29,9 +27,7 @@ export const routes: DataRoutes = [
       import('@eam-js/projects/feature-shell').then(
         m => m.ProjectsFeatureShellModule
       ),
-    data: {
-      label: 'Projects',
-    },
+    title: 'Projects',
   },
   {
     path: 'issues',
@@ -39,9 +35,7 @@ export const routes: DataRoutes = [
       import('@eam-js/issues/feature-shell').then(
         m => m.IssuesFeatureShellModule
       ),
-    data: {
-      label: 'Issues',
-    },
+    title: 'Issues',
   },
   {
     path: 'settings',
@@ -49,9 +43,7 @@ export const routes: DataRoutes = [
       import('@eam-js/settings/feature-shell').then(
         m => m.SettingsFeatureShellModule
       ),
-    data: {
-      label: 'Settings',
-    },
+    title: 'Settings',
   },
   {
     path: 'users',
@@ -59,9 +51,7 @@ export const routes: DataRoutes = [
       import('@eam-js/users/feature-shell').then(
         m => m.UsersFeatureShellModule
       ),
-    data: {
-      label: 'Users',
-    },
+    title: 'Users',
   },
   {
     path: 'error',
@@ -69,9 +59,7 @@ export const routes: DataRoutes = [
       import('./containers/error-route/error-route.module').then(
         m => m.ErrorRouteModule
       ),
-    data: {
-      label: 'Error',
-    },
+    title: 'Error',
   },
   {
     path: '',

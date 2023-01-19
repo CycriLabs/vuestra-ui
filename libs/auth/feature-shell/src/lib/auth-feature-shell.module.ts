@@ -8,7 +8,7 @@ const routes: DataRoute[] = [
   {
     path: 'sign-in',
     component: SignInPageComponent,
-    data: { label: 'Sign In' },
+    title: 'Sign In',
   },
 ];
 

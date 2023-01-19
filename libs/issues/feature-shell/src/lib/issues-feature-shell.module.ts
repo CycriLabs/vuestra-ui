@@ -11,12 +11,12 @@ import { ViewIssueModule } from './view-issue/view-issue.module';
       {
         path: '',
         component: IssuesOverviewComponent,
-        data: { label: 'Overview' },
+        title: 'Overview',
       },
       {
         path: ':id',
         component: ViewIssueComponent,
-        data: { label: 'View' },
+        title: 'View',
       },
       {
         path: '**',

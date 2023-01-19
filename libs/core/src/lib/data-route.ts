@@ -1,8 +1,7 @@
 import { Route } from '@angular/router';
 
-export interface RouteData {
-  label?: string;
-}
+// eslint-disable-next-line @typescript-eslint/no-empty-interface
+export interface RouteData {}
 
 export interface DataRoute extends Route {
   data?: RouteData;

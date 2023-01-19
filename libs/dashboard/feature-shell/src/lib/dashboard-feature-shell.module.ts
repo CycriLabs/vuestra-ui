@@ -11,7 +11,7 @@ import { DashboardModule } from './dashboard/dashboard.module';
       {
         path: '',
         component: DashboardComponent,
-        data: { label: '' },
+        title: '',
       },
     ]),
     DashboardModule,

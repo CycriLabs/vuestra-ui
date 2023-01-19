@@ -15,18 +15,18 @@ import { ViewProjectModule } from './view-project/view-project.module';
       {
         path: 'create',
         component: CreateProjectComponent,
-        data: { label: 'Create' },
+        title: 'Create',
       },
       {
         path: ':id',
         component: ViewProjectComponent,
-        data: { label: 'View' },
+        title: 'View',
       },
       {
         path: '',
         pathMatch: 'full',
         component: ProjectOverviewComponent,
-        data: { label: 'Overview' },
+        title: 'Overview',
       },
     ]),
     ProjectOverviewModule,

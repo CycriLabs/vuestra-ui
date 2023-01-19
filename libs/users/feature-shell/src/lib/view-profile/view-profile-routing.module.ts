@@ -5,8 +5,8 @@ import { DataRoutes } from '@eam-js/core';
 import { ViewProfileComponent } from './view-profile.component';
 
 const routes: DataRoutes = [
-  { path: ':id', component: ViewProfileComponent, data: { label: 'Profile' } },
-  { path: '', component: ViewProfileComponent, data: { label: 'Profile' } },
+  { path: ':id', component: ViewProfileComponent, title: 'Profile' },
+  { path: '', component: ViewProfileComponent, title: 'Profile' },
 ];
 
 @NgModule({

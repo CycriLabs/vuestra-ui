@@ -19,7 +19,7 @@ const routes: Routes = [
           import(
             './public-profile-settings/public-profile-settings.module'
           ).then(m => m.PublicProfileSettingsModule),
-        data: { label: 'Public profile' },
+        title: 'Public profile',
       },
       {
         path: 'appearance',
@@ -27,7 +27,7 @@ const routes: Routes = [
           import('./appearance-settings/appearance-settings.module').then(
             m => m.AppearanceSettingsModule
           ),
-        data: { label: 'Apperance' },
+        title: 'Apperance',
       },
       {
         path: '',

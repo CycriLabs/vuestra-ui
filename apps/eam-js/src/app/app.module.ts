@@ -2,13 +2,14 @@ import { DATE_PIPE_DEFAULT_OPTIONS } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { TitleStrategy } from '@angular/router';
 import { AuthDataAccessModule } from '@eam-js/auth/data-access';
 import { API_CONTEXT, BASE_URI } from '@eam-js/common/http';
 import { LoggingModule } from '@eam-js/common/logging';
 import { ErrorsModule } from '@eam-js/components/error';
 import { SelectModule } from '@eam-js/components/select';
 import { ToastModule } from '@eam-js/components/toast';
-import { CoreModule } from '@eam-js/core';
+import { AppTitleStrategy, CoreModule } from '@eam-js/core';
 import { environment } from '../environments/environment';
 import { AppRoutingModule } from './app-routing.module';
 import { AppShellComponent } from './containers/app-shell/app-shell.component';
@@ -35,6 +36,7 @@ import { AppShellModule } from './containers/app-shell/app-shell.module';
     AppShellModule,
   ],
   providers: [
+    { provide: TitleStrategy, useClass: AppTitleStrategy },
     {
       provide: BASE_URI,
       useValue: environment.baseUrlRest ?? '',

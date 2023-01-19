@@ -5,7 +5,6 @@ import { RouterState, StoreRouterConnectingModule } from '@ngrx/router-store';
 import { StoreModule } from '@ngrx/store';
 import { storeDevtoolsModule } from './build-specifics';
 import { EnsureModuleLoadedOnceGuard } from './ensure-module-loaded-once-guard';
-import { AppEffects } from './state/app/app.effects';
 import { reducers } from './state/core.state';
 import { NavigationEffects } from './state/navigation/navigation.effects';
 import { SettingsEffects } from './state/settings/settings.effects';
@@ -23,7 +22,7 @@ import { SettingsEffects } from './state/settings/settings.effects';
         strictActionWithinNgZone: true,
       },
     }),
-    EffectsModule.forRoot([AppEffects, NavigationEffects, SettingsEffects]),
+    EffectsModule.forRoot([NavigationEffects, SettingsEffects]),
     storeDevtoolsModule,
     StoreRouterConnectingModule.forRoot({
       routerState: RouterState.Minimal,
