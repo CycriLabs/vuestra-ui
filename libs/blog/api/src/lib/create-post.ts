@@ -1,1 +1,4 @@
-export class CreatePostDto {}
+export interface CreatePostDto {
+  title: string;
+  content: string;
+}
