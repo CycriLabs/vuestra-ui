@@ -1,7 +1,7 @@
 export enum ProjectType {
-  SOFTWARE = 'software',
-  MARKETING = 'marketing',
-  BUSINESS = 'business',
+  SOFTWARE = 'SOFTWARE',
+  MARKETING = 'MARKETING',
+  BUSINESS = 'BUSINESS',
 }
 
 export const ProjectTypeNames = {
