@@ -47,9 +47,10 @@ export class BreadcrumbComponent implements OnInit {
     url: string = '',
     breadcrumbs: Breadcrumb[] = []
   ): Breadcrumb[] {
-    const label = route.routeConfig?.data
-      ? route.routeConfig.data['label']
-      : '';
+    const label =
+      typeof route.routeConfig?.title === 'string'
+        ? route.routeConfig.title
+        : '';
     const path = route.routeConfig ? route.routeConfig.path : '';
     const breadcrumb = {
       label,
