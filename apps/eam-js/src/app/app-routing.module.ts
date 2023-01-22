@@ -14,10 +14,7 @@ export const routes: DataRoutes = [
   },
   {
     path: 'dashboard',
-    loadChildren: () =>
-      import('@eam-js/dashboard/feature-shell').then(
-        m => m.DashboardFeatureShellModule
-      ),
+    loadChildren: () => import('@eam-js/dashboard/feature-shell'),
     title: 'Dashboard',
   },
   {

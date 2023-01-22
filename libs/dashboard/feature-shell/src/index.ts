@@ -1,1 +1,3 @@
-export * from './lib/dashboard-feature-shell.module';
+import { routes } from './lib/routes';
+
+export default routes;
