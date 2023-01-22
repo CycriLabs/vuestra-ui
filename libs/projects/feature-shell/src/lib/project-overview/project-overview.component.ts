@@ -1,14 +1,38 @@
+import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
+import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import {
   ConfirmationDialogComponent,
   ConfirmationDialogData,
 } from '@eam-js/components/confirmation-dialog';
+import { HeadingModule } from '@eam-js/components/heading';
+import { ToastModule } from '@eam-js/components/toast';
 import { ProjectDto } from '@eam-js/projects/api';
+import { ProjectListComponent } from '@eam-js/projects/ui';
 import { filter } from 'rxjs';
 import { ProjectOverviewStore } from './project-overview.store';
+import { ProjectSearchComponent } from './project-search/project-search.component';
 
 @Component({
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    MatButtonModule,
+    MatCardModule,
+    MatDialogModule,
+    MatIconModule,
+    BreadcrumbModule,
+    HeadingModule,
+    ToastModule,
+    ProjectSearchComponent,
+    ProjectListComponent,
+  ],
   selector: 'project-overview',
   templateUrl: './project-overview.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

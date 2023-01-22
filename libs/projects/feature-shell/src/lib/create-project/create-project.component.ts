@@ -1,8 +1,24 @@
+import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { UntypedFormBuilder, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import {
+  ReactiveFormsModule,
+  UntypedFormBuilder,
+  Validators,
+} from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { HttpError } from '@eam-js/common/http';
-import { ToastService } from '@eam-js/components/toast';
+import { AutofocusModule } from '@eam-js/components/autofocus';
+import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
+import { HeadingModule } from '@eam-js/components/heading';
+import { LoadingButtonModule } from '@eam-js/components/loading-button';
+import { NotificationModule } from '@eam-js/components/notification';
+import { SelectModule } from '@eam-js/components/select';
+import { TextEditorModule } from '@eam-js/components/text-editor';
+import { ToastModule, ToastService } from '@eam-js/components/toast';
 import {
   ProjectDto,
   ProjectType,
@@ -13,6 +29,24 @@ import { indicate } from '@eam-js/utilities/rxjs';
 import { BehaviorSubject, Subject } from 'rxjs';
 
 @Component({
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterModule,
+    MatButtonModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    AutofocusModule,
+    BreadcrumbModule,
+    HeadingModule,
+    LoadingButtonModule,
+    NotificationModule,
+    SelectModule,
+    TextEditorModule,
+    ToastModule,
+  ],
   selector: 'create-project',
   templateUrl: './create-project.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,10 +1,43 @@
+import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
+import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
+import {
+  ConfirmationDialogModule,
+  ConfirmationService,
+} from '@eam-js/components/confirmation-dialog';
+import { HeadingModule } from '@eam-js/components/heading';
+import { SkeletonModule } from '@eam-js/components/skeleton';
+import { ToastModule } from '@eam-js/components/toast';
 import { ProjectDto } from '@eam-js/projects/api';
+import {
+  ProjectDescriptionComponent,
+  ProjectDetailsComponent,
+} from '@eam-js/projects/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
+import { LetModule } from '@ngrx/component';
 import { ViewProjectStore } from './view-project.store';
 
 @Component({
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    LetModule,
+    MatButtonModule,
+    MatCardModule,
+    MatIconModule,
+    BreadcrumbModule,
+    ConfirmationDialogModule,
+    HeadingModule,
+    SkeletonModule,
+    ToastModule,
+    ProjectDescriptionComponent,
+    ProjectDetailsComponent,
+  ],
   selector: 'view-project',
   templateUrl: './view-project.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

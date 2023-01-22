@@ -9,13 +9,12 @@ import {
 } from '@ngneat/spectator/jest';
 import { of } from 'rxjs';
 import { ViewProjectComponent } from './view-project.component';
-import { ViewProjectModule } from './view-project.module';
 
 describe('ViewProjectComponent', () => {
   let spectator: Spectator<ViewProjectComponent>;
   const createComponent = createComponentFactory({
     component: ViewProjectComponent,
-    imports: [RouterTestingModule, LoggingTestingModule, ViewProjectModule],
+    imports: [RouterTestingModule, LoggingTestingModule],
     mocks: [ProjectsApiService],
     providers: [
       mockProvider(CoreFacade, {
