@@ -40,10 +40,7 @@ export const routes: DataRoutes = [
   },
   {
     path: 'users',
-    loadChildren: () =>
-      import('@eam-js/users/feature-shell').then(
-        m => m.UsersFeatureShellModule
-      ),
+    loadChildren: () => import('@eam-js/users/feature-shell'),
     title: 'Users',
   },
   {
