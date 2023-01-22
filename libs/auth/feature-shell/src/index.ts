@@ -1,1 +1,3 @@
-export { AuthFeatureShellModule } from './lib/auth-feature-shell.module';
+import { routes } from './lib/routes';
+
+export default routes;
