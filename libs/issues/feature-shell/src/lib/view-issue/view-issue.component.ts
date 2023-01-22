@@ -1,10 +1,43 @@
+import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
+import { AttributeListModule } from '@eam-js/components/attribute-list';
+import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
+import {
+  ConfirmationDialogModule,
+  ConfirmationService,
+} from '@eam-js/components/confirmation-dialog';
+import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
+import { HeadingModule } from '@eam-js/components/heading';
+import { SkeletonModule } from '@eam-js/components/skeleton';
+import { ToastModule } from '@eam-js/components/toast';
 import { IssueDto } from '@eam-js/issues/api';
 import { truthy } from '@eam-js/utilities/rxjs';
+import { LetModule } from '@ngrx/component';
+import { IssueDetailsComponent } from './issue-details/issue-details.component';
 import { ViewIssueStore } from './view-issue.store';
 
 @Component({
+  standalone: true,
+  imports: [
+    CommonModule,
+    LetModule,
+    RouterModule,
+    MatButtonModule,
+    MatCardModule,
+    MatIconModule,
+    AttributeListModule,
+    BreadcrumbModule,
+    ConfirmationDialogModule,
+    DateTimeDisplayModule,
+    HeadingModule,
+    SkeletonModule,
+    ToastModule,
+    IssueDetailsComponent,
+  ],
   selector: 'view-issue',
   templateUrl: 'view-issue.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

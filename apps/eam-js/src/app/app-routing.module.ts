@@ -27,10 +27,7 @@ export const routes: DataRoutes = [
   },
   {
     path: 'issues',
-    loadChildren: () =>
-      import('@eam-js/issues/feature-shell').then(
-        m => m.IssuesFeatureShellModule
-      ),
+    loadChildren: () => import('@eam-js/issues/feature-shell'),
     title: 'Issues',
   },
   {

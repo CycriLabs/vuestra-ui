@@ -1,13 +1,23 @@
+import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { HttpError } from '@eam-js/common/http';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
+import {
+  ConfirmationDialogModule,
+  ConfirmationService,
+} from '@eam-js/components/confirmation-dialog';
 import {
   DataGridBuilderService,
+  DataGridModule,
   GetRowIdParams,
   GridApi,
   GridReadyEvent,
 } from '@eam-js/components/data-grid';
-import { ToastService } from '@eam-js/components/toast';
+import { HeadingModule } from '@eam-js/components/heading';
+import { PopoverModule } from '@eam-js/components/popover';
+import { ToastModule, ToastService } from '@eam-js/components/toast';
 import { IssueDto } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
 import { UserAvatarGridCellComponent } from '@eam-js/users/ui';
@@ -15,6 +25,18 @@ import { truthy } from '@eam-js/utilities/rxjs';
 import { forkJoin } from 'rxjs';
 
 @Component({
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatButtonModule,
+    MatIconModule,
+    BreadcrumbModule,
+    ConfirmationDialogModule,
+    DataGridModule,
+    HeadingModule,
+    PopoverModule,
+    ToastModule,
+  ],
   selector: 'issues-overview',
   templateUrl: 'issues-overview.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

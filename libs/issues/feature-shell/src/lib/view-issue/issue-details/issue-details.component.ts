@@ -1,7 +1,13 @@
+import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
+import { AttributeListModule } from '@eam-js/components/attribute-list';
+import { SkeletonModule } from '@eam-js/components/skeleton';
 import { IssueDto, IssueTypeNames } from '@eam-js/issues/api';
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, MatCardModule, AttributeListModule, SkeletonModule],
   selector: 'issue-details',
   templateUrl: './issue-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
