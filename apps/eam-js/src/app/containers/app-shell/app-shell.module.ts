@@ -7,7 +7,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
 import { ConfirmationDialogModule } from '@eam-js/components/confirmation-dialog';
 import { NavigationModule } from '@eam-js/components/navigation';
-import { LoggedInUserMenuModule } from '@eam-js/users/ui';
+import { LoggedInUserMenuComponent } from '@eam-js/users/ui';
 import { AppShellComponent } from './app-shell.component';
 
 @NgModule({
@@ -19,7 +19,7 @@ import { AppShellComponent } from './app-shell.component';
     MatSidenavModule,
     MatToolbarModule,
     ConfirmationDialogModule,
-    LoggedInUserMenuModule,
+    LoggedInUserMenuComponent,
     NavigationModule,
   ],
   declarations: [AppShellComponent],

@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { UserAvatarModule } from '../user-avatar/user-avatar.module';
+import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
 import { UserAvatarInfoComponent } from './user-avatar-info.component';
 
 @NgModule({
-  imports: [CommonModule, MatIconModule, UserAvatarModule],
+  imports: [CommonModule, MatIconModule, UserAvatarComponent],
   declarations: [UserAvatarInfoComponent],
   exports: [UserAvatarInfoComponent],
 })
