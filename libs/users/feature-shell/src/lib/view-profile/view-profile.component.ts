@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AvatarModule } from '@eam-js/components/avatar';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
-import { UserAvatarInfoModule } from '@eam-js/users/ui';
+import { UserAvatarInfoComponent } from '@eam-js/users/ui';
 import { LetModule } from '@ngrx/component';
 import { ViewProfileStore } from './view-profile.store';
 
@@ -15,7 +15,7 @@ import { ViewProfileStore } from './view-profile.store';
     AvatarModule,
     BreadcrumbModule,
     HeadingModule,
-    UserAvatarInfoModule,
+    UserAvatarInfoComponent,
   ],
   selector: 'view-profile',
   templateUrl: './view-profile.component.html',

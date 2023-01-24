@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { RouterModule, Routes } from '@angular/router';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
-import { UserAvatarInfoModule } from '@eam-js/users/ui';
+import { UserAvatarInfoComponent } from '@eam-js/users/ui';
 import { SettingsMenuModule } from './settings-menu/settings-menu.module';
 import { SettingsComponent } from './settings.component';
 
@@ -45,7 +45,7 @@ const routes: Routes = [
     MatButtonModule,
     BreadcrumbModule,
     HeadingModule,
-    UserAvatarInfoModule,
+    UserAvatarInfoComponent,
     SettingsMenuModule,
   ],
   declarations: [SettingsComponent],
