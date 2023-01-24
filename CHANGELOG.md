@@ -1,3 +1,34 @@
+# [0.11.0](https://github.com/MarcScheib/eam-js/compare/0.10.0...0.11.0) (2023-01-24)
+
+
+### Bug Fixes
+
+* add ag-grid styles module to fix compilation issue ([a914f77](https://github.com/MarcScheib/eam-js/commit/a914f779fd6ac52147649e145519601b9ef94c06))
+* **projects:** adapt enum values of project type ([8a7eef0](https://github.com/MarcScheib/eam-js/commit/8a7eef03e396dae8b2695e7a2d27c7339a5cd45a))
+* resolve type issues caused by api change ([64e4f4a](https://github.com/MarcScheib/eam-js/commit/64e4f4adb6f1a010680b39f10085c9b94d090147))
+* **users:** update imports after component conversion ([75fbf77](https://github.com/MarcScheib/eam-js/commit/75fbf77022d6b9a88376c07788eae367d8f7f5ea))
+
+
+### Features
+
+* **blog:** add api services & dtos ([#67](https://github.com/MarcScheib/eam-js/issues/67)) ([aa6ea56](https://github.com/MarcScheib/eam-js/commit/aa6ea56cf02de738908c3bb82aa7902e04ada070))
+* **blog:** add blog shell & routing ([#79](https://github.com/MarcScheib/eam-js/issues/79)) ([3c17797](https://github.com/MarcScheib/eam-js/commit/3c17797c0dc39909fab056ca53fdcb5462a7ad71)), closes [#78](https://github.com/MarcScheib/eam-js/issues/78)
+* **blog:** add libs ([#13](https://github.com/MarcScheib/eam-js/issues/13)) ([d3c56a7](https://github.com/MarcScheib/eam-js/commit/d3c56a7c18f61a11c5dfca2372369686bbd1a77a))
+* bump jest-preset-angular to 12.2.5 ([4d46357](https://github.com/MarcScheib/eam-js/commit/4d463573954685953bc400d32a65e9fc8f240ace))
+* bump ngneat/spectator to 14.0.0 ([cbcd2e6](https://github.com/MarcScheib/eam-js/commit/cbcd2e66b40b4e3dc0c657c7107fcad549cb5b96))
+* bump nrwl to 15.5.2 ([7169b43](https://github.com/MarcScheib/eam-js/commit/7169b43c521d9946c8e9fbe6f0dcf4b28cba6953))
+* bump nrwl to 15.5.3 ([0e2a86f](https://github.com/MarcScheib/eam-js/commit/0e2a86f1abe041255a43b21579ecd31481b250db))
+* bump nrwl to 15.6.1 ([4d35cad](https://github.com/MarcScheib/eam-js/commit/4d35cad735c4cb8cfd76a84002db1d3a44a5a78c))
+* **components:** adapt breadcrumbs to new title api ([3fae9aa](https://github.com/MarcScheib/eam-js/commit/3fae9aadd7991c3cc18cfd4399b85e32aeb3ce69))
+* convert project ui components to standalone ([2b127e8](https://github.com/MarcScheib/eam-js/commit/2b127e8ec8234b7f95c2e0f12472a3576038fe34))
+* remove api backend ([ec8f820](https://github.com/MarcScheib/eam-js/commit/ec8f82044315e10541bd4562cf3a2d2d33d27d3a))
+* update project views to new api ([6b275f2](https://github.com/MarcScheib/eam-js/commit/6b275f2c8c2a80d0e1946593d29dd27df5fa86ff))
+* use angular router title strategy ([84449f4](https://github.com/MarcScheib/eam-js/commit/84449f49e311cd6b6c7ab19110d680e128c2f4f4))
+* **users:** convert ui components to standalone ([bcf87ab](https://github.com/MarcScheib/eam-js/commit/bcf87ab72aef7a6e9528ad417f9556e009d95f1e))
+* **users:** convert ui components to standalone ([47c12e9](https://github.com/MarcScheib/eam-js/commit/47c12e9439c8f1ed3187e2dc30ba74e92660086d))
+
+
+
 # [0.10.0](https://github.com/MarcScheib/eam-js/compare/0.9.0...0.10.0) (2022-12-27)
 
 
