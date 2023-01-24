@@ -34,15 +34,12 @@ describe('MemoryLogger', () => {
   });
 
   it('should store log messages', () => {
-    logger.log('Should be stored.');
     logger.error('Should be stored.');
     logger.warn('Should be stored.');
     logger.debug('Should be stored.');
     logger.info('Should be stored.');
     logger.trace('Should be stored.');
 
-    expect(logger.get('log')).toHaveLength(1);
-    expect(logger.get('log')[0]).toBe('Should be stored.');
     expect(logger.get('error')).toHaveLength(1);
     expect(logger.get('error')[0]).toBe('Should be stored.');
     expect(logger.get('warn')).toHaveLength(1);

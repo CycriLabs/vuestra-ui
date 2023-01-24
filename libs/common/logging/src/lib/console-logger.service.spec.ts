@@ -50,18 +50,6 @@ describe('ConsoleLogger', () => {
     expect(consoleLogSpy).toHaveBeenCalledTimes(0);
   });
 
-  it('should log messages', () => {
-    logger.log('Should be cached.');
-
-    expect(consoleLogSpy).toHaveBeenCalledTimes(1);
-    expect(consoleLogSpy).toHaveBeenCalledWith(
-      '%c2000-02-01T12:35:00.000Z [log]',
-      'color:gray',
-      'Should be cached.'
-    );
-    consoleLogSpy.calls.reset();
-  });
-
   it('should log error messages', () => {
     logger.error('Should be cached.');
 

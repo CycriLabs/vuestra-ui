@@ -1,15 +1,13 @@
-import { isPlatformBrowser } from '@angular/common';
-import { Inject, Injectable, Optional, PLATFORM_ID } from '@angular/core';
-import { CURRENT_DATE_FACTORY } from '@eam-js/common/time';
+import { Inject, Injectable, Optional } from '@angular/core';
+import { CURRENT_DATE_FACTORY, DateFactory } from '@eam-js/common/time';
 import { defaultConfig, LoggingConfiguration } from './configuration';
 import { Logger } from './logger';
 import { LoggingLevel } from './logging-level';
 
 @Injectable()
 export class ConsoleLogger extends Logger {
-  private readonly _clientLogLevel: LoggingLevel;
-  private readonly _isIE: boolean;
-  private readonly _options: LoggingConfiguration;
+  private readonly clientLogLevel: LoggingLevel;
+  private readonly options: LoggingConfiguration;
 
   private static getColor(level: LoggingLevel): string {
     switch (level) {
@@ -18,7 +16,6 @@ export class ConsoleLogger extends Logger {
       case LoggingLevel.debug:
         return 'teal';
       case LoggingLevel.info:
-      case LoggingLevel.log:
         return 'gray';
       case LoggingLevel.warn:
       case LoggingLevel.error:
@@ -30,124 +27,61 @@ export class ConsoleLogger extends Logger {
   }
 
   constructor(
-    // eslint-disable-next-line @typescript-eslint/ban-types
-    @Inject(PLATFORM_ID) private readonly platformId: Object,
     @Inject(CURRENT_DATE_FACTORY)
-    private readonly _currentDateFactory: () => Date,
+    private readonly currentDateFactory: DateFactory,
     @Optional() options?: LoggingConfiguration
   ) {
     super();
 
-    this._options = Object.assign({}, defaultConfig, options);
-    this._clientLogLevel = this._options.level;
-    this._isIE =
-      isPlatformBrowser(this.platformId) &&
-      !!(
-        navigator.userAgent.indexOf('MSIE') !== -1 ||
-        navigator.userAgent.match(/Trident\//) ||
-        navigator.userAgent.match(/Edge\//)
-      );
-  }
-
-  private timestamp() {
-    return this._currentDateFactory().toISOString();
+    this.options = Object.assign({}, defaultConfig, options);
+    this.clientLogLevel = this.options.level;
   }
 
   trace(message: any, ...additional: any[]): void {
-    this._log(LoggingLevel.trace, message, additional);
+    this.log(LoggingLevel.trace, message, additional);
   }
 
   debug(message: any, ...additional: any[]): void {
-    this._log(LoggingLevel.debug, message, additional);
+    this.log(LoggingLevel.debug, message, additional);
   }
 
   info(message: any, ...additional: any[]): void {
-    this._log(LoggingLevel.info, message, additional);
-  }
-
-  log(message: any, ...additional: any[]): void {
-    this._log(LoggingLevel.log, message, additional);
+    this.log(LoggingLevel.info, message, additional);
   }
 
   warn(message: any, ...additional: any[]): void {
-    this._log(LoggingLevel.warn, message, additional);
+    this.log(LoggingLevel.warn, message, additional);
   }
 
   error(message: any, ...additional: any[]): void {
-    this._log(LoggingLevel.error, message, additional);
+    this.log(LoggingLevel.error, message, additional);
   }
 
-  private _log(
-    level: LoggingLevel,
-    message: any,
-    additional: any[] = []
-  ): void {
-    if (!message) {
-      return;
-    }
-
-    // if log level is below configured, simply return
-    if (level < this._clientLogLevel) {
+  private log(level: LoggingLevel, message: any, additional: any[] = []): void {
+    if (!message || level < this.clientLogLevel) {
       return;
     }
 
     if (typeof message === 'object') {
       try {
-        message =
-          level === LoggingLevel.error
-            ? message.toString()
-            : JSON.stringify(message, null, 2);
+        message = JSON.stringify(message, null, 2);
       } catch (e) {
         additional = [message, ...additional];
         message = 'Circular object in message.';
       }
     }
 
-    if (this._isIE) {
-      return this._logIE(level, message, additional);
-    }
-
     const color = ConsoleLogger.getColor(level);
     // eslint-disable-next-line no-console
     console.log(
-      `%c${this.timestamp()} [${LoggingLevel[level]}]`,
+      `%c${this.createTimestamp()} [${LoggingLevel[level]}]`,
       `color:${color}`,
       message,
       ...additional
     );
   }
 
-  private _logIE(level: LoggingLevel, message: string, additional: any[]) {
-    switch (level) {
-      case LoggingLevel.warn:
-        console.warn(
-          `${this.timestamp()} [${LoggingLevel[level]}] `,
-          message,
-          ...additional
-        );
-        break;
-      case LoggingLevel.error:
-        console.error(
-          `${this.timestamp()} [${LoggingLevel[level]}] `,
-          message,
-          ...additional
-        );
-        break;
-      case LoggingLevel.info:
-        // eslint-disable-next-line no-console, no-restricted-syntax
-        console.info(
-          `${this.timestamp()} [${LoggingLevel[level]}] `,
-          message,
-          ...additional
-        );
-        break;
-      default:
-        // eslint-disable-next-line no-console
-        console.log(
-          `${this.timestamp()} [${LoggingLevel[level]}] `,
-          message,
-          ...additional
-        );
-    }
+  private createTimestamp() {
+    return this.currentDateFactory().toISOString();
   }
 }
