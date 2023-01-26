@@ -1,4 +1,4 @@
-name: Master Nightly
+name: Main Nightly
 
 on:
   schedule:

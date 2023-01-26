@@ -3,10 +3,10 @@ name: Affected/Push&PR
 on:
   push:
     branches-ignore:
-      - master
+      - main
   pull_request:
     branches-ignore:
-      - master
+      - main
 
 concurrency:
   group: build-${{ github.event.pull_request.number || github.ref }}
@@ -48,7 +48,7 @@ jobs:
         run: npm i --prefer-offline --no-audit --force
 
       - name: Lint
-        run: npm run nx -- affected --target=lint --parallel --maxParallel=5 --base=origin/master
+        run: npm run nx -- affected --target=lint --parallel --maxParallel=5 --base=origin/main
 
       - name: Test
-        run: npm run nx -- affected --target=test --parallel --maxParallel=5 --passWithNoTests --base=origin/master
+        run: npm run nx -- affected --target=test --parallel --maxParallel=5 --passWithNoTests --base=origin/main
