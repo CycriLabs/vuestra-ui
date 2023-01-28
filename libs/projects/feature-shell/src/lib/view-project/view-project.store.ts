@@ -7,7 +7,7 @@ import { CoreFacade } from '@eam-js/core';
 import { IssueDto } from '@eam-js/issues/api';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
-import { defined, indicate, isNumber } from '@eam-js/utilities/rxjs';
+import { defined, indicate } from '@eam-js/utilities/rxjs';
 import { ComponentStore, tapResponse } from '@ngrx/component-store';
 import { concatLatestFrom } from '@ngrx/effects';
 import { exhaustMap, Observable, switchMap } from 'rxjs';
