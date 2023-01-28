@@ -1,1 +1,3 @@
-export { SettingsFeatureShellModule } from './lib/settings-feature-shell.module';
+import { routes } from './lib/routes';
+
+export default routes;

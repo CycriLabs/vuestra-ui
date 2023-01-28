@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -5,12 +6,27 @@ import {
   Input,
   Output,
 } from '@angular/core';
-import { UntypedFormControl } from '@angular/forms';
-import { MatSlideToggleChange } from '@angular/material/slide-toggle';
+import { ReactiveFormsModule, UntypedFormControl } from '@angular/forms';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import {
+  MatSlideToggleChange,
+  MatSlideToggleModule,
+} from '@angular/material/slide-toggle';
+import { SelectModule } from '@eam-js/components/select';
 import { THEMES } from '@eam-js/core';
 import { Observable } from 'rxjs';
 
 @Component({
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatDividerModule,
+    MatIconModule,
+    MatSlideToggleModule,
+    SelectModule,
+  ],
   selector: 'themes-form',
   templateUrl: './themes-form.component.html',
   styleUrls: ['./themes-form.component.scss'],

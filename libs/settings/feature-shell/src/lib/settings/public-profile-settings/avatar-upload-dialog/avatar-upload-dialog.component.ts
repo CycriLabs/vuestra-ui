@@ -1,10 +1,13 @@
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
   ViewChild,
 } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AuthFacade } from '@eam-js/auth/data-access';
 import { UsersApiService } from '@eam-js/users/data-access';
@@ -12,6 +15,8 @@ import { defined } from '@eam-js/utilities/rxjs';
 import { BehaviorSubject, first, switchMap } from 'rxjs';
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, MatButtonModule, MatDialogModule, MatIconModule],
   selector: 'avatar-upload-dialog',
   templateUrl: './avatar-upload-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

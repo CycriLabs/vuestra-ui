@@ -29,10 +29,7 @@ export const routes: DataRoutes = [
   },
   {
     path: 'settings',
-    loadChildren: () =>
-      import('@eam-js/settings/feature-shell').then(
-        m => m.SettingsFeatureShellModule
-      ),
+    loadChildren: () => import('@eam-js/settings/feature-shell'),
     title: 'Settings',
   },
   {
