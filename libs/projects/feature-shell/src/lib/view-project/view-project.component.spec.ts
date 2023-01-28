@@ -21,7 +21,6 @@ describe('ViewProjectComponent', () => {
         selectRouteParam: () => of(1000),
       }),
     ],
-    declareComponent: false,
   });
 
   beforeEach(() => {

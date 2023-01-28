@@ -4,15 +4,13 @@ import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { of } from 'rxjs';
 import { ProjectOverviewComponent } from './project-overview.component';
-import { ProjectOverviewModule } from './project-overview.module';
 
 describe('ProjectOverviewComponent', () => {
   let spectator: Spectator<ProjectOverviewComponent>;
   const createComponent = createComponentFactory({
     component: ProjectOverviewComponent,
-    imports: [RouterTestingModule, LoggingTestingModule, ProjectOverviewModule],
+    imports: [RouterTestingModule, LoggingTestingModule],
     mocks: [ProjectsApiService],
-    declareComponent: false,
   });
 
   beforeEach(() => {
