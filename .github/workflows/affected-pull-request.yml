@@ -1,9 +1,6 @@
-name: Affected/Push&PR
+name: Pull Request - Test Affected
 
 on:
-  push:
-    branches-ignore:
-      - main
   pull_request:
     branches-ignore:
       - main
