@@ -1,4 +1,4 @@
-name: Main Nightly
+name: Main Nightly - Test All
 
 on:
   schedule:

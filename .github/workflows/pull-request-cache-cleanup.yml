@@ -1,4 +1,4 @@
-name: Cleanup actions caches
+name: Pull Request - Cleanup action caches
 on:
   pull_request:
     types:
