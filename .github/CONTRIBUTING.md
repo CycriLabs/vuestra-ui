@@ -75,7 +75,7 @@ Before you submit your pull request consider the following guidelines:
 - Make your changes in a new git branch:
 
   ```shell
-  git checkout -b my-fix-branch master
+  git checkout -b my-fix-branch main
   ```
 
 - Create your patch, **including appropriate test cases**.
@@ -103,7 +103,7 @@ Before you submit your pull request consider the following guidelines:
   git push origin my-fix-branch
   ```
 
-- In GitHub, send a pull request to the `master` branch.
+- In GitHub, send a pull request to the `main` branch.
 - If we suggest changes then:
   - Make the required updates.
   - Commit your changes to your branch (e.g. `my-fix-branch`).
@@ -112,7 +112,7 @@ Before you submit your pull request consider the following guidelines:
 If the PR gets too outdated we may ask you to rebase and force push to update the PR:
 
 ```shell
-git rebase master -i
+git rebase main -i
 git push origin my-fix-branch -f
 ```
 
@@ -130,10 +130,10 @@ from the main (upstream) repository:
   git push origin --delete my-fix-branch
   ```
 
-- Check out the master branch:
+- Check out the main branch:
 
   ```shell
-  git checkout master -f
+  git checkout main -f
   ```
 
 - Delete the local branch:
@@ -142,10 +142,10 @@ from the main (upstream) repository:
   git branch -D my-fix-branch
   ```
 
-- Update your master with the latest upstream version:
+- Update your main with the latest upstream version:
 
   ```shell
-  git pull --ff upstream master
+  git pull --ff upstream main
   ```
 
 ## <a name="rules"></a> Coding Rules

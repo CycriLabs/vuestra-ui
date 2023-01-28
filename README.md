@@ -1,4 +1,4 @@
-![Master Nightly](https://github.com/MarcScheib/eam-js/workflows/Master%20Nightly/badge.svg)
+![Main Nightly](https://github.com/MarcScheib/eam-js/workflows/Main%20Nightly/badge.svg)
 
 # Enterprise Administration & Management
 
