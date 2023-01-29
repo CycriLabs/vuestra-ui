@@ -1,9 +1,6 @@
 name: Pull Request - Test Affected
 
-on:
-  pull_request:
-    branches-ignore:
-      - main
+on: [pull_request]
 
 concurrency:
   group: build-${{ github.event.pull_request.number || github.ref }}
