@@ -13,10 +13,18 @@ worksflows in [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
 
 ## Running the Application
 
-All services are built and tested with NodeJS 16.17.0. It is recommended to run
+All services are built and tested with NodeJS 18.13.0. It is recommended to run
 each of them with same version.
 
-The application is backed by Keycloak for identity & authentication management. As a database, Postgres is used. The environment can brought up via docker. The environment can be started via the `dev-env` repository.
+The application is backed by Keycloak for identity & authentication management.
+As a database, Postgres is used. The environment can be brought up via
+`docker-compose` with the environment defined in the `dev-env` repository.
+
+### API
+
+The frontend requires the API Gateway service of the EAM Platform. The service
+can be started manually together with all backend services manually only for the
+moment.
 
 ### Frontend
 
