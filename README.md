@@ -1,4 +1,4 @@
-![Main Nightly](https://github.com/MarcScheib/eam-js/workflows/Main%20Nightly/badge.svg)
+![Main Nightly](https://github.com/CycriLabs/eam-js/workflows/Main%20Nightly%20-%20Test%20All/badge.svg)
 
 # Enterprise Administration & Management
 
