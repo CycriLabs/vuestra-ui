@@ -23,11 +23,13 @@ export class AuthHeaderInterceptor implements HttpInterceptor {
     return this.authFacade.tokenContext$.pipe(
       first(),
       mergeMap(tokenContext => {
-        if (tokenContext && req.url.includes(this.httpConfiguration.apiUri)) {
+        // TODO(Marc): must be more generic (#90)
+        //if (tokenContext && req.url.includes(this.httpConfiguration.apiUri)) {
+        if (tokenContext) {
           req = req.clone({
             headers: req.headers.set(
               'Authorization',
-              'Bearer ' + tokenContext.token
+              'Bearer ' + tokenContext.access_token
             ),
           });
         }
