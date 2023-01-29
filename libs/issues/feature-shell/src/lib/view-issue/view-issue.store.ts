@@ -5,7 +5,7 @@ import { ToastService } from '@eam-js/components/toast';
 import { CoreFacade } from '@eam-js/core';
 import { IssueDto } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
-import { indicate, isNumber } from '@eam-js/utilities/rxjs';
+import { indicate } from '@eam-js/utilities/rxjs';
 import { ComponentStore, tapResponse } from '@ngrx/component-store';
 import { concatLatestFrom } from '@ngrx/effects';
 import { exhaustMap, Observable, switchMap } from 'rxjs';
@@ -28,7 +28,7 @@ const initialState: State = {
 
 @Injectable()
 export class ViewIssueStore extends ComponentStore<State> {
-  issueId$ = this.coreFacade.selectRouteParam('id').pipe(isNumber());
+  issueId$ = this.coreFacade.selectRouteParam('id');
   issue$ = super.select(state => state.issue);
   loading$ = super.select(state => state.loading);
 

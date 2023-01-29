@@ -1,8 +1,8 @@
 export enum IssueType {
-  FEATURE = 'feature',
-  BUG = 'bug',
-  EPIC = 'epic',
-  STORY = 'story',
+  FEATURE = 'FEATURE',
+  BUG = 'BUG',
+  EPIC = 'EPIC',
+  STORY = 'STORY',
 }
 
 export const IssueTypeNames = {

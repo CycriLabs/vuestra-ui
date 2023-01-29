@@ -1,8 +1,8 @@
 export enum IssuePriority {
-  URGENT = '4',
-  HIGH = '3',
-  NORMAL = '2',
-  LOW = '1',
+  URGENT = 'URGENT',
+  HIGH = 'HIGH',
+  NORMAL = 'NORMAL',
+  LOW = 'LOW',
 }
 
 export const IssuePriorityNames = {

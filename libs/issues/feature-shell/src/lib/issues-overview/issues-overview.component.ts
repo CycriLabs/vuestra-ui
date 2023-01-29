@@ -47,11 +47,11 @@ export class IssuesOverviewComponent {
     this.dataGridBuilderService.link(
       'title',
       'Title',
-      data => `/issues/${data.id}`
+      data => `/issues/${data.slug}`
     ),
     this.dataGridBuilderService.simple('priority', 'Priority'),
-    this.dataGridBuilderService.date('createdAt', 'Created'),
-    this.dataGridBuilderService.date('updatedAt', 'Updated'),
+    this.dataGridBuilderService.date('created', 'Created'),
+    this.dataGridBuilderService.date('updated', 'Updated'),
     this.dataGridBuilderService.date('startDate', 'Start Date'),
     this.dataGridBuilderService.date('dueDate', 'Due Date'),
     {
@@ -61,16 +61,15 @@ export class IssuesOverviewComponent {
     {
       ...this.dataGridBuilderService.simple('assignee', 'Assignee'),
       cellRenderer: UserAvatarGridCellComponent,
-    },
-    {
+    }
+    /*{
       ...this.dataGridBuilderService.link(
         'project',
         'Project',
         data => `/projects/${data.project?.id}`
       ),
       valueGetter: 'data?.project?.name',
-    },
-    this.dataGridBuilderService.numeric('id', 'ID')
+    }*/
   );
   datasource = this.dataGridBuilderService.createDatasource(params =>
     this.issuesApiService.read({
@@ -103,7 +102,7 @@ export class IssuesOverviewComponent {
   private deleteIssues() {
     if (this.selectionCount > 0) {
       const requests = this.selection.map(issue =>
-        this.issuesApiService.delete(issue.id)
+        this.issuesApiService.delete(issue.slug)
       );
       forkJoin(requests).subscribe({
         next: () => {

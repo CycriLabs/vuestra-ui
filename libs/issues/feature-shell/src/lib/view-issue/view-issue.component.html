@@ -4,13 +4,13 @@
       <div class="d-flex">
         <a
           *eamxSkeleton="loading$ | async; width: '200px'"
-          [routerLink]="['/projects', issue?.project?.slug]"
+          [routerLink]="['/projects', issue?.slug]"
         >
-          {{ issue?.project?.title }}
+          TBD issue?.project?.title
         </a>
         <span class="mx-2">/</span>
         <span *eamxSkeleton="loading$ | async; width: '200px'">
-          {{ issue?.id }}: {{ issue?.title }}
+          {{ issue?.slug }}: {{ issue?.title }}
         </span>
       </div>
     </eamx-heading-title>
@@ -41,10 +41,10 @@
           <mat-card-content>
             <eamx-attribute-list>
               <eamx-attribute key="Assignee">
-                <span *eamxSkeleton="loading">{{ issue?.assignee?.name }}</span>
+                <span *eamxSkeleton="loading">{{ issue?.assignee }}</span>
               </eamx-attribute>
               <eamx-attribute key="Author">
-                <span *eamxSkeleton="loading">{{ issue?.creator?.name }}</span>
+                <span *eamxSkeleton="loading">{{ issue?.creator }}</span>
               </eamx-attribute>
             </eamx-attribute-list>
           </mat-card-content>
@@ -59,13 +59,13 @@
               <eamx-attribute key="Created">
                 <eamx-date-time
                   *eamxSkeleton="loading"
-                  [date]="issue?.createdAt"
+                  [date]="issue?.created"
                 ></eamx-date-time>
               </eamx-attribute>
               <eamx-attribute key="Updated">
                 <eamx-date-time
                   *eamxSkeleton="loading"
-                  [date]="issue?.updatedAt"
+                  [date]="issue?.updated"
                 ></eamx-date-time>
               </eamx-attribute>
               <eamx-attribute key="Start Date">

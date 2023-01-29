@@ -25,15 +25,15 @@ export class IssuesApiService implements IssuesApi {
   }
 
   readOne(
-    id: number,
+    slug: string,
     collectionParams?: EntityRequestDto
   ): Observable<IssueDto> {
-    return this.http.get<IssueDto>(`${IssuesApi.base}/${id}`, {
+    return this.http.get<IssueDto>(`${IssuesApi.base}/${slug}`, {
       collectionParams,
     });
   }
 
-  delete(id: number): Observable<IssueDto> {
-    return this.http.delete<IssueDto>(`${IssuesApi.base}/${id}`);
+  delete(slug: string): Observable<IssueDto> {
+    return this.http.delete<IssueDto>(`${IssuesApi.base}/${slug}`);
   }
 }
