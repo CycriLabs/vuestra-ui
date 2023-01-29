@@ -1,8 +1,8 @@
 import { ProjectType } from './project-type';
 
 export interface CreateProjectDto {
-  name: string;
+  title: string;
   description: string;
+  active: boolean;
   type: ProjectType;
-  isActive?: boolean;
 }

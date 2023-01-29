@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
+  FormControl,
+  FormGroup,
   ReactiveFormsModule,
-  UntypedFormBuilder,
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -61,14 +62,26 @@ export class CreateProjectComponent {
     label: ProjectTypeNames[type],
   }));
 
-  createProjectForm = this.formBuilder.group({
-    name: ['', Validators.required],
-    type: ['', Validators.required],
-    description: ['', Validators.required],
+  createProjectForm = new FormGroup({
+    title: new FormControl<string>('', {
+      validators: Validators.required,
+      nonNullable: true,
+    }),
+    description: new FormControl<string>('', {
+      validators: Validators.required,
+      nonNullable: true,
+    }),
+    active: new FormControl<boolean>(true, {
+      validators: Validators.required,
+      nonNullable: true,
+    }),
+    type: new FormControl<ProjectType>(ProjectType.SOFTWARE, {
+      validators: Validators.required,
+      nonNullable: true,
+    }),
   });
 
   constructor(
-    private readonly formBuilder: UntypedFormBuilder,
     private readonly router: Router,
     private readonly activatedRoute: ActivatedRoute,
     private readonly projectsApiService: ProjectsApiService,
@@ -86,7 +99,7 @@ export class CreateProjectComponent {
     }
 
     this.projectsApiService
-      .create(this.createProjectForm.value)
+      .create(this.createProjectForm.getRawValue())
       .pipe(indicate(loading => this.loading$.next(loading)))
       .subscribe({
         next: project => this.projectCreated(project),
