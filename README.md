@@ -2,14 +2,15 @@
 
 # Enterprise Administration & Management
 
-This repository contains all services to administrate and manage different areas
-of an enterprise, including among others HR & CR management.
+This repository contains the frontend application of the EAM Platform to
+administrate and manage different areas of an enterprise, including among others
+HR & CR management.
 
 ## Development
 
 **IMPORTANT:**
 If you want to contribute to this repository, checkout the documentation on the
-worksflows in [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
+workflows in [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
 
 ## Running the Application
 
