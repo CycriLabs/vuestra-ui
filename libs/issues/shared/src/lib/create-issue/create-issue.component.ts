@@ -5,13 +5,20 @@ import {
   Input,
   Output,
 } from '@angular/core';
-import { UntypedFormBuilder, Validators } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DataLoader } from '@eam-js/components/collection-select';
 import { ToastService } from '@eam-js/components/toast';
-import { IssueDto, IssueType, IssueTypeNames } from '@eam-js/issues/api';
-import { IssuesApiService } from '@eam-js/issues/data-access';
+import {
+  IssueDto,
+  IssuePriority,
+  IssueType,
+  IssueTypeNames,
+} from '@eam-js/issues/api';
 import { ProjectDto } from '@eam-js/projects/api';
-import { ProjectsApiService } from '@eam-js/projects/data-access';
+import {
+  ProjectIssuesApiService,
+  ProjectsApiService,
+} from '@eam-js/projects/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { BehaviorSubject } from 'rxjs';
 
@@ -31,10 +38,22 @@ export class CreateIssueComponent {
   projectLoader: DataLoader<ProjectDto> = params =>
     this.projectsApiService.read(params);
 
-  formGroup = this.formBuilder.group({
-    title: ['', Validators.required],
-    description: ['', Validators.required],
-    type: [IssueType.FEATURE, Validators.required],
+  formGroup = new FormGroup({
+    title: new FormControl<string>('', {
+      validators: Validators.required,
+      nonNullable: true,
+    }),
+    description: new FormControl<string>('', {
+      validators: Validators.required,
+      nonNullable: true,
+    }),
+    type: new FormControl<IssueType>(IssueType.FEATURE, {
+      validators: Validators.required,
+      nonNullable: true,
+    }),
+    priority: new FormControl<IssuePriority>(IssuePriority.NORMAL, {
+      nonNullable: true,
+    }),
   });
   typeOptions = Object.values(IssueType).map(type => ({
     value: type,
@@ -42,8 +61,7 @@ export class CreateIssueComponent {
   }));
 
   constructor(
-    private readonly formBuilder: UntypedFormBuilder,
-    private readonly issuesApiService: IssuesApiService,
+    private readonly projectIssuesApiService: ProjectIssuesApiService,
     private readonly projectsApiService: ProjectsApiService,
     private readonly toastService: ToastService
   ) {}
@@ -54,13 +72,8 @@ export class CreateIssueComponent {
       return;
     }
 
-    this.issuesApiService
-      .create({
-        title: this.formGroup.value.title,
-        description: this.formGroup.value.description,
-        type: this.formGroup.value.type,
-        project: { slug: this.project.slug },
-      })
+    this.projectIssuesApiService
+      .create(this.project.slug, this.formGroup.getRawValue())
       .pipe(indicate(loading => this.loading$.next(loading)))
       .subscribe({
         next: result => this.created.emit(result),

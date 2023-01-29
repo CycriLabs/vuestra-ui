@@ -1,6 +1,9 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
   <eamx-collection-select
     placeholder="Project"
+    bindLabel="title"
+    filterProperty="title"
+    orderByProperty="title"
     [dataLoader]="projectLoader"
   ></eamx-collection-select>
 
