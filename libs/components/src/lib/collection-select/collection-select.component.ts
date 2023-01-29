@@ -31,10 +31,11 @@ const DEFAULT_VALUE_ACCESSOR: any = {
 
 const EMPTY_COLLECTION$ = of({
   data: [],
-  count: 0,
-  total: 0,
-  pageCount: 0,
-  page: 0,
+  meta: {
+    count: 0,
+    filterCount: 0,
+    totalCount: 0,
+  },
 });
 
 export type DataLoader<T> = (

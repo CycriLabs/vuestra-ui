@@ -23,11 +23,12 @@ describe('ProjectOverviewComponent', () => {
     const service = spectator.inject<ProjectsApiService>(ProjectsApiService);
     service.read.mockReturnValue(
       of({
-        count: 0,
         data: [],
-        page: 0,
-        pageCount: 0,
-        total: 0,
+        meta: {
+          count: 0,
+          filterCount: 0,
+          totalCount: 0,
+        },
       })
     );
     spectator.detectChanges();
