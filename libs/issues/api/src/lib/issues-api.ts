@@ -1,3 +1,3 @@
 export class IssuesApi {
-  static readonly base = 'issues';
+  static readonly base = 'projects/issues';
 }
