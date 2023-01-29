@@ -1,6 +1,6 @@
 @use 'sass:map';
 @use '@angular/material' as mat;
-@use '@ag-grid-community/styles' as ag-grid;
+@use '@ag-grid-community/styles' as ag;
 
 @mixin theme($theme) {
   $primary: map.get($theme, primary);
@@ -24,26 +24,24 @@
   $primary-color: mat.get-color-from-palette($primary);
   $accent-color: mat.get-color-from-palette($accent);
 
-  .ag-theme-material {
-    @include ag-grid.grid-styles(
-      (
-        theme: material,
-        foreground-color: $text-color,
-        background-color: $background-color,
-        odd-row-background-color: $background-color-odd,
-        header-background-color: $background-color,
-        subheader-background-color: $background-color,
-        subheader-toolbar-background-color: $background-color,
-        control-panel-background-color: $background-color,
-        selected-row-background-color: $selected-row,
-        row-hover-color: $background-color-hover,
-        range-selection-border-color: $primary-color,
-        border-color: $border-color,
-        row-border-color: $border-color,
-        material-primary-color: $primary-color,
-        material-accent-color: $accent-color,
-        range-selection-highlight-color: $selected-row,
-      )
-    );
-  }
+  @include ag.grid-styles(
+    (
+      theme: material,
+      material-primary-color: $primary-color,
+      material-accent-color: $accent-color,
+      foreground-color: $text-color,
+      background-color: $background-color,
+      header-background-color: $background-color,
+      subheader-background-color: $background-color,
+      subheader-toolbar-background-color: $background-color,
+      control-panel-background-color: $background-color,
+      selected-row-background-color: $selected-row,
+      odd-row-background-color: $background-color-odd,
+      row-hover-color: $background-color-hover,
+      range-selection-border-color: $primary-color,
+      range-selection-highlight-color: $selected-row,
+      border-color: $border-color,
+      row-border-color: $border-color,
+    )
+  );
 }
