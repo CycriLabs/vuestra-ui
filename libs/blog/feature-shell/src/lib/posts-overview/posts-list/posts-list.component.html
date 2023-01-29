@@ -1,0 +1,27 @@
+<eamx-view-container
+  [view]="view"
+  [viewTmp]="viewTmp"
+  [emptyTmp]="emptyTmp"
+  [loadingTmp]="loadingTmp"
+  [errorTmp]="errorTmp"
+>
+  <ng-template #viewTmp let-v="view">
+    <div class="d-flex justify-content-between flex-wrap">
+      <post-preview *ngFor="let post of v.data" [post]="post"></post-preview>
+    </div>
+  </ng-template>
+
+  <ng-template #emptyTmp>
+    <eamx-notification type="info">No posts available</eamx-notification>
+  </ng-template>
+
+  <ng-template #loadingTmp>
+    <div
+      *eamxSkeleton="true; repeat: 4; className: 'mb-2'; height: '36px'"
+    ></div>
+  </ng-template>
+
+  <ng-template #errorTmp let-v="view">
+    <eamx-notification type="error">{{ v.error }}</eamx-notification>
+  </ng-template>
+</eamx-view-container>
