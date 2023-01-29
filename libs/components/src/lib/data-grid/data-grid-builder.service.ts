@@ -43,7 +43,7 @@ export class DataGridBuilderService<T> {
           limit: rowParams.endRow - rowParams.startRow,
           offset: rowParams.startRow,
         }).subscribe(result =>
-          rowParams.successCallback(result.data, result.total)
+          rowParams.successCallback(result.data, result.meta.totalCount)
         );
       },
     };

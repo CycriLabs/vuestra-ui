@@ -1,11 +1,14 @@
 import { CreateEntityParams, CreateQueryParams } from './request-query-builder';
 
-export interface CollectionDto<T> {
+export interface CollectionMetaDto {
   count: number;
+  filterCount: number;
+  totalCount: number;
+}
+
+export interface CollectionDto<T> {
   data: T[];
-  page: number;
-  pageCount: number;
-  total: number;
+  meta: CollectionMetaDto;
 }
 
 export { CreateQueryParams as CollectionRequestDto };
