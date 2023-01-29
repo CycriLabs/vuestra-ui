@@ -1,3 +1,28 @@
+# [0.12.0](https://github.com/MarcScheib/eam-js/compare/0.11.0...0.12.0) (2023-01-29)
+
+
+### Bug Fixes
+
+* **issues:** fix api base of issues service ([#99](https://github.com/MarcScheib/eam-js/issues/99)) ([2a8272f](https://github.com/MarcScheib/eam-js/commit/2a8272fa12303f88bea9f7e1155ca8bbef2da416))
+* **users:** fix routing to public user profile ([e536a55](https://github.com/MarcScheib/eam-js/commit/e536a55be60ba923234829b59eaed83efe1a9473))
+
+
+### Features
+
+* adapt collection api to new backend api ([#99](https://github.com/MarcScheib/eam-js/issues/99)) ([0e6fb66](https://github.com/MarcScheib/eam-js/commit/0e6fb667a37dce74dcf461400f837a2ce835491e))
+* adapt create issue to new API ([8d8c7b3](https://github.com/MarcScheib/eam-js/commit/8d8c7b3490c2e3bc0496286db848a057b8e84213))
+* **auth:** add oidc password flow ([#89](https://github.com/MarcScheib/eam-js/issues/89)) ([46eb215](https://github.com/MarcScheib/eam-js/commit/46eb21570ebdbe59153d09392fc4d8860141365c))
+* **blog:** add posts overview ([#92](https://github.com/MarcScheib/eam-js/issues/92)) ([42a8b77](https://github.com/MarcScheib/eam-js/commit/42a8b7749a92fd707e0cf1ab11779f5dc00b3880))
+* bump [@ngrx](https://github.com/ngrx) to 15.2.1 ([d9b3e7f](https://github.com/MarcScheib/eam-js/commit/d9b3e7fa0b964e2fb14c4a028120abca9c21ad88))
+* bump [@nrwl](https://github.com/nrwl) to 15.6.3 ([74d03a6](https://github.com/MarcScheib/eam-js/commit/74d03a6c8b053bb10d0471c40ed90caf83861c4d))
+* bump jest-preset-angular to 12.2.6 ([b086eb6](https://github.com/MarcScheib/eam-js/commit/b086eb655258779274357d3dec04b27384a505e0))
+* bump nrwl to 15.6.2 ([adfc4d5](https://github.com/MarcScheib/eam-js/commit/adfc4d5af3e5b0ac66c5476a6c031f6fbfb75a58))
+* **components:** add truncate pipe ([#92](https://github.com/MarcScheib/eam-js/issues/92)) ([c2630f9](https://github.com/MarcScheib/eam-js/commit/c2630f99e06e54ee30189f3c7cd14b0e87e10222))
+* disable hash strategy for routing ([#81](https://github.com/MarcScheib/eam-js/issues/81)) ([04a8ca4](https://github.com/MarcScheib/eam-js/commit/04a8ca42d8a131a7b5d7cdfea5aa903c7a3726f5))
+* **settings:** update to standalone component api ([7739e37](https://github.com/MarcScheib/eam-js/commit/7739e37f01bcbacff62acc8fc8fb36184e666985))
+
+
+
 # [0.11.0](https://github.com/MarcScheib/eam-js/compare/0.10.0...0.11.0) (2023-01-24)
 
 
