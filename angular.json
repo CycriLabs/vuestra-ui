@@ -35,6 +35,5 @@
     "users-feature-shell": "libs/users/feature-shell",
     "users-ui": "libs/users/ui",
     "utilities-rxjs": "libs/utilities/rxjs"
-  },
-  "defaultProject": "eam-js"
+  }
 }
