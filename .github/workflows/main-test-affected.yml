@@ -6,7 +6,7 @@ on:
       - main
 
 concurrency:
-  group: build-${{ github.event.pull_request.number || github.ref }}
+  group: build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -23,6 +23,8 @@ jobs:
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
+      - run: |
+          git fetch --no-tags --prune --depth=5 origin main
 
       - name: Cache node modules
         uses: actions/cache@v3
