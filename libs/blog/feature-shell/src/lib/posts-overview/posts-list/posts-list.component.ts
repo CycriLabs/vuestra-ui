@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
 import { NotificationModule } from '@eam-js/components/notification';
+import { SkeletonModule } from '@eam-js/components/skeleton';
 import {
   ViewContainerModule,
   ViewState,
@@ -14,6 +15,7 @@ import { PostPreviewComponent } from '../post-preview/post-preview.component';
   imports: [
     CommonModule,
     NotificationModule,
+    SkeletonModule,
     ViewContainerModule,
     PostPreviewComponent,
   ],
