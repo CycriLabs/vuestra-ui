@@ -1,9 +1,5 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": {
-    "types": ["node", "jest"],
-    "target": "es2020"
-  },
   "include": [],
   "files": [],
   "references": [
@@ -16,5 +12,9 @@
     {
       "path": "./tsconfig.editor.json"
     }
-  ]
+  ],
+  "compilerOptions": {
+    "types": ["node", "jest"],
+    "target": "es2020"
+  }
 }
