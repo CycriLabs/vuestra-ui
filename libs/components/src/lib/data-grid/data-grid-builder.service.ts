@@ -42,9 +42,11 @@ export class DataGridBuilderService<T> {
         dataFetcher({
           limit: rowParams.endRow - rowParams.startRow,
           offset: rowParams.startRow,
-        }).subscribe(result =>
-          rowParams.successCallback(result.data, result.meta.totalCount)
-        );
+        }).subscribe({
+          next: result =>
+            rowParams.successCallback(result.data, result.meta.totalCount),
+          error: () => rowParams.successCallback([], 0),
+        });
       },
     };
   }
