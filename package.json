@@ -95,6 +95,7 @@
     "conventional-changelog-cli": "^2.2.2",
     "eslint": "~8.15.0",
     "eslint-config-prettier": "8.1.0",
+    "eslint-plugin-import": "^2.27.5",
     "eslint-plugin-ngrx": "^2.1.4",
     "husky": "^8.0.3",
     "jest": "28.1.1",
