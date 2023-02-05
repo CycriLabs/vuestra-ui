@@ -6,7 +6,9 @@
       [size]="'l'"
       [label]="(post?.creator?.[0] | uppercase) || undefined"
     ></eamx-avatar>
-    <mat-card-title>{{ post?.title }}</mat-card-title>
+    <mat-card-title>
+      <a [routerLink]="[post?.slug]"> {{ post?.title }}</a>
+    </mat-card-title>
     <mat-card-subtitle>{{ post?.created | date }}</mat-card-subtitle>
   </mat-card-header>
 

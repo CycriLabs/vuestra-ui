@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { RouterModule } from '@angular/router';
 import { PostDto } from '@eam-js/blog/api';
 import { AvatarModule } from '@eam-js/components/avatar';
 import { TruncatePipe } from '@eam-js/components/truncate';
@@ -11,6 +12,7 @@ import { TruncatePipe } from '@eam-js/components/truncate';
   standalone: true,
   imports: [
     CommonModule,
+    RouterModule,
     MatButtonModule,
     MatCardModule,
     AvatarModule,
