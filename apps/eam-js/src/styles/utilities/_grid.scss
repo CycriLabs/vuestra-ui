@@ -1,4 +1,5 @@
 @use '../variables' as var;
+@use '../mixins';
 
 .grid {
   display: flex;
@@ -99,4 +100,4 @@ $grid-column-offsets: (
   }
 }
 
-//@include style-class('margin-left', $grid-column-offsets, true);
+@include mixins.style-class('margin-left', $grid-column-offsets, true);

@@ -1,4 +1,4 @@
-@use '../mixins/map';
+@use '../mixins';
 @use './display';
 @use './flex';
 @use './grid';
@@ -9,7 +9,7 @@
 @use './spacing';
 @use './text';
 
-$utilities: map.collect(
+$utilities: mixins.collect(
   display.$utilities,
   flex.$utilities,
   interaction.$utilities,
