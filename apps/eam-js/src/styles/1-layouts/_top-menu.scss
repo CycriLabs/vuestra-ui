@@ -17,7 +17,8 @@ $hamburgerShownMargin: 0 8px 0 0;
 }
 
 .hamburger.mdc-button {
-  height: 100%;
+  border-radius: 0;
+  height: 100% !important;
   margin: $hamburgerShownMargin;
   padding: 0;
 }
