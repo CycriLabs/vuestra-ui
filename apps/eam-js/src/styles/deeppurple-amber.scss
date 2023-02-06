@@ -1,6 +1,7 @@
 @use '@angular/material' as mat;
 @use 'theme-config';
 
+$typography: mat.define-typography-config();
 $primary: mat.define-palette(mat.$deep-purple-palette, 800);
 $accent: mat.define-palette(mat.$amber-palette);
 $warn: mat.define-palette(mat.$red-palette);
@@ -11,9 +12,10 @@ $theme: mat.define-light-theme(
       accent: $accent,
       warn: $warn,
     ),
-    typography: mat.define-typography-config(),
+    typography: $typography,
     density: 0,
   )
 );
+@include mat.typography-hierarchy($typography);
 @include mat.all-component-themes($theme);
 @include theme-config.theme($theme);
