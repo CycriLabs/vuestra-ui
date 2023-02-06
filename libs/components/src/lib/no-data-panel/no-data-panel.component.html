@@ -1,0 +1,25 @@
+<div class="flex-grow-1"></div>
+
+<mat-icon class="no-data-image mb-2 mat-text-primary">
+  {{ icon }}
+</mat-icon>
+
+<h1 class="mb-2 mat-headline-3">
+  {{ header }}
+</h1>
+
+<section class="mb-3 mat-body">
+  {{ text }}
+</section>
+
+<button
+  *ngIf="actionLabel"
+  mat-raised-button
+  color="primary"
+  (click)="onClick()"
+>
+  {{ actionLabel }}
+</button>
+
+<div *ngIf="!center" class="flex-grow-1"></div>
+<div class="flex-grow-1"></div>
