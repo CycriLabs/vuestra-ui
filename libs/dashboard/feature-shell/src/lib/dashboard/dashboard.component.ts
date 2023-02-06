@@ -1,9 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { NoDataPanelModule } from '@eam-js/components/no-data-panel';
 
 @Component({
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, NoDataPanelModule],
   selector: 'dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
