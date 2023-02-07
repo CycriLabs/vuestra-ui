@@ -23,6 +23,6 @@ export class CreateIssueDialogComponent {
   }
 
   get project() {
-    return this.data.project;
+    return this.data?.project;
   }
 }
