@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { HttpError } from '@eam-js/common/http';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
@@ -21,7 +22,7 @@ import { ToastModule, ToastService } from '@eam-js/components/toast';
 import { IssueDto } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
 import { UserAvatarGridCellComponent } from '@eam-js/users/ui';
-import { truthy } from '@eam-js/utilities/rxjs';
+import { defined, truthy } from '@eam-js/utilities/rxjs';
 import { forkJoin } from 'rxjs';
 
 @Component({
@@ -29,6 +30,7 @@ import { forkJoin } from 'rxjs';
   imports: [
     CommonModule,
     MatButtonModule,
+    MatDialogModule,
     MatIconModule,
     BreadcrumbModule,
     ConfirmationDialogModule,
@@ -83,6 +85,7 @@ export class IssuesOverviewComponent {
   private gridApi?: GridApi = undefined;
 
   constructor(
+    private readonly dialogService: MatDialog,
     private readonly confirmationSvc: ConfirmationService,
     private readonly dataGridBuilderService: DataGridBuilderService<IssueDto>,
     private readonly toastService: ToastService,
@@ -122,6 +125,21 @@ export class IssuesOverviewComponent {
           }),
       });
     }
+  }
+
+  async onCreate() {
+    const module = await import('@eam-js/issues/shared');
+    this.dialogService
+      .open(module.CreateIssueDialogModule.getComponent())
+      .afterClosed()
+      .pipe(defined())
+      .subscribe({
+        next: (result: IssueDto) =>
+          this.toastService.success({
+            title: 'Issue Created',
+            message: `The issue '${result.title}' was created successfully.`,
+          }),
+      });
   }
 
   onGridReady($event: GridReadyEvent) {
