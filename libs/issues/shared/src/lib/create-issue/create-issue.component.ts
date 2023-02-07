@@ -28,7 +28,16 @@ import { BehaviorSubject } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateIssueComponent {
-  @Input() project: ProjectDto | null = null;
+  @Input() set project(value: ProjectDto | null) {
+    this._project = value;
+    this.formGroup.controls.project.patchValue(value);
+  }
+
+  get project() {
+    return this._project;
+  }
+
+  private _project: ProjectDto | null = null;
 
   @Output() created = new EventEmitter<IssueDto>();
   @Output() cancel = new EventEmitter<void>();
@@ -39,6 +48,9 @@ export class CreateIssueComponent {
     this.projectsApiService.read(params);
 
   formGroup = new FormGroup({
+    project: new FormControl<ProjectDto | null>(null, {
+      validators: Validators.required,
+    }),
     title: new FormControl<string>('', {
       validators: Validators.required,
       nonNullable: true,
@@ -67,13 +79,14 @@ export class CreateIssueComponent {
   ) {}
 
   onSubmit() {
-    if (this.formGroup.invalid || !this.project) {
+    if (this.formGroup.invalid) {
       this.formGroup.markAllAsTouched();
       return;
     }
 
+    const { project, ...payload } = this.formGroup.getRawValue();
     this.projectIssuesApiService
-      .create(this.project.slug, this.formGroup.getRawValue())
+      .create(project!.slug, payload)
       .pipe(indicate(loading => this.loading$.next(loading)))
       .subscribe({
         next: result => this.created.emit(result),
