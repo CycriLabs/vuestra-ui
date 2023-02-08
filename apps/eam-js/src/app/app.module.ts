@@ -14,6 +14,7 @@ import { environment } from '../environments/environment';
 import { AppRoutingModule } from './app-routing.module';
 import { AppShellComponent } from './containers/app-shell/app-shell.component';
 import { AppShellModule } from './containers/app-shell/app-shell.module';
+import { TranslocoRootModule } from './transloco-root.module';
 
 @NgModule({
   imports: [
@@ -23,6 +24,7 @@ import { AppShellModule } from './containers/app-shell/app-shell.module';
       details: !environment.production,
     }),
     CoreModule,
+    TranslocoRootModule,
     AuthDataAccessModule.forRoot(),
     ErrorsModule,
     // TODO: check if this can be moved to modules needing it
