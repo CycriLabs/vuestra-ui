@@ -14,6 +14,7 @@ import { HeadingModule } from '@eam-js/components/heading';
 import { ToastModule } from '@eam-js/components/toast';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectListComponent } from '@eam-js/projects/ui';
+import { TranslocoModule } from '@ngneat/transloco';
 import { filter } from 'rxjs';
 import { ProjectOverviewStore } from './project-overview.store';
 import { ProjectSearchComponent } from './project-search/project-search.component';
@@ -27,6 +28,7 @@ import { ProjectSearchComponent } from './project-search/project-search.componen
     MatCardModule,
     MatDialogModule,
     MatIconModule,
+    TranslocoModule,
     BreadcrumbModule,
     HeadingModule,
     ToastModule,
