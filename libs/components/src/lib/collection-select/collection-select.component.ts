@@ -4,7 +4,7 @@ import {
   forwardRef,
   Input,
   OnDestroy,
-  Output,
+  ViewChild,
 } from '@angular/core';
 import {
   ControlValueAccessor,
@@ -13,15 +13,8 @@ import {
 } from '@angular/forms';
 import type { CollectionDto, CollectionRequestDto } from '@eam-js/common/http';
 import { indicate } from '@eam-js/utilities/rxjs';
-import {
-  BehaviorSubject,
-  filter,
-  map,
-  Observable,
-  of,
-  Subscription,
-} from 'rxjs';
-import { ScrollToEndEvent } from '../select/select.component';
+import { BehaviorSubject, map, Observable, of, Subscription } from 'rxjs';
+import { ScrollToEndEvent, SelectComponent } from '../select/select.component';
 
 const DEFAULT_VALUE_ACCESSOR: any = {
   provide: NG_VALUE_ACCESSOR,
@@ -51,6 +44,9 @@ export type DataLoader<T> = (
 export class CollectionSelectComponent<T>
   implements OnDestroy, ControlValueAccessor
 {
+  @ViewChild(SelectComponent, { static: true })
+  selectComponent!: SelectComponent;
+
   @Input() dataLoader: DataLoader<T> = () => EMPTY_COLLECTION$;
   @Input() placeholder = '';
   @Input() bindLabel = 'name';
@@ -66,11 +62,11 @@ export class CollectionSelectComponent<T>
     if (option) {
       // do not emit event when set via the input to avoid duplicate
       // fetch events in the parent component
-      this.optionControl.setValue(option, { emitEvent: false });
+      //this.optionControl.setValue(option, { emitEvent: false });
     }
   }
 
-  @Output() selectOption: Observable<T[] | null>;
+  //  @Output() selectOption: Observable<T[] | null>;
 
   items$ = new BehaviorSubject<T[]>([]);
   loading$ = new BehaviorSubject<boolean>(false);
@@ -82,13 +78,13 @@ export class CollectionSelectComponent<T>
   private loaderSubscription = Subscription.EMPTY;
 
   constructor() {
-    this.selectOption = this.optionControl.valueChanges.pipe(
+    /* this.selectOption = this.optionControl.valueChanges.pipe(
       filter(value => !!value),
       map(value => (this.multiSelect ? value : [value]))
     );
     this.formSubscription = this.selectOption.subscribe(value =>
       this.onChange(value)
-    );
+    );*/
   }
 
   ngOnDestroy(): void {
@@ -142,18 +138,19 @@ export class CollectionSelectComponent<T>
   }
 
   registerOnChange(fn: (value: any) => void): void {
-    this.onChange = fn;
+    this.selectComponent.registerOnChange(fn);
   }
 
-  registerOnTouched(): void {}
+  registerOnTouched(fn: () => void): void {
+    this.selectComponent.registerOnTouched(fn);
+  }
 
-  setDisabledState(): void {}
+  setDisabledState(isDisabled: boolean): void {
+    this.selectComponent.setDisabledState(isDisabled);
+  }
 
   writeValue(value: T): void {
-    if (!value) {
-      return;
-    }
-
-    this.optionControl.setValue(value);
+    // workaround, see https://github.com/angular/angular/issues/29218 for details
+    setTimeout(() => this.selectComponent.writeValue(value));
   }
 }
