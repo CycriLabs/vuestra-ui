@@ -1,0 +1,16 @@
+name: Frontend - Lint & Test Affected on Pull Request
+
+on:
+  pull_request
+
+concurrency:
+  group: lint-test-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    name: Lint & Test affected
+    uses: CycriLabs/eam-platform/.github/workflows/fe_pull-request_lint-test-affected.yml@main
+    with:
+      node-js-version: 18.x
+      base-branch: develop

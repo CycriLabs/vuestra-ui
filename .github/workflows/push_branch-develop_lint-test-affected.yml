@@ -1,0 +1,14 @@
+name: Frontend - Develop - Lint & Test affected on push
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  lint-and-test:
+    name: Lint & Test affected
+    uses: CycriLabs/eam-platform/.github/workflows/fe_push_branch_lint-test-affected.yml@main
+    with:
+      node-js-version: 18.x
+      base-branch: develop
