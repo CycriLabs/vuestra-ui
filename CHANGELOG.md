@@ -1,3 +1,22 @@
+# [0.13.0](https://github.com/CycriLabs/eam-js/compare/0.12.0...0.13.0) (2023-02-12)
+
+
+### Bug Fixes
+
+* **blog:** fix skeleton loader of posts ([b9d321b](https://github.com/CycriLabs/eam-js/commit/b9d321b827faf4f5a0a43a39b4e76fe459651908))
+* **components:** hide broken row an loading error in data grid ([38123e5](https://github.com/CycriLabs/eam-js/commit/38123e50a01d541ccf87510c8ad916a6c84eeb75))
+
+
+### Features
+
+* add translations support ([#80](https://github.com/CycriLabs/eam-js/issues/80)) ([43a0ede](https://github.com/CycriLabs/eam-js/commit/43a0edec2761b4414001e075da4a7be75cebda63))
+* **blog:** add posts view ([#97](https://github.com/CycriLabs/eam-js/issues/97)) ([e570336](https://github.com/CycriLabs/eam-js/commit/e570336adb5be66d3fc06718111f1931628b10a5))
+* **components:** add no-data-panel component ([#74](https://github.com/CycriLabs/eam-js/issues/74)) ([0a70df4](https://github.com/CycriLabs/eam-js/commit/0a70df4518055a7e29d2b807b5248360020e7494))
+* **components:** pass down form control in collection select ([#109](https://github.com/CycriLabs/eam-js/issues/109)) ([f775f16](https://github.com/CycriLabs/eam-js/commit/f775f16165c37c0086c8b98da8f0a1f9858289b0))
+* **eam-js:** add grid offset utils ([#97](https://github.com/CycriLabs/eam-js/issues/97)) ([90e29f3](https://github.com/CycriLabs/eam-js/commit/90e29f33972de49748a0357a89ea2f0f0ae3b59a))
+* **issues:** add project selection to create-issue ([#76](https://github.com/CycriLabs/eam-js/issues/76)) ([7ce2401](https://github.com/CycriLabs/eam-js/commit/7ce240177bcdb9561d895b71423118c275b7243c))
+* **issues:** enable create issue button in overview ([#76](https://github.com/CycriLabs/eam-js/issues/76)) ([6f1f321](https://github.com/CycriLabs/eam-js/commit/6f1f321d0f0fd3846a57b0fb1e19c8400185d3fe))
+
 # [0.12.0](https://github.com/MarcScheib/eam-js/compare/0.11.0...0.12.0) (2023-01-29)
 
 
@@ -406,6 +425,3 @@
 * **eam:** add routing ([44e2b55](https://github.com/MarcScheib/eam-js/commit/44e2b55978b29f6e770b8c5831e5c3dd343ae8cb))
 * **eam:** add theme and layout ([6ded863](https://github.com/MarcScheib/eam-js/commit/6ded863c362ad74bbf467dd8da8af8e5be8af8cf))
 * **projects:** add feature shell ([6f1a04d](https://github.com/MarcScheib/eam-js/commit/6f1a04dea12fa23915f82b04586e32819a24c21a))
-
-
-
