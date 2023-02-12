@@ -1,4 +1,4 @@
-![Main Nightly](https://github.com/CycriLabs/eam-js/workflows/Main%20Nightly%20-%20Test%20All/badge.svg)
+[![Frontend - Develop](https://github.com/CycriLabs/eam-js/actions/workflows/push_branch-develop_lint-test-affected.yml/badge.svg)](https://github.com/CycriLabs/eam-js/actions/workflows/push_branch-develop_lint-test-affected.yml)
 
 # Enterprise Administration & Management
 
@@ -14,8 +14,8 @@ workflows in [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
 
 ## Running the Application
 
-All services are built and tested with NodeJS 18.13.0. It is recommended to run
-each of them with same version.
+All app are built and tested with NodeJS 18.x. It is recommended to run each of
+them with same version.
 
 The application is backed by Keycloak for identity & authentication management.
 As a database, Postgres is used. The environment can be brought up via
@@ -33,5 +33,5 @@ The frontend is started as follows and depends on the API running as described
 above:
 
 ```
-npm run start
+npm start
 ```
