@@ -33,7 +33,6 @@
     "update": "nx migrate latest",
     "update:check": "ng update",
     "dep-graph": "nx dep-graph",
-    "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s",
     "postinstall": "node ./decorate-angular-cli.js",
     "prepare": "husky install"
   },
