@@ -9,4 +9,4 @@ on:
 jobs:
   cleanup:
     name: Cleanup
-    uses: CycriLabs/eam-platform/.github/workflows/be-fe_pull-request_cache-cleanup@main
+    uses: CycriLabs/eam-platform/.github/workflows/be-fe_pull-request_cache-cleanup.yml@main
