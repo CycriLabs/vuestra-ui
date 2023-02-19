@@ -6,8 +6,8 @@ on:
       - main
 
 jobs:
-  lint-and-test:
-    name: Lint & Test affected
+  release:
+    name: Release
     uses: CycriLabs/eam-platform/.github/workflows/fe_push_branch_release.yml@main
     with:
       node-js-version: 18.x
