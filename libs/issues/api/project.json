@@ -1,5 +1,6 @@
 {
   "name": "issues-api",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
   "sourceRoot": "libs/issues/api/src",
   "prefix": "eam-js",
