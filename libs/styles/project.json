@@ -4,14 +4,6 @@
   "projectType": "library",
   "sourceRoot": "libs/styles/src",
   "prefix": "eam-js",
-  "targets": {
-    "lint": {
-      "executor": "@nrwl/linter:eslint",
-      "outputs": ["{options.outputFile}"],
-      "options": {
-        "lintFilePatterns": ["libs/styles/**/*.ts", "libs/styles/**/*.html"]
-      }
-    }
-  },
+  "targets": {},
   "tags": []
 }
