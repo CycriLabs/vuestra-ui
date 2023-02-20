@@ -1,5 +1,6 @@
 {
   "name": "utilities-rxjs",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
   "sourceRoot": "libs/utilities/rxjs/src",
   "prefix": "eam-js",

@@ -1,5 +1,6 @@
 {
   "name": "users-data-access",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
   "sourceRoot": "libs/users/data-access/src",
   "prefix": "eam-js",

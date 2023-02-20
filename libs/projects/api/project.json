@@ -1,5 +1,6 @@
 {
   "name": "projects-api",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/projects/api/src",
   "projectType": "library",
   "generators": {},

@@ -1,5 +1,6 @@
 {
   "name": "eam-js",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "generators": {
     "@nrwl/angular:component": {
@@ -21,21 +22,21 @@
         "styles": [
           "node_modules/modern-normalize/modern-normalize.css",
           "node_modules/material-design-icons-iconfont/dist/material-design-icons.css",
-          "apps/eam-js/src/utilities.scss",
-          "apps/eam-js/src/styles.scss",
+          "libs/styles/src/utilities.scss",
+          "libs/styles/src/styles.scss",
           {
             "bundleName": "pink-bluegrey",
-            "input": "apps/eam-js/src/styles/pink-bluegrey.scss",
+            "input": "libs/styles/src/lib/pink-bluegrey.scss",
             "inject": false
           },
           {
             "bundleName": "indigo-pink",
-            "input": "apps/eam-js/src/styles/indigo-pink.scss",
+            "input": "libs/styles/src/lib/indigo-pink.scss",
             "inject": false
           },
           {
             "bundleName": "purple-green",
-            "input": "apps/eam-js/src/styles/purple-green.scss",
+            "input": "libs/styles/src/lib/purple-green.scss",
             "inject": false
           }
         ],

@@ -1,5 +1,6 @@
 {
   "name": "projects-data-access",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
   "sourceRoot": "libs/projects/data-access/src",
   "prefix": "",

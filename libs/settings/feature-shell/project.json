@@ -1,5 +1,6 @@
 {
   "name": "settings-feature-shell",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
   "sourceRoot": "libs/settings/feature-shell/src",
   "prefix": "",

@@ -59,6 +59,7 @@
       "@eam-js/settings/feature-shell": [
         "libs/settings/feature-shell/src/index.ts"
       ],
+      "@eam-js/styles": ["libs/styles/src/index.ts"],
       "@eam-js/tickets/api": ["libs/tickets/api/src/index.ts"],
       "@eam-js/tickets/data-access": ["libs/tickets/data-access/src/index.ts"],
       "@eam-js/tickets/feature-shell": [

@@ -1,5 +1,6 @@
 {
   "name": "common-time",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
   "sourceRoot": "libs/common/time/src",
   "prefix": "eam-js",
