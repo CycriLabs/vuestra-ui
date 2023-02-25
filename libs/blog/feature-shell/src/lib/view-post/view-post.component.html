@@ -1,49 +1,11 @@
 <ng-container *ngrxLet="post$ as post">
-  <section class="blog-post-header">
-    <div class="grid grid-nogutter">
-      <div class="col-9 col-offset-1">
-        <h1 *eamxSkeleton="loading$ | async; width: '200px'" class="mat-h1">
-          {{ post?.title }}
-        </h1>
-        <!--<ul>add some labels here</ul>-->
-      </div>
-    </div>
-  </section>
+  <post-header
+    class="d-block blog-post-header"
+    [post]="post"
+    [loading]="loading$ | ngrxPush"
+  ></post-header>
 
-  <div class="grid grid-nogutter mb-2">
-    <div class="col-1 col-offset-1"></div>
-    <div class="col-7">
-      <time class="d-block text-end mb-2" [attr.datetime]="post?.created">
-        {{ post?.created | date }}
-      </time>
+  <post-card [post]="post" [loading]="loading$ | ngrxPush"></post-card>
 
-      <mat-divider class="mb-2"></mat-divider>
-
-      <div
-        *eamxSkeleton="
-          loading$ | async;
-          width: 'rand';
-          repeat: 4;
-          className: 'mb-1'
-        "
-        [innerHTML]="post?.content"
-      ></div>
-    </div>
-  </div>
-
-  <div class="grid grid-nogutter">
-    <div class="col-9 col-offset-1">
-      <mat-card>
-        <mat-card-content>
-          <mat-form-field class="w-100">
-            <textarea matInput disabled></textarea>
-          </mat-form-field>
-        </mat-card-content>
-
-        <mat-card-actions align="end">
-          <button mat-button disabled>Comment</button>
-        </mat-card-actions>
-      </mat-card>
-    </div>
-  </div>
+  <post-comments></post-comments>
 </ng-container>
