@@ -8,7 +8,7 @@ import {
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
-export class CommentsApiService {
+export class PostCommentsApiService {
   constructor(private readonly http: HttpClientService) {}
 
   create(slug: string, payload: CreateCommentDto): Observable<CommentDto> {

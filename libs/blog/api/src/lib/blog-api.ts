@@ -3,5 +3,5 @@ export class BlogApi {
 
   static readonly posts = () => `${BlogApi.base}/posts`;
   static readonly comments = (slug: string) =>
-    `${BlogApi.base}/${slug}/comments`;
+    `${BlogApi.base}/posts/${slug}/comments`;
 }

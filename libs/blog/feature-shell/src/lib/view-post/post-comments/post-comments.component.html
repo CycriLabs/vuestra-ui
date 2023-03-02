@@ -2,13 +2,23 @@
   <div class="col-9 col-offset-1">
     <mat-card>
       <mat-card-content>
+        <ng-container *ngFor="let comment of comments">
+          {{ comment.content }}
+        </ng-container>
+
         <mat-form-field class="w-100">
-          <textarea matInput disabled></textarea>
+          <textarea #content matInput></textarea>
         </mat-form-field>
       </mat-card-content>
 
       <mat-card-actions align="end">
-        <button mat-button disabled>Comment</button>
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="onComment(content.value)"
+        >
+          Comment
+        </button>
       </mat-card-actions>
     </mat-card>
   </div>

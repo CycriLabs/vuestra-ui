@@ -8,12 +8,7 @@
     <mat-divider class="mb-2"></mat-divider>
 
     <div
-      *eamxSkeleton="
-        loading || false;
-        width: 'rand';
-        repeat: 4;
-        className: 'mb-1'
-      "
+      *eamxSkeleton="loading; width: 'rand'; repeat: 4; className: 'mb-1'"
       [innerHTML]="post?.content"
     ></div>
   </div>
