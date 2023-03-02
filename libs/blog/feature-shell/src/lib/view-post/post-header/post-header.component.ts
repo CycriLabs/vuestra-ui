@@ -10,6 +10,6 @@ import { SkeletonModule } from '@eam-js/components/skeleton';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostHeaderComponent {
-  @Input() loading? = false;
+  @Input() loading = false;
   @Input() post: PostDto | null = null;
 }

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { CreateCommentDto } from '@eam-js/blog/api';
 import { LetModule, PushModule } from '@ngrx/component';
 import { PostCardComponent } from './post-card/post-card.component';
 import { PostCommentsComponent } from './post-comments/post-comments.component';
@@ -23,7 +24,12 @@ import { ViewPostStore } from './view-post.store';
 })
 export class ViewPostComponent {
   post$ = this.store.entity$;
+  comments$ = this.store.comments$;
   loading$ = this.store.loading$;
 
   constructor(private readonly store: ViewPostStore) {}
+
+  createComment(comment: CreateCommentDto) {
+    this.store.createComment$(comment);
+  }
 }
