@@ -2,24 +2,44 @@
   <div class="col-9 col-offset-1">
     <mat-card>
       <mat-card-content>
-        <ng-container *ngFor="let comment of comments">
-          {{ comment.content }}
-        </ng-container>
+        <section>
+          <mat-form-field class="w-100">
+            <textarea #content matInput></textarea>
+          </mat-form-field>
 
-        <mat-form-field class="w-100">
-          <textarea #content matInput></textarea>
-        </mat-form-field>
+          <div class="text-end">
+            <button
+              mat-raised-button
+              color="primary"
+              (click)="onComment(content.value)"
+            >
+              Comment
+            </button>
+          </div>
+        </section>
+
+        <mat-divider class="my-3"></mat-divider>
+
+        <div *ngFor="let comment of comments" class="grid p-3">
+          <div class="col-fixed">
+            <user-avatar
+              [user]="{ id: -1, name: comment.creator }"
+            ></user-avatar>
+          </div>
+
+          <div class="col">
+            <div>
+              {{ comment.creator }}
+              <eamx-date-time
+                class="text-muted"
+                [date]="comment.created"
+              ></eamx-date-time>
+            </div>
+
+            {{ comment.content }}
+          </div>
+        </div>
       </mat-card-content>
-
-      <mat-card-actions align="end">
-        <button
-          mat-raised-button
-          color="primary"
-          (click)="onComment(content.value)"
-        >
-          Comment
-        </button>
-      </mat-card-actions>
     </mat-card>
   </div>
 </div>

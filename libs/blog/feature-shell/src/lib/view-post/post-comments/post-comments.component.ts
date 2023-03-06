@@ -8,10 +8,13 @@ import {
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { CommentDto, CreateCommentDto, PostDto } from '@eam-js/blog/api';
+import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
 import { SkeletonModule } from '@eam-js/components/skeleton';
+import { UserAvatarComponent } from '@eam-js/users/ui';
 
 @Component({
   selector: 'post-comments',
@@ -20,9 +23,12 @@ import { SkeletonModule } from '@eam-js/components/skeleton';
     CommonModule,
     MatButtonModule,
     MatCardModule,
+    MatDividerModule,
     MatFormFieldModule,
     MatInputModule,
+    DateTimeDisplayModule,
     SkeletonModule,
+    UserAvatarComponent
   ],
   templateUrl: './post-comments.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
