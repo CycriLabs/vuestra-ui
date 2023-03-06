@@ -2,13 +2,13 @@ import { HttpClient } from '@angular/common/http';
 import { Inject, Injectable, InjectionToken } from '@angular/core';
 import { indicate } from '@eam-js/utilities/rxjs';
 import {
+  AsyncSubject,
   BehaviorSubject,
   combineLatest,
-  ConnectableObservable,
+  connectable,
   map,
   Observable,
-  publishLast,
-  publishReplay,
+  ReplaySubject,
 } from 'rxjs';
 import { LocationService } from './location.service';
 import {
@@ -41,21 +41,22 @@ export class NavigationService {
   }
 
   private fetchNavigationInfo(): Observable<NavigationResponse> {
-    const navigationInfo = this.http
+    const navigationInfoSource = this.http
       .get<NavigationResponse>(this.navigationPath)
-      .pipe(
-        indicate(loading => this.loading$.next(loading)),
-        publishLast()
-      );
-    (navigationInfo as ConnectableObservable<NavigationResponse>).connect();
+      .pipe(indicate(loading => this.loading$.next(loading)));
+    const navigationInfo = connectable(navigationInfoSource, {
+      connector: () => new AsyncSubject(),
+      resetOnDisconnect: false,
+    });
+    navigationInfo.connect();
     return navigationInfo;
   }
 
   private getNavigationViews(
     navigationInfo: Observable<NavigationResponse>
   ): Observable<NavigationViews> {
-    const navigationViews = navigationInfo.pipe(
-      map((response: NavigationResponse) => {
+    const navigationViewsSource = navigationInfo.pipe(
+      map(response => {
         const views = Object.assign({}, response);
         Object.keys(views).forEach((key: string) => {
           if (key[0] === '_') {
@@ -63,24 +64,29 @@ export class NavigationService {
           }
         });
         return views as NavigationViews;
-      }),
-      publishLast()
+      })
     );
-    (navigationViews as ConnectableObservable<NavigationResponse>).connect();
+    const navigationViews = connectable(navigationViewsSource, {
+      connector: () => new AsyncSubject(),
+      resetOnDisconnect: false,
+    });
+    navigationViews.connect();
     return navigationViews;
   }
 
   private getCurrentNodes(
     navigationViews: Observable<NavigationViews>
   ): Observable<CurrentNodes> {
-    const currentNodes = combineLatest([
-      navigationViews.pipe(map(views => this.computeUrlToNavNodesMap(views))),
-      this.location.currentPath,
-    ]).pipe(
-      map(([navMap, url]) => this.findSelectedNode(navMap, url)),
-      publishReplay(1)
-    );
-    (currentNodes as ConnectableObservable<CurrentNodes>).connect();
+    const currentNodesSource = combineLatest({
+      navMap: navigationViews.pipe(
+        map(views => this.computeUrlToNavNodesMap(views))
+      ),
+      url: this.location.currentPath,
+    }).pipe(map(({ url, navMap }) => this.findSelectedNode(navMap, url)));
+    const currentNodes = connectable(currentNodesSource, {
+      connector: () => new ReplaySubject(1),
+    });
+    currentNodes.connect();
     return currentNodes;
   }
 
