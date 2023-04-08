@@ -1,14 +1,11 @@
 {
   "recommendations": [
     "nrwl.angular-console",
-    "angular.ng-template",
     "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
-    "johnpapa.angular2",
-    "mikael.angular-beastcode",
     "k--kato.intellij-idea-keybindings",
-    "orta.vscode-jest",
     "pkief.material-icon-theme",
-    "firsttris.vscode-jest-runner"
+    "eamodio.gitlens",
+    "GitHub.copilot"
   ]
 }
