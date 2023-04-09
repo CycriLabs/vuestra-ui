@@ -49,7 +49,7 @@ export class IssuesOverviewComponent {
     this.dataGridBuilderService.link(
       'title',
       'Title',
-      data => `/issues/${data.slug}`
+      data => `/projects/${data.project?.slug}/issues/${data.businessId}`
     ),
     this.dataGridBuilderService.simple('priority', 'Priority'),
     this.dataGridBuilderService.date('created', 'Created'),
@@ -63,15 +63,15 @@ export class IssuesOverviewComponent {
     {
       ...this.dataGridBuilderService.simple('assignee', 'Assignee'),
       cellRenderer: UserAvatarGridCellComponent,
-    }
-    /*{
+    },
+    {
       ...this.dataGridBuilderService.link(
         'project',
         'Project',
-        data => `/projects/${data.project?.id}`
+        data => `/projects/${data.project?.slug}`
       ),
-      valueGetter: 'data?.project?.name',
-    }*/
+      valueGetter: 'data?.project?.title',
+    }
   );
   datasource = this.dataGridBuilderService.createDatasource(params =>
     this.issuesApiService.read({
