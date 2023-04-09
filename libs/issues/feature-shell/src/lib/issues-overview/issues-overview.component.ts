@@ -21,6 +21,7 @@ import { PopoverModule } from '@eam-js/components/popover';
 import { ToastModule, ToastService } from '@eam-js/components/toast';
 import { IssueDto } from '@eam-js/issues/api';
 import { IssuesApiService } from '@eam-js/issues/data-access';
+import { ProjectIssuesApiService } from '@eam-js/projects/data-access';
 import { UserAvatarGridCellComponent } from '@eam-js/users/ui';
 import { defined, truthy } from '@eam-js/utilities/rxjs';
 import { forkJoin } from 'rxjs';
@@ -46,6 +47,11 @@ import { forkJoin } from 'rxjs';
 })
 export class IssuesOverviewComponent {
   columnDefs = this.dataGridBuilderService.model(
+    this.dataGridBuilderService.link(
+      'businessId',
+      'Key',
+      data => `/projects/${data.project?.slug}/issues/${data.businessId}`
+    ),
     this.dataGridBuilderService.link(
       'title',
       'Title',
@@ -89,7 +95,8 @@ export class IssuesOverviewComponent {
     private readonly confirmationSvc: ConfirmationService,
     private readonly dataGridBuilderService: DataGridBuilderService<IssueDto>,
     private readonly toastService: ToastService,
-    private readonly issuesApiService: IssuesApiService
+    private readonly issuesApiService: IssuesApiService,
+    private readonly projectIssuesApiService: ProjectIssuesApiService
   ) {}
 
   onDelete() {
@@ -105,7 +112,10 @@ export class IssuesOverviewComponent {
   private deleteIssues() {
     if (this.selectionCount > 0) {
       const requests = this.selection.map(issue =>
-        this.issuesApiService.delete(issue.slug)
+        this.projectIssuesApiService.delete(
+          issue.project.slug,
+          issue.businessId
+        )
       );
       forkJoin(requests).subscribe({
         next: () => {

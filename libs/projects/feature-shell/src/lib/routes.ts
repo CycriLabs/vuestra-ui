@@ -2,6 +2,7 @@ import { DataRoutes } from '@eam-js/core';
 import { TRANSLOCO_SCOPE } from '@ngneat/transloco';
 import { CreateProjectComponent } from './create-project/create-project.component';
 import { ProjectOverviewComponent } from './project-overview/project-overview.component';
+import { ViewIssueComponent } from './view-issue/view-issue.component';
 import { ViewProjectComponent } from './view-project/view-project.component';
 
 export const loader = ['en', 'de'].reduce((acc, lang) => {
@@ -31,6 +32,11 @@ export const routes = [
       {
         path: ':id',
         component: ViewProjectComponent,
+        title: 'View',
+      },
+      {
+        path: ':slug/issues/:businessId',
+        component: ViewIssueComponent,
         title: 'View',
       },
       {

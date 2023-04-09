@@ -3,7 +3,7 @@ import { IssuePriority } from './issue-priority';
 import { IssueType } from './issue-type';
 
 export interface IssueDto {
-  slug: string;
+  businessId: string;
   title: string;
   description: string;
   type: IssueType;

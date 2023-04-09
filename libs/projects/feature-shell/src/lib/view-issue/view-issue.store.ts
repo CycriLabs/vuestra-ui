@@ -4,11 +4,11 @@ import { HttpError } from '@eam-js/common/http';
 import { ToastService } from '@eam-js/components/toast';
 import { CoreFacade } from '@eam-js/core';
 import { IssueDto } from '@eam-js/issues/api';
-import { IssuesApiService } from '@eam-js/issues/data-access';
+import { ProjectIssuesApiService } from '@eam-js/projects/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { ComponentStore, tapResponse } from '@ngrx/component-store';
 import { concatLatestFrom } from '@ngrx/effects';
-import { exhaustMap, Observable, switchMap } from 'rxjs';
+import { Observable, combineLatest, exhaustMap, switchMap } from 'rxjs';
 
 interface State {
   issue: IssueDto | null;
@@ -28,15 +28,16 @@ const initialState: State = {
 
 @Injectable()
 export class ViewIssueStore extends ComponentStore<State> {
-  issueId$ = this.coreFacade.selectRouteParam('id');
+  projectSlug$ = this.coreFacade.selectRouteParam('slug');
+  businessId$ = this.coreFacade.selectRouteParam('businessId');
   issue$ = super.select(state => state.issue);
   loading$ = super.select(state => state.loading);
 
   readonly read$ = super.effect(() =>
-    this.issueId$.pipe(
-      switchMap(id =>
-        this.issuesApiService
-          .readOne(id, {
+    combineLatest([this.projectSlug$, this.businessId$]).pipe(
+      switchMap(([projectSlug, businessId]) =>
+        this.projectIssuesApiService
+          .readOne(projectSlug, businessId, {
             join: [
               { field: 'creator' },
               { field: 'project' },
@@ -56,9 +57,9 @@ export class ViewIssueStore extends ComponentStore<State> {
 
   readonly delete$ = super.effect((trigger$: Observable<void>) =>
     trigger$.pipe(
-      concatLatestFrom(() => this.issueId$),
-      exhaustMap(([, id]) =>
-        this.issuesApiService.delete(id).pipe(
+      concatLatestFrom(() => [this.projectSlug$, this.businessId$]),
+      exhaustMap(([, projectSlug, businessId]) =>
+        this.projectIssuesApiService.delete(projectSlug, businessId).pipe(
           indicate(deleting => super.patchState({ deleting })),
           tapResponse(
             () => this.issueDeleted(),
@@ -78,7 +79,7 @@ export class ViewIssueStore extends ComponentStore<State> {
     private readonly route: ActivatedRoute,
     private readonly coreFacade: CoreFacade,
     private readonly toastService: ToastService,
-    private readonly issuesApiService: IssuesApiService
+    private readonly projectIssuesApiService: ProjectIssuesApiService
   ) {
     super(initialState);
   }
