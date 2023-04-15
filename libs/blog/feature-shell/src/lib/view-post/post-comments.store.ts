@@ -5,7 +5,7 @@ import { HttpError } from '@eam-js/common/http';
 import { CoreFacade } from '@eam-js/core';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { ComponentStore, tapResponse } from '@ngrx/component-store';
-import { exhaustMap, map, Observable, switchMap } from 'rxjs';
+import { Observable, exhaustMap, map, switchMap } from 'rxjs';
 
 interface State {
   entity: CommentDto[];
@@ -31,14 +31,16 @@ export class PostCommentsStore extends ComponentStore<State> {
   readonly read$ = super.effect(() =>
     this.slug$.pipe(
       switchMap(slug =>
-        this.postCommentsApiService.read(slug, {}).pipe(
-          indicate(loading => super.patchState({ loading })),
-          map(collection => collection.data),
-          tapResponse(
-            entity => super.patchState({ entity, error: '' }),
-            (error: HttpError) => super.patchState({ error: error.message })
+        this.postCommentsApiService
+          .read(slug, { sort: ['created', 'DESC'] })
+          .pipe(
+            indicate(loading => super.patchState({ loading })),
+            map(collection => collection.data),
+            tapResponse(
+              entity => super.patchState({ entity, error: '' }),
+              (error: HttpError) => super.patchState({ error: error.message })
+            )
           )
-        )
       )
     )
   );
