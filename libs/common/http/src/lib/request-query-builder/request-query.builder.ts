@@ -63,7 +63,7 @@ const DEFAULT_OPTIONS: Required<RequestQueryBuilderOptions> = {
     filter: 'filter',
     or: 'or',
     join: 'join',
-    sort: 'sort',
+    sort: '$sort',
     limit: ['limit', 'per_page'],
     offset: 'offset',
     page: 'page',
