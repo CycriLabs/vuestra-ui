@@ -1,0 +1,51 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Aktivität</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content *ngrxLet="view$ as view">
+    <eamx-view-container
+      [view]="view"
+      [viewTmp]="viewTmp"
+      [emptyTmp]="emptyTmp"
+      [loadingTmp]="loadingTmp"
+      [errorTmp]="errorTmp"
+    >
+      <ng-template #viewTmp let-v="view">
+        <div *ngFor="let revision of view.data?.data || []" class="grid p-3">
+          <div class="col-fixed">
+            <user-avatar
+              [user]="{ id: -1, name: revision.revisionInfo.modifier }"
+            ></user-avatar>
+          </div>
+
+          <div class="col">
+            <div>
+              {{ revision.revisionInfo.modifier }}
+              <eamx-date-time
+                class="text-muted"
+                [date]="revision.revisionInfo.timestamp"
+              ></eamx-date-time>
+            </div>
+
+            {{ revision.revisionType }}
+          </div>
+        </div>
+      </ng-template>
+
+      <ng-template #emptyTmp>
+        <eamx-notification type="info">No projects available</eamx-notification>
+      </ng-template>
+
+      <ng-template #loadingTmp>
+        <div
+          *eamxSkeleton="true; repeat: 4; className: 'mb-2'; height: '36px'"
+        ></div>
+      </ng-template>
+
+      <ng-template #errorTmp let-v="view">
+        <eamx-notification type="error">{{ v.error }}</eamx-notification>
+      </ng-template>
+    </eamx-view-container>
+  </mat-card-content>
+</mat-card>

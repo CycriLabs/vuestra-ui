@@ -28,12 +28,18 @@
   </eamx-heading>
 
   <ng-container *ngrxLet="loading$ as loading">
-    <div class="d-flex p-3">
-      <div class="flex-grow-3 mr-3">
-        <issue-details [issue]="issue" [loading]="loading"></issue-details>
+    <div class="grid grid-nogutter p-3">
+      <div class="col-9 pr-3">
+        <issue-details
+          class="d-block mb-3"
+          [issue]="issue"
+          [loading]="loading"
+        ></issue-details>
+
+        <issue-activity></issue-activity>
       </div>
 
-      <div class="flex-grow-1">
+      <div class="col-3">
         <mat-card class="mb-3">
           <mat-card-header>
             <mat-card-title>People</mat-card-title>
