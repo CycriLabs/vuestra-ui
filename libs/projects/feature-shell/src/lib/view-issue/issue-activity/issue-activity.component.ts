@@ -1,0 +1,33 @@
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { MatCardModule } from '@angular/material/card';
+import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
+import { NotificationModule } from '@eam-js/components/notification';
+import { SkeletonModule } from '@eam-js/components/skeleton';
+import { ViewContainerModule } from '@eam-js/components/view-container';
+import { UserAvatarComponent } from '@eam-js/users/ui';
+import { LetModule } from '@ngrx/component';
+import { IssueActivityStore } from './issue-activity.store';
+
+@Component({
+  standalone: true,
+  imports: [
+    CommonModule,
+    LetModule,
+    MatCardModule,
+    DateTimeDisplayModule,
+    NotificationModule,
+    SkeletonModule,
+    ViewContainerModule,
+    UserAvatarComponent,
+  ],
+  selector: 'issue-activity',
+  templateUrl: './issue-activity.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [IssueActivityStore],
+})
+export class IssueActivityComponent {
+  view$ = this.store.view$;
+
+  constructor(private readonly store: IssueActivityStore) {}
+}

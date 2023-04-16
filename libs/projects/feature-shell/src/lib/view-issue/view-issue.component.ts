@@ -17,6 +17,7 @@ import { ToastModule } from '@eam-js/components/toast';
 import { IssueDto } from '@eam-js/issues/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { LetModule } from '@ngrx/component';
+import { IssueActivityComponent } from './issue-activity/issue-activity.component';
 import { IssueDetailsComponent } from './issue-details/issue-details.component';
 import { ViewIssueStore } from './view-issue.store';
 
@@ -36,6 +37,7 @@ import { ViewIssueStore } from './view-issue.store';
     HeadingModule,
     SkeletonModule,
     ToastModule,
+    IssueActivityComponent,
     IssueDetailsComponent,
   ],
   selector: 'view-issue',
