@@ -1,4 +1,4 @@
-import { getSelectors } from '@ngrx/router-store';
+import { getRouterSelectors } from '@ngrx/router-store';
 import { selectRouterState } from '../core.state';
 
-export const routerSelectors = getSelectors(selectRouterState);
+export const routerSelectors = getRouterSelectors(selectRouterState);
