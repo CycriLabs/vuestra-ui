@@ -6,7 +6,7 @@
   "prefix": "eam-js",
   "targets": {
     "test": {
-      "executor": "@nrwl/jest:jest",
+      "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/libs/issues/feature-shell"],
       "options": {
         "jestConfig": "libs/issues/feature-shell/jest.config.ts",
@@ -14,7 +14,7 @@
       }
     },
     "lint": {
-      "executor": "@nrwl/linter:eslint",
+      "executor": "@nx/linter:eslint",
       "options": {
         "lintFilePatterns": [
           "libs/issues/feature-shell/src/**/*.ts",

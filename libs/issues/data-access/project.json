@@ -6,7 +6,7 @@
   "prefix": "eam-js",
   "targets": {
     "test": {
-      "executor": "@nrwl/jest:jest",
+      "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/libs/issues/data-access"],
       "options": {
         "jestConfig": "libs/issues/data-access/jest.config.ts",
@@ -14,7 +14,7 @@
       }
     },
     "lint": {
-      "executor": "@nrwl/linter:eslint",
+      "executor": "@nx/linter:eslint",
       "options": {
         "lintFilePatterns": [
           "libs/issues/data-access/src/**/*.ts",
