@@ -24,5 +24,5 @@ import { PostPreviewComponent } from '../post-preview/post-preview.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostsListComponent {
-  @Input() view: ViewState<PostDto[]> | null = null;
+  @Input({ required: true }) view: ViewState<PostDto[]> | null = null;
 }

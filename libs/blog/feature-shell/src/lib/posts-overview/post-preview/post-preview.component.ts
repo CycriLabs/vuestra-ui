@@ -23,5 +23,5 @@ import { TruncatePipe } from '@eam-js/components/truncate';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostPreviewComponent {
-  @Input() post: PostDto | null = null;
+  @Input({ required: true }) post: PostDto | null = null;
 }
