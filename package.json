@@ -81,7 +81,7 @@
     "@angular/language-service": "16.0.0",
     "@commitlint/cli": "^17.6.5",
     "@commitlint/config-conventional": "^17.6.5",
-    "@ngneat/spectator": "^14.0.0",
+    "@ngneat/spectator": "^15.0.0",
     "@ngrx/schematics": "16.0.0",
     "@ngrx/store-devtools": "16.0.0",
     "@nx/eslint-plugin": "16.2.2",
