@@ -1,0 +1,14 @@
+.git
+.angular
+.github
+.husky
+.vscode
+dist
+node_modules
+npm-debug.log
+Dockerfile*
+docker-compose*
+.dockerignore
+.gitignore
+README.md
+LICENSE
