@@ -13,3 +13,4 @@ jobs:
       node-js-version: 18.x
       author-name: Marc Scheib
       author-email: marc.scheib@cycrilabs.com
+      image-name: cycrilabs/eam-js

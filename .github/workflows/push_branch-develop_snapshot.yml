@@ -1,0 +1,16 @@
+name: Frontend - Develop - Push Snapshot
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  lint-and-test:
+    name: Lint & Test affected
+    uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_push_branch_snapshot.yml@main
+    with:
+      node-js-version: 18.x
+      base-branch: develop
+      image-name: cycrilabs/eam-js
+      image-tag: latest
