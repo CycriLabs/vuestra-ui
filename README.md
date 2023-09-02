@@ -1,4 +1,4 @@
-[![Frontend - Develop](https://github.com/CycriLabs/eam-js/actions/workflows/push_branch-develop_lint-test-affected.yml/badge.svg)](https://github.com/CycriLabs/eam-js/actions/workflows/push_branch-develop_lint-test-affected.yml)
+[![Frontend - Develop - Push Snapshot](https://github.com/CycriLabs/eam-js/actions/workflows/push_branch-develop_snapshot.yml/badge.svg)](https://github.com/CycriLabs/eam-js/actions/workflows/push_branch-develop_snapshot.yml)
 
 # Enterprise Administration & Management
 
