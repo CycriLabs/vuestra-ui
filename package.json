@@ -58,7 +58,7 @@
     "@ngrx/entity": "^16.2.0",
     "@ngrx/router-store": "^16.2.0",
     "@ngrx/store": "^16.2.0",
-    "@nx/angular": "16.7.4",
+    "@nx/angular": "16.8.1",
     "material-design-icons-iconfont": "^6.7.0",
     "modern-normalize": "^2.0.0",
     "ngx-quill": "^22.0.0",
@@ -83,11 +83,11 @@
     "@ngneat/spectator": "^15.0.1",
     "@ngrx/schematics": "^16.2.0",
     "@ngrx/store-devtools": "^16.2.0",
-    "@nx/eslint-plugin": "16.7.4",
-    "@nx/jest": "16.7.4",
-    "@nx/linter": "16.7.4",
-    "@nx/node": "16.7.4",
-    "@nx/workspace": "16.7.4",
+    "@nx/eslint-plugin": "16.8.1",
+    "@nx/jest": "16.8.1",
+    "@nx/linter": "16.8.1",
+    "@nx/node": "16.8.1",
+    "@nx/workspace": "16.8.1",
     "@schematics/angular": "16.2.0",
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/git": "^10.0.1",
@@ -105,7 +105,7 @@
     "jest-jasmine2": "^29.6.3",
     "jest-preset-angular": "^13.1.0",
     "lint-staged": "^14.0.1",
-    "nx": "16.7.4",
+    "nx": "16.8.1",
     "prettier": "^2.6.2",
     "ts-jest": "^29.1.0",
     "ts-node": "10.9.1",
@@ -120,3 +120,4 @@
     ]
   }
 }
+
