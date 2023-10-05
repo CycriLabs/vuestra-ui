@@ -52,12 +52,12 @@
     "@angular/router": "16.2.2",
     "@ng-select/ng-select": "^11.1.1",
     "@ngneat/transloco": "^6.0.0",
-    "@ngrx/component": "^16.2.0",
-    "@ngrx/component-store": "^16.2.0",
-    "@ngrx/effects": "^16.2.0",
-    "@ngrx/entity": "^16.2.0",
-    "@ngrx/router-store": "^16.2.0",
-    "@ngrx/store": "^16.2.0",
+    "@ngrx/component": "^16.3.0",
+    "@ngrx/component-store": "^16.3.0",
+    "@ngrx/effects": "^16.3.0",
+    "@ngrx/entity": "^16.3.0",
+    "@ngrx/router-store": "^16.3.0",
+    "@ngrx/store": "^16.3.0",
     "@nx/angular": "16.10.0",
     "material-design-icons-iconfont": "^6.7.0",
     "modern-normalize": "^2.0.0",
@@ -81,8 +81,8 @@
     "@commitlint/cli": "^17.7.2",
     "@commitlint/config-conventional": "^17.7.0",
     "@ngneat/spectator": "^15.0.1",
-    "@ngrx/schematics": "^16.2.0",
-    "@ngrx/store-devtools": "^16.2.0",
+    "@ngrx/schematics": "^16.3.0",
+    "@ngrx/store-devtools": "^16.3.0",
     "@nx/eslint-plugin": "16.10.0",
     "@nx/jest": "16.10.0",
     "@nx/linter": "16.10.0",
@@ -120,4 +120,3 @@
     ]
   }
 }
-
