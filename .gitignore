@@ -42,3 +42,5 @@ environment.custom.ts
 Thumbs.db
 
 .angular
+
+.nx/cache
