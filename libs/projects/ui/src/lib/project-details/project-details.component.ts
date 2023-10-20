@@ -22,7 +22,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectDetailsComponent {
-  @Input() project: ProjectDto | null = null;
+  @Input({ required: true }) project: ProjectDto | null = null;
   @Input() loading = false;
 
   get type() {

@@ -11,6 +11,6 @@ import { ProjectDto } from '@eam-js/projects/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectDescriptionComponent {
-  @Input() project: ProjectDto | null = null;
+  @Input({ required: true }) project: ProjectDto | null = null;
   @Input() loading = false;
 }

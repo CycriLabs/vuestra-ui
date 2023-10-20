@@ -40,7 +40,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectListComponent {
-  @Input() view: ViewState<ProjectDto[]> | null = null;
+  @Input({ required: true }) view: ViewState<ProjectDto[]> | null = null;
 
   @Output() delete = new EventEmitter<ProjectDto>();
 
