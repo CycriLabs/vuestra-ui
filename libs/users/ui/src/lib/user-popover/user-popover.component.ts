@@ -12,7 +12,7 @@ import { UserAvatarInfoComponent } from '../user-avatar-info/user-avatar-info.co
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserPopoverComponent {
-  @Input() user: UserDto | null = null;
+  @Input({ required: true }) user: UserDto | null = null;
 
   openProfile() {}
 }

@@ -32,7 +32,7 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
   host: { class: 'd-flex' },
 })
 export class LoggedInUserMenuComponent {
-  @Input() user: UserDto | null = null;
+  @Input({ required: true }) user: UserDto | null = null;
 
   @Output() signIn = new EventEmitter<void>();
   @Output() signOut = new EventEmitter<void>();

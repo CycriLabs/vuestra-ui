@@ -12,6 +12,6 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserAvatarInfoComponent {
-  @Input() user: UserDto | null = null;
+  @Input({ required: true }) user: UserDto | null = null;
   @Input() size: 's' | 'm' | 'l' | 'xl' = 'm';
 }

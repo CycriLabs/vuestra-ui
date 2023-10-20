@@ -11,7 +11,7 @@ import { UserDto } from '@eam-js/users/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserAvatarComponent {
-  @Input() user: UserDto | null = null;
+  @Input({ required: true }) user: UserDto | null = null;
   @Input() size: 's' | 'm' | 'l' | 'xl' = 'm';
 
   get imageUrl() {
