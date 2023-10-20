@@ -28,13 +28,13 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
     MatInputModule,
     DateTimeDisplayModule,
     SkeletonModule,
-    UserAvatarComponent
+    UserAvatarComponent,
   ],
   templateUrl: './post-comments.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostCommentsComponent {
-  @Input() post: PostDto | null = null;
+  @Input({ required: true }) post: PostDto | null = null;
   @Input() comments: CommentDto[] = [];
 
   @Output() create = new EventEmitter<CreateCommentDto>();

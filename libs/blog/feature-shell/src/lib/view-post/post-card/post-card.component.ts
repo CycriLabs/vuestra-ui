@@ -13,6 +13,6 @@ import { LetModule } from '@ngrx/component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostCardComponent {
+  @Input({ required: true }) post: PostDto | null = null;
   @Input() loading = false;
-  @Input() post: PostDto | null = null;
 }
