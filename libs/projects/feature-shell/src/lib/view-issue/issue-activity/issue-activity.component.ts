@@ -6,14 +6,14 @@ import { NotificationModule } from '@eam-js/components/notification';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import { ViewContainerModule } from '@eam-js/components/view-container';
 import { UserAvatarComponent } from '@eam-js/users/ui';
-import { LetModule } from '@ngrx/component';
+import { LetDirective } from '@ngrx/component';
 import { IssueActivityStore } from './issue-activity.store';
 
 @Component({
   standalone: true,
   imports: [
     CommonModule,
-    LetModule,
+    LetDirective,
     MatCardModule,
     DateTimeDisplayModule,
     NotificationModule,

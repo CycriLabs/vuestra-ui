@@ -16,7 +16,7 @@ import { SkeletonModule } from '@eam-js/components/skeleton';
 import { ToastModule } from '@eam-js/components/toast';
 import { IssueDto } from '@eam-js/issues/api';
 import { truthy } from '@eam-js/utilities/rxjs';
-import { LetModule } from '@ngrx/component';
+import { LetDirective } from '@ngrx/component';
 import { IssueActivityComponent } from './issue-activity/issue-activity.component';
 import { IssueDetailsComponent } from './issue-details/issue-details.component';
 import { ViewIssueStore } from './view-issue.store';
@@ -25,7 +25,7 @@ import { ViewIssueStore } from './view-issue.store';
   standalone: true,
   imports: [
     CommonModule,
-    LetModule,
+    LetDirective,
     RouterModule,
     MatButtonModule,
     MatCardModule,

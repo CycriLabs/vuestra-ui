@@ -4,14 +4,14 @@ import { AvatarModule } from '@eam-js/components/avatar';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { UserAvatarInfoComponent } from '@eam-js/users/ui';
-import { LetModule } from '@ngrx/component';
+import { LetDirective } from '@ngrx/component';
 import { ViewProfileStore } from './view-profile.store';
 
 @Component({
   standalone: true,
   imports: [
     CommonModule,
-    LetModule,
+    LetDirective,
     AvatarModule,
     BreadcrumbModule,
     HeadingModule,

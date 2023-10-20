@@ -18,7 +18,7 @@ import {
   ProjectDetailsComponent,
 } from '@eam-js/projects/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
-import { LetModule } from '@ngrx/component';
+import { LetDirective } from '@ngrx/component';
 import { ViewProjectStore } from './view-project.store';
 
 @Component({
@@ -26,7 +26,7 @@ import { ViewProjectStore } from './view-project.store';
   imports: [
     CommonModule,
     RouterModule,
-    LetModule,
+    LetDirective,
     MatButtonModule,
     MatCardModule,
     MatIconModule,

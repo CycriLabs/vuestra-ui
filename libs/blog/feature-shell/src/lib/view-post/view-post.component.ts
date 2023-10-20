@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CreateCommentDto } from '@eam-js/blog/api';
-import { LetModule, PushModule } from '@ngrx/component';
+import { LetDirective, PushPipe } from '@ngrx/component';
 import { PostCardComponent } from './post-card/post-card.component';
 import { PostCommentsStore } from './post-comments.store';
 import { PostCommentsComponent } from './post-comments/post-comments.component';
@@ -11,8 +11,8 @@ import { ViewPostStore } from './view-post.store';
   selector: 'view-post',
   standalone: true,
   imports: [
-    LetModule,
-    PushModule,
+    LetDirective,
+    PushPipe,
     PostHeaderComponent,
     PostCardComponent,
     PostCommentsComponent,
