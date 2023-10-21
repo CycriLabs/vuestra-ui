@@ -13,7 +13,7 @@ import { IssueDto, IssueTypeNames } from '@eam-js/issues/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueDetailsComponent {
-  @Input() issue: IssueDto | null = null;
+  @Input({ required: true }) issue: IssueDto | null = null;
   @Input() loading = false;
 
   get type() {

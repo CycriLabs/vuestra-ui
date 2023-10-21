@@ -5,7 +5,7 @@ import {
   EventEmitter,
   Output,
 } from '@angular/core';
-import { ReactiveFormsModule, UntypedFormControl } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -31,7 +31,7 @@ export class ProjectSearchComponent {
   @Output() search = new EventEmitter<string>();
   @Output() refresh = new EventEmitter<string>();
 
-  searchValue = new UntypedFormControl('');
+  searchValue = new FormControl<string>('', { nonNullable: true });
 
   onSearch() {
     this.search.emit(this.searchValue.value);
