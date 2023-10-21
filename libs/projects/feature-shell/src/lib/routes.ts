@@ -1,5 +1,5 @@
 import { DataRoutes } from '@eam-js/core';
-import { TRANSLOCO_SCOPE } from '@ngneat/transloco';
+import { provideTranslocoScope } from '@ngneat/transloco';
 import { CreateProjectComponent } from './create-project/create-project.component';
 import { ProjectOverviewComponent } from './project-overview/project-overview.component';
 import { ViewIssueComponent } from './view-issue/view-issue.component';
@@ -15,13 +15,10 @@ export const routes = [
     path: '',
     pathMatch: 'prefix',
     providers: [
-      {
-        provide: TRANSLOCO_SCOPE,
-        useValue: {
-          scope: 'projects',
-          loader,
-        },
-      },
+      provideTranslocoScope({
+        scope: 'projects',
+        loader,
+      }),
     ],
     children: [
       {
