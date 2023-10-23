@@ -13,8 +13,8 @@ import {
   IssuePriority,
   IssueType,
   IssueTypeNames,
-} from '@eam-js/issues/api';
-import { ProjectDto } from '@eam-js/projects/api';
+  ProjectDto,
+} from '@eam-js/projects/api';
 import {
   ProjectIssuesApiService,
   ProjectsApiService,

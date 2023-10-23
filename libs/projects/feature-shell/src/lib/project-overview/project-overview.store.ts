@@ -5,7 +5,7 @@ import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { ComponentStore, tapResponse } from '@ngrx/component-store';
-import { exhaustMap, Observable, switchMap } from 'rxjs';
+import { Observable, exhaustMap, switchMap } from 'rxjs';
 
 interface State {
   loaded: boolean;

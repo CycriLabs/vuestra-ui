@@ -1,6 +1,6 @@
-import { ProjectDto } from '@eam-js/projects/api';
 import { IssuePriority } from './issue-priority';
 import { IssueType } from './issue-type';
+import { ProjectDto } from './project';
 
 export interface IssueDto {
   businessId: string;

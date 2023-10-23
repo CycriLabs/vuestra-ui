@@ -1,6 +1,7 @@
 import { DataRoutes } from '@eam-js/core';
 import { provideTranslocoScope } from '@ngneat/transloco';
 import { CreateProjectComponent } from './create-project/create-project.component';
+import { IssuesOverviewComponent } from './issues-overview/issues-overview.component';
 import { ProjectOverviewComponent } from './project-overview/project-overview.component';
 import { ViewIssueComponent } from './view-issue/view-issue.component';
 import { ViewProjectComponent } from './view-project/view-project.component';
@@ -21,6 +22,11 @@ export const routes = [
       }),
     ],
     children: [
+      {
+        path: 'issues',
+        component: IssuesOverviewComponent,
+        title: 'Issues Overview',
+      },
       {
         path: 'create',
         component: CreateProjectComponent,

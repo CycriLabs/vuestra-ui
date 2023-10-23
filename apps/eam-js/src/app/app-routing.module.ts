@@ -23,11 +23,6 @@ export const routes: DataRoutes = [
     title: 'Projects',
   },
   {
-    path: 'issues',
-    loadChildren: () => import('@eam-js/issues/feature-shell'),
-    title: 'Issues',
-  },
-  {
     path: 'settings',
     loadChildren: () => import('@eam-js/settings/feature-shell'),
     title: 'Settings',

@@ -5,8 +5,11 @@ import {
   EntityRequestDto,
   HttpClientService,
 } from '@eam-js/common/http';
-import { CreateIssueDto, IssueDto } from '@eam-js/issues/api';
-import { ProjectIssuesApi } from '@eam-js/projects/api';
+import {
+  CreateIssueDto,
+  IssueDto,
+  ProjectIssuesApi,
+} from '@eam-js/projects/api';
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })

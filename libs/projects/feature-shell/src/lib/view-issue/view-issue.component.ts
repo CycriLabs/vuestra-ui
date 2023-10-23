@@ -14,7 +14,7 @@ import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
 import { HeadingModule } from '@eam-js/components/heading';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import { ToastModule } from '@eam-js/components/toast';
-import { IssueDto } from '@eam-js/issues/api';
+import { IssueDto } from '@eam-js/projects/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { LetDirective } from '@ngrx/component';
 import { IssueActivityComponent } from './issue-activity/issue-activity.component';

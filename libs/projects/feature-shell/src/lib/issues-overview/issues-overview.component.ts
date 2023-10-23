@@ -19,9 +19,11 @@ import {
 import { HeadingModule } from '@eam-js/components/heading';
 import { PopoverModule } from '@eam-js/components/popover';
 import { ToastModule, ToastService } from '@eam-js/components/toast';
-import { IssueDto } from '@eam-js/issues/api';
-import { IssuesApiService } from '@eam-js/issues/data-access';
-import { ProjectIssuesApiService } from '@eam-js/projects/data-access';
+import { IssueDto } from '@eam-js/projects/api';
+import {
+  IssuesApiService,
+  ProjectIssuesApiService,
+} from '@eam-js/projects/data-access';
 import { UserAvatarGridCellComponent } from '@eam-js/users/ui';
 import { defined, truthy } from '@eam-js/utilities/rxjs';
 import { forkJoin } from 'rxjs';
@@ -138,7 +140,7 @@ export class IssuesOverviewComponent {
   }
 
   async onCreate() {
-    const module = await import('@eam-js/issues/shared');
+    const module = await import('@eam-js/projects/ui');
     this.dialogService
       .open(module.CreateIssueDialogModule.getComponent())
       .afterClosed()
