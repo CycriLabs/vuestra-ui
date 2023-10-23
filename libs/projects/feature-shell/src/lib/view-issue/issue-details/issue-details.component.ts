@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { AttributeListModule } from '@eam-js/components/attribute-list';
 import { SkeletonModule } from '@eam-js/components/skeleton';
-import { IssueDto, IssueTypeNames } from '@eam-js/issues/api';
+import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
 
 @Component({
   standalone: true,

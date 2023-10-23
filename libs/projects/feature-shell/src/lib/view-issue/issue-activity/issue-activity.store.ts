@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { CollectionDto, HttpError } from '@eam-js/common/http';
 import { ToastService } from '@eam-js/components/toast';
 import { CoreFacade } from '@eam-js/core';
-import { IssueRevisionDto } from '@eam-js/issues/api';
+import { IssueRevisionDto } from '@eam-js/projects/api';
 import { ProjectIssueRevisionsApiService } from '@eam-js/projects/data-access';
 import { defined } from '@eam-js/utilities/rxjs';
 import { ComponentStore, tapResponse } from '@ngrx/component-store';

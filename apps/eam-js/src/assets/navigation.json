@@ -13,7 +13,7 @@
     {
       "title": "Issues",
       "tooltip": "Issue Management",
-      "url": "issues"
+      "url": "projects/issues"
     },
     {
       "title": "Tickets",

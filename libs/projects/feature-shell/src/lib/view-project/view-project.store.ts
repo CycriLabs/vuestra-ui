@@ -4,13 +4,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { HttpError } from '@eam-js/common/http';
 import { ToastService } from '@eam-js/components/toast';
 import { CoreFacade } from '@eam-js/core';
-import { IssueDto } from '@eam-js/issues/api';
-import { ProjectDto } from '@eam-js/projects/api';
+import { IssueDto, ProjectDto } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { defined, indicate } from '@eam-js/utilities/rxjs';
 import { ComponentStore, tapResponse } from '@ngrx/component-store';
 import { concatLatestFrom } from '@ngrx/effects';
-import { exhaustMap, Observable, switchMap } from 'rxjs';
+import { Observable, exhaustMap, switchMap } from 'rxjs';
 
 interface State {
   project: ProjectDto | null;
@@ -95,7 +94,7 @@ export class ViewProjectStore extends ComponentStore<State> {
   }
 
   async createIssue(project: ProjectDto) {
-    const module = await import('@eam-js/issues/shared');
+    const module = await import('@eam-js/projects/ui');
     this.dialogSvc
       .open(module.CreateIssueDialogModule.getComponent(), {
         data: { project },

@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { IssueDto } from '@eam-js/issues/api';
-import { ProjectDto } from '@eam-js/projects/api';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { IssueDto, ProjectDto } from '@eam-js/projects/api';
 
 @Component({
   selector: 'create-issue-dialog',
