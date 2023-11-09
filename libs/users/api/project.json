@@ -18,8 +18,7 @@
     "test": {
       "executor": "@nx/jest:jest",
       "options": {
-        "jestConfig": "libs/users/api/jest.config.ts",
-        "passWithNoTests": true
+        "jestConfig": "libs/users/api/jest.config.ts"
       },
       "outputs": ["{workspaceRoot}/coverage/libs/users/api"]
     }

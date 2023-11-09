@@ -9,8 +9,7 @@
       "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/libs/common/http"],
       "options": {
-        "jestConfig": "libs/common/http/jest.config.ts",
-        "passWithNoTests": true
+        "jestConfig": "libs/common/http/jest.config.ts"
       }
     },
     "lint": {

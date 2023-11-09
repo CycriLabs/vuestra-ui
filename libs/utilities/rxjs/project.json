@@ -9,8 +9,7 @@
       "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/libs/utilities/rxjs"],
       "options": {
-        "jestConfig": "libs/utilities/rxjs/jest.config.ts",
-        "passWithNoTests": true
+        "jestConfig": "libs/utilities/rxjs/jest.config.ts"
       }
     },
     "lint": {

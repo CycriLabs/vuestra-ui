@@ -101,18 +101,18 @@
     "serve": {
       "executor": "@angular-devkit/build-angular:dev-server",
       "options": {
-        "browserTarget": "eam-js:build"
+        "buildTarget": "eam-js:build"
       },
       "configurations": {
         "production": {
-          "browserTarget": "eam-js:build:production"
+          "buildTarget": "eam-js:build:production"
         }
       }
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
       "options": {
-        "browserTarget": "eam-js:build"
+        "buildTarget": "eam-js:build"
       }
     },
     "lint": {
@@ -128,8 +128,7 @@
     "test": {
       "executor": "@nx/jest:jest",
       "options": {
-        "jestConfig": "apps/eam-js/jest.config.ts",
-        "passWithNoTests": true
+        "jestConfig": "apps/eam-js/jest.config.ts"
       },
       "outputs": ["{workspaceRoot}/coverage/apps/eam-js"]
     }
