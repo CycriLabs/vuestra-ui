@@ -43,7 +43,7 @@ export const appRoutes: DataRoutes = [
   },
   {
     path: '**',
-    loadChildren: () =>
-      import('@eam-js/components/not-found').then(m => m.NotFoundModule),
+    loadComponent: () =>
+      import('@eam-js/components/not-found').then(m => m.NotFoundComponent),
   },
 ];

@@ -1,1 +1,1 @@
-export { NotFoundModule } from './not-found.module';
+export { NotFoundComponent } from './not-found.component';
