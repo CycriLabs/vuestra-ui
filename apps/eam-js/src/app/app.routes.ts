@@ -43,7 +43,9 @@ export const appRoutes: DataRoutes = [
   },
   {
     path: '**',
-    loadComponent: () =>
-      import('@eam-js/components/not-found').then(m => m.NotFoundComponent),
+    loadComponent: () => import('./not-found/not-found.component'),
+    data: {
+      title: '404 Not Found',
+    },
   },
 ];
