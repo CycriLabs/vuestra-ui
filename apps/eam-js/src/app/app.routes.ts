@@ -1,7 +1,7 @@
 import { DataRoutes } from '@eam-js/core';
 
 export const appRoutes: DataRoutes = [
-  /*  {
+  {
     path: 'auth',
     loadChildren: () => import('@eam-js/auth/feature-shell'),
   },
@@ -15,11 +15,11 @@ export const appRoutes: DataRoutes = [
     loadChildren: () => import('@eam-js/dashboard/feature-shell'),
     title: 'Dashboard',
   },
-  {
+  /*{
     path: 'projects',
     loadChildren: () => import('@eam-js/projects/feature-shell'),
     title: 'Projects',
-  },
+  },*/
   {
     path: 'settings',
     loadChildren: () => import('@eam-js/settings/feature-shell'),
@@ -45,5 +45,5 @@ export const appRoutes: DataRoutes = [
     path: '**',
     loadChildren: () =>
       import('@eam-js/components/not-found').then(m => m.NotFoundModule),
-  },*/
+  },
 ];
