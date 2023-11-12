@@ -3,7 +3,7 @@ import { CURRENT_DATE_FACTORY } from '@eam-js/common/time';
 import { ConsoleLogger } from './console-logger.service';
 import { Logger } from './logger';
 import { LoggingLevel } from './logging-level';
-import { LoggingModule } from './logging.module';
+import { provideLogging } from './logging.providers';
 
 describe('ConsoleLogger', () => {
   let originalConsole: Console;
@@ -24,13 +24,11 @@ describe('ConsoleLogger', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        LoggingModule.forRoot({
+      providers: [
+        provideLogging({
           level: LoggingLevel.debug,
           details: true,
         }),
-      ],
-      providers: [
         {
           provide: CURRENT_DATE_FACTORY,
           useFactory: () => () => new Date(2000, 1, 1, 12, 35),

@@ -1,6 +1,6 @@
 export { AppTitleStrategy } from './lib/app-title-strategy';
 export { CoreFacade } from './lib/core.facade';
-export { CoreModule } from './lib/core.module';
+export { provideCore } from './lib/core.providers';
 export { DataRoute, DataRoutes } from './lib/data-route';
 export { LocalStorageService } from './lib/local-storage/local-storage.service';
 export { SettingsFacade } from './lib/state/settings/settings.facade';

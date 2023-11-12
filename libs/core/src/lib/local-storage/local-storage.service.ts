@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@angular/core';
 import { Logger } from '@eam-js/common/logging';
 import { WINDOW_TOKEN } from '../window';
-import { Encoder, ENCODER_TOKEN } from './encoder';
+import { ENCODER_TOKEN, Encoder } from './encoder';
 
 @Injectable({ providedIn: 'root' })
 export class LocalStorageService {
