@@ -14,7 +14,7 @@ import { HeadingModule } from '@eam-js/components/heading';
 import { ToastModule } from '@eam-js/components/toast';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectListComponent } from '@eam-js/projects/ui';
-import { TranslocoDirective } from '@ngneat/transloco';
+import { TranslocoPipe } from '@ngneat/transloco';
 import { filter } from 'rxjs';
 import { ProjectOverviewStore } from './project-overview.store';
 import { ProjectSearchComponent } from './project-search/project-search.component';
@@ -33,7 +33,7 @@ import { ProjectSearchComponent } from './project-search/project-search.componen
     ToastModule,
     ProjectSearchComponent,
     ProjectListComponent,
-    TranslocoDirective,
+    TranslocoPipe,
   ],
   selector: 'project-overview',
   templateUrl: './project-overview.component.html',

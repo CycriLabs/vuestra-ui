@@ -15,11 +15,11 @@ export const appRoutes: DataRoutes = [
     loadChildren: () => import('@eam-js/dashboard/feature-shell'),
     title: 'Dashboard',
   },
-  /*{
+  {
     path: 'projects',
     loadChildren: () => import('@eam-js/projects/feature-shell'),
     title: 'Projects',
-  },*/
+  },
   {
     path: 'settings',
     loadChildren: () => import('@eam-js/settings/feature-shell'),
