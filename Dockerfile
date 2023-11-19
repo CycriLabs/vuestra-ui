@@ -5,7 +5,7 @@ WORKDIR /app
 
 COPY . .
 RUN npm i
-RUN npx nx build --prod
+RUN npx nx build eam-js --prod
 
 # Stage 2: copy dist of stage 1 to nginx dir
 FROM nginx:alpine

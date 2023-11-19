@@ -26,10 +26,10 @@ export class SkeletonDirective implements OnChanges {
   ) {}
 
   ngOnChanges(changes: SimpleChanges) {
-    if (changes.loading) {
+    if (changes['loading']) {
       this.vcr.clear();
 
-      if (changes.loading.currentValue) {
+      if (changes['loading'].currentValue) {
         Array.from({ length: this.repeat }).forEach(() => {
           const ref = this.vcr.createComponent(SkeletonComponent);
 

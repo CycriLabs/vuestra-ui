@@ -1,13 +1,12 @@
 # See http://help.github.com/ignore-files/ for more about ignoring files.
 
 # compiled output
-/dist
-/assets
-/tmp
+dist
+tmp
 /out-tsc
 
 # dependencies
-/node_modules
+node_modules
 
 # IDEs and editors
 /.idea
@@ -26,7 +25,6 @@
 !.vscode/extensions.json
 
 # misc
-/.angular/cache
 /.sass-cache
 /connect.lock
 /coverage
@@ -35,12 +33,13 @@ npm-debug.log
 yarn-error.log
 testem.log
 /typings
-environment.custom.ts
 
 # System Files
 .DS_Store
 Thumbs.db
 
+.nx/cache
 .angular
 
-.nx/cache
+# Custom
+environment.custom.ts

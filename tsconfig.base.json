@@ -10,7 +10,6 @@
     "importHelpers": true,
     "target": "es2022",
     "module": "esnext",
-    "typeRoots": ["node_modules/@types"],
     "lib": ["es2022", "dom"],
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
@@ -19,6 +18,9 @@
     "forceConsistentCasingInFileNames": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
+    "useDefineForClassFields": false,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
     "paths": {
       "@eam-js/auth/api": ["libs/auth/api/src/index.ts"],
       "@eam-js/auth/data-access": ["libs/auth/data-access/src/index.ts"],
@@ -50,6 +52,7 @@
         "libs/projects/feature-shell/src/index.ts"
       ],
       "@eam-js/projects/ui": ["libs/projects/ui/src/index.ts"],
+      "@eam-js/projects/shared": ["libs/projects/shared/src/index.ts"],
       "@eam-js/settings/feature-shell": [
         "libs/settings/feature-shell/src/index.ts"
       ],

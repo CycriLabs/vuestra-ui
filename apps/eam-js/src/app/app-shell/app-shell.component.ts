@@ -2,26 +2,55 @@ import {
   ChangeDetectionStrategy,
   Component,
   HostListener,
+  Inject,
   OnInit,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { RouterModule } from '@angular/router';
 import { AuthFacade } from '@eam-js/auth/data-access';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { NavigationFacade } from '@eam-js/components/navigation';
+import {
+  ConfirmationDialogModule,
+  ConfirmationService,
+} from '@eam-js/components/confirmation-dialog';
+import {
+  NavigationFacade,
+  NavigationModule,
+} from '@eam-js/components/navigation';
+import { WINDOW_TOKEN } from '@eam-js/core';
+import { LoggedInUserMenuComponent } from '@eam-js/users/ui';
 
 @Component({
+  standalone: true,
+  imports: [
+    RouterModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSidenavModule,
+    MatToolbarModule,
+    ConfirmationDialogModule,
+    LoggedInUserMenuComponent,
+    NavigationModule,
+  ],
   selector: 'app-shell',
   templateUrl: './app-shell.component.html',
-  styleUrls: ['./app-shell.component.scss'],
+  styleUrl: './app-shell.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppShellComponent implements OnInit {
-  user$ = this.authFacade.user$;
-  isSidenavOpen$ = this.navigationFacade.isSidenavOpen$;
+  user = toSignal(this.authFacade.user$, { initialValue: null });
+  isSidenavOpen = toSignal(this.navigationFacade.isSidenavOpen$, {
+    initialValue: true,
+  });
 
-  isSideBySide = false;
+  isSideBySide = true;
   private readonly sideBySideWidth = 992;
 
   constructor(
+    @Inject(WINDOW_TOKEN) window: Window,
     private readonly authFacade: AuthFacade,
     private readonly navigationFacade: NavigationFacade,
     private readonly confirmationService: ConfirmationService

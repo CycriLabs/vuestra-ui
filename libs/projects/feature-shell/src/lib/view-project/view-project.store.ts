@@ -94,7 +94,7 @@ export class ViewProjectStore extends ComponentStore<State> {
   }
 
   async createIssue(project: ProjectDto) {
-    const module = await import('@eam-js/projects/ui');
+    const module = await import('@eam-js/projects/shared');
     this.dialogSvc
       .open(module.CreateIssueDialogModule.getComponent(), {
         data: { project },

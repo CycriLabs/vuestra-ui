@@ -18,8 +18,7 @@
     "test": {
       "executor": "@nx/jest:jest",
       "options": {
-        "jestConfig": "libs/auth/feature-shell/jest.config.ts",
-        "passWithNoTests": true
+        "jestConfig": "libs/auth/feature-shell/jest.config.ts"
       },
       "outputs": ["{workspaceRoot}/coverage/libs/auth/feature-shell"]
     }

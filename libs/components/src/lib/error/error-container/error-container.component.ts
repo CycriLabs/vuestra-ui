@@ -23,7 +23,7 @@ export class ErrorContainerComponent implements OnChanges {
   index = 0;
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes.errors) {
+    if (changes['errors']) {
       this.index = 0;
     }
   }

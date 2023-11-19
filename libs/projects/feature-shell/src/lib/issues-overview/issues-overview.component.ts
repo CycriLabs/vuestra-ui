@@ -140,7 +140,7 @@ export class IssuesOverviewComponent {
   }
 
   async onCreate() {
-    const module = await import('@eam-js/projects/ui');
+    const module = await import('@eam-js/projects/shared');
     this.dialogService
       .open(module.CreateIssueDialogModule.getComponent())
       .afterClosed()

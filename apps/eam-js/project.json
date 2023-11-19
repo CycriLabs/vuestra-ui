@@ -2,22 +2,18 @@
   "name": "eam-js",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
-  "generators": {
-    "@nx/angular:component": {
-      "style": "scss"
-    }
-  },
   "sourceRoot": "apps/eam-js/src",
   "prefix": "",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
+      "executor": "@angular-devkit/build-angular:application",
       "options": {
         "outputPath": "dist/apps/eam-js",
         "index": "apps/eam-js/src/index.html",
-        "main": "apps/eam-js/src/main.ts",
-        "polyfills": "apps/eam-js/src/polyfills.ts",
+        "browser": "apps/eam-js/src/main.ts",
+        "polyfills": ["zone.js"],
         "tsConfig": "apps/eam-js/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
         "assets": ["apps/eam-js/src/favicon.ico", "apps/eam-js/src/assets"],
         "styles": [
           "node_modules/modern-normalize/modern-normalize.css",
@@ -44,13 +40,7 @@
           "includePaths": ["libs/"]
         },
         "scripts": [],
-        "allowedCommonJsDependencies": ["quill", "flat"],
-        "vendorChunk": true,
-        "extractLicenses": false,
-        "buildOptimizer": false,
-        "sourceMap": true,
-        "optimization": false,
-        "namedChunks": true
+        "allowedCommonJsDependencies": ["quill"]
       },
       "configurations": {
         "production": {
@@ -64,20 +54,14 @@
               "with": "libs/core/src/lib/build-specifics/index.prod.ts"
             }
           ],
-          "optimization": true,
           "outputHashing": "all",
-          "sourceMap": false,
-          "namedChunks": false,
-          "extractLicenses": true,
-          "vendorChunk": false,
-          "buildOptimizer": true,
           "budgets": [
             {
               "type": "bundle",
               "name": "main",
-              "baseline": "700kb",
-              "warning": "100kb",
-              "error": "200kb"
+              "baseline": "50kb",
+              "warning": "50kb",
+              "error": "100kb"
             },
             {
               "type": "bundle",
@@ -94,25 +78,32 @@
               "error": "100kb"
             }
           ]
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
         }
       },
-      "outputs": ["{options.outputPath}"]
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production"
     },
     "serve": {
       "executor": "@angular-devkit/build-angular:dev-server",
-      "options": {
-        "browserTarget": "eam-js:build"
-      },
       "configurations": {
         "production": {
-          "browserTarget": "eam-js:build:production"
+          "buildTarget": "eam-js:build:production"
+        },
+        "development": {
+          "buildTarget": "eam-js:build:development"
         }
-      }
+      },
+      "defaultConfiguration": "development"
     },
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
       "options": {
-        "browserTarget": "eam-js:build"
+        "buildTarget": "eam-js:build"
       }
     },
     "lint": {
@@ -128,10 +119,9 @@
     "test": {
       "executor": "@nx/jest:jest",
       "options": {
-        "jestConfig": "apps/eam-js/jest.config.ts",
-        "passWithNoTests": true
+        "jestConfig": "apps/eam-js/jest.config.ts"
       },
-      "outputs": ["{workspaceRoot}/coverage/apps/eam-js"]
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"]
     }
   },
   "tags": ["type:app"]

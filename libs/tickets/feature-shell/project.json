@@ -9,8 +9,7 @@
       "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/libs/tickets/feature-shell"],
       "options": {
-        "jestConfig": "libs/tickets/feature-shell/jest.config.ts",
-        "passWithNoTests": true
+        "jestConfig": "libs/tickets/feature-shell/jest.config.ts"
       }
     },
     "lint": {

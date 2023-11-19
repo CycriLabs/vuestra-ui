@@ -9,8 +9,7 @@
       "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/libs/dashboard/api"],
       "options": {
-        "jestConfig": "libs/dashboard/api/jest.config.ts",
-        "passWithNoTests": true
+        "jestConfig": "libs/dashboard/api/jest.config.ts"
       }
     },
     "lint": {

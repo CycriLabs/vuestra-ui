@@ -1,8 +1,6 @@
-import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
 import { DataRoutes } from '@eam-js/core';
 
-export const routes: DataRoutes = [
+export const appRoutes: DataRoutes = [
   {
     path: 'auth',
     loadChildren: () => import('@eam-js/auth/feature-shell'),
@@ -35,9 +33,7 @@ export const routes: DataRoutes = [
   {
     path: 'error',
     loadChildren: () =>
-      import('./containers/error-route/error-route.module').then(
-        m => m.ErrorRouteModule
-      ),
+      import('./error-route/error-route.module').then(m => m.ErrorRouteModule),
     title: 'Error',
   },
   {
@@ -47,13 +43,9 @@ export const routes: DataRoutes = [
   },
   {
     path: '**',
-    loadChildren: () =>
-      import('@eam-js/components/not-found').then(m => m.NotFoundModule),
+    loadComponent: () => import('./not-found/not-found.component'),
+    data: {
+      title: '404 Not Found',
+    },
   },
 ];
-
-@NgModule({
-  imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule],
-})
-export class AppRoutingModule {}

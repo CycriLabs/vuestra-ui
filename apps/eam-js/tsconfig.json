@@ -14,7 +14,6 @@
     }
   ],
   "compilerOptions": {
-    "types": ["node", "jest"],
-    "target": "es2020"
+    "target": "es2022"
   }
 }
