@@ -4,7 +4,7 @@ FROM node:18-alpine AS build
 WORKDIR /app
 
 COPY . .
-RUN npm i
+RUN npm i --force
 RUN npx nx build eam-js --prod
 
 # Stage 2: copy dist of stage 1 to nginx dir
