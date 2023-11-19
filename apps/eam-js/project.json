@@ -40,7 +40,7 @@
           "includePaths": ["libs/"]
         },
         "scripts": [],
-        "allowedCommonJsDependencies": ["quill"]
+        "allowedCommonJsDependencies": ["quill", "flat"]
       },
       "configurations": {
         "production": {
