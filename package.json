@@ -111,6 +111,11 @@
     "ts-node": "10.9.1",
     "typescript": "5.2.2"
   },
+  "overrides": {
+    "@ngneat/transloco": {
+      "flat": "5.0.2"
+    }
+  },
   "lint-staged": {
     "*.{js,ts,md,css,scss,html}": [
       "prettier --write"
