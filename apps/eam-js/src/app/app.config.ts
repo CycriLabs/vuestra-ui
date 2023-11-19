@@ -7,6 +7,7 @@ import { TitleStrategy, provideRouter } from '@angular/router';
 import { provideAuth } from '@eam-js/auth/data-access';
 import { API_CONTEXT, BASE_URI } from '@eam-js/common/http';
 import { provideLogging } from '@eam-js/common/logging';
+import { provideToast } from '@eam-js/components/toast';
 import { AppTitleStrategy, provideCore } from '@eam-js/core';
 import { provideTransloco } from '@ngneat/transloco';
 import { environment } from '../environments/environment';
@@ -32,7 +33,7 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslocoHttpLoader,
     }),
-
+    provideToast(),
     provideRouter(appRoutes),
     { provide: TitleStrategy, useClass: AppTitleStrategy },
     {
@@ -58,8 +59,6 @@ export const appConfig: ApplicationConfig = {
 // These parts were included in the app-module:
 /**
  *     ErrorsModule,
-    // TODO: check if this can be moved to modules needing it
-    ToastModule,
     // TODO: should be in lazy loaded modules, but not working for the momement
     // see https://github.com/ng-select/ng-select/issues/1464 for details
     SelectModule,
