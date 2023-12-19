@@ -14,5 +14,5 @@ LABEL org.opencontainers.image.title="Enterprise Administration & Management - F
 LABEL org.opencontainers.image.description="Administrate and manage your enterprise employees/customers/projects/issues"
 LABEL org.opencontainers.image.source="https://github.com/CycriLabs/eam-js"
 
-COPY --from=build /app/dist/apps/eam-js/ /usr/share/nginx/html
+COPY --from=build /app/dist/apps/eam-js/browser/ /usr/share/nginx/html
 EXPOSE 80
