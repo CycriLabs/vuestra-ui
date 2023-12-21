@@ -1,5 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  booleanAttribute,
+} from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { AttributeListModule } from '@eam-js/components/attribute-list';
 import { SkeletonModule } from '@eam-js/components/skeleton';
@@ -14,7 +19,7 @@ import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
 })
 export class IssueDetailsComponent {
   @Input({ required: true }) issue: IssueDto | null = null;
-  @Input() loading = false;
+  @Input({ transform: booleanAttribute }) loading = false;
 
   get type() {
     return this.issue?.type ? IssueTypeNames[this.issue.type] || '' : '';

@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   EventEmitter,
@@ -40,7 +41,7 @@ export class SelectComponent implements ControlValueAccessor {
   @Input() bindValue = '';
   @Input() items: any[] | null = [];
   @Input() placeholder = '';
-  @Input() virtualScroll = false;
+  @Input({ transform: booleanAttribute }) virtualScroll = false;
 
   @Output() search = defer(() => this.searchTerm$).pipe(debounceTime(200));
   @Output() scrollToEnd = new EventEmitter<ScrollToEndEvent>();

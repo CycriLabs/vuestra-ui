@@ -6,6 +6,7 @@ import {
   OnChanges,
   Renderer2,
   ViewEncapsulation,
+  booleanAttribute,
 } from '@angular/core';
 import { NavigationNode } from '../navigation.model';
 
@@ -20,7 +21,7 @@ import { NavigationNode } from '../navigation.model';
 export class NavItemComponent implements OnChanges {
   @Input() node: NavigationNode | null = null;
   @Input() level = 1;
-  @Input() isParentExpanded = true;
+  @Input({ transform: booleanAttribute }) isParentExpanded = true;
   @Input() selectedNodes: NavigationNode[] = [];
 
   isExpanded = false;

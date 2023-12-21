@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   forwardRef,
@@ -52,11 +53,11 @@ export class CollectionSelectComponent<T>
   @Input() bindLabel = 'name';
   @Input() filterProperty = 'name';
   @Input() orderByProperty = 'name';
-  @Input() showClear = true;
+  @Input({ transform: booleanAttribute }) showClear = true;
   @Input() loadingText = '';
   @Input() noResultText = '';
-  @Input() multiSelect = false;
-  @Input() focus = false;
+  @Input({ transform: booleanAttribute }) multiSelect = false;
+  @Input({ transform: booleanAttribute }) focus = false;
 
   @Input() set selected(option: T) {
     if (option) {

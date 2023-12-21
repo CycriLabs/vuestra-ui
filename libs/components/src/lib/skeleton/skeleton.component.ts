@@ -1,10 +1,10 @@
-import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import {
   ChangeDetectionStrategy,
   Component,
   Input,
   OnChanges,
   SimpleChanges,
+  booleanAttribute,
 } from '@angular/core';
 
 export type SkeletonTypes =
@@ -35,24 +35,8 @@ export type SkeletonAnimations = 'wave' | 'none';
 export class SkeletonComponent implements OnChanges {
   @Input() type: SkeletonTypes = 'rect';
   @Input() animation: SkeletonAnimations = 'wave';
-  @Input()
-  get square(): boolean {
-    return this._square;
-  }
-  set square(value: boolean) {
-    this._square = coerceBooleanProperty(value);
-  }
-  private _square = false;
-
-  @Input()
-  get bordered(): boolean {
-    return this._bordered;
-  }
-  set bordered(value: boolean) {
-    this._bordered = coerceBooleanProperty(value);
-  }
-  private _bordered = false;
-
+  @Input({ transform: booleanAttribute }) square = false;
+  @Input({ transform: booleanAttribute }) bordered = false;
   @Input() size?: string;
   @Input() width?: string;
   @Input() height?: string;

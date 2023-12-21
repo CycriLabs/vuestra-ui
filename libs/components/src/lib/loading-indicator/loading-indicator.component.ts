@@ -5,6 +5,7 @@ import {
   Input,
   OnChanges,
   SimpleChanges,
+  booleanAttribute,
 } from '@angular/core';
 
 @Component({
@@ -14,7 +15,7 @@ import {
   styleUrls: ['loading-indicator.component.scss'],
 })
 export class LoadingIndicatorComponent implements OnChanges {
-  @Input() loading = false;
+  @Input({ transform: booleanAttribute }) loading = false;
 
   isLoading = false;
   private isLoadingTimeout: any;

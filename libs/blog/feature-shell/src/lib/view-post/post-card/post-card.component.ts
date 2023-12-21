@@ -1,5 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  booleanAttribute,
+} from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { PostDto } from '@eam-js/blog/api';
 import { SkeletonModule } from '@eam-js/components/skeleton';
@@ -14,5 +19,5 @@ import { LetDirective } from '@ngrx/component';
 })
 export class PostCardComponent {
   @Input({ required: true }) post: PostDto | null = null;
-  @Input() loading = false;
+  @Input({ transform: booleanAttribute }) loading = false;
 }

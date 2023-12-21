@@ -5,6 +5,7 @@ import {
   EventEmitter,
   Input,
   Output,
+  booleanAttribute,
 } from '@angular/core';
 import {
   ReactiveFormsModule,
@@ -44,7 +45,7 @@ export class PublicProfileFormComponent {
       });
     }
   }
-  @Input() loading = false;
+  @Input({ transform: booleanAttribute }) loading = false;
 
   @Output() update = new EventEmitter<Partial<UserDto>>();
 

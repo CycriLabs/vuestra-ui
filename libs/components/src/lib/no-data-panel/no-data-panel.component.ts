@@ -4,6 +4,7 @@ import {
   EventEmitter,
   Input,
   Output,
+  booleanAttribute,
 } from '@angular/core';
 
 @Component({
@@ -18,7 +19,7 @@ export class NoDataPanelComponent {
   @Input() header = 'No Data';
   @Input() text = 'Currently, no data is available.';
   @Input() actionLabel = '';
-  @Input() center = false;
+  @Input({ transform: booleanAttribute }) center = false;
 
   @Output() action = new EventEmitter<void>();
 

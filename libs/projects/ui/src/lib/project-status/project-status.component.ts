@@ -1,5 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  booleanAttribute,
+} from '@angular/core';
 import { LabelModule } from '@eam-js/components/label';
 
 @Component({
@@ -10,7 +15,7 @@ import { LabelModule } from '@eam-js/components/label';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectStatusComponent {
-  @Input() active = true;
+  @Input({ transform: booleanAttribute }) active = true;
 
   get label() {
     return this.active ? 'active' : 'inactive';

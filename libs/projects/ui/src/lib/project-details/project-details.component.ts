@@ -1,5 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  booleanAttribute,
+} from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { AttributeListModule } from '@eam-js/components/attribute-list';
 import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
@@ -23,7 +28,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
 })
 export class ProjectDetailsComponent {
   @Input({ required: true }) project: ProjectDto | null = null;
-  @Input() loading = false;
+  @Input({ transform: booleanAttribute }) loading = false;
 
   get type() {
     return this.project?.type ? ProjectTypeNames[this.project.type] || '' : '';

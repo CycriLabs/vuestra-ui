@@ -1,5 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  booleanAttribute,
+} from '@angular/core';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import { ProjectDto } from '@eam-js/projects/api';
 
@@ -12,5 +17,5 @@ import { ProjectDto } from '@eam-js/projects/api';
 })
 export class ProjectDescriptionComponent {
   @Input({ required: true }) project: ProjectDto | null = null;
-  @Input() loading = false;
+  @Input({ transform: booleanAttribute }) loading = false;
 }
