@@ -50,14 +50,14 @@ export class AppShellComponent implements OnInit {
   private readonly sideBySideWidth = 992;
 
   constructor(
-    @Inject(WINDOW_TOKEN) window: Window,
+    @Inject(WINDOW_TOKEN) private readonly window: Window,
     private readonly authFacade: AuthFacade,
     private readonly navigationFacade: NavigationFacade,
     private readonly confirmationService: ConfirmationService
   ) {}
 
   ngOnInit() {
-    this.onResize(window.innerWidth);
+    this.onResize(this.window.innerWidth);
   }
 
   @HostListener('window:resize', ['$event.target.innerWidth'])
