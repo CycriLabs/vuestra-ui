@@ -7,7 +7,11 @@ import {
 } from '@angular/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import { TitleStrategy, provideRouter } from '@angular/router';
+import {
+  TitleStrategy,
+  provideRouter,
+  withViewTransitions,
+} from '@angular/router';
 import { provideAuth } from '@eam-js/auth/data-access';
 import { API_CONTEXT, BASE_URI } from '@eam-js/common/http';
 import { LoggingLevel, provideLogging } from '@eam-js/common/logging';
@@ -37,7 +41,7 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
     loader: TranslocoHttpLoader,
   }),
   provideToast(),
-  provideRouter(appRoutes),
+  provideRouter(appRoutes, withViewTransitions()),
   { provide: TitleStrategy, useClass: AppTitleStrategy },
   {
     provide: BASE_URI,
