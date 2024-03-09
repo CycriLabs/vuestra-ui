@@ -1,6 +1,5 @@
 import { DATE_PIPE_DEFAULT_OPTIONS } from '@angular/common';
 import {
-  ApplicationConfig,
   EnvironmentProviders,
   Provider,
   inject,
@@ -66,7 +65,3 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
     // see https://github.com/ng-select/ng-select/issues/1464 for details
     SelectModule,
  */
-
-export const createAppConfig: () => ApplicationConfig = () => ({
-  providers: [...appProviders],
-});
