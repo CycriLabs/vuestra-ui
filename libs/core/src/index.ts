@@ -1,4 +1,5 @@
 export { AppTitleStrategy } from './lib/app-title-strategy';
+export { APP_CONFIG, ConfigService } from './lib/config/config.service';
 export { CoreFacade } from './lib/core.facade';
 export { provideCore } from './lib/core.providers';
 export { DataRoute, DataRoutes } from './lib/data-route';

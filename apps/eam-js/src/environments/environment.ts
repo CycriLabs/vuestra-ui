@@ -4,8 +4,6 @@
 
 export const environment = {
   production: false,
-  loggerLevel: 0,
-  baseUrlRest: 'http://localhost:3333',
 };
 
 /*
