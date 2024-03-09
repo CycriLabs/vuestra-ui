@@ -3,10 +3,10 @@ import { Router } from '@angular/router';
 import { AuthTokenDto } from '@eam-js/auth/api';
 import { LocalStorageService } from '@eam-js/core';
 import { defined } from '@eam-js/utilities/rxjs';
-import { Actions, createEffect, ofType, OnInitEffects } from '@ngrx/effects';
+import { Actions, OnInitEffects, createEffect, ofType } from '@ngrx/effects';
 import { catchError, exhaustMap, filter, map, of, switchMap, tap } from 'rxjs';
 import { AuthApiService } from '../auth-api.service';
-import { AuthConfiguration, AUTH_CONFIG } from '../auth-config';
+import { AUTH_CONFIG, AuthConfiguration } from '../auth-config';
 import {
   setLoggedInUserAction,
   signInFailureAction,

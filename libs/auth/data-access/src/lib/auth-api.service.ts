@@ -1,17 +1,17 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { AuthApi, AuthCredentialsDto, AuthTokenDto } from '@eam-js/auth/api';
+import { APP_CONFIG } from '@eam-js/core';
 import { UserDto } from '@eam-js/users/api';
-import { map, Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 
 /**
  * TODO(Marc): must be generified (#90)
  */
 @Injectable()
 export class AuthApiService extends AuthApi {
-  constructor(private readonly http: HttpClient) {
-    super();
-  }
+  #http = inject(HttpClient);
+  #appConfig = inject(APP_CONFIG);
 
   signIn(authCredentials: AuthCredentialsDto): Observable<AuthTokenDto> {
     const body = new URLSearchParams();
@@ -21,8 +21,8 @@ export class AuthApiService extends AuthApi {
     body.set('client_id', 'eam-js');
     body.set('scope', 'openid');
 
-    return this.http.post<AuthTokenDto>(
-      AuthApi.signInEndpoint,
+    return this.#http.post<AuthTokenDto>(
+      this.#getUrl(AuthApi.signInEndpoint),
       body.toString(),
       {
         headers: {
@@ -33,11 +33,15 @@ export class AuthApiService extends AuthApi {
   }
 
   readUser(): Observable<UserDto> {
-    return this.http.get<UserDto>(AuthApi.userEndpoint).pipe(
+    return this.#http.get<UserDto>(this.#getUrl(AuthApi.userEndpoint)).pipe(
       map(userInfo => ({
         ...userInfo,
         name: userInfo.email!,
       }))
     );
+  }
+
+  #getUrl(url: string): string {
+    return `${this.#appConfig.authUrl}/${url}`;
   }
 }
