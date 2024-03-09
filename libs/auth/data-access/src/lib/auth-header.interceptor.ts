@@ -6,7 +6,7 @@ import {
 } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { HttpConfiguration } from '@eam-js/common/http';
-import { first, mergeMap, Observable } from 'rxjs';
+import { Observable, first, mergeMap } from 'rxjs';
 import { AuthFacade } from './auth.facade';
 
 @Injectable()
