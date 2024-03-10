@@ -12,7 +12,7 @@
         <eamx-attribute key="Status">
           <project-status
             *eamxSkeleton="loading"
-            [active]="project?.active ?? false"
+            [state]="project?.state"
           ></project-status>
         </eamx-attribute>
       </eamx-attribute-list>

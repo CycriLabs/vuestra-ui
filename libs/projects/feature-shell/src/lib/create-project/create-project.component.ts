@@ -11,7 +11,6 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { HttpError } from '@eam-js/core/http';
 import { AutofocusModule } from '@eam-js/components/autofocus';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
@@ -20,8 +19,10 @@ import { NotificationModule } from '@eam-js/components/notification';
 import { SelectModule } from '@eam-js/components/select';
 import { TextEditorModule } from '@eam-js/components/text-editor';
 import { ToastModule, ToastService } from '@eam-js/components/toast';
+import { HttpError } from '@eam-js/core/http';
 import {
   ProjectDto,
+  ProjectState,
   ProjectType,
   ProjectTypeNames,
 } from '@eam-js/projects/api';
@@ -71,7 +72,7 @@ export class CreateProjectComponent {
       validators: Validators.required,
       nonNullable: true,
     }),
-    active: new FormControl<boolean>(true, {
+    state: new FormControl<ProjectState>(ProjectState.ACTIVE, {
       validators: Validators.required,
       nonNullable: true,
     }),

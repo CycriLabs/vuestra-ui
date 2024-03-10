@@ -8,4 +8,5 @@ export { IssuesApi } from './lib/issues-api';
 export type { ProjectDto } from './lib/project';
 export { ProjectIssueRevisionsApi } from './lib/project-issue-revisions-api';
 export { ProjectIssuesApi } from './lib/project-issues-api';
+export { ProjectState, ProjectStateNames } from './lib/project-state';
 export { ProjectType, ProjectTypeNames } from './lib/project-type';
