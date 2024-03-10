@@ -63,3 +63,18 @@ Afterwards, the image can be started with the following command:
 ```
 docker run -p 80:80 eam-js
 ```
+
+### Creating new libraries
+
+All features of each application follow a hexagonal architecture based on
+feature domains. That means, each feature has a top-level folder, e.g.
+`projects`, that is separated by functional directory, e.g. `api`,
+`feature-shells`, etc.
+
+Therefore, it is necessary, to create libraries in the repository. In general,
+the following command should be used, to create new libraries to achieve the
+described structure:
+
+```console
+$ npx nx g @nx/angular:library projects-feature --directory=libs/projects/feature --importPath=@eam-js/projects/feature --projectNameAndRootFormat=as-provided
+```
