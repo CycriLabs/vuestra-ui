@@ -1,5 +1,5 @@
 {
   "loggerLevel": 5,
   "baseUrlRest": "http://localhost:3333",
-  "authUrl": "http://localhost:8080/realms/eam"
+  "authUrl": "http://keycloak:8080/realms/eam"
 }
