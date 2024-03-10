@@ -31,6 +31,7 @@
       "@eam-js/blog/feature-shell": ["libs/blog/feature-shell/src/index.ts"],
       "@eam-js/components/*": ["libs/components/src/lib/*"],
       "@eam-js/core": ["libs/core/src/index.ts"],
+      "@eam-js/core/data-access": ["libs/core/data-access/src/index.ts"],
       "@eam-js/core/http": ["libs/core/http/src/index.ts"],
       "@eam-js/core/logging": ["libs/core/logging/src/index.ts"],
       "@eam-js/core/logging/testing": [
