@@ -1,5 +1,5 @@
 import { RouterTestingModule } from '@angular/router/testing';
-import { LoggingTestingModule } from '@eam-js/common/logging/testing';
+import { LoggingTestingModule } from '@eam-js/core/logging/testing';
 import { CoreFacade } from '@eam-js/core';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
 import {

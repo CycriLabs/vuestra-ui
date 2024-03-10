@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Logger } from '@eam-js/common/logging';
+import { Logger } from '@eam-js/core/logging';
 import { BehaviorSubject } from 'rxjs';
 import { ApplicationError } from './application-error';
 

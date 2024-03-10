@@ -1,5 +1,5 @@
 import { RouterTestingModule } from '@angular/router/testing';
-import { LoggingTestingModule } from '@eam-js/common/logging/testing';
+import { LoggingTestingModule } from '@eam-js/core/logging/testing';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { TranslocoTestingModule } from '@ngneat/transloco';

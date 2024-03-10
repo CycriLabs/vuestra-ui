@@ -5,7 +5,7 @@ import {
   LoggingConfiguration,
   LoggingLevel,
   MemoryLogger,
-} from '@eam-js/common/logging';
+} from '@eam-js/core/logging';
 
 @NgModule({
   imports: [CommonModule],

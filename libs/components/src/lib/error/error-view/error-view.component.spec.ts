@@ -1,5 +1,5 @@
 import { RouterTestingModule } from '@angular/router/testing';
-import { LoggingTestingModule } from '@eam-js/common/logging/testing';
+import { LoggingTestingModule } from '@eam-js/core/logging/testing';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { ErrorsModule } from '../errors.module';
 import { ErrorViewComponent } from './error-view.component';

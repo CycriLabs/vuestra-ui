@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@angular/core';
-import { Logger } from '@eam-js/common/logging';
+import { Logger } from '@eam-js/core/logging';
 import { WINDOW_TOKEN } from '../window';
 import { ENCODER_TOKEN, Encoder } from './encoder';
 
