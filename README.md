@@ -76,5 +76,14 @@ the following command should be used, to create new libraries to achieve the
 described structure:
 
 ```console
-$ npx nx g @nx/angular:library projects-feature --directory=libs/projects/feature --importPath=@eam-js/projects/feature --projectNameAndRootFormat=as-provided
+npx nx g @nx/angular:library projects-feature --directory=libs/projects/feature --importPath=@eam-js/projects/feature --projectNameAndRootFormat=as-provided
+```
+
+### Moving existing libraries
+
+Sometimes it is necessary to move existing libraries to a new location.
+This can be done by executing the following:
+
+```console
+npx nx g @nx/workspace:move --project common-http --destination libs/core/http --importPath=@eam-js/core/http --projectNameAndRootFormat=as-provided --newProjectName=core-http
 ```
