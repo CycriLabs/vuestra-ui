@@ -48,7 +48,11 @@
               },
               {
                 "sourceTag": "type:util",
-                "onlyDependOnLibsWithTags": ["type:util", "type:lib"]
+                "onlyDependOnLibsWithTags": [
+                  "type:api",
+                  "type:util",
+                  "type:lib"
+                ]
               },
               {
                 "sourceTag": "type:lib",
