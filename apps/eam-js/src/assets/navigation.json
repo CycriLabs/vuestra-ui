@@ -6,6 +6,17 @@
       "url": "dashboard"
     },
     {
+      "title": "Finances",
+      "tooltip": "Manage your finances",
+      "children": [
+        {
+          "title": "Accounts",
+          "tooltip": "Manage your accounts",
+          "url": "finances/accounts"
+        }
+      ]
+    },
+    {
       "title": "Projects",
       "tooltip": "Project Management",
       "url": "projects"
