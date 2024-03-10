@@ -1,5 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+} from '@angular/core';
 import { LabelModule } from '@eam-js/components/label';
 import { ProjectState, ProjectStateNames } from '@eam-js/projects/api';
 
@@ -11,13 +16,12 @@ import { ProjectState, ProjectStateNames } from '@eam-js/projects/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectStatusComponent {
-  @Input() state = ProjectState.ACTIVE;
-
-  get label() {
-    return ProjectStateNames[this.state];
-  }
-
-  get type() {
-    return this.state === ProjectState.ACTIVE ? 'primary' : 'default';
-  }
+  state = input(ProjectState.UNKNOWN, {
+    transform: (value: ProjectState | undefined) =>
+      value ? value : ProjectState.UNKNOWN,
+  });
+  label = computed(() => ProjectStateNames[this.state()!]);
+  type = computed(() =>
+    this.state() === ProjectState.ACTIVE ? 'primary' : 'default'
+  );
 }
