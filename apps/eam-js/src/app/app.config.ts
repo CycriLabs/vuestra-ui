@@ -13,10 +13,11 @@ import {
   withViewTransitions,
 } from '@angular/router';
 import { provideAuth } from '@eam-js/auth/data-access';
+import { provideToast } from '@eam-js/components/toast';
+import { AppTitleStrategy, provideCore } from '@eam-js/core';
+import { ENVIRONMENT_CONFIG } from '@eam-js/core/environment-config';
 import { API_CONTEXT, BASE_URI } from '@eam-js/core/http';
 import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
-import { provideToast } from '@eam-js/components/toast';
-import { APP_CONFIG, AppTitleStrategy, provideCore } from '@eam-js/core';
 import { provideTransloco } from '@ngneat/transloco';
 import { environment } from '../environments/environment';
 import { appRoutes } from './app.routes';
@@ -45,7 +46,7 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
   { provide: TitleStrategy, useClass: AppTitleStrategy },
   {
     provide: BASE_URI,
-    useFactory: () => inject(APP_CONFIG).baseUrlRest,
+    useFactory: () => inject(ENVIRONMENT_CONFIG).baseUrlRest,
   },
   {
     provide: API_CONTEXT,

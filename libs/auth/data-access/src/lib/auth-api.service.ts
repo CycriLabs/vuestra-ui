@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { AuthApi, AuthCredentialsDto, AuthTokenDto } from '@eam-js/auth/api';
-import { APP_CONFIG } from '@eam-js/core';
+import { ENVIRONMENT_CONFIG } from '@eam-js/core/environment-config';
 import { UserDto } from '@eam-js/users/api';
 import { Observable, map } from 'rxjs';
 
@@ -11,7 +11,7 @@ import { Observable, map } from 'rxjs';
 @Injectable()
 export class AuthApiService extends AuthApi {
   #http = inject(HttpClient);
-  #appConfig = inject(APP_CONFIG);
+  #appConfig = inject(ENVIRONMENT_CONFIG);
 
   signIn(authCredentials: AuthCredentialsDto): Observable<AuthTokenDto> {
     const body = new URLSearchParams();

@@ -4,7 +4,10 @@ import {
   Provider,
 } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { APP_CONFIG, ConfigService } from '@eam-js/core';
+import {
+  ENVIRONMENT_CONFIG,
+  EnvironmentConfigService,
+} from '@eam-js/core/environment-config';
 import { AppShellComponent } from './app/app-shell/app-shell.component';
 import { appProviders } from './app/app.config';
 
@@ -22,9 +25,12 @@ const createAppConfig: (
  * to always make sure that services are not bootstrapped to early and do not
  * interface with the implementation of the ConfigService.
  */
-ConfigService.loadConfig().then(config => {
+EnvironmentConfigService.fetch().then(config => {
   bootstrapApplication(
     AppShellComponent,
-    createAppConfig({ provide: APP_CONFIG, useValue: config }, appProviders)
+    createAppConfig(
+      { provide: ENVIRONMENT_CONFIG, useValue: config },
+      appProviders
+    )
   ).catch(err => console.error(err));
 });
