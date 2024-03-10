@@ -7,30 +7,30 @@
     <div class="d-flex">
       <eamx-attribute-list class="w-50">
         <eamx-attribute key="Type">
-          <span *eamxSkeleton="loading">{{ type }}</span>
+          <span *eamxSkeleton="loading()">{{ type() }}</span>
         </eamx-attribute>
         <eamx-attribute key="Status">
           <project-status
-            *eamxSkeleton="loading"
-            [state]="project?.state"
+            *eamxSkeleton="loading()"
+            [state]="project()?.state"
           ></project-status>
         </eamx-attribute>
       </eamx-attribute-list>
 
       <eamx-attribute-list class="w-50">
         <eamx-attribute key="Creator">
-          <span *eamxSkeleton="loading">{{ project?.creator }}</span>
+          <span *eamxSkeleton="loading()">{{ project()?.creator }}</span>
         </eamx-attribute>
         <eamx-attribute key="Created">
           <eamx-date-time
-            *eamxSkeleton="loading"
-            [date]="project?.created"
+            *eamxSkeleton="loading()"
+            [date]="project()?.created"
           ></eamx-date-time>
         </eamx-attribute>
         <eamx-attribute key="Updated">
           <eamx-date-time
-            *eamxSkeleton="loading"
-            [date]="project?.updated"
+            *eamxSkeleton="loading()"
+            [date]="project()?.updated"
           ></eamx-date-time>
         </eamx-attribute>
       </eamx-attribute-list>

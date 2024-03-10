@@ -1,5 +1,5 @@
 <eamx-view-container
-  [view]="view"
+  [view]="view()"
   [viewTmp]="viewTmp"
   [emptyTmp]="emptyTmp"
   [loadingTmp]="loadingTmp"
@@ -16,8 +16,13 @@
       <ng-container matColumnDef="name">
         <td mat-cell *matCellDef="let element" class="project-name">
           <a [routerLink]="element.slug">{{ element.title }}</a>
-          <br />
-          <small> Created on {{ element.created | date }} </small>
+          <small class="d-flex">
+            Created on
+            <eamx-date-time
+              class="ml-1"
+              [date]="element.created"
+            ></eamx-date-time>
+          </small>
         </td>
       </ng-container>
 

@@ -1,15 +1,15 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   EventEmitter,
-  Input,
   Output,
+  input,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
-import { RouterModule } from '@angular/router';
+import { RouterLink } from '@angular/router';
+import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
 import { LabelModule } from '@eam-js/components/label';
 import { NotificationModule } from '@eam-js/components/notification';
 import { SkeletonModule } from '@eam-js/components/skeleton';
@@ -23,12 +23,12 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
-    RouterModule,
+    RouterLink,
     MatButtonModule,
     MatIconModule,
     MatTableModule,
     LabelModule,
+    DateTimeDisplayModule,
     NotificationModule,
     SkeletonModule,
     ViewContainerModule,
@@ -40,7 +40,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectListComponent {
-  @Input({ required: true }) view: ViewState<ProjectDto[]> | null = null;
+  view = input.required<ViewState<ProjectDto[]> | null>();
 
   @Output() delete = new EventEmitter<ProjectDto>();
 

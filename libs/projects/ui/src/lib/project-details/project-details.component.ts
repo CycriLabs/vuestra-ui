@@ -1,9 +1,9 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   booleanAttribute,
+  computed,
+  input,
 } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { AttributeListModule } from '@eam-js/components/attribute-list';
@@ -15,7 +15,6 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
     MatCardModule,
     AttributeListModule,
     DateTimeDisplayModule,
@@ -27,10 +26,10 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectDetailsComponent {
-  @Input({ required: true }) project: ProjectDto | null = null;
-  @Input({ transform: booleanAttribute }) loading = false;
+  project = input.required<ProjectDto | null>();
+  loading = input(false, { transform: booleanAttribute });
 
-  get type() {
-    return this.project?.type ? ProjectTypeNames[this.project.type] || '' : '';
-  }
+  type = computed(() =>
+    this.project()?.type ? ProjectTypeNames[this.project()!.type] || '' : ''
+  );
 }

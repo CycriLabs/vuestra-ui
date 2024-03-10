@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,7 +9,7 @@ import { ProjectState, ProjectStateNames } from '@eam-js/projects/api';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, LabelModule],
+  imports: [LabelModule],
   selector: 'project-status',
   templateUrl: './project-status.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,6 +19,7 @@ export class ProjectStatusComponent {
     transform: (value: ProjectState | undefined) =>
       value ? value : ProjectState.UNKNOWN,
   });
+
   label = computed(() => ProjectStateNames[this.state()!]);
   type = computed(() =>
     this.state() === ProjectState.ACTIVE ? 'primary' : 'default'
