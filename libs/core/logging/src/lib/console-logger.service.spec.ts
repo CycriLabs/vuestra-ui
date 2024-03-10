@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { CURRENT_DATE_FACTORY } from '@eam-js/common/time';
+import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
 import { ConsoleLogger } from './console-logger.service';
 import { Logger } from './logger';
 import { LoggingLevel } from './logging-level';

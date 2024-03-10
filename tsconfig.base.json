@@ -29,7 +29,6 @@
       "@eam-js/blog/api": ["libs/blog/api/src/index.ts"],
       "@eam-js/blog/data-access": ["libs/blog/data-access/src/index.ts"],
       "@eam-js/blog/feature-shell": ["libs/blog/feature-shell/src/index.ts"],
-      "@eam-js/common/time": ["libs/common/time/src/index.ts"],
       "@eam-js/components/*": ["libs/components/src/lib/*"],
       "@eam-js/core": ["libs/core/src/index.ts"],
       "@eam-js/core/http": ["libs/core/http/src/index.ts"],
@@ -37,6 +36,7 @@
       "@eam-js/core/logging/testing": [
         "libs/core/logging/testing/src/index.ts"
       ],
+      "@eam-js/core/time": ["libs/core/time/src/index.ts"],
       "@eam-js/dashboard/api": ["libs/dashboard/api/src/index.ts"],
       "@eam-js/dashboard/data-access": [
         "libs/dashboard/data-access/src/index.ts"

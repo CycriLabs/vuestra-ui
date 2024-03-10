@@ -1,10 +1,10 @@
 /* eslint-disable */
 export default {
-  displayName: 'common-time',
+  displayName: 'core-time',
 
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
   globals: {},
-  coverageDirectory: '../../../coverage/libs/common/time',
+  coverageDirectory: '../../../coverage/libs/core/time',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [
       'jest-preset-angular',

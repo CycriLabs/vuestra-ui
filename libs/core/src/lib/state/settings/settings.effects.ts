@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@angular/core';
-import { CURRENT_DATE_FACTORY, DateFactory } from '@eam-js/common/time';
+import { CURRENT_DATE_FACTORY, DateFactory } from '@eam-js/core/time';
 import { defined } from '@eam-js/utilities/rxjs';
 import {
   Actions,
