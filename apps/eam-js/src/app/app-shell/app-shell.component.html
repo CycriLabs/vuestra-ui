@@ -4,14 +4,14 @@
   </button>
 
   @if (isSideBySide) {
-  <a class="nav-title nav-link" routerLink="/">
-    Enterprise Administration & Management
-  </a>
+    <a class="nav-title nav-link" routerLink="/">
+      Enterprise Administration & Management
+    </a>
   }
 
-  <a mat-button routerLink="blog">Blog</a>
-
   <div class="flex-grow-1"></div>
+
+  <a mat-button routerLink="blog" class="mr-2">Blog</a>
 
   <logged-in-user-menu
     [user]="user()"
@@ -24,11 +24,7 @@
   class="app-sidenav-container"
   (backdropClick)="onToggleSidenav()"
 >
-  <mat-sidenav
-    class="app-sidenav"
-    [opened]="isSidenavOpen()"
-    [mode]="mode"
-  >
+  <mat-sidenav class="app-sidenav" [opened]="isSidenavOpen()" [mode]="mode">
     <eamx-nav-menu class="mt-3"></eamx-nav-menu>
   </mat-sidenav>
 
