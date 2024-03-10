@@ -12,7 +12,7 @@ import {
   NG_VALUE_ACCESSOR,
   UntypedFormControl,
 } from '@angular/forms';
-import type { CollectionDto, CollectionRequestDto } from '@eam-js/common/http';
+import type { CollectionDto, CollectionRequestDto } from '@eam-js/core/http';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { BehaviorSubject, map, Observable, of, Subscription } from 'rxjs';
 import { ScrollToEndEvent, SelectComponent } from '../select/select.component';

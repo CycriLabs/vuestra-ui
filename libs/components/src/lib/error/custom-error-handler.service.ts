@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorHandler, Injectable, NgZone } from '@angular/core';
 import { Router } from '@angular/router';
-import { HttpError } from '@eam-js/common/http';
+import { HttpError } from '@eam-js/core/http';
 import { ErrorService } from './error.service';
 
 @Injectable()

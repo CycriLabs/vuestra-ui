@@ -1,15 +1,15 @@
 {
-  "name": "common-http",
+  "name": "core-http",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
-  "sourceRoot": "libs/common/http/src",
+  "sourceRoot": "libs/core/http/src",
   "prefix": "eam-js",
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/common/http"],
+      "outputs": ["{workspaceRoot}/coverage/libs/core/http"],
       "options": {
-        "jestConfig": "libs/common/http/jest.config.ts"
+        "jestConfig": "libs/core/http/jest.config.ts"
       }
     },
     "lint": {

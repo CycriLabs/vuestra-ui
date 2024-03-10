@@ -3,7 +3,7 @@ import {
   CollectionDto,
   CollectionRequestDto,
   HttpClientService,
-} from '@eam-js/common/http';
+} from '@eam-js/core/http';
 import { IssueDto, IssuesApi } from '@eam-js/projects/api';
 import { Observable } from 'rxjs';
 

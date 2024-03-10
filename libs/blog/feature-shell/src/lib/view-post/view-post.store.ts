@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
 import { PostsApiService } from '@eam-js/blog/data-access';
-import { HttpError } from '@eam-js/common/http';
+import { HttpError } from '@eam-js/core/http';
 import { CoreFacade } from '@eam-js/core';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { ComponentStore, tapResponse } from '@ngrx/component-store';

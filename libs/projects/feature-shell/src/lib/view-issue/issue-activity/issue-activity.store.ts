@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CollectionDto, HttpError } from '@eam-js/common/http';
+import { CollectionDto, HttpError } from '@eam-js/core/http';
 import { ToastService } from '@eam-js/components/toast';
 import { CoreFacade } from '@eam-js/core';
 import { IssueRevisionDto } from '@eam-js/projects/api';

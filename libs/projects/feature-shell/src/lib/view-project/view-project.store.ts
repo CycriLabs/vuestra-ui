@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
-import { HttpError } from '@eam-js/common/http';
+import { HttpError } from '@eam-js/core/http';
 import { ToastService } from '@eam-js/components/toast';
 import { CoreFacade } from '@eam-js/core';
 import { IssueDto, ProjectDto } from '@eam-js/projects/api';

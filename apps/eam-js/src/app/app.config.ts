@@ -13,7 +13,7 @@ import {
   withViewTransitions,
 } from '@angular/router';
 import { provideAuth } from '@eam-js/auth/data-access';
-import { API_CONTEXT, BASE_URI } from '@eam-js/common/http';
+import { API_CONTEXT, BASE_URI } from '@eam-js/core/http';
 import { LoggingLevel, provideLogging } from '@eam-js/common/logging';
 import { provideToast } from '@eam-js/components/toast';
 import { APP_CONFIG, AppTitleStrategy, provideCore } from '@eam-js/core';

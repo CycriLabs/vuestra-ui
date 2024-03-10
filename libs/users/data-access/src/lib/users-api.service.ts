@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClientService } from '@eam-js/common/http';
+import { HttpClientService } from '@eam-js/core/http';
 import { UserDto } from '@eam-js/users/api';
 import { Observable } from 'rxjs';
 

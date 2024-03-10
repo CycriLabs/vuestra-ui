@@ -4,7 +4,7 @@ import {
   CollectionRequestDto,
   EntityRequestDto,
   HttpClientService,
-} from '@eam-js/common/http';
+} from '@eam-js/core/http';
 import {
   CreateIssueDto,
   IssueDto,

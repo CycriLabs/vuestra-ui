@@ -1,6 +1,6 @@
 import { formatDate as ngFormatDate } from '@angular/common';
 import { Injectable } from '@angular/core';
-import { CollectionDto, CollectionRequestDto } from '@eam-js/common/http';
+import { CollectionDto, CollectionRequestDto } from '@eam-js/core/http';
 import { Observable } from 'rxjs';
 import { LinkComponent } from './components/link.component';
 import {

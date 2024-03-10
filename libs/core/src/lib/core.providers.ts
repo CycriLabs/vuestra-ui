@@ -1,5 +1,5 @@
 import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core';
-import { provideHttp } from '@eam-js/common/http';
+import { provideHttp } from '@eam-js/core/http';
 import { provideEffects } from '@ngrx/effects';
 import { RouterState, provideRouterStore } from '@ngrx/router-store';
 import { provideStore } from '@ngrx/store';

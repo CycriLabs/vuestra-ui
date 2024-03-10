@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { AuthFacade } from '@eam-js/auth/data-access';
-import { HttpError } from '@eam-js/common/http';
+import { HttpError } from '@eam-js/core/http';
 import { ToastModule, ToastService } from '@eam-js/components/toast';
 import { UserDto } from '@eam-js/users/api';
 import { UsersApiService } from '@eam-js/users/data-access';

@@ -1,10 +1,10 @@
 /* eslint-disable */
 export default {
-  displayName: 'common-http',
+  displayName: 'core-http',
 
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
   globals: {},
-  coverageDirectory: '../../../coverage/libs/common/http',
+  coverageDirectory: '../../../coverage/libs/core/http',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [
       'jest-preset-angular',

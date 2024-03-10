@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { AuthFacade } from '@eam-js/auth/data-access';
-import { HttpError } from '@eam-js/common/http';
+import { HttpError } from '@eam-js/core/http';
 import { CoreFacade } from '@eam-js/core';
 import { UserDto } from '@eam-js/users/api';
 import { UsersApiService } from '@eam-js/users/data-access';

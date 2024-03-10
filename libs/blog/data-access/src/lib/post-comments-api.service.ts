@@ -4,7 +4,7 @@ import {
   CollectionDto,
   CollectionRequestDto,
   HttpClientService,
-} from '@eam-js/common/http';
+} from '@eam-js/core/http';
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
