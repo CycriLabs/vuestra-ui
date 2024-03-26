@@ -36,10 +36,10 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@ag-grid-community/angular": "^31.1.1",
-    "@ag-grid-community/client-side-row-model": "^31.1.1",
-    "@ag-grid-community/infinite-row-model": "^31.1.1",
-    "@ag-grid-community/styles": "^31.1.1",
+    "@ag-grid-community/angular": "^31.2.0",
+    "@ag-grid-community/client-side-row-model": "^31.2.0",
+    "@ag-grid-community/infinite-row-model": "^31.2.0",
+    "@ag-grid-community/styles": "^31.2.0",
     "@angular/animations": "17.2.4",
     "@angular/cdk": "17.2.2",
     "@angular/common": "17.2.4",
