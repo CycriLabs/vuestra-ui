@@ -1,3 +1,21 @@
+# [0.16.0](https://github.com/CycriLabs/eam-js/compare/0.15.0...0.16.0) (2024-04-03)
+
+### Bug Fixes
+
+- **projects:** adapt inputs to allow undefined input ([c5907db](https://github.com/CycriLabs/eam-js/commit/c5907dbb46f98a763c5b1ac1f146c64954647170))
+
+### Features
+
+- bump @ag-grid-community/\* to 31.2.0 ([51490ed](https://github.com/CycriLabs/eam-js/commit/51490ed5bc529c8445b6fdffa2e8758e9ee5aa39))
+- bump @nrwl/\* to 18.1.3 ([015235d](https://github.com/CycriLabs/eam-js/commit/015235d4515a4cddc154d1459f0b1bc38af0fc7b))
+- bump @nrwl/\* to 18.2.2 ([71205b1](https://github.com/CycriLabs/eam-js/commit/71205b1545066731286338ef61047f42b4bf1302))
+- bump ngx-quill/quill to 25.1.2/2.0.0-rc.4 ([8e55cbd](https://github.com/CycriLabs/eam-js/commit/8e55cbd33a6f593975c962c59cc9ddf7c51c9af9))
+- **core:** add data-access library ([2eee2ca](https://github.com/CycriLabs/eam-js/commit/2eee2ca4ffe3d830771a8a3b66a0af49a9521ea4))
+- **core:** add environment config lib ([4f82b1b](https://github.com/CycriLabs/eam-js/commit/4f82b1b4ab656cc64863a6b93ff7b727eeee9c7b))
+- **eam-js:** add view transitions to router ([18dce3d](https://github.com/CycriLabs/eam-js/commit/18dce3d14b63ff316ff2ad3fb8bc276d6b791b36))
+- **eam-js:** extend navigation by finances ([fbfd6b5](https://github.com/CycriLabs/eam-js/commit/fbfd6b53fc6924d06cad4caade2cf80526a01b82))
+- **projects:** introduce state for projects ([18d9029](https://github.com/CycriLabs/eam-js/commit/18d902910708132da8d32730ff02847842c681c1))
+
 # [0.15.0](https://github.com/CycriLabs/eam-js/compare/0.14.0...0.15.0) (2024-03-09)
 
 ### Bug Fixes
