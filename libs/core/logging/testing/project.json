@@ -2,14 +2,14 @@
   "name": "common-logging-testing",
   "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
-  "sourceRoot": "libs/common/logging/testing/src",
+  "sourceRoot": "libs/core/logging/testing/src",
   "prefix": "eam-js",
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/common/logging/testing"],
+      "outputs": ["{workspaceRoot}/coverage/libs/core/logging/testing"],
       "options": {
-        "jestConfig": "libs/common/logging/testing/jest.config.ts"
+        "jestConfig": "libs/core/logging/testing/jest.config.ts"
       }
     },
     "lint": {
