@@ -1,10 +1,10 @@
 /* eslint-disable */
 export default {
-  displayName: 'common-logging-testing',
+  displayName: 'core-logging-testing',
 
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
   globals: {},
-  coverageDirectory: '../../../../coverage/libs/common/logging/testing',
+  coverageDirectory: '../../../../coverage/libs/core/logging/testing',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [
       'jest-preset-angular',
