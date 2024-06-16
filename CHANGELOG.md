@@ -1,3 +1,24 @@
+# [0.17.0](https://github.com/CycriLabs/eam-js/compare/0.16.0...0.17.0) (2024-06-16)
+
+### Features
+
+- bump [@ngx-quill](https://github.com/ngx-quill) to 26.0.2 ([e123dfa](https://github.com/CycriLabs/eam-js/commit/e123dfa5ab18f837ea33858327d0e4b93eb488c3))
+- bump @/nx\* to latest ([ed4a42e](https://github.com/CycriLabs/eam-js/commit/ed4a42e11fa417c919e84d79deb1acc8962761d3))
+- bump @ag-grid-community/\* to 31.3.1 ([44b03e4](https://github.com/CycriLabs/eam-js/commit/44b03e488532ade1667665e1714d64b5578e9e71))
+- bump @ag-grid-community/\* to 31.3.2 ([adf4715](https://github.com/CycriLabs/eam-js/commit/adf471565599cab20f53eed6350c5a6e44dc1904))
+- bump @ng-select/ng-select to 13.2.0 ([a0082e6](https://github.com/CycriLabs/eam-js/commit/a0082e64c445b7e46e5e2ac42afaac7ed84270fd))
+- bump @ngrx/\* to 17.2.0 ([12939a3](https://github.com/CycriLabs/eam-js/commit/12939a303bb218b8fcc3912c8ebc72029b199802))
+- bump @ngrx/\* to 18.0.0 ([0a903f9](https://github.com/CycriLabs/eam-js/commit/0a903f9e207790c13f098cb408550c6928daad97))
+- bump @ngrx/signals to 18.0.0-rc.1 ([7df8cb8](https://github.com/CycriLabs/eam-js/commit/7df8cb8ac26de44c1498659af024c5e4e459b787))
+- bump @nrwl/\* to 19.1.0 ([ddf0b5c](https://github.com/CycriLabs/eam-js/commit/ddf0b5cd8740dc7b37a7bdc62e27e0baeea5650d))
+- bump @nx/\* to 18.3.2 ([da1a796](https://github.com/CycriLabs/eam-js/commit/da1a79637afdbe58e0c4d870e20221bcae793b96))
+- bump @nx/\* to 19.0.1 ([1e1386c](https://github.com/CycriLabs/eam-js/commit/1e1386c00ccce8af79bc856ba963109d29dbd319))
+- bump @nx/\* to 19.2.1 ([0a7fe6d](https://github.com/CycriLabs/eam-js/commit/0a7fe6de9b4101ada6a924ea4a5db2ff73a2fbb3))
+- bump ngx-quill to 25.3.2 ([013202d](https://github.com/CycriLabs/eam-js/commit/013202df84f959ca638bae10900cb3cb9225c9d0))
+- bump ngx-quill to 26.0.0 ([2aafbfc](https://github.com/CycriLabs/eam-js/commit/2aafbfc0934892ab606494a5df76d75d939a921f))
+- bump ngx-quill to 26.0.1 ([ada305a](https://github.com/CycriLabs/eam-js/commit/ada305a658eff4506f2edfc360dd271803e1b012))
+- bump ngx-toastr to 19.0.0 ([768d015](https://github.com/CycriLabs/eam-js/commit/768d015201d1c4473d0345ca87f9e69682ae1ad4))
+
 # [0.16.0](https://github.com/CycriLabs/eam-js/compare/0.15.0...0.16.0) (2024-04-03)
 
 ### Bug Fixes
