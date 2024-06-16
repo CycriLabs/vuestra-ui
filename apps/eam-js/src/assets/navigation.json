@@ -10,9 +10,19 @@
       "tooltip": "Manage your finances",
       "children": [
         {
+          "title": "Dashboard",
+          "tooltip": "Go to the financial Dashboard",
+          "url": "finances/dashboard"
+        },
+        {
           "title": "Accounts",
           "tooltip": "Manage your accounts",
           "url": "finances/accounts"
+        },
+        {
+          "title": "Transactions",
+          "tooltip": "Manage your transactions",
+          "url": "finances/transactions"
         }
       ]
     },
