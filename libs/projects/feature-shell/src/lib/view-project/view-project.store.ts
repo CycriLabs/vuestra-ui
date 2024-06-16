@@ -1,14 +1,14 @@
 import { Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
-import { HttpError } from '@eam-js/core/http';
 import { ToastService } from '@eam-js/components/toast';
 import { CoreFacade } from '@eam-js/core';
+import { HttpError } from '@eam-js/core/http';
 import { IssueDto, ProjectDto } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { defined, indicate } from '@eam-js/utilities/rxjs';
-import { ComponentStore, tapResponse } from '@ngrx/component-store';
-import { concatLatestFrom } from '@ngrx/effects';
+import { ComponentStore } from '@ngrx/component-store';
+import { concatLatestFrom, tapResponse } from '@ngrx/operators';
 import { Observable, exhaustMap, switchMap } from 'rxjs';
 
 interface State {

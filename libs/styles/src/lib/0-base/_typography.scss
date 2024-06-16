@@ -1,6 +1,6 @@
 @use '@angular/material' as mat;
 
-$app-typography: mat.define-legacy-typography-config(
+$app-typography: mat.m2-define-legacy-typography-config(
   $font-family:
     'Roboto, "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif',
 );
@@ -8,11 +8,11 @@ $app-typography: mat.define-legacy-typography-config(
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-family: mat.font-family($app-typography);
+  font-family: mat.m2-font-family($app-typography);
 }
 
 button {
-  font-family: mat.font-family($app-typography);
+  font-family: mat.m2-font-family($app-typography);
 }
 
 a {

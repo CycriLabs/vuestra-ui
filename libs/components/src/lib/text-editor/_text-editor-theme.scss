@@ -6,9 +6,9 @@
   $warn: map.get($theme, warn);
   $foreground: map.get($theme, foreground);
   $background: map.get($theme, background);
-  $warn-color: mat.get-color-from-palette($warn, text);
+  $warn-color: mat.m2-get-color-from-palette($warn, text);
 
-  $label-color: mat.get-color-from-palette($foreground, secondary-text);
+  $label-color: mat.m2-get-color-from-palette($foreground, secondary-text);
 
   .eamx-text-editor {
     &.ng-invalid.ng-touched {
@@ -25,11 +25,11 @@
     .ql-snow.ql-toolbar {
       .ql-stroke,
       .ql-fill {
-        stroke: mat.get-color-from-palette($primary);
+        stroke: mat.m2-get-color-from-palette($primary);
       }
 
       .ql-picker {
-        color: mat.get-color-from-palette($primary);
+        color: mat.m2-get-color-from-palette($primary);
       }
     }
 
@@ -47,7 +47,7 @@
     .ql-snow .ql-toolbar .ql-picker-item:hover,
     .ql-snow.ql-toolbar .ql-picker-item.ql-selected,
     .ql-snow .ql-toolbar .ql-picker-item.ql-selected {
-      color: mat.get-color-from-palette($primary);
+      color: mat.m2-get-color-from-palette($primary);
     }
 
     .ql-snow.ql-toolbar button:hover .ql-stroke,
@@ -78,7 +78,7 @@
     .ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke-miter,
     .ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke-miter,
     .ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke-miter {
-      stroke: mat.get-color-from-palette($primary);
+      stroke: mat.m2-get-color-from-palette($primary);
     }
 
     .ql-snow.ql-toolbar button:hover .ql-fill,
@@ -109,7 +109,7 @@
     .ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke.ql-fill,
     .ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke.ql-fill,
     .ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke.ql-fill {
-      fill: mat.get-color-from-palette($primary);
+      fill: mat.m2-get-color-from-palette($primary);
     }
 
     .ql-editor.ql-blank::before {

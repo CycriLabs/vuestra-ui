@@ -10,19 +10,23 @@
   $foreground: map.get($theme, foreground);
   $is-dark-theme: map.get($theme, is-dark);
 
-  $background-color: mat.get-color-from-palette($background, background);
-  $background-color-odd: mat.get-color-from-palette($background, hover, 0.03);
+  $background-color: mat.m2-get-color-from-palette($background, background);
+  $background-color-odd: mat.m2-get-color-from-palette(
+    $background,
+    hover,
+    0.03
+  );
   $background-color-hover: if($is-dark-theme, #454545, #d9d9d9);
-  $text-color: mat.get-color-from-palette($foreground, text);
-  $border-color: mat.get-color-from-palette($foreground, divider);
+  $text-color: mat.m2-get-color-from-palette($foreground, text);
+  $border-color: mat.m2-get-color-from-palette($foreground, divider);
   $selected-row: if(
     $is-dark-theme,
-    mat.get-color-from-palette($primary, 600, 0.2),
-    mat.get-color-from-palette($primary, 50)
+    mat.m2-get-color-from-palette($primary, 600, 0.2),
+    mat.m2-get-color-from-palette($primary, 50)
   );
 
-  $primary-color: mat.get-color-from-palette($primary);
-  $accent-color: mat.get-color-from-palette($accent);
+  $primary-color: mat.m2-get-color-from-palette($primary);
+  $accent-color: mat.m2-get-color-from-palette($accent);
 
   @include ag.grid-styles(
     (

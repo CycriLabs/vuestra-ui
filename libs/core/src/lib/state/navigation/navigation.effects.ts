@@ -2,11 +2,11 @@ import { Injectable } from '@angular/core';
 import { defined } from '@eam-js/utilities/rxjs';
 import {
   Actions,
-  concatLatestFrom,
   createEffect,
   ofType,
   ROOT_EFFECTS_INIT,
 } from '@ngrx/effects';
+import { concatLatestFrom } from '@ngrx/operators';
 import { Store } from '@ngrx/store';
 import { map, tap } from 'rxjs';
 import { LocalStorageService } from '../../local-storage/local-storage.service';

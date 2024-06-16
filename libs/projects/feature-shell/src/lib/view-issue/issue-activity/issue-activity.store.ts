@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
-import { CollectionDto, HttpError } from '@eam-js/core/http';
 import { ToastService } from '@eam-js/components/toast';
 import { CoreFacade } from '@eam-js/core';
+import { CollectionDto, HttpError } from '@eam-js/core/http';
 import { IssueRevisionDto } from '@eam-js/projects/api';
 import { ProjectIssueRevisionsApiService } from '@eam-js/projects/data-access';
 import { defined } from '@eam-js/utilities/rxjs';
-import { ComponentStore, tapResponse } from '@ngrx/component-store';
+import { ComponentStore } from '@ngrx/component-store';
+import { tapResponse } from '@ngrx/operators';
 import { switchMap } from 'rxjs';
 import { ViewIssueStore } from '../view-issue.store';
 

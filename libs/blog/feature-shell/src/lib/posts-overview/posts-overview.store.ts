@@ -3,7 +3,8 @@ import { PostDto } from '@eam-js/blog/api';
 import { PostsApiService } from '@eam-js/blog/data-access';
 import { HttpError } from '@eam-js/core/http';
 import { indicate } from '@eam-js/utilities/rxjs';
-import { ComponentStore, tapResponse } from '@ngrx/component-store';
+import { ComponentStore } from '@ngrx/component-store';
+import { tapResponse } from '@ngrx/operators';
 
 interface State {
   loaded: boolean;

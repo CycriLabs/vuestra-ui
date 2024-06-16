@@ -3,11 +3,11 @@ import { CURRENT_DATE_FACTORY, DateFactory } from '@eam-js/core/time';
 import { defined } from '@eam-js/utilities/rxjs';
 import {
   Actions,
-  concatLatestFrom,
+  ROOT_EFFECTS_INIT,
   createEffect,
   ofType,
-  ROOT_EFFECTS_INIT,
 } from '@ngrx/effects';
+import { concatLatestFrom } from '@ngrx/operators';
 import { Store } from '@ngrx/store';
 import { map, switchMap, tap } from 'rxjs';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
@@ -18,7 +18,7 @@ import {
   actionSettingsChangeNightTheme,
   actionSettingsChangeTheme,
 } from './settings.actions';
-import { selectSettingsState, SettingsState } from './settings.reducer';
+import { SettingsState, selectSettingsState } from './settings.reducer';
 import { selectEffectiveTheme, selectIsNightHour } from './settings.selectors';
 
 @Injectable()

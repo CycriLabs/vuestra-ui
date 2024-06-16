@@ -8,39 +8,43 @@
   $foreground: map.get($theme, foreground);
   $background: map.get($theme, background);
 
-  $placeholder: mat.get-color-from-palette(
+  $placeholder: mat.m2-get-color-from-palette(
     $foreground,
     secondary-text,
     if($is-dark-theme, 0.5, 0.42)
   );
 
-  $primary-color: mat.get-color-from-palette($primary);
-  $primary-color-text: mat.get-color-from-palette($primary, text);
-  $primary-color-fg: mat.get-color-from-palette($primary, default-contrast);
-  $warn-color: mat.get-color-from-palette($warn, text);
+  $primary-color: mat.m2-get-color-from-palette($primary);
+  $primary-color-text: mat.m2-get-color-from-palette($primary, text);
+  $primary-color-fg: mat.m2-get-color-from-palette($primary, default-contrast);
+  $warn-color: mat.m2-get-color-from-palette($warn, text);
 
-  $ng-select-default-text: mat.get-color-from-palette($foreground, text);
-  $ng-select-secondary-text: mat.get-color-from-palette(
+  $ng-select-default-text: mat.m2-get-color-from-palette($foreground, text);
+  $ng-select-secondary-text: mat.m2-get-color-from-palette(
     $foreground,
     secondary-text
   );
-  $ng-select-secondary-light-text: mat.get-color-from-palette(
+  $ng-select-secondary-light-text: mat.m2-get-color-from-palette(
     $foreground,
     secondary-text,
     0.8
   );
-  $ng-select-disabled-text: mat.get-color-from-palette(
+  $ng-select-disabled-text: mat.m2-get-color-from-palette(
     $foreground,
     disabled-text
   );
-  $ng-select-divider: mat.get-color-from-palette(
+  $ng-select-divider: mat.m2-get-color-from-palette(
     $foreground,
     divider,
     if($is-dark-theme, 0.7, 0.42)
   );
-  $ng-select-bg: mat.get-color-from-palette($background, card);
-  $ng-select-bg-hover: mat.get-color-from-palette($background, hover);
-  $ng-select-bg-selected: mat.get-color-from-palette($background, hover, 0.12);
+  $ng-select-bg: mat.m2-get-color-from-palette($background, card);
+  $ng-select-bg-hover: mat.m2-get-color-from-palette($background, hover);
+  $ng-select-bg-selected: mat.m2-get-color-from-palette(
+    $background,
+    hover,
+    0.12
+  );
 
   eamx-select {
     &.ng-invalid.ng-touched .ng-select-container {
