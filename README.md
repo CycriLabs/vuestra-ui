@@ -10,11 +10,11 @@ HR & CR management.
 
 **IMPORTANT:**
 If you want to contribute to this repository, checkout the documentation on the
-workflows in [CONTRIBUTING.md](CONTRIBUTING.md) for more information.
+workflows in [CONTRIBUTING.md](.github/CONTRIBUTING.md) for more information.
 
 ### Running the Application
 
-All app are built and tested with NodeJS 18.x. It is recommended to run each of
+All app are built and tested with Node.js 20.x. It is recommended to run each of
 them with same version.
 
 The application is backed by Keycloak for identity & authentication management.
@@ -38,7 +38,7 @@ npm start
 
 ## Building
 
-The frontend can be build for in development and production mode. For
+The frontend can be built for in development and production mode. For
 development mode, the following command must be executed:
 
 ```
@@ -52,13 +52,13 @@ npx nx build --prod
 ```
 
 The application ships with a Dockerfile to build a Docker image. The image can
-be build with the following command:
+be built with the following command:
 
 ```
 docker build -t eam-js .
 ```
 
-Afterwards, the image can be started with the following command:
+Afterward, the image can be started with the following command:
 
 ```
 docker run -p 80:80 eam-js
