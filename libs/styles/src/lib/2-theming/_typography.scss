@@ -20,6 +20,22 @@
     &-warn {
       color: mat.m2-get-color-from-palette($warn);
     }
+
+    &-success {
+      color: c.$green;
+    }
+
+    &-positive {
+      color: c.$green;
+    }
+
+    &-red {
+      color: c.$darkred;
+    }
+
+    &-negative {
+      color: c.$darkred;
+    }
   }
 
   a {

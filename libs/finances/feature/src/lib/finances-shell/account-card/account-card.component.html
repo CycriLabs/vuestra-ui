@@ -1,0 +1,16 @@
+<a
+  class="d-flex flex-row align-items-center"
+  [routerLink]="['./accounts', account().id]"
+>
+  <div class="mr-2">
+    <eamx-avatar [label]="account().name" shape="circle"></eamx-avatar>
+  </div>
+
+  <div class="d-flex flex-column flex-grow-1">
+    <div class="d-flex justify-content-space-between">
+      <p class="mat-body-strong">{{ account().name }}</p>
+      <p class="mat-small">{{ account().status }}</p>
+    </div>
+    <p>{{ account().description }}</p>
+  </div>
+</a>
