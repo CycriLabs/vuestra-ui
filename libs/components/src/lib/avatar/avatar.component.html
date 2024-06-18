@@ -1,18 +1,12 @@
 <div [ngClass]="containerClasses" [class]="styleClass" [ngStyle]="style">
   <ng-content></ng-content>
-  <span *ngIf="label; else iconTemplate" class="avatar-text">
-    {{ label }}
-  </span>
-
-  <ng-template #iconTemplate>
-    <span
-      *ngIf="icon; else imageTemplate"
-      [class]="icon"
-      [ngClass]="'avatar-icon'"
-    ></span>
-  </ng-template>
-
-  <ng-template #imageTemplate>
-    <img [src]="image" *ngIf="image" />
-  </ng-template>
+  @if (label) {
+    <span class="avatar-text">
+      {{ label }}
+    </span>
+  } @else if (icon) {
+    <span [class]="icon" [ngClass]="'avatar-icon'"></span>
+  } @else if (image) {
+    <img [src]="image" />
+  }
 </div>

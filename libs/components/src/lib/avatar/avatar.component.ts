@@ -1,6 +1,9 @@
+import { NgClass, NgStyle } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 @Component({
+  standalone: true,
+  imports: [NgClass, NgStyle],
   selector: 'eamx-avatar',
   templateUrl: 'avatar.component.html',
   styleUrls: ['avatar.component.scss'],

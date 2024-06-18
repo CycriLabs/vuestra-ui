@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { AvatarModule } from '@eam-js/components/avatar';
+import { AvatarComponent } from '@eam-js/components/avatar';
 import { UserDto } from '@eam-js/users/api';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, AvatarModule],
+  imports: [CommonModule, AvatarComponent],
   selector: 'user-avatar',
   templateUrl: './user-avatar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

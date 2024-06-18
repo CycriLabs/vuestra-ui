@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { RouterModule } from '@angular/router';
 import { PostDto } from '@eam-js/blog/api';
-import { AvatarModule } from '@eam-js/components/avatar';
+import { AvatarComponent } from '@eam-js/components/avatar';
 import { TruncatePipe } from '@eam-js/components/truncate';
 
 @Component({
@@ -15,7 +15,7 @@ import { TruncatePipe } from '@eam-js/components/truncate';
     RouterModule,
     MatButtonModule,
     MatCardModule,
-    AvatarModule,
+    AvatarComponent,
     TruncatePipe,
   ],
   templateUrl: './post-preview.component.html',

@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvatarModule } from '@eam-js/components/avatar';
+import { AvatarComponent } from '@eam-js/components/avatar';
 import { AccountDto } from '@eam-js/finances/api';
 
 @Component({
   standalone: true,
-  imports: [RouterLink, AvatarModule],
+  imports: [RouterLink, AvatarComponent],
   selector: 'account-card',
   template: `
     <a class="d-flex flex-row" [routerLink]="['./accounts', account().id]">
