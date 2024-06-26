@@ -1,8 +1,25 @@
 @use 'ngx-toastr/toastr';
 @use '@angular/material' as mat;
 @use 'mixins';
-@use 'deeppurple-amber';
+@use './theme-config';
 @use './0-base/base-dir';
 @use './1-layouts/layouts-dir';
 
+$theme: mat.define-theme(
+  (
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+  )
+);
+
+// Include material core styles.
 @include mat.core();
+//@include mat.color-variants-backwards-compatibility($theme);
+@include theme-config.theme($theme);
+
+:root {
+  @include mat.all-component-themes($theme);
+}

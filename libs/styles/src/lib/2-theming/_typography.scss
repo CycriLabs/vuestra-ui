@@ -3,22 +3,23 @@
 @use '../constants' as c;
 
 @mixin theme($theme) {
-  $is-dark-theme: map.get($theme, is-dark);
-  $primary: map.get($theme, primary);
-  $accent: map.get($theme, accent);
-  $warn: map.get($theme, warn);
+  $is-dark-theme: mat.get-theme-type($theme) == dark;
+
+  $primary: mat.get-theme-color($theme, primary);
+  $accent: mat.get-theme-color($theme, secondary);
+  $warn: mat.get-theme-color($theme, error);
 
   .mat-text {
     &-primary {
-      color: mat.m2-get-color-from-palette($primary);
+      color: $primary;
     }
 
     &-accent {
-      color: mat.m2-get-color-from-palette($accent);
+      color: $accent;
     }
 
     &-warn {
-      color: mat.m2-get-color-from-palette($warn);
+      color: $warn;
     }
 
     &-success {
@@ -39,12 +40,12 @@
   }
 
   a {
-    color: mat.m2-get-color-from-palette($primary);
+    color: $primary;
   }
 
   .app-toolbar a,
   .app-toolbar .nav-title {
-    color: mat.m2-get-color-from-palette($primary, default-contrast);
+    color: mat.get-theme-color($theme, primary, 40);
   }
 
   .text-muted {

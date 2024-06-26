@@ -2,8 +2,6 @@
 @use '@angular/material' as mat;
 
 @mixin theme($theme) {
-  $primary: map.get($theme, primary);
-
   .eamx-loading-button.mat-button-base {
     color: transparent !important;
 
@@ -17,7 +15,7 @@
       margin-top: -10px;
       margin-left: -10px;
       border-radius: 50%;
-      border: 2px solid mat.m2-get-color-from-palette($primary);
+      border: 2px solid mat.get-theme-color($theme, primary);
       border-top-color: transparent;
       animation: spinner 0.8s linear infinite;
     }

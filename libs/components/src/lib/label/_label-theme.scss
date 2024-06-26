@@ -2,28 +2,22 @@
 @use '@angular/material' as mat;
 
 @mixin theme($theme) {
-  $primary: map.get($theme, primary);
-  $accent: map.get($theme, accent);
-  $warn: map.get($theme, warn);
-  $background: map.get($theme, background);
-  $foreground: map.get($theme, foreground);
-
   .eamx-label {
     color: inherit;
 
     &.mat-primary {
-      background-color: mat.m2-get-color-from-palette($primary);
-      color: mat.m2-get-color-from-palette($primary, default-contrast);
+      background-color: mat.get-theme-color($theme, primary);
+      color: mat.get-theme-color($theme, on-primary);
     }
 
     &.mat-accent {
-      background-color: mat.m2-get-color-from-palette($accent);
-      color: mat.m2-get-color-from-palette($accent, default-contrast);
+      background-color: mat.get-theme-color($theme, secondary);
+      color: mat.get-theme-color($theme, on-secondary);
     }
 
     &.mat-warn {
-      background-color: mat.m2-get-color-from-palette($warn);
-      color: mat.m2-get-color-from-palette($warn, default-contrast);
+      background-color: mat.get-theme-color($theme, error);
+      color: mat.get-theme-color($theme, on-error);
     }
   }
 }
