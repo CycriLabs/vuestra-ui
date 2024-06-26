@@ -3,30 +3,24 @@
 @use '@ag-grid-community/styles' as ag;
 
 @mixin theme($theme) {
-  $primary: map.get($theme, primary);
-  $accent: map.get($theme, accent);
-  $warn: map.get($theme, warn);
-  $background: map.get($theme, background);
-  $foreground: map.get($theme, foreground);
-  $is-dark-theme: map.get($theme, is-dark);
+  $is-dark-theme: mat.get-theme-type($theme) == dark;
 
-  $background-color: mat.m2-get-color-from-palette($background, background);
-  $background-color-odd: mat.m2-get-color-from-palette(
-    $background,
-    hover,
+  $background-color: mat.get-theme-color($theme, primary-container);
+  $background-color-odd: rgba(
+    mat.get-theme-color($theme, inverse-on-surface),
     0.03
   );
   $background-color-hover: if($is-dark-theme, #454545, #d9d9d9);
-  $text-color: mat.m2-get-color-from-palette($foreground, text);
-  $border-color: mat.m2-get-color-from-palette($foreground, divider);
+  $text-color: mat.get-theme-color($theme, on-surface);
+  $border-color: mat.get-theme-color($theme, outline);
   $selected-row: if(
     $is-dark-theme,
-    mat.m2-get-color-from-palette($primary, 600, 0.2),
-    mat.m2-get-color-from-palette($primary, 50)
+    rgba(mat.get-theme-color($theme, primary, 60), 0.2),
+    mat.get-theme-color($theme, primary, 50)
   );
 
-  $primary-color: mat.m2-get-color-from-palette($primary);
-  $accent-color: mat.m2-get-color-from-palette($accent);
+  $primary-color: mat.get-theme-color($theme, primary);
+  $accent-color: mat.get-theme-color($theme, secondary);
 
   @include ag.grid-styles(
     (

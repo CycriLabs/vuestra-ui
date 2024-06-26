@@ -2,48 +2,34 @@
 @use '@angular/material' as mat;
 
 @mixin theme($theme) {
-  $is-dark-theme: map.get($theme, is-dark);
-  $primary: map.get($theme, primary);
-  $warn: map.get($theme, warn);
-  $foreground: map.get($theme, foreground);
-  $background: map.get($theme, background);
+  $is-dark-theme: mat.get-theme-type($theme) == dark;
 
-  $placeholder: mat.m2-get-color-from-palette(
-    $foreground,
-    secondary-text,
+  $placeholder: rgba(
+    mat.get-theme-color($theme, secondary),
     if($is-dark-theme, 0.5, 0.42)
   );
 
-  $primary-color: mat.m2-get-color-from-palette($primary);
-  $primary-color-text: mat.m2-get-color-from-palette($primary, text);
-  $primary-color-fg: mat.m2-get-color-from-palette($primary, default-contrast);
-  $warn-color: mat.m2-get-color-from-palette($warn, text);
+  $primary-color: mat.get-theme-color($theme, primary);
+  $primary-color-text: mat.get-theme-color($theme, on-primary);
+  $primary-color-fg: mat.get-theme-color($theme, inverse-primary);
+  $warn-color: mat.get-theme-color($theme, error);
 
-  $ng-select-default-text: mat.m2-get-color-from-palette($foreground, text);
-  $ng-select-secondary-text: mat.m2-get-color-from-palette(
-    $foreground,
-    secondary-text
-  );
-  $ng-select-secondary-light-text: mat.m2-get-color-from-palette(
-    $foreground,
-    secondary-text,
+  $ng-select-default-text: mat.get-theme-color($theme, on-surface);
+  $ng-select-secondary-text: mat.get-theme-color($theme, on-surface-variant);
+  $ng-select-secondary-light-text: rgba(
+    mat.get-theme-color($theme, on-secondary),
     0.8
   );
-  $ng-select-disabled-text: mat.m2-get-color-from-palette(
-    $foreground,
-    disabled-text
-  );
-  $ng-select-divider: mat.m2-get-color-from-palette(
-    $foreground,
-    divider,
+  $ng-select-disabled-text: mat.get-theme-color($theme, inverse-surface);
+  $ng-select-divider: rgba(
+    mat.get-theme-color($theme, outline),
     if($is-dark-theme, 0.7, 0.42)
   );
-  $ng-select-bg: mat.m2-get-color-from-palette($background, card);
-  $ng-select-bg-hover: mat.m2-get-color-from-palette($background, hover);
-  $ng-select-bg-selected: mat.m2-get-color-from-palette(
-    $background,
-    hover,
-    0.12
+  $ng-select-bg: mat.get-theme-color($theme, primary-container);
+  $ng-select-bg-hover: mat.get-theme-color($theme, inverse-on-surface);
+  $ng-select-bg-selected: rgba(
+    mat.get-theme-color($theme, inverse-on-surface),
+    0.03
   );
 
   eamx-select {

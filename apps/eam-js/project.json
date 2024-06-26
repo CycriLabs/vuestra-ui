@@ -16,24 +16,31 @@
         "inlineStyleLanguage": "scss",
         "assets": ["apps/eam-js/src/favicon.ico", "apps/eam-js/src/assets"],
         "styles": [
-          "node_modules/modern-normalize/modern-normalize.css",
-          "node_modules/material-design-icons-iconfont/dist/material-design-icons.css",
-          "libs/styles/src/utilities.scss",
-          "libs/styles/src/styles.scss",
+          { "input": "node_modules/modern-normalize/modern-normalize.css" },
           {
-            "bundleName": "pink-bluegrey",
-            "input": "libs/styles/src/lib/pink-bluegrey.scss",
-            "inject": false
+            "input": "node_modules/material-design-icons-iconfont/dist/material-design-icons.css"
+          },
+          { "input": "libs/styles/src/utilities.scss" },
+          { "input": "libs/styles/src/styles.scss" },
+          {
+            "inject": false,
+            "input": "libs/styles/src/lib/themes/magenta-violet.scss",
+            "bundleName": "magenta-violet"
           },
           {
-            "bundleName": "indigo-pink",
-            "input": "libs/styles/src/lib/indigo-pink.scss",
-            "inject": false
+            "inject": false,
+            "input": "libs/styles/src/lib/themes/rose-red.scss",
+            "bundleName": "rose-red"
           },
           {
-            "bundleName": "purple-green",
-            "input": "libs/styles/src/lib/purple-green.scss",
-            "inject": false
+            "inject": false,
+            "input": "libs/styles/src/lib/themes/azure-blue.scss",
+            "bundleName": "azure-blue"
+          },
+          {
+            "inject": false,
+            "input": "libs/styles/src/lib/themes/cyan-orange.scss",
+            "bundleName": "cyan-orange"
           }
         ],
         "stylePreprocessorOptions": {

@@ -2,13 +2,9 @@
 @use '@angular/material' as mat;
 
 @mixin theme($theme) {
-  $primary: map.get($theme, primary);
-  $warn: map.get($theme, warn);
-  $foreground: map.get($theme, foreground);
-  $background: map.get($theme, background);
-  $warn-color: mat.m2-get-color-from-palette($warn, text);
-
-  $label-color: mat.m2-get-color-from-palette($foreground, secondary-text);
+  $primary: mat.get-theme-color($theme, primary);
+  $warn-color: mat.get-theme-color($theme, error);
+  $label-color: mat.get-theme-color($theme, on-surface);
 
   .eamx-text-editor {
     &.ng-invalid.ng-touched {
@@ -25,11 +21,11 @@
     .ql-snow.ql-toolbar {
       .ql-stroke,
       .ql-fill {
-        stroke: mat.m2-get-color-from-palette($primary);
+        stroke: $primary;
       }
 
       .ql-picker {
-        color: mat.m2-get-color-from-palette($primary);
+        color: $primary;
       }
     }
 
@@ -47,7 +43,7 @@
     .ql-snow .ql-toolbar .ql-picker-item:hover,
     .ql-snow.ql-toolbar .ql-picker-item.ql-selected,
     .ql-snow .ql-toolbar .ql-picker-item.ql-selected {
-      color: mat.m2-get-color-from-palette($primary);
+      color: $primary;
     }
 
     .ql-snow.ql-toolbar button:hover .ql-stroke,
@@ -78,7 +74,7 @@
     .ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke-miter,
     .ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke-miter,
     .ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke-miter {
-      stroke: mat.m2-get-color-from-palette($primary);
+      stroke: $primary;
     }
 
     .ql-snow.ql-toolbar button:hover .ql-fill,
@@ -109,7 +105,7 @@
     .ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke.ql-fill,
     .ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke.ql-fill,
     .ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke.ql-fill {
-      fill: mat.m2-get-color-from-palette($primary);
+      fill: $primary;
     }
 
     .ql-editor.ql-blank::before {
