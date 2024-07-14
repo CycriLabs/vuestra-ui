@@ -10,7 +10,11 @@ import {
   withMethods,
   withState,
 } from '@ngrx/signals';
-import { setAllEntities, withEntities } from '@ngrx/signals/entities';
+import {
+  SelectEntityId,
+  setAllEntities,
+  withEntities,
+} from '@ngrx/signals/entities';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { pipe, switchMap } from 'rxjs';
 
@@ -21,6 +25,8 @@ interface OverviewState {
 const initialState: OverviewState = {
   search: '',
 };
+
+const selectId: SelectEntityId<AccountDto> = account => account.id;
 
 export const AccountsStore = signalStore(
   withEntities<AccountDto>(),
@@ -43,10 +49,7 @@ export const AccountsStore = signalStore(
           service.read({}).pipe(
             tapResponse({
               next: accounts =>
-                patchState(
-                  store,
-                  setAllEntities(accounts.data, { idKey: 'id' })
-                ),
+                patchState(store, setAllEntities(accounts.data, { selectId })),
               error: ({ error }) => {},
             })
           )

@@ -9,7 +9,11 @@ import {
   withMethods,
   withState,
 } from '@ngrx/signals';
-import { setAllEntities, withEntities } from '@ngrx/signals/entities';
+import {
+  SelectEntityId,
+  setAllEntities,
+  withEntities,
+} from '@ngrx/signals/entities';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { pipe, switchMap } from 'rxjs';
 
@@ -20,6 +24,9 @@ interface TransactionsOverviewState {
 const initialState: TransactionsOverviewState = {
   totalCount: 0,
 };
+
+const selectId: SelectEntityId<TransactionDto> = transaction =>
+  transaction.created;
 
 export const TransactionsStore = signalStore(
   withEntities<TransactionDto>(),
@@ -33,7 +40,7 @@ export const TransactionsStore = signalStore(
               next: transactions => {
                 patchState(
                   store,
-                  setAllEntities(transactions.data, { idKey: 'created' })
+                  setAllEntities(transactions.data, { selectId })
                 );
                 patchState(store, () => ({
                   totalCount: transactions.meta.totalCount,
