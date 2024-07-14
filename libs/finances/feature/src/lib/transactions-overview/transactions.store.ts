@@ -25,8 +25,7 @@ const initialState: TransactionsOverviewState = {
   totalCount: 0,
 };
 
-const selectId: SelectEntityId<TransactionDto> = transaction =>
-  transaction.created;
+const selectId: SelectEntityId<TransactionDto> = transaction => transaction.id;
 
 export const TransactionsStore = signalStore(
   withEntities<TransactionDto>(),

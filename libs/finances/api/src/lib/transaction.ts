@@ -9,6 +9,7 @@ export const TransactionTypeNames = {
 };
 
 export interface TransactionItemDto {
+  id: string;
   category: string;
   description: string;
   amount: number;
@@ -18,6 +19,7 @@ export interface TransactionItemDto {
 }
 
 export interface TransactionDto {
+  id: string;
   type: TransactionType;
   category: string;
   description?: string;
