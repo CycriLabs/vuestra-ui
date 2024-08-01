@@ -11,4 +11,9 @@
 
 .app-sidenav-container {
   flex: 1;
+
+  mat-sidenav {
+    --mat-sidenav-container-shape: 0px;
+    width: 261px;
+  }
 }
