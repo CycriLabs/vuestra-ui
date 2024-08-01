@@ -7,24 +7,24 @@ export interface Theme {
 
 export const THEMES: Theme[] = [
   {
-    name: 'deeppurple-amber',
-    displayName: 'Deep Purple & Amber',
+    name: 'azure-blue',
+    displayName: 'Azure & Blue',
     isDefault: true,
     isDark: false,
   },
   {
-    name: 'indigo-pink',
-    displayName: 'Indigo & Pink',
+    name: 'cyan-orange',
+    displayName: 'Cyan & Orange',
+    isDark: true,
+  },
+  {
+    name: 'magenta-violet',
+    displayName: 'Magenta & Violet',
+    isDark: true,
+  },
+  {
+    name: 'rose-red',
+    displayName: 'Rose & Red',
     isDark: false,
-  },
-  {
-    name: 'pink-bluegrey',
-    displayName: 'Pink & Blue-grey',
-    isDark: true,
-  },
-  {
-    name: 'purple-green',
-    displayName: 'Purple & Green',
-    isDark: true,
   },
 ];
