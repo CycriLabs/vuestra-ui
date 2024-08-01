@@ -1,5 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  Input,
+} from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { UserDto } from '@eam-js/users/api';
 import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
@@ -12,6 +17,6 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserAvatarInfoComponent {
-  @Input({ required: true }) user: UserDto | null = null;
-  @Input() size: 's' | 'm' | 'l' | 'xl' = 'm';
+  user = input.required<UserDto | null>();
+  size = input<'s' | 'm' | 'l' | 'xl'>('m');
 }

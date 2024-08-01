@@ -1,7 +1,9 @@
-<user-avatar-info [user]="user"></user-avatar-info>
+<user-avatar-info [user]="user()"></user-avatar-info>
 
-<div *ngIf="user && user.id > 0" class="text-end">
-  <button mat-stroked-button color="primary" (click)="openProfile()">
-    View Profile
-  </button>
-</div>
+@if (user() && user()!.id > 0) {
+  <div class="text-end">
+    <button mat-stroked-button color="primary" (click)="openProfile()">
+      View Profile
+    </button>
+  </div>
+}

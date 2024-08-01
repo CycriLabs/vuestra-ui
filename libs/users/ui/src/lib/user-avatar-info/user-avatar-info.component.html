@@ -1,18 +1,16 @@
 <div class="d-flex align-items-center">
-  <user-avatar
-    class="d-block"
-    shape="circle"
-    [size]="size"
-    [user]="user"
-  ></user-avatar>
+  <user-avatar class="d-block" [size]="size()" [user]="user()"></user-avatar>
+
+  {{ user() }}
 
   <div class="ml-3">
     <h2 class="mat-h2 m-0">
-      {{ user?.name }}
-      <span class="mat-small text-muted">{{ user?.fullName }}</span>
+      {{ user()?.name }}
+      <span class="mat-small text-muted">{{ user()?.fullName }}</span>
     </h2>
-    <span *ngIf="user?.location" class="d-flex align-items-center mat-small">
-      <mat-icon>location_pin</mat-icon> {{ user?.location }}
+    <span *ngIf="user()?.location" class="d-flex align-items-center mat-small">
+      <mat-icon>location_pin</mat-icon>
+      {{ user()?.location }}
     </span>
   </div>
 </div>

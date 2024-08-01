@@ -1,7 +1,7 @@
 <eamx-avatar
   class="d-flex"
   shape="circle"
-  [size]="size"
-  [label]="!user?.avatar ? (user?.name?.[0] | uppercase)! : undefined"
-  [image]="imageUrl"
+  [size]="size()"
+  [label]="label()"
+  [image]="imageUrl()"
 ></eamx-avatar>
