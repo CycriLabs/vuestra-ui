@@ -1,15 +1,16 @@
 import { DATE_PIPE_DEFAULT_OPTIONS } from '@angular/common';
 import {
   EnvironmentProviders,
-  Provider,
   inject,
   isDevMode,
+  Provider,
 } from '@angular/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
+import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import {
-  TitleStrategy,
   provideRouter,
+  TitleStrategy,
   withViewTransitions,
 } from '@angular/router';
 import { provideAuth } from '@eam-js/auth/data-access';
@@ -23,8 +24,21 @@ import { environment } from '../environments/environment';
 import { appRoutes } from './app.routes';
 import { TranslocoHttpLoader } from './transloco-loader';
 
+// check if the user prefers reduced motion and disable animations accordingly
+const prefersReducedMotion =
+  typeof matchMedia === 'function'
+    ? matchMedia('(prefers-reduced-motion)').matches
+    : false;
+const animationsProvider = prefersReducedMotion
+  ? provideNoopAnimations()
+  : provideAnimationsAsync();
+const routerFeatures = [];
+if (!prefersReducedMotion) {
+  routerFeatures.push(withViewTransitions());
+}
+
 export const appProviders: Array<Provider | EnvironmentProviders> = [
-  provideAnimationsAsync(),
+  animationsProvider,
   provideLogging({
     // TODO: should be set via config
     level: LoggingLevel.trace,
@@ -42,7 +56,7 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
     loader: TranslocoHttpLoader,
   }),
   provideToast(),
-  provideRouter(appRoutes, withViewTransitions()),
+  provideRouter(appRoutes, ...routerFeatures),
   { provide: TitleStrategy, useClass: AppTitleStrategy },
   {
     provide: BASE_URI,
@@ -66,7 +80,7 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
 // These parts were included in the app-module:
 /**
  *     ErrorsModule,
-    // TODO: should be in lazy loaded modules, but not working for the momement
-    // see https://github.com/ng-select/ng-select/issues/1464 for details
-    SelectModule,
+ // TODO: should be in lazy loaded modules, but not working for the momement
+ // see https://github.com/ng-select/ng-select/issues/1464 for details
+ SelectModule,
  */
