@@ -22,6 +22,7 @@ import {
 } from '@eam-js/components/navigation';
 import { WINDOW_TOKEN } from '@eam-js/core';
 import { LoggedInUserMenuComponent } from '@eam-js/users/ui';
+import { UserDto } from '@eam-js/users/api';
 
 @Component({
   standalone: true,
@@ -41,7 +42,9 @@ import { LoggedInUserMenuComponent } from '@eam-js/users/ui';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppShellComponent implements OnInit {
-  user = toSignal(this.authFacade.user$, { initialValue: null });
+  user = toSignal<UserDto | null>(this.authFacade.user$, {
+    initialValue: null,
+  });
   isSidenavOpen = toSignal(this.navigationFacade.isSidenavOpen$, {
     initialValue: true,
   });

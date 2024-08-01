@@ -1,13 +1,14 @@
-<button mat-icon-button *ngIf="!loggedIn" (click)="signIn.emit()">
-  <mat-icon>lock</mat-icon>
-</button>
-
-<user-avatar
-  *ngIf="loggedIn"
-  class="cursor-pointer"
-  [user]="user"
-  [matMenuTriggerFor]="menu"
-></user-avatar>
+@if (loggedIn()) {
+  <user-avatar
+    class="cursor-pointer"
+    [user]="user()"
+    [matMenuTriggerFor]="menu"
+  ></user-avatar>
+} @else {
+  <button mat-icon-button (click)="signIn.emit()">
+    <mat-icon>lock</mat-icon>
+  </button>
+}
 
 <mat-menu #menu="matMenu">
   <button mat-menu-item [routerLink]="['users/profiles']">

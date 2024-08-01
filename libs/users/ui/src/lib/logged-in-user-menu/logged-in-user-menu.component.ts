@@ -2,9 +2,9 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
+  computed,
+  input,
+  output,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -27,17 +27,14 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
   ],
   selector: 'logged-in-user-menu',
   templateUrl: './logged-in-user-menu.component.html',
-  styleUrls: ['./logged-in-user-menu.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-flex' },
 })
 export class LoggedInUserMenuComponent {
-  @Input({ required: true }) user: UserDto | null = null;
+  user = input.required<UserDto | null>();
 
-  @Output() signIn = new EventEmitter<void>();
-  @Output() signOut = new EventEmitter<void>();
+  signIn = output<void>();
+  signOut = output<void>();
 
-  get loggedIn() {
-    return !!this.user;
-  }
+  loggedIn = computed(() => !!this.user());
 }
