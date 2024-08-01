@@ -1,5 +1,7 @@
+@use 'toolbar';
 @use 'typography';
 
 @mixin theme($theme) {
+  @include toolbar.theme($theme);
   @include typography.theme($theme);
 }
