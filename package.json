@@ -33,7 +33,7 @@
     "update": "nx migrate latest",
     "update:check": "ng update",
     "dep-graph": "nx dep-graph",
-    "prepare": "husky install"
+    "prepare": "husky || true"
   },
   "dependencies": {
     "@ag-grid-community/angular": "^32.0.2",
