@@ -55,7 +55,6 @@ export const TransactionsStore = signalStore(
   withHooks({
     onInit: store => {
       store.load();
-      console.log('calld');
     },
   })
 );
