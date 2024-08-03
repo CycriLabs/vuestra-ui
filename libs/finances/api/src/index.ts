@@ -1,3 +1,4 @@
+export { CreateAccountDto } from './lib/create-account';
 export { AccountDto } from './lib/account';
 export { AccountStatus, AccountStatusNames } from './lib/account-status';
 export { AccountsApi } from './lib/accounts-api';
