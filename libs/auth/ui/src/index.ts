@@ -1,1 +1,1 @@
-export { SignInFormModule } from './lib/sign-in-form/sign-in-form.module';
+export { SignInFormComponent } from './lib/sign-in-form/sign-in-form.component';

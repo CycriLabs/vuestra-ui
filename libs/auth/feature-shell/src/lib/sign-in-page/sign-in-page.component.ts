@@ -2,16 +2,16 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { SignInData } from '@eam-js/auth/api';
 import { AuthFacade } from '@eam-js/auth/data-access';
-import { SignInFormModule } from '@eam-js/auth/ui';
+import { SignInFormComponent } from '@eam-js/auth/ui';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, SignInFormModule],
+  imports: [CommonModule, SignInFormComponent],
   selector: 'sign-in-page',
   templateUrl: './sign-in-page.component.html',
   styleUrls: ['./sign-in-page.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'p-3' },
+  host: { class: 'd-flex align-items-center justify-content-center' },
 })
 export class SignInPageComponent {
   loading$ = this.authFacade.loading$;

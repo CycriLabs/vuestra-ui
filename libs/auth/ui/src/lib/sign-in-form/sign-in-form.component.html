@@ -4,15 +4,18 @@
   </mat-card-header>
 
   <mat-card-content>
-    <eamx-notification *ngIf="errorMessage" class="mb-3" type="error">
-      {{ errorMessage }}
-    </eamx-notification>
+    @if (errorMessage()) {
+      <eamx-notification class="mb-3" type="error">
+        {{ errorMessage() }}
+      </eamx-notification>
+    }
 
     <form class="w-100" [formGroup]="form" (ngSubmit)="onSubmit()">
       <mat-form-field class="w-100">
         <input
           matInput
           eamxAutofocus
+          autocomplete="username"
           type="text"
           formControlName="username"
           placeholder="Enter your username..."
@@ -21,6 +24,7 @@
       <mat-form-field class="w-100">
         <input
           matInput
+          autocomplete="current-password"
           type="password"
           placeholder="Enter your password..."
           formControlName="password"
@@ -36,7 +40,7 @@
           mat-raised-button
           color="primary"
           type="submit"
-          [loading]="loading"
+          [loading]="loading()"
         >
           Sign In
         </button>
