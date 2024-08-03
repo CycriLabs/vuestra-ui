@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CreateCommentDto } from '@eam-js/blog/api';
 import { LetDirective, PushPipe } from '@ngrx/component';
 import { PostCardComponent } from './post-card/post-card.component';
@@ -24,16 +24,14 @@ import { ViewPostStore } from './view-post.store';
   providers: [ViewPostStore, PostCommentsStore],
 })
 export class ViewPostComponent {
-  post$ = this.postStore.entity$;
-  comments$ = this.commentsStore.entity$;
-  loading$ = this.postStore.loading$;
+  #postStore = inject(ViewPostStore);
+  #commentsStore = inject(PostCommentsStore);
 
-  constructor(
-    private readonly postStore: ViewPostStore,
-    private readonly commentsStore: PostCommentsStore
-  ) {}
+  post$ = this.#postStore.entity$;
+  comments$ = this.#commentsStore.entity$;
+  loading$ = this.#postStore.loading$;
 
   createComment(comment: CreateCommentDto) {
-    this.commentsStore.create$(comment);
+    this.#commentsStore.create$(comment);
   }
 }

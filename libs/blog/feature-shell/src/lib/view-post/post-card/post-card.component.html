@@ -1,15 +1,15 @@
 <div class="grid grid-nogutter mb-2">
   <div class="col-1 col-offset-1"></div>
   <div class="col-7">
-    <time class="d-block text-end mb-2" [attr.datetime]="post?.created">
-      {{ post?.created | date }}
+    <time class="d-block text-end mb-2" [attr.datetime]="post().created">
+      {{ post().created | date }}
     </time>
 
     <mat-divider class="mb-2"></mat-divider>
 
     <div
-      *eamxSkeleton="loading; width: 'rand'; repeat: 4; className: 'mb-1'"
-      [innerHTML]="post?.content"
+      *eamxSkeleton="loading(); width: 'rand'; repeat: 4; className: 'mb-1'"
+      [innerHTML]="post().content"
     ></div>
   </div>
 </div>

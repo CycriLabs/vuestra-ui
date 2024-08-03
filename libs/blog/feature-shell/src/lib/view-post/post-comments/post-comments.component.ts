@@ -1,10 +1,8 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
+  input,
+  output,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -20,7 +18,6 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
   selector: 'post-comments',
   standalone: true,
   imports: [
-    CommonModule,
     MatButtonModule,
     MatCardModule,
     MatDividerModule,
@@ -34,16 +31,16 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostCommentsComponent {
-  @Input({ required: true }) post: PostDto | null = null;
-  @Input() comments: CommentDto[] = [];
+  post = input.required<PostDto>();
+  comments = input<CommentDto[]>([]);
 
-  @Output() create = new EventEmitter<CreateCommentDto>();
+  create = output<CreateCommentDto>();
 
   onComment(content: string) {
-    if (this.post) {
+    if (this.post()) {
       this.create.emit({
         businessType: 'post',
-        businessIdentifier: this.post?.slug,
+        businessIdentifier: this.post()?.slug,
         content,
       });
     }

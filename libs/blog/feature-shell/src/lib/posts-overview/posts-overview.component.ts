@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { PostsListComponent } from './posts-list/posts-list.component';
 import { PostsOverviewStore } from './posts-overview.store';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   standalone: true,
@@ -13,7 +14,7 @@ import { PostsOverviewStore } from './posts-overview.store';
   providers: [PostsOverviewStore],
 })
 export class PostsOverviewComponent {
-  view$ = this.store.view$;
+  #store = inject(PostsOverviewStore);
 
-  constructor(private readonly store: PostsOverviewStore) {}
+  view = this.#store.view;
 }

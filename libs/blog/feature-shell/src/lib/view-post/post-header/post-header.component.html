@@ -1,8 +1,8 @@
 <section>
   <div class="grid grid-nogutter">
     <div class="col-9 col-offset-1">
-      <h1 *eamxSkeleton="loading; width: '200px'" class="mat-h1">
-        {{ post?.title }}
+      <h1 *eamxSkeleton="loading(); width: '200px'" class="mat-h1">
+        {{ post().title }}
       </h1>
       <!--<ul>add some labels here</ul>-->
     </div>

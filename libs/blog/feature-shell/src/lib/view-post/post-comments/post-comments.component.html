@@ -20,25 +20,27 @@
 
         <mat-divider class="my-3"></mat-divider>
 
-        <div *ngFor="let comment of comments" class="grid p-3">
-          <div class="col-fixed">
-            <user-avatar
-              [user]="{ id: -1, name: comment.creator }"
-            ></user-avatar>
-          </div>
-
-          <div class="col">
-            <div>
-              {{ comment.creator }}
-              <eamx-date-time
-                class="text-muted"
-                [date]="comment.created"
-              ></eamx-date-time>
+        @for (comment of comments(); track comment) {
+          <div class="grid p-3">
+            <div class="col-fixed">
+              <user-avatar
+                [user]="{ id: -1, name: comment.creator }"
+              ></user-avatar>
             </div>
 
-            {{ comment.content }}
+            <div class="col">
+              <div>
+                {{ comment.creator }}
+                <eamx-date-time
+                  class="text-muted"
+                  [date]="comment.created"
+                ></eamx-date-time>
+              </div>
+
+              {{ comment.content }}
+            </div>
           </div>
-        </div>
+        }
       </mat-card-content>
     </mat-card>
   </div>

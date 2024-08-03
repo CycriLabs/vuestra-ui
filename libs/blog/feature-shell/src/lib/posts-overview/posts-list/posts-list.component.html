@@ -1,5 +1,5 @@
 <eamx-view-container
-  [view]="view"
+  [view]="view()"
   [viewTmp]="viewTmp"
   [emptyTmp]="emptyTmp"
   [loadingTmp]="loadingTmp"
@@ -7,7 +7,9 @@
 >
   <ng-template #viewTmp let-v="view">
     <div class="d-flex justify-content-between flex-wrap">
-      <post-preview *ngFor="let post of v.data" [post]="post"></post-preview>
+      @for (post of v.data; track post.slug) {
+        <post-preview [post]="post"></post-preview>
+      }
     </div>
   </ng-template>
 

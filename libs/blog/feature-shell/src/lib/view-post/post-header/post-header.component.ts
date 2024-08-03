@@ -1,8 +1,8 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  Input,
-  booleanAttribute,
+  input,
 } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
 import { SkeletonModule } from '@eam-js/components/skeleton';
@@ -15,6 +15,6 @@ import { SkeletonModule } from '@eam-js/components/skeleton';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostHeaderComponent {
-  @Input({ required: true }) post: PostDto | null = null;
-  @Input({ transform: booleanAttribute }) loading = false;
+  post = input.required<PostDto>();
+  loading = input(false, { transform: booleanAttribute });
 }
