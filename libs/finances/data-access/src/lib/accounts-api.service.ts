@@ -5,11 +5,19 @@ import {
   HttpClientService,
 } from '@eam-js/core/http';
 import { Observable } from 'rxjs';
-import { AccountDto, AccountsApi } from '@eam-js/finances/api';
+import {
+  AccountDto,
+  AccountsApi,
+  CreateAccountDto,
+} from '@eam-js/finances/api';
 
 @Injectable({ providedIn: 'root' })
 export class AccountsApiService {
   constructor(private readonly http: HttpClientService) {}
+
+  create(account: CreateAccountDto): Observable<AccountDto> {
+    return this.http.post<AccountDto>(AccountsApi.accounts(), account);
+  }
 
   read(
     collectionParams: CollectionRequestDto
