@@ -1,3 +1,49 @@
+# [0.18.0](https://github.com/CycriLabs/eam-js/compare/0.17.0...0.18.0) (2024-08-14)
+
+### Bug Fixes
+
+- **finances:** adapt signal store id selectors to new api ([169dea4](https://github.com/CycriLabs/eam-js/commit/169dea49a350b8908ec2b169c26b8c95f7952376))
+- **users:** remove user object output ([4312de4](https://github.com/CycriLabs/eam-js/commit/4312de43a84f3c0433f3241cb2ec8b5724955f0a))
+
+### Features
+
+- adapt sidenav styling ([#140](https://github.com/CycriLabs/eam-js/issues/140)) ([adeaa4f](https://github.com/CycriLabs/eam-js/commit/adeaa4f299b4196c3da68d6e5113bc398d191e14))
+- adapt theme naming ([#140](https://github.com/CycriLabs/eam-js/issues/140)) ([248fc73](https://github.com/CycriLabs/eam-js/commit/248fc73649b4aabfe4f22e2e7072caf8df0d63b9))
+- adapt toolbar coloring ([#140](https://github.com/CycriLabs/eam-js/issues/140)) ([6d90f4e](https://github.com/CycriLabs/eam-js/commit/6d90f4ebe9d8b46c642c8dbcac26a0f56a166af4))
+- add additional links to finances menu ([6610a8d](https://github.com/CycriLabs/eam-js/commit/6610a8da0ebbaf716a49c0061bda9ca8d58c9fd3))
+- add app background class ([#140](https://github.com/CycriLabs/eam-js/issues/140)) ([1c6d3bb](https://github.com/CycriLabs/eam-js/commit/1c6d3bb99d06232f17fff1432a243ab68e2085ac))
+- add financial views ([#141](https://github.com/CycriLabs/eam-js/issues/141)) ([f1e4dd9](https://github.com/CycriLabs/eam-js/commit/f1e4dd92385a406f450ab4f26dea502d72f38e2c))
+- add flag to check for reduced motion ([#140](https://github.com/CycriLabs/eam-js/issues/140)) ([9790a13](https://github.com/CycriLabs/eam-js/commit/9790a13e7db5c4653fb1ed2652381b7b960c8933))
+- **auth:** modernize auth view ([e9854ae](https://github.com/CycriLabs/eam-js/commit/e9854ae5bf9e5b7dca18503f9528f8956d084568))
+- **blog:** modernize blog views ([b497f9c](https://github.com/CycriLabs/eam-js/commit/b497f9cf01ef0b50e5f7f31df8b9b82c2741970a))
+- bump @ag-grid-community/\* to 32.0.0 ([283ece9](https://github.com/CycriLabs/eam-js/commit/283ece9f2fd4a4580d9bdc68ce59b07ebd50d3f5))
+- bump @ag-grid-community/\* to 32.0.2 ([dac6ceb](https://github.com/CycriLabs/eam-js/commit/dac6cebba1f9499c91c37c496af6bd558e946367))
+- bump @ag-grid-community/\* to 32.1.0 ([cfb4f60](https://github.com/CycriLabs/eam-js/commit/cfb4f60cfd3f3fe72c991772c55d0b8967031f40))
+- bump @ng-select/ng-select to 13.3.0 ([d1d6bbc](https://github.com/CycriLabs/eam-js/commit/d1d6bbcb313d675593c06239a9010b48599a16aa))
+- bump @ng-select/ng-select to 13.4.1 ([37a6bc1](https://github.com/CycriLabs/eam-js/commit/37a6bc13e8f27075ffbb68fbbeeec9e6bcb43dab))
+- bump @ng-select/ng-select to 13.5.0 ([04a412e](https://github.com/CycriLabs/eam-js/commit/04a412e9fc3de75acc3f2bfb5bc3a5becb7cf14c))
+- bump @ng-select/ng-select to 13.7.0 ([952e0ad](https://github.com/CycriLabs/eam-js/commit/952e0ad8fd2cb56e9b6d72eda338bfe321a69df6))
+- bump @ngrx/\* to 18.0.1 ([85f86b7](https://github.com/CycriLabs/eam-js/commit/85f86b71e386f3ef5a7ae88f79e2861a9a9f4985))
+- bump @ngrx/\* to 18.0.2 ([c72c7f7](https://github.com/CycriLabs/eam-js/commit/c72c7f76b634965c068838d8417bbe4e39779166))
+- bump @ngrx/signals to 18.0.0 ([290589b](https://github.com/CycriLabs/eam-js/commit/290589bac9bf507ffd24ad5b058b9783fe463905))
+- bump @nx/\* to 19.3.2 ([cbfadee](https://github.com/CycriLabs/eam-js/commit/cbfadeee81fe4b6f5cad2d1c2aa2c8cde6f9ff71))
+- bump @nx/\* to 19.4.1 ([ab88846](https://github.com/CycriLabs/eam-js/commit/ab8884605ebe341da9d679d29a3e726bfc540669))
+- bump @nx/\* to 19.5.3 ([b6b8332](https://github.com/CycriLabs/eam-js/commit/b6b8332ffab78aaf966b68880654ff2c0e5a0cdc))
+- bump @nx/\* to 19.5.4 ([060021a](https://github.com/CycriLabs/eam-js/commit/060021a7d32ee1a82e2404382760b96beaf385f5))
+- bump @nx/\* to 19.5.7 ([8670dc9](https://github.com/CycriLabs/eam-js/commit/8670dc9c49013cf81d274a498bfb772c7f24731d))
+- bump modern-normalize to 3.0.0 ([74de785](https://github.com/CycriLabs/eam-js/commit/74de785d7bc396ad974c1b57b317305f357b7a8b))
+- bump ngx-quill to 26.0.4 ([0db7b1c](https://github.com/CycriLabs/eam-js/commit/0db7b1c338f9588b3849b5d4502aa025b14ab0f2))
+- bump ngx-quill to 26.0.5 ([381cc9d](https://github.com/CycriLabs/eam-js/commit/381cc9dff33e0cd39b2ab0ba45c0962cb7e51784))
+- **components:** convert avatar to standalone ([9205974](https://github.com/CycriLabs/eam-js/commit/92059748616c2953abae39ff5c769ef881ea48b1))
+- enable gzip compression in nginx ([6111bad](https://github.com/CycriLabs/eam-js/commit/6111bad9b92dc32941a98c71368a26d1554373a3))
+- **finances:** add account creation dialog ([#148](https://github.com/CycriLabs/eam-js/issues/148)) ([3628309](https://github.com/CycriLabs/eam-js/commit/3628309f9b59ad4021ce1e58bb6b64585f1958ee))
+- **finances:** add id's to transaction dto's ([5bf78b1](https://github.com/CycriLabs/eam-js/commit/5bf78b154ee188c7a4c32218854630df64df851b))
+- **finances:** add transaction creation dialog ([#151](https://github.com/CycriLabs/eam-js/issues/151)) ([178fc04](https://github.com/CycriLabs/eam-js/commit/178fc04b120266b728a96a2a9340de684a72e836))
+- **finances:** add transactions overview ([#144](https://github.com/CycriLabs/eam-js/issues/144)) ([1b567a0](https://github.com/CycriLabs/eam-js/commit/1b567a0fe598c4d1aeb9c0de060a8006541c47ba))
+- **styles:** switch to new m3 theme api ([#140](https://github.com/CycriLabs/eam-js/issues/140)) ([9e4e4a9](https://github.com/CycriLabs/eam-js/commit/9e4e4a9d863182884c9595a0c028f91e46110087))
+- **users:** modernize input & outputs ([1433e20](https://github.com/CycriLabs/eam-js/commit/1433e20cc68ef197197640b131a9869ee1abbf6f))
+- **users:** modernize logged-in-user-component ([#140](https://github.com/CycriLabs/eam-js/issues/140)) ([1e87489](https://github.com/CycriLabs/eam-js/commit/1e874890d00443d7cd335cf7a7df22c5076145be))
+
 # [0.17.0](https://github.com/CycriLabs/eam-js/compare/0.16.0...0.17.0) (2024-06-16)
 
 ### Features
