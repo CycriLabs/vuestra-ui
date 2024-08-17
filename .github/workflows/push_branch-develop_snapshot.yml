@@ -8,7 +8,7 @@ on:
 jobs:
   push-snapshot:
     name: Push Snapshot
-    uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_push_branch_snapshot.yml@main
+    uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_push_branch_snapshot.yml@1
     with:
       node-js-version: 20.x
       base-branch: develop

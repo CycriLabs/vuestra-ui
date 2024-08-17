@@ -8,7 +8,7 @@ on:
 jobs:
   release:
     name: Release
-    uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_push_branch_release.yml@main
+    uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_push_branch_release.yml@1
     with:
       node-js-version: 20.x
       author-name: Marc Scheib

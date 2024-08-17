@@ -10,7 +10,7 @@ concurrency:
 jobs:
   lint-and-test:
     name: Lint & Test affected
-    uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_pull-request_lint-test-affected.yml@main
+    uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_pull-request_lint-test-affected.yml@1
     with:
       node-js-version: 20.x
       base-branch: develop
