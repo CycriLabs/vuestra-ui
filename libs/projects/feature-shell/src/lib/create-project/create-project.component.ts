@@ -16,7 +16,7 @@ import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { LoadingButtonModule } from '@eam-js/components/loading-button';
 import { NotificationModule } from '@eam-js/components/notification';
-import { SelectModule } from '@eam-js/components/select';
+import { SelectComponent } from '@eam-js/components/select';
 import { TextEditorModule } from '@eam-js/components/text-editor';
 import { ToastModule, ToastService } from '@eam-js/components/toast';
 import { HttpError } from '@eam-js/core/http';
@@ -45,7 +45,7 @@ import { BehaviorSubject, Subject } from 'rxjs';
     HeadingModule,
     LoadingButtonModule,
     NotificationModule,
-    SelectModule,
+    SelectComponent,
     TextEditorModule,
     ToastModule,
   ],

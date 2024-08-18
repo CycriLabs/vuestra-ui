@@ -18,7 +18,7 @@ import {
   DataLoader,
 } from '@eam-js/components/collection-select';
 import { LoadingButtonModule } from '@eam-js/components/loading-button';
-import { SelectModule } from '@eam-js/components/select';
+import { SelectComponent } from '@eam-js/components/select';
 import {
   AccountDto,
   TransactionType,
@@ -41,7 +41,7 @@ import {
     ReactiveFormsModule,
     LoadingButtonModule,
     CollectionSelectModule,
-    SelectModule,
+    SelectComponent,
   ],
   selector: 'create-transaction-dialog',
   templateUrl: './create-transaction-dialog.component.html',

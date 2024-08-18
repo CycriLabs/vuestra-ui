@@ -80,7 +80,4 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
 // These parts were included in the app-module:
 /**
  *     ErrorsModule,
- // TODO: should be in lazy loaded modules, but not working for the moment
- // see https://github.com/ng-select/ng-select/issues/1464 for details
- SelectModule,
  */

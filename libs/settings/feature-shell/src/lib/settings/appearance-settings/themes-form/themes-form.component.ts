@@ -13,7 +13,7 @@ import {
   MatSlideToggleChange,
   MatSlideToggleModule,
 } from '@angular/material/slide-toggle';
-import { SelectModule } from '@eam-js/components/select';
+import { SelectComponent } from '@eam-js/components/select';
 import { THEMES } from '@eam-js/core';
 import { Observable } from 'rxjs';
 
@@ -25,7 +25,7 @@ import { Observable } from 'rxjs';
     MatDividerModule,
     MatIconModule,
     MatSlideToggleModule,
-    SelectModule,
+    SelectComponent,
   ],
   selector: 'themes-form',
   templateUrl: './themes-form.component.html',
