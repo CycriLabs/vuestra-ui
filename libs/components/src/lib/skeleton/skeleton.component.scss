@@ -2,15 +2,15 @@
   --eamx-skeleton-speed: 1500ms;
   border-radius: 4px;
 
-  &--anim {
-    cursor: wait;
-  }
-
   /*
     maintain size even with border
     for types that have height specified
    */
   box-sizing: border-box;
+
+  &--anim {
+    cursor: wait;
+  }
 
   &:before {
     content: '\00a0';
@@ -98,7 +98,8 @@
   }
 
   &--anim-wave:after {
-    animation: eamx-skeleton--wave var(--eamx-skeleton-speed) linear 0.5s infinite;
+    animation: eamx-skeleton--wave var(--eamx-skeleton-speed) linear 0.5s
+      infinite;
   }
 }
 
