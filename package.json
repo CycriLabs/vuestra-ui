@@ -50,7 +50,7 @@
     "@angular/platform-browser": "18.2.0",
     "@angular/platform-browser-dynamic": "18.2.0",
     "@angular/router": "18.2.0",
-    "@ng-select/ng-select": "^13.7.0",
+    "@ng-select/ng-select": "^13.7.1",
     "@ngneat/transloco": "^6.0.4",
     "@ngrx/component": "18.0.2",
     "@ngrx/component-store": "18.0.2",
