@@ -1,5 +1,6 @@
 {
   "loggerLevel": 5,
-  "baseUrlRest": "http://localhost:3333",
-  "authUrl": "http://keycloak:8080/realms/eam"
+  "apiUrl": "http://localhost:3333",
+  "authUrl": "http://keycloak:8080/realms/eam",
+  "batchesUrl": "http://localhost:4444"
 }

@@ -1,5 +1,6 @@
 export interface EnvironmentConfig {
   loggerLevel: number;
-  baseUrlRest: string;
+  apiUrl: string;
   authUrl: string;
+  batchesUrl: string;
 }
