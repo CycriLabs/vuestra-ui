@@ -27,7 +27,7 @@ export class HttpClientService {
   #configuration = inject(HttpConfiguration);
 
   protected createUri(endpoint: string): string {
-    return `${this.#configuration.apiUri}/${endpoint}`;
+    return `${this.#configuration.apiUrl}/${endpoint}`;
   }
 
   private filterCollectionRequest(

@@ -17,7 +17,7 @@ import { provideAuth } from '@eam-js/auth/data-access';
 import { provideToast } from '@eam-js/components/toast';
 import { AppTitleStrategy, provideCore } from '@eam-js/core';
 import { ENVIRONMENT_CONFIG } from '@eam-js/core/environment-config';
-import { API_CONTEXT, BASE_URI } from '@eam-js/core/http';
+import { API_URL, BATCHES_URL } from '@eam-js/core/http';
 import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
 import { provideTransloco } from '@ngneat/transloco';
 import { environment } from '../environments/environment';
@@ -59,12 +59,12 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
   provideRouter(appRoutes, ...routerFeatures),
   { provide: TitleStrategy, useClass: AppTitleStrategy },
   {
-    provide: BASE_URI,
-    useFactory: () => inject(ENVIRONMENT_CONFIG).baseUrlRest,
+    provide: API_URL,
+    useFactory: () => inject(ENVIRONMENT_CONFIG).apiUrl,
   },
   {
-    provide: API_CONTEXT,
-    useValue: '',
+    provide: BATCHES_URL,
+    useFactory: () => inject(ENVIRONMENT_CONFIG).batchesUrl,
   },
   {
     provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,

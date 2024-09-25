@@ -1,22 +1,30 @@
 import { Inject, Injectable, InjectionToken, Optional } from '@angular/core';
 
-export const BASE_URI = new InjectionToken<string>('Base URI');
-export const API_CONTEXT = new InjectionToken<string>('API Context');
+export const API_URL = new InjectionToken<string>(
+  '[@eam-js/core/http] API URL'
+);
+export const BATCHES_URL = new InjectionToken<string>(
+  '[@eam-js/core/http] Batches URL'
+);
 
 @Injectable()
 export class HttpConfiguration {
-  baseUri = '';
-  apiContext = '';
+  #apiUrl = '';
+  #batchesUrl = '';
 
   constructor(
-    @Optional() @Inject(BASE_URI) baseUri?: string,
-    @Optional() @Inject(API_CONTEXT) apiContext?: string
+    @Optional() @Inject(API_URL) apiUrl?: string,
+    @Optional() @Inject(BATCHES_URL) batchesUrl?: string
   ) {
-    this.baseUri = baseUri ?? '';
-    this.apiContext = apiContext ?? this.apiContext;
+    this.#apiUrl = apiUrl ?? '';
+    this.#batchesUrl = batchesUrl ?? '';
   }
 
-  get apiUri() {
-    return this.baseUri + this.apiContext;
+  get apiUrl() {
+    return this.#apiUrl;
+  }
+
+  get batchesUrl() {
+    return this.#batchesUrl;
   }
 }
