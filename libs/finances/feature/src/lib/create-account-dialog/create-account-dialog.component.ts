@@ -1,25 +1,30 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { MatIconModule } from '@angular/material/icon';
 import { CdkTrapFocus } from '@angular/cdk/a11y';
-import { AccountsApiService } from '@eam-js/finances/data-access';
-import { AccountStatus } from '@eam-js/finances/api';
-import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+} from '@angular/core';
 import {
   FormControl,
   FormGroup,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInput } from '@angular/material/input';
 import { LoadingButtonModule } from '@eam-js/components/loading-button';
+import { NotificationModule } from '@eam-js/components/notification';
+import { HttpError } from '@eam-js/core/http';
+import { AccountStatus } from '@eam-js/finances/api';
+import { AccountsApiService } from '@eam-js/finances/data-access';
 
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
     MatButtonModule,
     MatDialogModule,
     MatIconModule,
@@ -29,6 +34,7 @@ import { LoadingButtonModule } from '@eam-js/components/loading-button';
     MatInput,
     MatLabel,
     ReactiveFormsModule,
+    NotificationModule,
     LoadingButtonModule,
   ],
   selector: 'create-account-dialog',
@@ -51,6 +57,8 @@ export class CreateAccountDialogComponent {
     }),
   });
 
+  error = signal('');
+
   onCreate() {
     if (this.formGroup.invalid) {
       this.formGroup.markAllAsTouched();
@@ -64,8 +72,9 @@ export class CreateAccountDialogComponent {
         ...payload,
         status: AccountStatus.ACTIVE,
       })
-      .subscribe(() => {
-        this.#dialogRef.close();
+      .subscribe({
+        next: () => this.#dialogRef.close(),
+        error: (err: HttpError) => this.error.set(err.message),
       });
   }
 
