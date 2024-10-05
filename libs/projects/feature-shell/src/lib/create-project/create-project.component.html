@@ -19,27 +19,43 @@
           {{ error }}
         </eamx-notification>
 
-        <mat-form-field class="w-100">
-          <input
-            matInput
-            eamxAutofocus
-            type="text"
-            placeholder="Title"
-            formControlName="title"
-          />
-        </mat-form-field>
+        <div formGroupName="project">
+          <mat-form-field class="w-100">
+            <input
+              matInput
+              eamxAutofocus
+              type="text"
+              placeholder="Title"
+              formControlName="title"
+            />
+          </mat-form-field>
+        </div>
 
-        <eamx-select
-          placeholder="Type"
-          formControlName="type"
-          bindValue="value"
-          [items]="typeOptions"
-        ></eamx-select>
+        <div formGroupName="identifierDefinition">
+          <mat-form-field class="w-100">
+            <input
+              matInput
+              eamxAutofocus
+              type="text"
+              placeholder="Issue Pattern"
+              formControlName="pattern"
+            />
+          </mat-form-field>
+        </div>
 
-        <eamx-text-editor
-          formControlName="description"
-          placeholder="Describe the project..."
-        ></eamx-text-editor>
+        <div formGroupName="project">
+          <eamx-select
+            placeholder="Type"
+            formControlName="type"
+            bindValue="value"
+            [items]="typeOptions"
+          ></eamx-select>
+
+          <eamx-text-editor
+            formControlName="description"
+            placeholder="Describe the project..."
+          ></eamx-text-editor>
+        </div>
 
         <div class="form--button-container">
           <button
