@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import {
   FormControl,
   FormGroup,
@@ -64,21 +65,33 @@ export class CreateProjectComponent {
   }));
 
   createProjectForm = new FormGroup({
-    title: new FormControl<string>('', {
-      validators: Validators.required,
-      nonNullable: true,
+    project: new FormGroup({
+      title: new FormControl<string>('', {
+        validators: Validators.required,
+        nonNullable: true,
+      }),
+      description: new FormControl<string>('', {
+        validators: Validators.required,
+        nonNullable: true,
+      }),
+      state: new FormControl<ProjectState>(ProjectState.ACTIVE, {
+        validators: Validators.required,
+        nonNullable: true,
+      }),
+      type: new FormControl<ProjectType>(ProjectType.SOFTWARE, {
+        validators: Validators.required,
+        nonNullable: true,
+      }),
     }),
-    description: new FormControl<string>('', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    state: new FormControl<ProjectState>(ProjectState.ACTIVE, {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    type: new FormControl<ProjectType>(ProjectType.SOFTWARE, {
-      validators: Validators.required,
-      nonNullable: true,
+    identifierDefinition: new FormGroup({
+      pattern: new FormControl<string>('', {
+        validators: Validators.required,
+        nonNullable: true,
+      }),
+      patternId: new FormControl<string>('', {
+        validators: Validators.required,
+        nonNullable: true,
+      }),
     }),
   });
 
@@ -87,7 +100,18 @@ export class CreateProjectComponent {
     private readonly activatedRoute: ActivatedRoute,
     private readonly projectsApiService: ProjectsApiService,
     private readonly toastService: ToastService
-  ) {}
+  ) {
+    const pattern = toSignal(
+      this.createProjectForm.controls.identifierDefinition.controls.pattern
+        .valueChanges,
+      { initialValue: '' }
+    );
+    effect(() =>
+      this.createProjectForm.controls.identifierDefinition.controls.patternId.patchValue(
+        pattern()
+      )
+    );
+  }
 
   onReset() {
     this.createProjectForm.reset();
@@ -100,7 +124,7 @@ export class CreateProjectComponent {
     }
 
     this.projectsApiService
-      .create(this.createProjectForm.getRawValue())
+      .create({ data: this.createProjectForm.getRawValue(), metadata: {} })
       .pipe(indicate(loading => this.loading$.next(loading)))
       .subscribe({
         next: project => this.projectCreated(project),
