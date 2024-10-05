@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { PostsListComponent } from './posts-list/posts-list.component';
 import { PostsOverviewStore } from './posts-overview.store';
-import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   standalone: true,
