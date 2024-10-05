@@ -69,7 +69,13 @@ export class ProjectOverviewStore extends ComponentStore<State> {
       exhaustMap(project =>
         this.projectsApiService.delete(project.slug).pipe(
           tapResponse(
-            () => this.search$(''),
+            () => {
+              this.toastService.success({
+                title: `Project deleted`,
+                message: `Project '${project.title}' deleted successfully.`,
+              });
+              this.search$('');
+            },
             (err: HttpError) =>
               this.toastService.error({
                 title: 'Project not deleted',
