@@ -5,22 +5,27 @@ import {
   EntityRequestDto,
   HttpClientService,
 } from '@eam-js/core/http';
+import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
   CreateIssueDto,
   IssueDto,
   ProjectIssuesApi,
 } from '@eam-js/projects/api';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectIssuesApiService implements ProjectIssuesApi {
   constructor(private readonly http: HttpClientService) {}
 
-  create(projectSlug: string, issue: CreateIssueDto): Observable<IssueDto> {
-    return this.http.post<IssueDto>(
-      ProjectIssuesApi.issues(projectSlug),
-      issue
-    );
+  create(
+    projectSlug: string,
+    issue: ProcessRequestDto<CreateIssueDto>
+  ): Observable<IssueDto> {
+    return this.http
+      .post<
+        ProcessResponseDto<IssueDto>
+      >(ProjectIssuesApi.command.issues(projectSlug), issue)
+      .pipe(map(response => response.data));
   }
 
   read(
@@ -28,7 +33,7 @@ export class ProjectIssuesApiService implements ProjectIssuesApi {
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<IssueDto>> {
     return this.http.get<CollectionDto<IssueDto>>(
-      ProjectIssuesApi.issues(projectSlug),
+      ProjectIssuesApi.query.issues(projectSlug),
       {
         collectionParams,
       }
@@ -41,7 +46,7 @@ export class ProjectIssuesApiService implements ProjectIssuesApi {
     collectionParams?: EntityRequestDto
   ): Observable<IssueDto> {
     return this.http.get<IssueDto>(
-      ProjectIssuesApi.projectIssues(projectSlug, businessId),
+      ProjectIssuesApi.query.projectIssues(projectSlug, businessId),
       {
         collectionParams,
       }
@@ -50,7 +55,7 @@ export class ProjectIssuesApiService implements ProjectIssuesApi {
 
   delete(projectSlug: string, businessId: string): Observable<IssueDto> {
     return this.http.delete<IssueDto>(
-      ProjectIssuesApi.projectIssues(projectSlug, businessId)
+      ProjectIssuesApi.command.projectIssues(projectSlug, businessId)
     );
   }
 }

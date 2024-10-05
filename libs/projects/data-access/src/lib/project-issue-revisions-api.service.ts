@@ -22,7 +22,7 @@ export class ProjectIssueRevisionsApiService
     collectionParams?: EntityRequestDto
   ): Observable<CollectionDto<IssueRevisionDto>> {
     return this.http.get<CollectionDto<IssueRevisionDto>>(
-      ProjectIssueRevisionsApi.revisions(projectSlug, businessId),
+      ProjectIssueRevisionsApi.query.revisions(projectSlug, businessId),
       {
         collectionParams,
       }

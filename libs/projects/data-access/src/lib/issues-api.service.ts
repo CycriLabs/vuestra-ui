@@ -14,7 +14,7 @@ export class IssuesApiService implements IssuesApi {
   read(
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<IssueDto>> {
-    return this.http.get<CollectionDto<IssueDto>>(IssuesApi.base, {
+    return this.http.get<CollectionDto<IssueDto>>(IssuesApi.query.base(), {
       collectionParams,
     });
   }
