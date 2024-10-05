@@ -45,9 +45,13 @@ export function getRequestStateKeys(config?: { collection?: string }) {
   };
 }
 
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore
 export function withRequestState<Collection extends string>(config: {
   collection: Collection;
 }): SignalStoreFeature<
+  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+  // @ts-ignore
   { state: {}; signals: {}; methods: {} },
   {
     state: NamedRequestStateSlice<Collection>;
@@ -55,12 +59,10 @@ export function withRequestState<Collection extends string>(config: {
     methods: {};
   }
 >;
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore
 export function withRequestState(): SignalStoreFeature<
-  { state: {}; signals: {}; methods: {} },
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore
+  { state: {}; signals: {}; methods: {} },
   {
     state: RequestStateSlice;
     signals: RequestStateSignals;

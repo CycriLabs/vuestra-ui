@@ -21,6 +21,7 @@ import { SelectComponent } from '@eam-js/components/select';
 import { TextEditorModule } from '@eam-js/components/text-editor';
 import { ToastModule, ToastService } from '@eam-js/components/toast';
 import { HttpError } from '@eam-js/core/http';
+import { createPayload } from '@eam-js/core/processes';
 import {
   ProjectDto,
   ProjectState,
@@ -124,7 +125,7 @@ export class CreateProjectComponent {
     }
 
     this.projectsApiService
-      .create({ data: this.createProjectForm.getRawValue(), metadata: {} })
+      .create(createPayload(this.createProjectForm.getRawValue()))
       .pipe(indicate(loading => this.loading$.next(loading)))
       .subscribe({
         next: project => this.projectCreated(project),
