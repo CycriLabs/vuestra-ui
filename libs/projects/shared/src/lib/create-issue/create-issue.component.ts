@@ -8,6 +8,7 @@ import {
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DataLoader } from '@eam-js/components/collection-select';
 import { ToastService } from '@eam-js/components/toast';
+import { createPayload } from '@eam-js/core/processes';
 import {
   IssueDto,
   IssuePriority,
@@ -86,7 +87,7 @@ export class CreateIssueComponent {
 
     const { project, ...payload } = this.formGroup.getRawValue();
     this.projectIssuesApiService
-      .create(project!.slug, payload)
+      .create(project!.slug, createPayload(payload))
       .pipe(indicate(loading => this.loading$.next(loading)))
       .subscribe({
         next: result => this.created.emit(result),

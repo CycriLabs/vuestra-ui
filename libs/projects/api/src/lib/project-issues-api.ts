@@ -1,8 +1,20 @@
-export class ProjectIssuesApi {
-  static readonly base = 'projects';
+import { ApiUrlBuilder } from '@eam-js/core/data-access';
 
-  static readonly issues = (slug: string) =>
-    `${ProjectIssuesApi.base}/${slug}/issues`;
-  static readonly projectIssues = (slug: string, businessId: string) =>
-    `${ProjectIssuesApi.base}/${slug}/issues/${businessId}`;
+export class ProjectIssuesApi {
+  static readonly context = 'projects';
+  static readonly builder = new ApiUrlBuilder(ProjectIssuesApi.context);
+
+  static readonly command = {
+    issues: (slug: string) =>
+      ProjectIssuesApi.builder.command().build(`${slug}/issues`),
+    projectIssues: (slug: string, businessId: string) =>
+      ProjectIssuesApi.builder.command().build(`${slug}/issues/${businessId}`),
+  };
+
+  static readonly query = {
+    issues: (slug: string) =>
+      ProjectIssuesApi.builder.query().build(`${slug}/issues`),
+    projectIssues: (slug: string, businessId: string) =>
+      ProjectIssuesApi.builder.query().build(`${slug}/issues/${businessId}`),
+  };
 }
