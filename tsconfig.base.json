@@ -40,6 +40,7 @@
       "@eam-js/core/logging/testing": [
         "libs/core/logging/testing/src/index.ts"
       ],
+      "@eam-js/core/processes": ["libs/core/processes/src/index.ts"],
       "@eam-js/core/time": ["libs/core/time/src/index.ts"],
       "@eam-js/dashboard/api": ["libs/dashboard/api/src/index.ts"],
       "@eam-js/dashboard/data-access": [
