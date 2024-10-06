@@ -3,7 +3,6 @@
     {
       "files": ["*.ts"],
       "rules": {
-        "ngrx/prefer-effect-callback-in-block-statement": "off",
         "@angular-eslint/component-class-suffix": "error",
         "@angular-eslint/component-selector": [
           "error",
