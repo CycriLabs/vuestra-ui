@@ -9,6 +9,9 @@
         "plugin:@angular-eslint/template/process-inline-templates",
         "../../../.eslintrc-custom-overrides.json"
       ],
+      "parserOptions": {
+        "project": ["libs/finances/feature/tsconfig.*?.json"]
+      },
       "rules": {
         "@angular-eslint/directive-selector": [
           "error",

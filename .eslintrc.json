@@ -85,8 +85,9 @@
     },
     {
       "files": ["*.ts"],
-      "extends": ["plugin:ngrx/recommended"],
+      "extends": ["plugin:@ngrx/all"],
       "rules": {
+        "@angular-eslint/component-class-suffix": "error",
         "@angular-eslint/component-selector": [
           "error",
           {
@@ -95,6 +96,7 @@
             "style": "kebab-case"
           }
         ],
+        "@angular-eslint/directive-class-suffix": "error",
         "@angular-eslint/directive-selector": [
           "error",
           {
@@ -191,13 +193,14 @@
         "no-underscore-dangle": "off",
         "no-var": "error",
         "prefer-const": "error",
-        "radix": "error"
+        "radix": "error",
+        "@ngrx/prefer-effect-callback-in-block-statement": "off"
       },
       "plugins": [
         "eslint-plugin-import",
         "@angular-eslint/eslint-plugin",
         "@typescript-eslint",
-        "ngrx"
+        "@ngrx"
       ]
     }
   ]
