@@ -76,7 +76,7 @@ the following command should be used, to create new libraries to achieve the
 described structure:
 
 ```console
-npx nx g @nx/angular:library projects-feature --directory=libs/projects/feature --importPath=@eam-js/projects/feature --projectNameAndRootFormat=as-provided
+npx nx g @nx/angular:library --name=projects-feature --directory=libs/projects/feature --importPath=@eam-js/projects/feature --standalone
 ```
 
 ### Moving existing libraries
