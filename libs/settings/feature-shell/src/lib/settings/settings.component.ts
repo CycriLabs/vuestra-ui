@@ -1,10 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
-import { AuthFacade } from '@eam-js/auth/data-access';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
+import { AuthService } from '@eam-js/core/auth';
 import { UserAvatarInfoComponent } from '@eam-js/users/ui';
 import { SettingsMenuComponent } from './settings-menu/settings-menu.component';
 
@@ -24,7 +24,7 @@ import { SettingsMenuComponent } from './settings-menu/settings-menu.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsComponent {
-  user$ = this.authFacade.user$;
+  readonly #authService = inject(AuthService);
 
-  constructor(private readonly authFacade: AuthFacade) {}
+  user = this.#authService.user;
 }

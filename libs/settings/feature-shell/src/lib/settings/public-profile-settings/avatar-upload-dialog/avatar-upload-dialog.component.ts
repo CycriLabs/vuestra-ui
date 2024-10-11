@@ -5,11 +5,12 @@ import {
   ElementRef,
   ViewChild,
 } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { AuthFacade } from '@eam-js/auth/data-access';
+import { AuthService } from '@eam-js/core/auth';
 import { UsersApiService } from '@eam-js/users/data-access';
 import { defined } from '@eam-js/utilities/rxjs';
 import { BehaviorSubject, first, switchMap } from 'rxjs';
@@ -30,7 +31,7 @@ export class AvatarUploadDialogComponent {
 
   constructor(
     private readonly sanitizer: DomSanitizer,
-    private readonly authFacade: AuthFacade,
+    private readonly authService: AuthService,
     private readonly usersApiService: UsersApiService,
     private readonly dialogRef: MatDialogRef<AvatarUploadDialogComponent>
   ) {}
@@ -44,7 +45,7 @@ export class AvatarUploadDialogComponent {
 
   onUpload() {
     if (this.file) {
-      this.authFacade.user$
+      toObservable(this.authService.user)
         .pipe(
           first(),
           defined(),
@@ -53,7 +54,8 @@ export class AvatarUploadDialogComponent {
           )
         )
         .subscribe(user => {
-          this.authFacade.updateUser(user);
+          // TODO(Marc): must the user be reloaded here?!?
+          // this.authService.user.set(user);
           this.dialogRef.close();
         });
     }

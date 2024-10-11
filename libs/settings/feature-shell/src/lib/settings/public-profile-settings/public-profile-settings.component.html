@@ -5,13 +5,13 @@
 <div class="grid">
   <div class="col-8">
     <public-profile-form
-      [user]="user$ | async"
-      [loading]="(loading$ | async) ?? false"
+      [user]="user()"
+      [loading]="loading()"
       (update)="onUpdate($event)"
     ></public-profile-form>
   </div>
 
   <div class="col-4">
-    <avatar-upload [user]="user$ | async"></avatar-upload>
+    <avatar-upload [user]="user()"></avatar-upload>
   </div>
 </div>
