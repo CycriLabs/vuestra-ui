@@ -1,7 +1,23 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { UserDto } from '@eam-js/users/api';
 import { OAuthService } from 'angular-oauth2-oidc';
 import { filter } from 'rxjs';
+
+/**
+ * TODO(Marc): what to do with this?!
+ */
+export interface UserDto {
+  id: number;
+  name: string;
+  fullName?: string;
+  location?: string;
+  avatar?: string;
+  email?: string;
+  email_verified?: boolean;
+  family_name?: string;
+  given_name?: string;
+  preferred_username?: string;
+  sub?: string;
+}
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
