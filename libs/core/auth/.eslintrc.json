@@ -11,7 +11,7 @@
       ],
       "parserOptions": {
         "project": ["libs/core/auth/tsconfig.*?.json"]
-      },,
+      },
       "rules": {
         "@angular-eslint/directive-selector": [
           "error",
