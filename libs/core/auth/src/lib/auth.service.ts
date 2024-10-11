@@ -1,0 +1,57 @@
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { UserDto } from '@eam-js/users/api';
+import { OAuthService } from 'angular-oauth2-oidc';
+import { filter } from 'rxjs';
+
+@Injectable({ providedIn: 'root' })
+export class AuthService {
+  readonly #oAuthService = inject(OAuthService);
+
+  isAuthenticated = signal(false);
+  user = computed(() => (this.isAuthenticated() ? this.#createUser() : null));
+
+  constructor() {
+    this.#oAuthService.events.subscribe(() =>
+      this.isAuthenticated.set(this.#oAuthService.hasValidAccessToken())
+    );
+
+    this.#oAuthService.events
+      .pipe(filter(e => ['token_received'].includes(e.type)))
+      .subscribe(() => this.#oAuthService.loadUserProfile());
+
+    this.#oAuthService.events
+      .pipe(filter(e => ['code_error'].includes(e.type)))
+      .subscribe(() => this.signOut());
+
+    this.#oAuthService.setupAutomaticSilentRefresh();
+    this.isAuthenticated.set(this.#oAuthService.hasValidAccessToken());
+  }
+
+  async runInitialLoginSequence(): Promise<unknown> {
+    return this.#oAuthService.loadDiscoveryDocumentAndTryLogin();
+  }
+
+  #createUser(): UserDto | null {
+    const claims: any = this.#oAuthService.getIdentityClaims();
+    return claims
+      ? {
+          id: claims.sub,
+          name: claims.name,
+          fullName: `${claims.given_name} ${claims.family_name}`,
+          email: claims.email,
+          email_verified: claims.email_verified,
+          family_name: claims.family_name,
+          given_name: claims.given_name,
+          preferred_username: claims.preferred_username,
+        }
+      : null;
+  }
+
+  signIn() {
+    this.#oAuthService.initLoginFlow();
+  }
+
+  signOut() {
+    this.#oAuthService.logOut();
+  }
+}
