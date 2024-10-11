@@ -22,10 +22,6 @@
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "paths": {
-      "@eam-js/auth/api": ["libs/auth/api/src/index.ts"],
-      "@eam-js/auth/data-access": ["libs/auth/data-access/src/index.ts"],
-      "@eam-js/auth/feature-shell": ["libs/auth/feature-shell/src/index.ts"],
-      "@eam-js/auth/ui": ["libs/auth/ui/src/index.ts"],
       "@eam-js/blog/api": ["libs/blog/api/src/index.ts"],
       "@eam-js/blog/data-access": ["libs/blog/data-access/src/index.ts"],
       "@eam-js/blog/feature-shell": ["libs/blog/feature-shell/src/index.ts"],

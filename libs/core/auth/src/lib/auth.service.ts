@@ -9,6 +9,7 @@ export class AuthService {
 
   isAuthenticated = signal(false);
   user = computed(() => (this.isAuthenticated() ? this.#createUser() : null));
+  canActivateProtectedRoutes = computed(() => this.isAuthenticated());
 
   constructor() {
     this.#oAuthService.events.subscribe(() =>

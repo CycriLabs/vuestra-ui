@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
-import { AuthFacade } from '@eam-js/auth/data-access';
+import { inject, Injectable } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
 import { CoreFacade } from '@eam-js/core';
+import { AuthService } from '@eam-js/core/auth';
 import { HttpError } from '@eam-js/core/http';
 import { UserDto } from '@eam-js/users/api';
 import { UsersApiService } from '@eam-js/users/data-access';
@@ -25,11 +26,13 @@ const initialState: State = {
 
 @Injectable()
 export class ViewProfileStore extends ComponentStore<State> {
+  readonly #authService = inject(AuthService);
+
   id$ = this.coreFacade.hasRouteParam('id').pipe(
     switchMap(hasParam =>
       hasParam
         ? this.coreFacade.selectRouteParam('id')
-        : this.authFacade.user$.pipe(map(user => user?.id))
+        : toObservable(this.#authService.user).pipe(map(user => user?.id))
     ),
     isNumber()
   );
@@ -52,7 +55,6 @@ export class ViewProfileStore extends ComponentStore<State> {
 
   constructor(
     private readonly coreFacade: CoreFacade,
-    private readonly authFacade: AuthFacade,
     private readonly usersApiServie: UsersApiService
   ) {
     super(initialState);

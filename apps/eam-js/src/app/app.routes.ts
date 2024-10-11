@@ -2,10 +2,6 @@ import { DataRoutes } from '@eam-js/core';
 
 export const appRoutes: DataRoutes = [
   {
-    path: 'auth',
-    loadChildren: () => import('@eam-js/auth/feature-shell'),
-  },
-  {
     path: 'blog',
     loadChildren: () => import('@eam-js/blog/feature-shell'),
     title: 'Blog',
