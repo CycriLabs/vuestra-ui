@@ -13,9 +13,9 @@ import {
   TitleStrategy,
   withViewTransitions,
 } from '@angular/router';
-import { provideAuth } from '@eam-js/auth/data-access';
 import { provideToast } from '@eam-js/components/toast';
 import { AppTitleStrategy, provideCore } from '@eam-js/core';
+import { provideAuth } from '@eam-js/core/auth';
 import { ENVIRONMENT_CONFIG } from '@eam-js/core/environment-config';
 import { API_URL, BATCHES_URL } from '@eam-js/core/http';
 import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
