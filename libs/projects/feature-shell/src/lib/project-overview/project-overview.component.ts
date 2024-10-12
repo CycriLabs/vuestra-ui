@@ -5,7 +5,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
-import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
+import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import {
   ConfirmationDialogComponent,
   ConfirmationDialogData,
@@ -28,7 +28,7 @@ import { ProjectSearchComponent } from './project-search/project-search.componen
     MatCardModule,
     MatDialogModule,
     MatIconModule,
-    BreadcrumbModule,
+    BreadcrumbComponent,
     HeadingModule,
     ToastModule,
     ProjectSearchComponent,

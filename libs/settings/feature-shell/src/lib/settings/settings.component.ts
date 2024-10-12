@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
-import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
+import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { AuthService } from '@eam-js/core/auth';
 import { UserAvatarInfoComponent } from '@eam-js/users/ui';
@@ -14,7 +14,7 @@ import { SettingsMenuComponent } from './settings-menu/settings-menu.component';
     CommonModule,
     RouterModule,
     MatButtonModule,
-    BreadcrumbModule,
+    BreadcrumbComponent,
     HeadingModule,
     UserAvatarInfoComponent,
     SettingsMenuComponent,

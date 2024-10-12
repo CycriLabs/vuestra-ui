@@ -8,7 +8,7 @@ import {
   AttributeComponent,
   AttributeListComponent,
 } from '@eam-js/components/attribute-list';
-import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
+import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import {
   ConfirmationDialogModule,
   ConfirmationService,
@@ -35,7 +35,7 @@ import { ViewIssueStore } from './view-issue.store';
     MatIconModule,
     AttributeComponent,
     AttributeListComponent,
-    BreadcrumbModule,
+    BreadcrumbComponent,
     ConfirmationDialogModule,
     DateTimeDisplayModule,
     HeadingModule,

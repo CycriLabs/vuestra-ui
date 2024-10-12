@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
-import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
+import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import {
   ConfirmationDialogModule,
   ConfirmationService,
@@ -30,7 +30,7 @@ import { ViewProjectStore } from './view-project.store';
     MatButtonModule,
     MatCardModule,
     MatIconModule,
-    BreadcrumbModule,
+    BreadcrumbComponent,
     ConfirmationDialogModule,
     HeadingModule,
     SkeletonModule,

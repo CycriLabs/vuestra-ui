@@ -3,8 +3,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { HttpError } from '@eam-js/core/http';
-import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
+import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import {
   ConfirmationDialogModule,
   ConfirmationService,
@@ -19,6 +18,7 @@ import {
 import { HeadingModule } from '@eam-js/components/heading';
 import { PopoverModule } from '@eam-js/components/popover';
 import { ToastModule, ToastService } from '@eam-js/components/toast';
+import { HttpError } from '@eam-js/core/http';
 import { IssueDto } from '@eam-js/projects/api';
 import {
   IssuesApiService,
@@ -35,7 +35,7 @@ import { forkJoin } from 'rxjs';
     MatButtonModule,
     MatDialogModule,
     MatIconModule,
-    BreadcrumbModule,
+    BreadcrumbComponent,
     ConfirmationDialogModule,
     DataGridModule,
     HeadingModule,

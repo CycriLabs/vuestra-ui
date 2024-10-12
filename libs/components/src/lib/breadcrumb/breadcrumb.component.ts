@@ -1,10 +1,11 @@
+import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
+  input,
   OnInit,
 } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 interface Breadcrumb {
   label: string;
@@ -12,13 +13,15 @@ interface Breadcrumb {
 }
 
 @Component({
+  standalone: true,
+  imports: [RouterLink, NgClass],
   selector: 'eamx-breadcrumb',
   templateUrl: './breadcrumb.component.html',
   styleUrls: ['./breadcrumb.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BreadcrumbComponent implements OnInit {
-  @Input() rootLabel = 'Home';
+  rootLabel = input('Home');
 
   breadcrumbs: Breadcrumb[] = [];
 
@@ -37,7 +40,7 @@ export class BreadcrumbComponent implements OnInit {
 
   private getRootBreadcrumb(): Breadcrumb {
     return {
-      label: this.rootLabel,
+      label: this.rootLabel(),
       url: '',
     };
   }

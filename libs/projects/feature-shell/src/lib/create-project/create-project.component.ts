@@ -13,7 +13,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AutofocusDirective } from '@eam-js/components/autofocus';
-import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
+import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { LoadingButtonModule } from '@eam-js/components/loading-button';
 import { NotificationModule } from '@eam-js/components/notification';
@@ -43,7 +43,7 @@ import { BehaviorSubject, Subject } from 'rxjs';
     MatFormFieldModule,
     MatInputModule,
     AutofocusDirective,
-    BreadcrumbModule,
+    BreadcrumbComponent,
     HeadingModule,
     LoadingButtonModule,
     NotificationModule,

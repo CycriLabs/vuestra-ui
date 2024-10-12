@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AvatarComponent } from '@eam-js/components/avatar';
-import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
+import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { UserAvatarInfoComponent } from '@eam-js/users/ui';
 import { LetDirective } from '@ngrx/component';
@@ -13,7 +13,7 @@ import { ViewProfileStore } from './view-profile.store';
     CommonModule,
     LetDirective,
     AvatarComponent,
-    BreadcrumbModule,
+    BreadcrumbComponent,
     HeadingModule,
     UserAvatarInfoComponent,
   ],

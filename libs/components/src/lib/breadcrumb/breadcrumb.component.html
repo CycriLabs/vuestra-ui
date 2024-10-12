@@ -1,9 +1,10 @@
 <ol class="eamx-breadcrumb mat-caption">
-  <li
-    *ngFor="let breadcrumb of breadcrumbs; let last = last"
-    class="eamx-breadcrumb-item"
-    [ngClass]="{ 'eamx-breadcrumb-active': last }"
-  >
-    <a [routerLink]="breadcrumb.url">{{ breadcrumb.label }}</a>
-  </li>
+  @for (breadcrumb of breadcrumbs; track $index; let last = $last) {
+    <li
+      class="eamx-breadcrumb-item"
+      [ngClass]="{ 'eamx-breadcrumb-active': last }"
+    >
+      <a [routerLink]="breadcrumb.url">{{ breadcrumb.label }}</a>
+    </li>
+  }
 </ol>
