@@ -12,7 +12,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { AutofocusModule } from '@eam-js/components/autofocus';
+import { AutofocusDirective } from '@eam-js/components/autofocus';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { LoadingButtonModule } from '@eam-js/components/loading-button';
@@ -42,7 +42,7 @@ import { BehaviorSubject, Subject } from 'rxjs';
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
-    AutofocusModule,
+    AutofocusDirective,
     BreadcrumbModule,
     HeadingModule,
     LoadingButtonModule,

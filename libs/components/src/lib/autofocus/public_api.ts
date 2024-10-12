@@ -1,1 +1,1 @@
-export { AutofocusModule } from './autofocus.module';
+export { AutofocusDirective } from './autofocus.directive';
