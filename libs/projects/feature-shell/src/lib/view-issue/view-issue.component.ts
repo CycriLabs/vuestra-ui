@@ -4,7 +4,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
-import { AttributeListModule } from '@eam-js/components/attribute-list';
+import {
+  AttributeComponent,
+  AttributeListComponent,
+} from '@eam-js/components/attribute-list';
 import { BreadcrumbModule } from '@eam-js/components/breadcrumb';
 import {
   ConfirmationDialogModule,
@@ -30,7 +33,8 @@ import { ViewIssueStore } from './view-issue.store';
     MatButtonModule,
     MatCardModule,
     MatIconModule,
-    AttributeListModule,
+    AttributeComponent,
+    AttributeListComponent,
     BreadcrumbModule,
     ConfirmationDialogModule,
     DateTimeDisplayModule,

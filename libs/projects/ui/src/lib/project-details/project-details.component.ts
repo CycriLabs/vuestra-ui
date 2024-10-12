@@ -6,7 +6,10 @@ import {
   input,
 } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
-import { AttributeListModule } from '@eam-js/components/attribute-list';
+import {
+  AttributeComponent,
+  AttributeListComponent,
+} from '@eam-js/components/attribute-list';
 import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import { ProjectDto, ProjectTypeNames } from '@eam-js/projects/api';
@@ -16,7 +19,8 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
   standalone: true,
   imports: [
     MatCardModule,
-    AttributeListModule,
+    AttributeListComponent,
+    AttributeComponent,
     DateTimeDisplayModule,
     SkeletonModule,
     ProjectStatusComponent,

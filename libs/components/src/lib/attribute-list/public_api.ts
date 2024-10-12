@@ -1,1 +1,2 @@
-export { AttributeListModule } from './attribute-list.module';
+export { AttributeListComponent } from './attribute-list.component';
+export { AttributeComponent } from './attribute.component';

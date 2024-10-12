@@ -6,13 +6,22 @@ import {
   booleanAttribute,
 } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
-import { AttributeListModule } from '@eam-js/components/attribute-list';
+import {
+  AttributeComponent,
+  AttributeListComponent,
+} from '@eam-js/components/attribute-list';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, MatCardModule, AttributeListModule, SkeletonModule],
+  imports: [
+    CommonModule,
+    MatCardModule,
+    AttributeComponent,
+    AttributeListComponent,
+    SkeletonModule,
+  ],
   selector: 'issue-details',
   templateUrl: './issue-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
