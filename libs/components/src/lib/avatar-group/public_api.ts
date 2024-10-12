@@ -1,1 +1,1 @@
-export { AvatarGroupModule } from './avatar-group.module';
+export { AvatarGroupComponent } from './avatar-group.component';
