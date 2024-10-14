@@ -1,5 +1,11 @@
+import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 
 export interface ConfirmationDialogData {
   title: string;
@@ -7,6 +13,8 @@ export interface ConfirmationDialogData {
 }
 
 @Component({
+  standalone: true,
+  imports: [CommonModule, MatButtonModule, MatDialogModule],
   selector: 'eamx-confirmation-dialog',
   templateUrl: './confirmation-dialog.component.html',
   styleUrls: ['./confirmation-dialog.component.scss'],

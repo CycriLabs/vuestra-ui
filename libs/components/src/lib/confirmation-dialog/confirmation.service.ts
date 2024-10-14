@@ -5,9 +5,8 @@ import {
   ConfirmationDialogComponent,
   ConfirmationDialogData,
 } from './confirmation-dialog.component';
-import { ConfirmationDialogModule } from './confirmation-dialog.module';
 
-@Injectable({ providedIn: ConfirmationDialogModule })
+@Injectable({ providedIn: ConfirmationDialogComponent })
 export class ConfirmationService {
   constructor(private readonly dialogSvc: MatDialog) {}
 

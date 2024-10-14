@@ -10,7 +10,7 @@ import {
 } from '@eam-js/components/attribute-list';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import {
-  ConfirmationDialogModule,
+  ConfirmationDialogComponent,
   ConfirmationService,
 } from '@eam-js/components/confirmation-dialog';
 import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
@@ -36,7 +36,7 @@ import { ViewIssueStore } from './view-issue.store';
     AttributeComponent,
     AttributeListComponent,
     BreadcrumbComponent,
-    ConfirmationDialogModule,
+    ConfirmationDialogComponent,
     DateTimeDisplayModule,
     HeadingModule,
     SkeletonModule,

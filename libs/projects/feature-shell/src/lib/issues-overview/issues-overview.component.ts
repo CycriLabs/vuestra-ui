@@ -5,7 +5,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import {
-  ConfirmationDialogModule,
+  ConfirmationDialogComponent,
   ConfirmationService,
 } from '@eam-js/components/confirmation-dialog';
 import {
@@ -36,7 +36,7 @@ import { forkJoin } from 'rxjs';
     MatDialogModule,
     MatIconModule,
     BreadcrumbComponent,
-    ConfirmationDialogModule,
+    ConfirmationDialogComponent,
     DataGridModule,
     HeadingModule,
     PopoverModule,

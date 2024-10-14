@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import {
-  ConfirmationDialogModule,
+  ConfirmationDialogComponent,
   ConfirmationService,
 } from '@eam-js/components/confirmation-dialog';
 import { HeadingModule } from '@eam-js/components/heading';
@@ -31,7 +31,7 @@ import { ViewProjectStore } from './view-project.store';
     MatCardModule,
     MatIconModule,
     BreadcrumbComponent,
-    ConfirmationDialogModule,
+    ConfirmationDialogComponent,
     HeadingModule,
     SkeletonModule,
     ToastModule,

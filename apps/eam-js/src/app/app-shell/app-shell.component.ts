@@ -14,7 +14,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
 import {
-  ConfirmationDialogModule,
+  ConfirmationDialogComponent,
   ConfirmationService,
 } from '@eam-js/components/confirmation-dialog';
 import {
@@ -36,7 +36,7 @@ const sideBySideWidth = 992;
     MatIconModule,
     MatSidenavModule,
     MatToolbarModule,
-    ConfirmationDialogModule,
+    ConfirmationDialogComponent,
     LoggedInUserMenuComponent,
     NavigationModule,
   ],
