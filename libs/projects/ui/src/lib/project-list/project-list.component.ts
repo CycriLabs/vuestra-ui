@@ -9,7 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { RouterLink } from '@angular/router';
-import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
+import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { LabelModule } from '@eam-js/components/label';
 import { NotificationModule } from '@eam-js/components/notification';
 import { SkeletonModule } from '@eam-js/components/skeleton';
@@ -28,7 +28,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     MatIconModule,
     MatTableModule,
     LabelModule,
-    DateTimeDisplayModule,
+    DateTimeDisplayComponent,
     NotificationModule,
     SkeletonModule,
     ViewContainerModule,

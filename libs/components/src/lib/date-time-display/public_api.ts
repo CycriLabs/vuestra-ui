@@ -1,1 +1,1 @@
-export { DateTimeDisplayModule } from './date-time-display.module';
+export { DateTimeDisplayComponent } from './date-time-display.component';

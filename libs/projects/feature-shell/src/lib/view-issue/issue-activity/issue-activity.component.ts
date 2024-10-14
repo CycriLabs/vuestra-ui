@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
-import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
+import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { NotificationModule } from '@eam-js/components/notification';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import { ViewContainerModule } from '@eam-js/components/view-container';
@@ -15,7 +15,7 @@ import { IssueActivityStore } from './issue-activity.store';
     CommonModule,
     LetDirective,
     MatCardModule,
-    DateTimeDisplayModule,
+    DateTimeDisplayComponent,
     NotificationModule,
     SkeletonModule,
     ViewContainerModule,

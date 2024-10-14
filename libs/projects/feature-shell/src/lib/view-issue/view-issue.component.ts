@@ -13,7 +13,7 @@ import {
   ConfirmationDialogComponent,
   ConfirmationService,
 } from '@eam-js/components/confirmation-dialog';
-import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
+import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { HeadingModule } from '@eam-js/components/heading';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import { ToastModule } from '@eam-js/components/toast';
@@ -37,7 +37,7 @@ import { ViewIssueStore } from './view-issue.store';
     AttributeListComponent,
     BreadcrumbComponent,
     ConfirmationDialogComponent,
-    DateTimeDisplayModule,
+    DateTimeDisplayComponent,
     HeadingModule,
     SkeletonModule,
     ToastModule,

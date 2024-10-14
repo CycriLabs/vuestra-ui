@@ -10,7 +10,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { CommentDto, CreateCommentDto, PostDto } from '@eam-js/blog/api';
-import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
+import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import { UserAvatarComponent } from '@eam-js/users/ui';
 
@@ -23,7 +23,7 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
     MatDividerModule,
     MatFormFieldModule,
     MatInputModule,
-    DateTimeDisplayModule,
+    DateTimeDisplayComponent,
     SkeletonModule,
     UserAvatarComponent,
   ],

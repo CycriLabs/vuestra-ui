@@ -10,7 +10,7 @@ import {
   AttributeComponent,
   AttributeListComponent,
 } from '@eam-js/components/attribute-list';
-import { DateTimeDisplayModule } from '@eam-js/components/date-time-display';
+import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import { ProjectDto, ProjectTypeNames } from '@eam-js/projects/api';
 import { ProjectStatusComponent } from '../project-status/project-status.component';
@@ -21,7 +21,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     MatCardModule,
     AttributeListComponent,
     AttributeComponent,
-    DateTimeDisplayModule,
+    DateTimeDisplayComponent,
     SkeletonModule,
     ProjectStatusComponent,
   ],
