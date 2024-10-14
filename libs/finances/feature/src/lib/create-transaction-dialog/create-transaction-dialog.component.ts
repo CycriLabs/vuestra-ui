@@ -14,7 +14,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import {
-  CollectionSelectModule,
+  CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
 import { LoadingButtonModule } from '@eam-js/components/loading-button';
@@ -40,7 +40,7 @@ import {
     MatInput,
     ReactiveFormsModule,
     LoadingButtonModule,
-    CollectionSelectModule,
+    CollectionSelectComponent,
     SelectComponent,
   ],
   selector: 'create-transaction-dialog',

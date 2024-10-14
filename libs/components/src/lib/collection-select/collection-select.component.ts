@@ -1,3 +1,4 @@
+import { AsyncPipe } from '@angular/common';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -10,6 +11,7 @@ import {
 import {
   ControlValueAccessor,
   NG_VALUE_ACCESSOR,
+  ReactiveFormsModule,
   UntypedFormControl,
 } from '@angular/forms';
 import type { CollectionDto, CollectionRequestDto } from '@eam-js/core/http';
@@ -37,6 +39,8 @@ export type DataLoader<T> = (
 ) => Observable<CollectionDto<T>>;
 
 @Component({
+  standalone: true,
+  imports: [AsyncPipe, ReactiveFormsModule, SelectComponent],
   selector: 'eamx-collection-select',
   templateUrl: './collection-select.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
