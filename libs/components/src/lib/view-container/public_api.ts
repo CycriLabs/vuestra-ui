@@ -1,2 +1,2 @@
-export { ViewContainerModule } from './view-container.module';
+export { ViewContainerComponent } from './view-container.component';
 export { ViewState } from './view-state';

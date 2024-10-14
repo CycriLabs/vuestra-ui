@@ -3,7 +3,7 @@ import { PostDto } from '@eam-js/blog/api';
 import { NotificationModule } from '@eam-js/components/notification';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import {
-  ViewContainerModule,
+  ViewContainerComponent,
   ViewState,
 } from '@eam-js/components/view-container';
 import { PostPreviewComponent } from '../post-preview/post-preview.component';
@@ -14,7 +14,7 @@ import { PostPreviewComponent } from '../post-preview/post-preview.component';
   imports: [
     NotificationModule,
     SkeletonModule,
-    ViewContainerModule,
+    ViewContainerComponent,
     PostPreviewComponent,
   ],
   templateUrl: './posts-list.component.html',

@@ -14,7 +14,7 @@ import { LabelModule } from '@eam-js/components/label';
 import { NotificationModule } from '@eam-js/components/notification';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import {
-  ViewContainerModule,
+  ViewContainerComponent,
   ViewState,
 } from '@eam-js/components/view-container';
 import { ProjectDto } from '@eam-js/projects/api';
@@ -31,7 +31,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     DateTimeDisplayComponent,
     NotificationModule,
     SkeletonModule,
-    ViewContainerModule,
+    ViewContainerComponent,
     ProjectStatusComponent,
   ],
   selector: 'project-list',

@@ -14,6 +14,7 @@ class AppViewContext<T> {
 }
 
 @Component({
+  standalone: true,
   selector: 'eamx-view-container',
   templateUrl: './view-container.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

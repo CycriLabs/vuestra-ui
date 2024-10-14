@@ -4,7 +4,7 @@ import { MatCardModule } from '@angular/material/card';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { NotificationModule } from '@eam-js/components/notification';
 import { SkeletonModule } from '@eam-js/components/skeleton';
-import { ViewContainerModule } from '@eam-js/components/view-container';
+import { ViewContainerComponent } from '@eam-js/components/view-container';
 import { UserAvatarComponent } from '@eam-js/users/ui';
 import { LetDirective } from '@ngrx/component';
 import { IssueActivityStore } from './issue-activity.store';
@@ -18,7 +18,7 @@ import { IssueActivityStore } from './issue-activity.store';
     DateTimeDisplayComponent,
     NotificationModule,
     SkeletonModule,
-    ViewContainerModule,
+    ViewContainerComponent,
     UserAvatarComponent,
   ],
   selector: 'issue-activity',
