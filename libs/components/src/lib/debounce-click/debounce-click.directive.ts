@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { debounceTime, Subject, Subscription } from 'rxjs';
 
-@Directive({ selector: '[eamxDebounceClick]' })
+@Directive({ standalone: true, selector: '[eamxDebounceClick]' })
 export class DebounceClickDirective implements OnInit, OnDestroy {
   @Input() debounceTime = 500;
 

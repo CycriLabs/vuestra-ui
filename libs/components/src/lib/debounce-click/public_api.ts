@@ -1,1 +1,1 @@
-export { DebounceClickModule } from './debounce-click.module';
+export { DebounceClickDirective } from './debounce-click.directive';

@@ -10,7 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { DebounceClickModule } from '@eam-js/components/debounce-click';
+import { DebounceClickDirective } from '@eam-js/components/debounce-click';
 
 @Component({
   standalone: true,
@@ -21,7 +21,7 @@ import { DebounceClickModule } from '@eam-js/components/debounce-click';
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
-    DebounceClickModule,
+    DebounceClickDirective,
   ],
   selector: 'project-search',
   templateUrl: 'project-search.component.html',
