@@ -1,6 +1,5 @@
-<ng-container *ngIf="isLoading">
-  <mat-progress-spinner diameter="40" mode="indeterminate">
-  </mat-progress-spinner>
+@if (isLoading) {
+  <mat-progress-spinner diameter="40" mode="indeterminate" />
 
   <span class="mat-body-1">Loading...</span>
-</ng-container>
+}

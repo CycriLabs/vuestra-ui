@@ -7,8 +7,11 @@ import {
   SimpleChanges,
   booleanAttribute,
 } from '@angular/core';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
+  standalone: true,
+  imports: [MatProgressSpinnerModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'eamx-loading-indicator',
   templateUrl: 'loading-indicator.component.html',
