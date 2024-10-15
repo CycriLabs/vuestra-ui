@@ -1,1 +1,1 @@
-export { LabelModule } from './label.module';
+export { LabelComponent } from './label.component';

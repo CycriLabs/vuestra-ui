@@ -4,12 +4,12 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { LabelModule } from '@eam-js/components/label';
+import { LabelComponent } from '@eam-js/components/label';
 import { ProjectState, ProjectStateNames } from '@eam-js/projects/api';
 
 @Component({
   standalone: true,
-  imports: [LabelModule],
+  imports: [LabelComponent],
   selector: 'project-status',
   templateUrl: './project-status.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
