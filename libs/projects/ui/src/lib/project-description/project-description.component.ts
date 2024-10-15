@@ -4,12 +4,12 @@ import {
   booleanAttribute,
   input,
 } from '@angular/core';
-import { SkeletonModule } from '@eam-js/components/skeleton';
+import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ProjectDto } from '@eam-js/projects/api';
 
 @Component({
   standalone: true,
-  imports: [SkeletonModule],
+  imports: [SkeletonDirective],
   selector: 'project-description',
   templateUrl: './project-description.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

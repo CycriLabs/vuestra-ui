@@ -10,7 +10,7 @@ import {
   ConfirmationService,
 } from '@eam-js/components/confirmation-dialog';
 import { HeadingModule } from '@eam-js/components/heading';
-import { SkeletonModule } from '@eam-js/components/skeleton';
+import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ToastModule } from '@eam-js/components/toast';
 import { ProjectDto } from '@eam-js/projects/api';
 import {
@@ -33,7 +33,7 @@ import { ViewProjectStore } from './view-project.store';
     BreadcrumbComponent,
     ConfirmationDialogComponent,
     HeadingModule,
-    SkeletonModule,
+    SkeletonDirective,
     ToastModule,
     ProjectDescriptionComponent,
     ProjectDetailsComponent,

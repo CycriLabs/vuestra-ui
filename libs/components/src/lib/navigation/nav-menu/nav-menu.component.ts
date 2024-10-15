@@ -7,7 +7,7 @@ import {
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
 import { map } from 'rxjs';
-import { SkeletonModule } from '../../skeleton';
+import { SkeletonComponent } from '../../skeleton';
 import { NavItemComponent } from '../nav-item/nav-item.component';
 import { NavigationFacade } from '../navigation.facade';
 
@@ -17,7 +17,7 @@ import { NavigationFacade } from '../navigation.facade';
     CommonModule,
     RouterModule,
     MatIconModule,
-    SkeletonModule,
+    SkeletonComponent,
     NavItemComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

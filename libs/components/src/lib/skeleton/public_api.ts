@@ -1,1 +1,2 @@
-export { SkeletonModule } from './skeleton.module';
+export { SkeletonComponent } from './skeleton.component';
+export { SkeletonDirective } from './skeleton.directive';

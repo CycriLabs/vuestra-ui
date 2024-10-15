@@ -11,7 +11,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { CommentDto, CreateCommentDto, PostDto } from '@eam-js/blog/api';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { SkeletonModule } from '@eam-js/components/skeleton';
+import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { UserAvatarComponent } from '@eam-js/users/ui';
 
 @Component({
@@ -24,7 +24,7 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
     MatFormFieldModule,
     MatInputModule,
     DateTimeDisplayComponent,
-    SkeletonModule,
+    SkeletonDirective,
     UserAvatarComponent,
   ],
   templateUrl: './post-comments.component.html',

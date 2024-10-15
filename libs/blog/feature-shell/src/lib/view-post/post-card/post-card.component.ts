@@ -7,12 +7,12 @@ import {
 } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { PostDto } from '@eam-js/blog/api';
-import { SkeletonModule } from '@eam-js/components/skeleton';
+import { SkeletonDirective } from '@eam-js/components/skeleton';
 
 @Component({
   selector: 'post-card',
   standalone: true,
-  imports: [DatePipe, MatDividerModule, SkeletonModule],
+  imports: [DatePipe, MatDividerModule, SkeletonDirective],
   templateUrl: './post-card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

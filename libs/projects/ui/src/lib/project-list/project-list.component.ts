@@ -12,7 +12,7 @@ import { RouterLink } from '@angular/router';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { LabelComponent } from '@eam-js/components/label';
 import { NotificationComponent } from '@eam-js/components/notification';
-import { SkeletonModule } from '@eam-js/components/skeleton';
+import { SkeletonDirective } from '@eam-js/components/skeleton';
 import {
   ViewContainerComponent,
   ViewState,
@@ -30,7 +30,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     LabelComponent,
     DateTimeDisplayComponent,
     NotificationComponent,
-    SkeletonModule,
+    SkeletonDirective,
     ViewContainerComponent,
     ProjectStatusComponent,
   ],

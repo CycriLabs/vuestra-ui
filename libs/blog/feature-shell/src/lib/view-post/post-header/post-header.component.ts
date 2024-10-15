@@ -5,12 +5,12 @@ import {
   input,
 } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
-import { SkeletonModule } from '@eam-js/components/skeleton';
+import { SkeletonDirective } from '@eam-js/components/skeleton';
 
 @Component({
   selector: 'post-header',
   standalone: true,
-  imports: [SkeletonModule],
+  imports: [SkeletonDirective],
   templateUrl: './post-header.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

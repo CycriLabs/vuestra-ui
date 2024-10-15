@@ -15,7 +15,7 @@ import {
 } from '@eam-js/components/confirmation-dialog';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { HeadingModule } from '@eam-js/components/heading';
-import { SkeletonModule } from '@eam-js/components/skeleton';
+import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ToastModule } from '@eam-js/components/toast';
 import { IssueDto } from '@eam-js/projects/api';
 import { truthy } from '@eam-js/utilities/rxjs';
@@ -39,7 +39,7 @@ import { ViewIssueStore } from './view-issue.store';
     ConfirmationDialogComponent,
     DateTimeDisplayComponent,
     HeadingModule,
-    SkeletonModule,
+    SkeletonDirective,
     ToastModule,
     IssueActivityComponent,
     IssueDetailsComponent,

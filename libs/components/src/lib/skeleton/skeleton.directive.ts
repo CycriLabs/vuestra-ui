@@ -11,7 +11,10 @@ import { SkeletonComponent, SkeletonTypes } from './skeleton.component';
 const random = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min)) + min;
 
-@Directive({ selector: '[eamxSkeleton]' })
+@Directive({
+  standalone: true,
+  selector: '[eamxSkeleton]',
+})
 export class SkeletonDirective implements OnChanges {
   @Input('eamxSkeleton') loading: boolean | null = false;
   @Input('eamxSkeletonRepeat') repeat = 1;

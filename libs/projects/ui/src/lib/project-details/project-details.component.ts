@@ -11,7 +11,7 @@ import {
   AttributeListComponent,
 } from '@eam-js/components/attribute-list';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { SkeletonModule } from '@eam-js/components/skeleton';
+import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ProjectDto, ProjectTypeNames } from '@eam-js/projects/api';
 import { ProjectStatusComponent } from '../project-status/project-status.component';
 
@@ -22,7 +22,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     AttributeListComponent,
     AttributeComponent,
     DateTimeDisplayComponent,
-    SkeletonModule,
+    SkeletonDirective,
     ProjectStatusComponent,
   ],
   selector: 'project-details',

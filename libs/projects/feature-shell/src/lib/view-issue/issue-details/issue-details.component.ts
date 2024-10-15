@@ -10,7 +10,7 @@ import {
   AttributeComponent,
   AttributeListComponent,
 } from '@eam-js/components/attribute-list';
-import { SkeletonModule } from '@eam-js/components/skeleton';
+import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
 
 @Component({
@@ -20,7 +20,7 @@ import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
     MatCardModule,
     AttributeComponent,
     AttributeListComponent,
-    SkeletonModule,
+    SkeletonDirective,
   ],
   selector: 'issue-details',
   templateUrl: './issue-details.component.html',

@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { NotificationComponent } from '@eam-js/components/notification';
-import { SkeletonModule } from '@eam-js/components/skeleton';
+import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ViewContainerComponent } from '@eam-js/components/view-container';
 import { UserAvatarComponent } from '@eam-js/users/ui';
 import { LetDirective } from '@ngrx/component';
@@ -17,7 +17,7 @@ import { IssueActivityStore } from './issue-activity.store';
     MatCardModule,
     DateTimeDisplayComponent,
     NotificationComponent,
-    SkeletonModule,
+    SkeletonDirective,
     ViewContainerComponent,
     UserAvatarComponent,
   ],
