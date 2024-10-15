@@ -17,7 +17,7 @@ import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { LoadingButtonModule } from '@eam-js/components/loading-button';
-import { NotificationModule } from '@eam-js/components/notification';
+import { NotificationComponent } from '@eam-js/components/notification';
 import { HttpError } from '@eam-js/core/http';
 import { AccountStatus } from '@eam-js/finances/api';
 import { AccountsApiService } from '@eam-js/finances/data-access';
@@ -34,7 +34,7 @@ import { AccountsApiService } from '@eam-js/finances/data-access';
     MatInput,
     MatLabel,
     ReactiveFormsModule,
-    NotificationModule,
+    NotificationComponent,
     LoadingButtonModule,
   ],
   selector: 'create-account-dialog',

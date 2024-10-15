@@ -11,7 +11,7 @@ import { MatTableModule } from '@angular/material/table';
 import { RouterLink } from '@angular/router';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { LabelModule } from '@eam-js/components/label';
-import { NotificationModule } from '@eam-js/components/notification';
+import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import {
   ViewContainerComponent,
@@ -29,7 +29,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     MatTableModule,
     LabelModule,
     DateTimeDisplayComponent,
-    NotificationModule,
+    NotificationComponent,
     SkeletonModule,
     ViewContainerComponent,
     ProjectStatusComponent,

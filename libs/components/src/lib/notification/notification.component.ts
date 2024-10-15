@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
 
 export declare type NOTIFICATION_TYPE =
   | 'error'
@@ -7,6 +8,8 @@ export declare type NOTIFICATION_TYPE =
   | 'warning';
 
 @Component({
+  standalone: true,
+  imports: [MatIconModule],
   selector: 'eamx-notification',
   templateUrl: 'notification.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

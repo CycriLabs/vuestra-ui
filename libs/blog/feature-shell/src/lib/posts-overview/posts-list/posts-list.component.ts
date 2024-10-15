@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
-import { NotificationModule } from '@eam-js/components/notification';
+import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonModule } from '@eam-js/components/skeleton';
 import {
   ViewContainerComponent,
@@ -12,7 +12,7 @@ import { PostPreviewComponent } from '../post-preview/post-preview.component';
   selector: 'posts-list',
   standalone: true,
   imports: [
-    NotificationModule,
+    NotificationComponent,
     SkeletonModule,
     ViewContainerComponent,
     PostPreviewComponent,

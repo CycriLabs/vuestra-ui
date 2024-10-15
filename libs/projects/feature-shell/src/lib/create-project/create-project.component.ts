@@ -16,7 +16,7 @@ import { AutofocusDirective } from '@eam-js/components/autofocus';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { LoadingButtonModule } from '@eam-js/components/loading-button';
-import { NotificationModule } from '@eam-js/components/notification';
+import { NotificationComponent } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
 import { TextEditorModule } from '@eam-js/components/text-editor';
 import { ToastModule, ToastService } from '@eam-js/components/toast';
@@ -46,7 +46,7 @@ import { BehaviorSubject, Subject } from 'rxjs';
     BreadcrumbComponent,
     HeadingModule,
     LoadingButtonModule,
-    NotificationModule,
+    NotificationComponent,
     SelectComponent,
     TextEditorModule,
     ToastModule,
