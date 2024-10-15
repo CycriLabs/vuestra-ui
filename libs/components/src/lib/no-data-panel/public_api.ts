@@ -1,1 +1,1 @@
-export { NoDataPanelModule } from './no-data-panel.module';
+export { NoDataPanelComponent } from './no-data-panel.component';

@@ -12,14 +12,13 @@
   {{ text }}
 </section>
 
-<button
-  *ngIf="actionLabel"
-  mat-raised-button
-  color="primary"
-  (click)="onClick()"
->
-  {{ actionLabel }}
-</button>
+@if (actionLabel) {
+  <button mat-raised-button color="primary" (click)="onClick()">
+    {{ actionLabel }}
+  </button>
+}
 
-<div *ngIf="!center" class="flex-grow-1"></div>
+@if (!center) {
+  <div class="flex-grow-1"></div>
+}
 <div class="flex-grow-1"></div>

@@ -6,8 +6,12 @@ import {
   Output,
   booleanAttribute,
 } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
+  standalone: true,
+  imports: [MatIconModule, MatButtonModule],
   selector: 'eamx-no-data-panel',
   templateUrl: 'no-data-panel.component.html',
   styleUrls: ['no-data-panel.component.scss'],
