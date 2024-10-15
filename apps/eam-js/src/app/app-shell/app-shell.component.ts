@@ -19,7 +19,7 @@ import {
 } from '@eam-js/components/confirmation-dialog';
 import {
   NavigationFacade,
-  NavigationModule,
+  NavMenuComponent,
 } from '@eam-js/components/navigation';
 import { WINDOW_TOKEN } from '@eam-js/core';
 import { AuthService } from '@eam-js/core/auth';
@@ -38,7 +38,7 @@ const sideBySideWidth = 992;
     MatToolbarModule,
     ConfirmationDialogComponent,
     LoggedInUserMenuComponent,
-    NavigationModule,
+    NavMenuComponent,
   ],
   selector: 'app-shell',
   templateUrl: './app-shell.component.html',

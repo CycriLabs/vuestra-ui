@@ -1,12 +1,25 @@
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   ViewEncapsulation,
 } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
 import { map } from 'rxjs';
+import { SkeletonModule } from '../../skeleton';
+import { NavItemComponent } from '../nav-item/nav-item.component';
 import { NavigationFacade } from '../navigation.facade';
 
 @Component({
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    MatIconModule,
+    SkeletonModule,
+    NavItemComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'eamx-nav-menu',
   templateUrl: 'nav-menu.component.html',
