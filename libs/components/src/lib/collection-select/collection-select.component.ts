@@ -19,7 +19,7 @@ import { indicate } from '@eam-js/utilities/rxjs';
 import { BehaviorSubject, map, Observable, of, Subscription } from 'rxjs';
 import { ScrollToEndEvent, SelectComponent } from '../select/select.component';
 
-const DEFAULT_VALUE_ACCESSOR: any = {
+const DEFAULT_VALUE_ACCESSOR = {
   provide: NG_VALUE_ACCESSOR,
   useExisting: forwardRef(() => CollectionSelectComponent),
   multi: true,
@@ -78,7 +78,9 @@ export class CollectionSelectComponent<T>
   error$ = new BehaviorSubject<string>('');
   optionControl = new UntypedFormControl();
 
-  private onChange: (value: any) => void = () => {};
+  private onChange: (value: unknown) => void = () => {
+    // TODO: implement
+  };
   private formSubscription = Subscription.EMPTY;
   private loaderSubscription = Subscription.EMPTY;
 
@@ -142,7 +144,7 @@ export class CollectionSelectComponent<T>
       });
   }
 
-  registerOnChange(fn: (value: any) => void): void {
+  registerOnChange(fn: (value: unknown) => void): void {
     this.selectComponent.registerOnChange(fn);
   }
 

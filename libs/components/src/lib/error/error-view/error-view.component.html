@@ -11,5 +11,8 @@
   <a mat-stroked-button class="mr-3" color="primary" routerLink="/">
     Take Me Home
   </a>
-  <a mat-stroked-button color="primary" (click)="onGoBack()">Take Me Back</a>
+  <!-- TODO: This was a link before but triggers lint errors -->
+  <button mat-stroked-button color="primary" (click)="onGoBack()">
+    Take Me Back
+  </button>
 </div>

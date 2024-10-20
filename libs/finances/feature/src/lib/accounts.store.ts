@@ -50,7 +50,7 @@ export const AccountsStore = signalStore(
             tapResponse({
               next: accounts =>
                 patchState(store, setAllEntities(accounts.data, { selectId })),
-              error: () => {},
+              error: error => console.log(error),
             })
           )
         )

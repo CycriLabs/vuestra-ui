@@ -47,7 +47,7 @@ export class BreadcrumbComponent implements OnInit {
 
   private buildBreadcrumb(
     route: ActivatedRoute,
-    url: string = '',
+    url = '',
     breadcrumbs: Breadcrumb[] = []
   ): Breadcrumb[] {
     const label =

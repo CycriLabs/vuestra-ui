@@ -14,5 +14,7 @@ import { UserAvatarInfoComponent } from '../user-avatar-info/user-avatar-info.co
 export class UserPopoverComponent {
   user = input.required<UserDto | null>();
 
-  openProfile() {}
+  openProfile() {
+    // Open user profile
+  }
 }
