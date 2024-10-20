@@ -11,7 +11,6 @@ import {
   NavigationNode,
   NavigationViews,
 } from './navigation.model';
-import { NavigationModule } from './navigation.module';
 import {
   DEFAULT_NAVIGATION_PATH,
   NavigationService,
@@ -23,11 +22,7 @@ describe('NavigationService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        HttpClientTestingModule,
-        RouterTestingModule.withRoutes([]),
-        NavigationModule,
-      ],
+      imports: [HttpClientTestingModule, RouterTestingModule.withRoutes([])],
       providers: [
         {
           provide: Router,
