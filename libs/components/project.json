@@ -4,6 +4,12 @@
   "projectType": "library",
   "sourceRoot": "libs/components/src",
   "prefix": "",
+  "tags": ["type:lib"],
+  "generators": {
+    "@nx/angular:component": {
+      "style": "scss"
+    }
+  },
   "targets": {
     "lint": {
       "executor": "@nx/eslint:lint",
@@ -16,11 +22,5 @@
       },
       "outputs": ["{workspaceRoot}/coverage/libs/components"]
     }
-  },
-  "generators": {
-    "@nx/angular:component": {
-      "style": "scss"
-    }
-  },
-  "tags": ["type:lib"]
+  }
 }

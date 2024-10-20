@@ -4,6 +4,12 @@
   "projectType": "library",
   "sourceRoot": "libs/projects/feature-shell/src",
   "prefix": "",
+  "tags": ["type:feature"],
+  "generators": {
+    "@nx/angular:component": {
+      "style": "scss"
+    }
+  },
   "targets": {
     "lint": {
       "executor": "@nx/eslint:lint",
@@ -16,11 +22,5 @@
       },
       "outputs": ["{workspaceRoot}/coverage/libs/projects/feature-shell"]
     }
-  },
-  "generators": {
-    "@nx/angular:component": {
-      "style": "scss"
-    }
-  },
-  "tags": ["type:feature"]
+  }
 }

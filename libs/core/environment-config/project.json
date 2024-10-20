@@ -3,8 +3,8 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/core/environment-config/src",
   "prefix": "lib",
-  "tags": ["type:lib"],
   "projectType": "library",
+  "tags": ["type:lib"],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",

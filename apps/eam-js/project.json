@@ -4,6 +4,7 @@
   "projectType": "application",
   "sourceRoot": "apps/eam-js/src",
   "prefix": "",
+  "tags": ["type:app"],
   "targets": {
     "build": {
       "executor": "@angular-devkit/build-angular:application",
@@ -16,12 +17,18 @@
         "inlineStyleLanguage": "scss",
         "assets": ["apps/eam-js/src/favicon.ico", "apps/eam-js/src/assets"],
         "styles": [
-          { "input": "node_modules/modern-normalize/modern-normalize.css" },
+          {
+            "input": "node_modules/modern-normalize/modern-normalize.css"
+          },
           {
             "input": "node_modules/material-design-icons-iconfont/dist/material-design-icons.css"
           },
-          { "input": "libs/styles/src/utilities.scss" },
-          { "input": "libs/styles/src/styles.scss" },
+          {
+            "input": "libs/styles/src/utilities.scss"
+          },
+          {
+            "input": "libs/styles/src/styles.scss"
+          },
           {
             "inject": false,
             "input": "libs/styles/src/lib/themes/magenta-violet.scss",
@@ -124,6 +131,5 @@
       },
       "outputs": ["{workspaceRoot}/coverage/{projectRoot}"]
     }
-  },
-  "tags": ["type:app"]
+  }
 }

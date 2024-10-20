@@ -4,6 +4,7 @@
   "projectType": "library",
   "sourceRoot": "libs/blog/api/src",
   "prefix": "eam-js",
+  "tags": ["type:api"],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",
@@ -16,6 +17,5 @@
       "executor": "@nx/eslint:lint",
       "outputs": ["{options.outputFile}"]
     }
-  },
-  "tags": ["type:api"]
+  }
 }
