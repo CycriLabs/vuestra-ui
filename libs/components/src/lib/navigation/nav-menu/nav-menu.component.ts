@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  inject,
   ViewEncapsulation,
 } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
@@ -28,11 +29,11 @@ import { NavigationFacade } from '../navigation.facade';
   host: { class: 'eamx-nav-menu' },
 })
 export class NavMenuComponent {
-  filteredNodes$ = this.navigationFacade.sideNavNodes$.pipe(
+  #navigationFacade = inject(NavigationFacade);
+
+  filteredNodes$ = this.#navigationFacade.sideNavNodes$.pipe(
     map(nodes => nodes.filter(n => !n.hidden))
   );
-  currentNode$ = this.navigationFacade.currentSideNavNode$;
-  loading$ = this.navigationFacade.loading$;
-
-  constructor(private readonly navigationFacade: NavigationFacade) {}
+  currentNode$ = this.#navigationFacade.currentSideNavNode$;
+  loading = this.#navigationFacade.loading;
 }

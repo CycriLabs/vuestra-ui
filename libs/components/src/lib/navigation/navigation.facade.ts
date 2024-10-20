@@ -1,23 +1,26 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, map } from 'rxjs';
+import { inject, Injectable, signal } from '@angular/core';
+import { map } from 'rxjs';
 import { NavigationService } from './navigation.service';
 
 @Injectable({ providedIn: 'root' })
 export class NavigationFacade {
-  private _isSidenavOpen$ = new BehaviorSubject<boolean>(true);
+  #navigationService = inject(NavigationService);
 
-  isSidenavOpen$ = this._isSidenavOpen$.asObservable();
-  sideNavNodes$ = this.navigationService.navigationViews$.pipe(
+  #isSidenavOpen = signal(true);
+
+  sideNavNodes$ = this.#navigationService.navigationViews$.pipe(
     map(views => views['SideNav'])
   );
-  currentSideNavNode$ = this.navigationService.currentNodes$.pipe(
+  currentSideNavNode$ = this.#navigationService.currentNodes$.pipe(
     map(nodes => nodes['SideNav'])
   );
-  loading$ = this.navigationService.loading$;
-
-  constructor(private readonly navigationService: NavigationService) {}
+  loading = this.#navigationService.loading;
 
   toggleSidenav() {
-    this._isSidenavOpen$.next(!this._isSidenavOpen$.value);
+    this.#isSidenavOpen.set(!this.#isSidenavOpen());
+  }
+
+  get isSidenavOpen() {
+    return this.#isSidenavOpen.asReadonly();
   }
 }

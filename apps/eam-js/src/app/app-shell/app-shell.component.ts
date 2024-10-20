@@ -7,7 +7,6 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
@@ -51,9 +50,7 @@ export class AppShellComponent implements OnInit {
   readonly #authService = inject(AuthService);
   readonly #window = inject(WINDOW_TOKEN);
 
-  isSidenavOpen = toSignal(this.#navigationFacade.isSidenavOpen$, {
-    initialValue: true,
-  });
+  isSidenavOpen = this.#navigationFacade.isSidenavOpen;
   isSideBySide = signal(true);
   mode = computed(() => (this.isSideBySide() ? 'side' : 'over'));
 

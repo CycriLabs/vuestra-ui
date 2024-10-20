@@ -1,9 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { Inject, Injectable, InjectionToken } from '@angular/core';
+import { Inject, Injectable, InjectionToken, signal } from '@angular/core';
 import { indicate } from '@eam-js/utilities/rxjs';
 import {
   AsyncSubject,
-  BehaviorSubject,
   combineLatest,
   connectable,
   map,
@@ -28,7 +27,7 @@ export const NAVIGATION_PATH = new InjectionToken<string>('NavigationPath', {
 export class NavigationService {
   navigationViews$: Observable<NavigationViews>;
   currentNodes$: Observable<CurrentNodes>;
-  loading$ = new BehaviorSubject<boolean>(false);
+  #loading = signal(false);
 
   constructor(
     private readonly http: HttpClient,
@@ -43,7 +42,7 @@ export class NavigationService {
   private fetchNavigationInfo(): Observable<NavigationResponse> {
     const navigationInfoSource = this.http
       .get<NavigationResponse>(this.navigationPath)
-      .pipe(indicate(loading => this.loading$.next(loading)));
+      .pipe(indicate(loading => this.#loading.set(loading)));
     const navigationInfo = connectable(navigationInfoSource, {
       connector: () => new AsyncSubject(),
       resetOnDisconnect: false,
@@ -156,5 +155,9 @@ export class NavigationService {
     }
 
     return { '': { url, view: '', nodes: [] } };
+  }
+
+  get loading() {
+    return this.#loading.asReadonly();
   }
 }

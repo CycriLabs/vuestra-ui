@@ -1,4 +1,4 @@
-<ng-container *ngIf="loading$ | async; else navigation">
+@if (loading()) {
   <div class="d-flex flex-column">
     <div
       *ngFor="let i of [1, 2, 3, 4, 5, 6, 7, 8]"
@@ -8,13 +8,11 @@
       <eamx-skeleton type="circle" size="16px"></eamx-skeleton>
     </div>
   </div>
-</ng-container>
-
-<ng-template #navigation>
+} @else {
   <eamx-nav-item
     *ngFor="let node of filteredNodes$ | async"
     [node]="node"
     [selectedNodes]="(currentNode$ | async)?.nodes || []"
   >
   </eamx-nav-item>
-</ng-template>
+}
