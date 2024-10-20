@@ -11,7 +11,7 @@ export type HandleError = <T>(
 export class HttpErrorHandler {
   parseErrorObject(
     error: HttpErrorResponse | Error | string,
-    technical: boolean = true
+    technical = true
   ): string {
     if (typeof error === 'string') {
       return error;

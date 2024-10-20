@@ -69,9 +69,12 @@ describe('MemoryLogger', () => {
   });
 
   it('should store circular json as object', () => {
-    const node = { msg: 'json struct', child: null };
+    const node: { msg: string; child: unknown } = {
+      msg: 'json struct',
+      child: null,
+    };
     const child = { parent: node };
-    node.child = child as any;
+    node.child = child;
 
     logger.info(node);
 

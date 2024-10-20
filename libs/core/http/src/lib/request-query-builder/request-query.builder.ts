@@ -250,6 +250,7 @@ export class RequestQueryBuilder {
 
   private initDefaultQueryObjectParam(
     paramName: keyof RequestQueryBuilderOptionsParams,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     defaults: any
   ): string {
     const param = this._paramNames[paramName];

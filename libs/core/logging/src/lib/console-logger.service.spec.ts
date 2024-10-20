@@ -13,7 +13,6 @@ describe('ConsoleLogger', () => {
 
   beforeAll(() => {
     originalConsole = console;
-    // eslint-disable-next-line no-console
     console.log = jest.fn();
   });
 
@@ -104,9 +103,9 @@ describe('ConsoleLogger', () => {
   });
 
   it('should store circular json as object', () => {
-    const node = { msg: 'abc', child: null };
+    const node: { msg: string; child: unknown } = { msg: 'abc', child: null };
     const child = { parent: node };
-    node.child = child as any;
+    node.child = child;
 
     logger.info(node);
 
