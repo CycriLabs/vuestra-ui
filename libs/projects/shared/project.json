@@ -3,8 +3,8 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/projects/shared/src",
   "prefix": "",
-  "tags": ["type:shared-feature"],
   "projectType": "library",
+  "tags": ["type:shared-feature"],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",

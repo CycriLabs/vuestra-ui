@@ -4,6 +4,12 @@
   "projectType": "library",
   "sourceRoot": "libs/users/api/src",
   "prefix": "",
+  "tags": ["type:api"],
+  "generators": {
+    "@nx/angular:component": {
+      "style": "scss"
+    }
+  },
   "targets": {
     "lint": {
       "executor": "@nx/eslint:lint",
@@ -16,11 +22,5 @@
       },
       "outputs": ["{workspaceRoot}/coverage/libs/users/api"]
     }
-  },
-  "generators": {
-    "@nx/angular:component": {
-      "style": "scss"
-    }
-  },
-  "tags": ["type:api"]
+  }
 }

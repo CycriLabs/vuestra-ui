@@ -3,6 +3,7 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/projects/api/src",
   "projectType": "library",
+  "tags": ["type:api"],
   "generators": {},
   "targets": {
     "lint": {
@@ -16,6 +17,5 @@
       },
       "outputs": ["{workspaceRoot}/coverage/libs/projects/api"]
     }
-  },
-  "tags": ["type:api"]
+  }
 }

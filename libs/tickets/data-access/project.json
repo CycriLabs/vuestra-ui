@@ -4,6 +4,7 @@
   "projectType": "library",
   "sourceRoot": "libs/tickets/data-access/src",
   "prefix": "eam-js",
+  "tags": ["type:data-access"],
   "targets": {
     "test": {
       "executor": "@nx/jest:jest",
@@ -15,6 +16,5 @@
     "lint": {
       "executor": "@nx/eslint:lint"
     }
-  },
-  "tags": ["type:data-access"]
+  }
 }

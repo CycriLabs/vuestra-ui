@@ -4,6 +4,12 @@
   "projectType": "library",
   "sourceRoot": "libs/projects/data-access/src",
   "prefix": "",
+  "tags": ["type:data-access"],
+  "generators": {
+    "@nx/angular:component": {
+      "style": "scss"
+    }
+  },
   "targets": {
     "lint": {
       "executor": "@nx/eslint:lint",
@@ -16,11 +22,5 @@
       },
       "outputs": ["{workspaceRoot}/coverage/libs/projects/data-access"]
     }
-  },
-  "generators": {
-    "@nx/angular:component": {
-      "style": "scss"
-    }
-  },
-  "tags": ["type:data-access"]
+  }
 }
