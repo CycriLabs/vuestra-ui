@@ -1,4 +1,3 @@
-/* eslint-disable */
 export default {
   displayName: 'finances-feature',
   preset: '../../../jest.preset.js',
