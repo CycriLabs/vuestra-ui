@@ -17,7 +17,7 @@ export class ApiUrlBuilder {
     return this;
   }
 
-  build(path: string = '') {
+  build(path = '') {
     return path ? `${this.url}/${path}` : this.url;
   }
 }

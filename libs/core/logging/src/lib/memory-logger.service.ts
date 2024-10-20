@@ -10,7 +10,7 @@ export class MemoryLogger extends Logger {
   private readonly clientLogLevel: LoggingLevel;
   private readonly options: LoggingConfiguration;
 
-  output: Record<LoggerMemory, any[]> = {
+  output: Record<LoggerMemory, unknown[]> = {
     error: [],
     warn: [],
     debug: [],
@@ -24,23 +24,23 @@ export class MemoryLogger extends Logger {
     this.clientLogLevel = this.options.level;
   }
 
-  error(message: any, ...additional: any[]): void {
+  error(message: unknown, ...additional: unknown[]): void {
     this.log('error', LoggingLevel.error, message, additional);
   }
 
-  warn(message: any, ...additional: any[]): void {
+  warn(message: unknown, ...additional: unknown[]): void {
     this.log('warn', LoggingLevel.warn, message, additional);
   }
 
-  debug(message: any, ...additional: any[]) {
+  debug(message: unknown, ...additional: unknown[]) {
     this.log('debug', LoggingLevel.debug, message, additional);
   }
 
-  info(message: any, ...additional: any[]) {
+  info(message: unknown, ...additional: unknown[]) {
     this.log('info', LoggingLevel.info, message, additional);
   }
 
-  trace(message: any, ...additional: any[]) {
+  trace(message: unknown, ...additional: unknown[]) {
     this.log('trace', LoggingLevel.trace, message, additional);
   }
 
@@ -51,8 +51,8 @@ export class MemoryLogger extends Logger {
   private log(
     memory: LoggerMemory,
     level: LoggingLevel,
-    message: any,
-    additional: any[] = []
+    message: unknown,
+    additional: unknown[] = []
   ): void {
     if (!message || level < this.clientLogLevel) {
       return;
@@ -61,7 +61,7 @@ export class MemoryLogger extends Logger {
     if (typeof message === 'object') {
       try {
         message = JSON.stringify(message, null, 2);
-      } catch (e) {
+      } catch {
         additional = [message, ...additional];
         message = 'Circular object in message.';
       }

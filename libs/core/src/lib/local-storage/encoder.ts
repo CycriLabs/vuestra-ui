@@ -15,8 +15,7 @@ class EncoderImpl implements Encoder {
     try {
       return this.window.btoa(value);
     } catch (err) {
-      // eslint-disable-next-line no-console
-      console.warn('Can not encode local storage value.');
+      console.warn('Can not encode local storage value.', err);
     }
     return '';
   }
@@ -25,8 +24,7 @@ class EncoderImpl implements Encoder {
     try {
       return this.window.atob(value);
     } catch (err) {
-      // eslint-disable-next-line no-console
-      console.warn('Can not decode local storage value.');
+      console.warn('Can not decode local storage value.', err);
     }
     return '';
   }

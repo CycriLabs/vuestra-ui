@@ -49,17 +49,17 @@ export class AuthService {
   }
 
   #createUser(): UserDto | null {
-    const claims: any = this.#oAuthService.getIdentityClaims();
+    const claims = this.#oAuthService.getIdentityClaims();
     return claims
       ? {
-          id: claims.sub,
-          name: claims.name,
-          fullName: `${claims.given_name} ${claims.family_name}`,
-          email: claims.email,
-          email_verified: claims.email_verified,
-          family_name: claims.family_name,
-          given_name: claims.given_name,
-          preferred_username: claims.preferred_username,
+          id: claims['sub'],
+          name: claims['name'],
+          fullName: `${claims['given_name']} ${claims['family_name']}`,
+          email: claims['email'],
+          email_verified: claims['email_verified'],
+          family_name: claims['family_name'],
+          given_name: claims['given_name'],
+          preferred_username: claims['preferred_username'],
         }
       : null;
   }

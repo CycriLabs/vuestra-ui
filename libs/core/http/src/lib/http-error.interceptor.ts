@@ -15,11 +15,11 @@ export class HttpErrorInterceptor implements HttpInterceptor {
   constructor(private readonly httpErrorHandler: HttpErrorHandler) {}
 
   intercept(
-    request: HttpRequest<any>,
+    request: HttpRequest<unknown>,
     next: HttpHandler
-  ): Observable<HttpEvent<any>> {
+  ): Observable<HttpEvent<unknown>> {
     return next.handle(request).pipe(
-      catchError((errResponse: any) => {
+      catchError((errResponse: unknown) => {
         if (errResponse instanceof HttpErrorResponse) {
           return throwError(
             () =>

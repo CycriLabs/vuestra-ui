@@ -1,11 +1,11 @@
 export abstract class Logger {
-  abstract trace(message: any, ...additional: any[]): void;
+  abstract trace(message: unknown, ...additional: unknown[]): void;
 
-  abstract debug(message: any, ...additional: any[]): void;
+  abstract debug(message: unknown, ...additional: unknown[]): void;
 
-  abstract info(message: any, ...additional: any[]): void;
+  abstract info(message: unknown, ...additional: unknown[]): void;
 
-  abstract warn(message: any, ...additional: any[]): void;
+  abstract warn(message: unknown, ...additional: unknown[]): void;
 
-  abstract error(message: any, ...additional: any[]): void;
+  abstract error(message: unknown, ...additional: unknown[]): void;
 }

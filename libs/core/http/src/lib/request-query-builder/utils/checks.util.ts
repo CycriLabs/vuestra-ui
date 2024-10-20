@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 export const isUndefined = (val: any): boolean => typeof val === 'undefined';
 export const isNull = (val: any): boolean => val === null;
 export const isNil = (val: any): boolean => isUndefined(val) || isNull(val);

@@ -37,27 +37,31 @@ export class ConsoleLogger extends Logger {
     this.clientLogLevel = this.options.level;
   }
 
-  trace(message: any, ...additional: any[]): void {
+  trace(message: unknown, ...additional: unknown[]): void {
     this.log(LoggingLevel.trace, message, additional);
   }
 
-  debug(message: any, ...additional: any[]): void {
+  debug(message: unknown, ...additional: unknown[]): void {
     this.log(LoggingLevel.debug, message, additional);
   }
 
-  info(message: any, ...additional: any[]): void {
+  info(message: unknown, ...additional: unknown[]): void {
     this.log(LoggingLevel.info, message, additional);
   }
 
-  warn(message: any, ...additional: any[]): void {
+  warn(message: unknown, ...additional: unknown[]): void {
     this.log(LoggingLevel.warn, message, additional);
   }
 
-  error(message: any, ...additional: any[]): void {
+  error(message: unknown, ...additional: unknown[]): void {
     this.log(LoggingLevel.error, message, additional);
   }
 
-  private log(level: LoggingLevel, message: any, additional: any[] = []): void {
+  private log(
+    level: LoggingLevel,
+    message: unknown,
+    additional: unknown[] = []
+  ): void {
     if (!message || level < this.clientLogLevel) {
       return;
     }
@@ -65,14 +69,13 @@ export class ConsoleLogger extends Logger {
     if (typeof message === 'object') {
       try {
         message = JSON.stringify(message, null, 2);
-      } catch (e) {
+      } catch {
         additional = [message, ...additional];
         message = 'Circular object in message.';
       }
     }
 
     const color = ConsoleLogger.getColor(level);
-    // eslint-disable-next-line no-console
     console.log(
       `%c${this.createTimestamp()} [${LoggingLevel[level]}]`,
       `color:${color}`,

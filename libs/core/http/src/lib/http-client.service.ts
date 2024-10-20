@@ -16,7 +16,7 @@ interface RequestOptions {
   collectionParams?: CollectionRequestDto;
   reportProgress?: boolean;
   withCredentials?: boolean;
-  body?: any;
+  body?: unknown;
 }
 
 declare type JsonRequestOptions = RequestOptions & { responseType?: 'json' };
@@ -97,7 +97,7 @@ export class HttpClientService {
 
   post<T>(
     endpoint: string,
-    body: any | null,
+    body: unknown | null,
     options?: JsonRequestOptions
   ): Observable<T> {
     return this.#http.post<T>(
@@ -109,7 +109,7 @@ export class HttpClientService {
 
   patch<T>(
     endpoint: string,
-    body?: any | null,
+    body?: unknown | null,
     options?: JsonRequestOptions
   ): Observable<T> {
     return this.#http.patch<T>(
