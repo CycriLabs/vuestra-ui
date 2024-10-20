@@ -14,7 +14,6 @@ module.exports = [
       extends: [
         'plugin:@nx/angular',
         'plugin:@angular-eslint/template/process-inline-templates',
-        '../../../.eslintrc-custom-overrides.json',
       ],
     })
     .map(config => ({

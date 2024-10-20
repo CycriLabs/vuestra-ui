@@ -51,8 +51,7 @@
         "default",
         "{workspaceRoot}/.eslintrc.json",
         "{workspaceRoot}/.eslintignore",
-        "{workspaceRoot}/eslint.config.js",
-        "{workspaceRoot}/.eslintrc-custom-overrides.json"
+        "{workspaceRoot}/eslint.config.js"
       ],
       "cache": true
     }
