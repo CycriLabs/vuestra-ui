@@ -74,7 +74,6 @@ module.exports = [
     files: ['**/*.ts', '**/*.tsx'],
     rules: {
       ...config.rules,
-      '@typescript-eslint/no-extra-semi': 'error',
       'no-extra-semi': 'off',
     },
   })),
@@ -83,7 +82,6 @@ module.exports = [
     files: ['**/*.js', '**/*.jsx'],
     rules: {
       ...config.rules,
-      '@typescript-eslint/no-extra-semi': 'error',
       'no-extra-semi': 'off',
     },
   })),
