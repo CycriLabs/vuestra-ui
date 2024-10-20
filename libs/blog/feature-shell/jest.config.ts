@@ -1,9 +1,7 @@
-/* eslint-disable */
 export default {
   displayName: 'blog-feature-shell',
   preset: '../../../jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
-  globals: {},
   coverageDirectory: '../../../coverage/libs/blog/feature-shell',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [

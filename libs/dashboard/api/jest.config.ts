@@ -1,9 +1,7 @@
-/* eslint-disable */
 export default {
   displayName: 'dashboard-api',
   preset: '../../../jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
-  globals: {},
   coverageDirectory: '../../../coverage/libs/dashboard/api',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [

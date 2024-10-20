@@ -1,4 +1,3 @@
-/* eslint-disable */
 export default {
   displayName: 'environment-config',
   preset: '../../../jest.preset.js',

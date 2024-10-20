@@ -1,4 +1,3 @@
-/* eslint-disable */
 export default {
   displayName: 'projects-shared',
   preset: '../../../jest.preset.js',

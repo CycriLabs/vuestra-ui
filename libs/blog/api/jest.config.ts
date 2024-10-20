@@ -1,9 +1,7 @@
-/* eslint-disable */
 export default {
   displayName: 'blog-api',
   preset: '../../../jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
-  globals: {},
   coverageDirectory: '../../../coverage/libs/blog/api',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [

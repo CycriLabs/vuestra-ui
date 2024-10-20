@@ -1,9 +1,7 @@
-/* eslint-disable */
 export default {
   displayName: 'dashboard-data-access',
   preset: '../../../jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
-  globals: {},
   coverageDirectory: '../../../coverage/libs/dashboard/data-access',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [
