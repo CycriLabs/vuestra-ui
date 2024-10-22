@@ -1,9 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Output,
   input,
+  output,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -42,7 +41,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
 export class ProjectListComponent {
   view = input.required<ViewState<ProjectDto[]> | null>();
 
-  @Output() delete = new EventEmitter<ProjectDto>();
+  delete = output<ProjectDto>();
 
   displayedColumns = ['ative', 'name', 'actions'];
 

@@ -1,52 +1,50 @@
-<ng-container *ngrxLet="project$ as project">
-  <eamx-heading>
-    <eamx-heading-title>
-      <span *eamxSkeleton="loading$ | async; width: '200px'">
-        {{ project?.title }}
-      </span>
-    </eamx-heading-title>
-    <eamx-breadcrumb></eamx-breadcrumb>
-    <eamx-heading-actions *ngrxLet="loading$ as loading">
-      <button
-        *eamxSkeleton="loading; type: 'eamx-btn'"
-        mat-stroked-button
-        color="primary"
-        disabled
-        [routerLink]="['edit']"
-      >
-        <mat-icon>edit</mat-icon> Edit
-      </button>
-      <button
-        *eamxSkeleton="loading; type: 'eamx-btn'"
-        mat-stroked-button
-        color="primary"
-        [disabled]="!project"
-        (click)="onDelete(project!)"
-      >
-        <mat-icon>delete</mat-icon> Delete
-      </button>
-      <button
-        *eamxSkeleton="loading; type: 'eamx-btn'"
-        mat-stroked-button
-        color="primary"
-        [disabled]="!project"
-        (click)="onCreateIssue(project!)"
-      >
-        <mat-icon>add</mat-icon> Issue
-      </button>
-    </eamx-heading-actions>
-  </eamx-heading>
+<eamx-heading>
+  <eamx-heading-title>
+    <span *eamxSkeleton="loading(); width: '200px'">
+      {{ project()?.title }}
+    </span>
+  </eamx-heading-title>
+  <eamx-breadcrumb></eamx-breadcrumb>
+  <eamx-heading-actions>
+    <button
+      *eamxSkeleton="loading(); type: 'eamx-btn'"
+      mat-stroked-button
+      color="primary"
+      disabled
+      [routerLink]="['edit']"
+    >
+      <mat-icon>edit</mat-icon> Edit
+    </button>
+    <button
+      *eamxSkeleton="loading(); type: 'eamx-btn'"
+      mat-stroked-button
+      color="primary"
+      [disabled]="!project()"
+      (click)="onDelete(project()!)"
+    >
+      <mat-icon>delete</mat-icon> Delete
+    </button>
+    <button
+      *eamxSkeleton="loading(); type: 'eamx-btn'"
+      mat-stroked-button
+      color="primary"
+      [disabled]="!project()"
+      (click)="onCreateIssue(project()!)"
+    >
+      <mat-icon>add</mat-icon> Issue
+    </button>
+  </eamx-heading-actions>
+</eamx-heading>
 
-  <div *ngrxLet="loading$ as loading" class="d-flex p-3">
-    <project-details
-      class="flex-grow-2 mr-3"
-      [project]="project"
-      [loading]="loading"
-    ></project-details>
-    <project-description
-      class="flex-grow-1"
-      [project]="project"
-      [loading]="loading"
-    ></project-description>
-  </div>
-</ng-container>
+<div class="d-flex p-3">
+  <project-details
+    class="flex-grow-2 mr-3"
+    [project]="project()"
+    [loading]="loading()"
+  ></project-details>
+  <project-description
+    class="flex-grow-1"
+    [project]="project()"
+    [loading]="loading()"
+  ></project-description>
+</div>

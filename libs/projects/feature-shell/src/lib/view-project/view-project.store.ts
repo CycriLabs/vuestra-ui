@@ -1,112 +1,77 @@
-import { Injectable } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@eam-js/components/toast';
-import { CoreFacade } from '@eam-js/core';
 import { HttpError } from '@eam-js/core/http';
-import { IssueDto, ProjectDto } from '@eam-js/projects/api';
+import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
-import { defined, indicate } from '@eam-js/utilities/rxjs';
-import { ComponentStore } from '@ngrx/component-store';
-import { concatLatestFrom, tapResponse } from '@ngrx/operators';
-import { Observable, exhaustMap, switchMap } from 'rxjs';
+import { indicate } from '@eam-js/utilities/rxjs';
+import { withCallStatus } from '@ngrx-traits/signals';
+import { tapResponse } from '@ngrx/operators';
+import {
+  patchState,
+  signalStore,
+  withHooks,
+  withMethods,
+  withState,
+} from '@ngrx/signals';
+import { rxMethod } from '@ngrx/signals/rxjs-interop';
+import { injectParams } from 'ngxtension/inject-params';
+import { exhaustMap, pipe, switchMap, tap } from 'rxjs';
+import { PATH_PARAM_PROJECT_SLUG } from '../routes';
 
 interface State {
   project: ProjectDto | null;
-  loaded: boolean;
-  loading: boolean;
   deleting: boolean;
-  error: string;
 }
 
 const initialState: State = {
   project: null,
-  loaded: false,
-  loading: false,
   deleting: false,
-  error: '',
 };
 
-@Injectable()
-export class ViewProjectStore extends ComponentStore<State> {
-  id$ = this.coreFacade.selectRouteParam('id');
-  project$ = super.select(state => state.project);
-  loading$ = super.select(state => state.loading);
-
-  readonly read$ = super.effect(() =>
-    this.id$.pipe(
-      switchMap(id =>
-        this.projectsApiService
-          .readOne(id, {
-            join: { field: 'creator' },
-          })
-          .pipe(
-            indicate(loading => super.patchState({ loading })),
-            tapResponse(
-              project => super.patchState({ project, error: '' }),
-              (error: HttpError) => super.patchState({ error: error.message })
-            )
-          )
-      )
-    )
-  );
-
-  readonly delete$ = super.effect((trigger$: Observable<void>) =>
-    trigger$.pipe(
-      concatLatestFrom(() => this.id$),
-      exhaustMap(([, id]) =>
-        this.projectsApiService.delete(id).pipe(
-          indicate(deleting => super.patchState({ deleting })),
+export const ViewProjectStore = signalStore(
+  withState<State>(initialState),
+  withCallStatus({ initialValue: 'loading' }),
+  withMethods(
+    (
+      store,
+      projectSlug = injectParams(PATH_PARAM_PROJECT_SLUG),
+      projectsApiService = inject(ProjectsApiService),
+      router = inject(Router),
+      route = inject(ActivatedRoute),
+      toastService = inject(ToastService)
+    ) => ({
+      loadProject: rxMethod<void>(
+        pipe(
+          switchMap(() => projectsApiService.readOne(projectSlug()!)),
+          tap(project => patchState(store, () => ({ project }))),
+          tap(() => store.setLoaded())
+        )
+      ),
+      deleteProject: rxMethod<void>(
+        pipe(
+          exhaustMap(() => projectsApiService.delete(projectSlug()!)),
+          indicate(deleting => patchState(store, () => ({ deleting }))),
           tapResponse(
-            () => this.projectDeleted(),
+            () => {
+              toastService.success({
+                title: 'Delete Project',
+                message: 'The project was deleted successfully.',
+              });
+              router.navigate(['..'], { relativeTo: route });
+            },
             (error: HttpError) =>
-              this.toastService.error({
+              toastService.error({
                 title: 'Delete Project',
                 message: `The project could not be deleted. ${error.message}`,
               })
           )
         )
-      )
-    )
-  );
-
-  constructor(
-    private readonly router: Router,
-    private readonly route: ActivatedRoute,
-    private readonly dialogSvc: MatDialog,
-    private readonly coreFacade: CoreFacade,
-    private readonly toastService: ToastService,
-    private readonly projectsApiService: ProjectsApiService
-  ) {
-    super(initialState);
-  }
-
-  private projectDeleted() {
-    this.toastService.success({
-      title: 'Delete Project',
-      message: 'The project was deleted successfully.',
-    });
-    this.goToOverview();
-  }
-
-  private goToOverview() {
-    this.router.navigate(['..'], { relativeTo: this.route });
-  }
-
-  async createIssue(project: ProjectDto) {
-    const module = await import('@eam-js/projects/shared');
-    this.dialogSvc
-      .open(module.CreateIssueDialogModule.getComponent(), {
-        data: { project },
-      })
-      .afterClosed()
-      .pipe(defined())
-      .subscribe({
-        next: (result: IssueDto) =>
-          this.toastService.success({
-            title: 'Issue Created',
-            message: `The issue '${result.title}' was created successfully.`,
-          }),
-      });
-  }
-}
+      ),
+    })
+  ),
+  withHooks({
+    onInit: store => store.loadProject(),
+    onDestroy: store => store.loadProject.unsubscribe(),
+  })
+);

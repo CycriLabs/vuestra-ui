@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -5,9 +6,24 @@ import {
   Input,
   Output,
 } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { DataLoader } from '@eam-js/components/collection-select';
-import { ToastService } from '@eam-js/components/toast';
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import {
+  CollectionSelectComponent,
+  DataLoader,
+} from '@eam-js/components/collection-select';
+import { LoadingButtonModule } from '@eam-js/components/loading-button';
+import { SelectComponent } from '@eam-js/components/select';
+import { TextEditorModule } from '@eam-js/components/text-editor';
+import { ToastModule, ToastService } from '@eam-js/components/toast';
 import { createPayload } from '@eam-js/core/processes';
 import {
   IssueDto,
@@ -24,6 +40,20 @@ import { indicate } from '@eam-js/utilities/rxjs';
 import { BehaviorSubject } from 'rxjs';
 
 @Component({
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatDividerModule,
+    MatFormFieldModule,
+    MatInputModule,
+    CollectionSelectComponent,
+    LoadingButtonModule,
+    SelectComponent,
+    TextEditorModule,
+    ToastModule,
+  ],
   selector: 'create-issue',
   templateUrl: 'create-issue.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

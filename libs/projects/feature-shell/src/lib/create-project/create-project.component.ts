@@ -1,5 +1,9 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, effect } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  signal,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
   FormControl,
@@ -30,12 +34,10 @@ import {
 } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
-import { BehaviorSubject, Subject } from 'rxjs';
 
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     RouterModule,
     MatButtonModule,
@@ -57,8 +59,8 @@ import { BehaviorSubject, Subject } from 'rxjs';
   host: { class: 'd-flex flex-column' },
 })
 export class CreateProjectComponent {
-  loading$ = new BehaviorSubject<boolean>(false);
-  error$ = new Subject<string>();
+  loading = signal(false);
+  error = signal('');
 
   typeOptions = Object.values(ProjectType).map(type => ({
     value: type,
@@ -126,10 +128,10 @@ export class CreateProjectComponent {
 
     this.projectsApiService
       .create(createPayload(this.createProjectForm.getRawValue()))
-      .pipe(indicate(loading => this.loading$.next(loading)))
+      .pipe(indicate(loading => this.loading.set(loading)))
       .subscribe({
         next: project => this.projectCreated(project),
-        error: (err: HttpError) => this.error$.next(err.message),
+        error: (err: HttpError) => this.error.set(err.message),
       });
   }
 

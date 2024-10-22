@@ -11,13 +11,11 @@
         [formGroup]="createProjectForm"
         (ngSubmit)="onCreate()"
       >
-        <eamx-notification
-          *ngIf="error$ | async as error"
-          class="mb-3"
-          type="error"
-        >
-          {{ error }}
-        </eamx-notification>
+        @if (error()) {
+          <eamx-notification class="mb-3" type="error">
+            {{ error() }}
+          </eamx-notification>
+        }
 
         <div formGroupName="project">
           <mat-form-field class="w-100">
@@ -61,7 +59,7 @@
           <button
             mat-stroked-button
             color="primary"
-            [disabled]="loading$ | async"
+            [disabled]="loading()"
             (click)="onReset()"
           >
             Reset
@@ -71,7 +69,7 @@
             mat-raised-button
             type="submit"
             color="primary"
-            [loading]="loading$ | async"
+            [loading]="loading()"
           >
             Create
           </button>

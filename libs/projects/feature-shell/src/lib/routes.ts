@@ -6,6 +6,8 @@ import { ProjectOverviewComponent } from './project-overview/project-overview.co
 import { ViewIssueComponent } from './view-issue/view-issue.component';
 import { ViewProjectComponent } from './view-project/view-project.component';
 
+export const PATH_PARAM_PROJECT_SLUG = 'projectSlug';
+
 export const loader = ['en', 'de'].reduce((acc, lang) => {
   acc[lang] = () => import(`../i18n/${lang}.json`);
   return acc;
@@ -33,12 +35,12 @@ export const routes = [
         title: 'Create',
       },
       {
-        path: ':id',
+        path: `:${PATH_PARAM_PROJECT_SLUG}`,
         component: ViewProjectComponent,
         title: 'View',
       },
       {
-        path: ':slug/issues/:businessId',
+        path: `:${PATH_PARAM_PROJECT_SLUG}/issues/:businessId`,
         component: ViewIssueComponent,
         title: 'View',
       },
