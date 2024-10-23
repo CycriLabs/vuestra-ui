@@ -87,7 +87,7 @@ export class IssuesOverviewComponent {
       join: [{ field: 'creator' }, { field: 'assignee' }, { field: 'project' }],
     })
   );
-  getRowId = (params: GetRowIdParams) => params.data.id;
+  getRowId = (params: GetRowIdParams) => params.data.businessId;
 
   private selection: IssueDto[] = [];
   private gridApi?: GridApi = undefined;

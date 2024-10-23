@@ -19,7 +19,7 @@
 
 <eamx-data-grid
   rowModelType="infinite"
-  rowSelection="multiple"
+  [rowSelection]="{ mode: 'multiRow', headerCheckbox: false }"
   [columnDefs]="columnDefs"
   [datasource]="datasource"
   [getRowId]="getRowId"

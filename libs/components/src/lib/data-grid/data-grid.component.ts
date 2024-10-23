@@ -13,7 +13,7 @@ import {
   GridReadyEvent,
   IDatasource,
   RowModelType,
-  RowSelectionType,
+  RowSelectionOptions,
 } from './interfaces';
 
 @Component({
@@ -29,7 +29,7 @@ export class DataGridComponent {
   @Input() columnDefs: ColDef[] | null | undefined = undefined;
   @Input() rowData: any[] | undefined = undefined;
   @Input() datasource: IDatasource | undefined = undefined;
-  @Input() rowSelection: RowSelectionType | undefined = undefined;
+  @Input() rowSelection: RowSelectionOptions | undefined = undefined;
   @Input() getRowId: GetRowIdFunc | undefined = undefined;
 
   @Output() gridReady = new EventEmitter<GridReadyEvent>();

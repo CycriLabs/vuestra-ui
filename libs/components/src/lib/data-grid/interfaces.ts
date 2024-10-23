@@ -15,8 +15,8 @@ export {
   ICellRendererParams,
   IDatasource,
   IGetRowsParams,
+  RowSelectionOptions,
   ValueFormatterParams,
 } from '@ag-grid-community/core';
 
 export type RowModelType = 'clientSide' | 'infinite';
-export type RowSelectionType = 'single' | 'multiple';
