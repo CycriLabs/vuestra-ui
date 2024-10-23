@@ -17,7 +17,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { LoadingButtonModule } from '@eam-js/components/loading-button';
+import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { UserDto } from '@eam-js/users/api';
 
 @Component({
@@ -29,7 +29,7 @@ import { UserDto } from '@eam-js/users/api';
     MatDividerModule,
     MatFormFieldModule,
     MatInputModule,
-    LoadingButtonModule,
+    LoadingButtonDirective,
   ],
   selector: 'public-profile-form',
   templateUrl: './public-profile-form.component.html',

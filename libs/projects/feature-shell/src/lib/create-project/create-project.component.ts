@@ -19,7 +19,7 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { AutofocusDirective } from '@eam-js/components/autofocus';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
-import { LoadingButtonModule } from '@eam-js/components/loading-button';
+import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
 import { TextEditorModule } from '@eam-js/components/text-editor';
@@ -47,7 +47,7 @@ import { indicate } from '@eam-js/utilities/rxjs';
     AutofocusDirective,
     BreadcrumbComponent,
     HeadingModule,
-    LoadingButtonModule,
+    LoadingButtonDirective,
     NotificationComponent,
     SelectComponent,
     TextEditorModule,

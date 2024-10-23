@@ -1,1 +1,1 @@
-export { LoadingButtonModule } from './loading-button.module';
+export { LoadingButtonDirective } from './loading-button.directive';

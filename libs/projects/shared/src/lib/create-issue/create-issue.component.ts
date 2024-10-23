@@ -20,7 +20,7 @@ import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
-import { LoadingButtonModule } from '@eam-js/components/loading-button';
+import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { SelectComponent } from '@eam-js/components/select';
 import { TextEditorModule } from '@eam-js/components/text-editor';
 import { ToastService } from '@eam-js/components/toast';
@@ -49,7 +49,7 @@ import { BehaviorSubject } from 'rxjs';
     MatFormFieldModule,
     MatInputModule,
     CollectionSelectComponent,
-    LoadingButtonModule,
+    LoadingButtonDirective,
     SelectComponent,
     TextEditorModule,
   ],

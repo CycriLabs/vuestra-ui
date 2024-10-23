@@ -5,6 +5,7 @@ import { MatButton } from '@angular/material/button';
 const LOADING_CLASS = 'eamx-loading-button';
 
 @Directive({
+  standalone: true,
   selector: `button[mat-button][loading],
     button[mat-raised-button][loading],
     button[mat-stroked-button][loading]`,

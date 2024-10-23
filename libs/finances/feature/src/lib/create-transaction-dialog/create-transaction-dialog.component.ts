@@ -17,7 +17,7 @@ import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
-import { LoadingButtonModule } from '@eam-js/components/loading-button';
+import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { SelectComponent } from '@eam-js/components/select';
 import {
   AccountDto,
@@ -39,7 +39,7 @@ import {
     MatIconModule,
     MatInput,
     ReactiveFormsModule,
-    LoadingButtonModule,
+    LoadingButtonDirective,
     CollectionSelectComponent,
     SelectComponent,
   ],
