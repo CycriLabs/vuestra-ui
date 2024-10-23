@@ -1,5 +1,17 @@
-export class AccountsApi {
-  static readonly base = 'accounting';
+import { ApiUrlBuilder } from '@eam-js/core/data-access';
 
-  static readonly accounts = () => `${AccountsApi.base}/accounts`;
+export class AccountsApi {
+  static readonly context = 'accounting/accounts';
+  static readonly builder = new ApiUrlBuilder(AccountsApi.context);
+
+  static readonly command = {
+    base: () => AccountsApi.builder.command().build(),
+    transactions: (accountId: string) =>
+      AccountsApi.builder.command().build(`${accountId}/transactions`),
+  };
+
+  static readonly query = {
+    base: () => AccountsApi.builder.query().build(),
+    account: (id: string) => AccountsApi.builder.query().build(id),
+  };
 }

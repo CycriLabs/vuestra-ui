@@ -2,13 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClientService } from '@eam-js/core/http';
 import { Observable } from 'rxjs';
 import {
-  AccountTransactionsApi,
+  AccountsApi,
   CreateTransactionDto,
   TransactionDto,
 } from '@eam-js/finances/api';
 
 @Injectable({ providedIn: 'root' })
-export class AccountTransactionsApiService implements AccountTransactionsApi {
+export class AccountTransactionsApiService {
   constructor(private readonly http: HttpClientService) {}
 
   create(
@@ -16,7 +16,7 @@ export class AccountTransactionsApiService implements AccountTransactionsApi {
     payload: CreateTransactionDto
   ): Observable<TransactionDto> {
     return this.http.post<TransactionDto>(
-      AccountTransactionsApi.transactions(accountId),
+      AccountsApi.command.transactions(accountId),
       payload
     );
   }

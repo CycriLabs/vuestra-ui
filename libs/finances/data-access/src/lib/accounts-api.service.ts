@@ -4,30 +4,30 @@ import {
   CollectionRequestDto,
   HttpClientService,
 } from '@eam-js/core/http';
-import { Observable } from 'rxjs';
 import {
   AccountDto,
   AccountsApi,
   CreateAccountDto,
 } from '@eam-js/finances/api';
+import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AccountsApiService {
   constructor(private readonly http: HttpClientService) {}
 
   create(account: CreateAccountDto): Observable<AccountDto> {
-    return this.http.post<AccountDto>(AccountsApi.accounts(), account);
+    return this.http.post<AccountDto>(AccountsApi.command.base(), account);
   }
 
   read(
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<AccountDto>> {
-    return this.http.get<CollectionDto<AccountDto>>(AccountsApi.accounts(), {
+    return this.http.get<CollectionDto<AccountDto>>(AccountsApi.query.base(), {
       collectionParams,
     });
   }
 
   readOne(id: string): Observable<AccountDto> {
-    return this.http.get<AccountDto>(`${AccountsApi.accounts()}/${id}`);
+    return this.http.get<AccountDto>(`${AccountsApi.query.account(id)}`);
   }
 }

@@ -15,7 +15,7 @@ export class TransactionsApiService {
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<TransactionDto>> {
     return this.http.get<CollectionDto<TransactionDto>>(
-      TransactionsApi.transactions(),
+      TransactionsApi.query.base(),
       {
         collectionParams,
       }

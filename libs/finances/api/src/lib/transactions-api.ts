@@ -1,5 +1,10 @@
-export class TransactionsApi {
-  static readonly base = 'accounting';
+import { ApiUrlBuilder } from '@eam-js/core/data-access';
 
-  static readonly transactions = () => `${TransactionsApi.base}/transactions`;
+export class TransactionsApi {
+  static readonly context = 'accounting/transactions';
+  static readonly builder = new ApiUrlBuilder(TransactionsApi.context);
+
+  static readonly query = {
+    base: () => TransactionsApi.builder.query().build(),
+  };
 }
