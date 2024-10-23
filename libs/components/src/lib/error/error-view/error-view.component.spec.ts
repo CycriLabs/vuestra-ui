@@ -1,14 +1,13 @@
 import { RouterTestingModule } from '@angular/router/testing';
 import { LoggingTestingModule } from '@eam-js/core/logging/testing';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { ErrorsModule } from '../errors.module';
 import { ErrorViewComponent } from './error-view.component';
 
 describe('ErrorViewComponent', () => {
   let spectator: Spectator<ErrorViewComponent>;
   const createComponent = createComponentFactory({
     component: ErrorViewComponent,
-    imports: [RouterTestingModule, LoggingTestingModule, ErrorsModule],
+    imports: [RouterTestingModule, LoggingTestingModule],
     declareComponent: false,
   });
 

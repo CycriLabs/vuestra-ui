@@ -12,7 +12,7 @@ export class CustomErrorHandler implements ErrorHandler {
     private readonly zone: NgZone
   ) {}
 
-  handleError(error: any) {
+  handleError(error: Error | HttpErrorResponse | HttpError): void {
     if (
       !(error instanceof HttpErrorResponse) &&
       !(error instanceof HttpError)

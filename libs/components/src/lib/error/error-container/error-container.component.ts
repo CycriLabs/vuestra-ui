@@ -1,24 +1,28 @@
+import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
+  input,
   OnChanges,
-  Output,
+  output,
   SimpleChanges,
 } from '@angular/core';
-import { ApplicationError } from '../application-error';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { ApplicationError } from '@eam-js/core';
 
 @Component({
+  standalone: true,
+  imports: [DatePipe, MatButtonModule, MatIconModule],
   selector: 'eamx-error-container',
   templateUrl: './error-container.component.html',
   styleUrls: ['./error-container.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ErrorContainerComponent implements OnChanges {
-  @Input() errors: ApplicationError[] = [];
+  errors = input<ApplicationError[]>([]);
 
-  @Output() clearAll = new EventEmitter<void>();
+  clearAll = output<void>();
 
   index = 0;
 
@@ -34,5 +38,9 @@ export class ErrorContainerComponent implements OnChanges {
 
   next() {
     this.index = Math.min(this.errors.length - 1, ++this.index);
+  }
+
+  onClearAll() {
+    this.clearAll.emit();
   }
 }

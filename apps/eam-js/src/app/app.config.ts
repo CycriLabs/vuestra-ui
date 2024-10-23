@@ -75,9 +75,3 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
     useValue: { dateFormat: 'yyyy-MM-dd HH:mm:ss' },
   },
 ];
-
-// TODO:
-// These parts were included in the app-module:
-/**
- *     ErrorsModule,
- */

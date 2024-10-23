@@ -4,7 +4,7 @@
   below to our support team.
 </p>
 <eamx-error-container
-  [errors]="(errors$ | async) || []"
+  [errors]="errors()"
   (clearAll)="onClearAll()"
 ></eamx-error-container>
 <div>
