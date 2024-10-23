@@ -1,1 +1,1 @@
-export * from './lib/tickets-api.module';
+// nothing to export yet
