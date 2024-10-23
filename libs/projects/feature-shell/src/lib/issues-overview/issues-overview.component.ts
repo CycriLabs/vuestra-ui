@@ -17,7 +17,7 @@ import {
 } from '@eam-js/components/data-grid';
 import { HeadingModule } from '@eam-js/components/heading';
 import { PopoverModule } from '@eam-js/components/popover';
-import { ToastModule, ToastService } from '@eam-js/components/toast';
+import { ToastService } from '@eam-js/components/toast';
 import { HttpError } from '@eam-js/core/http';
 import { IssueDto } from '@eam-js/projects/api';
 import {
@@ -40,7 +40,6 @@ import { forkJoin } from 'rxjs';
     DataGridModule,
     HeadingModule,
     PopoverModule,
-    ToastModule,
   ],
   selector: 'issues-overview',
   templateUrl: 'issues-overview.component.html',

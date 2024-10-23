@@ -1,9 +1,8 @@
 import { Injectable } from '@angular/core';
 import { ActiveToast, ToastrService } from 'ngx-toastr';
 import { ToastData } from './toast-data';
-import { ToastModule } from './toast.module';
 
-@Injectable({ providedIn: ToastModule })
+@Injectable({ providedIn: 'root' })
 export class ToastService {
   constructor(private readonly toastr: ToastrService) {}
 

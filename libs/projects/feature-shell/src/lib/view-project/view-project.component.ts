@@ -11,7 +11,7 @@ import {
 } from '@eam-js/components/confirmation-dialog';
 import { HeadingModule } from '@eam-js/components/heading';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { ToastModule, ToastService } from '@eam-js/components/toast';
+import { ToastService } from '@eam-js/components/toast';
 import { IssueDto, ProjectDto } from '@eam-js/projects/api';
 import {
   ProjectDescriptionComponent,
@@ -33,7 +33,6 @@ import { ViewProjectStore } from './view-project.store';
     ConfirmationDialogComponent,
     HeadingModule,
     SkeletonDirective,
-    ToastModule,
     ProjectDescriptionComponent,
     ProjectDetailsComponent,
   ],

@@ -11,7 +11,6 @@ import {
   ConfirmationDialogData,
 } from '@eam-js/components/confirmation-dialog';
 import { HeadingModule } from '@eam-js/components/heading';
-import { ToastModule } from '@eam-js/components/toast';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectListComponent } from '@eam-js/projects/ui';
 import { TranslocoPipe } from '@ngneat/transloco';
@@ -30,7 +29,6 @@ import { ProjectSearchComponent } from './project-search/project-search.componen
     MatIconModule,
     BreadcrumbComponent,
     HeadingModule,
-    ToastModule,
     ProjectSearchComponent,
     ProjectListComponent,
     TranslocoPipe,

@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
-import { ToastModule, ToastService } from '@eam-js/components/toast';
+import { ToastService } from '@eam-js/components/toast';
 import { AuthService } from '@eam-js/core/auth';
 import { HttpError } from '@eam-js/core/http';
 import { UserDto } from '@eam-js/users/api';
@@ -15,7 +15,6 @@ import { PublicProfileFormComponent } from './public-profile-form/public-profile
   imports: [
     CommonModule,
     MatDividerModule,
-    ToastModule,
     PublicProfileFormComponent,
     AvatarUploadComponent,
   ],

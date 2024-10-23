@@ -23,7 +23,7 @@ import {
 import { LoadingButtonModule } from '@eam-js/components/loading-button';
 import { SelectComponent } from '@eam-js/components/select';
 import { TextEditorModule } from '@eam-js/components/text-editor';
-import { ToastModule, ToastService } from '@eam-js/components/toast';
+import { ToastService } from '@eam-js/components/toast';
 import { createPayload } from '@eam-js/core/processes';
 import {
   IssueDto,
@@ -52,7 +52,6 @@ import { BehaviorSubject } from 'rxjs';
     LoadingButtonModule,
     SelectComponent,
     TextEditorModule,
-    ToastModule,
   ],
   selector: 'create-issue',
   templateUrl: 'create-issue.component.html',

@@ -23,7 +23,7 @@ import { LoadingButtonModule } from '@eam-js/components/loading-button';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
 import { TextEditorModule } from '@eam-js/components/text-editor';
-import { ToastModule, ToastService } from '@eam-js/components/toast';
+import { ToastService } from '@eam-js/components/toast';
 import { HttpError } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
 import {
@@ -51,7 +51,6 @@ import { indicate } from '@eam-js/utilities/rxjs';
     NotificationComponent,
     SelectComponent,
     TextEditorModule,
-    ToastModule,
   ],
   selector: 'create-project',
   templateUrl: './create-project.component.html',
