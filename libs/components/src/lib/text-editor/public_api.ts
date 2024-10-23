@@ -1,1 +1,1 @@
-export { TextEditorModule } from './text-editor.module';
+export { TextEditorComponent } from './text-editor.component';

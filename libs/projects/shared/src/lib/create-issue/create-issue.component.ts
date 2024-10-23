@@ -22,7 +22,7 @@ import {
 } from '@eam-js/components/collection-select';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { SelectComponent } from '@eam-js/components/select';
-import { TextEditorModule } from '@eam-js/components/text-editor';
+import { TextEditorComponent } from '@eam-js/components/text-editor';
 import { ToastService } from '@eam-js/components/toast';
 import { createPayload } from '@eam-js/core/processes';
 import {
@@ -51,7 +51,7 @@ import { BehaviorSubject } from 'rxjs';
     CollectionSelectComponent,
     LoadingButtonDirective,
     SelectComponent,
-    TextEditorModule,
+    TextEditorComponent,
   ],
   selector: 'create-issue',
   templateUrl: 'create-issue.component.html',
