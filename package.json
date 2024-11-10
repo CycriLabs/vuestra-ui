@@ -64,7 +64,7 @@
     "angular-oauth2-oidc": "^17.0.2",
     "material-design-icons-iconfont": "^6.7.0",
     "modern-normalize": "^3.0.1",
-    "ngx-quill": "^26.0.8",
+    "ngx-quill": "^26.0.9",
     "ngx-toastr": "^19.0.0",
     "ngxtension": "^4.1.0",
     "quill": "^2.0.2",
