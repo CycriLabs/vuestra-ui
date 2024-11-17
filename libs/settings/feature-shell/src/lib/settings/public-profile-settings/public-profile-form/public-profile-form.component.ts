@@ -1,10 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
   Input,
-  Output,
   booleanAttribute,
+  output,
 } from '@angular/core';
 import {
   ReactiveFormsModule,
@@ -45,7 +44,7 @@ export class PublicProfileFormComponent {
   }
   @Input({ transform: booleanAttribute }) loading = false;
 
-  @Output() update = new EventEmitter<Partial<UserDto>>();
+  update = output<Partial<UserDto>>();
 
   formGroup = new UntypedFormGroup({
     id: new UntypedFormControl(-1),

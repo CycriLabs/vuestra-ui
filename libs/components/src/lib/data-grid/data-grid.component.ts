@@ -1,9 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
   Input,
-  Output,
+  output,
   ViewEncapsulation,
 } from '@angular/core';
 import {
@@ -32,8 +31,8 @@ export class DataGridComponent {
   @Input() rowSelection: RowSelectionOptions | undefined = undefined;
   @Input() getRowId: GetRowIdFunc | undefined = undefined;
 
-  @Output() gridReady = new EventEmitter<GridReadyEvent>();
-  @Output() selectionChanged = new EventEmitter<any[]>();
+  gridReady = output<GridReadyEvent>();
+  selectionChanged = output<any[]>();
 
   private gridApi?: GridApi = undefined;
 

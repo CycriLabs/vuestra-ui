@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  EventEmitter,
-  Output,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, output } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -26,8 +21,8 @@ import { DebounceClickDirective } from '@eam-js/components/debounce-click';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectSearchComponent {
-  @Output() search = new EventEmitter<string>();
-  @Output() refresh = new EventEmitter<string>();
+  search = output<string>();
+  refresh = output<string>();
 
   searchValue = new FormControl<string>('', { nonNullable: true });
 

@@ -1,10 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
   Input,
-  Output,
   booleanAttribute,
+  output,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -25,7 +24,7 @@ export class NoDataPanelComponent {
   @Input() actionLabel = '';
   @Input({ transform: booleanAttribute }) center = false;
 
-  @Output() action = new EventEmitter<void>();
+  action = output<void>();
 
   onClick() {
     this.action.emit();

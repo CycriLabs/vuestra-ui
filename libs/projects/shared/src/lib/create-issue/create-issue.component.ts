@@ -1,9 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
   Input,
-  Output,
+  output,
   signal,
 } from '@angular/core';
 import {
@@ -67,8 +66,8 @@ export class CreateIssueComponent {
 
   private _project: ProjectDto | null = null;
 
-  @Output() created = new EventEmitter<IssueDto>();
-  @Output() cancel = new EventEmitter<void>();
+  created = output<IssueDto>();
+  cancel = output<void>();
 
   loading = signal(false);
 

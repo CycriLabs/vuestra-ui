@@ -1,26 +1,25 @@
 import {
   Directive,
-  EventEmitter,
   HostListener,
-  Input,
+  input,
   OnDestroy,
   OnInit,
-  Output,
+  output,
 } from '@angular/core';
 import { debounceTime, Subject, Subscription } from 'rxjs';
 
 @Directive({ standalone: true, selector: '[eamxDebounceClick]' })
 export class DebounceClickDirective implements OnInit, OnDestroy {
-  @Input() debounceTime = 500;
+  debounceTime = input(500);
 
-  @Output() debounceClick = new EventEmitter<MouseEvent>();
+  debounceClick = output<MouseEvent>();
 
   private readonly _clicks$ = new Subject<MouseEvent>();
   private subscription = Subscription.EMPTY;
 
   ngOnInit() {
     this.subscription = this._clicks$
-      .pipe(debounceTime(this.debounceTime))
+      .pipe(debounceTime(this.debounceTime()))
       .subscribe(e => this.debounceClick.emit(e));
   }
 

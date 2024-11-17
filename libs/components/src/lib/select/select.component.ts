@@ -10,11 +10,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import {
-  NgLabelTemplateDirective,
-  NgOptionTemplateDirective,
-  NgSelectComponent,
-} from '@ng-select/ng-select';
+import { NgSelectComponent } from '@ng-select/ng-select';
 import { BehaviorSubject, debounceTime, defer } from 'rxjs';
 
 export interface ScrollToEndEvent {
@@ -27,11 +23,7 @@ export interface ScrollToEndEvent {
   selector: 'eamx-select',
   templateUrl: 'select.component.html',
   styleUrls: ['select.component.scss'],
-  imports: [
-    NgLabelTemplateDirective,
-    NgOptionTemplateDirective,
-    NgSelectComponent,
-  ],
+  imports: [NgSelectComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [
