@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@eam-js/components/toast';
 import { CoreFacade } from '@eam-js/core';
@@ -8,7 +8,8 @@ import { ProjectIssuesApiService } from '@eam-js/projects/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { ComponentStore } from '@ngrx/component-store';
 import { concatLatestFrom, tapResponse } from '@ngrx/operators';
-import { Observable, combineLatest, exhaustMap, switchMap } from 'rxjs';
+import { combineLatest, exhaustMap, Observable, switchMap } from 'rxjs';
+import { PATH_PARAM_BUSINESS_ID, PATH_PARAM_PROJECT_SLUG } from '../routes';
 
 interface State {
   issue: IssueDto | null;
@@ -28,15 +29,21 @@ const initialState: State = {
 
 @Injectable()
 export class ViewIssueStore extends ComponentStore<State> {
-  projectSlug$ = this.coreFacade.selectRouteParam('slug');
-  businessId$ = this.coreFacade.selectRouteParam('businessId');
+  #coreFacade = inject(CoreFacade);
+  #router = inject(Router);
+  #route = inject(ActivatedRoute);
+  #toastService = inject(ToastService);
+  #projectIssuesApiService = inject(ProjectIssuesApiService);
+
+  projectSlug$ = this.#coreFacade.selectRouteParam(PATH_PARAM_PROJECT_SLUG);
+  businessId$ = this.#coreFacade.selectRouteParam(PATH_PARAM_BUSINESS_ID);
   issue$ = super.select(state => state.issue);
   loading$ = super.select(state => state.loading);
 
   readonly read$ = super.effect(() =>
     combineLatest([this.projectSlug$, this.businessId$]).pipe(
       switchMap(([projectSlug, businessId]) =>
-        this.projectIssuesApiService
+        this.#projectIssuesApiService
           .readOne(projectSlug, businessId, {
             join: [
               { field: 'creator' },
@@ -59,12 +66,12 @@ export class ViewIssueStore extends ComponentStore<State> {
     trigger$.pipe(
       concatLatestFrom(() => [this.projectSlug$, this.businessId$]),
       exhaustMap(([, projectSlug, businessId]) =>
-        this.projectIssuesApiService.delete(projectSlug, businessId).pipe(
+        this.#projectIssuesApiService.delete(projectSlug, businessId).pipe(
           indicate(deleting => super.patchState({ deleting })),
           tapResponse(
             () => this.issueDeleted(),
             (error: HttpError) =>
-              this.toastService.error({
+              this.#toastService.error({
                 title: 'Remove Issue',
                 message: `The issue could not be deleted: ${error.message}`,
               })
@@ -74,18 +81,12 @@ export class ViewIssueStore extends ComponentStore<State> {
     )
   );
 
-  constructor(
-    private readonly router: Router,
-    private readonly route: ActivatedRoute,
-    private readonly coreFacade: CoreFacade,
-    private readonly toastService: ToastService,
-    private readonly projectIssuesApiService: ProjectIssuesApiService
-  ) {
+  constructor() {
     super(initialState);
   }
 
   private issueDeleted() {
-    this.toastService.success({
+    this.#toastService.success({
       title: 'Delete Issue',
       message: 'The issue was deleted successfully.',
     });
@@ -93,6 +94,6 @@ export class ViewIssueStore extends ComponentStore<State> {
   }
 
   private goToOverview() {
-    this.router.navigate(['..'], { relativeTo: this.route });
+    this.#router.navigate(['..'], { relativeTo: this.#route });
   }
 }

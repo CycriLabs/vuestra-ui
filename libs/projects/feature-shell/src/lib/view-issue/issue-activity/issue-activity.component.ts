@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { NotificationComponent } from '@eam-js/components/notification';
@@ -27,7 +27,7 @@ import { IssueActivityStore } from './issue-activity.store';
   providers: [IssueActivityStore],
 })
 export class IssueActivityComponent {
-  view$ = this.store.view$;
+  #store = inject(IssueActivityStore);
 
-  constructor(private readonly store: IssueActivityStore) {}
+  view$ = this.#store.view$;
 }

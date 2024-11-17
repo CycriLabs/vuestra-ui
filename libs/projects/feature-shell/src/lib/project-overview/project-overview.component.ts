@@ -1,10 +1,15 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  OnInit,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterModule } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import {
   ConfirmationDialogComponent,
@@ -21,8 +26,8 @@ import { ProjectSearchComponent } from './project-search/project-search.componen
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
-    RouterModule,
+    AsyncPipe,
+    RouterLink,
     MatButtonModule,
     MatCardModule,
     MatDialogModule,
@@ -39,12 +44,10 @@ import { ProjectSearchComponent } from './project-search/project-search.componen
   providers: [ProjectOverviewStore],
 })
 export class ProjectOverviewComponent implements OnInit {
-  view$ = this.store.view$;
+  #store = inject(ProjectOverviewStore);
+  #dialogSvc = inject(MatDialog);
 
-  constructor(
-    private readonly dialogSvc: MatDialog,
-    private readonly store: ProjectOverviewStore
-  ) {}
+  view$ = this.#store.view$;
 
   ngOnInit() {
     this.onSearch();
@@ -55,11 +58,11 @@ export class ProjectOverviewComponent implements OnInit {
   }
 
   onSearch(value?: string) {
-    this.store.search$(value || '');
+    this.#store.search$(value || '');
   }
 
   onDelete(project: ProjectDto) {
-    this.dialogSvc
+    this.#dialogSvc
       .open<ConfirmationDialogComponent, ConfirmationDialogData, boolean>(
         ConfirmationDialogComponent,
         {
@@ -71,6 +74,6 @@ export class ProjectOverviewComponent implements OnInit {
       )
       .afterClosed()
       .pipe(filter(confirmed => !!confirmed))
-      .subscribe(() => this.store.delete$(project));
+      .subscribe(() => this.#store.delete$(project));
   }
 }

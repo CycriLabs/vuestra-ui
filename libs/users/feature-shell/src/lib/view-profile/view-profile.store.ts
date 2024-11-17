@@ -27,11 +27,12 @@ const initialState: State = {
 @Injectable()
 export class ViewProfileStore extends ComponentStore<State> {
   readonly #authService = inject(AuthService);
+  readonly #coreFacade = inject(CoreFacade);
 
-  id$ = this.coreFacade.hasRouteParam('id').pipe(
+  id$ = this.#coreFacade.hasRouteParam('id').pipe(
     switchMap(hasParam =>
       hasParam
-        ? this.coreFacade.selectRouteParam('id')
+        ? this.#coreFacade.selectRouteParam('id')
         : toObservable(this.#authService.user).pipe(map(user => user?.id))
     ),
     isNumber()
@@ -53,10 +54,7 @@ export class ViewProfileStore extends ComponentStore<State> {
     )
   );
 
-  constructor(
-    private readonly coreFacade: CoreFacade,
-    private readonly usersApiServie: UsersApiService
-  ) {
+  constructor(private readonly usersApiServie: UsersApiService) {
     super(initialState);
   }
 }

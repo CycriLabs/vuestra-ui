@@ -6,7 +6,7 @@ import {
   TemplateRef,
   ViewContainerRef,
 } from '@angular/core';
-import { SkeletonComponent, SkeletonTypes } from './skeleton.component';
+import { SkeletonComponent, type SkeletonTypes } from './skeleton.component';
 
 const random = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min)) + min;

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
 import { PostsApiService } from '@eam-js/blog/data-access';
 import { CoreFacade } from '@eam-js/core';
@@ -24,14 +24,17 @@ const initialState: State = {
 
 @Injectable()
 export class ViewPostStore extends ComponentStore<State> {
-  slug$ = this.coreFacade.selectRouteParam('slug');
+  #coreFacade = inject(CoreFacade);
+  #postsApiService = inject(PostsApiService);
+
+  slug$ = this.#coreFacade.selectRouteParam('slug');
   entity$ = super.select(state => state.entity);
   loading$ = super.select(state => state.loading);
 
   readonly read$ = super.effect(() =>
     this.slug$.pipe(
       switchMap(slug =>
-        this.postsApiService.readOne(slug).pipe(
+        this.#postsApiService.readOne(slug).pipe(
           indicate(loading => super.patchState({ loading })),
           tapResponse(
             entity => super.patchState({ entity, error: '' }),
@@ -42,10 +45,7 @@ export class ViewPostStore extends ComponentStore<State> {
     )
   );
 
-  constructor(
-    private readonly coreFacade: CoreFacade,
-    private readonly postsApiService: PostsApiService
-  ) {
+  constructor() {
     super(initialState);
   }
 }

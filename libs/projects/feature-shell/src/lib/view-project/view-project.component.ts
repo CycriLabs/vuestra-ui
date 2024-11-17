@@ -3,12 +3,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterModule } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
-import {
-  ConfirmationDialogComponent,
-  ConfirmationService,
-} from '@eam-js/components/confirmation-dialog';
+import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { HeadingModule } from '@eam-js/components/heading';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ToastService } from '@eam-js/components/toast';
@@ -18,19 +15,16 @@ import {
   ProjectDetailsComponent,
 } from '@eam-js/projects/ui';
 import { defined, truthy } from '@eam-js/utilities/rxjs';
-import { LetDirective } from '@ngrx/component';
 import { ViewProjectStore } from './view-project.store';
 
 @Component({
   standalone: true,
   imports: [
-    RouterModule,
-    LetDirective,
+    RouterLink,
     MatButtonModule,
     MatCardModule,
     MatIconModule,
     BreadcrumbComponent,
-    ConfirmationDialogComponent,
     HeadingModule,
     SkeletonDirective,
     ProjectDescriptionComponent,

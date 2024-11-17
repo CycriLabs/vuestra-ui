@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { ErrorService } from '@eam-js/core';
@@ -14,18 +14,16 @@ import { ErrorContainerComponent } from '../error-container/error-container.comp
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ErrorViewComponent {
-  errors = this.errorService.errors;
+  #errorService = inject(ErrorService);
+  #location = inject(Location);
 
-  constructor(
-    private readonly errorService: ErrorService,
-    private readonly location: Location
-  ) {}
+  errors = this.#errorService.errors;
 
   onClearAll() {
-    this.errorService.clearAll();
+    this.#errorService.clearAll();
   }
 
   onGoBack() {
-    this.location.back();
+    this.#location.back();
   }
 }

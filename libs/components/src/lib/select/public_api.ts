@@ -1,1 +1,1 @@
-export { ScrollToEndEvent, SelectComponent } from './select.component';
+export { SelectComponent, type ScrollToEndEvent } from './select.component';

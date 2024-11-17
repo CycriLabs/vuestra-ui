@@ -1,6 +1,6 @@
 export { NavMenuComponent } from './nav-menu/nav-menu.component';
 export { NavigationFacade } from './navigation.facade';
-export {
+export type {
   CurrentNode,
   CurrentNodes,
   NavigationNode,

@@ -1,4 +1,5 @@
-import { RouterTestingModule } from '@angular/router/testing';
+import { provideRouter } from '@angular/router';
+import { provideToast } from '@eam-js/components/toast';
 import { LoggingTestingModule } from '@eam-js/core/logging/testing';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
@@ -10,12 +11,9 @@ describe('ProjectOverviewComponent', () => {
   let spectator: Spectator<ProjectOverviewComponent>;
   const createComponent = createComponentFactory({
     component: ProjectOverviewComponent,
-    imports: [
-      RouterTestingModule,
-      TranslocoTestingModule.forRoot({}),
-      LoggingTestingModule,
-    ],
+    imports: [TranslocoTestingModule.forRoot({}), LoggingTestingModule],
     mocks: [ProjectsApiService],
+    providers: [provideRouter([]), provideToast()],
   });
 
   beforeEach(() => {

@@ -1,5 +1,5 @@
 export {
   ConfirmationDialogComponent,
-  ConfirmationDialogData,
+  type ConfirmationDialogData,
 } from './confirmation-dialog.component';
 export { ConfirmationService } from './confirmation.service';

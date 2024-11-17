@@ -1,6 +1,7 @@
-import { RouterTestingModule } from '@angular/router/testing';
-import { LoggingTestingModule } from '@eam-js/core/logging/testing';
+import { provideRouter } from '@angular/router';
+import { provideToast } from '@eam-js/components/toast';
 import { CoreFacade } from '@eam-js/core';
+import { LoggingTestingModule } from '@eam-js/core/logging/testing';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
 import {
   createComponentFactory,
@@ -14,9 +15,11 @@ describe('ViewProjectComponent', () => {
   let spectator: Spectator<ViewProjectComponent>;
   const createComponent = createComponentFactory({
     component: ViewProjectComponent,
-    imports: [RouterTestingModule, LoggingTestingModule],
+    imports: [LoggingTestingModule],
     mocks: [ProjectsApiService],
     providers: [
+      provideRouter([]),
+      provideToast(),
       mockProvider(CoreFacade, {
         selectRouteParam: () => of(1000),
       }),

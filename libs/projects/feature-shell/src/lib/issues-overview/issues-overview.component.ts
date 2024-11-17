@@ -1,13 +1,9 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
-import {
-  ConfirmationDialogComponent,
-  ConfirmationService,
-} from '@eam-js/components/confirmation-dialog';
+import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import {
   DataGridBuilderService,
   DataGridModule,
@@ -31,12 +27,10 @@ import { forkJoin } from 'rxjs';
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
     MatButtonModule,
     MatDialogModule,
     MatIconModule,
     BreadcrumbComponent,
-    ConfirmationDialogComponent,
     DataGridModule,
     HeadingModule,
     PopoverModule,
@@ -47,32 +41,39 @@ import { forkJoin } from 'rxjs';
   host: { class: 'd-flex flex-column' },
 })
 export class IssuesOverviewComponent {
-  columnDefs = this.dataGridBuilderService.model(
-    this.dataGridBuilderService.link(
+  #dataGridBuilderService = inject(DataGridBuilderService<IssueDto>);
+  #dialogService = inject(MatDialog);
+  #confirmationSvc = inject(ConfirmationService);
+  #toastService = inject(ToastService);
+  #issuesApiService = inject(IssuesApiService);
+  #projectIssuesApiService = inject(ProjectIssuesApiService);
+
+  columnDefs = this.#dataGridBuilderService.model(
+    this.#dataGridBuilderService.link(
       'businessId',
       'Key',
       data => `/projects/${data.project?.slug}/issues/${data.businessId}`
     ),
-    this.dataGridBuilderService.link(
+    this.#dataGridBuilderService.link(
       'title',
       'Title',
       data => `/projects/${data.project?.slug}/issues/${data.businessId}`
     ),
-    this.dataGridBuilderService.simple('priority', 'Priority'),
-    this.dataGridBuilderService.date('created', 'Created'),
-    this.dataGridBuilderService.date('updated', 'Updated'),
-    this.dataGridBuilderService.date('startDate', 'Start Date'),
-    this.dataGridBuilderService.date('dueDate', 'Due Date'),
+    this.#dataGridBuilderService.simple('priority', 'Priority'),
+    this.#dataGridBuilderService.date('created', 'Created'),
+    this.#dataGridBuilderService.date('updated', 'Updated'),
+    this.#dataGridBuilderService.date('startDate', 'Start Date'),
+    this.#dataGridBuilderService.date('dueDate', 'Due Date'),
     {
-      ...this.dataGridBuilderService.simple('creator', 'Creator'),
+      ...this.#dataGridBuilderService.simple('creator', 'Creator'),
       cellRenderer: UserAvatarGridCellComponent,
     },
     {
-      ...this.dataGridBuilderService.simple('assignee', 'Assignee'),
+      ...this.#dataGridBuilderService.simple('assignee', 'Assignee'),
       cellRenderer: UserAvatarGridCellComponent,
     },
     {
-      ...this.dataGridBuilderService.link(
+      ...this.#dataGridBuilderService.link(
         'project',
         'Project',
         data => `/projects/${data.project?.slug}`
@@ -80,8 +81,8 @@ export class IssuesOverviewComponent {
       valueGetter: 'data?.project?.title',
     }
   );
-  datasource = this.dataGridBuilderService.createDatasource(params =>
-    this.issuesApiService.read({
+  datasource = this.#dataGridBuilderService.createDatasource(params =>
+    this.#issuesApiService.read({
       ...params,
       join: [{ field: 'creator' }, { field: 'assignee' }, { field: 'project' }],
     })
@@ -91,17 +92,8 @@ export class IssuesOverviewComponent {
   private selection: IssueDto[] = [];
   private gridApi?: GridApi = undefined;
 
-  constructor(
-    private readonly dialogService: MatDialog,
-    private readonly confirmationSvc: ConfirmationService,
-    private readonly dataGridBuilderService: DataGridBuilderService<IssueDto>,
-    private readonly toastService: ToastService,
-    private readonly issuesApiService: IssuesApiService,
-    private readonly projectIssuesApiService: ProjectIssuesApiService
-  ) {}
-
   onDelete() {
-    this.confirmationSvc
+    this.#confirmationSvc
       .open({
         title: 'Delete Issues',
         message: `Do you want to delete ${this.selectionCount} issue(s)?`,
@@ -113,7 +105,7 @@ export class IssuesOverviewComponent {
   private deleteIssues() {
     if (this.selectionCount > 0) {
       const requests = this.selection.map(issue =>
-        this.projectIssuesApiService.delete(
+        this.#projectIssuesApiService.delete(
           issue.project.slug,
           issue.businessId
         )
@@ -124,13 +116,13 @@ export class IssuesOverviewComponent {
             this.gridApi.purgeInfiniteCache();
             this.gridApi.deselectAll();
           }
-          this.toastService.success({
+          this.#toastService.success({
             title: 'Delete Issue(s)',
             message: `Deleted ${this.selectionCount} issue(s) successfully.`,
           });
         },
         error: (err: HttpError) =>
-          this.toastService.error({
+          this.#toastService.error({
             title: 'Delete Issue(s)',
             message: `Deleting issue(s) failed. ${err.message}`,
           }),
@@ -140,13 +132,13 @@ export class IssuesOverviewComponent {
 
   async onCreate() {
     const module = await import('@eam-js/projects/shared');
-    this.dialogService
+    this.#dialogService
       .open(module.CreateIssueDialogComponent)
       .afterClosed()
       .pipe(defined())
       .subscribe({
         next: (result: IssueDto) =>
-          this.toastService.success({
+          this.#toastService.success({
             title: 'Issue Created',
             message: `The issue '${result.title}' was created successfully.`,
           }),

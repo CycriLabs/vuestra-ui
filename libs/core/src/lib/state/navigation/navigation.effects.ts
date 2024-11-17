@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { defined } from '@eam-js/utilities/rxjs';
 import {
   Actions,
@@ -19,11 +19,15 @@ import { NavigationState } from './navigation.reducer';
 
 @Injectable()
 export class NavigationEffects {
+  #store = inject(Store);
+  #actions$ = inject(Actions);
+  #localStorageService = inject(LocalStorageService);
+
   loadNavigation$ = createEffect(() =>
-    this.actions$.pipe(
+    this.#actions$.pipe(
       ofType(ROOT_EFFECTS_INIT),
       map(() =>
-        this.localStorageService.getSavedState<NavigationState>('navigation')
+        this.#localStorageService.getSavedState<NavigationState>('navigation')
       ),
       defined(),
       map(navigation => actionReloadNavigation({ navigation }))
@@ -32,11 +36,11 @@ export class NavigationEffects {
 
   persistNavigation$ = createEffect(
     () =>
-      this.actions$.pipe(
+      this.#actions$.pipe(
         ofType(actionNavigationToggle),
-        concatLatestFrom(() => this.store.select(selectNavigationState)),
+        concatLatestFrom(() => this.#store.select(selectNavigationState)),
         tap(([, navigation]) =>
-          this.localStorageService.setSavedState<NavigationState>(
+          this.#localStorageService.setSavedState<NavigationState>(
             navigation,
             'navigation'
           )
@@ -44,10 +48,4 @@ export class NavigationEffects {
       ),
     { dispatch: false }
   );
-
-  constructor(
-    private readonly store: Store,
-    private readonly actions$: Actions,
-    private readonly localStorageService: LocalStorageService
-  ) {}
 }

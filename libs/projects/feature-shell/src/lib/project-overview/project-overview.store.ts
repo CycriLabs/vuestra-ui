@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { ToastService } from '@eam-js/components/toast';
 import { HttpError } from '@eam-js/core/http';
 import { ProjectDto } from '@eam-js/projects/api';
@@ -6,7 +6,7 @@ import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { ComponentStore } from '@ngrx/component-store';
 import { tapResponse } from '@ngrx/operators';
-import { Observable, exhaustMap, switchMap } from 'rxjs';
+import { exhaustMap, Observable, switchMap } from 'rxjs';
 
 interface State {
   loaded: boolean;
@@ -24,6 +24,9 @@ const initialState: State = {
 
 @Injectable()
 export class ProjectOverviewStore extends ComponentStore<State> {
+  #projectsApiService = inject(ProjectsApiService);
+  #toastService = inject(ToastService);
+
   view$ = super.select(state => ({
     data: state.entities,
     loading: state.loading,
@@ -34,7 +37,7 @@ export class ProjectOverviewStore extends ComponentStore<State> {
   readonly search$ = super.effect((searchValue$: Observable<string>) =>
     searchValue$.pipe(
       switchMap(value =>
-        this.projectsApiService
+        this.#projectsApiService
           .read({
             ...(value
               ? {
@@ -67,17 +70,17 @@ export class ProjectOverviewStore extends ComponentStore<State> {
   readonly delete$ = super.effect((project$: Observable<ProjectDto>) =>
     project$.pipe(
       exhaustMap(project =>
-        this.projectsApiService.delete(project.slug).pipe(
+        this.#projectsApiService.delete(project.slug).pipe(
           tapResponse(
             () => {
-              this.toastService.success({
+              this.#toastService.success({
                 title: `Project deleted`,
                 message: `Project '${project.title}' deleted successfully.`,
               });
               this.search$('');
             },
             (err: HttpError) =>
-              this.toastService.error({
+              this.#toastService.error({
                 title: 'Project not deleted',
                 message: err.message,
               })
@@ -87,10 +90,7 @@ export class ProjectOverviewStore extends ComponentStore<State> {
     )
   );
 
-  constructor(
-    private readonly projectsApiService: ProjectsApiService,
-    private readonly toastService: ToastService
-  ) {
+  constructor() {
     super(initialState);
   }
 }

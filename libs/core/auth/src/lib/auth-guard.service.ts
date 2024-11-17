@@ -1,13 +1,12 @@
 import { inject, Injectable } from '@angular/core';
-import { toObservable } from '@angular/core/rxjs-interop';
-import { Observable } from 'rxjs';
+import { CanActivate } from '@angular/router';
 import { AuthService } from './auth.service';
 
-@Injectable()
-export class AuthGuard {
+@Injectable({ providedIn: 'root' })
+export class AuthGuard implements CanActivate {
   readonly #authService = inject(AuthService);
 
-  canActivate(): Observable<boolean> {
-    return toObservable(this.#authService.canActivateProtectedRoutes);
+  canActivate(): boolean {
+    return this.#authService.canActivateProtectedRoutes();
   }
 }

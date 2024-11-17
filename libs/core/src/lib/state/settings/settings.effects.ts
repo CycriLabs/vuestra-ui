@@ -1,5 +1,5 @@
-import { Inject, Injectable } from '@angular/core';
-import { CURRENT_DATE_FACTORY, DateFactory } from '@eam-js/core/time';
+import { Inject, Injectable, inject } from '@angular/core';
+import { CURRENT_DATE_FACTORY, type DateFactory } from '@eam-js/core/time';
 import { defined } from '@eam-js/utilities/rxjs';
 import {
   Actions,
@@ -23,8 +23,10 @@ import { selectEffectiveTheme, selectIsNightHour } from './settings.selectors';
 
 @Injectable()
 export class SettingsEffects {
+  #actions$ = inject(Actions);
+
   loadSettings$ = createEffect(() =>
-    this.actions$.pipe(
+    this.#actions$.pipe(
       ofType(ROOT_EFFECTS_INIT),
       map(() =>
         this.localStorageService.getSavedState<SettingsState>('settings')
@@ -36,7 +38,7 @@ export class SettingsEffects {
 
   persistSettings$ = createEffect(
     () =>
-      this.actions$.pipe(
+      this.#actions$.pipe(
         ofType(
           actionSettingsChangeAutoNightMode,
           actionSettingsChangeTheme,
@@ -55,7 +57,7 @@ export class SettingsEffects {
 
   changeTheme$ = createEffect(
     () =>
-      this.actions$.pipe(
+      this.#actions$.pipe(
         ofType(actionSettingsChangeTheme, actionReloadSettings),
         concatLatestFrom(() => this.getEffectTheme()),
         tap(([, theme]) => this.themeManagerService.setTheme(theme))
@@ -64,7 +66,6 @@ export class SettingsEffects {
   );
 
   constructor(
-    private readonly actions$: Actions,
     private readonly store: Store,
     private readonly localStorageService: LocalStorageService,
     private readonly themeManagerService: ThemeManagerService,

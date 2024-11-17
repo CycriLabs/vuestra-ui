@@ -1,4 +1,4 @@
 export {
   CollectionSelectComponent,
-  DataLoader,
+  type DataLoader,
 } from './collection-select.component';
