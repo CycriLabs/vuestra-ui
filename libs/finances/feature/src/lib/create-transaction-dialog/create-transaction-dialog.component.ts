@@ -19,6 +19,7 @@ import {
 } from '@eam-js/components/collection-select';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { SelectComponent } from '@eam-js/components/select';
+import { createPayload } from '@eam-js/core/processes';
 import {
   AccountDto,
   TransactionType,
@@ -97,9 +98,12 @@ export class CreateTransactionDialogComponent {
     const { account, ...payload } = this.formGroup.getRawValue();
 
     this.#service
-      .create(account!.id, {
-        ...payload,
-      })
+      .create(
+        account!.id,
+        createPayload({
+          ...payload,
+        })
+      )
       .subscribe(() => this.#dialogRef.close());
   }
 

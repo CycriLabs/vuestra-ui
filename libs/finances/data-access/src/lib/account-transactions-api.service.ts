@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { HttpClientService } from '@eam-js/core/http';
-import { Observable } from 'rxjs';
+import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
   AccountsApi,
   CreateTransactionDto,
   TransactionDto,
 } from '@eam-js/finances/api';
+import { map, Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AccountTransactionsApiService {
@@ -13,11 +14,12 @@ export class AccountTransactionsApiService {
 
   create(
     accountId: string,
-    payload: CreateTransactionDto
+    payload: ProcessRequestDto<CreateTransactionDto>
   ): Observable<TransactionDto> {
-    return this.http.post<TransactionDto>(
-      AccountsApi.command.transactions(accountId),
-      payload
-    );
+    return this.http
+      .post<
+        ProcessResponseDto<TransactionDto>
+      >(AccountsApi.command.transactions(accountId), payload)
+      .pipe(map(response => response.data));
   }
 }
