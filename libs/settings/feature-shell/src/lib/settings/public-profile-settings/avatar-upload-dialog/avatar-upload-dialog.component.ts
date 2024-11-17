@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe, NgIf } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -17,7 +17,7 @@ import { BehaviorSubject, first, switchMap } from 'rxjs';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatDialogModule, MatIconModule],
+  imports: [AsyncPipe, NgIf, MatButtonModule, MatDialogModule, MatIconModule],
   selector: 'avatar-upload-dialog',
   templateUrl: './avatar-upload-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

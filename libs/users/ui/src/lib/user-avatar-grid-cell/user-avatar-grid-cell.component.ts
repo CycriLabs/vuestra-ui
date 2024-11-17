@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   ICellRendererAngularComp,
@@ -11,12 +10,7 @@ import { UserPopoverComponent } from '../user-popover/user-popover.component';
 
 @Component({
   standalone: true,
-  imports: [
-    CommonModule,
-    PopoverModule,
-    UserAvatarComponent,
-    UserPopoverComponent,
-  ],
+  imports: [PopoverModule, UserAvatarComponent, UserPopoverComponent],
   selector: 'user-avatar-grid-cell',
   templateUrl: './user-avatar-grid-cell.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

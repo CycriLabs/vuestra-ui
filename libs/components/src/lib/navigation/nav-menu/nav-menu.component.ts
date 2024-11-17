@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe, NgFor } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -15,7 +15,8 @@ import { NavigationFacade } from '../navigation.facade';
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
+    AsyncPipe,
+    NgFor,
     RouterModule,
     MatIconModule,
     SkeletonComponent,

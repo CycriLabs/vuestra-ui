@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -15,7 +15,7 @@ import { NavigationNode } from '../navigation.model';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterLink, MatIcon, NavItemComponent],
+  imports: [NgClass, RouterLink, MatIcon, NavItemComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'eamx-nav-item',
   templateUrl: 'nav-item.component.html',

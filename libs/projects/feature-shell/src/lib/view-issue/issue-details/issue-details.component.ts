@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -16,7 +15,6 @@ import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
     MatCardModule,
     AttributeComponent,
     AttributeListComponent,

@@ -1,7 +1,6 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { RouterModule } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { AuthService } from '@eam-js/core/auth';
@@ -11,8 +10,8 @@ import { SettingsMenuComponent } from './settings-menu/settings-menu.component';
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
-    RouterModule,
+    RouterLink,
+    RouterOutlet,
     MatButtonModule,
     BreadcrumbComponent,
     HeadingModule,

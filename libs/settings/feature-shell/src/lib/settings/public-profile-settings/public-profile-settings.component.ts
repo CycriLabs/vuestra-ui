@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,7 +17,6 @@ import { PublicProfileFormComponent } from './public-profile-form/public-profile
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
     MatDividerModule,
     PublicProfileFormComponent,
     AvatarUploadComponent,

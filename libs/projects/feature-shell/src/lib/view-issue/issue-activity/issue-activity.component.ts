@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { NgFor } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
@@ -12,7 +12,7 @@ import { IssueActivityStore } from './issue-activity.store';
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
+    NgFor,
     LetDirective,
     MatCardModule,
     DateTimeDisplayComponent,

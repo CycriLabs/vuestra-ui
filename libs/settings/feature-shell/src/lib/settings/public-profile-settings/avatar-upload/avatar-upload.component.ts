@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -10,12 +9,10 @@ import { AvatarUploadDialogComponent } from '../avatar-upload-dialog/avatar-uplo
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
     MatButtonModule,
     MatDialogModule,
     MatIconModule,
     UserAvatarComponent,
-    AvatarUploadDialogComponent,
   ],
   selector: 'avatar-upload',
   templateUrl: './avatar-upload.component.html',

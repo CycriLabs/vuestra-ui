@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -23,7 +23,7 @@ import { ViewIssueStore } from './view-issue.store';
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
+    AsyncPipe,
     LetDirective,
     RouterModule,
     MatButtonModule,

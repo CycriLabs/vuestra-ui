@@ -1,10 +1,10 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
   Output,
+  signal,
 } from '@angular/core';
 import {
   FormControl,
@@ -37,12 +37,10 @@ import {
   ProjectsApiService,
 } from '@eam-js/projects/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
-import { BehaviorSubject } from 'rxjs';
 
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     MatButtonModule,
     MatDividerModule,
@@ -72,7 +70,7 @@ export class CreateIssueComponent {
   @Output() created = new EventEmitter<IssueDto>();
   @Output() cancel = new EventEmitter<void>();
 
-  loading$ = new BehaviorSubject<boolean>(false);
+  loading = signal(false);
 
   projectLoader: DataLoader<ProjectDto> = params =>
     this.projectsApiService.read(params);
@@ -117,7 +115,7 @@ export class CreateIssueComponent {
     const { project, ...payload } = this.formGroup.getRawValue();
     this.projectIssuesApiService
       .create(project!.slug, createPayload(payload))
-      .pipe(indicate(loading => this.loading$.next(loading)))
+      .pipe(indicate(loading => this.loading.set(loading)))
       .subscribe({
         next: result => this.created.emit(result),
         error: (err: Error) =>

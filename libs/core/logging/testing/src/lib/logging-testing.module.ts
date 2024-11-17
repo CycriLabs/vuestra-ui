@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import {
   Logger,
@@ -8,7 +7,6 @@ import {
 } from '@eam-js/core/logging';
 
 @NgModule({
-  imports: [CommonModule],
   providers: [
     { provide: Logger, useClass: MemoryLogger },
     {

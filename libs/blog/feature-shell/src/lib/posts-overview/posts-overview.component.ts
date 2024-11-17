@@ -1,11 +1,10 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { PostsListComponent } from './posts-list/posts-list.component';
 import { PostsOverviewStore } from './posts-overview.store';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, PostsListComponent],
+  imports: [PostsListComponent],
   selector: 'posts-overview',
   templateUrl: 'posts-overview.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

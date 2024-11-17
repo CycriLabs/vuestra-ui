@@ -1,11 +1,11 @@
-import { CommonModule } from '@angular/common';
+import { AsyncPipe, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { SettingsFacade } from '@eam-js/core';
 import { ThemesFormComponent } from './themes-form/themes-form.component';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, ThemesFormComponent],
+  imports: [AsyncPipe, NgIf, ThemesFormComponent],
   selector: 'appearance-settings',
   templateUrl: './appearance-settings.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
