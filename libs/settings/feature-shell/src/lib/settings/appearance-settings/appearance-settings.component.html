@@ -1,4 +1,4 @@
-<ng-container *ngIf="settings$ | async as settings">
+@if (settings(); as settings) {
   <themes-form
     [theme]="settings.theme"
     [nightTheme]="settings.nightTheme"
@@ -7,4 +7,4 @@
     (selectNightTheme)="onNightThemeSelect($event)"
     (toggleAutoNightMode)="onAutoNightModeToggle($event)"
   ></themes-form>
-</ng-container>
+}

@@ -6,9 +6,12 @@
       {{ user()?.name }}
       <span class="mat-small text-muted">{{ user()?.fullName }}</span>
     </h2>
-    <span *ngIf="user()?.location" class="d-flex align-items-center mat-small">
-      <mat-icon>location_pin</mat-icon>
-      {{ user()?.location }}
-    </span>
+
+    @if (user()?.location) {
+      <span class="d-flex align-items-center mat-small">
+        <mat-icon>location_pin</mat-icon>
+        {{ user()?.location }}
+      </span>
+    }
   </div>
 </div>

@@ -23,14 +23,15 @@
   </div>
 
   <div class="text-center mt-3">
-    <img
-      *ngIf="imageUrl$ | async; let imageUrl"
-      #preview
-      alt="Uploaded avatar preview"
-      width="200"
-      height="200"
-      [src]="imageUrl"
-    />
+    @if (imageUrl(); as imageUrl) {
+      <img
+        #preview
+        alt="Uploaded avatar preview"
+        width="200"
+        height="200"
+        [src]="imageUrl"
+      />
+    }
   </div>
 </div>
 

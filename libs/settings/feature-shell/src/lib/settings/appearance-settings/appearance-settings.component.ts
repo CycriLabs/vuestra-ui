@@ -1,11 +1,11 @@
-import { AsyncPipe, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { SettingsFacade } from '@eam-js/core';
 import { ThemesFormComponent } from './themes-form/themes-form.component';
 
 @Component({
   standalone: true,
-  imports: [AsyncPipe, NgIf, ThemesFormComponent],
+  imports: [ThemesFormComponent],
   selector: 'appearance-settings',
   templateUrl: './appearance-settings.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -13,7 +13,7 @@ import { ThemesFormComponent } from './themes-form/themes-form.component';
 export default class AppearanceSettingsComponent {
   #settingsFacade = inject(SettingsFacade);
 
-  settings$ = this.#settingsFacade.settings$;
+  settings = toSignal(this.#settingsFacade.settings$);
 
   onThemeSelect($event: string) {
     this.#settingsFacade.selectTheme($event);

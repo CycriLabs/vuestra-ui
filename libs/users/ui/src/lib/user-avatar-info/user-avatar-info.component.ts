@@ -1,4 +1,3 @@
-import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { UserDto } from '@eam-js/users/api';
@@ -6,7 +5,7 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
 
 @Component({
   standalone: true,
-  imports: [NgIf, MatIconModule, UserAvatarComponent],
+  imports: [MatIconModule, UserAvatarComponent],
   selector: 'user-avatar-info',
   templateUrl: './user-avatar-info.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

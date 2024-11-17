@@ -1,8 +1,8 @@
-import { AsyncPipe, NgIf } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
@@ -13,11 +13,11 @@ import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AuthService } from '@eam-js/core/auth';
 import { UsersApiService } from '@eam-js/users/data-access';
 import { defined } from '@eam-js/utilities/rxjs';
-import { BehaviorSubject, first, switchMap } from 'rxjs';
+import { first, switchMap } from 'rxjs';
 
 @Component({
   standalone: true,
-  imports: [AsyncPipe, NgIf, MatButtonModule, MatDialogModule, MatIconModule],
+  imports: [MatButtonModule, MatDialogModule, MatIconModule],
   selector: 'avatar-upload-dialog',
   templateUrl: './avatar-upload-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,7 +26,7 @@ export class AvatarUploadDialogComponent {
   @ViewChild('preview', { read: ElementRef })
   preview: ElementRef<HTMLImageElement> | null = null;
 
-  imageUrl$ = new BehaviorSubject<SafeUrl | null>(null);
+  imageUrl = signal<SafeUrl | null>(null);
   file: File | null = null;
 
   constructor(
@@ -68,6 +68,6 @@ export class AvatarUploadDialogComponent {
   private updatePreview(file: File) {
     const url = URL.createObjectURL(file);
     const trustedUrl = this.sanitizer.bypassSecurityTrustUrl(url);
-    this.imageUrl$.next(trustedUrl);
+    this.imageUrl.set(trustedUrl);
   }
 }
