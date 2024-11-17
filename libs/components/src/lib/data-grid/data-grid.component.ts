@@ -12,7 +12,7 @@ import {
   GridApi,
   GridReadyEvent,
   IDatasource,
-  RowModelType,
+  type RowModelType,
   RowSelectionOptions,
 } from './interfaces';
 

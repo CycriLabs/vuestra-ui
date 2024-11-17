@@ -1,12 +1,11 @@
-export {
-  AgGridAngular,
-  AgGridModule,
+export { AgGridAngular, AgGridModule } from '@ag-grid-community/angular';
+export type {
   ICellEditorAngularComp,
   ICellRendererAngularComp,
   IFilterAngularComp,
   INoRowsOverlayAngularComp,
 } from '@ag-grid-community/angular';
-export {
+export type {
   ColDef,
   GetRowIdFunc,
   GetRowIdParams,

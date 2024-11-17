@@ -7,7 +7,7 @@ import { PopoverConfig } from './popover-config';
 
 export class PopoverRef<T, R = any> {
   componentInstance?: T;
-  disableClose = this.config.disableClose;
+  disableClose: boolean;
 
   private readonly _afterClosed$ = new Subject<PopoverCloseEvent<R>>();
   afterClosed$ = this._afterClosed$.asObservable();
@@ -17,6 +17,7 @@ export class PopoverRef<T, R = any> {
     public readonly content: PopoverContent,
     public readonly config: PopoverConfig
   ) {
+    this.disableClose = config.disableClose || false;
     overlayRef.detachments().subscribe(() => {
       this.componentInstance = null!;
     });

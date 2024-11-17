@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { CommentDto, CreateCommentDto } from '@eam-js/blog/api';
 import { PostCommentsApiService } from '@eam-js/blog/data-access';
 import { CoreFacade } from '@eam-js/core';
@@ -6,7 +6,7 @@ import { HttpError } from '@eam-js/core/http';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { ComponentStore } from '@ngrx/component-store';
 import { tapResponse } from '@ngrx/operators';
-import { Observable, exhaustMap, map, switchMap } from 'rxjs';
+import { exhaustMap, map, Observable, switchMap } from 'rxjs';
 
 interface State {
   entity: CommentDto[];
@@ -24,7 +24,10 @@ const initialState: State = {
 
 @Injectable()
 export class PostCommentsStore extends ComponentStore<State> {
-  slug$ = this.coreFacade.selectRouteParam('slug');
+  #coreFacade = inject(CoreFacade);
+  #postCommentsApiService = inject(PostCommentsApiService);
+
+  slug$ = this.#coreFacade.selectRouteParam('slug');
 
   entity$ = super.select(state => state.entity);
   loading$ = super.select(state => state.loading);
@@ -32,7 +35,7 @@ export class PostCommentsStore extends ComponentStore<State> {
   readonly read$ = super.effect(() =>
     this.slug$.pipe(
       switchMap(slug =>
-        this.postCommentsApiService
+        this.#postCommentsApiService
           .read(slug, { sort: ['created', 'DESC'] })
           .pipe(
             indicate(loading => super.patchState({ loading })),
@@ -49,7 +52,7 @@ export class PostCommentsStore extends ComponentStore<State> {
   readonly create$ = super.effect((comment$: Observable<CreateCommentDto>) =>
     comment$.pipe(
       exhaustMap(comment =>
-        this.postCommentsApiService
+        this.#postCommentsApiService
           .create(comment.businessIdentifier, comment)
           .pipe(
             indicate(loading => super.patchState({ loading })),
@@ -67,10 +70,7 @@ export class PostCommentsStore extends ComponentStore<State> {
     )
   );
 
-  constructor(
-    private readonly coreFacade: CoreFacade,
-    private readonly postCommentsApiService: PostCommentsApiService
-  ) {
+  constructor() {
     super(initialState);
   }
 }

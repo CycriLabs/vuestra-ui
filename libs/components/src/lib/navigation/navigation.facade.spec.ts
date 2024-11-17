@@ -1,11 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { firstValueFrom, Observable, of } from 'rxjs';
+import { of } from 'rxjs';
 import { NavigationFacade } from './navigation.facade';
 import { NavigationService } from './navigation.service';
-
-function readFirst<T>(o: Observable<T>): Promise<T> {
-  return firstValueFrom(o);
-}
 
 describe('NavigationFacade', () => {
   let facade: NavigationFacade;
@@ -26,13 +22,13 @@ describe('NavigationFacade', () => {
   describe('toggleSidenav()', () => {
     it('should toggle the side nav', async () => {
       try {
-        let result = await readFirst(facade.isSidenavOpen$);
+        let result = facade.isSidenavOpen();
 
         expect(result).toBe(true);
 
         facade.toggleSidenav();
 
-        result = await readFirst(facade.isSidenavOpen$);
+        result = facade.isSidenavOpen();
 
         expect(result).toBe(false);
       } catch (err) {

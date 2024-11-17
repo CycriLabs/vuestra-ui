@@ -1,11 +1,11 @@
-export { AccountDto } from './lib/account';
+export type { AccountDto } from './lib/account';
 export { AccountStatus, AccountStatusNames } from './lib/account-status';
 export { AccountsApi } from './lib/accounts-api';
-export { CreateAccountDto } from './lib/create-account';
-export {
+export type { CreateAccountDto } from './lib/create-account';
+export type {
   CreateTransactionDto,
   CreateTransactionItemDto,
 } from './lib/create-transaction';
-export { TransactionDto, TransactionItemDto } from './lib/transaction';
+export type { TransactionDto, TransactionItemDto } from './lib/transaction';
 export { TransactionType, TransactionTypeNames } from './lib/transaction-type';
 export { TransactionsApi } from './lib/transactions-api';

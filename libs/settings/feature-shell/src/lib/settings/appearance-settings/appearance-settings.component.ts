@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { SettingsFacade } from '@eam-js/core';
 import { ThemesFormComponent } from './themes-form/themes-form.component';
 
@@ -11,19 +11,19 @@ import { ThemesFormComponent } from './themes-form/themes-form.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class AppearanceSettingsComponent {
-  settings$ = this.settingsFacade.settings$;
+  #settingsFacade = inject(SettingsFacade);
 
-  constructor(private readonly settingsFacade: SettingsFacade) {}
+  settings$ = this.#settingsFacade.settings$;
 
   onThemeSelect($event: string) {
-    this.settingsFacade.selectTheme($event);
+    this.#settingsFacade.selectTheme($event);
   }
 
   onNightThemeSelect($event: string) {
-    this.settingsFacade.selectNightTheme($event);
+    this.#settingsFacade.selectNightTheme($event);
   }
 
   onAutoNightModeToggle($event: boolean) {
-    this.settingsFacade.setAutoNightMode($event);
+    this.#settingsFacade.setAutoNightMode($event);
   }
 }

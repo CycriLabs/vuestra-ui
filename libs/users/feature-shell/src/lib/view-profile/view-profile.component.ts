@@ -1,18 +1,13 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { AvatarComponent } from '@eam-js/components/avatar';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { UserAvatarInfoComponent } from '@eam-js/users/ui';
 import { LetDirective } from '@ngrx/component';
 import { ViewProfileStore } from './view-profile.store';
-
 @Component({
   standalone: true,
   imports: [
-    CommonModule,
     LetDirective,
-    AvatarComponent,
     BreadcrumbComponent,
     HeadingModule,
     UserAvatarInfoComponent,
@@ -23,7 +18,7 @@ import { ViewProfileStore } from './view-profile.store';
   providers: [ViewProfileStore],
 })
 export class ViewProfileComponent {
-  user$ = this.store.user$;
+  #store = inject(ViewProfileStore);
 
-  constructor(private readonly store: ViewProfileStore) {}
+  user$ = this.#store.user$;
 }

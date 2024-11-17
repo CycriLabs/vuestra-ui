@@ -11,5 +11,7 @@ export interface CollectionDto<T> {
   meta: CollectionMetaDto;
 }
 
-export { CreateQueryParams as CollectionRequestDto };
-export { CreateEntityParams as EntityRequestDto };
+export type {
+  CreateQueryParams as CollectionRequestDto,
+  CreateEntityParams as EntityRequestDto,
+};

@@ -1,5 +1,5 @@
 import { Inject, Injectable, Optional } from '@angular/core';
-import { CURRENT_DATE_FACTORY, DateFactory } from '@eam-js/core/time';
+import { CURRENT_DATE_FACTORY, type DateFactory } from '@eam-js/core/time';
 import { defaultConfig, LoggingConfiguration } from './configuration';
 import { Logger } from './logger';
 import { LoggingLevel } from './logging-level';

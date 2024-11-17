@@ -1,1 +1,1 @@
-export { UserDto } from './lib/user';
+export type { UserDto } from './lib/user';

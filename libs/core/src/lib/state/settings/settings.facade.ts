@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
 import {
   actionSettingsChangeAutoNightMode,
@@ -9,19 +9,19 @@ import { selectSettingsState } from './settings.reducer';
 
 @Injectable({ providedIn: 'root' })
 export class SettingsFacade {
-  settings$ = this.store.select(selectSettingsState);
+  #store = inject(Store);
 
-  constructor(private store: Store) {}
+  settings$ = this.#store.select(selectSettingsState);
 
   selectTheme(theme: string) {
-    this.store.dispatch(actionSettingsChangeTheme({ theme }));
+    this.#store.dispatch(actionSettingsChangeTheme({ theme }));
   }
 
   selectNightTheme(nightTheme: string) {
-    this.store.dispatch(actionSettingsChangeNightTheme({ nightTheme }));
+    this.#store.dispatch(actionSettingsChangeNightTheme({ nightTheme }));
   }
 
   setAutoNightMode(autoNightMode: boolean) {
-    this.store.dispatch(actionSettingsChangeAutoNightMode({ autoNightMode }));
+    this.#store.dispatch(actionSettingsChangeAutoNightMode({ autoNightMode }));
   }
 }

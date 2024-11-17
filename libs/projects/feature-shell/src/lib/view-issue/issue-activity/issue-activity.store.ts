@@ -1,6 +1,4 @@
-import { Injectable } from '@angular/core';
-import { ToastService } from '@eam-js/components/toast';
-import { CoreFacade } from '@eam-js/core';
+import { inject, Injectable } from '@angular/core';
 import { CollectionDto, HttpError } from '@eam-js/core/http';
 import { IssueRevisionDto } from '@eam-js/projects/api';
 import { ProjectIssueRevisionsApiService } from '@eam-js/projects/data-access';
@@ -26,6 +24,9 @@ const initialState: State = {
 
 @Injectable()
 export class IssueActivityStore extends ComponentStore<State> {
+  #viewStore = inject(ViewIssueStore);
+  #api = inject(ProjectIssueRevisionsApiService);
+
   view$ = super.select(state => ({
     data: state.entity,
     loading: state.loading,
@@ -34,10 +35,10 @@ export class IssueActivityStore extends ComponentStore<State> {
   }));
 
   readonly read$ = super.effect(() =>
-    this.viewStore.issue$.pipe(
+    this.#viewStore.issue$.pipe(
       defined(),
       switchMap(issue =>
-        this.api.read(issue.project.slug, issue.businessId).pipe(
+        this.#api.read(issue.project.slug, issue.businessId).pipe(
           tapResponse(
             collection =>
               super.patchState({
@@ -54,12 +55,7 @@ export class IssueActivityStore extends ComponentStore<State> {
     )
   );
 
-  constructor(
-    private readonly viewStore: ViewIssueStore,
-    private readonly coreFacade: CoreFacade,
-    private readonly toastService: ToastService,
-    private readonly api: ProjectIssueRevisionsApiService
-  ) {
+  constructor() {
     super(initialState);
   }
 }

@@ -12,15 +12,21 @@ export class PostCommentsApiService {
   constructor(private readonly http: HttpClientService) {}
 
   create(slug: string, payload: CreateCommentDto): Observable<CommentDto> {
-    return this.http.post<CommentDto>(BlogApi.comments(slug), payload);
+    return this.http.post<CommentDto>(
+      BlogApi.command.postComments(slug),
+      payload
+    );
   }
 
   read(
     slug: string,
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<CommentDto>> {
-    return this.http.get<CollectionDto<CommentDto>>(BlogApi.comments(slug), {
-      collectionParams,
-    });
+    return this.http.get<CollectionDto<CommentDto>>(
+      BlogApi.query.postComments(slug),
+      {
+        collectionParams,
+      }
+    );
   }
 }

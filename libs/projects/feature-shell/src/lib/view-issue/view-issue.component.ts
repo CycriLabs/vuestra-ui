@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -9,10 +9,7 @@ import {
   AttributeListComponent,
 } from '@eam-js/components/attribute-list';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
-import {
-  ConfirmationDialogComponent,
-  ConfirmationService,
-} from '@eam-js/components/confirmation-dialog';
+import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { HeadingModule } from '@eam-js/components/heading';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
@@ -35,7 +32,6 @@ import { ViewIssueStore } from './view-issue.store';
     AttributeComponent,
     AttributeListComponent,
     BreadcrumbComponent,
-    ConfirmationDialogComponent,
     DateTimeDisplayComponent,
     HeadingModule,
     SkeletonDirective,
@@ -48,25 +44,23 @@ import { ViewIssueStore } from './view-issue.store';
   providers: [ViewIssueStore],
 })
 export class ViewIssueComponent {
-  issue$ = this.store.issue$;
-  loading$ = this.store.loading$;
+  #store = inject(ViewIssueStore);
+  #confirmationSvc = inject(ConfirmationService);
 
-  constructor(
-    private readonly store: ViewIssueStore,
-    private readonly confirmationSvc: ConfirmationService
-  ) {}
+  issue$ = this.#store.issue$;
+  loading$ = this.#store.loading$;
 
   onDelete(issue: IssueDto | null) {
     if (!issue) {
       return;
     }
 
-    this.confirmationSvc
+    this.#confirmationSvc
       .open({
         title: 'Delete Issue',
         message: `Are you sure you want to delete the issue '${issue.title}'?`,
       })
       .pipe(truthy())
-      .subscribe(() => this.store.delete$());
+      .subscribe(() => this.#store.delete$());
   }
 }

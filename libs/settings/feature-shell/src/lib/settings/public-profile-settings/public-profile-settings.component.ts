@@ -1,5 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+} from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { ToastService } from '@eam-js/components/toast';
 import { AuthService } from '@eam-js/core/auth';
@@ -23,18 +28,16 @@ import { PublicProfileFormComponent } from './public-profile-form/public-profile
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class PublicProfileSettingsComponent {
-  user = this.authService.user;
-  loading = signal(false);
+  #authService = inject(AuthService);
+  #toastService = inject(ToastService);
+  #usersApiService = inject(UsersApiService);
 
-  constructor(
-    private readonly authService: AuthService,
-    private readonly usersApiService: UsersApiService,
-    private readonly toastService: ToastService
-  ) {}
+  user = this.#authService.user;
+  loading = signal(false);
 
   onUpdate($event: Partial<UserDto>) {
     if ($event.id) {
-      this.usersApiService
+      this.#usersApiService
         .update($event.id, $event)
         .pipe(indicate(loading => this.loading.set(loading)))
         .subscribe({
@@ -43,7 +46,7 @@ export default class PublicProfileSettingsComponent {
             // this.authFacade.updateUser(user)
           },
           error: (error: HttpError) =>
-            this.toastService.error({
+            this.#toastService.error({
               title: 'User update',
               message: `User update failed: ${error.message}`,
             }),

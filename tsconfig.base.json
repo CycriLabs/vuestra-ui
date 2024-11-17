@@ -18,7 +18,8 @@
     "forceConsistentCasingInFileNames": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    "useDefineForClassFields": false,
+    "useDefineForClassFields": true,
+    "isolatedModules": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "paths": {
