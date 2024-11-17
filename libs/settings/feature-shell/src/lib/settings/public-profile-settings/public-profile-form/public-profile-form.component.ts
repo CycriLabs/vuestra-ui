@@ -1,8 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
-  booleanAttribute,
+  effect,
+  input,
   output,
 } from '@angular/core';
 import {
@@ -33,16 +33,8 @@ import { UserDto } from '@eam-js/users/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublicProfileFormComponent {
-  @Input() set user(value: UserDto | null) {
-    if (value) {
-      this.formGroup.patchValue({
-        id: value.id,
-        fullName: value.fullName,
-        location: value.location,
-      });
-    }
-  }
-  @Input({ transform: booleanAttribute }) loading = false;
+  user = input<UserDto | null>(null);
+  loading = input<boolean>(false);
 
   update = output<Partial<UserDto>>();
 
@@ -51,6 +43,19 @@ export class PublicProfileFormComponent {
     fullName: new UntypedFormControl('', Validators.maxLength(40)),
     location: new UntypedFormControl('', Validators.maxLength(40)),
   });
+
+  constructor() {
+    effect(() => {
+      const user = this.user();
+      if (user) {
+        this.formGroup.patchValue({
+          id: user.id,
+          fullName: user.fullName,
+          location: user.location,
+        });
+      }
+    });
+  }
 
   onSubmit() {
     if (this.formGroup.invalid) {

@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  input,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -19,14 +24,17 @@ import { AvatarUploadDialogComponent } from '../avatar-upload-dialog/avatar-uplo
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarUploadComponent {
-  @Input() user: UserDto | null = null;
+  #dialog = inject(MatDialog);
 
-  constructor(private readonly dialog: MatDialog) {}
+  user = input<UserDto | null>(null);
 
   openAvatarUploadDialog() {
-    this.dialog.open<AvatarUploadDialogComponent>(AvatarUploadDialogComponent, {
-      height: '370px',
-      width: '400px',
-    });
+    this.#dialog.open<AvatarUploadDialogComponent>(
+      AvatarUploadDialogComponent,
+      {
+        height: '370px',
+        width: '400px',
+      }
+    );
   }
 }

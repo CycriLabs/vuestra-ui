@@ -1,7 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
+  effect,
+  inject,
+  input,
   output,
   signal,
 } from '@angular/core';
@@ -55,16 +57,11 @@ import { indicate } from '@eam-js/utilities/rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateIssueComponent {
-  @Input() set project(value: ProjectDto | null) {
-    this._project = value;
-    this.formGroup.controls.project.patchValue(value);
-  }
+  #projectsApiService = inject(ProjectsApiService);
+  #projectIssuesApiService = inject(ProjectIssuesApiService);
+  #toastService = inject(ToastService);
 
-  get project() {
-    return this._project;
-  }
-
-  private _project: ProjectDto | null = null;
+  project = input<ProjectDto | null>(null);
 
   created = output<IssueDto>();
   cancel = output<void>();
@@ -72,7 +69,7 @@ export class CreateIssueComponent {
   loading = signal(false);
 
   projectLoader: DataLoader<ProjectDto> = params =>
-    this.projectsApiService.read(params);
+    this.#projectsApiService.read(params);
 
   formGroup = new FormGroup({
     project: new FormControl<ProjectDto | null>(null, {
@@ -99,11 +96,11 @@ export class CreateIssueComponent {
     label: IssueTypeNames[type],
   }));
 
-  constructor(
-    private readonly projectIssuesApiService: ProjectIssuesApiService,
-    private readonly projectsApiService: ProjectsApiService,
-    private readonly toastService: ToastService
-  ) {}
+  constructor() {
+    effect(() => {
+      this.formGroup.controls.project.patchValue(this.project());
+    });
+  }
 
   onSubmit() {
     if (this.formGroup.invalid) {
@@ -112,13 +109,13 @@ export class CreateIssueComponent {
     }
 
     const { project, ...payload } = this.formGroup.getRawValue();
-    this.projectIssuesApiService
+    this.#projectIssuesApiService
       .create(project!.slug, createPayload(payload))
       .pipe(indicate(loading => this.loading.set(loading)))
       .subscribe({
         next: result => this.created.emit(result),
         error: (err: Error) =>
-          this.toastService.error({ message: err.message }),
+          this.#toastService.error({ message: err.message }),
       });
   }
 
