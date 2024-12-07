@@ -72,6 +72,6 @@ export const ViewProjectStore = signalStore(
   ),
   withHooks({
     onInit: store => store.loadProject(),
-    onDestroy: store => store.loadProject.unsubscribe(),
+    onDestroy: store => store.loadProject.destroy(),
   })
 );
