@@ -36,10 +36,10 @@
     "prepare": "husky || true"
   },
   "dependencies": {
-    "@ag-grid-community/angular": "^32.3.2",
-    "@ag-grid-community/client-side-row-model": "^32.3.2",
-    "@ag-grid-community/infinite-row-model": "^32.3.2",
-    "@ag-grid-community/styles": "^32.3.2",
+    "@ag-grid-community/angular": "^32.3.3",
+    "@ag-grid-community/client-side-row-model": "^32.3.3",
+    "@ag-grid-community/infinite-row-model": "^32.3.3",
+    "@ag-grid-community/styles": "^32.3.3",
     "@angular/animations": "19.0.3",
     "@angular/cdk": "19.0.2",
     "@angular/common": "19.0.3",
