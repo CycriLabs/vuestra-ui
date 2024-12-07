@@ -50,7 +50,7 @@
     "@angular/platform-browser": "19.0.3",
     "@angular/platform-browser-dynamic": "19.0.3",
     "@angular/router": "19.0.3",
-    "@ng-select/ng-select": "^13.9.1",
+    "@ng-select/ng-select": "^14.1.0",
     "@ngneat/transloco": "^6.0.4",
     "@ngrx-traits/signals": "^18.4.0",
     "@ngrx/component": "^18.1.1",
