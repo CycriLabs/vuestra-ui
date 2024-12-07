@@ -1,3 +1,5 @@
+@use 'sass:list';
+
 $border-radius: 4px;
 
 $c-black: #111;
@@ -8,24 +10,24 @@ $c-reds: #c0392b, #ff4136, #e74c3c;
 $c-yellows: #f39c12, #fca624, #f1c40f;
 
 .notification {
-  background-color: nth($c-blues, 2);
+  background-color: list.nth($c-blues, 2);
   border-radius: $border-radius;
   color: $c-white;
 
   &.warning {
-    background-color: nth($c-yellows, 1);
+    background-color: list.nth($c-yellows, 1);
   }
 
   &.error {
-    background-color: nth($c-reds, 2);
+    background-color: list.nth($c-reds, 2);
   }
 
   &.success {
-    background-color: nth($c-greens, 2);
+    background-color: list.nth($c-greens, 2);
   }
 
   &.info {
-    background-color: nth($c-blues, 2);
+    background-color: list.nth($c-blues, 2);
   }
 
   .icon {
