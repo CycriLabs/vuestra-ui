@@ -63,6 +63,8 @@ export class CreateIssueComponent {
   project = input<ProjectDto | null>(null);
 
   created = output<IssueDto>();
+  // TODO: rename output
+  // eslint-disable-next-line @angular-eslint/no-output-native
   cancel = output<void>();
 
   loading = signal(false);
