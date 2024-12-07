@@ -19,7 +19,7 @@ import { provideAuth } from '@eam-js/core/auth';
 import { ENVIRONMENT_CONFIG } from '@eam-js/core/environment-config';
 import { API_URL, BATCHES_URL } from '@eam-js/core/http';
 import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
-import { provideTransloco } from '@ngneat/transloco';
+import { provideTransloco } from '@jsverse/transloco';
 import { environment } from '../environments/environment';
 import { appRoutes } from './app.routes';
 import { TranslocoHttpLoader } from './transloco-loader';

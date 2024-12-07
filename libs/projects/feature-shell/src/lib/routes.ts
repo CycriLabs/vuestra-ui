@@ -1,5 +1,5 @@
 import { DataRoutes } from '@eam-js/core';
-import { provideTranslocoScope } from '@ngneat/transloco';
+import { provideTranslocoScope } from '@jsverse/transloco';
 import { CreateProjectComponent } from './create-project/create-project.component';
 import { IssuesOverviewComponent } from './issues-overview/issues-overview.component';
 import { ProjectOverviewComponent } from './project-overview/project-overview.component';
