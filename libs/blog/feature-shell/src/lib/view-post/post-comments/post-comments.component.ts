@@ -16,7 +16,6 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
 
 @Component({
   selector: 'post-comments',
-  standalone: true,
   imports: [
     MatButtonModule,
     MatCardModule,

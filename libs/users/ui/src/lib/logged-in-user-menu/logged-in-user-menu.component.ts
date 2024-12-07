@@ -14,7 +14,6 @@ import { UserDto } from '@eam-js/users/api';
 import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
 
 @Component({
-  standalone: true,
   imports: [
     RouterModule,
     MatButtonModule,

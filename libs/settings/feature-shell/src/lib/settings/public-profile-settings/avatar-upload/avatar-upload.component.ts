@@ -12,7 +12,6 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
 import { AvatarUploadDialogComponent } from '../avatar-upload-dialog/avatar-upload-dialog.component';
 
 @Component({
-  standalone: true,
   imports: [
     MatButtonModule,
     MatDialogModule,

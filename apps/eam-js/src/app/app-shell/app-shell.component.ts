@@ -25,7 +25,6 @@ import { truthy } from '@eam-js/utilities/rxjs';
 const sideBySideWidth = 992;
 
 @Component({
-  standalone: true,
   imports: [
     RouterModule,
     MatButtonModule,

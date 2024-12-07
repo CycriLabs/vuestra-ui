@@ -17,7 +17,6 @@ import { THEMES } from '@eam-js/core';
 import { Observable } from 'rxjs';
 
 @Component({
-  standalone: true,
   imports: [
     ReactiveFormsModule,
     MatDividerModule,

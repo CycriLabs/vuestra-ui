@@ -24,7 +24,6 @@ import { ProjectOverviewStore } from './project-overview.store';
 import { ProjectSearchComponent } from './project-search/project-search.component';
 
 @Component({
-  standalone: true,
   imports: [
     AsyncPipe,
     RouterLink,

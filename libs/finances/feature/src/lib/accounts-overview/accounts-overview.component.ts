@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AccountsStore } from '../accounts.store';
 
 @Component({
-  standalone: true,
   imports: [],
   selector: 'accounts-overview',
   templateUrl: './accounts-overview.component.html',

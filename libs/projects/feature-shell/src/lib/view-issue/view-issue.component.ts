@@ -21,7 +21,6 @@ import { IssueDetailsComponent } from './issue-details/issue-details.component';
 import { ViewIssueStore } from './view-issue.store';
 
 @Component({
-  standalone: true,
   imports: [
     AsyncPipe,
     LetDirective,

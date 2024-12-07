@@ -10,7 +10,6 @@ import { PostPreviewComponent } from '../post-preview/post-preview.component';
 
 @Component({
   selector: 'posts-list',
-  standalone: true,
   imports: [
     NotificationComponent,
     SkeletonDirective,

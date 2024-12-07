@@ -7,7 +7,6 @@ import { MatInputModule } from '@angular/material/input';
 import { DebounceClickDirective } from '@eam-js/components/debounce-click';
 
 @Component({
-  standalone: true,
   imports: [
     ReactiveFormsModule,
     MatButtonModule,

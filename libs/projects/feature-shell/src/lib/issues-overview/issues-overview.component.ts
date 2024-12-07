@@ -25,7 +25,6 @@ import { defined, truthy } from '@eam-js/utilities/rxjs';
 import { forkJoin } from 'rxjs';
 
 @Component({
-  standalone: true,
   imports: [
     MatButtonModule,
     MatDialogModule,

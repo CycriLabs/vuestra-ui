@@ -2,7 +2,6 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 @Component({
-  standalone: true,
   imports: [DatePipe],
   selector: 'eamx-date-time',
   template: `{{ date | date: format }}`,

@@ -15,7 +15,6 @@ import { AvatarUploadComponent } from './avatar-upload/avatar-upload.component';
 import { PublicProfileFormComponent } from './public-profile-form/public-profile-form.component';
 
 @Component({
-  standalone: true,
   imports: [
     MatDividerModule,
     PublicProfileFormComponent,

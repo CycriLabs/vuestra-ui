@@ -4,7 +4,6 @@ import { UserDto } from '@eam-js/users/api';
 import { UserAvatarInfoComponent } from '../user-avatar-info/user-avatar-info.component';
 
 @Component({
-  standalone: true,
   imports: [MatButtonModule, UserAvatarInfoComponent],
   selector: 'user-popover',
   templateUrl: './user-popover.component.html',

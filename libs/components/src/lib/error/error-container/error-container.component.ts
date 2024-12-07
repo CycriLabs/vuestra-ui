@@ -12,7 +12,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { ApplicationError } from '@eam-js/core';
 
 @Component({
-  standalone: true,
   imports: [DatePipe, MatButtonModule, MatIconModule],
   selector: 'eamx-error-container',
   templateUrl: './error-container.component.html',

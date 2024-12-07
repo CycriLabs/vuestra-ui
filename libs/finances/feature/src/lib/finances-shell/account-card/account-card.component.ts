@@ -4,7 +4,6 @@ import { AvatarComponent } from '@eam-js/components/avatar';
 import { AccountDto } from '@eam-js/finances/api';
 
 @Component({
-  standalone: true,
   imports: [RouterLink, AvatarComponent],
   selector: 'account-card',
   templateUrl: './account-card.component.html',

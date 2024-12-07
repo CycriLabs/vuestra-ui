@@ -5,7 +5,6 @@ import { UserAvatarInfoComponent } from '@eam-js/users/ui';
 import { LetDirective } from '@ngrx/component';
 import { ViewProfileStore } from './view-profile.store';
 @Component({
-  standalone: true,
   imports: [
     LetDirective,
     BreadcrumbComponent,

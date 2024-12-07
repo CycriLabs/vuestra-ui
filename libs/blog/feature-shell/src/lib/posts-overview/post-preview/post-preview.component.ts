@@ -9,7 +9,6 @@ import { DatePipe, UpperCasePipe } from '@angular/common';
 
 @Component({
   selector: 'post-preview',
-  standalone: true,
   imports: [
     DatePipe,
     UpperCasePipe,

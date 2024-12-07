@@ -11,12 +11,14 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-heading-title' },
   encapsulation: ViewEncapsulation.None,
+  standalone: false,
 })
 export class HeadingTitleComponent {}
 
 @Directive({
   selector: 'eamx-heading-actions',
   host: { class: 'eamx-heading-actions' },
+  standalone: false,
 })
 export class HeadingActionsDirective {}
 
@@ -27,5 +29,6 @@ export class HeadingActionsDirective {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-heading' },
   encapsulation: ViewEncapsulation.None,
+  standalone: false,
 })
 export class HeadingComponent {}

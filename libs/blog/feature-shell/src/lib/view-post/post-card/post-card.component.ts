@@ -11,7 +11,6 @@ import { SkeletonDirective } from '@eam-js/components/skeleton';
 
 @Component({
   selector: 'post-card',
-  standalone: true,
   imports: [DatePipe, MatDividerModule, SkeletonDirective],
   templateUrl: './post-card.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

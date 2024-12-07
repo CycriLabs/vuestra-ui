@@ -1,7 +1,8 @@
 import {
-  APP_INITIALIZER,
   EnvironmentProviders,
   makeEnvironmentProviders,
+  inject,
+  provideAppInitializer,
 } from '@angular/core';
 import {
   ENVIRONMENT_CONFIG,
@@ -22,12 +23,10 @@ export function provideAuth(
   config?: Partial<AuthConfig> | null | undefined
 ): EnvironmentProviders {
   return makeEnvironmentProviders([
-    {
-      provide: APP_INITIALIZER,
-      useFactory: authAppInitializerFactory,
-      deps: [AuthService],
-      multi: true,
-    },
+    provideAppInitializer(() => {
+      const initializerFn = authAppInitializerFactory(inject(AuthService));
+      return initializerFn();
+    }),
     {
       provide: AuthConfig,
       useFactory: (environmentConfig: EnvironmentConfig) =>

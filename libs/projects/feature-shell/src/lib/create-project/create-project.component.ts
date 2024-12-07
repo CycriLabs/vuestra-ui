@@ -36,7 +36,6 @@ import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
 
 @Component({
-  standalone: true,
   imports: [
     ReactiveFormsModule,
     RouterModule,

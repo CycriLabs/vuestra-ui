@@ -14,7 +14,6 @@ import { RouterLink } from '@angular/router';
 import { NavigationNode } from '../navigation.model';
 
 @Component({
-  standalone: true,
   imports: [NgClass, RouterLink, MatIcon, NavItemComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'eamx-nav-item',

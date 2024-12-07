@@ -8,7 +8,6 @@ import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ProjectDto } from '@eam-js/projects/api';
 
 @Component({
-  standalone: true,
   imports: [SkeletonDirective],
   selector: 'project-description',
   templateUrl: './project-description.component.html',

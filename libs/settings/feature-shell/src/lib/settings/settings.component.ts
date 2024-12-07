@@ -8,7 +8,6 @@ import { UserAvatarInfoComponent } from '@eam-js/users/ui';
 import { SettingsMenuComponent } from './settings-menu/settings-menu.component';
 
 @Component({
-  standalone: true,
   imports: [
     RouterLink,
     RouterOutlet,

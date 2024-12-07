@@ -20,6 +20,7 @@ import {
   host: {
     class: 'eamx-popover-container',
   },
+  standalone: false,
 })
 export class PopoverContainerComponent extends BasePortalOutlet {
   @ViewChild(CdkPortalOutlet, { static: true }) portalOutlet!: CdkPortalOutlet;

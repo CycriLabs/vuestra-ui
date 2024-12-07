@@ -8,7 +8,6 @@ import { AvatarComponent } from '@eam-js/components/avatar';
 import { UserDto } from '@eam-js/users/api';
 
 @Component({
-  standalone: true,
   imports: [AvatarComponent],
   selector: 'user-avatar',
   templateUrl: './user-avatar.component.html',
