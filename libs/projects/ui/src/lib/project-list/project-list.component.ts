@@ -9,7 +9,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { RouterLink } from '@angular/router';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { LabelComponent } from '@eam-js/components/label';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import {
@@ -25,7 +24,6 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     MatButtonModule,
     MatIconModule,
     MatTableModule,
-    LabelComponent,
     DateTimeDisplayComponent,
     NotificationComponent,
     SkeletonDirective,
