@@ -1,11 +1,11 @@
 import { inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@eam-js/components/toast';
+import { withCallStatus } from '@eam-js/core/data-access';
 import { HttpError } from '@eam-js/core/http';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
-import { withCallStatus } from '@ngrx-traits/signals';
 import { tapResponse } from '@ngrx/operators';
 import {
   patchState,
