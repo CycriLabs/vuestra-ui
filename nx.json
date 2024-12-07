@@ -73,6 +73,5 @@
       "!{projectRoot}/cypress.config.[jt]s"
     ]
   },
-  "defaultBase": "main",
-  "useLegacyCache": true
+  "defaultBase": "main"
 }
