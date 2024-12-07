@@ -19,7 +19,6 @@ export interface ScrollToEndEvent {
 }
 
 @Component({
-  standalone: true,
   selector: 'eamx-select',
   templateUrl: 'select.component.html',
   styleUrls: ['select.component.scss'],

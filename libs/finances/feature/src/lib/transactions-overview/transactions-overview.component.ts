@@ -9,7 +9,6 @@ import { CreateTransactionDialogComponent } from '../create-transaction-dialog/c
 import { TransactionsStore } from './transactions.store';
 
 @Component({
-  standalone: true,
   imports: [
     UpperCasePipe,
     CurrencyPipe,

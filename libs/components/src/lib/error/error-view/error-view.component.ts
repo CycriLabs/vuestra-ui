@@ -6,7 +6,6 @@ import { ErrorService } from '@eam-js/core';
 import { ErrorContainerComponent } from '../error-container/error-container.component';
 
 @Component({
-  standalone: true,
   imports: [RouterLink, MatButtonModule, ErrorContainerComponent],
   selector: 'eamx-error-view',
   templateUrl: './error-view.component.html',

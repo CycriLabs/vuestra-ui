@@ -13,7 +13,6 @@ import { NavItemComponent } from '../nav-item/nav-item.component';
 import { NavigationFacade } from '../navigation.facade';
 
 @Component({
-  standalone: true,
   imports: [
     AsyncPipe,
     NgFor,

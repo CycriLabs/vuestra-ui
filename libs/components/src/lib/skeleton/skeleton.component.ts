@@ -28,7 +28,6 @@ export type SkeletonTypes =
 export type SkeletonAnimations = 'wave' | 'none';
 
 @Component({
-  standalone: true,
   imports: [NgClass],
   selector: 'eamx-skeleton',
   template: `<div [ngClass]="classes" [style]="style"></div>`,

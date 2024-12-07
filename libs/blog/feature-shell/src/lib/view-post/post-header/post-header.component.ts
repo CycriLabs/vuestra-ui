@@ -9,7 +9,6 @@ import { SkeletonDirective } from '@eam-js/components/skeleton';
 
 @Component({
   selector: 'post-header',
-  standalone: true,
   imports: [SkeletonDirective],
   templateUrl: './post-header.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

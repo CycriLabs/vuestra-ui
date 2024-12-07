@@ -19,7 +19,6 @@ import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { UserDto } from '@eam-js/users/api';
 
 @Component({
-  standalone: true,
   imports: [
     ReactiveFormsModule,
     MatButtonModule,

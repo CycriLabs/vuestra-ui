@@ -40,7 +40,6 @@ import {
 import { indicate } from '@eam-js/utilities/rxjs';
 
 @Component({
-  standalone: true,
   imports: [
     ReactiveFormsModule,
     MatButtonModule,

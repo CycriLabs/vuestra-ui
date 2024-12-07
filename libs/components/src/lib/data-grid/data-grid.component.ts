@@ -22,6 +22,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'd-flex flex-column eamx-data-grid' },
+  standalone: false,
 })
 export class DataGridComponent {
   @Input() rowModelType: RowModelType = 'clientSide';

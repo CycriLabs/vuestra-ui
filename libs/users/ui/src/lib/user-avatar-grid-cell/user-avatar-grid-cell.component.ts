@@ -9,7 +9,6 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
 import { UserPopoverComponent } from '../user-popover/user-popover.component';
 
 @Component({
-  standalone: true,
   imports: [PopoverModule, UserAvatarComponent, UserPopoverComponent],
   selector: 'user-avatar-grid-cell',
   templateUrl: './user-avatar-grid-cell.component.html',

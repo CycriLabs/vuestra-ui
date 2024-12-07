@@ -12,7 +12,6 @@ export interface ConfirmationDialogData {
 }
 
 @Component({
-  standalone: true,
   imports: [MatButtonModule, MatDialogModule],
   selector: 'eamx-confirmation-dialog',
   templateUrl: './confirmation-dialog.component.html',

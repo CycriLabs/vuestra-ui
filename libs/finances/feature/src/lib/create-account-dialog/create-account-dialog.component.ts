@@ -22,7 +22,6 @@ import { AccountStatus } from '@eam-js/finances/api';
 import { AccountsApiService } from '@eam-js/finances/data-access';
 
 @Component({
-  standalone: true,
   imports: [
     MatButtonModule,
     MatDialogModule,

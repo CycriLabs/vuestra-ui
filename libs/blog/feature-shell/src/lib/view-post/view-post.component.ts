@@ -9,7 +9,6 @@ import { ViewPostStore } from './view-post.store';
 
 @Component({
   selector: 'view-post',
-  standalone: true,
   imports: [
     LetDirective,
     PushPipe,

@@ -8,7 +8,6 @@ export declare type NOTIFICATION_TYPE =
   | 'warning';
 
 @Component({
-  standalone: true,
   imports: [MatIconModule],
   selector: 'eamx-notification',
   templateUrl: 'notification.component.html',

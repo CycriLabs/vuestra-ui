@@ -15,6 +15,7 @@ import { PopoverService } from './popover.service';
     class: 'eamx-popover-trigger',
     '(click)': 'handleClick($event)',
   },
+  standalone: false,
 })
 export class PopoverTriggerDirective implements OnDestroy {
   @Input('eamxPopoverTriggerFor')

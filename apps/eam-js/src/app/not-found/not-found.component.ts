@@ -3,7 +3,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  standalone: true,
   imports: [RouterLink, MatButtonModule],
   selector: 'not-found',
   templateUrl: './not-found.component.html',

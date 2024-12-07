@@ -39,7 +39,6 @@ export type DataLoader<T> = (
 ) => Observable<CollectionDto<T>>;
 
 @Component({
-  standalone: true,
   imports: [AsyncPipe, ReactiveFormsModule, SelectComponent],
   selector: 'eamx-collection-select',
   templateUrl: './collection-select.component.html',

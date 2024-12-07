@@ -31,7 +31,6 @@ import {
 } from '@eam-js/finances/data-access';
 
 @Component({
-  standalone: true,
   imports: [
     MatButtonModule,
     MatDatepickerModule,

@@ -20,7 +20,6 @@ import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectStatusComponent } from '../project-status/project-status.component';
 
 @Component({
-  standalone: true,
   imports: [
     RouterLink,
     MatButtonModule,

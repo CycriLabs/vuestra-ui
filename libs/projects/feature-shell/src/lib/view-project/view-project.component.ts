@@ -18,7 +18,6 @@ import { defined, truthy } from '@eam-js/utilities/rxjs';
 import { ViewProjectStore } from './view-project.store';
 
 @Component({
-  standalone: true,
   imports: [
     RouterLink,
     MatButtonModule,

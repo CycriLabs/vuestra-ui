@@ -8,7 +8,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { CreateAccountDialogComponent } from '../create-account-dialog/create-account-dialog.component';
 
 @Component({
-  standalone: true,
   imports: [RouterOutlet, MatIcon, MatMiniFabButton, AccountCardComponent],
   selector: 'finances-shell',
   templateUrl: './finances-shell.component.html',

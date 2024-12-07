@@ -16,7 +16,6 @@ import { defined } from '@eam-js/utilities/rxjs';
 import { first, switchMap } from 'rxjs';
 
 @Component({
-  standalone: true,
   imports: [MatButtonModule, MatDialogModule, MatIconModule],
   selector: 'avatar-upload-dialog',
   templateUrl: './avatar-upload-dialog.component.html',

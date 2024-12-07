@@ -4,6 +4,7 @@ import { ICellRendererAngularComp, ICellRendererParams } from '../interfaces';
 @Component({
   template: `<a [routerLink]="link">{{ value }}</a>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false,
 })
 export class LinkComponent implements ICellRendererAngularComp {
   value = '';

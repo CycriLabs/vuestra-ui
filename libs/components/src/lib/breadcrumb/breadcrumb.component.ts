@@ -13,7 +13,6 @@ interface Breadcrumb {
 }
 
 @Component({
-  standalone: true,
   imports: [RouterLink, NgClass],
   selector: 'eamx-breadcrumb',
   templateUrl: './breadcrumb.component.html',

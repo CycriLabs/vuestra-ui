@@ -3,7 +3,6 @@ import { PostsListComponent } from './posts-list/posts-list.component';
 import { PostsOverviewStore } from './posts-overview.store';
 
 @Component({
-  standalone: true,
   imports: [PostsListComponent],
   selector: 'posts-overview',
   templateUrl: 'posts-overview.component.html',

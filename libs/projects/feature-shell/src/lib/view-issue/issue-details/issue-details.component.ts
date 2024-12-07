@@ -13,7 +13,6 @@ import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
 
 @Component({
-  standalone: true,
   imports: [
     MatCardModule,
     AttributeComponent,

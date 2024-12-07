@@ -10,7 +10,6 @@ import { LetDirective } from '@ngrx/component';
 import { IssueActivityStore } from './issue-activity.store';
 
 @Component({
-  standalone: true,
   imports: [
     NgFor,
     LetDirective,
