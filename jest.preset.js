@@ -21,4 +21,8 @@ module.exports = {
    * More info: https://jestjs.io/docs/upgrading-to-jest29#snapshot-format
    */
   snapshotFormat: { escapeString: true, printBasicPrototype: true },
+  // required to avoid issue in tests with transloco package and flat
+  moduleNameMapper: {
+    '^flat': 'node_modules/flat/index.js',
+  },
 };
