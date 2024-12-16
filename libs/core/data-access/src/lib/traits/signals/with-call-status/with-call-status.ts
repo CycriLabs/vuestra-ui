@@ -75,12 +75,12 @@ export function withCallStatus<
   Prop extends ''
     ? {
         state: CallStatusState;
-        computed: CallStatusComputed<Error>;
+        props: CallStatusComputed<Error>;
         methods: CallStatusMethods<Error>;
       }
     : {
         state: NamedCallStatusState<Prop>;
-        computed: NamedCallStatusComputed<Prop, Error>;
+        props: NamedCallStatusComputed<Prop, Error>;
         methods: NamedCallStatusMethods<Prop, Error>;
       }
 > {
