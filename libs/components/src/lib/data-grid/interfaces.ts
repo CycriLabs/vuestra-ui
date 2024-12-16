@@ -1,10 +1,11 @@
-export { AgGridAngular, AgGridModule } from '@ag-grid-community/angular';
+export { AgGridAngular, AgGridModule } from 'ag-grid-angular';
 export type {
   ICellEditorAngularComp,
   ICellRendererAngularComp,
   IFilterAngularComp,
   INoRowsOverlayAngularComp,
-} from '@ag-grid-community/angular';
+} from 'ag-grid-angular';
+export { themeBalham } from 'ag-grid-community';
 export type {
   ColDef,
   GetRowIdFunc,
@@ -16,6 +17,6 @@ export type {
   IGetRowsParams,
   RowSelectionOptions,
   ValueFormatterParams,
-} from '@ag-grid-community/core';
+} from 'ag-grid-community';
 
 export type RowModelType = 'clientSide' | 'infinite';

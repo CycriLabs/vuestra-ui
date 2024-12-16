@@ -1,6 +1,6 @@
 @use 'sass:map';
 @use '@angular/material' as mat;
-@use '@ag-grid-community/styles' as ag;
+//@use 'ag-grid-community' as ag;
 
 @mixin theme($theme) {
   $is-dark-theme: mat.get-theme-type($theme) == dark;
@@ -22,7 +22,7 @@
   $primary-color: mat.get-theme-color($theme, primary);
   $accent-color: mat.get-theme-color($theme, secondary);
 
-  @include ag.grid-styles(
+  /*  @include ag.grid-styles(
     (
       theme: material,
       material-primary-color: $primary-color,
@@ -42,5 +42,5 @@
       border-color: $border-color,
       row-border-color: $border-color,
     )
-  );
+  );*/
 }

@@ -13,6 +13,7 @@ import {
   IDatasource,
   type RowModelType,
   RowSelectionOptions,
+  themeBalham,
 } from './interfaces';
 
 @Component({
@@ -32,6 +33,7 @@ export class DataGridComponent {
   @Input() rowSelection: RowSelectionOptions | undefined = undefined;
   @Input() getRowId: GetRowIdFunc | undefined = undefined;
 
+  theme = themeBalham;
   gridReady = output<GridReadyEvent>();
   selectionChanged = output<any[]>();
 
