@@ -87,7 +87,7 @@
             {
               "type": "bundle",
               "name": "styles",
-              "baseline": "400kb",
+              "baseline": "200kb",
               "warning": "50kb",
               "error": "100kb"
             }
