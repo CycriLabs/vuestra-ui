@@ -9,8 +9,8 @@ import { ErrorContainerComponent } from '../error-container/error-container.comp
   imports: [RouterLink, MatButtonModule, ErrorContainerComponent],
   selector: 'eamx-error-view',
   templateUrl: './error-view.component.html',
-  styleUrls: ['./error-view.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'p-3' },
 })
 export class ErrorViewComponent {
   #errorService = inject(ErrorService);
