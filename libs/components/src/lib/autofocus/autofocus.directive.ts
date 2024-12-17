@@ -1,6 +1,6 @@
 import { AfterViewInit, Directive, ElementRef } from '@angular/core';
 
-@Directive({ standalone: true, selector: 'input[eamxAutofocus]' })
+@Directive({ selector: 'input[eamxAutofocus]' })
 export class AutofocusDirective implements AfterViewInit {
   constructor(private readonly elementRef: ElementRef<HTMLInputElement>) {}
 

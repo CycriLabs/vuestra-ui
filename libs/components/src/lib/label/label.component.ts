@@ -6,7 +6,6 @@ import {
 } from '@angular/core';
 
 @Component({
-  standalone: true,
   selector: 'eamx-label',
   templateUrl: './label.component.html',
   styleUrls: ['./label.component.scss'],

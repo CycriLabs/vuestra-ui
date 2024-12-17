@@ -12,7 +12,6 @@ const random = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min)) + min;
 
 @Directive({
-  standalone: true,
   selector: '[eamxSkeleton]',
 })
 export class SkeletonDirective implements OnChanges {

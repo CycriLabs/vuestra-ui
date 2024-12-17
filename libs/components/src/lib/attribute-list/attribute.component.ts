@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  standalone: true,
   selector: 'eamx-attribute',
   template: `
     <div class="w-25 p-1 text-end">

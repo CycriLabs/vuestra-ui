@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  standalone: true,
   selector: 'eamx-avatar-group',
   templateUrl: 'avatar-group.component.html',
   styleUrls: ['avatar-group.component.scss'],
