@@ -7,5 +7,9 @@ export type {
   CreateTransactionItemDto,
 } from './lib/create-transaction';
 export type { TransactionDto, TransactionItemDto } from './lib/transaction';
+export {
+  TransactionStatus,
+  TransactionStatusNames,
+} from './lib/transaction-status';
 export { TransactionType, TransactionTypeNames } from './lib/transaction-type';
 export { TransactionsApi } from './lib/transactions-api';

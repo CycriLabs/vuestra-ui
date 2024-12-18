@@ -1,3 +1,4 @@
+import { TransactionStatus } from './transaction-status';
 import { TransactionType } from './transaction-type';
 
 export interface TransactionItemDto {
@@ -13,6 +14,7 @@ export interface TransactionItemDto {
 export interface TransactionDto {
   id: string;
   type: TransactionType;
+  status: TransactionStatus;
   category: string;
   description?: string;
   amount: number;

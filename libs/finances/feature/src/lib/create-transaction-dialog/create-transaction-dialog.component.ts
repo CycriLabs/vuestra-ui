@@ -21,6 +21,7 @@ import { SelectComponent } from '@eam-js/components/select';
 import { createPayload } from '@eam-js/core/processes';
 import {
   AccountDto,
+  TransactionStatus,
   TransactionType,
   TransactionTypeNames,
 } from '@eam-js/finances/api';
@@ -31,13 +32,13 @@ import {
 
 @Component({
   imports: [
+    ReactiveFormsModule,
     MatButtonModule,
     MatDatepickerModule,
     MatDialogModule,
     MatFormFieldModule,
     MatIconModule,
     MatInput,
-    ReactiveFormsModule,
     CollectionSelectComponent,
     SelectComponent,
   ],
@@ -64,6 +65,10 @@ export class CreateTransactionDialogComponent {
       validators: Validators.required,
     }),
     type: new FormControl<TransactionType>(TransactionType.CREDIT, {
+      validators: Validators.required,
+      nonNullable: true,
+    }),
+    status: new FormControl<TransactionStatus>(TransactionStatus.FINAL, {
       validators: Validators.required,
       nonNullable: true,
     }),
