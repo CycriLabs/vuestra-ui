@@ -1,4 +1,4 @@
-<div class="d-flex justify-content-between">
+<div class="d-flex justify-content-between align-items-center">
   <h2 class="mat-h1">Transactions</h2>
 
   <div class="d-flex gap-2">
@@ -9,16 +9,19 @@
       <mat-icon>add</mat-icon> Import
     </button>
     <button mat-flat-button color="primary" (click)="addTransaction()">
-      <mat-icon>add</mat-icon> Create transaction
+      <mat-icon>add</mat-icon> Add transaction
+    </button>
+    <button mat-flat-button color="primary" (click)="addReceipt()">
+      <mat-icon>add</mat-icon> Add receipt
     </button>
   </div>
 </div>
 
-<div class="grid">
+<div class="grid grid-nogutter gap-2 mb-2">
   <div class="col">
     <mat-card appearance="outlined">
       <mat-card-content class="d-flex flex-column">
-        <span class="mat-small">Transactions</span>
+        <span class="text-muted text-small">Transactions</span>
         <span class="mat-body-strong">{{ totalCount() }}</span>
       </mat-card-content>
     </mat-card>
@@ -27,7 +30,7 @@
   <div class="col">
     <mat-card appearance="outlined">
       <mat-card-content class="d-flex flex-column">
-        <span class="mat-small">Debit</span>
+        <span class="text-muted text-small">Debit</span>
         <span class="mat-body-strong">{{ 3000.0 | currency: '€' }}</span>
       </mat-card-content>
     </mat-card>
@@ -36,7 +39,7 @@
   <div class="col">
     <mat-card appearance="outlined">
       <mat-card-content class="d-flex flex-column">
-        <span class="mat-small">Credit</span>
+        <span class="text-muted text-small">Credit</span>
         <span class="mat-body-strong">{{ 2430.0 | currency: '€' }}</span>
       </mat-card-content>
     </mat-card>
@@ -46,8 +49,8 @@
 <mat-card appearance="outlined">
   <mat-card-content class="d-flex flex-column">
     @for (transaction of transactions(); track $index) {
-      <div class="d-flex flex-row justify-content-between">
-        <div class="d-flex align-items-center mr-2">
+      <div class="grid">
+        <div class="col-6">
           <eamx-avatar
             shape="circle"
             [label]="transaction.description?.[0] || '' | uppercase"
@@ -55,24 +58,20 @@
           {{ transaction.description }}
         </div>
 
-        <p class="mat-body-strong">
+        <div class="col-2 mat-body-strong">
           {{ transaction.category }}<br />
-          <span class="mat-small text-muted">{{
-            transaction.issueDate | date: 'short'
-          }}</span>
-        </p>
-        <p
-          [class]="
-            transaction.type === 'CREDIT'
-              ? 'mat-text-positive'
-              : 'mat-text-negative'
-          "
-        >
-          {{ transaction.amount | currency: '€' }}
-          <mat-icon>{{
-            transaction.type === 'CREDIT' ? 'arrow_upwards' : 'arrow_downwards'
-          }}</mat-icon>
-        </p>
+          <span class="text-small text-muted">
+            <eamx-date-time
+              class="text-small text-muted"
+              [date]="transaction.issueDate"
+          /></span>
+        </div>
+
+        <div class="col-2"></div>
+
+        <div class="col-2 text-end">
+          <transaction-amount [transaction]="transaction"></transaction-amount>
+        </div>
       </div>
     }
   </mat-card-content>

@@ -8,6 +8,10 @@ export class AccountsApi {
     base: () => AccountsApi.builder.command().build(),
     transactions: (accountId: string) =>
       AccountsApi.builder.command().build(`${accountId}/transactions`),
+    receiptTransactions: (accountId: string) =>
+      AccountsApi.builder
+        .command()
+        .build(`${accountId}/transactions/receipt-transaction`),
   };
 
   static readonly query = {

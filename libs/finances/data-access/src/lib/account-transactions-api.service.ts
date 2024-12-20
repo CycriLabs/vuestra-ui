@@ -22,4 +22,15 @@ export class AccountTransactionsApiService {
       >(AccountsApi.command.transactions(accountId), payload)
       .pipe(map(response => response.data));
   }
+
+  createReceipt(
+    accountId: string,
+    payload: FormData
+  ): Observable<TransactionDto> {
+    return this.http
+      .post<
+        ProcessResponseDto<TransactionDto>
+      >(AccountsApi.command.receiptTransactions(accountId), payload)
+      .pipe(map(response => response.data));
+  }
 }
