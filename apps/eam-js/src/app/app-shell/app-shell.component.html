@@ -11,6 +11,13 @@
 
   <div class="flex-grow-1"></div>
 
+  @defer (prefetch on idle) {
+    <eamx-kbar />
+    <eamx-kbar-button />
+  } @placeholder {
+    <div>Large component placeholder</div>
+  }
+
   <a mat-button routerLink="blog" class="mr-2">Blog</a>
 
   <logged-in-user-menu

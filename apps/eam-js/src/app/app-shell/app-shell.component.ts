@@ -13,6 +13,8 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { KbarComponent } from '@eam-js/components/kbar';
+import { KbarButtonComponent } from '@eam-js/components/kbar/kbar.component';
 import {
   NavigationFacade,
   NavMenuComponent,
@@ -31,6 +33,8 @@ const sideBySideWidth = 992;
     MatIconModule,
     MatSidenavModule,
     MatToolbarModule,
+    KbarComponent,
+    KbarButtonComponent,
     LoggedInUserMenuComponent,
     NavMenuComponent,
   ],
