@@ -1,0 +1,26 @@
+@if (opened()) {
+  <div
+    #container
+    class="eamx-sidepanel-container position-absolute overflow-hidden"
+  >
+    <div
+      class="eamx-sidepanel d-flex position-absolute"
+      [class.sidepanel-left]="position() === 'left'"
+      [class.sidepanel-right]="position() === 'right'"
+      [class.sidepanel-top]="position() === 'top'"
+      [class.sidepanel-bottom]="position() === 'bottom'"
+      [@state]="{
+        value: 'visible',
+        params: {
+          transform: transformOptions(),
+          transition: transitionOptions(),
+        },
+      }"
+      (@state.start)="onAnimationStart($event)"
+    >
+      <div class="overflow-auto">
+        <ng-content></ng-content>
+      </div>
+    </div>
+  </div>
+}
