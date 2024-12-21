@@ -1,24 +1,23 @@
 @use 'ngx-toastr/toastr';
 @use '@angular/material' as mat;
 @use 'mixins';
-@use './theme-config';
 @use './0-base/base-dir';
 @use './1-layouts/layouts-dir';
+@use './2-theming/theming-dir';
 
-$theme: mat.define-theme(
-  (
-    color: (
-      theme-type: light,
-      primary: mat.$azure-palette,
-      tertiary: mat.$blue-palette,
-    ),
-  )
-);
+html {
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
 
-// Include material core styles.
-@include mat.core();
-@include theme-config.theme($theme);
-
-:root {
-  @include mat.all-component-themes($theme);
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
 }

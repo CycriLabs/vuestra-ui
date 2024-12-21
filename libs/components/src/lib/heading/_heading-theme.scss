@@ -1,9 +1,0 @@
-@use 'sass:map';
-@use '@angular/material' as mat;
-
-@mixin theme($theme) {
-  .eamx-heading {
-    background-color: mat.get-theme-color($theme, surface);
-    color: mat.get-theme-color($theme, on-surface);
-  }
-}

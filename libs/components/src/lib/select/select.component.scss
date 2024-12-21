@@ -1,3 +1,19 @@
+$placeholder: var(--mat-sys-outline);
+
+$primary-color: var(--mat-sys-primary);
+$primary-color-text: var(--mat-sys-on-primary);
+$primary-color-fg: var(--mat-sys-inverse-primary);
+$warn-color: var(--mat-sys-error);
+
+$ng-select-default-text: var(--mat-sys-on-surface);
+$ng-select-secondary-text: var(--mat-sys-on-surface-variant);
+$ng-select-secondary-light-text: var(--mat-sys-outline-variant);
+$ng-select-disabled-text: var(--mat-sys-inverse-surface);
+$ng-select-divider: var(--mat-sys-outline);
+$ng-select-bg: var(--mat-sys-primary-container);
+$ng-select-bg-hover: var(--mat-sys-inverse-on-surface);
+$ng-select-bg-selected: var(--mat-sys-on-surface-variant);
+
 eamx-select {
   .ng-select {
     line-height: 24px !important;
@@ -99,7 +115,8 @@ eamx-select {
         .ng-placeholder {
           position: absolute;
           transform-origin: left 0;
-          transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+          transition:
+            transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
             color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
             width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
@@ -214,6 +231,135 @@ eamx-select {
       top: 3px;
     }
   }
+
+  &.ng-invalid.ng-touched .ng-select-container {
+    .ng-placeholder {
+      color: $warn-color;
+    }
+
+    &:after {
+      border-color: $warn-color;
+    }
+  }
+
+  .ng-select {
+    &.ng-select-disabled {
+      .ng-select-container {
+        .ng-value-container {
+          .ng-value {
+            color: $ng-select-disabled-text;
+          }
+
+          .ng-placeholder {
+            color: $ng-select-disabled-text;
+          }
+        }
+      }
+
+      .ng-arrow-wrapper .ng-arrow,
+      .ng-clear-wrapper {
+        color: $ng-select-disabled-text;
+      }
+    }
+
+    &.ng-select-focused {
+      .ng-select-container {
+        &:after {
+          border-color: $primary-color;
+        }
+
+        &.ng-appearance-outline {
+          &:after,
+          &:hover:after {
+            border-color: $primary-color;
+          }
+        }
+
+        .ng-value-container .ng-placeholder {
+          color: $placeholder;
+        }
+
+        .ng-arrow-wrapper .ng-arrow {
+          color: $placeholder;
+        }
+      }
+    }
+
+    .ng-select-container {
+      color: $ng-select-default-text;
+      caret-color: $primary-color;
+
+      &:after {
+        border-bottom: thin solid $ng-select-divider;
+      }
+
+      &.ng-appearance-outline {
+        &:after {
+          border: solid 1px $ng-select-divider;
+        }
+
+        &:hover:after {
+          border-color: $ng-select-default-text;
+        }
+
+        .ng-placeholder {
+          background-color: $ng-select-bg;
+        }
+      }
+    }
+
+    &.ng-select-multiple {
+      &.ng-select-disabled {
+        .ng-select-container .ng-value-container .ng-value {
+          background-color: $ng-select-divider;
+          color: rgba(0, 0, 0, 0.26);
+        }
+
+        .ng-appearance-outline {
+          &:after,
+          &:hover:after {
+            border: dotted 1px $ng-select-divider;
+          }
+        }
+      }
+
+      .ng-select-container {
+        .ng-value-container {
+          .ng-value {
+            background-color: $primary-color;
+            color: $primary-color-fg;
+
+            &.ng-value-disabled {
+              background-color: $ng-select-divider;
+              color: $ng-select-disabled-text;
+            }
+
+            .ng-value-icon {
+              color: $primary-color-fg;
+
+              &:hover {
+                color: $primary-color-fg;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .ng-clear-wrapper {
+      color: $ng-select-secondary-text;
+
+      &:hover {
+        color: $ng-select-default-text;
+      }
+    }
+
+    .ng-arrow-wrapper {
+      .ng-arrow {
+        color: $ng-select-secondary-text;
+      }
+    }
+  }
 }
 
 .ng-dropdown-panel {
@@ -278,6 +424,71 @@ eamx-select {
         padding-right: 5px;
         font-size: 80%;
         font-weight: 400;
+      }
+    }
+  }
+
+  background: $ng-select-bg;
+
+  &.ng-select-top,
+  &.ng-select-right,
+  &.ng-select-bottom,
+  &.ng-select-left {
+    box-shadow: var(--mat-sys-level4);
+  }
+
+  &.multiple {
+    .ng-option {
+      &.selected {
+        background: $ng-select-bg;
+      }
+
+      &.marked {
+        background: $ng-select-bg-hover;
+      }
+    }
+  }
+
+  .ng-dropdown-header {
+    border-bottom: 1px solid $ng-select-divider;
+  }
+
+  .ng-dropdown-footer {
+    border-top: 1px solid $ng-select-divider;
+  }
+
+  .ng-dropdown-panel-items {
+    .ng-optgroup {
+      color: $ng-select-secondary-text;
+
+      &.ng-option-marked {
+        background: $ng-select-bg-hover;
+      }
+
+      &.ng-option-selected {
+        background: $ng-select-bg-selected;
+        color: $primary-color-text;
+      }
+    }
+
+    .ng-option {
+      color: $ng-select-default-text;
+
+      &.ng-option-marked {
+        background: $ng-select-bg-hover;
+      }
+
+      &.ng-option-selected {
+        background: $ng-select-bg-selected;
+        color: $primary-color-text;
+      }
+
+      &.ng-option-disabled {
+        color: $ng-select-disabled-text;
+      }
+
+      .ng-tag-label {
+        color: $ng-select-disabled-text;
       }
     }
   }

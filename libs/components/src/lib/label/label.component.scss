@@ -5,4 +5,21 @@
   border-radius: 0.25em;
   line-height: 1;
   white-space: nowrap;
+
+  color: inherit;
+
+  &.mat-primary {
+    background-color: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+  }
+
+  &.mat-accent {
+    background-color: var(--mat-sys-secondary-container);
+    color: var(--mat-sys-on-secondary-container);
+  }
+
+  &.mat-warn {
+    background-color: var(--mat-sys-error-container);
+    color: var(--mat-sys-on-error-container);
+  }
 }

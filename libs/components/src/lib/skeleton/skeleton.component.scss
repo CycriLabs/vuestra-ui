@@ -8,6 +8,24 @@
    */
   box-sizing: border-box;
 
+  background: var(--mat-sys-inverse-surface);
+  opacity: 0.1;
+
+  &--bordered {
+    border: 1px solid var(--mat-sys-inverse-on-surface);
+  }
+
+  &--anim-wave:after {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0.3),
+      rgba(255, 255, 255, 0)
+    );
+    animation: eamx-skeleton--wave var(--eamx-skeleton-speed) linear 0.5s
+      infinite;
+  }
+
   &--anim {
     cursor: wait;
   }

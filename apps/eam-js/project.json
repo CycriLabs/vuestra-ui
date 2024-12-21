@@ -21,9 +21,6 @@
             "input": "node_modules/modern-normalize/modern-normalize.css"
           },
           {
-            "input": "node_modules/material-design-icons-iconfont/dist/material-design-icons.css"
-          },
-          {
             "input": "libs/styles/src/utilities.scss"
           },
           {

@@ -1,19 +1,15 @@
 @use '@angular/material' as mat;
-@use '../theme-config';
 
-$theme: mat.define-theme(
-  (
-    color: (
-      theme-type: light,
-      primary: mat.$rose-palette,
-      tertiary: mat.$red-palette,
-    ),
-  )
-);
-
-//@include mat.color-variants-backwards-compatibility($theme);
-@include theme-config.theme($theme);
-
-:root {
-  @include mat.all-component-themes($theme);
+html {
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: mat.$rose-palette,
+        tertiary: mat.$red-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
 }

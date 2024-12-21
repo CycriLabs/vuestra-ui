@@ -1,18 +1,9 @@
 @use '@angular/material' as mat;
 
-$app-typography: mat.m2-define-legacy-typography-config(
-  $font-family:
-    'Roboto, "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif',
-);
-
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-family: mat.m2-font-family($app-typography);
-}
-
-button {
-  font-family: mat.m2-font-family($app-typography);
+  font-family: var(--mat-sys-label-large-font);
 }
 
 a {
@@ -22,4 +13,36 @@ a {
 .app-toolbar a,
 .app-toolbar .nav-title {
   font-size: 16px;
+}
+
+.text-small {
+  font: var(--mat-sys-body-small);
+}
+
+.mat {
+  &-h1 {
+    font: var(--mat-sys-headline-large);
+  }
+
+  &-h2 {
+    font: var(--mat-sys-headline-medium);
+  }
+
+  &-h3 {
+    font: var(--mat-sys-title-small);
+  }
+
+  &-body {
+    font: var(--mat-sys-body-large);
+  }
+
+  &-body-strong {
+    font: var(--mat-sys-body-large);
+    font-weight: bold;
+  }
+
+  &-small,
+  &-caption {
+    font: var(--mat-sys-body-small);
+  }
 }

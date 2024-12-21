@@ -1,54 +1,43 @@
-@use 'sass:map';
-@use '@angular/material' as mat;
 @use '../constants' as c;
 
-@mixin theme($theme) {
-  $is-dark-theme: mat.get-theme-type($theme) == dark;
-
-  $primary: mat.get-theme-color($theme, primary);
-  $accent: mat.get-theme-color($theme, secondary);
-  $warn: mat.get-theme-color($theme, error);
-
-  .mat-text {
-    &-primary {
-      color: $primary;
-    }
-
-    &-accent {
-      color: $accent;
-    }
-
-    &-warn {
-      color: $warn;
-    }
-
-    &-success {
-      color: c.$green;
-    }
-
-    &-positive {
-      color: c.$green;
-    }
-
-    &-red {
-      color: c.$darkred;
-    }
-
-    &-negative {
-      color: c.$darkred;
-    }
+.mat-text {
+  &-default {
+    color: var(--mat-sys-secondary);
   }
 
-  a {
-    color: $primary;
+  &-primary {
+    color: var(--mat-sys-primary);
   }
 
-  .app-toolbar a,
-  .app-toolbar .nav-title {
-    color: mat.get-theme-color($theme, primary, 40);
+  &-accent {
+    color: var(--mat-sys-tertiary);
   }
 
-  .text-muted {
-    color: if($is-dark-theme, c.$lightgray, c.$mediumgray);
+  &-warn {
+    color: var(--mat-sys-error);
   }
+
+  &-success {
+    color: c.$green;
+  }
+
+  &-positive {
+    color: c.$green;
+  }
+
+  &-red {
+    color: c.$darkred;
+  }
+
+  &-negative {
+    color: c.$darkred;
+  }
+}
+
+a {
+  color: var(--mat-sys-primary);
+}
+
+.text-muted {
+  color: var(--mat-sys-outline);
 }
