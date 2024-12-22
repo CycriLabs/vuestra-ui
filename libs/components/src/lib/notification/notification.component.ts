@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+} from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
 export declare type NOTIFICATION_TYPE =
@@ -6,6 +11,13 @@ export declare type NOTIFICATION_TYPE =
   | 'info'
   | 'success'
   | 'warning';
+
+const iconMap = {
+  info: 'notifications_none',
+  warning: 'priority_high',
+  success: 'done',
+  error: 'clear',
+};
 
 @Component({
   imports: [MatIconModule],
@@ -16,36 +28,7 @@ export declare type NOTIFICATION_TYPE =
   host: { class: 'd-block' },
 })
 export class NotificationComponent {
-  @Input() set type(value: NOTIFICATION_TYPE) {
-    if (
-      !value &&
-      value !== 'error' &&
-      value !== 'info' &&
-      value !== 'success' &&
-      value !== 'warning'
-    ) {
-      this._type = 'info';
-    } else {
-      this._type = value;
-    }
-  }
+  type = input<NOTIFICATION_TYPE>('info');
 
-  get type() {
-    return this._type;
-  }
-
-  private _type: NOTIFICATION_TYPE = 'info';
-
-  get icon() {
-    switch (this.type) {
-      case 'info':
-        return 'notifications_none';
-      case 'warning':
-        return 'priority_high';
-      case 'success':
-        return 'done';
-      case 'error':
-        return 'clear';
-    }
-  }
+  icon = computed(() => iconMap[this.type()]);
 }
