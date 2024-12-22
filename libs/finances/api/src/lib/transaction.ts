@@ -13,6 +13,7 @@ export interface TransactionItemDto {
 
 export interface TransactionDto {
   id: string;
+  accountId: string;
   type: TransactionType;
   status: TransactionStatus;
   category: string;

@@ -1,0 +1,73 @@
+<div class="d-flex flex-column p-3">
+  <div class="text-end">
+    <button mat-icon-button (click)="closePanel.emit()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="mb-3">
+    <transaction-amount [transaction]="transaction()"></transaction-amount>
+    <span class="text-small text-muted">
+      <eamx-date-time
+        class="text-small text-muted"
+        [date]="transaction().issueDate"
+    /></span>
+  </div>
+
+  <eamx-select
+    placeholder="Account"
+    bindLabel="name"
+    [selectedItem]="selectedAccount()"
+    [items]="accounts()"
+  ></eamx-select>
+
+  <eamx-select
+    class="mb-2"
+    placeholder="Transaction Type"
+    bindValue="value"
+    [selectedItem]="transaction().type"
+    [items]="typeOptions"
+  ></eamx-select>
+
+  <mat-form-field class="w-100">
+    <mat-label>Category</mat-label>
+    <input
+      matInput
+      disabled="true"
+      type="text"
+      [value]="transaction().category"
+    />
+  </mat-form-field>
+
+  <mat-form-field class="w-100">
+    <mat-label>Description</mat-label>
+    <input
+      matInput
+      disabled="true"
+      type="text"
+      [value]="transaction().description"
+    />
+  </mat-form-field>
+
+  <mat-form-field class="w-100">
+    <mat-label>Amount</mat-label>
+    <input
+      matInput
+      disabled="true"
+      type="number"
+      step=".01"
+      [value]="transaction().amount"
+    />
+  </mat-form-field>
+
+  <mat-form-field class="w-100">
+    <mat-label>Issue Date</mat-label>
+    <input
+      matInput
+      disabled="true"
+      [value]="transaction().issueDate"
+      [matDatepicker]="datepicker"
+    />
+    <mat-datepicker #datepicker />
+  </mat-form-field>
+</div>

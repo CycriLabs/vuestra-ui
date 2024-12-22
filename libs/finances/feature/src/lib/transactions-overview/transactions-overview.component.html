@@ -49,11 +49,16 @@
 <mat-card appearance="outlined">
   <mat-card-content class="d-flex flex-column">
     @for (transaction of transactions(); track $index) {
-      <div class="grid">
+      <div
+        class="grid cursor-pointer"
+        role="presentation"
+        (click)="selectTransaction(transaction)"
+      >
         <div class="col-6">
           <eamx-avatar
             shape="circle"
-            [label]="transaction.description?.[0] || '' | uppercase"
+            [label]="transaction.description?.[0]"
+            [shortLabel]="true"
           ></eamx-avatar>
           {{ transaction.description }}
         </div>
@@ -76,3 +81,20 @@
     }
   </mat-card-content>
 </mat-card>
+
+@defer (when selectedTransaction(); prefetch on idle) {
+  <eamx-sidepanel position="right" [opened]="selectedTransaction()">
+    <!-- TODO: this is a workaround; removing the @if causes an error on
+     close because the null value of the transaction is propagated to the
+     transaction-details component faster than the sidepanel is closed -->
+    @if (selectedTransaction()) {
+      <transaction-details
+        class="d-block"
+        [style.width.px]="400"
+        [accounts]="accounts()"
+        [transaction]="selectedTransaction()!"
+        (closePanel)="deselectTransaction()"
+      />
+    }
+  </eamx-sidepanel>
+}

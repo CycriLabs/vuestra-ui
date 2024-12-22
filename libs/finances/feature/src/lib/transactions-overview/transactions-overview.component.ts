@@ -1,4 +1,4 @@
-import { CurrencyPipe, UpperCasePipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
@@ -6,14 +6,17 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { SidepanelComponent } from '@eam-js/components/sidepanel';
+import { TransactionDto } from '@eam-js/finances/api';
+import { AccountsStore } from '../accounts.store';
 import { CreateReceiptTransactionDialogComponent } from '../create-receipt-transaction-dialog/create-receipt-transaction-dialog.component';
 import { CreateTransactionDialogComponent } from '../create-transaction-dialog/create-transaction-dialog.component';
 import { TransactionAmountComponent } from './transaction-amount.component';
+import { TransactionDetailsComponent } from './transaction-details/transaction-details.component';
 import { TransactionsStore } from './transactions.store';
 
 @Component({
   imports: [
-    UpperCasePipe,
     CurrencyPipe,
     MatButton,
     MatIconButton,
@@ -21,8 +24,10 @@ import { TransactionsStore } from './transactions.store';
     MatCardContent,
     MatIcon,
     AvatarComponent,
+    SidepanelComponent,
     DateTimeDisplayComponent,
     TransactionAmountComponent,
+    TransactionDetailsComponent,
   ],
   selector: 'transactions-overview',
   templateUrl: './transactions-overview.component.html',
@@ -31,10 +36,13 @@ import { TransactionsStore } from './transactions.store';
 })
 export class TransactionsOverviewComponent {
   #dialogService = inject(MatDialog);
+  #accountsStore = inject(AccountsStore);
   #store = inject(TransactionsStore);
 
+  accounts = this.#accountsStore.accounts;
   totalCount = this.#store.totalCount;
   transactions = this.#store.entities;
+  selectedTransaction = this.#store.selectedTransaction;
 
   addTransaction() {
     this.#dialogService
@@ -60,5 +68,13 @@ export class TransactionsOverviewComponent {
       )
       .afterClosed()
       .subscribe(() => this.#store.load());
+  }
+
+  selectTransaction(transaction: TransactionDto) {
+    this.#store.selectTransaction(transaction);
+  }
+
+  deselectTransaction() {
+    this.#store.deselectTransaction();
   }
 }

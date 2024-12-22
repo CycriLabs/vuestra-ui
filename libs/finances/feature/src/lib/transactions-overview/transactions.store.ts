@@ -1,10 +1,17 @@
-import { inject } from '@angular/core';
+import { computed, inject } from '@angular/core';
+import {
+  withCallStatus,
+  withSyncToRouteQueryParams,
+} from '@eam-js/core/data-access';
+import { HttpError } from '@eam-js/core/http';
 import { TransactionDto } from '@eam-js/finances/api';
 import { TransactionsApiService } from '@eam-js/finances/data-access';
+import { indicate } from '@eam-js/utilities/rxjs';
 import { tapResponse } from '@ngrx/operators';
 import {
   patchState,
   signalStore,
+  withComputed,
   withHooks,
   withMethods,
   withState,
@@ -19,10 +26,12 @@ import { pipe, switchMap } from 'rxjs';
 
 interface TransactionsOverviewState {
   totalCount: number;
+  selectedTransactionId: string | null;
 }
 
 const initialState: TransactionsOverviewState = {
   totalCount: 0,
+  selectedTransactionId: null,
 };
 
 const selectId: SelectEntityId<TransactionDto> = transaction => transaction.id;
@@ -30,22 +39,48 @@ const selectId: SelectEntityId<TransactionDto> = transaction => transaction.id;
 export const TransactionsStore = signalStore(
   withEntities<TransactionDto>(),
   withState<TransactionsOverviewState>(initialState),
+  withCallStatus({ initialValue: 'loading' }),
+  withSyncToRouteQueryParams({
+    mappers: [
+      {
+        queryParamsToState: (query, store) => {
+          patchState(store, () => ({
+            selectedTransactionId: query.transaction,
+          }));
+        },
+        stateToQueryParams: store =>
+          computed(() => ({ transaction: store.selectedTransactionId() })),
+      },
+    ],
+  }),
+  withComputed(store => ({
+    selectedTransaction: computed(() =>
+      store.selectedTransactionId()
+        ? store.entityMap()[store.selectedTransactionId()!]
+        : null
+    ),
+  })),
   withMethods((store, service = inject(TransactionsApiService)) => ({
+    selectTransaction: (transaction: TransactionDto) =>
+      patchState(store, () => ({ selectedTransactionId: transaction.id })),
+    deselectTransaction: () =>
+      patchState(store, () => ({ selectedTransactionId: null })),
     load: rxMethod<void>(
       pipe(
         switchMap(() =>
           service.read({}).pipe(
+            indicate(indicator => (indicator ? store.setLoading() : void 0)),
             tapResponse({
-              next: transactions => {
+              next: transactions =>
                 patchState(
                   store,
-                  setAllEntities(transactions.data, { selectId })
-                );
-                patchState(store, () => ({
-                  totalCount: transactions.meta.totalCount,
-                }));
-              },
-              error: ({ error }) => console.error(error),
+                  setAllEntities(transactions.data, { selectId }),
+                  {
+                    totalCount: transactions.meta.totalCount,
+                    callStatus: 'loaded',
+                  }
+                ),
+              error: (error: HttpError) => store.setError(error.message),
             })
           )
         )
@@ -53,8 +88,6 @@ export const TransactionsStore = signalStore(
     ),
   })),
   withHooks({
-    onInit: store => {
-      store.load();
-    },
+    onInit: store => store.load(),
   })
 );
