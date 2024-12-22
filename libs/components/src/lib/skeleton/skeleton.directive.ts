@@ -1,8 +1,8 @@
 import {
   Directive,
-  Input,
-  OnChanges,
-  SimpleChanges,
+  effect,
+  inject,
+  input,
   TemplateRef,
   ViewContainerRef,
 } from '@angular/core';
@@ -11,42 +11,38 @@ import { SkeletonComponent, type SkeletonTypes } from './skeleton.component';
 const random = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min)) + min;
 
-@Directive({
-  selector: '[eamxSkeleton]',
-})
-export class SkeletonDirective implements OnChanges {
-  @Input('eamxSkeleton') loading: boolean | null = false;
-  @Input('eamxSkeletonRepeat') repeat = 1;
-  @Input('eamxSkeletonType') type: SkeletonTypes = 'rect';
-  @Input('eamxSkeletonWidth') width?: string;
-  @Input('eamxSkeletonHeight') height?: string;
-  @Input('eamxSkeletonClassName') className?: string;
+@Directive({ selector: '[eamxSkeleton]' })
+export class SkeletonDirective {
+  loading = input<boolean | null>(false, { alias: 'eamxSkeleton' });
+  repeat = input(1, { alias: 'eamxSkeletonRepeat' });
+  type = input<SkeletonTypes>('rect', { alias: 'eamxSkeletonType' });
+  width = input<string | undefined>(undefined, { alias: 'eamxSkeletonWidth' });
+  height = input<string | undefined>(undefined, {
+    alias: 'eamxSkeletonHeight',
+  });
+  className = input<string | undefined>(undefined, {
+    alias: 'eamxSkeletonClassName',
+  });
 
-  constructor(
-    private readonly tpl: TemplateRef<any>,
-    private readonly vcr: ViewContainerRef
-  ) {}
+  tpl = inject(TemplateRef);
+  vcr = inject(ViewContainerRef);
 
-  ngOnChanges(changes: SimpleChanges) {
-    if (changes['loading']) {
-      this.vcr.clear();
+  constructor() {
+    effect(() => {
+      if (this.loading()) {
+        this.vcr.clear();
 
-      if (changes['loading'].currentValue) {
-        Array.from({ length: this.repeat }).forEach(() => {
+        Array.from({ length: this.repeat() }).forEach(() => {
           const ref = this.vcr.createComponent(SkeletonComponent);
-
-          Object.assign(ref.instance, {
-            type: this.type,
-            width: this.width === 'rand' ? `${random(30, 90)}%` : this.width,
-            height: this.height,
-            className: this.className,
-          });
-          ref.instance.updateStyle();
-          ref.instance.updateClasses();
+          ref.setInput('type', this.type());
+          ref.setInput(
+            'width',
+            this.width() === 'rand' ? `${random(30, 90)}%` : this.width()
+          );
+          ref.setInput('height', this.height());
+          ref.setInput('className', this.className());
         });
-      } else {
-        this.vcr.createEmbeddedView(this.tpl);
       }
-    }
+    });
   }
 }
