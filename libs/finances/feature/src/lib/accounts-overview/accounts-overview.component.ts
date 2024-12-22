@@ -10,7 +10,6 @@ import { AccountsStore } from '../accounts.store';
 export class AccountsOverviewComponent {
   #accountsStore = inject(AccountsStore);
 
-  search = this.#accountsStore.search;
   accounts = this.#accountsStore.accounts;
 
   //loading = this.#accountsStore.loading;
