@@ -40,11 +40,10 @@ export const AccountsStore = signalStore(
               indicator ? store.setAccountsLoading() : void 0
             ),
             tapResponse({
-              next: accounts => {
-                patchState(store, setAllEntities(accounts.data, { selectId }));
-                store.setAccountsLoaded();
-                store.setAccountsError(null);
-              },
+              next: accounts =>
+                patchState(store, setAllEntities(accounts.data, { selectId }), {
+                  accountsCallStatus: 'loaded',
+                }),
               error: (error: HttpError) =>
                 store.setAccountsError(error.message),
             })

@@ -1,0 +1,54 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  output,
+} from '@angular/core';
+import { MatIconButton } from '@angular/material/button';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
+import { MatInput } from '@angular/material/input';
+import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { SelectComponent } from '@eam-js/components/select';
+import {
+  AccountDto,
+  TransactionDto,
+  TransactionType,
+  TransactionTypeNames,
+} from '@eam-js/finances/api';
+import { TransactionAmountComponent } from '../transaction-amount.component';
+
+@Component({
+  imports: [
+    MatDatepickerModule,
+    MatFormField,
+    MatIconButton,
+    MatIcon,
+    MatInput,
+    MatLabel,
+    DateTimeDisplayComponent,
+    SelectComponent,
+    TransactionAmountComponent,
+  ],
+  selector: 'transaction-details',
+  templateUrl: './transaction-details.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [provideNativeDateAdapter()],
+})
+export class TransactionDetailsComponent {
+  accounts = input.required<AccountDto[]>();
+  transaction = input.required<TransactionDto>();
+
+  closePanel = output<void>();
+
+  selectedAccount = computed(() =>
+    this.accounts().find(account => account.id === this.transaction().accountId)
+  );
+  typeOptions = Object.values(TransactionType).map(type => ({
+    value: type,
+    label: TransactionTypeNames[type],
+  }));
+}
