@@ -1,7 +1,7 @@
 <eamx-select
   class="w-100"
   [bindLabel]="bindLabel"
-  [items]="items$ | async"
+  [items]="items()"
   [placeholder]="placeholder"
   (search)="onSearch($event)"
   (scrollToEnd)="onScrollToEnd($event)"
