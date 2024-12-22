@@ -1,3 +1,3 @@
-<div [ngClass]="'avatar-group'" [class]="styleClass()" [ngStyle]="style()">
+<div [ngClass]="['avatar-group', styleClass()]" [ngStyle]="style()">
   <ng-content></ng-content>
 </div>

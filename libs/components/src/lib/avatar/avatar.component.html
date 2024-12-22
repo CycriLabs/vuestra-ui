@@ -1,12 +1,12 @@
-<div [ngClass]="containerClasses" [class]="styleClass" [ngStyle]="style">
+<div [ngClass]="containerClasses()" [class]="styleClass()" [ngStyle]="style()">
   <ng-content></ng-content>
-  @if (label) {
+  @if (label()) {
     <span class="avatar-text">
-      {{ label }}
+      {{ displayLabel() }}
     </span>
-  } @else if (icon) {
-    <span [class]="icon" [ngClass]="'avatar-icon'"></span>
-  } @else if (image) {
-    <img [src]="image" alt="TODO" />
+  } @else if (icon()) {
+    <span [ngClass]="['avatar-icon', icon()]"></span>
+  } @else if (image()) {
+    <img [src]="image()" alt="TODO" />
   }
 </div>
