@@ -2,16 +2,23 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
   forwardRef,
-  Input,
-  Output,
-  ViewChild,
+  inject,
+  Injector,
+  input,
+  output,
+  signal,
+  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { outputFromObservable, toObservable } from '@angular/core/rxjs-interop';
+import {
+  ControlValueAccessor,
+  FormsModule,
+  NG_VALUE_ACCESSOR,
+} from '@angular/forms';
 import { NgSelectComponent } from '@ng-select/ng-select';
-import { BehaviorSubject, debounceTime, defer } from 'rxjs';
+import { debounceTime, defer } from 'rxjs';
 
 export interface ScrollToEndEvent {
   itemSize: number;
@@ -19,10 +26,10 @@ export interface ScrollToEndEvent {
 }
 
 @Component({
+  imports: [FormsModule, NgSelectComponent],
   selector: 'eamx-select',
   templateUrl: 'select.component.html',
   styleUrls: ['select.component.scss'],
-  imports: [NgSelectComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   providers: [
@@ -35,52 +42,56 @@ export interface ScrollToEndEvent {
   host: { class: 'd-block' },
 })
 export class SelectComponent implements ControlValueAccessor {
-  @ViewChild(NgSelectComponent, { static: true })
-  selectComponent!: NgSelectComponent;
+  #injector = inject(Injector);
+  #searchTerm = signal<string>('');
+  selectComponent = viewChild.required(NgSelectComponent);
 
-  @Input() bindLabel = '';
-  @Input() bindValue = '';
-  @Input() items: any[] | null = [];
-  @Input() placeholder = '';
-  @Input({ transform: booleanAttribute }) virtualScroll = false;
+  selectedItem = input<unknown | null>(null);
+  bindLabel = input('');
+  bindValue = input('');
+  items = input<unknown[]>([]);
+  placeholder = input('');
+  virtualScroll = input(false, { transform: booleanAttribute });
 
-  @Output() search = defer(() => this.searchTerm$).pipe(debounceTime(200));
-  @Output() scrollToEnd = new EventEmitter<ScrollToEndEvent>();
-
-  private searchTerm$ = new BehaviorSubject<string>('');
+  search = outputFromObservable(
+    defer(() =>
+      toObservable(this.#searchTerm, { injector: this.#injector })
+    ).pipe(debounceTime(200))
+  );
+  scrollToEnd = output<ScrollToEndEvent>();
 
   onOpen() {
-    if (this.items?.length === 0) {
-      this.searchTerm$.next('');
+    if (this.items().length === 0) {
+      this.#searchTerm.set('');
     }
   }
 
-  onSearch({ term }: { term: string; items: any[] }) {
-    if (term !== this.searchTerm$.value) {
-      this.searchTerm$.next(term);
+  onSearch({ term }: { term: string }) {
+    if (term !== this.#searchTerm()) {
+      this.#searchTerm.set(term);
     }
   }
 
   onScrollToEnd() {
     this.scrollToEnd.emit({
-      itemSize: this.items?.length || 0,
-      searchValue: this.searchTerm$.value,
+      itemSize: this.items().length,
+      searchValue: this.#searchTerm(),
     });
   }
 
   writeValue(obj: any): void {
-    this.selectComponent.writeValue(obj);
+    this.selectComponent().writeValue(obj);
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this.selectComponent.setDisabledState(isDisabled);
+    this.selectComponent().setDisabledState(isDisabled);
   }
 
   registerOnChange(fn: (modelValue: any) => void): void {
-    this.selectComponent.registerOnChange(fn);
+    this.selectComponent().registerOnChange(fn);
   }
 
   registerOnTouched(fn: () => void): void {
-    this.selectComponent.registerOnTouched(fn);
+    this.selectComponent().registerOnTouched(fn);
   }
 }

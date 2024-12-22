@@ -1,4 +1,3 @@
-import { AsyncPipe } from '@angular/common';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -6,6 +5,7 @@ import {
   forwardRef,
   Input,
   OnDestroy,
+  signal,
   ViewChild,
 } from '@angular/core';
 import {
@@ -39,7 +39,7 @@ export type DataLoader<T> = (
 ) => Observable<CollectionDto<T>>;
 
 @Component({
-  imports: [AsyncPipe, ReactiveFormsModule, SelectComponent],
+  imports: [ReactiveFormsModule, SelectComponent],
   selector: 'eamx-collection-select',
   templateUrl: './collection-select.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -72,7 +72,7 @@ export class CollectionSelectComponent<T>
 
   //  @Output() selectOption: Observable<T[] | null>;
 
-  items$ = new BehaviorSubject<T[]>([]);
+  items = signal<T[]>([]);
   loading$ = new BehaviorSubject<boolean>(false);
   error$ = new BehaviorSubject<string>('');
   optionControl = new UntypedFormControl();
@@ -98,7 +98,7 @@ export class CollectionSelectComponent<T>
   }
 
   onSearch(searchValue: string) {
-    this.items$.next([]);
+    this.items.set([]);
     this.fetchMore({ searchValue, offset: 0 });
   }
 
@@ -136,7 +136,7 @@ export class CollectionSelectComponent<T>
       )
       .subscribe({
         next: data => {
-          this.items$.next([...this.items$.getValue(), ...data]);
+          this.items.update(value => [...value, ...data]);
           this.error$.next('');
         },
         error: err => this.error$.next(err.message),
