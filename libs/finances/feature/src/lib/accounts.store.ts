@@ -1,14 +1,17 @@
 import { computed, inject } from '@angular/core';
+import { withCallStatus } from '@eam-js/core/data-access';
+import { HttpError } from '@eam-js/core/http';
 import { AccountDto } from '@eam-js/finances/api';
 import { AccountsApiService } from '@eam-js/finances/data-access';
+import { indicate } from '@eam-js/utilities/rxjs';
 import { tapResponse } from '@ngrx/operators';
 import {
   patchState,
   signalStore,
+  type,
   withComputed,
   withHooks,
   withMethods,
-  withState,
 } from '@ngrx/signals';
 import {
   SelectEntityId,
@@ -18,45 +21,40 @@ import {
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { pipe, switchMap } from 'rxjs';
 
-interface OverviewState {
-  search: string;
-}
-
-const initialState: OverviewState = {
-  search: '',
-};
-
 const selectId: SelectEntityId<AccountDto> = account => account.id;
+const entity = type<AccountDto>();
+const collection = 'accounts';
 
 export const AccountsStore = signalStore(
-  withEntities<AccountDto>(),
-  withState<OverviewState>(initialState),
-  withComputed(({ entities, search }) => ({
-    accounts: computed(() =>
-      entities().filter(account =>
-        search()
-          ? account.name
-              .toLocaleLowerCase()
-              .includes(search().toLocaleLowerCase())
-          : true
-      )
-    ),
+  withEntities({ entity }),
+  withCallStatus({ initialValue: 'loading', collection }),
+  withComputed(({ entities }) => ({
+    accounts: computed(() => entities()),
   })),
   withMethods((store, service = inject(AccountsApiService)) => ({
     load: rxMethod<void>(
       pipe(
         switchMap(() =>
           service.read({}).pipe(
+            indicate(indicator =>
+              indicator ? store.setAccountsLoading() : void 0
+            ),
             tapResponse({
-              next: accounts =>
-                patchState(store, setAllEntities(accounts.data, { selectId })),
-              error: error => console.log(error),
+              next: accounts => {
+                patchState(store, setAllEntities(accounts.data, { selectId }));
+                store.setAccountsLoaded();
+                store.setAccountsError(null);
+              },
+              error: (error: HttpError) =>
+                store.setAccountsError(error.message),
             })
           )
         )
       )
     ),
-    updateSearch: (search: string) => patchState(store, () => ({ search })),
   })),
-  withHooks({ onInit: store => store.load() })
+  withHooks({
+    onInit: store => store.load(),
+    onDestroy: store => store.load.destroy(),
+  })
 );

@@ -1,14 +1,23 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatMiniFabButton } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { RouterOutlet } from '@angular/router';
+import { NotificationComponent } from '@eam-js/components/notification';
 import { AccountsStore } from '../accounts.store';
-import { AccountCardComponent } from './account-card/account-card.component';
-import { MatDialog } from '@angular/material/dialog';
 import { CreateAccountDialogComponent } from '../create-account-dialog/create-account-dialog.component';
+import { AccountCardSkeletonComponent } from './account-card/account-card-skeleton';
+import { AccountCardComponent } from './account-card/account-card.component';
 
 @Component({
-  imports: [RouterOutlet, MatIcon, MatMiniFabButton, AccountCardComponent],
+  imports: [
+    RouterOutlet,
+    MatIcon,
+    MatMiniFabButton,
+    NotificationComponent,
+    AccountCardSkeletonComponent,
+    AccountCardComponent,
+  ],
   selector: 'finances-shell',
   templateUrl: './finances-shell.component.html',
   styleUrl: 'finances-shell.component.scss',
@@ -17,10 +26,15 @@ import { CreateAccountDialogComponent } from '../create-account-dialog/create-ac
 })
 export class FinancesShellComponent {
   #dialogService = inject(MatDialog);
-  #accountsStore = inject(AccountsStore);
+  #store = inject(AccountsStore);
 
-  search = this.#accountsStore.search;
-  accounts = this.#accountsStore.accounts;
+  accounts = this.#store.accounts;
+  accountsError = this.#store.accountsError;
+  isAccountsLoading = this.#store.isAccountsLoading;
+
+  refresh() {
+    this.#store.load();
+  }
 
   addAccount() {
     this.#dialogService
@@ -29,6 +43,6 @@ export class FinancesShellComponent {
         disableClose: true,
       })
       .afterClosed()
-      .subscribe(() => this.#accountsStore.load());
+      .subscribe(() => this.#store.load());
   }
 }

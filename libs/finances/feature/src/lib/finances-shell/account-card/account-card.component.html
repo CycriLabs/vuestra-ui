@@ -1,16 +1,20 @@
 <a
-  class="d-flex flex-row align-items-center"
+  class="d-flex align-items-center"
   [routerLink]="['./accounts', account().id]"
 >
   <div class="mr-2">
-    <eamx-avatar [label]="account().name" shape="circle"></eamx-avatar>
+    <eamx-avatar
+      shape="circle"
+      [label]="account().name"
+      [shortLabel]="true"
+    ></eamx-avatar>
   </div>
 
   <div class="d-flex flex-column flex-grow-1">
-    <div class="d-flex justify-content-space-between">
-      <p class="mat-body-strong">{{ account().name }}</p>
-      <p class="text-small">{{ account().status }}</p>
+    <div class="d-flex align-items-center">
+      <span class="flex-grow-1 mat-body-strong">{{ account().name }}</span>
+      <span class="text-small">{{ account().status }}</span>
     </div>
-    <p>{{ account().description }}</p>
+    <span>{{ account().description || '&nbsp;' }}</span>
   </div>
 </a>
