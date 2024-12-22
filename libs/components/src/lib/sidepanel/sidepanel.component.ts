@@ -70,10 +70,7 @@ export class SidepanelComponent implements OnDestroy {
   container: HTMLDivElement | null = null;
 
   ngOnDestroy() {
-    if (this.container) {
-      this.el.nativeElement.removeChild(this.container);
-    }
-
+    this.removeContainer();
     this.container = null;
   }
 
@@ -88,5 +85,15 @@ export class SidepanelComponent implements OnDestroy {
     const element =
       this.document.getElementById(this.appendTo()) || this.document.body;
     this.renderer.appendChild(element, this.container);
+  }
+
+  removeContainer() {
+    if (!this.container) {
+      return;
+    }
+
+    const element =
+      this.document.getElementById(this.appendTo()) || this.document.body;
+    this.renderer.removeChild(element, this.container);
   }
 }
