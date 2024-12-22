@@ -2,10 +2,9 @@ import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
-  OnChanges,
-  SimpleChanges,
   booleanAttribute,
+  computed,
+  input,
 } from '@angular/core';
 
 export type SkeletonTypes =
@@ -30,68 +29,40 @@ export type SkeletonAnimations = 'wave' | 'none';
 @Component({
   imports: [NgClass],
   selector: 'eamx-skeleton',
-  template: `<div [ngClass]="classes" [style]="style"></div>`,
+  template: `<div [ngClass]="classes()" [style]="style()"></div>`,
   styleUrls: [`./skeleton.component.scss`],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SkeletonComponent implements OnChanges {
-  @Input() type: SkeletonTypes = 'rect';
-  @Input() animation: SkeletonAnimations = 'wave';
-  @Input({ transform: booleanAttribute }) square = false;
-  @Input({ transform: booleanAttribute }) bordered = false;
-  @Input() size?: string;
-  @Input() width?: string;
-  @Input() height?: string;
-  @Input() className?: string;
+export class SkeletonComponent {
+  type = input<SkeletonTypes>('rect');
+  animation = input<SkeletonAnimations>('wave');
+  square = input(false, { transform: booleanAttribute });
+  bordered = input(false, { transform: booleanAttribute });
+  size = input<string | undefined>();
+  width = input<string | undefined>();
+  height = input<string | undefined>();
+  className = input<string | undefined>();
 
-  style = {};
-  classes = {
-    ['eamx-skeleton']: true,
-    [`eamx-skeleton--type-${this.type}`]: true,
-    [`eamx-skeleton--anim`]: this.animation !== 'none',
-    [`eamx-skeleton--anim-${this.animation}`]: this.animation !== 'none',
-    ['eamx-skeleton--square']: this.square === true,
-    ['eamx-skeleton--bordered']: this.bordered === true,
-    [`${this.className}`]: !!this.className,
-  };
-
-  ngOnChanges({
-    width,
-    height,
-    size,
-    type,
-    animation,
-    square,
-    bordered,
-    className,
-  }: SimpleChanges): void {
-    if (size || width || height) {
-      this.updateStyle();
-    }
-
-    if (type || animation || square || bordered || className) {
-      this.updateClasses();
-    }
-  }
-
-  updateStyle() {
+  style = computed(() => {
     const calculatedSize =
-      this.size !== void 0 ? [this.size, this.size] : [this.width, this.height];
-    this.style = {
+      this.size() !== undefined
+        ? [this.size(), this.size()]
+        : [this.width(), this.height()];
+    return {
       width: calculatedSize[0],
       height: calculatedSize[1],
     };
-  }
+  });
 
-  updateClasses() {
-    this.classes = {
+  classes = computed(() => {
+    return {
       ['eamx-skeleton']: true,
-      [`eamx-skeleton--type-${this.type}`]: true,
-      [`eamx-skeleton--anim`]: this.animation !== 'none',
-      [`eamx-skeleton--anim-${this.animation}`]: this.animation !== 'none',
-      ['eamx-skeleton--square']: this.square === true,
-      ['eamx-skeleton--bordered']: this.bordered === true,
-      [`${this.className}`]: !!this.className,
+      [`eamx-skeleton--type-${this.type()}`]: true,
+      [`eamx-skeleton--anim`]: this.animation() !== 'none',
+      [`eamx-skeleton--anim-${this.animation()}`]: this.animation() !== 'none',
+      ['eamx-skeleton--square']: this.square() === true,
+      ['eamx-skeleton--bordered']: this.bordered() === true,
+      [`${this.className()}`]: !!this.className(),
     };
-  }
+  });
 }
