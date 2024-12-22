@@ -1,5 +1,11 @@
 import { NgClass, NgStyle } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+} from '@angular/core';
 
 @Component({
   imports: [NgClass, NgStyle],
@@ -10,22 +16,26 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
   host: { class: 'eamx-avatar' },
 })
 export class AvatarComponent {
-  @Input() label?: string;
-  @Input() icon?: string;
-  @Input() image?: string;
-  @Input() size: 's' | 'm' | 'l' | 'xl' = 'm';
-  @Input() shape: 'square' | 'circle' = 'square';
-  @Input() style: any;
-  @Input() styleClass = '';
+  label = input<string | undefined>();
+  shortLabel = input(false, { transform: booleanAttribute });
+  icon = input<string | undefined>();
+  image = input<string | undefined>();
+  size = input<'s' | 'm' | 'l' | 'xl'>('m');
+  shape = input<'square' | 'circle'>('square');
+  style = input<{ [klass: string]: unknown } | null | undefined>();
+  styleClass = input<string>('');
 
-  get containerClasses() {
-    return {
-      avatar: true,
-      'avatar-image': this.image != null,
-      'avatar-circle': this.shape === 'circle',
-      'avatar-s': this.size === 's',
-      'avatar-l': this.size === 'l',
-      'avatar-xl': this.size === 'xl',
-    };
-  }
+  displayLabel = computed(() =>
+    this.shortLabel() && this.label()
+      ? this.label()?.charAt(0).toLocaleUpperCase()
+      : this.label()
+  );
+  containerClasses = computed(() => ({
+    avatar: true,
+    'avatar-image': this.image() != null,
+    'avatar-circle': this.shape() === 'circle',
+    'avatar-s': this.size() === 's',
+    'avatar-l': this.size() === 'l',
+    'avatar-xl': this.size() === 'xl',
+  }));
 }
