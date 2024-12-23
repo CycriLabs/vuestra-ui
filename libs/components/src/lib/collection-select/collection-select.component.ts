@@ -99,24 +99,24 @@ export class CollectionSelectComponent<T>
 
   onSearch(searchValue: string) {
     this.items.set([]);
-    this.fetchMore({ searchValue, offset: 0 });
+    this.fetchMore({ searchValue, $skip: 0 });
   }
 
   onScrollToEnd({ itemSize, searchValue }: ScrollToEndEvent) {
-    this.fetchMore({ offset: itemSize, searchValue });
+    this.fetchMore({ $skip: itemSize, searchValue });
   }
 
   private fetchMore({
-    offset,
+    $skip,
     searchValue,
   }: {
-    offset: number;
+    $skip: number;
     searchValue?: string;
   }) {
     this.loaderSubscription.unsubscribe();
     this.loaderSubscription = this.dataLoader({
-      offset,
-      limit: 10,
+      $skip,
+      $top: 10,
       ...(searchValue
         ? {
             filter: [

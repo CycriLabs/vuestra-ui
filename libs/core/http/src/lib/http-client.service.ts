@@ -46,13 +46,13 @@ export class HttpClientService {
       fromString: RequestQueryBuilder.create(
         filtered
           ? {
-              limit: 100,
-              offset: 0,
+              $top: 100,
+              $skip: 0,
               ...filtered,
             }
           : {
-              limit: 100,
-              offset: 0,
+              $top: 100,
+              $skip: 0,
             }
       ).buildQuery(),
     });

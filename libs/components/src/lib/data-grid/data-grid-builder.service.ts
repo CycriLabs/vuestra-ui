@@ -40,8 +40,8 @@ export class DataGridBuilderService<T> {
     return {
       getRows: (rowParams: IGetRowsParams) => {
         dataFetcher({
-          limit: rowParams.endRow - rowParams.startRow,
-          offset: rowParams.startRow,
+          $top: rowParams.endRow - rowParams.startRow,
+          $skip: rowParams.startRow,
         }).subscribe({
           next: result =>
             rowParams.successCallback(result.data, result.meta.totalCount),

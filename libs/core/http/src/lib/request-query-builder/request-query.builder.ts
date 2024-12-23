@@ -33,11 +33,11 @@ interface RequestQueryBuilderOptionsParams {
   or?: string | string[];
   join?: string | string[];
   sort?: string | string[];
-  limit?: string | string[];
-  offset?: string | string[];
   page?: string | string[];
   cache?: string | string[];
   includeDeleted?: string | string[];
+  $top?: string | string[];
+  $skip?: string | string[];
 }
 
 interface RequestQueryBuilderOptions {
@@ -64,11 +64,11 @@ const DEFAULT_OPTIONS: Required<RequestQueryBuilderOptions> = {
     or: 'or',
     join: 'join',
     sort: '$sort',
-    limit: ['limit', 'per_page'],
-    offset: 'offset',
     page: 'page',
     cache: 'cache',
     includeDeleted: 'include_deleted',
+    $top: '$top',
+    $skip: '$skip',
   },
 };
 
@@ -174,12 +174,12 @@ export class RequestQueryBuilder {
     }
   }
 
-  setLimit(value: number | undefined): void {
-    this.setNumeric(value, 'limit');
+  set$top(value: number | undefined): void {
+    this.setNumeric(value, '$top');
   }
 
-  setOffset(value: number | undefined): void {
-    this.setNumeric(value, 'offset');
+  set$skip(value: number | undefined): void {
+    this.setNumeric(value, '$skip');
   }
 
   setPage(value: number | undefined): void {
@@ -237,8 +237,8 @@ export class RequestQueryBuilder {
     this.setFilter(params.filter);
     this.setOr(params.or);
     this.setJoin(params.join);
-    this.setLimit(params.limit);
-    this.setOffset(params.offset);
+    this.set$top(params.$top);
+    this.set$skip(params.$skip);
     this.setPage(params.page);
     this.setSort(params.sort);
     if (params.resetCache) {
@@ -283,7 +283,7 @@ export class RequestQueryBuilder {
 
   private setNumeric(
     value: number | undefined,
-    cond: 'limit' | 'offset' | 'page' | 'cache' | 'includeDeleted'
+    cond: '$top' | '$skip' | 'page' | 'cache' | 'includeDeleted'
   ): void {
     if (!isNil(value)) {
       validateNumeric(value!, cond);
