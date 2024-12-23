@@ -10,7 +10,8 @@
     bindLabel="displayName"
     bindValue="name"
     [items]="themes"
-    [formControl]="themeControl"
+    [ngModel]="theme()"
+    (ngModelChange)="onThemeSelect($event)"
   ></eamx-select>
 </div>
 
@@ -18,7 +19,7 @@
   <mat-icon color="primary">wb_incandescent</mat-icon>
   <mat-slide-toggle
     color="primary"
-    [checked]="autoNightMode"
+    [checked]="autoNightMode()"
     (change)="onAutoNightModeToggle($event)"
   >
     Auto night mode (from 21:00 to 7:00)
@@ -33,6 +34,7 @@
     bindLabel="displayName"
     bindValue="name"
     [items]="nightThemes"
-    [formControl]="nightThemeControl"
+    [ngModel]="nightTheme()"
+    (ngModelChange)="onNightThemeSelect($event)"
   ></eamx-select>
 </div>

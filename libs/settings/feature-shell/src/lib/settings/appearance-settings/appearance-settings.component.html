@@ -1,4 +1,5 @@
 @if (settings(); as settings) {
+  {{ settings | json }}
   <themes-form
     [theme]="settings.theme"
     [nightTheme]="settings.nightTheme"

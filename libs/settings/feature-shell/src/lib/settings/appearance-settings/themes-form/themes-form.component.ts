@@ -1,11 +1,11 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
+  input,
+  output,
 } from '@angular/core';
-import { ReactiveFormsModule, UntypedFormControl } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import {
@@ -14,11 +14,10 @@ import {
 } from '@angular/material/slide-toggle';
 import { SelectComponent } from '@eam-js/components/select';
 import { THEMES } from '@eam-js/core';
-import { Observable } from 'rxjs';
 
 @Component({
   imports: [
-    ReactiveFormsModule,
+    FormsModule,
     MatDividerModule,
     MatIconModule,
     MatSlideToggleModule,
@@ -30,29 +29,26 @@ import { Observable } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemesFormComponent {
-  @Input() set theme(value: string) {
-    this.themeControl.patchValue(value);
-  }
-  @Input() autoNightMode = false;
-  @Input() set nightTheme(value: string) {
-    this.nightThemeControl.patchValue(value);
-  }
+  theme = input<string | undefined>();
+  nightTheme = input<string | undefined>();
+  autoNightMode = input(false, { transform: booleanAttribute });
 
-  @Output() selectTheme: Observable<string>;
-  @Output() selectNightTheme: Observable<string>;
-  @Output() toggleAutoNightMode = new EventEmitter<boolean>();
+  selectTheme = output<string>();
+  selectNightTheme = output<string>();
+  toggleAutoNightMode = output<boolean>();
 
   themes = THEMES;
   nightThemes = THEMES.filter(theme => theme.isDark);
-  themeControl = new UntypedFormControl('');
-  nightThemeControl = new UntypedFormControl('');
 
-  constructor() {
-    this.selectTheme = this.themeControl.valueChanges;
-    this.selectNightTheme = this.nightThemeControl.valueChanges;
+  onThemeSelect($event: string) {
+    this.selectTheme.emit($event);
   }
 
   onAutoNightModeToggle($event: MatSlideToggleChange) {
     this.toggleAutoNightMode.emit($event.checked);
+  }
+
+  onNightThemeSelect($event: string) {
+    this.selectNightTheme.emit($event);
   }
 }

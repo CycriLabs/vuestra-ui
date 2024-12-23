@@ -5,6 +5,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { MatIconButton } from '@angular/material/button';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -23,6 +24,7 @@ import { TransactionAmountComponent } from '../transaction-amount.component';
 
 @Component({
   imports: [
+    FormsModule,
     MatDatepickerModule,
     MatFormField,
     MatIconButton,

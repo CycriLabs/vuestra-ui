@@ -46,7 +46,6 @@ export class SelectComponent implements ControlValueAccessor {
   #searchTerm = signal<string>('');
   selectComponent = viewChild.required(NgSelectComponent);
 
-  selectedItem = input<unknown | null>(null);
   bindLabel = input('');
   bindValue = input('');
   items = input<unknown[]>([]);
