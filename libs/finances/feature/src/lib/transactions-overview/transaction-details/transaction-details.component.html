@@ -70,4 +70,36 @@
     />
     <mat-datepicker #datepicker />
   </mat-form-field>
+
+  <mat-divider class="mb-3" />
+
+  <h3>Transaction items</h3>
+
+  @for (item of transactionItems(); track item.id) {
+    <mat-form-field class="w-100">
+      <mat-label>Category</mat-label>
+      <input matInput disabled="true" type="text" [value]="item.category" />
+    </mat-form-field>
+
+    <mat-form-field class="w-100">
+      <mat-label>Description</mat-label>
+      <input
+        matInput
+        disabled="true"
+        type="text"
+        [value]="item.description || ''"
+      />
+    </mat-form-field>
+
+    <mat-form-field class="w-100">
+      <mat-label>Amount</mat-label>
+      <input
+        matInput
+        disabled="true"
+        type="number"
+        step=".01"
+        [value]="item.amount"
+      />
+    </mat-form-field>
+  }
 </div>
