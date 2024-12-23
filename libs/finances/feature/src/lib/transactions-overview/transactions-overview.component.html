@@ -5,14 +5,15 @@
     <button mat-icon-button>
       <mat-icon>keyboard_control</mat-icon>
     </button>
-    <button mat-stroked-button color="primary">
-      <mat-icon>add</mat-icon> Import
-    </button>
+    <button mat-stroked-button><mat-icon>add</mat-icon> Import</button>
     <button mat-flat-button color="primary" (click)="addTransaction()">
       <mat-icon>add</mat-icon> Add transaction
     </button>
-    <button mat-flat-button color="primary" (click)="addReceipt()">
+    <button mat-flat-button (click)="addReceipt()">
       <mat-icon>add</mat-icon> Add receipt
+    </button>
+    <button mat-mini-fab (click)="refresh()">
+      <mat-icon>refresh</mat-icon>
     </button>
   </div>
 </div>
@@ -48,36 +49,17 @@
 
 <mat-card appearance="outlined">
   <mat-card-content class="d-flex flex-column">
-    @for (transaction of transactions(); track $index) {
-      <div
-        class="grid cursor-pointer"
-        role="presentation"
-        (click)="selectTransaction(transaction)"
-      >
-        <div class="col-6">
-          <eamx-avatar
-            shape="circle"
-            [label]="transaction.description?.[0]"
-            [shortLabel]="true"
-          ></eamx-avatar>
-          {{ transaction.description }}
-        </div>
-
-        <div class="col-2 mat-body-strong">
-          {{ transaction.category }}<br />
-          <span class="text-small text-muted">
-            <eamx-date-time
-              class="text-small text-muted"
-              [date]="transaction.issueDate"
-          /></span>
-        </div>
-
-        <div class="col-2"></div>
-
-        <div class="col-2 text-end">
-          <transaction-amount [transaction]="transaction"></transaction-amount>
-        </div>
-      </div>
+    @if (transactionsError()) {
+      <eamx-notification type="error">
+        {{ transactionsError() }}
+      </eamx-notification>
+    } @else {
+      <transaction-list
+        [transactions]="transactions()"
+        [total]="totalCount()"
+        (selectPage)="selectPage($event)"
+        (selectTransaction)="selectTransaction($event)"
+      />
     }
   </mat-card-content>
 </mat-card>

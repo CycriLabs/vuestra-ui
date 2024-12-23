@@ -1,0 +1,38 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  output,
+} from '@angular/core';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { AvatarComponent } from '@eam-js/components/avatar';
+import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { TransactionDto } from '@eam-js/finances/api';
+import { TransactionAmountComponent } from '../transaction-amount.component';
+
+@Component({
+  imports: [
+    MatPaginatorModule,
+    AvatarComponent,
+    DateTimeDisplayComponent,
+    TransactionAmountComponent,
+  ],
+  selector: 'transaction-list',
+  templateUrl: './transaction-list.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class TransactionListComponent {
+  transactions = input.required<TransactionDto[]>();
+  total = input.required<number>();
+
+  selectTransaction = output<TransactionDto>();
+  selectPage = output<PageEvent>();
+
+  onSelectTransaction(transaction: TransactionDto) {
+    this.selectTransaction.emit(transaction);
+  }
+
+  onPage($event: PageEvent) {
+    this.selectPage.emit($event);
+  }
+}
