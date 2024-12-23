@@ -62,13 +62,18 @@ export const TransactionsStore = signalStore(
   })),
   withMethods((store, service = inject(TransactionsApiService)) => ({
     selectTransaction: (transaction: TransactionDto) =>
-      patchState(store, () => ({ selectedTransactionId: transaction.id })),
+      patchState(store, state => ({
+        selectedTransactionId:
+          state.selectedTransactionId !== transaction.id
+            ? transaction.id
+            : null,
+      })),
     deselectTransaction: () =>
       patchState(store, () => ({ selectedTransactionId: null })),
-    load: rxMethod<void>(
+    load: rxMethod<{ $top?: number; $skip?: number }>(
       pipe(
-        switchMap(() =>
-          service.read({}).pipe(
+        switchMap(({ $skip, $top }) =>
+          service.read({ $skip, $top }).pipe(
             indicate(indicator => (indicator ? store.setLoading() : void 0)),
             tapResponse({
               next: transactions =>
@@ -88,6 +93,6 @@ export const TransactionsStore = signalStore(
     ),
   })),
   withHooks({
-    onInit: store => store.load(),
+    onInit: store => store.load({}),
   })
 );

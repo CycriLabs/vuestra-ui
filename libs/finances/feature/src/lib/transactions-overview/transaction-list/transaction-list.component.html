@@ -1,0 +1,39 @@
+@for (transaction of transactions(); track transaction.id) {
+  <div
+    class="grid cursor-pointer"
+    role="presentation"
+    (click)="onSelectTransaction(transaction)"
+  >
+    <div class="col-6">
+      <eamx-avatar
+        shape="circle"
+        [label]="transaction.description"
+        [shortLabel]="true"
+      ></eamx-avatar>
+      {{ transaction.description }}
+    </div>
+
+    <div class="col-2 mat-body-strong">
+      {{ transaction.category }}<br />
+      <span class="text-small text-muted">
+        <eamx-date-time
+          class="text-small text-muted"
+          [date]="transaction.issueDate"
+      /></span>
+    </div>
+
+    <div class="col-2"></div>
+
+    <div class="col-2 text-end">
+      <transaction-amount [transaction]="transaction"></transaction-amount>
+    </div>
+  </div>
+}
+
+<mat-paginator
+  [length]="total()"
+  [pageSize]="10"
+  [pageSizeOptions]="[5, 10, 25, 100]"
+  (page)="onPage($event)"
+>
+</mat-paginator>

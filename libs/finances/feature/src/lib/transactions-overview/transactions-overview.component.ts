@@ -1,33 +1,37 @@
 import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButton, MatIconButton } from '@angular/material/button';
+import {
+  MatButton,
+  MatIconButton,
+  MatMiniFabButton,
+} from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
-import { AvatarComponent } from '@eam-js/components/avatar';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { PageEvent } from '@angular/material/paginator';
+import { NotificationComponent } from '@eam-js/components/notification';
 import { SidepanelComponent } from '@eam-js/components/sidepanel';
 import { TransactionDto } from '@eam-js/finances/api';
 import { AccountsStore } from '../accounts.store';
 import { CreateReceiptTransactionDialogComponent } from '../create-receipt-transaction-dialog/create-receipt-transaction-dialog.component';
 import { CreateTransactionDialogComponent } from '../create-transaction-dialog/create-transaction-dialog.component';
-import { TransactionAmountComponent } from './transaction-amount.component';
 import { TransactionDetailsComponent } from './transaction-details/transaction-details.component';
+import { TransactionListComponent } from './transaction-list/transaction-list.component';
 import { TransactionsStore } from './transactions.store';
 
 @Component({
   imports: [
     CurrencyPipe,
     MatButton,
+    MatMiniFabButton,
     MatIconButton,
     MatCard,
     MatCardContent,
     MatIcon,
-    AvatarComponent,
     SidepanelComponent,
-    DateTimeDisplayComponent,
-    TransactionAmountComponent,
+    NotificationComponent,
     TransactionDetailsComponent,
+    TransactionListComponent,
   ],
   selector: 'transactions-overview',
   templateUrl: './transactions-overview.component.html',
@@ -42,6 +46,7 @@ export class TransactionsOverviewComponent {
   accounts = this.#accountsStore.accounts;
   totalCount = this.#store.totalCount;
   transactions = this.#store.entities;
+  transactionsError = this.#store.error;
   selectedTransaction = this.#store.selectedTransaction;
 
   addTransaction() {
@@ -54,7 +59,7 @@ export class TransactionsOverviewComponent {
         }
       )
       .afterClosed()
-      .subscribe(() => this.#store.load());
+      .subscribe(() => this.#store.load({}));
   }
 
   addReceipt() {
@@ -67,7 +72,18 @@ export class TransactionsOverviewComponent {
         }
       )
       .afterClosed()
-      .subscribe(() => this.#store.load());
+      .subscribe(() => this.#store.load({}));
+  }
+
+  refresh() {
+    this.#store.load({});
+  }
+
+  selectPage($event: PageEvent) {
+    this.#store.load({
+      $top: $event.pageSize,
+      $skip: $event.pageIndex * $event.pageSize,
+    });
   }
 
   selectTransaction(transaction: TransactionDto) {
