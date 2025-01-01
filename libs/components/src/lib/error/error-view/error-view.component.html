@@ -3,16 +3,13 @@
   We're sorry, but an error occurred on the page. Please report the error listed
   below to our support team.
 </p>
+
 <eamx-error-container
   [errors]="errors()"
   (clearAll)="onClearAll()"
 ></eamx-error-container>
+
 <div>
-  <a mat-stroked-button class="mr-3" color="primary" routerLink="/">
-    Take Me Home
-  </a>
-  <!-- TODO: This was a link before but triggers lint errors -->
-  <button mat-stroked-button color="primary" (click)="onGoBack()">
-    Take Me Back
-  </button>
+  <button mat-raised-button class="mr-3" routerLink="/">Take Me Home</button>
+  <button mat-stroked-button (click)="onGoBack()">Take Me Back</button>
 </div>
