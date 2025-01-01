@@ -5,21 +5,26 @@
     (click)="onSelectTransaction(transaction)"
   >
     <div class="col-6">
-      <eamx-avatar
-        shape="circle"
-        [label]="transaction.description"
-        [shortLabel]="true"
-      ></eamx-avatar>
-      {{ transaction.description }}
+      <div class="d-flex align-items-center">
+        <eamx-avatar
+          shape="circle"
+          class="mr-2"
+          [label]="transaction.description"
+          [shortLabel]="true"
+        ></eamx-avatar>
+        <div>
+          {{ transaction.description }}
+          <br />
+          <eamx-date-time
+            class="text-small text-muted"
+            [date]="transaction.issueDate"
+          />
+        </div>
+      </div>
     </div>
 
-    <div class="col-2 mat-body-strong">
-      {{ transaction.category }}<br />
-      <span class="text-small text-muted">
-        <eamx-date-time
-          class="text-small text-muted"
-          [date]="transaction.issueDate"
-      /></span>
+    <div class="col-2">
+      <transaction-category [category]="transaction.category" />
     </div>
 
     <div class="col-2"></div>

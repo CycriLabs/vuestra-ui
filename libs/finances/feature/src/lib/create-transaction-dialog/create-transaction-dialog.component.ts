@@ -72,7 +72,7 @@ export class CreateTransactionDialogComponent {
       validators: Validators.required,
       nonNullable: true,
     }),
-    category: new FormControl<string>('', {
+    categoryId: new FormControl<string>('', {
       validators: Validators.required,
       nonNullable: true,
     }),

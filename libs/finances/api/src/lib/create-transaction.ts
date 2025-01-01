@@ -2,7 +2,7 @@ import { TransactionStatus } from './transaction-status';
 import { TransactionType } from './transaction-type';
 
 export interface CreateTransactionItemDto {
-  category: string | null;
+  categoryId: string | null;
   description: string | null;
   amount: number;
 }
@@ -10,7 +10,7 @@ export interface CreateTransactionItemDto {
 export interface CreateTransactionDto {
   type: TransactionType;
   status: TransactionStatus;
-  category: string;
+  categoryId: string | null;
   description: string;
   amount: number;
   issueDate: string;

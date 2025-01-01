@@ -19,6 +19,11 @@ a {
   font: var(--mat-sys-body-small);
 }
 
+.text-small-strong {
+  font: var(--mat-sys-body-small);
+  font-weight: bold;
+}
+
 .mat {
   &-h1 {
     font: var(--mat-sys-headline-large);
