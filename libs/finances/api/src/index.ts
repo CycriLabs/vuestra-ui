@@ -1,6 +1,7 @@
 export type { AccountDto } from './lib/account';
 export { AccountStatus, AccountStatusNames } from './lib/account-status';
 export { AccountsApi } from './lib/accounts-api';
+export type { CategoryDto } from './lib/category';
 export type { CreateAccountDto } from './lib/create-account';
 export type { CreateReceiptTransactionProcessRequestDto } from './lib/create-receipt-transaction-process-request';
 export type {

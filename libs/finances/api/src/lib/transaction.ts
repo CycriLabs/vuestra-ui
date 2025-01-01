@@ -1,9 +1,10 @@
+import { CategoryDto } from './category';
 import { TransactionStatus } from './transaction-status';
 import { TransactionType } from './transaction-type';
 
 export interface TransactionItemDto {
   id: string;
-  category: string;
+  category?: CategoryDto;
   description: string;
   amount: number;
   creator: string;
@@ -16,7 +17,7 @@ export interface TransactionDto {
   accountId: string;
   type: TransactionType;
   status: TransactionStatus;
-  category: string;
+  category?: CategoryDto;
   description?: string;
   amount: number;
   issueDate: string;
