@@ -1,36 +1,11 @@
 <div class="layout-wrapper layout-static">
   <div class="layout-sidebar p-3">
-    <div class="d-flex align-items-center gap-2">
-      <h2>Portfolio</h2>
-
-      <div class="flex-grow-1"></div>
-
-      <button mat-mini-fab (click)="refresh()">
-        <mat-icon>refresh</mat-icon>
-      </button>
-      <button mat-mini-fab (click)="addAccount()">
-        <mat-icon>add</mat-icon>
-      </button>
-    </div>
-
-    @if (isAccountsLoading()) {
-      @for (_ of [].constructor(4); track $index) {
-        <account-card-skeleton />
-      }
-    } @else if (accountsError()) {
-      <eamx-notification type="error">
-        {{ accountsError() }}
-      </eamx-notification>
-    } @else {
-      @for (account of accounts(); track account.id) {
-        <account-card class="d-block mb-2" [account]="account" />
-      }
-    }
+    <finances-sidebar />
   </div>
 
   <div class="layout-main-container p-3">
     <div class="layout-main">
-      <router-outlet></router-outlet>
+      <router-outlet />
     </div>
   </div>
 </div>
