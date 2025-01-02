@@ -8,4 +8,11 @@ $utilities: (
       center: center,
     ),
   ),
+  'text-transform': (
+    property: text-transform,
+    class: text,
+    values: (
+      uppercase: uppercase,
+    ),
+  ),
 );
