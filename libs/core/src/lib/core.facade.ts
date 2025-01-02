@@ -16,4 +16,8 @@ export class CoreFacade {
       .select(routerSelectors.selectRouteParam(param))
       .pipe(defined());
   }
+
+  selectUrl() {
+    return this.#store.select(routerSelectors.selectUrl);
+  }
 }
