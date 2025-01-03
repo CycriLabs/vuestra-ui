@@ -1,4 +1,4 @@
-<div class="d-flex align-items-center gap-2 mb-3">
+<div class="d-flex align-items-center gap-2">
   <div
     class="d-flex align-items-center gap-2 cursor-pointer"
     [routerLink]="['/finances']"
@@ -10,13 +10,15 @@
 </div>
 
 <section>
-  <div class="d-flex align-items-center gap-2 px-3">
-    <h3 class="text-uppercase text-small-strong">Transactions</h3>
-    <div class="w-100 h-px divider"></div>
-  </div>
-  <ul>
-    <li>
-      <a [routerLink]="['/finances/settings/categories']">Categories</a>
-    </li>
-  </ul>
+  <mat-list>
+    <div mat-subheader class="d-flex align-items-center gap-2">
+      <span class="text-uppercase text-small-strong">Transactions</span>
+      <div class="w-100 h-px divider"></div>
+    </div>
+
+    <mat-list-item>
+      <mat-icon matListItemIcon>category</mat-icon>
+      <a [routerLink]="['settings', 'categories']">Categories</a>
+    </mat-list-item>
+  </mat-list>
 </section>
