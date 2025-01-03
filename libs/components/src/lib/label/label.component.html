@@ -1,1 +1,5 @@
-<span class="eamx-label mat-{{ type }}">{{ label }}</span>
+<div>
+  <span [ngClass]="classes()" [style]="styles()">
+    {{ label() }}
+  </span>
+</div>

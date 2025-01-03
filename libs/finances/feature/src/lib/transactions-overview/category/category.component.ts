@@ -4,23 +4,13 @@ import {
   computed,
   input,
 } from '@angular/core';
+import { LabelComponent } from '@eam-js/components/label';
 import { CategoryDto } from '@eam-js/finances/api';
 
 @Component({
+  imports: [LabelComponent],
   selector: 'transaction-category',
-  template: `
-    <div>
-      <span
-        class="d-inline-block py-1 px-2 border-1 rounded-5 text-small-strong"
-        style="
-          background-color: color-mix(in srgb, {{ color() }} 5%, white);
-          border-color: color-mix(in srgb, {{ color() }} 30%, white);
-          color: {{ color() }};"
-      >
-        {{ label() }}
-      </span>
-    </div>
-  `,
+  template: ` <eamx-label [label]="label()" [color]="color()" /> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CategoryComponent {
