@@ -2,10 +2,17 @@ import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  inject,
   input,
-  OnInit,
 } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import {
+  ActivatedRoute,
+  NavigationEnd,
+  Router,
+  RouterLink,
+} from '@angular/router';
+import { filter, map } from 'rxjs';
 
 interface Breadcrumb {
   label: string;
@@ -19,16 +26,18 @@ interface Breadcrumb {
   styleUrls: ['./breadcrumb.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BreadcrumbComponent implements OnInit {
+export class BreadcrumbComponent {
   rootLabel = input('Home');
 
-  breadcrumbs: Breadcrumb[] = [];
+  #router = inject(Router);
+  #activatedRoute = inject(ActivatedRoute);
 
-  constructor(private readonly activatedRoute: ActivatedRoute) {}
-
-  ngOnInit() {
-    this.breadcrumbs = this.setupBreadcrumbs(this.activatedRoute.root);
-  }
+  breadcrumbs = toSignal(
+    this.#router.events.pipe(
+      filter(event => event instanceof NavigationEnd),
+      map(() => this.setupBreadcrumbs(this.#activatedRoute.root))
+    )
+  );
 
   private setupBreadcrumbs(activatedRoute: ActivatedRoute): Breadcrumb[] {
     const rootBreadcrumb = this.getRootBreadcrumb();

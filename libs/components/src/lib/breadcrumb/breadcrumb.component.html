@@ -1,5 +1,5 @@
 <ol class="eamx-breadcrumb mat-caption">
-  @for (breadcrumb of breadcrumbs; track $index; let last = $last) {
+  @for (breadcrumb of breadcrumbs(); track $index; let last = $last) {
     <li
       class="eamx-breadcrumb-item"
       [ngClass]="{ 'eamx-breadcrumb-active': last }"
