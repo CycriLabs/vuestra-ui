@@ -1,8 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   booleanAttribute,
+  computed,
+  input,
 } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import {
@@ -24,10 +25,10 @@ import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueDetailsComponent {
-  @Input({ required: true }) issue: IssueDto | null = null;
-  @Input({ transform: booleanAttribute }) loading = false;
+  issue = input.required<IssueDto | null>();
+  loading = input(false, { transform: booleanAttribute });
 
-  get type() {
-    return this.issue?.type ? IssueTypeNames[this.issue.type] || '' : '';
-  }
+  type = computed(() =>
+    this.issue()?.type ? IssueTypeNames[this.issue()!.type] || '' : ''
+  );
 }

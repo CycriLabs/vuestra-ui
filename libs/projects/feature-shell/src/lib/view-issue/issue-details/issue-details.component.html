@@ -5,15 +5,15 @@
   <mat-card-content>
     <eamx-attribute-list class="w-50">
       <eamx-attribute key="Type">
-        <span *eamxSkeleton="loading">{{ type }}</span>
+        <span *eamxSkeleton="loading()">{{ type() }}</span>
       </eamx-attribute>
       <eamx-attribute key="Name">
-        <span *eamxSkeleton="loading">{{ issue?.title }}</span>
+        <span *eamxSkeleton="loading()">{{ issue()?.title }}</span>
       </eamx-attribute>
     </eamx-attribute-list>
     <div
-      *eamxSkeleton="loading; width: 'rand'; repeat: 5; className: 'mb-1'"
-      [innerHTML]="issue?.description"
+      *eamxSkeleton="loading(); width: 'rand'; repeat: 5; className: 'mb-1'"
+      [innerHTML]="issue()?.description"
     ></div>
   </mat-card-content>
 </mat-card>
