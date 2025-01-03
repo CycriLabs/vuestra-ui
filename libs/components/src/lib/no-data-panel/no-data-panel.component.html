@@ -1,24 +1,24 @@
 <div class="flex-grow-1"></div>
 
 <mat-icon class="no-data-image mat-text-primary">
-  {{ icon }}
+  {{ icon() }}
 </mat-icon>
 
 <h1>
-  {{ header }}
+  {{ header() }}
 </h1>
 
 <section class="mb-3 mat-body">
-  {{ text }}
+  {{ text() }}
 </section>
 
-@if (actionLabel) {
+@if (actionLabel()) {
   <button mat-raised-button color="primary" (click)="onClick()">
-    {{ actionLabel }}
+    {{ actionLabel() }}
   </button>
 }
 
-@if (!center) {
+@if (!center()) {
   <div class="flex-grow-1"></div>
 }
 <div class="flex-grow-1"></div>

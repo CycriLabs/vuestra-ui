@@ -1,8 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
   booleanAttribute,
+  input,
   output,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
@@ -17,11 +17,11 @@ import { MatIconModule } from '@angular/material/icon';
   host: { class: 'w-100 h-100 d-flex flex-column align-items-center' },
 })
 export class NoDataPanelComponent {
-  @Input() icon = 'question_mark';
-  @Input() header = 'No Data';
-  @Input() text = 'Currently, no data is available.';
-  @Input() actionLabel = '';
-  @Input({ transform: booleanAttribute }) center = false;
+  icon = input('question_mark');
+  header = input('No Data');
+  text = input('Currently, no data is available.');
+  actionLabel = input('');
+  center = input(false, { transform: booleanAttribute });
 
   action = output<void>();
 
