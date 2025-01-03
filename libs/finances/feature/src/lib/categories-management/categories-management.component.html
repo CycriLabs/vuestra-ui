@@ -1,0 +1,15 @@
+<h1>Categories</h1>
+
+@for (category of categories(); track category.id) {
+  <div
+    class="grid cursor-pointer"
+    role="presentation"
+    (click)="onSelectCategory(category)"
+  >
+    <div class="col-9">
+      <transaction-category [category]="category" />
+    </div>
+
+    <div class="col-3"></div>
+  </div>
+}

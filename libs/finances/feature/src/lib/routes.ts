@@ -1,6 +1,7 @@
 import { DataRoutes } from '@eam-js/core';
 import { AccountDetailsComponent } from './account-details/account-details.component';
 import { AccountsOverviewComponent } from './accounts-overview/accounts-overview.component';
+import { CategoriesManagementComponent } from './categories-management/categories-management.component';
 import { FinancesDashboardComponent } from './finances-dashboard/finances-dashboard.component';
 import { FinancesShellComponent } from './finances-shell/finances-shell.component';
 import { SettingsShellComponent } from './settings-shell/settings-shell.component';
@@ -16,7 +17,7 @@ export const routes = [
       { path: 'accounts/:id', component: AccountDetailsComponent },
       { path: 'transactions', component: TransactionsOverviewComponent },
       { path: 'settings', component: SettingsShellComponent },
-      { path: 'settings/categories', component: SettingsShellComponent },
+      { path: 'settings/categories', component: CategoriesManagementComponent },
       {
         path: '',
         redirectTo: 'dashboard',
