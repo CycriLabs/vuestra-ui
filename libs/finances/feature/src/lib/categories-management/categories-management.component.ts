@@ -1,21 +1,54 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  MatButton,
+  MatIconButton,
+  MatMiniFabButton,
+} from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatDialog } from '@angular/material/dialog';
+import { MatDivider } from '@angular/material/divider';
+import { MatIcon } from '@angular/material/icon';
 import { CategoryDto } from '@eam-js/finances/api';
+import { CreateCategoryDialogComponent } from '../create-category-dialog/create-category-dialog.component';
 import { CategoryComponent } from '../ui/category/category.component';
 import { CategoriesStore } from './categories.store';
 
 @Component({
-  imports: [CategoryComponent],
+  imports: [
+    MatButton,
+    MatCardModule,
+    MatDivider,
+    MatIcon,
+    MatIconButton,
+    MatMiniFabButton,
+    CategoryComponent,
+  ],
   selector: 'categories-management',
   templateUrl: './categories-management.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [CategoriesStore],
 })
 export class CategoriesManagementComponent {
+  #dialogService = inject(MatDialog);
   #store = inject(CategoriesStore);
 
   categories = this.#store.entities;
 
   onSelectCategory(category: CategoryDto) {
     this.#store.selectCategory(category);
+  }
+
+  addCategory() {
+    this.#dialogService
+      .open<CreateCategoryDialogComponent>(CreateCategoryDialogComponent, {
+        width: '500px',
+        disableClose: true,
+      })
+      .afterClosed()
+      .subscribe(() => this.#store.load({}));
+  }
+
+  refresh() {
+    this.#store.load({});
   }
 }

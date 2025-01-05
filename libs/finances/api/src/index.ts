@@ -4,6 +4,7 @@ export { AccountsApi } from './lib/accounts-api';
 export { CategoriesApi } from './lib/categories-api';
 export type { CategoryDto } from './lib/category';
 export type { CreateAccountDto } from './lib/create-account';
+export type { CreateCategoryDto } from './lib/create-category';
 export type { CreateReceiptTransactionProcessRequestDto } from './lib/create-receipt-transaction-process-request';
 export type {
   CreateTransactionDto,
