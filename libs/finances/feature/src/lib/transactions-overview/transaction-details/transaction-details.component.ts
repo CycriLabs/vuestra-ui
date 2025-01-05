@@ -2,9 +2,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  inject,
   input,
   output,
 } from '@angular/core';
+
+import { rxResource } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatIconButton } from '@angular/material/button';
 import { provideNativeDateAdapter } from '@angular/material/core';
@@ -21,6 +24,7 @@ import {
   TransactionType,
   TransactionTypeNames,
 } from '@eam-js/finances/api';
+import { CategoriesApiService } from '@eam-js/finances/data-access';
 import { TransactionAmountComponent } from '../transaction-amount.component';
 
 @Component({
@@ -56,4 +60,10 @@ export class TransactionDetailsComponent {
     value: type,
     label: TransactionTypeNames[type],
   }));
+
+  // TODO: rework this part
+  #categoriesService = inject(CategoriesApiService);
+  categories = rxResource({
+    loader: () => this.#categoriesService.read({}),
+  });
 }

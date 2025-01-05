@@ -22,22 +22,19 @@
   ></eamx-select>
 
   <eamx-select
-    class="mb-2"
     placeholder="Transaction Type"
     bindValue="value"
     [ngModel]="transaction().type"
     [items]="typeOptions"
   ></eamx-select>
 
-  <mat-form-field class="w-100">
-    <mat-label>Category</mat-label>
-    <input
-      matInput
-      disabled="true"
-      type="text"
-      [value]="transaction().category"
-    />
-  </mat-form-field>
+  <eamx-select
+    class="mb-2"
+    placeholder="Category"
+    bindLabel="name"
+    [ngModel]="transaction().category"
+    [items]="categories.value()?.data || []"
+  ></eamx-select>
 
   <mat-form-field class="w-100">
     <mat-label>Description</mat-label>
@@ -76,10 +73,13 @@
   <h3>Transaction items</h3>
 
   @for (item of transactionItems(); track item.id) {
-    <mat-form-field class="w-100">
-      <mat-label>Category</mat-label>
-      <input matInput disabled="true" type="text" [value]="item.category" />
-    </mat-form-field>
+    <eamx-select
+      class="mb-2"
+      placeholder="Category"
+      bindLabel="name"
+      [ngModel]="item.category"
+      [items]="categories.value()?.data || []"
+    ></eamx-select>
 
     <mat-form-field class="w-100">
       <mat-label>Description</mat-label>

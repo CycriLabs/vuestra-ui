@@ -21,6 +21,7 @@ import { SelectComponent } from '@eam-js/components/select';
 import { createPayload } from '@eam-js/core/processes';
 import {
   AccountDto,
+  CategoryDto,
   TransactionStatus,
   TransactionType,
   TransactionTypeNames,
@@ -28,6 +29,7 @@ import {
 import {
   AccountsApiService,
   AccountTransactionsApiService,
+  CategoriesApiService,
 } from '@eam-js/finances/data-access';
 
 @Component({
@@ -49,11 +51,15 @@ import {
 })
 export class CreateTransactionDialogComponent {
   #accountsService = inject(AccountsApiService);
+  #categoriesService = inject(CategoriesApiService);
   #service = inject(AccountTransactionsApiService);
   #dialogRef = inject(MatDialogRef<CreateTransactionDialogComponent>);
 
   accountLoader: DataLoader<AccountDto> = params =>
     this.#accountsService.read(params);
+
+  categoryLoader: DataLoader<CategoryDto> = params =>
+    this.#categoriesService.read(params);
 
   typeOptions = Object.values(TransactionType).map(type => ({
     value: type,
@@ -72,10 +78,7 @@ export class CreateTransactionDialogComponent {
       validators: Validators.required,
       nonNullable: true,
     }),
-    categoryId: new FormControl<string>('', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
+    category: new FormControl<AccountDto | null>(null),
     description: new FormControl<string>('', {
       validators: Validators.required,
       nonNullable: true,
@@ -104,6 +107,7 @@ export class CreateTransactionDialogComponent {
         account!.id,
         createPayload({
           ...payload,
+          categoryId: payload.category?.id ?? null,
         })
       )
       .subscribe(() => this.#dialogRef.close());

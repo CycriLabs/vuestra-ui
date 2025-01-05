@@ -18,13 +18,14 @@
       [items]="typeOptions"
     ></eamx-select>
 
-    <mat-form-field class="w-100">
-      <mat-label>Category</mat-label>
-      <input matInput type="text" formControlName="categoryId" />
-      <mat-hint align="start">
-        <strong>Add a category for your transaction.</strong>
-      </mat-hint>
-    </mat-form-field>
+    <eamx-collection-select
+      placeholder="Category"
+      bindLabel="name"
+      filterProperty="name"
+      orderByProperty="name"
+      formControlName="category"
+      [dataLoader]="categoryLoader"
+    ></eamx-collection-select>
 
     <mat-form-field class="w-100">
       <mat-label>Description</mat-label>
