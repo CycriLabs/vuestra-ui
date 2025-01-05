@@ -52,7 +52,7 @@ export const CategoriesStore = signalStore(
     ],
   }),
   withComputed(store => ({
-    selectedTransaction: computed(() =>
+    selectedCategory: computed(() =>
       store.selectedCategoryId()
         ? store.entityMap()[store.selectedCategoryId()!]
         : null
@@ -64,7 +64,7 @@ export const CategoriesStore = signalStore(
         selectedCategoryId:
           state.selectedCategoryId !== category.id ? category.id : null,
       })),
-    deselectTransaction: () =>
+    deselectCategory: () =>
       patchState(store, () => ({ selectedCategoryId: null })),
     load: rxMethod<{ $top?: number; $skip?: number }>(
       pipe(

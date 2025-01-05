@@ -9,6 +9,7 @@ import {
   CategoriesApi,
   CategoryDto,
   CreateCategoryDto,
+  UpdateCategoryDto,
 } from '@eam-js/finances/api';
 import { map, Observable } from 'rxjs';
 
@@ -17,12 +18,12 @@ export class CategoriesApiService {
   #http = inject(HttpClientService);
 
   create(
-    category: ProcessRequestDto<CreateCategoryDto>
+    payload: ProcessRequestDto<CreateCategoryDto>
   ): Observable<CategoryDto> {
     return this.#http
       .post<
         ProcessResponseDto<CategoryDto>
-      >(CategoriesApi.command.base(), category)
+      >(CategoriesApi.command.base(), payload)
       .pipe(map(response => response.data));
   }
 
@@ -35,5 +36,12 @@ export class CategoriesApiService {
         collectionParams,
       }
     );
+  }
+
+  update(
+    id: string,
+    payload: ProcessRequestDto<UpdateCategoryDto>
+  ): Observable<void> {
+    return this.#http.patch<void>(CategoriesApi.command.category(id), payload);
   }
 }

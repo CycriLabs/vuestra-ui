@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+} from '@angular/core';
 import {
   MatButton,
   MatIconButton,
@@ -29,10 +34,18 @@ import { CategoriesStore } from './categories.store';
   providers: [CategoriesStore],
 })
 export class CategoriesManagementComponent {
-  #dialogService = inject(MatDialog);
   #store = inject(CategoriesStore);
+  #dialogService = inject(MatDialog);
 
   categories = this.#store.entities;
+
+  constructor() {
+    effect(() =>
+      this.#store.selectedCategory()
+        ? this.modifyCategory(this.#store.selectedCategory()!)
+        : void 0
+    );
+  }
 
   onSelectCategory(category: CategoryDto) {
     this.#store.selectCategory(category);
@@ -46,6 +59,20 @@ export class CategoriesManagementComponent {
       })
       .afterClosed()
       .subscribe(() => this.#store.load({}));
+  }
+
+  modifyCategory(category: CategoryDto) {
+    this.#dialogService
+      .open<CreateCategoryDialogComponent>(CreateCategoryDialogComponent, {
+        width: '500px',
+        data: { category },
+        disableClose: true,
+      })
+      .afterClosed()
+      .subscribe(() => {
+        this.#store.deselectCategory();
+        this.#store.load({});
+      });
   }
 
   refresh() {

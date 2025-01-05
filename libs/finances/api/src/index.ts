@@ -17,3 +17,4 @@ export {
 } from './lib/transaction-status';
 export { TransactionType, TransactionTypeNames } from './lib/transaction-type';
 export { TransactionsApi } from './lib/transactions-api';
+export type { UpdateCategoryDto } from './lib/update-category';

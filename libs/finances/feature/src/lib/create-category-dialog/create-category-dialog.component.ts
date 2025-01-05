@@ -1,6 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
+  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -11,15 +13,25 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { LabelComponent } from '@eam-js/components/label';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { HttpError } from '@eam-js/core/http';
-import { createPayload } from '@eam-js/core/processes';
+import { createPayload, ProcessRequestDto } from '@eam-js/core/processes';
+import {
+  CategoryDto,
+  CreateCategoryDto,
+  UpdateCategoryDto,
+} from '@eam-js/finances/api';
 import { CategoriesApiService } from '@eam-js/finances/data-access';
+import { Observable } from 'rxjs';
 
 @Component({
   imports: [
@@ -41,6 +53,7 @@ import { CategoriesApiService } from '@eam-js/finances/data-access';
 export class CreateCategoryDialogComponent {
   #service = inject(CategoriesApiService);
   #dialogRef = inject(MatDialogRef<CreateCategoryDialogComponent>);
+  #data = inject<{ category: CategoryDto }>(MAT_DIALOG_DATA);
 
   formGroup = new FormGroup({
     name: new FormControl<string>('Uncategorized', {
@@ -53,9 +66,16 @@ export class CreateCategoryDialogComponent {
     }),
   });
 
+  mode = computed(() => (this.#data ? 'UPDATE' : 'CREATE'));
   error = signal('');
 
-  onCreate() {
+  constructor() {
+    effect(() => {
+      this.formGroup.patchValue(this.#data.category);
+    });
+  }
+
+  onExecute() {
     if (this.formGroup.invalid) {
       this.formGroup.markAllAsTouched();
       return;
@@ -63,7 +83,13 @@ export class CreateCategoryDialogComponent {
 
     const { ...payload } = this.formGroup.getRawValue();
 
-    this.#service.create(createPayload(payload)).subscribe({
+    const serviceMethod =
+      this.mode() === 'CREATE'
+        ? (payload: ProcessRequestDto<CreateCategoryDto>) =>
+            this.#service.create(payload)
+        : (payload: ProcessRequestDto<UpdateCategoryDto>) =>
+            this.#service.update(this.#data.category.id, payload);
+    (serviceMethod(createPayload(payload)) as Observable<unknown>).subscribe({
       next: () => this.#dialogRef.close(),
       error: (err: HttpError) => this.error.set(err.message),
     });
