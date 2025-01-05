@@ -1,5 +1,7 @@
-<form [formGroup]="formGroup" (ngSubmit)="onCreate()">
-  <div mat-dialog-title>Create new category</div>
+<form [formGroup]="formGroup" (ngSubmit)="onExecute()">
+  <div mat-dialog-title>
+    {{ mode() === 'CREATE' ? 'Create new category' : 'Update category' }}
+  </div>
 
   <div mat-dialog-content class="py-2">
     @if (error()) {
@@ -41,8 +43,8 @@
       Cancel
     </button>
     <button mat-raised-button class="ml-3" type="submit">
-      <mat-icon>add</mat-icon>
-      Create
+      <mat-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </mat-icon>
+      {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
     </button>
   </div>
 </form>

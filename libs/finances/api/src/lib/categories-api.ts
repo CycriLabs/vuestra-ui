@@ -6,6 +6,7 @@ export class CategoriesApi {
 
   static readonly command = {
     base: () => CategoriesApi.builder.command().build(),
+    category: (id: string) => CategoriesApi.builder.command().build(id),
   };
 
   static readonly query = {
