@@ -18,10 +18,12 @@
         "assets": ["apps/eam-js/src/favicon.ico", "apps/eam-js/src/assets"],
         "styles": [
           {
-            "input": "node_modules/modern-normalize/modern-normalize.css"
+            "input": "node_modules/modern-normalize/modern-normalize.css",
+            "bundleName": "modern-normalize"
           },
           {
-            "input": "libs/styles/src/utilities.scss"
+            "input": "libs/styles/src/utilities.scss",
+            "bundleName": "utilities"
           },
           {
             "input": "libs/styles/src/styles.scss"
