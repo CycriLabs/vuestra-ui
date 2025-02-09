@@ -1,4 +1,5 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
+import { Logger } from '@eam-js/core/logging';
 import { OAuthService } from 'angular-oauth2-oidc';
 import { filter } from 'rxjs';
 
@@ -21,6 +22,7 @@ export interface UserDto {
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
+  readonly #logger = inject(Logger);
   readonly #oAuthService = inject(OAuthService);
 
   isAuthenticated = signal(false);
@@ -44,8 +46,13 @@ export class AuthService {
     this.isAuthenticated.set(this.#oAuthService.hasValidAccessToken());
   }
 
-  async runInitialLoginSequence(): Promise<unknown> {
-    return this.#oAuthService.loadDiscoveryDocumentAndTryLogin();
+  async runInitialLoginSequence(): Promise<boolean> {
+    try {
+      return await this.#oAuthService.loadDiscoveryDocumentAndTryLogin();
+    } catch (e) {
+      this.#logger.error(e);
+      return false;
+    }
   }
 
   #createUser(): UserDto | null {
