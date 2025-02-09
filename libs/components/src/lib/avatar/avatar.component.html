@@ -1,4 +1,9 @@
-<div [ngClass]="containerClasses()" [class]="styleClass()" [ngStyle]="style()">
+<div
+  [ngClass]="containerClasses()"
+  [class]="styleClass()"
+  [ngStyle]="style()"
+  [style]="styles()"
+>
   <ng-content></ng-content>
   @if (label()) {
     <span class="avatar-text">

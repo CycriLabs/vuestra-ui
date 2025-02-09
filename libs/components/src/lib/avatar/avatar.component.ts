@@ -22,6 +22,7 @@ export class AvatarComponent {
   image = input<string | undefined>();
   size = input<'s' | 'm' | 'l' | 'xl'>('m');
   shape = input<'square' | 'circle'>('square');
+  color = input<string | undefined>();
   style = input<{ [klass: string]: unknown } | null | undefined>();
   styleClass = input<string>('');
 
@@ -38,4 +39,9 @@ export class AvatarComponent {
     'avatar-l': this.size() === 'l',
     'avatar-xl': this.size() === 'xl',
   }));
+  styles = computed(() =>
+    this.color()
+      ? `background-color: color-mix(in srgb, ${this.color()} 5%, white); border-color: color-mix(in srgb, ${this.color()} 30%, white); color: ${this.color()};`
+      : ''
+  );
 }
