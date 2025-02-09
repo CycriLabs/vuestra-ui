@@ -11,6 +11,12 @@
   </div>
 </div>
 
+@if (error()) {
+  <eamx-notification class="mb-3" type="error">
+    {{ error() }}
+  </eamx-notification>
+}
+
 <mat-card appearance="outlined">
   <mat-card-content>
     @for (category of categories(); track category.id; let last = $last) {
