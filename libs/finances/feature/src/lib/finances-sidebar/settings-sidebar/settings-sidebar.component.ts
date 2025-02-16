@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { Router, RouterLink } from '@angular/router';
@@ -15,8 +16,15 @@ import { KbdComponent } from '@eam-js/components/kbd';
 })
 export class SettingsSidebarComponent {
   #router = inject(Router);
+  #dialogService = inject(MatDialog);
 
   handleKeyEvent() {
+    // the settings view heavily works with dialogs; if a dialog is open,
+    // we do not want to leave via ESC key
+    if (this.#dialogService.openDialogs.length > 0) {
+      return;
+    }
+
     this.#router.navigate(['finances']);
   }
 }
