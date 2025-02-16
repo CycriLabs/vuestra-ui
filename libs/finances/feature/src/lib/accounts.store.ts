@@ -1,7 +1,8 @@
 import { computed, inject } from '@angular/core';
 import { withCallStatus } from '@eam-js/core/data-access';
 import { HttpError } from '@eam-js/core/http';
-import { AccountDto } from '@eam-js/finances/api';
+import { createPayload } from '@eam-js/core/processes';
+import { AccountDto, UpdateAccountDto } from '@eam-js/finances/api';
 import { AccountsApiService } from '@eam-js/finances/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { tapResponse } from '@ngrx/operators';
@@ -16,10 +17,11 @@ import {
 import {
   SelectEntityId,
   setAllEntities,
+  updateEntity,
   withEntities,
 } from '@ngrx/signals/entities';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { pipe, switchMap } from 'rxjs';
+import { exhaustMap, pipe, switchMap } from 'rxjs';
 
 const selectId: SelectEntityId<AccountDto> = account => account.id;
 const entity = type<AccountDto>();
@@ -44,6 +46,26 @@ export const AccountsStore = signalStore(
                 patchState(store, setAllEntities(accounts.data, { selectId }), {
                   accountsCallStatus: 'loaded',
                 }),
+              error: (error: HttpError) =>
+                store.setAccountsError(error.message),
+            })
+          )
+        )
+      )
+    ),
+    updateStatus: rxMethod<{ id: string; payload: UpdateAccountDto }>(
+      pipe(
+        exhaustMap(({ id, payload }) =>
+          service.update(id, createPayload(payload)).pipe(
+            indicate(indicator =>
+              indicator ? store.setAccountsLoading() : void 0
+            ),
+            tapResponse({
+              next: () =>
+                patchState(
+                  store,
+                  updateEntity({ id, changes: { status: payload.status } })
+                ),
               error: (error: HttpError) =>
                 store.setAccountsError(error.message),
             })

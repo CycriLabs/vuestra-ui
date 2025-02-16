@@ -9,6 +9,7 @@ import {
   AccountDto,
   AccountsApi,
   CreateAccountDto,
+  UpdateAccountDto,
 } from '@eam-js/finances/api';
 import { map, Observable } from 'rxjs';
 
@@ -32,5 +33,12 @@ export class AccountsApiService {
 
   readOne(id: string): Observable<AccountDto> {
     return this.http.get<AccountDto>(`${AccountsApi.query.account(id)}`);
+  }
+
+  update(
+    id: string,
+    payload: ProcessRequestDto<UpdateAccountDto>
+  ): Observable<void> {
+    return this.http.patch<void>(AccountsApi.command.account(id), payload);
   }
 }

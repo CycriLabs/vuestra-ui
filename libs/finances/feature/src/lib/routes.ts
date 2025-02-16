@@ -6,6 +6,7 @@ import { FinancesDashboardComponent } from './finances-dashboard/finances-dashbo
 import { FinancesShellComponent } from './finances-shell/finances-shell.component';
 import { InstitutionsManagementComponent } from './institutions-management/institutions-management.component';
 import { MerchantsManagementComponent } from './merchants-management/merchants-management.component';
+import { PortfolioManagementComponent } from './portfolio-management/portfolio-management.component';
 import { SettingsShellComponent } from './settings-shell/settings-shell.component';
 import { TransactionsOverviewComponent } from './transactions-overview/transactions-overview.component';
 
@@ -20,6 +21,7 @@ export const routes = [
       { path: 'transactions', component: TransactionsOverviewComponent },
       { path: 'settings', component: SettingsShellComponent },
       { path: 'settings/categories', component: CategoriesManagementComponent },
+      { path: 'settings/portfolio', component: PortfolioManagementComponent },
       {
         path: 'settings/institutions',
         component: InstitutionsManagementComponent,
