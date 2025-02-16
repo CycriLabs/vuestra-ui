@@ -12,6 +12,16 @@
 <section>
   <mat-list>
     <div mat-subheader class="d-flex align-items-center gap-2">
+      <span class="text-uppercase text-small-strong">Accounts</span>
+      <div class="w-100 h-px divider"></div>
+    </div>
+
+    <mat-list-item>
+      <mat-icon matListItemIcon>apartment</mat-icon>
+      <a [routerLink]="['settings', 'institutions']">Institutions</a>
+    </mat-list-item>
+
+    <div mat-subheader class="d-flex align-items-center gap-2">
       <span class="text-uppercase text-small-strong">Transactions</span>
       <div class="w-100 h-px divider"></div>
     </div>
@@ -19,10 +29,6 @@
     <mat-list-item>
       <mat-icon matListItemIcon>category</mat-icon>
       <a [routerLink]="['settings', 'categories']">Categories</a>
-    </mat-list-item>
-    <mat-list-item>
-      <mat-icon matListItemIcon>apartment</mat-icon>
-      <a [routerLink]="['settings', 'institutions']">Institutions</a>
     </mat-list-item>
     <mat-list-item>
       <mat-icon matListItemIcon>point_of_sale</mat-icon>
