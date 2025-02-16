@@ -5,12 +5,16 @@ export { CategoriesApi } from './lib/categories-api';
 export type { CategoryDto } from './lib/category';
 export type { CreateAccountDto } from './lib/create-account';
 export type { CreateCategoryDto } from './lib/create-category';
+export type { CreateInstitutionDto } from './lib/create-institution';
 export type { CreateMerchantDto } from './lib/create-merchant';
 export type { CreateReceiptTransactionProcessRequestDto } from './lib/create-receipt-transaction-process-request';
 export type {
   CreateTransactionDto,
   CreateTransactionItemDto,
 } from './lib/create-transaction';
+export type { InstitutionDto } from './lib/institution';
+export { InstitutionType, InstitutionTypeNames } from './lib/institution-type';
+export { InstitutionsApi } from './lib/institutions-api';
 export type { MerchantDto } from './lib/merchant';
 export { MerchantsApi } from './lib/merchants-api';
 export type { TransactionDto, TransactionItemDto } from './lib/transaction';
@@ -21,4 +25,5 @@ export {
 export { TransactionType, TransactionTypeNames } from './lib/transaction-type';
 export { TransactionsApi } from './lib/transactions-api';
 export type { UpdateCategoryDto } from './lib/update-category';
+export type { UpdateInstitutionDto } from './lib/update-institution';
 export type { UpdateMerchantDto } from './lib/update-merchant';
