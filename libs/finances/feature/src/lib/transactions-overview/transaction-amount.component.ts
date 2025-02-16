@@ -25,11 +25,9 @@ export class TransactionAmountComponent {
   currency = input<string>('€');
 
   trendClass = computed(() =>
-    this.transaction().type === 'CREDIT'
-      ? 'mat-text-positive'
-      : 'mat-text-negative'
+    this.transaction().amount > 0 ? 'mat-text-positive' : 'mat-text-negative'
   );
   trendIcon = computed(() =>
-    this.transaction().type === 'CREDIT' ? 'arrow_upwards' : 'arrow_downwards'
+    this.transaction().amount > 0 ? 'arrow_upwards' : 'arrow_downwards'
   );
 }

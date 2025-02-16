@@ -70,7 +70,7 @@ export class CreateTransactionDialogComponent {
     account: new FormControl<AccountDto | null>(null, {
       validators: Validators.required,
     }),
-    type: new FormControl<TransactionType>(TransactionType.CREDIT, {
+    type: new FormControl<TransactionType>(TransactionType.PURCHASE, {
       validators: Validators.required,
       nonNullable: true,
     }),

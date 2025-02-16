@@ -1,9 +1,11 @@
 export enum TransactionType {
-  CREDIT = 'CREDIT',
-  DEBIT = 'DEBIT',
+  PAYMENT = 'PAYMENT',
+  PURCHASE = 'PURCHASE',
+  TRANSFER = 'TRANSFER',
 }
 
 export const TransactionTypeNames = {
-  [TransactionType.CREDIT]: 'Credit',
-  [TransactionType.DEBIT]: 'Debit',
+  [TransactionType.PAYMENT]: 'Payment',
+  [TransactionType.PURCHASE]: 'Purchase',
+  [TransactionType.TRANSFER]: 'Transfer',
 };
