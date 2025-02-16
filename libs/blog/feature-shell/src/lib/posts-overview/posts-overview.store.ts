@@ -1,6 +1,8 @@
 import { computed, inject } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
 import { PostsApiService } from '@eam-js/blog/data-access';
+import { HttpError } from '@eam-js/core/http';
+import { indicate } from '@eam-js/utilities/rxjs';
 import { tapResponse } from '@ngrx/operators';
 import {
   patchState,
@@ -17,7 +19,6 @@ import {
 } from '@ngrx/signals/entities';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { pipe, switchMap } from 'rxjs';
-import { indicate } from '@eam-js/utilities/rxjs';
 
 interface State {
   loaded: boolean;
@@ -55,7 +56,8 @@ export const PostsOverviewStore = signalStore(
                 patchState(store, setAllEntities(entities.data, { selectId }), {
                   loaded: true,
                 }),
-              error: ({ error }) => patchState(store, { error: error.message }),
+              error: (error: HttpError) =>
+                patchState(store, { error: error.message }),
             })
           )
         )
