@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-between align-items-center">
+  <h2 class="mat-h2">Portfolio</h2>
+
+  <div class="d-flex gap-2">
+    <button mat-flat-button (click)="addEntity()">
+      <mat-icon>add</mat-icon> Add account
+    </button>
+    <button mat-mini-fab (click)="refresh()">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </div>
+</div>
+
+<mat-card appearance="outlined">
+  <mat-card-content>
+    @for (entity of entities(); track entity.id; let last = $last) {
+      <div class="d-flex align-items-center">
+        <div class="mr-2">
+          <eamx-avatar
+            shape="circle"
+            [label]="entity.name"
+            [shortLabel]="true"
+          ></eamx-avatar>
+        </div>
+
+        <div class="d-flex flex-column flex-grow-1">
+          <span class="mat-body-strong">{{ entity.name }}</span>
+          <span>{{ entity.description || '&nbsp;' }}</span>
+        </div>
+
+        <mat-slide-toggle
+          [checked]="entity.status === 'ACTIVE'"
+          (change)="onStatusChange(entity)"
+        />
+
+        <button mat-icon-button (click)="onSelect(entity)">
+          <mat-icon>keyboard_control</mat-icon>
+        </button>
+      </div>
+
+      @if (!last) {
+        <mat-divider class="my-2 divider" />
+      }
+    }
+  </mat-card-content>
+</mat-card>

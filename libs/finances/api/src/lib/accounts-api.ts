@@ -6,6 +6,7 @@ export class AccountsApi {
 
   static readonly command = {
     base: () => AccountsApi.builder.command().build(),
+    account: (id: string) => AccountsApi.builder.command().build(id),
     transactions: (accountId: string) =>
       AccountsApi.builder.command().build(`${accountId}/transactions`),
     receiptTransactions: (accountId: string) =>

@@ -1,6 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
+  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -11,15 +13,24 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { HttpError } from '@eam-js/core/http';
-import { createPayload } from '@eam-js/core/processes';
-import { AccountStatus } from '@eam-js/finances/api';
+import { createPayload, ProcessRequestDto } from '@eam-js/core/processes';
+import {
+  AccountDto,
+  AccountStatus,
+  CreateAccountDto,
+} from '@eam-js/finances/api';
 import { AccountsApiService } from '@eam-js/finances/data-access';
+import { Observable } from 'rxjs';
 
 @Component({
   imports: [
@@ -40,6 +51,7 @@ import { AccountsApiService } from '@eam-js/finances/data-access';
 export class CreateAccountDialogComponent {
   #service = inject(AccountsApiService);
   #dialogRef = inject(MatDialogRef<CreateAccountDialogComponent>);
+  #data = inject<{ entity: AccountDto }>(MAT_DIALOG_DATA);
 
   formGroup = new FormGroup({
     name: new FormControl<string>('', {
@@ -53,9 +65,18 @@ export class CreateAccountDialogComponent {
     }),
   });
 
+  mode = computed(() => (this.#data ? 'UPDATE' : 'CREATE'));
   error = signal('');
 
-  onCreate() {
+  constructor() {
+    effect(() => {
+      if (this.#data) {
+        this.formGroup.patchValue(this.#data.entity);
+      }
+    });
+  }
+
+  onExecute() {
     if (this.formGroup.invalid) {
       this.formGroup.markAllAsTouched();
       return;
@@ -63,17 +84,23 @@ export class CreateAccountDialogComponent {
 
     const { ...payload } = this.formGroup.getRawValue();
 
-    this.#service
-      .create(
+    const serviceMethod =
+      this.mode() === 'CREATE'
+        ? (payload: ProcessRequestDto<CreateAccountDto>) =>
+            this.#service.create(payload)
+        : (payload: ProcessRequestDto<CreateAccountDto>) =>
+            this.#service.update(this.#data.entity.id, payload);
+    (
+      serviceMethod(
         createPayload({
           ...payload,
           status: AccountStatus.ACTIVE,
         })
-      )
-      .subscribe({
-        next: () => this.#dialogRef.close(),
-        error: (err: HttpError) => this.error.set(err.message),
-      });
+      ) as Observable<unknown>
+    ).subscribe({
+      next: () => this.#dialogRef.close(),
+      error: (err: HttpError) => this.error.set(err.message),
+    });
   }
 
   onCancel() {
