@@ -10,6 +10,8 @@ import { PortfolioManagementComponent } from './portfolio-management/portfolio-m
 import { SettingsShellComponent } from './settings-shell/settings-shell.component';
 import { TransactionsOverviewComponent } from './transactions-overview/transactions-overview.component';
 
+export const PATH_PARAM_ACCOUNT_ID = 'accountId';
+
 export const routes = [
   {
     path: '',
@@ -26,7 +28,7 @@ export const routes = [
         title: 'Accounts',
       },
       {
-        path: 'accounts/:id',
+        path: `accounts/:${PATH_PARAM_ACCOUNT_ID}`,
         component: AccountDetailsComponent,
         title: 'Account',
       },

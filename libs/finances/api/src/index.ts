@@ -1,4 +1,6 @@
 export type { AccountDto } from './lib/account';
+export type { AccountBalanceEntryDto } from './lib/account-balance-entry';
+export { AccountBalancesApi } from './lib/account-balances-api';
 export { AccountStatus, AccountStatusNames } from './lib/account-status';
 export { AccountsApi } from './lib/accounts-api';
 export { CategoriesApi } from './lib/categories-api';
