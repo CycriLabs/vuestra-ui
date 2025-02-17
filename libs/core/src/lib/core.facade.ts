@@ -11,10 +11,18 @@ export class CoreFacade {
     return this.#store.select(routerSelectors.selectRouteParam(param));
   }
 
+  selectRoutePrams() {
+    return this.#store.select(routerSelectors.selectRouteParams);
+  }
+
   selectRouteParam(param: string) {
     return this.#store
       .select(routerSelectors.selectRouteParam(param))
       .pipe(defined());
+  }
+
+  selectRouteData() {
+    return this.#store.select(routerSelectors.selectRouteData);
   }
 
   selectUrl() {
