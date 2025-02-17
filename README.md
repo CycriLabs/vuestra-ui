@@ -12,6 +12,14 @@ HR & CR management.
 If you want to contribute to this repository, checkout the documentation on the
 workflows in [CONTRIBUTING.md](.github/CONTRIBUTING.md) for more information.
 
+### Running tests locally
+
+To run the tests locally, execute the following command:
+
+```bash
+TZ=utc npm run nx -- affected --target=test --parallel --maxParallel=5 --passWithNoTests --base=origin/develop
+```
+
 ### Running the Application
 
 All app are built and tested with Node.js 20.x. It is recommended to run each of
