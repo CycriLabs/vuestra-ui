@@ -1,5 +1,5 @@
 import { computed, inject } from '@angular/core';
-import { withCallStatus } from '@eam-js/core/data-access';
+import { withCallStatus, withRouteParams } from '@eam-js/core/data-access';
 import { HttpError } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
 import { AccountDto, UpdateAccountDto } from '@eam-js/finances/api';
@@ -22,6 +22,7 @@ import {
 } from '@ngrx/signals/entities';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { exhaustMap, pipe, switchMap } from 'rxjs';
+import { PATH_PARAM_ACCOUNT_ID } from './routes';
 
 const selectId: SelectEntityId<AccountDto> = account => account.id;
 const entity = type<AccountDto>();
@@ -30,8 +31,16 @@ const collection = 'accounts';
 export const AccountsStore = signalStore(
   withEntities({ entity }),
   withCallStatus({ initialValue: 'loading', collection }),
-  withComputed(({ entities }) => ({
-    accounts: computed(() => entities()),
+  withRouteParams(params => ({
+    selectedEntityId: params[PATH_PARAM_ACCOUNT_ID],
+  })),
+  withComputed(store => ({
+    accounts: computed(() => store.entities()),
+    selectedAccount: computed(() =>
+      store.selectedEntityId()
+        ? store.entityMap()[store.selectedEntityId()]
+        : null
+    ),
   })),
   withMethods((store, service = inject(AccountsApiService)) => ({
     load: rxMethod<void>(
