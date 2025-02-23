@@ -13,16 +13,18 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { KbarComponent } from '@eam-js/components/kbar';
+import { COMMAND_CLIENT, KbarComponent, Search } from '@eam-js/components/kbar';
 import { KbarButtonComponent } from '@eam-js/components/kbar/kbar.component';
 import {
   NavigationFacade,
   NavMenuComponent,
 } from '@eam-js/components/navigation';
+import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { WINDOW_TOKEN } from '@eam-js/core';
 import { AuthService } from '@eam-js/core/auth';
 import { LoggedInUserMenuComponent } from '@eam-js/users/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
+import { CustomCommandClient } from './command-client';
 
 const sideBySideWidth = 992;
 
@@ -37,11 +39,19 @@ const sideBySideWidth = 992;
     KbarButtonComponent,
     LoggedInUserMenuComponent,
     NavMenuComponent,
+    SkeletonComponent,
   ],
   selector: 'app-shell',
   templateUrl: './app-shell.component.html',
   styleUrl: './app-shell.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    Search,
+    {
+      provide: COMMAND_CLIENT,
+      useFactory: () => new CustomCommandClient(),
+    },
+  ],
 })
 export class AppShellComponent implements OnInit {
   readonly #navigationFacade = inject(NavigationFacade);
