@@ -13,50 +13,53 @@ import { combineLatest, lastValueFrom, map } from 'rxjs';
 export class CustomCommandClient implements CommandClient {
   readonly #navigationFacade = inject(NavigationFacade);
 
-  navigationNodes$ = combineLatest([this.#navigationFacade.sideNavNodes$]).pipe(
-    map(([sideNavNodes]) => this.#calculateNavList([...sideNavNodes]))
+  navigationNodes$ = combineLatest([
+    this.#navigationFacade.topNavNodes$,
+    this.#navigationFacade.sideNavNodes$,
+  ]).pipe(
+    map(([topNavNodes, sideNavNodes]) =>
+      this.#calculateNavList([...topNavNodes, ...sideNavNodes])
+    )
   );
 
   search(params: SearchParams): Promise<SearchResult[]> {
     return lastValueFrom(
       this.navigationNodes$.pipe(
-        map(nodes => {
-          return nodes.filter(node => {
-            return node.title
-              .toLowerCase()
-              .includes(params.query.toLowerCase());
-          });
-        })
+        map(nodes =>
+          nodes.filter(node =>
+            node.title.toLowerCase().includes(params.query.toLowerCase())
+          )
+        )
       )
     );
   }
 
-  #calculateNavList(data: NavigationNode[], group?: string): SearchResult[] {
+  #calculateNavList(nodes: NavigationNode[]): SearchResult[] {
     const result = [];
-    for (let i = 0; i < data.length; i++) {
-      const node = data[i];
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i];
       if (node.hidden) {
         continue;
       }
 
       if (!node.children?.length && node.url) {
-        result.push({
-          type: 'navigation',
-          title: node.title || '',
-          description: node.tooltip || '',
-          group,
-          url: node.url,
-        });
+        result.push(this.#createSearchResult(node));
       } else {
-        const childList = this.#calculateNavList(
-          node.children || [],
-          node.title
-        );
+        const childList = this.#calculateNavList(node.children || []);
         if (childList.length) {
           result.push(...childList);
         }
       }
     }
     return result;
+  }
+
+  #createSearchResult(node: NavigationNode): SearchResult {
+    return {
+      type: 'navigation',
+      title: node.title || '',
+      description: node.tooltip || '',
+      url: node.url || '',
+    };
   }
 }

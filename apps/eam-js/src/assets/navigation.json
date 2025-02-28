@@ -1,4 +1,21 @@
 {
+  "TopNav": [
+    {
+      "title": "Blog",
+      "tooltip": "Go to the Blog",
+      "url": "blog"
+    },
+    {
+      "title": "Profile",
+      "tooltip": "Go to your Profile",
+      "url": "users/profiles"
+    },
+    {
+      "title": "Settings",
+      "tooltip": "Go to the Settings",
+      "url": "settings"
+    }
+  ],
   "SideNav": [
     {
       "title": "Dashboard",
