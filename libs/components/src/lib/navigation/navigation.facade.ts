@@ -8,6 +8,9 @@ export class NavigationFacade {
 
   #isSidenavOpen = signal(true);
 
+  topNavNodes$ = this.#navigationService.navigationViews$.pipe(
+    map(views => views['TopNav'])
+  );
   sideNavNodes$ = this.#navigationService.navigationViews$.pipe(
     map(views => views['SideNav'])
   );
