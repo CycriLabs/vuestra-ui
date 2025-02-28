@@ -1,7 +1,6 @@
 .layout-main-container {
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 64px);
   justify-content: space-between;
   transition: margin-left 200ms;
 }
@@ -14,11 +13,13 @@
   bottom: 0;
   overflow: auto;
   position: absolute;
-  top: 0;
+  top: 85px;
   width: 300px;
 }
 
 .layout-wrapper {
+  height: calc(100vh - 148px);
+
   &.layout-static {
     .layout-main-container {
       margin-left: 300px;
