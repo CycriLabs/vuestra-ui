@@ -1,21 +1,17 @@
-<div class="d-flex justify-content-between align-items-center">
-  <h2 class="mat-h1">Transactions</h2>
-
-  <div class="d-flex gap-2">
-    <button mat-icon-button>
-      <mat-icon>keyboard_control</mat-icon>
-    </button>
-    <button mat-stroked-button><mat-icon>add</mat-icon> Import</button>
-    <button mat-flat-button color="primary" (click)="addTransaction()">
-      <mat-icon>add</mat-icon> Add transaction
-    </button>
-    <button mat-flat-button (click)="addReceipt()">
-      <mat-icon>add</mat-icon> Add receipt
-    </button>
-    <button mat-mini-fab (click)="refresh()">
-      <mat-icon>refresh</mat-icon>
-    </button>
-  </div>
+<div class="d-flex justify-content-end align-items-center gap-2 mb-3">
+  <button mat-icon-button>
+    <mat-icon>keyboard_control</mat-icon>
+  </button>
+  <button mat-stroked-button><mat-icon>add</mat-icon> Import</button>
+  <button mat-flat-button color="primary" (click)="addTransaction()">
+    <mat-icon>add</mat-icon> Add transaction
+  </button>
+  <button mat-flat-button (click)="addReceipt()">
+    <mat-icon>add</mat-icon> Add receipt
+  </button>
+  <button mat-mini-fab (click)="refresh()">
+    <mat-icon>refresh</mat-icon>
+  </button>
 </div>
 
 <div class="grid grid-nogutter gap-2 mb-2">
