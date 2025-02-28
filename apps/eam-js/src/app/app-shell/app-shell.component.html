@@ -14,7 +14,7 @@
   @defer (prefetch on idle) {
     <eamx-kbar>
       <ng-template #quickLinks>
-        <div class="grid px-2 flex-grow-1">
+        <div class="grid px-2 flex-grow-1 align-self-start">
           <div class="col-6 d-flex flex-column gap-1">
             <div class="text-uppercase text-muted text-small">Finances</div>
             <a mat-stroked-button routerLink="/finances/dashboard">
@@ -30,6 +30,17 @@
             <div class="text-uppercase text-muted text-small">Projects</div>
             <a mat-stroked-button routerLink="/projects">Overview</a>
             <a mat-stroked-button routerLink="/issues">Issues</a>
+          </div>
+
+          <div class="col-6 d-flex flex-column gap-1">
+            <div class="text-uppercase text-muted text-small">Personal</div>
+            <a mat-stroked-button routerLink="/users/profiles">Profile</a>
+            <a mat-stroked-button routerLink="/settings">Settings</a>
+          </div>
+
+          <div class="col-6 d-flex flex-column gap-1">
+            <div class="text-uppercase text-muted text-small">About</div>
+            <a mat-stroked-button routerLink="/blog">Blog</a>
           </div>
         </div>
       </ng-template>
