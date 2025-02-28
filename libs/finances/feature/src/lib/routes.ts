@@ -15,18 +15,53 @@ export const routes = [
     path: '',
     component: FinancesShellComponent,
     children: [
-      { path: 'dashboard', component: FinancesDashboardComponent },
-      { path: 'accounts', component: AccountsOverviewComponent },
-      { path: 'accounts/:id', component: AccountDetailsComponent },
-      { path: 'transactions', component: TransactionsOverviewComponent },
-      { path: 'settings', component: SettingsShellComponent },
-      { path: 'settings/categories', component: CategoriesManagementComponent },
-      { path: 'settings/portfolio', component: PortfolioManagementComponent },
       {
-        path: 'settings/institutions',
-        component: InstitutionsManagementComponent,
+        path: 'dashboard',
+        component: FinancesDashboardComponent,
+        title: 'Dashboard',
       },
-      { path: 'settings/merchants', component: MerchantsManagementComponent },
+      {
+        path: 'accounts',
+        component: AccountsOverviewComponent,
+        title: 'Accounts',
+      },
+      {
+        path: 'accounts/:id',
+        component: AccountDetailsComponent,
+        title: 'Account',
+      },
+      {
+        path: 'transactions',
+        component: TransactionsOverviewComponent,
+        title: 'Transactions',
+      },
+      {
+        path: 'settings',
+        component: SettingsShellComponent,
+        title: 'Settings',
+        children: [
+          {
+            path: 'categories',
+            component: CategoriesManagementComponent,
+            title: 'Categories',
+          },
+          {
+            path: 'portfolio',
+            component: PortfolioManagementComponent,
+            title: 'Portfolio',
+          },
+          {
+            path: 'institutions',
+            component: InstitutionsManagementComponent,
+            title: 'Institutions',
+          },
+          {
+            path: 'merchants',
+            component: MerchantsManagementComponent,
+            title: 'Merchants',
+          },
+        ],
+      },
       {
         path: '',
         redirectTo: 'dashboard',
