@@ -4,18 +4,21 @@ import {
   actionSettingsChangeAutoNightMode,
   actionSettingsChangeNightTheme,
   actionSettingsChangeTheme,
+  actionToggleRtl,
 } from './settings.actions';
 
 export interface SettingsState {
   theme: string;
   autoNightMode: boolean;
   nightTheme: string;
+  rtl: boolean;
 }
 
 export const initialState: SettingsState = {
   theme: '',
   autoNightMode: false,
   nightTheme: '',
+  rtl: false,
 };
 
 const feature = createFeature({
@@ -48,6 +51,13 @@ const feature = createFeature({
       (state, action): SettingsState => ({
         ...state,
         nightTheme: action.nightTheme,
+      })
+    ),
+    on(
+      actionToggleRtl,
+      (state, action): SettingsState => ({
+        ...state,
+        rtl: action.rtl,
       })
     )
   ),

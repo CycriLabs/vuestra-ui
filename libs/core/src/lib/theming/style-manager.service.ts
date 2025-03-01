@@ -1,9 +1,9 @@
 import { DOCUMENT } from '@angular/common';
-import { Inject, Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class StyleManager {
-  constructor(@Inject(DOCUMENT) private readonly document: Document) {}
+  readonly #document = inject(DOCUMENT);
 
   setStyle(key: string, href: string): void {
     this.getLinkElementForKey(key).setAttribute('href', href);
@@ -12,7 +12,17 @@ export class StyleManager {
   removeStyle(key: string): void {
     const existingLinkElement = this.getExistingLinkElementByKey(key);
     if (existingLinkElement) {
-      this.document.head.removeChild(existingLinkElement);
+      this.#document.head.removeChild(existingLinkElement);
+    }
+  }
+
+  toggleRtl(value: boolean) {
+    const htmlElement = this.#document.documentElement;
+
+    if (value) {
+      htmlElement.setAttribute('dir', 'rtl');
+    } else {
+      htmlElement.removeAttribute('dir');
     }
   }
 
@@ -24,15 +34,15 @@ export class StyleManager {
   }
 
   private createLinkElementWithKey(key: string) {
-    const linkEl = this.document.createElement('link');
+    const linkEl = this.#document.createElement('link');
     linkEl.setAttribute('rel', 'stylesheet');
     linkEl.classList.add(this.getClassNameForKey(key));
-    this.document.head.appendChild(linkEl);
+    this.#document.head.appendChild(linkEl);
     return linkEl;
   }
 
   private getExistingLinkElementByKey(key: string) {
-    return this.document.head.querySelector(
+    return this.#document.head.querySelector(
       `link[rel="stylesheet"].${this.getClassNameForKey(key)}`
     );
   }

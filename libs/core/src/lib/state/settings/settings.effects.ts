@@ -12,11 +12,13 @@ import { Store } from '@ngrx/store';
 import { map, switchMap, tap } from 'rxjs';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
 import { ThemeManagerService } from '../../theming';
+import { StyleManager } from '../../theming/style-manager.service';
 import {
   actionReloadSettings,
   actionSettingsChangeAutoNightMode,
   actionSettingsChangeNightTheme,
   actionSettingsChangeTheme,
+  actionToggleRtl,
 } from './settings.actions';
 import { SettingsState, selectSettingsState } from './settings.reducer';
 import { selectEffectiveTheme, selectIsNightHour } from './settings.selectors';
@@ -42,7 +44,8 @@ export class SettingsEffects {
         ofType(
           actionSettingsChangeAutoNightMode,
           actionSettingsChangeTheme,
-          actionSettingsChangeNightTheme
+          actionSettingsChangeNightTheme,
+          actionToggleRtl
         ),
         concatLatestFrom(() => this.store.select(selectSettingsState)),
         tap(([, settings]) =>
@@ -65,10 +68,21 @@ export class SettingsEffects {
     { dispatch: false }
   );
 
+  toggleRtl$ = createEffect(
+    () =>
+      this.#actions$.pipe(
+        ofType(actionToggleRtl, actionReloadSettings),
+        concatLatestFrom(() => this.store.select(selectSettingsState)),
+        tap(([, settings]) => this.styleManager.toggleRtl(settings.rtl))
+      ),
+    { dispatch: false }
+  );
+
   constructor(
     private readonly store: Store,
     private readonly localStorageService: LocalStorageService,
     private readonly themeManagerService: ThemeManagerService,
+    private readonly styleManager: StyleManager,
     @Inject(CURRENT_DATE_FACTORY)
     private readonly currentDateFactory: DateFactory
   ) {}

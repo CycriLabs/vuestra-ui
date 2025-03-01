@@ -4,6 +4,7 @@ import {
   actionSettingsChangeAutoNightMode,
   actionSettingsChangeNightTheme,
   actionSettingsChangeTheme,
+  actionToggleRtl,
 } from './settings.actions';
 import { selectSettingsState } from './settings.reducer';
 
@@ -23,5 +24,9 @@ export class SettingsFacade {
 
   setAutoNightMode(autoNightMode: boolean) {
     this.#store.dispatch(actionSettingsChangeAutoNightMode({ autoNightMode }));
+  }
+
+  toggleRtl(rtl: boolean) {
+    this.#store.dispatch(actionToggleRtl({ rtl }));
   }
 }

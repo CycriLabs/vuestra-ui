@@ -16,6 +16,11 @@ export const actionSettingsChangeNightTheme = createAction(
   props<{ nightTheme: string }>()
 );
 
+export const actionToggleRtl = createAction(
+  '[Settings] Toggle RTL',
+  props<{ rtl: boolean }>()
+);
+
 export const actionReloadSettings = createAction(
   '[Settings] Reload Settings',
   props<{ settings: SettingsState }>()
