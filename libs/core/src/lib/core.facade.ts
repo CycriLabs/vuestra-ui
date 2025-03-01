@@ -20,4 +20,8 @@ export class CoreFacade {
   selectUrl() {
     return this.#store.select(routerSelectors.selectUrl);
   }
+
+  selectTitle() {
+    return this.#store.select(routerSelectors.selectTitle);
+  }
 }
