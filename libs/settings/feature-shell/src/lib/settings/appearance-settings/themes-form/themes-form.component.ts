@@ -25,7 +25,6 @@ import { THEMES } from '@eam-js/core';
   ],
   selector: 'themes-form',
   templateUrl: './themes-form.component.html',
-  styleUrls: ['./themes-form.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemesFormComponent {

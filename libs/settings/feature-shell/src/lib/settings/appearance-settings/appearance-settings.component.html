@@ -1,10 +1,10 @@
-@if (settings(); as settings) {
-  <themes-form
-    [theme]="settings.theme"
-    [nightTheme]="settings.nightTheme"
-    [autoNightMode]="settings.autoNightMode"
-    (selectTheme)="onThemeSelect($event)"
-    (selectNightTheme)="onNightThemeSelect($event)"
-    (toggleAutoNightMode)="onAutoNightModeToggle($event)"
-  ></themes-form>
-}
+<themes-form
+  [theme]="settings().theme"
+  [nightTheme]="settings().nightTheme"
+  [autoNightMode]="settings().autoNightMode"
+  (selectTheme)="onThemeSelect($event)"
+  (selectNightTheme)="onNightThemeSelect($event)"
+  (toggleAutoNightMode)="onAutoNightModeToggle($event)"
+/>
+
+<layout-form [rtl]="settings().rtl" (toggleRtl)="onToggleRtl($event)" />

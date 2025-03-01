@@ -2,8 +2,8 @@
 
 <mat-divider class="mb-3"></mat-divider>
 
-<div class="icon-form-field">
-  <mat-icon color="primary">color_lens</mat-icon>
+<div class="d-flex align-items-center p-3 gap-3">
+  <mat-icon>color_lens</mat-icon>
   <eamx-select
     class="flex-grow-1"
     placeholder="Theme"
@@ -15,10 +15,9 @@
   ></eamx-select>
 </div>
 
-<div class="icon-form-field">
-  <mat-icon color="primary">wb_incandescent</mat-icon>
+<div class="d-flex align-items-center p-3 gap-3">
+  <mat-icon>wb_incandescent</mat-icon>
   <mat-slide-toggle
-    color="primary"
     [checked]="autoNightMode()"
     (change)="onAutoNightModeToggle($event)"
   >
@@ -26,8 +25,8 @@
   </mat-slide-toggle>
 </div>
 
-<div class="icon-form-field">
-  <mat-icon color="primary">color_lens</mat-icon>
+<div class="d-flex align-items-center p-3 gap-3">
+  <mat-icon>color_lens</mat-icon>
   <eamx-select
     class="flex-grow-1"
     placeholder="Night Theme"
