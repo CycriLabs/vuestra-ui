@@ -5,6 +5,7 @@ export type { DataRoute, DataRoutes } from './lib/data-route';
 export type { ApplicationError } from './lib/errors/application-error';
 export { ErrorService } from './lib/errors/error.service';
 export { LocalStorageService } from './lib/local-storage/local-storage.service';
+export { ROUTE_TITLE } from './lib/route-title.provider';
 export { SettingsFacade } from './lib/state/settings/settings.facade';
 export { THEMES } from './lib/theming';
 export { WINDOW_TOKEN } from './lib/window';
