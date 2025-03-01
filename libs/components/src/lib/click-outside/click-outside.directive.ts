@@ -10,7 +10,6 @@ import { Directive, ElementRef, inject, input, output } from '@angular/core';
  */
 @Directive({
   selector: '[clickOutside]',
-  standalone: true,
   host: {
     '(document:click)': 'onClick($event)',
   },
