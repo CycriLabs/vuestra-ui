@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
+import { MatIcon } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
-import { RouterModule } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [RouterModule, MatIconModule, MatListModule],
+  imports: [RouterLink, MatIcon, MatListModule],
   selector: 'settings-menu',
   templateUrl: './settings-menu.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
