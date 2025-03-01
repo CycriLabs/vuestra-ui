@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Logger } from '@eam-js/core/logging';
 import { ApplicationError } from './application-error';
 
@@ -6,9 +6,8 @@ const ERROR_CACHE_SIZE = 10;
 
 @Injectable({ providedIn: 'root' })
 export class ErrorService {
-  #errors = signal<ApplicationError[]>([]);
-
-  constructor(private readonly logger: Logger) {}
+  readonly #logger = inject(Logger);
+  readonly #errors = signal<ApplicationError[]>([]);
 
   log(error: Error) {
     const applicationError: ApplicationError = {
@@ -17,7 +16,7 @@ export class ErrorService {
       error,
     };
 
-    this.logger.error(applicationError);
+    this.#logger.error(applicationError);
 
     this.#errors.set([
       applicationError,

@@ -19,9 +19,9 @@ import { NavigationState } from './navigation.reducer';
 
 @Injectable()
 export class NavigationEffects {
-  #store = inject(Store);
-  #actions$ = inject(Actions);
-  #localStorageService = inject(LocalStorageService);
+  readonly #store = inject(Store);
+  readonly #actions$ = inject(Actions);
+  readonly #localStorageService = inject(LocalStorageService);
 
   loadNavigation$ = createEffect(() =>
     this.#actions$.pipe(

@@ -1,5 +1,5 @@
-import { Inject, Injectable, inject } from '@angular/core';
-import { CURRENT_DATE_FACTORY, type DateFactory } from '@eam-js/core/time';
+import { Injectable, inject } from '@angular/core';
+import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
 import { defined } from '@eam-js/utilities/rxjs';
 import {
   Actions,
@@ -25,13 +25,18 @@ import { selectEffectiveTheme, selectIsNightHour } from './settings.selectors';
 
 @Injectable()
 export class SettingsEffects {
-  #actions$ = inject(Actions);
+  readonly #actions$ = inject(Actions);
+  readonly #store = inject(Store);
+  readonly #localStorageService = inject(LocalStorageService);
+  readonly #themeManagerService = inject(ThemeManagerService);
+  readonly #styleManager = inject(StyleManager);
+  readonly #currentDateFactory = inject(CURRENT_DATE_FACTORY);
 
   loadSettings$ = createEffect(() =>
     this.#actions$.pipe(
       ofType(ROOT_EFFECTS_INIT),
       map(() =>
-        this.localStorageService.getSavedState<SettingsState>('settings')
+        this.#localStorageService.getSavedState<SettingsState>('settings')
       ),
       defined(),
       map(settings => actionReloadSettings({ settings }))
@@ -47,9 +52,9 @@ export class SettingsEffects {
           actionSettingsChangeNightTheme,
           actionToggleRtl
         ),
-        concatLatestFrom(() => this.store.select(selectSettingsState)),
+        concatLatestFrom(() => this.#store.select(selectSettingsState)),
         tap(([, settings]) =>
-          this.localStorageService.setSavedState<SettingsState>(
+          this.#localStorageService.setSavedState<SettingsState>(
             settings,
             'settings'
           )
@@ -63,7 +68,7 @@ export class SettingsEffects {
       this.#actions$.pipe(
         ofType(actionSettingsChangeTheme, actionReloadSettings),
         concatLatestFrom(() => this.getEffectTheme()),
-        tap(([, theme]) => this.themeManagerService.setTheme(theme))
+        tap(([, theme]) => this.#themeManagerService.setTheme(theme))
       ),
     { dispatch: false }
   );
@@ -72,28 +77,19 @@ export class SettingsEffects {
     () =>
       this.#actions$.pipe(
         ofType(actionToggleRtl, actionReloadSettings),
-        concatLatestFrom(() => this.store.select(selectSettingsState)),
-        tap(([, settings]) => this.styleManager.toggleRtl(settings.rtl))
+        concatLatestFrom(() => this.#store.select(selectSettingsState)),
+        tap(([, settings]) => this.#styleManager.toggleRtl(settings.rtl))
       ),
     { dispatch: false }
   );
 
-  constructor(
-    private readonly store: Store,
-    private readonly localStorageService: LocalStorageService,
-    private readonly themeManagerService: ThemeManagerService,
-    private readonly styleManager: StyleManager,
-    @Inject(CURRENT_DATE_FACTORY)
-    private readonly currentDateFactory: DateFactory
-  ) {}
-
   private getEffectTheme() {
-    const currentHour = this.currentDateFactory().getHours();
-    return this.store
+    const currentHour = this.#currentDateFactory().getHours();
+    return this.#store
       .select(selectIsNightHour(currentHour))
       .pipe(
         switchMap(isNightHour =>
-          this.store.select(selectEffectiveTheme(isNightHour))
+          this.#store.select(selectEffectiveTheme(isNightHour))
         )
       );
   }
