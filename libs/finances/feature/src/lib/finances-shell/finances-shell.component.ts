@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
+import { CoreFacade } from '@eam-js/core';
 import { AccountsStore } from '../accounts.store';
 import { FinancesSidebarComponent } from '../finances-sidebar/finances-sidebar.component';
 
@@ -18,4 +20,8 @@ import { FinancesSidebarComponent } from '../finances-sidebar/finances-sidebar.c
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [AccountsStore],
 })
-export class FinancesShellComponent {}
+export class FinancesShellComponent {
+  #coreFacade = inject(CoreFacade);
+
+  title = toSignal(this.#coreFacade.selectTitle());
+}
