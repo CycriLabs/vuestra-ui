@@ -14,6 +14,13 @@ export interface ChartConfig {
   type: 'line';
   background?: boolean;
   backgroundColor?: string;
+  showCrosshair?: boolean;
+  showXGrid?: boolean;
+  showYGrid?: boolean;
+  showXAxis?: boolean;
+  showYAxis?: boolean;
+  showXAxisTicks?: boolean;
+  showYAxisTicks?: boolean;
 }
 
 /**
@@ -56,155 +63,7 @@ export interface ChartData {
 @Component({
   imports: [DatePipe],
   selector: 'eamc-chart',
-  template: ` <svg
-    #chart
-    [attr.width]="width()"
-    [attr.height]="height()"
-    (mousedown)="onMouseDown($event)"
-    (mousemove)="onMouseMove($event)"
-    (mouseup)="onMouseUp($event)"
-    (mouseenter)="onMouseEnter()"
-    (mouseleave)="onMouseLeave()"
-  >
-    @if (!!config().background) {
-      <!-- Background -->
-      <rect
-        [attr.width]="width()"
-        [attr.height]="height()"
-        [attr.fill]="config().backgroundColor || 'transparent'"
-      ></rect>
-    }
-
-    <!-- Grid lines -->
-    <g>
-      <!-- Vertical grid lines -->
-      @for (tick of xAxisTicks(); track tick.id) {
-        <line
-          [attr.x1]="tick.x"
-          [attr.y1]="margin.top"
-          [attr.x2]="tick.x"
-          [attr.y2]="height() - margin.bottom"
-          stroke="#e0e0e0"
-          stroke-width="1"
-          stroke-dasharray="3,3"
-        ></line>
-      }
-
-      <!-- Horizontal grid lines -->
-      @for (tick of yAxisTicks(); track tick.id) {
-        <line
-          [attr.x1]="margin.left"
-          [attr.y1]="tick.y"
-          [attr.x2]="width() - margin.right"
-          [attr.y2]="tick.y"
-          stroke="#e0e0e0"
-          stroke-width="1"
-          stroke-dasharray="3,3"
-        ></line>
-      }
-    </g>
-
-    <!-- Crosshair lines -->
-    @if (showCrosshair()) {
-      <line
-        [attr.x1]="0"
-        [attr.y1]="mousePosition().y"
-        [attr.x2]="width()"
-        [attr.y2]="mousePosition().y"
-        stroke="rgba(80, 80, 80, 0.6)"
-        stroke-width="1"
-        stroke-dasharray="5,5"
-      ></line>
-      <line
-        [attr.x1]="mousePosition().x"
-        [attr.y1]="0"
-        [attr.x2]="mousePosition().x"
-        [attr.y2]="height()"
-        stroke="rgba(80, 80, 80, 0.6)"
-        stroke-width="1"
-        stroke-dasharray="5,5"
-      ></line>
-    }
-
-    <!-- Selection Rectangle -->
-    @if (selecting()) {
-      <rect
-        [attr.x]="selectionRect().x"
-        [attr.y]="selectionRect().y"
-        [attr.width]="selectionRect().width"
-        [attr.height]="selectionRect().height"
-        fill="rgba(120, 170, 250, 0.2)"
-        stroke="rgba(70, 130, 230, 0.8)"
-        stroke-width="1"
-        stroke-dasharray="5,5"
-      ></rect>
-    }
-
-    <!-- Axes -->
-    <g>
-      <!-- x-axis -->
-      <line
-        [attr.x1]="margin.left"
-        [attr.y1]="height() - margin.bottom"
-        [attr.x2]="width() - margin.right"
-        [attr.y2]="height() - margin.bottom"
-        stroke="#000000"
-        stroke-width="1"
-      ></line>
-      <!-- y-axis -->
-      <line
-        [attr.x1]="margin.left"
-        [attr.y1]="margin.top"
-        [attr.x2]="margin.left"
-        [attr.y2]="height() - margin.bottom"
-        stroke="#000000"
-        stroke-width="1"
-      ></line>
-
-      <!-- X axis labels -->
-      @for (tick of xAxisTicks(); track tick.id) {
-        <text
-          [attr.x]="tick.x"
-          [attr.y]="height() - margin.bottom + 20"
-          text-anchor="middle"
-          font-size="12"
-        >
-          {{ tick.text | date: 'HH:mm' }}
-        </text>
-      }
-
-      <!-- Y axis labels -->
-      @for (tick of yAxisTicks(); track tick.id) {
-        <text
-          [attr.x]="tick.x"
-          [attr.y]="tick.y"
-          text-anchor="end"
-          alignment-baseline="middle"
-          font-size="12"
-        >
-          {{ tick.text }}
-        </text>
-      }
-    </g>
-
-    <!-- Data line -->
-    <path
-      [attr.d]="pathData()"
-      fill="none"
-      stroke="#2196F3"
-      stroke-width="2"
-    ></path>
-
-    <!-- Data points -->
-    @for (point of scaledPoints(); track point.id) {
-      <circle
-        [attr.cx]="point.x"
-        [attr.cy]="point.y"
-        [attr.fill]="data()[0].color || '#2196F3'"
-        r="3"
-      ></circle>
-    }
-  </svg>`,
+  templateUrl: './chart.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartComponent {
@@ -222,8 +81,11 @@ export class ChartComponent {
     () => this.height() - this.margin.top - this.margin.bottom
   );
 
-  xValues = computed(() => this.data()[0].data.map(d => d.x));
-  yValues = computed(() => this.data()[0].data.map(d => d.y));
+  // TODO: here we may have multiple rows
+  chartData = computed(() => (this.data() || [{ data: [] }])[0].data);
+
+  xValues = computed(() => this.chartData().map(d => d.x));
+  yValues = computed(() => this.chartData().map(d => d.y));
 
   xDomain = linkedSignal({
     source: this.xValues,
@@ -232,11 +94,12 @@ export class ChartComponent {
       max: Math.max(...this.xValues()),
     }),
   });
+  // TODO: better default values needed
   yDomain = linkedSignal({
     source: this.yValues,
     computation: () => ({
-      min: Math.min(...this.yValues()),
-      max: Math.max(...this.yValues()),
+      min: Math.min(...this.yValues(), 0),
+      max: Math.max(...this.yValues(), 100),
     }),
   });
   scale = computed(() => ({
@@ -298,7 +161,7 @@ export class ChartComponent {
   });
 
   scaledPoints = computed(() =>
-    this.data()[0].data.map(point => ({
+    this.chartData().map(point => ({
       x: this.scale().xScale(point.x),
       y: this.scale().yScale(point.y),
       id: point.id,

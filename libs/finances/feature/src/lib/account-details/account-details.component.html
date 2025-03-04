@@ -25,6 +25,17 @@
   </button>
 </div>
 
+<div class="d-flex justify-content-end">
+  <mat-form-field>
+    <mat-date-range-input [rangePicker]="picker" [formGroup]="rangeFormGroup">
+      <input matStartDate formControlName="start" placeholder="Start date" />
+      <input matEndDate formControlName="end" placeholder="End date" />
+    </mat-date-range-input>
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-date-range-picker #picker></mat-date-range-picker>
+  </mat-form-field>
+</div>
+
 <mat-card appearance="outlined">
   <mat-card-content class="d-flex flex-column">
     <eamc-chart [config]="chartConfig()" [data]="chartData()" />

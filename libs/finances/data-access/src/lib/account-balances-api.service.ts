@@ -1,9 +1,6 @@
+import { HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import {
-  CollectionDto,
-  CollectionRequestDto,
-  HttpClientService,
-} from '@eam-js/core/http';
+import { CollectionDto, HttpClientService } from '@eam-js/core/http';
 import {
   AccountBalanceEntryDto,
   AccountBalancesApi,
@@ -16,12 +13,12 @@ export class AccountBalancesApiService {
 
   read(
     id: string,
-    collectionParams: CollectionRequestDto
+    params: HttpParams
   ): Observable<CollectionDto<AccountBalanceEntryDto>> {
     return this.#http.get<CollectionDto<AccountBalanceEntryDto>>(
       AccountBalancesApi.query.base(id),
       {
-        collectionParams,
+        params,
       }
     );
   }
