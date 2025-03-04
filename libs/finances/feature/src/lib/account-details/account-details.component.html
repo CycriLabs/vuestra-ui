@@ -1,4 +1,4 @@
-<div class="d-flex align-items-center mb-2">
+<div class="d-flex align-items-center mb-3 gap-2">
   <div class="mr-2">
     <eamx-avatar
       shape="circle"
@@ -11,6 +11,18 @@
     <span class="flex-grow-1 mat-body-strong">{{ entity()?.name }}</span>
     <span>{{ entity()?.description || '&nbsp;' }}</span>
   </div>
+
+  <div class="flex-grow-1"></div>
+
+  <button mat-flat-button color="primary" (click)="addTransaction()">
+    <mat-icon>add</mat-icon> Add transaction
+  </button>
+  <button mat-flat-button (click)="addReceipt()">
+    <mat-icon>add</mat-icon> Add receipt
+  </button>
+  <button mat-mini-fab (click)="refresh()">
+    <mat-icon>refresh</mat-icon>
+  </button>
 </div>
 
 <mat-card appearance="outlined">
