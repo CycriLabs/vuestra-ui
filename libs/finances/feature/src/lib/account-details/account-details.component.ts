@@ -21,6 +21,7 @@ import { map } from 'rxjs';
 import { AccountsStore } from '../accounts.store';
 import { CreateReceiptTransactionDialogComponent } from '../create-receipt-transaction-dialog/create-receipt-transaction-dialog.component';
 import { CreateTransactionDialogComponent } from '../create-transaction-dialog/create-transaction-dialog.component';
+import { FinancesShellActionBarComponent } from '../finances-shell/finances-shell-action-bar.component';
 import { ChartComponent, ChartConfig, ChartData } from './chart.component';
 
 @Component({
@@ -35,6 +36,7 @@ import { ChartComponent, ChartConfig, ChartData } from './chart.component';
     MatIcon,
     AvatarComponent,
     ChartComponent,
+    FinancesShellActionBarComponent,
   ],
   selector: 'account-details',
   templateUrl: './account-details.component.html',

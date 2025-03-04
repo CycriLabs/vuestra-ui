@@ -1,3 +1,15 @@
+<finances-shell-action-bar>
+  <button mat-flat-button color="primary" (click)="addTransaction()">
+    <mat-icon>add</mat-icon> Add transaction
+  </button>
+  <button mat-flat-button (click)="addReceipt()">
+    <mat-icon>add</mat-icon> Add receipt
+  </button>
+  <button mat-mini-fab (click)="refresh()">
+    <mat-icon>refresh</mat-icon>
+  </button>
+</finances-shell-action-bar>
+
 <div class="d-flex align-items-center mb-3 gap-2">
   <div class="mr-2">
     <eamx-avatar
@@ -14,18 +26,6 @@
 
   <div class="flex-grow-1"></div>
 
-  <button mat-flat-button color="primary" (click)="addTransaction()">
-    <mat-icon>add</mat-icon> Add transaction
-  </button>
-  <button mat-flat-button (click)="addReceipt()">
-    <mat-icon>add</mat-icon> Add receipt
-  </button>
-  <button mat-mini-fab (click)="refresh()">
-    <mat-icon>refresh</mat-icon>
-  </button>
-</div>
-
-<div class="d-flex justify-content-end">
   <mat-form-field>
     <mat-date-range-input [rangePicker]="picker" [formGroup]="rangeFormGroup">
       <input matStartDate formControlName="start" placeholder="Start date" />

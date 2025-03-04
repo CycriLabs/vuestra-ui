@@ -15,6 +15,7 @@ import { TransactionDto } from '@eam-js/finances/api';
 import { AccountsStore } from '../accounts.store';
 import { CreateReceiptTransactionDialogComponent } from '../create-receipt-transaction-dialog/create-receipt-transaction-dialog.component';
 import { CreateTransactionDialogComponent } from '../create-transaction-dialog/create-transaction-dialog.component';
+import { FinancesShellActionBarComponent } from '../finances-shell/finances-shell-action-bar.component';
 import { TransactionDetailsComponent } from './transaction-details/transaction-details.component';
 import { TransactionListComponent } from './transaction-list/transaction-list.component';
 import { TransactionsStore } from './transactions.store';
@@ -32,6 +33,7 @@ import { TransactionsStore } from './transactions.store';
     NotificationComponent,
     TransactionDetailsComponent,
     TransactionListComponent,
+    FinancesShellActionBarComponent,
   ],
   selector: 'transactions-overview',
   templateUrl: './transactions-overview.component.html',
