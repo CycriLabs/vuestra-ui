@@ -17,46 +17,68 @@ module.exports = [
           allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?js$'],
           depConstraints: [
             {
-              sourceTag: 'type:app',
-              notDependOnLibsWithTags: ['type:app'],
+              sourceTag: 'type:lib',
+              onlyDependOnLibsWithTags: ['type:lib'],
             },
             {
               sourceTag: 'type:api',
-              onlyDependOnLibsWithTags: ['type:api'],
+              onlyDependOnLibsWithTags: ['type:lib', 'type:api'],
+            },
+            {
+              sourceTag: 'type:util',
+              onlyDependOnLibsWithTags: ['type:lib', 'type:api', 'type:util'],
             },
             {
               sourceTag: 'type:data-access',
               onlyDependOnLibsWithTags: [
-                'type:api',
-                'type:data-access',
-                'type:util',
                 'type:lib',
+                'type:api',
+                'type:util',
+                'type:data-access',
               ],
-            },
-            {
-              sourceTag: 'type:feature',
-              notDependOnLibsWithTags: ['type:app', 'type:feature'],
-            },
-            {
-              sourceTag: 'type:shared-feature',
-              notDependOnLibsWithTags: ['type:app', 'type:feature'],
             },
             {
               sourceTag: 'type:ui',
               onlyDependOnLibsWithTags: [
-                'type:api',
-                'type:ui',
-                'type:util',
                 'type:lib',
+                'type:api',
+                'type:util',
+                'type:ui',
               ],
             },
             {
-              sourceTag: 'type:util',
-              onlyDependOnLibsWithTags: ['type:api', 'type:util', 'type:lib'],
+              sourceTag: 'type:shared-feature',
+              onlyDependOnLibsWithTags: [
+                'type:lib',
+                'type:api',
+                'type:util',
+                'type:data-access',
+                'type:ui',
+                'type:shared-feature',
+              ],
             },
             {
-              sourceTag: 'type:lib',
-              onlyDependOnLibsWithTags: ['type:lib'],
+              sourceTag: 'type:feature',
+              onlyDependOnLibsWithTags: [
+                'type:lib',
+                'type:api',
+                'type:util',
+                'type:data-access',
+                'type:ui',
+                'type:shared-feature',
+              ],
+            },
+            {
+              sourceTag: 'type:app',
+              onlyDependOnLibsWithTags: [
+                'type:lib',
+                'type:api',
+                'type:util',
+                'type:data-access',
+                'type:ui',
+                'type:shared-feature',
+                'type:feature',
+              ],
             },
             {
               sourceTag: '*',
