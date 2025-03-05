@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ClickOutsideDirective } from './click-outside.directive';
@@ -64,6 +64,7 @@ describe('ClickOutside', () => {
     </div>
   `,
   imports: [ClickOutsideDirective],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class ExampleComponent {
   clickOutsideIgnore = ['ignoreThisButton'];

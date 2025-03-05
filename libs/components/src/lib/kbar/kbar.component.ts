@@ -105,6 +105,7 @@ export class KbarButtonComponent {
       }
     }
   `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(window:keydown)': 'setSearchDialogVisibilityOnKeyPress($event)',
   },
