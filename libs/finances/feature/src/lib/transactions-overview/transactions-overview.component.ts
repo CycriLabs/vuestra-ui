@@ -16,6 +16,7 @@ import { AccountsStore } from '../accounts.store';
 import { CreateReceiptTransactionDialogComponent } from '../create-receipt-transaction-dialog/create-receipt-transaction-dialog.component';
 import { CreateTransactionDialogComponent } from '../create-transaction-dialog/create-transaction-dialog.component';
 import { FinancesShellActionBarComponent } from '../finances-shell/finances-shell-action-bar.component';
+import { DateRangeFilterComponent } from '../ui/date-range-filter/date-range-filter.component';
 import { TransactionDetailsComponent } from './transaction-details/transaction-details.component';
 import { TransactionListComponent } from './transaction-list/transaction-list.component';
 import { TransactionsStore } from './transactions.store';
@@ -34,6 +35,7 @@ import { TransactionsStore } from './transactions.store';
     TransactionDetailsComponent,
     TransactionListComponent,
     FinancesShellActionBarComponent,
+    DateRangeFilterComponent,
   ],
   selector: 'transactions-overview',
   templateUrl: './transactions-overview.component.html',
@@ -47,6 +49,8 @@ export class TransactionsOverviewComponent {
 
   accounts = this.#accountsStore.accounts;
   totalCount = this.#store.totalCount;
+  startDate = this.#store.range.start;
+  endDate = this.#store.range.end;
   transactions = this.#store.entities;
   transactionsError = this.#store.error;
   selectedTransaction = this.#store.selectedTransaction;
@@ -79,6 +83,10 @@ export class TransactionsOverviewComponent {
 
   refresh() {
     this.#store.load({});
+  }
+
+  setDateRange($event: { start: Date; end: Date }) {
+    this.#store.setRange($event.start, $event.end);
   }
 
   selectPage($event: PageEvent) {

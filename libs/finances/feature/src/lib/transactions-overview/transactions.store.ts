@@ -1,4 +1,6 @@
+import { HttpParams } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
 import {
   withCallStatus,
   withSyncToRouteQueryParams,
@@ -11,6 +13,7 @@ import { tapResponse } from '@ngrx/operators';
 import {
   patchState,
   signalStore,
+  signalStoreFeature,
   withComputed,
   withHooks,
   withMethods,
@@ -23,6 +26,21 @@ import {
 } from '@ngrx/signals/entities';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { pipe, switchMap } from 'rxjs';
+
+function withDateRangeFilter() {
+  return signalStoreFeature(
+    withState(() => ({
+      range: {
+        start: new Date(2025, 0, 1, 0, 0, 0, 0),
+        end: new Date(2025, 2, 31, 23, 59, 59, 999),
+      },
+    })),
+    withMethods(store => ({
+      setRange: (start: Date, end: Date) =>
+        patchState(store, () => ({ range: { start, end } })),
+    }))
+  );
+}
 
 interface TransactionsOverviewState {
   totalCount: number;
@@ -60,6 +78,7 @@ export const TransactionsStore = signalStore(
         : null
     ),
   })),
+  withDateRangeFilter(),
   withMethods((store, service = inject(TransactionsApiService)) => ({
     selectTransaction: (transaction: TransactionDto) =>
       patchState(store, state => ({
@@ -73,26 +92,38 @@ export const TransactionsStore = signalStore(
     load: rxMethod<{ $top?: number; $skip?: number }>(
       pipe(
         switchMap(({ $skip, $top }) =>
-          service.read({ $skip, $top }).pipe(
-            indicate(indicator => (indicator ? store.setLoading() : void 0)),
-            tapResponse({
-              next: transactions =>
-                patchState(
-                  store,
-                  setAllEntities(transactions.data, { selectId }),
-                  {
-                    totalCount: transactions.meta.totalCount,
-                    callStatus: 'loaded',
-                  }
-                ),
-              error: (error: HttpError) => store.setError(error.message),
-            })
-          )
+          service
+            .read(
+              new HttpParams({
+                fromObject: {
+                  startDate: store.range().start.toISOString().slice(0, -1),
+                  endDate: store.range().end.toISOString().slice(0, -1),
+                },
+              }),
+              { $skip, $top }
+            )
+            .pipe(
+              indicate(indicator => (indicator ? store.setLoading() : void 0)),
+              tapResponse({
+                next: transactions =>
+                  patchState(
+                    store,
+                    setAllEntities(transactions.data, { selectId }),
+                    {
+                      totalCount: transactions.meta.totalCount,
+                      callStatus: 'loaded',
+                    }
+                  ),
+                error: (error: HttpError) => store.setError(error.message),
+              })
+            )
         )
       )
     ),
   })),
   withHooks({
-    onInit: store => store.load({}),
+    onInit: store => {
+      toObservable(store.range).subscribe(() => store.load({}));
+    },
   })
 );

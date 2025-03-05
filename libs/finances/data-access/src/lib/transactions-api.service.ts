@@ -1,3 +1,4 @@
+import { HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import {
   CollectionDto,
@@ -12,11 +13,13 @@ export class TransactionsApiService {
   constructor(private readonly http: HttpClientService) {}
 
   read(
+    params: HttpParams,
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<TransactionDto>> {
     return this.http.get<CollectionDto<TransactionDto>>(
       TransactionsApi.query.base(),
       {
+        params,
         collectionParams,
       }
     );
