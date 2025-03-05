@@ -16,6 +16,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { AvatarComponent } from '@eam-js/components/avatar';
+import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
 import { AccountBalancesApiService } from '@eam-js/finances/data-access';
 import { map } from 'rxjs';
 import { AccountsStore } from '../accounts.store';
@@ -37,6 +38,7 @@ import { ChartComponent, ChartConfig, ChartData } from './chart.component';
     AvatarComponent,
     ChartComponent,
     FinancesShellActionBarComponent,
+    ResizeObserverDirective,
   ],
   selector: 'account-details',
   templateUrl: './account-details.component.html',
@@ -86,6 +88,7 @@ export class AccountDetailsComponent {
       ),
   });
 
+  chartWidth = signal<number>(800);
   chartConfig = signal<ChartConfig>({
     type: 'line',
     showCrosshair: true,

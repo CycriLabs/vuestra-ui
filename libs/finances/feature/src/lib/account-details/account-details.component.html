@@ -38,6 +38,12 @@
 
 <mat-card appearance="outlined">
   <mat-card-content class="d-flex flex-column">
-    <eamc-chart [config]="chartConfig()" [data]="chartData()" />
+    <eamc-chart
+      eamxResizeObserver
+      [config]="chartConfig()"
+      [data]="chartData()"
+      [width]="chartWidth()"
+      (widthChanged)="chartWidth.set($event)"
+    />
   </mat-card-content>
 </mat-card>
