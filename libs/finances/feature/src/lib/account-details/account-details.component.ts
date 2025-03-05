@@ -7,14 +7,11 @@ import {
   signal,
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { ReactiveFormsModule } from '@angular/forms';
 import { MatButton, MatMiniFabButton } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
-import { provideNativeDateAdapter } from '@angular/material/core';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDialog } from '@angular/material/dialog';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
+import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
 import { AccountBalancesApiService } from '@eam-js/finances/data-access';
@@ -23,17 +20,13 @@ import { CreateReceiptTransactionDialogComponent } from '../create-receipt-trans
 import { CreateTransactionDialogComponent } from '../create-transaction-dialog/create-transaction-dialog.component';
 import { FinancesShellActionBarComponent } from '../finances-shell/finances-shell-action-bar.component';
 import { DateRangeFilterComponent } from '../ui/date-range-filter/date-range-filter.component';
-import { ChartComponent, ChartConfig, ChartData } from './chart.component';
 
 @Component({
   imports: [
-    ReactiveFormsModule,
     MatButton,
     MatMiniFabButton,
     MatCard,
     MatCardContent,
-    MatDatepickerModule,
-    MatFormFieldModule,
     MatIcon,
     AvatarComponent,
     ChartComponent,
@@ -44,7 +37,6 @@ import { ChartComponent, ChartConfig, ChartData } from './chart.component';
   selector: 'account-details',
   templateUrl: './account-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideNativeDateAdapter()],
 })
 export class AccountDetailsComponent {
   #dialogService = inject(MatDialog);
