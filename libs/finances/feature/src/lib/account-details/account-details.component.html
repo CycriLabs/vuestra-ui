@@ -26,14 +26,11 @@
 
   <div class="flex-grow-1"></div>
 
-  <mat-form-field>
-    <mat-date-range-input [rangePicker]="picker" [formGroup]="rangeFormGroup">
-      <input matStartDate formControlName="start" placeholder="Start date" />
-      <input matEndDate formControlName="end" placeholder="End date" />
-    </mat-date-range-input>
-    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-    <mat-date-range-picker #picker></mat-date-range-picker>
-  </mat-form-field>
+  <date-range-filter
+    [start]="range().start"
+    [end]="range().end"
+    (dateRangeChanged)="setDateRange($event)"
+  />
 </div>
 
 <mat-card appearance="outlined">

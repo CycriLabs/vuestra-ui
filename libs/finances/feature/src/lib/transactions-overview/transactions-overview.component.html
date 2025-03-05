@@ -50,6 +50,14 @@
         {{ transactionsError() }}
       </eamx-notification>
     } @else {
+      <div class="d-flex justify-content-end">
+        <date-range-filter
+          [start]="startDate()"
+          [end]="endDate()"
+          (dateRangeChanged)="setDateRange($event)"
+        />
+      </div>
+
       <transaction-list
         [transactions]="transactions()"
         [total]="totalCount()"
