@@ -3,6 +3,7 @@ import {
   EnvironmentProviders,
   inject,
   isDevMode,
+  provideExperimentalZonelessChangeDetection,
   Provider,
 } from '@angular/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
@@ -38,6 +39,7 @@ if (!prefersReducedMotion) {
 }
 
 export const appProviders: Array<Provider | EnvironmentProviders> = [
+  provideExperimentalZonelessChangeDetection(),
   animationsProvider,
   provideLogging({
     // TODO: should be set via config

@@ -27,7 +27,6 @@ export function provideCore(): EnvironmentProviders {
         strictActionSerializability: true,
         strictStateSerializability: true,
         strictActionTypeUniqueness: true,
-        strictActionWithinNgZone: true,
       },
     }),
     provideEffects([NavigationEffects, SettingsEffects]),

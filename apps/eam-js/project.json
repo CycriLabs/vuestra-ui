@@ -12,7 +12,7 @@
         "outputPath": "dist/apps/eam-js",
         "index": "apps/eam-js/src/index.html",
         "browser": "apps/eam-js/src/main.ts",
-        "polyfills": ["zone.js"],
+        "polyfills": [],
         "tsConfig": "apps/eam-js/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
         "assets": ["apps/eam-js/src/favicon.ico", "apps/eam-js/src/assets"],
@@ -75,13 +75,6 @@
               "baseline": "50kb",
               "warning": "50kb",
               "error": "100kb"
-            },
-            {
-              "type": "bundle",
-              "name": "polyfills",
-              "baseline": "30kb",
-              "warning": "10kb",
-              "error": "20kb"
             },
             {
               "type": "bundle",
