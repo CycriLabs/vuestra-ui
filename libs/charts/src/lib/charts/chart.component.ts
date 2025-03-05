@@ -10,12 +10,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { ChartConfig } from './chart-config';
-import { ChartData } from './chart-data';
+import { ChartData, DataPoint } from './chart-data';
 
 @Component({
   imports: [DatePipe],
   selector: 'eamc-chart',
   templateUrl: './chart.component.html',
+  styleUrl: './chart.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartComponent {
@@ -127,17 +128,19 @@ export class ChartComponent {
 
   chartSvgElement = viewChild.required<ElementRef<SVGElement>>('chart');
   selecting = signal(false);
-  showCrosshair = signal(false);
   startPoint = signal({ x: 0, y: 0 });
-  mousePosition = signal({ x: 0, y: 0 });
-  zoomed = signal(false);
-
   selectionRect = signal({
     width: 0,
     height: 0,
     x: 0,
     y: 0,
   });
+  zoomed = signal(false);
+
+  showCrosshair = signal(false);
+  mousePosition = signal({ x: 0, y: 0 });
+
+  highlightedPoint = signal<DataPoint | null>(null);
 
   /**
    * Calculate x & y coordinates of the mouse pointer relative to the SVG element.
@@ -152,6 +155,19 @@ export class ChartComponent {
       x: event.clientX - svgRect.left,
       y: event.clientY - svgRect.top,
     };
+  }
+
+  isMouseOverChart(): boolean {
+    const { x, y } = this.mousePosition();
+    if (
+      x < this.margin.left ||
+      x > this.width() - this.margin.right ||
+      y < this.margin.top ||
+      y > this.height() - this.margin.bottom
+    ) {
+      return false;
+    }
+    return true;
   }
 
   onMouseDown(event: MouseEvent) {
@@ -175,7 +191,10 @@ export class ChartComponent {
     const currentMousePosition = this.calculateMouseSvgCoordinates(event);
     this.mousePosition.set(currentMousePosition);
 
-    if (!this.selecting) {
+    // Find the closest data point
+    this.findClosestDataPoint();
+
+    if (!this.selecting()) {
       return;
     }
 
@@ -226,6 +245,8 @@ export class ChartComponent {
     this.showCrosshair.set(false);
     // Also end selection if mouse leaves SVG area
     this.toggleSelecting(false);
+    // Clear highlighted point
+    this.highlightedPoint.set(null);
   }
 
   toggleSelecting(isSelecting: boolean) {
@@ -275,5 +296,33 @@ export class ChartComponent {
     });
 
     this.zoomed.set(false);
+  }
+
+  findClosestDataPoint() {
+    // Only find closest point if mouse is within chart area
+    if (!this.isMouseOverChart()) {
+      this.highlightedPoint.set(null);
+      return;
+    }
+
+    const { x } = this.mousePosition();
+
+    // Find the closest point
+    let closestPoint: DataPoint | null = null;
+    let minDistance = Infinity;
+
+    this.scaledPoints().forEach(point => {
+      // Calculate distance
+      const distance = Math.abs(point.x - x);
+
+      // Update closest point if this is closer
+      if (distance < minDistance) {
+        minDistance = distance;
+        closestPoint = point;
+      }
+    });
+
+    // Set highlighted point if close enough (adjust threshold as needed)
+    this.highlightedPoint.set(minDistance < 5 ? closestPoint : null);
   }
 }

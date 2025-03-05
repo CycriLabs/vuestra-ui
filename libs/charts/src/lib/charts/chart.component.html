@@ -153,8 +153,45 @@
     <circle
       [attr.cx]="point.x"
       [attr.cy]="point.y"
-      [attr.fill]="data()[0].color || '#2196F3'"
+      [attr.fill]="
+        highlightedPoint()?.x === point.x
+          ? '#ff6b6b'
+          : data()[0].color || '#2196F3'
+      "
+      [attr.stroke]="highlightedPoint()?.x === point.x ? '#ff6b6b' : 'none'"
+      [attr.stroke-width]="highlightedPoint()?.x === point.x ? 2 : 0"
       r="3"
     ></circle>
+  }
+
+  <!-- Tooltip -->
+  @if (highlightedPoint(); as highlightedPoint) {
+    <g
+      [attr.transform]="
+        'translate(' +
+        (highlightedPoint.x + 10) +
+        ',' +
+        (highlightedPoint.y - 10) +
+        ')'
+      "
+    >
+      <rect
+        x="0"
+        y="0"
+        width="120"
+        height="50"
+        rx="5"
+        ry="5"
+        fill="white"
+        stroke="#3498db"
+        stroke-width="1"
+      ></rect>
+      <text x="10" y="20" font-size="12" font-weight="bold">
+        X: {{ highlightedPoint.x.toFixed(2) }}
+      </text>
+      <text x="10" y="40" font-size="12">
+        Y: {{ highlightedPoint.y.toFixed(2) }}
+      </text>
+    </g>
   }
 </svg>
