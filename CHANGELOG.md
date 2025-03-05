@@ -1,3 +1,47 @@
+# [0.21.0](https://github.com/CycriLabs/eam-js/compare/0.20.0...0.21.0) (2025-03-05)
+
+### Bug Fixes
+
+- **blog:** fix accessing message of api error ([dc3ae7f](https://github.com/CycriLabs/eam-js/commit/dc3ae7f8132fa3bab43e4133487fb018d1b5f537))
+
+### Features
+
+- bump @nx/\* to 20.4.6 ([f965d52](https://github.com/CycriLabs/eam-js/commit/f965d529c266c164934758d5631094d0f1ed7100))
+- bump ag-grid-\* to 33.1.1 ([f1059ba](https://github.com/CycriLabs/eam-js/commit/f1059bac8b525d70f85b75643a04ac14bce45c56))
+- bump ngx-quill to 27.0.1 ([1ce8675](https://github.com/CycriLabs/eam-js/commit/1ce8675e28f84824199ce168bb1776fb9632f001))
+- bump rxjs to 7.8.2 ([eae394b](https://github.com/CycriLabs/eam-js/commit/eae394b759b724732553b10e17415272e83e56fb))
+- **charts:** add chart library ([55f9242](https://github.com/CycriLabs/eam-js/commit/55f92428f32c509c97712fb5d3b623bf6d77899c))
+- **charts:** add highlighted point & tooltip ([ccc5e83](https://github.com/CycriLabs/eam-js/commit/ccc5e83d1b5a1ead43d91c05b536970180bc50eb))
+- **components:** add clickOutside directive ([#180](https://github.com/CycriLabs/eam-js/issues/180)) ([8fb91ee](https://github.com/CycriLabs/eam-js/commit/8fb91eea2dd41af601c8064397ef7a49111ca073))
+- **components:** add kbar component ([#180](https://github.com/CycriLabs/eam-js/issues/180)) ([b8960c7](https://github.com/CycriLabs/eam-js/commit/b8960c798ab7eda45fb9f33eeb6913f9a1901066))
+- **components:** add resize observer directive ([e7a6b59](https://github.com/CycriLabs/eam-js/commit/e7a6b59b03b15fb3995c66343982e9c7328e4bf5))
+- **components:** expose side-nav nodes ([86b0ba9](https://github.com/CycriLabs/eam-js/commit/86b0ba9c4574c2ec118c5394323b7713db18bf5e))
+- **core:** add route title injection token ([35b308a](https://github.com/CycriLabs/eam-js/commit/35b308a37a0047ecf820c33bc820ffd6d4748a68))
+- **core:** add rtl toggling support ([9c6495e](https://github.com/CycriLabs/eam-js/commit/9c6495ea68ca30880e127fec6830489cc6dd1c7d))
+- **core:** add withRouteParams signal store trait ([#147](https://github.com/CycriLabs/eam-js/issues/147)) ([e2f73a6](https://github.com/CycriLabs/eam-js/commit/e2f73a6e818f405b38998a9217ac15dd80aa3089))
+- **core:** expose params and route data ([#147](https://github.com/CycriLabs/eam-js/issues/147)) ([8055862](https://github.com/CycriLabs/eam-js/commit/805586239c98ce4c3f7dd0ea507c92b83d8a14b3))
+- **core:** expose route title observable ([2ae156f](https://github.com/CycriLabs/eam-js/commit/2ae156f0bd82d376c7cfe38a9acad10ae9eec3ea))
+- **eam-js:** include side nav nodes in command bar ([8eda017](https://github.com/CycriLabs/eam-js/commit/8eda0178c83149e0ce06ce281ccfd17afe9f4c4f))
+- enable zoneless ([b88bf2a](https://github.com/CycriLabs/eam-js/commit/b88bf2a5309c8d85c1dffa6dc95a3d2e45f61474))
+- extend quicklinks ([9400349](https://github.com/CycriLabs/eam-js/commit/9400349e65758016f315a3b75841708989fb3c92))
+- **finances:** adapt account types to new API ([c32d184](https://github.com/CycriLabs/eam-js/commit/c32d184900b544f34861d495833edbbd6f0176e9))
+- **finances:** add account details view ([#147](https://github.com/CycriLabs/eam-js/issues/147)) ([c4d2222](https://github.com/CycriLabs/eam-js/commit/c4d2222bec0f53e77fc000af6b83bb2cb4a82cd9))
+- **finances:** add actions to account details view ([#147](https://github.com/CycriLabs/eam-js/issues/147)) ([e6861fb](https://github.com/CycriLabs/eam-js/commit/e6861fb3c0370580400d2f8225669826d11d2d57))
+- **finances:** add date range filter to transactions ([#195](https://github.com/CycriLabs/eam-js/issues/195)) ([a95f494](https://github.com/CycriLabs/eam-js/commit/a95f49483e90517378f4b7d27a0204f6f37f4267))
+- **finances:** add date range selection to account details ([871a4a2](https://github.com/CycriLabs/eam-js/commit/871a4a2fe1823743d23615e8989742fc18e93535))
+- **finances:** add heading ([a026429](https://github.com/CycriLabs/eam-js/commit/a026429906fccd589710d1620a99aff3c3e0644b))
+- **finances:** add institution management ([#204](https://github.com/CycriLabs/eam-js/issues/204)) ([4718039](https://github.com/CycriLabs/eam-js/commit/47180391a17735ea3a83e3f3a92dca5206b388ec))
+- **finances:** add portfolio management ([#207](https://github.com/CycriLabs/eam-js/issues/207)) ([77d92b1](https://github.com/CycriLabs/eam-js/commit/77d92b1e427dea9285c27f6fa1fd3b403740741a))
+- **finances:** introduce shell action bar portal ([5c3d94e](https://github.com/CycriLabs/eam-js/commit/5c3d94e5547cb759f4ac26384bb6dfa6e246c4f9))
+- **finances:** show view title in heading ([453b727](https://github.com/CycriLabs/eam-js/commit/453b727a4d5304c959792f646799923daa09b9d6))
+- **finances:** size chart to full page width ([3e77a36](https://github.com/CycriLabs/eam-js/commit/3e77a366e3d108e1918b076fb4c3a91d82496349))
+- **finances:** skip ESC exit if dialogs are open ([#207](https://github.com/CycriLabs/eam-js/issues/207)) ([663a7de](https://github.com/CycriLabs/eam-js/commit/663a7de4def3136494c0fe3debb288ae08ec80f0))
+- **finances:** split settings sidebar by accounts & transactions ([ce9a4ba](https://github.com/CycriLabs/eam-js/commit/ce9a4ba825103de435f0b6f1466c0347efc4fb6b))
+- **finances:** update route config for breadcrumbs ([78c5ca1](https://github.com/CycriLabs/eam-js/commit/78c5ca18c3500b2028031026b04ca7dcbab73741))
+- integrate command bar ([#180](https://github.com/CycriLabs/eam-js/issues/180)) ([861c698](https://github.com/CycriLabs/eam-js/commit/861c698368aaee9e011a52671938d6d1887c68b1))
+- **settings:** include rtl option in settings ([62f8c01](https://github.com/CycriLabs/eam-js/commit/62f8c01b53701166f3d1035aba7f3266cd8685ba))
+- **settings:** show route title in heading & improve navigation style ([4994b85](https://github.com/CycriLabs/eam-js/commit/4994b859ae62879a87e9d32ceba7da1d054e7b0e))
+
 # [0.20.0](https://github.com/CycriLabs/eam-js/compare/0.19.0...0.20.0) (2025-02-14)
 
 ### Bug Fixes
