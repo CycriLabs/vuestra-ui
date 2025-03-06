@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+} from '@angular/core';
 import {
   FormArray,
   FormControl,
@@ -9,7 +14,11 @@ import {
 import { MatButtonModule } from '@angular/material/button';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
@@ -32,6 +41,10 @@ import {
   CategoriesApiService,
 } from '@eam-js/finances/data-access';
 
+export interface CreateTransactionDialogData {
+  entity: AccountDto | null;
+}
+
 @Component({
   imports: [
     ReactiveFormsModule,
@@ -53,7 +66,8 @@ export class CreateTransactionDialogComponent {
   #accountsService = inject(AccountsApiService);
   #categoriesService = inject(CategoriesApiService);
   #service = inject(AccountTransactionsApiService);
-  #dialogRef = inject(MatDialogRef<CreateTransactionDialogComponent>);
+  #dialogRef = inject(MatDialogRef<CreateTransactionDialogComponent, boolean>);
+  #data = inject<CreateTransactionDialogData>(MAT_DIALOG_DATA);
 
   accountLoader: DataLoader<AccountDto> = params =>
     this.#accountsService.read(params);
@@ -94,26 +108,35 @@ export class CreateTransactionDialogComponent {
     items: new FormArray([]),
   });
 
+  constructor() {
+    effect(() => {
+      if (this.#data) {
+        this.formGroup.patchValue({
+          account: this.#data.entity,
+        });
+      }
+    });
+  }
+
   onCreate() {
-    if (this.formGroup.invalid) {
+    const { account, ...payload } = this.formGroup.getRawValue();
+    if (this.formGroup.invalid || !account) {
       this.formGroup.markAllAsTouched();
       return;
     }
 
-    const { account, ...payload } = this.formGroup.getRawValue();
-
     this.#service
       .create(
-        account!.id,
+        account.id,
         createPayload({
           ...payload,
           categoryId: payload.category?.id ?? null,
         })
       )
-      .subscribe(() => this.#dialogRef.close());
+      .subscribe(() => this.#dialogRef.close(true));
   }
 
   onCancel() {
-    this.#dialogRef.close();
+    this.#dialogRef.close(false);
   }
 }

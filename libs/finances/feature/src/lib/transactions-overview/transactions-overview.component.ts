@@ -12,9 +12,13 @@ import { PageEvent } from '@angular/material/paginator';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SidepanelComponent } from '@eam-js/components/sidepanel';
 import { TransactionDto } from '@eam-js/finances/api';
+import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../accounts.store';
 import { CreateReceiptTransactionDialogComponent } from '../create-receipt-transaction-dialog/create-receipt-transaction-dialog.component';
-import { CreateTransactionDialogComponent } from '../create-transaction-dialog/create-transaction-dialog.component';
+import {
+  CreateTransactionDialogComponent,
+  CreateTransactionDialogData,
+} from '../create-transaction-dialog/create-transaction-dialog.component';
 import { FinancesShellActionBarComponent } from '../finances-shell/finances-shell-action-bar.component';
 import { DateRangeFilterComponent } from '../ui/date-range-filter/date-range-filter.component';
 import { TransactionDetailsComponent } from './transaction-details/transaction-details.component';
@@ -48,6 +52,8 @@ export class TransactionsOverviewComponent {
   #store = inject(TransactionsStore);
 
   accounts = this.#accountsStore.accounts;
+  entity = this.#accountsStore.selectedAccount;
+
   totalCount = this.#store.totalCount;
   startDate = this.#store.range.start;
   endDate = this.#store.range.end;
@@ -57,14 +63,17 @@ export class TransactionsOverviewComponent {
 
   addTransaction() {
     this.#dialogService
-      .open<CreateTransactionDialogComponent>(
+      .open<
         CreateTransactionDialogComponent,
-        {
-          width: '500px',
-          disableClose: true,
-        }
-      )
+        CreateTransactionDialogData,
+        boolean
+      >(CreateTransactionDialogComponent, {
+        width: '500px',
+        disableClose: true,
+        data: { entity: this.entity() },
+      })
       .afterClosed()
+      .pipe(truthy())
       .subscribe(() => this.#store.load({}));
   }
 
