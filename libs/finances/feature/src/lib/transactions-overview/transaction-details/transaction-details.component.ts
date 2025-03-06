@@ -6,7 +6,6 @@ import {
   input,
   output,
 } from '@angular/core';
-
 import { rxResource } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatIconButton } from '@angular/material/button';
@@ -25,7 +24,7 @@ import {
   TransactionTypeNames,
 } from '@eam-js/finances/api';
 import { CategoriesApiService } from '@eam-js/finances/data-access';
-import { TransactionAmountComponent } from '../transaction-amount.component';
+import { TransactionAmountComponent } from '../../ui/transaction-amount/transaction-amount.component';
 
 @Component({
   imports: [

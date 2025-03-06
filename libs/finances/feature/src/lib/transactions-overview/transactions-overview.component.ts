@@ -21,8 +21,8 @@ import {
 } from '../create-transaction-dialog/create-transaction-dialog.component';
 import { FinancesShellActionBarComponent } from '../finances-shell/finances-shell-action-bar.component';
 import { DateRangeFilterComponent } from '../ui/date-range-filter/date-range-filter.component';
+import { TransactionListComponent } from '../ui/transaction-list/transaction-list.component';
 import { TransactionDetailsComponent } from './transaction-details/transaction-details.component';
-import { TransactionListComponent } from './transaction-list/transaction-list.component';
 import { TransactionsStore } from './transactions.store';
 
 @Component({
