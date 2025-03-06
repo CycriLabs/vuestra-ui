@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ChartConfig } from './chart-config';
-import { ChartData, DataPoint } from './chart-data';
+import { ChartData, ScaledDataPoint } from './chart-data';
 
 @Component({
   imports: [DatePipe],
@@ -113,10 +113,11 @@ export class ChartComponent {
     return yAxisTicks;
   });
 
-  scaledPoints = computed(() =>
+  scaledPoints = computed<ScaledDataPoint[]>(() =>
     this.chartData().map(point => ({
       x: this.scale().xScale(point.x),
       y: this.scale().yScale(point.y),
+      origin: point,
     }))
   );
   pathData = computed(() =>
@@ -139,7 +140,7 @@ export class ChartComponent {
   showCrosshair = signal(false);
   mousePosition = signal({ x: 0, y: 0 });
 
-  highlightedPoint = signal<DataPoint | null>(null);
+  highlightedPoint = signal<ScaledDataPoint | null>(null);
 
   /**
    * Calculate x & y coordinates of the mouse pointer relative to the SVG element.
@@ -307,7 +308,7 @@ export class ChartComponent {
     const { x } = this.mousePosition();
 
     // Find the closest point
-    let closestPoint: DataPoint | null = null;
+    let closestPoint: ScaledDataPoint | null = null;
     let minDistance = Infinity;
 
     this.scaledPoints().forEach(point => {

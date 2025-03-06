@@ -178,7 +178,7 @@
       <rect
         x="0"
         y="0"
-        width="120"
+        width="150"
         height="50"
         rx="5"
         ry="5"
@@ -187,10 +187,10 @@
         stroke-width="1"
       ></rect>
       <text x="10" y="20" font-size="12" font-weight="bold">
-        X: {{ highlightedPoint.x.toFixed(2) }}
+        X: {{ highlightedPoint.origin.x | date }}
       </text>
       <text x="10" y="40" font-size="12">
-        Y: {{ highlightedPoint.y.toFixed(2) }}
+        Y: {{ highlightedPoint.origin.y }}
       </text>
     </g>
   }

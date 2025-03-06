@@ -33,3 +33,22 @@ export interface ChartData {
    */
   data: DataPoint[];
 }
+
+/**
+ * A single data point that has been scaled to fit into the chart.
+ * Internal use only.
+ */
+export interface ScaledDataPoint {
+  /**
+   * X coordinate of the data point. This is usually a timestamp.
+   */
+  x: number;
+  /**
+   * Y coordinate of the data point. This is usually a number.
+   */
+  y: number;
+  /**
+   * Original data point that was scaled to this point.
+   */
+  origin: DataPoint;
+}
