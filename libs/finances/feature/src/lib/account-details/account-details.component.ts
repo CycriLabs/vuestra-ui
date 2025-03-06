@@ -44,6 +44,7 @@ export class AccountDetailsComponent {
   #service = inject(AccountBalancesApiService);
 
   entity = this.#accountsStore.selectedAccount;
+  selectedAccountId = this.#accountsStore.selectedEntityId;
   range = signal({
     start: new Date(2025, 0, 1, 0, 0, 0, 0),
     end: new Date(2025, 2, 31, 23, 59, 59, 999),
@@ -51,7 +52,7 @@ export class AccountDetailsComponent {
 
   data = rxResource({
     request: () => ({
-      id: this.entity()?.id,
+      id: this.selectedAccountId(),
       range: this.range(),
     }),
     loader: ({ request }) =>
