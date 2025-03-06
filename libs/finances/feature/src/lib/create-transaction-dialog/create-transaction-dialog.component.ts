@@ -101,7 +101,7 @@ export class CreateTransactionDialogComponent {
       validators: Validators.required,
       nonNullable: true,
     }),
-    issueDate: new FormControl<string>('', {
+    issueDate: new FormControl<Date>(new Date(), {
       validators: Validators.required,
       nonNullable: true,
     }),
@@ -130,6 +130,7 @@ export class CreateTransactionDialogComponent {
         account.id,
         createPayload({
           ...payload,
+          issueDate: payload.issueDate.toISOString(),
           categoryId: payload.category?.id ?? null,
         })
       )
