@@ -26,9 +26,9 @@ import { ChartService } from './chart.service';
       <svg:g
         [attr.transform]="
           'translate(' +
-          (highlightedPoint.x + 10) +
+          (mousePosition().x + 10) +
           ',' +
-          (highlightedPoint.y - 10) +
+          (mousePosition().y - 10) +
           ')'
         "
       >
@@ -56,6 +56,7 @@ import { ChartService } from './chart.service';
 export class ChartDataPointHighlightComponent {
   #chartService = inject(ChartService);
 
+  mousePosition = this.#chartService.mousePosition;
   highlightedPoint = signal<ScaledDataPoint | null>(null);
 
   constructor() {
