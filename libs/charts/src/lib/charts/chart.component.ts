@@ -117,7 +117,6 @@ export class ChartComponent {
     this.chartData().map(point => ({
       x: this.scale().xScale(point.x),
       y: this.scale().yScale(point.y),
-      id: point.id,
     }))
   );
   pathData = computed(() =>

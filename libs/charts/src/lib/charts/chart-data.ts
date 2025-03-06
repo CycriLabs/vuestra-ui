@@ -3,7 +3,6 @@
  * be e.g. connected by a line.
  */
 export interface DataPoint {
-  id: string;
   /**
    * X coordinate of the data point. This is usually a timestamp.
    */

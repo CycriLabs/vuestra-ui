@@ -149,7 +149,7 @@
   ></path>
 
   <!-- Data points -->
-  @for (point of scaledPoints(); track point.id) {
+  @for (point of scaledPoints(); track point.x) {
     <circle
       [attr.cx]="point.x"
       [attr.cy]="point.y"
