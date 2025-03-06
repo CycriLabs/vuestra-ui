@@ -10,10 +10,9 @@ export class AppTitleStrategy extends TitleStrategy {
 
   override updateTitle(routerState: RouterStateSnapshot) {
     const routeTitle = this.buildTitle(routerState);
-    const title =
-      routeTitle !== undefined
-        ? `${routeTitle} - ${DEFAULT_APP_TITLE}`
-        : DEFAULT_APP_TITLE;
+    const title = routeTitle
+      ? `${routeTitle} - ${DEFAULT_APP_TITLE}`
+      : DEFAULT_APP_TITLE;
     this.#title.setTitle(title);
   }
 }
