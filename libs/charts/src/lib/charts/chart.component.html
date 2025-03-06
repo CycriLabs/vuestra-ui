@@ -1,14 +1,5 @@
-<svg
-  #chart
-  [attr.width]="width()"
-  [attr.height]="height()"
-  (mousedown)="onMouseDown($event)"
-  (mousemove)="onMouseMove($event)"
-  (mouseup)="onMouseUp($event)"
-  (mouseenter)="onMouseEnter()"
-  (mouseleave)="onMouseLeave()"
->
-  @if (config().background) {
+<svg #chart [attr.width]="width()" [attr.height]="height()">
+  @if (config().enableBackground) {
     <rect
       [attr.width]="width()"
       [attr.height]="height()"
@@ -16,106 +7,50 @@
     ></rect>
   }
 
-  @if (config().showCrosshair && showCrosshair()) {
-    <line
-      [attr.x1]="0"
-      [attr.y1]="mousePosition().y"
-      [attr.x2]="width()"
-      [attr.y2]="mousePosition().y"
-      stroke="rgba(80, 80, 80, 0.6)"
-      stroke-width="1"
-      stroke-dasharray="5,5"
-    ></line>
-    <line
-      [attr.x1]="mousePosition().x"
-      [attr.y1]="0"
-      [attr.x2]="mousePosition().x"
-      [attr.y2]="height()"
-      stroke="rgba(80, 80, 80, 0.6)"
-      stroke-width="1"
-      stroke-dasharray="5,5"
-    ></line>
+  @if (config().enableCrosshair) {
+    <g eamcChartCrosshair></g>
   }
 
-  <!-- Selection Rectangle -->
-  @if (selecting()) {
-    <rect
-      [attr.x]="selectionRect().x"
-      [attr.y]="selectionRect().y"
-      [attr.width]="selectionRect().width"
-      [attr.height]="selectionRect().height"
-      fill="rgba(120, 170, 250, 0.2)"
-      stroke="rgba(70, 130, 230, 0.8)"
-      stroke-width="1"
-      stroke-dasharray="5,5"
-    ></rect>
-  }
+  <!-- Selection Rectangle Zoom -->
+  <g eamcChartZoom></g>
 
   <!-- Grid lines -->
-  <g>
-    <!-- Vertical grid lines -->
-    @if (config().showXGrid) {
-      @for (tick of xAxisTicks(); track tick.id) {
-        <line
-          [attr.x1]="tick.x"
-          [attr.y1]="margin.top"
-          [attr.x2]="tick.x"
-          [attr.y2]="height() - margin.bottom"
-          stroke="#e0e0e0"
-          stroke-width="1"
-          stroke-dasharray="3,3"
-        ></line>
-      }
-    }
-
-    <!-- Horizontal grid lines -->
-    @if (config().showYGrid) {
-      @for (tick of yAxisTicks(); track tick.id) {
-        <line
-          [attr.x1]="margin.left"
-          [attr.y1]="tick.y"
-          [attr.x2]="width() - margin.right"
-          [attr.y2]="tick.y"
-          stroke="#e0e0e0"
-          stroke-width="1"
-          stroke-dasharray="3,3"
-        ></line>
-      }
-    }
-  </g>
+  @if (config().enableXGrid || config().enableYGrid) {
+    <g eamcChartGrid></g>
+  }
 
   <!-- Axes -->
   <g>
     <!-- x-axis -->
-    @if (config().showXAxis) {
+    @if (config().enableXAxis) {
       <line
-        [attr.x1]="margin.left"
-        [attr.y1]="height() - margin.bottom"
-        [attr.x2]="width() - margin.right"
-        [attr.y2]="height() - margin.bottom"
+        [attr.x1]="config().padding.left"
+        [attr.y1]="height() - config().padding.bottom"
+        [attr.x2]="width() - config().padding.right"
+        [attr.y2]="height() - config().padding.bottom"
         stroke="#000000"
         stroke-width="1"
       ></line>
     }
 
     <!-- y-axis -->
-    @if (config().showYAxis) {
+    @if (config().enableYAxis) {
       <line
-        [attr.x1]="margin.left"
-        [attr.y1]="margin.top"
-        [attr.x2]="margin.left"
-        [attr.y2]="height() - margin.bottom"
+        [attr.x1]="config().padding.left"
+        [attr.y1]="config().padding.top"
+        [attr.x2]="config().padding.left"
+        [attr.y2]="height() - config().padding.bottom"
         stroke="#000000"
         stroke-width="1"
       ></line>
     }
 
     <!-- X axis labels -->
-    @if (config().showXAxisTicks) {
+    @if (config().enableXAxisTicks) {
       @for (tick of xAxisTicks(); track tick.id) {
         <text
           [attr.x]="tick.x"
-          [attr.y]="height() - margin.bottom + 20"
+          [attr.y]="tick.y"
           text-anchor="middle"
           font-size="12"
         >
@@ -125,7 +60,7 @@
     }
 
     <!-- Y axis labels -->
-    @if (config().showYAxisTicks) {
+    @if (config().enableYAxisTicks) {
       @for (tick of yAxisTicks(); track tick.id) {
         <text
           [attr.x]="tick.x"
@@ -153,45 +88,11 @@
     <circle
       [attr.cx]="point.x"
       [attr.cy]="point.y"
-      [attr.fill]="
-        highlightedPoint()?.x === point.x
-          ? '#ff6b6b'
-          : data()[0].color || '#2196F3'
-      "
-      [attr.stroke]="highlightedPoint()?.x === point.x ? '#ff6b6b' : 'none'"
-      [attr.stroke-width]="highlightedPoint()?.x === point.x ? 2 : 0"
+      [attr.fill]="data()[0].color || '#2196F3'"
       r="3"
     ></circle>
   }
 
-  <!-- Tooltip -->
-  @if (highlightedPoint(); as highlightedPoint) {
-    <g
-      [attr.transform]="
-        'translate(' +
-        (highlightedPoint.x + 10) +
-        ',' +
-        (highlightedPoint.y - 10) +
-        ')'
-      "
-    >
-      <rect
-        x="0"
-        y="0"
-        width="150"
-        height="50"
-        rx="5"
-        ry="5"
-        fill="white"
-        stroke="#3498db"
-        stroke-width="1"
-      ></rect>
-      <text x="10" y="20" font-size="12" font-weight="bold">
-        X: {{ highlightedPoint.origin.x | date }}
-      </text>
-      <text x="10" y="40" font-size="12">
-        Y: {{ highlightedPoint.origin.y }}
-      </text>
-    </g>
-  }
+  <!-- Highlighted Point -->
+  <g eamcChartDataPointHighlight></g>
 </svg>

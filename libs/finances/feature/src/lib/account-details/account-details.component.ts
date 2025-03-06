@@ -71,13 +71,6 @@ export class AccountDetailsComponent {
   chartHeight = signal<number>(300);
   chartConfig = signal<ChartConfig>({
     type: 'line',
-    showCrosshair: true,
-    showXGrid: true,
-    showYGrid: true,
-    showXAxis: true,
-    showYAxis: true,
-    showXAxisTicks: true,
-    showYAxisTicks: true,
   });
 
   chartData = computed<ChartData[]>(() => [
