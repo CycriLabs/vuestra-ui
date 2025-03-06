@@ -18,5 +18,7 @@ export class AccountsApi {
   static readonly query = {
     base: () => AccountsApi.builder.query().build(),
     account: (id: string) => AccountsApi.builder.query().build(id),
+    transactionsData: (accountId: string) =>
+      AccountsApi.builder.command().build(`${accountId}/transactions/data`),
   };
 }

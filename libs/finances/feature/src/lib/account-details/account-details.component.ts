@@ -67,6 +67,7 @@ export class AccountDetailsComponent {
   });
 
   chartWidth = signal<number>(800);
+  chartHeight = signal<number>(300);
   chartConfig = signal<ChartConfig>({
     type: 'line',
     showCrosshair: true,

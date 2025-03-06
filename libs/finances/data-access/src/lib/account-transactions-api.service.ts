@@ -1,9 +1,11 @@
+import { HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { HttpClientService } from '@eam-js/core/http';
+import { CollectionDto, HttpClientService } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
   AccountsApi,
   CreateTransactionDto,
+  DataPointDto,
   TransactionDto,
 } from '@eam-js/finances/api';
 import { map, Observable } from 'rxjs';
@@ -32,5 +34,17 @@ export class AccountTransactionsApiService {
         ProcessResponseDto<TransactionDto>
       >(AccountsApi.command.receiptTransactions(accountId), payload)
       .pipe(map(response => response.data));
+  }
+
+  readData(
+    accountId: string,
+    params: HttpParams
+  ): Observable<CollectionDto<DataPointDto>> {
+    return this.http.get<CollectionDto<DataPointDto>>(
+      AccountsApi.query.transactionsData(accountId),
+      {
+        params,
+      }
+    );
   }
 }
