@@ -81,9 +81,8 @@ export class AccountDetailsComponent {
   chartData = computed<ChartData[]>(() => [
     {
       data: (this.data.value()?.data || []).map(d => ({
-        x: new Date(d.issueDate).getTime(),
-        y: d.balance,
-        id: d.id,
+        x: new Date(d.date).getTime(),
+        y: d.value,
       })),
     },
   ]);

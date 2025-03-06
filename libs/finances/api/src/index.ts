@@ -1,5 +1,4 @@
 export type { AccountDto } from './lib/account';
-export type { AccountBalanceEntryDto } from './lib/account-balance-entry';
 export { AccountBalancesApi } from './lib/account-balances-api';
 export { AccountStatus, AccountStatusNames } from './lib/account-status';
 export { AccountsApi } from './lib/accounts-api';
@@ -14,6 +13,7 @@ export type {
   CreateTransactionDto,
   CreateTransactionItemDto,
 } from './lib/create-transaction';
+export type { DataPointDto } from './lib/data-point';
 export type { InstitutionDto } from './lib/institution';
 export { InstitutionType, InstitutionTypeNames } from './lib/institution-type';
 export { InstitutionsApi } from './lib/institutions-api';
