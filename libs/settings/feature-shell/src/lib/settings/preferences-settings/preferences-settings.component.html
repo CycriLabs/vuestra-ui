@@ -1,0 +1,18 @@
+<h2 class="mat-h2 mb-0">
+  {{ 'settings.preferences.language-and-region' | transloco }}
+</h2>
+
+<mat-divider class="mb-3"></mat-divider>
+
+<div class="d-flex align-items-center p-3 gap-3">
+  <mat-icon>translate</mat-icon>
+  <eamx-select
+    class="flex-grow-1"
+    placeholder="Language"
+    bindLabel="displayName"
+    bindValue="name"
+    [items]="languages"
+    [ngModel]="language"
+    (ngModelChange)="onLanguageSelect($event)"
+  ></eamx-select>
+</div>

@@ -1,7 +1,16 @@
 <mat-list>
+  <div mat-subheader class="d-flex align-items-center gap-2">
+    <span class="text-uppercase text-small-strong">General</span>
+    <div class="w-100 h-px divider"></div>
+  </div>
+
   <mat-list-item>
     <mat-icon matListItemIcon>person</mat-icon>
     <a [routerLink]="['public-profile']">Public profile</a>
+  </mat-list-item>
+  <mat-list-item>
+    <mat-icon matListItemIcon>language</mat-icon>
+    <a [routerLink]="['preferences']">Preferences</a>
   </mat-list-item>
   <mat-list-item>
     <mat-icon matListItemIcon>style</mat-icon>
