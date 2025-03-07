@@ -1,0 +1,144 @@
+import { HttpParams } from '@angular/common/http';
+import { computed, inject } from '@angular/core';
+import {
+  withCallStatus,
+  withSyncToRouteQueryParams,
+} from '@eam-js/core/data-access';
+import { HttpError } from '@eam-js/core/http';
+import { TransactionDto } from '@eam-js/finances/api';
+import { AccountTransactionsApiService } from '@eam-js/finances/data-access';
+import { indicate } from '@eam-js/utilities/rxjs';
+import { tapResponse } from '@ngrx/operators';
+import {
+  patchState,
+  signalStore,
+  signalStoreFeature,
+  withComputed,
+  withHooks,
+  withMethods,
+  withState,
+} from '@ngrx/signals';
+import {
+  SelectEntityId,
+  setAllEntities,
+  withEntities,
+} from '@ngrx/signals/entities';
+import { rxMethod } from '@ngrx/signals/rxjs-interop';
+import { pipe, switchMap, tap } from 'rxjs';
+import { AccountsStore } from '../accounts.store';
+
+function withDateRangeFilter() {
+  return signalStoreFeature(
+    withState(() => ({
+      range: {
+        start: new Date(2025, 0, 1, 0, 0, 0, 0),
+        end: new Date(2025, 2, 31, 23, 59, 59, 999),
+      },
+    })),
+    withMethods(store => ({
+      setRange: (start: Date, end: Date) =>
+        patchState(store, () => ({ range: { start, end } })),
+    }))
+  );
+}
+
+interface Criteria {
+  accountId: string;
+  startDate: string;
+  endDate: string;
+  $top?: number;
+  $skip?: number;
+}
+
+interface State {
+  totalCount: number;
+  selectedTransactionId: string | null;
+}
+
+const initialState: State = {
+  totalCount: 0,
+  selectedTransactionId: null,
+};
+
+const selectId: SelectEntityId<TransactionDto> = transaction => transaction.id;
+
+export const AccountDetailsStore = signalStore(
+  withEntities<TransactionDto>(),
+  withState<State>(initialState),
+  withCallStatus({ initialValue: 'loading' }),
+  withSyncToRouteQueryParams({
+    mappers: [
+      {
+        queryParamsToState: (query, store) => {
+          patchState(store, () => ({
+            selectedTransactionId: query.transaction,
+          }));
+        },
+        stateToQueryParams: store =>
+          computed(() => ({ transaction: store.selectedTransactionId() })),
+      },
+    ],
+  }),
+  withDateRangeFilter(),
+  withComputed((store, accountsStore = inject(AccountsStore)) => ({
+    selectedTransaction: computed(() =>
+      store.selectedTransactionId()
+        ? store.entityMap()[store.selectedTransactionId()!]
+        : null
+    ),
+    criteria: computed(() => ({
+      accountId: accountsStore.selectedEntityId(),
+      startDate: store.range().start.toISOString().slice(0, -1),
+      endDate: store.range().end.toISOString().slice(0, -1),
+    })),
+  })),
+  withMethods((store, service = inject(AccountTransactionsApiService)) => ({
+    selectTransaction: (transaction: TransactionDto) =>
+      patchState(store, state => ({
+        selectedTransactionId:
+          state.selectedTransactionId !== transaction.id
+            ? transaction.id
+            : null,
+      })),
+    deselectTransaction: () =>
+      patchState(store, () => ({ selectedTransactionId: null })),
+    load: rxMethod<Criteria>(
+      pipe(
+        tap(({ accountId }) => console.log(accountId)),
+        switchMap(({ accountId, $skip, $top }) =>
+          service
+            .read(
+              accountId,
+              new HttpParams({
+                fromObject: {
+                  startDate: store.range().start.toISOString().slice(0, -1),
+                  endDate: store.range().end.toISOString().slice(0, -1),
+                },
+              }),
+              { $skip, $top }
+            )
+            .pipe(
+              indicate(indicator => (indicator ? store.setLoading() : void 0)),
+              tapResponse({
+                next: transactions =>
+                  patchState(
+                    store,
+                    setAllEntities(transactions.data, { selectId }),
+                    {
+                      totalCount: transactions.meta.totalCount,
+                      callStatus: 'loaded',
+                    }
+                  ),
+                error: (error: HttpError) => store.setError(error.message),
+              })
+            )
+        )
+      )
+    ),
+  })),
+  withHooks({
+    onInit: store => {
+      store.load(store.criteria);
+    },
+  })
+);

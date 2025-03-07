@@ -11,6 +11,7 @@ import { MatButton, MatMiniFabButton } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
+import { PageEvent } from '@angular/material/paginator';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
@@ -24,6 +25,8 @@ import {
 } from '../create-transaction-dialog/create-transaction-dialog.component';
 import { FinancesShellActionBarComponent } from '../finances-shell/finances-shell-action-bar.component';
 import { DateRangeFilterComponent } from '../ui/date-range-filter/date-range-filter.component';
+import { TransactionListComponent } from '../ui/transaction-list/transaction-list.component';
+import { AccountDetailsStore } from './account-details.store';
 
 @Component({
   imports: [
@@ -37,22 +40,27 @@ import { DateRangeFilterComponent } from '../ui/date-range-filter/date-range-fil
     FinancesShellActionBarComponent,
     ResizeObserverDirective,
     DateRangeFilterComponent,
+    TransactionListComponent,
   ],
   selector: 'account-details',
   templateUrl: './account-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [AccountDetailsStore],
 })
 export class AccountDetailsComponent {
   #dialogService = inject(MatDialog);
   #accountsStore = inject(AccountsStore);
+  #store = inject(AccountDetailsStore);
   #service = inject(AccountBalancesApiService);
 
   entity = this.#accountsStore.selectedAccount;
   selectedAccountId = this.#accountsStore.selectedEntityId;
-  range = signal({
-    start: new Date(2025, 0, 1, 0, 0, 0, 0),
-    end: new Date(2025, 2, 31, 23, 59, 59, 999),
-  });
+
+  totalCount = this.#store.totalCount;
+  startDate = this.#store.range.start;
+  endDate = this.#store.range.end;
+  transactions = this.#store.entities;
+  range = this.#store.range;
 
   data = rxResource({
     request: () => ({
@@ -116,10 +124,18 @@ export class AccountDetailsComponent {
   }
 
   refresh() {
+    this.#store.load(this.#store.criteria());
     this.data.reload();
   }
 
-  setDateRange({ start, end }: { start: Date; end: Date }) {
-    this.range.set({ start, end });
+  setDateRange($event: { start: Date; end: Date }) {
+    this.#store.setRange($event.start, $event.end);
+  }
+
+  selectPage($event: PageEvent) {
+    // this.#store.load({
+    //   $top: $event.pageSize,
+    //   $skip: $event.pageIndex * $event.pageSize,
+    // });
   }
 }

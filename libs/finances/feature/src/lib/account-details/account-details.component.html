@@ -33,7 +33,7 @@
   />
 </div>
 
-<mat-card appearance="outlined">
+<mat-card appearance="outlined" class="mb-3">
   <mat-card-content class="d-flex flex-column">
     <eamc-chart
       eamxResizeObserver
@@ -43,5 +43,17 @@
       [height]="chartHeight()"
       (widthChanged)="chartWidth.set($event)"
     />
+  </mat-card-content>
+</mat-card>
+
+<mat-card appearance="outlined">
+  <mat-card-content class="d-flex flex-column">
+    <transaction-list [transactions]="transactions()" [total]="totalCount()" />
+    <!-- <transaction-list
+  [transactions]="transactions()"
+  [total]="totalCount()"
+  (selectPage)="selectPage($event)"
+  (selectTransaction)="selectTransaction($event)"
+/> -->
   </mat-card-content>
 </mat-card>

@@ -1,6 +1,10 @@
 import { HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { CollectionDto, HttpClientService } from '@eam-js/core/http';
+import {
+  CollectionDto,
+  CollectionRequestDto,
+  HttpClientService,
+} from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
   AccountsApi,
@@ -23,6 +27,20 @@ export class AccountTransactionsApiService {
         ProcessResponseDto<TransactionDto>
       >(AccountsApi.command.transactions(accountId), payload)
       .pipe(map(response => response.data));
+  }
+
+  read(
+    accountId: string,
+    params: HttpParams,
+    collectionParams: CollectionRequestDto
+  ): Observable<CollectionDto<TransactionDto>> {
+    return this.http.get<CollectionDto<TransactionDto>>(
+      AccountsApi.query.transactions(accountId),
+      {
+        params,
+        collectionParams,
+      }
+    );
   }
 
   createReceipt(
