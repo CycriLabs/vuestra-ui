@@ -2,6 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
 import {
   actionSettingsChangeAutoNightMode,
+  actionSettingsChangeLanguage,
   actionSettingsChangeNightTheme,
   actionSettingsChangeTheme,
   actionToggleRtl,
@@ -28,5 +29,9 @@ export class SettingsFacade {
 
   toggleRtl(rtl: boolean) {
     this.#store.dispatch(actionToggleRtl({ rtl }));
+  }
+
+  selectLanguage(language: string) {
+    this.#store.dispatch(actionSettingsChangeLanguage({ language }));
   }
 }

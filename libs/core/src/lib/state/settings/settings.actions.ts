@@ -21,6 +21,11 @@ export const actionToggleRtl = createAction(
   props<{ rtl: boolean }>()
 );
 
+export const actionSettingsChangeLanguage = createAction(
+  '[Settings] Change Language',
+  props<{ language: string }>()
+);
+
 export const actionReloadSettings = createAction(
   '[Settings] Reload Settings',
   props<{ settings: SettingsState }>()

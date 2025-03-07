@@ -2,6 +2,7 @@ import { createFeature, createReducer, on } from '@ngrx/store';
 import {
   actionReloadSettings,
   actionSettingsChangeAutoNightMode,
+  actionSettingsChangeLanguage,
   actionSettingsChangeNightTheme,
   actionSettingsChangeTheme,
   actionToggleRtl,
@@ -12,6 +13,7 @@ export interface SettingsState {
   autoNightMode: boolean;
   nightTheme: string;
   rtl: boolean;
+  language: string;
 }
 
 export const initialState: SettingsState = {
@@ -19,6 +21,7 @@ export const initialState: SettingsState = {
   autoNightMode: false,
   nightTheme: '',
   rtl: false,
+  language: 'en',
 };
 
 const feature = createFeature({
@@ -58,6 +61,13 @@ const feature = createFeature({
       (state, action): SettingsState => ({
         ...state,
         rtl: action.rtl,
+      })
+    ),
+    on(
+      actionSettingsChangeLanguage,
+      (state, action): SettingsState => ({
+        ...state,
+        language: action.language,
       })
     )
   ),

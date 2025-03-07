@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
 import { defined } from '@eam-js/utilities/rxjs';
+import { TranslocoService } from '@jsverse/transloco';
 import {
   Actions,
   ROOT_EFFECTS_INIT,
@@ -16,6 +17,7 @@ import { StyleManager } from '../../theming/style-manager.service';
 import {
   actionReloadSettings,
   actionSettingsChangeAutoNightMode,
+  actionSettingsChangeLanguage,
   actionSettingsChangeNightTheme,
   actionSettingsChangeTheme,
   actionToggleRtl,
@@ -30,6 +32,7 @@ export class SettingsEffects {
   readonly #localStorageService = inject(LocalStorageService);
   readonly #themeManagerService = inject(ThemeManagerService);
   readonly #styleManager = inject(StyleManager);
+  readonly #transloco = inject(TranslocoService);
   readonly #currentDateFactory = inject(CURRENT_DATE_FACTORY);
 
   loadSettings$ = createEffect(() =>
@@ -50,7 +53,8 @@ export class SettingsEffects {
           actionSettingsChangeAutoNightMode,
           actionSettingsChangeTheme,
           actionSettingsChangeNightTheme,
-          actionToggleRtl
+          actionToggleRtl,
+          actionSettingsChangeLanguage
         ),
         concatLatestFrom(() => this.#store.select(selectSettingsState)),
         tap(([, settings]) =>
@@ -79,6 +83,16 @@ export class SettingsEffects {
         ofType(actionToggleRtl, actionReloadSettings),
         concatLatestFrom(() => this.#store.select(selectSettingsState)),
         tap(([, settings]) => this.#styleManager.toggleRtl(settings.rtl))
+      ),
+    { dispatch: false }
+  );
+
+  changeLanguage$ = createEffect(
+    () =>
+      this.#actions$.pipe(
+        ofType(actionSettingsChangeLanguage, actionReloadSettings),
+        concatLatestFrom(() => this.#store.select(selectSettingsState)),
+        tap(([, settings]) => this.#transloco.setActiveLang(settings.language))
       ),
     { dispatch: false }
   );
