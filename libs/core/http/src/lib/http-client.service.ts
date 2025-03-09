@@ -20,6 +20,7 @@ interface RequestOptions {
 }
 
 declare type JsonRequestOptions = RequestOptions & { responseType?: 'json' };
+declare type BinaryRequestOptions = RequestOptions & { responseType?: 'blob' };
 
 @Injectable()
 export class HttpClientService {
@@ -88,6 +89,8 @@ export class HttpClientService {
     return options;
   }
 
+  get<T>(endpoint: string, options?: BinaryRequestOptions): Observable<T>;
+  get<T>(endpoint: string, options?: JsonRequestOptions): Observable<T>;
   get<T>(endpoint: string, options?: RequestOptions): Observable<T> {
     return this.#http.get<T>(
       this.createUri(endpoint),
