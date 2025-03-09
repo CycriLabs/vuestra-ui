@@ -61,7 +61,9 @@
       <transaction-list
         [transactions]="transactions()"
         [total]="totalCount()"
-        (selectPage)="selectPage($event)"
+        [pageIndex]="pageIndex()"
+        [pageSize]="pageSize()"
+        (page)="onPage($event)"
         (selectTransaction)="selectTransaction($event)"
       />
     }

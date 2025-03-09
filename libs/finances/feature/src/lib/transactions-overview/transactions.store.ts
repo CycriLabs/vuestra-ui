@@ -1,8 +1,9 @@
 import { HttpParams } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
-import { toObservable } from '@angular/core/rxjs-interop';
 import {
   withCallStatus,
+  withDateRangeFilter,
+  withPagination,
   withSyncToRouteQueryParams,
 } from '@eam-js/core/data-access';
 import { HttpError } from '@eam-js/core/http';
@@ -13,7 +14,6 @@ import { tapResponse } from '@ngrx/operators';
 import {
   patchState,
   signalStore,
-  signalStoreFeature,
   withComputed,
   withHooks,
   withMethods,
@@ -27,19 +27,11 @@ import {
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { pipe, switchMap } from 'rxjs';
 
-function withDateRangeFilter() {
-  return signalStoreFeature(
-    withState(() => ({
-      range: {
-        start: new Date(2025, 0, 1, 0, 0, 0, 0),
-        end: new Date(2025, 2, 31, 23, 59, 59, 999),
-      },
-    })),
-    withMethods(store => ({
-      setRange: (start: Date, end: Date) =>
-        patchState(store, () => ({ range: { start, end } })),
-    }))
-  );
+interface Criteria {
+  startDate: string;
+  endDate: string;
+  $top: number;
+  $skip: number;
 }
 
 interface TransactionsOverviewState {
@@ -59,23 +51,38 @@ export const TransactionsStore = signalStore(
   withState<TransactionsOverviewState>(initialState),
   withCallStatus({ initialValue: 'loading' }),
   withDateRangeFilter(),
+  withPagination(),
   withSyncToRouteQueryParams({
     mappers: [
       {
         queryParamsToState: (query, store) => {
           patchState(store, () => ({
             selectedTransactionId: query.transaction,
-            range: {
-              start: new Date(query.startDate),
-              end: new Date(query.endDate),
-            },
           }));
+
+          if (query.startDate && query.endDate) {
+            patchState(store, () => ({
+              range: {
+                start: new Date(query.startDate),
+                end: new Date(query.endDate),
+              },
+            }));
+          }
+
+          if (query.pageIndex && query.pageSize) {
+            patchState(store, () => ({
+              pageIndex: +query.pageIndex,
+              pageSize: +query.pageSize,
+            }));
+          }
         },
         stateToQueryParams: store =>
           computed(() => ({
             transaction: store.selectedTransactionId(),
             startDate: store.range().start.toISOString(),
             endDate: store.range().end.toISOString(),
+            pageIndex: store.pageIndex(),
+            pageSize: store.pageSize(),
           })),
       },
     ],
@@ -86,6 +93,12 @@ export const TransactionsStore = signalStore(
         ? store.entityMap()[store.selectedTransactionId()!]
         : null
     ),
+    criteria: computed(() => ({
+      startDate: store.range().start.toISOString().slice(0, -1),
+      endDate: store.range().end.toISOString().slice(0, -1),
+      $top: store.pageSize(),
+      $skip: store.pageIndex() * store.pageSize(),
+    })),
   })),
   withMethods((store, service = inject(TransactionsApiService)) => ({
     selectTransaction: (transaction: TransactionDto) =>
@@ -97,7 +110,7 @@ export const TransactionsStore = signalStore(
       })),
     deselectTransaction: () =>
       patchState(store, () => ({ selectedTransactionId: null })),
-    load: rxMethod<{ $top?: number; $skip?: number }>(
+    load: rxMethod<Criteria>(
       pipe(
         switchMap(({ $skip, $top }) =>
           service
@@ -131,7 +144,7 @@ export const TransactionsStore = signalStore(
   })),
   withHooks({
     onInit: store => {
-      toObservable(store.range).subscribe(() => store.load({}));
+      store.load(store.criteria);
     },
   })
 );

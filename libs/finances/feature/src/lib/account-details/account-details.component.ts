@@ -57,6 +57,8 @@ export class AccountDetailsComponent {
   selectedAccountId = this.#accountsStore.selectedEntityId;
 
   totalCount = this.#store.totalCount;
+  pageSize = this.#store.pageSize;
+  pageIndex = this.#store.pageIndex;
   startDate = this.#store.range.start;
   endDate = this.#store.range.end;
   transactions = this.#store.entities;
@@ -132,10 +134,7 @@ export class AccountDetailsComponent {
     this.#store.setRange($event.start, $event.end);
   }
 
-  selectPage($event: PageEvent) {
-    // this.#store.load({
-    //   $top: $event.pageSize,
-    //   $skip: $event.pageIndex * $event.pageSize,
-    // });
+  onPage($event: PageEvent) {
+    this.#store.setPage($event);
   }
 }
