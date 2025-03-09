@@ -55,6 +55,8 @@ export class TransactionsOverviewComponent {
   entity = this.#accountsStore.selectedAccount;
 
   totalCount = this.#store.totalCount;
+  pageIndex = this.#store.pageIndex;
+  pageSize = this.#store.pageSize;
   startDate = this.#store.range.start;
   endDate = this.#store.range.end;
   transactions = this.#store.entities;
@@ -74,7 +76,7 @@ export class TransactionsOverviewComponent {
       })
       .afterClosed()
       .pipe(truthy())
-      .subscribe(() => this.#store.load({}));
+      .subscribe(() => this.#store.load(this.#store.criteria()));
   }
 
   addReceipt() {
@@ -87,22 +89,19 @@ export class TransactionsOverviewComponent {
         }
       )
       .afterClosed()
-      .subscribe(() => this.#store.load({}));
+      .subscribe(() => this.#store.load(this.#store.criteria()));
   }
 
   refresh() {
-    this.#store.load({});
+    this.#store.load(this.#store.criteria());
   }
 
   setDateRange($event: { start: Date; end: Date }) {
     this.#store.setRange($event.start, $event.end);
   }
 
-  selectPage($event: PageEvent) {
-    this.#store.load({
-      $top: $event.pageSize,
-      $skip: $event.pageIndex * $event.pageSize,
-    });
+  onPage($event: PageEvent) {
+    this.#store.setPage($event);
   }
 
   selectTransaction(transaction: TransactionDto) {

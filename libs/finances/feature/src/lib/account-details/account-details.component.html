@@ -48,12 +48,12 @@
 
 <mat-card appearance="outlined">
   <mat-card-content class="d-flex flex-column">
-    <transaction-list [transactions]="transactions()" [total]="totalCount()" />
-    <!-- <transaction-list
-  [transactions]="transactions()"
-  [total]="totalCount()"
-  (selectPage)="selectPage($event)"
-  (selectTransaction)="selectTransaction($event)"
-/> -->
+    <transaction-list
+      [transactions]="transactions()"
+      [total]="totalCount()"
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      (page)="onPage($event)"
+    />
   </mat-card-content>
 </mat-card>

@@ -26,15 +26,17 @@ import { TransactionAmountComponent } from '../transaction-amount/transaction-am
 export class TransactionListComponent {
   transactions = input.required<TransactionDto[]>();
   total = input.required<number>();
+  pageSize = input.required<number>();
+  pageIndex = input.required<number>();
 
   selectTransaction = output<TransactionDto>();
-  selectPage = output<PageEvent>();
+  page = output<PageEvent>();
 
   onSelectTransaction(transaction: TransactionDto) {
     this.selectTransaction.emit(transaction);
   }
 
   onPage($event: PageEvent) {
-    this.selectPage.emit($event);
+    this.page.emit($event);
   }
 }
