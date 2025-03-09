@@ -102,4 +102,28 @@
       />
     </mat-form-field>
   }
+
+  <mat-divider class="mb-3" />
+
+  <h3>Attachments</h3>
+
+  <div class="d-flex flex-wrap">
+    @for (attachment of attachments.value(); track attachment.id) {
+      <div
+        aria-disabled="true"
+        class="d-flex flex-column align-items-center mr-3 mb-3 cursor-pointer"
+        (click)="download(attachment.id)"
+        (keyup.enter)="download(attachment.id)"
+      >
+        <mat-icon>attach_file</mat-icon>
+        <span class="text-small">{{ attachment.displayName }}</span>
+      </div>
+    }
+  </div>
+
+  @if (image()) {
+    <div class="d-flex justify-content-center">
+      <img [src]="image()" class="w-100" alt="Attachment" />
+    </div>
+  }
 </div>
