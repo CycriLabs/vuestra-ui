@@ -14,7 +14,7 @@ import {
   selector: 'finances-shell-action-bar',
   template: `
     <ng-template cdkPortal>
-      <ng-content></ng-content>
+      <ng-content />
     </ng-template>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

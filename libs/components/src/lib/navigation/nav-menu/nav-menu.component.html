@@ -13,6 +13,5 @@
     *ngFor="let node of filteredNodes$ | async"
     [node]="node"
     [selectedNodes]="(currentNode$ | async)?.nodes || []"
-  >
-  </eamx-nav-item>
+  />
 }

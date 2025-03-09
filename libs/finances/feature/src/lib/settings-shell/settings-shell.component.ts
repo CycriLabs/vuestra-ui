@@ -4,7 +4,7 @@ import { RouterOutlet } from '@angular/router';
 @Component({
   imports: [RouterOutlet],
   selector: 'finances-settings-shell',
-  template: `<router-outlet></router-outlet>`,
+  template: `<router-outlet />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsShellComponent {}

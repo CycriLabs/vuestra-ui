@@ -5,7 +5,7 @@
       shape="circle"
       [size]="'l'"
       [label]="(post()?.creator?.[0] | uppercase) || undefined"
-    ></eamx-avatar>
+    />
     <mat-card-title>
       <a [routerLink]="[post()?.slug]"> {{ post()?.title }}</a>
     </mat-card-title>

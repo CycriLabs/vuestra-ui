@@ -4,17 +4,14 @@
       class="d-block blog-post-header"
       [post]="post"
       [loading]="(loading$ | ngrxPush) || false"
-    ></post-header>
+    />
 
-    <post-card
-      [post]="post"
-      [loading]="(loading$ | ngrxPush) || false"
-    ></post-card>
+    <post-card [post]="post" [loading]="(loading$ | ngrxPush) || false" />
 
     <post-comments
       [post]="post"
       [comments]="(comments$ | ngrxPush) || []"
       (create)="createComment($event)"
-    ></post-comments>
+    />
   }
 </ng-container>

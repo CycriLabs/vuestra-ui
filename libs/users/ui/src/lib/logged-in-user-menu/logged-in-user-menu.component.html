@@ -3,7 +3,7 @@
     class="cursor-pointer"
     [user]="user()"
     [matMenuTriggerFor]="menu"
-  ></user-avatar>
+  />
 } @else {
   <button mat-icon-button (click)="signIn.emit()">
     <mat-icon>lock</mat-icon>
@@ -16,14 +16,14 @@
     <span>Profile</span>
   </button>
 
-  <mat-divider></mat-divider>
+  <mat-divider />
 
   <button mat-menu-item routerLink="settings">
     <mat-icon>settings</mat-icon>
     <span>Settings</span>
   </button>
 
-  <mat-divider></mat-divider>
+  <mat-divider />
 
   <button mat-menu-item (click)="signOut.emit()">
     <mat-icon>exit_to_app</mat-icon>

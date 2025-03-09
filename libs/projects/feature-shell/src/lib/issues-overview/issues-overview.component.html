@@ -1,6 +1,6 @@
 <eamx-heading>
   <eamx-heading-title>Issues</eamx-heading-title>
-  <eamx-breadcrumb></eamx-breadcrumb>
+  <eamx-breadcrumb />
   <eamx-heading-actions>
     <button mat-stroked-button color="primary" (click)="onCreate()">
       <mat-icon>create</mat-icon> Create
@@ -25,4 +25,4 @@
   [getRowId]="getRowId"
   (gridReady)="onGridReady($event)"
   (selectionChanged)="onSelectionChanged($event)"
-></eamx-data-grid>
+/>

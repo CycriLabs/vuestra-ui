@@ -97,9 +97,7 @@ export class KbarButtonComponent {
       @if (displaySearchDialog()) {
         <eamx-search-dialog (onClose)="closeSearchDialog()">
           @if (quickLinksTemplate()) {
-            <ng-container
-              [ngTemplateOutlet]="quickLinksTemplate()!"
-            ></ng-container>
+            <ng-container [ngTemplateOutlet]="quickLinksTemplate()!" />
           }
         </eamx-search-dialog>
       }
