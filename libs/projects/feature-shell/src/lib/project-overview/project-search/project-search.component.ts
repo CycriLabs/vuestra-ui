@@ -20,13 +20,13 @@ import { DebounceClickDirective } from '@eam-js/components/debounce-click';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectSearchComponent {
-  search = output<string>();
+  searchProjects = output<string>();
   refresh = output<string>();
 
   searchValue = new FormControl<string>('', { nonNullable: true });
 
   onSearch() {
-    this.search.emit(this.searchValue.value);
+    this.searchProjects.emit(this.searchValue.value);
   }
 
   onRefresh() {

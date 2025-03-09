@@ -10,7 +10,10 @@
 
 <mat-card class="m-3">
   <mat-card-content>
-    <project-search (search)="onSearch($event)" (refresh)="onRefresh($event)" />
+    <project-search
+      (searchProjects)="onSearch($event)"
+      (refresh)="onRefresh($event)"
+    />
     <project-list [view]="view$ | async" (delete)="onDelete($event)" />
   </mat-card-content>
 </mat-card>
