@@ -58,16 +58,25 @@ export const TransactionsStore = signalStore(
   withEntities<TransactionDto>(),
   withState<TransactionsOverviewState>(initialState),
   withCallStatus({ initialValue: 'loading' }),
+  withDateRangeFilter(),
   withSyncToRouteQueryParams({
     mappers: [
       {
         queryParamsToState: (query, store) => {
           patchState(store, () => ({
             selectedTransactionId: query.transaction,
+            range: {
+              start: new Date(query.startDate),
+              end: new Date(query.endDate),
+            },
           }));
         },
         stateToQueryParams: store =>
-          computed(() => ({ transaction: store.selectedTransactionId() })),
+          computed(() => ({
+            transaction: store.selectedTransactionId(),
+            startDate: store.range().start.toISOString(),
+            endDate: store.range().end.toISOString(),
+          })),
       },
     ],
   }),
@@ -78,7 +87,6 @@ export const TransactionsStore = signalStore(
         : null
     ),
   })),
-  withDateRangeFilter(),
   withMethods((store, service = inject(TransactionsApiService)) => ({
     selectTransaction: (transaction: TransactionDto) =>
       patchState(store, state => ({
