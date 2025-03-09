@@ -23,6 +23,10 @@
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "paths": {
+      "@eam-js/attachments/api": ["libs/attachments/api/src/index.ts"],
+      "@eam-js/attachments/data-access": [
+        "libs/attachments/data-access/src/index.ts"
+      ],
       "@eam-js/blog/api": ["libs/blog/api/src/index.ts"],
       "@eam-js/blog/data-access": ["libs/blog/data-access/src/index.ts"],
       "@eam-js/blog/feature-shell": ["libs/blog/feature-shell/src/index.ts"],
