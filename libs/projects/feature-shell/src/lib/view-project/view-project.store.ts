@@ -5,6 +5,7 @@ import { withCallStatus } from '@eam-js/core/data-access';
 import { HttpError } from '@eam-js/core/http';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
+import { injectParams } from '@eam-js/utilities/inject';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { tapResponse } from '@ngrx/operators';
 import {
@@ -15,7 +16,6 @@ import {
   withState,
 } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { injectParams } from 'ngxtension/inject-params';
 import { exhaustMap, pipe, switchMap, tap } from 'rxjs';
 import { PATH_PARAM_PROJECT_SLUG } from '../routes';
 

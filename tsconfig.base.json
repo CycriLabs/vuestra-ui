@@ -79,6 +79,7 @@
       "@eam-js/users/data-access": ["libs/users/data-access/src/index.ts"],
       "@eam-js/users/feature-shell": ["libs/users/feature-shell/src/index.ts"],
       "@eam-js/users/ui": ["libs/users/ui/src/index.ts"],
+      "@eam-js/utilities/inject": ["libs/utilities/inject/src/index.ts"],
       "@eam-js/utilities/rxjs": ["libs/utilities/rxjs/src/index.ts"]
     }
   },
