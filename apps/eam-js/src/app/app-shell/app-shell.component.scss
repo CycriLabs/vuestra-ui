@@ -1,19 +1,4 @@
-.app-toolbar {
-  .nav-link {
-    padding: 8px 16px;
-
-    &:focus {
-      border-radius: 4px;
-      outline: none;
-    }
-  }
-}
-
-.app-sidenav-container {
-  flex: 1;
-
-  mat-sidenav {
-    --mat-sidenav-container-shape: 0px;
-    width: 261px;
-  }
+.app-sidenav-container mat-sidenav {
+  --mat-sidenav-container-shape: 0px;
+  width: 261px;
 }

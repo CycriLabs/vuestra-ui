@@ -1,12 +1,10 @@
-<mat-toolbar class="app-toolbar">
+<mat-toolbar class="app-toolbar gap-2">
   <button mat-button class="hamburger" (click)="onToggleSidenav()">
     <mat-icon class="m-0">menu</mat-icon>
   </button>
 
   @if (isSideBySide()) {
-    <a class="nav-title nav-link" routerLink="/">
-      Enterprise Administration & Management
-    </a>
+    <a mat-button routerLink="/"> Enterprise Administration & Management </a>
   }
 
   <div class="flex-grow-1"></div>
@@ -45,12 +43,12 @@
         </div>
       </ng-template>
     </eamx-kbar>
-    <eamx-kbar-button class="mr-2" />
+    <eamx-kbar-button />
   } @placeholder {
     <eamx-skeleton class="mr-2" width="250px" />
   }
 
-  <a mat-button routerLink="blog" class="mr-2">Blog</a>
+  <a mat-button routerLink="blog">Blog</a>
 
   <logged-in-user-menu
     [user]="user()"
@@ -60,7 +58,7 @@
 </mat-toolbar>
 
 <mat-sidenav-container
-  class="app-sidenav-container"
+  class="app-sidenav-container flex-grow-1"
   (backdropClick)="onToggleSidenav()"
 >
   <mat-sidenav class="app-sidenav" [opened]="isSidenavOpen()" [mode]="mode()">
@@ -68,6 +66,6 @@
   </mat-sidenav>
 
   <mat-sidenav-content>
-    <router-outlet class="root-router-outlet" #o="outlet" />
+    <router-outlet class="root-router-outlet" />
   </mat-sidenav-content>
 </mat-sidenav-container>

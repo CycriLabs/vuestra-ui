@@ -12,10 +12,6 @@ $hamburgerShownMargin: 0 8px 0 0;
   left: 0;
   padding: 0 16px 0 0;
   z-index: 10;
-
-  .nav-link:focus {
-    background: rgba(c.$white, 0.15);
-  }
 }
 
 .hamburger.mdc-button {
