@@ -10,7 +10,6 @@ import { provideStore } from '@ngrx/store';
 import { storeDevtoolsProvider } from './build-specifics';
 import { CustomErrorHandler } from './errors/custom-error-handler.service';
 import { reducers } from './state/core.state';
-import { NavigationEffects } from './state/navigation/navigation.effects';
 import { SettingsEffects } from './state/settings/settings.effects';
 
 export function provideCore(): EnvironmentProviders {
@@ -29,7 +28,7 @@ export function provideCore(): EnvironmentProviders {
         strictActionTypeUniqueness: true,
       },
     }),
-    provideEffects([NavigationEffects, SettingsEffects]),
+    provideEffects([SettingsEffects]),
     storeDevtoolsProvider,
     provideRouterStore({
       routerState: RouterState.Minimal,
