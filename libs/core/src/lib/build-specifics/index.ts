@@ -1,14 +1,4 @@
-import {
-  StoreDevtoolsModule,
-  provideStoreDevtools,
-} from '@ngrx/store-devtools';
-
-export const storeDevtoolsModule = [
-  StoreDevtoolsModule.instrument({
-    name: 'Store DevTools',
-    logOnly: false,
-  }),
-];
+import { provideStoreDevtools } from '@ngrx/store-devtools';
 
 export const storeDevtoolsProvider = [
   provideStoreDevtools({

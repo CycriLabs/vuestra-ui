@@ -20,12 +20,12 @@ import {
   NavMenuComponent,
 } from '@eam-js/components/navigation';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { WINDOW_TOKEN } from '@eam-js/core';
+import { WINDOW } from '@eam-js/core';
 import { AuthService } from '@eam-js/core/auth';
 import { LoggedInUserMenuComponent } from '@eam-js/users/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
-import { CustomCommandClient } from './command-client';
 import { AppCommandBarLinksComponent } from './app-command-bar-links';
+import { CustomCommandClient } from './command-client';
 
 const sideBySideWidth = 992;
 
@@ -59,7 +59,7 @@ export class AppShellComponent implements OnInit {
   readonly #navigationFacade = inject(NavigationFacade);
   readonly #confirmationService = inject(ConfirmationService);
   readonly #authService = inject(AuthService);
-  readonly #window = inject(WINDOW_TOKEN);
+  readonly #window = inject(WINDOW);
 
   isSidenavOpen = this.#navigationFacade.isSidenavOpen;
   isSideBySide = signal(true);

@@ -1,19 +1,18 @@
-import { inject, Inject, InjectionToken, Optional } from '@angular/core';
-import { WINDOW_TOKEN } from '../window';
+import { inject, Injectable, InjectionToken } from '@angular/core';
+import { WINDOW } from '../window.providers';
 
 export interface Encoder {
   encode(value: string): string;
   decode(value: string): string;
 }
 
+@Injectable({ providedIn: 'root' })
 class EncoderImpl implements Encoder {
-  constructor(
-    @Optional() @Inject(WINDOW_TOKEN) private readonly window: Window
-  ) {}
+  readonly #window = inject(WINDOW);
 
   encode(value: string): string {
     try {
-      return this.window.btoa(value);
+      return this.#window.btoa(value);
     } catch (err) {
       console.warn('Can not encode local storage value.', err);
     }
@@ -22,7 +21,7 @@ class EncoderImpl implements Encoder {
 
   decode(value: string): string {
     try {
-      return this.window.atob(value);
+      return this.#window.atob(value);
     } catch (err) {
       console.warn('Can not decode local storage value.', err);
     }
@@ -30,7 +29,7 @@ class EncoderImpl implements Encoder {
   }
 }
 
-export const ENCODER_TOKEN = new InjectionToken<Encoder>('ENCODER_TOKEN', {
+export const ENCODER = new InjectionToken<Encoder>('[@eam-js/core] Encoder', {
   providedIn: 'root',
-  factory: () => new EncoderImpl(inject(WINDOW_TOKEN)),
+  factory: () => inject(EncoderImpl),
 });

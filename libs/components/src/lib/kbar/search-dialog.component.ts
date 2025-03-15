@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { WINDOW_TOKEN } from '@eam-js/core';
+import { WINDOW } from '@eam-js/core';
 import { fromEvent } from 'rxjs';
 import { ClickOutsideDirective } from '../click-outside';
 import { KbdComponent } from '../kbd/kbd.component';
@@ -263,7 +263,7 @@ export class SearchDialogComponent {
   searchInput = viewChild.required<ElementRef<HTMLInputElement>>('searchInput');
   items = viewChildren(CommandSearchItemDirective);
 
-  readonly #window = inject(WINDOW_TOKEN);
+  readonly #window = inject(WINDOW);
   readonly #router = inject(Router);
   readonly #search = inject(Search);
   readonly #injector = inject(Injector);

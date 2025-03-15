@@ -18,10 +18,13 @@ import {
 } from './navigation.model';
 
 export const DEFAULT_NAVIGATION_PATH = 'assets/navigation.json';
-export const NAVIGATION_PATH = new InjectionToken<string>('NavigationPath', {
-  providedIn: 'root',
-  factory: () => DEFAULT_NAVIGATION_PATH,
-});
+export const NAVIGATION_PATH = new InjectionToken<string>(
+  '[@eam-js/components/navigation] NavigationPath',
+  {
+    providedIn: 'root',
+    factory: () => DEFAULT_NAVIGATION_PATH,
+  }
+);
 
 @Injectable({ providedIn: 'root' })
 export class NavigationService {

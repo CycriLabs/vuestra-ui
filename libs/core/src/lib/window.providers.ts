@@ -1,6 +1,6 @@
 import { InjectionToken } from '@angular/core';
 
-export const WINDOW_TOKEN = new InjectionToken<Window>('Window', {
+export const WINDOW = new InjectionToken<Window>('[@eam-js/core] Window', {
   providedIn: 'root',
   factory: () => window,
 });

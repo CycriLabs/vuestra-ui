@@ -1,13 +1,13 @@
 import { inject, Injectable } from '@angular/core';
 import { Logger } from '@eam-js/core/logging';
-import { WINDOW_TOKEN } from '../window';
-import { ENCODER_TOKEN } from './encoder';
+import { WINDOW } from '../window.providers';
+import { ENCODER } from './encoder.providers';
 
 @Injectable({ providedIn: 'root' })
 export class LocalStorageService {
   readonly #logger = inject(Logger);
-  readonly #encoder = inject(ENCODER_TOKEN);
-  readonly #window = inject(WINDOW_TOKEN);
+  readonly #encoder = inject(ENCODER);
+  readonly #window = inject(WINDOW);
 
   private readonly storage: Storage;
 
