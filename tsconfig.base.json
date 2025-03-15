@@ -39,6 +39,7 @@
         "libs/core/environment-config/src/index.ts"
       ],
       "@eam-js/core/http": ["libs/core/http/src/index.ts"],
+      "@eam-js/core/i18n": ["libs/core/i18n/src/index.ts"],
       "@eam-js/core/logging": ["libs/core/logging/src/index.ts"],
       "@eam-js/core/logging/testing": [
         "libs/core/logging/testing/src/index.ts"

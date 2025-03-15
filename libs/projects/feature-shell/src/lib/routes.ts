@@ -1,5 +1,5 @@
 import { DataRoutes } from '@eam-js/core';
-import { provideTranslocoScope } from '@jsverse/transloco';
+import { provideI18nScope } from '@eam-js/core/i18n';
 import { CreateProjectComponent } from './create-project/create-project.component';
 import { IssuesOverviewComponent } from './issues-overview/issues-overview.component';
 import { ProjectOverviewComponent } from './project-overview/project-overview.component';
@@ -19,7 +19,7 @@ export const routes = [
     path: '',
     pathMatch: 'prefix',
     providers: [
-      provideTranslocoScope({
+      provideI18nScope({
         scope: 'projects',
         loader,
       }),

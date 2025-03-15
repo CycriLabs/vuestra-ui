@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
+import { TranslocoService } from '@eam-js/core/i18n';
 import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
 import { defined } from '@eam-js/utilities/rxjs';
-import { TranslocoService } from '@jsverse/transloco';
 import {
   Actions,
   ROOT_EFFECTS_INIT,

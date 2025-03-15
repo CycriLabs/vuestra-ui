@@ -19,11 +19,10 @@ import { AppTitleStrategy, provideCore } from '@eam-js/core';
 import { provideAuth } from '@eam-js/core/auth';
 import { ENVIRONMENT_CONFIG } from '@eam-js/core/environment-config';
 import { API_URL, BATCHES_URL } from '@eam-js/core/http';
+import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
 import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
-import { provideTransloco } from '@jsverse/transloco';
 import { environment } from '../environments/environment';
 import { appRoutes } from './app.routes';
-import { TranslocoHttpLoader } from './transloco-loader';
 
 // check if the user prefers reduced motion and disable animations accordingly
 const prefersReducedMotion =
@@ -48,14 +47,14 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
   }),
   provideCore(),
   provideAuth(),
-  provideTransloco({
+  provideI18n({
     config: {
       availableLangs: ['en', 'de'],
       defaultLang: 'en',
       reRenderOnLangChange: true,
       prodMode: !isDevMode(),
     },
-    loader: TranslocoHttpLoader,
+    loader: I18nLoader,
   }),
   provideToast(),
   provideRouter(appRoutes, ...routerFeatures),

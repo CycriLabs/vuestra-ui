@@ -1,5 +1,5 @@
 import { DataRoutes } from '@eam-js/core';
-import { provideTranslocoScope } from '@jsverse/transloco';
+import { provideI18nScope } from '@eam-js/core/i18n';
 import { SettingsComponent } from './settings/settings.component';
 
 export const loader = ['en', 'de'].reduce((acc, lang) => {
@@ -12,7 +12,7 @@ export const routes = [
     path: '',
     component: SettingsComponent,
     providers: [
-      provideTranslocoScope({
+      provideI18nScope({
         scope: 'settings',
         loader,
       }),

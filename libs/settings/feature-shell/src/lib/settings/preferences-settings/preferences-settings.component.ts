@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { SelectComponent } from '@eam-js/components/select';
 import { SettingsFacade } from '@eam-js/core';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe } from '@eam-js/core/i18n';
 
 @Component({
   imports: [

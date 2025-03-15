@@ -1,8 +1,8 @@
 import { provideRouter } from '@angular/router';
 import { provideToast } from '@eam-js/components/toast';
+import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { LoggingTestingModule } from '@eam-js/core/logging/testing';
 import { ProjectsApiService } from '@eam-js/projects/data-access';
-import { TranslocoTestingModule } from '@jsverse/transloco';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { of } from 'rxjs';
 import { ProjectOverviewComponent } from './project-overview.component';
