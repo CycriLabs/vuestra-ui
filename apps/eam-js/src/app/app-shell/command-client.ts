@@ -56,6 +56,7 @@ export class CustomCommandClient implements CommandClient {
 
   #createSearchResult(node: NavigationNode): SearchResult {
     return {
+      id: `${node.id || Math.random()}`,
       type: 'navigation',
       title: node.title || '',
       description: node.tooltip || '',

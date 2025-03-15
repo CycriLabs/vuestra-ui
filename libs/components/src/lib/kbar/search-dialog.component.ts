@@ -83,7 +83,7 @@ import { Search } from './search.service';
           @if (searchResults() && searchResults()!.length > 0) {
             <div class="position-relative overflow-y-auto w-50">
               <ul class="search-results">
-                @for (result of searchResults(); track result.title) {
+                @for (result of searchResults(); track result.id) {
                   <li commandSearchItem [item]="result" class="p-2">
                     <a class="d-flex justify-content-between px-2">
                       <div class="d-flex">
