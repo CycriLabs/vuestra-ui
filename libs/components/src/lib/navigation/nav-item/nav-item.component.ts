@@ -3,11 +3,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  Input,
-  OnChanges,
   Renderer2,
   ViewEncapsulation,
   booleanAttribute,
+  computed,
+  inject,
+  input,
+  linkedSignal,
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
@@ -20,64 +22,41 @@ import { NavigationNode } from '../navigation.model';
   templateUrl: 'nav-item.component.html',
   styleUrls: ['nav-item.component.scss'],
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'eamx-nav-item' },
+  host: { class: 'eamx-nav-item', '[class.expanded]': 'isLevel1Expanded()' },
 })
-export class NavItemComponent implements OnChanges {
-  @Input() node: NavigationNode | null = null;
-  @Input() level = 1;
-  @Input({ transform: booleanAttribute }) isParentExpanded = true;
-  @Input() selectedNodes: NavigationNode[] = [];
+export class NavItemComponent {
+  node = input.required<NavigationNode>();
+  level = input(1);
+  isParentExpanded = input(true, { transform: booleanAttribute });
+  selectedNodes = input<NavigationNode[]>([]);
 
-  isExpanded = false;
-  isSelected = false;
-  nodeChildren: NavigationNode[] = [];
+  elementRef = inject(ElementRef);
+  renderer = inject(Renderer2);
 
-  childrenContainerClasses: { [index: string]: boolean } = {};
-  itemClasses: { [index: string]: boolean } = {};
+  isSelected = linkedSignal({
+    source: this.selectedNodes,
+    computation: () => this.selectedNodes().indexOf(this.node()) !== -1,
+  });
+  isExpanded = linkedSignal({
+    source: this.selectedNodes,
+    computation: () => this.isParentExpanded() && this.isSelected(),
+  });
+  nodeChildren = computed(() =>
+    (this.node().children || []).filter(n => !n.hidden)
+  );
 
-  constructor(
-    private readonly elementRef: ElementRef,
-    private readonly renderer: Renderer2
-  ) {}
-
-  ngOnChanges(): void {
-    this.nodeChildren =
-      this.node && this.node.children
-        ? this.node.children.filter(n => !n.hidden)
-        : [];
-
-    if (this.selectedNodes) {
-      const ix = this.node ? this.selectedNodes.indexOf(this.node) : -1;
-      this.isSelected = ix !== -1; // this node is the selected node or its ancestor
-      this.isExpanded = this.isParentExpanded && this.isSelected;
-    } else {
-      this.isSelected = false;
-    }
-
-    this.setClasses();
-  }
-
-  setClasses(): void {
-    this.childrenContainerClasses = {
-      collapsed: !this.isExpanded,
-      expanded: this.isExpanded,
-      selected: this.isSelected,
-    };
-
-    this.itemClasses = {
-      ['level-' + this.level]: true,
-      ...this.childrenContainerClasses,
-    };
-
-    if (this.level === 1 && this.isExpanded) {
-      this.renderer.addClass(this.elementRef.nativeElement, 'expanded');
-    } else if (this.level === 1 && !this.isExpanded) {
-      this.renderer.removeClass(this.elementRef.nativeElement, 'expanded');
-    }
-  }
+  childrenContainerClasses = computed(() => ({
+    collapsed: !this.isExpanded(),
+    expanded: this.isExpanded(),
+    selected: this.isSelected(),
+  }));
+  itemClasses = computed(() => ({
+    ['level-' + this.level()]: true,
+    ...this.childrenContainerClasses(),
+  }));
+  isLevel1Expanded = computed(() => this.level() === 1 && this.isExpanded());
 
   headerClicked(): void {
-    this.isExpanded = !this.isExpanded;
-    this.setClasses();
+    this.isExpanded.set(!this.isExpanded());
   }
 }

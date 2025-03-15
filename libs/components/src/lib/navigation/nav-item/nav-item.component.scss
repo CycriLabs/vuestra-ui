@@ -1,9 +1,8 @@
 .eamx-nav-item {
   display: block;
 
-  .vertical-menu-item {
+  .nav-menu-item {
     box-sizing: border-box;
-    cursor: pointer;
     display: block;
     max-width: 260px;
     overflow-wrap: break-word;
@@ -24,6 +23,24 @@
     }
   }
 
+  a.nav-menu-item {
+    color: rgba(var(--mat-sys-on-surface), 0.7);
+    cursor: pointer;
+
+    &:hover,
+    &.selected {
+      color: var(--mat-sys-primary);
+    }
+
+    &.selected {
+      font-weight: 600;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
   .heading {
     cursor: pointer;
     position: relative;
@@ -33,7 +50,10 @@
     visibility: visible;
     opacity: 1;
     max-height: 4000px; // Arbitrary max-height. Can increase if needed. Must have measurement to transition height.
-    transition: visibility 500ms, opacity 500ms, max-height 500ms;
+    transition:
+      visibility 500ms,
+      opacity 500ms,
+      max-height 500ms;
     transition-timing-function: ease-in-out;
   }
 
@@ -41,7 +61,10 @@
     visibility: hidden;
     opacity: 0;
     max-height: 1px; // Must have measurement to transition height.
-    transition: visibility 275ms, opacity 275ms, max-height 280ms;
+    transition:
+      visibility 275ms,
+      opacity 275ms,
+      max-height 280ms;
     transition-timing-function: ease-out;
   }
 

@@ -12,22 +12,3 @@
     border-left: 4px solid var(--mat-sys-primary);
   }
 }
-
-.eamx-nav-item {
-  .vertical-menu-item {
-    color: rgba(var(--mat-sys-on-surface), 0.7);
-
-    &:hover,
-    &.selected {
-      color: var(--mat-sys-primary);
-    }
-
-    &.selected {
-      font-weight: 600;
-    }
-
-    &:focus {
-      outline: none;
-    }
-  }
-}

@@ -18,33 +18,39 @@
   ],
   "SideNav": [
     {
+      "title": "General",
+      "type": "divider"
+    },
+    {
       "title": "Dashboard",
       "tooltip": "Go to the main Dashboard",
       "url": "dashboard"
     },
     {
       "title": "Finances",
-      "tooltip": "Manage your finances",
-      "children": [
-        {
-          "title": "Dashboard",
-          "tooltip": "Go to the financial Dashboard",
-          "url": "finances/dashboard"
-        },
-        {
-          "title": "Accounts",
-          "tooltip": "Manage your accounts",
-          "url": "finances/accounts"
-        },
-        {
-          "title": "Transactions",
-          "tooltip": "Manage your transactions",
-          "url": "finances/transactions"
-        }
-      ]
+      "type": "divider"
+    },
+    {
+      "title": "Dashboard",
+      "tooltip": "Go to the financial Dashboard",
+      "url": "finances/dashboard"
+    },
+    {
+      "title": "Accounts",
+      "tooltip": "Manage your accounts",
+      "url": "finances/accounts"
+    },
+    {
+      "title": "Transactions",
+      "tooltip": "Manage your transactions",
+      "url": "finances/transactions"
     },
     {
       "title": "Projects",
+      "type": "divider"
+    },
+    {
+      "title": "Overview",
       "tooltip": "Project Management",
       "url": "projects"
     },
@@ -52,6 +58,10 @@
       "title": "Issues",
       "tooltip": "Issue Management",
       "url": "projects/issues"
+    },
+    {
+      "title": "Service Desk",
+      "type": "divider"
     },
     {
       "title": "Tickets",

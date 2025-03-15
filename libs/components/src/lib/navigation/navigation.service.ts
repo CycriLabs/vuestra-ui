@@ -55,15 +55,7 @@ export class NavigationService {
     navigationInfo: Observable<NavigationResponse>
   ): Observable<NavigationViews> {
     const navigationViewsSource = navigationInfo.pipe(
-      map(response => {
-        const views = Object.assign({}, response);
-        Object.keys(views).forEach((key: string) => {
-          if (key[0] === '_') {
-            delete views[key];
-          }
-        });
-        return views as NavigationViews;
-      })
+      map(response => this.removeHiddenViews(response))
     );
     const navigationViews = connectable(navigationViewsSource, {
       connector: () => new AsyncSubject(),
@@ -71,6 +63,16 @@ export class NavigationService {
     });
     navigationViews.connect();
     return navigationViews;
+  }
+
+  private removeHiddenViews(response: NavigationResponse) {
+    const views = Object.assign({}, response);
+    Object.keys(views).forEach(key => {
+      if (key[0] === '_') {
+        delete views[key];
+      }
+    });
+    return views as NavigationViews;
   }
 
   private getCurrentNodes(
@@ -109,7 +111,7 @@ export class NavigationService {
   ): void {
     const nodes: NavigationNode[] = [node, ...ancestors];
     const url: string | undefined = node.url;
-    this.ensureHasTooltip(node);
+    this.normalizeNode(node);
 
     if (url) {
       const cleanedUrl = url;
@@ -127,7 +129,10 @@ export class NavigationService {
     }
   }
 
-  private ensureHasTooltip(node: NavigationNode) {
+  private normalizeNode(node: NavigationNode) {
+    node.id = `${node.id || Math.random()}`;
+    node.type = node.type || 'node';
+
     const title = node.title;
     const tooltip = node.tooltip;
     if (tooltip == null && title) {

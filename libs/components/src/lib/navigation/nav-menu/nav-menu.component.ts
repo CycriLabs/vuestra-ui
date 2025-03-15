@@ -1,4 +1,4 @@
-import { AsyncPipe, NgFor } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -6,21 +6,13 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterModule } from '@angular/router';
 import { map } from 'rxjs';
 import { SkeletonComponent } from '../../skeleton';
 import { NavItemComponent } from '../nav-item/nav-item.component';
 import { NavigationFacade } from '../navigation.facade';
 
 @Component({
-  imports: [
-    AsyncPipe,
-    NgFor,
-    RouterModule,
-    MatIconModule,
-    SkeletonComponent,
-    NavItemComponent,
-  ],
+  imports: [AsyncPipe, MatIconModule, SkeletonComponent, NavItemComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'eamx-nav-menu',
   templateUrl: 'nav-menu.component.html',
