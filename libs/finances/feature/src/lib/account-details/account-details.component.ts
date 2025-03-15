@@ -14,6 +14,7 @@ import { MatIcon } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { AvatarComponent } from '@eam-js/components/avatar';
+import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
 import { AccountBalancesApiService } from '@eam-js/finances/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
@@ -23,7 +24,6 @@ import {
   CreateTransactionDialogComponent,
   CreateTransactionDialogData,
 } from '../create-transaction-dialog/create-transaction-dialog.component';
-import { FinancesShellActionBarComponent } from '../finances-shell/finances-shell-action-bar.component';
 import { DateRangeFilterComponent } from '../ui/date-range-filter/date-range-filter.component';
 import { TransactionListComponent } from '../ui/transaction-list/transaction-list.component';
 import { AccountDetailsStore } from './account-details.store';
@@ -37,7 +37,7 @@ import { AccountDetailsStore } from './account-details.store';
     MatIcon,
     AvatarComponent,
     ChartComponent,
-    FinancesShellActionBarComponent,
+    HeadingActionsPortalComponent,
     ResizeObserverDirective,
     DateRangeFilterComponent,
     TransactionListComponent,

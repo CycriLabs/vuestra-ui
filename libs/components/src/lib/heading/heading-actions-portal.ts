@@ -5,13 +5,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
+  input,
   OnDestroy,
   viewChild,
 } from '@angular/core';
 
 @Component({
   imports: [CdkPortal],
-  selector: 'finances-shell-action-bar',
+  selector: 'eamx-heading-actions-portal',
   template: `
     <ng-template cdkPortal>
       <ng-content />
@@ -19,18 +20,17 @@ import {
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FinancesShellActionBarComponent
-  implements AfterViewInit, OnDestroy
-{
-  document = inject(DOCUMENT);
+export class HeadingActionsPortalComponent implements AfterViewInit, OnDestroy {
+  id = input.required<string>();
 
   portal = viewChild.required<CdkPortal>(CdkPortal);
+
+  document = inject(DOCUMENT);
 
   #portalHost: PortalOutlet | undefined;
 
   ngAfterViewInit(): void {
-    const selector = '#finances-shell-actions__portal';
-    const portalHostElement = this.document.querySelector(selector);
+    const portalHostElement = this.document.querySelector(`#${this.id()}`);
     if (portalHostElement) {
       this.#portalHost = new DomPortalOutlet(portalHostElement);
       this.#portalHost.attach(this.portal());

@@ -9,6 +9,7 @@ import { MatCard, MatCardContent } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
+import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SidepanelComponent } from '@eam-js/components/sidepanel';
 import { TransactionDto } from '@eam-js/finances/api';
@@ -19,7 +20,6 @@ import {
   CreateTransactionDialogComponent,
   CreateTransactionDialogData,
 } from '../create-transaction-dialog/create-transaction-dialog.component';
-import { FinancesShellActionBarComponent } from '../finances-shell/finances-shell-action-bar.component';
 import { DateRangeFilterComponent } from '../ui/date-range-filter/date-range-filter.component';
 import { TransactionListComponent } from '../ui/transaction-list/transaction-list.component';
 import { TransactionDetailsComponent } from './transaction-details/transaction-details.component';
@@ -38,7 +38,7 @@ import { TransactionsStore } from './transactions.store';
     NotificationComponent,
     TransactionDetailsComponent,
     TransactionListComponent,
-    FinancesShellActionBarComponent,
+    HeadingActionsPortalComponent,
     DateRangeFilterComponent,
   ],
   selector: 'transactions-overview',

@@ -7,7 +7,9 @@ import {
 
 @Component({
   selector: 'eamx-heading-title',
-  templateUrl: 'heading-title.component.html',
+  template: `<h2 class="mat-h2 my-2">
+    <ng-content></ng-content>
+  </h2>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-heading-title' },
   encapsulation: ViewEncapsulation.None,
@@ -24,7 +26,10 @@ export class HeadingActionsDirective {}
 
 @Component({
   selector: 'eamx-heading',
-  templateUrl: './heading.component.html',
+  template: `<div>
+      <ng-content></ng-content>
+    </div>
+    <ng-content select="eamx-heading-actions" />`,
   styleUrls: ['./heading.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-heading' },
