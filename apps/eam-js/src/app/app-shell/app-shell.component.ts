@@ -25,6 +25,7 @@ import { AuthService } from '@eam-js/core/auth';
 import { LoggedInUserMenuComponent } from '@eam-js/users/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { CustomCommandClient } from './command-client';
+import { AppCommandBarLinksComponent } from './app-command-bar-links';
 
 const sideBySideWidth = 992;
 
@@ -40,6 +41,7 @@ const sideBySideWidth = 992;
     LoggedInUserMenuComponent,
     NavMenuComponent,
     SkeletonComponent,
+    AppCommandBarLinksComponent,
   ],
   selector: 'app-shell',
   templateUrl: './app-shell.component.html',
