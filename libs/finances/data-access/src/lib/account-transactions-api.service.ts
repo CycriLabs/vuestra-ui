@@ -1,5 +1,5 @@
 import { HttpParams } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
@@ -10,19 +10,20 @@ import {
   AccountsApi,
   CreateTransactionDto,
   DataPointDto,
+  DiscardDraftTransactionDto,
   TransactionDto,
 } from '@eam-js/finances/api';
 import { map, Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AccountTransactionsApiService {
-  constructor(private readonly http: HttpClientService) {}
+  readonly #http = inject(HttpClientService);
 
   create(
     accountId: string,
     payload: ProcessRequestDto<CreateTransactionDto>
   ): Observable<TransactionDto> {
-    return this.http
+    return this.#http
       .post<
         ProcessResponseDto<TransactionDto>
       >(AccountsApi.command.transactions(accountId), payload)
@@ -34,7 +35,7 @@ export class AccountTransactionsApiService {
     params: HttpParams,
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<TransactionDto>> {
-    return this.http.get<CollectionDto<TransactionDto>>(
+    return this.#http.get<CollectionDto<TransactionDto>>(
       AccountsApi.query.transactions(accountId),
       {
         params,
@@ -43,11 +44,22 @@ export class AccountTransactionsApiService {
     );
   }
 
+  discardDraftTransaction(
+    accountId: string,
+    payload: ProcessRequestDto<DiscardDraftTransactionDto>
+  ): Observable<TransactionDto> {
+    return this.#http
+      .post<
+        ProcessResponseDto<TransactionDto>
+      >(AccountsApi.command.discardDraftTransaction(accountId), payload)
+      .pipe(map(response => response.data));
+  }
+
   createReceipt(
     accountId: string,
     payload: FormData
   ): Observable<TransactionDto> {
-    return this.http
+    return this.#http
       .post<
         ProcessResponseDto<TransactionDto>
       >(AccountsApi.command.receiptTransactions(accountId), payload)
@@ -58,7 +70,7 @@ export class AccountTransactionsApiService {
     accountId: string,
     params: HttpParams
   ): Observable<CollectionDto<DataPointDto>> {
-    return this.http.get<CollectionDto<DataPointDto>>(
+    return this.#http.get<CollectionDto<DataPointDto>>(
       AccountsApi.query.transactionsData(accountId),
       {
         params,
