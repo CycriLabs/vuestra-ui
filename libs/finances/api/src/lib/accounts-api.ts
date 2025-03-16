@@ -9,6 +9,10 @@ export class AccountsApi {
     account: (id: string) => AccountsApi.builder.command().build(id),
     transactions: (accountId: string) =>
       AccountsApi.builder.command().build(`${accountId}/transactions`),
+    discardDraftTransaction: (accountId: string) =>
+      AccountsApi.builder
+        .command()
+        .build(`${accountId}/transactions/discard-draft-transaction`),
     receiptTransactions: (accountId: string) =>
       AccountsApi.builder
         .command()

@@ -20,16 +20,22 @@ import { MatInput } from '@angular/material/input';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentsApiService } from '@eam-js/attachments/data-access';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { LabelComponent } from '@eam-js/components/label';
 import { SelectComponent } from '@eam-js/components/select';
+import { createPayload } from '@eam-js/core/processes';
 import {
   AccountDto,
   TransactionDto,
   TransactionType,
   TransactionTypeNames,
 } from '@eam-js/finances/api';
-import { CategoriesApiService } from '@eam-js/finances/data-access';
+import {
+  AccountTransactionsApiService,
+  CategoriesApiService,
+} from '@eam-js/finances/data-access';
 import { map } from 'rxjs';
 import { TransactionAmountComponent } from '../../ui/transaction-amount/transaction-amount.component';
+import { TransactionsStore } from '../transactions.store';
 
 @Component({
   imports: [
@@ -42,6 +48,7 @@ import { TransactionAmountComponent } from '../../ui/transaction-amount/transact
     MatInput,
     MatLabel,
     DateTimeDisplayComponent,
+    LabelComponent,
     SelectComponent,
     TransactionAmountComponent,
   ],
@@ -52,6 +59,8 @@ import { TransactionAmountComponent } from '../../ui/transaction-amount/transact
 })
 export class TransactionDetailsComponent {
   #sanitizer = inject(DomSanitizer);
+  #service = inject(AccountTransactionsApiService);
+  #store = inject(TransactionsStore);
 
   accounts = input.required<AccountDto[]>();
   transaction = input.required<TransactionDto>();
@@ -63,6 +72,10 @@ export class TransactionDetailsComponent {
 
   selectedAccount = computed(() =>
     this.accounts().find(account => account.id === this.transaction().accountId)
+  );
+  // TODO: do not use hard-coded colors here
+  statusColor = computed(() =>
+    this.transaction().status == 'FINAL' ? '#09aa0f' : '#f0ad4e'
   );
   transactionItems = computed(() => this.transaction().items || []);
   typeOptions = Object.values(TransactionType).map(type => ({
@@ -101,5 +114,23 @@ export class TransactionDetailsComponent {
       const url = window.URL.createObjectURL(attachment);
       this.image.set(this.#sanitizer.bypassSecurityTrustUrl(url));
     });
+  }
+
+  apply() {
+    // not implemented yet
+  }
+
+  discard() {
+    const account = this.selectedAccount();
+    if (account) {
+      this.#service
+        .discardDraftTransaction(
+          account.id,
+          createPayload({ transactionId: this.transaction().id })
+        )
+        .subscribe(transaction => {
+          this.#store.updateTransaction(transaction);
+        });
+    }
   }
 }

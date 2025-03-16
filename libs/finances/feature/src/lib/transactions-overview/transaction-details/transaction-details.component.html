@@ -1,17 +1,32 @@
 <div class="d-flex flex-column p-3">
-  <div class="text-end">
+  <div class="d-flex justify-content-between align-items-center">
+    <strong>Transaction details</strong>
     <button mat-icon-button (click)="closePanel.emit()">
       <mat-icon>close</mat-icon>
     </button>
   </div>
 
-  <div class="mb-3">
-    <transaction-amount [transaction]="transaction()"></transaction-amount>
-    <span class="text-small text-muted">
-      <eamx-date-time
-        class="text-small text-muted"
-        [date]="transaction().issueDate"
-    /></span>
+  <div class="mb-3 d-flex align-items-center gap-2">
+    <div>
+      <transaction-amount [transaction]="transaction()"></transaction-amount>
+      <span class="text-small text-muted">
+        <eamx-date-time
+          class="text-small text-muted"
+          [date]="transaction().issueDate"
+      /></span>
+    </div>
+
+    <div class="flex-grow-1"></div>
+
+    @if (transaction().status === 'DRAFT') {
+      <button mat-icon-button color="warn" (click)="discard()">
+        <mat-icon>delete</mat-icon>
+      </button>
+      <button mat-icon-button color="primary" (click)="apply()">
+        <mat-icon>check</mat-icon>
+      </button>
+    }
+    <eamx-label [label]="transaction().status" [color]="statusColor()" />
   </div>
 
   <eamx-select
