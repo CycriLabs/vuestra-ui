@@ -72,6 +72,14 @@ Afterward, the image can be started with the following command:
 docker run -p 80:80 eam-js
 ```
 
+### Creating new applications
+
+A new application can be created with the following command:
+
+```console
+npx nx g @nx/angular:application apps/my-app --style=scss --tags=type:app --e2eTestRunner=none
+```
+
 ### Creating new libraries
 
 All features of each application follow a hexagonal architecture based on
