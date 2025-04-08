@@ -71,6 +71,9 @@ export class CreateCategoryDialogComponent {
 
   constructor() {
     effect(() => {
+      if (!this.#data) {
+        return;
+      }
       this.formGroup.patchValue(this.#data.category);
     });
   }
