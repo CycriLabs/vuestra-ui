@@ -11,7 +11,7 @@ import { MatIcon } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { NotificationComponent } from '@eam-js/components/notification';
-import { SidepanelComponent } from '@eam-js/components/sidepanel';
+import { SidePanelComponent } from '@eam-js/components/side-panel';
 import { TransactionDto } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../accounts.store';
@@ -34,7 +34,7 @@ import { TransactionsStore } from './transactions.store';
     MatCard,
     MatCardContent,
     MatIcon,
-    SidepanelComponent,
+    SidePanelComponent,
     NotificationComponent,
     TransactionDetailsComponent,
     TransactionListComponent,

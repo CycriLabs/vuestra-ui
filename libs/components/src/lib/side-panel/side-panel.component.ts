@@ -28,12 +28,12 @@ const hideAnimation = animation([
   animate('{{transition}}', style({ transform: '{{transform}}', opacity: 0 })),
 ]);
 
-export type SidepanelPosition = 'left' | 'right' | 'top' | 'bottom';
+export type SidePanelPosition = 'left' | 'right' | 'top' | 'bottom';
 
 @Component({
-  selector: 'eamx-sidepanel',
-  templateUrl: './sidepanel.component.html',
-  styleUrl: './sidepanel.component.scss',
+  selector: 'eamx-side-panel',
+  templateUrl: './side-panel.component.html',
+  styleUrl: './side-panel.component.scss',
   animations: [
     trigger('state', [
       transition('void => visible', [useAnimation(showAnimation)]),
@@ -42,9 +42,9 @@ export type SidepanelPosition = 'left' | 'right' | 'top' | 'bottom';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SidepanelComponent implements OnDestroy {
+export class SidePanelComponent implements OnDestroy {
   appendTo = input<string>('body');
-  position = input<SidepanelPosition>('left');
+  position = input<SidePanelPosition>('left');
   opened = input(false, { transform: val => !!val });
 
   document = inject(DOCUMENT);

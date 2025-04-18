@@ -1,16 +1,16 @@
-.eamx-sidepanel-container {
+.eamx-side-panel-container {
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
 
-  .eamx-sidepanel {
+  .side-panel {
     color: var(--mat-sys-on-surface);
     background: var(--mat-sys-surface);
     transition: transform 0.3s;
     z-index: 1000;
 
-    &.sidepanel-left {
+    &.left {
       top: 0;
       left: 0;
       bottom: 0;
@@ -18,7 +18,7 @@
       width: auto;
     }
 
-    &.sidepanel-right {
+    &.right {
       top: 0;
       right: 0;
       bottom: 0;
@@ -26,7 +26,7 @@
       width: auto;
     }
 
-    &.sidepanel-top {
+    &.top {
       top: 0;
       left: 0;
       right: 0;
@@ -34,7 +34,7 @@
       height: auto;
     }
 
-    &.sidepanel-bottom {
+    &.bottom {
       bottom: 0;
       left: 0;
       right: 0;

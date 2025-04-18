@@ -71,10 +71,10 @@
 </mat-card>
 
 @defer (when selectedTransaction(); prefetch on idle) {
-  <eamx-sidepanel position="right" [opened]="selectedTransaction()">
+  <eamx-side-panel position="right" [opened]="selectedTransaction()">
     <!-- TODO: this is a workaround; removing the @if causes an error on
      close because the null value of the transaction is propagated to the
-     transaction-details component faster than the sidepanel is closed -->
+     transaction-details component faster than the side-panel is closed -->
     @if (selectedTransaction()) {
       <transaction-details
         class="d-block"
@@ -84,5 +84,5 @@
         (closePanel)="deselectTransaction()"
       />
     }
-  </eamx-sidepanel>
+  </eamx-side-panel>
 }
