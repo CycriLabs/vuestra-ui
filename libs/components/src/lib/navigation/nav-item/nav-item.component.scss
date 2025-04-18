@@ -4,7 +4,6 @@
   .nav-menu-item {
     box-sizing: border-box;
     display: block;
-    max-width: 260px;
     overflow-wrap: break-word;
     padding-left: 6px;
     padding-top: 8px;
@@ -27,12 +26,13 @@
     color: rgba(var(--mat-sys-on-surface), 0.7);
     cursor: pointer;
 
-    &:hover,
-    &.selected {
+    &:hover {
       color: var(--mat-sys-primary);
     }
 
     &.selected {
+      background-color: var(--mat-sys-primary-container);
+      color: var(--mat-sys-primary);
       font-weight: 600;
     }
 
