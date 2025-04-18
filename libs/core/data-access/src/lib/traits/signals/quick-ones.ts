@@ -4,6 +4,7 @@ import {
   withMethods,
   withState,
 } from '@ngrx/signals';
+import { endOfQuarter, startOfQuarter } from 'date-fns';
 
 // TODO: replace all of this with better approaches
 
@@ -11,8 +12,8 @@ export function withDateRangeFilter() {
   return signalStoreFeature(
     withState(() => ({
       range: {
-        start: new Date(2025, 0, 1, 0, 0, 0, 0),
-        end: new Date(2025, 2, 31, 23, 59, 59, 999),
+        start: startOfQuarter(new Date()),
+        end: endOfQuarter(new Date()),
       },
     })),
     withMethods(store => ({
