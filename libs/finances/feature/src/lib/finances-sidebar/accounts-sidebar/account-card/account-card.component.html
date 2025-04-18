@@ -13,7 +13,7 @@
   <div class="d-flex flex-column flex-grow-1">
     <div class="d-flex align-items-center">
       <span class="flex-grow-1 mat-body-strong">{{ account().name }}</span>
-      <span class="text-small">{{ account().status }}</span>
+      <span class="text-small">{{ account().status | accountStatus }}</span>
     </div>
     <span>{{ account().description || '&nbsp;' }}</span>
   </div>

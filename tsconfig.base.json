@@ -58,6 +58,7 @@
         "libs/finances/data-access/src/index.ts"
       ],
       "@eam-js/finances/feature": ["libs/finances/feature/src/index.ts"],
+      "@eam-js/finances/ui": ["libs/finances/ui/src/index.ts"],
       "@eam-js/projects/api": ["libs/projects/api/src/index.ts"],
       "@eam-js/projects/data-access": [
         "libs/projects/data-access/src/index.ts"

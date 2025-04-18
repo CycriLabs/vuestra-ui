@@ -4,6 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { NotificationComponent } from '@eam-js/components/notification';
+import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
 import { CreateAccountDialogComponent } from '../../create-account-dialog/create-account-dialog.component';
 import { AccountCardSkeletonComponent } from './account-card/account-card-skeleton';
@@ -37,11 +38,15 @@ export class AccountsSidebarComponent {
 
   addAccount() {
     this.#dialogService
-      .open<CreateAccountDialogComponent>(CreateAccountDialogComponent, {
-        width: '500px',
-        disableClose: true,
-      })
+      .open<CreateAccountDialogComponent, void, boolean>(
+        CreateAccountDialogComponent,
+        {
+          width: '500px',
+          disableClose: true,
+        }
+      )
       .afterClosed()
+      .pipe(truthy())
       .subscribe(() => this.#store.load());
   }
 

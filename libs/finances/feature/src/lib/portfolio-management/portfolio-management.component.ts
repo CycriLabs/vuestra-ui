@@ -11,8 +11,12 @@ import { MatIcon } from '@angular/material/icon';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { AccountDto, AccountStatus } from '@eam-js/finances/api';
+import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../accounts.store';
-import { CreateAccountDialogComponent } from '../create-account-dialog/create-account-dialog.component';
+import {
+  CreateAccountDialogComponent,
+  CreateAccountDialogData,
+} from '../create-account-dialog/create-account-dialog.component';
 
 @Component({
   imports: [
@@ -49,22 +53,30 @@ export class PortfolioManagementComponent {
 
   onSelect(entity: AccountDto) {
     this.#dialogService
-      .open<CreateAccountDialogComponent>(CreateAccountDialogComponent, {
-        width: '500px',
-        data: { entity },
-        disableClose: true,
-      })
+      .open<CreateAccountDialogComponent, CreateAccountDialogData, boolean>(
+        CreateAccountDialogComponent,
+        {
+          width: '500px',
+          data: { entity },
+          disableClose: true,
+        }
+      )
       .afterClosed()
+      .pipe(truthy())
       .subscribe(() => this.#store.load());
   }
 
   addEntity() {
     this.#dialogService
-      .open<CreateAccountDialogComponent>(CreateAccountDialogComponent, {
-        width: '500px',
-        disableClose: true,
-      })
+      .open<CreateAccountDialogComponent, void, boolean>(
+        CreateAccountDialogComponent,
+        {
+          width: '500px',
+          disableClose: true,
+        }
+      )
       .afterClosed()
+      .pipe(truthy())
       .subscribe(() => this.#store.load());
   }
 

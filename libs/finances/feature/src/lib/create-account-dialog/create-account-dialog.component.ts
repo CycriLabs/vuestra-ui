@@ -32,6 +32,10 @@ import {
 import { AccountsApiService } from '@eam-js/finances/data-access';
 import { Observable } from 'rxjs';
 
+export interface CreateAccountDialogData {
+  entity: AccountDto | null;
+}
+
 @Component({
   imports: [
     MatButtonModule,
@@ -50,8 +54,8 @@ import { Observable } from 'rxjs';
 })
 export class CreateAccountDialogComponent {
   #service = inject(AccountsApiService);
-  #dialogRef = inject(MatDialogRef<CreateAccountDialogComponent>);
-  #data = inject<{ entity: AccountDto }>(MAT_DIALOG_DATA);
+  #dialogRef = inject(MatDialogRef<CreateAccountDialogComponent, boolean>);
+  #data = inject<CreateAccountDialogData>(MAT_DIALOG_DATA);
 
   formGroup = new FormGroup({
     name: new FormControl<string>('', {
@@ -70,7 +74,7 @@ export class CreateAccountDialogComponent {
 
   constructor() {
     effect(() => {
-      if (this.#data) {
+      if (this.#data?.entity) {
         this.formGroup.patchValue(this.#data.entity);
       }
     });
@@ -89,7 +93,7 @@ export class CreateAccountDialogComponent {
         ? (payload: ProcessRequestDto<CreateAccountDto>) =>
             this.#service.create(payload)
         : (payload: ProcessRequestDto<CreateAccountDto>) =>
-            this.#service.update(this.#data.entity.id, payload);
+            this.#service.update(this.#data.entity!.id, payload);
     (
       serviceMethod(
         createPayload({
@@ -98,12 +102,12 @@ export class CreateAccountDialogComponent {
         })
       ) as Observable<unknown>
     ).subscribe({
-      next: () => this.#dialogRef.close(),
+      next: () => this.#dialogRef.close(true),
       error: (err: HttpError) => this.error.set(err.message),
     });
   }
 
   onCancel() {
-    this.#dialogRef.close();
+    this.#dialogRef.close(false);
   }
 }
