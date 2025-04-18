@@ -31,7 +31,10 @@
           </div>
           <div class="d-flex justify-content-between">
             <span>Status</span>
-            <span>{{ account.status | accountStatus }}</span>
+            <span>
+              <eamx-badge type="success" pill="true" outline="true" />
+              {{ account.status | accountStatus }}</span
+            >
           </div>
         </mat-card-content>
       </mat-card>

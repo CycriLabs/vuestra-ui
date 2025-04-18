@@ -4,6 +4,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
+import { BadgeComponent } from '@eam-js/components/badge';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { AccountStatusPipe } from '@eam-js/finances/ui';
@@ -18,6 +19,7 @@ import { CreateAccountDialogComponent } from '../create-account-dialog/create-ac
     MatCardModule,
     MatIcon,
     MatMiniFabButton,
+    BadgeComponent,
     HeadingActionsPortalComponent,
     NotificationComponent,
     AccountStatusPipe,
