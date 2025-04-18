@@ -33,8 +33,8 @@ import {
   AccountTransactionsApiService,
   CategoriesApiService,
 } from '@eam-js/finances/data-access';
+import { TransactionAmountComponent } from '@eam-js/finances/ui';
 import { map } from 'rxjs';
-import { TransactionAmountComponent } from '../../ui/transaction-amount/transaction-amount.component';
 import { TransactionsStore } from '../transactions.store';
 
 @Component({

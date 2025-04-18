@@ -15,8 +15,8 @@ import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { CategoryDto } from '@eam-js/finances/api';
+import { CategoryComponent } from '@eam-js/finances/ui';
 import { CreateCategoryDialogComponent } from '../create-category-dialog/create-category-dialog.component';
-import { CategoryComponent } from '../ui/category/category.component';
 import { CategoriesStore } from './categories.store';
 
 @Component({

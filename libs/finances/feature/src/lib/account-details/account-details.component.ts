@@ -17,6 +17,10 @@ import { AvatarComponent } from '@eam-js/components/avatar';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
 import { AccountBalancesApiService } from '@eam-js/finances/data-access';
+import {
+  DateRangeFilterComponent,
+  TransactionListComponent,
+} from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../accounts.store';
 import { CreateReceiptTransactionDialogComponent } from '../create-receipt-transaction-dialog/create-receipt-transaction-dialog.component';
@@ -24,8 +28,6 @@ import {
   CreateTransactionDialogComponent,
   CreateTransactionDialogData,
 } from '../create-transaction-dialog/create-transaction-dialog.component';
-import { DateRangeFilterComponent } from '../ui/date-range-filter/date-range-filter.component';
-import { TransactionListComponent } from '../ui/transaction-list/transaction-list.component';
 import { AccountDetailsStore } from './account-details.store';
 
 @Component({
