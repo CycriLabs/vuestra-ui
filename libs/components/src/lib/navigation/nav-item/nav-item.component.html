@@ -1,5 +1,8 @@
 @if (node().type == 'divider') {
   <div class="d-flex align-items-center nav-menu-item pr-2 gap-2">
+    @if (node().icon) {
+      <mat-icon>{{ node().icon }}</mat-icon>
+    }
     <span class="text-uppercase text-small-strong">{{ node().title }}</span>
     <div class="flex-grow-1 h-px divider"></div>
   </div>

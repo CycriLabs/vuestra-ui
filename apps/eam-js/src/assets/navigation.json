@@ -19,6 +19,7 @@
   "SideNav": [
     {
       "title": "General",
+      "icon": "home",
       "type": "divider"
     },
     {
@@ -28,6 +29,7 @@
     },
     {
       "title": "Finances",
+      "icon": "bar_chart",
       "type": "divider"
     },
     {
@@ -47,6 +49,7 @@
     },
     {
       "title": "Projects",
+      "icon": "work",
       "type": "divider"
     },
     {
@@ -61,6 +64,7 @@
     },
     {
       "title": "Service Desk",
+      "icon": "group",
       "type": "divider"
     },
     {
