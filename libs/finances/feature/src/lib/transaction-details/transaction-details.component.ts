@@ -35,7 +35,10 @@ import {
   AccountTransactionsApiService,
   CategoriesApiService,
 } from '@eam-js/finances/data-access';
-import { TransactionAmountComponent } from '@eam-js/finances/ui';
+import {
+  TransactionAmountComponent,
+  TransactionStatusPipe,
+} from '@eam-js/finances/ui';
 import { map } from 'rxjs';
 
 @Component({
@@ -52,6 +55,7 @@ import { map } from 'rxjs';
     LabelComponent,
     SelectComponent,
     TransactionAmountComponent,
+    TransactionStatusPipe,
   ],
   selector: 'transaction-details',
   templateUrl: './transaction-details.component.html',
@@ -74,10 +78,6 @@ export class TransactionDetailsComponent {
 
   selectedAccount = computed(() =>
     this.accounts().find(account => account.id === this.transaction().accountId)
-  );
-  // TODO: do not use hard-coded colors here
-  statusColor = computed(() =>
-    this.transaction().status == 'FINAL' ? '#09aa0f' : '#f0ad4e'
   );
   transactionItems = computed(() => this.transaction().items || []);
   typeOptions = Object.values(TransactionType).map(type => ({

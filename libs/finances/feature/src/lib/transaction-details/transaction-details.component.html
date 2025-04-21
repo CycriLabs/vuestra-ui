@@ -26,7 +26,10 @@
         <mat-icon>check</mat-icon>
       </button>
     }
-    <eamx-label [label]="transaction().status" [color]="statusColor()" />
+    <eamx-label
+      [label]="transaction().status | transactionStatus"
+      [color]="transaction().status | transactionStatus: true"
+    />
   </div>
 
   <eamx-select

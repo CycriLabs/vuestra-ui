@@ -5,10 +5,9 @@
     (click)="onSelectTransaction(transaction)"
   >
     <div class="col-6">
-      <div class="d-flex align-items-center">
+      <div class="d-flex align-items-center gap-3">
         <eamx-avatar
           shape="circle"
-          class="mr-2"
           [label]="transaction.description"
           [shortLabel]="true"
         ></eamx-avatar>
@@ -20,6 +19,13 @@
             [date]="transaction.issueDate"
           />
         </div>
+
+        @if (transaction.status === 'DRAFT') {
+          <eamx-label
+            [label]="transaction.status | transactionStatus"
+            [color]="transaction.status | transactionStatus: true"
+          />
+        }
       </div>
     </div>
 
