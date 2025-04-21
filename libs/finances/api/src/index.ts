@@ -2,6 +2,7 @@ export type { AccountDto } from './lib/account';
 export { AccountBalancesApi } from './lib/account-balances-api';
 export { AccountStatus, AccountStatusNames } from './lib/account-status';
 export { AccountsApi } from './lib/accounts-api';
+export type { ApplyDraftTransactionDto } from './lib/apply-draft-transaction';
 export { CategoriesApi } from './lib/categories-api';
 export type { CategoryDto } from './lib/category';
 export type { CreateAccountDto } from './lib/create-account';
