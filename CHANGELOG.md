@@ -1,3 +1,55 @@
+# [0.22.0](https://github.com/CycriLabs/eam-js/compare/0.21.0...0.22.0) (2025-04-21)
+
+### Bug Fixes
+
+- **core:** check for empty route title ([e1732f1](https://github.com/CycriLabs/eam-js/commit/e1732f1fa0f73599d1b55462059265ab7a492214))
+- **finances:** fix checking for data in category creation dialog ([0836222](https://github.com/CycriLabs/eam-js/commit/08362228b649d379b2ef61d7c23bdaa573a0b3e9))
+
+### Features
+
+- **attachments:** add api & data-access ([#188](https://github.com/CycriLabs/eam-js/issues/188)) ([19a998c](https://github.com/CycriLabs/eam-js/commit/19a998c8092b00ea58c4fbea5e267f2b5ad23a74))
+- bump @jsverse/transloco to 7.6.1 ([17e36d0](https://github.com/CycriLabs/eam-js/commit/17e36d0e9fabc15d3291e101fea27481fdbb9511))
+- bump @ng-select/ng-select to 14.2.3 ([a42bffd](https://github.com/CycriLabs/eam-js/commit/a42bffd2305a87c80e8996105a2c5e246dea880b))
+- bump @ng-select/ng-select to 14.2.4 ([e7e66dd](https://github.com/CycriLabs/eam-js/commit/e7e66dd5f5647d359377255c7a5423639fa73e12))
+- bump @ng-select/ng-select to 14.2.6 ([af753e8](https://github.com/CycriLabs/eam-js/commit/af753e854111d0e00b65d8dd0c5a1252f4a75f75))
+- bump @ng-select/ng-select to 14.7.0 ([3d6e02a](https://github.com/CycriLabs/eam-js/commit/3d6e02a0dfaf1adbdc23dcc94dd84962802e8219))
+- bump @ngrx/\* to 19.1.0 ([5ede216](https://github.com/CycriLabs/eam-js/commit/5ede2165409a07be6bac1c090372b57fa09351a0))
+- bump @nx/\* to 20.5.0 ([c67f11f](https://github.com/CycriLabs/eam-js/commit/c67f11f1cc5cab4124e6efe14cbd9d91a2b9d518))
+- bump @nx/\* to 20.6.0 ([fb91613](https://github.com/CycriLabs/eam-js/commit/fb91613fd4bf833da448016d5d3cb7a6919aa344))
+- bump @nx/\* to 20.6.4 ([ffeb107](https://github.com/CycriLabs/eam-js/commit/ffeb1078d7c3432645754c50572a1427b6244398))
+- bump @nx/\* to 20.7.2 ([be6cbb4](https://github.com/CycriLabs/eam-js/commit/be6cbb4526f42860a4442c0450c3bb47d7bb41a1))
+- bump @nx/\* to 20.8.0 ([e702639](https://github.com/CycriLabs/eam-js/commit/e7026394340b3bd5c79e6b7a6d1702fe3557ba1e))
+- bump ag-grid-\* to 33.2.1 ([4afc5bc](https://github.com/CycriLabs/eam-js/commit/4afc5bcc83c7b4193308642338d32604ef367a73))
+- bump ag-grid-\* to 33.2.4 ([77b8a78](https://github.com/CycriLabs/eam-js/commit/77b8a7834fa45525ecd7b30962ad49e020d10e62))
+- bump ngx-quill to 27.0.2 ([8a743f9](https://github.com/CycriLabs/eam-js/commit/8a743f95043a4e2c92a6f2f2d9a2fb1a76422cb5))
+- bump ngxtension to 5.0.0 ([3cae25d](https://github.com/CycriLabs/eam-js/commit/3cae25dbe105f867fc5e3b13542ea58f3d18ae78))
+- **charts:** store original data point in scaled ones ([e4a3496](https://github.com/CycriLabs/eam-js/commit/e4a3496e92da47338e70700bfabd220b20ccd427))
+- **components:** add actions portal to heading ([b462aff](https://github.com/CycriLabs/eam-js/commit/b462aff9d75f1ed61b7c9c5ca51d3227bcdcb67a))
+- **components:** add divider to navigation & modernize component ([ba3c645](https://github.com/CycriLabs/eam-js/commit/ba3c6450922916de72d3390e9669b1554adcc75c))
+- **components:** add icons support to navigation ([3e3841f](https://github.com/CycriLabs/eam-js/commit/3e3841f34343c499aeb3880a34aa6cf505e77ffb))
+- **components:** add id support to search results ([2c0677b](https://github.com/CycriLabs/eam-js/commit/2c0677b35e5e79db132c7350bef471b17b34b75c))
+- **core/data-access:** adapt date filter to use current quarter ([6445686](https://github.com/CycriLabs/eam-js/commit/6445686430384d52446737b29ede440426c7afd1))
+- **core:** add blob support to http client ([#188](https://github.com/CycriLabs/eam-js/issues/188)) ([aebdb79](https://github.com/CycriLabs/eam-js/commit/aebdb794d8540490732db283e9b6aececdfb083c))
+- **core:** add i18n library ([d625720](https://github.com/CycriLabs/eam-js/commit/d625720ec4863cbe0244df8de942b3d2f77f294b))
+- **core:** add language setting ([c592859](https://github.com/CycriLabs/eam-js/commit/c592859a53318bcaeff8225de049d3f75d945a05))
+- **core:** add pagination & filter traits ([#200](https://github.com/CycriLabs/eam-js/issues/200)) ([e47be12](https://github.com/CycriLabs/eam-js/commit/e47be12116f84102c28f2d2901217873efbb2020))
+- **finances:** add accounts overview ([#143](https://github.com/CycriLabs/eam-js/issues/143)) ([7a5956d](https://github.com/CycriLabs/eam-js/commit/7a5956da74c751847c446f433eea1d63095d5ad5))
+- **finances:** add attachment list & preview to transaction details ([#188](https://github.com/CycriLabs/eam-js/issues/188)) ([6c47ce6](https://github.com/CycriLabs/eam-js/commit/6c47ce6e0e49ee267ceede1574376cc6ffe0b79e))
+- **finances:** add discard draft transaction action ([#218](https://github.com/CycriLabs/eam-js/issues/218)) ([26b437e](https://github.com/CycriLabs/eam-js/commit/26b437e85b196ba6c2895dfb5b1ada3eecd2fc62))
+- **finances:** add pagination support to stores & sync with URL query params ([#200](https://github.com/CycriLabs/eam-js/issues/200)) ([9c4ad80](https://github.com/CycriLabs/eam-js/commit/9c4ad80ae6162fcf4eaa9cb69714a43ae2fd7f67))
+- **finances:** add transaction list to account details ([993e2b5](https://github.com/CycriLabs/eam-js/commit/993e2b582c01282c71a04d27733b5794ccee5230))
+- **finances:** add ui lib ([55c094d](https://github.com/CycriLabs/eam-js/commit/55c094dd12473d086ee97ec1d1e5519fe36e7960))
+- **finances:** pass selected account to transaction creation dialog ([768d234](https://github.com/CycriLabs/eam-js/commit/768d234fc00b194ea19d14d68f8cebf9b68240dc))
+- **finances:** provide default date in create transaction dialog ([db8dbc3](https://github.com/CycriLabs/eam-js/commit/db8dbc38f5397e23324591983b874063bea1add9))
+- **finances:** sync date range to/from URL ([#215](https://github.com/CycriLabs/eam-js/issues/215)) ([a3599e9](https://github.com/CycriLabs/eam-js/commit/a3599e94d63d8ca093cf56e972b6975073ec0f95))
+- **horizons:** add component showcase ([ec630cf](https://github.com/CycriLabs/eam-js/commit/ec630cf78f17006536828029b56d10077383b817))
+- **settings:** add language selection settings ([d5ea670](https://github.com/CycriLabs/eam-js/commit/d5ea6702adf1502b77e1969c1972235432f527cc))
+- **utilities:** add inject lib ([b96a318](https://github.com/CycriLabs/eam-js/commit/b96a318ea9f157d7c9b6e3a73e10c4f4ce05207f))
+
+### Performance Improvements
+
+- **finances:** avoid chart reload on account refresh ([f44e5a0](https://github.com/CycriLabs/eam-js/commit/f44e5a09d252ed1e867bc156456862d72f56091e))
+
 # [0.21.0](https://github.com/CycriLabs/eam-js/compare/0.20.0...0.21.0) (2025-03-05)
 
 ### Bug Fixes
