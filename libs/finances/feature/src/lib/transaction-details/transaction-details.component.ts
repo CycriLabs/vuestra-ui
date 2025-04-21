@@ -1,3 +1,4 @@
+import { DecimalPipe } from '@angular/common';
 import { HttpParams } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
@@ -13,7 +14,6 @@ import { FormsModule } from '@angular/forms';
 import { MatIconButton } from '@angular/material/button';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatDivider } from '@angular/material/divider';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
@@ -43,9 +43,9 @@ import { map } from 'rxjs';
 
 @Component({
   imports: [
+    DecimalPipe,
     FormsModule,
     MatDatepickerModule,
-    MatDivider,
     MatFormField,
     MatIconButton,
     MatIcon,

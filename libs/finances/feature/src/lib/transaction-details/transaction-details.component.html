@@ -1,6 +1,7 @@
 <div class="d-flex flex-column p-3">
-  <div class="d-flex justify-content-between align-items-center">
-    <strong>Transaction details</strong>
+  <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">
+    <span class="text-uppercase text-medium-strong">Transaction details</span>
+    <div class="flex-grow-1 h-px divider"></div>
     <button mat-icon-button (click)="closePanel.emit()">
       <mat-icon>close</mat-icon>
     </button>
@@ -71,7 +72,7 @@
       disabled="true"
       type="number"
       step=".01"
-      [value]="transaction().amount"
+      [value]="transaction().amount | number: '1.2-2'"
     />
   </mat-form-field>
 
@@ -86,9 +87,10 @@
     <mat-datepicker #datepicker />
   </mat-form-field>
 
-  <mat-divider class="mb-3" />
-
-  <h3>Transaction items</h3>
+  <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">
+    <span class="text-uppercase text-medium-strong">Transaction items</span>
+    <div class="flex-grow-1 h-px divider"></div>
+  </div>
 
   @for (item of transactionItems(); track item.id) {
     <eamx-select
@@ -116,16 +118,20 @@
         disabled="true"
         type="number"
         step=".01"
-        [value]="item.amount"
+        [value]="item.amount | number: '1.2-2'"
       />
     </mat-form-field>
   }
 
-  <mat-divider class="mb-3" />
-
-  <h3>Attachments</h3>
+  <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">
+    <span class="text-uppercase text-medium-strong">Attachments</span>
+    <div class="flex-grow-1 h-px divider"></div>
+  </div>
 
   <div class="d-flex flex-wrap">
+    @if (attachments.value().length === 0) {
+      <div class="text-muted">No attachments</div>
+    }
     @for (attachment of attachments.value(); track attachment.id) {
       <div
         aria-disabled="true"
