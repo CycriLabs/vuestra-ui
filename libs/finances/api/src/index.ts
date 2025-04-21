@@ -21,6 +21,8 @@ export { InstitutionType, InstitutionTypeNames } from './lib/institution-type';
 export { InstitutionsApi } from './lib/institutions-api';
 export type { MerchantDto } from './lib/merchant';
 export { MerchantsApi } from './lib/merchants-api';
+export type { CreateTagDto, TagDto, UpdateTagDto } from './lib/tag';
+export { TagsApi } from './lib/tags-api';
 export type { TransactionDto, TransactionItemDto } from './lib/transaction';
 export {
   TransactionStatus,

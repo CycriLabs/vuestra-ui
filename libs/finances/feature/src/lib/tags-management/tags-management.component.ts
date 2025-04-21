@@ -1,0 +1,94 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+} from '@angular/core';
+import {
+  MatButton,
+  MatIconButton,
+  MatMiniFabButton,
+} from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatDialog } from '@angular/material/dialog';
+import { MatDivider } from '@angular/material/divider';
+import { MatIcon } from '@angular/material/icon';
+import { AvatarComponent } from '@eam-js/components/avatar';
+import { NotificationComponent } from '@eam-js/components/notification';
+import { TagDto } from '@eam-js/finances/api';
+import { truthy } from '@eam-js/utilities/rxjs';
+import {
+  CreateTagDialogComponent,
+  CreateTagDialogComponentData,
+} from '../create-tag-dialog/create-tag-dialog.component';
+import { TagsStore } from './tags.store';
+
+@Component({
+  imports: [
+    MatButton,
+    MatCardModule,
+    MatDivider,
+    MatIcon,
+    MatIconButton,
+    MatMiniFabButton,
+    AvatarComponent,
+    NotificationComponent,
+  ],
+  selector: 'tags-management',
+  templateUrl: './tags-management.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [TagsStore],
+})
+export class TagsManagementComponent {
+  #store = inject(TagsStore);
+  #dialogService = inject(MatDialog);
+
+  tags = this.#store.entities;
+  error = this.#store.error;
+
+  constructor() {
+    effect(() =>
+      this.#store.selectedEntity()
+        ? this.modify(this.#store.selectedEntity()!)
+        : void 0
+    );
+  }
+
+  onSelect(entity: TagDto) {
+    this.#store.selectEntity(entity);
+  }
+
+  add() {
+    this.#dialogService
+      .open<CreateTagDialogComponent, void, boolean>(CreateTagDialogComponent, {
+        width: '500px',
+        disableClose: true,
+      })
+      .afterClosed()
+      .pipe(truthy())
+      .subscribe(() => this.#store.load({}));
+  }
+
+  modify(entity: TagDto) {
+    this.#dialogService
+      .open<CreateTagDialogComponent, CreateTagDialogComponentData, boolean>(
+        CreateTagDialogComponent,
+        {
+          width: '500px',
+          data: { entity },
+          disableClose: true,
+        }
+      )
+      .afterClosed()
+      .subscribe(result => {
+        this.#store.deselectEntity();
+        if (result) {
+          this.#store.load({});
+        }
+      });
+  }
+
+  refresh() {
+    this.#store.load({});
+  }
+}

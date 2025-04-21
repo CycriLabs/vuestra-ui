@@ -8,6 +8,7 @@ import { InstitutionsManagementComponent } from './institutions-management/insti
 import { MerchantsManagementComponent } from './merchants-management/merchants-management.component';
 import { PortfolioManagementComponent } from './portfolio-management/portfolio-management.component';
 import { SettingsShellComponent } from './settings-shell/settings-shell.component';
+import { TagsManagementComponent } from './tags-management/tags-management.component';
 import { TransactionsOverviewComponent } from './transactions-overview/transactions-overview.component';
 
 export const PATH_PARAM_ACCOUNT_ID = 'accountId';
@@ -61,6 +62,11 @@ export const routes = [
             path: 'merchants',
             component: MerchantsManagementComponent,
             title: 'Merchants',
+          },
+          {
+            path: 'tags',
+            component: TagsManagementComponent,
+            title: 'Tags',
           },
         ],
       },
