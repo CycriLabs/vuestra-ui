@@ -24,7 +24,7 @@ import {
   CreateTransactionDialogComponent,
   CreateTransactionDialogData,
 } from '../create-transaction-dialog/create-transaction-dialog.component';
-import { TransactionDetailsComponent } from './transaction-details/transaction-details.component';
+import { TransactionDetailsComponent } from '../transaction-details/transaction-details.component';
 import { TransactionsStore } from './transactions.store';
 
 @Component({

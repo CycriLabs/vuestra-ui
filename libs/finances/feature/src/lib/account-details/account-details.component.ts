@@ -16,6 +16,8 @@ import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
+import { SidePanelComponent } from '@eam-js/components/side-panel';
+import { TransactionDto } from '@eam-js/finances/api';
 import { AccountBalancesApiService } from '@eam-js/finances/data-access';
 import {
   DateRangeFilterComponent,
@@ -28,6 +30,7 @@ import {
   CreateTransactionDialogComponent,
   CreateTransactionDialogData,
 } from '../create-transaction-dialog/create-transaction-dialog.component';
+import { TransactionDetailsComponent } from '../transaction-details/transaction-details.component';
 import { AccountDetailsStore } from './account-details.store';
 
 @Component({
@@ -40,8 +43,10 @@ import { AccountDetailsStore } from './account-details.store';
     AvatarComponent,
     ChartComponent,
     HeadingActionsPortalComponent,
+    SidePanelComponent,
     ResizeObserverDirective,
     DateRangeFilterComponent,
+    TransactionDetailsComponent,
     TransactionListComponent,
   ],
   selector: 'account-details',
@@ -57,6 +62,7 @@ export class AccountDetailsComponent {
 
   entity = this.#accountsStore.selectedAccount;
   selectedAccountId = this.#accountsStore.selectedEntityId;
+  accounts = this.#accountsStore.accounts;
 
   totalCount = this.#store.totalCount;
   pageSize = this.#store.pageSize;
@@ -65,6 +71,9 @@ export class AccountDetailsComponent {
   endDate = this.#store.range.end;
   transactions = this.#store.entities;
   range = this.#store.range;
+  selectedTransaction = this.#store.selectedTransaction;
+  transactionUpdater = (transaction: TransactionDto) =>
+    this.#store.updateTransaction(transaction);
 
   data = rxResource({
     request: () => ({
@@ -138,5 +147,13 @@ export class AccountDetailsComponent {
 
   onPage($event: PageEvent) {
     this.#store.setPage($event);
+  }
+
+  selectTransaction(transaction: TransactionDto) {
+    this.#store.selectTransaction(transaction);
+  }
+
+  deselectTransaction() {
+    this.#store.deselectTransaction();
   }
 }

@@ -54,6 +54,25 @@
       [pageIndex]="pageIndex()"
       [pageSize]="pageSize()"
       (page)="onPage($event)"
+      (selectTransaction)="selectTransaction($event)"
     />
   </mat-card-content>
 </mat-card>
+
+@defer (when selectedTransaction(); prefetch on idle) {
+  <eamx-side-panel position="right" [opened]="selectedTransaction()">
+    <!-- TODO: this is a workaround; removing the @if causes an error on
+     close because the null value of the transaction is propagated to the
+     transaction-details component faster than the side-panel is closed -->
+    @if (selectedTransaction()) {
+      <transaction-details
+        class="d-block"
+        [style.width.px]="400"
+        [accounts]="accounts()"
+        [transaction]="selectedTransaction()!"
+        [transactionUpdate]=""
+        (closePanel)="deselectTransaction()"
+      />
+    }
+  </eamx-side-panel>
+}

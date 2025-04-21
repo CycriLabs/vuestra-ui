@@ -22,6 +22,7 @@ import {
 import {
   SelectEntityId,
   setAllEntities,
+  updateEntity,
   withEntities,
 } from '@ngrx/signals/entities';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
@@ -113,6 +114,11 @@ export const AccountDetailsStore = signalStore(
       })),
     deselectTransaction: () =>
       patchState(store, () => ({ selectedTransactionId: null })),
+    updateTransaction: (transaction: TransactionDto) =>
+      patchState(
+        store,
+        updateEntity({ id: transaction.id, changes: transaction })
+      ),
     load: rxMethod<Criteria>(
       pipe(
         switchMap(({ accountId, $skip, $top }) =>

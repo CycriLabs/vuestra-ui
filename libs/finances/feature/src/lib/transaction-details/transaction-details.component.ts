@@ -37,7 +37,6 @@ import {
 } from '@eam-js/finances/data-access';
 import { TransactionAmountComponent } from '@eam-js/finances/ui';
 import { map } from 'rxjs';
-import { TransactionsStore } from '../transactions.store';
 
 @Component({
   imports: [
@@ -63,10 +62,10 @@ export class TransactionDetailsComponent {
   #sanitizer = inject(DomSanitizer);
   #toastService = inject(ToastService);
   #service = inject(AccountTransactionsApiService);
-  #store = inject(TransactionsStore);
 
   accounts = input.required<AccountDto[]>();
   transaction = input.required<TransactionDto>();
+  transactionUpdate = input<(transaction: TransactionDto) => void>();
   // attachments = input<AttachmentDto[]>();
 
   closePanel = output<void>();
@@ -129,7 +128,9 @@ export class TransactionDetailsComponent {
         )
         .subscribe({
           next: transaction => {
-            this.#store.updateTransaction(transaction);
+            if (this.transactionUpdate()) {
+              this.transactionUpdate()!(transaction);
+            }
           },
           error: (error: HttpError) =>
             this.#toastService.error({
@@ -149,7 +150,9 @@ export class TransactionDetailsComponent {
           createPayload({ transactionId: this.transaction().id })
         )
         .subscribe(transaction => {
-          this.#store.updateTransaction(transaction);
+          if (this.transactionUpdate()) {
+            this.transactionUpdate()!(transaction);
+          }
         });
     }
   }
