@@ -22,6 +22,8 @@ import { AttachmentsApiService } from '@eam-js/attachments/data-access';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { LabelComponent } from '@eam-js/components/label';
 import { SelectComponent } from '@eam-js/components/select';
+import { ToastService } from '@eam-js/components/toast';
+import { HttpError } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
 import {
   AccountDto,
@@ -59,6 +61,7 @@ import { TransactionsStore } from '../transactions.store';
 })
 export class TransactionDetailsComponent {
   #sanitizer = inject(DomSanitizer);
+  #toastService = inject(ToastService);
   #service = inject(AccountTransactionsApiService);
   #store = inject(TransactionsStore);
 
@@ -117,7 +120,24 @@ export class TransactionDetailsComponent {
   }
 
   apply() {
-    // not implemented yet
+    const account = this.selectedAccount();
+    if (account) {
+      this.#service
+        .applyDraftTransaction(
+          account.id,
+          createPayload({ transactionId: this.transaction().id })
+        )
+        .subscribe({
+          next: transaction => {
+            this.#store.updateTransaction(transaction);
+          },
+          error: (error: HttpError) =>
+            this.#toastService.error({
+              title: 'Transaction not applied',
+              message: error.message,
+            }),
+        });
+    }
   }
 
   discard() {

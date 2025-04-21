@@ -8,6 +8,7 @@ import {
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
   AccountsApi,
+  ApplyDraftTransactionDto,
   CreateTransactionDto,
   DataPointDto,
   DiscardDraftTransactionDto,
@@ -52,6 +53,17 @@ export class AccountTransactionsApiService {
       .post<
         ProcessResponseDto<TransactionDto>
       >(AccountsApi.command.discardDraftTransaction(accountId), payload)
+      .pipe(map(response => response.data));
+  }
+
+  applyDraftTransaction(
+    accountId: string,
+    payload: ProcessRequestDto<ApplyDraftTransactionDto>
+  ): Observable<TransactionDto> {
+    return this.#http
+      .post<
+        ProcessResponseDto<TransactionDto>
+      >(AccountsApi.command.applyDraftTransaction(accountId), payload)
       .pipe(map(response => response.data));
   }
 
