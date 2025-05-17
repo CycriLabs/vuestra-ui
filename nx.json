@@ -78,5 +78,5 @@
       "!{projectRoot}/cypress.config.[jt]s"
     ]
   },
-  "defaultBase": "main"
+  "defaultBase": "develop"
 }
