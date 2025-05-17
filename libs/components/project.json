@@ -5,22 +5,16 @@
   "sourceRoot": "libs/components/src",
   "prefix": "",
   "tags": ["type:lib"],
-  "generators": {
-    "@nx/angular:component": {
-      "style": "scss"
-    }
-  },
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
-    },
     "test": {
-      "executor": "@nx/jest:jest",
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/components/jest.config.ts"
-      },
-      "outputs": ["{workspaceRoot}/coverage/libs/components"]
+        "reportsDirectory": "../../../coverage/libs/components"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
     }
   }
 }

@@ -1,14 +1,21 @@
+import '@analogjs/vitest-angular/setup-snapshots';
+
+import {
+  NgModule,
+  provideExperimentalZonelessChangeDetection,
+} from '@angular/core';
 import { getTestBed } from '@angular/core/testing';
 import {
   BrowserDynamicTestingModule,
   platformBrowserDynamicTesting,
 } from '@angular/platform-browser-dynamic/testing';
-import { setupZoneTestEnv } from 'jest-preset-angular/setup-env/zone';
 
-setupZoneTestEnv();
-getTestBed().resetTestEnvironment();
+@NgModule({
+  providers: [provideExperimentalZonelessChangeDetection()],
+})
+export class ZonelessTestModule {}
+
 getTestBed().initTestEnvironment(
-  BrowserDynamicTestingModule,
-  platformBrowserDynamicTesting(),
-  { teardown: { destroyAfterEach: false } }
+  [BrowserDynamicTestingModule, ZonelessTestModule],
+  platformBrowserDynamicTesting()
 );

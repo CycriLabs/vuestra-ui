@@ -1,21 +1,18 @@
-import { RouterTestingModule } from '@angular/router/testing';
-import { LoggingTestingModule } from '@eam-js/core/logging/testing';
-import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { ErrorContainerComponent } from './error-container.component';
 
 describe('ErrorContainerComponent', () => {
-  let spectator: Spectator<ErrorContainerComponent>;
-  const createComponent = createComponentFactory({
-    component: ErrorContainerComponent,
-    imports: [RouterTestingModule, LoggingTestingModule],
-    declareComponent: false,
-  });
-
   beforeEach(() => {
-    spectator = createComponent();
+    TestBed.configureTestingModule({
+      imports: [ErrorContainerComponent],
+      providers: [provideRouter([])],
+    });
   });
 
   it('should create', () => {
-    expect(spectator.component).toBeTruthy();
+    const fixture = TestBed.createComponent(ErrorContainerComponent);
+    const component = fixture.componentInstance;
+    expect(component).toBeDefined();
   });
 });

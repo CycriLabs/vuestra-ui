@@ -2,15 +2,15 @@
   "name": "finances-ui",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/finances/ui/src",
-  "prefix": "lib",
+  "prefix": "",
   "projectType": "library",
   "tags": ["type:ui"],
   "targets": {
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/finances/ui/jest.config.ts"
+        "reportsDirectory": "../../../coverage/libs/finances/ui"
       }
     },
     "lint": {

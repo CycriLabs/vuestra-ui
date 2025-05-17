@@ -45,3 +45,6 @@ Thumbs.db
 
 # Custom
 environment.custom.ts
+
+vite.config.*.timestamp*
+vitest.config.*.timestamp*

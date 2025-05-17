@@ -32,7 +32,7 @@ describe('NavigationFacade', () => {
 
         expect(result).toBe(false);
       } catch (err) {
-        fail(err);
+        expect(err).not.toBeTruthy();
       }
     });
   });

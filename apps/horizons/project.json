@@ -2,7 +2,7 @@
   "name": "horizons",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
-  "prefix": "app",
+  "prefix": "",
   "sourceRoot": "apps/horizons/src",
   "tags": ["type:app"],
   "targets": {
@@ -86,10 +86,10 @@
       "executor": "@nx/eslint:lint"
     },
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "apps/horizons/jest.config.ts"
+        "reportsDirectory": "../../coverage/apps/eam-js"
       }
     },
     "serve-static": {

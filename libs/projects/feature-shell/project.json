@@ -5,22 +5,16 @@
   "sourceRoot": "libs/projects/feature-shell/src",
   "prefix": "",
   "tags": ["type:feature"],
-  "generators": {
-    "@nx/angular:component": {
-      "style": "scss"
-    }
-  },
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
-    },
     "test": {
-      "executor": "@nx/jest:jest",
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/projects/feature-shell/jest.config.ts"
-      },
-      "outputs": ["{workspaceRoot}/coverage/libs/projects/feature-shell"]
+        "reportsDirectory": "../../../coverage/libs/projects/feature-shell"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
     }
   }
 }

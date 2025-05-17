@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { DocumentationShell } from '@horizons/documentation-shell/documentation-shell.ng';
-import { LandingShell } from '@horizons/landing-shell/landing-shell.ng';
+import { DocumentationShell } from './documentation-shell/documentation-shell.ng';
+import { LandingShell } from './landing-shell/landing-shell.ng';
 
 export const appRoutes: Routes = [
   { path: '', component: LandingShell, pathMatch: 'full' },

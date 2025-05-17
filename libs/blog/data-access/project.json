@@ -3,14 +3,14 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
   "sourceRoot": "libs/blog/data-access/src",
-  "prefix": "eam-js",
+  "prefix": "",
   "tags": ["type:data-access"],
   "targets": {
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/blog/data-access/jest.config.ts"
+        "reportsDirectory": "../../../coverage/libs/blog/data-access"
       }
     },
     "lint": {

@@ -3,14 +3,14 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
   "sourceRoot": "libs/core/time/src",
-  "prefix": "eam-js",
+  "prefix": "",
   "tags": ["type:lib"],
   "targets": {
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/core/time"],
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/core/time/jest.config.ts"
+        "reportsDirectory": "../../../coverage/libs/core/time"
       }
     },
     "lint": {

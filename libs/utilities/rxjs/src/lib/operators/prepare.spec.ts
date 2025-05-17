@@ -1,9 +1,17 @@
-import { fakeAsync, tick } from '@angular/core/testing';
 import { asyncScheduler, delay, scheduled } from 'rxjs';
+import { describe, expect, it } from 'vitest';
 import { prepare } from './prepare';
 
 describe('prepare operator', () => {
-  it('should subscribe to source after callback', fakeAsync(() => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('should subscribe to source after callback', () => {
     let value = null;
 
     const source$ = scheduled(['efg'], asyncScheduler).pipe(
@@ -15,6 +23,6 @@ describe('prepare operator', () => {
       expect(result).toBe('efg');
     });
     expect(value).toBe('abc');
-    tick(100);
-  }));
+    vi.advanceTimersByTime(100);
+  });
 });

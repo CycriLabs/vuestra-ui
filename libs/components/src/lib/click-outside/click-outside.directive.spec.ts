@@ -18,7 +18,7 @@ describe('ClickOutside', () => {
   });
 
   it('should clickOutside be emitted when user click outside `content` element', () => {
-    const clickedOutsideSpy = spyOn(component, 'clickedOutside');
+    const clickedOutsideSpy = vi.spyOn(component, 'clickedOutside');
     const button = fixture.debugElement.query(
       By.css('button[id="exampleButton"]')
     );
@@ -29,7 +29,7 @@ describe('ClickOutside', () => {
   });
 
   it('should not clickOutside be emitted when user click inside `content` element', () => {
-    const clickedOutsideSpy = spyOn(component, 'clickedOutside');
+    const clickedOutsideSpy = vi.spyOn(component, 'clickedOutside');
     const content = fixture.debugElement.query(By.css('div[id="content"]'));
 
     content.nativeElement.click();
@@ -38,7 +38,7 @@ describe('ClickOutside', () => {
   });
 
   it('should not clickOutside be emitted when user click inside `content` element', () => {
-    const clickedOutsideSpy = spyOn(component, 'clickedOutside');
+    const clickedOutsideSpy = vi.spyOn(component, 'clickedOutside');
     const button = fixture.debugElement.query(
       By.css('button[id="ignoreThisButton"]')
     );

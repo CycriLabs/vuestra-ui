@@ -2,15 +2,15 @@
   "name": "finances-feature",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/finances/feature/src",
-  "prefix": "lib",
+  "prefix": "",
   "projectType": "library",
   "tags": ["type:feature"],
   "targets": {
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/finances/feature/jest.config.ts"
+        "reportsDirectory": "../../../coverage/libs/finances/feature"
       }
     },
     "lint": {

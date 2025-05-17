@@ -1,8 +1,8 @@
 import { ApplicationConfig, mergeApplicationConfig } from '@angular/core';
 import { provideServerRendering } from '@angular/platform-server';
 import { provideServerRouting } from '@angular/ssr';
-import { appConfig } from '@horizons/app.config';
-import { serverRoutes } from '@horizons/app.routes.server';
+import { appConfig } from './app.config';
+import { serverRoutes } from './app.routes.server';
 
 const serverConfig: ApplicationConfig = {
   providers: [provideServerRendering(), provideServerRouting(serverRoutes)],

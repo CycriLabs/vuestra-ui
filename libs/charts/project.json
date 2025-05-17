@@ -2,15 +2,15 @@
   "name": "charts",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/charts/src",
-  "prefix": "lib",
+  "prefix": "",
   "projectType": "library",
   "tags": ["type:lib"],
   "targets": {
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/charts/jest.config.ts"
+        "reportsDirectory": "../../../coverage/libs/charts"
       }
     },
     "lint": {

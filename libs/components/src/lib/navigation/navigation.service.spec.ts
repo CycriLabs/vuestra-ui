@@ -1,10 +1,10 @@
+import { provideHttpClient } from '@angular/common/http';
 import {
-  HttpClientTestingModule,
   HttpTestingController,
+  provideHttpClientTesting,
 } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { NavigationEnd, Router } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import { NavigationEnd, provideRouter, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import {
   CurrentNodes,
@@ -22,8 +22,10 @@ describe('NavigationService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule, RouterTestingModule.withRoutes([])],
       providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
         {
           provide: Router,
           useValue: {
@@ -38,6 +40,7 @@ describe('NavigationService', () => {
 
     navService = TestBed.inject(NavigationService);
     httpMock = TestBed.inject(HttpTestingController);
+    vi.spyOn(global.Math, 'random').mockReturnValue(0.123456789);
   });
 
   afterEach(() => httpMock.verify());
@@ -54,7 +57,9 @@ describe('NavigationService', () => {
 
       expect(viewsEvents).toEqual([]);
       httpMock.expectOne({}).flush({ TopBar: [{ url: 'a' }] });
-      expect(viewsEvents).toEqual([{ TopBar: [{ url: 'a' }] }]);
+      expect(viewsEvents).toEqual([
+        { TopBar: [{ url: 'a', id: '0.123456789', type: 'node' }] },
+      ]);
     });
 
     it('navigationViews observable should complete', () => {

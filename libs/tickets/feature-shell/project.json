@@ -3,14 +3,14 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
   "sourceRoot": "libs/tickets/feature-shell/src",
-  "prefix": "eam-js",
+  "prefix": "",
   "tags": ["type:feature"],
   "targets": {
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/tickets/feature-shell"],
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/tickets/feature-shell/jest.config.ts"
+        "reportsDirectory": "../../../coverage/libs/tickets/feature-shell"
       }
     },
     "lint": {

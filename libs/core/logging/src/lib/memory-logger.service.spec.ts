@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { LoggingConfiguration } from './configuration';
 import { Logger } from './logger';
 import { LoggingLevel } from './logging-level';

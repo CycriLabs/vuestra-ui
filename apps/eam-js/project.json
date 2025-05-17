@@ -2,8 +2,8 @@
   "name": "eam-js",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
-  "sourceRoot": "apps/eam-js/src",
   "prefix": "",
+  "sourceRoot": "apps/eam-js/src",
   "tags": ["type:app"],
   "targets": {
     "build": {
@@ -67,7 +67,6 @@
               "with": "libs/core/src/lib/build-specifics/index.prod.ts"
             }
           ],
-          "outputHashing": "all",
           "budgets": [
             {
               "type": "bundle",
@@ -83,7 +82,8 @@
               "warning": "50kb",
               "error": "100kb"
             }
-          ]
+          ],
+          "outputHashing": "all"
         },
         "development": {
           "optimization": false,
@@ -92,7 +92,6 @@
           "namedChunks": true
         }
       },
-      "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production"
     },
     "serve": {
@@ -115,15 +114,14 @@
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
+      "executor": "@nx/eslint:lint"
     },
     "test": {
-      "executor": "@nx/jest:jest",
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "apps/eam-js/jest.config.ts"
-      },
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"]
+        "reportsDirectory": "../../coverage/apps/eam-js"
+      }
     }
   }
 }

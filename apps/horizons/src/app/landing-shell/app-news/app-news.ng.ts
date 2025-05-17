@@ -10,7 +10,7 @@ import { IconComponent } from './icon.ng';
       <div class="d-flex justify-content-between align-items-center">
         {{ announcement.content }}
 
-        <a (click)="hideNews()">
+        <a (click)="hideNews()" aria-hidden="true">
           <eamx-icon>close</eamx-icon>
         </a>
       </div>

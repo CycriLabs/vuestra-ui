@@ -4,13 +4,13 @@
   "sourceRoot": "libs/utilities/inject/src",
   "prefix": "lib",
   "projectType": "library",
-  "tags": [],
+  "tags": ["type:lib"],
   "targets": {
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/utilities/inject/jest.config.ts"
+        "reportsDirectory": "../../../coverage/libs/utilities/inject"
       }
     },
     "lint": {
