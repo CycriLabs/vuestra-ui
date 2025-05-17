@@ -1,5 +1,5 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { AppShell } from '@horizons/app-shell/app-shell.ng';
-import { appConfig } from '@horizons/app.config';
+import { AppShell } from './app/app-shell/app-shell.ng';
+import { appConfig } from './app/app.config';
 
 bootstrapApplication(AppShell, appConfig).catch(err => console.error(err));

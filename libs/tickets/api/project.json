@@ -3,14 +3,14 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
   "sourceRoot": "libs/tickets/api/src",
-  "prefix": "eam-js",
+  "prefix": "",
   "tags": ["type:api"],
   "targets": {
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/tickets/api"],
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/tickets/api/jest.config.ts"
+        "reportsDirectory": "../../../coverage/libs/tickets/api"
       }
     },
     "lint": {

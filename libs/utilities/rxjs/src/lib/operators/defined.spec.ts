@@ -1,4 +1,5 @@
 import { of } from 'rxjs';
+import { describe, expect, it } from 'vitest';
 import { defined } from './defined';
 
 describe('defined', () => {

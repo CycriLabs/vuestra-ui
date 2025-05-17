@@ -3,14 +3,14 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "projectType": "library",
   "sourceRoot": "libs/utilities/rxjs/src",
-  "prefix": "eam-js",
+  "prefix": "",
   "tags": ["type:lib"],
   "targets": {
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/libs/utilities/rxjs"],
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/utilities/rxjs/jest.config.ts"
+        "reportsDirectory": "../../../coverage/libs/utilities/rxjs"
       }
     },
     "lint": {

@@ -1,20 +1,18 @@
-import { RouterTestingModule } from '@angular/router/testing';
-import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { BreadcrumbComponent } from './breadcrumb.component';
 
 describe('BreadcrumbComponent', () => {
-  let spectator: Spectator<BreadcrumbComponent>;
-  const createComponent = createComponentFactory({
-    component: BreadcrumbComponent,
-    imports: [BreadcrumbComponent, RouterTestingModule],
-    declareComponent: false,
-  });
-
   beforeEach(() => {
-    spectator = createComponent();
+    TestBed.configureTestingModule({
+      imports: [BreadcrumbComponent],
+      providers: [provideRouter([])],
+    });
   });
 
   it('should create', () => {
-    expect(spectator.component).toBeTruthy();
+    const fixture = TestBed.createComponent(BreadcrumbComponent);
+    const component = fixture.componentInstance;
+    expect(component).toBeDefined();
   });
 });

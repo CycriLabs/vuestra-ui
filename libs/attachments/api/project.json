@@ -2,15 +2,15 @@
   "name": "attachments-api",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/attachments/api/src",
-  "prefix": "lib",
+  "prefix": "",
   "projectType": "library",
   "tags": ["type:api"],
   "targets": {
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/attachments/api/jest.config.ts"
+        "reportsDirectory": "../../../coverage/libs/attachments/api"
       }
     },
     "lint": {

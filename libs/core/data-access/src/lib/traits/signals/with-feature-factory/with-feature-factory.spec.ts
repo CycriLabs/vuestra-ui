@@ -9,6 +9,7 @@ import {
   withMethods,
   withState,
 } from '@ngrx/signals';
+import { describe, expect, it } from 'vitest';
 import { withFeatureFactory } from './with-feature-factory';
 import {
   FeatureConfigFactory,

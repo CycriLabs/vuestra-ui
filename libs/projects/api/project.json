@@ -4,18 +4,16 @@
   "sourceRoot": "libs/projects/api/src",
   "projectType": "library",
   "tags": ["type:api"],
-  "generators": {},
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
-    },
     "test": {
-      "executor": "@nx/jest:jest",
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/projects/api/jest.config.ts"
-      },
-      "outputs": ["{workspaceRoot}/coverage/libs/projects/api"]
+        "reportsDirectory": "../../../coverage/libs/projects/api"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
     }
   }
 }

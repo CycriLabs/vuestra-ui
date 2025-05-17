@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
-import { MatIconModule } from '@angular/material/icon';
+import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
@@ -22,7 +22,7 @@ import { ViewProjectStore } from './view-project.store';
     RouterLink,
     MatButtonModule,
     MatCardModule,
-    MatIconModule,
+    MatIcon,
     BreadcrumbComponent,
     HeadingModule,
     SkeletonDirective,

@@ -1,4 +1,5 @@
 import { signalStore, type, withState } from '@ngrx/signals';
+import { describe, expect, it } from 'vitest';
 import { withCallStatus } from './with-call-status';
 import { CallStatus } from './with-call-status.model';
 

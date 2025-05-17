@@ -7,6 +7,6 @@
     "pkief.material-icon-theme",
     "eamodio.gitlens",
     "GitHub.copilot",
-    "firsttris.vscode-jest-runner"
+    "vitest.explorer"
   ]
 }

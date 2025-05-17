@@ -8,7 +8,7 @@ import {
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatIconModule } from '@angular/material/icon';
+import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import {
@@ -30,7 +30,7 @@ import { ProjectSearchComponent } from './project-search/project-search.componen
     MatButtonModule,
     MatCardModule,
     MatDialogModule,
-    MatIconModule,
+    MatIcon,
     BreadcrumbComponent,
     HeadingModule,
     ProjectSearchComponent,

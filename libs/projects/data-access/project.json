@@ -5,22 +5,16 @@
   "sourceRoot": "libs/projects/data-access/src",
   "prefix": "",
   "tags": ["type:data-access"],
-  "generators": {
-    "@nx/angular:component": {
-      "style": "scss"
-    }
-  },
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
-    },
     "test": {
-      "executor": "@nx/jest:jest",
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/projects/data-access/jest.config.ts"
-      },
-      "outputs": ["{workspaceRoot}/coverage/libs/projects/data-access"]
+        "reportsDirectory": "../../../coverage/libs/projects/data-access"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
     }
   }
 }

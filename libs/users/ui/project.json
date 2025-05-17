@@ -5,22 +5,16 @@
   "sourceRoot": "libs/users/ui/src",
   "prefix": "",
   "tags": ["type:ui"],
-  "generators": {
-    "@nx/angular:component": {
-      "style": "scss"
-    }
-  },
   "targets": {
-    "lint": {
-      "executor": "@nx/eslint:lint",
-      "outputs": ["{options.outputFile}"]
-    },
     "test": {
-      "executor": "@nx/jest:jest",
+      "executor": "@nx/vite:test",
+      "outputs": ["{options.reportsDirectory}"],
       "options": {
-        "jestConfig": "libs/users/ui/jest.config.ts"
-      },
-      "outputs": ["{workspaceRoot}/coverage/libs/users/ui"]
+        "reportsDirectory": "../../../coverage/libs/users/ui"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
     }
   }
 }

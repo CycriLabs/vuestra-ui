@@ -1,8 +1,9 @@
 import { computed } from '@angular/core';
-import { fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { patchState, signalStore, withState } from '@ngrx/signals';
 import { of } from 'rxjs';
+import { describe, expect, it, vi } from 'vitest';
 import { withSyncToRouteQueryParams } from './with-sync-to-route-query-params';
 
 describe('withSyncToRouteQueryParams', () => {
@@ -54,6 +55,14 @@ describe('withSyncToRouteQueryParams', () => {
     return { store: TestBed.inject(Store) };
   }
 
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('url query params should be synced with store', () => {
     const { store } = init();
     expect(store.test()).toBe('test2');
@@ -61,11 +70,11 @@ describe('withSyncToRouteQueryParams', () => {
     expect(store.bar()).toBe(true);
   });
 
-  it('store should be synced with url query params', fakeAsync(() => {
+  it('store should be synced with url query params', () => {
     const { store } = init();
 
     const router = TestBed.inject(Router);
-    jest.spyOn(router, 'navigate');
+    vi.spyOn(router, 'navigate');
 
     patchState(store, {
       test: 'test3',
@@ -73,19 +82,19 @@ describe('withSyncToRouteQueryParams', () => {
       bar: false,
     });
     TestBed.flushEffects();
-    tick(400);
+    vi.advanceTimersByTime(400);
     expect(router.navigate).toBeCalledWith([], {
       relativeTo: expect.anything(),
       queryParams: { test: 'test3', foo: 'foo3', bar: 'false' },
       queryParamsHandling: 'merge',
     });
-  }));
+  });
 
-  it('store should be synced with url query params with custom debounce', fakeAsync(() => {
+  it('store should be synced with url query params with custom debounce', () => {
     const { store } = init({ debounce: 1000 });
 
     const router = TestBed.inject(Router);
-    jest.spyOn(router, 'navigate');
+    vi.spyOn(router, 'navigate');
 
     patchState(store, {
       test: 'test3',
@@ -93,11 +102,11 @@ describe('withSyncToRouteQueryParams', () => {
       bar: false,
     });
     TestBed.flushEffects();
-    tick(1100);
+    vi.advanceTimersByTime(1100);
     expect(router.navigate).toBeCalledWith([], {
       relativeTo: expect.anything(),
       queryParams: { test: 'test3', foo: 'foo3', bar: 'false' },
       queryParamsHandling: 'merge',
     });
-  }));
+  });
 });

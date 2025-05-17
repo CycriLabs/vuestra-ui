@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { CoreFacade } from '@eam-js/core';
 import { signalStore } from '@ngrx/signals';
 import { of } from 'rxjs';
+import { describe, expect, it } from 'vitest';
 import { withRouteParams } from './with-route-params';
 
 describe('withRouteParams', () => {
