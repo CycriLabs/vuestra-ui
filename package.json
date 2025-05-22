@@ -22,6 +22,8 @@
     "ng": "nx",
     "nx": "nx",
     "start": "nx serve eam-js",
+    "start:eam-js": "nx serve eam-js",
+    "start:horizons": "nx serve horizons",
     "build": "nx build eam-js",
     "test": "ng test",
     "lint": "nx workspace-lint && ng lint",
