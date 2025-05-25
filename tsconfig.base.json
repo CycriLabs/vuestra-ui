@@ -87,8 +87,18 @@
   },
   "exclude": ["node_modules", "tmp"],
   "angularCompilerOptions": {
-    "strictTemplates": true,
+    "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true,
+    "extendedDiagnostics": {
+      "defaultCategory": "warning",
+      "checks": {
+        "interpolatedSignalNotInvoked": "error",
+        "uninvokedFunctionInEventBinding": "error",
+        "nullishCoalescingNotNullable": "error",
+        "optionalChainNotNullable": "warning"
+      }
+    }
   }
 }
