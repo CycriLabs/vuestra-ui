@@ -1,16 +1,25 @@
-import { ApiUrlBuilder } from '@eam-js/core/data-access';
+import { Injectable } from '@angular/core';
+import { ApiUrlBuilder } from '@eam-js/core/http';
 
-export class MerchantsApi {
+@Injectable({ providedIn: 'root' })
+export class MerchantsApi extends ApiUrlBuilder {
   static readonly context = 'accounting/merchants';
-  static readonly builder = new ApiUrlBuilder(MerchantsApi.context);
 
-  static readonly command = {
-    base: () => MerchantsApi.builder.command().build(),
-    merchant: (id: string) => MerchantsApi.builder.command().build(id),
-  };
+  constructor() {
+    super(MerchantsApi.context);
+  }
 
-  static readonly query = {
-    base: () => MerchantsApi.builder.query().build(),
-    merchant: (id: string) => MerchantsApi.builder.query().build(id),
-  };
+  get commands() {
+    return {
+      base: () => this.command().build(),
+      merchant: (id: string) => this.command().build(id),
+    };
+  }
+
+  get queries() {
+    return {
+      base: () => this.query().build(),
+      merchant: (id: string) => this.query().build(id),
+    };
+  }
 }

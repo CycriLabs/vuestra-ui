@@ -1,20 +1,27 @@
-import { ApiUrlBuilder } from '@eam-js/core/data-access';
+import { Injectable } from '@angular/core';
+import { ApiUrlBuilder } from '@eam-js/core/http';
 
-export class ProjectIssuesApi {
+@Injectable({ providedIn: 'root' })
+export class ProjectIssuesApi extends ApiUrlBuilder {
   static readonly context = 'projects';
-  static readonly builder = new ApiUrlBuilder(ProjectIssuesApi.context);
 
-  static readonly command = {
-    issues: (slug: string) =>
-      ProjectIssuesApi.builder.command().build(`${slug}/issues`),
-    projectIssues: (slug: string, businessId: string) =>
-      ProjectIssuesApi.builder.command().build(`${slug}/issues/${businessId}`),
-  };
+  constructor() {
+    super(ProjectIssuesApi.context);
+  }
 
-  static readonly query = {
-    issues: (slug: string) =>
-      ProjectIssuesApi.builder.query().build(`${slug}/issues`),
-    projectIssues: (slug: string, businessId: string) =>
-      ProjectIssuesApi.builder.query().build(`${slug}/issues/${businessId}`),
-  };
+  get commands() {
+    return {
+      issues: (slug: string) => this.command().path(slug, 'issues').build(),
+      projectIssues: (slug: string, businessId: string) =>
+        this.command().path(slug, 'issues', businessId).build(),
+    };
+  }
+
+  get queries() {
+    return {
+      issues: (slug: string) => this.query().path(slug, 'issues').build(),
+      projectIssues: (slug: string, businessId: string) =>
+        this.query().path(slug, 'issues', businessId).build(),
+    };
+  }
 }

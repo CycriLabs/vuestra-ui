@@ -16,32 +16,28 @@ import { map, Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class CategoriesApiService {
   #http = inject(HttpClientService);
+  private readonly api = inject(CategoriesApi);
 
   create(
     payload: ProcessRequestDto<CreateCategoryDto>
   ): Observable<CategoryDto> {
     return this.#http
-      .post<
-        ProcessResponseDto<CategoryDto>
-      >(CategoriesApi.command.base(), payload)
+      .post<ProcessResponseDto<CategoryDto>>(this.api.commands.base(), payload)
       .pipe(map(response => response.data));
   }
 
   read(
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<CategoryDto>> {
-    return this.#http.get<CollectionDto<CategoryDto>>(
-      CategoriesApi.query.base(),
-      {
-        collectionParams,
-      }
-    );
+    return this.#http.get<CollectionDto<CategoryDto>>(this.api.queries.base(), {
+      collectionParams,
+    });
   }
 
   update(
     id: string,
     payload: ProcessRequestDto<UpdateCategoryDto>
   ): Observable<void> {
-    return this.#http.patch<void>(CategoriesApi.command.category(id), payload);
+    return this.#http.patch<void>(this.api.commands.category(id), payload);
   }
 }

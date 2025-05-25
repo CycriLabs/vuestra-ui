@@ -19,6 +19,7 @@ import { map, Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class AccountTransactionsApiService {
   readonly #http = inject(HttpClientService);
+  private readonly api = inject(AccountsApi);
 
   create(
     accountId: string,
@@ -27,7 +28,7 @@ export class AccountTransactionsApiService {
     return this.#http
       .post<
         ProcessResponseDto<TransactionDto>
-      >(AccountsApi.command.transactions(accountId), payload)
+      >(this.api.commands.transactions(accountId), payload)
       .pipe(map(response => response.data));
   }
 
@@ -37,7 +38,7 @@ export class AccountTransactionsApiService {
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<TransactionDto>> {
     return this.#http.get<CollectionDto<TransactionDto>>(
-      AccountsApi.query.transactions(accountId),
+      this.api.queries.transactions(accountId),
       {
         params,
         collectionParams,
@@ -52,7 +53,7 @@ export class AccountTransactionsApiService {
     return this.#http
       .post<
         ProcessResponseDto<TransactionDto>
-      >(AccountsApi.command.discardDraftTransaction(accountId), payload)
+      >(this.api.commands.discardDraftTransaction(accountId), payload)
       .pipe(map(response => response.data));
   }
 
@@ -63,7 +64,7 @@ export class AccountTransactionsApiService {
     return this.#http
       .post<
         ProcessResponseDto<TransactionDto>
-      >(AccountsApi.command.applyDraftTransaction(accountId), payload)
+      >(this.api.commands.applyDraftTransaction(accountId), payload)
       .pipe(map(response => response.data));
   }
 
@@ -74,7 +75,7 @@ export class AccountTransactionsApiService {
     return this.#http
       .post<
         ProcessResponseDto<TransactionDto>
-      >(AccountsApi.command.receiptTransactions(accountId), payload)
+      >(this.api.commands.receiptTransactions(accountId), payload)
       .pipe(map(response => response.data));
   }
 
@@ -83,7 +84,7 @@ export class AccountTransactionsApiService {
     params: HttpParams
   ): Observable<CollectionDto<DataPointDto>> {
     return this.#http.get<CollectionDto<DataPointDto>>(
-      AccountsApi.query.transactionsData(accountId),
+      this.api.queries.transactionsData(accountId),
       {
         params,
       }

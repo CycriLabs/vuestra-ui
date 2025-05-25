@@ -11,13 +11,14 @@ import { Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class TransactionsApiService {
   readonly http = inject(HttpClientService);
+  private readonly api = inject(TransactionsApi);
 
   read(
     params: HttpParams,
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<TransactionDto>> {
     return this.http.get<CollectionDto<TransactionDto>>(
-      TransactionsApi.query.base(),
+      this.api.queries.base(),
       {
         params,
         collectionParams,

@@ -16,19 +16,20 @@ import { map, Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class ProjectsApiService {
   readonly http = inject(HttpClientService);
+  private readonly api = inject(ProjectsApi);
 
   create(
     payload: ProcessRequestDto<CreateProjectPayloadDto>
   ): Observable<ProjectDto> {
     return this.http
-      .post<ProcessResponseDto<ProjectDto>>(ProjectsApi.command.base(), payload)
+      .post<ProcessResponseDto<ProjectDto>>(this.api.commands.base(), payload)
       .pipe(map(response => response.data));
   }
 
   read(
     collectionParams?: CollectionRequestDto
   ): Observable<CollectionDto<ProjectDto>> {
-    return this.http.get<CollectionDto<ProjectDto>>(ProjectsApi.query.base(), {
+    return this.http.get<CollectionDto<ProjectDto>>(this.api.queries.base(), {
       collectionParams,
     });
   }
@@ -37,14 +38,14 @@ export class ProjectsApiService {
     slug: string,
     collectionParams?: EntityRequestDto
   ): Observable<ProjectDto> {
-    return this.http.get<ProjectDto>(ProjectsApi.query.project(slug), {
+    return this.http.get<ProjectDto>(this.api.queries.project(slug), {
       collectionParams,
     });
   }
 
   delete(slug: string): Observable<ProcessResponseDto<string>> {
     return this.http.delete<ProcessResponseDto<string>>(
-      ProjectsApi.command.project(slug)
+      this.api.commands.project(slug)
     );
   }
 }

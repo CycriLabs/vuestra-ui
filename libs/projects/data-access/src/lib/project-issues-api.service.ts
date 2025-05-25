@@ -14,17 +14,17 @@ import {
 import { map, Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
-export class ProjectIssuesApiService implements ProjectIssuesApi {
-  readonly http = inject(HttpClientService);
+export class ProjectIssuesApiService {
+  private readonly http = inject(HttpClientService);
+  private readonly api = inject(ProjectIssuesApi);
 
   create(
     projectSlug: string,
     issue: ProcessRequestDto<CreateIssueDto>
   ): Observable<IssueDto> {
+    const url = this.api.commands.issues(projectSlug);
     return this.http
-      .post<
-        ProcessResponseDto<IssueDto>
-      >(ProjectIssuesApi.command.issues(projectSlug), issue)
+      .post<ProcessResponseDto<IssueDto>>(url, issue)
       .pipe(map(response => response.data));
   }
 
@@ -33,7 +33,7 @@ export class ProjectIssuesApiService implements ProjectIssuesApi {
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<IssueDto>> {
     return this.http.get<CollectionDto<IssueDto>>(
-      ProjectIssuesApi.query.issues(projectSlug),
+      this.api.queries.issues(projectSlug),
       {
         collectionParams,
       }
@@ -46,7 +46,7 @@ export class ProjectIssuesApiService implements ProjectIssuesApi {
     collectionParams?: EntityRequestDto
   ): Observable<IssueDto> {
     return this.http.get<IssueDto>(
-      ProjectIssuesApi.query.projectIssues(projectSlug, businessId),
+      this.api.queries.projectIssues(projectSlug, businessId),
       {
         collectionParams,
       }
@@ -55,7 +55,7 @@ export class ProjectIssuesApiService implements ProjectIssuesApi {
 
   delete(projectSlug: string, businessId: string): Observable<IssueDto> {
     return this.http.delete<IssueDto>(
-      ProjectIssuesApi.command.projectIssues(projectSlug, businessId)
+      this.api.commands.projectIssues(projectSlug, businessId)
     );
   }
 }
