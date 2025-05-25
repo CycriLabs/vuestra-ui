@@ -1,7 +1,6 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { HttpConfiguration } from './configuration';
 import { CollectionRequestDto } from './interfaces';
 import { RequestQueryBuilder } from './request-query-builder';
 
@@ -25,11 +24,6 @@ declare type BinaryRequestOptions = RequestOptions & { responseType?: 'blob' };
 @Injectable()
 export class HttpClientService {
   #http = inject(HttpClient);
-  #configuration = inject(HttpConfiguration);
-
-  protected createUri(endpoint: string): string {
-    return `${this.#configuration.apiUrl}/${endpoint}`;
-  }
 
   private filterCollectionRequest(
     props: CollectionRequestDto
@@ -92,10 +86,7 @@ export class HttpClientService {
   get<T>(endpoint: string, options?: BinaryRequestOptions): Observable<T>;
   get<T>(endpoint: string, options?: JsonRequestOptions): Observable<T>;
   get<T>(endpoint: string, options?: RequestOptions): Observable<T> {
-    return this.#http.get<T>(
-      this.createUri(endpoint),
-      this.createOptions(options)
-    );
+    return this.#http.get<T>(endpoint, this.createOptions(options));
   }
 
   post<T>(
@@ -103,11 +94,7 @@ export class HttpClientService {
     body: unknown | null,
     options?: JsonRequestOptions
   ): Observable<T> {
-    return this.#http.post<T>(
-      this.createUri(endpoint),
-      body,
-      this.createOptions(options)
-    );
+    return this.#http.post<T>(endpoint, body, this.createOptions(options));
   }
 
   patch<T>(
@@ -115,17 +102,10 @@ export class HttpClientService {
     body?: unknown | null,
     options?: JsonRequestOptions
   ): Observable<T> {
-    return this.#http.patch<T>(
-      this.createUri(endpoint),
-      body,
-      this.createOptions(options)
-    );
+    return this.#http.patch<T>(endpoint, body, this.createOptions(options));
   }
 
   delete<T>(endpoint: string, options?: JsonRequestOptions): Observable<T> {
-    return this.#http.delete<T>(
-      this.createUri(endpoint),
-      this.createOptions(options)
-    );
+    return this.#http.delete<T>(endpoint, this.createOptions(options));
   }
 }

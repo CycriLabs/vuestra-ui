@@ -1,16 +1,25 @@
-import { ApiUrlBuilder } from '@eam-js/core/data-access';
+import { Injectable } from '@angular/core';
+import { ApiUrlBuilder } from '@eam-js/core/http';
 
-export class TagsApi {
+@Injectable({ providedIn: 'root' })
+export class TagsApi extends ApiUrlBuilder {
   static readonly context = 'accounting/tags';
-  static readonly builder = new ApiUrlBuilder(TagsApi.context);
 
-  static readonly command = {
-    base: () => TagsApi.builder.command().build(),
-    tag: (id: string) => TagsApi.builder.command().build(id),
-  };
+  constructor() {
+    super(TagsApi.context);
+  }
 
-  static readonly query = {
-    base: () => TagsApi.builder.query().build(),
-    tag: (id: string) => TagsApi.builder.query().build(id),
-  };
+  get commands() {
+    return {
+      base: () => this.command().build(),
+      tag: (id: string) => this.command().build(id),
+    };
+  }
+
+  get queries() {
+    return {
+      base: () => this.query().build(),
+      tag: (id: string) => this.query().build(id),
+    };
+  }
 }

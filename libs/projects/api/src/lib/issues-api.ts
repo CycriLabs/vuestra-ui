@@ -1,10 +1,17 @@
-import { ApiUrlBuilder } from '@eam-js/core/data-access';
+import { Injectable } from '@angular/core';
+import { ApiUrlBuilder } from '@eam-js/core/http';
 
-export class IssuesApi {
+@Injectable({ providedIn: 'root' })
+export class IssuesApi extends ApiUrlBuilder {
   static readonly context = 'projects/issues';
-  static readonly builder = new ApiUrlBuilder(IssuesApi.context);
 
-  static readonly query = {
-    base: () => IssuesApi.builder.query().build(),
-  };
+  constructor() {
+    super(IssuesApi.context);
+  }
+
+  get queries() {
+    return {
+      base: () => this.query().build(),
+    };
+  }
 }

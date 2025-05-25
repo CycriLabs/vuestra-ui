@@ -11,10 +11,9 @@ import {
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
-export class ProjectIssueRevisionsApiService
-  implements ProjectIssueRevisionsApi
-{
+export class ProjectIssueRevisionsApiService {
   readonly http = inject(HttpClientService);
+  private readonly api = inject(ProjectIssueRevisionsApi);
 
   read(
     projectSlug: string,
@@ -22,7 +21,7 @@ export class ProjectIssueRevisionsApiService
     collectionParams?: EntityRequestDto
   ): Observable<CollectionDto<IssueRevisionDto>> {
     return this.http.get<CollectionDto<IssueRevisionDto>>(
-      ProjectIssueRevisionsApi.query.revisions(projectSlug, businessId),
+      this.api.queries.revisions(projectSlug, businessId),
       {
         collectionParams,
       }

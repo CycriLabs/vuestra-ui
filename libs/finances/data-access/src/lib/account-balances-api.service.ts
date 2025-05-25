@@ -7,13 +7,14 @@ import { Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class AccountBalancesApiService {
   #http = inject(HttpClientService);
+  private readonly api = inject(AccountBalancesApi);
 
   read(
     id: string,
     params: HttpParams
   ): Observable<CollectionDto<DataPointDto>> {
     return this.#http.get<CollectionDto<DataPointDto>>(
-      AccountBalancesApi.query.base(id),
+      this.api.queries.base(id),
       {
         params,
       }

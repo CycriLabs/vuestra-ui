@@ -16,17 +16,18 @@ import { map, Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class TagsApiService {
   #http = inject(HttpClientService);
+  private readonly api = inject(TagsApi);
 
   create(payload: ProcessRequestDto<CreateTagDto>): Observable<TagDto> {
     return this.#http
-      .post<ProcessResponseDto<TagDto>>(TagsApi.command.base(), payload)
+      .post<ProcessResponseDto<TagDto>>(this.api.commands.base(), payload)
       .pipe(map(response => response.data));
   }
 
   read(
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<TagDto>> {
-    return this.#http.get<CollectionDto<TagDto>>(TagsApi.query.base(), {
+    return this.#http.get<CollectionDto<TagDto>>(this.api.queries.base(), {
       collectionParams,
     });
   }
@@ -35,6 +36,6 @@ export class TagsApiService {
     id: string,
     payload: ProcessRequestDto<UpdateTagDto>
   ): Observable<void> {
-    return this.#http.patch<void>(TagsApi.command.tag(id), payload);
+    return this.#http.patch<void>(this.api.commands.tag(id), payload);
   }
 }

@@ -10,10 +10,11 @@ import { Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class PostCommentsApiService {
   readonly http = inject(HttpClientService);
+  private readonly api = inject(BlogApi);
 
   create(slug: string, payload: CreateCommentDto): Observable<CommentDto> {
     return this.http.post<CommentDto>(
-      BlogApi.command.postComments(slug),
+      this.api.commands.postComments(slug),
       payload
     );
   }
@@ -23,7 +24,7 @@ export class PostCommentsApiService {
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<CommentDto>> {
     return this.http.get<CollectionDto<CommentDto>>(
-      BlogApi.query.postComments(slug),
+      this.api.queries.postComments(slug),
       {
         collectionParams,
       }

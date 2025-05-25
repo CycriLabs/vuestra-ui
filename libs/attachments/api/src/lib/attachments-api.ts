@@ -1,16 +1,24 @@
-import { ApiUrlBuilder } from '@eam-js/core/data-access';
+import { Injectable } from '@angular/core';
+import { ApiUrlBuilder } from '@eam-js/core/http';
 
-export class AttachmentsApi {
+@Injectable({ providedIn: 'root' })
+export class AttachmentsApi extends ApiUrlBuilder {
   static readonly context = 'attachments';
-  static readonly builder = new ApiUrlBuilder(AttachmentsApi.context);
 
-  static readonly command = {
-    base: () => AttachmentsApi.builder.command().build(),
-  };
+  constructor() {
+    super(AttachmentsApi.context);
+  }
 
-  static readonly query = {
-    base: () => AttachmentsApi.builder.query().build(),
-    attachment: (id: string) =>
-      AttachmentsApi.builder.query().build(`${id}/download`),
-  };
+  get commands() {
+    return {
+      base: () => this.command().build(),
+    };
+  }
+
+  get queries() {
+    return {
+      base: () => this.query().build(),
+      attachment: (id: string) => this.query().build(`${id}/download`),
+    };
+  }
 }

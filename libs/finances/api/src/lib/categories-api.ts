@@ -1,16 +1,25 @@
-import { ApiUrlBuilder } from '@eam-js/core/data-access';
+import { Injectable } from '@angular/core';
+import { ApiUrlBuilder } from '@eam-js/core/http';
 
-export class CategoriesApi {
+@Injectable({ providedIn: 'root' })
+export class CategoriesApi extends ApiUrlBuilder {
   static readonly context = 'accounting/categories';
-  static readonly builder = new ApiUrlBuilder(CategoriesApi.context);
 
-  static readonly command = {
-    base: () => CategoriesApi.builder.command().build(),
-    category: (id: string) => CategoriesApi.builder.command().build(id),
-  };
+  constructor() {
+    super(CategoriesApi.context);
+  }
 
-  static readonly query = {
-    base: () => CategoriesApi.builder.query().build(),
-    category: (id: string) => CategoriesApi.builder.query().build(id),
-  };
+  get commands() {
+    return {
+      base: () => this.command().build(),
+      category: (id: string) => this.command().build(id),
+    };
+  }
+
+  get queries() {
+    return {
+      base: () => this.query().build(),
+      category: (id: string) => this.query().build(id),
+    };
+  }
 }

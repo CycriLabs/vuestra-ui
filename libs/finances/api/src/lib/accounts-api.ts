@@ -1,34 +1,41 @@
-import { ApiUrlBuilder } from '@eam-js/core/data-access';
+import { Injectable } from '@angular/core';
+import { ApiUrlBuilder } from '@eam-js/core/http';
 
-export class AccountsApi {
+@Injectable({ providedIn: 'root' })
+export class AccountsApi extends ApiUrlBuilder {
   static readonly context = 'accounting/accounts';
-  static readonly builder = new ApiUrlBuilder(AccountsApi.context);
 
-  static readonly command = {
-    base: () => AccountsApi.builder.command().build(),
-    account: (id: string) => AccountsApi.builder.command().build(id),
-    transactions: (accountId: string) =>
-      AccountsApi.builder.command().build(`${accountId}/transactions`),
-    discardDraftTransaction: (accountId: string) =>
-      AccountsApi.builder
-        .command()
-        .build(`${accountId}/transactions/discard-draft-transaction`),
-    applyDraftTransaction: (accountId: string) =>
-      AccountsApi.builder
-        .command()
-        .build(`${accountId}/transactions/apply-draft-transaction`),
-    receiptTransactions: (accountId: string) =>
-      AccountsApi.builder
-        .command()
-        .build(`${accountId}/transactions/receipt-transaction`),
-  };
+  constructor() {
+    super(AccountsApi.context);
+  }
 
-  static readonly query = {
-    base: () => AccountsApi.builder.query().build(),
-    account: (id: string) => AccountsApi.builder.query().build(id),
-    transactions: (accountId: string) =>
-      AccountsApi.builder.query().build(`${accountId}/transactions`),
-    transactionsData: (accountId: string) =>
-      AccountsApi.builder.query().build(`${accountId}/transactions/data`),
-  };
+  get commands() {
+    return {
+      base: () => this.command().build(),
+      account: (id: string) => this.command().build(id),
+      transactions: (accountId: string) =>
+        this.command().build(`${accountId}/transactions`),
+      discardDraftTransaction: (accountId: string) =>
+        this.command().build(
+          `${accountId}/transactions/discard-draft-transaction`
+        ),
+      applyDraftTransaction: (accountId: string) =>
+        this.command().build(
+          `${accountId}/transactions/apply-draft-transaction`
+        ),
+      receiptTransactions: (accountId: string) =>
+        this.command().build(`${accountId}/transactions/receipt-transaction`),
+    };
+  }
+
+  get queries() {
+    return {
+      base: () => this.query().build(),
+      account: (id: string) => this.query().build(id),
+      transactions: (accountId: string) =>
+        this.query().build(`${accountId}/transactions`),
+      transactionsData: (accountId: string) =>
+        this.query().build(`${accountId}/transactions/data`),
+    };
+  }
 }

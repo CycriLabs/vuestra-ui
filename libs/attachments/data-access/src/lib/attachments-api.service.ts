@@ -11,13 +11,14 @@ import { Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class AttachmentsApiService {
   readonly #http = inject(HttpClientService);
+  private readonly AttachmentsApi = inject(AttachmentsApi);
 
   read(
     params: HttpParams,
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<AttachmentDto>> {
     return this.#http.get<CollectionDto<AttachmentDto>>(
-      AttachmentsApi.query.base(),
+      this.AttachmentsApi.queries.base(),
       {
         params,
         collectionParams,
@@ -26,7 +27,7 @@ export class AttachmentsApiService {
   }
 
   download(id: string): Observable<Blob> {
-    return this.#http.get<Blob>(AttachmentsApi.query.attachment(id), {
+    return this.#http.get<Blob>(this.AttachmentsApi.queries.attachment(id), {
       responseType: 'blob',
     });
   }

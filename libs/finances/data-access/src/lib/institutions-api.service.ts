@@ -16,6 +16,7 @@ import { map, Observable } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class InstitutionsApiService {
   #http = inject(HttpClientService);
+  private readonly api = inject(InstitutionsApi);
 
   create(
     payload: ProcessRequestDto<CreateInstitutionDto>
@@ -23,7 +24,7 @@ export class InstitutionsApiService {
     return this.#http
       .post<
         ProcessResponseDto<InstitutionDto>
-      >(InstitutionsApi.command.base(), payload)
+      >(this.api.commands.base(), payload)
       .pipe(map(response => response.data));
   }
 
@@ -31,7 +32,7 @@ export class InstitutionsApiService {
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<InstitutionDto>> {
     return this.#http.get<CollectionDto<InstitutionDto>>(
-      InstitutionsApi.query.base(),
+      this.api.queries.base(),
       {
         collectionParams,
       }
@@ -42,9 +43,6 @@ export class InstitutionsApiService {
     id: string,
     payload: ProcessRequestDto<UpdateInstitutionDto>
   ): Observable<void> {
-    return this.#http.patch<void>(
-      InstitutionsApi.command.institution(id),
-      payload
-    );
+    return this.#http.patch<void>(this.api.commands.institution(id), payload);
   }
 }
