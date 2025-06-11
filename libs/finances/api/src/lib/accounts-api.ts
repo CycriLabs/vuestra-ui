@@ -25,6 +25,10 @@ export class AccountsApi extends ApiUrlBuilder {
         ),
       receiptTransactions: (accountId: string) =>
         this.command().build(`${accountId}/transactions/receipt-transaction`),
+      attachReceipt: (accountId: string) =>
+        this.command()
+          .path(accountId, 'transactions', 'attach-receipt')
+          .build(),
     };
   }
 

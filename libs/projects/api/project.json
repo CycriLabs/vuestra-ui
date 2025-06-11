@@ -2,6 +2,7 @@
   "name": "projects-api",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/projects/api/src",
+  "prefix": "",
   "projectType": "library",
   "tags": ["type:api"],
   "targets": {

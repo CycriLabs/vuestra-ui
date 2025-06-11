@@ -13,12 +13,10 @@
     <div class="mb-3 d-flex align-items-center gap-2">
       <div>
         <transaction-amount [transaction]="transaction()" />
-        <span class="text-small text-muted">
-          <eamx-date-time
-            class="text-small text-muted"
-            [date]="transaction().issueDate"
-          />
-        </span>
+        <eamx-date-time
+          class="text-small text-muted"
+          [date]="transaction().issueDate"
+        />
       </div>
 
       <div class="flex-grow-1"></div>
@@ -38,23 +36,23 @@
     </div>
 
     <eamx-select
-      placeholder="{{ t('sec-transactions.account') }}"
       bindLabel="name"
+      [placeholder]="t('sec-transactions.account')"
       [ngModel]="selectedAccount()"
       [items]="accounts()"
     />
 
     <eamx-select
-      placeholder="{{ t('sec-transactions.type') }}"
       bindValue="value"
+      [placeholder]="t('sec-transactions.type')"
       [ngModel]="transaction().type"
       [items]="typeOptions"
     />
 
     <eamx-select
       class="mb-2"
-      placeholder="{{ t('sec-transactions.category') }}"
       bindLabel="name"
+      [placeholder]="t('sec-transactions.category')"
       [ngModel]="transaction().category"
       [items]="categories.value()?.data || []"
     />
@@ -105,8 +103,8 @@
     @for (item of transactionItems(); track item.id) {
       <eamx-select
         class="mb-2"
-        placeholder="{{ t('sec-transactions.category') }}"
         bindLabel="name"
+        [placeholder]="t('sec-transactions.category')"
         [ngModel]="item.category"
         [items]="categories.value()?.data || []"
       ></eamx-select>
@@ -140,22 +138,34 @@
       <div class="flex-grow-1 h-px divider"></div>
     </div>
 
-    <div class="d-flex flex-wrap">
-      @if (attachments.value().length === 0) {
-        <div class="text-muted">{{ t('sec-transactions.no-attachments') }}</div>
-      }
-      @for (attachment of attachments.value(); track attachment.id) {
-        <div
-          aria-disabled="true"
-          class="d-flex flex-column align-items-center mr-3 mb-3 cursor-pointer"
-          (click)="download(attachment.id)"
-          (keyup.enter)="download(attachment.id)"
-        >
-          <mat-icon>attach_file</mat-icon>
-          <span class="text-small">{{ attachment.displayName }}</span>
-        </div>
-      }
-    </div>
+    @if (attachments.value().length === 0) {
+      <eamx-empty-state
+        [title]="t('sec-transactions.no-attachments')"
+        [text]="t('sec-transactions.no-attachments-description')"
+      >
+        <ng-container slot="actions">
+          <button mat-mini-fab color="primary" (click)="attachReceipt()">
+            <mat-icon>add</mat-icon>
+          </button>
+        </ng-container>
+      </eamx-empty-state>
+    }
+
+    @if (attachments.value().length !== 0) {
+      <div class="d-flex flex-wrap">
+        @for (attachment of attachments.value(); track attachment.id) {
+          <div
+            aria-disabled="true"
+            class="d-flex flex-column align-items-center mr-3 mb-3 cursor-pointer"
+            (click)="download(attachment.id)"
+            (keyup.enter)="download(attachment.id)"
+          >
+            <mat-icon>attach_file</mat-icon>
+            <span class="text-small">{{ attachment.displayName }}</span>
+          </div>
+        }
+      </div>
+    }
 
     @if (image()) {
       <div class="d-flex justify-content-center">

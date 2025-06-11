@@ -97,6 +97,17 @@ export class AccountTransactionsApiService {
       .pipe(map(response => response.data));
   }
 
+  attachReceipt(
+    accountId: string,
+    payload: FormData
+  ): Observable<TransactionDto> {
+    return this.http
+      .post<
+        ProcessResponseDto<TransactionDto>
+      >(this.api.commands.attachReceipt(accountId), payload)
+      .pipe(map(response => response.data));
+  }
+
   readData(
     accountId: string,
     params: HttpParams
