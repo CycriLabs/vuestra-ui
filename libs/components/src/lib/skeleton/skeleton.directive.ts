@@ -29,9 +29,9 @@ export class SkeletonDirective {
 
   constructor() {
     effect(() => {
-      if (this.loading()) {
-        this.vcr.clear();
+      this.vcr.clear();
 
+      if (this.loading() === true) {
         Array.from({ length: this.repeat() }).forEach(() => {
           const ref = this.vcr.createComponent(SkeletonComponent);
           ref.setInput('type', this.type());
@@ -42,6 +42,8 @@ export class SkeletonDirective {
           ref.setInput('height', this.height());
           ref.setInput('className', this.className());
         });
+      } else {
+        this.vcr.createEmbeddedView(this.tpl);
       }
     });
   }
