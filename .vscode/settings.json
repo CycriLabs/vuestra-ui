@@ -21,7 +21,6 @@
     "**/node_modules": true,
     "**/dist": true
   },
-  "telemetry.enableCrashReporter": false,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
@@ -42,5 +41,8 @@
     "tsconfig.json": "tsconfig.*.json",
     "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb",
     "project.json": "*.md, *.ts, *.json, *.js, *.cjs, *.mts, *.mjs"
-  }
+  },
+  "vitest.maximumConfigs": 1000,
+  "vitest.experimentalStaticAstCollect": true,
+  "vitest.cliArguments": "--max-old-space-size=32768"
 }
