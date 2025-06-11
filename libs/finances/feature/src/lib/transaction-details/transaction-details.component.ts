@@ -11,15 +11,17 @@ import {
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { MatIconButton } from '@angular/material/button';
+import { MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentsApiService } from '@eam-js/attachments/data-access';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { EmptyState } from '@eam-js/components/empty-state';
 import { LabelComponent } from '@eam-js/components/label';
 import { SelectComponent } from '@eam-js/components/select';
 import { ToastService } from '@eam-js/components/toast';
@@ -40,7 +42,12 @@ import {
   TransactionAmountComponent,
   TransactionStatusPipe,
 } from '@eam-js/finances/ui';
+import { truthy } from '@eam-js/utilities/rxjs';
 import { map } from 'rxjs';
+import {
+  AttachReceiptDialogComponent,
+  AttachReceiptDialogData,
+} from '../attach-receipt-dialog/attach-receipt-dialog.component';
 
 @Component({
   imports: [
@@ -48,12 +55,15 @@ import { map } from 'rxjs';
     FormsModule,
     TranslocoDirective,
     MatDatepickerModule,
+    MatDialogModule,
     MatFormField,
     MatIconButton,
     MatIcon,
     MatInput,
     MatLabel,
+    MatMiniFabButton,
     DateTimeDisplayComponent,
+    EmptyState,
     LabelComponent,
     SelectComponent,
     TransactionAmountComponent,
@@ -65,18 +75,18 @@ import { map } from 'rxjs';
   providers: [provideNativeDateAdapter()],
 })
 export class TransactionDetailsComponent {
-  #sanitizer = inject(DomSanitizer);
-  #toastService = inject(ToastService);
-  #service = inject(AccountTransactionsApiService);
+  private readonly sanitizer = inject(DomSanitizer);
+  private readonly dialogService = inject(MatDialog);
+  private readonly toastService = inject(ToastService);
+  private readonly service = inject(AccountTransactionsApiService);
 
-  accounts = input.required<AccountDto[]>();
-  transaction = input.required<TransactionDto>();
-  transactionUpdate = input<(transaction: TransactionDto) => void>();
-  // attachments = input<AttachmentDto[]>();
+  readonly accounts = input.required<AccountDto[]>();
+  readonly transaction = input.required<TransactionDto>();
+  readonly transactionUpdate = input<(transaction: TransactionDto) => void>();
 
-  closePanel = output<void>();
+  readonly closePanel = output<void>();
 
-  image = signal<SafeUrl | null>(null);
+  protected readonly image = signal<SafeUrl | null>(null);
 
   selectedAccount = computed(() =>
     this.accounts().find(account => account.id === this.transaction().accountId)
@@ -88,19 +98,19 @@ export class TransactionDetailsComponent {
   }));
 
   // TODO: rework this part
-  #categoriesService = inject(CategoriesApiService);
+  private readonly categoriesService = inject(CategoriesApiService);
   categories = rxResource({
-    stream: () => this.#categoriesService.read({}),
+    stream: () => this.categoriesService.read({}),
   });
 
-  #attachmentsService = inject(AttachmentsApiService);
+  private readonly attachmentsService = inject(AttachmentsApiService);
   attachments = rxResource({
     defaultValue: [],
     params: () => ({
       transaction: this.transaction(),
     }),
     stream: ({ params }) =>
-      this.#attachmentsService
+      this.attachmentsService
         .read(
           new HttpParams({
             fromObject: {
@@ -114,16 +124,16 @@ export class TransactionDetailsComponent {
   });
 
   download(id: string): void {
-    this.#attachmentsService.download(id).subscribe(attachment => {
+    this.attachmentsService.download(id).subscribe(attachment => {
       const url = window.URL.createObjectURL(attachment);
-      this.image.set(this.#sanitizer.bypassSecurityTrustUrl(url));
+      this.image.set(this.sanitizer.bypassSecurityTrustUrl(url));
     });
   }
 
   apply() {
     const account = this.selectedAccount();
     if (account) {
-      this.#service
+      this.service
         .applyDraftTransaction(
           account.id,
           createPayload({ transactionId: this.transaction().id })
@@ -135,7 +145,7 @@ export class TransactionDetailsComponent {
             }
           },
           error: (error: HttpError) =>
-            this.#toastService.error({
+            this.toastService.error({
               title: 'Transaction not applied',
               message: error.message,
             }),
@@ -146,7 +156,7 @@ export class TransactionDetailsComponent {
   discard() {
     const account = this.selectedAccount();
     if (account) {
-      this.#service
+      this.service
         .discardDraftTransaction(
           account.id,
           createPayload({ transactionId: this.transaction().id })
@@ -157,5 +167,23 @@ export class TransactionDetailsComponent {
           }
         });
     }
+  }
+
+  attachReceipt() {
+    this.dialogService
+      .open<AttachReceiptDialogComponent, AttachReceiptDialogData, boolean>(
+        AttachReceiptDialogComponent,
+        {
+          width: '500px',
+          disableClose: true,
+          data: {
+            account: this.selectedAccount(),
+            transaction: this.transaction(),
+          },
+        }
+      )
+      .afterClosed()
+      .pipe(truthy())
+      .subscribe(() => this.attachments.reload());
   }
 }

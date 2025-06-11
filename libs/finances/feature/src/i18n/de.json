@@ -24,7 +24,8 @@
     "issue-date": "Ausgabedatum",
     "items": "Transaktionspositionen",
     "attachments": "Anhänge",
-    "no-attachments": "Keine Anhänge"
+    "no-attachments": "Keine Anhänge",
+    "no-attachments-description": "Es sind keine Anhänge vorhanden. Fügen Sie Anhänge hinzu, um sie hier anzuzeigen."
   },
   "sec-settings": {
     "back": "Zurück",

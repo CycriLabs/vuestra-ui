@@ -24,7 +24,8 @@
     "issue-date": "Issue Date",
     "items": "Transaction Items",
     "attachments": "Attachments",
-    "no-attachments": "No Attachments"
+    "no-attachments": "No Attachments",
+    "no-attachments-description": "There are no attachments. Add attachments to display them here."
   },
   "sec-settings": {
     "back": "Back",

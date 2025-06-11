@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
   inject,
   output,
   signal,
@@ -15,18 +14,13 @@ import {
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
-import { DomSanitizer } from '@angular/platform-browser';
 import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
+import { FileUpload } from '@eam-js/components/file-upload';
 import { createPayload } from '@eam-js/core/processes';
-import {
-  AccountDto,
-  TransactionDto,
-  TransactionType,
-  TransactionTypeNames,
-} from '@eam-js/finances/api';
+import { AccountDto, TransactionDto } from '@eam-js/finances/api';
 import {
   AccountsApiService,
   AccountTransactionsApiService,
@@ -34,66 +28,84 @@ import {
 
 @Component({
   imports: [
+    ReactiveFormsModule,
     MatButtonModule,
     MatFormFieldModule,
     MatIconModule,
-    ReactiveFormsModule,
     CollectionSelectComponent,
+    FileUpload,
   ],
   selector: 'create-receipt-transaction-form',
-  templateUrl: './create-receipt-transaction-form.component.html',
+  template: `
+    <form [formGroup]="formGroup" (ngSubmit)="onCreate()">
+      <div class="py-2">
+        <eamx-collection-select
+          placeholder="Account"
+          bindLabel="name"
+          filterProperty="name"
+          orderByProperty="name"
+          formControlName="account"
+          [dataLoader]="accountLoader"
+        />
+      </div>
+
+      <eamx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
+
+      <div class="form--button-container">
+        <button mat-stroked-button type="button" (click)="onCancel()">
+          Cancel
+        </button>
+        <button mat-raised-button type="submit">
+          <mat-icon>add</mat-icon>
+          Create
+        </button>
+      </div>
+    </form>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateReceiptTransactionFormComponent {
-  create = output<TransactionDto>();
-  discard = output<void>();
+  private readonly accountsService = inject(AccountsApiService);
+  private readonly service = inject(AccountTransactionsApiService);
 
-  #accountsService = inject(AccountsApiService);
-  #service = inject(AccountTransactionsApiService);
-  #sanitizer = inject(DomSanitizer);
+  readonly create = output<TransactionDto>();
+  readonly discard = output<void>();
 
-  accountLoader: DataLoader<AccountDto> = params =>
-    this.#accountsService.read(params);
-
-  typeOptions = Object.values(TransactionType).map(type => ({
-    value: type,
-    label: TransactionTypeNames[type],
-  }));
-
-  formGroup = new FormGroup({
+  protected readonly formGroup = new FormGroup({
     account: new FormControl<AccountDto | null>(null, {
       validators: Validators.required,
     }),
   });
 
-  file = signal<File | null>(null);
-  imageUrl = computed(() => {
-    if (!this.file()) {
-      return null;
-    }
-    const url = URL.createObjectURL(this.file()!);
-    return this.#sanitizer.bypassSecurityTrustUrl(url);
-  }, {});
+  protected readonly accountLoader: DataLoader<AccountDto> = params =>
+    this.accountsService.read(params);
 
-  onFileInput(fileList: FileList | null) {
+  private readonly file = signal<File | null>(null);
+
+  onFileInput(fileList: File[]) {
     if (fileList?.length === 1) {
       this.file.set(fileList[0]);
     }
   }
 
   onCreate() {
-    if (this.formGroup.invalid || !this.file()) {
+    const receipt = this.file();
+    if (this.formGroup.invalid || !receipt) {
       this.formGroup.markAllAsTouched();
       return;
     }
 
     const { account } = this.formGroup.getRawValue();
+    if (!account) {
+      return;
+    }
+
     const data = new FormData();
-    data.append('receipt', this.file()!, 'receipt.jpg');
+    data.append('receipt', receipt, 'receipt.jpg');
     data.append('payload', JSON.stringify(createPayload({})));
 
-    this.#service
-      .createReceipt(account!.id, data)
+    this.service
+      .createReceipt(account.id, data)
       .subscribe(transaction => this.create.emit(transaction));
   }
 
