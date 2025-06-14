@@ -7,11 +7,11 @@ import {
   trigger,
   useAnimation,
 } from '@angular/animations';
-import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DOCUMENT,
   ElementRef,
   inject,
   input,

@@ -76,17 +76,17 @@ export class AccountDetailsComponent {
     this.#store.updateTransaction(transaction);
 
   data = rxResource({
-    request: () => ({
+    params: () => ({
       id: this.selectedAccountId(),
       range: this.range(),
     }),
-    loader: ({ request }) =>
+    stream: ({ params }) =>
       this.#service.read(
-        request.id!,
+        params.id!,
         new HttpParams({
           fromObject: {
-            startDate: request.range.start.toISOString().slice(0, -1),
-            endDate: request.range.end.toISOString().slice(0, -1),
+            startDate: params.range.start.toISOString().slice(0, -1),
+            endDate: params.range.end.toISOString().slice(0, -1),
           },
         })
       ),

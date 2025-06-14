@@ -88,22 +88,22 @@ export class TransactionDetailsComponent {
   // TODO: rework this part
   #categoriesService = inject(CategoriesApiService);
   categories = rxResource({
-    loader: () => this.#categoriesService.read({}),
+    stream: () => this.#categoriesService.read({}),
   });
 
   #attachmentsService = inject(AttachmentsApiService);
   attachments = rxResource({
     defaultValue: [],
-    request: () => ({
+    params: () => ({
       transaction: this.transaction(),
     }),
-    loader: ({ request }) =>
+    stream: ({ params }) =>
       this.#attachmentsService
         .read(
           new HttpParams({
             fromObject: {
               businessType: 'ACCOUNT_TRANSACTION',
-              businessIdentifier: request.transaction.id,
+              businessIdentifier: params.transaction.id,
             },
           }),
           {}

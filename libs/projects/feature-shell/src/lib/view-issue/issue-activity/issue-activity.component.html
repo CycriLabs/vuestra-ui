@@ -12,25 +12,25 @@
       [errorTmp]="errorTmp"
     >
       <ng-template #viewTmp let-v="view">
-        <div *ngFor="let revision of view.data?.data || []" class="grid p-3">
-          <div class="col-fixed">
-            <user-avatar
-              [user]="{ id: -1, name: revision.revisionInfo.modifier }"
-            ></user-avatar>
-          </div>
-
-          <div class="col">
-            <div>
-              {{ revision.revisionInfo.modifier }}
-              <eamx-date-time
-                class="text-muted"
-                [date]="revision.revisionInfo.timestamp"
-              ></eamx-date-time>
+        @for (revision of view.data?.data || []; track revision) {
+          <div class="grid p-3">
+            <div class="col-fixed">
+              <user-avatar
+                [user]="{ id: -1, name: revision.revisionInfo.modifier }"
+              ></user-avatar>
             </div>
-
-            {{ revision.revisionType }}
+            <div class="col">
+              <div>
+                {{ revision.revisionInfo.modifier }}
+                <eamx-date-time
+                  class="text-muted"
+                  [date]="revision.revisionInfo.timestamp"
+                ></eamx-date-time>
+              </div>
+              {{ revision.revisionType }}
+            </div>
           </div>
-        </div>
+        }
       </ng-template>
 
       <ng-template #emptyTmp>

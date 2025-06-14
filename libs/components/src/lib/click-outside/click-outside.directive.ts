@@ -1,5 +1,11 @@
-import { DOCUMENT } from '@angular/common';
-import { Directive, ElementRef, inject, input, output } from '@angular/core';
+import {
+  Directive,
+  DOCUMENT,
+  ElementRef,
+  inject,
+  input,
+  output,
+} from '@angular/core';
 
 /*
  * This directive is used to detect clicks outside the element.
