@@ -24,7 +24,7 @@ import { PublicProfileFormComponent } from './public-profile-form/public-profile
   templateUrl: './public-profile-settings.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class PublicProfileSettingsComponent {
+export class PublicProfileSettingsComponent {
   #authService = inject(AuthService);
   #toastService = inject(ToastService);
   #usersApiService = inject(UsersApiService);

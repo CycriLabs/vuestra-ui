@@ -23,7 +23,7 @@ export const routes = [
         loadComponent: () =>
           import(
             './settings/public-profile-settings/public-profile-settings.component'
-          ),
+          ).then(m => m.PublicProfileSettingsComponent),
         title: 'Public profile',
       },
       {
@@ -31,7 +31,7 @@ export const routes = [
         loadComponent: () =>
           import(
             './settings/preferences-settings/preferences-settings.component'
-          ),
+          ).then(m => m.PreferencesSettingsComponent),
         title: 'Preferences',
       },
       {
@@ -39,7 +39,7 @@ export const routes = [
         loadComponent: () =>
           import(
             './settings/appearance-settings/appearance-settings.component'
-          ),
+          ).then(m => m.AppearanceSettingsComponent),
         title: 'Appearance',
       },
       {

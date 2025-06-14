@@ -21,7 +21,7 @@ import { TranslocoPipe } from '@eam-js/core/i18n';
   templateUrl: './preferences-settings.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export default class PreferencesSettingsComponent {
+export class PreferencesSettingsComponent {
   #settingsFacade = inject(SettingsFacade);
 
   settings = toSignal(this.#settingsFacade.settings$, {
