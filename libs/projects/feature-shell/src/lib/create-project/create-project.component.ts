@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   effect,
+  inject,
   signal,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -96,12 +97,12 @@ export class CreateProjectComponent {
     }),
   });
 
-  constructor(
-    private readonly router: Router,
-    private readonly activatedRoute: ActivatedRoute,
-    private readonly projectsApiService: ProjectsApiService,
-    private readonly toastService: ToastService
-  ) {
+  readonly router = inject(Router);
+  readonly activatedRoute = inject(ActivatedRoute);
+  readonly projectsApiService = inject(ProjectsApiService);
+  readonly toastService = inject(ToastService);
+
+  constructor() {
     const pattern = toSignal(
       this.createProjectForm.controls.identifierDefinition.controls.pattern
         .valueChanges,

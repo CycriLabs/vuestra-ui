@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class IssuesApiService implements IssuesApi {
-  constructor(private readonly http: HttpClientService) {}
+  readonly http = inject(HttpClientService);
 
   read(
     collectionParams: CollectionRequestDto

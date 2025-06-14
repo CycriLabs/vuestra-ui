@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Inject, Injectable, InjectionToken, signal } from '@angular/core';
+import { inject, Injectable, InjectionToken, signal } from '@angular/core';
 import { indicate } from '@eam-js/utilities/rxjs';
 import {
   AsyncSubject,
@@ -28,15 +28,15 @@ export const NAVIGATION_PATH = new InjectionToken<string>(
 
 @Injectable({ providedIn: 'root' })
 export class NavigationService {
+  readonly http = inject(HttpClient);
+  readonly location = inject(LocationService);
+  readonly navigationPath = inject(NAVIGATION_PATH);
+
   navigationViews$: Observable<NavigationViews>;
   currentNodes$: Observable<CurrentNodes>;
   #loading = signal(false);
 
-  constructor(
-    private readonly http: HttpClient,
-    private readonly location: LocationService,
-    @Inject(NAVIGATION_PATH) private readonly navigationPath: string
-  ) {
+  constructor() {
     const navigationInfo = this.fetchNavigationInfo();
     this.navigationViews$ = this.getNavigationViews(navigationInfo);
     this.currentNodes$ = this.getCurrentNodes(this.navigationViews$);

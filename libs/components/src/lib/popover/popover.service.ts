@@ -10,17 +10,15 @@ import {
   ComponentType,
   TemplatePortal,
 } from '@angular/cdk/portal';
-import { Injectable, Injector, TemplateRef } from '@angular/core';
+import { inject, Injectable, Injector, TemplateRef } from '@angular/core';
 import { PopoverConfig } from './popover-config';
 import { PopoverContainerComponent } from './popover-container.component';
 import { PopoverRef } from './popover-ref';
 
 @Injectable()
 export class PopoverService {
-  constructor(
-    private readonly overlay: Overlay,
-    private readonly injector: Injector
-  ) {}
+  readonly overlay = inject(Overlay);
+  readonly injector = inject(Injector);
 
   open<T, D = any, R = any>(
     componentOrTemplateRef: ComponentType<T> | TemplateRef<T>,

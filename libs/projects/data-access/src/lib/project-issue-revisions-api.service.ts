@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   EntityRequestDto,
@@ -14,7 +14,7 @@ import { Observable } from 'rxjs';
 export class ProjectIssueRevisionsApiService
   implements ProjectIssueRevisionsApi
 {
-  constructor(private readonly http: HttpClientService) {}
+  readonly http = inject(HttpClientService);
 
   read(
     projectSlug: string,

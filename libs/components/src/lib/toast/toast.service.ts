@@ -1,10 +1,10 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { ActiveToast, ToastrService } from 'ngx-toastr';
 import { ToastData } from './toast-data';
 
 @Injectable({ providedIn: 'root' })
 export class ToastService {
-  constructor(private readonly toastr: ToastrService) {}
+  readonly toastr = inject(ToastrService);
 
   info({ message, title }: ToastData): ActiveToast<any> {
     return this.toastr.info(message, title);

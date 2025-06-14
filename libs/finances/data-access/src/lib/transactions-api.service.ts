@@ -1,5 +1,5 @@
 import { HttpParams } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
@@ -10,7 +10,7 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class TransactionsApiService {
-  constructor(private readonly http: HttpClientService) {}
+  readonly http = inject(HttpClientService);
 
   read(
     params: HttpParams,

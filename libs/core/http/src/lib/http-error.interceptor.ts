@@ -5,14 +5,14 @@ import {
   HttpInterceptor,
   HttpRequest,
 } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
 import { HttpError } from './http-error';
 import { HttpErrorHandler } from './http-error-handler.service';
 
 @Injectable()
 export class HttpErrorInterceptor implements HttpInterceptor {
-  constructor(private readonly httpErrorHandler: HttpErrorHandler) {}
+  readonly httpErrorHandler = inject(HttpErrorHandler);
 
   intercept(
     request: HttpRequest<unknown>,

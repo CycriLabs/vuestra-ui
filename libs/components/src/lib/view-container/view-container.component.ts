@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  inject,
   Input,
   TemplateRef,
   ViewContainerRef,
@@ -30,10 +31,8 @@ export class ViewContainerComponent<T> {
     }
   }
 
-  constructor(
-    private readonly viewContainerRef: ViewContainerRef,
-    private readonly cd: ChangeDetectorRef
-  ) {}
+  viewContainerRef = inject(ViewContainerRef);
+  cd = inject(ChangeDetectorRef);
 
   private updateView(view: ViewState<T>) {
     const context = { view, $implicit: view };

@@ -28,6 +28,7 @@ const initialState: State = {
 export class ViewProfileStore extends ComponentStore<State> {
   readonly #authService = inject(AuthService);
   readonly #coreFacade = inject(CoreFacade);
+  readonly usersApiService = inject(UsersApiService);
 
   id$ = this.#coreFacade.hasRouteParam('id').pipe(
     switchMap(hasParam =>
@@ -43,7 +44,7 @@ export class ViewProfileStore extends ComponentStore<State> {
   readonly read$ = super.effect(() =>
     this.id$.pipe(
       switchMap(id =>
-        this.usersApiServie.readById(id).pipe(
+        this.usersApiService.readById(id).pipe(
           indicate(loading => super.patchState({ loading })),
           tapResponse(
             entity => super.patchState({ entity, error: '' }),
@@ -54,7 +55,7 @@ export class ViewProfileStore extends ComponentStore<State> {
     )
   );
 
-  constructor(private readonly usersApiServie: UsersApiService) {
+  constructor() {
     super(initialState);
   }
 }

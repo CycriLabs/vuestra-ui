@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { BlogApi, CommentDto, CreateCommentDto } from '@eam-js/blog/api';
 import {
   CollectionDto,
@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class PostCommentsApiService {
-  constructor(private readonly http: HttpClientService) {}
+  readonly http = inject(HttpClientService);
 
   create(slug: string, payload: CreateCommentDto): Observable<CommentDto> {
     return this.http.post<CommentDto>(

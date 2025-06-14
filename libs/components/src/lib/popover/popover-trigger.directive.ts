@@ -2,6 +2,7 @@ import { ConnectionPositionPair } from '@angular/cdk/overlay';
 import {
   Directive,
   ElementRef,
+  inject,
   Input,
   OnDestroy,
   TemplateRef,
@@ -36,12 +37,10 @@ export class PopoverTriggerDirective implements OnDestroy {
   @Input() eamxPopoverWidth = '';
   @Input() eamxPopoverPosition?: ConnectionPositionPair[];
 
-  private popoverRef?: PopoverRef<any>;
+  readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  readonly popoverService = inject(PopoverService);
 
-  constructor(
-    private readonly elementRef: ElementRef<HTMLElement>,
-    private readonly popoverService: PopoverService
-  ) {}
+  private popoverRef?: PopoverRef<any>;
 
   ngOnDestroy() {
     this.popoverRef?.close();

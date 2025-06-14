@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
@@ -15,7 +15,7 @@ import { map, Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AccountsApiService {
-  constructor(private readonly http: HttpClientService) {}
+  readonly http = inject(HttpClientService);
 
   create(account: ProcessRequestDto<CreateAccountDto>): Observable<AccountDto> {
     return this.http

@@ -6,6 +6,7 @@ import {
   OnChanges,
   SimpleChanges,
   booleanAttribute,
+  inject,
 } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
@@ -22,7 +23,7 @@ export class LoadingIndicatorComponent implements OnChanges {
   isLoading = false;
   private isLoadingTimeout: any;
 
-  constructor(private readonly cd: ChangeDetectorRef) {}
+  cd = inject(ChangeDetectorRef);
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['loading']) {

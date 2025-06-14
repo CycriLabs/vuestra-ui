@@ -1,11 +1,11 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClientService } from '@eam-js/core/http';
 import { UserDto } from '@eam-js/users/api';
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class UsersApiService {
-  constructor(private readonly http: HttpClientService) {}
+  readonly http = inject(HttpClientService);
 
   readById(id: number): Observable<UserDto> {
     return this.http.get<UserDto>(`users/${id}`);

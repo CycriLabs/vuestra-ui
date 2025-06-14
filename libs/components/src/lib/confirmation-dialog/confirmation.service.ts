@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { map, Observable } from 'rxjs';
 import {
@@ -8,7 +8,7 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class ConfirmationService {
-  constructor(private readonly dialogSvc: MatDialog) {}
+  readonly dialogSvc = inject(MatDialog);
 
   open(data: ConfirmationDialogData): Observable<boolean> {
     return this.dialogSvc

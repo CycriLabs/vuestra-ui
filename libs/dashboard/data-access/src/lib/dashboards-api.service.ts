@@ -1,13 +1,11 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClientService } from '@eam-js/core/http';
-import { DashboardDto, DashboardsApi } from '@eam-js/dashboards/api';
+import { type DashboardDto, DashboardsApi } from '@eam-js/dashboards/api';
 import { Observable } from 'rxjs';
 
 @Injectable()
 export class DashboardsApiService extends DashboardsApi {
-  constructor(private readonly http: HttpClientService) {
-    super();
-  }
+  readonly http = inject(HttpClientService);
 
   read(): Observable<DashboardDto> {
     return this.http.get<DashboardDto>(super.baseEndpoint);

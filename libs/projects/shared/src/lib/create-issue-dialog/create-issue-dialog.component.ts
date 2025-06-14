@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
@@ -14,10 +14,11 @@ import { CreateIssueComponent } from '../create-issue/create-issue.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateIssueDialogComponent {
-  constructor(
-    private readonly dialogRef: MatDialogRef<CreateIssueDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) private readonly data: { project: ProjectDto }
-  ) {}
+  readonly dialogRef =
+    inject<MatDialogRef<CreateIssueDialogComponent, IssueDto | undefined>>(
+      MatDialogRef
+    );
+  readonly data = inject<{ project: ProjectDto }>(MAT_DIALOG_DATA);
 
   onCreated(issue: IssueDto) {
     this.dialogRef.close(issue);

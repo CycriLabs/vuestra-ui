@@ -1,11 +1,16 @@
-import { Inject, Injectable, Optional } from '@angular/core';
-import { CURRENT_DATE_FACTORY, type DateFactory } from '@eam-js/core/time';
+import { inject, Injectable } from '@angular/core';
+import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
 import { defaultConfig, LoggingConfiguration } from './configuration';
 import { Logger } from './logger';
 import { LoggingLevel } from './logging-level';
 
 @Injectable()
 export class ConsoleLogger extends Logger {
+  readonly currentDateFactory = inject(CURRENT_DATE_FACTORY);
+  readonly globalOptions = inject(LoggingConfiguration, {
+    optional: true,
+  });
+
   private readonly clientLogLevel: LoggingLevel;
   private readonly options: LoggingConfiguration;
 
@@ -26,14 +31,10 @@ export class ConsoleLogger extends Logger {
     }
   }
 
-  constructor(
-    @Inject(CURRENT_DATE_FACTORY)
-    private readonly currentDateFactory: DateFactory,
-    @Optional() options?: LoggingConfiguration
-  ) {
+  constructor() {
     super();
 
-    this.options = Object.assign({}, defaultConfig, options);
+    this.options = Object.assign({}, defaultConfig, this.globalOptions);
     this.clientLogLevel = this.options.level;
   }
 

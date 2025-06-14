@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  inject,
   signal,
   ViewChild,
 } from '@angular/core';
@@ -28,12 +29,11 @@ export class AvatarUploadDialogComponent {
   imageUrl = signal<SafeUrl | null>(null);
   file: File | null = null;
 
-  constructor(
-    private readonly sanitizer: DomSanitizer,
-    private readonly authService: AuthService,
-    private readonly usersApiService: UsersApiService,
-    private readonly dialogRef: MatDialogRef<AvatarUploadDialogComponent>
-  ) {}
+  readonly sanitizer = inject(DomSanitizer);
+  readonly authService = inject(AuthService);
+  readonly usersApiService = inject(UsersApiService);
+  readonly dialogRef =
+    inject<MatDialogRef<AvatarUploadDialogComponent>>(MatDialogRef);
 
   onFileInput(fileList: FileList | null) {
     if (fileList?.length === 1) {

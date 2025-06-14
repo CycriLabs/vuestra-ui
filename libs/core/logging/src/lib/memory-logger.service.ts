@@ -1,4 +1,4 @@
-import { Injectable, Optional } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { defaultConfig, LoggingConfiguration } from './configuration';
 import { Logger } from './logger';
 import { LoggingLevel } from './logging-level';
@@ -7,6 +7,10 @@ type LoggerMemory = 'error' | 'warn' | 'debug' | 'info' | 'trace';
 
 @Injectable()
 export class MemoryLogger extends Logger {
+  readonly globalOptions = inject(LoggingConfiguration, {
+    optional: true,
+  });
+
   private readonly clientLogLevel: LoggingLevel;
   private readonly options: LoggingConfiguration;
 
@@ -18,9 +22,9 @@ export class MemoryLogger extends Logger {
     trace: [],
   };
 
-  constructor(@Optional() options?: LoggingConfiguration) {
+  constructor() {
     super();
-    this.options = Object.assign({}, defaultConfig, options);
+    this.options = Object.assign({}, defaultConfig, this.globalOptions);
     this.clientLogLevel = this.options.level;
   }
 
