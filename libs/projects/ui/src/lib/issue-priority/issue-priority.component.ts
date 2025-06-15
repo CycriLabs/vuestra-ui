@@ -6,7 +6,7 @@ import {
   input,
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { IssuePriority } from '@eam-js/projects/api';
+import { IssuePriority, IssuePriorityNames } from '@eam-js/projects/api';
 
 const URGENT_SVG = `
 <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -33,23 +33,26 @@ const PRIORITY_ICON_MAP: Record<IssuePriority, string> = {
   LOW: LOW_SVG,
 };
 
-function deriveIcon(priority: IssuePriority | undefined): string {
-  return priority
-    ? PRIORITY_ICON_MAP[priority] || PRIORITY_ICON_MAP.NORMAL
-    : PRIORITY_ICON_MAP.NORMAL;
+function deriveIcon(priority: IssuePriority): string {
+  return PRIORITY_ICON_MAP[priority] || PRIORITY_ICON_MAP.NORMAL;
 }
 
 @Component({
   selector: 'issue-priority',
-  template: `<div [innerHTML]="icon()"></div> `,
+  template: `<div
+    [attr.title]="label()"
+    [attr.aria-label]="label()"
+    [innerHTML]="icon()"
+  ></div> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssuePriorityComponent {
-  priority = input.required<IssuePriority | undefined>();
+  priority = input.required<IssuePriority>();
 
   private readonly sanitizer = inject(DomSanitizer);
 
   icon = computed(() =>
     this.sanitizer.bypassSecurityTrustHtml(deriveIcon(this.priority()))
   );
+  label = computed(() => IssuePriorityNames[this.priority()] || 'Normal');
 }

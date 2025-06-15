@@ -1,3 +1,4 @@
+export { IssuePriorityGridCellComponent } from './lib/issue-priority-grid-cell/issue-priority-grid-cell.component';
 export { ProjectDescriptionComponent } from './lib/project-description/project-description.component';
 export { ProjectDetailsComponent } from './lib/project-details/project-details.component';
 export { ProjectIssuesComponent } from './lib/project-issues/project-issues.component';

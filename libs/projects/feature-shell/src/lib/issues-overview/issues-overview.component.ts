@@ -20,6 +20,7 @@ import {
   IssuesApiService,
   ProjectIssuesApiService,
 } from '@eam-js/projects/data-access';
+import { IssuePriorityGridCellComponent } from '@eam-js/projects/ui';
 import { UserAvatarGridCellComponent } from '@eam-js/users/ui';
 import { defined, truthy } from '@eam-js/utilities/rxjs';
 import { forkJoin } from 'rxjs';
@@ -58,7 +59,10 @@ export class IssuesOverviewComponent {
       'Title',
       data => `/projects/${data.project?.slug}/issues/${data.businessId}`
     ),
-    this.#dataGridBuilderService.simple('priority', 'Priority'),
+    {
+      ...this.#dataGridBuilderService.simple('priority', 'Priority'),
+      cellRenderer: IssuePriorityGridCellComponent,
+    },
     this.#dataGridBuilderService.date('created', 'Created'),
     this.#dataGridBuilderService.date('updated', 'Updated'),
     this.#dataGridBuilderService.date('startDate', 'Start Date'),
