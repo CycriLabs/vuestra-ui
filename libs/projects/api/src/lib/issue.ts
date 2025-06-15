@@ -7,7 +7,7 @@ export interface IssueDto {
   title: string;
   description: string;
   type: IssueType;
-  priority?: IssuePriority;
+  priority: IssuePriority;
   startDate?: string;
   dueDate?: string;
   assignee?: string;

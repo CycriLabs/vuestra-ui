@@ -7,6 +7,10 @@ import {
 import { IssueDto, ProjectDto } from '@eam-js/projects/api';
 import { CreateIssueComponent } from '../create-issue/create-issue.component';
 
+export interface CreateIssueDialogData {
+  project: ProjectDto;
+}
+
 @Component({
   imports: [MatDialogModule, CreateIssueComponent],
   selector: 'create-issue-dialog',
@@ -18,7 +22,7 @@ export class CreateIssueDialogComponent {
     inject<MatDialogRef<CreateIssueDialogComponent, IssueDto | undefined>>(
       MatDialogRef
     );
-  readonly data = inject<{ project: ProjectDto }>(MAT_DIALOG_DATA);
+  readonly data = inject<CreateIssueDialogData>(MAT_DIALOG_DATA);
 
   onCreated(issue: IssueDto) {
     this.dialogRef.close(issue);

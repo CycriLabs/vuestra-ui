@@ -1,4 +1,8 @@
-<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+<form
+  class="d-flex flex-column gap-3"
+  [formGroup]="formGroup"
+  (ngSubmit)="onSubmit()"
+>
   <eamx-collection-select
     placeholder="Project"
     bindLabel="title"
@@ -15,7 +19,12 @@
     [items]="typeOptions"
   ></eamx-select>
 
-  <mat-divider class="my-3"></mat-divider>
+  <eamx-select
+    placeholder="Priority"
+    bindValue="value"
+    formControlName="priority"
+    [items]="priorityOptions"
+  ></eamx-select>
 
   <mat-form-field class="w-100">
     <mat-label>Short Summary</mat-label>

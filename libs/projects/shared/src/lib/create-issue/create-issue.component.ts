@@ -29,6 +29,7 @@ import { createPayload } from '@eam-js/core/processes';
 import {
   IssueDto,
   IssuePriority,
+  IssuePriorityNames,
   IssueType,
   IssueTypeNames,
   ProjectDto,
@@ -90,11 +91,16 @@ export class CreateIssueComponent {
     }),
     priority: new FormControl<IssuePriority>(IssuePriority.NORMAL, {
       nonNullable: true,
+      validators: Validators.required,
     }),
   });
   typeOptions = Object.values(IssueType).map(type => ({
     value: type,
     label: IssueTypeNames[type],
+  }));
+  priorityOptions = Object.values(IssuePriority).map(priority => ({
+    value: priority,
+    label: IssuePriorityNames[priority],
   }));
 
   constructor() {
