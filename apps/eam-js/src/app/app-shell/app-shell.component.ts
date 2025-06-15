@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
+import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
@@ -56,6 +56,7 @@ const sideBySideWidth = 992;
   ],
 })
 export class AppShellComponent implements OnInit {
+  private readonly matIconRegistry = inject(MatIconRegistry);
   readonly #navigationFacade = inject(NavigationFacade);
   readonly #confirmationService = inject(ConfirmationService);
   readonly #authService = inject(AuthService);
@@ -69,6 +70,7 @@ export class AppShellComponent implements OnInit {
 
   ngOnInit() {
     this.onResize(this.#window.innerWidth);
+    this.matIconRegistry.setDefaultFontSetClass('material-symbols-outlined');
   }
 
   @HostListener('window:resize', ['$event.target.innerWidth'])
