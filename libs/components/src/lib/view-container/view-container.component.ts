@@ -1,9 +1,9 @@
 import {
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
+  effect,
   inject,
-  Input,
+  input,
   TemplateRef,
   ViewContainerRef,
 } from '@angular/core';
@@ -16,39 +16,42 @@ class AppViewContext<T> {
 
 @Component({
   selector: 'eamx-view-container',
-  templateUrl: './view-container.component.html',
+  template: ``,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ViewContainerComponent<T> {
-  @Input() viewTmp: TemplateRef<AppViewContext<T>> | null = null;
-  @Input() emptyTmp: TemplateRef<AppViewContext<T>> | null = null;
-  @Input() loadingTmp: TemplateRef<AppViewContext<T>> | null = null;
-  @Input() errorTmp: TemplateRef<AppViewContext<T>> | null = null;
-
-  @Input() set view(view: ViewState<T> | null) {
-    if (view) {
-      setTimeout(() => this.updateView(view));
-    }
-  }
+  view = input.required<ViewState<T> | null>();
+  viewTmp = input<TemplateRef<AppViewContext<T>> | null>(null);
+  emptyTmp = input<TemplateRef<AppViewContext<T>> | null>(null);
+  loadingTmp = input<TemplateRef<AppViewContext<T>> | null>(null);
+  errorTmp = input<TemplateRef<AppViewContext<T>> | null>(null);
 
   viewContainerRef = inject(ViewContainerRef);
-  cd = inject(ChangeDetectorRef);
 
-  private updateView(view: ViewState<T>) {
+  updateView = effect(() => {
+    const view = this.view();
+    if (!view) {
+      return;
+    }
+
     const context = { view, $implicit: view };
     this.viewContainerRef.clear();
 
-    if (view.loading && this.loadingTmp) {
-      this.viewContainerRef.createEmbeddedView(this.loadingTmp, context);
-    } else if (view.error && !view.loading && this.errorTmp) {
-      this.viewContainerRef.createEmbeddedView(this.errorTmp, context);
-    } else if (this.hasData(view) && !view.error && this.viewTmp) {
-      this.viewContainerRef.createEmbeddedView(this.viewTmp, context);
-    } else if (view.loaded && !view.error && this.emptyTmp) {
-      this.viewContainerRef.createEmbeddedView(this.emptyTmp, context);
+    const loadingTmp = this.loadingTmp();
+    const errorTmp = this.errorTmp();
+    const viewTmp = this.viewTmp();
+    const emptyTmp = this.emptyTmp();
+
+    if (view.loading && loadingTmp) {
+      this.viewContainerRef.createEmbeddedView(loadingTmp, context);
+    } else if (view.error && !view.loading && errorTmp) {
+      this.viewContainerRef.createEmbeddedView(errorTmp, context);
+    } else if (this.hasData(view) && viewTmp) {
+      this.viewContainerRef.createEmbeddedView(viewTmp, context);
+    } else if (view.loaded && !view.error && emptyTmp) {
+      this.viewContainerRef.createEmbeddedView(emptyTmp, context);
     }
-    this.cd.markForCheck();
-  }
+  });
 
   private hasData({ data, loaded, error }: ViewState<T>) {
     return (
