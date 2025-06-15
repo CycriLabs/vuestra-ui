@@ -1,9 +1,10 @@
+import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
+  createOptions,
   EntityRequestDto,
-  HttpClientService,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
@@ -15,7 +16,7 @@ import { map, Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsApiService {
-  readonly http = inject(HttpClientService);
+  private readonly http = inject(HttpClient);
   private readonly api = inject(ProjectsApi);
 
   create(
@@ -29,18 +30,24 @@ export class ProjectsApiService {
   read(
     collectionParams?: CollectionRequestDto
   ): Observable<CollectionDto<ProjectDto>> {
-    return this.http.get<CollectionDto<ProjectDto>>(this.api.queries.base(), {
-      collectionParams,
-    });
+    return this.http.get<CollectionDto<ProjectDto>>(
+      this.api.queries.base(),
+      createOptions({
+        collectionParams,
+      })
+    );
   }
 
   readOne(
     slug: string,
     collectionParams?: EntityRequestDto
   ): Observable<ProjectDto> {
-    return this.http.get<ProjectDto>(this.api.queries.project(slug), {
-      collectionParams,
-    });
+    return this.http.get<ProjectDto>(
+      this.api.queries.project(slug),
+      createOptions({
+        collectionParams,
+      })
+    );
   }
 
   delete(slug: string): Observable<ProcessResponseDto<string>> {
