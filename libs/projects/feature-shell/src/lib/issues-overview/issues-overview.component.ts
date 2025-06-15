@@ -136,11 +136,16 @@ export class IssuesOverviewComponent {
       .afterClosed()
       .pipe(defined())
       .subscribe({
-        next: (result: IssueDto) =>
+        next: (result: IssueDto) => {
           this.#toastService.success({
             title: 'Issue Created',
             message: `The issue '${result.title}' was created successfully.`,
-          }),
+          });
+
+          if (this.gridApi) {
+            this.gridApi.purgeInfiniteCache();
+          }
+        },
       });
   }
 
