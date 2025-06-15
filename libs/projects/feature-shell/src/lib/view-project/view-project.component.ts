@@ -11,10 +11,11 @@ import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ToastService } from '@eam-js/components/toast';
 import { IssueDto, ProjectDto } from '@eam-js/projects/api';
 import {
-  ProjectDescriptionComponent,
   ProjectDetailsComponent,
+  ProjectIssuesComponent,
 } from '@eam-js/projects/ui';
 import { defined, truthy } from '@eam-js/utilities/rxjs';
+import { ProjectIssuesStore } from './project-issues.store';
 import { ViewProjectStore } from './view-project.store';
 
 @Component({
@@ -26,47 +27,53 @@ import { ViewProjectStore } from './view-project.store';
     BreadcrumbComponent,
     HeadingModule,
     SkeletonDirective,
-    ProjectDescriptionComponent,
     ProjectDetailsComponent,
+    ProjectIssuesComponent,
   ],
   selector: 'view-project',
   templateUrl: './view-project.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [ViewProjectStore],
+  providers: [ViewProjectStore, ProjectIssuesStore],
 })
 export class ViewProjectComponent {
-  #store = inject(ViewProjectStore);
-  #confirmationSvc = inject(ConfirmationService);
-  #dialogSvc = inject(MatDialog);
-  #toastService = inject(ToastService);
+  private readonly store = inject(ViewProjectStore);
+  private readonly issuesStore = inject(ProjectIssuesStore);
+  private readonly confirmationSvc = inject(ConfirmationService);
+  private readonly dialogSvc = inject(MatDialog);
+  private readonly toastService = inject(ToastService);
 
-  project = this.#store.project;
-  loading = this.#store.isLoading;
+  project = this.store.project;
+  loading = this.store.isLoading;
+  issues = this.issuesStore.issues;
+  issuesLoading = this.issuesStore.isLoading;
+  issuesError = this.issuesStore.error;
 
   onDelete(project: ProjectDto) {
-    this.#confirmationSvc
+    this.confirmationSvc
       .open({
         title: 'Delete Project',
         message: `Are you sure you want to delete the project '${project.title}'?`,
       })
       .pipe(truthy())
-      .subscribe(() => this.#store.deleteProject());
+      .subscribe(() => this.store.deleteProject());
   }
 
   async onCreateIssue(project: ProjectDto) {
     const module = await import('@eam-js/projects/shared');
-    this.#dialogSvc
+    this.dialogSvc
       .open(module.CreateIssueDialogComponent, {
         data: { project },
       })
       .afterClosed()
       .pipe(defined())
       .subscribe({
-        next: (result: IssueDto) =>
-          this.#toastService.success({
+        next: (result: IssueDto) => {
+          this.toastService.success({
             title: 'Issue Created',
             message: `The issue '${result.title}' was created successfully.`,
-          }),
+          });
+          this.issuesStore.loadIssues();
+        },
       });
   }
 }

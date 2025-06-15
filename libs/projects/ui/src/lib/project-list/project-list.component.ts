@@ -40,7 +40,7 @@ export class ProjectListComponent {
 
   delete = output<ProjectDto>();
 
-  displayedColumns = ['ative', 'name', 'actions'];
+  displayedColumns = ['active', 'name', 'actions'];
 
   deleteProject(project: ProjectDto) {
     this.delete.emit(project);

@@ -4,6 +4,8 @@
   </mat-card-header>
 
   <mat-card-content>
+    <project-description [project]="project()" [loading]="loading()" />
+
     <div class="d-flex">
       <eamx-attribute-list class="w-50">
         <eamx-attribute key="Type">

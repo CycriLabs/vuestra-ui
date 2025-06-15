@@ -13,6 +13,7 @@ import {
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ProjectDto, ProjectTypeNames } from '@eam-js/projects/api';
+import { ProjectDescriptionComponent } from '../project-description/project-description.component';
 import { ProjectStatusComponent } from '../project-status/project-status.component';
 
 @Component({
@@ -23,6 +24,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     DateTimeDisplayComponent,
     SkeletonDirective,
     ProjectStatusComponent,
+    ProjectDescriptionComponent,
   ],
   selector: 'project-details',
   templateUrl: './project-details.component.html',

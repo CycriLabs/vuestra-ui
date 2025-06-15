@@ -10,7 +10,7 @@ import { ProjectState, ProjectStateNames } from '@eam-js/projects/api';
 @Component({
   imports: [LabelComponent],
   selector: 'project-status',
-  templateUrl: './project-status.component.html',
+  template: `<eamx-label [label]="label()" [type]="type()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectStatusComponent {

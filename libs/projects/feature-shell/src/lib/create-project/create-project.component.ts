@@ -16,7 +16,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AutofocusDirective } from '@eam-js/components/autofocus';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
@@ -39,7 +39,6 @@ import { indicate } from '@eam-js/utilities/rxjs';
 @Component({
   imports: [
     ReactiveFormsModule,
-    RouterModule,
     MatButtonModule,
     MatCardModule,
     MatFormFieldModule,

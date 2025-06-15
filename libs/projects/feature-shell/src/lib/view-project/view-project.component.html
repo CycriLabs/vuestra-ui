@@ -9,7 +9,6 @@
     <button
       *eamxSkeleton="loading(); type: 'eamx-btn'"
       mat-stroked-button
-      color="primary"
       disabled
       [routerLink]="['edit']"
     >
@@ -18,7 +17,6 @@
     <button
       *eamxSkeleton="loading(); type: 'eamx-btn'"
       mat-stroked-button
-      color="primary"
       [disabled]="!project()"
       (click)="onDelete(project()!)"
     >
@@ -27,7 +25,6 @@
     <button
       *eamxSkeleton="loading(); type: 'eamx-btn'"
       mat-stroked-button
-      color="primary"
       [disabled]="!project()"
       (click)="onCreateIssue(project()!)"
     >
@@ -36,15 +33,18 @@
   </eamx-heading-actions>
 </eamx-heading>
 
-<div class="d-flex p-3">
+<div class="d-flex p-3 gap-3">
   <project-details
-    class="flex-grow-2 mr-3"
+    class="flex-grow-2"
     [project]="project()"
     [loading]="loading()"
-  ></project-details>
-  <project-description
-    class="flex-grow-1"
-    [project]="project()"
-    [loading]="loading()"
-  ></project-description>
+  />
+
+  <div class="flex-grow-1">
+    <project-issues
+      [issues]="issues()"
+      [loading]="issuesLoading()"
+      [error]="issuesError()"
+    />
+  </div>
 </div>
