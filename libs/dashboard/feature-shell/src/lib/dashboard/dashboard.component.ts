@@ -1,11 +1,44 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { NoDataPanelComponent } from '@eam-js/components/no-data-panel';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  ViewEncapsulation,
+} from '@angular/core';
+import {
+  MatSlideToggle,
+  MatSlideToggleChange,
+} from '@angular/material/slide-toggle';
+import { HeadingModule } from '@eam-js/components/heading';
+import { elementCB, GridstackModule, nodesCB } from 'gridstack/dist/angular';
+import { DashboardStore } from './dashboard.store';
 
 @Component({
-  imports: [NoDataPanelComponent],
+  imports: [MatSlideToggle, GridstackModule, HeadingModule],
   selector: 'dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  providers: [DashboardStore],
 })
-export class DashboardComponent {}
+export class DashboardComponent {
+  private readonly store = inject(DashboardStore);
+
+  protected readonly gridOptions = this.store.gridOptions;
+  protected readonly editMode = this.store.editMode;
+
+  /** called whenever items change size/position/etc.. */
+  onChange(data: nodesCB) {
+    // TODO: update our TEMPLATE list to match ?
+    // NOTE: no need for dynamic as we can always use grid.save() to get latest layout, or grid.engine.nodes
+    console.log('change ', data.nodes.length > 1 ? data.nodes : data.nodes[0]);
+  }
+
+  onResizeStop(data: elementCB) {
+    console.log('resizestop ', data.el.gridstackNode);
+  }
+
+  toggleEditMode(event: MatSlideToggleChange) {
+    this.store.editMode.set(event.checked);
+  }
+}

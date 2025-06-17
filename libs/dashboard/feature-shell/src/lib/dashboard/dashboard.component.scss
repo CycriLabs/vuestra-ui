@@ -1,0 +1,18 @@
+@import 'gridstack/dist/gridstack.min.css';
+
+.dashboard-container {
+  background-color: var(--mat-sys-surface-container-low);
+  border: 1px solid var(--mat-sys-outline-variant);
+
+  .grid-stack-item-content {
+    border-radius: 8px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    border-radius: 8px;
+    text-align: center;
+  }
+}
