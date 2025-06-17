@@ -1,3 +1,6 @@
 {
-  "create": "Erstellen"
+  "create": "Erstellen",
+  "issue": {
+    "activity": "Aktivität"
+  }
 }

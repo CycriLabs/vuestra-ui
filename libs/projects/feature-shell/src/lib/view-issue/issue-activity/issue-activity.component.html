@@ -1,18 +1,20 @@
 <mat-card>
   <mat-card-header>
-    <mat-card-title>Aktivität</mat-card-title>
+    <mat-card-title>
+      {{ 'projects.issue.activity' | transloco }}
+    </mat-card-title>
   </mat-card-header>
 
-  <mat-card-content *ngrxLet="view$ as view">
+  <mat-card-content>
     <eamx-view-container
-      [view]="view"
+      [view]="view()"
       [viewTmp]="viewTmp"
       [emptyTmp]="emptyTmp"
       [loadingTmp]="loadingTmp"
       [errorTmp]="errorTmp"
     >
       <ng-template #viewTmp let-v="view">
-        @for (revision of view.data?.data || []; track revision) {
+        @for (revision of v.data || []; track revision) {
           <div class="grid p-3">
             <div class="col-fixed">
               <user-avatar

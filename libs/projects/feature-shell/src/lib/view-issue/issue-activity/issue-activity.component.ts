@@ -4,19 +4,19 @@ import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ViewContainerComponent } from '@eam-js/components/view-container';
+import { TranslocoPipe } from '@eam-js/core/i18n';
 import { UserAvatarComponent } from '@eam-js/users/ui';
-import { LetDirective } from '@ngrx/component';
 import { IssueActivityStore } from './issue-activity.store';
 
 @Component({
   imports: [
-    LetDirective,
     MatCardModule,
     DateTimeDisplayComponent,
     NotificationComponent,
     SkeletonDirective,
     ViewContainerComponent,
     UserAvatarComponent,
+    TranslocoPipe,
   ],
   selector: 'issue-activity',
   templateUrl: './issue-activity.component.html',
@@ -24,7 +24,7 @@ import { IssueActivityStore } from './issue-activity.store';
   providers: [IssueActivityStore],
 })
 export class IssueActivityComponent {
-  #store = inject(IssueActivityStore);
+  private readonly store = inject(IssueActivityStore);
 
-  view$ = this.#store.view$;
+  view = this.store.view;
 }
