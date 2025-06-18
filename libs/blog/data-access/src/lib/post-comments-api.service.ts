@@ -1,11 +1,13 @@
+import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { BlogApi, CommentDto, CreateCommentDto } from '@eam-js/blog/api';
 import {
   CollectionDto,
   CollectionRequestDto,
-  HttpClientService,
+  createOptions,
 } from '@eam-js/core/http';
-import { Observable } from 'rxjs';
+import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
+import { map, Observable } from 'rxjs';
 
 export const POST_COMMENTS_KEYS = {
   all: () => ['postsComments'] as const,
@@ -14,14 +16,18 @@ export const POST_COMMENTS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class PostCommentsApiService {
-  readonly http = inject(HttpClientService);
+  private readonly http = inject(HttpClient);
   private readonly api = inject(BlogApi);
 
-  create(slug: string, payload: CreateCommentDto): Observable<CommentDto> {
-    return this.http.post<CommentDto>(
-      this.api.commands.postComments(slug),
-      payload
-    );
+  create(
+    slug: string,
+    payload: ProcessRequestDto<CreateCommentDto>
+  ): Observable<CommentDto> {
+    return this.http
+      .post<
+        ProcessResponseDto<CommentDto>
+      >(this.api.commands.postComments(slug), payload)
+      .pipe(map(response => response.data));
   }
 
   read(
@@ -30,9 +36,9 @@ export class PostCommentsApiService {
   ): Observable<CollectionDto<CommentDto>> {
     return this.http.get<CollectionDto<CommentDto>>(
       this.api.queries.postComments(slug),
-      {
+      createOptions({
         collectionParams,
-      }
+      })
     );
   }
 }

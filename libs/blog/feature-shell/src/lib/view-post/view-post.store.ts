@@ -7,6 +7,7 @@ import {
   PostsApiService,
 } from '@eam-js/blog/data-access';
 import { injectMutation, injectQuery } from '@eam-js/core/http';
+import { createPayload } from '@eam-js/core/processes';
 import { injectParams } from '@eam-js/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_POST_SLUG } from '../routes';
@@ -35,7 +36,10 @@ export class PostStore {
   readonly createComment = injectMutation(() => ({
     mutationFn: (comment: CreateCommentDto) =>
       lastValueFrom(
-        this.postCommentsApiService.create(comment.businessIdentifier, comment)
+        this.postCommentsApiService.create(
+          comment.businessIdentifier,
+          createPayload(comment)
+        )
       ),
   }));
 }
