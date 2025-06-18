@@ -21,14 +21,32 @@ import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
     SkeletonDirective,
   ],
   selector: 'issue-details',
-  templateUrl: './issue-details.component.html',
+  template: `
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Details</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <eamx-attribute-list class="w-50">
+          <eamx-attribute key="Type">
+            <span *eamxSkeleton="loading()">{{ type() }}</span>
+          </eamx-attribute>
+          <eamx-attribute key="Name">
+            <span *eamxSkeleton="loading()">{{ issue().title }}</span>
+          </eamx-attribute>
+        </eamx-attribute-list>
+        <div
+          *eamxSkeleton="loading(); width: 'rand'; repeat: 5; className: 'mb-1'"
+          [innerHTML]="issue().description"
+        ></div>
+      </mat-card-content>
+    </mat-card>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueDetailsComponent {
-  issue = input.required<IssueDto | null>();
+  issue = input.required<IssueDto>();
   loading = input(false, { transform: booleanAttribute });
 
-  type = computed(() =>
-    this.issue()?.type ? IssueTypeNames[this.issue()!.type] || '' : ''
-  );
+  type = computed(() => IssueTypeNames[this.issue().type] || '');
 }

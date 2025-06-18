@@ -16,14 +16,14 @@ import { PATH_PARAM_POST_SLUG } from '../routes';
 export class PostStore {
   private readonly toastService = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
-  private readonly projectsApiService = inject(PostsApiService);
+  private readonly postsApiService = inject(PostsApiService);
   private readonly postCommentsApiService = inject(PostCommentsApiService);
 
   private readonly slug = injectParams(PATH_PARAM_POST_SLUG);
 
   readonly post = injectQuery(() => ({
     queryKey: POST_KEYS.post(this.slug()!),
-    queryFn: () => lastValueFrom(this.projectsApiService.readOne(this.slug()!)),
+    queryFn: () => lastValueFrom(this.postsApiService.readOne(this.slug()!)),
   }));
 
   readonly comments = injectQuery(() => ({

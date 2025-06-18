@@ -10,6 +10,11 @@ import {
 } from '@eam-js/projects/api';
 import { Observable } from 'rxjs';
 
+export const PROJECT_ISSUE_ACTIVITY_KEYS = {
+  revisions: (projectSlug: string, businessId: string) =>
+    ['projectIssueActivity', projectSlug, businessId] as const,
+};
+
 @Injectable({ providedIn: 'root' })
 export class ProjectIssueRevisionsApiService {
   readonly http = inject(HttpClientService);

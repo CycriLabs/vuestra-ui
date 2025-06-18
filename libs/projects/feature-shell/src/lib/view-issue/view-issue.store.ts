@@ -1,92 +1,92 @@
-import { inject, Injectable } from '@angular/core';
+import { computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@eam-js/components/toast';
-import { CoreFacade } from '@eam-js/core';
-import { HttpError } from '@eam-js/core/http';
-import { IssueDto } from '@eam-js/projects/api';
-import { ProjectIssuesApiService } from '@eam-js/projects/data-access';
-import { indicate } from '@eam-js/utilities/rxjs';
-import { ComponentStore } from '@ngrx/component-store';
-import { concatLatestFrom, tapResponse } from '@ngrx/operators';
-import { combineLatest, exhaustMap, Observable, switchMap } from 'rxjs';
+import { ViewState } from '@eam-js/components/view-container';
+import { HttpError, injectMutation, injectQuery } from '@eam-js/core/http';
+import { IssueRevisionDto } from '@eam-js/projects/api';
+import {
+  PROJECT_ISSUES_KEYS,
+  PROJECT_ISSUE_ACTIVITY_KEYS,
+  ProjectIssueRevisionsApiService,
+  ProjectIssuesApiService,
+} from '@eam-js/projects/data-access';
+import { injectParams } from '@eam-js/utilities/inject';
+import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_BUSINESS_ID, PATH_PARAM_PROJECT_SLUG } from '../routes';
 
-interface State {
-  issue: IssueDto | null;
-  loaded: boolean;
-  loading: boolean;
-  deleting: boolean;
-  error: string;
-}
+export class ViewIssueStore {
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly toastService = inject(ToastService);
+  private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
+  private readonly projectIssueRevisionsApiService = inject(
+    ProjectIssueRevisionsApiService
+  );
 
-const initialState: State = {
-  issue: null,
-  loaded: false,
-  loading: false,
-  deleting: false,
-  error: '',
-};
+  private readonly projectSlug = injectParams(PATH_PARAM_PROJECT_SLUG);
+  private readonly businessId = injectParams(PATH_PARAM_BUSINESS_ID);
 
-@Injectable()
-export class ViewIssueStore extends ComponentStore<State> {
-  #coreFacade = inject(CoreFacade);
-  #router = inject(Router);
-  #route = inject(ActivatedRoute);
-  #toastService = inject(ToastService);
-  #projectIssuesApiService = inject(ProjectIssuesApiService);
-
-  projectSlug$ = this.#coreFacade.selectRouteParam(PATH_PARAM_PROJECT_SLUG);
-  businessId$ = this.#coreFacade.selectRouteParam(PATH_PARAM_BUSINESS_ID);
-  issue$ = super.select(state => state.issue);
-  loading$ = super.select(state => state.loading);
-
-  readonly read$ = super.effect(() =>
-    combineLatest([this.projectSlug$, this.businessId$]).pipe(
-      switchMap(([projectSlug, businessId]) =>
-        this.#projectIssuesApiService
-          .readOne(projectSlug, businessId, {
+  readonly issue = injectQuery(() => ({
+    queryKey: PROJECT_ISSUES_KEYS.issue(
+      this.projectSlug()!,
+      this.businessId()!
+    ),
+    queryFn: () =>
+      lastValueFrom(
+        this.projectIssuesApiService.readOne(
+          this.projectSlug()!,
+          this.businessId()!,
+          {
             join: [
               { field: 'creator' },
               { field: 'project' },
               { field: 'assignee' },
             ],
-          })
-          .pipe(
-            indicate(loading => super.patchState({ loading })),
-            tapResponse(
-              issue => super.patchState({ issue, error: '' }),
-              (error: HttpError) => super.patchState({ error: error.message })
-            )
-          )
-      )
-    )
-  );
-
-  readonly delete$ = super.effect((trigger$: Observable<void>) =>
-    trigger$.pipe(
-      concatLatestFrom(() => [this.projectSlug$, this.businessId$]),
-      exhaustMap(([, projectSlug, businessId]) =>
-        this.#projectIssuesApiService.delete(projectSlug, businessId).pipe(
-          indicate(deleting => super.patchState({ deleting })),
-          tapResponse(
-            () => this.issueDeleted(),
-            (error: HttpError) =>
-              this.#toastService.error({
-                title: 'Remove Issue',
-                message: `The issue could not be deleted: ${error.message}`,
-              })
-          )
+          }
         )
-      )
-    )
-  );
+      ),
+  }));
 
-  constructor() {
-    super(initialState);
-  }
+  readonly issueActivity = injectQuery(() => ({
+    queryKey: PROJECT_ISSUE_ACTIVITY_KEYS.revisions(
+      this.projectSlug()!,
+      this.businessId()!
+    ),
+    queryFn: () =>
+      lastValueFrom(
+        this.projectIssueRevisionsApiService.read(
+          this.projectSlug()!,
+          this.businessId()!
+        )
+      ),
+  }));
+
+  readonly issueActivityView = computed<ViewState<IssueRevisionDto[]>>(() => ({
+    loaded: this.issueActivity.isFetched(),
+    loading: this.issueActivity.isLoading(),
+    error: this.issueActivity.error()?.message,
+    data: this.issueActivity.data()?.data || [],
+  }));
+
+  readonly deleteMutation = injectMutation(() => ({
+    mutationFn: () =>
+      lastValueFrom(
+        this.projectIssuesApiService.delete(
+          this.projectSlug()!,
+          this.businessId()!
+        )
+      ),
+    onSuccess: () => this.issueDeleted(),
+    onError: (error: HttpError) => {
+      this.toastService.error({
+        title: 'Remove Issue',
+        message: `The issue could not be deleted: ${error.message}`,
+      });
+    },
+  }));
 
   private issueDeleted() {
-    this.#toastService.success({
+    this.toastService.success({
       title: 'Delete Issue',
       message: 'The issue was deleted successfully.',
     });
@@ -94,6 +94,6 @@ export class ViewIssueStore extends ComponentStore<State> {
   }
 
   private goToOverview() {
-    this.#router.navigate(['..'], { relativeTo: this.#route });
+    this.router.navigate(['..'], { relativeTo: this.route });
   }
 }

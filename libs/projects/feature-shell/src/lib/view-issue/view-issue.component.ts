@@ -1,4 +1,3 @@
-import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -15,15 +14,12 @@ import { HeadingModule } from '@eam-js/components/heading';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { IssueDto } from '@eam-js/projects/api';
 import { truthy } from '@eam-js/utilities/rxjs';
-import { LetDirective } from '@ngrx/component';
 import { IssueActivityComponent } from './issue-activity/issue-activity.component';
 import { IssueDetailsComponent } from './issue-details/issue-details.component';
 import { ViewIssueStore } from './view-issue.store';
 
 @Component({
   imports: [
-    AsyncPipe,
-    LetDirective,
     RouterModule,
     MatButtonModule,
     MatCardModule,
@@ -43,23 +39,22 @@ import { ViewIssueStore } from './view-issue.store';
   providers: [ViewIssueStore],
 })
 export class ViewIssueComponent {
-  #store = inject(ViewIssueStore);
-  #confirmationSvc = inject(ConfirmationService);
+  private readonly store = inject(ViewIssueStore);
+  private readonly confirmationSvc = inject(ConfirmationService);
 
-  issue$ = this.#store.issue$;
-  loading$ = this.#store.loading$;
+  issue = this.store.issue;
 
-  onDelete(issue: IssueDto | null) {
+  onDelete(issue: IssueDto | null | undefined): void {
     if (!issue) {
       return;
     }
 
-    this.#confirmationSvc
+    this.confirmationSvc
       .open({
         title: 'Delete Issue',
         message: `Are you sure you want to delete the issue '${issue.title}'?`,
       })
       .pipe(truthy())
-      .subscribe(() => this.#store.delete$());
+      .subscribe(() => this.store.deleteMutation.mutate());
   }
 }

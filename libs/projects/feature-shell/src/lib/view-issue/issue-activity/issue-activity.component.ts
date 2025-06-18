@@ -6,7 +6,7 @@ import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ViewContainerComponent } from '@eam-js/components/view-container';
 import { TranslocoPipe } from '@eam-js/core/i18n';
 import { UserAvatarComponent } from '@eam-js/users/ui';
-import { IssueActivityStore } from './issue-activity.store';
+import { ViewIssueStore } from '../view-issue.store';
 
 @Component({
   imports: [
@@ -21,10 +21,9 @@ import { IssueActivityStore } from './issue-activity.store';
   selector: 'issue-activity',
   templateUrl: './issue-activity.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [IssueActivityStore],
 })
 export class IssueActivityComponent {
-  private readonly store = inject(IssueActivityStore);
+  private readonly store = inject(ViewIssueStore);
 
-  view = this.store.view;
+  view = this.store.issueActivityView;
 }
