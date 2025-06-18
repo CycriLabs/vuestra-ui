@@ -6,13 +6,16 @@ import {
   PostCommentsApiService,
   PostsApiService,
 } from '@eam-js/blog/data-access';
-import { injectMutation, injectQuery } from '@eam-js/core/http';
+import { ToastService } from '@eam-js/components/toast';
+import { injectMutation, injectQuery, QueryClient } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
 import { injectParams } from '@eam-js/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_POST_SLUG } from '../routes';
 
 export class PostStore {
+  private readonly toastService = inject(ToastService);
+  private readonly queryClient = inject(QueryClient);
   private readonly projectsApiService = inject(PostsApiService);
   private readonly postCommentsApiService = inject(PostCommentsApiService);
 
@@ -33,7 +36,7 @@ export class PostStore {
       ),
   }));
 
-  readonly createComment = injectMutation(() => ({
+  readonly commentMutation = injectMutation(() => ({
     mutationFn: (comment: CreateCommentDto) =>
       lastValueFrom(
         this.postCommentsApiService.create(
@@ -41,5 +44,13 @@ export class PostStore {
           createPayload(comment)
         )
       ),
+    onSuccess: () => {
+      this.toastService.success({
+        message: 'Comment created successfully',
+      });
+      this.queryClient.invalidateQueries({
+        queryKey: POST_COMMENTS_KEYS.post(this.slug()!),
+      });
+    },
   }));
 }

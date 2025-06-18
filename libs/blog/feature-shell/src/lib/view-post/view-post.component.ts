@@ -1,8 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { CreateCommentDto } from '@eam-js/blog/api';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { PostCardComponent } from './post-card/post-card.component';
-import { PostCommentsComponent } from './post-comments/post-comments.component';
+import { PostCommentsComponent } from './post-comments.component';
 import { PostHeaderComponent } from './post-header/post-header.component';
 import { PostStore } from './view-post.store';
 
@@ -26,11 +25,7 @@ import { PostStore } from './view-post.store';
 
       <post-card [post]="post.data()" />
 
-      <post-comments
-        [post]="post.data()"
-        [comments]="comments.data()?.data || []"
-        (create)="createComment($event)"
-      />
+      <post-comments />
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,9 +36,4 @@ export class ViewPostComponent {
   private readonly store = inject(PostStore);
 
   post = this.store.post;
-  comments = this.store.comments;
-
-  createComment(comment: CreateCommentDto) {
-    this.store.createComment.mutate(comment);
-  }
 }
