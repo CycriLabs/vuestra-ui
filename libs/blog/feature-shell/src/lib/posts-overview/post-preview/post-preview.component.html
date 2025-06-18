@@ -4,20 +4,20 @@
       mat-card-avatar
       shape="circle"
       [size]="'l'"
-      [label]="(post()?.creator?.[0] | uppercase) || undefined"
+      [label]="(post().creator[0] | uppercase) || undefined"
     />
     <mat-card-title>
-      <a [routerLink]="[post()?.slug]"> {{ post()?.title }}</a>
+      <a [routerLink]="[post().slug]"> {{ post().title }}</a>
     </mat-card-title>
-    <mat-card-subtitle>{{ post()?.created | date }}</mat-card-subtitle>
+    <mat-card-subtitle>{{ post().created | date }}</mat-card-subtitle>
   </mat-card-header>
 
-  @if (post()?.image) {
-    <img mat-card-image [src]="post()?.image" [alt]="post()?.title" />
+  @if (post().image) {
+    <img mat-card-image [src]="post().image" [alt]="post().title" />
   }
 
   <mat-card-content>
-    <p>{{ post()?.content || '' | truncate: 160 }}</p>
+    <p>{{ post().content || '' | truncate: 160 }}</p>
   </mat-card-content>
 
   <mat-card-actions align="end">

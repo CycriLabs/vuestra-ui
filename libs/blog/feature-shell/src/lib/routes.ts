@@ -1,8 +1,16 @@
 import { DataRoutes } from '@eam-js/core';
-import { PostsOverviewComponent } from './posts-overview/posts-overview.component';
-import { ViewPostComponent } from './view-post/view-post.component';
 
 export const routes = [
-  { path: '', component: PostsOverviewComponent },
-  { path: ':slug', component: ViewPostComponent },
+  {
+    path: '',
+    loadComponent: () =>
+      import('./posts-overview/posts-overview.component').then(
+        m => m.PostsOverviewComponent
+      ),
+  },
+  {
+    path: ':slug',
+    loadComponent: () =>
+      import('./view-post/view-post.component').then(m => m.ViewPostComponent),
+  },
 ] as DataRoutes;
