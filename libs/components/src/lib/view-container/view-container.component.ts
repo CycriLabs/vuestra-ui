@@ -1,6 +1,5 @@
 import {
-  ChangeDetectionStrategy,
-  Component,
+  Directive,
   effect,
   inject,
   input,
@@ -14,11 +13,7 @@ class AppViewContext<T> {
   view: ViewState<T> | null = null;
 }
 
-@Component({
-  selector: 'eamx-view-container',
-  template: ``,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-})
+@Directive({ selector: 'eamx-view-container' })
 export class ViewContainerComponent<T> {
   view = input.required<ViewState<T> | null>();
   viewTmp = input<TemplateRef<AppViewContext<T>> | null>(null);
