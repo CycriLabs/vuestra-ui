@@ -1,68 +1,26 @@
-import { computed, inject } from '@angular/core';
+import { computed, inject, Injectable } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
 import { PostsApiService } from '@eam-js/blog/data-access';
-import { HttpError } from '@eam-js/core/http';
-import { indicate } from '@eam-js/utilities/rxjs';
-import { tapResponse } from '@ngrx/operators';
-import {
-  patchState,
-  signalStore,
-  withComputed,
-  withHooks,
-  withMethods,
-  withState,
-} from '@ngrx/signals';
-import {
-  SelectEntityId,
-  setAllEntities,
-  withEntities,
-} from '@ngrx/signals/entities';
-import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { pipe, switchMap } from 'rxjs';
+import { ViewState } from '@eam-js/components/view-container';
+import { injectQuery } from '@eam-js/core/http';
+import { lastValueFrom } from 'rxjs';
 
-interface State {
-  loaded: boolean;
-  loading: boolean;
-  error: string;
-}
-
-const initialState: State = {
-  loaded: false,
-  loading: false,
-  error: '',
+export const POST_KEYS = {
+  all: () => ['posts'] as const,
 };
 
-const selectId: SelectEntityId<PostDto> = entity => entity.slug;
+@Injectable()
+export class PostsStore {
+  private readonly service = inject(PostsApiService);
 
-export const PostsOverviewStore = signalStore(
-  withEntities<PostDto>(),
-  withState<State>(initialState),
-  withComputed(store => ({
-    view: computed(() => ({
-      loaded: store.loaded(),
-      loading: store.loading(),
-      error: store.error(),
-      data: store.entities(),
-    })),
-  })),
-  withMethods((store, service = inject(PostsApiService)) => ({
-    load: rxMethod<void>(
-      pipe(
-        switchMap(() =>
-          service.read({}).pipe(
-            indicate(loading => patchState(store, { loading })),
-            tapResponse({
-              next: entities =>
-                patchState(store, setAllEntities(entities.data, { selectId }), {
-                  loaded: true,
-                }),
-              error: (error: HttpError) =>
-                patchState(store, { error: error.message }),
-            })
-          )
-        )
-      )
-    ),
-  })),
-  withHooks({ onInit: store => store.load() })
-);
+  readonly posts = injectQuery(() => ({
+    queryKey: POST_KEYS.all(),
+    queryFn: () => lastValueFrom(this.service.read()),
+  }));
+  readonly view = computed<ViewState<PostDto[]>>(() => ({
+    loaded: this.posts.isFetched(),
+    loading: this.posts.isLoading(),
+    error: this.posts.error()?.message,
+    data: this.posts.data()?.data || [],
+  }));
+}

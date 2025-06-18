@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { PostsListComponent } from './posts-list/posts-list.component';
-import { PostsOverviewStore } from './posts-overview.store';
+import { PostsStore } from './posts-overview.store';
 
 @Component({
   imports: [PostsListComponent],
   selector: 'posts-overview',
-  templateUrl: 'posts-overview.component.html',
+  template: `<posts-list [view]="view()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'p-3' },
-  providers: [PostsOverviewStore],
+  providers: [PostsStore],
 })
 export class PostsOverviewComponent {
-  #store = inject(PostsOverviewStore);
+  private readonly store = inject(PostsStore);
 
-  view = this.#store.view;
+  protected readonly view = this.store.view;
 }
