@@ -1,19 +1,22 @@
-import {
-  booleanAttribute,
-  ChangeDetectionStrategy,
-  Component,
-  input,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
 
 @Component({
   selector: 'post-header',
-  imports: [SkeletonDirective],
-  templateUrl: './post-header.component.html',
+  template: `
+    <section>
+      <div class="grid grid-nogutter">
+        <div class="col-9 col-offset-1">
+          <h1 class="mat-h1">
+            {{ post().title }}
+          </h1>
+          <!--<ul>add some labels here</ul>-->
+        </div>
+      </div>
+    </section>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostHeaderComponent {
   post = input.required<PostDto>();
-  loading = input(false, { transform: booleanAttribute });
 }

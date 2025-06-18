@@ -8,6 +8,11 @@ import {
 } from '@eam-js/core/http';
 import { Observable } from 'rxjs';
 
+export const POST_KEYS = {
+  all: () => ['posts'] as const,
+  post: (slug: string) => [...POST_KEYS.all(), slug] as const,
+};
+
 @Injectable({ providedIn: 'root' })
 export class PostsApiService {
   private readonly http = inject(HttpClient);

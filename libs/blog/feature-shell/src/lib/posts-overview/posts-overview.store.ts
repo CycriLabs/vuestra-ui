@@ -1,13 +1,9 @@
 import { computed, inject, Injectable } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
-import { PostsApiService } from '@eam-js/blog/data-access';
+import { POST_KEYS, PostsApiService } from '@eam-js/blog/data-access';
 import { ViewState } from '@eam-js/components/view-container';
 import { injectQuery } from '@eam-js/core/http';
 import { lastValueFrom } from 'rxjs';
-
-export const POST_KEYS = {
-  all: () => ['posts'] as const,
-};
 
 @Injectable()
 export class PostsStore {

@@ -1,51 +1,41 @@
-import { inject, Injectable } from '@angular/core';
-import { PostDto } from '@eam-js/blog/api';
-import { PostsApiService } from '@eam-js/blog/data-access';
-import { CoreFacade } from '@eam-js/core';
-import { HttpError } from '@eam-js/core/http';
-import { indicate } from '@eam-js/utilities/rxjs';
-import { ComponentStore } from '@ngrx/component-store';
-import { tapResponse } from '@ngrx/operators';
-import { switchMap } from 'rxjs';
+import { inject } from '@angular/core';
+import { CreateCommentDto } from '@eam-js/blog/api';
+import {
+  POST_COMMENTS_KEYS,
+  POST_KEYS,
+  PostCommentsApiService,
+  PostsApiService,
+} from '@eam-js/blog/data-access';
+import { injectMutation, injectQuery } from '@eam-js/core/http';
+import { injectParams } from '@eam-js/utilities/inject';
+import { lastValueFrom } from 'rxjs';
+import { PATH_PARAM_POST_SLUG } from '../routes';
 
-interface State {
-  entity: PostDto | null;
-  loaded: boolean;
-  loading: boolean;
-  error: string;
-}
+export class PostStore {
+  private readonly projectsApiService = inject(PostsApiService);
+  private readonly postCommentsApiService = inject(PostCommentsApiService);
 
-const initialState: State = {
-  entity: null,
-  loaded: false,
-  loading: false,
-  error: '',
-};
+  private readonly slug = injectParams(PATH_PARAM_POST_SLUG);
 
-@Injectable()
-export class ViewPostStore extends ComponentStore<State> {
-  #coreFacade = inject(CoreFacade);
-  #postsApiService = inject(PostsApiService);
+  readonly post = injectQuery(() => ({
+    queryKey: POST_KEYS.post(this.slug()!),
+    queryFn: () => lastValueFrom(this.projectsApiService.readOne(this.slug()!)),
+  }));
 
-  slug$ = this.#coreFacade.selectRouteParam('slug');
-  entity$ = super.select(state => state.entity);
-  loading$ = super.select(state => state.loading);
+  readonly comments = injectQuery(() => ({
+    queryKey: POST_COMMENTS_KEYS.post(this.slug()!),
+    queryFn: () =>
+      lastValueFrom(
+        this.postCommentsApiService.read(this.slug()!, {
+          sort: ['created', 'DESC'],
+        })
+      ),
+  }));
 
-  readonly read$ = super.effect(() =>
-    this.slug$.pipe(
-      switchMap(slug =>
-        this.#postsApiService.readOne(slug).pipe(
-          indicate(loading => super.patchState({ loading })),
-          tapResponse(
-            entity => super.patchState({ entity, error: '' }),
-            (error: HttpError) => super.patchState({ error: error.message })
-          )
-        )
-      )
-    )
-  );
-
-  constructor() {
-    super(initialState);
-  }
+  readonly createComment = injectMutation(() => ({
+    mutationFn: (comment: CreateCommentDto) =>
+      lastValueFrom(
+        this.postCommentsApiService.create(comment.businessIdentifier, comment)
+      ),
+  }));
 }

@@ -1,5 +1,7 @@
 import { DataRoutes } from '@eam-js/core';
 
+export const PATH_PARAM_POST_SLUG = 'slug';
+
 export const routes = [
   {
     path: '',
@@ -9,7 +11,7 @@ export const routes = [
       ),
   },
   {
-    path: ':slug',
+    path: `:${PATH_PARAM_POST_SLUG}`,
     loadComponent: () =>
       import('./view-post/view-post.component').then(m => m.ViewPostComponent),
   },

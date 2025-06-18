@@ -1,36 +1,49 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CreateCommentDto } from '@eam-js/blog/api';
-import { LetDirective, PushPipe } from '@ngrx/component';
+import { NotificationComponent } from '@eam-js/components/notification';
 import { PostCardComponent } from './post-card/post-card.component';
-import { PostCommentsStore } from './post-comments.store';
 import { PostCommentsComponent } from './post-comments/post-comments.component';
 import { PostHeaderComponent } from './post-header/post-header.component';
-import { ViewPostStore } from './view-post.store';
+import { PostStore } from './view-post.store';
 
 @Component({
   selector: 'view-post',
   imports: [
-    LetDirective,
-    PushPipe,
+    NotificationComponent,
     PostHeaderComponent,
     PostCardComponent,
     PostCommentsComponent,
   ],
-  templateUrl: './view-post.component.html',
-  styleUrls: ['./view-post.component.scss'],
+  template: `
+    @if (post.isPending()) {
+      <span>Loading...</span>
+    } @else if (post.isError()) {
+      <eamx-notification type="error">
+        {{ post.error().message }}
+      </eamx-notification>
+    } @else if (post.isSuccess()) {
+      <post-header class="d-block p-3" [post]="post.data()" />
+
+      <post-card [post]="post.data()" />
+
+      <post-comments
+        [post]="post.data()"
+        [comments]="comments.data()?.data || []"
+        (create)="createComment($event)"
+      />
+    }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'p-3 overflow-auto' },
-  providers: [ViewPostStore, PostCommentsStore],
+  providers: [PostStore],
 })
 export class ViewPostComponent {
-  #postStore = inject(ViewPostStore);
-  #commentsStore = inject(PostCommentsStore);
+  private readonly store = inject(PostStore);
 
-  post$ = this.#postStore.entity$;
-  comments$ = this.#commentsStore.entity$;
-  loading$ = this.#postStore.loading$;
+  post = this.store.post;
+  comments = this.store.comments;
 
   createComment(comment: CreateCommentDto) {
-    this.#commentsStore.create$(comment);
+    this.store.createComment.mutate(comment);
   }
 }
