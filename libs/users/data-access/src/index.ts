@@ -1,1 +1,1 @@
-export { UsersApiService } from './lib/users-api.service';
+export { USERS_KEYS, UsersApiService } from './lib/users-api.service';

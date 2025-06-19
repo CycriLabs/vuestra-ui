@@ -2,7 +2,7 @@
  * TODO(Marc): must be generified (#90)
  */
 export interface UserDto {
-  id: number;
+  id: string;
   name: string;
   fullName?: string;
   location?: string;

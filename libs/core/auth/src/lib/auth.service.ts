@@ -7,7 +7,7 @@ import { filter } from 'rxjs';
  * TODO(Marc): what to do with this?!
  */
 export interface UserDto {
-  id: number;
+  id: string;
   name: string;
   fullName?: string;
   location?: string;

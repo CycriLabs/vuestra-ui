@@ -16,7 +16,7 @@ import { UserPopoverComponent } from '../user-popover/user-popover.component';
   host: { class: 'd-inline-block py-2' },
 })
 export class UserAvatarGridCellComponent implements ICellRendererAngularComp {
-  user: UserDto = { id: -1, name: 'Not available' };
+  user: UserDto = { id: '', name: 'Not available' };
 
   agInit(params: ICellRendererParams): void {
     if (params.value) {
