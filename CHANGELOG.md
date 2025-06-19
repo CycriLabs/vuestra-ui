@@ -1,3 +1,52 @@
+# [0.23.0](https://github.com/CycriLabs/eam-js/compare/0.22.0...0.23.0) (2025-06-19)
+
+### Bug Fixes
+
+- adapt to new user api ([cd3007c](https://github.com/CycriLabs/eam-js/commit/cd3007c03240bbecf3498d9240981ba78dbc25dd))
+- **blog:** adapt service to new comments api ([00ea907](https://github.com/CycriLabs/eam-js/commit/00ea9073e4dceb5fd406e89f68a59fcdd9e7a0f7))
+- **components:** show component after skeleton loading is done ([d00035f](https://github.com/CycriLabs/eam-js/commit/d00035fe9a9ac574272585a3c61cc6498334c9f7))
+- **core/i18n:** add missing project tag ([8c48a3b](https://github.com/CycriLabs/eam-js/commit/8c48a3b915bbcc0aae85d0bf43c623978b115027))
+- **finances/ui:** add missing project tag ([bebea3e](https://github.com/CycriLabs/eam-js/commit/bebea3ec80ecf48a9479f99eee2f43fa5d9f64eb))
+
+### Features
+
+- bump @ng-select/ng-select to 14.9.0 ([63aceff](https://github.com/CycriLabs/eam-js/commit/63aceffb70adb43d50d6b098b42e9ea3a7e2657d))
+- bump @ng-select/ng-select to 15.1.2 ([eef94f4](https://github.com/CycriLabs/eam-js/commit/eef94f46bbda081dd45e0f163f4eb25686389e4d))
+- bump @ngrx/\* to 19.2.0 ([2300f83](https://github.com/CycriLabs/eam-js/commit/2300f8340e5c3a5533ded0c726229006b0cf2340))
+- bump @ngrx/\* to 19.2.1 ([fc4828f](https://github.com/CycriLabs/eam-js/commit/fc4828fc63ee11dac3da26e366c47b8930db08d9))
+- bump @nx/\* to 21.0.3 ([3f7980a](https://github.com/CycriLabs/eam-js/commit/3f7980a6b83d450a3b71631f985cef141aa4aa1d))
+- bump @nx/\* to 21.1.1 ([db42187](https://github.com/CycriLabs/eam-js/commit/db4218765f9c848da17f08b57b70afc31163a86d))
+- bump @nx/\* to 21.1.2 ([5bd725d](https://github.com/CycriLabs/eam-js/commit/5bd725dd1b0de3d8bafc696a7f3e67a280b7f2a2))
+- bump @nx/\* to 21.2.0 ([ab84daf](https://github.com/CycriLabs/eam-js/commit/ab84dafc40dbfd971b41f60392399b959df0a238))
+- bump ag-grid-\* to 33.3.0 ([5d90d7c](https://github.com/CycriLabs/eam-js/commit/5d90d7c06fb3b07e8f538e6008e038863c945337))
+- bump ag-grid-\* to 33.3.2 ([56ada2d](https://github.com/CycriLabs/eam-js/commit/56ada2d59c7f2aaa7ec26a701fd5ee608e4384b5))
+- bump angular-oauth2-oidc to 20.0.0 ([55f806a](https://github.com/CycriLabs/eam-js/commit/55f806a87b1436c1e58c44601932227ea299ca8f))
+- bump ngx-quill to 28.0.1 ([bfd3d42](https://github.com/CycriLabs/eam-js/commit/bfd3d42360fdd99c16b63ee7b8115d09d0896a4e))
+- **components:** add badge commponent ([80aa45f](https://github.com/CycriLabs/eam-js/commit/80aa45f2537ca85b2a9a40d29b1af85f0b786731))
+- **core:** add tanstack query ([de38b37](https://github.com/CycriLabs/eam-js/commit/de38b37ccb62394e1e3f1b8eb251cc7d416fa187))
+- **core:** convert api builder to full url building ([393f664](https://github.com/CycriLabs/eam-js/commit/393f66459e7504d39ad7d7a1d88d0b6ee19b398c))
+- **core:** deprecate http client ([0d66e96](https://github.com/CycriLabs/eam-js/commit/0d66e9630ee7e934631dbba328ee198b86964876))
+- **core:** expose http mutation ([fafcb31](https://github.com/CycriLabs/eam-js/commit/fafcb315de4ddb31cba2c49be8d77322c5efc867))
+- **core:** expose query client ([8522f9a](https://github.com/CycriLabs/eam-js/commit/8522f9a776479be481a897ec50f3fca91a31ca76))
+- **dashboard:** create basic dashboard ([d7e955a](https://github.com/CycriLabs/eam-js/commit/d7e955a61827416b67e499fddcbee131f3c66ca6))
+- **finances:** add apply transaction action ([#220](https://github.com/CycriLabs/eam-js/issues/220)) ([43ffd3b](https://github.com/CycriLabs/eam-js/commit/43ffd3b12b422f6ca99b1039952ffd63b2410172))
+- **finances:** add status badge to account overview ([52c14b0](https://github.com/CycriLabs/eam-js/commit/52c14b0bca36cb64f758b02aed9ef3ab877df786))
+- **finances:** add tag management ([#203](https://github.com/CycriLabs/eam-js/issues/203)) ([b0a2252](https://github.com/CycriLabs/eam-js/commit/b0a2252b51ea5d96e43f2eaf7663e8288a9354a7))
+- **finances:** add transaction details to account details view ([0579e35](https://github.com/CycriLabs/eam-js/commit/0579e351e031546346f05dd28aa22667aa04fffa))
+- **finances:** show draft state in transaction list ([0dc809a](https://github.com/CycriLabs/eam-js/commit/0dc809a74e3320ac695d1b4fed3e046172d7e708))
+- **projects:** add issue type column to issues overview ([d45197a](https://github.com/CycriLabs/eam-js/commit/d45197af9b9380dbc22de81e2a0a0648794fb3ff))
+- **projects:** add recent issues to project details ([360728e](https://github.com/CycriLabs/eam-js/commit/360728ec88e24264aa33d896d9784d8ccfbd7023))
+- **projects:** allow issue priority specification ([8dcf573](https://github.com/CycriLabs/eam-js/commit/8dcf57302798aaa6da27f35e32b7735fffe65b0f))
+- **projects:** refresh issue list on creation ([5c947e7](https://github.com/CycriLabs/eam-js/commit/5c947e7183d2e678439027f129e8068cd20c358b))
+- **projects:** show priority icon in issue table ([0cffd32](https://github.com/CycriLabs/eam-js/commit/0cffd32b7905a8a2f43d55b46df31baba2a679eb))
+- switch to material symbols ([#146](https://github.com/CycriLabs/eam-js/issues/146)) ([bfca76c](https://github.com/CycriLabs/eam-js/commit/bfca76c9ac85f997aebb01b8ecf384fe1c490efe))
+
+### Performance Improvements
+
+- **blog:** lazy load routes ([7d8460e](https://github.com/CycriLabs/eam-js/commit/7d8460efd62812bb1ebdcdaabd9868b2cc4cd2aa))
+- **projects:** lazy load views ([dbffacd](https://github.com/CycriLabs/eam-js/commit/dbffacd55ef1abd4c711ce284b166b2e3db61acf))
+- remove unused @ngrx/\* packages ([d66982f](https://github.com/CycriLabs/eam-js/commit/d66982f047b1a0e0c78a7be181744cd84abd2b91))
+
 # [0.22.0](https://github.com/CycriLabs/eam-js/compare/0.21.0...0.22.0) (2025-04-21)
 
 ### Bug Fixes
