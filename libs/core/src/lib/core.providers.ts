@@ -7,7 +7,6 @@ import { provideHttp } from '@eam-js/core/http';
 import { provideEffects } from '@ngrx/effects';
 import { RouterState, provideRouterStore } from '@ngrx/router-store';
 import { provideStore } from '@ngrx/store';
-import { storeDevtoolsProvider } from './build-specifics';
 import { CustomErrorHandler } from './errors/custom-error-handler.service';
 import { reducers } from './state/core.state';
 import { SettingsEffects } from './state/settings/settings.effects';
@@ -29,7 +28,6 @@ export function provideCore(): EnvironmentProviders {
       },
     }),
     provideEffects([SettingsEffects]),
-    storeDevtoolsProvider,
     provideRouterStore({
       routerState: RouterState.Minimal,
     }),
