@@ -20,7 +20,7 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
   template: `
     <div class="grid p-3">
       <div class="col-fixed">
-        <user-avatar [user]="{ id: -1, name: comment().creator }" />
+        <user-avatar [user]="{ id: '', name: comment().creator }" />
       </div>
 
       <div class="col">

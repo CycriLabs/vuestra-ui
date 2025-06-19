@@ -6,7 +6,17 @@ import { UserAvatarInfoComponent } from '../user-avatar-info/user-avatar-info.co
 @Component({
   imports: [MatButtonModule, UserAvatarInfoComponent],
   selector: 'user-popover',
-  templateUrl: './user-popover.component.html',
+  template: `
+    <user-avatar-info [user]="user()" />
+
+    @if (user() && !!user()!.id) {
+      <div class="text-end">
+        <button mat-stroked-button color="primary" (click)="openProfile()">
+          View Profile
+        </button>
+      </div>
+    }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserPopoverComponent {
