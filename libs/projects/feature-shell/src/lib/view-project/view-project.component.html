@@ -42,7 +42,7 @@
 
   <div class="flex-grow-1">
     <project-issues
-      [issues]="issues()"
+      [issues]="issues()?.data || []"
       [loading]="issuesLoading()"
       [error]="issuesError()"
     />

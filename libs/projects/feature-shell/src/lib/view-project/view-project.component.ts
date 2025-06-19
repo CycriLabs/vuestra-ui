@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  Signal,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
@@ -9,6 +14,7 @@ import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { HeadingModule } from '@eam-js/components/heading';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ToastService } from '@eam-js/components/toast';
+import { HttpError } from '@eam-js/core/http';
 import { IssueDto, ProjectDto } from '@eam-js/projects/api';
 import {
   ProjectDetailsComponent,
@@ -44,9 +50,9 @@ export class ViewProjectComponent {
 
   project = this.store.project;
   loading = this.store.isLoading;
-  issues = this.issuesStore.issues;
-  issuesLoading = this.issuesStore.isLoading;
-  issuesError = this.issuesStore.error;
+  issues = this.issuesStore.issues.data;
+  issuesLoading = this.issuesStore.issues.isLoading;
+  issuesError = this.issuesStore.issues.error as Signal<HttpError | undefined>;
 
   onDelete(project: ProjectDto) {
     this.confirmationSvc
@@ -72,7 +78,7 @@ export class ViewProjectComponent {
             title: 'Issue Created',
             message: `The issue '${result.title}' was created successfully.`,
           });
-          this.issuesStore.loadIssues();
+          this.issuesStore.refetchIssues();
         },
       });
   }

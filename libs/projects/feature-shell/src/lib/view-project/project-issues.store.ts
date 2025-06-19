@@ -1,60 +1,33 @@
 import { inject } from '@angular/core';
-import { withCallStatus } from '@eam-js/core/data-access';
-import { HttpError } from '@eam-js/core/http';
-import { IssueDto } from '@eam-js/projects/api';
-import { ProjectIssuesApiService } from '@eam-js/projects/data-access';
-import { injectParams } from '@eam-js/utilities/inject';
-import { tapResponse } from '@ngrx/operators';
+import { injectQuery, QueryClient } from '@eam-js/core/http';
 import {
-  patchState,
-  signalStore,
-  type,
-  withHooks,
-  withMethods,
-  withState,
-} from '@ngrx/signals';
-import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { pipe, switchMap } from 'rxjs';
+  PROJECT_ISSUES_KEYS,
+  ProjectIssuesApiService,
+} from '@eam-js/projects/data-access';
+import { injectParams } from '@eam-js/utilities/inject';
+import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_PROJECT_SLUG } from '../routes';
 
-interface State {
-  issues: IssueDto[];
-}
+export class ProjectIssuesStore {
+  private readonly queryClient = inject(QueryClient);
+  private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
 
-const initialState: State = {
-  issues: [],
-};
+  private readonly projectSlug = injectParams(PATH_PARAM_PROJECT_SLUG);
 
-export const ProjectIssuesStore = signalStore(
-  withState<State>(initialState),
-  withCallStatus({ initialValue: 'loading', errorType: type<HttpError>() }),
-  withMethods(
-    (
-      store,
-      projectSlug = injectParams(PATH_PARAM_PROJECT_SLUG),
-      projectIssuesService = inject(ProjectIssuesApiService)
-    ) => ({
-      loadIssues: rxMethod<void>(
-        pipe(
-          switchMap(() =>
-            projectIssuesService.read(projectSlug()!, {
-              $top: 5,
-              sort: ['created', 'DESC'],
-            })
-          ),
-          tapResponse(
-            issues => {
-              patchState(store, () => ({ issues: issues.data }));
-              store.setLoaded();
-            },
-            (error: HttpError) => store.setError(error)
-          )
-        )
+  readonly issues = injectQuery(() => ({
+    queryKey: PROJECT_ISSUES_KEYS.issues(this.projectSlug()!),
+    queryFn: () =>
+      lastValueFrom(
+        this.projectIssuesApiService.read(this.projectSlug()!, {
+          $top: 5,
+          sort: ['created', 'DESC'],
+        })
       ),
-    })
-  ),
-  withHooks({
-    onInit: store => store.loadIssues(),
-    onDestroy: store => store.loadIssues.destroy(),
-  })
-);
+  }));
+
+  refetchIssues() {
+    this.queryClient.invalidateQueries({
+      queryKey: PROJECT_ISSUES_KEYS.issues(this.projectSlug()!),
+    });
+  }
+}
