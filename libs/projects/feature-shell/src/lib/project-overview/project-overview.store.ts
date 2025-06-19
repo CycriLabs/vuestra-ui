@@ -1,96 +1,79 @@
-import { inject, Injectable } from '@angular/core';
+import { computed, inject, signal } from '@angular/core';
 import { ToastService } from '@eam-js/components/toast';
-import { HttpError } from '@eam-js/core/http';
+import { ViewState } from '@eam-js/components/view-container';
+import {
+  HttpError,
+  injectMutation,
+  injectQuery,
+  QueryClient,
+} from '@eam-js/core/http';
 import { ProjectDto } from '@eam-js/projects/api';
-import { ProjectsApiService } from '@eam-js/projects/data-access';
-import { indicate } from '@eam-js/utilities/rxjs';
-import { ComponentStore } from '@ngrx/component-store';
-import { tapResponse } from '@ngrx/operators';
-import { exhaustMap, Observable, switchMap } from 'rxjs';
+import {
+  PROJECTS_KEYS,
+  ProjectsApiService,
+} from '@eam-js/projects/data-access';
+import { lastValueFrom } from 'rxjs';
 
-interface State {
-  loaded: boolean;
-  loading: boolean;
-  error: string;
-  entities: ProjectDto[];
-}
+export class ProjectsStore {
+  private readonly queryClient = inject(QueryClient);
+  private readonly projectsApiService = inject(ProjectsApiService);
+  private readonly toastService = inject(ToastService);
 
-const initialState: State = {
-  loaded: false,
-  loading: false,
-  error: '',
-  entities: [],
-};
+  searchValue = signal<string>('');
 
-@Injectable()
-export class ProjectOverviewStore extends ComponentStore<State> {
-  #projectsApiService = inject(ProjectsApiService);
-  #toastService = inject(ToastService);
-
-  view$ = super.select(state => ({
-    data: state.entities,
-    loading: state.loading,
-    loaded: state.loaded,
-    error: state.error,
+  readonly projects = injectQuery(() => ({
+    queryKey: PROJECTS_KEYS.search(this.searchValue()),
+    queryFn: () =>
+      lastValueFrom(
+        this.projectsApiService.read(
+          this.createSearchParams(this.searchValue())
+        )
+      ),
   }));
 
-  readonly search$ = super.effect((searchValue$: Observable<string>) =>
-    searchValue$.pipe(
-      switchMap(value =>
-        this.#projectsApiService
-          .read({
-            ...(value
-              ? {
-                  filter: [
-                    {
-                      field: 'name',
-                      operator: '$cont',
-                      value,
-                    },
-                  ],
-                }
-              : {}),
-          })
-          .pipe(
-            indicate(loading => super.patchState({ loading })),
-            tapResponse(
-              entities =>
-                super.patchState({
-                  entities: entities.data,
-                  loaded: true,
-                  error: '',
-                }),
-              (err: HttpError) => super.patchState({ error: err.message })
-            )
-          )
-      )
-    )
-  );
+  readonly view = computed<ViewState<ProjectDto[]>>(() => ({
+    loaded: this.projects.isFetched(),
+    loading: this.projects.isLoading(),
+    error: this.projects.error()?.message,
+    data: this.projects.data()?.data || [],
+  }));
 
-  readonly delete$ = super.effect((project$: Observable<ProjectDto>) =>
-    project$.pipe(
-      exhaustMap(project =>
-        this.#projectsApiService.delete(project.slug).pipe(
-          tapResponse(
-            () => {
-              this.#toastService.success({
-                title: `Project deleted`,
-                message: `Project '${project.title}' deleted successfully.`,
-              });
-              this.search$('');
-            },
-            (err: HttpError) =>
-              this.#toastService.error({
-                title: 'Project not deleted',
-                message: err.message,
-              })
-          )
-        )
-      )
-    )
-  );
+  readonly deleteMutation = injectMutation(() => ({
+    mutationFn: (project: ProjectDto) =>
+      lastValueFrom(this.projectsApiService.delete(project.slug)),
+    onSuccess: (_, project) => {
+      this.toastService.success({
+        title: 'Project deleted',
+        message: `Project '${project.title}' deleted successfully.`,
+      });
+    },
+    onError: (error: HttpError) => {
+      this.toastService.error({
+        title: 'Project not deleted',
+        message: error.message,
+      });
+    },
+  }));
 
-  constructor() {
-    super(initialState);
+  refresh() {
+    this.queryClient.invalidateQueries({
+      queryKey: PROJECTS_KEYS.search(this.searchValue()),
+    });
+  }
+
+  private createSearchParams(value?: string) {
+    return {
+      ...(value
+        ? {
+            filter: [
+              {
+                field: 'name',
+                operator: '$cont',
+                value,
+              },
+            ],
+          }
+        : {}),
+    };
   }
 }

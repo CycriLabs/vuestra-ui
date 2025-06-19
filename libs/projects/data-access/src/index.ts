@@ -7,4 +7,4 @@ export {
   PROJECT_ISSUES_KEYS,
   ProjectIssuesApiService,
 } from './lib/project-issues-api.service';
-export { ProjectsApiService } from './lib/projects-api.service';
+export { PROJECTS_KEYS, ProjectsApiService } from './lib/projects-api.service';

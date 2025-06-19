@@ -9,7 +9,7 @@
       <form
         class="w-100"
         [formGroup]="createProjectForm"
-        (ngSubmit)="onCreate()"
+        (ngSubmit)="createProject()"
       >
         @if (error()) {
           <eamx-notification class="mb-3" type="error">
@@ -46,30 +46,25 @@
             formControlName="type"
             bindValue="value"
             [items]="typeOptions"
-          ></eamx-select>
+          />
 
           <eamx-text-editor
             formControlName="description"
             placeholder="Describe the project..."
-          ></eamx-text-editor>
+          />
         </div>
 
         <div class="form--button-container">
           <button
+            tabIndex="-1"
             mat-stroked-button
-            color="primary"
             [disabled]="loading()"
             (click)="onReset()"
           >
             Reset
           </button>
 
-          <button
-            mat-raised-button
-            type="submit"
-            color="primary"
-            [loading]="loading()"
-          >
+          <button mat-raised-button type="submit" [loading]="loading()">
             Create
           </button>
         </div>

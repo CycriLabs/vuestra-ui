@@ -16,12 +16,39 @@ import { DebounceClickDirective } from '@eam-js/components/debounce-click';
     DebounceClickDirective,
   ],
   selector: 'project-search',
-  templateUrl: 'project-search.component.html',
+  template: `
+    <form class="mb-3 d-flex align-items-center">
+      <button
+        mat-icon-button
+        eamxDebounceClick
+        type="button"
+        (debounceClick)="onRefresh()"
+      >
+        <mat-icon>refresh</mat-icon>
+      </button>
+      <mat-form-field class="w-100 mx-3">
+        <input
+          matInput
+          placeholder="Search for projects..."
+          [formControl]="searchValue"
+        />
+      </mat-form-field>
+      <button
+        mat-stroked-button
+        eamxDebounceClick
+        class="flex-shrink-0"
+        type="submit"
+        (debounceClick)="onSearch()"
+      >
+        <mat-icon>search</mat-icon> Search
+      </button>
+    </form>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectSearchComponent {
   searchProjects = output<string>();
-  refresh = output<string>();
+  refresh = output<void>();
 
   searchValue = new FormControl<string>('', { nonNullable: true });
 
@@ -30,6 +57,6 @@ export class ProjectSearchComponent {
   }
 
   onRefresh() {
-    this.refresh.emit(this.searchValue.value);
+    this.refresh.emit();
   }
 }

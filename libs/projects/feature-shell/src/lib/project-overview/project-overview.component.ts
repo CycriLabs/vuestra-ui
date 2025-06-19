@@ -1,10 +1,4 @@
-import { AsyncPipe } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  OnInit,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -20,12 +14,11 @@ import { TranslocoPipe } from '@eam-js/core/i18n';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectListComponent } from '@eam-js/projects/ui';
 import { filter } from 'rxjs';
-import { ProjectOverviewStore } from './project-overview.store';
+import { ProjectsStore } from './project-overview.store';
 import { ProjectSearchComponent } from './project-search/project-search.component';
 
 @Component({
   imports: [
-    AsyncPipe,
     RouterLink,
     MatButtonModule,
     MatCardModule,
@@ -38,30 +31,46 @@ import { ProjectSearchComponent } from './project-search/project-search.componen
     TranslocoPipe,
   ],
   selector: 'project-overview',
-  templateUrl: './project-overview.component.html',
+  template: `
+    <eamx-heading>
+      <eamx-heading-title>Projects</eamx-heading-title>
+      <eamx-breadcrumb />
+      <eamx-heading-actions>
+        <a mat-stroked-button color="primary" [routerLink]="['create']">
+          <mat-icon>create</mat-icon> {{ 'projects.create' | transloco }}
+        </a>
+      </eamx-heading-actions>
+    </eamx-heading>
+
+    <mat-card class="m-3">
+      <mat-card-content>
+        <project-search
+          (searchProjects)="onSearch($event)"
+          (refresh)="onRefresh()"
+        />
+        <project-list [view]="view()" (delete)="onDelete($event)" />
+      </mat-card-content>
+    </mat-card>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [ProjectOverviewStore],
+  providers: [ProjectsStore],
 })
-export class ProjectOverviewComponent implements OnInit {
-  #store = inject(ProjectOverviewStore);
-  #dialogSvc = inject(MatDialog);
+export class ProjectOverviewComponent {
+  private readonly store = inject(ProjectsStore);
+  private readonly dialogSvc = inject(MatDialog);
 
-  view$ = this.#store.view$;
+  view = this.store.view;
 
-  ngOnInit() {
-    this.onSearch();
-  }
-
-  onRefresh(value?: string) {
-    this.onSearch(value);
+  onRefresh() {
+    this.store.refresh();
   }
 
   onSearch(value?: string) {
-    this.#store.search$(value || '');
+    this.store.searchValue.set(value || '');
   }
 
   onDelete(project: ProjectDto) {
-    this.#dialogSvc
+    this.dialogSvc
       .open<ConfirmationDialogComponent, ConfirmationDialogData, boolean>(
         ConfirmationDialogComponent,
         {
@@ -73,6 +82,6 @@ export class ProjectOverviewComponent implements OnInit {
       )
       .afterClosed()
       .pipe(filter(confirmed => !!confirmed))
-      .subscribe(() => this.#store.delete$(project));
+      .subscribe(() => this.store.deleteMutation.mutate(project));
   }
 }

@@ -118,7 +118,7 @@ export class CreateProjectComponent {
     this.createProjectForm.reset();
   }
 
-  onCreate() {
+  createProject() {
     if (!this.createProjectForm.valid) {
       this.createProjectForm.markAllAsTouched();
       return;

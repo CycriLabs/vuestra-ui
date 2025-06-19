@@ -14,6 +14,11 @@ import {
 } from '@eam-js/projects/api';
 import { map, Observable } from 'rxjs';
 
+export const PROJECTS_KEYS = {
+  all: () => ['projects'] as const,
+  search: (search?: string) => [...PROJECTS_KEYS.all(), { search }] as const,
+};
+
 @Injectable({ providedIn: 'root' })
 export class ProjectsApiService {
   private readonly http = inject(HttpClient);
