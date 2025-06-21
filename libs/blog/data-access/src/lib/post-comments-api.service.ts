@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { BlogApi, CommentDto, CreateCommentDto } from '@eam-js/blog/api';
+import { BlogApi } from '@eam-js/blog/api';
+import { CommentDto, CreateCommentDto } from '@eam-js/comments/api';
 import {
   CollectionDto,
   CollectionRequestDto,

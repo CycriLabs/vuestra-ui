@@ -1,11 +1,11 @@
 import { inject } from '@angular/core';
-import { CreateCommentDto } from '@eam-js/blog/api';
 import {
   POST_COMMENTS_KEYS,
   POST_KEYS,
   PostCommentsApiService,
   PostsApiService,
 } from '@eam-js/blog/data-access';
+import { CreateCommentDto } from '@eam-js/comments/api';
 import { ToastService } from '@eam-js/components/toast';
 import { injectMutation, injectQuery, QueryClient } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
