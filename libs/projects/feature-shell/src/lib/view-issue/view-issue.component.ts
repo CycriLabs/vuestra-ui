@@ -17,6 +17,7 @@ import { truthy } from '@eam-js/utilities/rxjs';
 import { IssueActivityComponent } from './issue-activity/issue-activity.component';
 import { IssueDetailsComponent } from './issue-details/issue-details.component';
 import { ViewIssueStore } from './view-issue.store';
+import { NotificationComponent } from '../../../../../components/src/lib/notification/notification.component';
 
 @Component({
   imports: [
@@ -32,6 +33,7 @@ import { ViewIssueStore } from './view-issue.store';
     SkeletonDirective,
     IssueActivityComponent,
     IssueDetailsComponent,
+    NotificationComponent,
   ],
   selector: 'view-issue',
   templateUrl: 'view-issue.component.html',

@@ -1,95 +1,104 @@
-<eamx-heading>
-  <eamx-heading-title>
-    <div class="d-flex">
-      <a
-        *eamxSkeleton="issue.isLoading(); width: '200px'"
-        [routerLink]="['/projects', issue.data()?.project?.slug]"
+@if (issue.isError()) {
+  <eamx-notification class="p-3" type="error">
+    {{
+      issue.error().message ||
+        'An error occurred while loading the issue. Please try again later.'
+    }}
+  </eamx-notification>
+} @else {
+  <eamx-heading>
+    <eamx-heading-title>
+      <div class="d-flex">
+        <a
+          *eamxSkeleton="issue.isLoading(); width: '200px'"
+          [routerLink]="['/projects', issue.data()?.project?.slug]"
+        >
+          {{ issue.data()?.project?.title }}
+        </a>
+        <span class="mx-2">/</span>
+        <span *eamxSkeleton="issue.isLoading(); width: '200px'">
+          {{ issue.data()?.businessId }}: {{ issue.data()?.title }}
+        </span>
+      </div>
+    </eamx-heading-title>
+    <eamx-breadcrumb />
+    <eamx-heading-actions>
+      <button
+        *eamxSkeleton="issue.isLoading(); type: 'eamx-btn'"
+        mat-stroked-button
+        color="primary"
+        (click)="onDelete(issue.data())"
       >
-        {{ issue.data()?.project?.title }}
-      </a>
-      <span class="mx-2">/</span>
-      <span *eamxSkeleton="issue.isLoading(); width: '200px'">
-        {{ issue.data()?.businessId }}: {{ issue.data()?.title }}
-      </span>
+        <mat-icon>delete</mat-icon> Delete
+      </button>
+    </eamx-heading-actions>
+  </eamx-heading>
+
+  <div class="grid grid-nogutter p-3">
+    <div class="col-9 pr-3">
+      <issue-details
+        class="d-block mb-3"
+        [issue]="issue.data()!"
+        [loading]="issue.isLoading()"
+      />
+
+      <issue-activity />
     </div>
-  </eamx-heading-title>
-  <eamx-breadcrumb />
-  <eamx-heading-actions>
-    <button
-      *eamxSkeleton="issue.isLoading(); type: 'eamx-btn'"
-      mat-stroked-button
-      color="primary"
-      (click)="onDelete(issue.data())"
-    >
-      <mat-icon>delete</mat-icon> Delete
-    </button>
-  </eamx-heading-actions>
-</eamx-heading>
 
-<div class="grid grid-nogutter p-3">
-  <div class="col-9 pr-3">
-    <issue-details
-      class="d-block mb-3"
-      [issue]="issue.data()!"
-      [loading]="issue.isLoading()"
-    />
+    <div class="col-3">
+      <mat-card class="mb-3">
+        <mat-card-header>
+          <mat-card-title>People</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <eamx-attribute-list>
+            <eamx-attribute key="Assignee">
+              <span *eamxSkeleton="issue.isLoading()">
+                {{ issue.data()?.assignee }}
+              </span>
+            </eamx-attribute>
+            <eamx-attribute key="Author">
+              <span *eamxSkeleton="issue.isLoading()">
+                {{ issue.data()?.creator }}
+              </span>
+            </eamx-attribute>
+          </eamx-attribute-list>
+        </mat-card-content>
+      </mat-card>
 
-    <issue-activity />
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Dates</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <eamx-attribute-list>
+            <eamx-attribute key="Created">
+              <eamx-date-time
+                *eamxSkeleton="issue.isLoading()"
+                [date]="issue.data()?.created"
+              />
+            </eamx-attribute>
+            <eamx-attribute key="Updated">
+              <eamx-date-time
+                *eamxSkeleton="issue.isLoading()"
+                [date]="issue.data()?.updated"
+              />
+            </eamx-attribute>
+            <eamx-attribute key="Start Date">
+              <eamx-date-time
+                *eamxSkeleton="issue.isLoading()"
+                [date]="issue.data()?.startDate"
+              />
+            </eamx-attribute>
+            <eamx-attribute key="Due Date">
+              <eamx-date-time
+                *eamxSkeleton="issue.isLoading()"
+                [date]="issue.data()?.dueDate"
+              />
+            </eamx-attribute>
+          </eamx-attribute-list>
+        </mat-card-content>
+      </mat-card>
+    </div>
   </div>
-
-  <div class="col-3">
-    <mat-card class="mb-3">
-      <mat-card-header>
-        <mat-card-title>People</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <eamx-attribute-list>
-          <eamx-attribute key="Assignee">
-            <span *eamxSkeleton="issue.isLoading()">
-              {{ issue.data()?.assignee }}
-            </span>
-          </eamx-attribute>
-          <eamx-attribute key="Author">
-            <span *eamxSkeleton="issue.isLoading()">
-              {{ issue.data()?.creator }}
-            </span>
-          </eamx-attribute>
-        </eamx-attribute-list>
-      </mat-card-content>
-    </mat-card>
-
-    <mat-card>
-      <mat-card-header>
-        <mat-card-title>Dates</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <eamx-attribute-list>
-          <eamx-attribute key="Created">
-            <eamx-date-time
-              *eamxSkeleton="issue.isLoading()"
-              [date]="issue.data()?.created"
-            />
-          </eamx-attribute>
-          <eamx-attribute key="Updated">
-            <eamx-date-time
-              *eamxSkeleton="issue.isLoading()"
-              [date]="issue.data()?.updated"
-            />
-          </eamx-attribute>
-          <eamx-attribute key="Start Date">
-            <eamx-date-time
-              *eamxSkeleton="issue.isLoading()"
-              [date]="issue.data()?.startDate"
-            />
-          </eamx-attribute>
-          <eamx-attribute key="Due Date">
-            <eamx-date-time
-              *eamxSkeleton="issue.isLoading()"
-              [date]="issue.data()?.dueDate"
-            />
-          </eamx-attribute>
-        </eamx-attribute-list>
-      </mat-card-content>
-    </mat-card>
-  </div>
-</div>
+}
