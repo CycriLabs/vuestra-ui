@@ -31,6 +31,8 @@
       "@eam-js/blog/data-access": ["libs/blog/data-access/src/index.ts"],
       "@eam-js/blog/feature-shell": ["libs/blog/feature-shell/src/index.ts"],
       "@eam-js/charts": ["libs/charts/src/index.ts"],
+      "@eam-js/comments/api": ["libs/comments/api/src/index.ts"],
+      "@eam-js/comments/shared": ["libs/comments/shared/src/index.ts"],
       "@eam-js/components/*": ["libs/components/src/lib/*"],
       "@eam-js/core": ["libs/core/src/index.ts"],
       "@eam-js/core/auth": ["libs/core/auth/src/index.ts"],

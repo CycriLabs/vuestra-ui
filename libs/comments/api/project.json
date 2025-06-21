@@ -1,0 +1,13 @@
+{
+  "name": "comments-api",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/comments/api/src",
+  "prefix": "",
+  "projectType": "library",
+  "tags": ["type:api"],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}
