@@ -12,6 +12,7 @@ import {
 } from '@eam-js/components/attribute-list';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
+import { IssuePriorityComponent } from '@eam-js/projects/ui';
 
 @Component({
   imports: [
@@ -19,6 +20,7 @@ import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
     AttributeComponent,
     AttributeListComponent,
     SkeletonDirective,
+    IssuePriorityComponent,
   ],
   selector: 'issue-details',
   template: `
@@ -28,6 +30,12 @@ import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
       </mat-card-header>
       <mat-card-content>
         <eamx-attribute-list class="w-50">
+          <eamx-attribute key="Priority">
+            <issue-priority
+              *eamxSkeleton="loading()"
+              [priority]="issue().priority"
+            />
+          </eamx-attribute>
           <eamx-attribute key="Type">
             <span *eamxSkeleton="loading()">{{ type() }}</span>
           </eamx-attribute>
