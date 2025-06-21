@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
+import { MatTabsModule } from '@angular/material/tabs';
+import { CreateCommentDto } from '@eam-js/comments/api';
+import { CommentItemList, CreateComment } from '@eam-js/comments/shared';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
@@ -11,12 +14,15 @@ import { ViewIssueStore } from '../view-issue.store';
 @Component({
   imports: [
     MatCardModule,
+    MatTabsModule,
     DateTimeDisplayComponent,
     NotificationComponent,
     SkeletonDirective,
     ViewContainerComponent,
     UserAvatarComponent,
     TranslocoPipe,
+    CommentItemList,
+    CreateComment,
   ],
   selector: 'issue-activity',
   templateUrl: './issue-activity.component.html',
@@ -25,5 +31,15 @@ import { ViewIssueStore } from '../view-issue.store';
 export class IssueActivityComponent {
   private readonly store = inject(ViewIssueStore);
 
-  view = this.store.issueActivityView;
+  protected readonly issue = this.store.issue;
+  protected readonly issueHistoryView = this.store.issueHistoryView;
+  protected readonly comments = this.store.comments;
+
+  protected readonly mutation = this.store.commentMutation;
+
+  createComment(payload: CreateCommentDto) {
+    if (this.comments.isSuccess()) {
+      this.store.commentMutation.mutate(payload);
+    }
+  }
 }

@@ -18,7 +18,7 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
     UserAvatarComponent,
   ],
   template: `
-    <div class="grid p-3">
+    <div class="grid">
       <div class="col-fixed">
         <user-avatar [user]="{ id: '', name: comment().creator }" />
       </div>
@@ -34,6 +34,9 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'd-block p-3',
+  },
 })
 export class CommentItem {
   comment = input.required<CommentDto>();
