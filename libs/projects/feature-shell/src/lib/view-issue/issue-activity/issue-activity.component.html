@@ -1,13 +1,26 @@
-<mat-card>
-  <mat-card-header>
-    <mat-card-title>
-      {{ 'projects.issue.activity' | transloco }}
-    </mat-card-title>
-  </mat-card-header>
+<h3>{{ 'projects.issue.activity' | transloco }}</h3>
 
-  <mat-card-content>
+<mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
+  <mat-tab label="{{ 'projects.issue.comments' | transloco }}">
+    @if (issue.isSuccess()) {
+      <create-comment
+        class="d-block p-3"
+        businessType="issue"
+        [businessIdentifier]="issue.data().businessId"
+        [error]="mutation.error()?.message || ''"
+        [loading]="mutation.isPending()"
+        (createComment)="createComment($event)"
+        (resetState)="mutation.reset()"
+      />
+    }
+
+    @if (comments.isSuccess()) {
+      <comment-item-list [comments]="comments.data().data" />
+    }
+  </mat-tab>
+  <mat-tab label="{{ 'projects.issue.history' | transloco }}">
     <eamx-view-container
-      [view]="view()"
+      [view]="issueHistoryView()"
       [viewTmp]="viewTmp"
       [emptyTmp]="emptyTmp"
       [loadingTmp]="loadingTmp"
@@ -15,7 +28,7 @@
     >
       <ng-template #viewTmp let-v="view">
         @for (revision of v.data || []; track revision) {
-          <div class="grid p-3">
+          <div class="grid grid-nogutter p-3">
             <div class="col-fixed">
               <user-avatar
                 [user]="{ id: '', name: revision.revisionInfo.modifier }"
@@ -36,7 +49,7 @@
       </ng-template>
 
       <ng-template #emptyTmp>
-        <eamx-notification type="info">No projects available</eamx-notification>
+        <eamx-notification type="info">No activity available</eamx-notification>
       </ng-template>
 
       <ng-template #loadingTmp>
@@ -49,5 +62,5 @@
         <eamx-notification type="error">{{ v.error }}</eamx-notification>
       </ng-template>
     </eamx-view-container>
-  </mat-card-content>
-</mat-card>
+  </mat-tab>
+</mat-tab-group>

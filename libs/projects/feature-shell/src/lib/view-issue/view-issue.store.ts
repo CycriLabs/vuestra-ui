@@ -1,13 +1,22 @@
 import { computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { CreateCommentDto } from '@eam-js/comments/api';
 import { ToastService } from '@eam-js/components/toast';
 import { ViewState } from '@eam-js/components/view-container';
-import { HttpError, injectMutation, injectQuery } from '@eam-js/core/http';
+import {
+  HttpError,
+  injectMutation,
+  injectQuery,
+  QueryClient,
+} from '@eam-js/core/http';
+import { createPayload } from '@eam-js/core/processes';
 import { IssueRevisionDto } from '@eam-js/projects/api';
 import {
+  ISSUE_ACTIVITY_KEYS,
+  ISSUE_COMMENTS_KEYS,
+  IssueCommentsApiService,
+  IssueRevisionsApiService,
   PROJECT_ISSUES_KEYS,
-  PROJECT_ISSUE_ACTIVITY_KEYS,
-  ProjectIssueRevisionsApiService,
   ProjectIssuesApiService,
 } from '@eam-js/projects/data-access';
 import { injectParams } from '@eam-js/utilities/inject';
@@ -18,10 +27,10 @@ export class ViewIssueStore {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly toastService = inject(ToastService);
+  private readonly queryClient = inject(QueryClient);
   private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
-  private readonly projectIssueRevisionsApiService = inject(
-    ProjectIssueRevisionsApiService
-  );
+  private readonly issueRevisionsApiService = inject(IssueRevisionsApiService);
+  private readonly issueCommentsApiService = inject(IssueCommentsApiService);
 
   private readonly projectSlug = injectParams(PATH_PARAM_PROJECT_SLUG);
   private readonly businessId = injectParams(PATH_PARAM_BUSINESS_ID);
@@ -48,24 +57,63 @@ export class ViewIssueStore {
   }));
 
   readonly issueActivity = injectQuery(() => ({
-    queryKey: PROJECT_ISSUE_ACTIVITY_KEYS.revisions(
+    queryKey: ISSUE_ACTIVITY_KEYS.revisions(
       this.projectSlug()!,
       this.businessId()!
     ),
     queryFn: () =>
       lastValueFrom(
-        this.projectIssueRevisionsApiService.read(
+        this.issueRevisionsApiService.read(
           this.projectSlug()!,
           this.businessId()!
         )
       ),
   }));
 
-  readonly issueActivityView = computed<ViewState<IssueRevisionDto[]>>(() => ({
+  readonly issueHistoryView = computed<ViewState<IssueRevisionDto[]>>(() => ({
     loaded: this.issueActivity.isFetched(),
     loading: this.issueActivity.isLoading(),
     error: this.issueActivity.error()?.message,
     data: this.issueActivity.data()?.data || [],
+  }));
+
+  readonly comments = injectQuery(() => ({
+    queryKey: ISSUE_COMMENTS_KEYS.issue(
+      this.projectSlug()!,
+      this.businessId()!
+    ),
+    queryFn: () =>
+      lastValueFrom(
+        this.issueCommentsApiService.read(
+          this.projectSlug()!,
+          this.businessId()!,
+          {
+            sort: ['created', 'DESC'],
+          }
+        )
+      ),
+  }));
+
+  readonly commentMutation = injectMutation(() => ({
+    mutationFn: (comment: CreateCommentDto) =>
+      lastValueFrom(
+        this.issueCommentsApiService.create(
+          this.projectSlug()!,
+          this.businessId()!,
+          createPayload(comment)
+        )
+      ),
+    onSuccess: () => {
+      this.toastService.success({
+        message: 'Comment created successfully',
+      });
+      this.queryClient.invalidateQueries({
+        queryKey: ISSUE_COMMENTS_KEYS.issue(
+          this.projectSlug()!,
+          this.businessId()!
+        ),
+      });
+    },
   }));
 
   readonly deleteMutation = injectMutation(() => ({

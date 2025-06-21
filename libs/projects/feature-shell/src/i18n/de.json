@@ -1,6 +1,8 @@
 {
   "create": "Erstellen",
   "issue": {
-    "activity": "Aktivität"
+    "activity": "Aktivität",
+    "comments": "Kommentare",
+    "history": "Verlauf"
   }
 }

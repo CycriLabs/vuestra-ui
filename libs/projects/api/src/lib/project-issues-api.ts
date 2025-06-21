@@ -11,17 +11,25 @@ export class ProjectIssuesApi extends ApiUrlBuilder {
 
   get commands() {
     return {
-      issues: (slug: string) => this.command().path(slug, 'issues').build(),
-      projectIssues: (slug: string, businessId: string) =>
-        this.command().path(slug, 'issues', businessId).build(),
+      issues: (projectSlug: string) =>
+        this.command().path(projectSlug, 'issues').build(),
+      projectIssues: (projectSlug: string, businessId: string) =>
+        this.command().path(projectSlug, 'issues', businessId).build(),
+      comments: (projectSlug: string, businessId: string) =>
+        this.command().build(`${projectSlug}/issues/${businessId}/comments`),
     };
   }
 
   get queries() {
     return {
-      issues: (slug: string) => this.query().path(slug, 'issues').build(),
-      projectIssues: (slug: string, businessId: string) =>
-        this.query().path(slug, 'issues', businessId).build(),
+      issues: (projectSlug: string) =>
+        this.query().path(projectSlug, 'issues').build(),
+      projectIssues: (projectSlug: string, businessId: string) =>
+        this.query().path(projectSlug, 'issues', businessId).build(),
+      revisions: (projectSlug: string, businessId: string) =>
+        this.query().build(`${projectSlug}/issues/${businessId}/revisions`),
+      comments: (projectSlug: string, businessId: string) =>
+        this.query().build(`${projectSlug}/issues/${businessId}/comments`),
     };
   }
 }

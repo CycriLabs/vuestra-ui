@@ -1,6 +1,8 @@
 {
   "create": "Create",
   "issue": {
-    "activity": "activity"
+    "activity": "Activity",
+    "comments": "Comments",
+    "history": "History"
   }
 }

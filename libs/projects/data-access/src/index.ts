@@ -1,8 +1,12 @@
-export { IssuesApiService } from './lib/issues-api.service';
 export {
-  PROJECT_ISSUE_ACTIVITY_KEYS,
-  ProjectIssueRevisionsApiService,
-} from './lib/project-issue-revisions-api.service';
+  ISSUE_COMMENTS_KEYS,
+  IssueCommentsApiService,
+} from './lib/issue-comments-api.service';
+export {
+  ISSUE_ACTIVITY_KEYS,
+  IssueRevisionsApiService,
+} from './lib/issue-revisions-api.service';
+export { IssuesApiService } from './lib/issues-api.service';
 export {
   PROJECT_ISSUES_KEYS,
   ProjectIssuesApiService,
