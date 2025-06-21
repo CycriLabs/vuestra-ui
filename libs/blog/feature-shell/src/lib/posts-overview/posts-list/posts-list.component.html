@@ -6,9 +6,9 @@
   [errorTmp]="errorTmp"
 >
   <ng-template #viewTmp let-v="view">
-    <div class="d-flex justify-content-between flex-wrap">
+    <div class="post-masonry">
       @for (post of v.data; track post.slug) {
-        <post-preview [post]="post"></post-preview>
+        <post-preview class="item" [post]="post" />
       }
     </div>
   </ng-template>
