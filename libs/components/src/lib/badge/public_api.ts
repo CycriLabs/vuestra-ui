@@ -1,1 +1,1 @@
-export { BadgeComponent } from './badge.component';
+export { BadgeComponent, type BadgeType } from './badge.component';
