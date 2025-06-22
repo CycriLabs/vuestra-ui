@@ -40,37 +40,37 @@ import { TagsStore } from './tags.store';
   providers: [TagsStore],
 })
 export class TagsManagementComponent {
-  #store = inject(TagsStore);
-  #dialogService = inject(MatDialog);
+  private readonly store = inject(TagsStore);
+  private readonly dialogService = inject(MatDialog);
 
-  tags = this.#store.entities;
-  error = this.#store.error;
+  protected readonly tags = this.store.entities;
+  protected readonly error = this.store.error;
 
   constructor() {
     effect(() =>
-      this.#store.selectedEntity()
-        ? this.modify(this.#store.selectedEntity()!)
+      this.store.selectedEntity()
+        ? this.modify(this.store.selectedEntity()!)
         : void 0
     );
   }
 
   onSelect(entity: TagDto) {
-    this.#store.selectEntity(entity);
+    this.store.selectEntity(entity);
   }
 
   add() {
-    this.#dialogService
+    this.dialogService
       .open<CreateTagDialogComponent, void, boolean>(CreateTagDialogComponent, {
         width: '500px',
         disableClose: true,
       })
       .afterClosed()
       .pipe(truthy())
-      .subscribe(() => this.#store.load({}));
+      .subscribe(() => this.store.reload());
   }
 
   modify(entity: TagDto) {
-    this.#dialogService
+    this.dialogService
       .open<CreateTagDialogComponent, CreateTagDialogComponentData, boolean>(
         CreateTagDialogComponent,
         {
@@ -81,14 +81,14 @@ export class TagsManagementComponent {
       )
       .afterClosed()
       .subscribe(result => {
-        this.#store.deselectEntity();
+        this.store.deselectEntity();
         if (result) {
-          this.#store.load({});
+          this.store.reload();
         }
       });
   }
 
   refresh() {
-    this.#store.load({});
+    this.store.reload();
   }
 }

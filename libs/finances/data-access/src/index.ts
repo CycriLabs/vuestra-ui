@@ -13,5 +13,5 @@ export {
   MERCHANTS_KEYS,
   MerchantsApiService,
 } from './lib/merchants-api.service';
-export { TagsApiService } from './lib/tags-api.service';
+export { TAGS_KEYS, TagsApiService } from './lib/tags-api.service';
 export { TransactionsApiService } from './lib/transactions-api.service';
