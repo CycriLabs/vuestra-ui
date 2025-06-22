@@ -36,36 +36,36 @@ import { CategoriesStore } from './categories.store';
   providers: [CategoriesStore],
 })
 export class CategoriesManagementComponent {
-  #store = inject(CategoriesStore);
-  #dialogService = inject(MatDialog);
+  private readonly store = inject(CategoriesStore);
+  private readonly dialogService = inject(MatDialog);
 
-  categories = this.#store.entities;
-  error = this.#store.error;
+  protected readonly categories = this.store.entities;
+  protected readonly error = this.store.error;
 
   constructor() {
     effect(() =>
-      this.#store.selectedCategory()
-        ? this.modifyCategory(this.#store.selectedCategory()!)
+      this.store.selectedEntity()
+        ? this.modifyCategory(this.store.selectedEntity()!)
         : void 0
     );
   }
 
   onSelectCategory(category: CategoryDto) {
-    this.#store.selectCategory(category);
+    this.store.selectEntity(category);
   }
 
   addCategory() {
-    this.#dialogService
+    this.dialogService
       .open<CreateCategoryDialogComponent>(CreateCategoryDialogComponent, {
         width: '500px',
         disableClose: true,
       })
       .afterClosed()
-      .subscribe(() => this.#store.load({}));
+      .subscribe(() => this.store.reload());
   }
 
   modifyCategory(category: CategoryDto) {
-    this.#dialogService
+    this.dialogService
       .open<CreateCategoryDialogComponent>(CreateCategoryDialogComponent, {
         width: '500px',
         data: { category },
@@ -73,12 +73,12 @@ export class CategoriesManagementComponent {
       })
       .afterClosed()
       .subscribe(() => {
-        this.#store.deselectCategory();
-        this.#store.load({});
+        this.store.deselectEntity();
+        this.store.reload();
       });
   }
 
   refresh() {
-    this.#store.load({});
+    this.store.reload();
   }
 }

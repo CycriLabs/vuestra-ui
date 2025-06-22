@@ -1,93 +1,47 @@
 import { computed, inject } from '@angular/core';
-import {
-  withCallStatus,
-  withSyncToRouteQueryParams,
-} from '@eam-js/core/data-access';
-import { HttpError } from '@eam-js/core/http';
+import { injectQuery, QueryClient } from '@eam-js/core/http';
 import { CategoryDto } from '@eam-js/finances/api';
-import { CategoriesApiService } from '@eam-js/finances/data-access';
-import { indicate } from '@eam-js/utilities/rxjs';
-import { tapResponse } from '@ngrx/operators';
 import {
-  patchState,
-  signalStore,
-  withComputed,
-  withHooks,
-  withMethods,
-  withState,
-} from '@ngrx/signals';
-import {
-  SelectEntityId,
-  setAllEntities,
-  withEntities,
-} from '@ngrx/signals/entities';
-import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { pipe, switchMap } from 'rxjs';
+  CATEGORIES_KEYS,
+  CategoriesApiService,
+} from '@eam-js/finances/data-access';
+import { linkedQueryParam } from '@eam-js/utilities/inject';
+import { lastValueFrom } from 'rxjs';
 
-interface CategoriesManagementState {
-  selectedCategoryId: string | null;
+export class CategoriesStore {
+  private readonly queryClient = inject(QueryClient);
+  private readonly service = inject(CategoriesApiService);
+
+  private readonly selectedEntityId = linkedQueryParam<string | null>(
+    'category'
+  );
+
+  readonly categories = injectQuery(() => ({
+    queryKey: CATEGORIES_KEYS.all(),
+    queryFn: () => lastValueFrom(this.service.read()),
+  }));
+
+  readonly selectedEntity = computed(() => {
+    const id = this.selectedEntityId();
+    return id
+      ? this.categories.data()?.data.find(entity => entity.id === id) || null
+      : null;
+  });
+
+  readonly entities = computed(() => this.categories.data()?.data || []);
+  readonly error = computed(() => this.categories.error()?.message || null);
+
+  selectEntity(entity: CategoryDto) {
+    this.selectedEntityId.set(entity.id);
+  }
+
+  deselectEntity() {
+    this.selectedEntityId.set(null);
+  }
+
+  reload() {
+    this.queryClient.invalidateQueries({
+      queryKey: CATEGORIES_KEYS.all(),
+    });
+  }
 }
-
-const initialState: CategoriesManagementState = {
-  selectedCategoryId: null,
-};
-
-const selectId: SelectEntityId<CategoryDto> = category => category.id;
-
-export const CategoriesStore = signalStore(
-  withEntities<CategoryDto>(),
-  withState<CategoriesManagementState>(initialState),
-  withCallStatus({ initialValue: 'loading' }),
-  withSyncToRouteQueryParams({
-    mappers: [
-      {
-        queryParamsToState: (query, store) => {
-          patchState(store, () => ({
-            selectedCategoryId: query.category,
-          }));
-        },
-        stateToQueryParams: store =>
-          computed(() => ({ category: store.selectedCategoryId() })),
-      },
-    ],
-  }),
-  withComputed(store => ({
-    selectedCategory: computed(() =>
-      store.selectedCategoryId()
-        ? store.entityMap()[store.selectedCategoryId()!]
-        : null
-    ),
-  })),
-  withMethods((store, service = inject(CategoriesApiService)) => ({
-    selectCategory: (category: CategoryDto) =>
-      patchState(store, state => ({
-        selectedCategoryId:
-          state.selectedCategoryId !== category.id ? category.id : null,
-      })),
-    deselectCategory: () =>
-      patchState(store, () => ({ selectedCategoryId: null })),
-    load: rxMethod<{ $top?: number; $skip?: number }>(
-      pipe(
-        switchMap(({ $skip, $top }) =>
-          service.read({ $skip, $top }).pipe(
-            indicate(indicator => (indicator ? store.setLoading() : void 0)),
-            tapResponse({
-              next: categories =>
-                patchState(
-                  store,
-                  setAllEntities(categories.data, { selectId }),
-                  {
-                    callStatus: 'loaded',
-                  }
-                ),
-              error: (error: HttpError) => store.setError(error.message),
-            })
-          )
-        )
-      )
-    ),
-  })),
-  withHooks({
-    onInit: store => store.load({}),
-  })
-);
