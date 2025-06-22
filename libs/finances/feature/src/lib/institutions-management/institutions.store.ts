@@ -1,88 +1,47 @@
 import { computed, inject } from '@angular/core';
-import {
-  withCallStatus,
-  withSyncToRouteQueryParams,
-} from '@eam-js/core/data-access';
-import { HttpError } from '@eam-js/core/http';
+import { injectQuery, QueryClient } from '@eam-js/core/http';
 import { InstitutionDto } from '@eam-js/finances/api';
-import { InstitutionsApiService } from '@eam-js/finances/data-access';
-import { indicate } from '@eam-js/utilities/rxjs';
-import { tapResponse } from '@ngrx/operators';
 import {
-  patchState,
-  signalStore,
-  withComputed,
-  withHooks,
-  withMethods,
-  withState,
-} from '@ngrx/signals';
-import {
-  SelectEntityId,
-  setAllEntities,
-  withEntities,
-} from '@ngrx/signals/entities';
-import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { pipe, switchMap } from 'rxjs';
+  INSTITUTIONS_KEYS,
+  InstitutionsApiService,
+} from '@eam-js/finances/data-access';
+import { linkedQueryParam } from '@eam-js/utilities/inject';
+import { lastValueFrom } from 'rxjs';
 
-interface ManagementState {
-  selectedEntityId: string | null;
+export class InstitutionsStore {
+  private readonly queryClient = inject(QueryClient);
+  private readonly service = inject(InstitutionsApiService);
+
+  private readonly selectedEntityId = linkedQueryParam<string | null>(
+    'institution'
+  );
+
+  readonly institutions = injectQuery(() => ({
+    queryKey: INSTITUTIONS_KEYS.all(),
+    queryFn: () => lastValueFrom(this.service.read()),
+  }));
+
+  readonly selectedEntity = computed(() => {
+    const id = this.selectedEntityId();
+    return id
+      ? this.institutions.data()?.data.find(entity => entity.id === id) || null
+      : null;
+  });
+
+  readonly entities = computed(() => this.institutions.data()?.data || []);
+  readonly error = computed(() => this.institutions.error()?.message || null);
+
+  selectEntity(entity: InstitutionDto) {
+    this.selectedEntityId.set(entity.id);
+  }
+
+  deselectEntity() {
+    this.selectedEntityId.set(null);
+  }
+
+  reload() {
+    this.queryClient.invalidateQueries({
+      queryKey: INSTITUTIONS_KEYS.all(),
+    });
+  }
 }
-
-const initialState: ManagementState = {
-  selectedEntityId: null,
-};
-
-const selectId: SelectEntityId<InstitutionDto> = entity => entity.id;
-
-export const InstitutionsStore = signalStore(
-  withEntities<InstitutionDto>(),
-  withState<ManagementState>(initialState),
-  withCallStatus({ initialValue: 'loading' }),
-  withSyncToRouteQueryParams({
-    mappers: [
-      {
-        queryParamsToState: (query, store) => {
-          patchState(store, () => ({
-            selectedEntityId: query.institution,
-          }));
-        },
-        stateToQueryParams: store =>
-          computed(() => ({ institution: store.selectedEntityId() })),
-      },
-    ],
-  }),
-  withComputed(store => ({
-    selectedEntity: computed(() =>
-      store.selectedEntityId()
-        ? store.entityMap()[store.selectedEntityId()!]
-        : null
-    ),
-  })),
-  withMethods((store, service = inject(InstitutionsApiService)) => ({
-    selectEntity: (entity: InstitutionDto) =>
-      patchState(store, state => ({
-        selectedEntityId:
-          state.selectedEntityId !== entity.id ? entity.id : null,
-      })),
-    deselectEntity: () => patchState(store, () => ({ selectedEntityId: null })),
-    load: rxMethod<{ $top?: number; $skip?: number }>(
-      pipe(
-        switchMap(({ $skip, $top }) =>
-          service.read({ $skip, $top }).pipe(
-            indicate(indicator => (indicator ? store.setLoading() : void 0)),
-            tapResponse({
-              next: entities =>
-                patchState(store, setAllEntities(entities.data, { selectId }), {
-                  callStatus: 'loaded',
-                }),
-              error: (error: HttpError) => store.setError(error.message),
-            })
-          )
-        )
-      )
-    ),
-  })),
-  withHooks({
-    onInit: store => store.load({}),
-  })
-);

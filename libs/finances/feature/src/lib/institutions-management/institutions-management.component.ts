@@ -36,26 +36,26 @@ import { InstitutionsStore } from './institutions.store';
   providers: [InstitutionsStore],
 })
 export class InstitutionsManagementComponent {
-  #store = inject(InstitutionsStore);
-  #dialogService = inject(MatDialog);
+  private readonly store = inject(InstitutionsStore);
+  private readonly dialogService = inject(MatDialog);
 
-  entities = this.#store.entities;
-  error = this.#store.error;
+  protected readonly entities = this.store.entities;
+  protected readonly error = this.store.error;
 
   constructor() {
     effect(() =>
-      this.#store.selectedEntity()
-        ? this.modifyEntity(this.#store.selectedEntity()!)
+      this.store.selectedEntity()
+        ? this.modifyEntity(this.store.selectedEntity()!)
         : void 0
     );
   }
 
   onSelect(entity: InstitutionDto) {
-    this.#store.selectEntity(entity);
+    this.store.selectEntity(entity);
   }
 
   addEntity() {
-    this.#dialogService
+    this.dialogService
       .open<CreateInstitutionDialogComponent>(
         CreateInstitutionDialogComponent,
         {
@@ -64,11 +64,11 @@ export class InstitutionsManagementComponent {
         }
       )
       .afterClosed()
-      .subscribe(() => this.#store.load({}));
+      .subscribe(() => this.store.reload());
   }
 
   modifyEntity(entity: InstitutionDto) {
-    this.#dialogService
+    this.dialogService
       .open<CreateInstitutionDialogComponent>(
         CreateInstitutionDialogComponent,
         {
@@ -79,12 +79,12 @@ export class InstitutionsManagementComponent {
       )
       .afterClosed()
       .subscribe(() => {
-        this.#store.deselectEntity();
-        this.#store.load({});
+        this.store.deselectEntity();
+        this.store.reload();
       });
   }
 
   refresh() {
-    this.#store.load({});
+    this.store.reload();
   }
 }
