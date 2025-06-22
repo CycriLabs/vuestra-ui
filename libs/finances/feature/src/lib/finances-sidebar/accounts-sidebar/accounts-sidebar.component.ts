@@ -24,20 +24,20 @@ import { AccountCardComponent } from './account-card/account-card.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountsSidebarComponent {
-  #router = inject(Router);
-  #dialogService = inject(MatDialog);
-  #store = inject(AccountsStore);
+  private readonly router = inject(Router);
+  private readonly dialogService = inject(MatDialog);
+  private readonly store = inject(AccountsStore);
 
-  accounts = this.#store.accounts;
-  accountsError = this.#store.accountsError;
-  isAccountsLoading = this.#store.isAccountsLoading;
+  protected readonly accounts = this.store.entities;
+  protected readonly accountsError = this.store.error;
+  protected readonly isAccountsLoading = this.store.accounts.isLoading;
 
   refresh() {
-    this.#store.load();
+    this.store.reload();
   }
 
   addAccount() {
-    this.#dialogService
+    this.dialogService
       .open<CreateAccountDialogComponent, void, boolean>(
         CreateAccountDialogComponent,
         {
@@ -47,10 +47,10 @@ export class AccountsSidebarComponent {
       )
       .afterClosed()
       .pipe(truthy())
-      .subscribe(() => this.#store.load());
+      .subscribe(() => this.store.reload());
   }
 
   settings() {
-    this.#router.navigate(['finances', 'settings']);
+    this.router.navigate(['finances', 'settings']);
   }
 }

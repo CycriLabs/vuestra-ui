@@ -55,25 +55,25 @@ import { AccountDetailsStore } from './account-details.store';
   providers: [AccountDetailsStore],
 })
 export class AccountDetailsComponent {
-  #dialogService = inject(MatDialog);
-  #accountsStore = inject(AccountsStore);
-  #store = inject(AccountDetailsStore);
-  #service = inject(AccountBalancesApiService);
+  private readonly dialogService = inject(MatDialog);
+  private readonly accountsStore = inject(AccountsStore);
+  private readonly store = inject(AccountDetailsStore);
+  private readonly service = inject(AccountBalancesApiService);
 
-  entity = this.#accountsStore.selectedAccount;
-  selectedAccountId = this.#accountsStore.selectedEntityId;
-  accounts = this.#accountsStore.accounts;
+  protected readonly entity = this.accountsStore.selectedEntity;
+  protected readonly selectedAccountId = this.accountsStore.selectedEntityId;
+  protected readonly accounts = this.accountsStore.entities;
 
-  totalCount = this.#store.totalCount;
-  pageSize = this.#store.pageSize;
-  pageIndex = this.#store.pageIndex;
-  startDate = this.#store.range.start;
-  endDate = this.#store.range.end;
-  transactions = this.#store.entities;
-  range = this.#store.range;
-  selectedTransaction = this.#store.selectedTransaction;
+  protected readonly totalCount = this.store.totalCount;
+  protected readonly pageSize = this.store.pageSize;
+  protected readonly pageIndex = this.store.pageIndex;
+  protected readonly startDate = this.store.range.start;
+  protected readonly endDate = this.store.range.end;
+  protected readonly transactions = this.store.entities;
+  protected readonly range = this.store.range;
+  protected readonly selectedTransaction = this.store.selectedTransaction;
   transactionUpdater = (transaction: TransactionDto) =>
-    this.#store.updateTransaction(transaction);
+    this.store.updateTransaction(transaction);
 
   data = rxResource({
     params: () => ({
@@ -81,8 +81,8 @@ export class AccountDetailsComponent {
       range: this.range(),
     }),
     stream: ({ params }) =>
-      this.#service.read(
-        params.id!,
+      this.service.read(
+        params.id,
         new HttpParams({
           fromObject: {
             startDate: params.range.start.toISOString().slice(0, -1),
@@ -108,7 +108,7 @@ export class AccountDetailsComponent {
   ]);
 
   addTransaction() {
-    this.#dialogService
+    this.dialogService
       .open<
         CreateTransactionDialogComponent,
         CreateTransactionDialogData,
@@ -124,7 +124,7 @@ export class AccountDetailsComponent {
   }
 
   addReceipt() {
-    this.#dialogService
+    this.dialogService
       .open<CreateReceiptTransactionDialogComponent>(
         CreateReceiptTransactionDialogComponent,
         {
@@ -137,23 +137,23 @@ export class AccountDetailsComponent {
   }
 
   refresh() {
-    this.#store.load(this.#store.criteria());
+    this.store.load(this.store.criteria());
     this.data.reload();
   }
 
   setDateRange($event: { start: Date; end: Date }) {
-    this.#store.setRange($event.start, $event.end);
+    this.store.setRange($event.start, $event.end);
   }
 
   onPage($event: PageEvent) {
-    this.#store.setPage($event);
+    this.store.setPage($event);
   }
 
   selectTransaction(transaction: TransactionDto) {
-    this.#store.selectTransaction(transaction);
+    this.store.selectTransaction(transaction);
   }
 
   deselectTransaction() {
-    this.#store.deselectTransaction();
+    this.store.deselectTransaction();
   }
 }

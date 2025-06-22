@@ -29,15 +29,15 @@ import { CreateAccountDialogComponent } from '../create-account-dialog/create-ac
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountsOverviewComponent {
-  #dialogService = inject(MatDialog);
-  #accountsStore = inject(AccountsStore);
+  private readonly dialogService = inject(MatDialog);
+  private readonly accountsStore = inject(AccountsStore);
 
-  accounts = this.#accountsStore.accounts;
-  isAccountsLoading = this.#accountsStore.isAccountsLoading;
-  accountsError = this.#accountsStore.accountsError;
+  protected readonly accounts = this.accountsStore.entities;
+  protected readonly isAccountsLoading = this.accountsStore.accounts.isLoading;
+  protected readonly accountsError = this.accountsStore.error;
 
   addAccount() {
-    this.#dialogService
+    this.dialogService
       .open<CreateAccountDialogComponent, void, boolean>(
         CreateAccountDialogComponent,
         {
@@ -47,10 +47,10 @@ export class AccountsOverviewComponent {
       )
       .afterClosed()
       .pipe(truthy())
-      .subscribe(() => this.#accountsStore.load());
+      .subscribe(() => this.accountsStore.reload());
   }
 
   refresh() {
-    this.#accountsStore.load();
+    this.accountsStore.reload();
   }
 }

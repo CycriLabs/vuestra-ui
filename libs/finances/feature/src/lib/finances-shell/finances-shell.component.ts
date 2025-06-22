@@ -20,5 +20,5 @@ import { FinancesSidebarComponent } from '../finances-sidebar/finances-sidebar.c
   providers: [AccountsStore],
 })
 export class FinancesShellComponent {
-  title = inject(ROUTE_TITLE);
+  protected readonly title = inject(ROUTE_TITLE);
 }

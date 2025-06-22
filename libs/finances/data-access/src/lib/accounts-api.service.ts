@@ -1,8 +1,9 @@
+import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  HttpClientService,
+  createOptions,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
@@ -13,9 +14,13 @@ import {
 } from '@eam-js/finances/api';
 import { map, Observable } from 'rxjs';
 
+export const ACCOUNTS_KEYS = {
+  all: () => ['accounts'],
+};
+
 @Injectable({ providedIn: 'root' })
 export class AccountsApiService {
-  readonly http = inject(HttpClientService);
+  private readonly http = inject(HttpClient);
   private readonly api = inject(AccountsApi);
 
   create(account: ProcessRequestDto<CreateAccountDto>): Observable<AccountDto> {
@@ -25,11 +30,14 @@ export class AccountsApiService {
   }
 
   read(
-    collectionParams: CollectionRequestDto
+    collectionParams?: CollectionRequestDto
   ): Observable<CollectionDto<AccountDto>> {
-    return this.http.get<CollectionDto<AccountDto>>(this.api.queries.base(), {
-      collectionParams,
-    });
+    return this.http.get<CollectionDto<AccountDto>>(
+      this.api.queries.base(),
+      createOptions({
+        collectionParams,
+      })
+    );
   }
 
   readOne(id: string): Observable<AccountDto> {

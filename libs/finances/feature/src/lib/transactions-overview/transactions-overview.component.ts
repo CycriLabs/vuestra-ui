@@ -49,24 +49,24 @@ import { TransactionsStore } from './transactions.store';
   providers: [TransactionsStore],
 })
 export class TransactionsOverviewComponent {
-  #dialogService = inject(MatDialog);
-  #accountsStore = inject(AccountsStore);
-  #store = inject(TransactionsStore);
+  private readonly dialogService = inject(MatDialog);
+  private readonly accountsStore = inject(AccountsStore);
+  private readonly store = inject(TransactionsStore);
 
-  accounts = this.#accountsStore.accounts;
-  entity = this.#accountsStore.selectedAccount;
+  protected readonly accounts = this.accountsStore.entities;
+  protected readonly entity = this.accountsStore.selectedEntity;
 
-  totalCount = this.#store.totalCount;
-  pageIndex = this.#store.pageIndex;
-  pageSize = this.#store.pageSize;
-  startDate = this.#store.range.start;
-  endDate = this.#store.range.end;
-  transactions = this.#store.entities;
-  transactionsError = this.#store.error;
-  selectedTransaction = this.#store.selectedTransaction;
+  protected readonly totalCount = this.store.totalCount;
+  protected readonly pageIndex = this.store.pageIndex;
+  protected readonly pageSize = this.store.pageSize;
+  protected readonly startDate = this.store.range.start;
+  protected readonly endDate = this.store.range.end;
+  protected readonly transactions = this.store.entities;
+  protected readonly transactionsError = this.store.error;
+  protected readonly selectedTransaction = this.store.selectedTransaction;
 
   addTransaction() {
-    this.#dialogService
+    this.dialogService
       .open<
         CreateTransactionDialogComponent,
         CreateTransactionDialogData,
@@ -78,11 +78,11 @@ export class TransactionsOverviewComponent {
       })
       .afterClosed()
       .pipe(truthy())
-      .subscribe(() => this.#store.load(this.#store.criteria()));
+      .subscribe(() => this.store.load(this.store.criteria()));
   }
 
   addReceipt() {
-    this.#dialogService
+    this.dialogService
       .open<CreateReceiptTransactionDialogComponent>(
         CreateReceiptTransactionDialogComponent,
         {
@@ -91,26 +91,26 @@ export class TransactionsOverviewComponent {
         }
       )
       .afterClosed()
-      .subscribe(() => this.#store.load(this.#store.criteria()));
+      .subscribe(() => this.store.load(this.store.criteria()));
   }
 
   refresh() {
-    this.#store.load(this.#store.criteria());
+    this.store.load(this.store.criteria());
   }
 
   setDateRange($event: { start: Date; end: Date }) {
-    this.#store.setRange($event.start, $event.end);
+    this.store.setRange($event.start, $event.end);
   }
 
   onPage($event: PageEvent) {
-    this.#store.setPage($event);
+    this.store.setPage($event);
   }
 
   selectTransaction(transaction: TransactionDto) {
-    this.#store.selectTransaction(transaction);
+    this.store.selectTransaction(transaction);
   }
 
   deselectTransaction() {
-    this.#store.deselectTransaction();
+    this.store.deselectTransaction();
   }
 }

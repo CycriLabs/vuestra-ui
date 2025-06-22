@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+} from '@angular/core';
 import {
   MatButton,
   MatIconButton,
@@ -34,13 +39,21 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PortfolioManagementComponent {
-  #store = inject(AccountsStore);
-  #dialogService = inject(MatDialog);
+  private readonly store = inject(AccountsStore);
+  private readonly dialogService = inject(MatDialog);
 
-  entities = this.#store.entities;
+  protected readonly entities = this.store.entities;
+
+  constructor() {
+    effect(() =>
+      this.store.selectedEntity()
+        ? this.modify(this.store.selectedEntity()!)
+        : void 0
+    );
+  }
 
   onStatusChange(entity: AccountDto) {
-    this.#store.updateStatus({
+    this.store.statusMutation.mutate({
       id: entity.id,
       payload: {
         status:
@@ -52,22 +65,11 @@ export class PortfolioManagementComponent {
   }
 
   onSelect(entity: AccountDto) {
-    this.#dialogService
-      .open<CreateAccountDialogComponent, CreateAccountDialogData, boolean>(
-        CreateAccountDialogComponent,
-        {
-          width: '500px',
-          data: { entity },
-          disableClose: true,
-        }
-      )
-      .afterClosed()
-      .pipe(truthy())
-      .subscribe(() => this.#store.load());
+    this.store.selectEntity(entity);
   }
 
-  addEntity() {
-    this.#dialogService
+  add() {
+    this.dialogService
       .open<CreateAccountDialogComponent, void, boolean>(
         CreateAccountDialogComponent,
         {
@@ -77,10 +79,27 @@ export class PortfolioManagementComponent {
       )
       .afterClosed()
       .pipe(truthy())
-      .subscribe(() => this.#store.load());
+      .subscribe(() => this.store.reload());
+  }
+
+  modify(entity: AccountDto) {
+    this.dialogService
+      .open<CreateAccountDialogComponent, CreateAccountDialogData, boolean>(
+        CreateAccountDialogComponent,
+        {
+          width: '500px',
+          data: { entity },
+          disableClose: true,
+        }
+      )
+      .afterClosed()
+      .subscribe(() => {
+        this.store.deselectEntity();
+        this.store.reload();
+      });
   }
 
   refresh() {
-    this.#store.load();
+    this.store.reload();
   }
 }
