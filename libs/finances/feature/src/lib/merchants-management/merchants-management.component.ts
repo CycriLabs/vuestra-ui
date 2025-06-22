@@ -36,36 +36,36 @@ import { MerchantsStore } from './merchants.store';
   providers: [MerchantsStore],
 })
 export class MerchantsManagementComponent {
-  #store = inject(MerchantsStore);
-  #dialogService = inject(MatDialog);
+  private readonly store = inject(MerchantsStore);
+  private readonly dialogService = inject(MatDialog);
 
-  merchants = this.#store.entities;
-  error = this.#store.error;
+  merchants = this.store.entities;
+  error = this.store.error;
 
   constructor() {
     effect(() =>
-      this.#store.selectedMerchant()
-        ? this.modifyMerchant(this.#store.selectedMerchant()!)
+      this.store.selectedEntity()
+        ? this.modifyMerchant(this.store.selectedEntity()!)
         : void 0
     );
   }
 
   onSelectMerchant(merchant: MerchantDto) {
-    this.#store.selectMerchant(merchant);
+    this.store.selectEntity(merchant);
   }
 
   addMerchant() {
-    this.#dialogService
+    this.dialogService
       .open<CreateMerchantDialogComponent>(CreateMerchantDialogComponent, {
         width: '500px',
         disableClose: true,
       })
       .afterClosed()
-      .subscribe(() => this.#store.load({}));
+      .subscribe(() => this.store.reload());
   }
 
   modifyMerchant(merchant: MerchantDto) {
-    this.#dialogService
+    this.dialogService
       .open<CreateMerchantDialogComponent>(CreateMerchantDialogComponent, {
         width: '500px',
         data: { merchant },
@@ -73,12 +73,12 @@ export class MerchantsManagementComponent {
       })
       .afterClosed()
       .subscribe(() => {
-        this.#store.deselectMerchant();
-        this.#store.load({});
+        this.store.deselectEntity();
+        this.store.reload();
       });
   }
 
   refresh() {
-    this.#store.load({});
+    this.store.reload();
   }
 }

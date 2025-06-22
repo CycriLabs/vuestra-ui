@@ -6,6 +6,9 @@ export {
   INSTITUTIONS_KEYS,
   InstitutionsApiService,
 } from './lib/institutions-api.service';
-export { MerchantsApiService } from './lib/merchants-api.service';
+export {
+  MERCHANTS_KEYS,
+  MerchantsApiService,
+} from './lib/merchants-api.service';
 export { TagsApiService } from './lib/tags-api.service';
 export { TransactionsApiService } from './lib/transactions-api.service';
