@@ -1,77 +1,44 @@
 import { inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '@eam-js/components/toast';
-import { withCallStatus } from '@eam-js/core/data-access';
-import { HttpError } from '@eam-js/core/http';
-import { ProjectDto } from '@eam-js/projects/api';
-import { ProjectsApiService } from '@eam-js/projects/data-access';
-import { injectParams } from '@eam-js/utilities/inject';
-import { indicate } from '@eam-js/utilities/rxjs';
-import { tapResponse } from '@ngrx/operators';
+import { HttpError, injectMutation, injectQuery } from '@eam-js/core/http';
 import {
-  patchState,
-  signalStore,
-  withHooks,
-  withMethods,
-  withState,
-} from '@ngrx/signals';
-import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { exhaustMap, pipe, switchMap, tap } from 'rxjs';
+  PROJECTS_KEYS,
+  ProjectsApiService,
+} from '@eam-js/projects/data-access';
+import { injectParam } from '@eam-js/utilities/inject';
+import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_PROJECT_SLUG } from '../routes';
 
-interface State {
-  project: ProjectDto | null;
-  deleting: boolean;
+export class ProjectStore {
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly toastService = inject(ToastService);
+  private readonly projectsApiService = inject(ProjectsApiService);
+
+  private readonly projectSlug = injectParam<string>(PATH_PARAM_PROJECT_SLUG);
+
+  readonly project = injectQuery(() => ({
+    queryKey: PROJECTS_KEYS.project(this.projectSlug()),
+    queryFn: () =>
+      lastValueFrom(this.projectsApiService.readOne(this.projectSlug())),
+  }));
+
+  readonly deleteMutation = injectMutation(() => ({
+    mutationFn: () =>
+      lastValueFrom(this.projectsApiService.delete(this.projectSlug())),
+    onSuccess: () => {
+      this.toastService.success({
+        title: 'Delete Project',
+        message: 'The project was deleted successfully.',
+      });
+      this.router.navigate(['..'], { relativeTo: this.route });
+    },
+    onError: (error: HttpError) => {
+      this.toastService.error({
+        title: 'Delete Project',
+        message: `The project could not be deleted. ${error.message}`,
+      });
+    },
+  }));
 }
-
-const initialState: State = {
-  project: null,
-  deleting: false,
-};
-
-export const ViewProjectStore = signalStore(
-  withState<State>(initialState),
-  withCallStatus({ initialValue: 'loading' }),
-  withMethods(
-    (
-      store,
-      projectSlug = injectParams(PATH_PARAM_PROJECT_SLUG),
-      projectsApiService = inject(ProjectsApiService),
-      router = inject(Router),
-      route = inject(ActivatedRoute),
-      toastService = inject(ToastService)
-    ) => ({
-      loadProject: rxMethod<void>(
-        pipe(
-          switchMap(() => projectsApiService.readOne(projectSlug()!)),
-          tap(project => patchState(store, () => ({ project }))),
-          tap(() => store.setLoaded())
-        )
-      ),
-      deleteProject: rxMethod<void>(
-        pipe(
-          exhaustMap(() => projectsApiService.delete(projectSlug()!)),
-          indicate(deleting => patchState(store, () => ({ deleting }))),
-          tapResponse(
-            () => {
-              toastService.success({
-                title: 'Delete Project',
-                message: 'The project was deleted successfully.',
-              });
-              router.navigate(['..'], { relativeTo: route });
-            },
-            (error: HttpError) =>
-              toastService.error({
-                title: 'Delete Project',
-                message: `The project could not be deleted. ${error.message}`,
-              })
-          )
-        )
-      ),
-    })
-  ),
-  withHooks({
-    onInit: store => store.loadProject(),
-    onDestroy: store => store.loadProject.destroy(),
-  })
-);

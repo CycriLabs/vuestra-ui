@@ -16,6 +16,7 @@ import { map, Observable } from 'rxjs';
 
 export const PROJECTS_KEYS = {
   all: () => ['projects'] as const,
+  project: (slug: string) => [...PROJECTS_KEYS.all(), slug] as const,
   search: (search?: string) => [...PROJECTS_KEYS.all(), { search }] as const,
 };
 

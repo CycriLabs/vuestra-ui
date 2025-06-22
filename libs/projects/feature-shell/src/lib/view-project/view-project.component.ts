@@ -12,6 +12,7 @@ import { RouterLink } from '@angular/router';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { HeadingModule } from '@eam-js/components/heading';
+import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ToastService } from '@eam-js/components/toast';
 import { HttpError } from '@eam-js/core/http';
@@ -22,7 +23,7 @@ import {
 } from '@eam-js/projects/ui';
 import { defined, truthy } from '@eam-js/utilities/rxjs';
 import { ProjectIssuesStore } from './project-issues.store';
-import { ViewProjectStore } from './view-project.store';
+import { ProjectStore } from './view-project.store';
 
 @Component({
   imports: [
@@ -32,6 +33,7 @@ import { ViewProjectStore } from './view-project.store';
     MatIcon,
     BreadcrumbComponent,
     HeadingModule,
+    NotificationComponent,
     SkeletonDirective,
     ProjectDetailsComponent,
     ProjectIssuesComponent,
@@ -39,17 +41,16 @@ import { ViewProjectStore } from './view-project.store';
   selector: 'view-project',
   templateUrl: './view-project.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [ViewProjectStore, ProjectIssuesStore],
+  providers: [ProjectStore, ProjectIssuesStore],
 })
 export class ViewProjectComponent {
-  private readonly store = inject(ViewProjectStore);
+  private readonly projectStore = inject(ProjectStore);
   private readonly issuesStore = inject(ProjectIssuesStore);
   private readonly confirmationSvc = inject(ConfirmationService);
   private readonly dialogSvc = inject(MatDialog);
   private readonly toastService = inject(ToastService);
 
-  project = this.store.project;
-  loading = this.store.isLoading;
+  project = this.projectStore.project;
   issues = this.issuesStore.issues.data;
   issuesLoading = this.issuesStore.issues.isLoading;
   issuesError = this.issuesStore.issues.error as Signal<HttpError | undefined>;
@@ -61,7 +62,7 @@ export class ViewProjectComponent {
         message: `Are you sure you want to delete the project '${project.title}'?`,
       })
       .pipe(truthy())
-      .subscribe(() => this.store.deleteProject());
+      .subscribe(() => this.projectStore.deleteMutation.mutate());
   }
 
   async onCreateIssue(project: ProjectDto) {
