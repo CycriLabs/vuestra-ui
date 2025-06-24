@@ -1,38 +1,26 @@
 import { Highlightable } from '@angular/cdk/a11y';
-import {
-  Directive,
-  ElementRef,
-  inject,
-  Input,
-  input,
-  signal,
-} from '@angular/core';
+import { Directive, ElementRef, inject, input, signal } from '@angular/core';
 import type { SearchResult } from './models';
 
 @Directive({
   selector: '[commandSearchItem]',
   host: {
-    '[class.active]': 'isActive',
+    '[class.active]': 'isActive()',
   },
 })
 export class CommandSearchItemDirective implements Highlightable {
-  item = input<SearchResult | undefined>(undefined);
-  @Input() disabled = false;
+  readonly item = input<SearchResult | undefined>(undefined);
 
   private readonly elementRef = inject(ElementRef<HTMLLIElement>);
 
-  private _isActive = signal(false);
-
-  protected get isActive() {
-    return this._isActive();
-  }
+  protected readonly isActive = signal(false);
 
   setActiveStyles(): void {
-    this._isActive.set(true);
+    this.isActive.set(true);
   }
 
   setInactiveStyles(): void {
-    this._isActive.set(false);
+    this.isActive.set(false);
   }
 
   getLabel(): string {
