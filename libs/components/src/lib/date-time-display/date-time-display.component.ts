@@ -1,14 +1,14 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
   imports: [DatePipe],
   selector: 'eamx-date-time',
-  template: `{{ date | date: format }}`,
+  template: `{{ date() | date: format() }}`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-block' },
 })
 export class DateTimeDisplayComponent {
-  @Input() date?: Date | string | number = '';
-  @Input() format?: string = 'yyyy-MM-dd HH:mm:ss';
+  readonly date = input<Date | string | number | undefined>('');
+  readonly format = input<string>('yyyy-MM-dd HH:mm:ss');
 }
