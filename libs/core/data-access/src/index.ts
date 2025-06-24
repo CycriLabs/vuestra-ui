@@ -1,2 +1,1 @@
-export * from './lib/traits';
-export * from './lib/traits/mixins';
+export * from './lib/mixins';
