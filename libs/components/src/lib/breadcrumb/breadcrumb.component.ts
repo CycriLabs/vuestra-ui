@@ -2,6 +2,7 @@ import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   input,
 } from '@angular/core';
@@ -22,21 +23,46 @@ interface Breadcrumb {
 @Component({
   imports: [RouterLink, NgClass],
   selector: 'eamx-breadcrumb',
-  templateUrl: './breadcrumb.component.html',
+  template: `
+    <ol class="eamx-breadcrumb mat-caption">
+      @for (breadcrumb of breadcrumbs(); track $index; let last = $last) {
+        <li
+          class="eamx-breadcrumb-item"
+          [ngClass]="{ 'eamx-breadcrumb-active': last }"
+        >
+          <a [routerLink]="breadcrumb.url">{{ breadcrumb.label }}</a>
+        </li>
+      }
+    </ol>
+  `,
   styleUrls: ['./breadcrumb.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BreadcrumbComponent {
-  rootLabel = input('Home');
+  readonly rootLabel = input('Home');
 
-  #router = inject(Router);
-  #activatedRoute = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly activatedRoute = inject(ActivatedRoute);
 
-  breadcrumbs = toSignal(
-    this.#router.events.pipe(
+  private readonly rootRoute = toSignal(
+    this.router.events.pipe(
       filter(event => event instanceof NavigationEnd),
-      map(() => this.setupBreadcrumbs(this.#activatedRoute.root))
-    )
+      map(() => this.activatedRoute)
+    ),
+    {
+      // This is the initial value, it will be used until the first NavigationEnd event
+      // is emitted, after that the value will be updated with each NavigationEnd.
+      // In addition, if a breadcrumb is rendered after the router events are finished,
+      // the initial value will be used as well.
+      initialValue: this.activatedRoute,
+      // This must always return false to have a recalculation on each event,
+      // otherwise the breadcrumbs would not update on navigation in child routers
+      equal: () => false,
+    }
+  );
+
+  protected readonly breadcrumbs = computed(() =>
+    this.setupBreadcrumbs(this.rootRoute().root)
   );
 
   private setupBreadcrumbs(activatedRoute: ActivatedRoute): Breadcrumb[] {
