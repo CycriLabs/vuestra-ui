@@ -1,8 +1,7 @@
 import { HttpParams } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
-import { PageEvent } from '@angular/material/paginator';
+import { BaseStore, DateRange, Pagination } from '@eam-js/core/data-access';
 import { injectQuery, QueryClient } from '@eam-js/core/http';
-import { endOfQuarter, startOfQuarter } from '@eam-js/core/time';
 import { TransactionDto } from '@eam-js/finances/api';
 import {
   TRANSACTIONS_KEYS,
@@ -11,27 +10,13 @@ import {
 import { linkedQueryParam } from '@eam-js/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 
-export class TransactionsStore {
+export class TransactionsStore extends Pagination(DateRange(BaseStore)) {
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(TransactionsApiService);
 
   private readonly queryParamTransactionId = linkedQueryParam<string | null>(
     'transaction'
   );
-  readonly startDate = linkedQueryParam<Date>('startDate', {
-    parse: x => (x ? new Date(x) : startOfQuarter(new Date())),
-    stringify: x => x.toISOString(),
-  });
-  readonly endDate = linkedQueryParam<Date>('endDate', {
-    parse: x => (x ? new Date(x) : endOfQuarter(new Date())),
-    stringify: x => x.toISOString(),
-  });
-  readonly pageSize = linkedQueryParam<number>('pageSize', {
-    parse: x => (x ? Number(x) : 10),
-  });
-  readonly pageIndex = linkedQueryParam<number>('pageIndex', {
-    parse: x => (x ? Number(x) : 0),
-  });
 
   readonly transactions = injectQuery(() => ({
     queryKey: TRANSACTIONS_KEYS.criteria(
@@ -49,7 +34,7 @@ export class TransactionsStore {
               endDate: this.endDate().toISOString().slice(0, -1),
             },
           }),
-          { $skip: this.pageIndex() * this.pageSize(), $top: this.pageSize() }
+          { $skip: this.offset(), $top: this.pageSize() }
         )
       ),
   }));
@@ -72,16 +57,6 @@ export class TransactionsStore {
 
   deselectEntity() {
     this.queryParamTransactionId.set(null);
-  }
-
-  setRange(start: Date, end: Date) {
-    this.startDate.set(start);
-    this.endDate.set(end);
-  }
-
-  setPage($event: PageEvent) {
-    this.pageSize.set($event.pageSize);
-    this.pageIndex.set($event.pageIndex);
   }
 
   reload() {

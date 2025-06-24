@@ -99,7 +99,7 @@ export class TransactionsOverviewComponent {
   }
 
   setDateRange($event: { start: Date; end: Date }) {
-    this.store.setRange($event.start, $event.end);
+    this.store.setDateRange($event.start, $event.end);
   }
 
   onPage($event: PageEvent) {

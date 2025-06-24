@@ -7,7 +7,6 @@ import {
 import { endOfQuarter, startOfQuarter } from 'date-fns';
 
 // TODO: replace all of this with better approaches
-
 export function withDateRangeFilter() {
   return signalStoreFeature(
     withState(() => ({
