@@ -59,11 +59,11 @@ export class TransactionsOverviewComponent {
   protected readonly totalCount = this.store.totalCount;
   protected readonly pageIndex = this.store.pageIndex;
   protected readonly pageSize = this.store.pageSize;
-  protected readonly startDate = this.store.range.start;
-  protected readonly endDate = this.store.range.end;
+  protected readonly startDate = this.store.startDate;
+  protected readonly endDate = this.store.endDate;
   protected readonly transactions = this.store.entities;
   protected readonly transactionsError = this.store.error;
-  protected readonly selectedTransaction = this.store.selectedTransaction;
+  protected readonly selectedTransaction = this.store.selectedEntity;
 
   addTransaction() {
     this.dialogService
@@ -78,7 +78,7 @@ export class TransactionsOverviewComponent {
       })
       .afterClosed()
       .pipe(truthy())
-      .subscribe(() => this.store.load(this.store.criteria()));
+      .subscribe(() => this.store.reload());
   }
 
   addReceipt() {
@@ -91,11 +91,11 @@ export class TransactionsOverviewComponent {
         }
       )
       .afterClosed()
-      .subscribe(() => this.store.load(this.store.criteria()));
+      .subscribe(() => this.store.reload());
   }
 
   refresh() {
-    this.store.load(this.store.criteria());
+    this.store.reload();
   }
 
   setDateRange($event: { start: Date; end: Date }) {
@@ -107,10 +107,10 @@ export class TransactionsOverviewComponent {
   }
 
   selectTransaction(transaction: TransactionDto) {
-    this.store.selectTransaction(transaction);
+    this.store.selectEntity(transaction);
   }
 
   deselectTransaction() {
-    this.store.deselectTransaction();
+    this.store.deselectEntity();
   }
 }
