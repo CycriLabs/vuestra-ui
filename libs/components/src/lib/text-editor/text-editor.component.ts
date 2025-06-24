@@ -2,8 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   forwardRef,
-  Input,
-  ViewChild,
+  input,
+  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -12,7 +12,11 @@ import { QuillEditorComponent } from 'ngx-quill';
 @Component({
   imports: [QuillEditorComponent],
   selector: 'eamx-text-editor',
-  templateUrl: './text-editor.component.html',
+  template: `<quill-editor
+    class="w-100"
+    [styles]="{ height: height() }"
+    [placeholder]="placeholder()"
+  /> `,
   styleUrls: ['./text-editor.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -21,31 +25,29 @@ import { QuillEditorComponent } from 'ngx-quill';
     {
       multi: true,
       provide: NG_VALUE_ACCESSOR,
-      // eslint-disable-next-line @typescript-eslint/no-use-before-define
       useExisting: forwardRef(() => TextEditorComponent),
     },
   ],
 })
 export class TextEditorComponent implements ControlValueAccessor {
-  @ViewChild(QuillEditorComponent, { static: true })
-  quillEditor!: QuillEditorComponent;
+  private readonly quillEditor = viewChild.required(QuillEditorComponent);
 
-  @Input() height = '200px';
-  @Input() placeholder = '';
+  readonly height = input<string>('200px');
+  readonly placeholder = input<string>('');
 
   writeValue(obj: any): void {
-    this.quillEditor.writeValue(obj);
+    this.quillEditor().writeValue(obj);
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this.quillEditor.setDisabledState(isDisabled);
+    this.quillEditor().setDisabledState(isDisabled);
   }
 
   registerOnChange(fn: (modelValue: any) => void): void {
-    this.quillEditor.registerOnChange(fn);
+    this.quillEditor().registerOnChange(fn);
   }
 
   registerOnTouched(fn: () => void): void {
-    this.quillEditor.registerOnTouched(fn);
+    this.quillEditor().registerOnTouched(fn);
   }
 }
