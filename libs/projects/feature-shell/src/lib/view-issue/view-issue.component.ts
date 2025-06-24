@@ -11,13 +11,13 @@ import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { HeadingModule } from '@eam-js/components/heading';
+import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { IssueDto } from '@eam-js/projects/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { IssueActivityComponent } from './issue-activity/issue-activity.component';
 import { IssueDetailsComponent } from './issue-details/issue-details.component';
 import { ViewIssueStore } from './view-issue.store';
-import { NotificationComponent } from '../../../../../components/src/lib/notification/notification.component';
 
 @Component({
   imports: [
@@ -44,7 +44,7 @@ export class ViewIssueComponent {
   private readonly store = inject(ViewIssueStore);
   private readonly confirmationSvc = inject(ConfirmationService);
 
-  issue = this.store.issue;
+  protected readonly issue = this.store.issue;
 
   onDelete(issue: IssueDto | null | undefined): void {
     if (!issue) {
