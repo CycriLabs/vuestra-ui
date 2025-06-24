@@ -1,3 +1,15 @@
+:root {
+  --eam-sys-color-success: #09aa0f;
+  --eam-sys-on-success-container: #09aa0f;
+  --eam-sys-success-container: #c1ffc3;
+  --eam-sys-color-warning: #cccb27;
+  --eam-sys-on-warning-container: #cccb27;
+  --eam-sys-warning-container: #ffffb6;
+  --eam-sys-color-error: #dd0031;
+  --eam-sys-on-error-container: #dd0031;
+  --eam-sys-error-container: #ffcdd8;
+}
+
 .divider {
   background-color: var(--mat-sys-outline);
   opacity: 0.3;

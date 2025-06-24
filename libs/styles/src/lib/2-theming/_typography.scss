@@ -1,5 +1,3 @@
-@use '../constants' as c;
-
 .mat-text {
   &-default {
     color: var(--mat-sys-secondary);
@@ -18,19 +16,19 @@
   }
 
   &-success {
-    color: c.$green;
+    color: var(--eam-sys-color-success);
   }
 
   &-positive {
-    color: c.$green;
+    color: var(--eam-sys-color-success);
   }
 
   &-red {
-    color: c.$darkred;
+    color: var(--eam-sys-color-error);
   }
 
   &-negative {
-    color: c.$darkred;
+    color: var(--eam-sys-color-error);
   }
 }
 
