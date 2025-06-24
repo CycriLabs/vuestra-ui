@@ -14,13 +14,13 @@ import { ProjectState, ProjectStateNames } from '@eam-js/projects/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectStatusComponent {
-  state = input(ProjectState.UNKNOWN, {
+  state = input.required({
     transform: (value: ProjectState | undefined) =>
       value ? value : ProjectState.UNKNOWN,
   });
 
-  label = computed(() => ProjectStateNames[this.state()!]);
+  label = computed(() => ProjectStateNames[this.state()]);
   type = computed(() =>
-    this.state() === ProjectState.ACTIVE ? 'primary' : 'default'
+    this.state() === ProjectState.ACTIVE ? 'success' : 'default'
   );
 }
