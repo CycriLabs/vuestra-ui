@@ -1,5 +1,8 @@
 export { AccountBalancesApiService } from './lib/account-balances-api.service';
-export { AccountTransactionsApiService } from './lib/account-transactions-api.service';
+export {
+  ACCOUNT_TRANSACTIONS_KEYS,
+  AccountTransactionsApiService,
+} from './lib/account-transactions-api.service';
 export { ACCOUNTS_KEYS, AccountsApiService } from './lib/accounts-api.service';
 export {
   CATEGORIES_KEYS,

@@ -52,7 +52,9 @@ export class TransactionsStore extends Pagination(DateRange(BaseStore)) {
   });
 
   selectEntity(entity: TransactionDto) {
-    this.queryParamTransactionId.set(entity.id);
+    this.queryParamTransactionId.update(current =>
+      current !== entity.id ? entity.id : null
+    );
   }
 
   deselectEntity() {

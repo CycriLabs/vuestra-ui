@@ -70,7 +70,7 @@
         [style.width.px]="400"
         [accounts]="accounts()"
         [transaction]="selectedTransaction()!"
-        [transactionUpdate]=""
+        [transactionUpdate]="transactionUpdater"
         (closePanel)="deselectTransaction()"
       />
     }

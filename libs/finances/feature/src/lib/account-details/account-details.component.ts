@@ -67,13 +67,12 @@ export class AccountDetailsComponent {
   protected readonly totalCount = this.store.totalCount;
   protected readonly pageSize = this.store.pageSize;
   protected readonly pageIndex = this.store.pageIndex;
-  protected readonly startDate = this.store.range.start;
-  protected readonly endDate = this.store.range.end;
-  protected readonly transactions = this.store.entities;
+  protected readonly startDate = this.store.startDate;
+  protected readonly endDate = this.store.endDate;
   protected readonly range = this.store.range;
-  protected readonly selectedTransaction = this.store.selectedTransaction;
-  transactionUpdater = (transaction: TransactionDto) =>
-    this.store.updateTransaction(transaction);
+  protected readonly transactions = this.store.entities;
+  protected readonly selectedTransaction = this.store.selectedEntity;
+  protected readonly transactionUpdater = () => this.store.reload();
 
   data = rxResource({
     params: () => ({
@@ -137,12 +136,12 @@ export class AccountDetailsComponent {
   }
 
   refresh() {
-    this.store.load(this.store.criteria());
+    this.store.reload();
     this.data.reload();
   }
 
   setDateRange($event: { start: Date; end: Date }) {
-    this.store.setRange($event.start, $event.end);
+    this.store.setDateRange($event.start, $event.end);
   }
 
   onPage($event: PageEvent) {
@@ -150,10 +149,10 @@ export class AccountDetailsComponent {
   }
 
   selectTransaction(transaction: TransactionDto) {
-    this.store.selectTransaction(transaction);
+    this.store.selectEntity(transaction);
   }
 
   deselectTransaction() {
-    this.store.deselectTransaction();
+    this.store.deselectEntity();
   }
 }

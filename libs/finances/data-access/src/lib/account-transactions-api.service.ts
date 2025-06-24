@@ -1,9 +1,9 @@
-import { HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  HttpClientService,
+  createOptions,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
@@ -16,16 +16,34 @@ import {
 } from '@eam-js/finances/api';
 import { map, Observable } from 'rxjs';
 
+export const ACCOUNT_TRANSACTIONS_KEYS = {
+  all: () => ['accountTransactions'],
+  criteria: (
+    accountId: string,
+    startDate: Date,
+    endDate: Date,
+    pageSize: number,
+    pageIndex: number
+  ) => [
+    ...ACCOUNT_TRANSACTIONS_KEYS.all(),
+    accountId,
+    startDate,
+    endDate,
+    pageSize,
+    pageIndex,
+  ],
+};
+
 @Injectable({ providedIn: 'root' })
 export class AccountTransactionsApiService {
-  readonly #http = inject(HttpClientService);
+  private readonly http = inject(HttpClient);
   private readonly api = inject(AccountsApi);
 
   create(
     accountId: string,
     payload: ProcessRequestDto<CreateTransactionDto>
   ): Observable<TransactionDto> {
-    return this.#http
+    return this.http
       .post<
         ProcessResponseDto<TransactionDto>
       >(this.api.commands.transactions(accountId), payload)
@@ -37,12 +55,12 @@ export class AccountTransactionsApiService {
     params: HttpParams,
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<TransactionDto>> {
-    return this.#http.get<CollectionDto<TransactionDto>>(
+    return this.http.get<CollectionDto<TransactionDto>>(
       this.api.queries.transactions(accountId),
-      {
+      createOptions({
         params,
         collectionParams,
-      }
+      })
     );
   }
 
@@ -50,7 +68,7 @@ export class AccountTransactionsApiService {
     accountId: string,
     payload: ProcessRequestDto<DiscardDraftTransactionDto>
   ): Observable<TransactionDto> {
-    return this.#http
+    return this.http
       .post<
         ProcessResponseDto<TransactionDto>
       >(this.api.commands.discardDraftTransaction(accountId), payload)
@@ -61,7 +79,7 @@ export class AccountTransactionsApiService {
     accountId: string,
     payload: ProcessRequestDto<ApplyDraftTransactionDto>
   ): Observable<TransactionDto> {
-    return this.#http
+    return this.http
       .post<
         ProcessResponseDto<TransactionDto>
       >(this.api.commands.applyDraftTransaction(accountId), payload)
@@ -72,7 +90,7 @@ export class AccountTransactionsApiService {
     accountId: string,
     payload: FormData
   ): Observable<TransactionDto> {
-    return this.#http
+    return this.http
       .post<
         ProcessResponseDto<TransactionDto>
       >(this.api.commands.receiptTransactions(accountId), payload)
@@ -83,7 +101,7 @@ export class AccountTransactionsApiService {
     accountId: string,
     params: HttpParams
   ): Observable<CollectionDto<DataPointDto>> {
-    return this.#http.get<CollectionDto<DataPointDto>>(
+    return this.http.get<CollectionDto<DataPointDto>>(
       this.api.queries.transactionsData(accountId),
       {
         params,
