@@ -4,9 +4,9 @@ import { AuthService } from './auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthGuard implements CanActivate {
-  readonly #authService = inject(AuthService);
+  private readonly authService = inject(AuthService);
 
   canActivate(): boolean {
-    return this.#authService.canActivateProtectedRoutes();
+    return this.authService.canActivateProtectedRoutes();
   }
 }

@@ -22,41 +22,45 @@ export interface UserDto {
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  readonly #logger = inject(Logger);
-  readonly #oAuthService = inject(OAuthService);
+  private readonly logger = inject(Logger);
+  private readonly oAuthService = inject(OAuthService);
 
-  isAuthenticated = signal(false);
-  user = computed(() => (this.isAuthenticated() ? this.#createUser() : null));
-  canActivateProtectedRoutes = computed(() => this.isAuthenticated());
+  private readonly _isAuthenticated = signal(false);
+
+  readonly isAuthenticated = this._isAuthenticated.asReadonly();
+  readonly user = computed(() =>
+    this.isAuthenticated() ? this.createUser() : null
+  );
+  readonly canActivateProtectedRoutes = computed(() => this.isAuthenticated());
 
   constructor() {
-    this.#oAuthService.events.subscribe(() =>
-      this.isAuthenticated.set(this.#oAuthService.hasValidAccessToken())
+    this.oAuthService.events.subscribe(() =>
+      this._isAuthenticated.set(this.oAuthService.hasValidAccessToken())
     );
 
-    this.#oAuthService.events
+    this.oAuthService.events
       .pipe(filter(e => ['token_received'].includes(e.type)))
-      .subscribe(() => this.#oAuthService.loadUserProfile());
+      .subscribe(() => this.oAuthService.loadUserProfile());
 
-    this.#oAuthService.events
+    this.oAuthService.events
       .pipe(filter(e => ['code_error'].includes(e.type)))
       .subscribe(() => this.signOut());
 
-    this.#oAuthService.setupAutomaticSilentRefresh();
-    this.isAuthenticated.set(this.#oAuthService.hasValidAccessToken());
+    this.oAuthService.setupAutomaticSilentRefresh();
+    this._isAuthenticated.set(this.oAuthService.hasValidAccessToken());
   }
 
   async runInitialLoginSequence(): Promise<boolean> {
     try {
-      return await this.#oAuthService.loadDiscoveryDocumentAndTryLogin();
+      return await this.oAuthService.loadDiscoveryDocumentAndTryLogin();
     } catch (e) {
-      this.#logger.error(e);
+      this.logger.error(e);
       return false;
     }
   }
 
-  #createUser(): UserDto | null {
-    const claims = this.#oAuthService.getIdentityClaims();
+  private createUser(): UserDto | null {
+    const claims = this.oAuthService.getIdentityClaims();
     return claims
       ? {
           id: claims['sub'],
@@ -72,10 +76,10 @@ export class AuthService {
   }
 
   signIn() {
-    this.#oAuthService.initLoginFlow();
+    this.oAuthService.initLoginFlow();
   }
 
   signOut() {
-    this.#oAuthService.logOut();
+    this.oAuthService.logOut();
   }
 }
