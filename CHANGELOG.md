@@ -1,3 +1,36 @@
+# [0.24.0](https://github.com/CycriLabs/eam-js/compare/0.23.0...0.24.0) (2025-07-15)
+
+### Bug Fixes
+
+- **components:** fix showing breadcrumbs for conditional rendering ([1f341be](https://github.com/CycriLabs/eam-js/commit/1f341be186ba76835767eefc839a14191b770012))
+- **projects:** show errors on view issue ([#75](https://github.com/CycriLabs/eam-js/issues/75)) ([6e7ea8c](https://github.com/CycriLabs/eam-js/commit/6e7ea8cb6b5de6edcee56c389e5e07823575a799))
+- **projects:** use query injection to handle missing entities ([#68](https://github.com/CycriLabs/eam-js/issues/68)) ([3148476](https://github.com/CycriLabs/eam-js/commit/3148476a554fd0554fbd9b6755026571a626fc87))
+
+### Features
+
+- **blog:** change post list to masonry style ([#94](https://github.com/CycriLabs/eam-js/issues/94)) ([e6f7ac2](https://github.com/CycriLabs/eam-js/commit/e6f7ac20e6219c7ce9f8a6f1cf6e02b9328e9601))
+- bump [@ag-grid](https://github.com/ag-grid)-\* to 34.0.0 ([f8a8a7d](https://github.com/CycriLabs/eam-js/commit/f8a8a7d2f37ce0579cf377740a6ba385c610a70c))
+- bump @ng-select/ng-select to 15.1.3 ([51e7422](https://github.com/CycriLabs/eam-js/commit/51e742233336eb5f2e5fce7630ac48348d0eca99))
+- bump @nx/\* to 21.2.1 ([fb9dcc4](https://github.com/CycriLabs/eam-js/commit/fb9dcc4dfaec3cf723ef510dff8e663857e37204))
+- bump @nx/\* to 21.2.3 ([64e56ed](https://github.com/CycriLabs/eam-js/commit/64e56ed9d2fba233b94e7935a4c76fcef08549e5))
+- bump @tanstack/angular-query-experimental to 5.81.2 ([adf1639](https://github.com/CycriLabs/eam-js/commit/adf16398d1b0fb5cef0cd350b7ac55f5177d9687))
+- bump @tanstack/angular-query-experimental to 5.83.0 ([b91668e](https://github.com/CycriLabs/eam-js/commit/b91668e35b849c61294484b98d435bf46f726610))
+- bump ag-grid-\* to 34.0.2 ([b980f12](https://github.com/CycriLabs/eam-js/commit/b980f126a9772d5207cae293de00250094103c26))
+- bump angular-oauth2-oidc to 20.0.2 ([9f95094](https://github.com/CycriLabs/eam-js/commit/9f950941380e73bca9e6cd5caea9f1a94931cb37))
+- bump gridstack to 12.2.2 ([584ac76](https://github.com/CycriLabs/eam-js/commit/584ac769fa863e9268adac206122395e16f47da8))
+- bump ngxtension to 5.1.0 ([f142e0c](https://github.com/CycriLabs/eam-js/commit/f142e0ccc96a2b0c2fbd29a5838d4fb1d7d3d8a4))
+- **comments:** add shared lib for comment display & creation ([ef9bd74](https://github.com/CycriLabs/eam-js/commit/ef9bd742060ec81d487cd312a6b5e01970578b34))
+- **components:** add additional types to label component ([c435658](https://github.com/CycriLabs/eam-js/commit/c435658c7ceabd1b9ad1c950403a116c48dc2123))
+- **core:** add store mixins for pagination & date-range ([0c34eba](https://github.com/CycriLabs/eam-js/commit/0c34ebacf3969d4f5eb113ba2ef11b2cc62c7c21))
+- **core:** expose quarter time helpers ([a5aebe9](https://github.com/CycriLabs/eam-js/commit/a5aebe9747ad5d914ad57cae0ef5cfae7532fb76))
+- **projects:** add link to recent issues list ([95c041f](https://github.com/CycriLabs/eam-js/commit/95c041f96d8bc71c50d2559f550a8b52b113dafa))
+- **projects:** show priority in issue view ([7e6290b](https://github.com/CycriLabs/eam-js/commit/7e6290bb6de089a93465602fd6a08c2b7b7b9e88))
+- **projets:** add comments support to issues ([#110](https://github.com/CycriLabs/eam-js/issues/110)) ([11009be](https://github.com/CycriLabs/eam-js/commit/11009bec778e4c6a44394a88327b38c0c64c3e25))
+- **styles:** convert scss constants to css variables ([5fa36b6](https://github.com/CycriLabs/eam-js/commit/5fa36b67e4412e01934c9d4a2d97376b6249b3c0))
+- **utilities:** adapt injectParam to use all route infos ([39d1a5d](https://github.com/CycriLabs/eam-js/commit/39d1a5d33425768561318cbcad07e8a2e20e3c31))
+- **utilities:** add param inject with non-null value ([38c4a2a](https://github.com/CycriLabs/eam-js/commit/38c4a2afc4bdf75fc737423a7615f8b1ba04f372))
+- **utilities:** expose linked query params ([c144270](https://github.com/CycriLabs/eam-js/commit/c14427015c14d545e6263175398c51355322449e))
+
 # [0.23.0](https://github.com/CycriLabs/eam-js/compare/0.22.0...0.23.0) (2025-06-19)
 
 ### Bug Fixes
