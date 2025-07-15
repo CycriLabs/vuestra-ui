@@ -8,7 +8,7 @@ RUN npm i --prefer-offline --no-audit --force
 RUN npx nx build eam-js --prod
 
 # Stage 2: copy dist of stage 1 to nginx dir
-FROM nginx:alpine
+FROM nginx:1-alpine-slim
 
 LABEL org.opencontainers.image.title="Enterprise Administration & Management - Frontend"
 LABEL org.opencontainers.image.description="Administrate and manage your enterprise employees/customers/projects/issues"
