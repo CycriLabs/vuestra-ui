@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { TransactionDto } from '@eam-js/finances/api';
 import { CreateReceiptTransactionFormComponent } from '../create-receipt-transaction-form/create-receipt-transaction-form.component';
 
 @Component({
@@ -10,13 +9,16 @@ import { CreateReceiptTransactionFormComponent } from '../create-receipt-transac
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateReceiptTransactionDialogComponent {
-  #dialogRef = inject(MatDialogRef<CreateReceiptTransactionDialogComponent>);
+  private readonly dialogRef =
+    inject<MatDialogRef<CreateReceiptTransactionDialogComponent, boolean>>(
+      MatDialogRef
+    );
 
-  onCreate(transaction: TransactionDto) {
-    this.#dialogRef.close(transaction);
+  onCreate() {
+    this.dialogRef.close(true);
   }
 
   onDiscard() {
-    this.#dialogRef.close();
+    this.dialogRef.close(false);
   }
 }

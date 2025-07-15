@@ -119,7 +119,7 @@ export class AccountDetailsComponent {
       })
       .afterClosed()
       .pipe(truthy())
-      .subscribe(() => this.data.reload());
+      .subscribe(() => this.refresh());
   }
 
   addReceipt() {
@@ -132,7 +132,8 @@ export class AccountDetailsComponent {
         }
       )
       .afterClosed()
-      .subscribe(() => this.data.reload());
+      .pipe(truthy())
+      .subscribe(() => this.refresh());
   }
 
   refresh() {

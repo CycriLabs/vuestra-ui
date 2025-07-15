@@ -63,17 +63,20 @@ export interface CreateTransactionDialogData {
   providers: [provideNativeDateAdapter()],
 })
 export class CreateTransactionDialogComponent {
-  #accountsService = inject(AccountsApiService);
-  #categoriesService = inject(CategoriesApiService);
-  #service = inject(AccountTransactionsApiService);
-  #dialogRef = inject(MatDialogRef<CreateTransactionDialogComponent, boolean>);
-  #data = inject<CreateTransactionDialogData>(MAT_DIALOG_DATA);
+  private readonly accountsService = inject(AccountsApiService);
+  private readonly categoriesService = inject(CategoriesApiService);
+  private readonly service = inject(AccountTransactionsApiService);
+  private readonly dialogRef =
+    inject<MatDialogRef<CreateTransactionDialogComponent, boolean>>(
+      MatDialogRef
+    );
+  private readonly data = inject<CreateTransactionDialogData>(MAT_DIALOG_DATA);
 
   accountLoader: DataLoader<AccountDto> = params =>
-    this.#accountsService.read(params);
+    this.accountsService.read(params);
 
   categoryLoader: DataLoader<CategoryDto> = params =>
-    this.#categoriesService.read(params);
+    this.categoriesService.read(params);
 
   typeOptions = Object.values(TransactionType).map(type => ({
     value: type,
@@ -110,9 +113,9 @@ export class CreateTransactionDialogComponent {
 
   constructor() {
     effect(() => {
-      if (this.#data) {
+      if (this.data) {
         this.formGroup.patchValue({
-          account: this.#data.entity,
+          account: this.data.entity,
         });
       }
     });
@@ -125,7 +128,7 @@ export class CreateTransactionDialogComponent {
       return;
     }
 
-    this.#service
+    this.service
       .create(
         account.id,
         createPayload({
@@ -134,10 +137,10 @@ export class CreateTransactionDialogComponent {
           categoryId: payload.category?.id ?? null,
         })
       )
-      .subscribe(() => this.#dialogRef.close(true));
+      .subscribe(() => this.dialogRef.close(true));
   }
 
   onCancel() {
-    this.#dialogRef.close(false);
+    this.dialogRef.close(false);
   }
 }
