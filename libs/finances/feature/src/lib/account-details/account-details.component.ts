@@ -75,10 +75,13 @@ export class AccountDetailsComponent {
   protected readonly transactionUpdater = () => this.store.reload();
 
   data = rxResource({
-    params: () => ({
-      id: this.selectedAccountId(),
-      range: this.range(),
-    }),
+    params: () =>
+      this.selectedAccountId()
+        ? {
+            id: this.selectedAccountId(),
+            range: this.range(),
+          }
+        : undefined,
     stream: ({ params }) =>
       this.service.read(
         params.id,

@@ -41,6 +41,7 @@ export class AccountDetailsStore extends Pagination(DateRange(BaseStore)) {
           { $skip: this.offset(), $top: this.pageSize() }
         )
       ),
+    enabled: !!this.accountsStore.selectedEntityId(),
   }));
 
   readonly entities = computed(() => this.transactions.data()?.data || []);
