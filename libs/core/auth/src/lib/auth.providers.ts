@@ -1,40 +1,57 @@
 import {
   EnvironmentProviders,
-  makeEnvironmentProviders,
   inject,
+  makeEnvironmentProviders,
   provideAppInitializer,
 } from '@angular/core';
 import {
   ENVIRONMENT_CONFIG,
   EnvironmentConfig,
 } from '@eam-js/core/environment-config';
-import { AuthConfig, provideOAuthClient } from 'angular-oauth2-oidc';
-import { authCodeFlowConfig } from './auth-config';
-import { authModuleConfig } from './auth-module-config';
+import { HttpConfiguration } from '@eam-js/core/http';
+import {
+  AuthConfig,
+  OAuthModuleConfig,
+  provideOAuthClient,
+} from 'angular-oauth2-oidc';
+import {
+  AuthConfigOptions,
+  createAuthConfig,
+  createAuthModuleConfig,
+} from './auth-config-creator';
 import { AuthService } from './auth.service';
 
 export function authAppInitializerFactory(
-  authService: AuthService
+  authService: AuthService,
+  config?: Partial<AuthConfigOptions> | null | undefined
 ): () => Promise<unknown> {
-  return () => authService.runInitialLoginSequence();
+  return () => authService.runInitialLoginSequence(config?.forceLogin);
 }
 
 export function provideAuth(
-  config?: Partial<AuthConfig> | null | undefined
+  config?: Partial<AuthConfigOptions> | null | undefined
 ): EnvironmentProviders {
   return makeEnvironmentProviders([
     provideAppInitializer(() => {
-      const initializerFn = authAppInitializerFactory(inject(AuthService));
+      const initializerFn = authAppInitializerFactory(
+        inject(AuthService),
+        config
+      );
       return initializerFn();
     }),
     {
       provide: AuthConfig,
       useFactory: (environmentConfig: EnvironmentConfig) =>
-        Object.assign({}, authCodeFlowConfig, config, {
-          issuer: environmentConfig.authUrl,
-        }),
+        createAuthConfig(
+          Object.assign({}, config, { issuer: environmentConfig.authUrl })
+        ),
       deps: [ENVIRONMENT_CONFIG],
     },
-    provideOAuthClient(authModuleConfig),
+    provideOAuthClient(),
+    {
+      provide: OAuthModuleConfig,
+      deps: [HttpConfiguration],
+      useFactory: createAuthModuleConfig,
+    },
   ]);
 }

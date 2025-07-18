@@ -50,12 +50,14 @@ export class AuthService {
     this._isAuthenticated.set(this.oAuthService.hasValidAccessToken());
   }
 
-  async runInitialLoginSequence(): Promise<boolean> {
+  async runInitialLoginSequence(forceLogin = false): Promise<boolean> {
     try {
-      return await this.oAuthService.loadDiscoveryDocumentAndTryLogin();
+      return forceLogin
+        ? await this.oAuthService.loadDiscoveryDocumentAndLogin()
+        : await this.oAuthService.loadDiscoveryDocumentAndTryLogin();
     } catch (e) {
       this.logger.error(e);
-      return false;
+      return Promise.resolve(false);
     }
   }
 

@@ -46,7 +46,11 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
     details: !environment.production,
   }),
   provideCore(),
-  provideAuth(),
+  provideAuth({
+    clientId: 'eam-js',
+    realm: 'default',
+    forceLogin: false,
+  }),
   provideI18n({
     config: {
       availableLangs: ['en', 'de'],
