@@ -7,17 +7,23 @@ import {
   trigger,
   useAnimation,
 } from '@angular/animations';
+import { CdkDragMove, DragDropModule } from '@angular/cdk/drag-drop';
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
   DOCUMENT,
-  ElementRef,
   inject,
   input,
   OnDestroy,
   Renderer2,
+  signal,
 } from '@angular/core';
+import { WINDOW } from '@eam-js/core';
+
+const defaultHeight = 400;
+const defaultWidth = 400;
 
 const showAnimation = animation([
   style({ transform: '{{transform}}', opacity: 0 }),
@@ -31,8 +37,36 @@ const hideAnimation = animation([
 export type SidePanelPosition = 'left' | 'right' | 'top' | 'bottom';
 
 @Component({
+  imports: [DragDropModule],
   selector: 'eamx-side-panel',
-  templateUrl: './side-panel.component.html',
+  template: `
+    @if (opened()) {
+      <div class="eamx-side-panel-container position-absolute">
+        <div
+          class="resizer"
+          cdkDrag
+          (cdkDragMoved)="onDragMoved($event)"
+          [class]="locationClass()"
+          [style]="resizerStyle()"
+        ></div>
+        <div
+          class="side-panel position-absolute overflow-auto"
+          [class]="locationClass()"
+          [style]="panelStyle()"
+          [@state]="{
+            value: 'visible',
+            params: {
+              transform: transformOptions(),
+              transition: transitionOptions(),
+            },
+          }"
+          (@state.start)="onAnimationStart($event)"
+        >
+          <ng-content />
+        </div>
+      </div>
+    }
+  `,
   styleUrl: './side-panel.component.scss',
   animations: [
     trigger('state', [
@@ -43,15 +77,18 @@ export type SidePanelPosition = 'left' | 'right' | 'top' | 'bottom';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SidePanelComponent implements OnDestroy {
-  appendTo = input<string>('body');
-  position = input<SidePanelPosition>('left');
-  opened = input(false, { transform: val => !!val });
+  readonly appendTo = input<string>('body');
+  readonly position = input<SidePanelPosition>('left');
+  readonly opened = input(false, { transform: booleanAttribute });
 
-  document = inject(DOCUMENT);
-  el = inject(ElementRef);
-  renderer = inject(Renderer2);
+  private readonly window = inject(WINDOW);
+  private readonly document = inject(DOCUMENT);
+  private readonly renderer = inject(Renderer2);
 
-  transformOptions = computed(() => {
+  protected readonly currentHeight = signal(defaultHeight);
+  protected readonly currentWidth = signal(defaultWidth);
+
+  protected readonly transformOptions = computed(() => {
     switch (this.position()) {
       case 'left':
         return 'translate3d(-100%, 0px, 0px)';
@@ -65,9 +102,33 @@ export class SidePanelComponent implements OnDestroy {
         return 'translate3d(-100%, 0px, 0px)';
     }
   });
-  transitionOptions = computed(() => '150ms cubic-bezier(0, 0, 0.2, 1)');
+  protected readonly transitionOptions = computed(
+    () => '150ms cubic-bezier(0, 0, 0.2, 1)'
+  );
+  protected readonly locationClass = computed(() => ({
+    left: this.position() === 'left',
+    right: this.position() === 'right',
+    top: this.position() === 'top',
+    bottom: this.position() === 'bottom',
+  }));
+  protected readonly resizerStyle = computed(() => ({
+    right: this.position() === 'right' ? `${this.currentWidth()}px` : null,
+    left: this.position() === 'left' ? `${this.currentWidth()}px` : null,
+    top: this.position() === 'top' ? `${this.currentHeight()}px` : null,
+    bottom: this.position() === 'bottom' ? `${this.currentHeight()}px` : null,
+  }));
+  protected readonly panelStyle = computed(() => ({
+    width:
+      this.position() === 'left' || this.position() === 'right'
+        ? `${this.currentWidth()}px`
+        : null,
+    height:
+      this.position() === 'top' || this.position() === 'bottom'
+        ? `${this.currentHeight()}px`
+        : null,
+  }));
 
-  container: HTMLDivElement | null = null;
+  private container: HTMLDivElement | null = null;
 
   ngOnDestroy() {
     this.removeContainer();
@@ -95,5 +156,27 @@ export class SidePanelComponent implements OnDestroy {
     const element =
       this.document.getElementById(this.appendTo()) || this.document.body;
     this.renderer.removeChild(element, this.container);
+  }
+
+  onDragMoved(event: CdkDragMove) {
+    if (this.position() === 'right' || this.position() === 'left') {
+      const innerWidth = this.window.innerWidth;
+      const width =
+        this.position() === 'right'
+          ? Math.max(innerWidth - event.pointerPosition.x, defaultWidth)
+          : Math.max(event.pointerPosition.x, defaultWidth);
+      this.currentWidth.set(Math.min(width, innerWidth));
+    } else if (this.position() === 'bottom' || this.position() === 'top') {
+      const innerHeight = this.window.innerHeight;
+      const height =
+        this.position() === 'bottom'
+          ? Math.max(innerHeight - event.pointerPosition.y, defaultHeight)
+          : Math.max(event.pointerPosition.y, defaultHeight);
+      this.currentHeight.set(Math.min(height, innerHeight));
+    }
+
+    // Reset transform so the resizer stays positioned at the sidebar edge
+    const element = event.source.element.nativeElement;
+    element.style.transform = 'none';
   }
 }
