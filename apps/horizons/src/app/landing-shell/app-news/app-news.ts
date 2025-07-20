@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import News from '../../../../public/data/news.json';
-import { IconComponent } from './icon.ng';
+import { IconComponent } from '../icon';
 
 @Component({
   imports: [IconComponent],
@@ -19,9 +19,8 @@ import { IconComponent } from './icon.ng';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppNews {
-  isNewsActive = signal(true);
-
-  announcement = News;
+  protected readonly isNewsActive = signal(true);
+  protected readonly announcement = News;
 
   hideNews() {
     this.isNewsActive.set(false);

@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   selector: 'eamx-icon',
   template: `
     <span class="material-icons mat-icon">
-      <ng-content></ng-content>
+      <ng-content />
     </span>
   `,
   styles: [
