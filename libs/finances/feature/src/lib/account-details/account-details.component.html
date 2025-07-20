@@ -67,7 +67,6 @@
     @if (selectedTransaction()) {
       <transaction-details
         class="d-block"
-        [style.width.px]="400"
         [accounts]="accounts()"
         [transaction]="selectedTransaction()!"
         [transactionUpdate]="transactionUpdater"
