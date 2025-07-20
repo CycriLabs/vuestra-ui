@@ -6,32 +6,49 @@ import {
   computed,
   input,
 } from '@angular/core';
+import { MatIcon } from '@angular/material/icon';
+
+export type AvatarShape = 'square' | 'circle';
+export type AvatarSize = 's' | 'm' | 'l' | 'xl';
 
 @Component({
-  imports: [NgClass, NgStyle],
+  imports: [NgClass, NgStyle, MatIcon],
   selector: 'eamx-avatar',
-  templateUrl: 'avatar.component.html',
+  template: `
+    <div [ngClass]="containerClasses()" [ngStyle]="style()" [style]="styles()">
+      @if (label()) {
+        <span class="avatar-text">
+          {{ displayLabel() }}
+        </span>
+      } @else if (icon()) {
+        <mat-icon>{{ icon() }}</mat-icon>
+        <!-- <span [ngClass]="['avatar-icon', icon()]"></span> -->
+      } @else if (image()) {
+        <img [src]="image()" [attr.alt]="ariaLabel()" />
+      }
+    </div>
+  `,
   styleUrls: ['avatar.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'eamx-avatar' },
+  host: { class: 'd-inline-block eamx-avatar' },
 })
 export class AvatarComponent {
-  label = input<string | undefined>();
-  shortLabel = input(false, { transform: booleanAttribute });
-  icon = input<string | undefined>();
-  image = input<string | undefined>();
-  size = input<'s' | 'm' | 'l' | 'xl'>('m');
-  shape = input<'square' | 'circle'>('square');
-  color = input<string | undefined>();
-  style = input<{ [klass: string]: unknown } | null | undefined>();
-  styleClass = input<string>('');
+  readonly label = input<string | undefined>();
+  readonly shortLabel = input(false, { transform: booleanAttribute });
+  readonly icon = input<string | undefined>();
+  readonly image = input<string | undefined>();
+  readonly size = input<'s' | 'm' | 'l' | 'xl'>('m');
+  readonly shape = input<'square' | 'circle'>('square');
+  readonly color = input<string | undefined>();
+  readonly style = input<{ [klass: string]: unknown } | null | undefined>();
+  readonly ariaLabel = input<string | undefined>();
 
-  displayLabel = computed(() =>
+  protected readonly displayLabel = computed(() =>
     this.shortLabel() && this.label()
       ? this.label()?.charAt(0).toLocaleUpperCase()
       : this.label()
   );
-  containerClasses = computed(() => ({
+  protected readonly containerClasses = computed(() => ({
     avatar: true,
     'avatar-image': this.image() != null,
     'avatar-circle': this.shape() === 'circle',
@@ -39,7 +56,7 @@ export class AvatarComponent {
     'avatar-l': this.size() === 'l',
     'avatar-xl': this.size() === 'xl',
   }));
-  styles = computed(() =>
+  protected readonly styles = computed(() =>
     this.color()
       ? `background-color: color-mix(in srgb, ${this.color()} 5%, white); border-color: color-mix(in srgb, ${this.color()} 30%, white); color: ${this.color()};`
       : ''
