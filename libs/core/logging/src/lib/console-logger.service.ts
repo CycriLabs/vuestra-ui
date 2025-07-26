@@ -4,32 +4,28 @@ import { defaultConfig, LoggingConfiguration } from './configuration';
 import { Logger } from './logger';
 import { LoggingLevel } from './logging-level';
 
+export const COLORS = {
+  [LoggingLevel.TRACE]: 'blue',
+  [LoggingLevel.DEBUG]: 'teal',
+  [LoggingLevel.INFO]: 'gray',
+  [LoggingLevel.WARN]: 'orange',
+  [LoggingLevel.ERROR]: 'red',
+  [LoggingLevel.OFF]: 'black',
+} as const;
+
+function getColor(level: LoggingLevel): string {
+  return COLORS[level] || COLORS[LoggingLevel.OFF];
+}
+
 @Injectable()
 export class ConsoleLogger extends Logger {
-  readonly currentDateFactory = inject(CURRENT_DATE_FACTORY);
-  readonly globalOptions = inject(LoggingConfiguration, {
+  private readonly currentDateFactory = inject(CURRENT_DATE_FACTORY);
+  private readonly globalOptions = inject(LoggingConfiguration, {
     optional: true,
   });
 
   private readonly clientLogLevel: LoggingLevel;
   private readonly options: LoggingConfiguration;
-
-  private static getColor(level: LoggingLevel): string {
-    switch (level) {
-      case LoggingLevel.trace:
-        return 'blue';
-      case LoggingLevel.debug:
-        return 'teal';
-      case LoggingLevel.info:
-        return 'gray';
-      case LoggingLevel.warn:
-      case LoggingLevel.error:
-        return 'red';
-      case LoggingLevel.off:
-      default:
-        return 'black';
-    }
-  }
 
   constructor() {
     super();
@@ -39,23 +35,23 @@ export class ConsoleLogger extends Logger {
   }
 
   trace(message: unknown, ...additional: unknown[]): void {
-    this.log(LoggingLevel.trace, message, additional);
+    this.log(LoggingLevel.TRACE, message, additional);
   }
 
   debug(message: unknown, ...additional: unknown[]): void {
-    this.log(LoggingLevel.debug, message, additional);
+    this.log(LoggingLevel.DEBUG, message, additional);
   }
 
   info(message: unknown, ...additional: unknown[]): void {
-    this.log(LoggingLevel.info, message, additional);
+    this.log(LoggingLevel.INFO, message, additional);
   }
 
   warn(message: unknown, ...additional: unknown[]): void {
-    this.log(LoggingLevel.warn, message, additional);
+    this.log(LoggingLevel.WARN, message, additional);
   }
 
   error(message: unknown, ...additional: unknown[]): void {
-    this.log(LoggingLevel.error, message, additional);
+    this.log(LoggingLevel.ERROR, message, additional);
   }
 
   private log(
@@ -76,7 +72,7 @@ export class ConsoleLogger extends Logger {
       }
     }
 
-    const color = ConsoleLogger.getColor(level);
+    const color = getColor(level);
     console.log(
       `%c${this.createTimestamp()} [${LoggingLevel[level]}]`,
       `color:${color}`,

@@ -1,11 +1,11 @@
 import { LoggingLevel } from './logging-level';
 
 export class LoggingConfiguration {
-  level = LoggingLevel.error;
+  level = LoggingLevel.ERROR;
   details = false;
 }
 
 export const defaultConfig: LoggingConfiguration = {
-  level: LoggingLevel.error,
+  level: LoggingLevel.ERROR,
   details: false,
 };

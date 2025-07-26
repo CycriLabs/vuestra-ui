@@ -12,7 +12,7 @@ import {
     {
       provide: LoggingConfiguration,
       useValue: {
-        level: LoggingLevel.trace,
+        level: LoggingLevel.TRACE,
         details: true,
       },
     },

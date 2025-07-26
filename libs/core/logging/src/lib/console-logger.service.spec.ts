@@ -21,7 +21,7 @@ describe('ConsoleLogger', () => {
     TestBed.configureTestingModule({
       providers: [
         provideLogging({
-          level: LoggingLevel.debug,
+          level: LoggingLevel.DEBUG,
           details: true,
         }),
         {

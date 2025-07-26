@@ -16,7 +16,7 @@ describe('MemoryLogger', () => {
         {
           provide: LoggingConfiguration,
           useValue: {
-            level: LoggingLevel.debug,
+            level: LoggingLevel.DEBUG,
             details: true,
           },
         },

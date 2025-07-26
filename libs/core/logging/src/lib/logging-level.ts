@@ -1,8 +1,8 @@
 export enum LoggingLevel {
-  trace,
-  debug,
-  info,
-  warn,
-  error,
-  off,
+  TRACE,
+  DEBUG,
+  INFO,
+  WARN,
+  ERROR,
+  OFF,
 }

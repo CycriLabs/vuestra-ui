@@ -50,7 +50,7 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
   {
     provide: LoggingConfiguration,
     useFactory: (config: EnvironmentConfig) => ({
-      level: config.loggerLevel || LoggingLevel.trace,
+      level: config.loggerLevel || LoggingLevel.TRACE,
       details: config.loggerDetails || false,
     }),
     deps: [ENVIRONMENT_CONFIG],

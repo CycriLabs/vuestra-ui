@@ -28,24 +28,24 @@ export class MemoryLogger extends Logger {
     this.clientLogLevel = this.options.level;
   }
 
-  error(message: unknown, ...additional: unknown[]): void {
-    this.log('error', LoggingLevel.error, message, additional);
-  }
-
-  warn(message: unknown, ...additional: unknown[]): void {
-    this.log('warn', LoggingLevel.warn, message, additional);
+  trace(message: unknown, ...additional: unknown[]) {
+    this.log('trace', LoggingLevel.TRACE, message, additional);
   }
 
   debug(message: unknown, ...additional: unknown[]) {
-    this.log('debug', LoggingLevel.debug, message, additional);
+    this.log('debug', LoggingLevel.DEBUG, message, additional);
   }
 
   info(message: unknown, ...additional: unknown[]) {
-    this.log('info', LoggingLevel.info, message, additional);
+    this.log('info', LoggingLevel.INFO, message, additional);
   }
 
-  trace(message: unknown, ...additional: unknown[]) {
-    this.log('trace', LoggingLevel.trace, message, additional);
+  warn(message: unknown, ...additional: unknown[]): void {
+    this.log('warn', LoggingLevel.WARN, message, additional);
+  }
+
+  error(message: unknown, ...additional: unknown[]): void {
+    this.log('error', LoggingLevel.ERROR, message, additional);
   }
 
   get(memory: LoggerMemory) {
