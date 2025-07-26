@@ -17,10 +17,17 @@ import {
 import { provideToast } from '@eam-js/components/toast';
 import { AppTitleStrategy, provideCore } from '@eam-js/core';
 import { provideAuth } from '@eam-js/core/auth';
-import { ENVIRONMENT_CONFIG } from '@eam-js/core/environment-config';
+import {
+  ENVIRONMENT_CONFIG,
+  EnvironmentConfig,
+} from '@eam-js/core/environment-config';
 import { API_URL, BATCHES_URL } from '@eam-js/core/http';
 import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
-import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
+import {
+  LoggingConfiguration,
+  LoggingLevel,
+  provideLogging,
+} from '@eam-js/core/logging';
 import { appRoutes } from './app.routes';
 
 // check if the user prefers reduced motion and disable animations accordingly
@@ -39,11 +46,15 @@ if (!prefersReducedMotion) {
 export const appProviders: Array<Provider | EnvironmentProviders> = [
   provideZonelessChangeDetection(),
   animationsProvider,
-  provideLogging({
-    // TODO: should be set via config
-    level: LoggingLevel.trace,
-    details: true,
-  }),
+  provideLogging(),
+  {
+    provide: LoggingConfiguration,
+    useFactory: (config: EnvironmentConfig) => ({
+      level: config.loggerLevel || LoggingLevel.trace,
+      details: config.loggerDetails || false,
+    }),
+    deps: [ENVIRONMENT_CONFIG],
+  },
   provideCore(),
   provideAuth({
     clientId: 'eam-js',
