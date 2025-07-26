@@ -7,6 +7,10 @@ export class AuthGuard implements CanActivate {
   private readonly authService = inject(AuthService);
 
   canActivate(): boolean {
-    return this.authService.canActivateProtectedRoutes();
+    const canActivate = this.authService.canActivateProtectedRoutes();
+    if (!canActivate) {
+      this.authService.runInitialLoginSequence(true);
+    }
+    return canActivate;
   }
 }
