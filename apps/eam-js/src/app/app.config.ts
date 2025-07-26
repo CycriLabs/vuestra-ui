@@ -21,7 +21,6 @@ import { ENVIRONMENT_CONFIG } from '@eam-js/core/environment-config';
 import { API_URL, BATCHES_URL } from '@eam-js/core/http';
 import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
 import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
-import { environment } from '../environments/environment';
 import { appRoutes } from './app.routes';
 
 // check if the user prefers reduced motion and disable animations accordingly
@@ -43,7 +42,7 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
   provideLogging({
     // TODO: should be set via config
     level: LoggingLevel.trace,
-    details: !environment.production,
+    details: true,
   }),
   provideCore(),
   provideAuth({

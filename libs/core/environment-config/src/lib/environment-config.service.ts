@@ -1,6 +1,6 @@
 import { EnvironmentConfig } from './environment-config';
 
-const CONFIG_URL = 'assets/config.json';
+const CONFIG_URL = 'config.json';
 
 export class EnvironmentConfigService {
   static async fetch(url = CONFIG_URL): Promise<EnvironmentConfig> {

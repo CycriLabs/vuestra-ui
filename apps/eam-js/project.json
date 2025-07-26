@@ -15,7 +15,12 @@
         "polyfills": [],
         "tsConfig": "apps/eam-js/tsconfig.app.json",
         "inlineStyleLanguage": "scss",
-        "assets": ["apps/eam-js/src/favicon.ico", "apps/eam-js/src/assets"],
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/eam-js/public"
+          }
+        ],
         "styles": [
           {
             "input": "node_modules/modern-normalize/modern-normalize.css",
@@ -57,12 +62,6 @@
       },
       "configurations": {
         "production": {
-          "fileReplacements": [
-            {
-              "replace": "apps/eam-js/src/environments/environment.ts",
-              "with": "apps/eam-js/src/environments/environment.prod.ts"
-            }
-          ],
           "budgets": [
             {
               "type": "bundle",

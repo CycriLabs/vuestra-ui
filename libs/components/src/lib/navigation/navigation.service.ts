@@ -17,7 +17,7 @@ import {
   NavigationViews,
 } from './navigation.model';
 
-export const DEFAULT_NAVIGATION_PATH = 'assets/navigation.json';
+export const DEFAULT_NAVIGATION_PATH = 'navigation.json';
 export const NAVIGATION_PATH = new InjectionToken<string>(
   '[@eam-js/components/navigation] NavigationPath',
   {
