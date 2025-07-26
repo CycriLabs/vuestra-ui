@@ -1,4 +1,5 @@
 import { DataRoutes } from '@eam-js/core';
+import { AuthGuard } from '@eam-js/core/auth';
 
 export const appRoutes: DataRoutes = [
   {
@@ -15,21 +16,25 @@ export const appRoutes: DataRoutes = [
     path: 'finances',
     loadChildren: () => import('@eam-js/finances/feature'),
     title: 'Finances',
+    canActivate: [AuthGuard],
   },
   {
     path: 'projects',
     loadChildren: () => import('@eam-js/projects/feature-shell'),
     title: 'Projects',
+    canActivate: [AuthGuard],
   },
   {
     path: 'settings',
     loadChildren: () => import('@eam-js/settings/feature-shell'),
     title: 'Settings',
+    canActivate: [AuthGuard],
   },
   {
     path: 'users',
     loadChildren: () => import('@eam-js/users/feature-shell'),
     title: 'Users',
+    canActivate: [AuthGuard],
   },
   {
     path: 'error',
@@ -44,8 +49,6 @@ export const appRoutes: DataRoutes = [
   {
     path: '**',
     loadComponent: () => import('./not-found/not-found.component'),
-    data: {
-      title: '404 Not Found',
-    },
+    title: '404 Not Found',
   },
 ];
