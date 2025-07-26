@@ -1,0 +1,38 @@
+import { DataRoutes } from '@eam-js/core';
+
+export const componentRoutes: DataRoutes = [
+  {
+    path: 'avatar',
+    loadComponent: () =>
+      import('../documentation/avatar-docs/avatar-docs').then(
+        m => m.AvatarDocs
+      ),
+    title: 'Avatar',
+  },
+  {
+    path: 'avatar-group',
+    loadComponent: () =>
+      import('../documentation/avatar-group-docs/avatar-group-docs').then(
+        m => m.AvatarGroupDocs
+      ),
+    title: 'Avatar Group',
+  },
+  {
+    path: 'empty-state',
+    loadComponent: () =>
+      import('../documentation/empty-state-docs/empty-state-docs').then(
+        m => m.EmptyStateDocs
+      ),
+    title: 'Empty State',
+  },
+];
+
+export const routes = [
+  {
+    path: '',
+    loadComponent: () =>
+      import('./documentation-shell').then(m => m.DocumentationShell),
+    title: 'Documentation',
+    children: componentRoutes,
+  },
+] as DataRoutes;

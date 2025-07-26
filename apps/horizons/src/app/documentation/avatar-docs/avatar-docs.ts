@@ -7,41 +7,32 @@ import {
   AvatarSize,
 } from '@eam-js/components/avatar';
 import { map } from 'rxjs';
-import { DemoSection } from '../../../components/demo-section';
+import { DemoControls, DemoSection } from '../../../components/demo-section';
 
 @Component({
-  imports: [ReactiveFormsModule, AvatarComponent, DemoSection],
+  imports: [ReactiveFormsModule, AvatarComponent, DemoSection, DemoControls],
   template: `
     <div class="demo-container d-flex flex-column gap-3">
       <h2>Avatar Component</h2>
       <p>
-        The AvatarComponent allows you to display a single avatar with a
-        customizable label, color, shape, and size.
+        The <code>eamx-avatar</code> component allows you to display a single
+        avatar with a customizable label, color, shape, and size.
       </p>
 
       <demo-section title="Basic Usage" id="basic-usage">
-        <div ngProjectAs="demo">
-          <eamx-avatar
-            label="John Doe"
-            color="#3b82f6"
-            shape="circle"
-            size="m"
-          />
-        </div>
+        <eamx-avatar label="John Doe" color="#3b82f6" shape="circle" size="m" />
       </demo-section>
 
       <demo-section title="Label" id="label">
-        <div ngProjectAs="demo">
-          <eamx-avatar
-            [label]="label()"
-            [shortLabel]="shortLabel()"
-            color="#3b82f6"
-            shape="circle"
-            size="m"
-          />
-        </div>
+        <eamx-avatar
+          [label]="label()"
+          [shortLabel]="shortLabel()"
+          color="#3b82f6"
+          shape="circle"
+          size="m"
+        />
 
-        <div ngProjectAs="controls">
+        <ng-template demo-controls>
           <form [formGroup]="options">
             <label>
               Label:
@@ -52,20 +43,13 @@ import { DemoSection } from '../../../components/demo-section';
               <input type="checkbox" formControlName="shortLabel" />
             </label>
           </form>
-        </div>
+        </ng-template>
       </demo-section>
 
       <demo-section title="Sizes" id="sizes">
-        <div ngProjectAs="demo">
-          <eamx-avatar
-            label="A"
-            color="#3b82f6"
-            shape="circle"
-            [size]="size()"
-          />
-        </div>
+        <eamx-avatar label="A" color="#3b82f6" shape="circle" [size]="size()" />
 
-        <div ngProjectAs="controls">
+        <ng-template demo-controls>
           <form [formGroup]="options">
             <label>
               Size:
@@ -77,15 +61,13 @@ import { DemoSection } from '../../../components/demo-section';
               </select>
             </label>
           </form>
-        </div>
+        </ng-template>
       </demo-section>
 
       <demo-section title="Shape" id="shape">
-        <div ngProjectAs="demo">
-          <eamx-avatar label="A" color="#ff0000" [shape]="shape()" size="m" />
-        </div>
+        <eamx-avatar label="A" color="#ff0000" [shape]="shape()" size="m" />
 
-        <div ngProjectAs="controls">
+        <ng-template demo-controls>
           <form [formGroup]="options">
             <label>
               Shape:
@@ -95,73 +77,65 @@ import { DemoSection } from '../../../components/demo-section';
               </select>
             </label>
           </form>
-        </div>
+        </ng-template>
       </demo-section>
 
       <demo-section title="Color" id="color">
-        <div ngProjectAs="demo">
-          <eamx-avatar
-            label="Colored"
-            [color]="color()"
-            shape="circle"
-            size="m"
-          />
-        </div>
+        <eamx-avatar
+          label="Colored"
+          [color]="color()"
+          shape="circle"
+          size="m"
+        />
 
-        <div ngProjectAs="controls">
+        <ng-template demo-controls>
           <form [formGroup]="options">
             <label>
               Color:
               <input type="color" formControlName="color" />
             </label>
           </form>
-        </div>
+        </ng-template>
       </demo-section>
 
       <demo-section title="Icon & Image" id="icon-image">
-        <div ngProjectAs="demo">
-          <eamx-avatar
-            class="mr-3"
-            icon="person"
-            color="#3b82f6"
-            shape="circle"
-            size="m"
-          />
-          <eamx-avatar
-            image="https://api.dicebear.com/9.x/bottts/svg"
-            color="#3b82f6"
-            shape="circle"
-            size="m"
-          />
-        </div>
+        <eamx-avatar
+          class="mr-3"
+          icon="person"
+          color="#3b82f6"
+          shape="circle"
+          size="m"
+        />
+        <eamx-avatar
+          image="https://api.dicebear.com/9.x/bottts/svg"
+          color="#3b82f6"
+          shape="circle"
+          size="m"
+        />
       </demo-section>
 
       <demo-section title="Custom Styles" id="custom-styles">
-        <div ngProjectAs="demo">
-          <eamx-avatar
-            label="Styled"
-            color="#f97316"
-            shape="circle"
-            size="m"
-            [style]="{
-              border: '2px solid #f97316',
-            }"
-          />
-        </div>
+        <eamx-avatar
+          label="Styled"
+          color="#f97316"
+          shape="circle"
+          size="m"
+          [style]="{
+            border: '2px solid #f97316',
+          }"
+        />
       </demo-section>
 
       <demo-section title="Sink" id="sink">
-        <div ngProjectAs="demo">
-          <eamx-avatar
-            [label]="label()"
-            [shortLabel]="shortLabel()"
-            [color]="color()"
-            [shape]="shape()"
-            [size]="size()"
-          />
-        </div>
+        <eamx-avatar
+          [label]="label()"
+          [shortLabel]="shortLabel()"
+          [color]="color()"
+          [shape]="shape()"
+          [size]="size()"
+        />
 
-        <div ngProjectAs="controls">
+        <ng-template demo-controls>
           <form [formGroup]="options">
             <label>
               Label:
@@ -192,7 +166,7 @@ import { DemoSection } from '../../../components/demo-section';
               <input type="color" formControlName="color" />
             </label>
           </form>
-        </div>
+        </ng-template>
       </demo-section>
 
       <demo-section title="API Reference" id="api-reference">
@@ -297,7 +271,7 @@ import { DemoSection } from '../../../components/demo-section';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Avatar {
+export class AvatarDocs {
   private readonly labelControl = new FormControl('John Doe');
   private readonly shortLabelControl = new FormControl(false);
   private readonly sizeControl = new FormControl('m' as AvatarSize);

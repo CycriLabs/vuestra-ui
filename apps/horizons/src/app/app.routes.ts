@@ -8,24 +8,7 @@ export const appRoutes: Routes = [
     children: [
       {
         path: 'documentation',
-        loadComponent: () =>
-          import('./documentation-shell/documentation-shell').then(
-            m => m.DocumentationShell
-          ),
-        children: [
-          {
-            path: 'avatar',
-            loadComponent: () =>
-              import('./documentation/avatar/avatar').then(m => m.Avatar),
-          },
-          {
-            path: 'avatar-group',
-            loadComponent: () =>
-              import('./documentation/avatar-group/avatar-group').then(
-                m => m.AvatarGroup
-              ),
-          },
-        ],
+        loadChildren: () => import('./documentation-shell'),
       },
       {
         path: '',

@@ -1,28 +1,35 @@
 import { CdkDrag, CdkDragMove } from '@angular/cdk/drag-drop';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  contentChild,
+  Directive,
   input,
   linkedSignal,
+  TemplateRef,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+@Directive({ selector: '[demo-controls], [demoControls]' })
+export class DemoControls {}
+
 @Component({
   selector: 'demo-section',
-  imports: [CdkDrag, RouterLink],
+  imports: [NgTemplateOutlet, RouterLink, CdkDrag],
   template: `
     @if (title()) {
       <h3 class="demo-section-title">
         {{ title() }}
-        <a class="cursor-pointer" routerLink="." [fragment]="id()" [id]="id()"
-          >#</a
-        >
+        <a class="cursor-pointer" routerLink="." [fragment]="id()" [id]="id()">
+          #
+        </a>
       </h3>
     }
 
     <div class="demo-section-wrapper" [style.width.px]="currentWidth()">
       <div class="demo-section">
-        <ng-content select="demo" />
+        <ng-content />
       </div>
 
       <div
@@ -36,9 +43,11 @@ import { RouterLink } from '@angular/router';
       </div>
     </div>
 
-    <div class="controls-section">
-      <ng-content select="controls" />
-    </div>
+    @if (controlsContent()) {
+      <div class="controls-section">
+        <ng-container *ngTemplateOutlet="controlsContent()" />
+      </div>
+    }
   `,
   styles: `
     :host {
@@ -112,6 +121,8 @@ import { RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DemoSection {
+  readonly controlsContent = contentChild(DemoControls, { read: TemplateRef });
+
   readonly title = input.required<string>();
   readonly id = input.required<string>();
   readonly width = input(800);
