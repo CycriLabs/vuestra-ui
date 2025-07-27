@@ -59,31 +59,24 @@ To build the application for production mode, execute the following:
 npx nx build --prod
 ```
 
-The application ships with a Dockerfile to build a Docker image. The image can
-be built with the following command:
-
-```bash
-docker build -t eam-js .
-```
-
-Afterward, the image can be started with the following command:
-
-```bash
-docker run -p 80:80 eam-js
-```
-
-At the workspace provides multiple applications, it is possible to build all
+As the workspace provides multiple applications, it is possible to build all
 applications at once. This can be done with the following command:
 
 ```bash
 docker buildx bake
 ```
 
-It is still possible to build each application individually. For example, to build
+It is also possible to build each application individually. For example, to build
 the `eam-js` application, the following command can be executed:
 
 ```bash
 docker buildx bake app-eam-js
+```
+
+Afterward, the image can be started with the following command:
+
+```bash
+docker run -p 80:80 eam-js
 ```
 
 ### Creating new applications
