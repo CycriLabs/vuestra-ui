@@ -6,16 +6,20 @@ variable "DOCKER_GROUP" {
     default = "cycrilabs"
 }
 
+variable "TAG_CHANNEL" {
+    default = "next"
+}
+
 variable "TAG_MAJOR" {
-    default = "latest"
+    default = "next"
 }
 
 variable "TAG_MINOR" {
-    default = "latest"
+    default = "next"
 }
 
 variable "TAG_PATCH" {
-    default = "latest"
+    default = "next"
 }
 
 target "default" {
@@ -29,6 +33,7 @@ target "default" {
         APP_NAME = "${app}"
     }
     tags = [
+        "${DOCKER_HOST}/${DOCKER_GROUP}/${app}:${TAG_CHANNEL}",
         "${DOCKER_HOST}/${DOCKER_GROUP}/${app}:${TAG_MAJOR}",
         "${DOCKER_HOST}/${DOCKER_GROUP}/${app}:${TAG_MINOR}",
         "${DOCKER_HOST}/${DOCKER_GROUP}/${app}:${TAG_PATCH}"
