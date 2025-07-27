@@ -1,7 +1,6 @@
 name: Frontend - Lint & Test Affected on Pull Request
 
-on:
-  pull_request
+on: pull_request
 
 concurrency:
   group: lint-test-${{ github.head_ref || github.ref_name }}
@@ -10,7 +9,7 @@ concurrency:
 jobs:
   lint-and-test:
     name: Lint & Test affected
-    uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_pull-request_lint-test-affected.yml@1
+    uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_pull-request_lint-test-affected.yml@2
     with:
       node-js-version: 22.x
       base-branch: develop

@@ -8,9 +8,9 @@ on:
 jobs:
   push-snapshot:
     name: Push Snapshot
-    uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_push_branch_snapshot.yml@1
+    uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_push_branch_snapshot.yml@2
     with:
       node-js-version: 22.x
       base-branch: develop
-      image-name: cycrilabs/eam-js
-      image-tag: latest
+      image-tag: next
+      use-docker-bake: true

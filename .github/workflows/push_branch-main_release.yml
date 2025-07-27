@@ -8,9 +8,10 @@ on:
 jobs:
   release:
     name: Release
-    uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_push_branch_release.yml@1
+    uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_push_branch_release.yml@2
     with:
       node-js-version: 22.x
       author-name: Marc Scheib
       author-email: marc.scheib@cycrilabs.com
-      image-name: cycrilabs/eam-js
+      image-tag: latest
+      use-docker-bake: true
