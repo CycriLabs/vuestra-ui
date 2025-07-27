@@ -1,3 +1,27 @@
+# [0.25.0](https://github.com/CycriLabs/eam-js/compare/0.24.0...0.25.0) (2025-07-27)
+
+### Bug Fixes
+
+- **finances:** handle empty account id when leaving account details ([2cdcf4a](https://github.com/CycriLabs/eam-js/commit/2cdcf4a86aa5c53809ec1b212adb9a1b4acf984c))
+
+### Features
+
+- bump @nx/\* to 21.3.0 ([5a423ef](https://github.com/CycriLabs/eam-js/commit/5a423ef21c83ce55480ad6c305f1913c3c468f4a))
+- bump @nx/\* to 21.3.7 ([6b62e48](https://github.com/CycriLabs/eam-js/commit/6b62e4872dd224c32afef7b3dbe8aa99e1c9959c))
+- **components:** add empty state component ([90c12d8](https://github.com/CycriLabs/eam-js/commit/90c12d8f1ac74f5f06abe4d2eb0b57fe8abba2ae))
+- **components:** add resizing to side panel ([#231](https://github.com/CycriLabs/eam-js/issues/231)) ([ecdc7f1](https://github.com/CycriLabs/eam-js/commit/ecdc7f1509a8258e0598a81596a40d1682376ec7))
+- **core:** add logger details options to config ([a3ac3cc](https://github.com/CycriLabs/eam-js/commit/a3ac3ccc6455584f49598d56c15808d1f5975059))
+- **core:** add options for realm, clientId, forceLogin & append token to configured resource URLs ([1c2eb09](https://github.com/CycriLabs/eam-js/commit/1c2eb09c9e5511ce5898e13be04c884d37704f6a))
+- **core:** redirect to original URL after sign in ([ec36007](https://github.com/CycriLabs/eam-js/commit/ec360072eeae4e8b9fccb9d1e996232d7f161623))
+- **core:** run login sequence in auth guard ([d3a3d14](https://github.com/CycriLabs/eam-js/commit/d3a3d14f762b8c9f5a2206fa30cdf5c1c7cc6899))
+- **eam-js:** add auth guard to protected routes ([abf46e2](https://github.com/CycriLabs/eam-js/commit/abf46e223ff796d1379703d74644d47eb6473f75))
+- **eam-js:** respect environment config for logging ([887cb8c](https://github.com/CycriLabs/eam-js/commit/887cb8ca5d3f8c55f7ef8ea479ddd20298c13353))
+- **finances:** refresh account detail transactions on creation ([740c9de](https://github.com/CycriLabs/eam-js/commit/740c9de3c9565533754a88e5ccabcc8eecd656b8))
+- **horizons:** add avatar & avatar group docs ([177b595](https://github.com/CycriLabs/eam-js/commit/177b5955942d7422398d25af56ceca0667d3c8ee))
+- **horizons:** add empty state docs ([b77f087](https://github.com/CycriLabs/eam-js/commit/b77f0871eb4093bcbb6fc7788d6d87d4c6b1fca3))
+- **horizons:** improve demo-section controls rendering ([b9f2561](https://github.com/CycriLabs/eam-js/commit/b9f2561cba18966647b745204cca93b55664a84a))
+- **logging:** add specific warn color & uppercase log levels ([2be11b5](https://github.com/CycriLabs/eam-js/commit/2be11b57aa69f78b0356092b6877537d1eca50ea))
+
 # [0.24.0](https://github.com/CycriLabs/eam-js/compare/0.23.0...0.24.0) (2025-07-15)
 
 ### Bug Fixes
