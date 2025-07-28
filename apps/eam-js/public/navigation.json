@@ -48,6 +48,11 @@
       "url": "finances/transactions"
     },
     {
+      "title": "Budgets",
+      "tooltip": "Manage your monthly earnings and planned spending",
+      "url": "finances/budgets"
+    },
+    {
       "title": "Projects",
       "icon": "work",
       "type": "divider"
