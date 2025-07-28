@@ -1,4 +1,7 @@
 export {
+  TRANSLOCO_CONFIG as I18N_CONFIG,
+  TRANSLOCO_SCOPE as I18N_SCOPE,
+  translocoConfig as i18nConfig,
   provideTransloco as provideI18n,
   provideTranslocoScope as provideI18nScope,
   TranslocoPipe,
@@ -6,3 +9,4 @@ export {
   TranslocoTestingModule,
 } from '@jsverse/transloco';
 export { I18nLoader } from './i18n-loader';
+export { loaderFactory as i18nLoaderFactory } from './inline-loader-factory';
