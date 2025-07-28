@@ -4,4 +4,6 @@ export interface EnvironmentConfig {
   apiUrl: string;
   authUrl: string;
   batchesUrl: string;
+  languages: string[];
+  defaultLanguage: string;
 }
