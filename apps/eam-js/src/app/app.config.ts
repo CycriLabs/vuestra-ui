@@ -22,7 +22,12 @@ import {
   EnvironmentConfig,
 } from '@eam-js/core/environment-config';
 import { API_URL, BATCHES_URL } from '@eam-js/core/http';
-import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
+import {
+  I18N_CONFIG,
+  i18nConfig,
+  I18nLoader,
+  provideI18n,
+} from '@eam-js/core/i18n';
 import {
   LoggingConfiguration,
   LoggingLevel,
@@ -62,14 +67,20 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
     forceLogin: false,
   }),
   provideI18n({
-    config: {
-      availableLangs: ['en', 'de'],
-      defaultLang: 'en',
-      reRenderOnLangChange: true,
-      prodMode: !isDevMode(),
-    },
+    config: {},
     loader: I18nLoader,
   }),
+  {
+    provide: I18N_CONFIG,
+    useFactory: (config: EnvironmentConfig) =>
+      i18nConfig({
+        availableLangs: config.languages || ['en', 'de'],
+        defaultLang: config.defaultLanguage || 'en',
+        reRenderOnLangChange: true,
+        prodMode: !isDevMode(),
+      }),
+    deps: [ENVIRONMENT_CONFIG],
+  },
   provideToast(),
   provideRouter(appRoutes, ...routerFeatures),
   { provide: TitleStrategy, useClass: AppTitleStrategy },
