@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,6 +12,7 @@ import {
   Router,
   RouterLink,
 } from '@angular/router';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { filter, map } from 'rxjs';
 
 interface Breadcrumb {
@@ -21,25 +21,27 @@ interface Breadcrumb {
 }
 
 @Component({
-  imports: [RouterLink, NgClass],
+  imports: [RouterLink, TranslocoDirective],
   selector: 'eamx-breadcrumb',
   template: `
-    <ol class="eamx-breadcrumb mat-caption">
-      @for (breadcrumb of breadcrumbs(); track $index; let last = $last) {
-        <li
-          class="eamx-breadcrumb-item"
-          [ngClass]="{ 'eamx-breadcrumb-active': last }"
-        >
-          <a [routerLink]="breadcrumb.url">{{ breadcrumb.label }}</a>
-        </li>
-      }
-    </ol>
+    <ng-container *transloco="let t">
+      <ol class="eamx-breadcrumb mat-caption">
+        @for (breadcrumb of breadcrumbs(); track $index; let last = $last) {
+          <li
+            class="eamx-breadcrumb-item"
+            [class]="{ 'eamx-breadcrumb-active': last }"
+          >
+            <a [routerLink]="breadcrumb.url">{{ t(breadcrumb.label) }}</a>
+          </li>
+        }
+      </ol>
+    </ng-container>
   `,
   styleUrls: ['./breadcrumb.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BreadcrumbComponent {
-  readonly rootLabel = input('Home');
+  readonly rootLabel = input('home');
 
   private readonly router = inject(Router);
   private readonly activatedRoute = inject(ActivatedRoute);
