@@ -13,10 +13,11 @@ import {
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { NavigationNode } from '../navigation.model';
 
 @Component({
-  imports: [NgClass, RouterLink, MatIcon, NavItemComponent],
+  imports: [NgClass, RouterLink, TranslocoDirective, MatIcon, NavItemComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'eamx-nav-item',
   templateUrl: 'nav-item.component.html',
