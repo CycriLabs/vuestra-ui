@@ -4,9 +4,16 @@ import { MatIcon } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { Router, RouterLink } from '@angular/router';
 import { KbdComponent } from '@eam-js/components/kbd';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
-  imports: [RouterLink, MatIcon, MatListModule, KbdComponent],
+  imports: [
+    RouterLink,
+    TranslocoDirective,
+    MatIcon,
+    MatListModule,
+    KbdComponent,
+  ],
   selector: 'settings-sidebar',
   templateUrl: 'settings-sidebar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

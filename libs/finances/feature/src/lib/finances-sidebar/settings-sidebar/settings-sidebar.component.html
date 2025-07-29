@@ -1,51 +1,69 @@
-<div class="d-flex align-items-center gap-2">
-  <div
-    class="d-flex align-items-center gap-2 cursor-pointer"
-    [routerLink]="['/finances']"
-  >
-    <mat-icon>chevron_left</mat-icon>
-    <span class="mat-body-strong">Back</span>
+<ng-container *transloco="let t; read: 'finances.sec-settings'">
+  <div class="d-flex align-items-center gap-2">
+    <div
+      class="d-flex align-items-center gap-2 cursor-pointer"
+      [routerLink]="['/finances']"
+    >
+      <mat-icon>chevron_left</mat-icon>
+      <span class="mat-body-strong">{{ t('back') }}</span>
+    </div>
+    <eamx-kbd size="sm">ESC</eamx-kbd>
   </div>
-  <eamx-kbd size="sm">ESC</eamx-kbd>
-</div>
 
-<section>
-  <mat-list>
-    <div mat-subheader class="d-flex align-items-center gap-2">
-      <span class="text-uppercase text-small-strong">Accounts</span>
-      <div class="w-100 h-px divider"></div>
-    </div>
+  <section>
+    <mat-list>
+      <div mat-subheader class="d-flex align-items-center gap-2">
+        <span class="text-uppercase text-small-strong">
+          {{ t('accounts') }}
+        </span>
+        <div class="w-100 h-px divider"></div>
+      </div>
 
-    <mat-list-item>
-      <mat-icon matListItemIcon>wallet</mat-icon>
-      <a [routerLink]="['settings', 'portfolio']">Portfolio</a>
-    </mat-list-item>
+      <mat-list-item>
+        <mat-icon matListItemIcon>wallet</mat-icon>
+        <a [routerLink]="['settings', 'portfolio']">
+          {{ t('portfolio') }}
+        </a>
+      </mat-list-item>
 
-    <mat-list-item>
-      <mat-icon matListItemIcon>apartment</mat-icon>
-      <a [routerLink]="['settings', 'institutions']">Institutions</a>
-    </mat-list-item>
+      <mat-list-item>
+        <mat-icon matListItemIcon>apartment</mat-icon>
+        <a [routerLink]="['settings', 'institutions']">
+          {{ t('institutions') }}
+        </a>
+      </mat-list-item>
 
-    <div mat-subheader class="d-flex align-items-center gap-2">
-      <span class="text-uppercase text-small-strong">Transactions</span>
-      <div class="w-100 h-px divider"></div>
-    </div>
+      <div mat-subheader class="d-flex align-items-center gap-2">
+        <span class="text-uppercase text-small-strong">
+          {{ t('transactions') }}
+        </span>
+        <div class="w-100 h-px divider"></div>
+      </div>
 
-    <mat-list-item>
-      <mat-icon matListItemIcon>category</mat-icon>
-      <a [routerLink]="['settings', 'categories']">Categories</a>
-    </mat-list-item>
-    <mat-list-item>
-      <mat-icon matListItemIcon>point_of_sale</mat-icon>
-      <a [routerLink]="['settings', 'merchants']">Merchants</a>
-    </mat-list-item>
-    <mat-list-item>
-      <mat-icon matListItemIcon>sell</mat-icon>
-      <a [routerLink]="['settings', 'tags']">Tags</a>
-    </mat-list-item>
-    <mat-list-item>
-      <mat-icon matListItemIcon>rule_settings</mat-icon>
-      <a [routerLink]="['settings', 'rules']">Rules</a>
-    </mat-list-item>
-  </mat-list>
-</section>
+      <mat-list-item>
+        <mat-icon matListItemIcon>category</mat-icon>
+        <a [routerLink]="['settings', 'categories']">
+          {{ t('categories') }}
+        </a>
+      </mat-list-item>
+      <mat-list-item>
+        <mat-icon matListItemIcon>point_of_sale</mat-icon>
+        <a [routerLink]="['settings', 'merchants']">
+          {{ t('merchants') }}
+        </a>
+      </mat-list-item>
+      <mat-list-item>
+        <mat-icon matListItemIcon>sell</mat-icon>
+        <a [routerLink]="['settings', 'tags']">
+          {{ t('tags') }}
+        </a>
+      </mat-list-item>
+      <mat-list-item>
+        <mat-icon matListItemIcon>rule_settings</mat-icon>
+        <a [routerLink]="['settings', 'rules']">
+          {{ t('rules') }}
+        </a>
+      </mat-list-item>
+    </mat-list>
+  </section>
+</ng-container>

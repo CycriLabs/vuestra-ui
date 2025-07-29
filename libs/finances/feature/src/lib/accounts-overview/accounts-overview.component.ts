@@ -7,6 +7,7 @@ import { RouterLink } from '@angular/router';
 import { BadgeComponent } from '@eam-js/components/badge';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { NotificationComponent } from '@eam-js/components/notification';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountStatusPipe } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../accounts.store';
@@ -15,6 +16,7 @@ import { CreateAccountDialogComponent } from '../create-account-dialog/create-ac
 @Component({
   imports: [
     RouterLink,
+    TranslocoDirective,
     MatButton,
     MatCardModule,
     MatIcon,

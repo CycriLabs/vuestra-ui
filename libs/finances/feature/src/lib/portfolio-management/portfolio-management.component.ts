@@ -15,6 +15,7 @@ import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { AvatarComponent } from '@eam-js/components/avatar';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountDto, AccountStatus } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../accounts.store';
@@ -25,6 +26,7 @@ import {
 
 @Component({
   imports: [
+    TranslocoDirective,
     MatButton,
     MatCardModule,
     MatDivider,

@@ -4,6 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { NotificationComponent } from '@eam-js/components/notification';
+import { TranslocoPipe } from '@eam-js/core/i18n';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
 import { CreateAccountDialogComponent } from '../../create-account-dialog/create-account-dialog.component';
@@ -12,6 +13,7 @@ import { AccountCardComponent } from './account-card/account-card.component';
 
 @Component({
   imports: [
+    TranslocoPipe,
     MatIcon,
     MatIconButton,
     MatMiniFabButton,

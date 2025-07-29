@@ -1,36 +1,38 @@
-<div class="d-flex justify-content-between align-items-center">
-  <h2 class="mat-h2">Categories</h2>
+<ng-container *transloco="let t; read: 'finances'">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2 class="mat-h2">{{ t('sec-settings.categories') }}</h2>
 
-  <div class="d-flex gap-2">
-    <button mat-flat-button (click)="addCategory()">
-      <mat-icon>add</mat-icon> Add category
-    </button>
-    <button mat-mini-fab (click)="refresh()">
-      <mat-icon>refresh</mat-icon>
-    </button>
+    <div class="d-flex gap-2">
+      <button mat-flat-button (click)="addCategory()">
+        <mat-icon>add</mat-icon> {{ t('sec-settings.add-category') }}
+      </button>
+      <button mat-mini-fab (click)="refresh()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
   </div>
-</div>
 
-@if (error()) {
-  <eamx-notification class="mb-3" type="error">
-    {{ error() }}
-  </eamx-notification>
-}
+  @if (error()) {
+    <eamx-notification class="mb-3" type="error">
+      {{ error() }}
+    </eamx-notification>
+  }
 
-<mat-card appearance="outlined">
-  <mat-card-content>
-    @for (category of categories(); track category.id; let last = $last) {
-      <div class="d-flex justify-content-between align-items-center">
-        <transaction-category [category]="category" />
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      @for (category of categories(); track category.id; let last = $last) {
+        <div class="d-flex justify-content-between align-items-center">
+          <transaction-category [category]="category" />
 
-        <button mat-icon-button (click)="onSelectCategory(category)">
-          <mat-icon>more_horiz</mat-icon>
-        </button>
-      </div>
+          <button mat-icon-button (click)="onSelectCategory(category)">
+            <mat-icon>more_horiz</mat-icon>
+          </button>
+        </div>
 
-      @if (!last) {
-        <mat-divider class="my-2 divider" />
+        @if (!last) {
+          <mat-divider class="my-2 divider" />
+        }
       }
-    }
-  </mat-card-content>
-</mat-card>
+    </mat-card-content>
+  </mat-card>
+</ng-container>

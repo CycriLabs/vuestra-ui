@@ -1,0 +1,46 @@
+{
+  "finances": "Finances",
+  "dashboard": "Dashboard",
+  "accounts": "Accounts",
+  "account": "Account",
+  "transactions": "Transactions",
+  "settings": "Settings",
+  "portfolio": "Portfolio",
+  "sec-accounts": {
+    "add-account": "Add Account",
+    "balance": "Account Balance",
+    "status": "Status"
+  },
+  "sec-transactions": {
+    "import": "Import",
+    "add-transaction": "Add Transaction",
+    "add-receipt": "Add Receipt",
+    "details": "Transaction Details",
+    "account": "Account",
+    "type": "Transaction Type",
+    "category": "Category",
+    "description": "Description",
+    "amount": "Amount",
+    "issue-date": "Issue Date",
+    "items": "Transaction Items",
+    "attachments": "Attachments",
+    "no-attachments": "No Attachments"
+  },
+  "sec-settings": {
+    "back": "Back",
+    "accounts": "Accounts",
+    "portfolio": "Portfolio",
+    "add-account": "Add Account",
+    "institutions": "Institutions",
+    "add-institution": "Add Institution",
+    "transactions": "Transactions",
+    "categories": "Categories",
+    "add-category": "Add Category",
+    "merchants": "Merchants",
+    "add-merchant": "Add Merchant",
+    "tags": "Tags",
+    "add-tag": "Add Tag",
+    "rules": "Rules",
+    "add-rule": "Add Rule"
+  }
+}

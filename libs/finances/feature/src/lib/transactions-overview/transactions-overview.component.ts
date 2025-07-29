@@ -12,6 +12,7 @@ import { PageEvent } from '@angular/material/paginator';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SidePanelComponent } from '@eam-js/components/side-panel';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TransactionDto } from '@eam-js/finances/api';
 import {
   DateRangeFilterComponent,
@@ -30,6 +31,7 @@ import { TransactionsStore } from './transactions.store';
 @Component({
   imports: [
     CurrencyPipe,
+    TranslocoDirective,
     MatButton,
     MatMiniFabButton,
     MatIconButton,

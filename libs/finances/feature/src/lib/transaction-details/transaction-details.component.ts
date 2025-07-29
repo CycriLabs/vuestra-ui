@@ -24,6 +24,7 @@ import { LabelComponent } from '@eam-js/components/label';
 import { SelectComponent } from '@eam-js/components/select';
 import { ToastService } from '@eam-js/components/toast';
 import { HttpError } from '@eam-js/core/http';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { createPayload } from '@eam-js/core/processes';
 import {
   AccountDto,
@@ -45,6 +46,7 @@ import { map } from 'rxjs';
   imports: [
     DecimalPipe,
     FormsModule,
+    TranslocoDirective,
     MatDatepickerModule,
     MatFormField,
     MatIconButton,

@@ -1,4 +1,9 @@
 import { DataRoutes } from '@eam-js/core';
+import {
+  ENVIRONMENT_CONFIG,
+  EnvironmentConfig,
+} from '@eam-js/core/environment-config';
+import { I18N_SCOPE, i18nLoaderFactory } from '@eam-js/core/i18n';
 import { AccountDetailsComponent } from './account-details/account-details.component';
 import { AccountsOverviewComponent } from './accounts-overview/accounts-overview.component';
 import { CategoriesManagementComponent } from './categories-management/categories-management.component';
@@ -17,56 +22,70 @@ export const routes = [
   {
     path: '',
     component: FinancesShellComponent,
+    providers: [
+      {
+        provide: I18N_SCOPE,
+        useFactory: (config: EnvironmentConfig) => ({
+          scope: 'finances',
+          loader: i18nLoaderFactory(
+            config.languages,
+            lang => import(`../i18n/${lang}.json`)
+          ),
+        }),
+        multi: true,
+        deps: [ENVIRONMENT_CONFIG],
+      },
+    ],
     children: [
       {
         path: 'dashboard',
         component: FinancesDashboardComponent,
-        title: 'Dashboard',
+        title: 'finances.dashboard',
       },
       {
         path: 'accounts',
         component: AccountsOverviewComponent,
-        title: 'Accounts',
+        title: 'finances.accounts',
       },
       {
         path: `accounts/:${PATH_PARAM_ACCOUNT_ID}`,
         component: AccountDetailsComponent,
-        title: 'Account',
+        title: 'finances.account',
       },
       {
         path: 'transactions',
         component: TransactionsOverviewComponent,
-        title: 'Transactions',
+        title: 'finances.transactions',
       },
       {
         path: 'settings',
         component: SettingsShellComponent,
-        title: 'Settings',
+        title: 'finances.settings',
         children: [
           {
             path: 'categories',
             component: CategoriesManagementComponent,
-            title: 'Categories',
+            title: 'finances.sec-settings.categories',
           },
           {
             path: 'portfolio',
             component: PortfolioManagementComponent,
-            title: 'Portfolio',
+            title: 'finances.sec-settings.portfolio',
           },
           {
             path: 'institutions',
             component: InstitutionsManagementComponent,
-            title: 'Institutions',
+            title: 'finances.sec-settings.institutions',
           },
           {
             path: 'merchants',
             component: MerchantsManagementComponent,
-            title: 'Merchants',
+            title: 'finances.sec-settings.merchants',
           },
           {
             path: 'tags',
             component: TagsManagementComponent,
-            title: 'Tags',
+            title: 'finances.sec-settings.tags',
           },
         ],
       },

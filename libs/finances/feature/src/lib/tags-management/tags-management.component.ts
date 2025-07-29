@@ -15,6 +15,7 @@ import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { NotificationComponent } from '@eam-js/components/notification';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TagDto } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import {
@@ -25,6 +26,7 @@ import { TagsStore } from './tags.store';
 
 @Component({
   imports: [
+    TranslocoDirective,
     MatButton,
     MatCardModule,
     MatDivider,

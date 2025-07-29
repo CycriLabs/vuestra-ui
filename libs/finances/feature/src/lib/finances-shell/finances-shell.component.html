@@ -1,5 +1,7 @@
 <eamx-heading>
-  <eamx-heading-title>{{ title() || 'Finances' }}</eamx-heading-title>
+  <eamx-heading-title>
+    {{ title() || 'finances.label' | transloco }}
+  </eamx-heading-title>
   <eamx-breadcrumb />
 
   <eamx-heading-actions id="finances-shell-actions__portal" />

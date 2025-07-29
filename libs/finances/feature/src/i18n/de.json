@@ -1,0 +1,46 @@
+{
+  "finances": "Finanzen",
+  "dashboard": "Dashboard",
+  "accounts": "Konten",
+  "account": "Konto",
+  "transactions": "Transaktionen",
+  "settings": "Einstellungen",
+  "portfolio": "Portfolio",
+  "sec-accounts": {
+    "add-account": "Konto hinzufügen",
+    "balance": "Kontostand",
+    "status": "Status"
+  },
+  "sec-transactions": {
+    "import": "Importieren",
+    "add-transaction": "Transaktion hinzufügen",
+    "add-receipt": "Beleg hinzufügen",
+    "details": "Transaktionsdetails",
+    "account": "Konto",
+    "type": "Transaktionstyp",
+    "category": "Kategorie",
+    "description": "Beschreibung",
+    "amount": "Betrag",
+    "issue-date": "Ausgabedatum",
+    "items": "Transaktionspositionen",
+    "attachments": "Anhänge",
+    "no-attachments": "Keine Anhänge"
+  },
+  "sec-settings": {
+    "back": "Zurück",
+    "accounts": "Konten",
+    "portfolio": "Portfolio",
+    "add-account": "Konto hinzufügen",
+    "transactions": "Transaktionen",
+    "institutions": "Institutionen",
+    "add-institution": "Institution hinzufügen",
+    "categories": "Kategorien",
+    "add-category": "Kategorie hinzufügen",
+    "merchants": "Händler",
+    "add-merchant": "Händler hinzufügen",
+    "tags": "Tags",
+    "add-tag": "Tag hinzufügen",
+    "rules": "Regeln",
+    "add-rule": "Regel hinzufügen"
+  }
+}

@@ -1,153 +1,166 @@
-<div class="d-flex flex-column p-3">
-  <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">
-    <span class="text-uppercase text-medium-strong">Transaction details</span>
-    <div class="flex-grow-1 h-px divider"></div>
-    <button mat-icon-button (click)="closePanel.emit()">
-      <mat-icon>close</mat-icon>
-    </button>
-  </div>
-
-  <div class="mb-3 d-flex align-items-center gap-2">
-    <div>
-      <transaction-amount [transaction]="transaction()"></transaction-amount>
-      <span class="text-small text-muted">
-        <eamx-date-time
-          class="text-small text-muted"
-          [date]="transaction().issueDate"
-      /></span>
+<ng-container *transloco="let t; read: 'finances'">
+  <div class="d-flex flex-column p-3">
+    <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">
+      <span class="text-uppercase text-medium-strong">
+        {{ t('sec-transactions.details') }}
+      </span>
+      <div class="flex-grow-1 h-px divider"></div>
+      <button mat-icon-button (click)="closePanel.emit()">
+        <mat-icon>close</mat-icon>
+      </button>
     </div>
 
-    <div class="flex-grow-1"></div>
+    <div class="mb-3 d-flex align-items-center gap-2">
+      <div>
+        <transaction-amount [transaction]="transaction()" />
+        <span class="text-small text-muted">
+          <eamx-date-time
+            class="text-small text-muted"
+            [date]="transaction().issueDate"
+          />
+        </span>
+      </div>
 
-    @if (transaction().status === 'DRAFT') {
-      <button mat-icon-button color="warn" (click)="discard()">
-        <mat-icon>delete</mat-icon>
-      </button>
-      <button mat-icon-button color="primary" (click)="apply()">
-        <mat-icon>check</mat-icon>
-      </button>
-    }
-    <eamx-label
-      [label]="transaction().status | transactionStatus"
-      [color]="transaction().status | transactionStatus: true"
+      <div class="flex-grow-1"></div>
+
+      @if (transaction().status === 'DRAFT') {
+        <button mat-icon-button color="warn" (click)="discard()">
+          <mat-icon>delete</mat-icon>
+        </button>
+        <button mat-icon-button color="primary" (click)="apply()">
+          <mat-icon>check</mat-icon>
+        </button>
+      }
+      <eamx-label
+        [label]="transaction().status | transactionStatus"
+        [color]="transaction().status | transactionStatus: true"
+      />
+    </div>
+
+    <eamx-select
+      placeholder="{{ t('sec-transactions.account') }}"
+      bindLabel="name"
+      [ngModel]="selectedAccount()"
+      [items]="accounts()"
     />
-  </div>
 
-  <eamx-select
-    placeholder="Account"
-    bindLabel="name"
-    [ngModel]="selectedAccount()"
-    [items]="accounts()"
-  ></eamx-select>
-
-  <eamx-select
-    placeholder="Transaction Type"
-    bindValue="value"
-    [ngModel]="transaction().type"
-    [items]="typeOptions"
-  ></eamx-select>
-
-  <eamx-select
-    class="mb-2"
-    placeholder="Category"
-    bindLabel="name"
-    [ngModel]="transaction().category"
-    [items]="categories.value()?.data || []"
-  ></eamx-select>
-
-  <mat-form-field class="w-100">
-    <mat-label>Description</mat-label>
-    <input
-      matInput
-      disabled="true"
-      type="text"
-      [value]="transaction().description"
+    <eamx-select
+      placeholder="{{ t('sec-transactions.type') }}"
+      bindValue="value"
+      [ngModel]="transaction().type"
+      [items]="typeOptions"
     />
-  </mat-form-field>
 
-  <mat-form-field class="w-100">
-    <mat-label>Amount</mat-label>
-    <input
-      matInput
-      disabled="true"
-      type="number"
-      step=".01"
-      [value]="transaction().amount | number: '1.2-2'"
-    />
-  </mat-form-field>
-
-  <mat-form-field class="w-100">
-    <mat-label>Issue Date</mat-label>
-    <input
-      matInput
-      disabled="true"
-      [value]="transaction().issueDate"
-      [matDatepicker]="datepicker"
-    />
-    <mat-datepicker #datepicker />
-  </mat-form-field>
-
-  <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">
-    <span class="text-uppercase text-medium-strong">Transaction items</span>
-    <div class="flex-grow-1 h-px divider"></div>
-  </div>
-
-  @for (item of transactionItems(); track item.id) {
     <eamx-select
       class="mb-2"
-      placeholder="Category"
+      placeholder="{{ t('sec-transactions.category') }}"
       bindLabel="name"
-      [ngModel]="item.category"
+      [ngModel]="transaction().category"
       [items]="categories.value()?.data || []"
-    ></eamx-select>
+    />
 
     <mat-form-field class="w-100">
-      <mat-label>Description</mat-label>
+      <mat-label>
+        {{ t('sec-transactions.description') }}
+      </mat-label>
       <input
         matInput
         disabled="true"
         type="text"
-        [value]="item.description || ''"
+        [value]="transaction().description"
       />
     </mat-form-field>
 
     <mat-form-field class="w-100">
-      <mat-label>Amount</mat-label>
+      <mat-label>
+        {{ t('sec-transactions.amount') }}
+      </mat-label>
       <input
         matInput
         disabled="true"
         type="number"
         step=".01"
-        [value]="item.amount | number: '1.2-2'"
+        [value]="transaction().amount | number: '1.2-2'"
       />
     </mat-form-field>
-  }
 
-  <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">
-    <span class="text-uppercase text-medium-strong">Attachments</span>
-    <div class="flex-grow-1 h-px divider"></div>
-  </div>
+    <mat-form-field class="w-100">
+      <mat-label>{{ t('sec-transactions.issue-date') }}</mat-label>
+      <input
+        matInput
+        disabled="true"
+        [value]="transaction().issueDate"
+        [matDatepicker]="datepicker"
+      />
+      <mat-datepicker #datepicker />
+    </mat-form-field>
 
-  <div class="d-flex flex-wrap">
-    @if (attachments.value().length === 0) {
-      <div class="text-muted">No attachments</div>
+    <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">
+      <span class="text-uppercase text-medium-strong">
+        {{ t('sec-transactions.items') }}
+      </span>
+      <div class="flex-grow-1 h-px divider"></div>
+    </div>
+
+    @for (item of transactionItems(); track item.id) {
+      <eamx-select
+        class="mb-2"
+        placeholder="{{ t('sec-transactions.category') }}"
+        bindLabel="name"
+        [ngModel]="item.category"
+        [items]="categories.value()?.data || []"
+      ></eamx-select>
+
+      <mat-form-field class="w-100">
+        <mat-label>{{ t('sec-transactions.description') }}</mat-label>
+        <input
+          matInput
+          disabled="true"
+          type="text"
+          [value]="item.description || ''"
+        />
+      </mat-form-field>
+
+      <mat-form-field class="w-100">
+        <mat-label>{{ t('sec-transactions.amount') }}</mat-label>
+        <input
+          matInput
+          disabled="true"
+          type="number"
+          step=".01"
+          [value]="item.amount | number: '1.2-2'"
+        />
+      </mat-form-field>
     }
-    @for (attachment of attachments.value(); track attachment.id) {
-      <div
-        aria-disabled="true"
-        class="d-flex flex-column align-items-center mr-3 mb-3 cursor-pointer"
-        (click)="download(attachment.id)"
-        (keyup.enter)="download(attachment.id)"
-      >
-        <mat-icon>attach_file</mat-icon>
-        <span class="text-small">{{ attachment.displayName }}</span>
+
+    <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">
+      <span class="text-uppercase text-medium-strong">
+        {{ t('sec-transactions.attachments') }}
+      </span>
+      <div class="flex-grow-1 h-px divider"></div>
+    </div>
+
+    <div class="d-flex flex-wrap">
+      @if (attachments.value().length === 0) {
+        <div class="text-muted">{{ t('sec-transactions.no-attachments') }}</div>
+      }
+      @for (attachment of attachments.value(); track attachment.id) {
+        <div
+          aria-disabled="true"
+          class="d-flex flex-column align-items-center mr-3 mb-3 cursor-pointer"
+          (click)="download(attachment.id)"
+          (keyup.enter)="download(attachment.id)"
+        >
+          <mat-icon>attach_file</mat-icon>
+          <span class="text-small">{{ attachment.displayName }}</span>
+        </div>
+      }
+    </div>
+
+    @if (image()) {
+      <div class="d-flex justify-content-center">
+        <img [src]="image()" class="w-100" alt="Attachment" />
       </div>
     }
   </div>
-
-  @if (image()) {
-    <div class="d-flex justify-content-center">
-      <img [src]="image()" class="w-100" alt="Attachment" />
-    </div>
-  }
-</div>
+</ng-container>

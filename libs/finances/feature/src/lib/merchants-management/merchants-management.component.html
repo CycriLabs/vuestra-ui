@@ -1,44 +1,46 @@
-<div class="d-flex justify-content-between align-items-center">
-  <h2 class="mat-h2">Merchants</h2>
+<ng-container *transloco="let t; read: 'finances'">
+  <div class="d-flex justify-content-between align-items-center">
+    <h2 class="mat-h2">{{ t('sec-settings.merchants') }}</h2>
 
-  <div class="d-flex gap-2">
-    <button mat-flat-button (click)="addMerchant()">
-      <mat-icon>add</mat-icon> Add merchant
-    </button>
-    <button mat-mini-fab (click)="refresh()">
-      <mat-icon>refresh</mat-icon>
-    </button>
+    <div class="d-flex gap-2">
+      <button mat-flat-button (click)="addMerchant()">
+        <mat-icon>add</mat-icon> {{ t('sec-settings.add-merchant') }}
+      </button>
+      <button mat-mini-fab (click)="refresh()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
   </div>
-</div>
 
-@if (error()) {
-  <eamx-notification class="mb-3" type="error">
-    {{ error() }}
-  </eamx-notification>
-}
+  @if (error()) {
+    <eamx-notification class="mb-3" type="error">
+      {{ error() }}
+    </eamx-notification>
+  }
 
-<mat-card appearance="outlined">
-  <mat-card-content>
-    @for (merchant of merchants(); track merchant.id; let last = $last) {
-      <div class="d-flex justify-content-between align-items-center">
-        <div>
-          <eamx-avatar
-            shortLabel="true"
-            shape="circle"
-            [color]="merchant.color"
-            [label]="merchant.name"
-          />
-          {{ merchant.name }}
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      @for (merchant of merchants(); track merchant.id; let last = $last) {
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <eamx-avatar
+              shortLabel="true"
+              shape="circle"
+              [color]="merchant.color"
+              [label]="merchant.name"
+            />
+            {{ merchant.name }}
+          </div>
+
+          <button mat-icon-button (click)="onSelectMerchant(merchant)">
+            <mat-icon>more_horiz</mat-icon>
+          </button>
         </div>
 
-        <button mat-icon-button (click)="onSelectMerchant(merchant)">
-          <mat-icon>more_horiz</mat-icon>
-        </button>
-      </div>
-
-      @if (!last) {
-        <mat-divider class="my-2 divider" />
+        @if (!last) {
+          <mat-divider class="my-2 divider" />
+        }
       }
-    }
-  </mat-card-content>
-</mat-card>
+    </mat-card-content>
+  </mat-card>
+</ng-container>

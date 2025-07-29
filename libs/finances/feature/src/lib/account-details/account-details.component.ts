@@ -17,6 +17,7 @@ import { AvatarComponent } from '@eam-js/components/avatar';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
 import { SidePanelComponent } from '@eam-js/components/side-panel';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TransactionDto } from '@eam-js/finances/api';
 import { AccountBalancesApiService } from '@eam-js/finances/data-access';
 import {
@@ -35,6 +36,7 @@ import { AccountDetailsStore } from './account-details.store';
 
 @Component({
   imports: [
+    TranslocoDirective,
     MatButton,
     MatMiniFabButton,
     MatCard,
