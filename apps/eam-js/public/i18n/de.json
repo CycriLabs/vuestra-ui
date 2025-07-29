@@ -1,1 +1,36 @@
-{}
+{
+  "home": "Startseite",
+  "blog": "Blog",
+  "users": "Benutzer",
+  "profile": "Profil",
+  "settings": "Einstellungen",
+  "general": "Allgemein",
+  "dashboard": "Dashboard",
+  "finances": "Finanzen",
+  "accounts": "Konten",
+  "transactions": "Transaktionen",
+  "budgets": "Budgets",
+  "projects": "Projekte",
+  "overview": "Übersicht",
+  "issues": "Aufgaben",
+  "service-desk": "Service Desk",
+  "tickets": "Tickets",
+  "customers": "Kunden",
+  "error": "Fehler",
+  "not-found": "404 Nicht gefunden",
+  "sec-nav": {
+    "tooltip-blog": "Gehe zum Blog",
+    "tooltip-profile": "Gehe zu deinem Profil",
+    "tooltip-settings": "Gehe zu den Einstellungen",
+    "tooltip-dashboard": "Gehe zum Dashboard",
+    "tooltip-financial-dashboard": "Gehe zum finanziellen Dashboard",
+    "tooltip-accounts": "Verwalte deine Konten",
+    "tooltip-transactions": "Verwalte deine Transaktionen",
+    "tooltip-budgets": "Verwalte deine monatlichen Einnahmen und geplanten Ausgaben",
+    "tooltip-project-management": "Projektmanagement",
+    "tooltip-issue-management": "Aufgabenverwaltung",
+    "tooltip-ticket-management": "Ticketverwaltung",
+    "tooltip-customer-management": "Kundenverwaltung",
+    "tooltip-list-customers": "Liste aller Kunden"
+  }
+}

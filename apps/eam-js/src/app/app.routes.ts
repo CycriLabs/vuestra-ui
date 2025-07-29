@@ -5,41 +5,41 @@ export const appRoutes: DataRoutes = [
   {
     path: 'blog',
     loadChildren: () => import('@eam-js/blog/feature-shell'),
-    title: 'Blog',
+    title: 'blog',
   },
   {
     path: 'dashboard',
     loadChildren: () => import('@eam-js/dashboard/feature-shell'),
-    title: 'Dashboard',
+    title: 'dashboard',
   },
   {
     path: 'finances',
     loadChildren: () => import('@eam-js/finances/feature'),
-    title: 'Finances',
+    title: 'finances',
     canActivate: [AuthGuard],
   },
   {
     path: 'projects',
     loadChildren: () => import('@eam-js/projects/feature-shell'),
-    title: 'Projects',
+    title: 'projects',
     canActivate: [AuthGuard],
   },
   {
     path: 'settings',
     loadChildren: () => import('@eam-js/settings/feature-shell'),
-    title: 'Settings',
+    title: 'settings',
     canActivate: [AuthGuard],
   },
   {
     path: 'users',
     loadChildren: () => import('@eam-js/users/feature-shell'),
-    title: 'Users',
+    title: 'users',
     canActivate: [AuthGuard],
   },
   {
     path: 'error',
     loadChildren: () => import('./error-route/error-route'),
-    title: 'Error',
+    title: 'error',
   },
   {
     path: '',
@@ -49,6 +49,6 @@ export const appRoutes: DataRoutes = [
   {
     path: '**',
     loadComponent: () => import('./not-found/not-found.component'),
-    title: '404 Not Found',
+    title: 'not-found',
   },
 ];

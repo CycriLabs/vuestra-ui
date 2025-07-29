@@ -1,89 +1,89 @@
 {
   "TopNav": [
     {
-      "title": "Blog",
-      "tooltip": "Go to the Blog",
+      "title": "blog",
+      "tooltip": "sec-nav.tooltip-blog",
       "url": "blog"
     },
     {
-      "title": "Profile",
-      "tooltip": "Go to your Profile",
+      "title": "profile",
+      "tooltip": "sec-nav.tooltip-profile",
       "url": "users/profiles"
     },
     {
-      "title": "Settings",
-      "tooltip": "Go to the Settings",
+      "title": "settings",
+      "tooltip": "sec-nav.tooltip-settings",
       "url": "settings"
     }
   ],
   "SideNav": [
     {
-      "title": "General",
+      "title": "general",
       "icon": "home",
       "type": "divider"
     },
     {
-      "title": "Dashboard",
-      "tooltip": "Go to the main Dashboard",
+      "title": "dashboard",
+      "tooltip": "sec-nav.tooltip-dashboard",
       "url": "dashboard"
     },
     {
-      "title": "Finances",
+      "title": "finances",
       "icon": "bar_chart",
       "type": "divider"
     },
     {
-      "title": "Dashboard",
-      "tooltip": "Go to the financial Dashboard",
+      "title": "dashboard",
+      "tooltip": "sec-nav.tooltip-financial-dashboard",
       "url": "finances/dashboard"
     },
     {
-      "title": "Accounts",
-      "tooltip": "Manage your accounts",
+      "title": "accounts",
+      "tooltip": "sec-nav.tooltip-accounts",
       "url": "finances/accounts"
     },
     {
-      "title": "Transactions",
-      "tooltip": "Manage your transactions",
+      "title": "transactions",
+      "tooltip": "sec-nav.tooltip-transactions",
       "url": "finances/transactions"
     },
     {
-      "title": "Budgets",
-      "tooltip": "Manage your monthly earnings and planned spending",
+      "title": "budgets",
+      "tooltip": "sec-nav.tooltip-budgets",
       "url": "finances/budgets"
     },
     {
-      "title": "Projects",
+      "title": "projects",
       "icon": "work",
       "type": "divider"
     },
     {
-      "title": "Overview",
-      "tooltip": "Project Management",
+      "title": "overview",
+      "tooltip": "sec-nav.tooltip-project-management",
       "url": "projects"
     },
     {
-      "title": "Issues",
-      "tooltip": "Issue Management",
+      "title": "issues",
+      "tooltip": "sec-nav.tooltip-issue-management",
       "url": "projects/issues"
     },
     {
-      "title": "Service Desk",
+      "title": "service-desk",
       "icon": "group",
       "type": "divider"
     },
     {
-      "title": "Tickets",
-      "tooltip": "Ticket Management",
+      "title": "tickets",
+      "tooltip": "sec-nav.tooltip-ticket-management",
       "url": "tickets"
     },
     {
-      "title": "Customers",
-      "tooltip": "Manage your customers",
+      "title": "customers",
+      "tooltip": "sec-nav.tooltip-customer-management",
       "children": [
         {
-          "title": "Overview",
-          "tooltip": "List all Customers",
+          "title": "overview",
+          "tooltip": "sec-nav.tooltip-list-customers",
           "url": "customers"
         }
       ]

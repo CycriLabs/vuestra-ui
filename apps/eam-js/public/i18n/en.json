@@ -1,1 +1,36 @@
-{}
+{
+  "home": "Home",
+  "blog": "Blog",
+  "users": "Users",
+  "profile": "Profile",
+  "settings": "Settings",
+  "general": "General",
+  "dashboard": "Dashboard",
+  "finances": "Finances",
+  "accounts": "Accounts",
+  "transactions": "Transactions",
+  "budgets": "Budgets",
+  "projects": "Projects",
+  "overview": "Overview",
+  "issues": "Issues",
+  "service-desk": "Service Desk",
+  "tickets": "Tickets",
+  "customers": "Customers",
+  "error": "Error",
+  "not-found": "404 Not Found",
+  "sec-nav": {
+    "tooltip-blog": "Go to the blog",
+    "tooltip-profile": "Go to your profile",
+    "tooltip-settings": "Go to settings",
+    "tooltip-dashboard": "Go to the dashboard",
+    "tooltip-financial-dashboard": "Go to the financial dashboard",
+    "tooltip-accounts": "Manage your accounts",
+    "tooltip-transactions": "Manage your transactions",
+    "tooltip-budgets": "Manage your budgets",
+    "tooltip-project-management": "Project Management",
+    "tooltip-issue-management": "Issue Management",
+    "tooltip-ticket-management": "Ticket Management",
+    "tooltip-customer-management": "Customer Management",
+    "tooltip-list-customers": "List of all customers"
+  }
+}
