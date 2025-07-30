@@ -48,7 +48,7 @@ describe('NavigationService', () => {
   describe('navigationViews', () => {
     it('should make a single connection to the server', () => {
       const req = httpMock.expectOne({});
-      expect(req.request.url).toBe('assets/navigation.json');
+      expect(req.request.url).toBe('navigation.json');
     });
 
     it('should expose the server response', () => {
