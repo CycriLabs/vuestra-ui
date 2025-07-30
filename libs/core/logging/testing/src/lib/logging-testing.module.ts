@@ -1,20 +1,21 @@
 import { NgModule } from '@angular/core';
 import {
-  Logger,
-  LoggingConfiguration,
+  LOG_TARGET,
   LoggingLevel,
-  MemoryLogger,
+  MemoryLogTarget,
+  provideLogging,
 } from '@eam-js/core/logging';
 
 @NgModule({
   providers: [
-    { provide: Logger, useClass: MemoryLogger },
+    provideLogging({
+      level: LoggingLevel.TRACE,
+      details: true,
+    }),
     {
-      provide: LoggingConfiguration,
-      useValue: {
-        level: LoggingLevel.TRACE,
-        details: true,
-      },
+      provide: LOG_TARGET,
+      useClass: MemoryLogTarget,
+      multi: true,
     },
   ],
 })
