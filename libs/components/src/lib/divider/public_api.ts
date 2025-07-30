@@ -1,0 +1,1 @@
+export { DividerComponent } from './divider';
