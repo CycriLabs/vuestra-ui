@@ -13,6 +13,7 @@ export default defineConfig(() => ({
   //  plugins: [ nxViteTsPaths() ],
   // },
   test: {
+    name: 'libs-utilities-rxjs',
     watch: false,
     globals: true,
     environment: 'jsdom',

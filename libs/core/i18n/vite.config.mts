@@ -13,6 +13,7 @@ export default defineConfig(() => ({
   //  plugins: [ nxViteTsPaths() ],
   // },
   test: {
+    name: 'libs-core-i18n',
     watch: false,
     globals: true,
     environment: 'jsdom',

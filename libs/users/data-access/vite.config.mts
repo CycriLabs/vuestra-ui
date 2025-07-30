@@ -13,6 +13,7 @@ export default defineConfig(() => ({
   //  plugins: [ nxViteTsPaths() ],
   // },
   test: {
+    name: 'libs-users-data-access',
     watch: false,
     globals: true,
     environment: 'jsdom',
