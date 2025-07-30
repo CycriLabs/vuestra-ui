@@ -1,17 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ConsoleLogger } from './console-logger.service';
 import { Logger } from './logger';
 import { LoggingLevel } from './logging-level';
 import { provideLogging } from './logging.providers';
 
-describe('ConsoleLogger', () => {
+describe('ConsoleLogTarget', () => {
   const consoleMock = vi
     .spyOn(console, 'log')
     .mockImplementation(() => undefined);
 
-  let logger: ConsoleLogger;
+  let logger: Logger;
 
   afterAll(() => {
     consoleMock.mockReset();
@@ -20,18 +19,22 @@ describe('ConsoleLogger', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideLogging({
-          level: LoggingLevel.DEBUG,
-          details: true,
-        }),
         {
           provide: CURRENT_DATE_FACTORY,
           useFactory: () => () => new Date(2000, 1, 1, 12, 35),
         },
+        provideLogging({
+          level: LoggingLevel.DEBUG,
+          details: true,
+        }),
       ],
     });
 
-    logger = TestBed.inject(Logger) as ConsoleLogger;
+    logger = TestBed.inject(Logger);
+  });
+
+  afterEach(() => {
+    consoleMock.mockClear();
   });
 
   it('should not log empty messages', () => {
@@ -47,11 +50,10 @@ describe('ConsoleLogger', () => {
 
     expect(consoleMock).toHaveBeenCalledTimes(1);
     expect(consoleMock).toHaveBeenCalledWith(
-      '%c2000-02-01T12:35:00.000Z [error]',
+      '%c2000-02-01T12:35:00.000Z [ERROR]',
       'color:red',
       'Should be cached.'
     );
-    consoleMock.mockClear();
   });
 
   it('should log warn messages', () => {
@@ -59,11 +61,10 @@ describe('ConsoleLogger', () => {
 
     expect(consoleMock).toHaveBeenCalledTimes(1);
     expect(consoleMock).toHaveBeenCalledWith(
-      '%c2000-02-01T12:35:00.000Z [warn]',
-      'color:red',
+      '%c2000-02-01T12:35:00.000Z [WARN]',
+      'color:orange',
       'Should be cached.'
     );
-    consoleMock.mockClear();
   });
 
   it('should log debug messages', () => {
@@ -71,11 +72,10 @@ describe('ConsoleLogger', () => {
 
     expect(consoleMock).toHaveBeenCalledTimes(1);
     expect(consoleMock).toHaveBeenCalledWith(
-      '%c2000-02-01T12:35:00.000Z [debug]',
+      '%c2000-02-01T12:35:00.000Z [DEBUG]',
       'color:teal',
       'Should be cached.'
     );
-    consoleMock.mockClear();
   });
 
   it('should log info messages', () => {
@@ -83,18 +83,16 @@ describe('ConsoleLogger', () => {
 
     expect(consoleMock).toHaveBeenCalledTimes(1);
     expect(consoleMock).toHaveBeenCalledWith(
-      '%c2000-02-01T12:35:00.000Z [info]',
+      '%c2000-02-01T12:35:00.000Z [INFO]',
       'color:gray',
       'Should be cached.'
     );
-    consoleMock.mockClear();
   });
 
   it('should not log trace messages, log level is higher', () => {
     logger.trace('Should be cached.');
 
     expect(consoleMock).toHaveBeenCalledTimes(0);
-    consoleMock.mockClear();
   });
 
   it('should store circular json as object', () => {
@@ -106,11 +104,10 @@ describe('ConsoleLogger', () => {
 
     expect(consoleMock).toHaveBeenCalledTimes(1);
     expect(consoleMock).toHaveBeenCalledWith(
-      '%c2000-02-01T12:35:00.000Z [info]',
+      '%c2000-02-01T12:35:00.000Z [INFO]',
       'color:gray',
       'Circular object in message.',
       node
     );
-    consoleMock.mockClear();
   });
 });

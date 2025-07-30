@@ -1,7 +1,20 @@
-import { EnvironmentProviders, makeEnvironmentProviders } from '@angular/core';
+import {
+  EnvironmentProviders,
+  InjectionToken,
+  makeEnvironmentProviders,
+} from '@angular/core';
 import { LoggingConfiguration, defaultConfig } from './configuration';
-import { ConsoleLogger } from './console-logger.service';
+import { ConsoleLogTarget } from './console-log-target';
+import { LogTarget } from './log-target';
 import { Logger } from './logger';
+
+export const LOG_TARGET = new InjectionToken<LogTarget[]>(
+  '[@eam-js/core/logger] Log target',
+  {
+    providedIn: 'root',
+    factory: () => [new ConsoleLogTarget()],
+  }
+);
 
 export function provideLogging(
   config?: Partial<LoggingConfiguration> | null | undefined
@@ -11,6 +24,6 @@ export function provideLogging(
       provide: LoggingConfiguration,
       useValue: Object.assign({}, defaultConfig, config),
     },
-    { provide: Logger, useClass: ConsoleLogger },
+    Logger,
   ]);
 }
