@@ -20,7 +20,9 @@ export const componentRoutes: DataRoutes = [
   {
     path: 'divider',
     loadComponent: () =>
-      import('../documentation/divider/divider-docs').then(m => m.DividerDocs),
+      import('../documentation/divider-docs/divider-docs').then(
+        m => m.DividerDocs
+      ),
     title: 'Divider',
   },
   {
@@ -30,6 +32,12 @@ export const componentRoutes: DataRoutes = [
         m => m.EmptyStateDocs
       ),
     title: 'Empty State',
+  },
+  {
+    path: 'label',
+    loadComponent: () =>
+      import('../documentation/label-docs/label-docs').then(m => m.LabelDocs),
+    title: 'Label',
   },
 ];
 
