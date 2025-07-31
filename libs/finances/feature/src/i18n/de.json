@@ -42,5 +42,22 @@
     "add-tag": "Tag hinzufügen",
     "rules": "Regeln",
     "add-rule": "Regel hinzufügen"
+  },
+  "category": {
+    "uncategorized": "Unkategorisiert",
+    "income": "Einkommen",
+    "loan_payments": "Darlehenszahlungen",
+    "fees": "Gebühren",
+    "entertainment": "Unterhaltung",
+    "food_and_drink": "Essen und Trinken",
+    "shopping": "Einkaufen",
+    "home": "Haus",
+    "healthcare": "Gesundheitsversorgung",
+    "personal_care": "Persönliche Pflege",
+    "services": "Dienstleistungen",
+    "gifts_and_donations": "Geschenke und Spenden",
+    "transportation": "Transport",
+    "travel": "Reisen",
+    "rent_and_utilities": "Miete und Nebenkosten"
   }
 }

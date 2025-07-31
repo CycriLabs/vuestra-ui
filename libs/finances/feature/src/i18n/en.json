@@ -42,5 +42,22 @@
     "add-tag": "Add Tag",
     "rules": "Rules",
     "add-rule": "Add Rule"
+  },
+  "category": {
+    "uncategorized": "Uncategorized",
+    "income": "Income",
+    "loan_payments": "Loan Payments",
+    "fees": "Fees",
+    "entertainment": "Entertainment",
+    "food_and_drink": "Food and Drink",
+    "shopping": "Shopping",
+    "home": "Home",
+    "healthcare": "Healthcare",
+    "personal_care": "Personal Care",
+    "services": "Services",
+    "gifts_and_donations": "Gifts and Donations",
+    "transportation": "Transportation",
+    "travel": "Travel",
+    "rent_and_utilities": "Rent and Utilities"
   }
 }
