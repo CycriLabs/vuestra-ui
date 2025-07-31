@@ -34,6 +34,12 @@ export const componentRoutes: DataRoutes = [
     title: 'Empty State',
   },
   {
+    path: 'icon',
+    loadComponent: () =>
+      import('../documentation/icon-docs/icon-docs').then(m => m.IconDocs),
+    title: 'Icon',
+  },
+  {
     path: 'label',
     loadComponent: () =>
       import('../documentation/label-docs/label-docs').then(m => m.LabelDocs),

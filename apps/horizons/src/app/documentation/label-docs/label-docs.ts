@@ -13,11 +13,33 @@ import { DemoComponents } from '../../../components/demo-components';
       </demo-description>
 
       <demo-section title="Basic Usage" id="basic-usage">
-        <eamx-label label="Default Label" />
-        <eamx-label label="Primary Label" type="primary" />
-        <eamx-label label="Accent Label" type="accent" />
-        <eamx-label label="Warn Label" type="warn" />
-        <eamx-label label="Colored" color="#3b82f6" />
+        <eamx-label label="Basic Label" />
+      </demo-section>
+
+      <demo-section title="Types" id="types">
+        <div class="d-flex flex-wrap gap-2">
+          <eamx-label label="Default Label" type="default" />
+          <eamx-label label="Primary Label" type="primary" />
+          <eamx-label label="Accent Label" type="accent" />
+          <eamx-label label="Warn Label" type="warn" />
+          <eamx-label label="Success Label" type="success" />
+          <eamx-label label="Error Label" type="error" />
+        </div>
+      </demo-section>
+
+      <demo-section title="Colors" id="colors">
+        <div class="d-flex flex-wrap gap-2">
+          <eamx-label label="Custom Color" color="#ff6347" />
+          <eamx-label label="Custom Color" color="#4caf50" />
+          <eamx-label label="Custom Color" color="#2196f3" />
+        </div>
+      </demo-section>
+
+      <demo-section title="Icons" id="icons">
+        <div class="d-flex flex-wrap gap-2">
+          <eamx-label label="Icon Label" prependIcon="health_and_safety" />
+          <eamx-label label="Icon Label" appendIcon="forest" color="#4caf50" />
+        </div>
       </demo-section>
 
       <api-docs>
@@ -30,6 +52,14 @@ import { DemoComponents } from '../../../components/demo-components';
           <li>
             <code>color</code>: string - Sets the color of the label &
             background
+          </li>
+          <li>
+            <code>prependIcon</code>: string - Sets an icon to prepend to the
+            label
+          </li>
+          <li>
+            <code>appendIcon</code>: string - Sets an icon to append to the
+            label
           </li>
         </ul>
       </api-docs>
