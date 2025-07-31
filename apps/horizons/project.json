@@ -30,6 +30,9 @@
           {
             "input": "libs/styles/src/utilities.scss",
             "bundleName": "utilities"
+          },
+          {
+            "input": "apps/horizons/src/styles.scss"
           }
         ],
         "scripts": [],
