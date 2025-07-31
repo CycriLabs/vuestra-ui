@@ -14,6 +14,7 @@
       class="d-block text-center mb-3"
       [label]="formGroup.controls.name.value"
       [color]="formGroup.controls.color.value"
+      [prependIcon]="formGroup.controls.icon.value"
     />
 
     <mat-form-field class="w-100">
@@ -31,6 +32,11 @@
         <strong>Specify the color of your category.</strong>
       </mat-hint>
     </mat-form-field>
+
+    <div>
+      <mat-label>Icon</mat-label>
+      <category-icon-selector (iconSelected)="onIconSelected($event)" />
+    </div>
   </div>
 
   <div mat-dialog-actions>

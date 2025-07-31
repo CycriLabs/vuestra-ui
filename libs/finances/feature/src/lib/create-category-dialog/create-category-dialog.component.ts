@@ -31,6 +31,7 @@ import {
   UpdateCategoryDto,
 } from '@eam-js/finances/api';
 import { CategoriesApiService } from '@eam-js/finances/data-access';
+import { CategoryIconSelector } from '@eam-js/finances/ui';
 import { Observable } from 'rxjs';
 
 @Component({
@@ -45,6 +46,7 @@ import { Observable } from 'rxjs';
     MatLabel,
     LabelComponent,
     NotificationComponent,
+    CategoryIconSelector,
   ],
   selector: 'create-category-dialog',
   templateUrl: './create-category-dialog.component.html',
@@ -64,6 +66,10 @@ export class CreateCategoryDialogComponent {
       validators: Validators.required,
       nonNullable: true,
     }),
+    icon: new FormControl<string>('category', {
+      validators: Validators.required,
+      nonNullable: true,
+    }),
   });
 
   mode = computed(() => (this.#data ? 'UPDATE' : 'CREATE'));
@@ -76,6 +82,10 @@ export class CreateCategoryDialogComponent {
       }
       this.formGroup.patchValue(this.#data.category);
     });
+  }
+
+  onIconSelected(icon: string) {
+    this.formGroup.get('icon')?.setValue(icon);
   }
 
   onExecute() {
