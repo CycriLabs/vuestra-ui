@@ -1,18 +1,19 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  ViewEncapsulation,
+} from '@angular/core';
 
 export type IconSize = 'xs' | 's' | 'm' | 'l' | 'xl';
 
 @Component({
   selector: 'eamx-icon',
-  template: `
-    <span [class]="classes()" [style]="styles()">
-      <ng-content />
-    </span>
-  `,
+  template: ` <ng-content /> `,
   styles: [
     `
-      .material-icons {
-        font-family: 'Material Icons';
+      .eamx-material-icons {
+        font-family: 'Material Symbols Outlined';
         font-weight: normal;
         font-style: normal;
         font-size: 24px; /* Default size, can be overridden */
@@ -68,14 +69,19 @@ export type IconSize = 'xs' | 's' | 'm' | 'l' | 'xl';
       }
     `,
   ],
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[class]': 'classes()',
+    '[style]': 'styles()',
+  },
 })
 export class Icon {
   readonly size = input<IconSize>('m');
   readonly color = input<string | undefined>();
 
   protected readonly classes = () => ({
-    'material-icons': true,
+    'eamx-material-icons': true,
     'eamx-icon': true,
     [`eamx-size-${this.size()}`]: !!this.size(),
   });
