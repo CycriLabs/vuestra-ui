@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Icon } from '@eam-js/components/icon';
 import News from '../../../../public/data/news.json';
-import { IconComponent } from '../icon';
 
 @Component({
-  imports: [IconComponent],
+  imports: [Icon],
   selector: 'app-news',
   template: `
     @if (isNewsActive()) {
