@@ -35,6 +35,9 @@
             "input": "apps/horizons/src/styles.scss"
           }
         ],
+        "stylePreprocessorOptions": {
+          "includePaths": ["libs/"]
+        },
         "scripts": [],
         "server": "apps/horizons/src/main.server.ts",
         "ssr": {

@@ -1,4 +1,5 @@
 @use '@angular/material' as mat;
+@use 'styles/src/lib/2-theming/theming-dir';
 
 html {
   background-color: var(--mat-sys-surface);
