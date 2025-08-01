@@ -64,7 +64,7 @@
     "@ngrx/operators": "^20.0.0",
     "@ngrx/router-store": "^20.0.0",
     "@ngrx/store": "^20.0.0",
-    "@tanstack/angular-query-experimental": "^5.83.0",
+    "@tanstack/angular-query-experimental": "^5.84.1",
     "ag-grid-angular": "^34.1.0",
     "ag-grid-community": "^34.1.0",
     "angular-oauth2-oidc": "^20.0.2",
