@@ -34,6 +34,14 @@ export const componentRoutes: DataRoutes = [
     title: 'Empty State',
   },
   {
+    path: 'file-upload',
+    loadComponent: () =>
+      import('../documentation/file-upload-docs/file-upload-docs').then(
+        m => m.FileUploadDocs
+      ),
+    title: 'File Upload',
+  },
+  {
     path: 'icon',
     loadComponent: () =>
       import('../documentation/icon-docs/icon-docs').then(m => m.IconDocs),
