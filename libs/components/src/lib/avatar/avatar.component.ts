@@ -6,13 +6,13 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
+import { Icon } from '../icon';
 
 export type AvatarShape = 'square' | 'circle';
 export type AvatarSize = 's' | 'm' | 'l' | 'xl';
 
 @Component({
-  imports: [NgClass, NgStyle, MatIcon],
+  imports: [NgClass, NgStyle, Icon],
   selector: 'eamx-avatar',
   template: `
     <div [ngClass]="containerClasses()" [ngStyle]="style()" [style]="styles()">
@@ -21,8 +21,7 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
           {{ displayLabel() }}
         </span>
       } @else if (icon()) {
-        <mat-icon>{{ icon() }}</mat-icon>
-        <!-- <span [ngClass]="['avatar-icon', icon()]"></span> -->
+        <eamx-icon>{{ icon() }}</eamx-icon>
       } @else if (image()) {
         <img [src]="image()" [attr.alt]="ariaLabel()" />
       }
