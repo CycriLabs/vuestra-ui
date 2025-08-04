@@ -26,7 +26,11 @@ import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
-import { SelectComponent } from '@eam-js/components/select';
+import {
+  NgLabelTemplateDirective,
+  NgOptionTemplateDirective,
+  SelectComponent,
+} from '@eam-js/components/select';
 import { createPayload } from '@eam-js/core/processes';
 import {
   AccountDto,
@@ -40,6 +44,7 @@ import {
   AccountTransactionsApiService,
   CategoriesApiService,
 } from '@eam-js/finances/data-access';
+import { CategoryComponent } from '@eam-js/finances/ui';
 
 export interface CreateTransactionDialogData {
   entity: AccountDto | null;
@@ -56,6 +61,9 @@ export interface CreateTransactionDialogData {
     MatInput,
     CollectionSelectComponent,
     SelectComponent,
+    NgOptionTemplateDirective,
+    NgLabelTemplateDirective,
+    CategoryComponent,
   ],
   selector: 'create-transaction-dialog',
   templateUrl: './create-transaction-dialog.component.html',

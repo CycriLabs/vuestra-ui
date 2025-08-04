@@ -1,7 +1,7 @@
 <form [formGroup]="formGroup" (ngSubmit)="onCreate()">
   <div mat-dialog-title>Add transaction</div>
 
-  <div mat-dialog-content class="py-2">
+  <div mat-dialog-content class="d-flex flex-column gap-3">
     <eamx-collection-select
       placeholder="Account"
       bindLabel="name"
@@ -9,14 +9,14 @@
       orderByProperty="name"
       formControlName="account"
       [dataLoader]="accountLoader"
-    ></eamx-collection-select>
+    />
 
     <eamx-select
       placeholder="Transaction Type"
       bindValue="value"
       formControlName="type"
       [items]="typeOptions"
-    ></eamx-select>
+    />
 
     <eamx-collection-select
       placeholder="Category"
@@ -25,7 +25,14 @@
       orderByProperty="name"
       formControlName="category"
       [dataLoader]="categoryLoader"
-    ></eamx-collection-select>
+    >
+      <ng-template ng-label-tmp let-item="item">
+        <transaction-category [category]="item" />
+      </ng-template>
+      <ng-template ng-option-tmp let-item="item">
+        <transaction-category [category]="item" />
+      </ng-template>
+    </eamx-collection-select>
 
     <mat-form-field class="w-100">
       <mat-label>Description</mat-label>
