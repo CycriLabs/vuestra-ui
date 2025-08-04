@@ -55,6 +55,7 @@ export type DataLoader<T> = (
       [items]="items()"
       [placeholder]="placeholder()"
       [labelTemplate]="labelTemplate()"
+      [multiple]="multiple()"
       [optionsTemplate]="optionsTemplate()"
       (search)="onSearch($event)"
       (scrollToEnd)="onScrollToEnd($event)"
@@ -82,7 +83,7 @@ export class CollectionSelectComponent<T>
   readonly showClear = input(true, { transform: booleanAttribute });
   readonly loadingText = '';
   readonly noResultText = '';
-  readonly multiSelect = input(false, { transform: booleanAttribute });
+  readonly multiple = input(false, { transform: booleanAttribute });
   readonly focus = input(false, { transform: booleanAttribute });
   readonly selected = input<T>();
 

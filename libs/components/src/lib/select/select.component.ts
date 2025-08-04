@@ -39,6 +39,7 @@ export interface ScrollToEndEvent {
       [items]="items()"
       [placeholder]="placeholder()"
       [virtualScroll]="virtualScroll()"
+      [multiple]="multiple()"
       (open)="onOpen()"
       (search)="onSearch($event)"
       (scrollToEnd)="onScrollToEnd()"
@@ -90,6 +91,7 @@ export class SelectComponent implements ControlValueAccessor {
   readonly items = input<unknown[]>([]);
   readonly placeholder = input('');
   readonly virtualScroll = input(false, { transform: booleanAttribute });
+  readonly multiple = input(false, { transform: booleanAttribute });
 
   readonly search = outputFromObservable(
     defer(() =>
