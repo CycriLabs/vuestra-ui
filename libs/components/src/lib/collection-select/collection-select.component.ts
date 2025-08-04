@@ -2,11 +2,13 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  contentChild,
   forwardRef,
-  Input,
+  input,
   OnDestroy,
   signal,
-  ViewChild,
+  TemplateRef,
+  viewChild,
 } from '@angular/core';
 import {
   ControlValueAccessor,
@@ -16,8 +18,13 @@ import {
 } from '@angular/forms';
 import type { CollectionDto, CollectionRequestDto } from '@eam-js/core/http';
 import { indicate } from '@eam-js/utilities/rxjs';
-import { BehaviorSubject, map, Observable, of, Subscription } from 'rxjs';
-import { ScrollToEndEvent, SelectComponent } from '../select/select.component';
+import { map, Observable, of, Subscription } from 'rxjs';
+import {
+  NgLabelTemplateDirective,
+  NgOptionTemplateDirective,
+  ScrollToEndEvent,
+  SelectComponent,
+} from '../select/public_api';
 
 const DEFAULT_VALUE_ACCESSOR = {
   provide: NG_VALUE_ACCESSOR,
@@ -41,40 +48,49 @@ export type DataLoader<T> = (
 @Component({
   imports: [ReactiveFormsModule, SelectComponent],
   selector: 'eamx-collection-select',
-  templateUrl: './collection-select.component.html',
+  template: `
+    <eamx-select
+      class="w-100"
+      [bindLabel]="bindLabel()"
+      [items]="items()"
+      [placeholder]="placeholder()"
+      [labelTemplate]="labelTemplate()"
+      [optionsTemplate]="optionsTemplate()"
+      (search)="onSearch($event)"
+      (scrollToEnd)="onScrollToEnd($event)"
+    />
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DEFAULT_VALUE_ACCESSOR],
 })
 export class CollectionSelectComponent<T>
   implements OnDestroy, ControlValueAccessor
 {
-  @ViewChild(SelectComponent, { static: true })
-  selectComponent!: SelectComponent;
+  private readonly selectComponent = viewChild.required(SelectComponent);
+  protected readonly labelTemplate = contentChild(NgLabelTemplateDirective, {
+    read: TemplateRef,
+  });
+  protected readonly optionsTemplate = contentChild(NgOptionTemplateDirective, {
+    read: TemplateRef,
+  });
 
-  @Input() dataLoader: DataLoader<T> = () => EMPTY_COLLECTION$;
-  @Input() placeholder = '';
-  @Input() bindLabel = 'name';
-  @Input() filterProperty = 'name';
-  @Input() orderByProperty = 'name';
-  @Input({ transform: booleanAttribute }) showClear = true;
-  @Input() loadingText = '';
-  @Input() noResultText = '';
-  @Input({ transform: booleanAttribute }) multiSelect = false;
-  @Input({ transform: booleanAttribute }) focus = false;
+  readonly dataLoader = input<DataLoader<T>>(() => EMPTY_COLLECTION$);
+  readonly placeholder = input('');
+  readonly bindLabel = input('name');
+  readonly filterProperty = input('name');
+  readonly orderByProperty = input('name');
+  readonly showClear = input(true, { transform: booleanAttribute });
+  readonly loadingText = '';
+  readonly noResultText = '';
+  readonly multiSelect = input(false, { transform: booleanAttribute });
+  readonly focus = input(false, { transform: booleanAttribute });
+  readonly selected = input<T>();
 
-  @Input() set selected(option: T) {
-    if (option) {
-      // do not emit event when set via the input to avoid duplicate
-      // fetch events in the parent component
-      //this.optionControl.setValue(option, { emitEvent: false });
-    }
-  }
-
-  //  @Output() selectOption: Observable<T[] | null>;
+  // selectOption: Observable<T[] | null> = output<T[] | null>();
 
   items = signal<T[]>([]);
-  loading$ = new BehaviorSubject<boolean>(false);
-  error$ = new BehaviorSubject<string>('');
+  loading = signal<boolean>(false);
+  error = signal<string>('');
   optionControl = new UntypedFormControl();
 
   private onChange: (value: unknown) => void = () => {
@@ -114,7 +130,7 @@ export class CollectionSelectComponent<T>
     searchValue?: string;
   }) {
     this.loaderSubscription.unsubscribe();
-    this.loaderSubscription = this.dataLoader({
+    this.loaderSubscription = this.dataLoader()({
       $skip,
       $top: 10,
       ...(searchValue
@@ -128,35 +144,35 @@ export class CollectionSelectComponent<T>
             ],
           }
         : {}),
-      sort: { field: this.orderByProperty, order: 'ASC' },
+      sort: { field: this.orderByProperty(), order: 'ASC' },
     })
       .pipe(
-        indicate(loading => this.loading$.next(loading)),
+        indicate(loading => this.loading.set(loading)),
         map(collection => collection.data)
       )
       .subscribe({
         next: data => {
           this.items.update(value => [...value, ...data]);
-          this.error$.next('');
+          this.error.set('');
         },
-        error: err => this.error$.next(err.message),
+        error: err => this.error.set(err.message),
       });
   }
 
   registerOnChange(fn: (value: unknown) => void): void {
-    this.selectComponent.registerOnChange(fn);
+    this.selectComponent().registerOnChange(fn);
   }
 
   registerOnTouched(fn: () => void): void {
-    this.selectComponent.registerOnTouched(fn);
+    this.selectComponent().registerOnTouched(fn);
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this.selectComponent.setDisabledState(isDisabled);
+    this.selectComponent().setDisabledState(isDisabled);
   }
 
   writeValue(value: T): void {
     // workaround, see https://github.com/angular/angular/issues/29218 for details
-    setTimeout(() => this.selectComponent.writeValue(value));
+    setTimeout(() => this.selectComponent().writeValue(value));
   }
 }

@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
@@ -8,6 +9,7 @@ import {
   input,
   output,
   signal,
+  TemplateRef,
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
@@ -17,7 +19,7 @@ import {
   FormsModule,
   NG_VALUE_ACCESSOR,
 } from '@angular/forms';
-import { NgSelectComponent } from '@ng-select/ng-select';
+import { NgSelectComponent, NgSelectModule } from '@ng-select/ng-select';
 import { debounceTime, defer } from 'rxjs';
 
 export interface ScrollToEndEvent {
@@ -26,9 +28,44 @@ export interface ScrollToEndEvent {
 }
 
 @Component({
-  imports: [FormsModule, NgSelectComponent],
+  imports: [NgTemplateOutlet, FormsModule, NgSelectModule],
   selector: 'eamx-select',
-  templateUrl: 'select.component.html',
+  template: `
+    <ng-select
+      appendTo="body"
+      dropdownPosition="auto"
+      [bindLabel]="bindLabel()"
+      [bindValue]="bindValue()"
+      [items]="items()"
+      [placeholder]="placeholder()"
+      [virtualScroll]="virtualScroll()"
+      (open)="onOpen()"
+      (search)="onSearch($event)"
+      (scrollToEnd)="onScrollToEnd()"
+    >
+      @if (labelTemplate()) {
+        <ng-template ng-label-tmp let-item="item">
+          <ng-template
+            [ngTemplateOutlet]="labelTemplate()"
+            [ngTemplateOutletContext]="{ item }"
+          />
+        </ng-template>
+      }
+      @if (optionsTemplate()) {
+        <ng-template
+          ng-option-tmp
+          let-item="item"
+          let-index="index"
+          let-search="searchTerm"
+        >
+          <ng-template
+            [ngTemplateOutlet]="optionsTemplate()"
+            [ngTemplateOutletContext]="{ item, index, search }"
+          />
+        </ng-template>
+      }
+    </ng-select>
+  `,
   styleUrls: ['select.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
@@ -42,39 +79,41 @@ export interface ScrollToEndEvent {
   host: { class: 'd-block' },
 })
 export class SelectComponent implements ControlValueAccessor {
-  #injector = inject(Injector);
-  #searchTerm = signal<string>('');
-  selectComponent = viewChild.required(NgSelectComponent);
+  private readonly injector = inject(Injector);
+  private readonly searchTerm = signal<string>('');
+  private readonly selectComponent = viewChild.required(NgSelectComponent);
 
-  bindLabel = input('');
-  bindValue = input('');
-  items = input<unknown[]>([]);
-  placeholder = input('');
-  virtualScroll = input(false, { transform: booleanAttribute });
+  readonly labelTemplate = input<TemplateRef<any>>();
+  readonly optionsTemplate = input<TemplateRef<any>>();
+  readonly bindLabel = input('');
+  readonly bindValue = input('');
+  readonly items = input<unknown[]>([]);
+  readonly placeholder = input('');
+  readonly virtualScroll = input(false, { transform: booleanAttribute });
 
-  search = outputFromObservable(
+  readonly search = outputFromObservable(
     defer(() =>
-      toObservable(this.#searchTerm, { injector: this.#injector })
+      toObservable(this.searchTerm, { injector: this.injector })
     ).pipe(debounceTime(200))
   );
-  scrollToEnd = output<ScrollToEndEvent>();
+  readonly scrollToEnd = output<ScrollToEndEvent>();
 
   onOpen() {
     if (this.items().length === 0) {
-      this.#searchTerm.set('');
+      this.searchTerm.set('');
     }
   }
 
   onSearch({ term }: { term: string }) {
-    if (term !== this.#searchTerm()) {
-      this.#searchTerm.set(term);
+    if (term !== this.searchTerm()) {
+      this.searchTerm.set(term);
     }
   }
 
   onScrollToEnd() {
     this.scrollToEnd.emit({
       itemSize: this.items().length,
-      searchValue: this.#searchTerm(),
+      searchValue: this.searchTerm(),
     });
   }
 
