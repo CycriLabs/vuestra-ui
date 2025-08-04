@@ -15,6 +15,7 @@
     "import": "Importieren",
     "add-transaction": "Transaktion hinzufügen",
     "add-receipt": "Beleg hinzufügen",
+    "search-placeholder": "Suche nach Beschreibung...",
     "details": "Transaktionsdetails",
     "account": "Konto",
     "type": "Transaktionstyp",

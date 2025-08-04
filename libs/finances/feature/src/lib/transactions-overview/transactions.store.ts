@@ -2,7 +2,7 @@ import { HttpParams } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
 import { BaseStore, DateRange, Pagination } from '@eam-js/core/data-access';
 import { injectQuery, QueryClient } from '@eam-js/core/http';
-import { TransactionDto } from '@eam-js/finances/api';
+import { CategoryDto, TransactionDto } from '@eam-js/finances/api';
 import {
   TRANSACTIONS_KEYS,
   TransactionsApiService,
@@ -14,14 +14,19 @@ export class TransactionsStore extends Pagination(DateRange(BaseStore)) {
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(TransactionsApiService);
 
-  private readonly queryParamTransactionId = linkedQueryParam<string | null>(
-    'transaction'
-  );
+  private readonly queryParamTransactionId =
+    linkedQueryParam<string>('transaction');
+
+  readonly categoryFilter = linkedQueryParam<string[]>('category', {
+    parse: value => (value ? value.split(',') : []),
+    stringify: (value: string[]) => value.join(','),
+  });
 
   readonly transactions = injectQuery(() => ({
     queryKey: TRANSACTIONS_KEYS.criteria(
       this.startDate(),
       this.endDate(),
+      this.categoryFilter(),
       this.pageSize(),
       this.pageIndex()
     ),
@@ -32,6 +37,7 @@ export class TransactionsStore extends Pagination(DateRange(BaseStore)) {
             fromObject: {
               startDate: this.startDate().toISOString().slice(0, -1),
               endDate: this.endDate().toISOString().slice(0, -1),
+              category: this.categoryFilter(),
             },
           }),
           { $skip: this.offset(), $top: this.pageSize() }
@@ -65,5 +71,9 @@ export class TransactionsStore extends Pagination(DateRange(BaseStore)) {
     this.queryClient.invalidateQueries({
       queryKey: TRANSACTIONS_KEYS.all(),
     });
+  }
+
+  setCategoryFilter(categories: CategoryDto[]) {
+    this.categoryFilter.set(categories.map(c => c.id));
   }
 }

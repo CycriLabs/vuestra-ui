@@ -14,10 +14,7 @@ import { NotificationComponent } from '@eam-js/components/notification';
 import { SidePanelComponent } from '@eam-js/components/side-panel';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TransactionDto } from '@eam-js/finances/api';
-import {
-  DateRangeFilterComponent,
-  TransactionListComponent,
-} from '@eam-js/finances/ui';
+import { TransactionListComponent } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../accounts.store';
 import { CreateReceiptTransactionDialogComponent } from '../create-receipt-transaction-dialog/create-receipt-transaction-dialog.component';
@@ -26,6 +23,7 @@ import {
   CreateTransactionDialogData,
 } from '../create-transaction-dialog/create-transaction-dialog.component';
 import { TransactionDetailsComponent } from '../transaction-details/transaction-details.component';
+import { TransactionsFilterBar } from './transactions-filter-bar';
 import { TransactionsStore } from './transactions.store';
 
 @Component({
@@ -38,12 +36,12 @@ import { TransactionsStore } from './transactions.store';
     MatCard,
     MatCardContent,
     MatIcon,
-    SidePanelComponent,
+    HeadingActionsPortalComponent,
     NotificationComponent,
+    SidePanelComponent,
+    TransactionsFilterBar,
     TransactionDetailsComponent,
     TransactionListComponent,
-    HeadingActionsPortalComponent,
-    DateRangeFilterComponent,
   ],
   selector: 'transactions-overview',
   templateUrl: './transactions-overview.component.html',
@@ -61,8 +59,6 @@ export class TransactionsOverviewComponent {
   protected readonly totalCount = this.store.totalCount;
   protected readonly pageIndex = this.store.pageIndex;
   protected readonly pageSize = this.store.pageSize;
-  protected readonly startDate = this.store.startDate;
-  protected readonly endDate = this.store.endDate;
   protected readonly transactions = this.store.entities;
   protected readonly transactionsError = this.store.error;
   protected readonly selectedTransaction = this.store.selectedEntity;
@@ -98,10 +94,6 @@ export class TransactionsOverviewComponent {
 
   refresh() {
     this.store.reload();
-  }
-
-  setDateRange($event: { start: Date; end: Date }) {
-    this.store.setDateRange($event.start, $event.end);
   }
 
   onPage($event: PageEvent) {

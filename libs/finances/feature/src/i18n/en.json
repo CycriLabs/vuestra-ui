@@ -15,6 +15,7 @@
     "import": "Import",
     "add-transaction": "Add Transaction",
     "add-receipt": "Add Receipt",
+    "search-placeholder": "Search by description...",
     "details": "Transaction Details",
     "account": "Account",
     "type": "Transaction Type",

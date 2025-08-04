@@ -13,9 +13,17 @@ export const TRANSACTIONS_KEYS = {
   criteria: (
     startDate: Date,
     endDate: Date,
+    categoryFilter: string[],
     pageSize: number,
     pageIndex: number
-  ) => [...TRANSACTIONS_KEYS.all(), startDate, endDate, pageSize, pageIndex],
+  ) => [
+    ...TRANSACTIONS_KEYS.all(),
+    startDate,
+    endDate,
+    categoryFilter,
+    pageSize,
+    pageIndex,
+  ],
 };
 
 @Injectable({ providedIn: 'root' })
