@@ -17,7 +17,9 @@ import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { PopoverModule, PopoverService } from '@eam-js/components/popover';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { debounceTime } from 'rxjs';
 import { TransactionsFilterPanel } from './transactions-filter-panel';
+import { TransactionsStore } from './transactions.store';
 
 @Component({
   imports: [
@@ -52,12 +54,21 @@ import { TransactionsFilterPanel } from './transactions-filter-panel';
 export class TransactionsFilterBar {
   private readonly injector = inject(Injector);
   private readonly popover = inject(PopoverService);
+  private readonly store = inject(TransactionsStore);
 
   private readonly filterButton = viewChild.required('filterButton', {
     read: ElementRef,
   });
 
-  protected readonly searchControl = new FormControl<string>('');
+  protected readonly searchControl = new FormControl<string>(
+    this.store.descriptionFilter()
+  );
+
+  constructor() {
+    this.searchControl.valueChanges.pipe(debounceTime(200)).subscribe(value => {
+      this.store.setDescriptionFilter(value || '');
+    });
+  }
 
   toggleFilterDialog() {
     this.popover.open(

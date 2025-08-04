@@ -16,7 +16,9 @@ export class TransactionsStore extends Pagination(DateRange(BaseStore)) {
 
   private readonly queryParamTransactionId =
     linkedQueryParam<string>('transaction');
-
+  readonly descriptionFilter = linkedQueryParam<string>('description', {
+    defaultValue: '',
+  });
   readonly categoryFilter = linkedQueryParam<string[]>('category', {
     parse: value => (value ? value.split(',') : []),
     stringify: (value: string[]) => value.join(','),
@@ -26,6 +28,7 @@ export class TransactionsStore extends Pagination(DateRange(BaseStore)) {
     queryKey: TRANSACTIONS_KEYS.criteria(
       this.startDate(),
       this.endDate(),
+      this.descriptionFilter(),
       this.categoryFilter(),
       this.pageSize(),
       this.pageIndex()
@@ -38,6 +41,7 @@ export class TransactionsStore extends Pagination(DateRange(BaseStore)) {
               startDate: this.startDate().toISOString().slice(0, -1),
               endDate: this.endDate().toISOString().slice(0, -1),
               category: this.categoryFilter(),
+              description: this.descriptionFilter(),
             },
           }),
           { $skip: this.offset(), $top: this.pageSize() }
@@ -75,5 +79,9 @@ export class TransactionsStore extends Pagination(DateRange(BaseStore)) {
 
   setCategoryFilter(categories: CategoryDto[]) {
     this.categoryFilter.set(categories.map(c => c.id));
+  }
+
+  setDescriptionFilter(description: string) {
+    this.descriptionFilter.set(description);
   }
 }

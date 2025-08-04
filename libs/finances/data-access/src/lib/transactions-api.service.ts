@@ -13,6 +13,7 @@ export const TRANSACTIONS_KEYS = {
   criteria: (
     startDate: Date,
     endDate: Date,
+    descriptionFilter: string,
     categoryFilter: string[],
     pageSize: number,
     pageIndex: number
@@ -20,6 +21,7 @@ export const TRANSACTIONS_KEYS = {
     ...TRANSACTIONS_KEYS.all(),
     startDate,
     endDate,
+    descriptionFilter,
     categoryFilter,
     pageSize,
     pageIndex,
