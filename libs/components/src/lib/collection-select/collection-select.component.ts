@@ -6,6 +6,7 @@ import {
   forwardRef,
   input,
   OnDestroy,
+  output,
   signal,
   TemplateRef,
   viewChild,
@@ -59,6 +60,7 @@ export type DataLoader<T> = (
       [optionsTemplate]="optionsTemplate()"
       (search)="onSearch($event)"
       (scrollToEnd)="onScrollToEnd($event)"
+      (selectedItems)="onSelectedItems($event)"
     />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -88,6 +90,7 @@ export class CollectionSelectComponent<T>
   readonly selected = input<T>();
 
   // selectOption: Observable<T[] | null> = output<T[] | null>();
+  readonly selectedItems = output<T[]>();
 
   items = signal<T[]>([]);
   loading = signal<boolean>(false);
@@ -158,6 +161,10 @@ export class CollectionSelectComponent<T>
         },
         error: err => this.error.set(err.message),
       });
+  }
+
+  onSelectedItems(items: T[]) {
+    this.selectedItems.emit(items);
   }
 
   registerOnChange(fn: (value: unknown) => void): void {

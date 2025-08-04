@@ -43,6 +43,7 @@ export interface ScrollToEndEvent {
       (open)="onOpen()"
       (search)="onSearch($event)"
       (scrollToEnd)="onScrollToEnd()"
+      (change)="onChange($event)"
     >
       @if (labelTemplate()) {
         <ng-template ng-label-tmp let-item="item">
@@ -79,7 +80,7 @@ export interface ScrollToEndEvent {
   ],
   host: { class: 'd-block' },
 })
-export class SelectComponent implements ControlValueAccessor {
+export class SelectComponent<T> implements ControlValueAccessor {
   private readonly injector = inject(Injector);
   private readonly searchTerm = signal<string>('');
   private readonly selectComponent = viewChild.required(NgSelectComponent);
@@ -99,6 +100,7 @@ export class SelectComponent implements ControlValueAccessor {
     ).pipe(debounceTime(200))
   );
   readonly scrollToEnd = output<ScrollToEndEvent>();
+  readonly selectedItems = output<T[]>();
 
   onOpen() {
     if (this.items().length === 0) {
@@ -117,6 +119,10 @@ export class SelectComponent implements ControlValueAccessor {
       itemSize: this.items().length,
       searchValue: this.searchTerm(),
     });
+  }
+
+  onChange(items: T[]) {
+    this.selectedItems.emit(items);
   }
 
   writeValue(obj: any): void {
