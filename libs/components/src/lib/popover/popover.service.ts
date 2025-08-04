@@ -96,8 +96,9 @@ export class PopoverService {
     overlay: OverlayRef,
     config: PopoverConfig
   ): PopoverContainerComponent {
+    const userInjector = config.injector || config.viewContainerRef?.injector;
     const injector = Injector.create({
-      parent: this.injector,
+      parent: userInjector || this.injector,
       providers: [{ provide: PopoverConfig, useValue: config }],
     });
 
@@ -121,7 +122,7 @@ export class PopoverService {
       componentOrTemplateRef,
       config
     );
-    const injector = this.createInjector(popoverRef, this.injector);
+    const injector = this.createInjector(config, popoverRef, this.injector);
     if (componentOrTemplateRef instanceof TemplateRef) {
       popoverContainer.attachTemplatePortal(
         new TemplatePortal<T>(componentOrTemplateRef, null!, <any>{
@@ -139,11 +140,13 @@ export class PopoverService {
   }
 
   private createInjector<T>(
+    config: PopoverConfig,
     popoverRef: PopoverRef<T>,
-    injector: Injector
+    fallbackInjector: Injector | undefined
   ): Injector {
+    const userInjector = config.injector || config.viewContainerRef?.injector;
     return Injector.create({
-      parent: injector,
+      parent: userInjector || fallbackInjector,
       providers: [{ provide: PopoverRef, useValue: popoverRef }],
     });
   }
