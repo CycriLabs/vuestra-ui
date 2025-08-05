@@ -23,6 +23,16 @@ export class CategoriesApiService {
   private readonly http = inject(HttpClient);
   private readonly api = inject(CategoriesApi);
 
+  createDefaultCategories(
+    payload: ProcessRequestDto<unknown>
+  ): Observable<CategoryDto[]> {
+    return this.http
+      .post<
+        CollectionDto<CategoryDto>
+      >(this.api.commands.defaultCategories(), payload)
+      .pipe(map(response => response.data));
+  }
+
   create(
     payload: ProcessRequestDto<CreateCategoryDto>
   ): Observable<CategoryDto> {
