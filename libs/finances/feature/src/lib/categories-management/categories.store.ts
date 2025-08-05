@@ -1,7 +1,7 @@
 import { computed, inject } from '@angular/core';
 import { injectMutation, injectQuery, QueryClient } from '@eam-js/core/http';
-import { createPayload } from '@eam-js/core/processes';
-import { CategoryDto } from '@eam-js/finances/api';
+import { createPayload, ProcessRequestDto } from '@eam-js/core/processes';
+import { CategoryDto, DeleteCategoryDto } from '@eam-js/finances/api';
 import {
   CATEGORIES_KEYS,
   CategoriesApiService,
@@ -27,6 +27,11 @@ export class CategoriesStore {
       lastValueFrom(
         this.service.createDefaultCategories(createPayload<unknown>({}))
       ),
+    onSuccess: () => this.reload(),
+  }));
+  readonly deleteCategoriesMutation = injectMutation(() => ({
+    mutationFn: (payload: ProcessRequestDto<DeleteCategoryDto>) =>
+      lastValueFrom(this.service.delete(payload)),
     onSuccess: () => this.reload(),
   }));
 

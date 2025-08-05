@@ -3,6 +3,15 @@
     <h2 class="mat-h2">{{ t('sec-settings.categories') }}</h2>
 
     <div class="d-flex gap-2">
+      <button mat-icon-button [matMenuTriggerFor]="menu">
+        <mat-icon>more_horiz</mat-icon>
+      </button>
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="onDeleteAll()">
+          <mat-icon>delete</mat-icon>
+          <span>{{ t('sec-settings.delete-all-categories') }}</span>
+        </button>
+      </mat-menu>
       <button mat-flat-button (click)="addCategory()">
         <mat-icon>add</mat-icon> {{ t('sec-settings.add-category') }}
       </button>

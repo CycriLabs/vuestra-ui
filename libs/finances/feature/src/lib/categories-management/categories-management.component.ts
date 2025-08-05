@@ -13,12 +13,16 @@ import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { createPayload } from '@eam-js/core/processes';
 import { CategoryDto } from '@eam-js/finances/api';
 import { CategoryComponent } from '@eam-js/finances/ui';
+import { truthy } from '@eam-js/utilities/rxjs';
 import { CreateCategoryDialogComponent } from '../create-category-dialog/create-category-dialog.component';
 import { CategoriesStore } from './categories.store';
 
@@ -31,6 +35,7 @@ import { CategoriesStore } from './categories.store';
     MatIcon,
     MatIconButton,
     MatMiniFabButton,
+    MatMenuModule,
     CategoryComponent,
     EmptyState,
     NotificationComponent,
@@ -42,8 +47,9 @@ import { CategoriesStore } from './categories.store';
   providers: [CategoriesStore],
 })
 export class CategoriesManagementComponent {
-  private readonly store = inject(CategoriesStore);
   private readonly dialogService = inject(MatDialog);
+  private readonly confirmationService = inject(ConfirmationService);
+  private readonly store = inject(CategoriesStore);
 
   protected readonly query = this.store.categories;
   protected readonly categories = this.store.entities;
@@ -88,6 +94,18 @@ export class CategoriesManagementComponent {
         this.store.deselectEntity();
         this.store.reload();
       });
+  }
+
+  onDeleteAll() {
+    this.confirmationService
+      .open({
+        title: 'Delete all Categories',
+        message: `Do you want to delete all categories?`,
+      })
+      .pipe(truthy())
+      .subscribe(() =>
+        this.store.deleteCategoriesMutation.mutate(createPayload({}))
+      );
   }
 
   refresh() {
