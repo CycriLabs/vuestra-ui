@@ -53,6 +53,12 @@ export const componentRoutes: DataRoutes = [
       import('../documentation/label-docs/label-docs').then(m => m.LabelDocs),
     title: 'Label',
   },
+  {
+    path: 'stat',
+    loadComponent: () =>
+      import('../documentation/stat-docs/stat-docs').then(m => m.StatDocs),
+    title: 'Stat',
+  },
 ];
 
 export const routes = [
