@@ -80,6 +80,7 @@ export const FORMATS = {
       .date-display {
         visibility: hidden;
         width: 0;
+        height: 0;
       }
     `,
   ],
