@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { componentRoutes } from './routes';
+import { chartRoutes, componentRoutes } from './routes';
 
 @Component({
   imports: [RouterOutlet, RouterLink],
@@ -22,7 +22,17 @@ import { componentRoutes } from './routes';
       <hr />
 
       <ul>
-        @for (route of routes; track route.path) {
+        @for (route of componentRoutes; track route.path) {
+          <li>
+            <a [routerLink]="route.path">{{ route.title }}</a>
+          </li>
+        }
+      </ul>
+
+      <hr />
+
+      <ul>
+        @for (route of chartRoutes; track route.path) {
           <li>
             <a [routerLink]="route.path">{{ route.title }}</a>
           </li>
@@ -69,5 +79,6 @@ import { componentRoutes } from './routes';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocumentationShell {
-  readonly routes = componentRoutes;
+  readonly componentRoutes = componentRoutes;
+  readonly chartRoutes = chartRoutes;
 }
