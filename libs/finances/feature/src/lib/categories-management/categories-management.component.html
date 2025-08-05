@@ -12,27 +12,60 @@
     </div>
   </div>
 
-  @if (error()) {
+  @if (query.isError()) {
     <eamx-notification class="mb-3" type="error">
       {{ error() }}
     </eamx-notification>
-  }
+  } @else if (query.isSuccess()) {
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        @if (categories().length === 0) {
+          <eamx-empty-state
+            [title]="t('sec-settings.no-categories')"
+            [text]="t('sec-settings.no-categories-description')"
+            icon="category"
+          >
+            <div class="d-flex gap-2" slot="actions">
+              <button mat-button (click)="onInitializeDefaultCategories()">
+                {{ t('sec-settings.use-default-categories') }}
+              </button>
+              <button mat-stroked-button (click)="addCategory()">
+                <mat-icon>add</mat-icon>
+                {{ t('sec-settings.add-category') }}
+              </button>
+            </div>
+          </eamx-empty-state>
+        } @else {
+          @for (category of categories(); track category.id; let last = $last) {
+            <div class="d-flex justify-content-between align-items-center">
+              <transaction-category [category]="category" />
 
-  <mat-card appearance="outlined">
-    <mat-card-content>
-      @for (category of categories(); track category.id; let last = $last) {
-        <div class="d-flex justify-content-between align-items-center">
-          <transaction-category [category]="category" />
+              <button mat-icon-button (click)="onSelectCategory(category)">
+                <mat-icon>more_horiz</mat-icon>
+              </button>
+            </div>
 
-          <button mat-icon-button (click)="onSelectCategory(category)">
-            <mat-icon>more_horiz</mat-icon>
-          </button>
-        </div>
-
-        @if (!last) {
-          <mat-divider class="my-2 divider" />
+            @if (!last) {
+              <mat-divider class="my-2 divider" />
+            }
+          }
         }
-      }
-    </mat-card-content>
-  </mat-card>
+      </mat-card-content>
+    </mat-card>
+  } @else if (query.isLoading()) {
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i; let last = $last) {
+          <div class="d-flex justify-content-between align-items-center">
+            <eamx-skeleton type="eamx-badge" width="200px" height="26px" />
+            <eamx-skeleton type="circle" size="40px" />
+          </div>
+
+          @if (!last) {
+            <mat-divider class="my-2 divider" />
+          }
+        }
+      </mat-card-content>
+    </mat-card>
+  }
 </ng-container>

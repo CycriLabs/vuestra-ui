@@ -13,6 +13,7 @@ export class CategoriesApi extends ApiUrlBuilder {
     return {
       base: () => this.command().build(),
       category: (id: string) => this.command().build(id),
+      defaultCategories: () => this.command().build('defaults'),
     };
   }
 

@@ -1,5 +1,6 @@
 import { computed, inject } from '@angular/core';
-import { injectQuery, QueryClient } from '@eam-js/core/http';
+import { injectMutation, injectQuery, QueryClient } from '@eam-js/core/http';
+import { createPayload } from '@eam-js/core/processes';
 import { CategoryDto } from '@eam-js/finances/api';
 import {
   CATEGORIES_KEYS,
@@ -19,6 +20,14 @@ export class CategoriesStore {
   readonly categories = injectQuery(() => ({
     queryKey: CATEGORIES_KEYS.all(),
     queryFn: () => lastValueFrom(this.service.read()),
+  }));
+
+  readonly defaultCategoryMutation = injectMutation(() => ({
+    mutationFn: () =>
+      lastValueFrom(
+        this.service.createDefaultCategories(createPayload<unknown>({}))
+      ),
+    onSuccess: () => this.reload(),
   }));
 
   readonly selectedEntity = computed(() => {
