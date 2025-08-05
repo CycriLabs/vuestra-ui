@@ -16,6 +16,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
+import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -38,6 +39,7 @@ import { CategoriesStore } from './categories.store';
     MatMenuModule,
     CategoryComponent,
     EmptyState,
+    HeadingActionsPortalComponent,
     NotificationComponent,
     SkeletonComponent,
   ],
