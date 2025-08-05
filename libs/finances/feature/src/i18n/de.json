@@ -39,6 +39,8 @@
     "add-institution": "Institution hinzufügen",
     "categories": "Kategorien",
     "add-category": "Kategorie hinzufügen",
+    "edit-category": "Kategorie bearbeiten",
+    "delete-category": "Kategorie löschen",
     "delete-all-categories": "Alle löschen",
     "use-default-categories": "Standardkategorien verwenden",
     "no-categories": "Keine Kategorien gefunden",

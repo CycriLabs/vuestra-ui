@@ -39,6 +39,8 @@
     "transactions": "Transactions",
     "categories": "Categories",
     "add-category": "Add Category",
+    "edit-category": "Edit Category",
+    "delete-category": "Delete Category",
     "delete-all-categories": "Delete all",
     "use-default-categories": "Use default categories",
     "no-categories": "No categories found",

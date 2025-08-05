@@ -3,10 +3,10 @@
     <h2 class="mat-h2">{{ t('sec-settings.categories') }}</h2>
 
     <div class="d-flex gap-2">
-      <button mat-icon-button [matMenuTriggerFor]="menu">
+      <button mat-icon-button [matMenuTriggerFor]="generalMenu">
         <mat-icon>more_horiz</mat-icon>
       </button>
-      <mat-menu #menu="matMenu">
+      <mat-menu #generalMenu="matMenu">
         <button mat-menu-item (click)="onDeleteAll()">
           <mat-icon>delete</mat-icon>
           <span>{{ t('sec-settings.delete-all-categories') }}</span>
@@ -45,11 +45,27 @@
             </div>
           </eamx-empty-state>
         } @else {
+          <mat-menu #itemMenu="matMenu">
+            <ng-template matMenuContent let-category="category">
+              <button mat-menu-item (click)="onSelectCategory(category)">
+                <mat-icon>edit</mat-icon>
+                <span>{{ t('sec-settings.edit-category') }}</span>
+              </button>
+              <button mat-menu-item (click)="onDeleteCategory(category)">
+                <mat-icon>delete</mat-icon>
+                <span>{{ t('sec-settings.delete-category') }}</span>
+              </button>
+            </ng-template>
+          </mat-menu>
           @for (category of categories(); track category.id; let last = $last) {
             <div class="d-flex justify-content-between align-items-center">
               <transaction-category [category]="category" />
 
-              <button mat-icon-button (click)="onSelectCategory(category)">
+              <button
+                mat-icon-button
+                [matMenuTriggerFor]="itemMenu"
+                [matMenuTriggerData]="{ category }"
+              >
                 <mat-icon>more_horiz</mat-icon>
               </button>
             </div>
