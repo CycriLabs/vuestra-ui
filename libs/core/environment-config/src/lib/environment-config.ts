@@ -6,4 +6,8 @@ export interface EnvironmentConfig {
   batchesUrl: string;
   languages: string[];
   defaultLanguage: string;
+  queryClient: {
+    retry: boolean;
+    refetchOnWindowFocus: boolean;
+  };
 }
