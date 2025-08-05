@@ -63,6 +63,14 @@ export const componentRoutes: DataRoutes = [
 
 export const chartRoutes: DataRoutes = [
   {
+    path: 'donut-chart',
+    loadComponent: () =>
+      import('../documentation/charts/donut-chart-docs').then(
+        m => m.DonutChartDocs
+      ),
+    title: 'Donut Chart',
+  },
+  {
     path: 'line-chart',
     loadComponent: () =>
       import('../documentation/charts/line-chart-docs').then(
