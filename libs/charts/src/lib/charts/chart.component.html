@@ -12,7 +12,9 @@
   }
 
   <!-- Selection Rectangle Zoom -->
-  <g eamcChartZoom></g>
+  @if (config().enableZoom) {
+    <g eamcChartZoom></g>
+  }
 
   <!-- Grid lines -->
   @if (config().enableXGrid || config().enableYGrid) {
@@ -76,12 +78,14 @@
   </g>
 
   <!-- Data line -->
-  <path
-    [attr.d]="pathData()"
-    fill="none"
-    stroke="#2196F3"
-    stroke-width="2"
-  ></path>
+  @if (config().type === 'line') {
+    <path
+      [attr.d]="pathData()"
+      fill="none"
+      stroke="#2196F3"
+      stroke-width="2"
+    ></path>
+  }
 
   <!-- Data points -->
   @for (point of scaledPoints(); track point.x) {

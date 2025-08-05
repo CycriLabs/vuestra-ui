@@ -9,6 +9,7 @@ export interface ChartConfig {
   enableBackground?: boolean;
   backgroundColor?: string;
   enableCrosshair?: boolean;
+  enableZoom?: boolean;
   enableXGrid?: boolean;
   enableYGrid?: boolean;
   enableXAxis?: boolean;
@@ -22,6 +23,7 @@ export const DEFAULT_CONFIG: Required<ChartConfig> = {
   enableBackground: false,
   backgroundColor: 'white',
   enableCrosshair: true,
+  enableZoom: true,
   enableXGrid: true,
   enableYGrid: true,
   enableXAxis: true,
