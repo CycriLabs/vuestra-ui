@@ -9,6 +9,7 @@ import {
   linkedSignal,
   TemplateRef,
 } from '@angular/core';
+import { outputFromObservable, toObservable } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 
 @Directive({ selector: '[demo-controls], [demoControls]' })
@@ -121,14 +122,16 @@ export class DemoControls {}
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DemoSection {
+  private readonly defaultWidth = linkedSignal(() => this.width());
+  protected readonly currentWidth = linkedSignal(() => this.defaultWidth());
+
   readonly controlsContent = contentChild(DemoControls, { read: TemplateRef });
 
   readonly title = input.required<string>();
   readonly id = input.required<string>();
   readonly width = input(800);
 
-  private readonly defaultWidth = linkedSignal(() => this.width());
-  protected readonly currentWidth = linkedSignal(() => this.defaultWidth());
+  readonly widthChanged = outputFromObservable(toObservable(this.currentWidth));
 
   onDragMoved(event: CdkDragMove) {
     const newWidth = Math.min(

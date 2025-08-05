@@ -61,12 +61,23 @@ export const componentRoutes: DataRoutes = [
   },
 ];
 
+export const chartRoutes: DataRoutes = [
+  {
+    path: 'line-chart',
+    loadComponent: () =>
+      import('../documentation/charts/line-chart-docs').then(
+        m => m.LineChartDocs
+      ),
+    title: 'Line Chart',
+  },
+];
+
 export const routes = [
   {
     path: '',
     loadComponent: () =>
       import('./documentation-shell').then(m => m.DocumentationShell),
     title: 'Documentation',
-    children: componentRoutes,
+    children: [...componentRoutes, ...chartRoutes],
   },
 ] as DataRoutes;
