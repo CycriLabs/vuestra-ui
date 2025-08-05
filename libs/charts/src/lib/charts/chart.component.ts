@@ -27,9 +27,11 @@ import { ChartService } from './chart.service';
   ],
   selector: 'eamc-chart',
   templateUrl: './chart.component.html',
-  styleUrl: './chart.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ChartService],
+  host: {
+    class: 'user-select-none',
+  },
 })
 export class ChartComponent implements OnInit {
   #chartService = inject(ChartService);
