@@ -39,6 +39,7 @@
     "add-institution": "Institution hinzufügen",
     "categories": "Kategorien",
     "add-category": "Kategorie hinzufügen",
+    "delete-all-categories": "Alle löschen",
     "use-default-categories": "Standardkategorien verwenden",
     "no-categories": "Keine Kategorien gefunden",
     "no-categories-description": "Sie haben noch keine Kategorien für Ihre Transaktionen erstellt.",

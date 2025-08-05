@@ -10,6 +10,7 @@ import {
   CategoriesApi,
   CategoryDto,
   CreateCategoryDto,
+  DeleteCategoryDto,
   UpdateCategoryDto,
 } from '@eam-js/finances/api';
 import { map, Observable } from 'rxjs';
@@ -57,5 +58,9 @@ export class CategoriesApiService {
     payload: ProcessRequestDto<UpdateCategoryDto>
   ): Observable<void> {
     return this.http.patch<void>(this.api.commands.category(id), payload);
+  }
+
+  delete(payload: ProcessRequestDto<DeleteCategoryDto>): Observable<void> {
+    return this.http.post<void>(this.api.commands.delete(), payload);
   }
 }

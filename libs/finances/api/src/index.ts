@@ -15,6 +15,7 @@ export type {
   CreateTransactionItemDto,
 } from './lib/create-transaction';
 export type { DataPointDto } from './lib/data-point';
+export type { DeleteCategoryDto } from './lib/delete-category';
 export type { DiscardDraftTransactionDto } from './lib/discard-draft-transaction';
 export type { InstitutionDto } from './lib/institution';
 export { InstitutionType, InstitutionTypeNames } from './lib/institution-type';
