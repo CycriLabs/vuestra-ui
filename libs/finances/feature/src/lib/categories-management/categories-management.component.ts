@@ -59,13 +59,19 @@ export class CategoriesManagementComponent {
     effect(() => {
       const selectedCategory = this.store.selectedEntity();
       if (selectedCategory) {
-        this.store.selectEntity(selectedCategory);
+        this.modifyCategory(selectedCategory);
       }
     });
   }
 
   onSelectCategory(category: CategoryDto) {
     this.store.selectEntity(category);
+  }
+
+  onDeleteCategory(category: CategoryDto) {
+    this.store.deleteCategoriesMutation.mutate(
+      createPayload({ category: category.id })
+    );
   }
 
   onInitializeDefaultCategories() {
