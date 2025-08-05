@@ -21,7 +21,12 @@ import {
   ENVIRONMENT_CONFIG,
   EnvironmentConfig,
 } from '@eam-js/core/environment-config';
-import { API_URL, BATCHES_URL } from '@eam-js/core/http';
+import {
+  API_URL,
+  BATCHES_URL,
+  QUERY_CLIENT,
+  QueryClient,
+} from '@eam-js/core/http';
 import {
   I18N_CONFIG,
   i18nConfig,
@@ -58,6 +63,20 @@ export const appProviders: Array<Provider | EnvironmentProviders> = [
       level: config.loggerLevel || LoggingLevel.TRACE,
       details: config.loggerDetails || false,
     }),
+    deps: [ENVIRONMENT_CONFIG],
+  },
+  {
+    provide: QUERY_CLIENT,
+    useFactory: (config: EnvironmentConfig) =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            retry: config.queryClient?.retry ?? true,
+            refetchOnWindowFocus:
+              config.queryClient?.refetchOnWindowFocus ?? true,
+          },
+        },
+      }),
     deps: [ENVIRONMENT_CONFIG],
   },
   provideCore(),

@@ -5,5 +5,9 @@
   "authUrl": "http://keycloak:8080/realms/eam",
   "batchesUrl": "http://localhost:4444",
   "languages": ["en", "de"],
-  "defaultLanguage": "en"
+  "defaultLanguage": "en",
+  "queryClient": {
+    "retry": false,
+    "refetchOnWindowFocus": false
+  }
 }
