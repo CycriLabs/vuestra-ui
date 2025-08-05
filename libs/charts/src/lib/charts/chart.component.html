@@ -77,24 +77,50 @@
     }
   </g>
 
-  <!-- Data line -->
+  <!-- Line Chart -->
   @if (config().type === 'line') {
+    <!-- Data line -->
     <path
       [attr.d]="pathData()"
       fill="none"
       stroke="#2196F3"
       stroke-width="2"
     ></path>
+
+    <!-- Data points -->
+    @for (point of scaledPoints(); track point.x) {
+      <circle
+        [attr.cx]="point.x"
+        [attr.cy]="point.y"
+        [attr.fill]="data()[0].color || '#2196F3'"
+        r="3"
+      ></circle>
+    }
   }
 
-  <!-- Data points -->
-  @for (point of scaledPoints(); track point.x) {
-    <circle
-      [attr.cx]="point.x"
-      [attr.cy]="point.y"
-      [attr.fill]="data()[0].color || '#2196F3'"
-      r="3"
-    ></circle>
+  <!-- Donut Chart -->
+  @if (config().type === 'donut') {
+    @for (segment of donutData(); track segment.pathData) {
+      <path
+        [attr.d]="segment.pathData"
+        [attr.fill]="segment.color"
+        [attr.stroke]="'white'"
+        [attr.stroke-width]="2"
+      ></path>
+    }
+
+    <!-- Center text showing total or selection -->
+    <text
+      [attr.x]="width() / 2"
+      [attr.y]="height() / 2"
+      text-anchor="middle"
+      alignment-baseline="middle"
+      font-size="16"
+      font-weight="bold"
+      fill="#333"
+    >
+      Total
+    </text>
   }
 
   <!-- Highlighted Point -->

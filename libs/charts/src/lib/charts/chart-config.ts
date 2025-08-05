@@ -1,5 +1,5 @@
 export interface ChartConfig {
-  type: 'line';
+  type: 'line' | 'donut';
   padding?: {
     top: number;
     right: number;
@@ -17,6 +17,26 @@ export interface ChartConfig {
   enableXAxisTicks?: boolean;
   enableYAxisTicks?: boolean;
 }
+
+const DEFAULT_DONUT_CONFIG: Required<ChartConfig> = {
+  type: 'donut',
+  enableBackground: true,
+  backgroundColor: 'white',
+  enableCrosshair: false,
+  enableZoom: false,
+  enableXGrid: false,
+  enableYGrid: false,
+  enableXAxis: false,
+  enableYAxis: false,
+  enableXAxisTicks: false,
+  enableYAxisTicks: false,
+  padding: {
+    top: 20,
+    right: 20,
+    bottom: 20,
+    left: 20,
+  },
+};
 
 export const DEFAULT_CONFIG: Required<ChartConfig> = {
   type: 'line',
@@ -39,6 +59,17 @@ export const DEFAULT_CONFIG: Required<ChartConfig> = {
 };
 
 export function mergeWithDefault(config: ChartConfig): Required<ChartConfig> {
+  if (config.type == 'donut') {
+    return {
+      ...DEFAULT_DONUT_CONFIG,
+      ...config,
+      padding: {
+        ...DEFAULT_DONUT_CONFIG.padding,
+        ...config.padding,
+      },
+    };
+  }
+
   return {
     ...DEFAULT_CONFIG,
     ...config,

@@ -2,7 +2,6 @@ import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
   ElementRef,
   inject,
   input,
@@ -34,27 +33,24 @@ import { ChartService } from './chart.service';
   },
 })
 export class ChartComponent implements OnInit {
-  #chartService = inject(ChartService);
+  private readonly chartService = inject(ChartService);
 
   config = input(DEFAULT_CONFIG, { transform: mergeWithDefault });
   data = input<ChartData[]>([]);
   width = input(800);
   height = input(500);
 
-  xAxisTicks = this.#chartService.xAxisTicks;
-  yAxisTicks = this.#chartService.yAxisTicks;
+  xAxisTicks = this.chartService.xAxisTicks;
+  yAxisTicks = this.chartService.yAxisTicks;
 
-  scaledPoints = this.#chartService.scaledPoints;
-  pathData = computed(() =>
-    this.scaledPoints()
-      .map((point, i) => `${i === 0 ? 'M' : 'L'} ${point.x} ${point.y}`)
-      .join(' ')
-  );
+  scaledPoints = this.chartService.scaledPoints;
+  pathData = this.chartService.pathData;
+  donutData = this.chartService.donutData;
 
   chartSvgElement = viewChild.required<ElementRef<SVGElement>>('chart');
 
   ngOnInit() {
-    this.#chartService.initialize(
+    this.chartService.initialize(
       this.chartSvgElement,
       this.config,
       this.width,
