@@ -6,6 +6,7 @@ import {
   Provider,
   provideZonelessChangeDetection,
 } from '@angular/core';
+import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
@@ -38,6 +39,7 @@ import {
   LoggingLevel,
   provideLogging,
 } from '@eam-js/core/logging';
+import { enUS } from '@eam-js/core/time';
 import { appRoutes } from './app.routes';
 
 // check if the user prefers reduced motion and disable animations accordingly
@@ -56,6 +58,7 @@ if (!prefersReducedMotion) {
 export const appProviders: Array<Provider | EnvironmentProviders> = [
   provideZonelessChangeDetection(),
   animationsProvider,
+  { provide: MAT_DATE_LOCALE, useValue: enUS },
   provideLogging(),
   {
     provide: LoggingConfiguration,
