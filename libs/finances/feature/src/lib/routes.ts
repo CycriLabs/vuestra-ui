@@ -6,6 +6,7 @@ import {
 import { I18N_SCOPE, i18nLoaderFactory } from '@eam-js/core/i18n';
 import { AccountDetailsComponent } from './account-details/account-details.component';
 import { AccountsOverviewComponent } from './accounts-overview/accounts-overview.component';
+import { BudgetsDashboard } from './budgets-dashboard/budgets-dashboard';
 import { CategoriesManagementComponent } from './categories-management/categories-management.component';
 import { FinancesDashboardComponent } from './finances-dashboard/finances-dashboard.component';
 import { FinancesShellComponent } from './finances-shell/finances-shell.component';
@@ -56,6 +57,11 @@ export const routes = [
         path: 'transactions',
         component: TransactionsOverviewComponent,
         title: 'finances.transactions',
+      },
+      {
+        path: 'budgets',
+        component: BudgetsDashboard,
+        title: 'finances.budgets',
       },
       {
         path: 'settings',
