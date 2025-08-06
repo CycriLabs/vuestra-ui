@@ -39,6 +39,8 @@
     "transactions": "Transaktionen",
     "institutions": "Institutionen",
     "add-institution": "Institution hinzufügen",
+    "no-institutions": "Keine Institutionen gefunden",
+    "no-institutions-description": "Sie haben noch keine Institutionen für Ihre Konten erstellt.",
     "categories": "Kategorien",
     "add-category": "Kategorie hinzufügen",
     "edit-category": "Kategorie bearbeiten",

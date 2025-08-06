@@ -38,6 +38,8 @@
     "no-accounts-description": "You have not created any accounts for your finances yet.",
     "institutions": "Institutions",
     "add-institution": "Add Institution",
+    "no-institutions": "No Institutions Found",
+    "no-institutions-description": "You have not created any institutions for your accounts yet.",
     "transactions": "Transactions",
     "categories": "Categories",
     "add-category": "Add Category",
