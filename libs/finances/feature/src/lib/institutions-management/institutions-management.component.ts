@@ -20,6 +20,7 @@ import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { InstitutionDto } from '@eam-js/finances/api';
+import { truthy } from '@eam-js/utilities/rxjs';
 import { CreateInstitutionDialogComponent } from '../create-institution-dialog/create-institution-dialog.component';
 import { InstitutionsStore } from './institutions.store';
 
@@ -70,6 +71,7 @@ export class InstitutionsManagementComponent {
         }
       )
       .afterClosed()
+      .pipe(truthy())
       .subscribe(() => this.store.reload());
   }
 
@@ -92,9 +94,11 @@ export class InstitutionsManagementComponent {
         }
       )
       .afterClosed()
-      .subscribe(() => {
+      .subscribe(result => {
         this.store.deselectEntity();
-        this.store.reload();
+        if (result) {
+          this.store.reload();
+        }
       });
   }
 }

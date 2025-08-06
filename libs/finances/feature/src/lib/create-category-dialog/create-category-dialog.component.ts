@@ -103,12 +103,12 @@ export class CreateCategoryDialogComponent {
         : (payload: ProcessRequestDto<UpdateCategoryDto>) =>
             this.#service.update(this.#data.entity.id, payload);
     (serviceMethod(createPayload(payload)) as Observable<unknown>).subscribe({
-      next: () => this.#dialogRef.close(),
+      next: () => this.#dialogRef.close(true),
       error: (err: HttpError) => this.error.set(err.message),
     });
   }
 
   onCancel() {
-    this.#dialogRef.close();
+    this.#dialogRef.close(false);
   }
 }

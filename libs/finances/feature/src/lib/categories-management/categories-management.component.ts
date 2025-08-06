@@ -73,6 +73,7 @@ export class CategoriesManagementComponent {
         disableClose: true,
       })
       .afterClosed()
+      .pipe(truthy())
       .subscribe(() => this.store.reload());
   }
 
@@ -92,9 +93,11 @@ export class CategoriesManagementComponent {
         disableClose: true,
       })
       .afterClosed()
-      .subscribe(() => {
+      .subscribe(result => {
         this.store.deselectEntity();
-        this.store.reload();
+        if (result) {
+          this.store.reload();
+        }
       });
   }
 

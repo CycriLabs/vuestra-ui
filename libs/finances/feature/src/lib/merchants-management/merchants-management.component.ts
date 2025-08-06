@@ -20,6 +20,7 @@ import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { MerchantDto } from '@eam-js/finances/api';
+import { truthy } from '@eam-js/utilities/rxjs';
 import { CreateMerchantDialogComponent } from '../create-merchant-dialog/create-merchant-dialog.component';
 import { MerchantsStore } from './merchants.store';
 
@@ -67,6 +68,7 @@ export class MerchantsManagementComponent {
         disableClose: true,
       })
       .afterClosed()
+      .pipe(truthy())
       .subscribe(() => this.store.reload());
   }
 
@@ -86,9 +88,11 @@ export class MerchantsManagementComponent {
         disableClose: true,
       })
       .afterClosed()
-      .subscribe(() => {
+      .subscribe(result => {
         this.store.deselectEntity();
-        this.store.reload();
+        if (result) {
+          this.store.reload();
+        }
       });
   }
 }

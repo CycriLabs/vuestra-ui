@@ -98,9 +98,11 @@ export class PortfolioManagementComponent {
         }
       )
       .afterClosed()
-      .subscribe(() => {
+      .subscribe(result => {
         this.store.deselectEntity();
-        this.store.reload();
+        if (result) {
+          this.store.reload();
+        }
       });
   }
 
