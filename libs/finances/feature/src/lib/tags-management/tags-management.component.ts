@@ -14,7 +14,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { AvatarComponent } from '@eam-js/components/avatar';
+import { EmptyState } from '@eam-js/components/empty-state';
+import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { NotificationComponent } from '@eam-js/components/notification';
+import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TagDto } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
@@ -34,7 +37,10 @@ import { TagsStore } from './tags.store';
     MatIconButton,
     MatMiniFabButton,
     AvatarComponent,
+    EmptyState,
+    HeadingActionsPortalComponent,
     NotificationComponent,
+    SkeletonComponent,
   ],
   selector: 'tags-management',
   templateUrl: './tags-management.component.html',
@@ -45,22 +51,20 @@ export class TagsManagementComponent {
   private readonly store = inject(TagsStore);
   private readonly dialogService = inject(MatDialog);
 
-  protected readonly tags = this.store.entities;
+  protected readonly query = this.store.tags;
+  protected readonly entities = this.store.entities;
   protected readonly error = this.store.error;
 
   constructor() {
-    effect(() =>
-      this.store.selectedEntity()
-        ? this.modify(this.store.selectedEntity()!)
-        : void 0
-    );
+    effect(() => {
+      const selectedEntity = this.store.selectedEntity();
+      if (selectedEntity) {
+        this.onModify(selectedEntity);
+      }
+    });
   }
 
-  onSelect(entity: TagDto) {
-    this.store.selectEntity(entity);
-  }
-
-  add() {
+  onCreate() {
     this.dialogService
       .open<CreateTagDialogComponent, void, boolean>(CreateTagDialogComponent, {
         width: '500px',
@@ -71,7 +75,15 @@ export class TagsManagementComponent {
       .subscribe(() => this.store.reload());
   }
 
-  modify(entity: TagDto) {
+  onSelect(entity: TagDto) {
+    this.store.selectEntity(entity);
+  }
+
+  onRefresh() {
+    this.store.reload();
+  }
+
+  onModify(entity: TagDto) {
     this.dialogService
       .open<CreateTagDialogComponent, CreateTagDialogComponentData, boolean>(
         CreateTagDialogComponent,
@@ -88,9 +100,5 @@ export class TagsManagementComponent {
           this.store.reload();
         }
       });
-  }
-
-  refresh() {
-    this.store.reload();
   }
 }

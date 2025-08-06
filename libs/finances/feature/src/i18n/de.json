@@ -55,6 +55,8 @@
     "no-merchants-description": "Sie haben noch keine Händler für Ihre Transaktionen erstellt.",
     "tags": "Tags",
     "add-tag": "Tag hinzufügen",
+    "no-tags": "Keine Tags gefunden",
+    "no-tags-description": "Sie haben noch keine Tags für Ihre Transaktionen erstellt.",
     "rules": "Regeln",
     "add-rule": "Regel hinzufügen"
   },

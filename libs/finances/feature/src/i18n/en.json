@@ -55,6 +55,8 @@
     "no-merchants-description": "You have not created any merchants for your transactions yet.",
     "tags": "Tags",
     "add-tag": "Add Tag",
+    "no-tags": "No Tags Found",
+    "no-tags-description": "You have not created any tags for your transactions yet.",
     "rules": "Rules",
     "add-rule": "Add Rule"
   },
