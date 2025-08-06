@@ -55,7 +55,7 @@ import { Observable } from 'rxjs';
 export class CreateCategoryDialogComponent {
   #service = inject(CategoriesApiService);
   #dialogRef = inject(MatDialogRef<CreateCategoryDialogComponent>);
-  #data = inject<{ category: CategoryDto }>(MAT_DIALOG_DATA);
+  #data = inject<{ entity: CategoryDto }>(MAT_DIALOG_DATA);
 
   formGroup = new FormGroup({
     name: new FormControl<string>('Uncategorized', {
@@ -80,7 +80,7 @@ export class CreateCategoryDialogComponent {
       if (!this.#data) {
         return;
       }
-      this.formGroup.patchValue(this.#data.category);
+      this.formGroup.patchValue(this.#data.entity);
     });
   }
 
@@ -101,7 +101,7 @@ export class CreateCategoryDialogComponent {
         ? (payload: ProcessRequestDto<CreateCategoryDto>) =>
             this.#service.create(payload)
         : (payload: ProcessRequestDto<UpdateCategoryDto>) =>
-            this.#service.update(this.#data.category.id, payload);
+            this.#service.update(this.#data.entity.id, payload);
     (serviceMethod(createPayload(payload)) as Observable<unknown>).subscribe({
       next: () => this.#dialogRef.close(),
       error: (err: HttpError) => this.error.set(err.message),

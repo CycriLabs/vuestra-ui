@@ -34,6 +34,8 @@
     "accounts": "Konten",
     "portfolio": "Portfolio",
     "add-account": "Konto hinzufügen",
+    "no-accounts": "Keine Konten gefunden",
+    "no-accounts-description": "Sie haben noch keine Konten für Ihre Finanzen erstellt.",
     "transactions": "Transaktionen",
     "institutions": "Institutionen",
     "add-institution": "Institution hinzufügen",

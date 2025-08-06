@@ -15,6 +15,10 @@ import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { AvatarComponent } from '@eam-js/components/avatar';
+import { EmptyState } from '@eam-js/components/empty-state';
+import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { NotificationComponent } from '@eam-js/components/notification';
+import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountDto, AccountStatus } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
@@ -35,42 +39,33 @@ import {
     MatSlideToggle,
     MatMiniFabButton,
     AvatarComponent,
+    EmptyState,
+    HeadingActionsPortalComponent,
+    NotificationComponent,
+    SkeletonComponent,
   ],
   selector: 'portfolio-management',
   templateUrl: './portfolio-management.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PortfolioManagementComponent {
-  private readonly store = inject(AccountsStore);
   private readonly dialogService = inject(MatDialog);
+  private readonly store = inject(AccountsStore);
 
+  protected readonly query = this.store.accounts;
   protected readonly entities = this.store.entities;
+  protected readonly error = this.store.error;
 
   constructor() {
-    effect(() =>
-      this.store.selectedEntity()
-        ? this.modify(this.store.selectedEntity()!)
-        : void 0
-    );
-  }
-
-  onStatusChange(entity: AccountDto) {
-    this.store.statusMutation.mutate({
-      id: entity.id,
-      payload: {
-        status:
-          entity.status === 'ACTIVE'
-            ? AccountStatus.INACTIVE
-            : AccountStatus.ACTIVE,
-      },
+    effect(() => {
+      const selectedEntity = this.store.selectedEntity();
+      if (selectedEntity) {
+        this.onModify(selectedEntity);
+      }
     });
   }
 
-  onSelect(entity: AccountDto) {
-    this.store.selectEntity(entity);
-  }
-
-  add() {
+  onCreate() {
     this.dialogService
       .open<CreateAccountDialogComponent, void, boolean>(
         CreateAccountDialogComponent,
@@ -84,7 +79,15 @@ export class PortfolioManagementComponent {
       .subscribe(() => this.store.reload());
   }
 
-  modify(entity: AccountDto) {
+  onSelect(entity: AccountDto) {
+    this.store.selectEntity(entity);
+  }
+
+  onRefresh() {
+    this.store.reload();
+  }
+
+  onModify(entity: AccountDto) {
     this.dialogService
       .open<CreateAccountDialogComponent, CreateAccountDialogData, boolean>(
         CreateAccountDialogComponent,
@@ -101,7 +104,15 @@ export class PortfolioManagementComponent {
       });
   }
 
-  refresh() {
-    this.store.reload();
+  onStatusChange(entity: AccountDto) {
+    this.store.statusMutation.mutate({
+      id: entity.id,
+      payload: {
+        status:
+          entity.status === 'ACTIVE'
+            ? AccountStatus.INACTIVE
+            : AccountStatus.ACTIVE,
+      },
+    });
   }
 }

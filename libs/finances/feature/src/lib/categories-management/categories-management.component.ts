@@ -54,33 +54,19 @@ export class CategoriesManagementComponent {
   private readonly store = inject(CategoriesStore);
 
   protected readonly query = this.store.categories;
-  protected readonly categories = this.store.entities;
+  protected readonly entities = this.store.entities;
   protected readonly error = this.store.error;
 
   constructor() {
     effect(() => {
-      const selectedCategory = this.store.selectedEntity();
-      if (selectedCategory) {
-        this.modifyCategory(selectedCategory);
+      const selectedEntity = this.store.selectedEntity();
+      if (selectedEntity) {
+        this.onModify(selectedEntity);
       }
     });
   }
 
-  onSelectCategory(category: CategoryDto) {
-    this.store.selectEntity(category);
-  }
-
-  onDeleteCategory(category: CategoryDto) {
-    this.store.deleteCategoriesMutation.mutate(
-      createPayload({ category: category.id })
-    );
-  }
-
-  onInitializeDefaultCategories() {
-    this.store.defaultCategoryMutation.mutate();
-  }
-
-  addCategory() {
+  onCreate() {
     this.dialogService
       .open<CreateCategoryDialogComponent>(CreateCategoryDialogComponent, {
         width: '500px',
@@ -90,11 +76,19 @@ export class CategoriesManagementComponent {
       .subscribe(() => this.store.reload());
   }
 
-  modifyCategory(category: CategoryDto) {
+  onSelect(entity: CategoryDto) {
+    this.store.selectEntity(entity);
+  }
+
+  onRefresh() {
+    this.store.reload();
+  }
+
+  onModify(entity: CategoryDto) {
     this.dialogService
       .open<CreateCategoryDialogComponent>(CreateCategoryDialogComponent, {
         width: '500px',
-        data: { category },
+        data: { entity },
         disableClose: true,
       })
       .afterClosed()
@@ -102,6 +96,12 @@ export class CategoriesManagementComponent {
         this.store.deselectEntity();
         this.store.reload();
       });
+  }
+
+  onDelete(entity: CategoryDto) {
+    this.store.deleteCategoriesMutation.mutate(
+      createPayload({ category: entity.id })
+    );
   }
 
   onDeleteAll() {
@@ -116,7 +116,7 @@ export class CategoriesManagementComponent {
       );
   }
 
-  refresh() {
-    this.store.reload();
+  onInitializeDefaultCategories() {
+    this.store.defaultCategoryMutation.mutate();
   }
 }
