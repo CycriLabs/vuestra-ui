@@ -21,6 +21,7 @@ import {
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
+import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { HttpError } from '@eam-js/core/http';
 import { createPayload, ProcessRequestDto } from '@eam-js/core/processes';
@@ -30,6 +31,7 @@ import {
   CreateAccountDto,
 } from '@eam-js/finances/api';
 import { AccountsApiService } from '@eam-js/finances/data-access';
+import { indicate } from '@eam-js/utilities/rxjs';
 import { Observable } from 'rxjs';
 
 export interface CreateAccountDialogData {
@@ -38,6 +40,7 @@ export interface CreateAccountDialogData {
 
 @Component({
   imports: [
+    ReactiveFormsModule,
     MatButtonModule,
     MatDialogModule,
     MatIconModule,
@@ -45,7 +48,7 @@ export interface CreateAccountDialogData {
     MatHint,
     MatInput,
     MatLabel,
-    ReactiveFormsModule,
+    LoadingButtonDirective,
     NotificationComponent,
   ],
   selector: 'create-account-dialog',
@@ -53,11 +56,11 @@ export interface CreateAccountDialogData {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateAccountDialogComponent {
-  #service = inject(AccountsApiService);
-  #dialogRef = inject(MatDialogRef<CreateAccountDialogComponent, boolean>);
-  #data = inject<CreateAccountDialogData>(MAT_DIALOG_DATA);
+  private readonly service = inject(AccountsApiService);
+  private readonly dialogRef = inject(MatDialogRef);
+  private readonly data = inject<CreateAccountDialogData>(MAT_DIALOG_DATA);
 
-  formGroup = new FormGroup({
+  readonly formGroup = new FormGroup({
     name: new FormControl<string>('', {
       validators: Validators.required,
       nonNullable: true,
@@ -69,13 +72,14 @@ export class CreateAccountDialogComponent {
     }),
   });
 
-  mode = computed(() => (this.#data ? 'UPDATE' : 'CREATE'));
-  error = signal('');
+  readonly mode = computed(() => (this.data ? 'UPDATE' : 'CREATE'));
+  readonly loading = signal(false);
+  readonly error = signal('');
 
   constructor() {
     effect(() => {
-      if (this.#data?.entity) {
-        this.formGroup.patchValue(this.#data.entity);
+      if (this.data?.entity) {
+        this.formGroup.patchValue(this.data.entity);
       }
     });
   }
@@ -91,9 +95,9 @@ export class CreateAccountDialogComponent {
     const serviceMethod =
       this.mode() === 'CREATE'
         ? (payload: ProcessRequestDto<CreateAccountDto>) =>
-            this.#service.create(payload)
+            this.service.create(payload)
         : (payload: ProcessRequestDto<CreateAccountDto>) =>
-            this.#service.update(this.#data.entity!.id, payload);
+            this.service.update(this.data.entity!.id, payload);
     (
       serviceMethod(
         createPayload({
@@ -101,13 +105,15 @@ export class CreateAccountDialogComponent {
           status: AccountStatus.ACTIVE,
         })
       ) as Observable<unknown>
-    ).subscribe({
-      next: () => this.#dialogRef.close(true),
-      error: (err: HttpError) => this.error.set(err.message),
-    });
+    )
+      .pipe(indicate(this.loading.set))
+      .subscribe({
+        next: () => this.dialogRef.close(true),
+        error: (err: HttpError) => this.error.set(err.message),
+      });
   }
 
   onCancel() {
-    this.#dialogRef.close(false);
+    this.dialogRef.close(false);
   }
 }
