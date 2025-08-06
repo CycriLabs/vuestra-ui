@@ -7,12 +7,16 @@ import {
 } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
 import { Stat, Stats } from '@eam-js/components/stat';
+import { truthy } from '@eam-js/utilities/rxjs';
+import { CategoriesStore } from '../categories-management/categories.store';
+import { CreateCategoryDialogComponent } from '../create-category-dialog/create-category-dialog.component';
 import { BudgetStore } from './budget-store';
 import { BudgetTimeNavigator } from './budget-time-navigator';
 
@@ -22,6 +26,7 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
     ChartComponent,
     MatButton,
     MatCardModule,
+    MatDialogModule,
     MatIcon,
     HeadingActionsPortalComponent,
     EmptyState,
@@ -92,10 +97,13 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [BudgetStore],
+  providers: [BudgetStore, CategoriesStore],
 })
 export class BudgetsDashboard {
+  private readonly dialogService = inject(MatDialog);
+
   private readonly budgetStore = inject(BudgetStore);
+  private readonly categoriesStore = inject(CategoriesStore);
 
   protected readonly budgetDate = this.budgetStore.budgetDate;
   protected readonly chartWidth = signal<number>(300);
@@ -110,10 +118,17 @@ export class BudgetsDashboard {
   }
 
   onInitializeDefaultCategories() {
-    // Logic to initialize default categories can be added here
+    this.categoriesStore.defaultCategoryMutation.mutate();
   }
 
   onAddCategory() {
-    // Logic to add a new category can be added here
+    this.dialogService
+      .open<CreateCategoryDialogComponent>(CreateCategoryDialogComponent, {
+        width: '500px',
+        disableClose: true,
+      })
+      .afterClosed()
+      .pipe(truthy())
+      .subscribe(() => this.categoriesStore.reload());
   }
 }
