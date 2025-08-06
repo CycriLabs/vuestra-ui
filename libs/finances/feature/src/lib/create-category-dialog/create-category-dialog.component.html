@@ -3,34 +3,30 @@
     {{ mode() === 'CREATE' ? 'Create new category' : 'Update category' }}
   </div>
 
-  <div mat-dialog-content class="py-2">
+  <div mat-dialog-content class="d-flex flex-column gap-2">
     @if (error()) {
-      <eamx-notification class="mb-3" type="error">
+      <eamx-notification type="error">
         {{ error() }}
       </eamx-notification>
     }
 
     <eamx-label
-      class="d-block text-center mb-3"
+      class="text-center"
       [label]="formGroup.controls.name.value"
       [color]="formGroup.controls.color.value"
       [prependIcon]="formGroup.controls.icon.value"
     />
 
-    <mat-form-field class="w-100">
+    <mat-form-field>
       <mat-label>Name</mat-label>
       <input matInput type="text" formControlName="name" />
-      <mat-hint align="start">
-        <strong>Pick a short name for the category.</strong>
-      </mat-hint>
+      <mat-hint> Pick a short name for the category. </mat-hint>
     </mat-form-field>
 
-    <mat-form-field class="w-100">
+    <mat-form-field>
       <mat-label>Color</mat-label>
       <input matInput type="color" formControlName="color" />
-      <mat-hint align="start">
-        <strong>Specify the color of your category.</strong>
-      </mat-hint>
+      <mat-hint> Specify the color of your category. </mat-hint>
     </mat-form-field>
 
     <div>
@@ -40,15 +36,10 @@
   </div>
 
   <div mat-dialog-actions>
-    <button
-      mat-stroked-button
-      color="primary"
-      type="button"
-      (click)="onCancel()"
-    >
+    <button mat-stroked-button type="button" (click)="onCancel()">
       Cancel
     </button>
-    <button mat-raised-button class="ml-3" type="submit">
+    <button mat-raised-button type="submit" [loading]="loading()">
       <mat-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </mat-icon>
       {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
     </button>
