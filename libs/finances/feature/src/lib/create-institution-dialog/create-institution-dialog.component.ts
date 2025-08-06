@@ -22,6 +22,7 @@ import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { AvatarComponent } from '@eam-js/components/avatar';
+import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
 import { HttpError } from '@eam-js/core/http';
@@ -34,7 +35,13 @@ import {
   UpdateInstitutionDto,
 } from '@eam-js/finances/api';
 import { InstitutionsApiService } from '@eam-js/finances/data-access';
+import { indicate } from '@eam-js/utilities/rxjs';
 import { Observable } from 'rxjs';
+import { getRandomHexColor } from '../utils';
+
+export interface CreateInstitutionDialogComponentData {
+  entity: InstitutionDto | null;
+}
 
 @Component({
   imports: [
@@ -47,6 +54,7 @@ import { Observable } from 'rxjs';
     MatInput,
     MatLabel,
     AvatarComponent,
+    LoadingButtonDirective,
     NotificationComponent,
     SelectComponent,
   ],
@@ -55,21 +63,22 @@ import { Observable } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateInstitutionDialogComponent {
-  #service = inject(InstitutionsApiService);
-  #dialogRef = inject(MatDialogRef<CreateInstitutionDialogComponent>);
-  #data = inject<{ entity: InstitutionDto }>(MAT_DIALOG_DATA);
+  private readonly service = inject(InstitutionsApiService);
+  private readonly dialogRef = inject(MatDialogRef);
+  private readonly data =
+    inject<CreateInstitutionDialogComponentData>(MAT_DIALOG_DATA);
 
-  typeOptions = Object.values(InstitutionType).map(type => ({
+  readonly typeOptions = Object.values(InstitutionType).map(type => ({
     value: type,
     label: InstitutionTypeNames[type],
   }));
 
-  formGroup = new FormGroup({
+  readonly formGroup = new FormGroup({
     name: new FormControl<string>('', {
       validators: Validators.required,
       nonNullable: true,
     }),
-    color: new FormControl<string>('', {
+    color: new FormControl<string>(getRandomHexColor(), {
       validators: Validators.required,
       nonNullable: true,
     }),
@@ -82,15 +91,16 @@ export class CreateInstitutionDialogComponent {
     }),
   });
 
-  mode = computed(() => (this.#data ? 'UPDATE' : 'CREATE'));
-  error = signal('');
+  readonly mode = computed(() => (this.data ? 'UPDATE' : 'CREATE'));
+  readonly loading = signal(false);
+  readonly error = signal('');
 
   constructor() {
     effect(() => {
-      if (!this.#data) {
+      if (!this.data || !this.data.entity) {
         return;
       }
-      this.formGroup.patchValue(this.#data.entity);
+      this.formGroup.patchValue(this.data.entity);
     });
   }
 
@@ -105,16 +115,18 @@ export class CreateInstitutionDialogComponent {
     const serviceMethod =
       this.mode() === 'CREATE'
         ? (payload: ProcessRequestDto<CreateInstitutionDto>) =>
-            this.#service.create(payload)
+            this.service.create(payload)
         : (payload: ProcessRequestDto<UpdateInstitutionDto>) =>
-            this.#service.update(this.#data.entity.id, payload);
-    (serviceMethod(createPayload(payload)) as Observable<unknown>).subscribe({
-      next: () => this.#dialogRef.close(true),
-      error: (err: HttpError) => this.error.set(err.message),
-    });
+            this.service.update(this.data.entity!.id, payload);
+    (serviceMethod(createPayload(payload)) as Observable<unknown>)
+      .pipe(indicate(this.loading.set))
+      .subscribe({
+        next: () => this.dialogRef.close(true),
+        error: (err: HttpError) => this.error.set(err.message),
+      });
   }
 
   onCancel() {
-    this.#dialogRef.close(false);
+    this.dialogRef.close(false);
   }
 }
