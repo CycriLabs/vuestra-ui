@@ -51,6 +51,8 @@
     "no-categories-description": "You have not created any categories for your transactions yet.",
     "merchants": "Merchants",
     "add-merchant": "Add Merchant",
+    "no-merchants": "No Merchants Found",
+    "no-merchants-description": "You have not created any merchants for your transactions yet.",
     "tags": "Tags",
     "add-tag": "Add Tag",
     "rules": "Rules",

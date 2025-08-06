@@ -14,7 +14,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { AvatarComponent } from '@eam-js/components/avatar';
+import { EmptyState } from '@eam-js/components/empty-state';
+import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { NotificationComponent } from '@eam-js/components/notification';
+import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { MerchantDto } from '@eam-js/finances/api';
 import { CreateMerchantDialogComponent } from '../create-merchant-dialog/create-merchant-dialog.component';
@@ -30,7 +33,10 @@ import { MerchantsStore } from './merchants.store';
     MatIconButton,
     MatMiniFabButton,
     AvatarComponent,
+    EmptyState,
+    HeadingActionsPortalComponent,
     NotificationComponent,
+    SkeletonComponent,
   ],
   selector: 'merchants-management',
   templateUrl: './merchants-management.component.html',
@@ -41,22 +47,20 @@ export class MerchantsManagementComponent {
   private readonly store = inject(MerchantsStore);
   private readonly dialogService = inject(MatDialog);
 
-  merchants = this.store.entities;
+  query = this.store.merchants;
+  entities = this.store.entities;
   error = this.store.error;
 
   constructor() {
-    effect(() =>
-      this.store.selectedEntity()
-        ? this.modifyMerchant(this.store.selectedEntity()!)
-        : void 0
-    );
+    effect(() => {
+      const selectedEntity = this.store.selectedEntity();
+      if (selectedEntity) {
+        this.onModify(selectedEntity);
+      }
+    });
   }
 
-  onSelectMerchant(merchant: MerchantDto) {
-    this.store.selectEntity(merchant);
-  }
-
-  addMerchant() {
+  onCreate() {
     this.dialogService
       .open<CreateMerchantDialogComponent>(CreateMerchantDialogComponent, {
         width: '500px',
@@ -66,11 +70,19 @@ export class MerchantsManagementComponent {
       .subscribe(() => this.store.reload());
   }
 
-  modifyMerchant(merchant: MerchantDto) {
+  onSelect(entity: MerchantDto) {
+    this.store.selectEntity(entity);
+  }
+
+  onRefresh() {
+    this.store.reload();
+  }
+
+  onModify(entity: MerchantDto) {
     this.dialogService
       .open<CreateMerchantDialogComponent>(CreateMerchantDialogComponent, {
         width: '500px',
-        data: { merchant },
+        data: { entity },
         disableClose: true,
       })
       .afterClosed()
@@ -78,9 +90,5 @@ export class MerchantsManagementComponent {
         this.store.deselectEntity();
         this.store.reload();
       });
-  }
-
-  refresh() {
-    this.store.reload();
   }
 }

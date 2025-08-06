@@ -53,7 +53,7 @@ import { Observable } from 'rxjs';
 export class CreateMerchantDialogComponent {
   #service = inject(MerchantsApiService);
   #dialogRef = inject(MatDialogRef<CreateMerchantDialogComponent>);
-  #data = inject<{ merchant: MerchantDto }>(MAT_DIALOG_DATA);
+  #data = inject<{ entity: MerchantDto }>(MAT_DIALOG_DATA);
 
   formGroup = new FormGroup({
     name: new FormControl<string>('', {
@@ -77,7 +77,7 @@ export class CreateMerchantDialogComponent {
       if (!this.#data) {
         return;
       }
-      this.formGroup.patchValue(this.#data.merchant);
+      this.formGroup.patchValue(this.#data.entity);
     });
   }
 
@@ -94,7 +94,7 @@ export class CreateMerchantDialogComponent {
         ? (payload: ProcessRequestDto<CreateMerchantDto>) =>
             this.#service.create(payload)
         : (payload: ProcessRequestDto<UpdateMerchantDto>) =>
-            this.#service.update(this.#data.merchant.id, payload);
+            this.#service.update(this.#data.entity.id, payload);
     (serviceMethod(createPayload(payload)) as Observable<unknown>).subscribe({
       next: () => this.#dialogRef.close(),
       error: (err: HttpError) => this.error.set(err.message),

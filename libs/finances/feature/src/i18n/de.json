@@ -51,6 +51,8 @@
     "no-categories-description": "Sie haben noch keine Kategorien für Ihre Transaktionen erstellt.",
     "merchants": "Händler",
     "add-merchant": "Händler hinzufügen",
+    "no-merchants": "Keine Händler gefunden",
+    "no-merchants-description": "Sie haben noch keine Händler für Ihre Transaktionen erstellt.",
     "tags": "Tags",
     "add-tag": "Tag hinzufügen",
     "rules": "Regeln",
