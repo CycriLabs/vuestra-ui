@@ -17,9 +17,9 @@
       <mat-card-content>
         @if (entities().length === 0) {
           <eamx-empty-state
+            icon="point_of_sale"
             [title]="t('sec-settings.no-merchants')"
             [text]="t('sec-settings.no-merchants-description')"
-            icon="wallet"
           >
             <div class="d-flex gap-2" slot="actions">
               <button mat-stroked-button (click)="onCreate()">

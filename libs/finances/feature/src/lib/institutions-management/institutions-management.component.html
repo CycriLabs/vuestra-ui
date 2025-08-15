@@ -17,9 +17,9 @@
       <mat-card-content>
         @if (entities().length === 0) {
           <eamx-empty-state
+            icon="apartment"
             [title]="t('sec-settings.no-institutions')"
             [text]="t('sec-settings.no-institutions-description')"
-            icon="wallet"
           >
             <div class="d-flex gap-2" slot="actions">
               <button mat-stroked-button (click)="onCreate()">
