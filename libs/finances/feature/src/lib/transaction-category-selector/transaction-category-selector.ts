@@ -1,9 +1,14 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  forwardRef,
   inject,
+  input,
   output,
+  viewChild,
 } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import {
   CollectionSelectComponent,
   DataLoader,
@@ -40,7 +45,7 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
     bindLabel="name"
     filterProperty="name"
     orderByProperty="name"
-    multiple="true"
+    [multiple]="multiple()"
     [dataLoader]="categoryLoader"
     (selectedItems)="onSelectedItems($event)"
   >
@@ -52,8 +57,21 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
     </ng-template>
   </eamx-collection-select>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => TransactionCategorySelector),
+      multi: true,
+    },
+  ],
 })
-export class TransactionCategorySelector {
+export class TransactionCategorySelector implements ControlValueAccessor {
+  private readonly selectComponent = viewChild.required(
+    CollectionSelectComponent
+  );
+
+  readonly multiple = input(true, { transform: booleanAttribute });
+
   readonly selectionChanged = output<CategoryDto[]>();
 
   private readonly categoriesService = inject(CategoriesApiService);
@@ -71,5 +89,21 @@ export class TransactionCategorySelector {
 
   onSelectedItems(items: CategoryDto[]) {
     this.selectionChanged.emit(items);
+  }
+
+  writeValue(obj: any): void {
+    this.selectComponent().writeValue(obj);
+  }
+
+  registerOnChange(fn: any): void {
+    this.selectComponent().registerOnChange(fn);
+  }
+
+  registerOnTouched(fn: any): void {
+    this.selectComponent().registerOnTouched(fn);
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.selectComponent().setDisabledState(isDisabled);
   }
 }

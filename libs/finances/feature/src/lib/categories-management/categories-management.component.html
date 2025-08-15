@@ -47,6 +47,10 @@
                 <mat-icon>edit</mat-icon>
                 <span>{{ t('sec-settings.edit-category') }}</span>
               </button>
+              <button mat-menu-item (click)="onReplace(category)">
+                <mat-icon>swap_horiz</mat-icon>
+                <span>{{ t('sec-settings.replace-category') }}</span>
+              </button>
               <button mat-menu-item (click)="onDelete(category)">
                 <mat-icon>delete</mat-icon>
                 <span>{{ t('sec-settings.delete-category') }}</span>
