@@ -25,6 +25,7 @@ import { CategoryDto } from '@eam-js/finances/api';
 import { CategoryComponent } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { CreateCategoryDialogComponent } from '../create-category-dialog/create-category-dialog.component';
+import { ReplaceCategoryDialog } from '../replace-category-dialog';
 import { CategoriesStore } from './categories.store';
 
 @Component({
@@ -88,6 +89,22 @@ export class CategoriesManagementComponent {
   onModify(entity: CategoryDto) {
     this.dialogService
       .open<CreateCategoryDialogComponent>(CreateCategoryDialogComponent, {
+        width: '500px',
+        data: { entity },
+        disableClose: true,
+      })
+      .afterClosed()
+      .subscribe(result => {
+        this.store.deselectEntity();
+        if (result) {
+          this.store.reload();
+        }
+      });
+  }
+
+  onReplace(entity: CategoryDto) {
+    this.dialogService
+      .open<ReplaceCategoryDialog>(ReplaceCategoryDialog, {
         width: '500px',
         data: { entity },
         disableClose: true,

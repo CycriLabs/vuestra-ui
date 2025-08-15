@@ -44,6 +44,7 @@
     "categories": "Categories",
     "add-category": "Add Category",
     "edit-category": "Edit Category",
+    "replace-category": "Replace Category",
     "delete-category": "Delete Category",
     "delete-all-categories": "Delete all",
     "use-default-categories": "Use default categories",
