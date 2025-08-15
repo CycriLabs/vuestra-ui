@@ -13,6 +13,7 @@ import { FinancesShellComponent } from './finances-shell/finances-shell.componen
 import { InstitutionsManagementComponent } from './institutions-management/institutions-management.component';
 import { MerchantsManagementComponent } from './merchants-management/merchants-management.component';
 import { PortfolioManagementComponent } from './portfolio-management/portfolio-management.component';
+import { RulesManagementComponent } from './rules-management/rules-management';
 import { SettingsShellComponent } from './settings-shell/settings-shell.component';
 import { TagsManagementComponent } from './tags-management/tags-management.component';
 import { TransactionsOverviewComponent } from './transactions-overview/transactions-overview.component';
@@ -92,6 +93,11 @@ export const routes = [
             path: 'tags',
             component: TagsManagementComponent,
             title: 'finances.sec-settings.tags',
+          },
+          {
+            path: 'rules',
+            component: RulesManagementComponent,
+            title: 'finances.sec-settings.rules',
           },
         ],
       },
