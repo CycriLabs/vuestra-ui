@@ -65,10 +65,7 @@ export class TagsManagement {
 
   onCreate() {
     this.dialogService
-      .open<CreateTagDialogComponent, void, boolean>(CreateTagDialogComponent, {
-        width: '500px',
-        disableClose: true,
-      })
+      .open<CreateTagDialogComponent, void, boolean>(CreateTagDialogComponent)
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.store.reload());
@@ -87,9 +84,7 @@ export class TagsManagement {
       .open<CreateTagDialogComponent, CreateTagDialogComponentData, boolean>(
         CreateTagDialogComponent,
         {
-          width: '500px',
           data: { entity },
-          disableClose: true,
         }
       )
       .afterClosed()

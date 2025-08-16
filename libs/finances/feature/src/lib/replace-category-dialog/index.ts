@@ -1,1 +1,4 @@
-export { ReplaceCategoryDialog } from './replace-category-dialog';
+export {
+  ReplaceCategoryDialog,
+  type ReplaceCategoryDialogData,
+} from './replace-category-dialog';

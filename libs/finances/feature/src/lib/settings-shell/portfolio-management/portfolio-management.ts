@@ -67,11 +67,7 @@ export class PortfolioManagement {
   onCreate() {
     this.dialogService
       .open<CreateAccountDialogComponent, void, boolean>(
-        CreateAccountDialogComponent,
-        {
-          width: '500px',
-          disableClose: true,
-        }
+        CreateAccountDialogComponent
       )
       .afterClosed()
       .pipe(truthy())
@@ -91,9 +87,7 @@ export class PortfolioManagement {
       .open<CreateAccountDialogComponent, CreateAccountDialogData, boolean>(
         CreateAccountDialogComponent,
         {
-          width: '500px',
           data: { entity },
-          disableClose: true,
         }
       )
       .afterClosed()

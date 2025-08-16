@@ -41,11 +41,7 @@ export class AccountsSidebarComponent {
   addAccount() {
     this.dialogService
       .open<CreateAccountDialogComponent, void, boolean>(
-        CreateAccountDialogComponent,
-        {
-          width: '500px',
-          disableClose: true,
-        }
+        CreateAccountDialogComponent
       )
       .afterClosed()
       .pipe(truthy())

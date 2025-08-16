@@ -1,3 +1,8 @@
+import {
+  MAT_DIALOG_DEFAULT_OPTIONS,
+  type AutoFocusTarget,
+  type MatDialogConfig,
+} from '@angular/material/dialog';
 import { DataRoutes } from '@eam-js/core';
 import {
   ENVIRONMENT_CONFIG,
@@ -13,6 +18,15 @@ export const routes = [
     path: '',
     component: FinancesShell,
     providers: [
+      {
+        provide: MAT_DIALOG_DEFAULT_OPTIONS,
+        useValue: {
+          width: '800px',
+          maxWidth: '800px',
+          disableClose: true,
+          autoFocus: 'first-tabbable' satisfies AutoFocusTarget,
+        } satisfies MatDialogConfig,
+      },
       {
         provide: I18N_SCOPE,
         useFactory: (config: EnvironmentConfig) => ({

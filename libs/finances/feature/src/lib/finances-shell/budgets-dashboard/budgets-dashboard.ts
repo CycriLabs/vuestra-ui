@@ -123,10 +123,9 @@ export class BudgetsDashboard {
 
   onAddCategory() {
     this.dialogService
-      .open<CreateCategoryDialogComponent>(CreateCategoryDialogComponent, {
-        width: '500px',
-        disableClose: true,
-      })
+      .open<CreateCategoryDialogComponent, void, boolean>(
+        CreateCategoryDialogComponent
+      )
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.categoriesStore.reload());

@@ -21,7 +21,10 @@ import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { InstitutionDto } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
-import { CreateInstitutionDialogComponent } from '../../create-institution-dialog';
+import {
+  CreateInstitutionDialogComponent,
+  CreateInstitutionDialogComponentData,
+} from '../../create-institution-dialog';
 import { InstitutionsStore } from './institutions.store';
 
 @Component({
@@ -62,13 +65,11 @@ export class InstitutionsManagement {
 
   onCreate() {
     this.dialogService
-      .open<CreateInstitutionDialogComponent>(
+      .open<
         CreateInstitutionDialogComponent,
-        {
-          width: '500px',
-          disableClose: true,
-        }
-      )
+        CreateInstitutionDialogComponentData,
+        boolean
+      >(CreateInstitutionDialogComponent)
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.store.reload());
@@ -84,14 +85,13 @@ export class InstitutionsManagement {
 
   onModify(entity: InstitutionDto) {
     this.dialogService
-      .open<CreateInstitutionDialogComponent>(
+      .open<
         CreateInstitutionDialogComponent,
-        {
-          width: '500px',
-          data: { entity },
-          disableClose: true,
-        }
-      )
+        CreateInstitutionDialogComponentData,
+        boolean
+      >(CreateInstitutionDialogComponent, {
+        data: { entity },
+      })
       .afterClosed()
       .subscribe(result => {
         this.store.deselectEntity();

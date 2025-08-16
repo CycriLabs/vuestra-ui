@@ -21,7 +21,10 @@ import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { MerchantDto } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
-import { CreateMerchantDialogComponent } from '../../create-merchant-dialog';
+import {
+  CreateMerchantDialogComponent,
+  CreateMerchantDialogComponentData,
+} from '../../create-merchant-dialog';
 import { MerchantsStore } from './merchants.store';
 
 @Component({
@@ -62,10 +65,11 @@ export class MerchantsManagement {
 
   onCreate() {
     this.dialogService
-      .open<CreateMerchantDialogComponent>(CreateMerchantDialogComponent, {
-        width: '500px',
-        disableClose: true,
-      })
+      .open<
+        CreateMerchantDialogComponent,
+        CreateMerchantDialogComponentData,
+        boolean
+      >(CreateMerchantDialogComponent)
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.store.reload());
@@ -81,10 +85,12 @@ export class MerchantsManagement {
 
   onModify(entity: MerchantDto) {
     this.dialogService
-      .open<CreateMerchantDialogComponent>(CreateMerchantDialogComponent, {
-        width: '500px',
+      .open<
+        CreateMerchantDialogComponent,
+        CreateMerchantDialogComponentData,
+        boolean
+      >(CreateMerchantDialogComponent, {
         data: { entity },
-        disableClose: true,
       })
       .afterClosed()
       .subscribe(result => {

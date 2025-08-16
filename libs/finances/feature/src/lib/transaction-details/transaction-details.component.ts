@@ -170,8 +170,6 @@ export class TransactionDetailsComponent {
       .open<AttachReceiptDialogComponent, AttachReceiptDialogData, boolean>(
         AttachReceiptDialogComponent,
         {
-          width: '500px',
-          disableClose: true,
           data: {
             account: this.selectedAccount(),
             transaction: this.transaction(),

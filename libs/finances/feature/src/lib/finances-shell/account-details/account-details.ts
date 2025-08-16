@@ -117,8 +117,6 @@ export class AccountDetails {
         CreateTransactionDialogData,
         boolean
       >(CreateTransactionDialogComponent, {
-        width: '500px',
-        disableClose: true,
         data: { entity: this.entity() },
       })
       .afterClosed()
@@ -129,11 +127,7 @@ export class AccountDetails {
   addReceipt() {
     this.dialogService
       .open<CreateReceiptTransactionDialogComponent>(
-        CreateReceiptTransactionDialogComponent,
-        {
-          width: '500px',
-          disableClose: true,
-        }
+        CreateReceiptTransactionDialogComponent
       )
       .afterClosed()
       .pipe(truthy())

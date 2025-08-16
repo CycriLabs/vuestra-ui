@@ -25,8 +25,14 @@ import { CategoryDto } from '@eam-js/finances/api';
 import { CategoryComponent } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { CategoriesStore } from '../../categories.store';
-import { CreateCategoryDialogComponent } from '../../create-category-dialog';
-import { ReplaceCategoryDialog } from '../../replace-category-dialog';
+import {
+  CreateCategoryDialogComponent,
+  CreateCategoryDialogComponentData,
+} from '../../create-category-dialog';
+import {
+  ReplaceCategoryDialog,
+  type ReplaceCategoryDialogData,
+} from '../../replace-category-dialog';
 
 @Component({
   imports: [
@@ -68,10 +74,11 @@ export class CategoriesManagement {
 
   onCreate() {
     this.dialogService
-      .open<CreateCategoryDialogComponent>(CreateCategoryDialogComponent, {
-        width: '500px',
-        disableClose: true,
-      })
+      .open<
+        CreateCategoryDialogComponent,
+        CreateCategoryDialogComponentData,
+        boolean
+      >(CreateCategoryDialogComponent)
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.store.reload());
@@ -87,10 +94,12 @@ export class CategoriesManagement {
 
   onModify(entity: CategoryDto) {
     this.dialogService
-      .open<CreateCategoryDialogComponent>(CreateCategoryDialogComponent, {
-        width: '500px',
+      .open<
+        CreateCategoryDialogComponent,
+        CreateCategoryDialogComponentData,
+        boolean
+      >(CreateCategoryDialogComponent, {
         data: { entity },
-        disableClose: true,
       })
       .afterClosed()
       .subscribe(result => {
@@ -103,11 +112,12 @@ export class CategoriesManagement {
 
   onReplace(entity: CategoryDto) {
     this.dialogService
-      .open<ReplaceCategoryDialog>(ReplaceCategoryDialog, {
-        width: '500px',
-        data: { entity },
-        disableClose: true,
-      })
+      .open<ReplaceCategoryDialog, ReplaceCategoryDialogData, boolean>(
+        ReplaceCategoryDialog,
+        {
+          data: { entity },
+        }
+      )
       .afterClosed()
       .subscribe(result => {
         this.store.deselectEntity();
