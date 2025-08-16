@@ -54,7 +54,7 @@
       bindLabel="name"
       [placeholder]="t('sec-transactions.category')"
       [ngModel]="transaction().category"
-      [items]="categories.value()?.data || []"
+      [items]="categories()"
     />
 
     <mat-form-field class="w-100">
@@ -106,8 +106,8 @@
         bindLabel="name"
         [placeholder]="t('sec-transactions.category')"
         [ngModel]="item.category"
-        [items]="categories.value()?.data || []"
-      ></eamx-select>
+        [items]="categories()"
+      />
 
       <mat-form-field class="w-100">
         <mat-label>{{ t('sec-transactions.description') }}</mat-label>
@@ -138,7 +138,7 @@
       <div class="flex-grow-1 h-px divider"></div>
     </div>
 
-    @if (attachments.value().length === 0) {
+    @if (!attachments.hasValue() || attachments.value().length === 0) {
       <eamx-empty-state
         [title]="t('sec-transactions.no-attachments')"
         [text]="t('sec-transactions.no-attachments-description')"
@@ -151,7 +151,7 @@
       </eamx-empty-state>
     }
 
-    @if (attachments.value().length !== 0) {
+    @if (attachments.hasValue() && attachments.value().length !== 0) {
       <div class="d-flex flex-wrap">
         @for (attachment of attachments.value(); track attachment.id) {
           <div

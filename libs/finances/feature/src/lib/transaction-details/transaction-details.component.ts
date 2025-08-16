@@ -34,10 +34,7 @@ import {
   TransactionType,
   TransactionTypeNames,
 } from '@eam-js/finances/api';
-import {
-  AccountTransactionsApiService,
-  CategoriesApiService,
-} from '@eam-js/finances/data-access';
+import { AccountTransactionsApiService } from '@eam-js/finances/data-access';
 import {
   TransactionAmountComponent,
   TransactionStatusPipe,
@@ -48,6 +45,7 @@ import {
   AttachReceiptDialogComponent,
   AttachReceiptDialogData,
 } from '../attach-receipt-dialog/attach-receipt-dialog.component';
+import { CategoriesStore } from '../categories.store';
 
 @Component({
   imports: [
@@ -72,12 +70,13 @@ import {
   selector: 'transaction-details',
   templateUrl: './transaction-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideNativeDateAdapter()],
+  providers: [provideNativeDateAdapter(), CategoriesStore],
 })
 export class TransactionDetailsComponent {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly dialogService = inject(MatDialog);
   private readonly toastService = inject(ToastService);
+  private readonly categoriesStore = inject(CategoriesStore);
   private readonly service = inject(AccountTransactionsApiService);
 
   readonly accounts = input.required<AccountDto[]>();
@@ -86,23 +85,20 @@ export class TransactionDetailsComponent {
 
   readonly closePanel = output<void>();
 
-  protected readonly image = signal<SafeUrl | null>(null);
-
-  selectedAccount = computed(() =>
+  protected readonly categories = this.categoriesStore.entities;
+  protected readonly selectedAccount = computed(() =>
     this.accounts().find(account => account.id === this.transaction().accountId)
   );
-  transactionItems = computed(() => this.transaction().items || []);
-  typeOptions = Object.values(TransactionType).map(type => ({
+  protected readonly transactionItems = computed(
+    () => this.transaction().items || []
+  );
+  protected readonly typeOptions = Object.values(TransactionType).map(type => ({
     value: type,
     label: TransactionTypeNames[type],
   }));
+  protected readonly image = signal<SafeUrl | null>(null);
 
   // TODO: rework this part
-  private readonly categoriesService = inject(CategoriesApiService);
-  categories = rxResource({
-    stream: () => this.categoriesService.read({}),
-  });
-
   private readonly attachmentsService = inject(AttachmentsApiService);
   attachments = rxResource({
     defaultValue: [],

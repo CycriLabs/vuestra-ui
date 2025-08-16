@@ -22,16 +22,15 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   },
 })
 export class SettingsSidebarComponent {
-  #router = inject(Router);
-  #dialogService = inject(MatDialog);
+  private readonly router = inject(Router);
+  private readonly dialogService = inject(MatDialog);
 
   handleKeyEvent() {
     // the settings view heavily works with dialogs; if a dialog is open,
     // we do not want to leave via ESC key
-    if (this.#dialogService.openDialogs.length > 0) {
+    if (this.dialogService.openDialogs.length > 0) {
       return;
     }
-
-    this.#router.navigate(['finances']);
+    this.router.navigate(['finances']);
   }
 }
