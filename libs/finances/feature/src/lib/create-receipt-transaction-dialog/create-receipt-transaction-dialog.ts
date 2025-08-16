@@ -1,30 +1,142 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { CreateReceiptTransactionForm } from '../create-receipt-transaction-form';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
+import {
+  CollectionSelectComponent,
+  DataLoader,
+} from '@eam-js/components/collection-select';
+import { FileUpload } from '@eam-js/components/file-upload';
+import { createPayload } from '@eam-js/core/processes';
+import { AccountDto } from '@eam-js/finances/api';
+import {
+  AccountsApiService,
+  AccountTransactionsApiService,
+} from '@eam-js/finances/data-access';
+
+export interface CreateReceiptTransactionDialogData {
+  entity: AccountDto | null;
+}
 
 @Component({
-  imports: [MatDialogModule, CreateReceiptTransactionForm],
+  imports: [
+    ReactiveFormsModule,
+    MatDialogModule,
+    MatButtonModule,
+    MatFormFieldModule,
+    MatIcon,
+    CollectionSelectComponent,
+    FileUpload,
+  ],
   template: `
-    <div mat-dialog-title>Create new transaction</div>
-    <div mat-dialog-content>
-      <create-receipt-transaction-form
-        (create)="onCreate()"
-        (discard)="onDiscard()"
-      />
-    </div>
+    <form [formGroup]="formGroup" (ngSubmit)="onCreate()">
+      <div mat-dialog-title>Add receipt transaction</div>
+
+      <div mat-dialog-content class="d-flex flex-column gap-2">
+        <eamx-collection-select
+          placeholder="Account"
+          bindLabel="name"
+          filterProperty="name"
+          orderByProperty="name"
+          formControlName="account"
+          [dataLoader]="accountLoader"
+        />
+
+        <eamx-file-upload
+          accept="image/*"
+          (filesChanged)="onFileInput($event)"
+        />
+      </div>
+
+      <div mat-dialog-actions>
+        <button mat-stroked-button type="button" (click)="onCancel()">
+          Cancel
+        </button>
+        <button mat-raised-button type="submit">
+          <mat-icon>add</mat-icon>
+          Create
+        </button>
+      </div>
+    </form>
   `,
   selector: 'create-receipt-transaction-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateReceiptTransactionDialog {
+  private readonly accountsService = inject(AccountsApiService);
+  private readonly service = inject(AccountTransactionsApiService);
   private readonly dialogRef =
     inject<MatDialogRef<CreateReceiptTransactionDialog, boolean>>(MatDialogRef);
+  private readonly data =
+    inject<CreateReceiptTransactionDialogData>(MAT_DIALOG_DATA);
 
-  onCreate() {
-    this.dialogRef.close(true);
+  protected readonly formGroup = new FormGroup({
+    account: new FormControl<AccountDto | null>(null, {
+      validators: Validators.required,
+      nonNullable: true,
+    }),
+  });
+
+  protected readonly accountLoader: DataLoader<AccountDto> = params =>
+    this.accountsService.read(params);
+
+  private readonly file = signal<File | null>(null);
+
+  constructor() {
+    effect(() => {
+      if (this.data) {
+        this.formGroup.patchValue({
+          account: this.data.entity,
+        });
+      }
+    });
   }
 
-  onDiscard() {
+  onFileInput(fileList: File[]) {
+    if (fileList?.length === 1) {
+      this.file.set(fileList[0]);
+    }
+  }
+
+  onCreate() {
+    const receipt = this.file();
+    if (this.formGroup.invalid || !receipt) {
+      this.formGroup.markAllAsTouched();
+      return;
+    }
+
+    const { account } = this.formGroup.getRawValue();
+    if (!account) {
+      return;
+    }
+
+    const data = new FormData();
+    data.append('receipt', receipt, 'receipt.jpg');
+    data.append('payload', JSON.stringify(createPayload({})));
+
+    this.service
+      .createReceipt(account.id, data)
+      .subscribe(() => this.dialogRef.close(true));
+  }
+
+  onCancel() {
     this.dialogRef.close(false);
   }
 }

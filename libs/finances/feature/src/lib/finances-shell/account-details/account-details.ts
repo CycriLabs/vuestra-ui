@@ -26,7 +26,10 @@ import {
 } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
-import { CreateReceiptTransactionDialog } from '../../create-receipt-transaction-dialog';
+import {
+  CreateReceiptTransactionDialog,
+  CreateReceiptTransactionDialogData,
+} from '../../create-receipt-transaction-dialog';
 import {
   CreateTransactionDialog,
   CreateTransactionDialogData,
@@ -127,9 +130,13 @@ export class AccountDetails {
 
   addReceipt() {
     this.dialogService
-      .open<CreateReceiptTransactionDialog, void, boolean>(
-        CreateReceiptTransactionDialog
-      )
+      .open<
+        CreateReceiptTransactionDialog,
+        CreateReceiptTransactionDialogData,
+        boolean
+      >(CreateReceiptTransactionDialog, {
+        data: { entity: this.entity() },
+      })
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.refresh());

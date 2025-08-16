@@ -1,1 +1,4 @@
-export { CreateReceiptTransactionDialog } from './create-receipt-transaction-dialog';
+export {
+  CreateReceiptTransactionDialog,
+  type CreateReceiptTransactionDialogData,
+} from './create-receipt-transaction-dialog';

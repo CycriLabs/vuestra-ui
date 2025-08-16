@@ -17,7 +17,10 @@ import { TransactionDto } from '@eam-js/finances/api';
 import { TransactionListComponent } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
-import { CreateReceiptTransactionDialog } from '../../create-receipt-transaction-dialog';
+import {
+  CreateReceiptTransactionDialog,
+  CreateReceiptTransactionDialogData,
+} from '../../create-receipt-transaction-dialog';
 import {
   CreateTransactionDialog,
   CreateTransactionDialogData,
@@ -55,7 +58,6 @@ export class TransactionsOverview {
   private readonly store = inject(TransactionsStore);
 
   protected readonly accounts = this.accountsStore.entities;
-  protected readonly entity = this.accountsStore.selectedEntity;
 
   protected readonly totalCount = this.store.totalCount;
   protected readonly pageIndex = this.store.pageIndex;
@@ -67,10 +69,7 @@ export class TransactionsOverview {
   addTransaction() {
     this.dialogService
       .open<CreateTransactionDialog, CreateTransactionDialogData, boolean>(
-        CreateTransactionDialog,
-        {
-          data: { entity: this.entity() },
-        }
+        CreateTransactionDialog
       )
       .afterClosed()
       .pipe(truthy())
@@ -79,9 +78,11 @@ export class TransactionsOverview {
 
   addReceipt() {
     this.dialogService
-      .open<CreateReceiptTransactionDialog, void, boolean>(
-        CreateReceiptTransactionDialog
-      )
+      .open<
+        CreateReceiptTransactionDialog,
+        CreateReceiptTransactionDialogData,
+        boolean
+      >(CreateReceiptTransactionDialog)
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.store.reload());
