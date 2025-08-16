@@ -1,18 +1,20 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  effect,
   inject,
+  model,
 } from '@angular/core';
 import {
   FormArray,
   FormControl,
   FormGroup,
+  FormsModule,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import {
   MAT_DIALOG_DATA,
@@ -52,8 +54,10 @@ export interface CreateTransactionDialogData {
 
 @Component({
   imports: [
+    FormsModule,
     ReactiveFormsModule,
     MatButtonModule,
+    MatCheckboxModule,
     MatDatepickerModule,
     MatDialogModule,
     MatFormFieldModule,
@@ -130,15 +134,17 @@ export interface CreateTransactionDialogData {
     </div>
 
     <div mat-dialog-actions>
-      <button
-        mat-stroked-button
-        color="primary"
-        type="button"
-        (click)="onCancel()"
+      <mat-checkbox
+        class="mr-2"
+        [ngModelOptions]="{ standalone: true }"
+        [(ngModel)]="checked"
       >
+        Create more transactions
+      </mat-checkbox>
+      <button mat-stroked-button type="button" (click)="onCancel()">
         Cancel
       </button>
-      <button mat-raised-button class="ml-3" type="submit">
+      <button mat-raised-button type="submit">
         <mat-icon>add</mat-icon>
         Create
       </button>
@@ -156,20 +162,21 @@ export class CreateTransactionDialog {
     inject<MatDialogRef<CreateTransactionDialog, boolean>>(MatDialogRef);
   private readonly data = inject<CreateTransactionDialogData>(MAT_DIALOG_DATA);
 
-  accountLoader: DataLoader<AccountDto> = params =>
+  protected readonly accountLoader: DataLoader<AccountDto> = params =>
     this.accountsService.read(params);
 
-  categoryLoader: DataLoader<CategoryDto> = params =>
+  protected readonly categoryLoader: DataLoader<CategoryDto> = params =>
     this.categoriesService.read(params);
 
-  typeOptions = Object.values(TransactionType).map(type => ({
+  protected readonly typeOptions = Object.values(TransactionType).map(type => ({
     value: type,
     label: TransactionTypeNames[type],
   }));
 
-  formGroup = new FormGroup({
+  protected readonly formGroup = new FormGroup({
     account: new FormControl<AccountDto | null>(null, {
       validators: Validators.required,
+      nonNullable: true,
     }),
     type: new FormControl<TransactionType>(TransactionType.PURCHASE, {
       validators: Validators.required,
@@ -194,15 +201,27 @@ export class CreateTransactionDialog {
     }),
     items: new FormArray([]),
   });
+  protected readonly checked = model(false);
+  /**
+   * Indicates whether a transaction has been created. This flag is used to
+   * indicate the success of the transaction creation process and refresh the
+   * transaction list on close. This happens if a transaction is created,
+   * followed by the creation of another transaction. Then, instead, the dialog
+   * is closed.
+   */
+  private transactionCreated = false;
 
   constructor() {
-    effect(() => {
-      if (this.data) {
-        this.formGroup.patchValue({
-          account: this.data.entity,
-        });
-      }
-    });
+    this.initFormGroup();
+  }
+
+  private initFormGroup() {
+    this.formGroup.reset();
+    if (this.data) {
+      this.formGroup.patchValue({
+        account: this.data.entity,
+      });
+    }
   }
 
   onCreate() {
@@ -221,10 +240,17 @@ export class CreateTransactionDialog {
           categoryId: payload.category?.id ?? null,
         })
       )
-      .subscribe(() => this.dialogRef.close(true));
+      .subscribe(() => {
+        this.transactionCreated = true;
+        if (this.checked()) {
+          this.initFormGroup();
+        } else {
+          this.dialogRef.close(this.transactionCreated);
+        }
+      });
   }
 
   onCancel() {
-    this.dialogRef.close(false);
+    this.dialogRef.close(this.transactionCreated);
   }
 }
