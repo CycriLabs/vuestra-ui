@@ -28,6 +28,7 @@ import { CreateAccountDialog } from '../../create-account-dialog';
     AccountStatusPipe,
   ],
   templateUrl: './accounts-overview.html',
+  selector: 'accounts-overview',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountsOverview {

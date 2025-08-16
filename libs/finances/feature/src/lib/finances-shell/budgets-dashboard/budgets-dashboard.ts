@@ -96,6 +96,7 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
       </div>
     </div>
   `,
+  selector: 'budgets-dashboard',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [BudgetStore, CategoriesStore],
 })

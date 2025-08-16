@@ -44,6 +44,7 @@ import { InstitutionsStore } from './institutions.store';
     SkeletonComponent,
   ],
   templateUrl: './institutions-management.html',
+  selector: 'institutions-management',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [InstitutionsStore],
 })

@@ -102,6 +102,7 @@ export interface CreateCategoryDialogData {
       </button>
     </div>
   </form> `,
+  selector: 'create-category-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateCategoryDialog {

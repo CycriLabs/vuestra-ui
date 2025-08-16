@@ -144,6 +144,7 @@ export interface CreateTransactionDialogData {
       </button>
     </div>
   </form> `,
+  selector: 'create-transaction-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideNativeDateAdapter()],
 })

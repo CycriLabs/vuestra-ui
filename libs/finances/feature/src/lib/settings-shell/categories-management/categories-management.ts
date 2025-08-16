@@ -52,6 +52,7 @@ import {
     SkeletonComponent,
   ],
   templateUrl: './categories-management.html',
+  selector: 'categories-management',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [CategoriesStore],
 })

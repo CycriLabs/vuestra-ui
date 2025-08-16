@@ -45,6 +45,7 @@ import { TransactionsStore } from './transactions.store';
     TransactionListComponent,
   ],
   templateUrl: './transactions-overview.html',
+  selector: 'transactions-overview',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [TransactionsStore],
 })

@@ -93,6 +93,7 @@ export interface CreateTagDialogData {
       </button>
     </div>
   </form> `,
+  selector: 'create-tag-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateTagDialog {

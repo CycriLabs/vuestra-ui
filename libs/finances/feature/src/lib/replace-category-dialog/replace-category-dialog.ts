@@ -78,6 +78,7 @@ export interface ReplaceCategoryDialogData {
       </div>
     </form>
   `,
+  selector: 'replace-category-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReplaceCategoryDialog {

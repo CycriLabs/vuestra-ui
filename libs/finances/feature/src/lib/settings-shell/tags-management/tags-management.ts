@@ -41,6 +41,7 @@ import { TagsStore } from './tags.store';
     SkeletonComponent,
   ],
   templateUrl: './tags-management.html',
+  selector: 'tags-management',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [TagsStore],
 })

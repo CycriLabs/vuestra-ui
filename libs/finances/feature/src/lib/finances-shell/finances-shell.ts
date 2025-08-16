@@ -37,6 +37,7 @@ import { FinancesSidebarComponent } from '../finances-sidebar/finances-sidebar.c
     </div>
   `,
   styleUrl: 'finances-shell.scss',
+  selector: 'finances-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FinancesShell {

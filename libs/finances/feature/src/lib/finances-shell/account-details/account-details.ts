@@ -53,6 +53,7 @@ import { AccountDetailsStore } from './account-details.store';
     TransactionListComponent,
   ],
   templateUrl: './account-details.html',
+  selector: 'account-details',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [AccountDetailsStore],
 })

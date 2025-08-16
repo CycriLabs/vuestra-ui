@@ -46,6 +46,7 @@ import {
     SkeletonComponent,
   ],
   templateUrl: './portfolio-management.html',
+  selector: 'portfolio-management',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PortfolioManagement {

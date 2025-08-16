@@ -94,6 +94,7 @@ export interface CreateAccountDialogData {
       </div>
     </form>
   `,
+  selector: 'create-account-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateAccountDialog {

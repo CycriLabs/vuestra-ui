@@ -103,6 +103,7 @@ export interface CreateMerchantDialogData {
       </button>
     </div>
   </form> `,
+  selector: 'create-merchant-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateMerchantDialog {

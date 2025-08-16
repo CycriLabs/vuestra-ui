@@ -39,6 +39,7 @@ export interface AttachReceiptDialogData {
       </div>
     </div>
   `,
+  selector: 'attach-receipt-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AttachReceiptDialog {

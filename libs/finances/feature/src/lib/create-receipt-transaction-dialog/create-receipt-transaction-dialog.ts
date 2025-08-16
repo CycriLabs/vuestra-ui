@@ -4,7 +4,6 @@ import { CreateReceiptTransactionForm } from '../create-receipt-transaction-form
 
 @Component({
   imports: [MatDialogModule, CreateReceiptTransactionForm],
-  selector: 'create-receipt-transaction-dialog',
   template: `
     <div mat-dialog-title>Create new transaction</div>
     <div mat-dialog-content>
@@ -14,6 +13,7 @@ import { CreateReceiptTransactionForm } from '../create-receipt-transaction-form
       />
     </div>
   `,
+  selector: 'create-receipt-transaction-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateReceiptTransactionDialog {

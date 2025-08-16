@@ -116,6 +116,7 @@ export interface CreateInstitutionDialogData {
       </button>
     </div>
   </form> `,
+  selector: 'create-institution-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateInstitutionDialog {
