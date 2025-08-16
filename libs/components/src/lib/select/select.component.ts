@@ -38,6 +38,7 @@ export interface ScrollToEndEvent {
       [bindValue]="bindValue()"
       [items]="items()"
       [placeholder]="placeholder()"
+      [fixedPlaceholder]="fixedPlaceholder()"
       [virtualScroll]="virtualScroll()"
       [multiple]="multiple()"
       (open)="onOpen()"
@@ -85,12 +86,13 @@ export class SelectComponent<T> implements ControlValueAccessor {
   private readonly searchTerm = signal<string>('');
   private readonly selectComponent = viewChild.required(NgSelectComponent);
 
-  readonly labelTemplate = input<TemplateRef<any>>();
-  readonly optionsTemplate = input<TemplateRef<any>>();
+  readonly labelTemplate = input<TemplateRef<unknown>>();
+  readonly optionsTemplate = input<TemplateRef<unknown>>();
   readonly bindLabel = input('');
   readonly bindValue = input('');
   readonly items = input<unknown[]>([]);
   readonly placeholder = input('');
+  readonly fixedPlaceholder = input(true, { transform: booleanAttribute });
   readonly virtualScroll = input(false, { transform: booleanAttribute });
   readonly multiple = input(false, { transform: booleanAttribute });
 
@@ -125,7 +127,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
     this.selectedItems.emit(items);
   }
 
-  writeValue(obj: any): void {
+  writeValue(obj: T): void {
     this.selectComponent().writeValue(obj);
   }
 
@@ -133,7 +135,7 @@ export class SelectComponent<T> implements ControlValueAccessor {
     this.selectComponent().setDisabledState(isDisabled);
   }
 
-  registerOnChange(fn: (modelValue: any) => void): void {
+  registerOnChange(fn: (modelValue: T) => void): void {
     this.selectComponent().registerOnChange(fn);
   }
 

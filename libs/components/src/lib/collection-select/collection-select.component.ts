@@ -55,6 +55,7 @@ export type DataLoader<T> = (
       [bindLabel]="bindLabel()"
       [items]="items()"
       [placeholder]="placeholder()"
+      [fixedPlaceholder]="fixedPlaceholder()"
       [labelTemplate]="labelTemplate()"
       [multiple]="multiple()"
       [optionsTemplate]="optionsTemplate()"
@@ -79,6 +80,7 @@ export class CollectionSelectComponent<T>
 
   readonly dataLoader = input<DataLoader<T>>(() => EMPTY_COLLECTION$);
   readonly placeholder = input('');
+  readonly fixedPlaceholder = input(true, { transform: booleanAttribute });
   readonly bindLabel = input('name');
   readonly filterProperty = input('name');
   readonly orderByProperty = input('name');
