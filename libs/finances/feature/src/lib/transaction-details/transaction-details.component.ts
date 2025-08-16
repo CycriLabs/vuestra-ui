@@ -11,8 +11,8 @@ import {
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatIconButton, MatMiniFabButton } from '@angular/material/button';
-import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
@@ -70,7 +70,7 @@ import { CategoriesStore } from '../categories.store';
   selector: 'transaction-details',
   templateUrl: './transaction-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideNativeDateAdapter(), CategoriesStore],
+  providers: [provideDateFnsAdapter(), CategoriesStore],
 })
 export class TransactionDetailsComponent {
   private readonly sanitizer = inject(DomSanitizer);

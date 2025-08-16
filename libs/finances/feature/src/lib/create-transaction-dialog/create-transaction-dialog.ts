@@ -11,8 +11,8 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatButtonModule } from '@angular/material/button';
-import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import {
   MAT_DIALOG_DATA,
@@ -146,7 +146,7 @@ export interface CreateTransactionDialogData {
   </form> `,
   selector: 'create-transaction-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [provideNativeDateAdapter()],
+  providers: [provideDateFnsAdapter()],
 })
 export class CreateTransactionDialog {
   private readonly accountsService = inject(AccountsApiService);
