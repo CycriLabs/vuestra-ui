@@ -10,7 +10,7 @@ import {
   MatMiniFabButton,
 } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -26,8 +26,8 @@ import { CategoryComponent } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { CategoriesStore } from '../../categories.store';
 import {
-  CreateCategoryDialogComponent,
-  CreateCategoryDialogComponentData,
+  CreateCategoryDialog,
+  CreateCategoryDialogData,
 } from '../../create-category-dialog';
 import {
   ReplaceCategoryDialog,
@@ -39,6 +39,7 @@ import {
     TranslocoDirective,
     MatButton,
     MatCardModule,
+    MatDialogModule,
     MatDivider,
     MatIcon,
     MatIconButton,
@@ -74,11 +75,9 @@ export class CategoriesManagement {
 
   onCreate() {
     this.dialogService
-      .open<
-        CreateCategoryDialogComponent,
-        CreateCategoryDialogComponentData,
-        boolean
-      >(CreateCategoryDialogComponent)
+      .open<CreateCategoryDialog, CreateCategoryDialogData, boolean>(
+        CreateCategoryDialog
+      )
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.store.reload());
@@ -94,13 +93,12 @@ export class CategoriesManagement {
 
   onModify(entity: CategoryDto) {
     this.dialogService
-      .open<
-        CreateCategoryDialogComponent,
-        CreateCategoryDialogComponentData,
-        boolean
-      >(CreateCategoryDialogComponent, {
-        data: { entity },
-      })
+      .open<CreateCategoryDialog, CreateCategoryDialogData, boolean>(
+        CreateCategoryDialog,
+        {
+          data: { entity },
+        }
+      )
       .afterClosed()
       .subscribe(result => {
         this.store.deselectEntity();

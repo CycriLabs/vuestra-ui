@@ -1,4 +1,4 @@
 export {
-  CreateInstitutionDialogComponent,
-  type CreateInstitutionDialogComponentData,
-} from './create-institution-dialog.component';
+  CreateInstitutionDialog,
+  type CreateInstitutionDialogData,
+} from './create-institution-dialog';

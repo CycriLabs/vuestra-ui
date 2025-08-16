@@ -1,4 +1,4 @@
 export {
-  CreateTransactionDialogComponent,
+  CreateTransactionDialog,
   type CreateTransactionDialogData,
-} from './create-transaction-dialog.component';
+} from './create-transaction-dialog';

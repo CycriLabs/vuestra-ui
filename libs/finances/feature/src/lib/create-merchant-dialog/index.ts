@@ -1,4 +1,4 @@
 export {
-  CreateMerchantDialogComponent,
-  type CreateMerchantDialogComponentData,
-} from './create-merchant-dialog.component';
+  CreateMerchantDialog,
+  type CreateMerchantDialogData,
+} from './create-merchant-dialog';

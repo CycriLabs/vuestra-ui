@@ -10,7 +10,7 @@ import {
   MatMiniFabButton,
 } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { AvatarComponent } from '@eam-js/components/avatar';
@@ -21,10 +21,7 @@ import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TagDto } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
-import {
-  CreateTagDialogComponent,
-  CreateTagDialogComponentData,
-} from '../../create-tag-dialog';
+import { CreateTagDialog, CreateTagDialogData } from '../../create-tag-dialog';
 import { TagsStore } from './tags.store';
 
 @Component({
@@ -32,6 +29,7 @@ import { TagsStore } from './tags.store';
     TranslocoDirective,
     MatButton,
     MatCardModule,
+    MatDialogModule,
     MatDivider,
     MatIcon,
     MatIconButton,
@@ -65,7 +63,7 @@ export class TagsManagement {
 
   onCreate() {
     this.dialogService
-      .open<CreateTagDialogComponent, void, boolean>(CreateTagDialogComponent)
+      .open<CreateTagDialog, void, boolean>(CreateTagDialog)
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.store.reload());
@@ -81,12 +79,9 @@ export class TagsManagement {
 
   onModify(entity: TagDto) {
     this.dialogService
-      .open<CreateTagDialogComponent, CreateTagDialogComponentData, boolean>(
-        CreateTagDialogComponent,
-        {
-          data: { entity },
-        }
-      )
+      .open<CreateTagDialog, CreateTagDialogData, boolean>(CreateTagDialog, {
+        data: { entity },
+      })
       .afterClosed()
       .subscribe(result => {
         this.store.deselectEntity();

@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { CreateReceiptTransactionFormComponent } from '../create-receipt-transaction-form/create-receipt-transaction-form.component';
+import { CreateReceiptTransactionForm } from '../create-receipt-transaction-form';
 
 @Component({
-  imports: [MatDialogModule, CreateReceiptTransactionFormComponent],
+  imports: [MatDialogModule, CreateReceiptTransactionForm],
   selector: 'create-receipt-transaction-dialog',
   template: `
     <div mat-dialog-title>Create new transaction</div>
@@ -16,11 +16,9 @@ import { CreateReceiptTransactionFormComponent } from '../create-receipt-transac
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CreateReceiptTransactionDialogComponent {
+export class CreateReceiptTransactionDialog {
   private readonly dialogRef =
-    inject<MatDialogRef<CreateReceiptTransactionDialogComponent, boolean>>(
-      MatDialogRef
-    );
+    inject<MatDialogRef<CreateReceiptTransactionDialog, boolean>>(MatDialogRef);
 
   onCreate() {
     this.dialogRef.close(true);

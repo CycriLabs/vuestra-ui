@@ -1,4 +1,4 @@
 export {
-  CreateCategoryDialogComponent,
-  type CreateCategoryDialogComponentData,
-} from './create-category-dialog.component';
+  CreateCategoryDialog,
+  type CreateCategoryDialogData,
+} from './create-category-dialog';

@@ -16,7 +16,7 @@ import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
 import { Stat, Stats } from '@eam-js/components/stat';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { CategoriesStore } from '../../categories.store';
-import { CreateCategoryDialogComponent } from '../../create-category-dialog';
+import { CreateCategoryDialog } from '../../create-category-dialog';
 import { BudgetStore } from './budget-store';
 import { BudgetTimeNavigator } from './budget-time-navigator';
 
@@ -123,9 +123,7 @@ export class BudgetsDashboard {
 
   onAddCategory() {
     this.dialogService
-      .open<CreateCategoryDialogComponent, void, boolean>(
-        CreateCategoryDialogComponent
-      )
+      .open<CreateCategoryDialog, void, boolean>(CreateCategoryDialog)
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.categoriesStore.reload());

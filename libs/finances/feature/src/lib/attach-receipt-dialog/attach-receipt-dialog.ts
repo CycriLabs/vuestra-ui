@@ -41,10 +41,10 @@ export interface AttachReceiptDialogData {
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AttachReceiptDialogComponent {
+export class AttachReceiptDialog {
   private readonly service = inject(AccountTransactionsApiService);
   private readonly dialogRef =
-    inject<MatDialogRef<AttachReceiptDialogComponent, boolean>>(MatDialogRef);
+    inject<MatDialogRef<AttachReceiptDialog, boolean>>(MatDialogRef);
   private readonly data = inject<AttachReceiptDialogData>(MAT_DIALOG_DATA);
 
   private readonly file = signal<File | null>(null);

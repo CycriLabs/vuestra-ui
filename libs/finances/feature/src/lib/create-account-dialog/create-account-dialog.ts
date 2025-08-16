@@ -51,11 +51,52 @@ export interface CreateAccountDialogData {
     LoadingButtonDirective,
     NotificationComponent,
   ],
-  selector: 'create-account-dialog',
-  templateUrl: './create-account-dialog.component.html',
+  template: `
+    <form [formGroup]="formGroup" (ngSubmit)="onExecute()">
+      <div mat-dialog-title>
+        {{ mode() === 'CREATE' ? 'Create new account' : 'Update account' }}
+      </div>
+
+      <div mat-dialog-content class="d-flex flex-column gap-2">
+        @if (error()) {
+          <eamx-notification type="error">
+            {{ error() }}
+          </eamx-notification>
+        }
+
+        <mat-form-field>
+          <mat-label>Name</mat-label>
+          <input matInput type="text" formControlName="name" />
+          <mat-hint> Pick a short name for the account. </mat-hint>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Description</mat-label>
+          <input matInput type="text" formControlName="description" />
+          <mat-hint> Optionally add a description for your account. </mat-hint>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Currency</mat-label>
+          <input matInput type="text" formControlName="currency" />
+          <mat-hint> Specify the main currency of your account. </mat-hint>
+        </mat-form-field>
+      </div>
+
+      <div mat-dialog-actions>
+        <button mat-stroked-button type="button" (click)="onCancel()">
+          Cancel
+        </button>
+        <button mat-raised-button type="submit" [loading]="loading()">
+          <mat-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </mat-icon>
+          {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
+        </button>
+      </div>
+    </form>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CreateAccountDialogComponent {
+export class CreateAccountDialog {
   private readonly service = inject(AccountsApiService);
   private readonly dialogRef = inject(MatDialogRef);
   private readonly data = inject<CreateAccountDialogData>(MAT_DIALOG_DATA);

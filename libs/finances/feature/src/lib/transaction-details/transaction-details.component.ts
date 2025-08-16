@@ -42,9 +42,9 @@ import {
 import { truthy } from '@eam-js/utilities/rxjs';
 import { map } from 'rxjs';
 import {
-  AttachReceiptDialogComponent,
+  AttachReceiptDialog,
   AttachReceiptDialogData,
-} from '../attach-receipt-dialog/attach-receipt-dialog.component';
+} from '../attach-receipt-dialog';
 import { CategoriesStore } from '../categories.store';
 
 @Component({
@@ -167,8 +167,8 @@ export class TransactionDetailsComponent {
 
   attachReceipt() {
     this.dialogService
-      .open<AttachReceiptDialogComponent, AttachReceiptDialogData, boolean>(
-        AttachReceiptDialogComponent,
+      .open<AttachReceiptDialog, AttachReceiptDialogData, boolean>(
+        AttachReceiptDialog,
         {
           data: {
             account: this.selectedAccount(),

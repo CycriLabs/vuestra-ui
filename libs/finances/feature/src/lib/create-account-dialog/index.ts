@@ -1,4 +1,4 @@
 export {
-  CreateAccountDialogComponent,
+  CreateAccountDialog,
   type CreateAccountDialogData,
-} from './create-account-dialog.component';
+} from './create-account-dialog';

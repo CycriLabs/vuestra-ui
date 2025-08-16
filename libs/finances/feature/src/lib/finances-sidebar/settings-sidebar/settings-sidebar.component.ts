@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { Router, RouterLink } from '@angular/router';
@@ -10,6 +10,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   imports: [
     RouterLink,
     TranslocoDirective,
+    MatDialogModule,
     MatIcon,
     MatListModule,
     KbdComponent,

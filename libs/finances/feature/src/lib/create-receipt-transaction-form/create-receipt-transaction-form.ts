@@ -64,7 +64,7 @@ import {
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CreateReceiptTransactionFormComponent {
+export class CreateReceiptTransactionForm {
   private readonly accountsService = inject(AccountsApiService);
   private readonly service = inject(AccountTransactionsApiService);
 

@@ -1,4 +1,1 @@
-export {
-  CreateTagDialogComponent,
-  type CreateTagDialogComponentData,
-} from './create-tag-dialog.component';
+export { CreateTagDialog, type CreateTagDialogData } from './create-tag-dialog';

@@ -10,7 +10,7 @@ import {
   MatMiniFabButton,
 } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { AvatarComponent } from '@eam-js/components/avatar';
@@ -22,8 +22,8 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 import { MerchantDto } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import {
-  CreateMerchantDialogComponent,
-  CreateMerchantDialogComponentData,
+  CreateMerchantDialog,
+  CreateMerchantDialogData,
 } from '../../create-merchant-dialog';
 import { MerchantsStore } from './merchants.store';
 
@@ -32,6 +32,7 @@ import { MerchantsStore } from './merchants.store';
     TranslocoDirective,
     MatButton,
     MatCardModule,
+    MatDialogModule,
     MatDivider,
     MatIcon,
     MatIconButton,
@@ -65,11 +66,9 @@ export class MerchantsManagement {
 
   onCreate() {
     this.dialogService
-      .open<
-        CreateMerchantDialogComponent,
-        CreateMerchantDialogComponentData,
-        boolean
-      >(CreateMerchantDialogComponent)
+      .open<CreateMerchantDialog, CreateMerchantDialogData, boolean>(
+        CreateMerchantDialog
+      )
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.store.reload());
@@ -85,13 +84,12 @@ export class MerchantsManagement {
 
   onModify(entity: MerchantDto) {
     this.dialogService
-      .open<
-        CreateMerchantDialogComponent,
-        CreateMerchantDialogComponentData,
-        boolean
-      >(CreateMerchantDialogComponent, {
-        data: { entity },
-      })
+      .open<CreateMerchantDialog, CreateMerchantDialogData, boolean>(
+        CreateMerchantDialog,
+        {
+          data: { entity },
+        }
+      )
       .afterClosed()
       .subscribe(result => {
         this.store.deselectEntity();

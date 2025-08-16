@@ -36,7 +36,7 @@ import { indicate } from '@eam-js/utilities/rxjs';
 import { Observable } from 'rxjs';
 import { getRandomHexColor } from '../utils';
 
-export interface CreateMerchantDialogComponentData {
+export interface CreateMerchantDialogData {
   entity: MerchantDto | null;
 }
 
@@ -54,15 +54,61 @@ export interface CreateMerchantDialogComponentData {
     LoadingButtonDirective,
     NotificationComponent,
   ],
-  selector: 'create-merchant-dialog',
-  templateUrl: './create-merchant-dialog.component.html',
+  template: `<form [formGroup]="formGroup" (ngSubmit)="onExecute()">
+    <div mat-dialog-title>
+      {{ mode() === 'CREATE' ? 'Create new merchant' : 'Update merchant' }}
+    </div>
+
+    <div mat-dialog-content class="d-flex flex-column gap-2">
+      @if (error()) {
+        <eamx-notification type="error">
+          {{ error() }}
+        </eamx-notification>
+      }
+
+      <eamx-avatar
+        class="text-center"
+        shortLabel="true"
+        shape="circle"
+        [color]="formGroup.controls.color.value"
+        [label]="formGroup.controls.name.value"
+      />
+
+      <mat-form-field>
+        <mat-label>Name</mat-label>
+        <input matInput type="text" formControlName="name" />
+        <mat-hint> Pick a short name for the merchant. </mat-hint>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Color</mat-label>
+        <input matInput type="color" formControlName="color" />
+        <mat-hint> Specify the color of your merchant. </mat-hint>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Icon URL</mat-label>
+        <input matInput type="text" formControlName="iconUrl" />
+        <mat-hint> Specify the URL to an icon of the merchant. </mat-hint>
+      </mat-form-field>
+    </div>
+
+    <div mat-dialog-actions>
+      <button mat-stroked-button type="button" (click)="onCancel()">
+        Cancel
+      </button>
+      <button mat-raised-button type="submit" [loading]="loading()">
+        <mat-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </mat-icon>
+        {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
+      </button>
+    </div>
+  </form> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CreateMerchantDialogComponent {
+export class CreateMerchantDialog {
   private readonly service = inject(MerchantsApiService);
   private readonly dialogRef = inject(MatDialogRef);
-  private readonly data =
-    inject<CreateMerchantDialogComponentData>(MAT_DIALOG_DATA);
+  private readonly data = inject<CreateMerchantDialogData>(MAT_DIALOG_DATA);
 
   protected readonly formGroup = new FormGroup({
     name: new FormControl<string>('', {

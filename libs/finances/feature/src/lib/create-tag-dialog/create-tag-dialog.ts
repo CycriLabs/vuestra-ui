@@ -12,43 +12,36 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
+import { MatButton } from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
+import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationComponent } from '@eam-js/components/notification';
-import { SelectComponent } from '@eam-js/components/select';
 import { HttpError } from '@eam-js/core/http';
 import { createPayload, ProcessRequestDto } from '@eam-js/core/processes';
-import {
-  CreateInstitutionDto,
-  InstitutionDto,
-  InstitutionType,
-  InstitutionTypeNames,
-  UpdateInstitutionDto,
-} from '@eam-js/finances/api';
-import { InstitutionsApiService } from '@eam-js/finances/data-access';
+import { CreateTagDto, TagDto, UpdateTagDto } from '@eam-js/finances/api';
+import { TagsApiService } from '@eam-js/finances/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { Observable } from 'rxjs';
 import { getRandomHexColor } from '../utils';
 
-export interface CreateInstitutionDialogComponentData {
-  entity: InstitutionDto | null;
+export interface CreateTagDialogData {
+  entity: TagDto | null;
 }
 
 @Component({
   imports: [
     ReactiveFormsModule,
-    MatButtonModule,
+    MatButton,
     MatDialogModule,
-    MatIconModule,
+    MatIcon,
     MatFormField,
     MatHint,
     MatInput,
@@ -56,22 +49,56 @@ export interface CreateInstitutionDialogComponentData {
     AvatarComponent,
     LoadingButtonDirective,
     NotificationComponent,
-    SelectComponent,
   ],
-  selector: 'create-institution-dialog',
-  templateUrl: './create-institution-dialog.component.html',
+  template: `<form [formGroup]="formGroup" (ngSubmit)="onExecute()">
+    <div mat-dialog-title>
+      {{ mode() === 'CREATE' ? 'Create new tag' : 'Update tag' }}
+    </div>
+
+    <div mat-dialog-content class="d-flex flex-column gap-2">
+      @if (error()) {
+        <eamx-notification type="error">
+          {{ error() }}
+        </eamx-notification>
+      }
+
+      <eamx-avatar
+        class="text-center"
+        shortLabel="true"
+        shape="circle"
+        [color]="formGroup.controls.color.value"
+        [label]="formGroup.controls.name.value"
+      />
+
+      <mat-form-field>
+        <mat-label>Name</mat-label>
+        <input matInput type="text" formControlName="name" />
+        <mat-hint> Pick a short name for the tag. </mat-hint>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Color</mat-label>
+        <input matInput type="color" formControlName="color" />
+        <mat-hint> Specify the color of your tag. </mat-hint>
+      </mat-form-field>
+    </div>
+
+    <div mat-dialog-actions>
+      <button mat-stroked-button type="button" (click)="onCancel()">
+        Cancel
+      </button>
+      <button mat-raised-button type="submit" [loading]="loading()">
+        <mat-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</mat-icon>
+        {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
+      </button>
+    </div>
+  </form> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CreateInstitutionDialogComponent {
-  private readonly service = inject(InstitutionsApiService);
+export class CreateTagDialog {
+  private readonly service = inject(TagsApiService);
   private readonly dialogRef = inject(MatDialogRef);
-  private readonly data =
-    inject<CreateInstitutionDialogComponentData>(MAT_DIALOG_DATA);
-
-  readonly typeOptions = Object.values(InstitutionType).map(type => ({
-    value: type,
-    label: InstitutionTypeNames[type],
-  }));
+  private readonly data = inject<CreateTagDialogData>(MAT_DIALOG_DATA);
 
   readonly formGroup = new FormGroup({
     name: new FormControl<string>('', {
@@ -80,13 +107,6 @@ export class CreateInstitutionDialogComponent {
     }),
     color: new FormControl<string>(getRandomHexColor(), {
       validators: Validators.required,
-      nonNullable: true,
-    }),
-    type: new FormControl<InstitutionType>(InstitutionType.DEPOSITORY, {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    iconUrl: new FormControl<string | undefined>(undefined, {
       nonNullable: true,
     }),
   });
@@ -114,9 +134,9 @@ export class CreateInstitutionDialogComponent {
 
     const serviceMethod =
       this.mode() === 'CREATE'
-        ? (payload: ProcessRequestDto<CreateInstitutionDto>) =>
+        ? (payload: ProcessRequestDto<CreateTagDto>) =>
             this.service.create(payload)
-        : (payload: ProcessRequestDto<UpdateInstitutionDto>) =>
+        : (payload: ProcessRequestDto<UpdateTagDto>) =>
             this.service.update(this.data.entity!.id, payload);
     (serviceMethod(createPayload(payload)) as Observable<unknown>)
       .pipe(indicate(this.loading.set))

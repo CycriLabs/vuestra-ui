@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton, MatMiniFabButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { BadgeComponent } from '@eam-js/components/badge';
@@ -11,7 +11,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountStatusPipe } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
-import { CreateAccountDialogComponent } from '../../create-account-dialog';
+import { CreateAccountDialog } from '../../create-account-dialog';
 
 @Component({
   imports: [
@@ -19,6 +19,7 @@ import { CreateAccountDialogComponent } from '../../create-account-dialog';
     TranslocoDirective,
     MatButton,
     MatCardModule,
+    MatDialogModule,
     MatIcon,
     MatMiniFabButton,
     BadgeComponent,
@@ -39,9 +40,7 @@ export class AccountsOverview {
 
   addAccount() {
     this.dialogService
-      .open<CreateAccountDialogComponent, void, boolean>(
-        CreateAccountDialogComponent
-      )
+      .open<CreateAccountDialog, void, boolean>(CreateAccountDialog)
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.accountsStore.reload());

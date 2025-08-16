@@ -10,7 +10,7 @@ import {
   MatMiniFabButton,
 } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { AvatarComponent } from '@eam-js/components/avatar';
@@ -22,8 +22,8 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 import { InstitutionDto } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import {
-  CreateInstitutionDialogComponent,
-  CreateInstitutionDialogComponentData,
+  CreateInstitutionDialog,
+  CreateInstitutionDialogData,
 } from '../../create-institution-dialog';
 import { InstitutionsStore } from './institutions.store';
 
@@ -32,6 +32,7 @@ import { InstitutionsStore } from './institutions.store';
     TranslocoDirective,
     MatButton,
     MatCardModule,
+    MatDialogModule,
     MatDivider,
     MatIcon,
     MatIconButton,
@@ -65,11 +66,9 @@ export class InstitutionsManagement {
 
   onCreate() {
     this.dialogService
-      .open<
-        CreateInstitutionDialogComponent,
-        CreateInstitutionDialogComponentData,
-        boolean
-      >(CreateInstitutionDialogComponent)
+      .open<CreateInstitutionDialog, CreateInstitutionDialogData, boolean>(
+        CreateInstitutionDialog
+      )
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.store.reload());
@@ -85,13 +84,12 @@ export class InstitutionsManagement {
 
   onModify(entity: InstitutionDto) {
     this.dialogService
-      .open<
-        CreateInstitutionDialogComponent,
-        CreateInstitutionDialogComponentData,
-        boolean
-      >(CreateInstitutionDialogComponent, {
-        data: { entity },
-      })
+      .open<CreateInstitutionDialog, CreateInstitutionDialogData, boolean>(
+        CreateInstitutionDialog,
+        {
+          data: { entity },
+        }
+      )
       .afterClosed()
       .subscribe(result => {
         this.store.deselectEntity();

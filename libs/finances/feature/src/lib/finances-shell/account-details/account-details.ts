@@ -9,7 +9,7 @@ import {
 import { rxResource } from '@angular/core/rxjs-interop';
 import { MatButton, MatMiniFabButton } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
@@ -26,9 +26,9 @@ import {
 } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
-import { CreateReceiptTransactionDialogComponent } from '../../create-receipt-transaction-dialog';
+import { CreateReceiptTransactionDialog } from '../../create-receipt-transaction-dialog';
 import {
-  CreateTransactionDialogComponent,
+  CreateTransactionDialog,
   CreateTransactionDialogData,
 } from '../../create-transaction-dialog';
 import { TransactionDetailsComponent } from '../../transaction-details';
@@ -38,10 +38,11 @@ import { AccountDetailsStore } from './account-details.store';
   imports: [
     TranslocoDirective,
     MatButton,
-    MatMiniFabButton,
     MatCard,
     MatCardContent,
+    MatDialogModule,
     MatIcon,
+    MatMiniFabButton,
     AvatarComponent,
     ChartComponent,
     HeadingActionsPortalComponent,
@@ -112,13 +113,12 @@ export class AccountDetails {
 
   addTransaction() {
     this.dialogService
-      .open<
-        CreateTransactionDialogComponent,
-        CreateTransactionDialogData,
-        boolean
-      >(CreateTransactionDialogComponent, {
-        data: { entity: this.entity() },
-      })
+      .open<CreateTransactionDialog, CreateTransactionDialogData, boolean>(
+        CreateTransactionDialog,
+        {
+          data: { entity: this.entity() },
+        }
+      )
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.refresh());
@@ -126,8 +126,8 @@ export class AccountDetails {
 
   addReceipt() {
     this.dialogService
-      .open<CreateReceiptTransactionDialogComponent>(
-        CreateReceiptTransactionDialogComponent
+      .open<CreateReceiptTransactionDialog, void, boolean>(
+        CreateReceiptTransactionDialog
       )
       .afterClosed()
       .pipe(truthy())

@@ -10,7 +10,7 @@ import {
   MatMiniFabButton,
 } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
@@ -24,7 +24,7 @@ import { AccountDto, AccountStatus } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
 import {
-  CreateAccountDialogComponent,
+  CreateAccountDialog,
   CreateAccountDialogData,
 } from '../../create-account-dialog';
 
@@ -33,6 +33,7 @@ import {
     TranslocoDirective,
     MatButton,
     MatCardModule,
+    MatDialogModule,
     MatDivider,
     MatIcon,
     MatIconButton,
@@ -66,9 +67,7 @@ export class PortfolioManagement {
 
   onCreate() {
     this.dialogService
-      .open<CreateAccountDialogComponent, void, boolean>(
-        CreateAccountDialogComponent
-      )
+      .open<CreateAccountDialog, void, boolean>(CreateAccountDialog)
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.store.reload());
@@ -84,8 +83,8 @@ export class PortfolioManagement {
 
   onModify(entity: AccountDto) {
     this.dialogService
-      .open<CreateAccountDialogComponent, CreateAccountDialogData, boolean>(
-        CreateAccountDialogComponent,
+      .open<CreateAccountDialog, CreateAccountDialogData, boolean>(
+        CreateAccountDialog,
         {
           data: { entity },
         }

@@ -6,7 +6,7 @@ import {
   MatMiniFabButton,
 } from '@angular/material/button';
 import { MatCard, MatCardContent } from '@angular/material/card';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
@@ -17,9 +17,9 @@ import { TransactionDto } from '@eam-js/finances/api';
 import { TransactionListComponent } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
-import { CreateReceiptTransactionDialogComponent } from '../../create-receipt-transaction-dialog';
+import { CreateReceiptTransactionDialog } from '../../create-receipt-transaction-dialog';
 import {
-  CreateTransactionDialogComponent,
+  CreateTransactionDialog,
   CreateTransactionDialogData,
 } from '../../create-transaction-dialog';
 import { TransactionDetailsComponent } from '../../transaction-details';
@@ -31,10 +31,11 @@ import { TransactionsStore } from './transactions.store';
     CurrencyPipe,
     TranslocoDirective,
     MatButton,
-    MatMiniFabButton,
-    MatIconButton,
     MatCard,
     MatCardContent,
+    MatDialogModule,
+    MatIconButton,
+    MatMiniFabButton,
     MatIcon,
     HeadingActionsPortalComponent,
     NotificationComponent,
@@ -64,13 +65,12 @@ export class TransactionsOverview {
 
   addTransaction() {
     this.dialogService
-      .open<
-        CreateTransactionDialogComponent,
-        CreateTransactionDialogData,
-        boolean
-      >(CreateTransactionDialogComponent, {
-        data: { entity: this.entity() },
-      })
+      .open<CreateTransactionDialog, CreateTransactionDialogData, boolean>(
+        CreateTransactionDialog,
+        {
+          data: { entity: this.entity() },
+        }
+      )
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.store.reload());
@@ -78,8 +78,8 @@ export class TransactionsOverview {
 
   addReceipt() {
     this.dialogService
-      .open<CreateReceiptTransactionDialogComponent, void, boolean>(
-        CreateReceiptTransactionDialogComponent
+      .open<CreateReceiptTransactionDialog, void, boolean>(
+        CreateReceiptTransactionDialog
       )
       .afterClosed()
       .pipe(truthy())

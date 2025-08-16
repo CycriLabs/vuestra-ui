@@ -1,1 +1,1 @@
-export { CreateReceiptTransactionDialogComponent } from './create-receipt-transaction-dialog.component';
+export { CreateReceiptTransactionDialog } from './create-receipt-transaction-dialog';

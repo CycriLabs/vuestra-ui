@@ -36,7 +36,7 @@ import { CategoryIconSelector } from '@eam-js/finances/ui';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { Observable } from 'rxjs';
 
-export interface CreateCategoryDialogComponentData {
+export interface CreateCategoryDialogData {
   entity: CategoryDto | null;
 }
 
@@ -55,15 +55,59 @@ export interface CreateCategoryDialogComponentData {
     NotificationComponent,
     CategoryIconSelector,
   ],
-  selector: 'create-category-dialog',
-  templateUrl: './create-category-dialog.component.html',
+  template: `<form [formGroup]="formGroup" (ngSubmit)="onExecute()">
+    <div mat-dialog-title>
+      {{ mode() === 'CREATE' ? 'Create new category' : 'Update category' }}
+    </div>
+
+    <div mat-dialog-content class="d-flex flex-column gap-2">
+      @if (error()) {
+        <eamx-notification type="error">
+          {{ error() }}
+        </eamx-notification>
+      }
+
+      <eamx-label
+        class="text-center"
+        [label]="formGroup.controls.name.value"
+        [color]="formGroup.controls.color.value"
+        [prependIcon]="formGroup.controls.icon.value"
+      />
+
+      <mat-form-field>
+        <mat-label>Name</mat-label>
+        <input matInput type="text" formControlName="name" />
+        <mat-hint> Pick a short name for the category. </mat-hint>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Color</mat-label>
+        <input matInput type="color" formControlName="color" />
+        <mat-hint> Specify the color of your category. </mat-hint>
+      </mat-form-field>
+
+      <div>
+        <mat-label>Icon</mat-label>
+        <category-icon-selector (iconSelected)="onIconSelected($event)" />
+      </div>
+    </div>
+
+    <div mat-dialog-actions>
+      <button mat-stroked-button type="button" (click)="onCancel()">
+        Cancel
+      </button>
+      <button mat-raised-button type="submit" [loading]="loading()">
+        <mat-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </mat-icon>
+        {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
+      </button>
+    </div>
+  </form> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CreateCategoryDialogComponent {
+export class CreateCategoryDialog {
   private readonly service = inject(CategoriesApiService);
   private readonly dialogRef = inject(MatDialogRef);
-  private readonly data =
-    inject<CreateCategoryDialogComponentData>(MAT_DIALOG_DATA);
+  private readonly data = inject<CreateCategoryDialogData>(MAT_DIALOG_DATA);
 
   readonly formGroup = new FormGroup({
     name: new FormControl<string>('Uncategorized', {
