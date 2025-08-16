@@ -14,11 +14,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { outputFromObservable, toObservable } from '@angular/core/rxjs-interop';
-import {
-  ControlValueAccessor,
-  FormsModule,
-  NG_VALUE_ACCESSOR,
-} from '@angular/forms';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { NgSelectComponent, NgSelectModule } from '@ng-select/ng-select';
 import { debounceTime, defer } from 'rxjs';
 
@@ -28,7 +24,7 @@ export interface ScrollToEndEvent {
 }
 
 @Component({
-  imports: [NgTemplateOutlet, FormsModule, NgSelectModule],
+  imports: [NgTemplateOutlet, NgSelectModule],
   selector: 'eamx-select',
   template: `
     <ng-select
@@ -128,7 +124,8 @@ export class SelectComponent<T> implements ControlValueAccessor {
   }
 
   writeValue(obj: T): void {
-    this.selectComponent().writeValue(obj);
+    // workaround, see https://github.com/angular/angular/issues/29218 for details
+    setTimeout(() => this.selectComponent().writeValue(obj));
   }
 
   setDisabledState(isDisabled: boolean): void {
