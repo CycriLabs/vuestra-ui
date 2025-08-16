@@ -8,7 +8,9 @@ import {
 } from '@eam-js/finances/data-access';
 import { injectParam, linkedQueryParam } from '@eam-js/utilities/inject';
 import { lastValueFrom } from 'rxjs';
-import { PATH_PARAM_ACCOUNT_ID } from './routes';
+
+const PATH_PARAM_ACCOUNT_ID = 'accountId';
+const QUERY_PARAM_ACCOUNT_ID = 'accountId';
 
 export class AccountsStore {
   private readonly queryClient = inject(QueryClient);
@@ -18,7 +20,7 @@ export class AccountsStore {
     PATH_PARAM_ACCOUNT_ID
   );
   private readonly queryParamAccountId = linkedQueryParam<string | null>(
-    'account'
+    QUERY_PARAM_ACCOUNT_ID
   );
 
   readonly selectedEntityId = computed(

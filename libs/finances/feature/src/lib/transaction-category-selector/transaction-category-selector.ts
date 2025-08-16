@@ -91,15 +91,15 @@ export class TransactionCategorySelector implements ControlValueAccessor {
     this.selectionChanged.emit(items);
   }
 
-  writeValue(obj: any): void {
+  writeValue(obj: unknown): void {
     this.selectComponent().writeValue(obj);
   }
 
-  registerOnChange(fn: any): void {
+  registerOnChange(fn: (value: unknown) => void): void {
     this.selectComponent().registerOnChange(fn);
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(fn: () => void): void {
     this.selectComponent().registerOnTouched(fn);
   }
 

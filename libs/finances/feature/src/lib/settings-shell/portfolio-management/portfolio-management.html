@@ -1,0 +1,74 @@
+<ng-container *transloco="let t; read: 'finances'">
+  <eamx-heading-actions-portal id="finances-shell-actions__portal">
+    <button mat-flat-button (click)="onCreate()">
+      <mat-icon>add</mat-icon> {{ t('sec-settings.add-account') }}
+    </button>
+    <button mat-mini-fab (click)="onRefresh()">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </eamx-heading-actions-portal>
+
+  @if (query.isError()) {
+  <eamx-notification type="error"> {{ error() }} </eamx-notification>
+  } @else if (query.isSuccess()) {
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      @if (entities().length === 0) {
+      <eamx-empty-state
+        icon="wallet"
+        [title]="t('sec-settings.no-accounts')"
+        [text]="t('sec-settings.no-accounts-description')"
+      >
+        <div class="d-flex gap-2" slot="actions">
+          <button mat-stroked-button (click)="onCreate()">
+            <mat-icon>add</mat-icon>
+            {{ t('sec-settings.add-account') }}
+          </button>
+        </div>
+      </eamx-empty-state>
+      } @else { @for (entity of entities(); track entity.id; let last = $last) {
+      <div class="d-flex align-items-center">
+        <div class="mr-2">
+          <eamx-avatar
+            shape="circle"
+            [label]="entity.name"
+            [shortLabel]="true"
+          ></eamx-avatar>
+        </div>
+
+        <div class="d-flex flex-column flex-grow-1">
+          <span class="mat-body-strong">{{ entity.name }}</span>
+          <span>{{ entity.description || '&nbsp;' }}</span>
+        </div>
+
+        <mat-slide-toggle
+          [checked]="entity.status === 'ACTIVE'"
+          (change)="onStatusChange(entity)"
+        />
+
+        <button mat-icon-button (click)="onSelect(entity)">
+          <mat-icon>more_horiz</mat-icon>
+        </button>
+      </div>
+
+      @if (!last) {
+      <mat-divider class="my-2 divider" />
+      } } }
+    </mat-card-content>
+  </mat-card>
+  } @else if (query.isLoading()) {
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i; let last = $last) {
+      <div class="d-flex justify-content-between align-items-center">
+        <eamx-skeleton type="eamx-badge" width="200px" height="26px" />
+        <eamx-skeleton type="circle" size="40px" />
+      </div>
+
+      @if (!last) {
+      <mat-divider class="my-2 divider" />
+      } }
+    </mat-card-content>
+  </mat-card>
+  }
+</ng-container>

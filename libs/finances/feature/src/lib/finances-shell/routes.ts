@@ -1,0 +1,35 @@
+import { AccountDetails } from './account-details';
+import { AccountsOverview } from './accounts-overview';
+import { BudgetsDashboard } from './budgets-dashboard';
+import { FinancesDashboard } from './finances-dashboard';
+import { TransactionsOverview } from './transactions-overview';
+
+const PATH_PARAM_ACCOUNT_ID = 'accountId';
+
+export const routes = [
+  {
+    path: 'dashboard',
+    component: FinancesDashboard,
+    title: 'finances.dashboard',
+  },
+  {
+    path: 'accounts',
+    component: AccountsOverview,
+    title: 'finances.accounts',
+  },
+  {
+    path: `accounts/:${PATH_PARAM_ACCOUNT_ID}`,
+    component: AccountDetails,
+    title: 'finances.account',
+  },
+  {
+    path: 'transactions',
+    component: TransactionsOverview,
+    title: 'finances.transactions',
+  },
+  {
+    path: 'budgets',
+    component: BudgetsDashboard,
+    title: 'finances.budgets',
+  },
+];

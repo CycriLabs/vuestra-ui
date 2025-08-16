@@ -1,0 +1,47 @@
+import { CategoriesManagement } from './categories-management';
+import { InstitutionsManagement } from './institutions-management';
+import { MerchantsManagement } from './merchants-management';
+import { PortfolioManagement } from './portfolio-management';
+import { RulesManagement } from './rules-management';
+import { SettingsShell } from './settings-shell';
+import { TagsManagement } from './tags-management';
+
+export const routes = [
+  {
+    path: 'settings',
+    component: SettingsShell,
+    title: 'finances.settings',
+    children: [
+      {
+        path: 'categories',
+        component: CategoriesManagement,
+        title: 'finances.sec-settings.categories',
+      },
+      {
+        path: 'portfolio',
+        component: PortfolioManagement,
+        title: 'finances.sec-settings.portfolio',
+      },
+      {
+        path: 'institutions',
+        component: InstitutionsManagement,
+        title: 'finances.sec-settings.institutions',
+      },
+      {
+        path: 'merchants',
+        component: MerchantsManagement,
+        title: 'finances.sec-settings.merchants',
+      },
+      {
+        path: 'tags',
+        component: TagsManagement,
+        title: 'finances.sec-settings.tags',
+      },
+      {
+        path: 'rules',
+        component: RulesManagement,
+        title: 'finances.sec-settings.rules',
+      },
+    ],
+  },
+];
