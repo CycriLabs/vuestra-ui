@@ -22,10 +22,10 @@
       <div class="flex-grow-1"></div>
 
       @if (transaction().status === 'DRAFT') {
-        <button mat-icon-button color="warn" (click)="discard()">
+        <button mat-icon-button (click)="discard()">
           <mat-icon>delete</mat-icon>
         </button>
-        <button mat-icon-button color="primary" (click)="apply()">
+        <button mat-icon-button (click)="apply()">
           <mat-icon>check</mat-icon>
         </button>
       }
@@ -144,7 +144,7 @@
         [text]="t('sec-transactions.no-attachments-description')"
       >
         <ng-container slot="actions">
-          <button mat-mini-fab color="primary" (click)="attachReceipt()">
+          <button mat-mini-fab (click)="attachReceipt()">
             <mat-icon>add</mat-icon>
           </button>
         </ng-container>

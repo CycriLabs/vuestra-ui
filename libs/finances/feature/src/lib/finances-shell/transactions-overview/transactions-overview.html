@@ -1,12 +1,12 @@
 <ng-container *transloco="let t; prefix: 'finances'">
   <eamx-heading-actions-portal id="finances-shell-actions__portal">
-    <button mat-icon-button>
+    <button mat-icon-button disabled>
       <mat-icon>more_horiz</mat-icon>
     </button>
-    <button mat-stroked-button>
+    <button mat-stroked-button disabled>
       <mat-icon>add</mat-icon> {{ t('sec-transactions.import') }}
     </button>
-    <button mat-flat-button color="primary" (click)="addTransaction()">
+    <button mat-flat-button (click)="addTransaction()">
       <mat-icon>add</mat-icon> {{ t('sec-transactions.add-transaction') }}
     </button>
     <button mat-flat-button (click)="addReceipt()">
