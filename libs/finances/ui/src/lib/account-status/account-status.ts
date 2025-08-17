@@ -11,10 +11,9 @@ import { AccountStatusPipe } from './account-status.pipe';
 @Component({
   imports: [BadgeComponent, AccountStatusPipe],
   selector: 'account-status',
-  template: `<span>
+  template: `<eamx-badge [type]="type()">
     {{ account().status | accountStatus }}
-    <eamx-badge pill="true" outline="true" [type]="type()" />
-  </span>`,
+  </eamx-badge>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountStatus {
