@@ -13,14 +13,18 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
-import { AvatarComponent } from '@eam-js/components/avatar';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
 import { SidePanelComponent } from '@eam-js/components/side-panel';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TransactionDto } from '@eam-js/finances/api';
 import { AccountBalancesApiService } from '@eam-js/finances/data-access';
-import { DateRangeFilterComponent, TransactionList } from '@eam-js/finances/ui';
+import {
+  AccountCardMini,
+  AccountCardMiniSkeleton,
+  DateRangeFilterComponent,
+  TransactionList,
+} from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
 import {
@@ -43,7 +47,6 @@ import { AccountDetailsStore } from './account-details.store';
     MatDialogModule,
     MatIcon,
     MatMiniFabButton,
-    AvatarComponent,
     ChartComponent,
     HeadingActionsPortalComponent,
     SidePanelComponent,
@@ -51,8 +54,88 @@ import { AccountDetailsStore } from './account-details.store';
     DateRangeFilterComponent,
     TransactionDetailsComponent,
     TransactionList,
+    AccountCardMini,
+    AccountCardMiniSkeleton,
   ],
-  templateUrl: './account-details.html',
+  template: `
+    <ng-container *transloco="let t; prefix: 'finances'">
+      <eamx-heading-actions-portal id="finances-shell-actions__portal">
+        <button mat-flat-button (click)="addTransaction()">
+          <mat-icon>add</mat-icon> {{ t('sec-transactions.add-transaction') }}
+        </button>
+        <button mat-flat-button (click)="addReceipt()">
+          <mat-icon>add</mat-icon> {{ t('sec-transactions.add-receipt') }}
+        </button>
+        <button mat-mini-fab (click)="refresh()">
+          <mat-icon>refresh</mat-icon>
+        </button>
+      </eamx-heading-actions-portal>
+
+      <div class="d-flex mb-3 gap-2">
+        <div style="width: 300px">
+          @if (accountsLoading()) {
+            <account-card-mini-skeleton />
+          } @else if (entity()) {
+            <account-card-mini [account]="entity()!" />
+          }
+        </div>
+
+        <div class="flex-grow-1"></div>
+
+        <date-range-filter
+          [start]="range().start"
+          [end]="range().end"
+          (dateRangeChanged)="setDateRange($event)"
+        />
+      </div>
+
+      <mat-card appearance="outlined" class="mb-3">
+        <mat-card-content class="d-flex flex-column">
+          <eamc-chart
+            eamxResizeObserver
+            [config]="chartConfig()"
+            [data]="chartData()"
+            [width]="chartWidth()"
+            [height]="chartHeight()"
+            (widthChanged)="chartWidth.set($event)"
+          />
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card appearance="outlined">
+        <mat-card-content class="d-flex flex-column">
+          <transaction-list
+            [transactions]="transactions()"
+            [total]="totalCount()"
+            [pageIndex]="pageIndex()"
+            [pageSize]="pageSize()"
+            [loading]="transactionsLoading()"
+            (page)="onPage($event)"
+            (selectTransaction)="selectTransaction($event)"
+          />
+        </mat-card-content>
+      </mat-card>
+
+      @defer (when selectedTransaction(); prefetch on idle) {
+        <eamx-side-panel position="right" [opened]="selectedTransaction()">
+          <!-- TODO: 
+          this is a workaround; removing the @if causes an error on
+          close because the null value of the transaction is propagated to the
+          transaction-details component faster than the side-panel is closed 
+          -->
+          @if (selectedTransaction()) {
+            <transaction-details
+              class="d-block"
+              [accounts]="accounts()"
+              [transaction]="selectedTransaction()!"
+              [transactionUpdate]="transactionUpdater"
+              (closePanel)="deselectTransaction()"
+            />
+          }
+        </eamx-side-panel>
+      }
+    </ng-container>
+  `,
   selector: 'account-details',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [AccountDetailsStore],
@@ -63,9 +146,10 @@ export class AccountDetails {
   private readonly store = inject(AccountDetailsStore);
   private readonly service = inject(AccountBalancesApiService);
 
+  protected readonly accounts = this.accountsStore.entities;
   protected readonly entity = this.accountsStore.selectedEntity;
   protected readonly selectedAccountId = this.accountsStore.selectedEntityId;
-  protected readonly accounts = this.accountsStore.entities;
+  protected readonly accountsLoading = this.accountsStore.loading;
 
   protected readonly totalCount = this.store.totalCount;
   protected readonly pageSize = this.store.pageSize;

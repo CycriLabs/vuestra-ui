@@ -41,6 +41,7 @@ export class AccountsStore {
 
   readonly entities = computed(() => this.accounts.data()?.data || []);
   readonly error = computed(() => this.accounts.error()?.message || null);
+  readonly loading = computed(() => this.accounts.isLoading());
 
   readonly statusMutation = injectMutation(() => ({
     mutationFn: ({ id, payload }: { id: string; payload: UpdateAccountDto }) =>
