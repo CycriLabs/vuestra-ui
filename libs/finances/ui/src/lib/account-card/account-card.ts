@@ -1,19 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
-import { BadgeComponent } from '@eam-js/components/badge';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountDto } from '@eam-js/finances/api';
-import { TranslocoDirective } from '@jsverse/transloco';
-import { AccountStatusPipe } from '../account-status/account-status.pipe';
+import { AccountStatus } from '../account-status';
 
 @Component({
-  imports: [
-    RouterLink,
-    MatCardModule,
-    TranslocoDirective,
-    BadgeComponent,
-    AccountStatusPipe,
-  ],
+  imports: [RouterLink, MatCardModule, TranslocoDirective, AccountStatus],
   selector: 'account-card',
   template: `<ng-container *transloco="let t; prefix: 'finances'">
     <mat-card
@@ -31,10 +24,7 @@ import { AccountStatusPipe } from '../account-status/account-status.pipe';
         </div>
         <div class="d-flex justify-content-between">
           <span>{{ t('sec-accounts.status') }}</span>
-          <span>
-            <eamx-badge type="success" pill="true" outline="true" />
-            {{ account().status | accountStatus }}
-          </span>
+          <account-status [account]="account()" />
         </div>
       </mat-card-content>
     </mat-card>

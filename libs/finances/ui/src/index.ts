@@ -4,7 +4,7 @@ export {
   AccountCardMiniSkeleton,
   AccountCardSkeleton,
 } from './lib/account-card';
-export { AccountStatusPipe } from './lib/account-status/account-status.pipe';
+export { AccountStatus, AccountStatusPipe } from './lib/account-status';
 export { CategoryIconSelector } from './lib/category-icon-selector/category-icon-selector';
 export { DateRangeFilterComponent } from './lib/date-range-filter/date-range-filter.component';
 export { TransactionAmountComponent } from './lib/transaction-amount/transaction-amount.component';
