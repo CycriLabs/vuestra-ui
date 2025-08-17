@@ -14,7 +14,7 @@ import { NotificationComponent } from '@eam-js/components/notification';
 import { SidePanelComponent } from '@eam-js/components/side-panel';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TransactionDto } from '@eam-js/finances/api';
-import { TransactionListComponent } from '@eam-js/finances/ui';
+import { TransactionList } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
 import {
@@ -45,7 +45,7 @@ import { TransactionsStore } from './transactions.store';
     SidePanelComponent,
     TransactionsFilterBar,
     TransactionDetailsComponent,
-    TransactionListComponent,
+    TransactionList,
   ],
   templateUrl: './transactions-overview.html',
   selector: 'transactions-overview',
@@ -63,6 +63,7 @@ export class TransactionsOverview {
   protected readonly pageIndex = this.store.pageIndex;
   protected readonly pageSize = this.store.pageSize;
   protected readonly transactions = this.store.entities;
+  protected readonly transactionsLoading = this.store.loading;
   protected readonly transactionsError = this.store.error;
   protected readonly selectedTransaction = this.store.selectedEntity;
 

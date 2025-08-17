@@ -1,0 +1,77 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  output,
+} from '@angular/core';
+import { AvatarComponent } from '@eam-js/components/avatar';
+import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { LabelComponent } from '@eam-js/components/label';
+import { TransactionDto } from '@eam-js/finances/api';
+import { CategoryComponent } from '../category/category.component';
+import { TransactionAmountComponent } from '../transaction-amount/transaction-amount.component';
+import { TransactionStatusPipe } from '../transaction-status/transaction-status.pipe';
+
+@Component({
+  imports: [
+    AvatarComponent,
+    DateTimeDisplayComponent,
+    LabelComponent,
+    TransactionAmountComponent,
+    CategoryComponent,
+    TransactionStatusPipe,
+  ],
+  selector: 'transaction-list-item',
+  template: `
+    <div class="grid">
+      <div
+        class="col-6 cursor-pointer"
+        role="presentation"
+        (click)="onSelectTransaction()"
+      >
+        <div class="d-flex align-items-center gap-3">
+          <eamx-avatar
+            shape="circle"
+            [label]="transaction().description"
+            [shortLabel]="true"
+          />
+          <div>
+            {{ transaction().description }}
+            <br />
+            <eamx-date-time
+              class="text-small text-muted"
+              [date]="transaction().issueDate"
+            />
+          </div>
+
+          @if (transaction().status === 'DRAFT') {
+            <eamx-label
+              [label]="transaction().status | transactionStatus"
+              [color]="transaction().status | transactionStatus: true"
+            />
+          }
+        </div>
+      </div>
+
+      <div class="col-2">
+        <transaction-category [category]="transaction().category" />
+      </div>
+
+      <div class="col-2"></div>
+
+      <div class="col-2 text-end">
+        <transaction-amount [transaction]="transaction()" />
+      </div>
+    </div>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class TransactionListItem {
+  readonly transaction = input.required<TransactionDto>();
+
+  readonly selectTransaction = output<TransactionDto>();
+
+  onSelectTransaction() {
+    this.selectTransaction.emit(this.transaction());
+  }
+}

@@ -49,6 +49,7 @@ export class AccountDetailsStore extends Pagination(DateRange(BaseStore)) {
     () => this.transactions.data()?.meta.totalCount || 0
   );
   readonly error = computed(() => this.transactions.error()?.message || null);
+  readonly loading = computed(() => this.transactions.isLoading());
   readonly selectedEntity = computed(() => {
     const id = this.queryParamTransactionId();
     return id

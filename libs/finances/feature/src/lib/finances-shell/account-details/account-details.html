@@ -54,6 +54,7 @@
         [total]="totalCount()"
         [pageIndex]="pageIndex()"
         [pageSize]="pageSize()"
+        [loading]="transactionsLoading()"
         (page)="onPage($event)"
         (selectTransaction)="selectTransaction($event)"
       />

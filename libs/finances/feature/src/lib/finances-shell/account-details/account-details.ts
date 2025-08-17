@@ -20,10 +20,7 @@ import { SidePanelComponent } from '@eam-js/components/side-panel';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TransactionDto } from '@eam-js/finances/api';
 import { AccountBalancesApiService } from '@eam-js/finances/data-access';
-import {
-  DateRangeFilterComponent,
-  TransactionListComponent,
-} from '@eam-js/finances/ui';
+import { DateRangeFilterComponent, TransactionList } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
 import {
@@ -53,7 +50,7 @@ import { AccountDetailsStore } from './account-details.store';
     ResizeObserverDirective,
     DateRangeFilterComponent,
     TransactionDetailsComponent,
-    TransactionListComponent,
+    TransactionList,
   ],
   templateUrl: './account-details.html',
   selector: 'account-details',
@@ -77,6 +74,7 @@ export class AccountDetails {
   protected readonly endDate = this.store.endDate;
   protected readonly range = this.store.range;
   protected readonly transactions = this.store.entities;
+  protected readonly transactionsLoading = this.store.loading;
   protected readonly selectedTransaction = this.store.selectedEntity;
   protected readonly transactionUpdater = () => this.store.reload();
 

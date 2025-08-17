@@ -3,5 +3,5 @@ export { CategoryIconSelector } from './lib/category-icon-selector/category-icon
 export { CategoryComponent } from './lib/category/category.component';
 export { DateRangeFilterComponent } from './lib/date-range-filter/date-range-filter.component';
 export { TransactionAmountComponent } from './lib/transaction-amount/transaction-amount.component';
-export { TransactionListComponent } from './lib/transaction-list/transaction-list.component';
+export { TransactionList } from './lib/transaction-list/transaction-list';
 export { TransactionStatusPipe } from './lib/transaction-status/transaction-status.pipe';
