@@ -4,12 +4,12 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { NotificationComponent } from '@eam-js/components/notification';
+import { RepeatPipe } from '@eam-js/components/repeat';
 import { TranslocoPipe } from '@eam-js/core/i18n';
+import { AccountCardMini, AccountCardMiniSkeleton } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
-import { AccountsStore } from '../../accounts.store';
-import { CreateAccountDialog } from '../../create-account-dialog';
-import { AccountCardSkeletonComponent } from './account-card/account-card-skeleton';
-import { AccountCardComponent } from './account-card/account-card.component';
+import { AccountsStore } from '../accounts.store';
+import { CreateAccountDialog } from '../create-account-dialog';
 
 @Component({
   imports: [
@@ -19,14 +19,47 @@ import { AccountCardComponent } from './account-card/account-card.component';
     MatIconButton,
     MatMiniFabButton,
     NotificationComponent,
-    AccountCardSkeletonComponent,
-    AccountCardComponent,
+    RepeatPipe,
+    AccountCardMini,
+    AccountCardMiniSkeleton,
   ],
   selector: 'accounts-sidebar',
-  templateUrl: 'accounts-sidebar.component.html',
+  template: `
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <h3 class="m-0">{{ 'finances.portfolio' | transloco }}</h3>
+
+      <div class="flex-grow-1"></div>
+
+      <button mat-icon-button (click)="settings()">
+        <mat-icon>settings</mat-icon>
+      </button>
+      <button mat-mini-fab (click)="refresh()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+      <button mat-mini-fab (click)="addAccount()">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+
+    <div class="d-flex flex-column gap-2">
+      @if (isAccountsLoading()) {
+        @for (i of 6 | repeat; track i) {
+          <account-card-mini-skeleton />
+        }
+      } @else if (accountsError()) {
+        <eamx-notification type="error">
+          {{ accountsError() }}
+        </eamx-notification>
+      } @else {
+        @for (account of accounts(); track account.id) {
+          <account-card-mini [account]="account" />
+        }
+      }
+    </div>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AccountsSidebarComponent {
+export class AccountsSidebar {
   private readonly router = inject(Router);
   private readonly dialogService = inject(MatDialog);
   private readonly store = inject(AccountsStore);

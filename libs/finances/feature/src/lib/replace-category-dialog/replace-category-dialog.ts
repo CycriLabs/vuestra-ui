@@ -24,7 +24,7 @@ import { HttpError } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
 import { CategoryDto, DeleteCategoryDto } from '@eam-js/finances/api';
 import { CategoriesApiService } from '@eam-js/finances/data-access';
-import { CategoryComponent } from '@eam-js/finances/ui';
+import { TransactionCategory } from '@eam-js/finances/ui';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { TransactionCategorySelector } from '../transaction-category-selector';
 
@@ -41,7 +41,7 @@ export interface ReplaceCategoryDialogData {
     LoadingButtonDirective,
     NotificationComponent,
     TransactionCategorySelector,
-    CategoryComponent,
+    TransactionCategory,
   ],
   template: `
     <form [formGroup]="formGroup" (ngSubmit)="onExecute()">

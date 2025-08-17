@@ -3,8 +3,8 @@ import { MatCardModule } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
 import { BadgeComponent } from '@eam-js/components/badge';
 import { AccountDto } from '@eam-js/finances/api';
-import { AccountStatusPipe } from '@eam-js/finances/ui';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { AccountStatusPipe } from '../account-status/account-status.pipe';
 
 @Component({
   imports: [

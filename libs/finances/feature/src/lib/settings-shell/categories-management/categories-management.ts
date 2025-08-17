@@ -22,7 +22,7 @@ import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { createPayload } from '@eam-js/core/processes';
 import { CategoryDto } from '@eam-js/finances/api';
-import { CategoryComponent } from '@eam-js/finances/ui';
+import { TransactionCategory } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { CategoriesStore } from '../../categories.store';
 import {
@@ -45,7 +45,7 @@ import {
     MatIconButton,
     MatMiniFabButton,
     MatMenuModule,
-    CategoryComponent,
+    TransactionCategory,
     EmptyState,
     HeadingActionsPortalComponent,
     NotificationComponent,

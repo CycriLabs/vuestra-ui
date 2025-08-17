@@ -4,7 +4,7 @@ import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { ROUTE_TITLE } from '@eam-js/core';
 import { TranslocoPipe } from '@eam-js/core/i18n';
-import { FinancesSidebarComponent } from '../finances-sidebar/finances-sidebar.component';
+import { FinancesSidebar } from '../finances-sidebar/finances-sidebar';
 
 @Component({
   imports: [
@@ -12,7 +12,7 @@ import { FinancesSidebarComponent } from '../finances-sidebar/finances-sidebar.c
     TranslocoPipe,
     BreadcrumbComponent,
     HeadingModule,
-    FinancesSidebarComponent,
+    FinancesSidebar,
   ],
   template: `
     <eamx-heading>

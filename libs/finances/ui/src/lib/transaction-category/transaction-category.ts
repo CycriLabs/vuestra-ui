@@ -18,7 +18,7 @@ import { CategoryDto } from '@eam-js/finances/api';
   />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CategoryComponent {
+export class TransactionCategory {
   readonly category = input<CategoryDto | null>();
 
   readonly label = computed(() => this.category()?.name || 'uncategorized');

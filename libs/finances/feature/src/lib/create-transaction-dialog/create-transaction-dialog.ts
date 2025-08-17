@@ -46,7 +46,7 @@ import {
   AccountTransactionsApiService,
   CategoriesApiService,
 } from '@eam-js/finances/data-access';
-import { CategoryComponent } from '@eam-js/finances/ui';
+import { TransactionCategory } from '@eam-js/finances/ui';
 
 export interface CreateTransactionDialogData {
   entity: AccountDto | null;
@@ -67,7 +67,7 @@ export interface CreateTransactionDialogData {
     SelectComponent,
     NgOptionTemplateDirective,
     NgLabelTemplateDirective,
-    CategoryComponent,
+    TransactionCategory,
   ],
   template: `<form [formGroup]="formGroup" (ngSubmit)="onCreate()">
     <div mat-dialog-title>Add transaction</div>

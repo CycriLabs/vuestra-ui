@@ -6,11 +6,10 @@ import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { RepeatPipe } from '@eam-js/components/repeat';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { AccountCard, AccountCardSkeleton } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
 import { CreateAccountDialog } from '../../create-account-dialog';
-import { AccountCard } from './account-card';
-import { AccountCardSkeleton } from './account-card-skeleton';
 
 @Component({
   imports: [

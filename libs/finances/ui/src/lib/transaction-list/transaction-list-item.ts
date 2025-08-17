@@ -8,8 +8,8 @@ import { AvatarComponent } from '@eam-js/components/avatar';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { LabelComponent } from '@eam-js/components/label';
 import { TransactionDto } from '@eam-js/finances/api';
-import { CategoryComponent } from '../category/category.component';
 import { TransactionAmountComponent } from '../transaction-amount/transaction-amount.component';
+import { TransactionCategory } from '../transaction-category/transaction-category';
 import { TransactionStatusPipe } from '../transaction-status/transaction-status.pipe';
 
 @Component({
@@ -18,7 +18,7 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
     DateTimeDisplayComponent,
     LabelComponent,
     TransactionAmountComponent,
-    CategoryComponent,
+    TransactionCategory,
     TransactionStatusPipe,
   ],
   selector: 'transaction-list-item',

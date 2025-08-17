@@ -19,7 +19,7 @@ import {
 } from '@eam-js/components/select';
 import { CategoryDto } from '@eam-js/finances/api';
 import { CategoriesApiService } from '@eam-js/finances/data-access';
-import { CategoryComponent } from '@eam-js/finances/ui';
+import { TransactionCategory } from '@eam-js/finances/ui';
 import { map } from 'rxjs';
 
 const UNCATEGORIZED_CATEGORY: CategoryDto = {
@@ -37,7 +37,7 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
     CollectionSelectComponent,
     NgOptionTemplateDirective,
     NgLabelTemplateDirective,
-    CategoryComponent,
+    TransactionCategory,
   ],
   selector: 'transaction-category-selector',
   template: `<eamx-collection-select
