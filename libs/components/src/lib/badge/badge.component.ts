@@ -1,5 +1,10 @@
-import { NgClass } from '@angular/common';
-import { booleanAttribute, Component, computed, input } from '@angular/core';
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+} from '@angular/core';
 
 export type BadgeType =
   | 'primary'
@@ -11,10 +16,9 @@ export type BadgeType =
 
 @Component({
   selector: 'eamx-badge',
-  imports: [NgClass],
   template: `
-    <span class="badge" [ngClass]="classes()">
-      <ng-content></ng-content>
+    <span class="badge" [class]="classes()">
+      <ng-content />
       @if (count()) {
         <span class="badge-count">{{ count() }}</span>
       }
@@ -110,30 +114,28 @@ export type BadgeType =
       }
     `,
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BadgeComponent {
   /**
    * The type of badge to display
    */
-  type = input<BadgeType>('primary');
-
+  readonly type = input<BadgeType>('primary');
   /**
    * Whether to display the badge as a pill
    */
-  pill = input(false, { transform: booleanAttribute });
-
+  readonly pill = input(false, { transform: booleanAttribute });
   /**
    * Whether to display the badge with an outline style
    * @default false
    */
-  outline = input(false, { transform: booleanAttribute });
-
+  readonly outline = input(false, { transform: booleanAttribute });
   /**
    * Optional count to display within the badge
    */
-  count = input<number | undefined>(undefined);
+  readonly count = input<number | undefined>(undefined);
 
-  classes = computed(() => ({
+  protected readonly classes = computed(() => ({
     'badge-pill': this.pill(),
     'badge-outline': this.outline(),
     ['badge-' + this.type()]: true,

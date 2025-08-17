@@ -18,6 +18,12 @@ export const componentRoutes: DataRoutes = [
     title: 'Avatar Group',
   },
   {
+    path: 'badge',
+    loadComponent: () =>
+      import('../documentation/badge-docs/badge-docs').then(m => m.BadgeDocs),
+    title: 'Badge',
+  },
+  {
     path: 'divider',
     loadComponent: () =>
       import('../documentation/divider-docs/divider-docs').then(
