@@ -1,33 +1,60 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton, MatMiniFabButton } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
-import { RouterLink } from '@angular/router';
-import { BadgeComponent } from '@eam-js/components/badge';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { NotificationComponent } from '@eam-js/components/notification';
+import { RepeatPipe } from '@eam-js/components/repeat';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { AccountStatusPipe } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
 import { CreateAccountDialog } from '../../create-account-dialog';
+import { AccountCard } from './account-card';
+import { AccountCardSkeleton } from './account-card-skeleton';
 
 @Component({
   imports: [
-    RouterLink,
     TranslocoDirective,
     MatButton,
-    MatCardModule,
     MatDialogModule,
     MatIcon,
     MatMiniFabButton,
-    BadgeComponent,
     HeadingActionsPortalComponent,
     NotificationComponent,
-    AccountStatusPipe,
+    AccountCard,
+    AccountCardSkeleton,
+    RepeatPipe,
   ],
-  templateUrl: './accounts-overview.html',
+  template: `
+    <ng-container *transloco="let t; prefix: 'finances'">
+      <eamx-heading-actions-portal id="finances-shell-actions__portal">
+        <button mat-flat-button (click)="addAccount()">
+          <mat-icon>add</mat-icon> {{ t('sec-accounts.add-account') }}
+        </button>
+        <button mat-mini-fab (click)="refresh()">
+          <mat-icon>refresh</mat-icon>
+        </button>
+      </eamx-heading-actions-portal>
+
+      @if (isAccountsLoading()) {
+        <div class="d-flex flex-wrap gap-2">
+          @for (i of 6 | repeat; track i) {
+            <account-card-skeleton class="flex-grow-1 col-3 p-0" />
+          }
+        </div>
+      } @else if (accountsError()) {
+        <eamx-notification type="error">
+          {{ accountsError() }}
+        </eamx-notification>
+      } @else {
+        <div class="d-flex flex-wrap gap-2">
+          @for (account of accounts(); track account.id) {
+            <account-card class="flex-grow-1 col-3 p-0" [account]="account" />
+          }
+        </div>
+      }
+    </ng-container>
+  `,
   selector: 'accounts-overview',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
