@@ -34,7 +34,7 @@ import { TransactionsStore } from './transactions.store';
     PopoverModule,
   ],
   template: `
-    <ng-container *transloco="let t; read: 'finances'">
+    <ng-container *transloco="let t; prefix: 'finances'">
       <div class="d-flex gap-2">
         <mat-form-field class="w-100">
           <mat-label>{{ t('sec-transactions.search-placeholder') }}</mat-label>
