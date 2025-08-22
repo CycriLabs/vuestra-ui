@@ -53,6 +53,21 @@
       "url": "finances/budgets"
     },
     {
+      "title": "document-management",
+      "icon": "docs",
+      "type": "divider"
+    },
+    {
+      "title": "dashboard",
+      "tooltip": "sec-nav.tooltip-document-dashboard",
+      "url": "documents"
+    },
+    {
+      "title": "documents",
+      "tooltip": "sec-nav.tooltip-documents",
+      "url": "documents/documents-manager"
+    },
+    {
       "title": "projects",
       "icon": "work",
       "type": "divider"

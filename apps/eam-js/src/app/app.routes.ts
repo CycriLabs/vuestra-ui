@@ -13,6 +13,12 @@ export const appRoutes: DataRoutes = [
     title: 'dashboard',
   },
   {
+    path: 'documents',
+    loadChildren: () => import('@eam-js/documents/feature'),
+    title: 'documents',
+    canActivate: [AuthGuard],
+  },
+  {
     path: 'finances',
     loadChildren: () => import('@eam-js/finances/feature'),
     title: 'finances',
