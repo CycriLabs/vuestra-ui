@@ -37,6 +37,9 @@ export class PopoverTriggerDirective implements OnDestroy {
   @Input() eamxPopoverWidth = '';
   @Input() eamxPopoverPosition?: ConnectionPositionPair[];
 
+  /** Data to be passed along to any lazily-rendered content. */
+  @Input() eamxPopoverTriggerData: any;
+
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly popoverService = inject(PopoverService);
 
@@ -58,6 +61,7 @@ export class PopoverTriggerDirective implements OnDestroy {
         hasBackdrop: true,
         width: this.eamxPopoverWidth,
         position: this.eamxPopoverPosition,
+        data: this.eamxPopoverTriggerData,
       }
     );
   }
