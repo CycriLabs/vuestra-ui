@@ -55,6 +55,10 @@
       "@eam-js/dashboard/feature-shell": [
         "libs/dashboard/feature-shell/src/index.ts"
       ],
+      "@eam-js/documents/api": ["libs/documents/api/src/index.ts"],
+      "@eam-js/documents/data-access": [
+        "libs/documents/data-access/src/index.ts"
+      ],
       "@eam-js/documents/feature": ["libs/documents/feature/src/index.ts"],
       "@eam-js/finances/api": ["libs/finances/api/src/index.ts"],
       "@eam-js/finances/data-access": [

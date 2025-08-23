@@ -1,0 +1,13 @@
+{
+  "name": "documents-data-access",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/documents/data-access/src",
+  "prefix": "",
+  "projectType": "library",
+  "tags": ["type:data-access"],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}
