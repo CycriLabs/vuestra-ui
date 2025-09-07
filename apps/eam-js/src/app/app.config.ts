@@ -1,7 +1,6 @@
 import { DATE_PIPE_DEFAULT_OPTIONS } from '@angular/common';
 import {
   EnvironmentProviders,
-  inject,
   isDevMode,
   makeEnvironmentProviders,
   provideZonelessChangeDetection,
@@ -23,12 +22,7 @@ import {
   ENVIRONMENT_CONFIG,
   EnvironmentConfig,
 } from '@eam-js/core/environment-config';
-import {
-  API_URL,
-  BATCHES_URL,
-  QUERY_CLIENT,
-  QueryClient,
-} from '@eam-js/core/http';
+import { provideHttp } from '@eam-js/core/http';
 import {
   I18N_CONFIG,
   i18nConfig,
@@ -57,26 +51,19 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
     { provide: ENVIRONMENT_CONFIG, useValue: config },
     provideZonelessChangeDetection(),
     animationsProvider,
-    { provide: MAT_DATE_LOCALE, useValue: enUS },
     provideLogging({
       level: config.loggerLevel || LoggingLevel.TRACE,
       details: config.loggerDetails || false,
     }),
-    {
-      provide: QUERY_CLIENT,
-      useFactory: (config: EnvironmentConfig) =>
-        new QueryClient({
-          defaultOptions: {
-            queries: {
-              retry: config.queryClient?.retry ?? true,
-              refetchOnWindowFocus:
-                config.queryClient?.refetchOnWindowFocus ?? true,
-            },
-          },
-        }),
-      deps: [ENVIRONMENT_CONFIG],
-    },
     provideCore(),
+    provideHttp({
+      apiUrl: config.apiUrl,
+      batchesUrl: config.batchesUrl,
+      queryClient: {
+        retry: config.queryClient?.retry,
+        refetchOnWindowFocus: config.queryClient?.refetchOnWindowFocus,
+      },
+    }),
     provideAuth({
       clientId: 'eam-js',
       realm: 'default',
@@ -100,14 +87,7 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
     provideToast(),
     provideRouter(appRoutes, ...routerFeatures),
     { provide: TitleStrategy, useClass: AppTitleStrategy },
-    {
-      provide: API_URL,
-      useFactory: () => inject(ENVIRONMENT_CONFIG).apiUrl,
-    },
-    {
-      provide: BATCHES_URL,
-      useFactory: () => inject(ENVIRONMENT_CONFIG).batchesUrl,
-    },
+    { provide: MAT_DATE_LOCALE, useValue: enUS },
     {
       provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
       useValue: { appearance: 'outline' },

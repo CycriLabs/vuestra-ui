@@ -3,7 +3,6 @@ import {
   ErrorHandler,
   makeEnvironmentProviders,
 } from '@angular/core';
-import { provideHttp } from '@eam-js/core/http';
 import { provideEffects } from '@ngrx/effects';
 import { RouterState, provideRouterStore } from '@ngrx/router-store';
 import { provideStore } from '@ngrx/store';
@@ -17,7 +16,6 @@ export function provideCore(): EnvironmentProviders {
       provide: ErrorHandler,
       useClass: CustomErrorHandler,
     },
-    provideHttp(),
     provideStore(reducers, {
       runtimeChecks: {
         strictActionImmutability: true,

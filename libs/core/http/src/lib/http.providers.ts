@@ -14,7 +14,8 @@ import {
   QueryClient,
   withDevtools,
 } from '@tanstack/angular-query-experimental';
-import { HttpConfiguration } from './configuration';
+import { API_URL, BATCHES_URL, HttpConfiguration } from './configuration';
+import { HttpConfigOptions } from './http-config-options';
 import { HttpErrorHandler } from './http-error-handler.service';
 import { HttpErrorInterceptor } from './http-error.interceptor';
 
@@ -25,8 +26,29 @@ export const QUERY_CLIENT = new InjectionToken(
   }
 );
 
-export function provideHttp(): EnvironmentProviders {
+export function provideHttp(config: HttpConfigOptions): EnvironmentProviders {
   return makeEnvironmentProviders([
+    {
+      provide: API_URL,
+      useFactory: () => config.apiUrl,
+    },
+    {
+      provide: BATCHES_URL,
+      useFactory: () => config.batchesUrl,
+    },
+    {
+      provide: QUERY_CLIENT,
+      useFactory: () =>
+        new QueryClient({
+          defaultOptions: {
+            queries: {
+              retry: config?.queryClient?.retry ?? true,
+              refetchOnWindowFocus:
+                config?.queryClient?.refetchOnWindowFocus ?? true,
+            },
+          },
+        }),
+    },
     provideHttpClient(withFetch(), withInterceptorsFromDi()),
     provideTanStackQuery(QUERY_CLIENT, withDevtools()),
     HttpConfiguration,
