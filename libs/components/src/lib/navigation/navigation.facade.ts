@@ -1,19 +1,18 @@
-import { inject, Injectable } from '@angular/core';
-import { map } from 'rxjs';
+import { computed, inject, Injectable } from '@angular/core';
 import { NavigationService } from './navigation.service';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class NavigationFacade {
   private readonly navigationService = inject(NavigationService);
 
-  readonly topNavNodes$ = this.navigationService.navigationViews$.pipe(
-    map(views => views['TopNav'])
-  );
-  readonly sideNavNodes$ = this.navigationService.navigationViews$.pipe(
-    map(views => views['SideNav'])
-  );
-  readonly currentSideNavNode$ = this.navigationService.currentNodes$.pipe(
-    map(nodes => nodes['SideNav'])
-  );
   readonly loading = this.navigationService.loading;
+  readonly topNavNodes = computed(
+    () => this.navigationService.navigationViews()['TopNav'] || []
+  );
+  readonly sideNavNodes = computed(
+    () => this.navigationService.navigationViews()['SideNav'] || []
+  );
+  readonly currentSideNavNode = computed(
+    () => this.navigationService.currentNodes()['SideNav'] || {}
+  );
 }

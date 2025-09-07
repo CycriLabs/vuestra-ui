@@ -1,97 +1,36 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, InjectionToken, signal } from '@angular/core';
-import { indicate } from '@eam-js/utilities/rxjs';
-import {
-  AsyncSubject,
-  combineLatest,
-  connectable,
-  map,
-  Observable,
-  ReplaySubject,
-} from 'rxjs';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { LocationService } from './location.service';
 import {
   CurrentNodes,
+  NavigationData,
   NavigationNode,
-  NavigationResponse,
   NavigationViews,
-} from './navigation.model';
+} from './models';
+import { NAVIGATION_CLIENT } from './providers';
 
-export const DEFAULT_NAVIGATION_PATH = 'navigation.json';
-export const NAVIGATION_PATH = new InjectionToken<string>(
-  '[@eam-js/components/navigation] NavigationPath',
-  {
-    providedIn: 'root',
-    factory: () => DEFAULT_NAVIGATION_PATH,
-  }
-);
-
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class NavigationService {
-  readonly http = inject(HttpClient);
-  readonly location = inject(LocationService);
-  readonly navigationPath = inject(NAVIGATION_PATH);
+  private readonly navigationClient = inject(NAVIGATION_CLIENT);
+  private readonly location = inject(LocationService);
 
-  navigationViews$: Observable<NavigationViews>;
-  currentNodes$: Observable<CurrentNodes>;
-  #loading = signal(false);
+  private readonly _loading = signal(true);
+  readonly loading = this._loading.asReadonly();
+  private readonly navigationData = signal<NavigationData>({});
+  readonly navigationViews = this.navigationData.asReadonly();
+  readonly currentNodes = computed(() => this.calculateCurrentNodes());
 
   constructor() {
-    const navigationInfo = this.fetchNavigationInfo();
-    this.navigationViews$ = this.getNavigationViews(navigationInfo);
-    this.currentNodes$ = this.getCurrentNodes(this.navigationViews$);
+    this.navigationClient
+      .fetchNavigationData()
+      .then(navigationData => this.navigationData.set(navigationData()))
+      .catch(() => this.navigationData.set({}))
+      .finally(() => this._loading.set(false));
   }
 
-  private fetchNavigationInfo(): Observable<NavigationResponse> {
-    const navigationInfoSource = this.http
-      .get<NavigationResponse>(this.navigationPath)
-      .pipe(indicate(loading => this.#loading.set(loading)));
-    const navigationInfo = connectable(navigationInfoSource, {
-      connector: () => new AsyncSubject(),
-      resetOnDisconnect: false,
-    });
-    navigationInfo.connect();
-    return navigationInfo;
-  }
-
-  private getNavigationViews(
-    navigationInfo: Observable<NavigationResponse>
-  ): Observable<NavigationViews> {
-    const navigationViewsSource = navigationInfo.pipe(
-      map(response => this.removeHiddenViews(response))
-    );
-    const navigationViews = connectable(navigationViewsSource, {
-      connector: () => new AsyncSubject(),
-      resetOnDisconnect: false,
-    });
-    navigationViews.connect();
-    return navigationViews;
-  }
-
-  private removeHiddenViews(response: NavigationResponse) {
-    const views = Object.assign({}, response);
-    Object.keys(views).forEach(key => {
-      if (key[0] === '_') {
-        delete views[key];
-      }
-    });
-    return views as NavigationViews;
-  }
-
-  private getCurrentNodes(
-    navigationViews: Observable<NavigationViews>
-  ): Observable<CurrentNodes> {
-    const currentNodesSource = combineLatest({
-      navMap: navigationViews.pipe(
-        map(views => this.computeUrlToNavNodesMap(views))
-      ),
-      url: this.location.currentPath,
-    }).pipe(map(({ url, navMap }) => this.findSelectedNode(navMap, url)));
-    const currentNodes = connectable(currentNodesSource, {
-      connector: () => new ReplaySubject(1),
-    });
-    currentNodes.connect();
-    return currentNodes;
+  private calculateCurrentNodes() {
+    const navMap = this.computeUrlToNavNodesMap(this.navigationViews());
+    const url = this.location.currentPath();
+    return this.findSelectedNode(navMap, url);
   }
 
   private computeUrlToNavNodesMap(
@@ -113,7 +52,7 @@ export class NavigationService {
     ancestors: NavigationNode[] = []
   ): void {
     const nodes: NavigationNode[] = [node, ...ancestors];
-    const url: string | undefined = node.url;
+    const url = node.url;
     this.normalizeNode(node);
 
     if (url) {
@@ -121,7 +60,7 @@ export class NavigationService {
       if (!navMap.has(cleanedUrl)) {
         navMap.set(cleanedUrl, {});
       }
-      const navMapItem = navMap.get(cleanedUrl)!;
+      const navMapItem = navMap.get(cleanedUrl) as CurrentNodes;
       navMapItem[view] = { url, view, nodes };
     }
 
@@ -149,7 +88,7 @@ export class NavigationService {
     url: string
   ): CurrentNodes {
     if (navMap.has(url)) {
-      return navMap.get(url)!;
+      return navMap.get(url) as CurrentNodes;
     }
 
     const urlParts = url.split('/');
@@ -157,15 +96,11 @@ export class NavigationService {
       for (let i = urlParts.length - 1; i > 0; i--) {
         const urlPrefix = urlParts.slice(0, i).join('/');
         if (navMap.has(urlPrefix)) {
-          return navMap.get(urlPrefix)!;
+          return navMap.get(urlPrefix) as CurrentNodes;
         }
       }
     }
 
     return { '': { url, view: '', nodes: [] } };
-  }
-
-  get loading() {
-    return this.#loading.asReadonly();
   }
 }

@@ -1,0 +1,27 @@
+import { InjectionToken, Signal, Type } from '@angular/core';
+import { NavigationData } from './models';
+import { NavigationFacade } from './navigation.facade';
+import { NavigationService } from './navigation.service';
+
+export interface NavigationOptions {
+  client: Type<NavigationClient>;
+}
+
+export const NAVIGATION_CLIENT = new InjectionToken<NavigationClient>(
+  '[@eam-js/components/navigation] Navigation Client'
+);
+
+export interface NavigationClient {
+  fetchNavigationData(): Promise<Signal<NavigationData>>;
+}
+
+export function provideNavigation(options: NavigationOptions) {
+  return [
+    {
+      provide: NAVIGATION_CLIENT,
+      useClass: options.client,
+    },
+    NavigationService,
+    NavigationFacade,
+  ];
+}

@@ -15,10 +15,8 @@ export interface NavigationNode {
  *
  * For example, the 'SideNav' view contains a list of nodes that represent
  * the side navigation of the application.
- *
- * If a view starts with '_', it is filtered from the navigation structure.
  */
-export interface NavigationResponse {
+export interface NavigationData {
   [name: string]: NavigationNode[];
 }
 

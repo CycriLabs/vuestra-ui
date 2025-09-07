@@ -1,4 +1,4 @@
-import { inject } from '@angular/core';
+import { computed, inject } from '@angular/core';
 import {
   CommandClient,
   SearchParams,
@@ -8,33 +8,30 @@ import {
   NavigationFacade,
   NavigationNode,
 } from '@eam-js/components/navigation';
-import { combineLatest, lastValueFrom, map } from 'rxjs';
 
 export class CustomCommandClient implements CommandClient {
-  readonly #navigationFacade = inject(NavigationFacade);
+  private readonly navigationFacade = inject(NavigationFacade);
 
-  navigationNodes$ = combineLatest([
-    this.#navigationFacade.topNavNodes$,
-    this.#navigationFacade.sideNavNodes$,
-  ]).pipe(
-    map(([topNavNodes, sideNavNodes]) =>
-      this.#calculateNavList([...topNavNodes, ...sideNavNodes])
-    )
+  private readonly navigationNodes = computed(() =>
+    this.calculateNavList([
+      ...this.navigationFacade.topNavNodes(),
+      ...this.navigationFacade.sideNavNodes(),
+    ])
   );
 
   search(params: SearchParams): Promise<SearchResult[]> {
-    return lastValueFrom(
-      this.navigationNodes$.pipe(
-        map(nodes =>
-          nodes.filter(node =>
-            node.title.toLowerCase().includes(params.query.toLowerCase())
-          )
-        )
-      )
+    return Promise.resolve(
+      this.filterSearchResult(this.navigationNodes(), params)
     );
   }
 
-  #calculateNavList(nodes: NavigationNode[]): SearchResult[] {
+  private filterSearchResult(result: SearchResult[], params: SearchParams) {
+    return result.filter(node =>
+      node.title.toLowerCase().includes(params.query.toLowerCase())
+    );
+  }
+
+  private calculateNavList(nodes: NavigationNode[]): SearchResult[] {
     const result = [];
     for (let i = 0; i < nodes.length; i++) {
       const node = nodes[i];
@@ -43,9 +40,9 @@ export class CustomCommandClient implements CommandClient {
       }
 
       if (!node.children?.length && node.url) {
-        result.push(this.#createSearchResult(node));
+        result.push(this.createSearchResult(node));
       } else {
-        const childList = this.#calculateNavList(node.children || []);
+        const childList = this.calculateNavList(node.children || []);
         if (childList.length) {
           result.push(...childList);
         }
@@ -54,7 +51,7 @@ export class CustomCommandClient implements CommandClient {
     return result;
   }
 
-  #createSearchResult(node: NavigationNode): SearchResult {
+  private createSearchResult(node: NavigationNode): SearchResult {
     return {
       id: `${node.id || Math.random()}`,
       type: 'navigation',

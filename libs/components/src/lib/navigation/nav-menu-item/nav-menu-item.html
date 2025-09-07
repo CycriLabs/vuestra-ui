@@ -1,0 +1,63 @@
+<ng-container *transloco="let t">
+  @if (node().type === 'divider') {
+  <div
+    class="d-flex align-items-center nav-menu-item pr-2 gap-2 mat-text-primary"
+  >
+    @if (node().icon) {
+    <mat-icon>{{ node().icon }}</mat-icon>
+    }
+    <span class="text-uppercase text-small-strong">
+      {{ t(node().title!) }}
+    </span>
+    <div class="flex-grow-1 h-px divider"></div>
+  </div>
+  } @else { @if (!node().children) {
+  <a
+    class="nav-menu-item"
+    [routerLink]="node().url"
+    [title]="t(node().tooltip!)"
+    [class]="itemClasses()"
+  >
+    {{ t(node().title!) }}
+  </a>
+  } @if (node().children) {
+  <div>
+    @if (node().url !== null) {
+    <a
+      class="nav-menu-item heading"
+      [routerLink]="node().url"
+      [title]="t(node().tooltip!)"
+      [class]="itemClasses()"
+      (click)="headerClicked()"
+    >
+      {{ t(node().title!) }}
+      <mat-icon class="rotating-icon">keyboard_arrow_right</mat-icon>
+    </a>
+    } @if (node().url === null) {
+    <button
+      type="button"
+      class="nav-menu-item heading"
+      [title]="t(node().tooltip!)"
+      [class]="itemClasses()"
+      [attr.aria-pressed]="isExpanded()"
+      (click)="headerClicked()"
+    >
+      {{ t(node().title!) }}
+      <mat-icon class="rotating-icon">keyboard_arrow_right</mat-icon>
+    </button>
+    }
+
+    <div class="heading-children" [class]="childrenContainerClasses()">
+      @for (node of nodeChildren(); track node.id) {
+      <eamx-nav-menu-item
+        class="nav-item"
+        [level]="level() + 1"
+        [node]="node"
+        [isParentExpanded]="isExpanded()"
+        [selectedNodes]="selectedNodes()"
+      />
+      }
+    </div>
+  </div>
+  } }
+</ng-container>
