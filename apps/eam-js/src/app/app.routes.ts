@@ -54,7 +54,7 @@ export const appRoutes: DataRoutes = [
   },
   {
     path: '**',
-    loadComponent: () => import('./not-found/not-found.component'),
+    loadComponent: () => import('./not-found-view/not-found-view'),
     title: 'not-found',
   },
 ];
