@@ -20,7 +20,7 @@ const createAppConfig: (
  * is not working as NGRX effects are bootstrapped to early. See the discussion
  * on https://github.com/ngrx/platform/issues/931. In addition, it is necessary
  * to always make sure that services are not bootstrapped to early and do not
- * interface with the implementation of the ConfigService.
+ * interfere with the implementation of the ConfigService.
  */
 EnvironmentConfigService.fetch().then(config => {
   bootstrapApplication(

@@ -4,6 +4,7 @@ import {
   computed,
   HostListener,
   inject,
+  InjectionToken,
   OnInit,
   signal,
 } from '@angular/core';
@@ -15,10 +16,7 @@ import { RouterModule } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { COMMAND_CLIENT, KbarComponent, Search } from '@eam-js/components/kbar';
 import { KbarButtonComponent } from '@eam-js/components/kbar/kbar.component';
-import {
-  NavigationFacade,
-  NavMenuComponent,
-} from '@eam-js/components/navigation';
+import { NavMenuComponent } from '@eam-js/components/navigation';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { WINDOW } from '@eam-js/core';
 import { AuthService } from '@eam-js/core/auth';
@@ -26,6 +24,11 @@ import { LoggedInUserMenuComponent } from '@eam-js/users/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AppCommandBarLinksComponent } from './app-command-bar-links';
 import { CustomCommandClient } from './command-client';
+
+export const IS_SIDENAV_OPEN = new InjectionToken('[@eam-js] Sidenav Open', {
+  providedIn: 'root',
+  factory: () => signal(true),
+});
 
 const sideBySideWidth = 992;
 
@@ -57,19 +60,19 @@ const sideBySideWidth = 992;
 })
 export class AppShellComponent implements OnInit {
   private readonly matIconRegistry = inject(MatIconRegistry);
-  readonly #navigationFacade = inject(NavigationFacade);
-  readonly #confirmationService = inject(ConfirmationService);
-  readonly #authService = inject(AuthService);
-  readonly #window = inject(WINDOW);
+  private readonly confirmationService = inject(ConfirmationService);
+  private readonly authService = inject(AuthService);
+  private readonly window = inject(WINDOW);
 
-  isSidenavOpen = this.#navigationFacade.isSidenavOpen;
-  isSideBySide = signal(true);
-  mode = computed(() => (this.isSideBySide() ? 'side' : 'over'));
-
-  user = this.#authService.user;
+  protected readonly isSidenavOpen = inject(IS_SIDENAV_OPEN);
+  protected readonly isSideBySide = signal(true);
+  protected readonly mode = computed(() =>
+    this.isSideBySide() ? 'side' : 'over'
+  );
+  protected readonly user = this.authService.user;
 
   ngOnInit() {
-    this.onResize(this.#window.innerWidth);
+    this.onResize(this.window.innerWidth);
     this.matIconRegistry.setDefaultFontSetClass('material-symbols-outlined');
   }
 
@@ -79,20 +82,20 @@ export class AppShellComponent implements OnInit {
   }
 
   onToggleSidenav() {
-    this.#navigationFacade.toggleSidenav();
+    this.isSidenavOpen.set(!this.isSidenavOpen());
   }
 
   onSignIn() {
-    this.#authService.signIn();
+    this.authService.signIn();
   }
 
   onSignOut() {
-    this.#confirmationService
+    this.confirmationService
       .open({
         title: 'Sign Out',
         message: 'Are you sure you want to sign out?',
       })
       .pipe(truthy())
-      .subscribe(() => this.#authService.signOut());
+      .subscribe(() => this.authService.signOut());
   }
 }
