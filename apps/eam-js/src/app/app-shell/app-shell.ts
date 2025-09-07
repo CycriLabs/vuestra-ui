@@ -47,8 +47,65 @@ const sideBySideWidth = 992;
     AppCommandBarLinksComponent,
   ],
   selector: 'app-shell',
-  templateUrl: './app-shell.component.html',
-  styleUrl: './app-shell.component.scss',
+  template: `
+    <mat-toolbar class="app-toolbar gap-2">
+      <button mat-button class="hamburger" (click)="onToggleSidenav()">
+        <mat-icon class="m-0">menu</mat-icon>
+      </button>
+
+      @if (isSideBySide()) {
+        <a mat-button routerLink="/">
+          Enterprise Administration & Management
+        </a>
+      }
+
+      <div class="flex-grow-1"></div>
+
+      @defer (prefetch on idle) {
+        <eamx-kbar>
+          <ng-template #quickLinks>
+            <app-command-bar-links />
+          </ng-template>
+        </eamx-kbar>
+        <eamx-kbar-button />
+      } @placeholder {
+        <eamx-skeleton class="mr-2" width="250px" />
+      }
+
+      <a mat-button routerLink="blog">Blog</a>
+
+      <logged-in-user-menu
+        [user]="user()"
+        (signIn)="onSignIn()"
+        (signOut)="onSignOut()"
+      />
+    </mat-toolbar>
+
+    <mat-sidenav-container
+      class="app-sidenav-container flex-grow-1"
+      (backdropClick)="onToggleSidenav()"
+    >
+      <mat-sidenav
+        class="app-sidenav border-0"
+        [opened]="isSidenavOpen()"
+        [mode]="mode()"
+      >
+        <eamx-nav-menu class="mt-3 overflow-hidden" />
+      </mat-sidenav>
+
+      <mat-sidenav-content>
+        <router-outlet class="root-router-outlet" />
+      </mat-sidenav-content>
+    </mat-sidenav-container>
+  `,
+  styles: [
+    `
+      .app-sidenav-container mat-sidenav {
+        --mat-sidenav-container-shape: 0px;
+        width: 260px;
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     Search,
@@ -58,7 +115,7 @@ const sideBySideWidth = 992;
     },
   ],
 })
-export class AppShellComponent implements OnInit {
+export class AppShell implements OnInit {
   private readonly matIconRegistry = inject(MatIconRegistry);
   private readonly confirmationService = inject(ConfirmationService);
   private readonly authService = inject(AuthService);

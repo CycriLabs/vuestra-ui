@@ -5,7 +5,7 @@ import {
 } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { EnvironmentConfigService } from '@eam-js/core/environment-config';
-import { AppShellComponent } from './app/app-shell/app-shell.component';
+import { AppShell } from './app/app-shell/app-shell';
 import { provideApp } from './app/app.config';
 
 const createAppConfig: (
@@ -23,8 +23,7 @@ const createAppConfig: (
  * interfere with the implementation of the ConfigService.
  */
 EnvironmentConfigService.fetch().then(config => {
-  bootstrapApplication(
-    AppShellComponent,
-    createAppConfig(provideApp(config))
-  ).catch(err => console.error(err));
+  bootstrapApplication(AppShell, createAppConfig(provideApp(config))).catch(
+    err => console.error(err)
+  );
 });
