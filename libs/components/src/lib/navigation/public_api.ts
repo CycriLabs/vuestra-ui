@@ -1,8 +1,14 @@
-export { NavMenuComponent } from './nav-menu/nav-menu.component';
-export { NavigationFacade } from './navigation.facade';
 export type {
   CurrentNode,
   CurrentNodes,
+  NavigationData,
   NavigationNode,
   NavigationViews,
-} from './navigation.model';
+} from './models';
+export { NavMenu } from './nav-menu/nav-menu';
+export { NavigationFacade } from './navigation.facade';
+export {
+  NAVIGATION_CLIENT,
+  provideNavigation,
+  type NavigationClient,
+} from './providers';

@@ -1,0 +1,132 @@
+import { computed, inject, Signal } from '@angular/core';
+import { NavigationData } from '@eam-js/components/navigation';
+import { AuthService } from '@eam-js/core/auth';
+
+export function createNavigationData(): Signal<NavigationData> {
+  const user = inject(AuthService).user();
+
+  return computed<NavigationData>(() => ({
+    TopNav: [
+      {
+        title: 'blog',
+        tooltip: 'sec-nav.tooltip-blog',
+        url: 'blog',
+      },
+      {
+        title: 'profile',
+        tooltip: 'sec-nav.tooltip-profile',
+        url: 'users/profiles',
+        hidden: !user,
+      },
+      {
+        title: 'settings',
+        tooltip: 'sec-nav.tooltip-settings',
+        url: 'settings',
+        hidden: !user,
+      },
+    ],
+    SideNav: [
+      {
+        title: 'general',
+        icon: 'home',
+        type: 'divider',
+      },
+      {
+        title: 'dashboard',
+        tooltip: 'sec-nav.tooltip-dashboard',
+        url: 'dashboard',
+      },
+      {
+        title: 'finances',
+        icon: 'bar_chart',
+        type: 'divider',
+        hidden: !user,
+      },
+      {
+        title: 'dashboard',
+        tooltip: 'sec-nav.tooltip-financial-dashboard',
+        url: 'finances/dashboard',
+        hidden: !user,
+      },
+      {
+        title: 'accounts',
+        tooltip: 'sec-nav.tooltip-accounts',
+        url: 'finances/accounts',
+        hidden: !user,
+      },
+      {
+        title: 'transactions',
+        tooltip: 'sec-nav.tooltip-transactions',
+        url: 'finances/transactions',
+        hidden: !user,
+      },
+      {
+        title: 'budgets',
+        tooltip: 'sec-nav.tooltip-budgets',
+        url: 'finances/budgets',
+        hidden: !user,
+      },
+      {
+        title: 'document-management',
+        icon: 'docs',
+        type: 'divider',
+        hidden: !user,
+      },
+      {
+        title: 'dashboard',
+        tooltip: 'sec-nav.tooltip-document-dashboard',
+        url: 'documents',
+        hidden: !user,
+      },
+      {
+        title: 'documents',
+        tooltip: 'sec-nav.tooltip-documents',
+        url: 'documents/documents-manager',
+        hidden: !user,
+      },
+      {
+        title: 'projects',
+        icon: 'work',
+        type: 'divider',
+        hidden: !user,
+      },
+      {
+        title: 'overview',
+        tooltip: 'sec-nav.tooltip-project-management',
+        url: 'projects',
+        hidden: !user,
+      },
+      {
+        title: 'issues',
+        tooltip: 'sec-nav.tooltip-issue-management',
+        url: 'projects/issues',
+        hidden: !user,
+      },
+      {
+        title: 'service-desk',
+        icon: 'group',
+        type: 'divider',
+        hidden: !user,
+      },
+      {
+        title: 'tickets',
+        tooltip: 'sec-nav.tooltip-ticket-management',
+        url: 'tickets',
+        hidden: !user,
+      },
+      {
+        title: 'customers',
+        tooltip: 'sec-nav.tooltip-customer-management',
+        hidden: !user,
+        children: [
+          {
+            title: 'overview',
+            tooltip: 'sec-nav.tooltip-list-customers',
+            url: 'customers',
+            hidden: !user,
+          },
+        ],
+      },
+    ],
+  }));
+}

@@ -1,61 +1,56 @@
-import { NgClass } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  ElementRef,
-  Renderer2,
   ViewEncapsulation,
   booleanAttribute,
   computed,
-  inject,
   input,
   linkedSignal,
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NavigationNode } from '../navigation.model';
+import { NavigationNode } from '../models';
 
 @Component({
-  imports: [NgClass, RouterLink, TranslocoDirective, MatIcon, NavItemComponent],
+  imports: [RouterLink, TranslocoDirective, MatIcon, NavMenuItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  selector: 'eamx-nav-item',
-  templateUrl: 'nav-item.component.html',
-  styleUrls: ['nav-item.component.scss'],
+  selector: 'eamx-nav-menu-item',
+  templateUrl: 'nav-menu-item.html',
+  styleUrls: ['nav-menu-item.scss'],
   encapsulation: ViewEncapsulation.None,
   host: { class: 'eamx-nav-item', '[class.expanded]': 'isLevel1Expanded()' },
 })
-export class NavItemComponent {
-  node = input.required<NavigationNode>();
-  level = input(1);
-  isParentExpanded = input(true, { transform: booleanAttribute });
-  selectedNodes = input<NavigationNode[]>([]);
+export class NavMenuItem {
+  readonly node = input.required<NavigationNode>();
+  readonly level = input(1);
+  readonly isParentExpanded = input(true, { transform: booleanAttribute });
+  readonly selectedNodes = input<NavigationNode[]>([]);
 
-  elementRef = inject(ElementRef);
-  renderer = inject(Renderer2);
-
-  isSelected = linkedSignal({
+  protected isSelected = linkedSignal({
     source: this.selectedNodes,
     computation: () => this.selectedNodes().indexOf(this.node()) !== -1,
   });
-  isExpanded = linkedSignal({
+  protected isExpanded = linkedSignal({
     source: this.selectedNodes,
     computation: () => this.isParentExpanded() && this.isSelected(),
   });
-  nodeChildren = computed(() =>
+  protected nodeChildren = computed(() =>
     (this.node().children || []).filter(n => !n.hidden)
   );
 
-  childrenContainerClasses = computed(() => ({
+  protected childrenContainerClasses = computed(() => ({
     collapsed: !this.isExpanded(),
     expanded: this.isExpanded(),
     selected: this.isSelected(),
   }));
-  itemClasses = computed(() => ({
+  protected itemClasses = computed(() => ({
     ['level-' + this.level()]: true,
     ...this.childrenContainerClasses(),
   }));
-  isLevel1Expanded = computed(() => this.level() === 1 && this.isExpanded());
+  protected isLevel1Expanded = computed(
+    () => this.level() === 1 && this.isExpanded()
+  );
 
   headerClicked(): void {
     this.isExpanded.set(!this.isExpanded());

@@ -14,9 +14,13 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { COMMAND_CLIENT, KbarComponent, Search } from '@eam-js/components/kbar';
-import { KbarButtonComponent } from '@eam-js/components/kbar/kbar.component';
-import { NavMenuComponent } from '@eam-js/components/navigation';
+import {
+  COMMAND_CLIENT,
+  KbarButtonComponent,
+  KbarComponent,
+  Search,
+} from '@eam-js/components/kbar';
+import { NavMenu, provideNavigation } from '@eam-js/components/navigation';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { WINDOW } from '@eam-js/core';
 import { AuthService } from '@eam-js/core/auth';
@@ -24,6 +28,7 @@ import { LoggedInUserMenuComponent } from '@eam-js/users/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AppCommandBarLinksComponent } from './app-command-bar-links';
 import { CustomCommandClient } from './command-client';
+import { CustomNavigationClient } from './navigation-client';
 
 export const IS_SIDENAV_OPEN = new InjectionToken('[@eam-js] Sidenav Open', {
   providedIn: 'root',
@@ -42,7 +47,7 @@ const sideBySideWidth = 992;
     KbarComponent,
     KbarButtonComponent,
     LoggedInUserMenuComponent,
-    NavMenuComponent,
+    NavMenu,
     SkeletonComponent,
     AppCommandBarLinksComponent,
   ],
@@ -108,6 +113,7 @@ const sideBySideWidth = 992;
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
+    provideNavigation({ client: CustomNavigationClient }),
     Search,
     {
       provide: COMMAND_CLIENT,
