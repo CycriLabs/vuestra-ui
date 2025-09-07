@@ -1,12 +1,15 @@
 import { ConnectionPositionPair } from '@angular/cdk/overlay';
 import {
+  DestroyRef,
   Directive,
   ElementRef,
   inject,
-  Input,
+  input,
   OnDestroy,
+  output,
   TemplateRef,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PopoverRef } from './popover-ref';
 import { PopoverService } from './popover.service';
 
@@ -19,57 +22,54 @@ import { PopoverService } from './popover.service';
   standalone: false,
 })
 export class PopoverTriggerDirective implements OnDestroy {
-  @Input('eamxPopoverTriggerFor')
-  set popover(value: TemplateRef<any> | null) {
-    if (value === this._popover) {
-      return;
-    }
+  private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly popoverService = inject(PopoverService);
+  private readonly destroyRef = inject(DestroyRef);
 
-    this._popover = value;
-  }
+  readonly eamxPopoverTriggerFor = input<TemplateRef<any> | null>();
+  readonly eamxPopoverWidth = input('');
+  readonly eamxPopoverPosition = input<ConnectionPositionPair[]>();
+  /**
+   * Data to be passed along to any lazily-rendered content.
+   */
+  readonly eamxPopoverTriggerData = input<unknown>();
 
-  get popover(): TemplateRef<any> | null {
-    return this._popover;
-  }
+  readonly eamxPopoverOpened = output<void>();
+  readonly eamxPopoverClosed = output<void>();
 
-  private _popover: TemplateRef<any> | null = null;
-
-  @Input() eamxPopoverWidth = '';
-  @Input() eamxPopoverPosition?: ConnectionPositionPair[];
-
-  /** Data to be passed along to any lazily-rendered content. */
-  @Input() eamxPopoverTriggerData: any;
-
-  readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
-  readonly popoverService = inject(PopoverService);
-
-  private popoverRef?: PopoverRef<any>;
+  private popoverRef: PopoverRef<unknown> | undefined;
 
   ngOnDestroy() {
-    this.popoverRef?.close();
+    if (this.popoverRef) {
+      this.popoverRef.close();
+    }
+  }
+
+  handleClick(): void {
+    if (this.eamxPopoverTriggerFor()) {
+      this.openPopover();
+    }
   }
 
   openPopover(): void {
-    if (!this.popover) {
+    const popoverRef = this.eamxPopoverTriggerFor();
+    if (!popoverRef) {
       return;
     }
 
     this.popoverRef = this.popoverService.open(
-      this.popover,
+      popoverRef,
       this.elementRef.nativeElement,
       {
         hasBackdrop: true,
-        width: this.eamxPopoverWidth,
-        position: this.eamxPopoverPosition,
-        data: this.eamxPopoverTriggerData,
+        width: this.eamxPopoverWidth(),
+        position: this.eamxPopoverPosition(),
+        data: this.eamxPopoverTriggerData(),
       }
     );
-  }
-
-  /** Handles click events on the trigger. */
-  handleClick(): void {
-    if (this.popover) {
-      this.openPopover();
-    }
+    this.popoverRef.afterClosed$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.eamxPopoverClosed.emit());
+    this.eamxPopoverOpened.emit();
   }
 }
