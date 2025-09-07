@@ -32,6 +32,7 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
         <div class="d-flex align-items-center gap-3">
           <eamx-avatar
             shape="circle"
+            [color]="transaction().category?.color || undefined"
             [label]="transaction().description"
             [shortLabel]="true"
           />
