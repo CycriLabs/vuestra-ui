@@ -60,9 +60,16 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
       },
     }),
     provideAuth({
+      issuer: config.authUrl,
       clientId: 'eam-js',
       realm: 'default',
       forceLogin: false,
+      resourceServer: {
+        allowedUrls: [config.apiUrl, config.batchesUrl],
+        sendAccessToken: true,
+      },
+      showDebugInformation: isDevMode(),
+      postLogoutPathname: 'customers',
     }),
     provideI18n({
       config: {

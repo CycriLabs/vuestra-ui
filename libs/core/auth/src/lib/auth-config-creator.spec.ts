@@ -1,10 +1,5 @@
-import { HttpConfiguration } from '@eam-js/core/http';
 import { describe, expect, it } from 'vitest';
-import {
-  AuthConfigOptions,
-  createAuthConfig,
-  createAuthModuleConfig,
-} from './auth-config-creator';
+import { AuthConfigOptions, createAuthConfig } from './auth-config-creator';
 
 describe('auth-config-creator', () => {
   describe('createAuthConfig', () => {
@@ -39,23 +34,6 @@ describe('auth-config-creator', () => {
       expect(result.issuer).toBe(
         'https://auth.different-domain.org/realms/production'
       );
-    });
-  });
-
-  describe('createAuthModuleConfig', () => {
-    it('should create OAuthModuleConfig with resource server URLs', () => {
-      const httpConfiguration = {
-        apiUrl: 'https://api.example.com',
-        batchesUrl: 'https://batches.example.com',
-      } as HttpConfiguration;
-
-      const result = createAuthModuleConfig(httpConfiguration);
-
-      expect(result.resourceServer.allowedUrls).toEqual([
-        'https://api.example.com',
-        'https://batches.example.com',
-      ]);
-      expect(result.resourceServer.sendAccessToken).toBe(true);
     });
   });
 });

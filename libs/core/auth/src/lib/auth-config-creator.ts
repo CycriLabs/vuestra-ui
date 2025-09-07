@@ -1,15 +1,18 @@
-import { HttpConfiguration } from '@eam-js/core/http';
-import { AuthConfig, OAuthModuleConfig } from 'angular-oauth2-oidc';
+import { AuthConfig } from 'angular-oauth2-oidc';
 
 export interface AuthConfigOptions {
-  // TODO: remove the issuer property
   issuer: string;
   iamServer: string;
   realm: string;
   clientId: string;
   redirectUri?: string;
+  postLogoutPathname?: string;
   forceLogin?: boolean;
   showDebugInformation?: boolean;
+  resourceServer?: {
+    allowedUrls?: Array<string>;
+    sendAccessToken: boolean;
+  };
 }
 
 /**
@@ -28,6 +31,8 @@ export function createAuthConfig(
     // URL of the SPA to redirect the user to after login
     redirectUri:
       options.redirectUri || window.location.origin + window.location.pathname,
+    postLogoutRedirectUri:
+      window.location.origin + '/' + (options.postLogoutPathname ?? ''),
 
     // The SPA's id. The SPA is registered with this id at the auth-server
     // clientId: 'server.code',
@@ -44,22 +49,5 @@ export function createAuthConfig(
 
     timeoutFactor: 0.75,
     requireHttps: false,
-  };
-}
-
-/**
- * Creates the OAuthModuleConfig for the application based on the provided HTTP configuration.
- * This configuration specifies which URLs are considered part of the resource server
- * and whether access tokens should be sent with requests to those URLs.
- */
-export function createAuthModuleConfig(
-  httpConfiguration: HttpConfiguration
-): OAuthModuleConfig {
-  const { apiUrl, batchesUrl } = httpConfiguration;
-  return {
-    resourceServer: {
-      allowedUrls: [apiUrl, batchesUrl],
-      sendAccessToken: true,
-    },
   };
 }
