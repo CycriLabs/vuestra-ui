@@ -1,6 +1,15 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { AttachmentDto } from '@eam-js/attachments/api';
+import {
+  AttachmentDto,
+  AttachmentsApi,
+  AttachmentsFilterParamDto,
+} from '@eam-js/attachments/api';
+import {
+  CollectionDto,
+  CollectionRequestDto,
+  createOptions,
+} from '@eam-js/core/http';
 import { ProcessResponseDto } from '@eam-js/core/processes';
 import {
   DocumentsApi,
@@ -16,6 +25,36 @@ export const DOCUMENTS_KEYS = {
 export class DocumentsApiService {
   private readonly http = inject(HttpClient);
   private readonly api = inject(DocumentsApi);
+  private readonly attachmentsApi = inject(AttachmentsApi);
+
+  read(
+    filterParams: AttachmentsFilterParamDto,
+    collectionParams: CollectionRequestDto
+  ): Observable<CollectionDto<AttachmentDto>> {
+    const params = new HttpParams({
+      fromObject: {
+        ...filterParams,
+        // businessModule: 'DOCUMENTS',
+        // businessType: 'DOCUMENT',
+      } satisfies AttachmentsFilterParamDto,
+    });
+    return this.http.get<CollectionDto<AttachmentDto>>(
+      this.attachmentsApi.queries.base(),
+      createOptions({
+        params,
+        collectionParams,
+      })
+    );
+  }
+
+  download(id: string): Observable<Blob> {
+    return this.http.get<Blob>(
+      this.attachmentsApi.queries.attachment(id),
+      createOptions({
+        responseType: 'blob',
+      })
+    );
+  }
 
   upload(payload: UploadDocumentProcessRequestDto): Observable<AttachmentDto> {
     return this.http
