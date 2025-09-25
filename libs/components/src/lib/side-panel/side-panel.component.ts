@@ -16,9 +16,9 @@ import {
   DOCUMENT,
   inject,
   input,
+  linkedSignal,
   OnDestroy,
   Renderer2,
-  signal,
 } from '@angular/core';
 import { WINDOW } from '@eam-js/core';
 
@@ -80,13 +80,15 @@ export class SidePanelComponent implements OnDestroy {
   readonly appendTo = input<string>('body');
   readonly position = input<SidePanelPosition>('left');
   readonly opened = input(false, { transform: booleanAttribute });
+  readonly height = input<number>(defaultHeight);
+  readonly width = input<number>(defaultWidth);
 
   private readonly window = inject(WINDOW);
   private readonly document = inject(DOCUMENT);
   private readonly renderer = inject(Renderer2);
 
-  protected readonly currentHeight = signal(defaultHeight);
-  protected readonly currentWidth = signal(defaultWidth);
+  protected readonly currentHeight = linkedSignal(this.height);
+  protected readonly currentWidth = linkedSignal(this.width);
 
   protected readonly transformOptions = computed(() => {
     switch (this.position()) {
