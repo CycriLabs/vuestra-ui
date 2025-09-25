@@ -18,6 +18,7 @@ export class CustomErrorHandler implements ErrorHandler {
       this.#router.navigate(['error']);
     }
 
+    // eslint-disable-next-line no-console
     console.error(error);
   }
 }

@@ -105,6 +105,8 @@ export default [
       '**/*.mjs',
     ],
     // Override or add rules here
-    rules: {},
+    rules: {
+      'no-console': 'error',
+    },
   },
 ];

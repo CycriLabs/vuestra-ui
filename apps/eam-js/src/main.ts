@@ -24,6 +24,8 @@ const createAppConfig: (
  */
 EnvironmentConfigService.fetch().then(config => {
   bootstrapApplication(AppShell, createAppConfig(provideApp(config))).catch(
-    err => console.error(err)
+    err =>
+      // eslint-disable-next-line no-console
+      console.error(err)
   );
 });

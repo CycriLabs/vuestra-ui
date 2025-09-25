@@ -1,3 +1,4 @@
+/* eslint-disable no-console */
 import { inject, Injectable } from '@angular/core';
 import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
 import { LogTarget } from './log-target';

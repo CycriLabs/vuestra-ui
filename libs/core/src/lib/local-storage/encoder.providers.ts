@@ -8,12 +8,13 @@ export interface Encoder {
 
 @Injectable({ providedIn: 'root' })
 class EncoderImpl implements Encoder {
-  readonly #window = inject(WINDOW);
+  private readonly window = inject(WINDOW);
 
   encode(value: string): string {
     try {
-      return this.#window.btoa(value);
+      return this.window.btoa(value);
     } catch (err) {
+      // eslint-disable-next-line no-console
       console.warn('Can not encode local storage value.', err);
     }
     return '';
@@ -21,8 +22,9 @@ class EncoderImpl implements Encoder {
 
   decode(value: string): string {
     try {
-      return this.#window.atob(value);
+      return this.window.atob(value);
     } catch (err) {
+      // eslint-disable-next-line no-console
       console.warn('Can not decode local storage value.', err);
     }
     return '';
