@@ -13,9 +13,11 @@ import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentDto } from '@eam-js/attachments/api';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { PopoverModule } from '@eam-js/components/popover';
+import { SidePanelComponent } from '@eam-js/components/side-panel';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { UploadDocumentDialog } from '../../upload-document-dialog';
+import { DocumentDetails } from './document-details';
 import { DocumentsStore } from './documents.store';
 
 @Component({
@@ -27,7 +29,9 @@ import { DocumentsStore } from './documents.store';
     MatPaginator,
     HeadingActionsPortalComponent,
     PopoverModule,
+    SidePanelComponent,
     TranslocoDirective,
+    DocumentDetails,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'documents.sec-manager'">
@@ -75,6 +79,16 @@ import { DocumentsStore } from './documents.store';
           </div>
         }
       </ng-template>
+
+      <eamx-side-panel
+        [width]="1024"
+        position="right"
+        [opened]="!!selectedDocument()"
+      >
+        @if (selectedDocument(); as document) {
+          <document-details [document]="document" />
+        }
+      </eamx-side-panel>
     </ng-container>
   `,
   selector: 'documents-manager',
@@ -91,6 +105,7 @@ export class DocumentsManager {
   protected readonly pageIndex = this.documentsStore.pageIndex;
   protected readonly pageSize = this.documentsStore.pageSize;
   protected readonly image = signal<SafeUrl | null>(null);
+  protected readonly selectedDocument = this.documentsStore.selectedEntity;
 
   protected uploadDocument() {
     this.dialogService
@@ -101,7 +116,7 @@ export class DocumentsManager {
   }
 
   protected onOpen(document: AttachmentDto): void {
-    // this.documentsStore.openDocument(document);
+    this.documentsStore.selectEntity(document);
   }
 
   protected onPreview(document: AttachmentDto): void {
