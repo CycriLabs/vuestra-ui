@@ -12,8 +12,8 @@ import {
 import {
   provideTanStackQuery,
   QueryClient,
-  withDevtools,
 } from '@tanstack/angular-query-experimental';
+import { withDevtools } from '@tanstack/angular-query-experimental/devtools';
 import { API_URL, BATCHES_URL, HttpConfiguration } from './configuration';
 import { HttpConfigOptions } from './http-config-options';
 import { HttpErrorHandler } from './http-error-handler.service';
