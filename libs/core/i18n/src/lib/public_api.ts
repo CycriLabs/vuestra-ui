@@ -13,3 +13,4 @@ export {
 } from '@jsverse/transloco';
 export { I18nLoader } from './i18n-loader';
 export { loaderFactory as i18nLoaderFactory } from './inline-loader-factory';
+export { provideI18nScope as provideI18nFeatureScope } from './providers';
