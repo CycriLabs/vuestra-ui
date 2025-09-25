@@ -74,7 +74,7 @@
     "gridstack": "^12.3.3",
     "modern-normalize": "^3.0.1",
     "ngx-quill": "^28.0.1",
-    "ngx-toastr": "^19.0.0",
+    "ngx-toastr": "^19.1.0",
     "ngxtension": "^6.0.0",
     "quill": "^2.0.3",
     "rxjs": "^7.8.2"
