@@ -4,11 +4,7 @@ import {
   type MatDialogConfig,
 } from '@angular/material/dialog';
 import { DataRoutes } from '@eam-js/core';
-import {
-  ENVIRONMENT_CONFIG,
-  EnvironmentConfig,
-} from '@eam-js/core/environment-config';
-import { I18N_SCOPE, i18nLoaderFactory } from '@eam-js/core/i18n';
+import { provideI18nFeatureScope } from '@eam-js/core/i18n';
 import { AccountsStore } from './accounts.store';
 import { financesRoutes, FinancesShell } from './finances-shell';
 import { settingsRoutes } from './settings-shell';
@@ -27,18 +23,10 @@ export const routes = [
           autoFocus: 'first-tabbable' satisfies AutoFocusTarget,
         } satisfies MatDialogConfig,
       },
-      {
-        provide: I18N_SCOPE,
-        useFactory: (config: EnvironmentConfig) => ({
-          scope: 'finances',
-          loader: i18nLoaderFactory(
-            config.languages,
-            lang => import(`../i18n/${lang}.json`)
-          ),
-        }),
-        multi: true,
-        deps: [ENVIRONMENT_CONFIG],
-      },
+      provideI18nFeatureScope(
+        'finances',
+        lang => import(`../i18n/${lang}.json`)
+      ),
       AccountsStore,
     ],
     children: [

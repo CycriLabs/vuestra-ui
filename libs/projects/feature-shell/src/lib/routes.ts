@@ -1,23 +1,18 @@
 import { DataRoutes } from '@eam-js/core';
-import { provideI18nScope } from '@eam-js/core/i18n';
+import { provideI18nFeatureScope } from '@eam-js/core/i18n';
 
 export const PATH_PARAM_PROJECT_SLUG = 'projectSlug';
 export const PATH_PARAM_BUSINESS_ID = 'businessId';
-
-export const loader = ['en', 'de'].reduce((acc, lang) => {
-  acc[lang] = () => import(`../i18n/${lang}.json`);
-  return acc;
-}, {} as any);
 
 export const routes = [
   {
     path: '',
     pathMatch: 'prefix',
     providers: [
-      provideI18nScope({
-        scope: 'projects',
-        loader,
-      }),
+      provideI18nFeatureScope(
+        'projects',
+        lang => import(`../i18n/${lang}.json`)
+      ),
     ],
     children: [
       {

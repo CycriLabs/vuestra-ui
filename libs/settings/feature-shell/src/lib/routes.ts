@@ -1,9 +1,5 @@
 import { DataRoutes } from '@eam-js/core';
-import {
-  ENVIRONMENT_CONFIG,
-  EnvironmentConfig,
-} from '@eam-js/core/environment-config';
-import { I18N_SCOPE, i18nLoaderFactory } from '@eam-js/core/i18n';
+import { provideI18nFeatureScope } from '@eam-js/core/i18n';
 import { SettingsComponent } from './settings/settings.component';
 
 export const routes = [
@@ -11,18 +7,10 @@ export const routes = [
     path: '',
     component: SettingsComponent,
     providers: [
-      {
-        provide: I18N_SCOPE,
-        useFactory: (config: EnvironmentConfig) => ({
-          scope: 'settings',
-          loader: i18nLoaderFactory(
-            config.languages,
-            lang => import(`../i18n/${lang}.json`)
-          ),
-        }),
-        multi: true,
-        deps: [ENVIRONMENT_CONFIG],
-      },
+      provideI18nFeatureScope(
+        'settings',
+        lang => import(`../i18n/${lang}.json`)
+      ),
     ],
     children: [
       {
