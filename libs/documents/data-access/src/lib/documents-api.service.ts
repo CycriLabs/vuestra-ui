@@ -11,14 +11,16 @@ import {
   createOptions,
 } from '@eam-js/core/http';
 import { ProcessResponseDto } from '@eam-js/core/processes';
-import {
-  DocumentsApi,
-  UploadDocumentProcessRequestDto,
-} from '@eam-js/documents/api';
+import { DocumentsApi } from '@eam-js/documents/api';
 import { map, Observable } from 'rxjs';
 
 export const DOCUMENTS_KEYS = {
   all: () => ['documents'],
+  criteria: (pageSize: number, pageIndex: number) => [
+    ...DOCUMENTS_KEYS.all(),
+    pageSize,
+    pageIndex,
+  ],
 };
 
 @Injectable({ providedIn: 'root' })
@@ -56,7 +58,7 @@ export class DocumentsApiService {
     );
   }
 
-  upload(payload: UploadDocumentProcessRequestDto): Observable<AttachmentDto> {
+  upload(payload: FormData): Observable<AttachmentDto> {
     return this.http
       .post<
         ProcessResponseDto<AttachmentDto>

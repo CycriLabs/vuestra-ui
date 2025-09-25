@@ -4,43 +4,78 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { MatButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatIcon } from '@angular/material/icon';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentDto } from '@eam-js/attachments/api';
+import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { PopoverModule } from '@eam-js/components/popover';
+import { TranslocoDirective } from '@eam-js/core/i18n';
+import { truthy } from '@eam-js/utilities/rxjs';
+import { UploadDocumentDialog } from '../../upload-document-dialog';
 import { DocumentsStore } from './documents.store';
 
 @Component({
-  imports: [MatCardModule, PopoverModule],
+  imports: [
+    MatCardModule,
+    MatButton,
+    MatDialogModule,
+    MatIcon,
+    MatPaginator,
+    HeadingActionsPortalComponent,
+    PopoverModule,
+    TranslocoDirective,
+  ],
   template: `
-    <div class="d-flex flex-wrap gap-2">
-      @for (document of documents.data()?.data || []; track document.id) {
-        <mat-card appearance="outlined" [style.width.px]="'200'">
-          <mat-card-content>
-            <div>{{ document.displayName }}</div>
-          </mat-card-content>
-          <mat-card-actions>
-            <button (click)="onOpen(document)">Open</button>
-            <button
-              [eamxPopoverTriggerFor]="documentPopover"
-              [eamxPopoverTriggerData]="{ document }"
-              (eamxPopoverOpened)="onPreview(document)"
-              (eamxPopoverClosed)="image.set(null)"
-            >
-              Preview
-            </button>
-          </mat-card-actions>
-        </mat-card>
-      }
-    </div>
+    <ng-container *transloco="let t; prefix: 'documents.sec-manager'">
+      <eamx-heading-actions-portal id="documents-shell-actions__portal">
+        <button mat-flat-button (click)="uploadDocument()">
+          <mat-icon>add</mat-icon> {{ t('upload-document') }}
+        </button>
+      </eamx-heading-actions-portal>
 
-    <ng-template #documentPopover let-document>
-      @if (image()) {
-        <div class="d-flex justify-content-center">
-          <img [src]="image()" class="w-100" alt="Attachment" />
-        </div>
-      }
-    </ng-template>
+      <div class="d-flex flex-wrap gap-2">
+        @for (document of documents.data()?.data || []; track document.id) {
+          <mat-card appearance="outlined" [style.width.px]="'200'">
+            <mat-card-content>
+              <div>{{ document.displayName }}</div>
+            </mat-card-content>
+            <mat-card-actions>
+              <button (click)="onOpen(document)">
+                {{ t('open-document') }}
+              </button>
+              <button
+                [eamxPopoverTriggerFor]="documentPopover"
+                [eamxPopoverTriggerData]="{ document }"
+                (eamxPopoverOpened)="onPreview(document)"
+                (eamxPopoverClosed)="image.set(null)"
+              >
+                {{ t('preview-document') }}
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        }
+      </div>
+
+      <mat-paginator
+        [length]="totalCount()"
+        [pageSize]="pageSize()"
+        [pageIndex]="pageIndex()"
+        [pageSizeOptions]="[5, 10, 25, 100]"
+        (page)="onPage($event)"
+      />
+
+      <ng-template #documentPopover let-document>
+        @if (image()) {
+          <div class="d-flex justify-content-center">
+            <img [src]="image()" class="w-100" alt="Attachment" />
+          </div>
+        }
+      </ng-template>
+    </ng-container>
   `,
   selector: 'documents-manager',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -49,9 +84,21 @@ import { DocumentsStore } from './documents.store';
 export class DocumentsManager {
   private readonly documentsStore = inject(DocumentsStore);
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly dialogService = inject(MatDialog);
 
   protected readonly documents = this.documentsStore.documentsQuery;
+  protected readonly totalCount = this.documentsStore.totalCount;
+  protected readonly pageIndex = this.documentsStore.pageIndex;
+  protected readonly pageSize = this.documentsStore.pageSize;
   protected readonly image = signal<SafeUrl | null>(null);
+
+  protected uploadDocument() {
+    this.dialogService
+      .open<UploadDocumentDialog, void, boolean>(UploadDocumentDialog)
+      .afterClosed()
+      .pipe(truthy())
+      .subscribe(() => this.documentsStore.refresh());
+  }
 
   protected onOpen(document: AttachmentDto): void {
     // this.documentsStore.openDocument(document);
@@ -63,5 +110,9 @@ export class DocumentsManager {
       const url = window.URL.createObjectURL(image);
       this.image.set(this.sanitizer.bypassSecurityTrustUrl(url));
     });
+  }
+
+  onPage($event: PageEvent) {
+    this.documentsStore.setPage($event);
   }
 }

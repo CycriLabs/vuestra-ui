@@ -1,4 +1,9 @@
 {
   "dashboard": "Dashboard",
-  "manager": "Documents"
+  "manager": "Documents",
+  "sec-manager": {
+    "upload-document": "Upload Document",
+    "open-document": "Open",
+    "preview-document": "Preview"
+  }
 }
