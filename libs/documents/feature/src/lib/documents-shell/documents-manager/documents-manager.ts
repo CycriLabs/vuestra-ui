@@ -14,6 +14,7 @@ import { AttachmentDto } from '@eam-js/attachments/api';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { PopoverModule } from '@eam-js/components/popover';
 import { SidePanelComponent } from '@eam-js/components/side-panel';
+import { ToastService } from '@eam-js/components/toast';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { UploadDocumentDialog } from '../../upload-document-dialog';
@@ -40,6 +41,8 @@ import { DocumentsStore } from './documents.store';
           <mat-icon>add</mat-icon> {{ t('upload-document') }}
         </button>
       </eamx-heading-actions-portal>
+
+      <div></div>
 
       <div class="d-flex flex-wrap gap-2">
         @for (document of documents.data()?.data || []; track document.id) {
@@ -102,6 +105,7 @@ export class DocumentsManager {
   private readonly documentsStore = inject(DocumentsStore);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly dialogService = inject(MatDialog);
+  private readonly toastService = inject(ToastService);
 
   protected readonly documents = this.documentsStore.documentsQuery;
   protected readonly totalCount = this.documentsStore.totalCount;
@@ -115,7 +119,12 @@ export class DocumentsManager {
       .open<UploadDocumentDialog, void, boolean>(UploadDocumentDialog)
       .afterClosed()
       .pipe(truthy())
-      .subscribe(() => this.documentsStore.refresh());
+      .subscribe(() => {
+        this.toastService.success({
+          message: 'documents.sec-manager.document-upload-success',
+        });
+        this.documentsStore.refresh();
+      });
   }
 
   protected onOpen(document: AttachmentDto): void {

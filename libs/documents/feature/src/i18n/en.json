@@ -4,6 +4,7 @@
   "sec-manager": {
     "upload-document": "Upload Document",
     "open-document": "Open",
-    "preview-document": "Preview"
+    "preview-document": "Preview",
+    "document-upload-success": "Document uploaded successfully"
   }
 }
