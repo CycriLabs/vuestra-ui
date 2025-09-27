@@ -45,6 +45,10 @@ export class DocumentsStore extends Pagination(BaseStore) {
     );
   }
 
+  deselectEntity() {
+    this.queryParamDocumentId.set(null);
+  }
+
   refresh() {
     this.queryClient.invalidateQueries({
       queryKey: DOCUMENTS_KEYS.all(),

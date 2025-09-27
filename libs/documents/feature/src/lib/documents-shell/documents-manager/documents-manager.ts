@@ -86,7 +86,10 @@ import { DocumentsStore } from './documents.store';
         [opened]="!!selectedDocument()"
       >
         @if (selectedDocument(); as document) {
-          <document-details [document]="document" />
+          <document-details
+            [document]="document"
+            (closePanel)="deselectEntity()"
+          />
         }
       </eamx-side-panel>
     </ng-container>
@@ -129,5 +132,9 @@ export class DocumentsManager {
 
   onPage($event: PageEvent) {
     this.documentsStore.setPage($event);
+  }
+
+  deselectEntity() {
+    this.documentsStore.deselectEntity();
   }
 }
