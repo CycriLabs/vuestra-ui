@@ -19,6 +19,11 @@
           {
             "glob": "**/*",
             "input": "apps/eam-js/public"
+          },
+          {
+            "glob": "pdf.worker.min.mjs",
+            "input": "node_modules/pdfjs-dist/build",
+            "output": "assets"
           }
         ],
         "styles": [
