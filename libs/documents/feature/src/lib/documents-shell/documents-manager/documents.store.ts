@@ -23,7 +23,14 @@ export class DocumentsStore extends composeMixins(
     queryKey: DOCUMENTS_KEYS.criteria(this.pageSize(), this.pageIndex()),
     queryFn: () =>
       lastValueFrom(
-        this.service.read({}, { $skip: this.offset(), $top: this.pageSize() })
+        this.service.read(
+          {},
+          {
+            $skip: this.offset(),
+            $top: this.pageSize(),
+            sort: ['created', 'DESC'],
+          }
+        )
       ),
   }));
 
