@@ -1,3 +1,3 @@
-export * from './base';
+export * from './compose';
 export * from './date-range';
 export * from './pagination';

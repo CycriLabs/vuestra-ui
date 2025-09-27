@@ -1,6 +1,6 @@
 import { computed, inject } from '@angular/core';
 import { AttachmentDto } from '@eam-js/attachments/api';
-import { BaseStore, Pagination } from '@eam-js/core/data-access';
+import { composeMixins, Pagination } from '@eam-js/core/data-access';
 import { injectQuery, QueryClient } from '@eam-js/core/http';
 import {
   DOCUMENTS_KEYS,
@@ -9,7 +9,7 @@ import {
 import { linkedQueryParam } from '@eam-js/utilities/inject';
 import { lastValueFrom, Observable } from 'rxjs';
 
-export class DocumentsStore extends Pagination(BaseStore) {
+export class DocumentsStore extends composeMixins(Pagination) {
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(DocumentsApiService);
 

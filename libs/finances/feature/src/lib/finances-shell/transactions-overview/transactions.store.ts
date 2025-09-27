@@ -1,6 +1,6 @@
 import { HttpParams } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
-import { BaseStore, DateRange, Pagination } from '@eam-js/core/data-access';
+import { composeMixins, DateRange, Pagination } from '@eam-js/core/data-access';
 import { injectQuery, QueryClient } from '@eam-js/core/http';
 import { CategoryDto, TransactionDto } from '@eam-js/finances/api';
 import {
@@ -10,7 +10,7 @@ import {
 import { linkedQueryParam } from '@eam-js/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 
-export class TransactionsStore extends Pagination(DateRange(BaseStore)) {
+export class TransactionsStore extends composeMixins(Pagination, DateRange) {
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(TransactionsApiService);
 
