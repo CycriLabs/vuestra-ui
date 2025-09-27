@@ -1,19 +1,23 @@
 import { computed, inject } from '@angular/core';
 import { AttachmentDto } from '@eam-js/attachments/api';
-import { composeMixins, Pagination } from '@eam-js/core/data-access';
+import {
+  composeMixins,
+  Pagination,
+  SelectedEntity,
+} from '@eam-js/core/data-access';
 import { injectQuery, QueryClient } from '@eam-js/core/http';
 import {
   DOCUMENTS_KEYS,
   DocumentsApiService,
 } from '@eam-js/documents/data-access';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
 import { lastValueFrom, Observable } from 'rxjs';
 
-export class DocumentsStore extends composeMixins(Pagination) {
+export class DocumentsStore extends composeMixins(
+  Pagination,
+  SelectedEntity('document')
+) {
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(DocumentsApiService);
-
-  private readonly queryParamDocumentId = linkedQueryParam<string>('document');
 
   readonly documentsQuery = injectQuery(() => ({
     queryKey: DOCUMENTS_KEYS.criteria(this.pageSize(), this.pageIndex()),
@@ -28,7 +32,7 @@ export class DocumentsStore extends composeMixins(Pagination) {
   );
 
   readonly selectedEntity = computed(() => {
-    const id = this.queryParamDocumentId();
+    const id = this.selectedEntityId();
     return id
       ? this.documentsQuery.data()?.data.find(entity => entity.id === id) ||
           null
@@ -37,16 +41,6 @@ export class DocumentsStore extends composeMixins(Pagination) {
 
   loadDocument(document: AttachmentDto): Observable<Blob> {
     return this.service.download(document.id);
-  }
-
-  selectEntity(entity: AttachmentDto) {
-    this.queryParamDocumentId.update(current =>
-      current !== entity.id ? entity.id : null
-    );
-  }
-
-  deselectEntity() {
-    this.queryParamDocumentId.set(null);
   }
 
   refresh() {
