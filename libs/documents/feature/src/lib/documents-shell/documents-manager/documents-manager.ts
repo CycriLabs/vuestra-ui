@@ -42,7 +42,15 @@ import { DocumentsStore } from './documents.store';
         </button>
       </eamx-heading-actions-portal>
 
-      <div></div>
+      <div>
+        <mat-paginator
+          [length]="totalCount()"
+          [pageSize]="pageSize()"
+          [pageIndex]="pageIndex()"
+          [pageSizeOptions]="[5, 10, 25, 100]"
+          (page)="onPage($event)"
+        />
+      </div>
 
       <div class="d-flex flex-wrap gap-2">
         @for (document of documents.data()?.data || []; track document.id) {
@@ -67,22 +75,6 @@ import { DocumentsStore } from './documents.store';
         }
       </div>
 
-      <mat-paginator
-        [length]="totalCount()"
-        [pageSize]="pageSize()"
-        [pageIndex]="pageIndex()"
-        [pageSizeOptions]="[5, 10, 25, 100]"
-        (page)="onPage($event)"
-      />
-
-      <ng-template #documentPopover let-document>
-        @if (image()) {
-          <div class="d-flex justify-content-center">
-            <img [src]="image()" class="w-100" alt="Attachment" />
-          </div>
-        }
-      </ng-template>
-
       <eamx-side-panel
         [width]="1024"
         position="right"
@@ -95,6 +87,14 @@ import { DocumentsStore } from './documents.store';
           />
         }
       </eamx-side-panel>
+
+      <ng-template #documentPopover let-document>
+        @if (image()) {
+          <div class="d-flex justify-content-center">
+            <img [src]="image()" class="w-100" alt="Attachment" />
+          </div>
+        }
+      </ng-template>
     </ng-container>
   `,
   selector: 'documents-manager',

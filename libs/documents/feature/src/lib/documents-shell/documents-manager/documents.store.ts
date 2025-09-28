@@ -5,7 +5,7 @@ import {
   Pagination,
   SelectedEntity,
 } from '@eam-js/core/data-access';
-import { injectQuery, QueryClient } from '@eam-js/core/http';
+import { injectQuery, keepPreviousData, QueryClient } from '@eam-js/core/http';
 import {
   DOCUMENTS_KEYS,
   DocumentsApiService,
@@ -32,6 +32,8 @@ export class DocumentsStore extends composeMixins(
           }
         )
       ),
+    placeholderData: keepPreviousData,
+    staleTime: 1000 * 5,
   }));
 
   readonly totalCount = computed(
