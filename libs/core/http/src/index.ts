@@ -1,6 +1,7 @@
 export {
   injectMutation,
   injectQuery,
+  keepPreviousData,
   QueryClient,
 } from '@tanstack/angular-query-experimental';
 export { ApiUrlBuilder } from './lib/api-url-builder';
