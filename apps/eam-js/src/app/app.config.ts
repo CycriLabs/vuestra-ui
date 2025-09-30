@@ -3,6 +3,7 @@ import {
   EnvironmentProviders,
   isDevMode,
   makeEnvironmentProviders,
+  provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
@@ -44,6 +45,7 @@ if (!prefersReducedMotion) {
 export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
   return makeEnvironmentProviders([
     { provide: ENVIRONMENT_CONFIG, useValue: config },
+    provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     animationsProvider,
     provideLogging({
