@@ -39,6 +39,7 @@ export class DocumentsStore extends composeMixins(
   readonly totalCount = computed(
     () => this.documentsQuery.data()?.meta.totalCount || 0
   );
+  readonly error = computed(() => this.documentsQuery.error()?.message || null);
 
   readonly selectedEntity = computed(() => {
     const id = this.selectedEntityId();

@@ -12,6 +12,7 @@ import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentDto } from '@eam-js/attachments/api';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { NotificationComponent } from '@eam-js/components/notification';
 import { PopoverModule } from '@eam-js/components/popover';
 import { SidePanelComponent } from '@eam-js/components/side-panel';
 import { ToastService } from '@eam-js/components/toast';
@@ -29,6 +30,7 @@ import { DocumentsStore } from './documents.store';
     MatIcon,
     MatPaginator,
     HeadingActionsPortalComponent,
+    NotificationComponent,
     PopoverModule,
     SidePanelComponent,
     TranslocoDirective,
@@ -42,38 +44,44 @@ import { DocumentsStore } from './documents.store';
         </button>
       </eamx-heading-actions-portal>
 
-      <div>
-        <mat-paginator
-          [length]="totalCount()"
-          [pageSize]="pageSize()"
-          [pageIndex]="pageIndex()"
-          [pageSizeOptions]="[5, 10, 25, 100]"
-          (page)="onPage($event)"
-        />
-      </div>
+      @if (documentsError()) {
+        <eamx-notification type="error">
+          {{ documentsError() }}
+        </eamx-notification>
+      } @else {
+        <div>
+          <mat-paginator
+            [length]="totalCount()"
+            [pageSize]="pageSize()"
+            [pageIndex]="pageIndex()"
+            [pageSizeOptions]="[5, 10, 25, 100]"
+            (page)="onPage($event)"
+          />
+        </div>
 
-      <div class="d-flex flex-wrap gap-2">
-        @for (document of documents.data()?.data || []; track document.id) {
-          <mat-card appearance="outlined" [style.width.px]="'200'">
-            <mat-card-content>
-              <div>{{ document.displayName }}</div>
-            </mat-card-content>
-            <mat-card-actions>
-              <button (click)="onOpen(document)">
-                {{ t('open-document') }}
-              </button>
-              <button
-                [eamxPopoverTriggerFor]="documentPopover"
-                [eamxPopoverTriggerData]="{ document }"
-                (eamxPopoverOpened)="onPreview(document)"
-                (eamxPopoverClosed)="image.set(null)"
-              >
-                {{ t('preview-document') }}
-              </button>
-            </mat-card-actions>
-          </mat-card>
-        }
-      </div>
+        <div class="d-flex flex-wrap gap-2">
+          @for (document of documents.data()?.data || []; track document.id) {
+            <mat-card appearance="outlined" [style.width.px]="'200'">
+              <mat-card-content>
+                <div>{{ document.displayName }}</div>
+              </mat-card-content>
+              <mat-card-actions>
+                <button (click)="onOpen(document)">
+                  {{ t('open-document') }}
+                </button>
+                <button
+                  [eamxPopoverTriggerFor]="documentPopover"
+                  [eamxPopoverTriggerData]="{ document }"
+                  (eamxPopoverOpened)="onPreview(document)"
+                  (eamxPopoverClosed)="image.set(null)"
+                >
+                  {{ t('preview-document') }}
+                </button>
+              </mat-card-actions>
+            </mat-card>
+          }
+        </div>
+      }
 
       <eamx-side-panel
         [width]="1024"
@@ -108,6 +116,7 @@ export class DocumentsManager {
   private readonly toastService = inject(ToastService);
 
   protected readonly documents = this.documentsStore.documentsQuery;
+  protected readonly documentsError = this.documentsStore.error;
   protected readonly totalCount = this.documentsStore.totalCount;
   protected readonly pageIndex = this.documentsStore.pageIndex;
   protected readonly pageSize = this.documentsStore.pageSize;
