@@ -9,14 +9,14 @@ import { ChartService } from './chart.service';
       @if (config().enableXGrid) {
         @for (tick of xAxisTicks(); track tick.id) {
           <svg:line
-            [attr.x1]="tick.x"
-            [attr.y1]="config().padding.top"
-            [attr.x2]="tick.x"
-            [attr.y2]="height() - config().padding.bottom"
             stroke="#e0e0e0"
-            stroke-width="1"
             stroke-dasharray="3,3"
-          ></svg:line>
+            stroke-width="1"
+            [attr.x1]="tick.x"
+            [attr.x2]="tick.x"
+            [attr.y1]="config().padding.top"
+            [attr.y2]="height() - config().padding.bottom"
+          />
         }
       }
 
@@ -24,14 +24,14 @@ import { ChartService } from './chart.service';
       @if (config().enableYGrid) {
         @for (tick of yAxisTicks(); track tick.id) {
           <svg:line
-            [attr.x1]="config().padding.left"
-            [attr.y1]="tick.y"
-            [attr.x2]="width() - config().padding.right"
-            [attr.y2]="tick.y"
             stroke="#e0e0e0"
-            stroke-width="1"
             stroke-dasharray="3,3"
-          ></svg:line>
+            stroke-width="1"
+            [attr.x1]="config().padding.left"
+            [attr.x2]="width() - config().padding.right"
+            [attr.y1]="tick.y"
+            [attr.y2]="tick.y"
+          />
         }
       }
     </svg:g>
@@ -39,11 +39,11 @@ import { ChartService } from './chart.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartGridComponent {
-  #chartService = inject(ChartService);
+  private readonly chartService = inject(ChartService);
 
-  config = this.#chartService.config;
-  width = this.#chartService.width;
-  height = this.#chartService.height;
-  xAxisTicks = this.#chartService.xAxisTicks;
-  yAxisTicks = this.#chartService.yAxisTicks;
+  protected readonly config = this.chartService.config;
+  protected readonly width = this.chartService.width;
+  protected readonly height = this.chartService.height;
+  protected readonly xAxisTicks = this.chartService.xAxisTicks;
+  protected readonly yAxisTicks = this.chartService.yAxisTicks;
 }

@@ -1,17 +1,11 @@
 @if (errors().length) {
   <div class="d-flex align-items-center">
-    <button
-      mat-icon-button
-      color="primary"
-      [disabled]="index() === 0"
-      (click)="previous()"
-    >
+    <button mat-icon-button [disabled]="index() === 0" (click)="previous()">
       <mat-icon>navigate_before</mat-icon>
     </button>
     <span>Showing {{ index() + 1 }} of {{ errors().length }}.</span>
     <button
       mat-icon-button
-      color="primary"
       [disabled]="index() === errors().length - 1"
       (click)="next()"
     >
@@ -27,9 +21,7 @@
   <pre class="overflow-auto">{{ error().error.stack }}</pre>
 
   <div class="error-actions">
-    <button mat-raised-button color="primary" (click)="onClearAll()">
-      Clear All
-    </button>
+    <button mat-raised-button (click)="onClearAll()">Clear All</button>
   </div>
 } @else {
   <p>There were no errors recently.</p>

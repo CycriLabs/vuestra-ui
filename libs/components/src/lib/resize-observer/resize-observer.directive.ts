@@ -15,20 +15,22 @@ export interface ResizedEvent {
   selector: '[eamxResizeObserver]',
 })
 export class ResizeObserverDirective implements OnInit, OnDestroy {
-  element = inject(ElementRef);
+  readonly element = inject(ElementRef);
 
-  widthChanged = output<number>();
-  heightChanged = output<number>();
-  resized = output<ResizedEvent>();
+  readonly widthChanged = output<number>();
+  readonly heightChanged = output<number>();
+  readonly resized = output<ResizedEvent>();
 
-  readonly #observer = new ResizeObserver(entries => this.observe(entries));
+  private readonly observer = new ResizeObserver(entries =>
+    this.observe(entries)
+  );
 
   public ngOnInit(): void {
-    this.#observer.observe(this.element.nativeElement);
+    this.observer.observe(this.element.nativeElement);
   }
 
   public ngOnDestroy(): void {
-    this.#observer.disconnect();
+    this.observer.disconnect();
   }
 
   private observe(entries: ResizeObserverEntry[]): void {

@@ -36,6 +36,7 @@ export interface CreateReceiptTransactionDialogData {
 }
 
 @Component({
+  selector: 'create-receipt-transaction-dialog',
   imports: [
     ReactiveFormsModule,
     MatDialogModule,
@@ -49,13 +50,13 @@ export interface CreateReceiptTransactionDialogData {
     <form [formGroup]="formGroup" (ngSubmit)="onCreate()">
       <div mat-dialog-title>Add receipt transaction</div>
 
-      <div mat-dialog-content class="d-flex flex-column gap-2">
+      <div class="d-flex flex-column gap-2" mat-dialog-content>
         <eamx-collection-select
-          placeholder="Account"
           bindLabel="name"
           filterProperty="name"
-          orderByProperty="name"
           formControlName="account"
+          orderByProperty="name"
+          placeholder="Account"
           [dataLoader]="accountLoader"
         />
 
@@ -76,7 +77,6 @@ export interface CreateReceiptTransactionDialogData {
       </div>
     </form>
   `,
-  selector: 'create-receipt-transaction-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateReceiptTransactionDialog {

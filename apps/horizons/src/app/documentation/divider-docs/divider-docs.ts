@@ -15,51 +15,51 @@ import { DemoComponents } from '../../../components/demo-components';
         lists or layouts.
       </demo-description>
 
-      <demo-section title="Basic Usage" id="basic-usage">
+      <demo-section id="basic-usage" title="Basic Usage">
         <eamx-divider
           length="100px"
-          [inset]="inset()"
-          [vertical]="vertical()"
-          [thickness]="thickness()"
-          [opacity]="opacity()"
           [color]="color()"
+          [inset]="inset()"
+          [opacity]="opacity()"
+          [thickness]="thickness()"
+          [vertical]="vertical()"
         />
 
         <ng-template demo-controls>
           <form [formGroup]="options">
             <label>
               Inset:
-              <input type="checkbox" formControlName="inset" />
+              <input formControlName="inset" type="checkbox" />
             </label>
             <label>
               Vertical:
-              <input type="checkbox" formControlName="vertical" />
+              <input formControlName="vertical" type="checkbox" />
             </label>
             <label>
               Thickness:
               <input
-                type="range"
                 formControlName="thickness"
-                min="1"
                 max="10"
+                min="1"
+                type="range"
               />
             </label>
             <label>
               Opacity:
               <input
-                type="range"
                 formControlName="opacity"
-                min="0"
                 max="1"
+                min="0"
                 step="0.1"
+                type="range"
               />
             </label>
             <label>
               Color:
               <input
-                type="text"
                 formControlName="color"
                 placeholder="e.g. red"
+                type="text"
               />
             </label>
           </form>

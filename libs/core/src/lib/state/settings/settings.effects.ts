@@ -27,28 +27,28 @@ import { selectEffectiveTheme, selectIsNightHour } from './settings.selectors';
 
 @Injectable()
 export class SettingsEffects {
-  readonly #actions$ = inject(Actions);
-  readonly #store = inject(Store);
-  readonly #localStorageService = inject(LocalStorageService);
-  readonly #themeManagerService = inject(ThemeManagerService);
-  readonly #styleManager = inject(StyleManager);
-  readonly #transloco = inject(TranslocoService);
-  readonly #currentDateFactory = inject(CURRENT_DATE_FACTORY);
+  private readonly actions$ = inject(Actions);
+  private readonly store = inject(Store);
+  private readonly localStorageService = inject(LocalStorageService);
+  private readonly themeManagerService = inject(ThemeManagerService);
+  private readonly styleManager = inject(StyleManager);
+  private readonly transloco = inject(TranslocoService);
+  private readonly currentDateFactory = inject(CURRENT_DATE_FACTORY);
 
-  loadSettings$ = createEffect(() =>
-    this.#actions$.pipe(
+  readonly loadSettings$ = createEffect(() =>
+    this.actions$.pipe(
       ofType(ROOT_EFFECTS_INIT),
       map(() =>
-        this.#localStorageService.getSavedState<SettingsState>('settings')
+        this.localStorageService.getSavedState<SettingsState>('settings')
       ),
       defined(),
       map(settings => actionReloadSettings({ settings }))
     )
   );
 
-  persistSettings$ = createEffect(
+  readonly persistSettings$ = createEffect(
     () =>
-      this.#actions$.pipe(
+      this.actions$.pipe(
         ofType(
           actionSettingsChangeAutoNightMode,
           actionSettingsChangeTheme,
@@ -56,9 +56,9 @@ export class SettingsEffects {
           actionToggleRtl,
           actionSettingsChangeLanguage
         ),
-        concatLatestFrom(() => this.#store.select(selectSettingsState)),
+        concatLatestFrom(() => this.store.select(selectSettingsState)),
         tap(([, settings]) =>
-          this.#localStorageService.setSavedState<SettingsState>(
+          this.localStorageService.setSavedState<SettingsState>(
             settings,
             'settings'
           )
@@ -67,43 +67,43 @@ export class SettingsEffects {
     { dispatch: false }
   );
 
-  changeTheme$ = createEffect(
+  readonly changeTheme$ = createEffect(
     () =>
-      this.#actions$.pipe(
+      this.actions$.pipe(
         ofType(actionSettingsChangeTheme, actionReloadSettings),
         concatLatestFrom(() => this.getEffectTheme()),
-        tap(([, theme]) => this.#themeManagerService.setTheme(theme))
+        tap(([, theme]) => this.themeManagerService.setTheme(theme))
       ),
     { dispatch: false }
   );
 
-  toggleRtl$ = createEffect(
+  readonly toggleRtl$ = createEffect(
     () =>
-      this.#actions$.pipe(
+      this.actions$.pipe(
         ofType(actionToggleRtl, actionReloadSettings),
-        concatLatestFrom(() => this.#store.select(selectSettingsState)),
-        tap(([, settings]) => this.#styleManager.toggleRtl(settings.rtl))
+        concatLatestFrom(() => this.store.select(selectSettingsState)),
+        tap(([, settings]) => this.styleManager.toggleRtl(settings.rtl))
       ),
     { dispatch: false }
   );
 
-  changeLanguage$ = createEffect(
+  readonly changeLanguage$ = createEffect(
     () =>
-      this.#actions$.pipe(
+      this.actions$.pipe(
         ofType(actionSettingsChangeLanguage, actionReloadSettings),
-        concatLatestFrom(() => this.#store.select(selectSettingsState)),
-        tap(([, settings]) => this.#transloco.setActiveLang(settings.language))
+        concatLatestFrom(() => this.store.select(selectSettingsState)),
+        tap(([, settings]) => this.transloco.setActiveLang(settings.language))
       ),
     { dispatch: false }
   );
 
   private getEffectTheme() {
-    const currentHour = this.#currentDateFactory().getHours();
-    return this.#store
+    const currentHour = this.currentDateFactory().getHours();
+    return this.store
       .select(selectIsNightHour(currentHour))
       .pipe(
         switchMap(isNightHour =>
-          this.#store.select(selectEffectiveTheme(isNightHour))
+          this.store.select(selectEffectiveTheme(isNightHour))
         )
       );
   }

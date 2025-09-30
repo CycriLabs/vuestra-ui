@@ -21,5 +21,5 @@ import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostCardComponent {
-  post = input.required<PostDto>();
+  readonly post = input.required<PostDto>();
 }

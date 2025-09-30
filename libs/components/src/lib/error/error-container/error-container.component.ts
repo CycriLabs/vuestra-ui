@@ -12,22 +12,22 @@ import { MatIconModule } from '@angular/material/icon';
 import { ApplicationError } from '@eam-js/core';
 
 @Component({
-  imports: [DatePipe, MatButtonModule, MatIconModule],
   selector: 'eamx-error-container',
+  imports: [DatePipe, MatButtonModule, MatIconModule],
   templateUrl: './error-container.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-block mb-2' },
 })
 export class ErrorContainerComponent {
-  errors = input<ApplicationError[]>([]);
+  readonly errors = input<ApplicationError[]>([]);
 
-  clearAll = output<void>();
+  readonly clearAll = output<void>();
 
-  index = linkedSignal({
+  readonly index = linkedSignal({
     source: this.errors,
     computation: () => 0,
   });
-  error = computed(() => this.errors()[this.index()]);
+  readonly error = computed(() => this.errors()[this.index()]);
 
   previous() {
     this.index.set(Math.max(0, this.index() - 1));

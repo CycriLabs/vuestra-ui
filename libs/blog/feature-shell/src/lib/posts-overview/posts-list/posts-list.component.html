@@ -1,9 +1,9 @@
 <eamx-view-container
+  [emptyTmp]="emptyTmp"
+  [errorTmp]="errorTmp"
+  [loadingTmp]="loadingTmp"
   [view]="view()"
   [viewTmp]="viewTmp"
-  [emptyTmp]="emptyTmp"
-  [loadingTmp]="loadingTmp"
-  [errorTmp]="errorTmp"
 >
   <ng-template #viewTmp let-v="view">
     <div class="post-masonry">

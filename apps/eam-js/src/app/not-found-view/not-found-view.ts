@@ -4,8 +4,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [RouterLink, MatButtonModule],
   selector: 'not-found',
+  imports: [RouterLink, MatButtonModule],
   template: `
     <div class="d-flex justify-content-center">
       <div class="error-box">
@@ -17,7 +17,7 @@ import { RouterLink } from '@angular/router';
           view.
         </p>
 
-        <button mat-raised-button class="mr-3" routerLink="/">
+        <button class="mr-3" mat-raised-button routerLink="/">
           Take Me Home
         </button>
         <button mat-stroked-button (click)="goBack()">Take Me Back</button>

@@ -3,8 +3,8 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 import { chartRoutes, componentRoutes } from './routes';
 
 @Component({
-  imports: [RouterOutlet, RouterLink],
   selector: 'documentation-shell',
+  imports: [RouterOutlet, RouterLink],
   template: `
     <nav class="sidebar">
       <ul>

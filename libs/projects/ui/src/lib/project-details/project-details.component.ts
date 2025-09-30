@@ -17,6 +17,7 @@ import { ProjectDescriptionComponent } from '../project-description/project-desc
 import { ProjectStatusComponent } from '../project-status/project-status.component';
 
 @Component({
+  selector: 'project-details',
   imports: [
     MatCardModule,
     AttributeListComponent,
@@ -26,15 +27,14 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     ProjectStatusComponent,
     ProjectDescriptionComponent,
   ],
-  selector: 'project-details',
   templateUrl: './project-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectDetailsComponent {
-  project = input.required<ProjectDto | null>();
-  loading = input(false, { transform: booleanAttribute });
+  readonly project = input.required<ProjectDto>();
+  readonly loading = input(false, { transform: booleanAttribute });
 
-  type = computed(() =>
-    this.project()?.type ? ProjectTypeNames[this.project()!.type] || '' : ''
+  protected readonly type = computed(
+    () => ProjectTypeNames[this.project().type] || ''
   );
 }

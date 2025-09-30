@@ -21,9 +21,9 @@ import {
   },
 })
 export class ClickOutsideDirective {
-  public clickOutsideIgnore = input<string[]>([]);
+  readonly clickOutsideIgnore = input<string[]>([]);
 
-  public readonly clickOutside = output<void>();
+  readonly clickOutside = output<void>();
 
   private readonly document = inject(DOCUMENT);
   private readonly elementRef = inject(ElementRef<HTMLElement>);

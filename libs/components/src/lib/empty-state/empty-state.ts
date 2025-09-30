@@ -1,7 +1,6 @@
 /**
  * Empty State Component
  *
- * A flexible empty state component inspired by Vuetify's VEmptyState.
  * Use this component to display empty states with optional media, headlines, titles, text, and actions.
  *
  * @example
@@ -63,16 +62,16 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         <div class="empty-state__media">
           @if (image()) {
             <img
-              [src]="image()"
               [alt]="title() || 'Empty state illustration'"
+              [src]="image()"
               [style.height.px]="mediaSize()"
               [style.width]="'auto'"
             />
           } @else if (icon()) {
             <mat-icon
               [style.font-size.px]="mediaSize()"
-              [style.width.px]="mediaSize()"
               [style.height.px]="mediaSize()"
+              [style.width.px]="mediaSize()"
             >
               {{ icon() }}
             </mat-icon>
@@ -117,8 +116,8 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
           @if (actionText()) {
             <button
               class="empty-state__action-btn"
-              [style.color]="actionColor()"
               [disabled]="disabled()"
+              [style.color]="actionColor()"
               (click)="onActionClick($event)"
             >
               {{ actionText() }}

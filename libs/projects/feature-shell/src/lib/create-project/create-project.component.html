@@ -20,11 +20,11 @@
         <div formGroupName="project">
           <mat-form-field class="w-100">
             <input
-              matInput
               eamxAutofocus
-              type="text"
-              placeholder="Title"
               formControlName="title"
+              matInput
+              placeholder="Title"
+              type="text"
             />
           </mat-form-field>
         </div>
@@ -32,19 +32,19 @@
         <div formGroupName="identifierDefinition">
           <mat-form-field class="w-100">
             <input
-              matInput
-              type="text"
-              placeholder="Issue Pattern"
               formControlName="pattern"
+              matInput
+              placeholder="Issue Pattern"
+              type="text"
             />
           </mat-form-field>
         </div>
 
         <div formGroupName="project">
           <eamx-select
-            placeholder="Type"
-            formControlName="type"
             bindValue="value"
+            formControlName="type"
+            placeholder="Type"
             [items]="typeOptions"
           />
 
@@ -56,8 +56,8 @@
 
         <div class="form--button-container">
           <button
-            tabIndex="-1"
             mat-stroked-button
+            tabIndex="-1"
             [disabled]="loading()"
             (click)="onReset()"
           >

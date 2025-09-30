@@ -20,7 +20,7 @@ ModuleRegistry.registerModules([
 @NgModule({
   imports: [RouterModule, AgGridModule],
   declarations: [LinkComponent, DataGridComponent],
-  exports: [DataGridComponent],
   providers: [DataGridBuilderService],
+  exports: [DataGridComponent],
 })
 export class DataGridModule {}

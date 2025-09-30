@@ -29,6 +29,7 @@ import {
 } from '../../create-account-dialog';
 
 @Component({
+  selector: 'portfolio-management',
   imports: [
     TranslocoDirective,
     MatButton,
@@ -46,7 +47,6 @@ import {
     SkeletonComponent,
   ],
   templateUrl: './portfolio-management.html',
-  selector: 'portfolio-management',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PortfolioManagement {

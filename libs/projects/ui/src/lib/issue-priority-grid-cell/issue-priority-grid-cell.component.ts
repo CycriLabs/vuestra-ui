@@ -7,15 +7,15 @@ import { IssuePriority } from '@eam-js/projects/api';
 import { IssuePriorityComponent } from '../issue-priority/issue-priority.component';
 
 @Component({
-  imports: [IssuePriorityComponent],
   selector: 'issue-priority-grid-cell',
+  imports: [IssuePriorityComponent],
   template: `<issue-priority [priority]="priority()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssuePriorityGridCellComponent
   implements ICellRendererAngularComp
 {
-  priority = signal<IssuePriority>(IssuePriority.NORMAL);
+  protected readonly priority = signal<IssuePriority>(IssuePriority.NORMAL);
 
   agInit(params: ICellRendererParams): void {
     if (params.value) {

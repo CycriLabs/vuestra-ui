@@ -21,7 +21,7 @@ import { map } from 'rxjs';
   selector: 'image-viewer',
   template: `
     <div class="d-flex justify-content-center">
-      <img class="w-100" [src]="image()" [alt]="alt()" />
+      <img class="w-100" [alt]="alt()" [src]="image()" />
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,9 +32,9 @@ export class ImageViewer {
 }
 
 @Component({
-  imports: [PDFEditor],
   selector: 'pdf-viewer',
-  template: ` <pdf-editor [src]="pdf()" class="d-block text-center" /> `,
+  imports: [PDFEditor],
+  template: ` <pdf-editor class="d-block text-center" [src]="pdf()" /> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PdfViewer {

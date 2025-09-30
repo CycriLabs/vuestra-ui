@@ -30,31 +30,31 @@
         </button>
       }
       <eamx-label
-        [label]="transaction().status | transactionStatus"
         [color]="transaction().status | transactionStatus: true"
+        [label]="transaction().status | transactionStatus"
       />
     </div>
 
     <eamx-select
       bindLabel="name"
-      [placeholder]="t('sec-transactions.account')"
-      [ngModel]="selectedAccount()"
       [items]="accounts()"
+      [ngModel]="selectedAccount()"
+      [placeholder]="t('sec-transactions.account')"
     />
 
     <eamx-select
       bindValue="value"
-      [placeholder]="t('sec-transactions.type')"
-      [ngModel]="transaction().type"
       [items]="typeOptions"
+      [ngModel]="transaction().type"
+      [placeholder]="t('sec-transactions.type')"
     />
 
     <eamx-select
-      class="mb-2"
       bindLabel="name"
-      [placeholder]="t('sec-transactions.category')"
-      [ngModel]="transaction().category"
+      class="mb-2"
       [items]="categories()"
+      [ngModel]="transaction().category"
+      [placeholder]="t('sec-transactions.category')"
     />
 
     <mat-form-field class="w-100">
@@ -62,8 +62,8 @@
         {{ t('sec-transactions.description') }}
       </mat-label>
       <input
-        matInput
         disabled="true"
+        matInput
         type="text"
         [value]="transaction().description"
       />
@@ -74,10 +74,10 @@
         {{ t('sec-transactions.amount') }}
       </mat-label>
       <input
-        matInput
         disabled="true"
-        type="number"
+        matInput
         step=".01"
+        type="number"
         [value]="transaction().amount | number: '1.2-2'"
       />
     </mat-form-field>
@@ -85,10 +85,10 @@
     <mat-form-field class="w-100">
       <mat-label>{{ t('sec-transactions.issue-date') }}</mat-label>
       <input
-        matInput
         disabled="true"
-        [value]="transaction().issueDate"
+        matInput
         [matDatepicker]="datepicker"
+        [value]="transaction().issueDate"
       />
       <mat-datepicker #datepicker />
     </mat-form-field>
@@ -102,18 +102,18 @@
 
     @for (item of transactionItems(); track item.id) {
       <eamx-select
-        class="mb-2"
         bindLabel="name"
-        [placeholder]="t('sec-transactions.category')"
-        [ngModel]="item.category"
+        class="mb-2"
         [items]="categories()"
+        [ngModel]="item.category"
+        [placeholder]="t('sec-transactions.category')"
       />
 
       <mat-form-field class="w-100">
         <mat-label>{{ t('sec-transactions.description') }}</mat-label>
         <input
-          matInput
           disabled="true"
+          matInput
           type="text"
           [value]="item.description || ''"
         />
@@ -122,10 +122,10 @@
       <mat-form-field class="w-100">
         <mat-label>{{ t('sec-transactions.amount') }}</mat-label>
         <input
-          matInput
           disabled="true"
-          type="number"
+          matInput
           step=".01"
+          type="number"
           [value]="item.amount | number: '1.2-2'"
         />
       </mat-form-field>
@@ -140,8 +140,8 @@
 
     @if (!attachments.hasValue() || attachments.value().length === 0) {
       <eamx-empty-state
-        [title]="t('sec-transactions.no-attachments')"
         [text]="t('sec-transactions.no-attachments-description')"
+        [title]="t('sec-transactions.no-attachments')"
       >
         <ng-container slot="actions">
           <button mat-mini-fab (click)="attachReceipt()">
@@ -169,7 +169,7 @@
 
     @if (image()) {
       <div class="d-flex justify-content-center">
-        <img [src]="image()" class="w-100" alt="Attachment" />
+        <img alt="Attachment" class="w-100" [src]="image()" />
       </div>
     }
   </div>

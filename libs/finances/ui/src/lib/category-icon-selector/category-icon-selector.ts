@@ -46,8 +46,8 @@ const ICONS = [
 ];
 
 @Component({
-  imports: [Icon],
   selector: 'category-icon-selector',
+  imports: [Icon],
   template: `
     <div class="d-flex flex-wrap gap-1">
       @for (icon of icons; track icon) {

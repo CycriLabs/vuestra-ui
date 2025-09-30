@@ -44,6 +44,7 @@ export interface CreateInstitutionDialogData {
 }
 
 @Component({
+  selector: 'create-institution-dialog',
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
@@ -65,7 +66,7 @@ export interface CreateInstitutionDialogData {
       }}
     </div>
 
-    <div mat-dialog-content class="d-flex flex-column gap-2">
+    <div class="d-flex flex-column gap-2" mat-dialog-content>
       @if (error()) {
         <eamx-notification type="error">
           {{ error() }}
@@ -74,34 +75,34 @@ export interface CreateInstitutionDialogData {
 
       <eamx-avatar
         class="text-center"
-        shortLabel="true"
         shape="circle"
+        shortLabel="true"
         [color]="formGroup.controls.color.value"
         [label]="formGroup.controls.name.value"
       />
 
       <mat-form-field>
         <mat-label>Name</mat-label>
-        <input matInput type="text" formControlName="name" />
+        <input formControlName="name" matInput type="text" />
         <mat-hint> Pick a short name for the institution. </mat-hint>
       </mat-form-field>
 
       <mat-form-field>
         <mat-label>Color</mat-label>
-        <input matInput type="color" formControlName="color" />
+        <input formControlName="color" matInput type="color" />
         <mat-hint> Specify the color of your institution. </mat-hint>
       </mat-form-field>
 
       <eamx-select
-        placeholder="Institution Type"
         bindValue="value"
         formControlName="type"
+        placeholder="Institution Type"
         [items]="typeOptions"
       />
 
       <mat-form-field>
         <mat-label>Icon URL</mat-label>
-        <input matInput type="text" formControlName="iconUrl" />
+        <input formControlName="iconUrl" matInput type="text" />
         <mat-hint> Specify the URL to an icon of the institution. </mat-hint>
       </mat-form-field>
     </div>
@@ -116,7 +117,6 @@ export interface CreateInstitutionDialogData {
       </button>
     </div>
   </form> `,
-  selector: 'create-institution-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateInstitutionDialog {

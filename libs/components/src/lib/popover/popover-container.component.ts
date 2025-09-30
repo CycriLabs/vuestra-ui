@@ -9,27 +9,27 @@ import {
   Component,
   ComponentRef,
   EmbeddedViewRef,
-  ViewChild,
+  viewChild,
 } from '@angular/core';
 
 @Component({
   selector: 'eamx-popover-container',
+  standalone: false,
   templateUrl: 'popover-container.component.html',
   styleUrls: ['popover-container.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'eamx-popover-container',
   },
-  standalone: false,
 })
 export class PopoverContainerComponent extends BasePortalOutlet {
-  @ViewChild(CdkPortalOutlet, { static: true }) portalOutlet!: CdkPortalOutlet;
+  readonly portalOutlet = viewChild.required(CdkPortalOutlet);
 
   attachComponentPortal<T>(portal: ComponentPortal<T>): ComponentRef<T> {
-    return this.portalOutlet.attachComponentPortal(portal);
+    return this.portalOutlet().attachComponentPortal(portal);
   }
 
   attachTemplatePortal<C>(portal: TemplatePortal<C>): EmbeddedViewRef<C> {
-    return this.portalOutlet.attachTemplatePortal(portal);
+    return this.portalOutlet().attachTemplatePortal(portal);
   }
 }

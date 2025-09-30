@@ -6,23 +6,23 @@ import { ErrorService } from '@eam-js/core';
 import { ErrorContainerComponent } from '../error-container/error-container.component';
 
 @Component({
-  imports: [RouterLink, MatButtonModule, ErrorContainerComponent],
   selector: 'eamx-error-view',
+  imports: [RouterLink, MatButtonModule, ErrorContainerComponent],
   templateUrl: './error-view.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'p-3' },
 })
 export class ErrorViewComponent {
-  #errorService = inject(ErrorService);
-  #location = inject(Location);
+  private readonly errorService = inject(ErrorService);
+  private readonly location = inject(Location);
 
-  errors = this.#errorService.errors;
+  errors = this.errorService.errors;
 
   onClearAll() {
-    this.#errorService.clearAll();
+    this.errorService.clearAll();
   }
 
   onGoBack() {
-    this.#location.back();
+    this.location.back();
   }
 }

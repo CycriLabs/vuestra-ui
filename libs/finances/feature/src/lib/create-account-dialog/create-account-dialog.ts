@@ -39,6 +39,7 @@ export interface CreateAccountDialogData {
 }
 
 @Component({
+  selector: 'create-account-dialog',
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
@@ -57,7 +58,7 @@ export interface CreateAccountDialogData {
         {{ mode() === 'CREATE' ? 'Create new account' : 'Update account' }}
       </div>
 
-      <div mat-dialog-content class="d-flex flex-column gap-2">
+      <div class="d-flex flex-column gap-2" mat-dialog-content>
         @if (error()) {
           <eamx-notification type="error">
             {{ error() }}
@@ -66,19 +67,19 @@ export interface CreateAccountDialogData {
 
         <mat-form-field>
           <mat-label>Name</mat-label>
-          <input matInput type="text" formControlName="name" />
+          <input formControlName="name" matInput type="text" />
           <mat-hint> Pick a short name for the account. </mat-hint>
         </mat-form-field>
 
         <mat-form-field>
           <mat-label>Description</mat-label>
-          <input matInput type="text" formControlName="description" />
+          <input formControlName="description" matInput type="text" />
           <mat-hint> Optionally add a description for your account. </mat-hint>
         </mat-form-field>
 
         <mat-form-field>
           <mat-label>Currency</mat-label>
-          <input matInput type="text" formControlName="currency" />
+          <input formControlName="currency" matInput type="text" />
           <mat-hint> Specify the main currency of your account. </mat-hint>
         </mat-form-field>
       </div>
@@ -94,7 +95,6 @@ export interface CreateAccountDialogData {
       </div>
     </form>
   `,
-  selector: 'create-account-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateAccountDialog {

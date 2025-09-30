@@ -35,6 +35,7 @@ import {
 } from '../../replace-category-dialog';
 
 @Component({
+  selector: 'categories-management',
   imports: [
     TranslocoDirective,
     MatButton,
@@ -52,7 +53,6 @@ import {
     SkeletonComponent,
   ],
   templateUrl: './categories-management.html',
-  selector: 'categories-management',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [CategoriesStore],
 })

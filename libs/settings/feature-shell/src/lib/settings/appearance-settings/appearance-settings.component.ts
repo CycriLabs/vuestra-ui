@@ -5,31 +5,31 @@ import { LayoutFormComponent } from './layout-form/layout-form.component';
 import { ThemesFormComponent } from './themes-form/themes-form.component';
 
 @Component({
-  imports: [LayoutFormComponent, ThemesFormComponent],
   selector: 'appearance-settings',
+  imports: [LayoutFormComponent, ThemesFormComponent],
   templateUrl: './appearance-settings.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppearanceSettingsComponent {
-  #settingsFacade = inject(SettingsFacade);
+  private readonly settingsFacade = inject(SettingsFacade);
 
-  settings = toSignal(this.#settingsFacade.settings$, {
+  protected readonly settings = toSignal(this.settingsFacade.settings$, {
     requireSync: true,
   });
 
   onThemeSelect($event: string) {
-    this.#settingsFacade.selectTheme($event);
+    this.settingsFacade.selectTheme($event);
   }
 
   onNightThemeSelect($event: string) {
-    this.#settingsFacade.selectNightTheme($event);
+    this.settingsFacade.selectNightTheme($event);
   }
 
   onAutoNightModeToggle($event: boolean) {
-    this.#settingsFacade.setAutoNightMode($event);
+    this.settingsFacade.setAutoNightMode($event);
   }
 
   onToggleRtl($event: boolean) {
-    this.#settingsFacade.toggleRtl($event);
+    this.settingsFacade.toggleRtl($event);
   }
 }

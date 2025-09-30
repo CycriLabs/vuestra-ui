@@ -2,8 +2,8 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  imports: [DatePipe],
   selector: 'eamx-date-time',
+  imports: [DatePipe],
   template: `{{ date() | date: format() }}`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-block' },

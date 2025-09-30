@@ -4,7 +4,7 @@ import { THEMES } from './themes';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeManagerService {
-  readonly #styleManager = inject(StyleManager);
+  private readonly styleManager = inject(StyleManager);
 
   setTheme(themeName: string) {
     const theme = THEMES.find(currentTheme => currentTheme.name === themeName);
@@ -13,9 +13,9 @@ export class ThemeManagerService {
     }
 
     if (theme.isDefault) {
-      this.#styleManager.removeStyle('theme');
+      this.styleManager.removeStyle('theme');
     } else {
-      this.#styleManager.setStyle('theme', `${theme.name}.css`);
+      this.styleManager.setStyle('theme', `${theme.name}.css`);
     }
   }
 }

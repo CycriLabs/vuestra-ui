@@ -2,9 +2,9 @@ import { computed, signal } from '@angular/core';
 import { GridStackOptions } from 'gridstack';
 
 export class DashboardStore {
-  editMode = signal<boolean>(false);
+  readonly editMode = signal<boolean>(false);
 
-  gridOptions = computed<GridStackOptions>(() => ({
+  readonly gridOptions = computed<GridStackOptions>(() => ({
     margin: 5,
     minRow: 1,
     cellHeight: 70,

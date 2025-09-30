@@ -12,8 +12,8 @@ export interface CreateIssueDialogData {
 }
 
 @Component({
-  imports: [MatDialogModule, CreateIssueComponent],
   selector: 'create-issue-dialog',
+  imports: [MatDialogModule, CreateIssueComponent],
   templateUrl: 'create-issue-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

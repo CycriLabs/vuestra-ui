@@ -5,14 +5,14 @@
 <div class="d-flex align-items-center p-3 gap-3">
   <mat-icon>color_lens</mat-icon>
   <eamx-select
-    class="flex-grow-1"
-    placeholder="Theme"
     bindLabel="displayName"
     bindValue="name"
+    class="flex-grow-1"
+    placeholder="Theme"
     [items]="themes"
     [ngModel]="theme()"
     (ngModelChange)="onThemeSelect($event)"
-  ></eamx-select>
+  />
 </div>
 
 <div class="d-flex align-items-center p-3 gap-3">
@@ -28,12 +28,12 @@
 <div class="d-flex align-items-center p-3 gap-3">
   <mat-icon>color_lens</mat-icon>
   <eamx-select
-    class="flex-grow-1"
-    placeholder="Night Theme"
     bindLabel="displayName"
     bindValue="name"
+    class="flex-grow-1"
+    placeholder="Night Theme"
     [items]="nightThemes"
     [ngModel]="nightTheme()"
     (ngModelChange)="onNightThemeSelect($event)"
-  ></eamx-select>
+  />
 </div>

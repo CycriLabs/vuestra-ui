@@ -20,6 +20,7 @@ import { IssueDetailsComponent } from './issue-details/issue-details.component';
 import { ViewIssueStore } from './view-issue.store';
 
 @Component({
+  selector: 'view-issue',
   imports: [
     RouterModule,
     MatButtonModule,
@@ -35,7 +36,6 @@ import { ViewIssueStore } from './view-issue.store';
     IssueDetailsComponent,
     NotificationComponent,
   ],
-  selector: 'view-issue',
   templateUrl: 'view-issue.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ViewIssueStore],

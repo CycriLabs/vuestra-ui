@@ -3,8 +3,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 
 @Component({
-  imports: [CurrencyPipe, MatCardModule],
   selector: 'transaction-stats',
+  imports: [CurrencyPipe, MatCardModule],
   template: `
     <div class="grid grid-nogutter gap-2 mb-2">
       <div class="col">

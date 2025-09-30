@@ -3,8 +3,8 @@ import { CommentDto } from '@eam-js/comments/api';
 import { CommentItem } from '../comment-item/comment-item';
 
 @Component({
-  imports: [CommentItem],
   selector: 'comment-item-list',
+  imports: [CommentItem],
   template: ` @for (comment of comments(); track comment.id) {
     <comment-item [comment]="comment" />
   }`,

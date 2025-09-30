@@ -4,7 +4,7 @@ import { Translation, TranslocoLoader } from '@jsverse/transloco';
 
 @Injectable({ providedIn: 'root' })
 export class I18nLoader implements TranslocoLoader {
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
   getTranslation(lang: string) {
     return this.http.get<Translation>(`i18n/${lang}.json`);

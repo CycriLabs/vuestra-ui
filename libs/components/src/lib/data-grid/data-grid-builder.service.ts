@@ -91,7 +91,7 @@ export class DataGridBuilderService<T> {
   link<K extends keyof T & string>(
     field: K,
     headerName: string,
-    linkCreator?: (row: any) => string,
+    linkCreator?: (row: T) => string,
     blank?: boolean
   ): ColDef {
     return {

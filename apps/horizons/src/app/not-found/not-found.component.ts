@@ -4,8 +4,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [RouterLink, MatButtonModule],
   selector: 'not-found',
+  imports: [RouterLink, MatButtonModule],
   templateUrl: './not-found.component.html',
   styleUrl: './not-found.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

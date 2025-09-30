@@ -19,16 +19,18 @@ function deriveIcon(type: IssueType): string {
 }
 
 @Component({
-  imports: [MatIcon],
   selector: 'issue-type',
-  template: `<mat-icon [attr.title]="label()" [attr.aria-label]="label()">{{
-    icon()
-  }}</mat-icon>`,
+  imports: [MatIcon],
+  template: `<mat-icon [attr.aria-label]="label()" [attr.title]="label()">
+    {{ icon() }}
+  </mat-icon>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueTypeComponent {
-  type = input.required<IssueType>();
+  readonly type = input.required<IssueType>();
 
-  icon = computed(() => deriveIcon(this.type()));
-  label = computed(() => IssueTypeNames[this.type()] || IssueTypeNames.FEATURE);
+  protected readonly icon = computed(() => deriveIcon(this.type()));
+  protected readonly label = computed(
+    () => IssueTypeNames[this.type()] || IssueTypeNames.FEATURE
+  );
 }

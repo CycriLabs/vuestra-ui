@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [RouterLink],
   selector: 'app-top-bar',
+  imports: [RouterLink],
   template: ` <a routerLink="/">Home</a> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {

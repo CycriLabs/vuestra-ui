@@ -37,22 +37,20 @@ const hideAnimation = animation([
 export type SidePanelPosition = 'left' | 'right' | 'top' | 'bottom';
 
 @Component({
-  imports: [DragDropModule],
   selector: 'eamx-side-panel',
+  imports: [DragDropModule],
   template: `
     @if (opened()) {
       <div class="eamx-side-panel-container position-absolute">
         <div
-          class="resizer"
           cdkDrag
-          (cdkDragMoved)="onDragMoved($event)"
+          class="resizer"
           [class]="locationClass()"
           [style]="resizerStyle()"
+          (cdkDragMoved)="onDragMoved($event)"
         ></div>
         <div
           class="side-panel position-absolute overflow-auto"
-          [class]="locationClass()"
-          [style]="panelStyle()"
           [@state]="{
             value: 'visible',
             params: {
@@ -60,6 +58,8 @@ export type SidePanelPosition = 'left' | 'right' | 'top' | 'bottom';
               transition: transitionOptions(),
             },
           }"
+          [class]="locationClass()"
+          [style]="panelStyle()"
           (@state.start)="onAnimationStart($event)"
         >
           <ng-content />

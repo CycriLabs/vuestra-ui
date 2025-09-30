@@ -15,8 +15,8 @@ export type LabelType =
   | 'error';
 
 @Component({
-  imports: [Icon],
   selector: 'eamx-label',
+  imports: [Icon],
   template: `
     <span [class]="classes()" [style]="styles()">
       @if (prependIcon()) {

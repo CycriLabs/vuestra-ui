@@ -16,6 +16,7 @@ import { SelectComponent } from '@eam-js/components/select';
 import { THEMES } from '@eam-js/core';
 
 @Component({
+  selector: 'themes-form',
   imports: [
     FormsModule,
     MatDividerModule,
@@ -23,21 +24,20 @@ import { THEMES } from '@eam-js/core';
     MatSlideToggleModule,
     SelectComponent,
   ],
-  selector: 'themes-form',
   templateUrl: './themes-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemesFormComponent {
-  theme = input<string | undefined>();
-  nightTheme = input<string | undefined>();
-  autoNightMode = input(false, { transform: booleanAttribute });
+  readonly theme = input<string | undefined>();
+  readonly nightTheme = input<string | undefined>();
+  readonly autoNightMode = input(false, { transform: booleanAttribute });
 
-  selectTheme = output<string>();
-  selectNightTheme = output<string>();
-  toggleAutoNightMode = output<boolean>();
+  readonly selectTheme = output<string>();
+  readonly selectNightTheme = output<string>();
+  readonly toggleAutoNightMode = output<boolean>();
 
-  themes = THEMES;
-  nightThemes = THEMES.filter(theme => theme.isDark);
+  protected readonly themes = THEMES;
+  protected readonly nightThemes = THEMES.filter(theme => theme.isDark);
 
   onThemeSelect($event: string) {
     this.selectTheme.emit($event);

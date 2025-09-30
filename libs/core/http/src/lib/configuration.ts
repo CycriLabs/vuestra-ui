@@ -9,26 +9,26 @@ export const BATCHES_URL = new InjectionToken<string>(
 
 @Injectable()
 export class HttpConfiguration {
-  #apiUrl = '';
-  #batchesUrl = '';
+  private _apiUrl = '';
+  private _batchesUrl = '';
 
-  readonly #API_URL = inject(API_URL, {
+  private readonly API_URL = inject(API_URL, {
     optional: true,
   });
-  readonly #BATCHES_URL = inject(BATCHES_URL, {
+  private readonly BATCHES_URL = inject(BATCHES_URL, {
     optional: true,
   });
 
   constructor() {
-    this.#apiUrl = this.#API_URL ?? '';
-    this.#batchesUrl = this.#BATCHES_URL ?? '';
+    this._apiUrl = this.API_URL ?? '';
+    this._batchesUrl = this.BATCHES_URL ?? '';
   }
 
   get apiUrl() {
-    return this.#apiUrl;
+    return this._apiUrl;
   }
 
   get batchesUrl() {
-    return this.#batchesUrl;
+    return this._batchesUrl;
   }
 }

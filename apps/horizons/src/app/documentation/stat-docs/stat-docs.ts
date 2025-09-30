@@ -15,15 +15,15 @@ import { DemoComponents } from '../../../components/demo-components';
         value.
       </demo-description>
 
-      <demo-section title="Basic Usage" id="basic-usage">
-        <eamx-stat title="Basic Stat" value="100" description="Increased" />
+      <demo-section id="basic-usage" title="Basic Usage">
+        <eamx-stat description="Increased" title="Basic Stat" value="100" />
       </demo-section>
 
-      <demo-section title="With Actions" id="with-actions">
+      <demo-section id="with-actions" title="With Actions">
         <eamx-stat
+          description="Decreased"
           title="Stat with Actions"
           value="200"
-          description="Decreased"
         >
           <ng-template stat-actions>
             <button>Action 1</button>
@@ -32,25 +32,25 @@ import { DemoComponents } from '../../../components/demo-components';
         </eamx-stat>
       </demo-section>
 
-      <demo-section title="Stats" id="stats">
+      <demo-section id="stats" title="Stats">
         <eamx-stats [direction]="direction()">
           <eamx-stat
-            title="Stat 1"
-            value="300"
             description="Stable"
             label="Label 1"
+            title="Stat 1"
+            value="300"
           />
           <eamx-stat
-            title="Stat 2"
-            value="400"
             description="Improved"
             label="Label 2"
+            title="Stat 2"
+            value="400"
           />
           <eamx-stat
-            title="Stat 3"
-            value="500"
             description="Declined"
             label="Label 3"
+            title="Stat 3"
+            value="500"
           />
         </eamx-stats>
 

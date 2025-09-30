@@ -1,8 +1,8 @@
 @if (loggedIn()) {
   <user-avatar
     class="cursor-pointer"
-    [user]="user()"
     [matMenuTriggerFor]="menu"
+    [user]="user()"
   />
 } @else {
   <button mat-icon-button (click)="signIn.emit()">

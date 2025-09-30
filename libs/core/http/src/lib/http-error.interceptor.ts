@@ -12,7 +12,7 @@ import { HttpErrorHandler } from './http-error-handler.service';
 
 @Injectable()
 export class HttpErrorInterceptor implements HttpInterceptor {
-  readonly httpErrorHandler = inject(HttpErrorHandler);
+  private readonly httpErrorHandler = inject(HttpErrorHandler);
 
   intercept(
     request: HttpRequest<unknown>,

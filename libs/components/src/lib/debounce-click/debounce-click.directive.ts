@@ -10,9 +10,9 @@ import { debounceTime, Subject, Subscription } from 'rxjs';
 
 @Directive({ selector: '[eamxDebounceClick]' })
 export class DebounceClickDirective implements OnInit, OnDestroy {
-  debounceTime = input(500);
+  readonly debounceTime = input(500);
 
-  debounceClick = output<MouseEvent>();
+  readonly debounceClick = output<MouseEvent>();
 
   private readonly _clicks$ = new Subject<MouseEvent>();
   private subscription = Subscription.EMPTY;

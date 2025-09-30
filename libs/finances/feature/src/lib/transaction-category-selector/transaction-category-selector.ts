@@ -33,26 +33,26 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
 };
 
 @Component({
+  selector: 'transaction-category-selector',
   imports: [
     CollectionSelectComponent,
     NgOptionTemplateDirective,
     NgLabelTemplateDirective,
     TransactionCategory,
   ],
-  selector: 'transaction-category-selector',
   template: `<eamx-collection-select
-    placeholder="Category"
     bindLabel="name"
     filterProperty="name"
     orderByProperty="name"
-    [multiple]="multiple()"
+    placeholder="Category"
     [dataLoader]="categoryLoader"
+    [multiple]="multiple()"
     (selectedItems)="onSelectedItems($event)"
   >
-    <ng-template ng-label-tmp let-item="item">
+    <ng-template let-item="item" ng-label-tmp>
       <transaction-category [category]="item" />
     </ng-template>
-    <ng-template ng-option-tmp let-item="item">
+    <ng-template let-item="item" ng-option-tmp>
       <transaction-category [category]="item" />
     </ng-template>
   </eamx-collection-select>`,

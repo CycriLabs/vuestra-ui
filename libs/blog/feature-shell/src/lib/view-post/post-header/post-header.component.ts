@@ -18,5 +18,5 @@ import { PostDto } from '@eam-js/blog/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostHeaderComponent {
-  post = input.required<PostDto>();
+  readonly post = input.required<PostDto>();
 }

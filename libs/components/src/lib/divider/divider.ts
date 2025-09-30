@@ -9,10 +9,10 @@ import {
   selector: 'eamx-divider',
   template: `
     <hr
+      [attr.aria-orientation]="ariaOrientation()"
+      [attr.role]="role()"
       [class]="dividerClasses()"
       [style]="dividerStyles()"
-      [attr.role]="role()"
-      [attr.aria-orientation]="ariaOrientation()"
     />
   `,
   styles: `

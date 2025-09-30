@@ -13,9 +13,9 @@ import { RouterLink } from '@angular/router';
       API Documentation
       <a
         class="cursor-pointer"
-        routerLink="."
         fragment="api-reference"
         id="api-reference"
+        routerLink="."
       >
         #
       </a>

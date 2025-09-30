@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 
 // TODO: rework using components from the ui-lib
 @Component({
+  selector: 'welcome-shell',
   template: `
     <div class="welcome-container">
       <header class="welcome-header">
@@ -40,8 +41,8 @@ import { Router } from '@angular/router';
             each component.
           </p>
           <button
-            type="button"
             class="getting-started-button"
+            type="button"
             (click)="navigateToDocumentation()"
           >
             View Documentation

@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  imports: [MatButtonModule],
   selector: 'app-command-bar-links',
+  imports: [MatButtonModule],
   template: ` <div class="grid px-2 flex-grow-1 align-self-start">
     <div class="col-6 d-flex flex-column gap-1">
       <div class="text-uppercase text-muted text-small">Finances</div>

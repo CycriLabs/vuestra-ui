@@ -3,11 +3,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   contentChild,
+  DestroyRef,
   inject,
   OnInit,
   PLATFORM_ID,
   TemplateRef,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { KbdComponent } from '../kbd';
 import { COMMAND, CONTROL, ESCAPE, SEARCH_TRIGGER_KEY } from './keys';
@@ -21,21 +23,21 @@ export const isApple =
     window.navigator.userAgent.includes('Mac'));
 
 @Component({
-  imports: [KbdComponent],
   selector: 'eamx-kbar-button',
+  imports: [KbdComponent],
   template: `
     <button
       class="d-flex align-items-center gap-3 p-2 rounded border-0"
-      type="button"
       title="Search"
+      type="button"
       (click)="toggleDialog($event)"
     >
       <svg
         aria-hidden="true"
-        xmlns="http://www.w3.org/2000/svg"
-        width="16"
-        height="16"
         fill="inherit"
+        height="16"
+        width="16"
+        xmlns="http://www.w3.org/2000/svg"
       >
         <path
           d="M14.583 15.48 9.104 10a4.591 4.591 0 0 1-1.458.844 5.156 5.156 0 0 1-1.771.302c-1.5 0-2.77-.52-3.813-1.563C1.022 8.542.5 7.285.5 5.813c0-1.473.52-2.73 1.563-3.771C3.103 1 4.367.479 5.854.479 7.326.48 8.58 1 9.614 2.042c1.035 1.041 1.553 2.298 1.553 3.77 0 .598-.098 1.174-.292 1.73A5.287 5.287 0 0 1 10 9.104l5.5 5.459-.917.916ZM5.854 9.895c1.125 0 2.083-.4 2.875-1.198a3.95 3.95 0 0 0 1.188-2.885 3.95 3.95 0 0 0-1.188-2.886C7.938 2.13 6.98 1.73 5.854 1.73c-1.139 0-2.107.4-2.906 1.198-.799.799-1.198 1.76-1.198 2.886 0 1.125.4 2.086 1.198 2.885.799.799 1.767 1.198 2.906 1.198Z"
@@ -43,7 +45,7 @@ export const isApple =
       </svg>
       <span class="flex-grow-1 text-start">Search...</span>
       <span [attr.aria-label]="'Open search dialog with ' + searchTitle">
-        <eamx-kbd size="xs" class="mr-1">{{ searchLabel }}</eamx-kbd>
+        <eamx-kbd class="mr-1" size="xs">{{ searchLabel }}</eamx-kbd>
         <eamx-kbd size="xs">{{ searchKey }}</eamx-kbd>
       </span>
     </button>
@@ -90,8 +92,8 @@ export class KbarButtonComponent {
 }
 
 @Component({
-  imports: [NgTemplateOutlet, SearchDialogComponent],
   selector: 'eamx-kbar',
+  imports: [NgTemplateOutlet, SearchDialogComponent],
   template: `
     @defer (when displaySearchDialog(); prefetch on idle) {
       @if (displaySearchDialog()) {
@@ -109,11 +111,13 @@ export class KbarButtonComponent {
   },
 })
 export class KbarComponent implements OnInit {
-  quickLinksTemplate = contentChild<TemplateRef<unknown>>('quickLinks');
+  readonly quickLinksTemplate =
+    contentChild<TemplateRef<unknown>>('quickLinks');
 
-  #router = inject(Router);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
-  displaySearchDialog = inject(IS_SEARCH_DIALOG_OPEN);
+  protected readonly displaySearchDialog = inject(IS_SEARCH_DIALOG_OPEN);
 
   ngOnInit(): void {
     this.closeSearchDialogOnNavigation();
@@ -123,7 +127,7 @@ export class KbarComponent implements OnInit {
     this.displaySearchDialog.set(false);
   }
 
-  private setSearchDialogVisibilityOnKeyPress(event: KeyboardEvent): void {
+  protected setSearchDialogVisibilityOnKeyPress(event: KeyboardEvent): void {
     if (event.key === SEARCH_TRIGGER_KEY && (event.metaKey || event.ctrlKey)) {
       event.preventDefault();
       this.displaySearchDialog.update(display => !display);
@@ -136,6 +140,8 @@ export class KbarComponent implements OnInit {
   }
 
   private closeSearchDialogOnNavigation(): void {
-    this.#router.events.subscribe(() => this.displaySearchDialog.set(false));
+    this.router.events
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.displaySearchDialog.set(false));
   }
 }

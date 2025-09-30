@@ -7,6 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { DebounceClickDirective } from '@eam-js/components/debounce-click';
 
 @Component({
+  selector: 'project-search',
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
@@ -15,12 +16,11 @@ import { DebounceClickDirective } from '@eam-js/components/debounce-click';
     MatInputModule,
     DebounceClickDirective,
   ],
-  selector: 'project-search',
   template: `
     <form class="mb-3 d-flex align-items-center">
       <button
-        mat-icon-button
         eamxDebounceClick
+        mat-icon-button
         type="button"
         (debounceClick)="onRefresh()"
       >
@@ -34,9 +34,9 @@ import { DebounceClickDirective } from '@eam-js/components/debounce-click';
         />
       </mat-form-field>
       <button
-        mat-stroked-button
-        eamxDebounceClick
         class="flex-shrink-0"
+        eamxDebounceClick
+        mat-stroked-button
         type="submit"
         (debounceClick)="onSearch()"
       >
@@ -47,10 +47,12 @@ import { DebounceClickDirective } from '@eam-js/components/debounce-click';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectSearchComponent {
-  searchProjects = output<string>();
-  refresh = output<void>();
+  readonly searchProjects = output<string>();
+  readonly refresh = output<void>();
 
-  searchValue = new FormControl<string>('', { nonNullable: true });
+  protected readonly searchValue = new FormControl<string>('', {
+    nonNullable: true,
+  });
 
   onSearch() {
     this.searchProjects.emit(this.searchValue.value);

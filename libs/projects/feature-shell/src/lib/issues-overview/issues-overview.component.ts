@@ -29,6 +29,7 @@ import { defined, truthy } from '@eam-js/utilities/rxjs';
 import { forkJoin } from 'rxjs';
 
 @Component({
+  selector: 'issues-overview',
   imports: [
     MatButtonModule,
     MatDialogModule,
@@ -38,7 +39,6 @@ import { forkJoin } from 'rxjs';
     HeadingModule,
     PopoverModule,
   ],
-  selector: 'issues-overview',
   templateUrl: 'issues-overview.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-flex flex-column' },

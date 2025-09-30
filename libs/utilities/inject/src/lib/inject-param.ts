@@ -4,7 +4,7 @@ import { CoreFacade } from '@eam-js/core';
 
 export function injectParam<T>(key: string): Signal<T> {
   const coreFacade = inject(CoreFacade);
-  const paramsSignal = toSignal(coreFacade.selectRoutePrams());
+  const paramsSignal = toSignal(coreFacade.selectRouteParams());
   const dataSignal = toSignal(coreFacade.selectRouteData());
 
   return computed(() => {

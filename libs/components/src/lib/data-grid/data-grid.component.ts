@@ -1,7 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
+  input,
   output,
   ViewEncapsulation,
 } from '@angular/core';
@@ -18,25 +18,53 @@ import {
 
 @Component({
   selector: 'eamx-data-grid',
-  templateUrl: 'data-grid.component.html',
-  styleUrls: ['data-grid.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  encapsulation: ViewEncapsulation.None,
-  host: { class: 'd-flex flex-column eamx-data-grid' },
   standalone: false,
+  template: `
+    <ag-grid-angular
+      class="ag-theme-material h-100"
+      [columnDefs]="columnDefs()"
+      [datasource]="datasource()"
+      [getRowId]="getRowId()"
+      [rowData]="rowData()"
+      [rowModelType]="rowModelType()"
+      [rowSelection]="rowSelection()"
+      [theme]="theme"
+      (gridReady)="onGridReady($event)"
+      (selectionChanged)="onSelectionChanged()"
+    />
+  `,
+  styles: [
+    `
+      .eamx-data-grid {
+        height: 100%;
+
+        // Inerhit background color from parent element.
+        // This is important for tables in e.g. dialogs which may have a different
+        // background color compared to the global page background
+        .ag-root-wrapper,
+        .ag-header,
+        .ag-row-even:not(.ag-row-hover):not(.ag-row-selected) {
+          background-color: inherit;
+        }
+      }
+    `,
+  ],
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'd-flex flex-column eamx-data-grid' },
 })
-export class DataGridComponent {
-  @Input() rowModelType: RowModelType = 'clientSide';
-  @Input() columnDefs: ColDef[] | null | undefined = undefined;
-  @Input() rowData: any[] | undefined = undefined;
-  @Input() datasource: IDatasource | undefined = undefined;
-  @Input() rowSelection: RowSelectionOptions | undefined = undefined;
-  @Input() getRowId: GetRowIdFunc | undefined = undefined;
+export class DataGridComponent<T> {
+  readonly rowModelType = input<RowModelType>('clientSide');
+  readonly columnDefs = input<ColDef[] | null | undefined>();
+  readonly rowData = input<T[] | undefined>();
+  readonly datasource = input<IDatasource | undefined>();
+  readonly rowSelection = input<RowSelectionOptions | undefined>();
+  readonly getRowId = input<GetRowIdFunc | undefined>();
 
-  theme = themeBalham;
-  gridReady = output<GridReadyEvent>();
-  selectionChanged = output<any[]>();
+  readonly gridReady = output<GridReadyEvent>();
+  readonly selectionChanged = output<T[]>();
 
+  protected theme = themeBalham;
   private gridApi?: GridApi = undefined;
 
   onGridReady($event: GridReadyEvent) {

@@ -17,6 +17,7 @@ import { ChartZoomComponent } from './chart-zoom.component';
 import { ChartService } from './chart.service';
 
 @Component({
+  selector: 'eamc-chart',
   imports: [
     DatePipe,
     ChartCrosshairComponent,
@@ -24,7 +25,6 @@ import { ChartService } from './chart.service';
     ChartGridComponent,
     ChartZoomComponent,
   ],
-  selector: 'eamc-chart',
   templateUrl: './chart.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ChartService],
@@ -33,21 +33,21 @@ import { ChartService } from './chart.service';
   },
 })
 export class ChartComponent implements OnInit {
+  readonly config = input(DEFAULT_CONFIG, { transform: mergeWithDefault });
+  readonly data = input<ChartData[]>([]);
+  readonly width = input(800);
+  readonly height = input(500);
+
   private readonly chartService = inject(ChartService);
+  private readonly chartSvgElement =
+    viewChild.required<ElementRef<SVGElement>>('chart');
 
-  config = input(DEFAULT_CONFIG, { transform: mergeWithDefault });
-  data = input<ChartData[]>([]);
-  width = input(800);
-  height = input(500);
+  protected readonly xAxisTicks = this.chartService.xAxisTicks;
+  protected readonly yAxisTicks = this.chartService.yAxisTicks;
 
-  xAxisTicks = this.chartService.xAxisTicks;
-  yAxisTicks = this.chartService.yAxisTicks;
-
-  scaledPoints = this.chartService.scaledPoints;
-  pathData = this.chartService.pathData;
-  donutData = this.chartService.donutData;
-
-  chartSvgElement = viewChild.required<ElementRef<SVGElement>>('chart');
+  protected readonly scaledPoints = this.chartService.scaledPoints;
+  protected readonly pathData = this.chartService.pathData;
+  protected readonly donutData = this.chartService.donutData;
 
   ngOnInit() {
     this.chartService.initialize(

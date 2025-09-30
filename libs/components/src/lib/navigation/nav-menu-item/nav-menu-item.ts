@@ -13,12 +13,12 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 import { NavigationNode } from '../models';
 
 @Component({
-  imports: [RouterLink, TranslocoDirective, MatIcon, NavMenuItem],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'eamx-nav-menu-item',
+  imports: [RouterLink, TranslocoDirective, MatIcon, NavMenuItem],
   templateUrl: 'nav-menu-item.html',
   styleUrls: ['nav-menu-item.scss'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-nav-item', '[class.expanded]': 'isLevel1Expanded()' },
 })
 export class NavMenuItem {
@@ -27,28 +27,28 @@ export class NavMenuItem {
   readonly isParentExpanded = input(true, { transform: booleanAttribute });
   readonly selectedNodes = input<NavigationNode[]>([]);
 
-  protected isSelected = linkedSignal({
+  protected readonly isSelected = linkedSignal({
     source: this.selectedNodes,
     computation: () => this.selectedNodes().indexOf(this.node()) !== -1,
   });
-  protected isExpanded = linkedSignal({
+  protected readonly isExpanded = linkedSignal({
     source: this.selectedNodes,
     computation: () => this.isParentExpanded() && this.isSelected(),
   });
-  protected nodeChildren = computed(() =>
+  protected readonly nodeChildren = computed(() =>
     (this.node().children || []).filter(n => !n.hidden)
   );
 
-  protected childrenContainerClasses = computed(() => ({
+  protected readonly childrenContainerClasses = computed(() => ({
     collapsed: !this.isExpanded(),
     expanded: this.isExpanded(),
     selected: this.isSelected(),
   }));
-  protected itemClasses = computed(() => ({
+  protected readonly itemClasses = computed(() => ({
     ['level-' + this.level()]: true,
     ...this.childrenContainerClasses(),
   }));
-  protected isLevel1Expanded = computed(
+  protected readonly isLevel1Expanded = computed(
     () => this.level() === 1 && this.isExpanded()
   );
 

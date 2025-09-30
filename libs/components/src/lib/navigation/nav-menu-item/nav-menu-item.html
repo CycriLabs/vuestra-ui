@@ -14,9 +14,9 @@
   } @else { @if (!node().children) {
   <a
     class="nav-menu-item"
+    [class]="itemClasses()"
     [routerLink]="node().url"
     [title]="t(node().tooltip!)"
-    [class]="itemClasses()"
   >
     {{ t(node().title!) }}
   </a>
@@ -25,9 +25,9 @@
     @if (node().url !== null) {
     <a
       class="nav-menu-item heading"
+      [class]="itemClasses()"
       [routerLink]="node().url"
       [title]="t(node().tooltip!)"
-      [class]="itemClasses()"
       (click)="headerClicked()"
     >
       {{ t(node().title!) }}
@@ -35,11 +35,11 @@
     </a>
     } @if (node().url === null) {
     <button
-      type="button"
       class="nav-menu-item heading"
-      [title]="t(node().tooltip!)"
-      [class]="itemClasses()"
+      type="button"
       [attr.aria-pressed]="isExpanded()"
+      [class]="itemClasses()"
+      [title]="t(node().tooltip!)"
       (click)="headerClicked()"
     >
       {{ t(node().title!) }}
@@ -51,9 +51,9 @@
       @for (node of nodeChildren(); track node.id) {
       <eamx-nav-menu-item
         class="nav-item"
+        [isParentExpanded]="isExpanded()"
         [level]="level() + 1"
         [node]="node"
-        [isParentExpanded]="isExpanded()"
         [selectedNodes]="selectedNodes()"
       />
       }

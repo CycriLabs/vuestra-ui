@@ -8,19 +8,19 @@ import { LabelComponent } from '@eam-js/components/label';
 import { ProjectState, ProjectStateNames } from '@eam-js/projects/api';
 
 @Component({
-  imports: [LabelComponent],
   selector: 'project-status',
+  imports: [LabelComponent],
   template: `<eamx-label [label]="label()" [type]="type()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectStatusComponent {
-  state = input.required({
+  readonly state = input.required({
     transform: (value: ProjectState | undefined) =>
       value ? value : ProjectState.UNKNOWN,
   });
 
-  label = computed(() => ProjectStateNames[this.state()]);
-  type = computed(() =>
+  protected readonly label = computed(() => ProjectStateNames[this.state()]);
+  protected readonly type = computed(() =>
     this.state() === ProjectState.ACTIVE ? 'success' : 'default'
   );
 }

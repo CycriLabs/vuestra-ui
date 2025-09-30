@@ -50,20 +50,20 @@ describe('ClickOutside', () => {
 });
 
 @Component({
+  imports: [ClickOutsideDirective],
   template: `
     <div class="container">
-      <button type="button" id="exampleButton">Click me</button>
-      <button type="button" id="ignoreThisButton">Click me</button>
+      <button id="exampleButton" type="button">Click me</button>
+      <button id="ignoreThisButton" type="button">Click me</button>
       <div
         id="content"
-        (clickOutside)="clickedOutside()"
         [clickOutsideIgnore]="clickOutsideIgnore"
+        (clickOutside)="clickedOutside()"
       >
         Content
       </div>
     </div>
   `,
-  imports: [ClickOutsideDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class ExampleComponent {

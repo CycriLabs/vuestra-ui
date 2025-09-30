@@ -3,14 +3,14 @@ import { Icon } from '@eam-js/components/icon';
 import News from '../../../../public/data/news.json';
 
 @Component({
-  imports: [Icon],
   selector: 'app-news',
+  imports: [Icon],
   template: `
     @if (isNewsActive()) {
       <div class="d-flex justify-content-between align-items-center">
         {{ announcement.content }}
 
-        <a (click)="hideNews()" aria-hidden="true">
+        <a aria-hidden="true" (click)="hideNews()">
           <eamx-icon>close</eamx-icon>
         </a>
       </div>

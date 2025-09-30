@@ -13,15 +13,15 @@ import {
 } from '@angular/material/slide-toggle';
 
 @Component({
-  imports: [FormsModule, MatDivider, MatIcon, MatSlideToggleModule],
   selector: 'layout-form',
+  imports: [FormsModule, MatDivider, MatIcon, MatSlideToggleModule],
   templateUrl: './layout-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LayoutFormComponent {
-  rtl = input.required<boolean>();
+  readonly rtl = input.required<boolean>();
 
-  toggleRtl = output<boolean>();
+  readonly toggleRtl = output<boolean>();
 
   onRtlToggle($event: MatSlideToggleChange) {
     this.toggleRtl.emit($event.checked);

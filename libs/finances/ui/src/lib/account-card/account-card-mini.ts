@@ -5,8 +5,8 @@ import { AccountDto } from '@eam-js/finances/api';
 import { AccountStatus } from '../account-status';
 
 @Component({
-  imports: [RouterLink, AvatarComponent, AccountStatus],
   selector: 'account-card-mini',
+  imports: [RouterLink, AvatarComponent, AccountStatus],
   template: `
     <a
       class="d-flex align-items-center gap-2"

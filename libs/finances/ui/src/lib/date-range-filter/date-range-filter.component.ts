@@ -17,12 +17,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { filter, map } from 'rxjs';
 
 @Component({
-  imports: [ReactiveFormsModule, MatDatepickerModule, MatFormFieldModule],
   selector: 'date-range-filter',
+  imports: [ReactiveFormsModule, MatDatepickerModule, MatFormFieldModule],
   template: ` <mat-form-field>
-    <mat-date-range-input [rangePicker]="picker" [formGroup]="rangeFormGroup">
-      <input matStartDate formControlName="start" placeholder="Start date" />
-      <input matEndDate formControlName="end" placeholder="End date" />
+    <mat-date-range-input [formGroup]="rangeFormGroup" [rangePicker]="picker">
+      <input formControlName="start" matStartDate placeholder="Start date" />
+      <input formControlName="end" matEndDate placeholder="End date" />
     </mat-date-range-input>
     <mat-datepicker-toggle matIconSuffix [for]="picker" />
     <mat-date-range-picker #picker />
@@ -31,10 +31,10 @@ import { filter, map } from 'rxjs';
   providers: [provideDateFnsAdapter()],
 })
 export class DateRangeFilterComponent {
-  start = input<Date>();
-  end = input<Date>();
+  readonly start = input<Date>();
+  readonly end = input<Date>();
 
-  rangeFormGroup = new FormGroup({
+  protected readonly rangeFormGroup = new FormGroup({
     start: new FormControl<Date>(new Date(), {
       validators: Validators.required,
       nonNullable: true,
@@ -45,7 +45,7 @@ export class DateRangeFilterComponent {
     }),
   });
 
-  dateRangeChanged = outputFromObservable(
+  readonly dateRangeChanged = outputFromObservable(
     this.rangeFormGroup.valueChanges.pipe(
       filter(() => this.rangeFormGroup.valid),
       filter(value => value.start != this.start() && value.end != this.end()),

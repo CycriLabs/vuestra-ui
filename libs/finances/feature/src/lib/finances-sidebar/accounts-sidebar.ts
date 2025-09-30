@@ -12,6 +12,7 @@ import { AccountsStore } from '../accounts.store';
 import { CreateAccountDialog } from '../create-account-dialog';
 
 @Component({
+  selector: 'accounts-sidebar',
   imports: [
     TranslocoPipe,
     MatDialogModule,
@@ -23,7 +24,6 @@ import { CreateAccountDialog } from '../create-account-dialog';
     AccountCardMini,
     AccountCardMiniSkeleton,
   ],
-  selector: 'accounts-sidebar',
   template: `
     <div class="d-flex align-items-center gap-2 mb-2">
       <h3 class="m-0">{{ 'finances.portfolio' | transloco }}</h3>

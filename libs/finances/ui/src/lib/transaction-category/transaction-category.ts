@@ -9,11 +9,11 @@ import { translateObjectSignal } from '@eam-js/core/i18n';
 import { CategoryDto } from '@eam-js/finances/api';
 
 @Component({
-  imports: [LabelComponent],
   selector: 'transaction-category',
+  imports: [LabelComponent],
   template: `<eamx-label
-    [label]="translatedLabel()"
     [color]="color()"
+    [label]="translatedLabel()"
     [prependIcon]="icon()"
   />`,
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -31,37 +31,42 @@ function getDefaultColor(index: number): string {
 
 @Injectable()
 export class ChartService {
-  #destroyRef = inject(DestroyRef);
+  private readonly destroyRef = inject(DestroyRef);
 
+  // eslint-disable-next-line @angular-eslint/prefer-signals
   svgChart!: Signal<ElementRef<SVGElement>>;
+  // eslint-disable-next-line @angular-eslint/prefer-signals
   data!: Signal<ChartData[]>;
+  // eslint-disable-next-line @angular-eslint/prefer-signals
   config!: Signal<Required<ChartConfig>>;
+  // eslint-disable-next-line @angular-eslint/prefer-signals
   width!: Signal<number>;
+  // eslint-disable-next-line @angular-eslint/prefer-signals
   height!: Signal<number>;
 
-  chartWidth = computed(
+  readonly chartWidth = computed(
     () =>
       this.width() - this.config().padding.left - this.config().padding.right
   );
-  chartHeight = computed(
+  readonly chartHeight = computed(
     () =>
       this.height() - this.config().padding.top - this.config().padding.bottom
   );
 
-  chartData = computed(() => (this.data() || [{ data: [] }])[0].data);
+  readonly chartData = computed(() => (this.data() || [{ data: [] }])[0].data);
 
-  xValues = computed(() => this.chartData().map(d => d.x));
-  yValues = computed(() => this.chartData().map(d => d.y));
+  readonly xValues = computed(() => this.chartData().map(d => d.x));
+  readonly yValues = computed(() => this.chartData().map(d => d.y));
 
   // TODO: better default values needed
-  xDomain = linkedSignal({
+  readonly xDomain = linkedSignal({
     source: this.xValues,
     computation: () => ({
       min: Math.min(...this.xValues()),
       max: Math.max(...this.xValues()),
     }),
   });
-  yDomain = linkedSignal({
+  readonly yDomain = linkedSignal({
     source: this.yValues,
     computation: () => ({
       min: Math.min(...this.yValues(), 0),
@@ -69,7 +74,7 @@ export class ChartService {
     }),
   });
 
-  scale = computed(() => ({
+  readonly scale = computed(() => ({
     xScale: (x: number): number =>
       this.config().padding.left +
       ((x - this.xDomain().min) / (this.xDomain().max - this.xDomain().min)) *
@@ -91,7 +96,7 @@ export class ChartService {
         (this.yDomain().max - this.yDomain().min),
   }));
 
-  xAxisTicks = computed(() => {
+  readonly xAxisTicks = computed(() => {
     const xAxisTicks = [];
     const xRange = this.xDomain().max - this.xDomain().min;
     const xStep = Math.ceil(xRange / 10);
@@ -109,7 +114,7 @@ export class ChartService {
     }
     return xAxisTicks;
   });
-  yAxisTicks = computed(() => {
+  readonly yAxisTicks = computed(() => {
     const yAxisTicks = [];
     const yRange = this.yDomain().max - this.yDomain().min;
     const yStep = Math.ceil(yRange / 10);
@@ -127,21 +132,21 @@ export class ChartService {
     }
     return yAxisTicks;
   });
-  scaledPoints = computed<ScaledDataPoint[]>(() =>
+  readonly scaledPoints = computed<ScaledDataPoint[]>(() =>
     this.chartData().map(point => ({
       x: this.scale().xScale(point.x),
       y: this.scale().yScale(point.y),
       origin: point,
     }))
   );
-  pathData = computed(() =>
+  readonly pathData = computed(() =>
     this.scaledPoints()
       .map((point, i) => `${i === 0 ? 'M' : 'L'} ${point.x} ${point.y}`)
       .join(' ')
   );
 
   // Donut chart computed properties
-  donutData = computed(() => {
+  readonly donutData = computed(() => {
     if (this.config().type !== 'donut') {
       return [];
     }
@@ -226,16 +231,16 @@ export class ChartService {
     });
   });
 
-  mouseEnter = signal<MouseEvent | null>(null);
-  mouseDown = signal<MouseEvent | null>(null);
-  mouseMove = signal<MouseEvent | null>(null);
-  mouseUp = signal<MouseEvent | null>(null);
-  mouseLeave = signal<MouseEvent | null>(null);
+  readonly mouseEnter = signal<MouseEvent | null>(null);
+  readonly mouseDown = signal<MouseEvent | null>(null);
+  readonly mouseMove = signal<MouseEvent | null>(null);
+  readonly mouseUp = signal<MouseEvent | null>(null);
+  readonly mouseLeave = signal<MouseEvent | null>(null);
 
-  mousePosition = computed(() =>
+  readonly mousePosition = computed(() =>
     this.calculateMouseSvgCoordinates(this.mouseMove())
   );
-  isMouseOverChart = computed(() => {
+  readonly isMouseOverChart = computed(() => {
     const { x, y } = this.mousePosition();
     const padding = this.config().padding;
     if (
@@ -272,19 +277,19 @@ export class ChartService {
     }
 
     fromEvent<MouseEvent>(element, 'mouseenter')
-      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(event => this.mouseEnter.set(event));
     fromEvent<MouseEvent>(element, 'mousedown')
-      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(event => this.mouseDown.set(event));
     fromEvent<MouseEvent>(element, 'mousemove')
-      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(event => this.mouseMove.set(event));
     fromEvent<MouseEvent>(element, 'mouseup')
-      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(event => this.mouseUp.set(event));
     fromEvent<MouseEvent>(element, 'mouseleave')
-      .pipe(takeUntilDestroyed(this.#destroyRef))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(event => this.mouseLeave.set(event));
   }
 

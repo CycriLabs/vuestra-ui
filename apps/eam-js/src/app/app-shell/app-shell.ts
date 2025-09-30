@@ -38,6 +38,7 @@ export const IS_SIDENAV_OPEN = new InjectionToken('[@eam-js] Sidenav Open', {
 const sideBySideWidth = 992;
 
 @Component({
+  selector: 'app-shell',
   imports: [
     RouterModule,
     MatButtonModule,
@@ -51,10 +52,9 @@ const sideBySideWidth = 992;
     SkeletonComponent,
     AppCommandBarLinksComponent,
   ],
-  selector: 'app-shell',
   template: `
     <mat-toolbar class="app-toolbar gap-2">
-      <button mat-button class="hamburger" (click)="onToggleSidenav()">
+      <button class="hamburger" mat-button (click)="onToggleSidenav()">
         <mat-icon class="m-0">menu</mat-icon>
       </button>
 
@@ -92,8 +92,8 @@ const sideBySideWidth = 992;
     >
       <mat-sidenav
         class="app-sidenav border-0"
-        [opened]="isSidenavOpen()"
         [mode]="mode()"
+        [opened]="isSidenavOpen()"
       >
         <eamx-nav-menu class="mt-3 overflow-hidden" />
       </mat-sidenav>

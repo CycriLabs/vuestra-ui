@@ -2,12 +2,11 @@
   <eamx-heading-title>Issues</eamx-heading-title>
   <eamx-breadcrumb />
   <eamx-heading-actions>
-    <button mat-stroked-button color="primary" (click)="onCreate()">
+    <button mat-stroked-button (click)="onCreate()">
       <mat-icon>create</mat-icon> Create
     </button>
     <button
       mat-stroked-button
-      color="primary"
       [disabled]="!selectionCount"
       (click)="onDelete()"
     >
@@ -19,10 +18,10 @@
 
 <eamx-data-grid
   rowModelType="infinite"
-  [rowSelection]="{ mode: 'multiRow', headerCheckbox: false }"
   [columnDefs]="columnDefs"
   [datasource]="datasource"
   [getRowId]="getRowId"
+  [rowSelection]="{ mode: 'multiRow', headerCheckbox: false }"
   (gridReady)="onGridReady($event)"
   (selectionChanged)="onSelectionChanged($event)"
 />

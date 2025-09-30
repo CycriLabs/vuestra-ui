@@ -24,26 +24,26 @@ export interface ScrollToEndEvent {
 }
 
 @Component({
-  imports: [NgTemplateOutlet, NgSelectModule],
   selector: 'eamx-select',
+  imports: [NgTemplateOutlet, NgSelectModule],
   template: `
     <ng-select
       appendTo="body"
       dropdownPosition="auto"
       [bindLabel]="bindLabel()"
       [bindValue]="bindValue()"
-      [items]="items()"
-      [placeholder]="placeholder()"
       [fixedPlaceholder]="fixedPlaceholder()"
-      [virtualScroll]="virtualScroll()"
+      [items]="items()"
       [multiple]="multiple()"
-      (open)="onOpen()"
-      (search)="onSearch($event)"
-      (scrollToEnd)="onScrollToEnd()"
+      [placeholder]="placeholder()"
+      [virtualScroll]="virtualScroll()"
       (change)="onChange($event)"
+      (open)="onOpen()"
+      (scrollToEnd)="onScrollToEnd()"
+      (search)="onSearch($event)"
     >
       @if (labelTemplate()) {
-        <ng-template ng-label-tmp let-item="item">
+        <ng-template let-item="item" ng-label-tmp>
           <ng-template
             [ngTemplateOutlet]="labelTemplate()"
             [ngTemplateOutletContext]="{ item }"
@@ -52,10 +52,10 @@ export interface ScrollToEndEvent {
       }
       @if (optionsTemplate()) {
         <ng-template
-          ng-option-tmp
-          let-item="item"
           let-index="index"
+          let-item="item"
           let-search="searchTerm"
+          ng-option-tmp
         >
           <ng-template
             [ngTemplateOutlet]="optionsTemplate()"
@@ -66,8 +66,8 @@ export interface ScrollToEndEvent {
     </ng-select>
   `,
   styleUrls: ['select.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

@@ -4,12 +4,12 @@ import { UserDto } from '@eam-js/users/api';
 import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
 
 @Component({
-  imports: [MatIconModule, UserAvatarComponent],
   selector: 'user-avatar-info',
+  imports: [MatIconModule, UserAvatarComponent],
   templateUrl: './user-avatar-info.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserAvatarInfoComponent {
-  user = input.required<UserDto | null>();
-  size = input<'s' | 'm' | 'l' | 'xl'>('m');
+  readonly user = input.required<UserDto | null>();
+  readonly size = input<'s' | 'm' | 'l' | 'xl'>('m');
 }

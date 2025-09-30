@@ -1,20 +1,19 @@
 <div mat-dialog-content [style.height.px]="260">
   <div class="text-center">
     <input
-      hidden
       #fileInput
+      hidden
       type="file"
       (change)="onFileInput(fileInput.files)"
     />
 
-    <button mat-raised-button color="primary" (click)="fileInput.click()">
+    <button mat-raised-button (click)="fileInput.click()">
       <mat-icon>add</mat-icon> Browse
     </button>
 
     <button
-      mat-raised-button
       class="ml-3"
-      color="primary"
+      mat-raised-button
       [disabled]="!file"
       (click)="onUpload()"
     >
@@ -27,8 +26,8 @@
       <img
         #preview
         alt="Uploaded avatar preview"
-        width="200"
         height="200"
+        width="200"
         [src]="imageUrl"
       />
     }
@@ -36,7 +35,5 @@
 </div>
 
 <div mat-dialog-actions>
-  <button mat-stroked-button color="primary" (click)="onCancel()">
-    Cancel
-  </button>
+  <button mat-stroked-button (click)="onCancel()">Cancel</button>
 </div>

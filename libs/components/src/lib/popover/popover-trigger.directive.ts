@@ -15,11 +15,11 @@ import { PopoverService } from './popover.service';
 
 @Directive({
   selector: '[eamxPopoverTriggerFor]',
+  standalone: false,
   host: {
     class: 'eamx-popover-trigger',
     '(click)': 'handleClick($event)',
   },
-  standalone: false,
 })
 export class PopoverTriggerDirective implements OnDestroy {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);

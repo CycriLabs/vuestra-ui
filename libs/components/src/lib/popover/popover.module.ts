@@ -8,7 +8,7 @@ import { PopoverService } from './popover.service';
 @NgModule({
   imports: [OverlayModule, PortalModule],
   declarations: [PopoverContainerComponent, PopoverTriggerDirective],
-  exports: [PopoverTriggerDirective],
   providers: [PopoverService],
+  exports: [PopoverTriggerDirective],
 })
 export class PopoverModule {}

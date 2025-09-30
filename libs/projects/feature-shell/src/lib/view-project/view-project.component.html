@@ -16,8 +16,8 @@
     <eamx-heading-actions>
       <button
         *eamxSkeleton="project.isLoading(); type: 'eamx-btn'"
-        mat-stroked-button
         disabled
+        mat-stroked-button
         [routerLink]="['edit']"
       >
         <mat-icon>edit</mat-icon> Edit
@@ -44,15 +44,15 @@
   <div class="d-flex p-3 gap-3">
     <project-details
       class="flex-grow-2"
-      [project]="project.data()!"
       [loading]="project.isLoading()"
+      [project]="project.data()!"
     />
 
     <div class="flex-grow-1">
       <project-issues
+        [error]="issuesError()"
         [issues]="issues()?.data || []"
         [loading]="issuesLoading()"
-        [error]="issuesError()"
       />
     </div>
   </div>

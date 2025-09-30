@@ -9,6 +9,7 @@ import { UserAvatarInfoComponent } from '@eam-js/users/ui';
 import { SettingsMenuComponent } from './settings-menu/settings-menu.component';
 
 @Component({
+  selector: 'settings',
   imports: [
     RouterLink,
     RouterOutlet,
@@ -18,13 +19,13 @@ import { SettingsMenuComponent } from './settings-menu/settings-menu.component';
     UserAvatarInfoComponent,
     SettingsMenuComponent,
   ],
-  selector: 'settings',
   templateUrl: './settings.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsComponent {
-  readonly #authService = inject(AuthService);
+  private readonly authService = inject(AuthService);
 
-  user = this.#authService.user;
-  title = inject(ROUTE_TITLE);
+  readonly title = inject(ROUTE_TITLE);
+
+  readonly user = this.authService.user;
 }

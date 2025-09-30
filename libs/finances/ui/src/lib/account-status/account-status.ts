@@ -9,8 +9,8 @@ import { AccountDto } from '@eam-js/finances/api';
 import { AccountStatusPipe } from './account-status.pipe';
 
 @Component({
-  imports: [BadgeComponent, AccountStatusPipe],
   selector: 'account-status',
+  imports: [BadgeComponent, AccountStatusPipe],
   template: `<eamx-badge [type]="type()">
     {{ account().status | accountStatus }}
   </eamx-badge>`,

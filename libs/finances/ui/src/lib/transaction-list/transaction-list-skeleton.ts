@@ -3,31 +3,31 @@ import { RepeatPipe } from '@eam-js/components/repeat';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 
 @Component({
-  imports: [RepeatPipe, SkeletonComponent],
   selector: 'transaction-list-skeleton',
+  imports: [RepeatPipe, SkeletonComponent],
   template: `
     @for (i of 6 | repeat; track i) {
       <div class="grid">
         <div class="col-6">
           <div class="d-flex align-items-center gap-3">
-            <eamx-skeleton type="circle" size="28px" />
+            <eamx-skeleton size="28px" type="circle" />
 
             <div>
-              <eamx-skeleton className="mb-1" width="40px" height="19px" />
-              <eamx-skeleton width="110px" height="16px" />
+              <eamx-skeleton className="mb-1" height="19px" width="40px" />
+              <eamx-skeleton height="16px" width="110px" />
             </div>
           </div>
         </div>
 
         <div class="col-2">
-          <eamx-skeleton type="eamx-chip" width="120px" height="26px" />
+          <eamx-skeleton height="26px" type="eamx-chip" width="120px" />
         </div>
 
         <div class="col-4 text-end">
           <eamx-skeleton
             className="d-inline-block"
-            width="90px"
             height="28px"
+            width="90px"
           />
         </div>
       </div>

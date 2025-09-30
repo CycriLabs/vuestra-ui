@@ -27,23 +27,23 @@ export type SkeletonTypes =
 export type SkeletonAnimations = 'wave' | 'none';
 
 @Component({
-  imports: [NgClass],
   selector: 'eamx-skeleton',
+  imports: [NgClass],
   template: `<div [ngClass]="classes()" [style]="style()"></div>`,
   styleUrls: [`./skeleton.component.scss`],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkeletonComponent {
-  type = input<SkeletonTypes>('rect');
-  animation = input<SkeletonAnimations>('wave');
-  square = input(false, { transform: booleanAttribute });
-  bordered = input(false, { transform: booleanAttribute });
-  size = input<string | undefined>();
-  width = input<string | undefined>();
-  height = input<string | undefined>();
-  className = input<string | undefined>();
+  readonly type = input<SkeletonTypes>('rect');
+  readonly animation = input<SkeletonAnimations>('wave');
+  readonly square = input(false, { transform: booleanAttribute });
+  readonly bordered = input(false, { transform: booleanAttribute });
+  readonly size = input<string | undefined>();
+  readonly width = input<string | undefined>();
+  readonly height = input<string | undefined>();
+  readonly className = input<string | undefined>();
 
-  style = computed(() => {
+  readonly style = computed(() => {
     const calculatedSize =
       this.size() !== undefined
         ? [this.size(), this.size()]
@@ -54,7 +54,7 @@ export class SkeletonComponent {
     };
   });
 
-  classes = computed(() => {
+  readonly classes = computed(() => {
     return {
       ['eamx-skeleton']: true,
       [`eamx-skeleton--type-${this.type()}`]: true,

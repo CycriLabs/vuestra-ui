@@ -8,7 +8,7 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class ConfirmationService {
-  readonly dialogSvc = inject(MatDialog);
+  private readonly dialogSvc = inject(MatDialog);
 
   open(data: ConfirmationDialogData): Observable<boolean> {
     return this.dialogSvc

@@ -1,4 +1,7 @@
+import angularTemplate from '@angular-eslint/eslint-plugin-template';
+import angularTemplateParser from '@angular-eslint/template-parser';
 import nx from '@nx/eslint-plugin';
+import tsParser from '@typescript-eslint/parser';
 
 export default [
   ...nx.configs['flat/base'],
@@ -107,6 +110,87 @@ export default [
     // Override or add rules here
     rules: {
       'no-console': 'error',
+      'max-lines': [
+        'warn',
+        {
+          max: 300,
+          skipBlankLines: true,
+          skipComments: true,
+        },
+      ],
+    },
+  },
+  {
+    files: ['**/*.html'],
+    languageOptions: {
+      parser: angularTemplateParser,
+    },
+    plugins: {
+      '@angular-eslint/template': angularTemplate,
+    },
+    rules: {
+      '@angular-eslint/template/attributes-order': [
+        'error',
+        {
+          alphabetical: true,
+        },
+      ],
+      '@angular-eslint/template/no-inline-styles': [
+        'warn',
+        {
+          allowBindToStyle: true,
+        },
+      ],
+      '@angular-eslint/template/prefer-self-closing-tags': ['error'],
+      '@angular-eslint/template/prefer-contextual-for-variables': [
+        'error',
+        {
+          allowedAliases: {
+            $even: ['isEven'],
+            $odd: ['isOdd'],
+          },
+        },
+      ],
+      '@angular-eslint/template/prefer-control-flow': ['error'],
+    },
+  },
+  {
+    files: ['**/*.ts'],
+    languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        ecmaVersion: 'latest',
+        sourceType: 'module',
+        project: './tsconfig.base.json',
+      },
+    },
+    plugins: {
+      '@angular-eslint/template': angularTemplate,
+    },
+    processor: '@angular-eslint/template/extract-inline-html',
+    rules: {
+      '@angular-eslint/prefer-inject': ['error'],
+      '@angular-eslint/prefer-signals': ['error'],
+      '@angular-eslint/no-duplicates-in-metadata-arrays': ['error'],
+      '@angular-eslint/no-uncalled-signals': ['error'],
+      '@angular-eslint/prefer-on-push-component-change-detection': ['error'],
+      '@angular-eslint/sort-keys-in-type-decorator': [
+        'error',
+        {
+          Component: [
+            'selector',
+            'imports',
+            'standalone',
+            'templateUrl',
+            'styleUrl',
+            'encapsulation',
+            'changeDetection',
+          ],
+        },
+      ],
+      '@angular-eslint/sort-lifecycle-methods': ['error'],
+      '@angular-eslint/prefer-output-emitter-ref': ['error'],
+      '@angular-eslint/prefer-output-readonly': ['error'],
     },
   },
 ];

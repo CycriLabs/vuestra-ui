@@ -19,6 +19,7 @@ import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { UserDto } from '@eam-js/users/api';
 
 @Component({
+  selector: 'public-profile-form',
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
@@ -27,17 +28,16 @@ import { UserDto } from '@eam-js/users/api';
     MatInputModule,
     LoadingButtonDirective,
   ],
-  selector: 'public-profile-form',
   templateUrl: './public-profile-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublicProfileFormComponent {
-  user = input<UserDto | null>(null);
-  loading = input<boolean>(false);
+  readonly user = input<UserDto | null>(null);
+  readonly loading = input<boolean>(false);
 
-  update = output<Partial<UserDto>>();
+  readonly update = output<Partial<UserDto>>();
 
-  formGroup = new UntypedFormGroup({
+  readonly formGroup = new UntypedFormGroup({
     id: new UntypedFormControl(-1),
     fullName: new UntypedFormControl('', Validators.maxLength(40)),
     location: new UntypedFormControl('', Validators.maxLength(40)),

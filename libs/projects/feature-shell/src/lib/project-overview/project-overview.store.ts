@@ -19,7 +19,7 @@ export class ProjectsStore {
   private readonly projectsApiService = inject(ProjectsApiService);
   private readonly toastService = inject(ToastService);
 
-  searchValue = signal<string>('');
+  readonly searchValue = signal<string>('');
 
   readonly projects = injectQuery(() => ({
     queryKey: PROJECTS_KEYS.search(this.searchValue()),

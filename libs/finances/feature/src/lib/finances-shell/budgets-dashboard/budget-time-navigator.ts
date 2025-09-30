@@ -32,6 +32,7 @@ export const FORMATS = {
 };
 
 @Component({
+  selector: 'budget-time-navigator',
   imports: [
     DatePipe,
     MatIconButton,
@@ -42,7 +43,6 @@ export const FORMATS = {
     MatIcon,
     MatInputModule,
   ],
-  selector: 'budget-time-navigator',
   template: `
     <button mat-icon-button (click)="jumpToPreviousMonth()">
       <mat-icon>chevron_left</mat-icon>
@@ -58,14 +58,14 @@ export const FORMATS = {
     <mat-form-field class="date-display" (click)="picker.open()">
       <input
         matInput
+        [formControl]="currentDateCtrl"
         [matDatepicker]="picker"
         [max]="maxDate"
-        [formControl]="currentDateCtrl"
       />
       <mat-datepicker
         #picker
-        startView="multi-year"
         disabled="false"
+        startView="multi-year"
         (monthSelected)="setMonthAndYear($event, picker)"
       />
     </mat-form-field>

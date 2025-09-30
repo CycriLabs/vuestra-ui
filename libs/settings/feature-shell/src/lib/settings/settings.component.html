@@ -2,22 +2,22 @@
   <eamx-heading-title>{{ title() || 'Settings' }}</eamx-heading-title>
   <eamx-breadcrumb />
   <eamx-heading-actions>
-    <a mat-stroked-button color="primary" [routerLink]="['/users/profiles']">
+    <a mat-stroked-button [routerLink]="['/users/profiles']">
       Go to your personal profile
     </a>
   </eamx-heading-actions>
 </eamx-heading>
 
 <div class="p-3">
-  <user-avatar-info class="d-block p-3" [user]="user()"></user-avatar-info>
+  <user-avatar-info class="d-block p-3" [user]="user()" />
 
   <div class="grid">
-    <div class="col-fixed" style="width: 300px">
-      <settings-menu></settings-menu>
+    <div class="col-fixed" [style.width.px]="300">
+      <settings-menu />
     </div>
 
     <div class="col">
-      <router-outlet></router-outlet>
+      <router-outlet />
     </div>
   </div>
 </div>

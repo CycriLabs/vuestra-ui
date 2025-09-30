@@ -21,5 +21,5 @@ import { PostPreviewComponent } from '../post-preview/post-preview.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostsListComponent {
-  view = input.required<ViewState<PostDto[]>>();
+  readonly view = input.required<ViewState<PostDto[]>>();
 }

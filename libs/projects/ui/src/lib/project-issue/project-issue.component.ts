@@ -6,13 +6,13 @@ import { IssuePriorityComponent } from '../issue-priority/issue-priority.compone
 import { IssueTypeComponent } from '../issue-type/issue-type.component';
 
 @Component({
+  selector: 'project-issue',
   imports: [
     RouterLink,
     TruncatePipe,
     IssuePriorityComponent,
     IssueTypeComponent,
   ],
-  selector: 'project-issue',
   template: `<div class="d-flex align-items-center gap-2">
     <issue-type [type]="issue().type" />
     <div class="d-flex flex-column w-100">
@@ -41,5 +41,5 @@ import { IssueTypeComponent } from '../issue-type/issue-type.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectIssueComponent {
-  issue = input.required<IssueDto>();
+  readonly issue = input.required<IssueDto>();
 }

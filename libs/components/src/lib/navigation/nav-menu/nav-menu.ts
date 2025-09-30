@@ -11,15 +11,15 @@ import { NavMenuItem } from '../nav-menu-item/nav-menu-item';
 import { NavigationFacade } from '../navigation.facade';
 
 @Component({
-  imports: [MatIconModule, SkeletonComponent, NavMenuItem],
   selector: 'eamx-nav-menu',
+  imports: [MatIconModule, SkeletonComponent, NavMenuItem],
   template: `
     @if (loading()) {
       <div class="d-flex flex-column gap-2">
         @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
           <div class="d-flex justify-content-between p-2">
-            <eamx-skeleton width="200px" height="16px" />
-            <eamx-skeleton type="circle" size="16px" />
+            <eamx-skeleton height="16px" width="200px" />
+            <eamx-skeleton size="16px" type="circle" />
           </div>
         }
       </div>
@@ -47,8 +47,8 @@ import { NavigationFacade } from '../navigation.facade';
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-nav-menu' },
 })
 export class NavMenu {

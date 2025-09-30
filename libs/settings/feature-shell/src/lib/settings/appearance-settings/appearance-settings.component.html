@@ -1,9 +1,9 @@
 <themes-form
-  [theme]="settings().theme"
-  [nightTheme]="settings().nightTheme"
   [autoNightMode]="settings().autoNightMode"
-  (selectTheme)="onThemeSelect($event)"
+  [nightTheme]="settings().nightTheme"
+  [theme]="settings().theme"
   (selectNightTheme)="onNightThemeSelect($event)"
+  (selectTheme)="onThemeSelect($event)"
   (toggleAutoNightMode)="onAutoNightModeToggle($event)"
 />
 

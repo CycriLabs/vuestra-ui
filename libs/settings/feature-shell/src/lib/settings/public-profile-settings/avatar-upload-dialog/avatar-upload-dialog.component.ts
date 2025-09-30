@@ -4,7 +4,7 @@ import {
   ElementRef,
   inject,
   signal,
-  ViewChild,
+  viewChild,
 } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
@@ -17,23 +17,21 @@ import { defined } from '@eam-js/utilities/rxjs';
 import { first, switchMap } from 'rxjs';
 
 @Component({
-  imports: [MatButtonModule, MatDialogModule, MatIconModule],
   selector: 'avatar-upload-dialog',
+  imports: [MatButtonModule, MatDialogModule, MatIconModule],
   templateUrl: './avatar-upload-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarUploadDialogComponent {
-  @ViewChild('preview', { read: ElementRef })
-  preview: ElementRef<HTMLImageElement> | null = null;
+  private readonly sanitizer = inject(DomSanitizer);
+  private readonly authService = inject(AuthService);
+  private readonly usersApiService = inject(UsersApiService);
+  private readonly dialogRef = inject(MatDialogRef);
 
-  imageUrl = signal<SafeUrl | null>(null);
-  file: File | null = null;
+  readonly preview = viewChild<ElementRef<HTMLImageElement>>('preview');
 
-  readonly sanitizer = inject(DomSanitizer);
-  readonly authService = inject(AuthService);
-  readonly usersApiService = inject(UsersApiService);
-  readonly dialogRef =
-    inject<MatDialogRef<AvatarUploadDialogComponent>>(MatDialogRef);
+  protected readonly imageUrl = signal<SafeUrl | null>(null);
+  protected file: File | null = null;
 
   onFileInput(fileList: FileList | null) {
     if (fileList?.length === 1) {

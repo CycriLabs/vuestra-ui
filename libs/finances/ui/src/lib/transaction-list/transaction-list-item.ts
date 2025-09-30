@@ -13,6 +13,7 @@ import { TransactionCategory } from '../transaction-category/transaction-categor
 import { TransactionStatusPipe } from '../transaction-status/transaction-status.pipe';
 
 @Component({
+  selector: 'transaction-list-item',
   imports: [
     AvatarComponent,
     DateTimeDisplayComponent,
@@ -21,7 +22,6 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
     TransactionCategory,
     TransactionStatusPipe,
   ],
-  selector: 'transaction-list-item',
   template: `
     <div class="grid">
       <div
@@ -47,8 +47,8 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
 
           @if (transaction().status === 'DRAFT') {
             <eamx-label
-              [label]="transaction().status | transactionStatus"
               [color]="transaction().status | transactionStatus: true"
+              [label]="transaction().status | transactionStatus"
             />
           }
         </div>

@@ -4,8 +4,8 @@ import { AvatarGroupComponent } from '@eam-js/components/avatar-group';
 import { DemoComponents } from '../../../components/demo-components';
 
 @Component({
-  imports: [DemoComponents, AvatarComponent, AvatarGroupComponent],
   selector: 'avatar-group',
+  imports: [DemoComponents, AvatarComponent, AvatarGroupComponent],
   template: `
     <demo-container>
       <demo-title>Avatar Group Component</demo-title>
@@ -14,23 +14,23 @@ import { DemoComponents } from '../../../components/demo-components';
         multiple avatars in a grouped layout with overlapping.
       </demo-description>
 
-      <demo-section title="Basic Usage" id="basic-usage">
+      <demo-section id="basic-usage" title="Basic Usage">
         <eamx-avatar-group>
           <eamx-avatar
-            label="John Doe"
             color="#3b82f6"
+            label="John Doe"
             shape="circle"
             size="m"
           />
           <eamx-avatar
-            label="Jane Smith"
             color="#ef4444"
+            label="Jane Smith"
             shape="circle"
             size="m"
           />
           <eamx-avatar
-            label="Bob Wilson"
             color="#10b981"
+            label="Bob Wilson"
             shape="circle"
             size="m"
           />

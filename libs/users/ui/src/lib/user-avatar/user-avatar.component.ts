@@ -8,23 +8,23 @@ import { AvatarComponent } from '@eam-js/components/avatar';
 import { UserDto } from '@eam-js/users/api';
 
 @Component({
-  imports: [AvatarComponent],
   selector: 'user-avatar',
+  imports: [AvatarComponent],
   templateUrl: './user-avatar.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserAvatarComponent {
-  user = input.required<UserDto | null>();
-  size = input<'s' | 'm' | 'l' | 'xl'>('m');
+  readonly user = input.required<UserDto | null>();
+  readonly size = input<'s' | 'm' | 'l' | 'xl'>('m');
 
   // TODO(Marc): url to avatar must not be static
-  imageUrl = computed(
+  readonly imageUrl = computed(
     () =>
       this.user()?.avatar &&
       `http://localhost:3333/avatars/${this.user()!.avatar}`
   );
-  hasAvatar = computed(() => !!this.user()?.avatar);
-  label = computed(() =>
+  readonly hasAvatar = computed(() => !!this.user()?.avatar);
+  readonly label = computed(() =>
     !this.hasAvatar() ? this.user()?.name?.[0].toUpperCase() : undefined
   );
 }

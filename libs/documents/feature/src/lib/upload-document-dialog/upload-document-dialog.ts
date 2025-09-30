@@ -13,6 +13,7 @@ import { createPayload } from '@eam-js/core/processes';
 import { DocumentsApiService } from '@eam-js/documents/data-access';
 
 @Component({
+  selector: 'upload-document-dialog',
   imports: [MatDialogModule, MatButtonModule, MatIcon, FileUpload],
   template: `
     <div mat-dialog-title>Upload document</div>
@@ -31,7 +32,6 @@ import { DocumentsApiService } from '@eam-js/documents/data-access';
       </button>
     </div>
   `,
-  selector: 'upload-document-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UploadDocumentDialog {

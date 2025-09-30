@@ -9,8 +9,8 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
 import { UserPopoverComponent } from '../user-popover/user-popover.component';
 
 @Component({
-  imports: [PopoverModule, UserAvatarComponent, UserPopoverComponent],
   selector: 'user-avatar-grid-cell',
+  imports: [PopoverModule, UserAvatarComponent, UserPopoverComponent],
   templateUrl: './user-avatar-grid-cell.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-inline-block py-2' },

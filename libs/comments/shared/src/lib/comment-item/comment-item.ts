@@ -39,5 +39,5 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
   },
 })
 export class CommentItem {
-  comment = input.required<CommentDto>();
+  readonly comment = input.required<CommentDto>();
 }

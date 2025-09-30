@@ -35,10 +35,10 @@ export class DemoControls {}
 
       <div
         cdkDrag
-        class="resize-handle"
         cdkDragLockAxis="x"
-        (cdkDragMoved)="onDragMoved($event)"
+        class="resize-handle"
         (cdkDragEnded)="onDragEnded()"
+        (cdkDragMoved)="onDragMoved($event)"
       >
         <div class="resize-indicator"></div>
       </div>

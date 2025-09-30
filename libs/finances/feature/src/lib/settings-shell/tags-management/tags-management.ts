@@ -25,6 +25,7 @@ import { CreateTagDialog, CreateTagDialogData } from '../../create-tag-dialog';
 import { TagsStore } from './tags.store';
 
 @Component({
+  selector: 'tags-management',
   imports: [
     TranslocoDirective,
     MatButton,
@@ -41,7 +42,6 @@ import { TagsStore } from './tags.store';
     SkeletonComponent,
   ],
   templateUrl: './tags-management.html',
-  selector: 'tags-management',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [TagsStore],
 })

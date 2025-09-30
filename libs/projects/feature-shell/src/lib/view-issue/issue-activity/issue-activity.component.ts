@@ -12,6 +12,7 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
 import { ViewIssueStore } from '../view-issue.store';
 
 @Component({
+  selector: 'issue-activity',
   imports: [
     MatCardModule,
     MatTabsModule,
@@ -24,7 +25,6 @@ import { ViewIssueStore } from '../view-issue.store';
     CommentItemList,
     CreateComment,
   ],
-  selector: 'issue-activity',
   templateUrl: './issue-activity.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

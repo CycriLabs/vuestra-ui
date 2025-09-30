@@ -12,15 +12,14 @@ export interface ConfirmationDialogData {
 }
 
 @Component({
-  imports: [MatButtonModule, MatDialogModule],
   selector: 'eamx-confirmation-dialog',
+  imports: [MatButtonModule, MatDialogModule],
   templateUrl: './confirmation-dialog.component.html',
-  styleUrls: ['./confirmation-dialog.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConfirmationDialogComponent {
-  readonly dialogRef = inject(MatDialogRef<ConfirmationDialogComponent>);
-  readonly data = inject<ConfirmationDialogData>(MAT_DIALOG_DATA);
+  private readonly dialogRef = inject(MatDialogRef);
+  private readonly data = inject<ConfirmationDialogData>(MAT_DIALOG_DATA);
 
   cancel() {
     this.dialogRef.close(false);

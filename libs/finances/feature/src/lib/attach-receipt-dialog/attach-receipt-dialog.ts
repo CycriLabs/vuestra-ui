@@ -21,6 +21,7 @@ export interface AttachReceiptDialogData {
 }
 
 @Component({
+  selector: 'attach-receipt-dialog',
   imports: [MatDialogModule, MatButton, FileUpload],
   template: `
     <div mat-dialog-title>Attach a receipt</div>
@@ -39,7 +40,6 @@ export interface AttachReceiptDialogData {
       </div>
     </div>
   `,
-  selector: 'attach-receipt-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AttachReceiptDialog {

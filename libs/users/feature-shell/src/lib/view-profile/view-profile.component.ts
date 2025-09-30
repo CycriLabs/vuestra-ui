@@ -5,8 +5,8 @@ import { UserAvatarInfoComponent } from '@eam-js/users/ui';
 import { ViewProfileStore } from './view-profile.store';
 
 @Component({
-  imports: [BreadcrumbComponent, HeadingModule, UserAvatarInfoComponent],
   selector: 'view-profile',
+  imports: [BreadcrumbComponent, HeadingModule, UserAvatarInfoComponent],
   template: `<eamx-heading>
       <eamx-heading-title>Profile</eamx-heading-title>
       <eamx-breadcrumb />
@@ -14,7 +14,7 @@ import { ViewProfileStore } from './view-profile.store';
 
     @if (user.isSuccess()) {
       <div class="d-flex p-3">
-        <user-avatar-info [user]="user.data()"></user-avatar-info>
+        <user-avatar-info [user]="user.data()" />
       </div>
     } `,
   changeDetection: ChangeDetectionStrategy.OnPush,

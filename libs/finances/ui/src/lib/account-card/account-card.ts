@@ -6,12 +6,12 @@ import { AccountDto } from '@eam-js/finances/api';
 import { AccountStatus } from '../account-status';
 
 @Component({
-  imports: [RouterLink, MatCardModule, TranslocoDirective, AccountStatus],
   selector: 'account-card',
+  imports: [RouterLink, MatCardModule, TranslocoDirective, AccountStatus],
   template: `<ng-container *transloco="let t; prefix: 'finances'">
     <mat-card
-      class="w-100 cursor-pointer"
       appearance="outlined"
+      class="w-100 cursor-pointer"
       [routerLink]="['/finances', 'accounts', account().id]"
     >
       <mat-card-header>

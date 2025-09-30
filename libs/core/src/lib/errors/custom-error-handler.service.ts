@@ -6,16 +6,16 @@ import { ErrorService } from './error.service';
 
 @Injectable()
 export class CustomErrorHandler implements ErrorHandler {
-  readonly #router = inject(Router);
-  readonly #errorService = inject(ErrorService);
+  private readonly router = inject(Router);
+  private readonly errorService = inject(ErrorService);
 
   handleError(error: Error | HttpErrorResponse | HttpError): void {
     if (
       !(error instanceof HttpErrorResponse) &&
       !(error instanceof HttpError)
     ) {
-      this.#errorService.log(error);
-      this.#router.navigate(['error']);
+      this.errorService.log(error);
+      this.router.navigate(['error']);
     }
 
     // eslint-disable-next-line no-console

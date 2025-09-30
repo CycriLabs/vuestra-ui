@@ -15,6 +15,7 @@ import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
 import { IssuePriorityComponent } from '@eam-js/projects/ui';
 
 @Component({
+  selector: 'issue-details',
   imports: [
     MatCardModule,
     AttributeComponent,
@@ -22,7 +23,6 @@ import { IssuePriorityComponent } from '@eam-js/projects/ui';
     SkeletonDirective,
     IssuePriorityComponent,
   ],
-  selector: 'issue-details',
   template: `
     <mat-card>
       <mat-card-header>
@@ -53,8 +53,8 @@ import { IssuePriorityComponent } from '@eam-js/projects/ui';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueDetailsComponent {
-  issue = input.required<IssueDto>();
-  loading = input(false, { transform: booleanAttribute });
+  readonly issue = input.required<IssueDto>();
+  readonly loading = input(false, { transform: booleanAttribute });
 
-  type = computed(() => IssueTypeNames[this.issue().type] || '');
+  readonly type = computed(() => IssueTypeNames[this.issue().type] || '');
 }

@@ -30,6 +30,7 @@ import { TransactionsFilterBar } from './transactions-filter-bar';
 import { TransactionsStore } from './transactions.store';
 
 @Component({
+  selector: 'transactions-overview',
   imports: [
     TranslocoDirective,
     MatButton,
@@ -50,10 +51,10 @@ import { TransactionsStore } from './transactions.store';
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button mat-icon-button disabled>
+        <button disabled mat-icon-button>
           <mat-icon>more_horiz</mat-icon>
         </button>
-        <button mat-stroked-button disabled>
+        <button disabled mat-stroked-button>
           <mat-icon>add</mat-icon> {{ t('sec-transactions.import') }}
         </button>
         <button mat-flat-button (click)="addTransaction()">
@@ -68,8 +69,8 @@ import { TransactionsStore } from './transactions.store';
       </eamx-heading-actions-portal>
 
       <transaction-stats
-        [debit]="3000.0"
         [credit]="2430.0"
+        [debit]="3000.0"
         [totalCount]="totalCount()"
       />
 
@@ -83,11 +84,11 @@ import { TransactionsStore } from './transactions.store';
             <transactions-filter-bar />
 
             <transaction-list
-              [transactions]="transactions()"
-              [total]="totalCount()"
+              [loading]="transactionsLoading()"
               [pageIndex]="pageIndex()"
               [pageSize]="pageSize()"
-              [loading]="transactionsLoading()"
+              [total]="totalCount()"
+              [transactions]="transactions()"
               (page)="onPage($event)"
               (selectTransaction)="selectTransaction($event)"
             />
@@ -114,7 +115,6 @@ import { TransactionsStore } from './transactions.store';
       }
     </ng-container>
   `,
-  selector: 'transactions-overview',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [TransactionsStore],
 })

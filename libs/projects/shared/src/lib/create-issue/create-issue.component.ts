@@ -41,6 +41,7 @@ import {
 import { indicate } from '@eam-js/utilities/rxjs';
 
 @Component({
+  selector: 'create-issue',
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
@@ -52,28 +53,27 @@ import { indicate } from '@eam-js/utilities/rxjs';
     SelectComponent,
     TextEditorComponent,
   ],
-  selector: 'create-issue',
   templateUrl: 'create-issue.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateIssueComponent {
-  #projectsApiService = inject(ProjectsApiService);
-  #projectIssuesApiService = inject(ProjectIssuesApiService);
-  #toastService = inject(ToastService);
+  readonly project = input<ProjectDto | null>(null);
 
-  project = input<ProjectDto | null>(null);
-
-  created = output<IssueDto>();
+  readonly created = output<IssueDto>();
   // TODO: rename output
   // eslint-disable-next-line @angular-eslint/no-output-native
-  cancel = output<void>();
+  readonly cancel = output<void>();
 
-  loading = signal(false);
+  private readonly projectsApiService = inject(ProjectsApiService);
+  private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
+  private readonly toastService = inject(ToastService);
 
-  projectLoader: DataLoader<ProjectDto> = params =>
-    this.#projectsApiService.read(params);
+  readonly loading = signal(false);
 
-  formGroup = new FormGroup({
+  protected readonly projectLoader: DataLoader<ProjectDto> = params =>
+    this.projectsApiService.read(params);
+
+  protected readonly formGroup = new FormGroup({
     project: new FormControl<ProjectDto | null>(null, {
       validators: Validators.required,
     }),
@@ -94,14 +94,16 @@ export class CreateIssueComponent {
       validators: Validators.required,
     }),
   });
-  typeOptions = Object.values(IssueType).map(type => ({
+  protected readonly typeOptions = Object.values(IssueType).map(type => ({
     value: type,
     label: IssueTypeNames[type],
   }));
-  priorityOptions = Object.values(IssuePriority).map(priority => ({
-    value: priority,
-    label: IssuePriorityNames[priority],
-  }));
+  protected readonly priorityOptions = Object.values(IssuePriority).map(
+    priority => ({
+      value: priority,
+      label: IssuePriorityNames[priority],
+    })
+  );
 
   constructor() {
     effect(() => {
@@ -116,13 +118,13 @@ export class CreateIssueComponent {
     }
 
     const { project, ...payload } = this.formGroup.getRawValue();
-    this.#projectIssuesApiService
+    this.projectIssuesApiService
       .create(project!.slug, createPayload(payload))
       .pipe(indicate(loading => this.loading.set(loading)))
       .subscribe({
         next: result => this.created.emit(result),
         error: (err: Error) =>
-          this.#toastService.error({ message: err.message }),
+          this.toastService.error({ message: err.message }),
       });
   }
 

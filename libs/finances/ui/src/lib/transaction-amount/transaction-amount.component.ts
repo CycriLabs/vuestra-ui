@@ -9,8 +9,8 @@ import { MatIcon } from '@angular/material/icon';
 import { TransactionDto } from '@eam-js/finances/api';
 
 @Component({
-  imports: [CurrencyPipe, MatIcon],
   selector: 'transaction-amount',
+  imports: [CurrencyPipe, MatIcon],
   template: ` <span
     class="d-inline-flex align-items-center"
     [class]="trendClass()"
@@ -21,13 +21,13 @@ import { TransactionDto } from '@eam-js/finances/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TransactionAmountComponent {
-  transaction = input.required<TransactionDto>();
-  currency = input<string>('€');
+  readonly transaction = input.required<TransactionDto>();
+  readonly currency = input<string>('€');
 
-  trendClass = computed(() =>
+  protected readonly trendClass = computed(() =>
     this.transaction().amount > 0 ? 'mat-text-positive' : 'mat-text-negative'
   );
-  trendIcon = computed(() =>
+  protected readonly trendIcon = computed(() =>
     this.transaction().amount > 0 ? 'arrow_upwards' : 'arrow_downwards'
   );
 }

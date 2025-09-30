@@ -1,4 +1,11 @@
-import { Component, ElementRef, input, output, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  input,
+  output,
+  viewChild,
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -7,6 +14,7 @@ import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationComponent } from '@eam-js/components/notification';
 
 @Component({
+  selector: 'create-comment',
   imports: [
     MatButtonModule,
     MatFormFieldModule,
@@ -14,10 +22,9 @@ import { NotificationComponent } from '@eam-js/components/notification';
     LoadingButtonDirective,
     NotificationComponent,
   ],
-  selector: 'create-comment',
   template: `@if (error()) {
-      <eamx-notification type="error" class="mb-3">
-        <div (click)="onReset()" aria-hidden="true">
+      <eamx-notification class="mb-3" type="error">
+        <div aria-hidden="true" (click)="onReset()">
           {{ error() }}
         </div>
       </eamx-notification>
@@ -41,6 +48,7 @@ import { NotificationComponent } from '@eam-js/components/notification';
         Comment
       </button>
     </div>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateComment {
   readonly businessIdentifier = input.required<string>();

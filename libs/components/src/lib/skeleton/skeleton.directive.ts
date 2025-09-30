@@ -13,14 +13,16 @@ const random = (min: number, max: number) =>
 
 @Directive({ selector: '[eamxSkeleton]' })
 export class SkeletonDirective {
-  loading = input<boolean | null>(false, { alias: 'eamxSkeleton' });
-  repeat = input(1, { alias: 'eamxSkeletonRepeat' });
-  type = input<SkeletonTypes>('rect', { alias: 'eamxSkeletonType' });
-  width = input<string | undefined>(undefined, { alias: 'eamxSkeletonWidth' });
-  height = input<string | undefined>(undefined, {
+  readonly loading = input<boolean | null>(false, { alias: 'eamxSkeleton' });
+  readonly repeat = input(1, { alias: 'eamxSkeletonRepeat' });
+  readonly type = input<SkeletonTypes>('rect', { alias: 'eamxSkeletonType' });
+  readonly width = input<string | undefined>(undefined, {
+    alias: 'eamxSkeletonWidth',
+  });
+  readonly height = input<string | undefined>(undefined, {
     alias: 'eamxSkeletonHeight',
   });
-  className = input<string | undefined>(undefined, {
+  readonly className = input<string | undefined>(undefined, {
     alias: 'eamxSkeletonClassName',
   });
 

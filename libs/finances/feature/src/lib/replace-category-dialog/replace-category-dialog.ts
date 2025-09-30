@@ -33,6 +33,7 @@ export interface ReplaceCategoryDialogData {
 }
 
 @Component({
+  selector: 'replace-category-dialog',
   imports: [
     ReactiveFormsModule,
     MatButton,
@@ -47,7 +48,7 @@ export interface ReplaceCategoryDialogData {
     <form [formGroup]="formGroup" (ngSubmit)="onExecute()">
       <div mat-dialog-title>Replace category</div>
 
-      <div mat-dialog-content class="d-flex flex-column gap-2">
+      <div class="d-flex flex-column gap-2" mat-dialog-content>
         @if (error()) {
           <eamx-notification type="error">
             {{ error() }}
@@ -63,8 +64,8 @@ export interface ReplaceCategoryDialogData {
         <transaction-category class="text-center" [category]="data.entity" />
 
         <transaction-category-selector
-          multiple="false"
           formControlName="newCategory"
+          multiple="false"
         />
       </div>
 
@@ -78,7 +79,6 @@ export interface ReplaceCategoryDialogData {
       </div>
     </form>
   `,
-  selector: 'replace-category-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReplaceCategoryDialog {

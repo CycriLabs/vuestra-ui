@@ -17,6 +17,7 @@ import { IssueDto } from '@eam-js/projects/api';
 import { ProjectIssueComponent } from '../project-issue/project-issue.component';
 
 @Component({
+  selector: 'project-issues',
   imports: [
     MatDivider,
     NotificationComponent,
@@ -24,19 +25,18 @@ import { ProjectIssueComponent } from '../project-issue/project-issue.component'
     ViewContainerComponent,
     ProjectIssueComponent,
   ],
-  selector: 'project-issues',
   template: `<h4>Recent Issues</h4>
     <eamx-view-container
+      [emptyTmp]="emptyTmp"
+      [errorTmp]="errorTmp"
+      [loadingTmp]="loadingTmp"
       [view]="view()"
       [viewTmp]="viewTmp"
-      [emptyTmp]="emptyTmp"
-      [loadingTmp]="loadingTmp"
-      [errorTmp]="errorTmp"
     >
       <ng-template #viewTmp let-v="view">
-        @for (issue of v.data; track issue.businessId; let last = $last) {
+        @for (issue of v.data; track issue.businessId) {
           <project-issue [issue]="issue" />
-          @if (!last) {
+          @if (!$last) {
             <mat-divider class="my-2 divider" />
           }
         }
@@ -59,11 +59,11 @@ import { ProjectIssueComponent } from '../project-issue/project-issue.component'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectIssuesComponent {
-  issues = input.required<IssueDto[]>();
-  loading = input(false, { transform: booleanAttribute });
-  error = input<HttpError | undefined>(undefined);
+  readonly issues = input.required<IssueDto[]>();
+  readonly loading = input(false, { transform: booleanAttribute });
+  readonly error = input<HttpError | undefined>(undefined);
 
-  view = computed<ViewState<IssueDto[]>>(() => ({
+  protected readonly view = computed<ViewState<IssueDto[]>>(() => ({
     data: this.issues(),
     loading: this.loading(),
     loaded: !this.loading(),

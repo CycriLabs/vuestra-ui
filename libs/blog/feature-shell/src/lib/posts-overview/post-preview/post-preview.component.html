@@ -3,7 +3,7 @@
     <eamx-avatar
       mat-card-avatar
       shape="circle"
-      [size]="'l'"
+      size="l"
       [label]="(post().creator[0] | uppercase) || undefined"
     />
     <mat-card-title>
@@ -13,7 +13,7 @@
   </mat-card-header>
 
   @if (post().image) {
-    <img mat-card-image [src]="post().image" [alt]="post().title" />
+    <img mat-card-image [alt]="post().title" [src]="post().image" />
   }
 
   <mat-card-content>
@@ -21,7 +21,7 @@
   </mat-card-content>
 
   <mat-card-actions align="end">
-    <button mat-button disabled>LIKE</button>
-    <button mat-button disabled>SHARE</button>
+    <button disabled mat-button>LIKE</button>
+    <button disabled mat-button>SHARE</button>
   </mat-card-actions>
 </mat-card>

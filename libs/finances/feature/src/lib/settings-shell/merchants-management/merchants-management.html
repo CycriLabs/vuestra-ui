@@ -16,8 +16,8 @@
       @if (entities().length === 0) {
       <eamx-empty-state
         icon="point_of_sale"
-        [title]="t('sec-settings.no-merchants')"
         [text]="t('sec-settings.no-merchants-description')"
+        [title]="t('sec-settings.no-merchants')"
       >
         <div class="d-flex gap-2" slot="actions">
           <button mat-stroked-button (click)="onCreate()">
@@ -26,13 +26,12 @@
           </button>
         </div>
       </eamx-empty-state>
-      } @else { @for (merchant of entities(); track merchant.id; let last =
-      $last) {
+      } @else { @for (merchant of entities(); track merchant.id) {
       <div class="d-flex justify-content-between align-items-center">
         <div>
           <eamx-avatar
-            shortLabel="true"
             shape="circle"
+            shortLabel="true"
             [color]="merchant.color"
             [label]="merchant.name"
           />
@@ -44,7 +43,7 @@
         </button>
       </div>
 
-      @if (!last) {
+      @if (!$last) {
       <mat-divider class="my-2 divider" />
       } } }
     </mat-card-content>
@@ -52,13 +51,13 @@
   } @else if (query.isLoading()) {
   <mat-card appearance="outlined">
     <mat-card-content>
-      @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i; let last = $last) {
+      @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
       <div class="d-flex justify-content-between align-items-center">
-        <eamx-skeleton type="eamx-badge" width="200px" height="26px" />
-        <eamx-skeleton type="circle" size="40px" />
+        <eamx-skeleton height="26px" type="eamx-badge" width="200px" />
+        <eamx-skeleton size="40px" type="circle" />
       </div>
 
-      @if (!last) {
+      @if (!$last) {
       <mat-divider class="my-2 divider" />
       } }
     </mat-card-content>

@@ -4,8 +4,8 @@ import { MatListModule } from '@angular/material/list';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [RouterLink, MatIcon, MatListModule],
   selector: 'settings-menu',
+  imports: [RouterLink, MatIcon, MatListModule],
   templateUrl: './settings-menu.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

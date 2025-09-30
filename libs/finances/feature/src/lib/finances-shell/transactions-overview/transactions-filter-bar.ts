@@ -22,6 +22,7 @@ import { TransactionsFilterPanel } from './transactions-filter-panel';
 import { TransactionsStore } from './transactions.store';
 
 @Component({
+  selector: 'transactions-filter-bar',
   imports: [
     ReactiveFormsModule,
     MatFabButton,
@@ -48,7 +49,6 @@ import { TransactionsStore } from './transactions.store';
       </div>
     </ng-container>
   `,
-  selector: 'transactions-filter-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TransactionsFilterBar {

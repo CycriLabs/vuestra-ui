@@ -19,6 +19,7 @@ import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectStatusComponent } from '../project-status/project-status.component';
 
 @Component({
+  selector: 'project-list',
   imports: [
     RouterLink,
     MatButtonModule,
@@ -30,17 +31,16 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     ViewContainerComponent,
     ProjectStatusComponent,
   ],
-  selector: 'project-list',
   templateUrl: './project-list.component.html',
   styleUrls: ['./project-list.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectListComponent {
-  view = input.required<ViewState<ProjectDto[]> | null>();
+  readonly view = input.required<ViewState<ProjectDto[]> | null>();
 
-  delete = output<ProjectDto>();
+  readonly delete = output<ProjectDto>();
 
-  displayedColumns = ['active', 'name', 'actions'];
+  protected readonly displayedColumns = ['active', 'name', 'actions'];
 
   deleteProject(project: ProjectDto) {
     this.delete.emit(project);

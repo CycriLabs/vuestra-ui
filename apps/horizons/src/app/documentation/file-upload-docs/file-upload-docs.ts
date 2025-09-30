@@ -13,13 +13,13 @@ import { DemoComponents } from '../../../components/demo-components';
         uploading files
       </demo-description>
 
-      <demo-section title="Basic Usage" id="basic-usage">
+      <demo-section id="basic-usage" title="Basic Usage">
         <eamx-file-upload (filesChanged)="onFilesChanged($event)" />
 
         <button (click)="upload()">Upload</button>
       </demo-section>
 
-      <demo-section title="Multiple Files" id="multiple-files">
+      <demo-section id="multiple-files" title="Multiple Files">
         <eamx-file-upload
           [multiple]="true"
           (filesChanged)="onFilesChanged($event)"
@@ -28,20 +28,20 @@ import { DemoComponents } from '../../../components/demo-components';
         <button (click)="upload()">Upload</button>
       </demo-section>
 
-      <demo-section title="Accept" id="accept">
+      <demo-section id="accept" title="Accept">
         <eamx-file-upload
-          [multiple]="true"
           [accept]="'.jpg,.png'"
+          [multiple]="true"
           (filesChanged)="onFilesChanged($event)"
         />
 
         <button (click)="upload()">Upload</button>
       </demo-section>
 
-      <demo-section title="Directory Upload" id="directory-upload">
+      <demo-section id="directory-upload" title="Directory Upload">
         <eamx-file-upload
-          [multiple]="true"
           [directory]="true"
+          [multiple]="true"
           (filesChanged)="onFilesChanged($event)"
         />
 

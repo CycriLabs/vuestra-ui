@@ -16,14 +16,18 @@ const LABEL_TYPE_MAP: Record<IssuePriority, LabelType> = {
 };
 
 @Component({
-  imports: [LabelComponent],
   selector: 'issue-priority',
+  imports: [LabelComponent],
   template: ` <eamx-label [label]="label()" [type]="type()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssuePriorityComponent {
-  priority = input.required<IssuePriority>();
+  readonly priority = input.required<IssuePriority>();
 
-  label = computed(() => IssuePriorityNames[this.priority()] || 'Normal');
-  type = computed(() => LABEL_TYPE_MAP[this.priority()] || 'default');
+  protected readonly label = computed(
+    () => IssuePriorityNames[this.priority()] || 'Normal'
+  );
+  protected readonly type = computed(
+    () => LABEL_TYPE_MAP[this.priority()] || 'default'
+  );
 }

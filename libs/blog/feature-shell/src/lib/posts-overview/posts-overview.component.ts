@@ -3,8 +3,8 @@ import { PostsListComponent } from './posts-list/posts-list.component';
 import { PostsStore } from './posts-overview.store';
 
 @Component({
-  imports: [PostsListComponent],
   selector: 'posts-overview',
+  imports: [PostsListComponent],
   template: `<posts-list [view]="view()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'p-3' },

@@ -20,58 +20,58 @@ import { DemoComponents } from '../../../components/demo-components';
       </demo-description>
 
       <demo-section
-        title="Basic Usage"
         id="basic-usage"
+        title="Basic Usage"
         (widthChanged)="chartWidth.set($event - 42)"
       >
         <eamc-chart
-          [width]="chartWidth()"
-          [height]="chartHeight()"
           [config]="chartConfig()"
           [data]="chartData()"
+          [height]="chartHeight()"
+          [width]="chartWidth()"
         />
 
         <ng-template demo-controls>
           <form [formGroup]="options">
             <label>
               Enable Background:
-              <input type="checkbox" formControlName="background" />
+              <input formControlName="background" type="checkbox" />
             </label>
             <label>
               Background Color:
-              <input type="color" formControlName="backgroundColor" />
+              <input formControlName="backgroundColor" type="color" />
             </label>
             <label>
               Enable Crosshair:
-              <input type="checkbox" formControlName="crosshair" />
+              <input formControlName="crosshair" type="checkbox" />
             </label>
             <label>
               Enable Zoom:
-              <input type="checkbox" formControlName="zoom" />
+              <input formControlName="zoom" type="checkbox" />
             </label>
             <label>
               Enable X Grid:
-              <input type="checkbox" formControlName="xGrid" />
+              <input formControlName="xGrid" type="checkbox" />
             </label>
             <label>
               Enable Y Grid:
-              <input type="checkbox" formControlName="yGrid" />
+              <input formControlName="yGrid" type="checkbox" />
             </label>
             <label>
               Enable X Axis:
-              <input type="checkbox" formControlName="xAxis" />
+              <input formControlName="xAxis" type="checkbox" />
             </label>
             <label>
               Enable Y Axis:
-              <input type="checkbox" formControlName="yAxis" />
+              <input formControlName="yAxis" type="checkbox" />
             </label>
             <label>
               Enable X Axis Ticks:
-              <input type="checkbox" formControlName="xAxisTicks" />
+              <input formControlName="xAxisTicks" type="checkbox" />
             </label>
             <label>
               Enable Y Axis Ticks:
-              <input type="checkbox" formControlName="yAxisTicks" />
+              <input formControlName="yAxisTicks" type="checkbox" />
             </label>
           </form>
         </ng-template>

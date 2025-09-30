@@ -10,18 +10,18 @@ import { ScaledDataPoint } from './chart-data';
 import { ChartService } from './chart.service';
 
 @Component({
-  imports: [DatePipe],
   selector: 'g[eamcChartDataPointHighlight]',
+  imports: [DatePipe],
   template: ` <!-- Tooltip -->
     @if (highlightedPoint(); as highlightedPoint) {
       <svg:circle
-        [attr.cx]="highlightedPoint.x"
-        [attr.cy]="highlightedPoint.y"
         fill="#ff6b6b"
+        r="3"
         stroke="#ff6b6b"
         stroke-width="2"
-        r="3"
-      ></svg:circle>
+        [attr.cx]="highlightedPoint.x"
+        [attr.cy]="highlightedPoint.y"
+      />
 
       <svg:g
         [attr.transform]="
@@ -33,20 +33,20 @@ import { ChartService } from './chart.service';
         "
       >
         <svg:rect
-          x="0"
-          y="0"
-          width="150"
+          fill="white"
           height="50"
           rx="5"
           ry="5"
-          fill="white"
           stroke="#3498db"
           stroke-width="1"
-        ></svg:rect>
-        <svg:text x="10" y="20" font-size="12" font-weight="bold">
+          width="150"
+          x="0"
+          y="0"
+        />
+        <svg:text font-size="12" font-weight="bold" x="10" y="20">
           X: {{ highlightedPoint.origin.x | date }}
         </svg:text>
-        <svg:text x="10" y="40" font-size="12">
+        <svg:text font-size="12" x="10" y="40">
           Y: {{ highlightedPoint.origin.y }}
         </svg:text>
       </svg:g>
@@ -54,38 +54,38 @@ import { ChartService } from './chart.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartDataPointHighlightComponent {
-  #chartService = inject(ChartService);
+  private readonly chartService = inject(ChartService);
 
-  mousePosition = this.#chartService.mousePosition;
-  highlightedPoint = signal<ScaledDataPoint | null>(null);
+  mousePosition = this.chartService.mousePosition;
+  readonly highlightedPoint = signal<ScaledDataPoint | null>(null);
 
   constructor() {
     effect(() => {
-      if (this.#chartService.mouseMove()) {
-        this.#findClosestDataPoint();
+      if (this.chartService.mouseMove()) {
+        this.findClosestDataPoint();
       }
     });
     effect(() => {
-      if (this.#chartService.mouseLeave()) {
+      if (this.chartService.mouseLeave()) {
         this.highlightedPoint.set(null);
       }
     });
   }
 
-  #findClosestDataPoint() {
+  private findClosestDataPoint() {
     // Only find closest point if mouse is within chart area
-    if (!this.#chartService.isMouseOverChart()) {
+    if (!this.chartService.isMouseOverChart()) {
       this.highlightedPoint.set(null);
       return;
     }
 
-    const { x } = this.#chartService.mousePosition();
+    const { x } = this.chartService.mousePosition();
 
     // Find the closest point
     let closestPoint: ScaledDataPoint | null = null;
     let minDistance = Infinity;
 
-    this.#chartService.scaledPoints().forEach(point => {
+    this.chartService.scaledPoints().forEach(point => {
       // Calculate distance
       const distance = Math.abs(point.x - x);
 

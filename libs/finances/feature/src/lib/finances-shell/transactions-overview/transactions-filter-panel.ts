@@ -5,6 +5,7 @@ import { TransactionCategorySelector } from '../../transaction-category-selector
 import { TransactionsStore } from './transactions.store';
 
 @Component({
+  selector: 'transactions-filter-panel',
   imports: [DateRangeFilterComponent, TransactionCategorySelector],
   template: `
     <div class="d-flex flex-column h-100">
@@ -14,8 +15,8 @@ import { TransactionsStore } from './transactions.store';
       />
 
       <date-range-filter
-        [start]="startDate()"
         [end]="endDate()"
+        [start]="startDate()"
         (dateRangeChanged)="setDateRange($event)"
       />
     </div>

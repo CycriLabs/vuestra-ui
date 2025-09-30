@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
+  selector: 'finances-dashboard',
   imports: [],
   template: `Finances Dashboard`,
-  selector: 'finances-dashboard',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FinancesDashboard {}

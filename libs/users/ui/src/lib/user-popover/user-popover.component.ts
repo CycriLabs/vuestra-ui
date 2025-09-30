@@ -4,23 +4,21 @@ import { UserDto } from '@eam-js/users/api';
 import { UserAvatarInfoComponent } from '../user-avatar-info/user-avatar-info.component';
 
 @Component({
-  imports: [MatButtonModule, UserAvatarInfoComponent],
   selector: 'user-popover',
+  imports: [MatButtonModule, UserAvatarInfoComponent],
   template: `
     <user-avatar-info [user]="user()" />
 
     @if (user() && !!user()!.id) {
       <div class="text-end">
-        <button mat-stroked-button color="primary" (click)="openProfile()">
-          View Profile
-        </button>
+        <button mat-stroked-button (click)="openProfile()">View Profile</button>
       </div>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserPopoverComponent {
-  user = input.required<UserDto | null>();
+  readonly user = input.required<UserDto | null>();
 
   openProfile() {
     // Open user profile

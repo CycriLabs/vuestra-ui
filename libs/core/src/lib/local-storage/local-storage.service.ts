@@ -5,15 +5,15 @@ import { ENCODER } from './encoder.providers';
 
 @Injectable({ providedIn: 'root' })
 export class LocalStorageService {
-  readonly #logger = inject(Logger);
-  readonly #encoder = inject(ENCODER);
-  readonly #window = inject(WINDOW);
+  private readonly logger = inject(Logger);
+  private readonly encoder = inject(ENCODER);
+  private readonly window = inject(WINDOW);
 
   private readonly storage: Storage;
 
   constructor() {
     try {
-      this.storage = this.#window.localStorage;
+      this.storage = this.window.localStorage;
     } catch {
       // When cookies are disabled in the browser, even trying to access
       // `window.localStorage` throws an error. Use a no-op storage.
@@ -32,7 +32,7 @@ export class LocalStorageService {
     const value = JSON.stringify(state);
     this.storage.setItem(
       storageKey,
-      encode ? this.#encoder.encode(value) : value
+      encode ? this.encoder.encode(value) : value
     );
   }
 
@@ -40,10 +40,10 @@ export class LocalStorageService {
     const item = this.storage.getItem(storageKey);
     try {
       return item
-        ? JSON.parse(decode ? this.#encoder.decode(item) : item || 'null')
+        ? JSON.parse(decode ? this.encoder.decode(item) : item || 'null')
         : null;
     } catch (err: unknown) {
-      this.#logger.error(
+      this.logger.error(
         `Could no parse local storage key '${storageKey}' with value '${item}'.`,
         (err as Error).stack
       );

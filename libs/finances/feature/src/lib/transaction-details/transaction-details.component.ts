@@ -48,6 +48,7 @@ import {
 import { CategoriesStore } from '../categories.store';
 
 @Component({
+  selector: 'transaction-details',
   imports: [
     DecimalPipe,
     FormsModule,
@@ -67,7 +68,6 @@ import { CategoriesStore } from '../categories.store';
     TransactionAmountComponent,
     TransactionStatusPipe,
   ],
-  selector: 'transaction-details',
   templateUrl: './transaction-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideDateFnsAdapter(), CategoriesStore],

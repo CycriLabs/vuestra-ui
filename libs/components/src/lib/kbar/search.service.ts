@@ -1,5 +1,11 @@
-import { afterNextRender, inject, Injectable, signal } from '@angular/core';
-import { toObservable } from '@angular/core/rxjs-interop';
+import {
+  afterNextRender,
+  DestroyRef,
+  inject,
+  Injectable,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, from, Observable, of, switchMap } from 'rxjs';
 import { SearchResult } from './models';
@@ -7,17 +13,20 @@ import { COMMAND_CLIENT } from './providers';
 
 @Injectable()
 export class Search {
-  readonly #router = inject(Router);
-  readonly #commandClient = inject(COMMAND_CLIENT);
+  private readonly router = inject(Router);
+  private readonly commandClient = inject(COMMAND_CLIENT);
+  private readonly destroyRef = inject(DestroyRef);
 
-  readonly #searchQuery = signal('');
-  readonly #searchResults = signal<undefined | SearchResult[]>(undefined);
+  private readonly _searchQuery = signal('');
+  private readonly _searchResults = signal<undefined | SearchResult[]>(
+    undefined
+  );
 
-  searchQuery = this.#searchQuery.asReadonly();
-  searchResults = this.#searchResults.asReadonly();
+  readonly searchQuery = this._searchQuery.asReadonly();
+  readonly searchResults = this._searchResults.asReadonly();
 
-  searchResults$ = toObservable(this.searchQuery).pipe(
-    switchMap(query => (query ? this.#search(query) : of(undefined)))
+  private readonly searchResults$ = toObservable(this.searchQuery).pipe(
+    switchMap(query => (query ? this.search(query) : of(undefined)))
   );
 
   constructor() {
@@ -28,12 +37,12 @@ export class Search {
   }
 
   updateSearchQuery(query: string): void {
-    this.#searchQuery.set(query);
+    this._searchQuery.set(query);
   }
 
-  #search(query: string): Observable<SearchResult[]> {
+  private search(query: string): Observable<SearchResult[]> {
     return from(
-      this.#commandClient.search({
+      this.commandClient.search({
         indexName: 'search',
         query,
       })
@@ -41,14 +50,18 @@ export class Search {
   }
 
   private listenToSearchResults(): void {
-    this.searchResults$.subscribe((response: SearchResult[] | undefined) => {
-      this.#searchResults.set(response);
+    this.searchResults$.subscribe(response => {
+      this._searchResults.set(response);
     });
   }
 
   private resetSearchQueryOnNavigationEnd(): void {
-    this.#router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
+    this.router.events
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+
+        filter(event => event instanceof NavigationEnd)
+      )
       .subscribe(() => this.updateSearchQuery(''));
   }
 }

@@ -31,12 +31,12 @@ export function humanReadableFileSize(
 }
 
 @Component({
-  imports: [MatIconButton, AvatarComponent, Icon],
   selector: 'file-list-item',
+  imports: [MatIconButton, AvatarComponent, Icon],
   template: `
     <eamx-avatar
-      size="l"
       shape="circle"
+      size="l"
       [icon]="icon()"
       [image]="previewUrl()"
     />
@@ -84,15 +84,11 @@ export class FileListItemComponent {
 }
 
 @Component({
-  imports: [FileListItemComponent],
   selector: 'file-list',
+  imports: [FileListItemComponent],
   template: `
     @if (files().length > 0) {
-      @for (
-        file of files();
-        track file.name + '-' + $index;
-        let index = $index
-      ) {
+      @for (file of files(); track file.name + '-' + $index) {
         <file-list-item [file]="file" (remove)="onRemoveFile(file)" />
       }
     }
@@ -110,26 +106,26 @@ export class FileListComponent {
 }
 
 @Component({
-  imports: [FileListComponent],
   selector: 'eamx-file-upload',
+  imports: [FileListComponent],
   template: `
     <div
       class="drop-zone"
       [class.dragging-over]="isDraggingOverDropZone()"
-      (drop)="onDrop($event)"
-      (dragover)="onDragOver()"
       (dragleave)="onDragLeave()"
+      (dragover)="onDragOver()"
+      (drop)="onDrop($event)"
     >
       <input
         #fileInput
-        type="file"
         class="d-none"
+        type="file"
         [accept]="accept()"
         [attr.directory]="directory() || undefined"
-        [attr.webkitdirectory]="directory() || undefined"
         [attr.mozdirectory]="directory() || undefined"
         [attr.msdirectory]="directory() || undefined"
         [attr.odirectory]="directory() || undefined"
+        [attr.webkitdirectory]="directory() || undefined"
         [multiple]="multiple()"
         (change)="onFileChange($event)"
       />

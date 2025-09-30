@@ -11,8 +11,8 @@ import { TransactionListItem } from './transaction-list-item';
 import { TransactionListSkeleton } from './transaction-list-skeleton';
 
 @Component({
-  imports: [MatPaginatorModule, TransactionListItem, TransactionListSkeleton],
   selector: 'transaction-list',
+  imports: [MatPaginatorModule, TransactionListItem, TransactionListSkeleton],
   template: `
     @if (loading()) {
       <transaction-list-skeleton />
@@ -27,8 +27,8 @@ import { TransactionListSkeleton } from './transaction-list-skeleton';
 
     <mat-paginator
       [length]="total()"
-      [pageSize]="pageSize()"
       [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
       [pageSizeOptions]="[5, 10, 25, 100]"
       (page)="onPage($event)"
     />

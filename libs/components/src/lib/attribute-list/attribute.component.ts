@@ -7,12 +7,12 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       <strong>{{ key() }}</strong>
     </div>
     <div class="w-75 p-1">
-      <ng-content></ng-content>
+      <ng-content />
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-flex' },
 })
 export class AttributeComponent {
-  key = input.required<string>();
+  readonly key = input.required<string>();
 }

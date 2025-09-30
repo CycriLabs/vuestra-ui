@@ -4,8 +4,8 @@ import { AppNews } from './app-news/app-news';
 import { AppTopBar } from './app-top-bar/app-top-bar';
 
 @Component({
-  imports: [RouterOutlet, AppNews, AppTopBar],
   selector: 'landing-shell',
+  imports: [RouterOutlet, AppNews, AppTopBar],
   template: `<app-news />
     <app-top-bar />
 

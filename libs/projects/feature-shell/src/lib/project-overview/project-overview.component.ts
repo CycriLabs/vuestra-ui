@@ -18,6 +18,7 @@ import { ProjectsStore } from './project-overview.store';
 import { ProjectSearchComponent } from './project-search/project-search.component';
 
 @Component({
+  selector: 'project-overview',
   imports: [
     RouterLink,
     MatButtonModule,
@@ -30,13 +31,12 @@ import { ProjectSearchComponent } from './project-search/project-search.componen
     ProjectListComponent,
     TranslocoPipe,
   ],
-  selector: 'project-overview',
   template: `
     <eamx-heading>
       <eamx-heading-title>Projects</eamx-heading-title>
       <eamx-breadcrumb />
       <eamx-heading-actions>
-        <a mat-stroked-button color="primary" [routerLink]="['create']">
+        <a mat-stroked-button [routerLink]="['create']">
           <mat-icon>create</mat-icon> {{ 'projects.create' | transloco }}
         </a>
       </eamx-heading-actions>
@@ -45,8 +45,8 @@ import { ProjectSearchComponent } from './project-search/project-search.componen
     <mat-card class="m-3">
       <mat-card-content>
         <project-search
-          (searchProjects)="onSearch($event)"
           (refresh)="onRefresh()"
+          (searchProjects)="onSearch($event)"
         />
         <project-list [view]="view()" (delete)="onDelete($event)" />
       </mat-card-content>
@@ -59,7 +59,7 @@ export class ProjectOverviewComponent {
   private readonly store = inject(ProjectsStore);
   private readonly dialogSvc = inject(MatDialog);
 
-  view = this.store.view;
+  protected readonly view = this.store.view;
 
   onRefresh() {
     this.store.refresh();

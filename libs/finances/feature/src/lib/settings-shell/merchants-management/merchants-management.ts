@@ -28,6 +28,7 @@ import {
 import { MerchantsStore } from './merchants.store';
 
 @Component({
+  selector: 'merchants-management',
   imports: [
     TranslocoDirective,
     MatButton,
@@ -44,7 +45,6 @@ import { MerchantsStore } from './merchants.store';
     SkeletonComponent,
   ],
   templateUrl: './merchants-management.html',
-  selector: 'merchants-management',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [MerchantsStore],
 })

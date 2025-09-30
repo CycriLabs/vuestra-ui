@@ -4,7 +4,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
+import { MatIcon } from '@angular/material/icon';
 
 export declare type NOTIFICATION_TYPE =
   | 'error'
@@ -20,15 +20,15 @@ const iconMap = {
 };
 
 @Component({
-  imports: [MatIconModule],
   selector: 'eamx-notification',
+  imports: [MatIcon],
   templateUrl: 'notification.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['notification.component.scss'],
   host: { class: 'd-block' },
 })
 export class NotificationComponent {
-  type = input<NOTIFICATION_TYPE>('info');
+  readonly type = input<NOTIFICATION_TYPE>('info');
 
-  icon = computed(() => iconMap[this.type()]);
+  readonly icon = computed(() => iconMap[this.type()]);
 }

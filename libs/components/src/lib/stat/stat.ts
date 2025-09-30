@@ -12,13 +12,13 @@ import {
 @Component({
   selector: 'eamx-stats',
   template: `<ng-content />`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'eamx-stats',
     '[class.stats--horizontal]': 'direction() === "horizontal"',
     '[class.stats--vertical]': 'direction() === "vertical"',
   },
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
       .eamx-stats {
@@ -70,8 +70,8 @@ export class Stats {
 export class StatActions {}
 
 @Component({
-  imports: [NgTemplateOutlet],
   selector: 'eamx-stat',
+  imports: [NgTemplateOutlet],
   template: `
     <div class="stat-title">{{ title() }}</div>
     <div class="stat-value">{{ value() }}</div>

@@ -21,15 +21,15 @@ interface Breadcrumb {
 }
 
 @Component({
-  imports: [RouterLink, TranslocoDirective],
   selector: 'eamx-breadcrumb',
+  imports: [RouterLink, TranslocoDirective],
   template: `
     <ng-container *transloco="let t">
       <ol class="eamx-breadcrumb mat-caption">
-        @for (breadcrumb of breadcrumbs(); track $index; let last = $last) {
+        @for (breadcrumb of breadcrumbs(); track $index) {
           <li
             class="eamx-breadcrumb-item"
-            [class]="{ 'eamx-breadcrumb-active': last }"
+            [class]="{ 'eamx-breadcrumb-active': $last }"
           >
             <a [routerLink]="breadcrumb.url">{{ t(breadcrumb.label) }}</a>
           </li>

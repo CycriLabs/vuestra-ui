@@ -4,31 +4,31 @@
   (ngSubmit)="onSubmit()"
 >
   <eamx-collection-select
-    placeholder="Project"
     bindLabel="title"
     filterProperty="title"
-    orderByProperty="title"
     formControlName="project"
+    orderByProperty="title"
+    placeholder="Project"
     [dataLoader]="projectLoader"
-  ></eamx-collection-select>
+  />
 
   <eamx-select
-    placeholder="Issue Type"
     bindValue="value"
     formControlName="type"
+    placeholder="Issue Type"
     [items]="typeOptions"
-  ></eamx-select>
+  />
 
   <eamx-select
-    placeholder="Priority"
     bindValue="value"
     formControlName="priority"
+    placeholder="Priority"
     [items]="priorityOptions"
-  ></eamx-select>
+  />
 
   <mat-form-field class="w-100">
     <mat-label>Short Summary</mat-label>
-    <input matInput type="text" formControlName="title" />
+    <input formControlName="title" matInput type="text" />
     <mat-hint align="start">
       <strong>Concisely summarize the issue in one or two sentences.</strong>
     </mat-hint>
@@ -37,23 +37,13 @@
   <eamx-text-editor
     formControlName="description"
     placeholder="Describe the issue..."
-  ></eamx-text-editor>
+  />
 
   <div class="form--button-container">
-    <button
-      mat-stroked-button
-      type="button"
-      color="primary"
-      (click)="onCancel()"
-    >
+    <button mat-stroked-button type="button" (click)="onCancel()">
       Cancel
     </button>
-    <button
-      mat-raised-button
-      type="submit"
-      color="primary"
-      [loading]="loading()"
-    >
+    <button mat-raised-button type="submit" [loading]="loading()">
       Create
     </button>
   </div>

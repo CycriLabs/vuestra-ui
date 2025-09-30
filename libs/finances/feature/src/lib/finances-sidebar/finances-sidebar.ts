@@ -10,8 +10,8 @@ import { AccountsSidebar } from './accounts-sidebar';
 import { SettingsSidebar } from './settings-sidebar';
 
 @Component({
-  imports: [AccountsSidebar, SettingsSidebar],
   selector: 'finances-sidebar',
+  imports: [AccountsSidebar, SettingsSidebar],
   template: `
     @switch (sidebar()) {
       @case ('settings') {

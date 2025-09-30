@@ -7,6 +7,7 @@ import { KbdComponent } from '@eam-js/components/kbd';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
+  selector: 'settings-sidebar',
   imports: [
     RouterLink,
     TranslocoDirective,
@@ -15,7 +16,6 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
     MatListModule,
     KbdComponent,
   ],
-  selector: 'settings-sidebar',
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-settings'">
       <div class="d-flex align-items-center gap-2">
@@ -31,7 +31,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 
       <section>
         <mat-list>
-          <div mat-subheader class="d-flex align-items-center gap-2">
+          <div class="d-flex align-items-center gap-2" mat-subheader>
             <span class="text-uppercase text-small-strong">
               {{ t('accounts') }}
             </span>
@@ -52,7 +52,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
             </a>
           </mat-list-item>
 
-          <div mat-subheader class="d-flex align-items-center gap-2">
+          <div class="d-flex align-items-center gap-2" mat-subheader>
             <span class="text-uppercase text-small-strong">
               {{ t('transactions') }}
             </span>

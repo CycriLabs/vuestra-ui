@@ -1,5 +1,11 @@
-import { coerceBooleanProperty } from '@angular/cdk/coercion';
-import { Directive, inject, Input, Renderer2 } from '@angular/core';
+import {
+  booleanAttribute,
+  Directive,
+  effect,
+  inject,
+  input,
+  Renderer2,
+} from '@angular/core';
 import { MatButton } from '@angular/material/button';
 
 const LOADING_CLASS = 'eamx-loading-button';
@@ -10,14 +16,18 @@ const LOADING_CLASS = 'eamx-loading-button';
     button[mat-stroked-button][loading]`,
 })
 export class LoadingButtonDirective {
-  @Input() set loading(value: boolean | null) {
-    this._setState(coerceBooleanProperty(value));
+  readonly loading = input(false, { transform: booleanAttribute });
+
+  private readonly matButton = inject(MatButton);
+  private readonly renderer = inject(Renderer2);
+
+  constructor() {
+    effect(() => {
+      this.setState(this.loading());
+    });
   }
 
-  readonly matButton = inject(MatButton);
-  readonly renderer = inject(Renderer2);
-
-  private _setState(isLoading: boolean) {
+  private setState(isLoading: boolean) {
     if (!this.matButton) {
       return;
     }

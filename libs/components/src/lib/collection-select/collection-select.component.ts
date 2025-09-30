@@ -47,20 +47,20 @@ export type DataLoader<T> = (
 ) => Observable<CollectionDto<T>>;
 
 @Component({
-  imports: [ReactiveFormsModule, SelectComponent],
   selector: 'eamx-collection-select',
+  imports: [ReactiveFormsModule, SelectComponent],
   template: `
     <eamx-select
       class="w-100"
       [bindLabel]="bindLabel()"
-      [items]="items()"
-      [placeholder]="placeholder()"
       [fixedPlaceholder]="fixedPlaceholder()"
+      [items]="items()"
       [labelTemplate]="labelTemplate()"
       [multiple]="multiple()"
       [optionsTemplate]="optionsTemplate()"
-      (search)="onSearch($event)"
+      [placeholder]="placeholder()"
       (scrollToEnd)="onScrollToEnd($event)"
+      (search)="onSearch($event)"
       (selectedItems)="onSelectedItems($event)"
     />
   `,
@@ -94,9 +94,9 @@ export class CollectionSelectComponent<T>
   // selectOption: Observable<T[] | null> = output<T[] | null>();
   readonly selectedItems = output<T[]>();
 
-  items = signal<T[]>([]);
-  loading = signal<boolean>(false);
-  error = signal<string>('');
+  readonly items = signal<T[]>([]);
+  readonly loading = signal<boolean>(false);
+  readonly error = signal<string>('');
   optionControl = new UntypedFormControl();
 
   private onChange: (value: unknown) => void = () => {

@@ -15,26 +15,26 @@ import { AvatarUploadComponent } from './avatar-upload/avatar-upload.component';
 import { PublicProfileFormComponent } from './public-profile-form/public-profile-form.component';
 
 @Component({
+  selector: 'public-profile-settings',
   imports: [
     MatDividerModule,
     PublicProfileFormComponent,
     AvatarUploadComponent,
   ],
-  selector: 'public-profile-settings',
   templateUrl: './public-profile-settings.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublicProfileSettingsComponent {
-  #authService = inject(AuthService);
-  #toastService = inject(ToastService);
-  #usersApiService = inject(UsersApiService);
+  private readonly authService = inject(AuthService);
+  private readonly toastService = inject(ToastService);
+  private readonly usersApiService = inject(UsersApiService);
 
-  user = this.#authService.user;
-  loading = signal(false);
+  readonly user = this.authService.user;
+  readonly loading = signal(false);
 
   onUpdate($event: Partial<UserDto>) {
     if ($event.id) {
-      this.#usersApiService
+      this.usersApiService
         .update($event.id, $event)
         .pipe(indicate(loading => this.loading.set(loading)))
         .subscribe({
@@ -43,7 +43,7 @@ export class PublicProfileSettingsComponent {
             // this.authFacade.updateUser(user)
           },
           error: (error: HttpError) =>
-            this.#toastService.error({
+            this.toastService.error({
               title: 'User update',
               message: `User update failed: ${error.message}`,
             }),

@@ -6,8 +6,10 @@ const ERROR_CACHE_SIZE = 10;
 
 @Injectable({ providedIn: 'root' })
 export class ErrorService {
-  readonly #logger = inject(Logger);
-  readonly #errors = signal<ApplicationError[]>([]);
+  private readonly logger = inject(Logger);
+
+  private readonly _errors = signal<ApplicationError[]>([]);
+  readonly errors = this._errors.asReadonly();
 
   log(error: Error) {
     const applicationError: ApplicationError = {
@@ -16,19 +18,15 @@ export class ErrorService {
       error,
     };
 
-    this.#logger.error(applicationError);
+    this.logger.error(applicationError);
 
-    this.#errors.set([
+    this._errors.set([
       applicationError,
-      ...this.#errors().slice(0, ERROR_CACHE_SIZE - 1),
+      ...this.errors().slice(0, ERROR_CACHE_SIZE - 1),
     ]);
   }
 
   clearAll() {
-    this.#errors.set([]);
-  }
-
-  get errors() {
-    return this.#errors.asReadonly();
+    this._errors.set([]);
   }
 }

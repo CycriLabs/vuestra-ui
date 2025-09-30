@@ -12,6 +12,7 @@ import { AccountsStore } from '../../accounts.store';
 import { CreateAccountDialog } from '../../create-account-dialog';
 
 @Component({
+  selector: 'accounts-overview',
   imports: [
     TranslocoDirective,
     MatButton,
@@ -54,7 +55,6 @@ import { CreateAccountDialog } from '../../create-account-dialog';
       }
     </ng-container>
   `,
-  selector: 'accounts-overview',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountsOverview {

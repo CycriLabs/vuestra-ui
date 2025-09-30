@@ -15,16 +15,16 @@ import { DemoComponents } from '../../../components/demo-components';
         list is empty or that no search results were found.
       </demo-description>
 
-      <demo-section title="Basic Usage" id="basic-usage">
+      <demo-section id="basic-usage" title="Basic Usage">
         <eamx-empty-state
           headline="Whoops, 404"
-          title="Page not found"
-          text="The page you were looking for does not exist"
           image="images/404.svg"
+          text="The page you were looking for does not exist"
+          title="Page not found"
         />
       </demo-section>
 
-      <demo-section title="Text Content" id="text-content">
+      <demo-section id="text-content" title="Text Content">
         <eamx-empty-state
           headline="No Messages Yet"
           text="You haven't received any messages yet. When you do, they'll appear here."
@@ -32,7 +32,7 @@ import { DemoComponents } from '../../../components/demo-components';
         />
       </demo-section>
 
-      <demo-section title="Media" id="media">
+      <demo-section id="media" title="Media">
         <eamx-empty-state
           icon="search"
           text="Try adjusting your search terms or filters. Sometimes less specific terms or broader queries can help you find what you're looking for."
@@ -40,7 +40,7 @@ import { DemoComponents } from '../../../components/demo-components';
         />
       </demo-section>
 
-      <demo-section title="Actions" id="actions">
+      <demo-section id="actions" title="Actions">
         <eamx-empty-state
           actionText="Retry Request"
           image="images/error.svg"
@@ -50,12 +50,12 @@ import { DemoComponents } from '../../../components/demo-components';
         />
       </demo-section>
 
-      <demo-section title="Slots" id="slots">
-        <eamx-empty-state size="large" justify="center" bgColor="#f8f9fa">
+      <demo-section id="slots" title="Slots">
+        <eamx-empty-state bgColor="#f8f9fa" justify="center" size="large">
           <div slot="media">
             <img
-              src="/assets/custom-illustration.svg"
               alt="Custom illustration"
+              src="/assets/custom-illustration.svg"
             />
           </div>
 

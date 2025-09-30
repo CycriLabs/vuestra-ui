@@ -41,6 +41,7 @@ export interface CreateMerchantDialogData {
 }
 
 @Component({
+  selector: 'create-merchant-dialog',
   imports: [
     ReactiveFormsModule,
     MatButton,
@@ -59,7 +60,7 @@ export interface CreateMerchantDialogData {
       {{ mode() === 'CREATE' ? 'Create new merchant' : 'Update merchant' }}
     </div>
 
-    <div mat-dialog-content class="d-flex flex-column gap-2">
+    <div class="d-flex flex-column gap-2" mat-dialog-content>
       @if (error()) {
         <eamx-notification type="error">
           {{ error() }}
@@ -68,27 +69,27 @@ export interface CreateMerchantDialogData {
 
       <eamx-avatar
         class="text-center"
-        shortLabel="true"
         shape="circle"
+        shortLabel="true"
         [color]="formGroup.controls.color.value"
         [label]="formGroup.controls.name.value"
       />
 
       <mat-form-field>
         <mat-label>Name</mat-label>
-        <input matInput type="text" formControlName="name" />
+        <input formControlName="name" matInput type="text" />
         <mat-hint> Pick a short name for the merchant. </mat-hint>
       </mat-form-field>
 
       <mat-form-field>
         <mat-label>Color</mat-label>
-        <input matInput type="color" formControlName="color" />
+        <input formControlName="color" matInput type="color" />
         <mat-hint> Specify the color of your merchant. </mat-hint>
       </mat-form-field>
 
       <mat-form-field>
         <mat-label>Icon URL</mat-label>
-        <input matInput type="text" formControlName="iconUrl" />
+        <input formControlName="iconUrl" matInput type="text" />
         <mat-hint> Specify the URL to an icon of the merchant. </mat-hint>
       </mat-form-field>
     </div>
@@ -103,7 +104,6 @@ export interface CreateMerchantDialogData {
       </button>
     </div>
   </form> `,
-  selector: 'create-merchant-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateMerchantDialog {

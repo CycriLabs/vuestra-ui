@@ -41,6 +41,7 @@ export interface CreateCategoryDialogData {
 }
 
 @Component({
+  selector: 'create-category-dialog',
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
@@ -60,7 +61,7 @@ export interface CreateCategoryDialogData {
       {{ mode() === 'CREATE' ? 'Create new category' : 'Update category' }}
     </div>
 
-    <div mat-dialog-content class="d-flex flex-column gap-2">
+    <div class="d-flex flex-column gap-2" mat-dialog-content>
       @if (error()) {
         <eamx-notification type="error">
           {{ error() }}
@@ -69,20 +70,20 @@ export interface CreateCategoryDialogData {
 
       <eamx-label
         class="text-center"
-        [label]="formGroup.controls.name.value"
         [color]="formGroup.controls.color.value"
+        [label]="formGroup.controls.name.value"
         [prependIcon]="formGroup.controls.icon.value"
       />
 
       <mat-form-field>
         <mat-label>Name</mat-label>
-        <input matInput type="text" formControlName="name" />
+        <input formControlName="name" matInput type="text" />
         <mat-hint> Pick a short name for the category. </mat-hint>
       </mat-form-field>
 
       <mat-form-field>
         <mat-label>Color</mat-label>
-        <input matInput type="color" formControlName="color" />
+        <input formControlName="color" matInput type="color" />
         <mat-hint> Specify the color of your category. </mat-hint>
       </mat-form-field>
 
@@ -102,7 +103,6 @@ export interface CreateCategoryDialogData {
       </button>
     </div>
   </form> `,
-  selector: 'create-category-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateCategoryDialog {

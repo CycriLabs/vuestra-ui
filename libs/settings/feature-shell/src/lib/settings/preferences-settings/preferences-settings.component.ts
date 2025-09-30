@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatDividerModule } from '@angular/material/divider';
@@ -9,6 +14,7 @@ import { SettingsFacade } from '@eam-js/core';
 import { TranslocoPipe } from '@eam-js/core/i18n';
 
 @Component({
+  selector: 'preferences-settings',
   imports: [
     FormsModule,
     MatDividerModule,
@@ -17,25 +23,23 @@ import { TranslocoPipe } from '@eam-js/core/i18n';
     SelectComponent,
     TranslocoPipe,
   ],
-  selector: 'preferences-settings',
   templateUrl: './preferences-settings.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PreferencesSettingsComponent {
-  #settingsFacade = inject(SettingsFacade);
+  private readonly settingsFacade = inject(SettingsFacade);
 
-  settings = toSignal(this.#settingsFacade.settings$, {
+  private readonly settings = toSignal(this.settingsFacade.settings$, {
     requireSync: true,
   });
 
-  language = this.settings().language;
-
-  languages = [
+  protected readonly language = computed(() => this.settings().language);
+  protected readonly languages = [
     { name: 'en', displayName: 'English' },
     { name: 'de', displayName: 'German' },
   ];
 
   onLanguageSelect($event: string) {
-    this.#settingsFacade.selectLanguage($event);
+    this.settingsFacade.selectLanguage($event);
   }
 }

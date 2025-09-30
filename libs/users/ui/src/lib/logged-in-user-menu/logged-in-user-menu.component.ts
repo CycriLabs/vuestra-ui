@@ -14,6 +14,7 @@ import { UserDto } from '@eam-js/users/api';
 import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
 
 @Component({
+  selector: 'logged-in-user-menu',
   imports: [
     RouterModule,
     MatButtonModule,
@@ -22,16 +23,15 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
     MatMenuModule,
     UserAvatarComponent,
   ],
-  selector: 'logged-in-user-menu',
   templateUrl: './logged-in-user-menu.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-flex' },
 })
 export class LoggedInUserMenuComponent {
-  user = input.required<UserDto | null>();
+  readonly user = input.required<UserDto | null>();
 
-  signIn = output<void>();
-  signOut = output<void>();
+  readonly signIn = output<void>();
+  readonly signOut = output<void>();
 
-  loggedIn = computed(() => !!this.user());
+  readonly loggedIn = computed(() => !!this.user());
 }

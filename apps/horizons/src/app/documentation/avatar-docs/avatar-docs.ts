@@ -19,17 +19,17 @@ import { DemoComponents } from '../../../components/demo-components';
         avatar with a customizable label, color, shape, and size.
       </demo-description>
 
-      <demo-section title="Basic Usage" id="basic-usage">
-        <eamx-avatar label="John Doe" color="#3b82f6" shape="circle" size="m" />
+      <demo-section id="basic-usage" title="Basic Usage">
+        <eamx-avatar color="#3b82f6" label="John Doe" shape="circle" size="m" />
       </demo-section>
 
-      <demo-section title="Label" id="label">
+      <demo-section id="label" title="Label">
         <eamx-avatar
-          [label]="label()"
-          [shortLabel]="shortLabel()"
           color="#3b82f6"
           shape="circle"
           size="m"
+          [label]="label()"
+          [shortLabel]="shortLabel()"
         />
 
         <ng-template demo-controls>
@@ -40,14 +40,14 @@ import { DemoComponents } from '../../../components/demo-components';
             </label>
             <label>
               Short Label:
-              <input type="checkbox" formControlName="shortLabel" />
+              <input formControlName="shortLabel" type="checkbox" />
             </label>
           </form>
         </ng-template>
       </demo-section>
 
-      <demo-section title="Sizes" id="sizes">
-        <eamx-avatar label="A" color="#3b82f6" shape="circle" [size]="size()" />
+      <demo-section id="sizes" title="Sizes">
+        <eamx-avatar color="#3b82f6" label="A" shape="circle" [size]="size()" />
 
         <ng-template demo-controls>
           <form [formGroup]="options">
@@ -64,8 +64,8 @@ import { DemoComponents } from '../../../components/demo-components';
         </ng-template>
       </demo-section>
 
-      <demo-section title="Shape" id="shape">
-        <eamx-avatar label="A" color="#ff0000" [shape]="shape()" size="m" />
+      <demo-section id="shape" title="Shape">
+        <eamx-avatar color="#ff0000" label="A" size="m" [shape]="shape()" />
 
         <ng-template demo-controls>
           <form [formGroup]="options">
@@ -80,44 +80,44 @@ import { DemoComponents } from '../../../components/demo-components';
         </ng-template>
       </demo-section>
 
-      <demo-section title="Color" id="color">
+      <demo-section id="color" title="Color">
         <eamx-avatar
           label="Colored"
-          [color]="color()"
           shape="circle"
           size="m"
+          [color]="color()"
         />
 
         <ng-template demo-controls>
           <form [formGroup]="options">
             <label>
               Color:
-              <input type="color" formControlName="color" />
+              <input formControlName="color" type="color" />
             </label>
           </form>
         </ng-template>
       </demo-section>
 
-      <demo-section title="Icon & Image" id="icon-image">
+      <demo-section id="icon-image" title="Icon & Image">
         <eamx-avatar
           class="mr-3"
-          icon="person"
           color="#3b82f6"
+          icon="person"
           shape="circle"
           size="m"
         />
         <eamx-avatar
-          image="https://api.dicebear.com/9.x/bottts/svg"
           color="#3b82f6"
+          image="https://api.dicebear.com/9.x/bottts/svg"
           shape="circle"
           size="m"
         />
       </demo-section>
 
-      <demo-section title="Custom Styles" id="custom-styles">
+      <demo-section id="custom-styles" title="Custom Styles">
         <eamx-avatar
-          label="Styled"
           color="#f97316"
+          label="Styled"
           shape="circle"
           size="m"
           [style]="{
@@ -126,12 +126,12 @@ import { DemoComponents } from '../../../components/demo-components';
         />
       </demo-section>
 
-      <demo-section title="Sink" id="sink">
+      <demo-section id="sink" title="Sink">
         <eamx-avatar
-          [label]="label()"
-          [shortLabel]="shortLabel()"
           [color]="color()"
+          [label]="label()"
           [shape]="shape()"
+          [shortLabel]="shortLabel()"
           [size]="size()"
         />
 
@@ -143,7 +143,7 @@ import { DemoComponents } from '../../../components/demo-components';
             </label>
             <label>
               Short Label:
-              <input type="checkbox" formControlName="shortLabel" />
+              <input formControlName="shortLabel" type="checkbox" />
             </label>
             <label>
               Size:
@@ -163,7 +163,7 @@ import { DemoComponents } from '../../../components/demo-components';
             </label>
             <label>
               Color:
-              <input type="color" formControlName="color" />
+              <input formControlName="color" type="color" />
             </label>
           </form>
         </ng-template>

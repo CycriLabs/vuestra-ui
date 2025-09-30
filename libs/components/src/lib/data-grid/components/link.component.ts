@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ICellRendererAngularComp, ICellRendererParams } from '../interfaces';
 
 @Component({
+  selector: 'eamx-data-grid-link',
   template: `<a [routerLink]="link">{{ value }}</a>`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LinkComponent implements ICellRendererAngularComp {
   value = '';
@@ -12,7 +13,7 @@ export class LinkComponent implements ICellRendererAngularComp {
 
   agInit(
     params: ICellRendererParams & {
-      linkCreator?: (row: any) => string;
+      linkCreator?: (row: unknown) => string;
     }
   ): void {
     this.value = params?.value ?? '';

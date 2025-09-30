@@ -5,31 +5,31 @@ import { routerSelectors } from './state/router/router.selectors';
 
 @Injectable({ providedIn: 'root' })
 export class CoreFacade {
-  #store = inject(Store);
+  private readonly store = inject(Store);
 
   hasRouteParam(param: string) {
-    return this.#store.select(routerSelectors.selectRouteParam(param));
+    return this.store.select(routerSelectors.selectRouteParam(param));
   }
 
-  selectRoutePrams() {
-    return this.#store.select(routerSelectors.selectRouteParams);
+  selectRouteParams() {
+    return this.store.select(routerSelectors.selectRouteParams);
   }
 
   selectRouteParam(param: string) {
-    return this.#store
+    return this.store
       .select(routerSelectors.selectRouteParam(param))
       .pipe(defined());
   }
 
   selectRouteData() {
-    return this.#store.select(routerSelectors.selectRouteData);
+    return this.store.select(routerSelectors.selectRouteData);
   }
 
   selectUrl() {
-    return this.#store.select(routerSelectors.selectUrl);
+    return this.store.select(routerSelectors.selectUrl);
   }
 
   selectTitle() {
-    return this.#store.select(routerSelectors.selectTitle);
+    return this.store.select(routerSelectors.selectTitle);
   }
 }

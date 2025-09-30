@@ -1,15 +1,13 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
   <mat-form-field class="w-100">
     <mat-label>Name</mat-label>
-    <input matInput placeholder="Name" formControlName="fullName" />
+    <input formControlName="fullName" matInput placeholder="Name" />
   </mat-form-field>
 
   <mat-form-field class="w-100">
     <mat-label>Location</mat-label>
-    <input matInput placeholder="Location" formControlName="location" />
+    <input formControlName="location" matInput placeholder="Location" />
   </mat-form-field>
 
-  <button mat-raised-button type="submit" color="primary" [loading]="loading()">
-    Update
-  </button>
+  <button mat-raised-button type="submit" [loading]="loading()">Update</button>
 </form>

@@ -15,15 +15,15 @@ import { DemoComponents } from '../../../components/demo-components';
         a customizable label, color, and size.
       </demo-description>
 
-      <demo-section title="Basic Usage" id="basic-usage">
+      <demo-section id="basic-usage" title="Basic Usage">
         <eamx-badge />
       </demo-section>
 
-      <demo-section title="Count" id="count">
+      <demo-section id="count" title="Count">
         <eamx-badge [count]="10"> Notifications </eamx-badge>
       </demo-section>
 
-      <demo-section title="Type" id="type">
+      <demo-section id="type" title="Type">
         <eamx-badge [type]="type()" />
 
         <ng-template demo-controls>
@@ -43,8 +43,8 @@ import { DemoComponents } from '../../../components/demo-components';
         </ng-template>
       </demo-section>
 
-      <demo-section title="Sink" id="sink">
-        <eamx-badge [type]="type()" [pill]="pill()" [outline]="outline()">
+      <demo-section id="sink" title="Sink">
+        <eamx-badge [outline]="outline()" [pill]="pill()" [type]="type()">
           {{ label() }}
         </eamx-badge>
 
@@ -52,7 +52,7 @@ import { DemoComponents } from '../../../components/demo-components';
           <form [formGroup]="options">
             <label>
               Label:
-              <input type="text" formControlName="label" />
+              <input formControlName="label" type="text" />
             </label>
             <label>
               Type:
@@ -67,11 +67,11 @@ import { DemoComponents } from '../../../components/demo-components';
             </label>
             <label>
               Pill:
-              <input type="checkbox" formControlName="pill" />
+              <input formControlName="pill" type="checkbox" />
             </label>
             <label>
               Outline:
-              <input type="checkbox" formControlName="outline" />
+              <input formControlName="outline" type="checkbox" />
             </label>
           </form>
         </ng-template>

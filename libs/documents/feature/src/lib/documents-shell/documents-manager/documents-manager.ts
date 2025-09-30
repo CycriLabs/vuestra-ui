@@ -23,6 +23,7 @@ import { DocumentDetails } from './document-details';
 import { DocumentsStore } from './documents.store';
 
 @Component({
+  selector: 'documents-manager',
   imports: [
     MatCardModule,
     MatButton,
@@ -52,8 +53,8 @@ import { DocumentsStore } from './documents.store';
         <div>
           <mat-paginator
             [length]="totalCount()"
-            [pageSize]="pageSize()"
             [pageIndex]="pageIndex()"
+            [pageSize]="pageSize()"
             [pageSizeOptions]="[5, 10, 25, 100]"
             (page)="onPage($event)"
           />
@@ -70,10 +71,10 @@ import { DocumentsStore } from './documents.store';
                   {{ t('open-document') }}
                 </button>
                 <button
-                  [eamxPopoverTriggerFor]="documentPopover"
                   [eamxPopoverTriggerData]="{ document }"
-                  (eamxPopoverOpened)="onPreview(document)"
+                  [eamxPopoverTriggerFor]="documentPopover"
                   (eamxPopoverClosed)="image.set(null)"
+                  (eamxPopoverOpened)="onPreview(document)"
                 >
                   {{ t('preview-document') }}
                 </button>
@@ -84,9 +85,9 @@ import { DocumentsStore } from './documents.store';
       }
 
       <eamx-side-panel
-        [width]="1024"
         position="right"
         [opened]="!!selectedDocument()"
+        [width]="1024"
       >
         @if (selectedDocument(); as document) {
           <document-details
@@ -99,13 +100,12 @@ import { DocumentsStore } from './documents.store';
       <ng-template #documentPopover let-document>
         @if (image()) {
           <div class="d-flex justify-content-center">
-            <img [src]="image()" class="w-100" alt="Attachment" />
+            <img alt="Attachment" class="w-100" [src]="image()" />
           </div>
         }
       </ng-template>
     </ng-container>
   `,
-  selector: 'documents-manager',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DocumentsStore],
 })

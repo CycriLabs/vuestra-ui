@@ -12,11 +12,11 @@ import { DemoComponents } from '../../../components/demo-components';
         information.
       </demo-description>
 
-      <demo-section title="Basic Usage" id="basic-usage">
+      <demo-section id="basic-usage" title="Basic Usage">
         <eamx-label label="Basic Label" />
       </demo-section>
 
-      <demo-section title="Types" id="types">
+      <demo-section id="types" title="Types">
         <div class="d-flex flex-wrap gap-2">
           <eamx-label label="Default Label" type="default" />
           <eamx-label label="Primary Label" type="primary" />
@@ -27,18 +27,18 @@ import { DemoComponents } from '../../../components/demo-components';
         </div>
       </demo-section>
 
-      <demo-section title="Colors" id="colors">
+      <demo-section id="colors" title="Colors">
         <div class="d-flex flex-wrap gap-2">
-          <eamx-label label="Custom Color" color="#ff6347" />
-          <eamx-label label="Custom Color" color="#4caf50" />
-          <eamx-label label="Custom Color" color="#2196f3" />
+          <eamx-label color="#ff6347" label="Custom Color" />
+          <eamx-label color="#4caf50" label="Custom Color" />
+          <eamx-label color="#2196f3" label="Custom Color" />
         </div>
       </demo-section>
 
-      <demo-section title="Icons" id="icons">
+      <demo-section id="icons" title="Icons">
         <div class="d-flex flex-wrap gap-2">
           <eamx-label label="Icon Label" prependIcon="health_and_safety" />
-          <eamx-label label="Icon Label" appendIcon="forest" color="#4caf50" />
+          <eamx-label appendIcon="forest" color="#4caf50" label="Icon Label" />
         </div>
       </demo-section>
 

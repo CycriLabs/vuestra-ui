@@ -2,13 +2,13 @@ import { NgClass, NgStyle } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  imports: [NgClass, NgStyle],
   selector: 'eamx-avatar-group',
+  imports: [NgClass, NgStyle],
   templateUrl: 'avatar-group.component.html',
   styleUrls: ['avatar-group.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarGroupComponent {
-  styleClass = input('');
-  style = input<{ [klass: string]: unknown } | null | undefined>({});
+  readonly styleClass = input('');
+  readonly style = input<{ [klass: string]: unknown } | null | undefined>({});
 }

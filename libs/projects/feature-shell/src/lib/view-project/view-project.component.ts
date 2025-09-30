@@ -26,6 +26,7 @@ import { ProjectIssuesStore } from './project-issues.store';
 import { ProjectStore } from './view-project.store';
 
 @Component({
+  selector: 'view-project',
   imports: [
     RouterLink,
     MatButtonModule,
@@ -38,7 +39,6 @@ import { ProjectStore } from './view-project.store';
     ProjectDetailsComponent,
     ProjectIssuesComponent,
   ],
-  selector: 'view-project',
   templateUrl: './view-project.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ProjectStore, ProjectIssuesStore],
@@ -50,10 +50,12 @@ export class ViewProjectComponent {
   private readonly dialogSvc = inject(MatDialog);
   private readonly toastService = inject(ToastService);
 
-  project = this.projectStore.project;
-  issues = this.issuesStore.issues.data;
-  issuesLoading = this.issuesStore.issues.isLoading;
-  issuesError = this.issuesStore.issues.error as Signal<HttpError | undefined>;
+  protected readonly project = this.projectStore.project;
+  protected readonly issues = this.issuesStore.issues.data;
+  protected readonly issuesLoading = this.issuesStore.issues.isLoading;
+  protected readonly issuesError = this.issuesStore.issues.error as Signal<
+    HttpError | undefined
+  >;
 
   onDelete(project: ProjectDto) {
     this.confirmationSvc

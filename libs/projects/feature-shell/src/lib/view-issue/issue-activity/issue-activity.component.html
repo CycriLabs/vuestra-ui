@@ -1,11 +1,11 @@
 <h3>{{ 'projects.issue.activity' | transloco }}</h3>
 
-<mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start">
+<mat-tab-group mat-align-tabs="start" mat-stretch-tabs="false">
   <mat-tab label="{{ 'projects.issue.comments' | transloco }}">
     @if (issue.isSuccess()) {
       <create-comment
-        class="d-block p-3"
         businessType="issue"
+        class="d-block p-3"
         [businessIdentifier]="issue.data().businessId"
         [error]="mutation.error()?.message || ''"
         [loading]="mutation.isPending()"
@@ -18,13 +18,13 @@
       <comment-item-list [comments]="comments.data().data" />
     }
   </mat-tab>
-  <mat-tab label="{{ 'projects.issue.history' | transloco }}">
+  <mat-tab [label]="'projects.issue.history' | transloco">
     <eamx-view-container
+      [emptyTmp]="emptyTmp"
+      [errorTmp]="errorTmp"
+      [loadingTmp]="loadingTmp"
       [view]="issueHistoryView()"
       [viewTmp]="viewTmp"
-      [emptyTmp]="emptyTmp"
-      [loadingTmp]="loadingTmp"
-      [errorTmp]="errorTmp"
     >
       <ng-template #viewTmp let-v="view">
         @for (revision of v.data || []; track revision) {

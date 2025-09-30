@@ -39,6 +39,7 @@ import { TransactionDetailsComponent } from '../../transaction-details';
 import { AccountDetailsStore } from './account-details.store';
 
 @Component({
+  selector: 'account-details',
   imports: [
     TranslocoDirective,
     MatButton,
@@ -72,7 +73,7 @@ import { AccountDetailsStore } from './account-details.store';
       </eamx-heading-actions-portal>
 
       <div class="d-flex mb-3 gap-2">
-        <div style="width: 300px">
+        <div [style.width.px]="300">
           @if (accountsLoading()) {
             <account-card-mini-skeleton />
           } @else if (entity()) {
@@ -83,8 +84,8 @@ import { AccountDetailsStore } from './account-details.store';
         <div class="flex-grow-1"></div>
 
         <date-range-filter
-          [start]="range().start"
           [end]="range().end"
+          [start]="range().start"
           (dateRangeChanged)="setDateRange($event)"
         />
       </div>
@@ -95,8 +96,8 @@ import { AccountDetailsStore } from './account-details.store';
             eamxResizeObserver
             [config]="chartConfig()"
             [data]="chartData()"
-            [width]="chartWidth()"
             [height]="chartHeight()"
+            [width]="chartWidth()"
             (widthChanged)="chartWidth.set($event)"
           />
         </mat-card-content>
@@ -105,11 +106,11 @@ import { AccountDetailsStore } from './account-details.store';
       <mat-card appearance="outlined">
         <mat-card-content class="d-flex flex-column">
           <transaction-list
-            [transactions]="transactions()"
-            [total]="totalCount()"
+            [loading]="transactionsLoading()"
             [pageIndex]="pageIndex()"
             [pageSize]="pageSize()"
-            [loading]="transactionsLoading()"
+            [total]="totalCount()"
+            [transactions]="transactions()"
             (page)="onPage($event)"
             (selectTransaction)="selectTransaction($event)"
           />
@@ -136,7 +137,6 @@ import { AccountDetailsStore } from './account-details.store';
       }
     </ng-container>
   `,
-  selector: 'account-details',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [AccountDetailsStore],
 })
@@ -182,13 +182,13 @@ export class AccountDetails {
       ),
   });
 
-  chartWidth = signal<number>(800);
-  chartHeight = signal<number>(300);
-  chartConfig = signal<ChartConfig>({
+  readonly chartWidth = signal<number>(800);
+  readonly chartHeight = signal<number>(300);
+  readonly chartConfig = signal<ChartConfig>({
     type: 'line',
   });
 
-  chartData = computed<ChartData[]>(() => [
+  readonly chartData = computed<ChartData[]>(() => [
     {
       data: (this.data.value()?.data || []).map(d => ({
         x: new Date(d.date).getTime(),

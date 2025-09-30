@@ -12,6 +12,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 import { DocumentViewer } from './document-viewer';
 
 @Component({
+  selector: 'document-details',
   imports: [
     MatIconButton,
     MatIcon,
@@ -19,7 +20,6 @@ import { DocumentViewer } from './document-viewer';
     TranslocoDirective,
     DocumentViewer,
   ],
-  selector: 'document-details',
   template: `
     <ng-container *transloco="let t; prefix: 'documents.sec-manager'">
       <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">

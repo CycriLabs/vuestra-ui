@@ -37,6 +37,7 @@ import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
 
 @Component({
+  selector: 'create-project',
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
@@ -51,21 +52,25 @@ import { indicate } from '@eam-js/utilities/rxjs';
     SelectComponent,
     TextEditorComponent,
   ],
-  selector: 'create-project',
   templateUrl: './create-project.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-flex flex-column' },
 })
 export class CreateProjectComponent {
-  loading = signal(false);
-  error = signal('');
+  private readonly router = inject(Router);
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly projectsApiService = inject(ProjectsApiService);
+  private readonly toastService = inject(ToastService);
 
-  typeOptions = Object.values(ProjectType).map(type => ({
+  protected readonly loading = signal(false);
+  protected readonly error = signal('');
+
+  protected readonly typeOptions = Object.values(ProjectType).map(type => ({
     value: type,
     label: ProjectTypeNames[type],
   }));
 
-  createProjectForm = new FormGroup({
+  protected readonly createProjectForm = new FormGroup({
     project: new FormGroup({
       title: new FormControl<string>('', {
         validators: Validators.required,
@@ -95,11 +100,6 @@ export class CreateProjectComponent {
       }),
     }),
   });
-
-  readonly router = inject(Router);
-  readonly activatedRoute = inject(ActivatedRoute);
-  readonly projectsApiService = inject(ProjectsApiService);
-  readonly toastService = inject(ToastService);
 
   constructor() {
     const pattern = toSignal(

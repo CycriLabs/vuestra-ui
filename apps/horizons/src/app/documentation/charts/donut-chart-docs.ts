@@ -20,30 +20,30 @@ import { DemoComponents } from '../../../components/demo-components';
       </demo-description>
 
       <demo-section
-        title="Basic Usage"
         id="basic-usage"
+        title="Basic Usage"
         (widthChanged)="chartWidth.set($event - 42)"
       >
         <eamc-chart
-          [width]="chartWidth()"
-          [height]="chartHeight()"
           [config]="chartConfig()"
           [data]="chartData()"
+          [height]="chartHeight()"
+          [width]="chartWidth()"
         />
 
         <ng-template demo-controls>
           <form [formGroup]="options">
             <label>
               Enable Background:
-              <input type="checkbox" formControlName="background" />
+              <input formControlName="background" type="checkbox" />
             </label>
             <label>
               Background Color:
-              <input type="color" formControlName="backgroundColor" />
+              <input formControlName="backgroundColor" type="color" />
             </label>
             <label>
               Use Random Data:
-              <input type="checkbox" formControlName="randomData" />
+              <input formControlName="randomData" type="checkbox" />
             </label>
           </form>
         </ng-template>

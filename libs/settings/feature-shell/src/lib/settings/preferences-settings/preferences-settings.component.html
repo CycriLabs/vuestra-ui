@@ -7,12 +7,12 @@
 <div class="d-flex align-items-center p-3 gap-3">
   <mat-icon>translate</mat-icon>
   <eamx-select
-    class="flex-grow-1"
-    placeholder="Language"
     bindLabel="displayName"
     bindValue="name"
+    class="flex-grow-1"
+    placeholder="Language"
     [items]="languages"
-    [ngModel]="language"
+    [ngModel]="language()"
     (ngModelChange)="onLanguageSelect($event)"
-  ></eamx-select>
+  />
 </div>

@@ -24,10 +24,11 @@ export class CommandSearchItemDirective implements Highlightable {
   }
 
   getLabel(): string {
-    if (!this.item()?.title) {
+    const item = this.item();
+    if (!item?.title) {
       return '';
     }
-    const { title } = this.item()!;
+    const { title } = item;
     return title;
   }
 

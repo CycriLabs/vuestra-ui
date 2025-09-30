@@ -10,16 +10,16 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { QuillEditorComponent } from 'ngx-quill';
 
 @Component({
-  imports: [QuillEditorComponent],
   selector: 'eamx-text-editor',
+  imports: [QuillEditorComponent],
   template: `<quill-editor
     class="w-100"
-    [styles]="{ height: height() }"
     [placeholder]="placeholder()"
+    [styles]="{ height: height() }"
   /> `,
   styleUrls: ['./text-editor.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-text-editor' },
   providers: [
     {

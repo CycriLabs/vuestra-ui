@@ -3,6 +3,7 @@ import { FeatureShellContainer } from '@eam-js/components/feature-shell-containe
 import { FinancesSidebar } from '../finances-sidebar/finances-sidebar';
 
 @Component({
+  selector: 'finances-shell',
   imports: [FeatureShellContainer, FinancesSidebar],
   template: `
     <eamx-feature-shell-container
@@ -14,7 +15,6 @@ import { FinancesSidebar } from '../finances-sidebar/finances-sidebar';
       </ng-container>
     </eamx-feature-shell-container>
   `,
-  selector: 'finances-shell',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FinancesShell {}

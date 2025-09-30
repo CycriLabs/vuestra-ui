@@ -17,8 +17,8 @@ import { PopoverRef } from './popover-ref';
 
 @Injectable()
 export class PopoverService {
-  readonly overlay = inject(Overlay);
-  readonly injector = inject(Injector);
+  private readonly overlay = inject(Overlay);
+  private readonly injector = inject(Injector);
 
   open<T, D = any, R = any>(
     componentOrTemplateRef: ComponentType<T> | TemplateRef<T>,

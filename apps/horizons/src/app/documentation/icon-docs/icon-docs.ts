@@ -13,15 +13,15 @@ import { DemoComponents } from '../../../components/demo-components';
         all available icons, visit the official Material Design Icons page.
       </demo-description>
 
-      <demo-section title="Basic Usage" id="basic-usage">
+      <demo-section id="basic-usage" title="Basic Usage">
         <eamx-icon>home</eamx-icon>
       </demo-section>
 
-      <demo-section title="Color" id="color">
+      <demo-section id="color" title="Color">
         <eamx-icon color="yellow">star</eamx-icon>
       </demo-section>
 
-      <demo-section title="Size" id="size">
+      <demo-section id="size" title="Size">
         <eamx-icon size="xs">star</eamx-icon>
         <eamx-icon size="s">star</eamx-icon>
         <eamx-icon size="m">star</eamx-icon>

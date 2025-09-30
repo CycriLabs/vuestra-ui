@@ -10,16 +10,26 @@ import {
 } from '@angular/material/slide-toggle';
 import { HeadingModule } from '@eam-js/components/heading';
 import { Logger } from '@eam-js/core/logging';
-import { elementCB, GridstackModule, nodesCB } from 'gridstack/dist/angular';
+import {
+  elementCB,
+  GridstackComponent,
+  GridstackItemComponent,
+  nodesCB,
+} from 'gridstack/dist/angular';
 import { DashboardStore } from './dashboard.store';
 
 @Component({
-  imports: [MatSlideToggle, GridstackModule, HeadingModule],
   selector: 'dashboard',
+  imports: [
+    MatSlideToggle,
+    GridstackComponent,
+    GridstackItemComponent,
+    HeadingModule,
+  ],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DashboardStore],
 })
 export class DashboardComponent {

@@ -15,15 +15,15 @@ class AppViewContext<T> {
 
 @Directive({ selector: 'eamx-view-container' })
 export class ViewContainerComponent<T> {
-  view = input.required<ViewState<T> | null>();
-  viewTmp = input<TemplateRef<AppViewContext<T>> | null>(null);
-  emptyTmp = input<TemplateRef<AppViewContext<T>> | null>(null);
-  loadingTmp = input<TemplateRef<AppViewContext<T>> | null>(null);
-  errorTmp = input<TemplateRef<AppViewContext<T>> | null>(null);
+  readonly view = input.required<ViewState<T> | null>();
+  readonly viewTmp = input<TemplateRef<AppViewContext<T>> | null>(null);
+  readonly emptyTmp = input<TemplateRef<AppViewContext<T>> | null>(null);
+  readonly loadingTmp = input<TemplateRef<AppViewContext<T>> | null>(null);
+  readonly errorTmp = input<TemplateRef<AppViewContext<T>> | null>(null);
 
-  viewContainerRef = inject(ViewContainerRef);
+  private readonly viewContainerRef = inject(ViewContainerRef);
 
-  updateView = effect(() => {
+  private readonly updateView = effect(() => {
     const view = this.view();
     if (!view) {
       return;

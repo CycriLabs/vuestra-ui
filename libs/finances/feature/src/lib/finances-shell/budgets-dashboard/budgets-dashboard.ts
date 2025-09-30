@@ -21,6 +21,7 @@ import { BudgetStore } from './budget-store';
 import { BudgetTimeNavigator } from './budget-time-navigator';
 
 @Component({
+  selector: 'budgets-dashboard',
   imports: [
     DatePipe,
     ChartComponent,
@@ -44,15 +45,15 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
     </eamx-heading-actions-portal>
 
     <div class="d-flex gap-2">
-      <div class="d-flex flex-column gap-2" style="width: 300px;">
+      <div class="d-flex flex-column gap-2" [style.width.px]="300">
         <mat-card appearance="outlined">
           <mat-card-content class="d-flex flex-column">
             <eamc-chart
               eamxResizeObserver
-              [data]="chartData()"
               [config]="chartConfig()"
-              [width]="chartWidth()"
+              [data]="chartData()"
               [height]="chartWidth()"
+              [width]="chartWidth()"
               (widthChanged)="chartWidth.set($event)"
             />
             <button mat-button (click)="onAddCategory()">
@@ -78,8 +79,8 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
           </mat-card-header>
           <mat-card-content>
             <eamx-empty-state
-              title="No categories found"
               text="You have not created or assigned any expense categories to your transactions yet."
+              title="No categories found"
             >
               <div class="d-flex gap-2" slot="actions">
                 <button mat-button (click)="onInitializeDefaultCategories()">
@@ -96,7 +97,6 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
       </div>
     </div>
   `,
-  selector: 'budgets-dashboard',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [BudgetStore, CategoriesStore],
 })

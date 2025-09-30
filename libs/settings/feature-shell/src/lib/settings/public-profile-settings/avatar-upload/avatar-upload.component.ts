@@ -12,28 +12,25 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
 import { AvatarUploadDialogComponent } from '../avatar-upload-dialog/avatar-upload-dialog.component';
 
 @Component({
+  selector: 'avatar-upload',
   imports: [
     MatButtonModule,
     MatDialogModule,
     MatIconModule,
     UserAvatarComponent,
   ],
-  selector: 'avatar-upload',
   templateUrl: './avatar-upload.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarUploadComponent {
-  #dialog = inject(MatDialog);
+  readonly user = input<UserDto | null>(null);
 
-  user = input<UserDto | null>(null);
+  private readonly dialog = inject(MatDialog);
 
   openAvatarUploadDialog() {
-    this.#dialog.open<AvatarUploadDialogComponent>(
-      AvatarUploadDialogComponent,
-      {
-        height: '370px',
-        width: '400px',
-      }
-    );
+    this.dialog.open<AvatarUploadDialogComponent>(AvatarUploadDialogComponent, {
+      height: '370px',
+      width: '400px',
+    });
   }
 }

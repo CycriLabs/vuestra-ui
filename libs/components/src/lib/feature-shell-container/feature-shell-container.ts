@@ -11,8 +11,8 @@ import { BreadcrumbComponent } from '../breadcrumb';
 import { HeadingModule } from '../heading';
 
 @Component({
-  imports: [RouterOutlet, TranslocoPipe, BreadcrumbComponent, HeadingModule],
   selector: 'eamx-feature-shell-container',
+  imports: [RouterOutlet, TranslocoPipe, BreadcrumbComponent, HeadingModule],
   template: ` <eamx-heading>
       <eamx-heading-title>
         {{ title() || fallbackTitle() | transloco }}

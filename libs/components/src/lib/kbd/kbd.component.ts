@@ -2,9 +2,9 @@ import { NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  imports: [NgClass],
   selector: 'eamx-kbd',
-  template: '<kbd [ngClass]="size()"><ng-content></ng-content></kbd>',
+  imports: [NgClass],
+  template: '<kbd [ngClass]="size()"><ng-content/></kbd>',
   styles: [
     `
       kbd {
@@ -60,5 +60,5 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class KbdComponent {
-  size = input<'xs' | 'sm' | 'md' | 'lg'>('md');
+  readonly size = input<'xs' | 'sm' | 'md' | 'lg'>('md');
 }
