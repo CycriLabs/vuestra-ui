@@ -27,7 +27,54 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
       }
     </div>
   `,
-  styleUrls: ['avatar.component.scss'],
+  styles: [
+    `
+      .avatar {
+        background-color: var(--mat-sys-inverse-on-surface);
+        border-radius: 4px;
+        align-items: center;
+        display: inline-flex;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+
+        &.avatar-image {
+          background-color: transparent;
+        }
+
+        &.avatar-circle {
+          border-radius: 50%;
+          overflow: hidden;
+        }
+
+        &.avatar-s {
+          height: 20px;
+          width: 20px;
+        }
+
+        &.avatar-l {
+          height: 48px;
+          width: 48px;
+          font-size: 1.5rem;
+
+          .avatar-icon {
+            font-size: 1.5rem;
+          }
+        }
+
+        &.avatar-xl {
+          height: 200px;
+          width: 200px;
+          font-size: 2rem;
+        }
+
+        img {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-inline-block eamx-avatar' },
 })

@@ -28,7 +28,23 @@ import { UserDto } from '@eam-js/users/api';
     MatInputModule,
     LoadingButtonDirective,
   ],
-  templateUrl: './public-profile-form.component.html',
+  template: `
+    <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+      <mat-form-field class="w-100">
+        <mat-label>Name</mat-label>
+        <input formControlName="fullName" matInput placeholder="Name" />
+      </mat-form-field>
+
+      <mat-form-field class="w-100">
+        <mat-label>Location</mat-label>
+        <input formControlName="location" matInput placeholder="Location" />
+      </mat-form-field>
+
+      <button mat-raised-button type="submit" [loading]="loading()">
+        Update
+      </button>
+    </form>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublicProfileFormComponent {

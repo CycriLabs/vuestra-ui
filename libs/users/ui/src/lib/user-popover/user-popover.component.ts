@@ -18,7 +18,7 @@ import { UserAvatarInfoComponent } from '../user-avatar-info/user-avatar-info.co
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserPopoverComponent {
-  readonly user = input.required<UserDto | null>();
+  readonly user = input.required<UserDto>();
 
   openProfile() {
     // Open user profile

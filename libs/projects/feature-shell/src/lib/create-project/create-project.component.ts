@@ -52,7 +52,82 @@ import { indicate } from '@eam-js/utilities/rxjs';
     SelectComponent,
     TextEditorComponent,
   ],
-  templateUrl: './create-project.component.html',
+  template: `
+    <eamx-heading>
+      <eamx-heading-title>Create Project</eamx-heading-title>
+      <eamx-breadcrumb />
+    </eamx-heading>
+
+    <div class="overflow-auto">
+      <mat-card class="m-3">
+        <mat-card-content>
+          <form
+            class="w-100"
+            [formGroup]="createProjectForm"
+            (ngSubmit)="createProject()"
+          >
+            @if (error()) {
+              <eamx-notification class="mb-3" type="error">
+                {{ error() }}
+              </eamx-notification>
+            }
+
+            <div formGroupName="project">
+              <mat-form-field class="w-100">
+                <input
+                  eamxAutofocus
+                  formControlName="title"
+                  matInput
+                  placeholder="Title"
+                  type="text"
+                />
+              </mat-form-field>
+            </div>
+
+            <div formGroupName="identifierDefinition">
+              <mat-form-field class="w-100">
+                <input
+                  formControlName="pattern"
+                  matInput
+                  placeholder="Issue Pattern"
+                  type="text"
+                />
+              </mat-form-field>
+            </div>
+
+            <div formGroupName="project">
+              <eamx-select
+                bindValue="value"
+                formControlName="type"
+                placeholder="Type"
+                [items]="typeOptions"
+              />
+
+              <eamx-text-editor
+                formControlName="description"
+                placeholder="Describe the project..."
+              />
+            </div>
+
+            <div class="form--button-container">
+              <button
+                mat-stroked-button
+                tabIndex="-1"
+                [disabled]="loading()"
+                (click)="onReset()"
+              >
+                Reset
+              </button>
+
+              <button mat-raised-button type="submit" [loading]="loading()">
+                Create
+              </button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-flex flex-column' },
 })

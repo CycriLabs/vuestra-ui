@@ -39,7 +39,67 @@ import { ProjectStore } from './view-project.store';
     ProjectDetailsComponent,
     ProjectIssuesComponent,
   ],
-  templateUrl: './view-project.component.html',
+  template: `
+    @if (project.isError()) {
+      <eamx-notification class="p-3" type="error">
+        {{
+          project.error().message ||
+            'An error occurred while loading the project. Please try again later.'
+        }}
+      </eamx-notification>
+    } @else {
+      <eamx-heading>
+        <eamx-heading-title>
+          <span *eamxSkeleton="project.isLoading(); width: '200px'">
+            {{ project.data()?.title }}
+          </span>
+        </eamx-heading-title>
+        <eamx-breadcrumb />
+        <eamx-heading-actions>
+          <button
+            *eamxSkeleton="project.isLoading(); type: 'eamx-btn'"
+            disabled
+            mat-stroked-button
+            [routerLink]="['edit']"
+          >
+            <mat-icon>edit</mat-icon> Edit
+          </button>
+          <button
+            *eamxSkeleton="project.isLoading(); type: 'eamx-btn'"
+            mat-stroked-button
+            [disabled]="!project.data()"
+            (click)="onDelete(project.data()!)"
+          >
+            <mat-icon>delete</mat-icon> Delete
+          </button>
+          <button
+            *eamxSkeleton="project.isLoading(); type: 'eamx-btn'"
+            mat-stroked-button
+            [disabled]="!project.data()"
+            (click)="onCreateIssue(project.data()!)"
+          >
+            <mat-icon>add</mat-icon> Issue
+          </button>
+        </eamx-heading-actions>
+      </eamx-heading>
+
+      <div class="d-flex p-3 gap-3">
+        <project-details
+          class="flex-grow-2"
+          [loading]="project.isLoading()"
+          [project]="project.data()!"
+        />
+
+        <div class="flex-grow-1">
+          <project-issues
+            [error]="issuesError()"
+            [issues]="issues()?.data || []"
+            [loading]="issuesLoading()"
+          />
+        </div>
+      </div>
+    }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ProjectStore, ProjectIssuesStore],
 })

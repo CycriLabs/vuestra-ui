@@ -21,7 +21,25 @@ import { PublicProfileFormComponent } from './public-profile-form/public-profile
     PublicProfileFormComponent,
     AvatarUploadComponent,
   ],
-  templateUrl: './public-profile-settings.component.html',
+  template: `
+    <h2 class="mat-h2 mb-0">Public profile</h2>
+
+    <mat-divider class="mb-3" />
+
+    <div class="grid">
+      <div class="col-8">
+        <public-profile-form
+          [loading]="loading()"
+          [user]="user()"
+          (update)="onUpdate($event)"
+        />
+      </div>
+
+      <div class="col-4">
+        <avatar-upload [user]="user()" />
+      </div>
+    </div>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublicProfileSettingsComponent {

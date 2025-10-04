@@ -14,7 +14,36 @@ import { ApplicationError } from '@eam-js/core';
 @Component({
   selector: 'eamx-error-container',
   imports: [DatePipe, MatButtonModule, MatIconModule],
-  templateUrl: './error-container.component.html',
+  template: `
+    @if (errors().length) {
+      <div class="d-flex align-items-center">
+        <button mat-icon-button [disabled]="index() === 0" (click)="previous()">
+          <mat-icon>navigate_before</mat-icon>
+        </button>
+        <span>Showing {{ index() + 1 }} of {{ errors().length }}.</span>
+        <button
+          mat-icon-button
+          [disabled]="index() === errors().length - 1"
+          (click)="next()"
+        >
+          <mat-icon>navigate_next</mat-icon>
+        </button>
+        <span>
+          Occurred on
+          {{ error().timestamp | date }}.
+        </span>
+      </div>
+
+      <p>{{ error().message }}</p>
+      <pre class="overflow-auto">{{ error().error.stack }}</pre>
+
+      <div class="error-actions">
+        <button mat-raised-button (click)="onClearAll()">Clear All</button>
+      </div>
+    } @else {
+      <p>There were no errors recently.</p>
+    }
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-block mb-2' },
 })

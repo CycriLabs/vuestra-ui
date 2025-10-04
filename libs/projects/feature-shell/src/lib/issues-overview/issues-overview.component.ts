@@ -39,7 +39,35 @@ import { forkJoin } from 'rxjs';
     HeadingModule,
     PopoverModule,
   ],
-  templateUrl: 'issues-overview.component.html',
+  template: `
+    <eamx-heading>
+      <eamx-heading-title>Issues</eamx-heading-title>
+      <eamx-breadcrumb />
+      <eamx-heading-actions>
+        <button mat-stroked-button (click)="onCreate()">
+          <mat-icon>create</mat-icon> Create
+        </button>
+        <button
+          mat-stroked-button
+          [disabled]="!selectionCount"
+          (click)="onDelete()"
+        >
+          <mat-icon>delete</mat-icon> Delete
+          {{ selectionCount > 0 ? '(' + selectionCount + ')' : '' }}
+        </button>
+      </eamx-heading-actions>
+    </eamx-heading>
+
+    <eamx-data-grid
+      rowModelType="infinite"
+      [columnDefs]="columnDefs"
+      [datasource]="datasource"
+      [getRowId]="getRowId"
+      [rowSelection]="{ mode: 'multiRow', headerCheckbox: false }"
+      (gridReady)="onGridReady($event)"
+      (selectionChanged)="onSelectionChanged($event)"
+    />
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-flex flex-column' },
 })

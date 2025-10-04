@@ -65,8 +65,8 @@ describe('ApiUrlBuilder', () => {
     });
 
     it('should handle undefined path segments', () => {
-      const pathSegment: any = undefined;
-      const builder = api.query().path(pathSegment);
+      const pathSegment = undefined;
+      const builder = api.query().path(pathSegment as unknown as string);
 
       expect(builder.build()).toBe('/business/query/test');
     });

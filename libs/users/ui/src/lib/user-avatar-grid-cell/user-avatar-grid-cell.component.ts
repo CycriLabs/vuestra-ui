@@ -11,7 +11,17 @@ import { UserPopoverComponent } from '../user-popover/user-popover.component';
 @Component({
   selector: 'user-avatar-grid-cell',
   imports: [PopoverModule, UserAvatarComponent, UserPopoverComponent],
-  templateUrl: './user-avatar-grid-cell.component.html',
+  template: `
+    <user-avatar
+      class="cursor-pointer"
+      [eamxPopoverTriggerFor]="userPopover"
+      [user]="user"
+    />
+
+    <ng-template #userPopover>
+      <user-popover class="d-block" [user]="user" />
+    </ng-template>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-inline-block py-2' },
 })

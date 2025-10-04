@@ -23,7 +23,26 @@ import { TranslocoPipe } from '@eam-js/core/i18n';
     SelectComponent,
     TranslocoPipe,
   ],
-  templateUrl: './preferences-settings.component.html',
+  template: `
+    <h2 class="mat-h2 mb-0">
+      {{ 'settings.preferences.language-and-region' | transloco }}
+    </h2>
+
+    <mat-divider class="mb-3" />
+
+    <div class="d-flex align-items-center p-3 gap-3">
+      <mat-icon>translate</mat-icon>
+      <eamx-select
+        bindLabel="displayName"
+        bindValue="name"
+        class="flex-grow-1"
+        placeholder="Language"
+        [items]="languages"
+        [ngModel]="language()"
+        (ngModelChange)="onLanguageSelect($event)"
+      />
+    </div>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PreferencesSettingsComponent {

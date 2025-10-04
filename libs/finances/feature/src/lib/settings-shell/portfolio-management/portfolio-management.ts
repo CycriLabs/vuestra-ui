@@ -46,7 +46,86 @@ import {
     NotificationComponent,
     SkeletonComponent,
   ],
-  templateUrl: './portfolio-management.html',
+  template: `
+    <ng-container *transloco="let t; prefix: 'finances'">
+      <eamx-heading-actions-portal id="finances-shell-actions__portal">
+        <button mat-flat-button (click)="onCreate()">
+          <mat-icon>add</mat-icon> {{ t('sec-settings.add-account') }}
+        </button>
+        <button mat-mini-fab (click)="onRefresh()">
+          <mat-icon>refresh</mat-icon>
+        </button>
+      </eamx-heading-actions-portal>
+
+      @if (query.isError()) {
+        <eamx-notification type="error"> {{ error() }} </eamx-notification>
+      } @else if (query.isSuccess()) {
+        <mat-card appearance="outlined">
+          <mat-card-content>
+            @if (entities().length === 0) {
+              <eamx-empty-state
+                icon="wallet"
+                [text]="t('sec-settings.no-accounts-description')"
+                [title]="t('sec-settings.no-accounts')"
+              >
+                <div class="d-flex gap-2" slot="actions">
+                  <button mat-stroked-button (click)="onCreate()">
+                    <mat-icon>add</mat-icon>
+                    {{ t('sec-settings.add-account') }}
+                  </button>
+                </div>
+              </eamx-empty-state>
+            } @else {
+              @for (entity of entities(); track entity.id) {
+                <div class="d-flex align-items-center">
+                  <div class="mr-2">
+                    <eamx-avatar
+                      shape="circle"
+                      [label]="entity.name"
+                      [shortLabel]="true"
+                    />
+                  </div>
+
+                  <div class="d-flex flex-column flex-grow-1">
+                    <span class="mat-body-strong">{{ entity.name }}</span>
+                    <span>{{ entity.description || '&nbsp;' }}</span>
+                  </div>
+
+                  <mat-slide-toggle
+                    [checked]="entity.status === 'ACTIVE'"
+                    (change)="onStatusChange(entity)"
+                  />
+
+                  <button mat-icon-button (click)="onSelect(entity)">
+                    <mat-icon>more_horiz</mat-icon>
+                  </button>
+                </div>
+
+                @if (!$last) {
+                  <mat-divider class="my-2 divider" />
+                }
+              }
+            }
+          </mat-card-content>
+        </mat-card>
+      } @else if (query.isLoading()) {
+        <mat-card appearance="outlined">
+          <mat-card-content>
+            @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+              <div class="d-flex justify-content-between align-items-center">
+                <eamx-skeleton height="26px" type="eamx-badge" width="200px" />
+                <eamx-skeleton size="40px" type="circle" />
+              </div>
+
+              @if (!$last) {
+                <mat-divider class="my-2 divider" />
+              }
+            }
+          </mat-card-content>
+        </mat-card>
+      }
+    </ng-container>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PortfolioManagement {

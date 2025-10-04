@@ -7,7 +7,18 @@ import { ThemesFormComponent } from './themes-form/themes-form.component';
 @Component({
   selector: 'appearance-settings',
   imports: [LayoutFormComponent, ThemesFormComponent],
-  templateUrl: './appearance-settings.component.html',
+  template: `
+    <themes-form
+      [autoNightMode]="settings().autoNightMode"
+      [nightTheme]="settings().nightTheme"
+      [theme]="settings().theme"
+      (selectNightTheme)="onNightThemeSelect($event)"
+      (selectTheme)="onThemeSelect($event)"
+      (toggleAutoNightMode)="onAutoNightModeToggle($event)"
+    />
+
+    <layout-form [rtl]="settings().rtl" (toggleRtl)="onToggleRtl($event)" />
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppearanceSettingsComponent {

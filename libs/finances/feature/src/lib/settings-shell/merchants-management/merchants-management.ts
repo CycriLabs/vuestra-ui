@@ -44,7 +44,78 @@ import { MerchantsStore } from './merchants.store';
     NotificationComponent,
     SkeletonComponent,
   ],
-  templateUrl: './merchants-management.html',
+  template: `
+    <ng-container *transloco="let t; prefix: 'finances'">
+      <eamx-heading-actions-portal id="finances-shell-actions__portal">
+        <button mat-flat-button (click)="onCreate()">
+          <mat-icon>add</mat-icon> {{ t('sec-settings.add-merchant') }}
+        </button>
+        <button mat-mini-fab (click)="onRefresh()">
+          <mat-icon>refresh</mat-icon>
+        </button>
+      </eamx-heading-actions-portal>
+
+      @if (query.isError()) {
+        <eamx-notification type="error"> {{ error() }} </eamx-notification>
+      } @else if (query.isSuccess()) {
+        <mat-card appearance="outlined">
+          <mat-card-content>
+            @if (entities().length === 0) {
+              <eamx-empty-state
+                icon="point_of_sale"
+                [text]="t('sec-settings.no-merchants-description')"
+                [title]="t('sec-settings.no-merchants')"
+              >
+                <div class="d-flex gap-2" slot="actions">
+                  <button mat-stroked-button (click)="onCreate()">
+                    <mat-icon>add</mat-icon>
+                    {{ t('sec-settings.add-merchant') }}
+                  </button>
+                </div>
+              </eamx-empty-state>
+            } @else {
+              @for (merchant of entities(); track merchant.id) {
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <eamx-avatar
+                      shape="circle"
+                      shortLabel="true"
+                      [color]="merchant.color"
+                      [label]="merchant.name"
+                    />
+                    {{ merchant.name }}
+                  </div>
+
+                  <button mat-icon-button (click)="onSelect(merchant)">
+                    <mat-icon>more_horiz</mat-icon>
+                  </button>
+                </div>
+
+                @if (!$last) {
+                  <mat-divider class="my-2 divider" />
+                }
+              }
+            }
+          </mat-card-content>
+        </mat-card>
+      } @else if (query.isLoading()) {
+        <mat-card appearance="outlined">
+          <mat-card-content>
+            @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+              <div class="d-flex justify-content-between align-items-center">
+                <eamx-skeleton height="26px" type="eamx-badge" width="200px" />
+                <eamx-skeleton size="40px" type="circle" />
+              </div>
+
+              @if (!$last) {
+                <mat-divider class="my-2 divider" />
+              }
+            }
+          </mat-card-content>
+        </mat-card>
+      }
+    </ng-container>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [MerchantsStore],
 })

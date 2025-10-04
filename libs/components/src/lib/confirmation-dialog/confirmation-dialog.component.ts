@@ -14,7 +14,20 @@ export interface ConfirmationDialogData {
 @Component({
   selector: 'eamx-confirmation-dialog',
   imports: [MatButtonModule, MatDialogModule],
-  templateUrl: './confirmation-dialog.component.html',
+  template: `
+    <h1 mat-dialog-title>{{ title }}</h1>
+
+    <div mat-dialog-content>
+      <p>{{ message }}</p>
+    </div>
+
+    <div mat-dialog-actions>
+      <button mat-stroked-button tabindex="-1" (click)="cancel()">
+        Cancel
+      </button>
+      <button mat-raised-button (click)="confirm()">Confirm</button>
+    </div>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConfirmationDialogComponent {

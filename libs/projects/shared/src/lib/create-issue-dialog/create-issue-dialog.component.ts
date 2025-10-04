@@ -14,7 +14,15 @@ export interface CreateIssueDialogData {
 @Component({
   selector: 'create-issue-dialog',
   imports: [MatDialogModule, CreateIssueComponent],
-  templateUrl: 'create-issue-dialog.component.html',
+  template: `
+    <div mat-dialog-content>
+      <create-issue
+        [project]="project"
+        (cancel)="onCancel()"
+        (created)="onCreated($event)"
+      />
+    </div>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateIssueDialogComponent {

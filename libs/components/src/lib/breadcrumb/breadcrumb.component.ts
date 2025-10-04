@@ -37,7 +37,35 @@ interface Breadcrumb {
       </ol>
     </ng-container>
   `,
-  styleUrls: ['./breadcrumb.component.scss'],
+  styles: [
+    `
+      .eamx-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        & > li a {
+          color: inherit;
+        }
+
+        .eamx-breadcrumb-item + .eamx-breadcrumb-item {
+          padding-left: 0.5rem;
+        }
+
+        .eamx-breadcrumb-item + .eamx-breadcrumb-item::before {
+          display: inline-block;
+          padding-right: 0.5rem;
+          content: '/';
+        }
+
+        .eamx-breadcrumb-active > a {
+          font-weight: 600;
+        }
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BreadcrumbComponent {

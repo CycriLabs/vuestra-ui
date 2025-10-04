@@ -18,7 +18,35 @@ import { TruncatePipe } from '@eam-js/components/truncate';
     AvatarComponent,
     TruncatePipe,
   ],
-  templateUrl: './post-preview.component.html',
+  template: `
+    <mat-card>
+      <mat-card-header>
+        <eamx-avatar
+          mat-card-avatar
+          shape="circle"
+          size="l"
+          [label]="(post().creator[0] | uppercase) || undefined"
+        />
+        <mat-card-title>
+          <a [routerLink]="[post().slug]"> {{ post().title }}</a>
+        </mat-card-title>
+        <mat-card-subtitle>{{ post().created | date }}</mat-card-subtitle>
+      </mat-card-header>
+
+      @if (post().image) {
+        <img mat-card-image [alt]="post().title" [src]="post().image" />
+      }
+
+      <mat-card-content>
+        <p>{{ post().content || '' | truncate: 160 }}</p>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button disabled mat-button>LIKE</button>
+        <button disabled mat-button>SHARE</button>
+      </mat-card-actions>
+    </mat-card>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostPreviewComponent {

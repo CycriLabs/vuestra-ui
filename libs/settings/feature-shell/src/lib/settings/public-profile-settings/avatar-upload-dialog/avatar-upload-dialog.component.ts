@@ -19,7 +19,47 @@ import { first, switchMap } from 'rxjs';
 @Component({
   selector: 'avatar-upload-dialog',
   imports: [MatButtonModule, MatDialogModule, MatIconModule],
-  templateUrl: './avatar-upload-dialog.component.html',
+  template: `
+    <div mat-dialog-content [style.height.px]="260">
+      <div class="text-center">
+        <input
+          #fileInput
+          hidden
+          type="file"
+          (change)="onFileInput(fileInput.files)"
+        />
+
+        <button mat-raised-button (click)="fileInput.click()">
+          <mat-icon>add</mat-icon> Browse
+        </button>
+
+        <button
+          class="ml-3"
+          mat-raised-button
+          [disabled]="!file"
+          (click)="onUpload()"
+        >
+          <mat-icon>upload</mat-icon> Upload
+        </button>
+      </div>
+
+      <div class="text-center mt-3">
+        @if (imageUrl(); as imageUrl) {
+          <img
+            #preview
+            alt="Uploaded avatar preview"
+            height="200"
+            width="200"
+            [src]="imageUrl"
+          />
+        }
+      </div>
+    </div>
+
+    <div mat-dialog-actions>
+      <button mat-stroked-button (click)="onCancel()">Cancel</button>
+    </div>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarUploadDialogComponent {

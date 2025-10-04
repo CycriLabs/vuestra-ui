@@ -26,7 +26,38 @@ import { DashboardStore } from './dashboard.store';
     GridstackItemComponent,
     HeadingModule,
   ],
-  templateUrl: './dashboard.component.html',
+  template: `
+    <eamx-heading>
+      <eamx-heading-title>{{ 'Dashboard' }}</eamx-heading-title>
+      <!-- <eamx-breadcrumb /> -->
+
+      <eamx-heading-actions>
+        <mat-slide-toggle
+          labelPosition="before"
+          [checked]="editMode()"
+          (change)="toggleEditMode($event)"
+        >
+          Edit Mode:
+        </mat-slide-toggle>
+      </eamx-heading-actions>
+    </eamx-heading>
+
+    <div class="p-3">
+      <div class="dashboard-container p-1 rounded-1">
+        <gridstack
+          class="gridstack"
+          [options]="gridOptions()"
+          (changeCB)="onChange($event)"
+          (resizeStopCB)="onResizeStop($event)"
+        >
+          <gridstack-item gs-x="1" gs-y="0">item 1</gridstack-item>
+          <gridstack-item gs-w="2" gs-x="3" gs-y="0"
+            >item 2 wide</gridstack-item
+          >
+        </gridstack>
+      </div>
+    </div>
+  `,
   styleUrls: ['./dashboard.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

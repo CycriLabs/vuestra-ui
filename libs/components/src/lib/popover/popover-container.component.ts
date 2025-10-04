@@ -15,7 +15,7 @@ import {
 @Component({
   selector: 'eamx-popover-container',
   standalone: false,
-  templateUrl: 'popover-container.component.html',
+  template: ` <ng-template cdkPortalOutlet /> `,
   styleUrls: ['popover-container.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {

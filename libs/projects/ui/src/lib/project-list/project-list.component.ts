@@ -31,8 +31,86 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     ViewContainerComponent,
     ProjectStatusComponent,
   ],
-  templateUrl: './project-list.component.html',
-  styleUrls: ['./project-list.component.scss'],
+  template: `
+    <eamx-view-container
+      [emptyTmp]="emptyTmp"
+      [errorTmp]="errorTmp"
+      [loadingTmp]="loadingTmp"
+      [view]="view()"
+      [viewTmp]="viewTmp"
+    >
+      <ng-template #viewTmp let-v="view">
+        <table class="project-table" mat-table [dataSource]="v.data">
+          <ng-container matColumnDef="active">
+            <td *matCellDef="let element" mat-cell>
+              <project-status [state]="element.state" />
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="name">
+            <td *matCellDef="let element" class="project-name" mat-cell>
+              <a [routerLink]="element.slug">{{ element.title }}</a>
+              <small class="d-flex">
+                Created on
+                <eamx-date-time class="ml-1" [date]="element.created" />
+              </small>
+            </td>
+          </ng-container>
+
+          <ng-container class="project-actions" matColumnDef="actions">
+            <td *matCellDef="let element" mat-cell>
+              <a mat-stroked-button [routerLink]="element.slug">
+                <mat-icon>pageview</mat-icon>
+                View
+              </a>
+              <button mat-stroked-button (click)="deleteProject(element)">
+                <mat-icon>delete</mat-icon>
+                Delete
+              </button>
+            </td>
+          </ng-container>
+
+          <tr *matRowDef="let row; columns: displayedColumns" mat-row></tr>
+        </table>
+      </ng-template>
+
+      <ng-template #emptyTmp>
+        <eamx-notification type="info">No projects available</eamx-notification>
+      </ng-template>
+
+      <ng-template #loadingTmp>
+        <div
+          *eamxSkeleton="true; repeat: 4; className: 'mb-2'; height: '36px'"
+        ></div>
+      </ng-template>
+
+      <ng-template #errorTmp let-v="view">
+        <eamx-notification type="error">{{ v.error }}</eamx-notification>
+      </ng-template>
+    </eamx-view-container>
+  `,
+  styles: [
+    `
+      .project-table {
+        width: 100%;
+
+        .cdk-column-name {
+          a {
+            font-size: 14px;
+            font-weight: 600;
+          }
+
+          small {
+            font-size: 0.8rem;
+          }
+        }
+
+        .cdk-column-actions a {
+          margin-right: 8px;
+        }
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectListComponent {
