@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -100,13 +99,11 @@ export class CreateReceiptTransactionDialog {
   private readonly file = signal<File | null>(null);
 
   constructor() {
-    effect(() => {
-      if (this.data) {
-        this.formGroup.patchValue({
-          account: this.data.entity,
-        });
-      }
-    });
+    if (this.data) {
+      this.formGroup.patchValue({
+        account: this.data.entity,
+      });
+    }
   }
 
   onFileInput(fileList: File[]) {

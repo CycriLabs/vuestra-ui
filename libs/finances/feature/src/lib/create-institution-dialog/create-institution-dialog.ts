@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -152,12 +151,10 @@ export class CreateInstitutionDialog {
   readonly error = signal('');
 
   constructor() {
-    effect(() => {
-      if (!this.data || !this.data.entity) {
-        return;
-      }
-      this.formGroup.patchValue(this.data.entity);
-    });
+    if (!this.data || !this.data.entity) {
+      return;
+    }
+    this.formGroup.patchValue(this.data.entity);
   }
 
   onExecute() {

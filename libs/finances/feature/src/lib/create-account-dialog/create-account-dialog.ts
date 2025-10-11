@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -119,11 +118,9 @@ export class CreateAccountDialog {
   readonly error = signal('');
 
   constructor() {
-    effect(() => {
-      if (this.data?.entity) {
-        this.formGroup.patchValue(this.data.entity);
-      }
-    });
+    if (this.data?.entity) {
+      this.formGroup.patchValue(this.data.entity);
+    }
   }
 
   onExecute() {

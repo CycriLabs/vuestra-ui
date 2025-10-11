@@ -1,7 +1,6 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -100,13 +99,11 @@ export class ReplaceCategoryDialog {
   });
 
   constructor() {
-    effect(() => {
-      if (this.data) {
-        this.formGroup.patchValue({
-          category: this.data.entity,
-        });
-      }
-    });
+    if (this.data) {
+      this.formGroup.patchValue({
+        category: this.data.entity,
+      });
+    }
   }
 
   onExecute() {
