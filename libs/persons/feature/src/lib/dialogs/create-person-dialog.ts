@@ -25,7 +25,7 @@ import {
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationComponent } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
 import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 import {
@@ -53,7 +53,7 @@ export interface CreatePersonDialogData {
     MatIcon,
     MatLabel,
     TranslocoDirective,
-    NotificationComponent,
+    ApiErrorBox,
     SelectComponent,
     LoadingButtonDirective,
   ],
@@ -69,9 +69,7 @@ export interface CreatePersonDialogData {
 
       <div class="d-flex flex-column gap-2 pt-2" mat-dialog-content>
         @if (error(); as error) {
-          <eamx-notification type="error">
-            {{ error.message }}
-          </eamx-notification>
+          <eamx-api-error-box [mutation]="mutation" />
         }
 
         <eamx-select
@@ -152,6 +150,7 @@ export class CreatePersonDialog {
   );
 
   protected readonly mode = computed(() => (this.data ? 'UPDATE' : 'CREATE'));
+  protected readonly mutation = this.store.createPersonMutation;
   protected readonly error = this.store.createPersonMutation.error;
   protected readonly loading = this.store.createPersonMutation.isPending;
 

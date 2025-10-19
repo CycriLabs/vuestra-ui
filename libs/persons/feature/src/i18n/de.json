@@ -19,5 +19,11 @@
     "create": "Erstellen",
     "update": "Aktualisieren",
     "cancel": "Abbrechen"
+  },
+  "notifications": {
+    "personCreated": {
+      "title": "Person erstellt",
+      "message": "Person '{{person.firstName}}' wurde erfolgreich erstellt."
+    }
   }
 }
