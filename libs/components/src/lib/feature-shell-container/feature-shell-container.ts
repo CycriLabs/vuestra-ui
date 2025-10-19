@@ -24,10 +24,15 @@ import { HeadingModule } from '../heading';
       }
     </eamx-heading>
 
-    <div class="layout-wrapper layout-static overflow-auto">
-      <div class="layout-sidebar p-3">
-        <ng-content select="[slot=sidebar]" />
-      </div>
+    <div
+      class="layout-wrapper layout-static overflow-auto"
+      [class.layout-static-inactive]="!hasSidebar()"
+    >
+      @if (hasSidebar()) {
+        <div class="layout-sidebar p-3">
+          <ng-content select="[slot=sidebar]" />
+        </div>
+      }
 
       <div class="layout-main-container p-3">
         <div class="layout-main">
@@ -84,6 +89,7 @@ import { HeadingModule } from '../heading';
 export class FeatureShellContainer {
   protected readonly title = inject(ROUTE_TITLE);
 
+  readonly hasSidebar = input<boolean>(true);
   readonly fallbackTitle = input<string>('');
   readonly actionsId = input<string>('');
 }

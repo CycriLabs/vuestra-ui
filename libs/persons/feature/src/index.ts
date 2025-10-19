@@ -1,1 +1,3 @@
-export * from './lib/persons-feature/persons-feature.component';
+import { routes } from './lib/routes';
+
+export default routes;

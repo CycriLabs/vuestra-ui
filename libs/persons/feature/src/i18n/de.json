@@ -1,1 +1,7 @@
-{}
+{
+  "view-person": "Person anzeigen",
+  "persons-overview": "Personenübersicht",
+  "sec-persons": {
+    "add-person": "Person hinzufügen"
+  }
+}

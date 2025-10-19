@@ -1,12 +1,13 @@
 import { DataRoutes } from '@eam-js/core';
 import { provideI18nFeatureScope } from '@eam-js/core/i18n';
+import { PersonsShell } from './persons-shell';
 
 export const PATH_PARAM_UUID = 'uuid';
 
 export const routes = [
   {
     path: '',
-    pathMatch: 'prefix',
+    component: PersonsShell,
     providers: [
       provideI18nFeatureScope(
         'persons',
@@ -15,19 +16,24 @@ export const routes = [
     ],
     children: [
       {
-        path: `:${PATH_PARAM_UUID}`,
+        path: `persons/:${PATH_PARAM_UUID}`,
         loadComponent: () =>
           import('./view-person/view-person').then(m => m.ViewPerson),
         title: 'persons.view-person',
       },
       {
-        path: '',
+        path: 'persons',
         pathMatch: 'full',
         loadComponent: () =>
-          import('./person-overview/person-overview').then(
-            m => m.PersonOverview
+          import('./persons-overview/persons-overview').then(
+            m => m.PersonsOverview
           ),
-        title: 'persons.person-overview',
+        title: 'persons.persons-overview',
+      },
+      {
+        path: '',
+        redirectTo: 'persons',
+        pathMatch: 'full',
       },
     ],
   },

@@ -37,6 +37,17 @@ export function createNavigationData(): Signal<NavigationData> {
         url: 'dashboard',
       },
       {
+        title: 'organizations',
+        icon: 'people',
+        type: 'divider',
+      },
+      {
+        title: 'employees',
+        tooltip: 'sec-nav.tooltip-employees',
+        url: 'persons',
+        hidden: !user,
+      },
+      {
         title: 'finances',
         icon: 'bar_chart',
         type: 'divider',
