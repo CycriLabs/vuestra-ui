@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { HttpError, HttpErrorResponseDetails } from './http-error';
 
 export type HandleError = <T>(
   operation?: string,
@@ -9,42 +10,54 @@ export type HandleError = <T>(
 
 @Injectable()
 export class HttpErrorHandler {
-  createErrorObject(
-    error: HttpErrorResponse | Error | string,
+  createHttpError(errResponse: HttpErrorResponse, technical = true): HttpError {
+    return new HttpError(
+      this.parseErrorObject(errResponse, technical),
+      errResponse,
+      errResponse.error?.details || []
+    );
+  }
+
+  private parseErrorObject(
+    errResponse: HttpErrorResponse | Error | string,
     technical = true
   ): string {
-    if (typeof error === 'string') {
-      return error;
+    if (typeof errResponse === 'string') {
+      return errResponse;
     }
 
-    if (!(error instanceof HttpErrorResponse)) {
-      return error.message;
+    if (!(errResponse instanceof HttpErrorResponse)) {
+      return errResponse.message;
     }
 
-    if (error.status === 0) {
+    if (errResponse.status === 0) {
       return 'The server is currently not available.';
     }
 
-    if (!error.error) {
-      return this.handleErrorCodes(error);
+    if (!errResponse.error) {
+      return this.handleErrorCodes(errResponse);
     }
 
-    if (!error.error.message && !error.error.info) {
-      return `The server returned code ${error.status} with body "${error.error}".`;
-    } else if (!error.error.code) {
-      return `${error.error.message || error.error.info}`;
+    const error = errResponse.error as HttpErrorResponseDetails;
+    if (Array.isArray(error.details) && error.details.length === 1) {
+      return error.details[0].detail;
+    } else if (Array.isArray(error.details) && error.details.length > 1) {
+      return 'An error occurred. Please check the details.';
+    }
+
+    if (!error.message) {
+      return `The server returned code ${error.errorCode} with message "${errResponse.statusText}".`;
     }
 
     if (technical) {
-      return `(${error.error.code}) ${error.error.message || error.error.info}`;
+      return `(${error.family}) ${error.errorCode} - ${error.message}`;
     }
-    const matches = /Exception: (.*)$/.exec(error.error.message);
-    return matches
-      ? matches[matches.length - 1]
-      : error.error.message || error.error.info;
+
+    const matches = /Exception: (.*)$/.exec(error.message);
+    return matches ? matches[matches.length - 1] : error.message;
   }
 
-  handleErrorCodes(error: HttpErrorResponse): string {
+  private handleErrorCodes(error: HttpErrorResponse): string {
     switch (error.status) {
       case 401:
         return `Authentication failed.`;

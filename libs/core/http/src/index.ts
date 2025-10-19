@@ -3,10 +3,16 @@ export {
   injectQuery,
   keepPreviousData,
   QueryClient,
+  type CreateMutationResult,
+  type CreateQueryResult,
 } from '@tanstack/angular-query-experimental';
 export { ApiUrlBuilder } from './lib/api-url-builder';
 export { API_URL, BATCHES_URL, HttpConfiguration } from './lib/configuration';
-export { HttpError } from './lib/http-error';
+export {
+  HttpError,
+  type HttpErrorResponseDetail,
+  type HttpErrorResponseDetails,
+} from './lib/http-error';
 export { REDIRECT_ON_404 } from './lib/http-not-found.interceptor';
 export { createOptions } from './lib/http-options-builder';
 export { provideHttp, QUERY_CLIENT } from './lib/http.providers';

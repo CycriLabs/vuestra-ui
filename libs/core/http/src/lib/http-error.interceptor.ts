@@ -7,7 +7,6 @@ import {
 } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { catchError, Observable, throwError } from 'rxjs';
-import { HttpError } from './http-error';
 import { HttpErrorHandler } from './http-error-handler.service';
 
 @Injectable()
@@ -21,12 +20,8 @@ export class HttpErrorInterceptor implements HttpInterceptor {
     return next.handle(request).pipe(
       catchError((errResponse: unknown) => {
         if (errResponse instanceof HttpErrorResponse) {
-          return throwError(
-            () =>
-              new HttpError(
-                this.httpErrorHandler.createErrorObject(errResponse),
-                errResponse
-              )
+          return throwError(() =>
+            this.httpErrorHandler.createHttpError(errResponse)
           );
         }
         return throwError(() => errResponse);
