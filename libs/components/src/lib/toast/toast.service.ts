@@ -8,35 +8,35 @@ export class ToastService {
   private readonly translocoService = inject(TranslocoService);
   private readonly toastr = inject(ToastrService);
 
-  info({ message, title }: ToastData): ActiveToast<any> {
+  info({ message, title, params }: ToastData): ActiveToast<any> {
     return this.toastr.info(
-      this.translate(message),
-      this.translate(title || '')
+      this.translate(message, params),
+      this.translate(title || '', params)
     );
   }
 
-  warning({ message, title }: ToastData): ActiveToast<any> {
+  warning({ message, title, params }: ToastData): ActiveToast<any> {
     return this.toastr.warning(
-      this.translate(message),
-      this.translate(title || '')
+      this.translate(message, params),
+      this.translate(title || '', params)
     );
   }
 
-  success({ message, title }: ToastData): ActiveToast<any> {
+  success({ message, title, params }: ToastData): ActiveToast<any> {
     return this.toastr.success(
-      this.translate(message),
-      this.translate(title || '')
+      this.translate(message, params),
+      this.translate(title || '', params)
     );
   }
 
-  error({ message, title }: ToastData): ActiveToast<any> {
+  error({ message, title, params }: ToastData): ActiveToast<any> {
     return this.toastr.error(
-      this.translate(message),
-      this.translate(title || '')
+      this.translate(message, params),
+      this.translate(title || '', params)
     );
   }
 
-  private translate(key: string): string {
-    return this.translocoService.translate(key);
+  private translate(key: string, params?: Record<string, unknown>): string {
+    return this.translocoService.translate(key, params);
   }
 }
