@@ -3,5 +3,21 @@
   "persons-overview": "Personenübersicht",
   "sec-persons": {
     "add-person": "Person hinzufügen"
+  },
+  "createPersonDialog": {
+    "createTitle": "Neue Person erstellen",
+    "editTitle": "Person bearbeiten",
+    "personType": "Personenart",
+    "firstName": "Vorname",
+    "firstNameHint": "Geben Sie den Vornamen ein",
+    "firstNameError": "Bitte geben Sie einen gültigen Vornamen ein.",
+    "lastName": "Nachname",
+    "lastNameHint": "Geben Sie den Nachnamen ein",
+    "email": "E-Mail",
+    "emailHint": "Geben Sie die E-Mail-Adresse ein",
+    "emailError": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "create": "Erstellen",
+    "update": "Aktualisieren",
+    "cancel": "Abbrechen"
   }
 }

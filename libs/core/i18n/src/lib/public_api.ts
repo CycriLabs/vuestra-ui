@@ -4,6 +4,7 @@ export {
   translocoConfig as i18nConfig,
   provideTransloco as provideI18n,
   provideTranslocoScope as provideI18nScope,
+  translate,
   translateObjectSignal,
   translateSignal,
   TranslocoDirective,

@@ -1,5 +1,6 @@
 export { type CreatePersonDto } from './lib/create-person';
 export {
+  PersonTypeMapping,
   type AddressDto,
   type PersonDto,
   type PersonType,

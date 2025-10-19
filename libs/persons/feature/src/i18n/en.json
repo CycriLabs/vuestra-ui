@@ -3,5 +3,21 @@
   "persons-overview": "Persons Overview",
   "sec-persons": {
     "add-person": "Add Person"
+  },
+  "createPersonDialog": {
+    "createTitle": "Create New Person",
+    "editTitle": "Edit Person",
+    "personType": "Person Type",
+    "firstName": "First Name",
+    "firstNameHint": "Enter the first name",
+    "firstNameError": "Please enter a valid first name.",
+    "lastName": "Last Name",
+    "lastNameHint": "Enter the last name",
+    "email": "Email",
+    "emailHint": "Enter the email",
+    "emailError": "Please enter a valid email address.",
+    "create": "Create",
+    "update": "Update",
+    "cancel": "Cancel"
   }
 }

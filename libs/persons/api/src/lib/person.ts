@@ -1,5 +1,10 @@
 export type PersonType = 'NATURAL' | 'JURISTIC';
 
+export const PersonTypeMapping: Record<PersonType, string> = {
+  ['NATURAL']: 'personType.natural',
+  ['JURISTIC']: 'personType.juristic',
+};
+
 export interface BaseDto {
   creator?: string;
   created: string;
@@ -21,7 +26,8 @@ export interface SettingsDto extends BaseDto {
 
 export interface PersonDto extends BaseDto {
   personType: PersonType;
-  name: string;
+  firstName: string;
+  lastName?: string;
   email: string;
   address: AddressDto;
   settings: SettingsDto;

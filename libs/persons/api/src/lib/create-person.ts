@@ -2,6 +2,7 @@ import { PersonType } from './person';
 
 export interface CreatePersonDto {
   personType: PersonType;
-  name: string;
+  firstName: string;
+  lastName: string | null;
   email: string;
 }

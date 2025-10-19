@@ -1,0 +1,191 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+} from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { MatButton } from '@angular/material/button';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
+import {
+  MatError,
+  MatFormField,
+  MatHint,
+  MatLabel,
+} from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
+import { MatInput } from '@angular/material/input';
+import { LoadingButtonDirective } from '@eam-js/components/loading-button';
+import { NotificationComponent } from '@eam-js/components/notification';
+import { SelectComponent } from '@eam-js/components/select';
+import { translate, TranslocoDirective } from '@eam-js/core/i18n';
+import {
+  CreatePersonDto,
+  PersonDto,
+  PersonType,
+  PersonTypeMapping,
+} from '@eam-js/persons/api';
+import { PersonsOverviewStore } from '../persons-overview/persons-overview-store';
+
+export interface CreatePersonDialogData {
+  entity: PersonDto | null;
+}
+
+@Component({
+  selector: 'create-person-dialog',
+  imports: [
+    ReactiveFormsModule,
+    MatButton,
+    MatDialogModule,
+    MatError,
+    MatFormField,
+    MatHint,
+    MatInput,
+    MatIcon,
+    MatLabel,
+    TranslocoDirective,
+    NotificationComponent,
+    SelectComponent,
+    LoadingButtonDirective,
+  ],
+  template: `
+    <form
+      *transloco="let t; prefix: 'persons.createPersonDialog'"
+      [formGroup]="formGroup"
+      (ngSubmit)="onCreate()"
+    >
+      <div mat-dialog-title>
+        {{ t(mode() === 'CREATE' ? 'createTitle' : 'editTitle') }}
+      </div>
+
+      <div class="d-flex flex-column gap-2 pt-2" mat-dialog-content>
+        @if (error(); as error) {
+          <eamx-notification type="error">
+            {{ error.message }}
+          </eamx-notification>
+        }
+
+        <eamx-select
+          bindValue="value"
+          formControlName="personType"
+          [items]="personTypeOptions"
+          [placeholder]="t('personType')"
+        />
+
+        <mat-form-field>
+          <mat-label>{{ t('firstName') }}</mat-label>
+          <input formControlName="firstName" matInput type="text" />
+          @if (isInvalid('firstName')) {
+            <mat-error>{{ t('firstNameError') }}</mat-error>
+          } @else {
+            <mat-hint> {{ t('firstNameHint') }} </mat-hint>
+          }
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>{{ t('lastName') }}</mat-label>
+          <input formControlName="lastName" matInput type="text" />
+          <mat-hint> {{ t('lastNameHint') }} </mat-hint>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>{{ t('email') }}</mat-label>
+          <input formControlName="email" matInput type="email" />
+          @if (isInvalid('email')) {
+            <mat-error>{{ t('emailError') }}</mat-error>
+          } @else {
+            <mat-hint> {{ t('emailHint') }} </mat-hint>
+          }
+        </mat-form-field>
+      </div>
+
+      <div mat-dialog-actions>
+        <button
+          mat-stroked-button
+          tabindex="-1"
+          type="button"
+          (click)="onCancel()"
+        >
+          {{ t('cancel') }}
+        </button>
+        <button mat-raised-button type="submit" [loading]="loading()">
+          <mat-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</mat-icon>
+          {{ t(mode() === 'CREATE' ? 'create' : 'update') }}
+        </button>
+      </div>
+    </form>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class CreatePersonDialog {
+  private readonly store = inject(PersonsOverviewStore);
+  private readonly dialogRef = inject(MatDialogRef);
+  private readonly data = inject<CreatePersonDialogData>(MAT_DIALOG_DATA);
+
+  protected readonly formGroup = new FormGroup({
+    personType: new FormControl<PersonType>('NATURAL', {
+      validators: Validators.required,
+      nonNullable: true,
+    }),
+    firstName: new FormControl<string>('', {
+      validators: Validators.required,
+      nonNullable: true,
+    }),
+    lastName: new FormControl<string>(''),
+    email: new FormControl<string>('', {
+      validators: [Validators.required, Validators.email],
+      nonNullable: true,
+    }),
+  });
+
+  protected readonly personTypeOptions = Object.entries(PersonTypeMapping).map(
+    ([value, label]) => ({ value, label: translate(label) })
+  );
+
+  protected readonly mode = computed(() => (this.data ? 'UPDATE' : 'CREATE'));
+  protected readonly error = this.store.createPersonMutation.error;
+  protected readonly loading = this.store.createPersonMutation.isPending;
+
+  constructor() {
+    if (!this.data || !this.data.entity) {
+      return;
+    }
+    this.formGroup.patchValue(this.data.entity);
+  }
+
+  onCreate() {
+    if (this.formGroup.invalid) {
+      this.formGroup.markAllAsTouched();
+      return;
+    }
+
+    const payload = {
+      ...this.formGroup.getRawValue(),
+    } satisfies CreatePersonDto;
+
+    this.store.createPersonMutation.mutate(
+      { payload },
+      {
+        onSuccess: () => this.dialogRef.close(true),
+      }
+    );
+  }
+
+  onCancel() {
+    this.dialogRef.close(false);
+  }
+
+  protected isInvalid(controlName: string) {
+    const control = this.formGroup.get(controlName);
+    return control?.invalid && control.touched;
+  }
+}

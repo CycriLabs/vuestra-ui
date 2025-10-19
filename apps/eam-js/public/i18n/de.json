@@ -39,5 +39,9 @@
     "tooltip-ticket-management": "Ticketverwaltung",
     "tooltip-customer-management": "Kundenverwaltung",
     "tooltip-list-customers": "Liste aller Kunden"
+  },
+  "personType": {
+    "natural": "Natürliche Person",
+    "juristic": "Juristische Person"
   }
 }
