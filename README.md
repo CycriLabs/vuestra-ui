@@ -99,7 +99,7 @@ the following command should be used, to create new libraries to achieve the
 described structure:
 
 ```bash
-npx nx g @nx/angular:library --name=projects-feature --directory=libs/projects/feature --importPath=@eam-js/projects/feature --standalone
+npx nx g @nx/angular:library --name=projects-feature --directory=libs/projects/feature --importPath=@eam-js/projects/feature --tags=type:api
 ```
 
 ### Moving existing libraries

@@ -9,7 +9,10 @@
     },
     "@nx/angular:library": {
       "linter": "eslint",
-      "unitTestRunner": "vitest"
+      "unitTestRunner": "vitest",
+      "prefix": "",
+      "style": "scss",
+      "changeDetection": "OnPush"
     },
     "@nx/angular:component": {
       "style": "scss",
