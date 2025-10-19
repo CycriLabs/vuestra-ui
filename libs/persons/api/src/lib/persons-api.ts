@@ -19,6 +19,7 @@ export class PersonsApi extends ApiUrlBuilder {
   get queries() {
     return {
       base: () => this.query(),
+      persons: () => this.queries.base().build(),
       person: (id: string) => this.queries.base().path(id).build(),
     };
   }

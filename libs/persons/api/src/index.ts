@@ -5,3 +5,4 @@ export {
   type PersonType,
   type SettingsDto,
 } from './lib/person';
+export { PersonsApi } from './lib/persons-api';
