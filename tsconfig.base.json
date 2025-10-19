@@ -91,7 +91,8 @@
       "@eam-js/utilities/inject": ["libs/utilities/inject/src/index.ts"],
       "@eam-js/utilities/rxjs": ["libs/utilities/rxjs/src/index.ts"],
       "@eam-js/persons/api": ["libs/persons/api/src/index.ts"],
-      "@eam-js/persons/data-access": ["libs/persons/data-access/src/index.ts"]
+      "@eam-js/persons/data-access": ["libs/persons/data-access/src/index.ts"],
+      "@eam-js/persons/feature": ["libs/persons/feature/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"],
