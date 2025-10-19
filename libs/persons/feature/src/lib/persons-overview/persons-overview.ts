@@ -22,6 +22,12 @@ import { PersonsOverviewStore } from './persons-overview-store';
           <mat-icon>add</mat-icon> {{ t('sec-persons.add-person') }}
         </button>
       </eamx-heading-actions-portal>
+
+      @if (personsQuery.isSuccess()) {
+        @for (person of personsQuery.data().data; track person.id) {
+          <div>{{ person.firstName }} {{ person.lastName }}</div>
+        }
+      }
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,6 +38,8 @@ import { PersonsOverviewStore } from './persons-overview-store';
 })
 export class PersonsOverview {
   private readonly store = inject(PersonsOverviewStore);
+
+  protected readonly personsQuery = this.store.personsQuery;
 
   onCreatePerson($event: Event | KeyboardEvent | MouseEvent) {
     if ($event.target instanceof HTMLInputElement) {

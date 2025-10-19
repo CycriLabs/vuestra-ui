@@ -25,6 +25,7 @@ export interface SettingsDto extends BaseDto {
 }
 
 export interface PersonDto extends BaseDto {
+  id: string;
   personType: PersonType;
   firstName: string;
   lastName?: string;

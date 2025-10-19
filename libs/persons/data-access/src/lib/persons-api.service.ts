@@ -12,11 +12,8 @@ import { Observable } from 'rxjs';
 export const PERSONS_KEYS = {
   all: () => ['persons'] as const,
   person: (id: string) => [...PERSONS_KEYS.all(), id] as const,
-  criteria: (pageSize: number, pageIndex: number) => [
-    ...PERSONS_KEYS.all(),
-    pageSize,
-    pageIndex,
-  ],
+  criteria: (params?: CollectionRequestDto) =>
+    [...PERSONS_KEYS.all(), 'criteria', params] as const,
 };
 
 @Injectable({ providedIn: 'root' })
