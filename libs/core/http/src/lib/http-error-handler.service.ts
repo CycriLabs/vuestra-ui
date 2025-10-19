@@ -9,7 +9,7 @@ export type HandleError = <T>(
 
 @Injectable()
 export class HttpErrorHandler {
-  parseErrorObject(
+  createErrorObject(
     error: HttpErrorResponse | Error | string,
     technical = true
   ): string {

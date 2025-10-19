@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
@@ -11,6 +11,7 @@ import { Observable } from 'rxjs';
 
 export const PERSONS_KEYS = {
   all: () => ['persons'] as const,
+  person: (id: string) => [...PERSONS_KEYS.all(), id] as const,
   criteria: (pageSize: number, pageIndex: number) => [
     ...PERSONS_KEYS.all(),
     pageSize,
@@ -41,5 +42,14 @@ export class PersonsApiService {
         collectionParams,
       })
     );
+  }
+
+  readOne(
+    id: string,
+    options?: {
+      context?: HttpContext;
+    }
+  ): Observable<PersonDto> {
+    return this.http.get<PersonDto>(this.api.queries.person(id), options);
   }
 }

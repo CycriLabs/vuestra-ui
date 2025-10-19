@@ -24,7 +24,7 @@ export class HttpErrorInterceptor implements HttpInterceptor {
           return throwError(
             () =>
               new HttpError(
-                this.httpErrorHandler.parseErrorObject(errResponse),
+                this.httpErrorHandler.createErrorObject(errResponse),
                 errResponse
               )
           );

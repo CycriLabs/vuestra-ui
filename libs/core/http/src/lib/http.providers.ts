@@ -18,6 +18,7 @@ import { API_URL, BATCHES_URL, HttpConfiguration } from './configuration';
 import { HttpConfigOptions } from './http-config-options';
 import { HttpErrorHandler } from './http-error-handler.service';
 import { HttpErrorInterceptor } from './http-error.interceptor';
+import { HttpNotFoundInterceptor } from './http-not-found.interceptor';
 
 export const QUERY_CLIENT = new InjectionToken(
   '[@eam-js/core/http] Query Client',
@@ -56,6 +57,11 @@ export function provideHttp(config: HttpConfigOptions): EnvironmentProviders {
     {
       provide: HTTP_INTERCEPTORS,
       useClass: HttpErrorInterceptor,
+      multi: true,
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: HttpNotFoundInterceptor,
       multi: true,
     },
   ]);
