@@ -68,8 +68,7 @@ export class LabelComponent {
     'gap-1': this.hasIcon(),
     'py-1': true,
     'px-2': true,
-    'border-1': true,
-    'rounded-5': true,
+    'rounded-2': true,
     'text-small-strong': true,
     [this.type()]: !this.color(),
   }));
