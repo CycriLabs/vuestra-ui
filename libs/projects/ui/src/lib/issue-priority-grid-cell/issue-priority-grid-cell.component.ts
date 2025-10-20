@@ -15,7 +15,7 @@ import { IssuePriorityComponent } from '../issue-priority/issue-priority.compone
 export class IssuePriorityGridCellComponent
   implements ICellRendererAngularComp
 {
-  protected readonly priority = signal<IssuePriority>(IssuePriority.NORMAL);
+  protected readonly priority = signal<IssuePriority>('NORMAL');
 
   agInit(params: ICellRendererParams): void {
     if (params.value) {

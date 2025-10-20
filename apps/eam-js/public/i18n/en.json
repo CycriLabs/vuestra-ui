@@ -41,6 +41,21 @@
     "tooltip-customer-management": "Customer Management",
     "tooltip-list-customers": "List of all customers"
   },
+  "confirmationService": {
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "projectType": {
+    "software": "Software",
+    "marketing": "Marketing",
+    "business": "Business"
+  },
+  "projectState": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "archived": "Archived",
+    "unknown": "Unknown"
+  },
   "personType": {
     "natural": "Natural Person",
     "juristic": "Juristic Person"

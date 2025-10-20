@@ -1,6 +1,44 @@
 {
-  "create": "Create",
-  "issue": {
+  "overview": "Projects Overview",
+  "issues": "Issue Overview",
+  "viewProject": "View Project",
+  "viewIssue": "View Issue",
+  "notifications": {
+    "projectCreated": {
+      "title": "Project Created",
+      "message": "Project has been created successfully."
+    },
+    "deleteProject": {
+      "title": "Delete Project",
+      "message": "Are you sure you want to delete the project '{{project.title}}'?"
+    },
+    "projectDeleted": {
+      "title": "Project Deleted",
+      "message": "Project '{{project.title}}' has been deleted successfully.",
+      "errorTitle": "Project Not Deleted"
+    }
+  },
+  "createProjectDialog": {
+    "dialogTitle": "Create New Project",
+    "title": "Title",
+    "titleHint": "Enter the project title",
+    "titleError": "Please enter a valid project title.",
+    "pattern": "Issue Pattern",
+    "type": "Project Type",
+    "description": "Describe the project...",
+    "cancel": "Cancel",
+    "create": "Create"
+  },
+  "secOverview": {
+    "projects": "Projects",
+    "create": "Create",
+    "createdOn": "Created on",
+    "view": "View",
+    "delete": "Delete",
+    "noProjectsTitle": "No Projects Available",
+    "noProjectsDescription": "There are currently no projects matching your criteria. Add a new one."
+  },
+  "secIssue": {
     "activity": "Activity",
     "comments": "Comments",
     "history": "History"

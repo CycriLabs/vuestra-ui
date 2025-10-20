@@ -5,12 +5,13 @@ export type {
   CreateProjectPayloadDto,
 } from './lib/create-project';
 export type { IssueDto } from './lib/issue';
-export { IssuePriority, IssuePriorityNames } from './lib/issue-priority';
+export { IssuePriorityMapping, type IssuePriority } from './lib/issue-priority';
 export type { IssueRevisionDto } from './lib/issue-revision';
-export { IssueType, IssueTypeNames } from './lib/issue-type';
+export { IssueTypeMapping, type IssueType } from './lib/issue-type';
 export { IssuesApi } from './lib/issues-api';
 export type { ProjectDto } from './lib/project';
 export { ProjectIssuesApi } from './lib/project-issues-api';
-export { ProjectState, ProjectStateNames } from './lib/project-state';
-export { ProjectType, ProjectTypeNames } from './lib/project-type';
+export { type ProjectRequestParamDto } from './lib/project-request-param';
+export { ProjectStateMapping, type ProjectState } from './lib/project-state';
+export { ProjectTypeMapping, type ProjectType } from './lib/project-type';
 export { ProjectsApi } from './lib/projects-api';

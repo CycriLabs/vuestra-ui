@@ -1,13 +1,8 @@
-export enum IssuePriority {
-  URGENT = 'URGENT',
-  HIGH = 'HIGH',
-  NORMAL = 'NORMAL',
-  LOW = 'LOW',
-}
+export type IssuePriority = 'URGENT' | 'HIGH' | 'NORMAL' | 'LOW';
 
-export const IssuePriorityNames = {
-  [IssuePriority.URGENT]: 'Urgent',
-  [IssuePriority.HIGH]: 'High',
-  [IssuePriority.NORMAL]: 'Normal',
-  [IssuePriority.LOW]: 'Low',
+export const IssuePriorityMapping: Record<IssuePriority, string> = {
+  ['URGENT']: 'issuePriority.urgent',
+  ['HIGH']: 'issuePriority.high',
+  ['NORMAL']: 'issuePriority.normal',
+  ['LOW']: 'issuePriority.low',
 };

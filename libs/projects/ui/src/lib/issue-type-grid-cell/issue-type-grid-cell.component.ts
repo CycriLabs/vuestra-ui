@@ -13,7 +13,7 @@ import { IssueTypeComponent } from '../issue-type/issue-type.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueTypeGridCellComponent implements ICellRendererAngularComp {
-  readonly type = signal<IssueType>(IssueType.FEATURE);
+  readonly type = signal<IssueType>('FEATURE');
 
   agInit(params: ICellRendererParams): void {
     if (params.value) {

@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { LabelComponent } from '@eam-js/components/label';
 import { LabelType } from '@eam-js/components/label/label.component';
-import { IssuePriority, IssuePriorityNames } from '@eam-js/projects/api';
+import { IssuePriority, IssuePriorityMapping } from '@eam-js/projects/api';
 
 const LABEL_TYPE_MAP: Record<IssuePriority, LabelType> = {
   URGENT: 'error',
@@ -25,7 +25,7 @@ export class IssuePriorityComponent {
   readonly priority = input.required<IssuePriority>();
 
   protected readonly label = computed(
-    () => IssuePriorityNames[this.priority()] || 'Normal'
+    () => IssuePriorityMapping[this.priority()] || 'Normal'
   );
   protected readonly type = computed(
     () => LABEL_TYPE_MAP[this.priority()] || 'default'

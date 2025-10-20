@@ -11,7 +11,7 @@ import {
   AttributeListComponent,
 } from '@eam-js/components/attribute-list';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { IssueDto, IssueTypeNames } from '@eam-js/projects/api';
+import { IssueDto, IssueTypeMapping } from '@eam-js/projects/api';
 import { IssuePriorityComponent } from '@eam-js/projects/ui';
 
 @Component({
@@ -56,5 +56,5 @@ export class IssueDetailsComponent {
   readonly issue = input.required<IssueDto>();
   readonly loading = input(false, { transform: booleanAttribute });
 
-  readonly type = computed(() => IssueTypeNames[this.issue().type] || '');
+  readonly type = computed(() => IssueTypeMapping[this.issue().type] || '');
 }

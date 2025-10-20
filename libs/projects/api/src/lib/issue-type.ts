@@ -1,13 +1,8 @@
-export enum IssueType {
-  FEATURE = 'FEATURE',
-  BUG = 'BUG',
-  EPIC = 'EPIC',
-  STORY = 'STORY',
-}
+export type IssueType = 'FEATURE' | 'BUG' | 'EPIC' | 'STORY';
 
-export const IssueTypeNames = {
-  [IssueType.FEATURE]: 'Feature',
-  [IssueType.BUG]: 'Bug',
-  [IssueType.EPIC]: 'Epic',
-  [IssueType.STORY]: 'Story',
+export const IssueTypeMapping: Record<IssueType, string> = {
+  ['FEATURE']: 'issueType.feature',
+  ['BUG']: 'issueType.bug',
+  ['EPIC']: 'issueType.epic',
+  ['STORY']: 'issueType.story',
 };

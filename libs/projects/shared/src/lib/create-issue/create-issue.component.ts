@@ -25,13 +25,14 @@ import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { SelectComponent } from '@eam-js/components/select';
 import { TextEditorComponent } from '@eam-js/components/text-editor';
 import { ToastService } from '@eam-js/components/toast';
+import { translate } from '@eam-js/core/i18n';
 import { createPayload } from '@eam-js/core/processes';
 import {
   IssueDto,
   IssuePriority,
-  IssuePriorityNames,
+  IssuePriorityMapping,
   IssueType,
-  IssueTypeNames,
+  IssueTypeMapping,
   ProjectDto,
 } from '@eam-js/projects/api';
 import {
@@ -138,24 +139,20 @@ export class CreateIssueComponent {
       validators: Validators.required,
       nonNullable: true,
     }),
-    type: new FormControl<IssueType>(IssueType.FEATURE, {
+    type: new FormControl<IssueType>('FEATURE', {
       validators: Validators.required,
       nonNullable: true,
     }),
-    priority: new FormControl<IssuePriority>(IssuePriority.NORMAL, {
+    priority: new FormControl<IssuePriority>('NORMAL', {
       nonNullable: true,
       validators: Validators.required,
     }),
   });
-  protected readonly typeOptions = Object.values(IssueType).map(type => ({
-    value: type,
-    label: IssueTypeNames[type],
-  }));
-  protected readonly priorityOptions = Object.values(IssuePriority).map(
-    priority => ({
-      value: priority,
-      label: IssuePriorityNames[priority],
-    })
+  protected readonly typeOptions = Object.entries(IssueTypeMapping).map(
+    ([value, label]) => ({ value, label: translate(label) })
+  );
+  protected readonly priorityOptions = Object.entries(IssuePriorityMapping).map(
+    ([value, label]) => ({ value, label: translate(label) })
   );
 
   constructor() {

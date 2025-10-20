@@ -1,6 +1,44 @@
 {
-  "create": "Erstellen",
-  "issue": {
+  "overview": "Projekte Übersicht",
+  "issues": "Aufgaben Übersicht",
+  "viewProject": "Projekt anzeigen",
+  "viewIssue": "Aufgabe anzeigen",
+  "notifications": {
+    "projectCreated": {
+      "title": "Projekt erstellt",
+      "message": "Das Projekt wurde erfolgreich erstellt."
+    },
+    "deleteProject": {
+      "title": "Projekt löschen",
+      "message": "Sind Sie sicher, dass Sie das Projekt '{{project.title}}' löschen möchten?"
+    },
+    "projectDeleted": {
+      "title": "Projekt gelöscht",
+      "message": "Das Projekt '{{project.title}}' wurde erfolgreich gelöscht.",
+      "errorTitle": "Projekt nicht gelöscht"
+    }
+  },
+  "createProjectDialog": {
+    "dialogTitle": "Neues Projekt erstellen",
+    "title": "Titel",
+    "titleHint": "Geben Sie den Projekttitel ein",
+    "titleError": "Bitte geben Sie einen gültigen Projekttitel ein.",
+    "pattern": "Aufgabenschlüssel",
+    "type": "Projektart",
+    "description": "Projekt beschreiben...",
+    "cancel": "Abbrechen",
+    "create": "Erstellen"
+  },
+  "secOverview": {
+    "projects": "Projekte",
+    "create": "Erstellen",
+    "createdOn": "Erstellt am",
+    "view": "Anzeigen",
+    "delete": "Löschen",
+    "noProjectsTitle": "Keine Projekte verfügbar",
+    "noProjectsDescription": "Derzeit gibt es keine Projekte, die Ihren Kriterien entsprechen. Fügen Sie ein neues hinzu."
+  },
+  "secIssue": {
     "activity": "Aktivität",
     "comments": "Kommentare",
     "history": "Verlauf"

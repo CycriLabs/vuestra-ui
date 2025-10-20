@@ -1,11 +1,7 @@
-export enum ProjectType {
-  SOFTWARE = 'SOFTWARE',
-  MARKETING = 'MARKETING',
-  BUSINESS = 'BUSINESS',
-}
+export type ProjectType = 'SOFTWARE' | 'MARKETING' | 'BUSINESS';
 
-export const ProjectTypeNames = {
-  [ProjectType.SOFTWARE]: 'Software',
-  [ProjectType.MARKETING]: 'Marketing',
-  [ProjectType.BUSINESS]: 'Business',
+export const ProjectTypeMapping: Record<ProjectType, string> = {
+  ['SOFTWARE']: 'projectType.software',
+  ['MARKETING']: 'projectType.marketing',
+  ['BUSINESS']: 'projectType.business',
 };

@@ -1,16 +1,11 @@
 import { IssueDto } from './issue';
 
+export type RevisionType = 'ADD' | 'MOD' | 'DEL' | 'UNKNOWN';
+
 export interface RevisionInfoDto {
   id: number;
   timestamp: number;
   modifier: string;
-}
-
-export enum RevisionType {
-  ADD,
-  MOD,
-  DEL,
-  UNKNOWN,
 }
 
 export interface IssueRevisionDto {

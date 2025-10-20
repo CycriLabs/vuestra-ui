@@ -5,7 +5,7 @@ import {
   input,
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
-import { IssueType, IssueTypeNames } from '@eam-js/projects/api';
+import { IssueType, IssueTypeMapping } from '@eam-js/projects/api';
 
 const TYPE_ICON_MAP: Record<IssueType, string> = {
   EPIC: 'crown',
@@ -31,6 +31,6 @@ export class IssueTypeComponent {
 
   protected readonly icon = computed(() => deriveIcon(this.type()));
   protected readonly label = computed(
-    () => IssueTypeNames[this.type()] || IssueTypeNames.FEATURE
+    () => IssueTypeMapping[this.type()] || 'FEATURE'
   );
 }

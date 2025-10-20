@@ -4,4 +4,4 @@ export { IssueTypeGridCellComponent } from './lib/issue-type-grid-cell/issue-typ
 export { ProjectDescriptionComponent } from './lib/project-description/project-description.component';
 export { ProjectDetailsComponent } from './lib/project-details/project-details.component';
 export { ProjectIssuesComponent } from './lib/project-issues/project-issues.component';
-export { ProjectListComponent } from './lib/project-list/project-list.component';
+export { ProjectList } from './lib/project-list';

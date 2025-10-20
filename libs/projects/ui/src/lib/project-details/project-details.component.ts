@@ -12,9 +12,9 @@ import {
 } from '@eam-js/components/attribute-list';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { ProjectDto, ProjectTypeNames } from '@eam-js/projects/api';
+import { ProjectDto, ProjectTypeMapping } from '@eam-js/projects/api';
 import { ProjectDescriptionComponent } from '../project-description/project-description.component';
-import { ProjectStatusComponent } from '../project-status/project-status.component';
+import { ProjectStatusTag } from '../project-status-tag';
 
 @Component({
   selector: 'project-details',
@@ -24,7 +24,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     AttributeComponent,
     DateTimeDisplayComponent,
     SkeletonDirective,
-    ProjectStatusComponent,
+    ProjectStatusTag,
     ProjectDescriptionComponent,
   ],
   template: `
@@ -42,7 +42,7 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
               <span *eamxSkeleton="loading()">{{ type() }}</span>
             </eamx-attribute>
             <eamx-attribute key="Status">
-              <project-status
+              <project-status-tag
                 *eamxSkeleton="loading()"
                 [state]="project().state"
               />
@@ -77,6 +77,6 @@ export class ProjectDetailsComponent {
   readonly loading = input(false, { transform: booleanAttribute });
 
   protected readonly type = computed(
-    () => ProjectTypeNames[this.project().type] || ''
+    () => ProjectTypeMapping[this.project().type] || ''
   );
 }

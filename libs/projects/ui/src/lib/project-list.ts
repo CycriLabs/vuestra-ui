@@ -9,14 +9,16 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { RouterLink } from '@angular/router';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { EmptyState } from '@eam-js/components/empty-state';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import {
   ViewContainerComponent,
   ViewState,
 } from '@eam-js/components/view-container';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { ProjectDto } from '@eam-js/projects/api';
-import { ProjectStatusComponent } from '../project-status/project-status.component';
+import { ProjectStatusTag } from './project-status-tag';
 
 @Component({
   selector: 'project-list',
@@ -25,14 +27,17 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     MatButtonModule,
     MatIconModule,
     MatTableModule,
+    TranslocoDirective,
     DateTimeDisplayComponent,
+    EmptyState,
     NotificationComponent,
     SkeletonDirective,
     ViewContainerComponent,
-    ProjectStatusComponent,
+    ProjectStatusTag,
   ],
   template: `
     <eamx-view-container
+      *transloco="let t; prefix: 'projects.secOverview'"
       [emptyTmp]="emptyTmp"
       [errorTmp]="errorTmp"
       [loadingTmp]="loadingTmp"
@@ -41,32 +46,36 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
     >
       <ng-template #viewTmp let-v="view">
         <table class="project-table" mat-table [dataSource]="v.data">
-          <ng-container matColumnDef="active">
+          <ng-container matColumnDef="status">
             <td *matCellDef="let element" mat-cell>
-              <project-status [state]="element.state" />
+              <project-status-tag [state]="element.state" />
             </td>
           </ng-container>
 
-          <ng-container matColumnDef="name">
-            <td *matCellDef="let element" class="project-name" mat-cell>
-              <a [routerLink]="element.slug">{{ element.title }}</a>
-              <small class="d-flex">
-                Created on
-                <eamx-date-time class="ml-1" [date]="element.created" />
+          <ng-container matColumnDef="title">
+            <td *matCellDef="let element" mat-cell>
+              <a class="text-medium-strong" [routerLink]="element.slug">
+                {{ element.title }}
+              </a>
+              <small class="d-flex gap-1 text-muted text-small">
+                {{ t('createdOn') }}
+                <eamx-date-time [date]="element.created" />
               </small>
             </td>
           </ng-container>
 
-          <ng-container class="project-actions" matColumnDef="actions">
+          <ng-container matColumnDef="actions">
             <td *matCellDef="let element" mat-cell>
-              <a mat-stroked-button [routerLink]="element.slug">
-                <mat-icon>pageview</mat-icon>
-                View
-              </a>
-              <button mat-stroked-button (click)="deleteProject(element)">
-                <mat-icon>delete</mat-icon>
-                Delete
-              </button>
+              <div class="d-flex justify-content-end gap-2">
+                <a mat-stroked-button [routerLink]="element.slug">
+                  <mat-icon>pageview</mat-icon>
+                  {{ t('view') }}
+                </a>
+                <button mat-stroked-button (click)="onDeleteProject(element)">
+                  <mat-icon>delete</mat-icon>
+                  {{ t('delete') }}
+                </button>
+              </div>
             </td>
           </ng-container>
 
@@ -75,7 +84,18 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
       </ng-template>
 
       <ng-template #emptyTmp>
-        <eamx-notification type="info">No projects available</eamx-notification>
+        <eamx-empty-state
+          icon="work"
+          [text]="t('noProjectsDescription')"
+          [title]="t('noProjectsTitle')"
+        >
+          <div class="d-flex gap-2" slot="actions">
+            <button mat-stroked-button (click)="onCreateProject()">
+              <mat-icon>add</mat-icon>
+              {{ t('create') }}
+            </button>
+          </div>
+        </eamx-empty-state>
       </ng-template>
 
       <ng-template #loadingTmp>
@@ -92,35 +112,35 @@ import { ProjectStatusComponent } from '../project-status/project-status.compone
   styles: [
     `
       .project-table {
-        width: 100%;
+        background: var(--eamx-surface-background);
 
-        .cdk-column-name {
-          a {
-            font-size: 14px;
-            font-weight: 600;
-          }
-
-          small {
-            font-size: 0.8rem;
-          }
+        .mat-column-status {
+          width: 110px;
+          text-align: center;
         }
 
-        .cdk-column-actions a {
-          margin-right: 8px;
+        .mat-column-actions {
+          text-align: right;
+          width: 300px;
         }
       }
     `,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ProjectListComponent {
+export class ProjectList {
   readonly view = input.required<ViewState<ProjectDto[]> | null>();
 
+  readonly create = output<void>();
   readonly delete = output<ProjectDto>();
 
-  protected readonly displayedColumns = ['active', 'name', 'actions'];
+  protected readonly displayedColumns = ['status', 'title', 'actions'];
 
-  deleteProject(project: ProjectDto) {
+  onCreateProject() {
+    this.create.emit();
+  }
+
+  onDeleteProject(project: ProjectDto) {
     this.delete.emit(project);
   }
 }

@@ -2,22 +2,24 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
-  CollectionRequestDto,
   createOptions,
   EntityRequestDto,
+  toHttpParams,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
   CreateProjectPayloadDto,
   ProjectDto,
+  ProjectRequestParamDto,
   ProjectsApi,
 } from '@eam-js/projects/api';
-import { map, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 
 export const PROJECTS_KEYS = {
   all: () => ['projects'] as const,
-  project: (slug: string) => [...PROJECTS_KEYS.all(), slug] as const,
-  search: (search?: string) => [...PROJECTS_KEYS.all(), { search }] as const,
+  criteria: (criteria: ProjectRequestParamDto) =>
+    [...PROJECTS_KEYS.all(), 'criteria', criteria] as const,
+  project: (slug: string) => [...PROJECTS_KEYS.all(), 'project', slug] as const,
 };
 
 @Injectable({ providedIn: 'root' })
@@ -27,21 +29,17 @@ export class ProjectsApiService {
 
   create(
     payload: ProcessRequestDto<CreateProjectPayloadDto>
-  ): Observable<ProjectDto> {
-    return this.http
-      .post<ProcessResponseDto<ProjectDto>>(this.api.commands.base(), payload)
-      .pipe(map(response => response.data));
+  ): Observable<ProcessResponseDto<void>> {
+    return this.http.post<ProcessResponseDto<void>>(
+      this.api.commands.base(),
+      payload
+    );
   }
 
-  read(
-    collectionParams?: CollectionRequestDto
-  ): Observable<CollectionDto<ProjectDto>> {
-    return this.http.get<CollectionDto<ProjectDto>>(
-      this.api.queries.base(),
-      createOptions({
-        collectionParams,
-      })
-    );
+  read(params: ProjectRequestParamDto): Observable<CollectionDto<ProjectDto>> {
+    return this.http.get<CollectionDto<ProjectDto>>(this.api.queries.base(), {
+      params: toHttpParams(params),
+    });
   }
 
   readOne(

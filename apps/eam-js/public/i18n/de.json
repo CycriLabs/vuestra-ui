@@ -28,6 +28,7 @@
     "tooltip-profile": "Gehe zu deinem Profil",
     "tooltip-settings": "Gehe zu den Einstellungen",
     "tooltip-dashboard": "Gehe zum Dashboard",
+    "tooltip-employees": "Gehe zu den Mitarbeitern",
     "tooltip-financial-dashboard": "Gehe zum finanziellen Dashboard",
     "tooltip-accounts": "Verwalte deine Konten",
     "tooltip-transactions": "Verwalte deine Transaktionen",
@@ -39,6 +40,21 @@
     "tooltip-ticket-management": "Ticketverwaltung",
     "tooltip-customer-management": "Kundenverwaltung",
     "tooltip-list-customers": "Liste aller Kunden"
+  },
+  "confirmationService": {
+    "confirm": "Bestätigen",
+    "cancel": "Abbrechen"
+  },
+  "projectType": {
+    "software": "Software",
+    "marketing": "Marketing",
+    "business": "Business"
+  },
+  "projectState": {
+    "active": "Aktiv",
+    "inactive": "Inaktiv",
+    "archived": "Archiviert",
+    "unknown": "Unbekannt"
   },
   "personType": {
     "natural": "Natürliche Person",
