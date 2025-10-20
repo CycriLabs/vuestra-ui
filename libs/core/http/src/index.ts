@@ -14,7 +14,7 @@ export {
   type HttpErrorResponseDetails,
 } from './lib/http-error';
 export { REDIRECT_ON_404 } from './lib/http-not-found.interceptor';
-export { createOptions } from './lib/http-options-builder';
+export { createOptions, toHttpParams } from './lib/http-options-builder';
 export { provideHttp, QUERY_CLIENT } from './lib/http.providers';
 export type {
   CollectionDto,

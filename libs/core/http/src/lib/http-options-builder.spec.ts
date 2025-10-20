@@ -1,6 +1,6 @@
 import { HttpParams } from '@angular/common/http';
 import { describe, expect, it } from 'vitest';
-import { createOptions } from './http-options-builder';
+import { createOptions, toHttpParams } from './http-options-builder';
 
 describe('HttpOptionsBuilder', () => {
   it('should create options without parameters', () => {
@@ -67,5 +67,33 @@ describe('HttpOptionsBuilder', () => {
     expect(options?.params?.toString()).toEqual(
       'filter=active&filter=inactive'
     );
+  });
+
+  describe('toHttpParams', () => {
+    it('should convert params to http params', () => {
+      const params = {
+        title: 'Test',
+        $top: 40,
+        $skip: 10,
+      };
+
+      const httpParams = toHttpParams(params);
+
+      expect(httpParams.toString()).toEqual('title=Test&$top=40&$skip=10');
+    });
+
+    it('should handle array values', () => {
+      const params = {
+        type: ['A', 'B', 'C'],
+        $top: 40,
+        $skip: 10,
+      };
+
+      const httpParams = toHttpParams(params);
+
+      expect(httpParams.toString()).toEqual(
+        'type=A&type=B&type=C&$top=40&$skip=10'
+      );
+    });
   });
 });
