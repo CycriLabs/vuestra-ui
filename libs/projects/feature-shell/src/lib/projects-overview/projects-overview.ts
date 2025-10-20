@@ -1,9 +1,15 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+} from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { ViewState } from '@eam-js/components/view-container';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectList } from '@eam-js/projects/ui';
@@ -47,10 +53,17 @@ import { ProjectSearch } from './ui/project-search';
 export class ProjectsOverview {
   private readonly store = inject(ProjectsOverviewStore);
 
-  protected readonly view = this.store.view;
+  private readonly projectsQuery = this.store.projectsQuery;
+
+  protected readonly view = computed<ViewState<ProjectDto[]>>(() => ({
+    loaded: this.projectsQuery.isFetched(),
+    loading: this.projectsQuery.isLoading(),
+    error: this.projectsQuery.error()?.message,
+    data: this.projectsQuery.data()?.data || [],
+  }));
   protected readonly searchValue = this.store.searchValue;
 
-  onCreateProject($event: Event | KeyboardEvent | MouseEvent) {
+  onCreateProject($event: KeyboardEvent | MouseEvent) {
     if ($event.target instanceof HTMLInputElement) {
       return true;
     }

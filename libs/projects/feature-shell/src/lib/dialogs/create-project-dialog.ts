@@ -128,10 +128,7 @@ export class CreateProjectDialog {
         validators: Validators.required,
         nonNullable: true,
       }),
-      description: new FormControl<string>('', {
-        validators: Validators.required,
-        nonNullable: true,
-      }),
+      description: new FormControl<string>(''),
       state: new FormControl<ProjectState>('ACTIVE', {
         validators: Validators.required,
         nonNullable: true,
@@ -185,7 +182,7 @@ export class CreateProjectDialog {
       ...this.formGroup.getRawValue(),
     } satisfies CreateProjectPayloadDto;
 
-    this.store.createProjectMutation.mutate(
+    this.mutation.mutate(
       { payload },
       {
         onSuccess: () => this.dialogRef.close(true),

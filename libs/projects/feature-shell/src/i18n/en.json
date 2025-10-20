@@ -6,7 +6,8 @@
   "notifications": {
     "projectCreated": {
       "title": "Project Created",
-      "message": "Project has been created successfully."
+      "message": "Project has been created successfully.",
+      "errorTitle": "Project Not Created"
     },
     "deleteProject": {
       "title": "Delete Project",
@@ -16,6 +17,10 @@
       "title": "Project Deleted",
       "message": "Project '{{project.title}}' has been deleted successfully.",
       "errorTitle": "Project Not Deleted"
+    },
+    "issueCreated": {
+      "title": "Issue Created",
+      "message": "The issue '{{issue.title}}' was created successfully."
     }
   },
   "createProjectDialog": {
@@ -29,6 +34,17 @@
     "cancel": "Cancel",
     "create": "Create"
   },
+  "createIssueDialog": {
+    "dialogTitle": "Create New Issue",
+    "project": "Project",
+    "type": "Issue Type",
+    "priority": "Priority",
+    "title": "Title",
+    "titleHint": "Concisely summarize the issue in one or two sentences.",
+    "description": "Describe the issue in detail...",
+    "cancel": "Cancel",
+    "create": "Create"
+  },
   "secOverview": {
     "projects": "Projects",
     "create": "Create",
@@ -37,6 +53,22 @@
     "delete": "Delete",
     "noProjectsTitle": "No Projects Available",
     "noProjectsDescription": "There are currently no projects matching your criteria. Add a new one."
+  },
+  "secViewProject": {
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "issue": "Issue",
+    "detailsTitle": "Details",
+    "manager": "Manager",
+    "type": "Type",
+    "status": "Status",
+    "creator": "Creator",
+    "created": "Created on",
+    "updated": "Last updated",
+    "recentIssues": "Recent Issues",
+    "noIssuesTitle": "No Issues",
+    "noIssuesDescription": "There are no issues for this project."
   },
   "secIssue": {
     "activity": "Activity",

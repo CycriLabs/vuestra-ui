@@ -6,7 +6,8 @@
   "notifications": {
     "projectCreated": {
       "title": "Projekt erstellt",
-      "message": "Das Projekt wurde erfolgreich erstellt."
+      "message": "Das Projekt wurde erfolgreich erstellt.",
+      "errorTitle": "Projekt nicht erstellt"
     },
     "deleteProject": {
       "title": "Projekt löschen",
@@ -16,6 +17,10 @@
       "title": "Projekt gelöscht",
       "message": "Das Projekt '{{project.title}}' wurde erfolgreich gelöscht.",
       "errorTitle": "Projekt nicht gelöscht"
+    },
+    "issueCreated": {
+      "title": "Aufgabe erstellt",
+      "message": "Die Aufgabe '{{issue.title}}' wurde erfolgreich erstellt."
     }
   },
   "createProjectDialog": {
@@ -25,7 +30,18 @@
     "titleError": "Bitte geben Sie einen gültigen Projekttitel ein.",
     "pattern": "Aufgabenschlüssel",
     "type": "Projektart",
-    "description": "Projekt beschreiben...",
+    "description": "Beschreiben Sie das Projekt...",
+    "cancel": "Abbrechen",
+    "create": "Erstellen"
+  },
+  "createIssueDialog": {
+    "dialogTitle": "Neue Aufgabe erstellen",
+    "project": "Projekt",
+    "type": "Aufgabentyp",
+    "priority": "Priorität",
+    "title": "Titel",
+    "titleHint": "Fassen Sie das Problem in ein oder zwei Sätzen zusammen.",
+    "description": "Beschreiben Sie das Problem im Detail...",
     "cancel": "Abbrechen",
     "create": "Erstellen"
   },
@@ -37,6 +53,22 @@
     "delete": "Löschen",
     "noProjectsTitle": "Keine Projekte verfügbar",
     "noProjectsDescription": "Derzeit gibt es keine Projekte, die Ihren Kriterien entsprechen. Fügen Sie ein neues hinzu."
+  },
+  "secViewProject": {
+    "create": "Erstellen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "issue": "Aufgabe",
+    "detailsTitle": "Details",
+    "manager": "Manager",
+    "type": "Projektart",
+    "status": "Status",
+    "creator": "Ersteller",
+    "created": "Erstellt am",
+    "updated": "Zuletzt aktualisiert",
+    "recentIssues": "Aktuelle Aufgaben",
+    "noIssuesTitle": "Keine Aufgaben",
+    "noIssuesDescription": "Es gibt keine Aufgaben für dieses Projekt."
   },
   "secIssue": {
     "activity": "Aktivität",

@@ -7,6 +7,7 @@ export interface ProjectDto {
   description?: string;
   state: ProjectState;
   type: ProjectType;
+  manager?: string;
   startDate?: string;
   dueDate?: string;
   creator?: string;

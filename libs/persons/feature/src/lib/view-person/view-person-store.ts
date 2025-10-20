@@ -1,11 +1,8 @@
 import { HttpContext } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { injectQuery, REDIRECT_ON_404 } from '@eam-js/core/http';
+import { PERSONS_KEYS, PersonsApiService } from '@eam-js/persons/data-access';
 import { injectParam } from '@eam-js/utilities/inject';
-import {
-  PERSONS_KEYS,
-  PersonsApiService,
-} from 'libs/persons/data-access/src/lib/persons-api.service';
 import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_UUID } from '../routes';
 

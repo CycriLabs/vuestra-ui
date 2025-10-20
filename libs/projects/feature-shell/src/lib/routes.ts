@@ -5,6 +5,7 @@ import {
 } from '@angular/material/dialog';
 import { DataRoutes } from '@eam-js/core';
 import { provideI18nFeatureScope } from '@eam-js/core/i18n';
+import { ProjectsRepository } from './projects-repository';
 import { ProjectsShell } from './projects-shell';
 
 export const PATH_PARAM_PROJECT_SLUG = 'projectSlug';
@@ -29,22 +30,21 @@ export const routes = [
         'projects',
         lang => import(`../i18n/${lang}.json`)
       ),
+      ProjectsRepository,
     ],
     children: [
       {
         path: 'issues',
         loadComponent: () =>
-          import('./issues-overview/issues-overview.component').then(
-            m => m.IssuesOverviewComponent
+          import('./issues-overview/issues-overview').then(
+            m => m.IssuesOverview
           ),
         title: 'projects.issues',
       },
       {
         path: `:${PATH_PARAM_PROJECT_SLUG}`,
         loadComponent: () =>
-          import('./view-project/view-project.component').then(
-            m => m.ViewProjectComponent
-          ),
+          import('./view-project/view-project').then(m => m.ViewProject),
         title: 'projects.viewProject',
       },
       {

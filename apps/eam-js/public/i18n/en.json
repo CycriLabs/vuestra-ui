@@ -45,6 +45,18 @@
     "confirm": "Confirm",
     "cancel": "Cancel"
   },
+  "issuePriority": {
+    "low": "Low",
+    "normal": "Normal",
+    "high": "High",
+    "urgent": "Urgent"
+  },
+  "issueType": {
+    "feature": "Feature",
+    "bug": "Bug",
+    "epic": "Epic",
+    "story": "Story"
+  },
   "projectType": {
     "software": "Software",
     "marketing": "Marketing",

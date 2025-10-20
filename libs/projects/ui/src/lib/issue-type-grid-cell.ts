@@ -4,15 +4,15 @@ import {
   ICellRendererParams,
 } from '@eam-js/components/data-grid';
 import { IssueType } from '@eam-js/projects/api';
-import { IssueTypeComponent } from '../issue-type/issue-type.component';
+import { IssueTypeIcon } from './issue-type-icon';
 
 @Component({
   selector: 'issue-type-grid-cell',
-  imports: [IssueTypeComponent],
-  template: `<issue-type [type]="type()" />`,
+  imports: [IssueTypeIcon],
+  template: `<issue-type-icon [type]="type()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class IssueTypeGridCellComponent implements ICellRendererAngularComp {
+export class IssueTypeGridCell implements ICellRendererAngularComp {
   readonly type = signal<IssueType>('FEATURE');
 
   agInit(params: ICellRendererParams): void {

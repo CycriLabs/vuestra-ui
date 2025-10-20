@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
@@ -44,12 +44,15 @@ export class ProjectsApiService {
 
   readOne(
     slug: string,
-    collectionParams?: EntityRequestDto
+    options?: {
+      context?: HttpContext;
+      collectionParams?: EntityRequestDto;
+    }
   ): Observable<ProjectDto> {
     return this.http.get<ProjectDto>(
       this.api.queries.project(slug),
       createOptions({
-        collectionParams,
+        ...options,
       })
     );
   }

@@ -45,6 +45,18 @@
     "confirm": "Bestätigen",
     "cancel": "Abbrechen"
   },
+  "issuePriority": {
+    "low": "Niedrig",
+    "normal": "Normal",
+    "high": "Hoch",
+    "urgent": "Dringend"
+  },
+  "issueType": {
+    "feature": "Feature",
+    "bug": "Bug",
+    "epic": "Epic",
+    "story": "Story"
+  },
   "projectType": {
     "software": "Software",
     "marketing": "Marketing",

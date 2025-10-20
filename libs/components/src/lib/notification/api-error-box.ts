@@ -13,14 +13,16 @@ import { NotificationComponent } from './notification.component';
   template: `
     @if (error(); as error) {
       <eamx-notification type="error">
-        <div class="mb-2">{{ error.message }}</div>
-        @if (error.errors.length > 0) {
-          <strong>Details:</strong>
-          <ul>
-            @for (detail of error.errors; track $index) {
-              <li>{{ detail.errorCode }}: {{ detail.detail }}</li>
-            }
-          </ul>
+        <div>{{ error.message }}</div>
+        @if (error?.errors?.length > 0) {
+          <div class="mt-2">
+            <strong>Details:</strong>
+            <ul>
+              @for (detail of error.errors; track $index) {
+                <li>{{ detail.errorCode }}: {{ detail.detail }}</li>
+              }
+            </ul>
+          </div>
         }
       </eamx-notification>
     }

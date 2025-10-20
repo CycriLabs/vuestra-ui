@@ -15,9 +15,7 @@ import { ProjectState, ProjectStateMapping } from '@eam-js/projects/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectStatusTag {
-  readonly state = input.required({
-    transform: (value: ProjectState | undefined) => (value ? value : 'UNKNOWN'),
-  });
+  readonly state = input.required<ProjectState>();
 
   protected readonly label = computed(() =>
     translate(ProjectStateMapping[this.state()])

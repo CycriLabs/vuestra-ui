@@ -1,8 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
+import { MatButton } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import {
   DataGridBuilderService,
@@ -11,7 +10,7 @@ import {
   GridApi,
   GridReadyEvent,
 } from '@eam-js/components/data-grid';
-import { HeadingModule } from '@eam-js/components/heading';
+import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { PopoverModule } from '@eam-js/components/popover';
 import { ToastService } from '@eam-js/components/toast';
 import { HttpError } from '@eam-js/core/http';
@@ -20,43 +19,36 @@ import {
   IssuesApiService,
   ProjectIssuesApiService,
 } from '@eam-js/projects/data-access';
-import {
-  IssuePriorityGridCellComponent,
-  IssueTypeGridCellComponent,
-} from '@eam-js/projects/ui';
+import { IssuePriorityGridCell, IssueTypeGridCell } from '@eam-js/projects/ui';
 import { UserAvatarGridCellComponent } from '@eam-js/users/ui';
 import { defined, truthy } from '@eam-js/utilities/rxjs';
 import { forkJoin } from 'rxjs';
+import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
 
 @Component({
   selector: 'issues-overview',
   imports: [
-    MatButtonModule,
+    MatButton,
     MatDialogModule,
     MatIconModule,
-    BreadcrumbComponent,
+    HeadingActionsPortalComponent,
     DataGridModule,
-    HeadingModule,
     PopoverModule,
   ],
   template: `
-    <eamx-heading>
-      <eamx-heading-title>Issues</eamx-heading-title>
-      <eamx-breadcrumb />
-      <eamx-heading-actions>
-        <button mat-stroked-button (click)="onCreate()">
-          <mat-icon>create</mat-icon> Create
-        </button>
-        <button
-          mat-stroked-button
-          [disabled]="!selectionCount"
-          (click)="onDelete()"
-        >
-          <mat-icon>delete</mat-icon> Delete
-          {{ selectionCount > 0 ? '(' + selectionCount + ')' : '' }}
-        </button>
-      </eamx-heading-actions>
-    </eamx-heading>
+    <eamx-heading-actions-portal id="projects-shell-actions__portal">
+      <button mat-stroked-button (click)="onCreate()">
+        <mat-icon>create</mat-icon> Create
+      </button>
+      <button
+        mat-stroked-button
+        [disabled]="!selectionCount"
+        (click)="onDelete()"
+      >
+        <mat-icon>delete</mat-icon> Delete
+        {{ selectionCount > 0 ? '(' + selectionCount + ')' : '' }}
+      </button>
+    </eamx-heading-actions-portal>
 
     <eamx-data-grid
       rowModelType="infinite"
@@ -69,9 +61,9 @@ import { forkJoin } from 'rxjs';
     />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'd-flex flex-column' },
+  host: { class: 'd-flex flex-column h-100' },
 })
-export class IssuesOverviewComponent {
+export class IssuesOverview {
   #dataGridBuilderService = inject(DataGridBuilderService<IssueDto>);
   #dialogService = inject(MatDialog);
   #confirmationSvc = inject(ConfirmationService);
@@ -83,7 +75,7 @@ export class IssuesOverviewComponent {
     {
       ...this.#dataGridBuilderService.simple('type', 'Type'),
       width: 100,
-      cellRenderer: IssueTypeGridCellComponent,
+      cellRenderer: IssueTypeGridCell,
     },
     this.#dataGridBuilderService.link(
       'businessId',
@@ -97,7 +89,7 @@ export class IssuesOverviewComponent {
     ),
     {
       ...this.#dataGridBuilderService.simple('priority', 'Priority'),
-      cellRenderer: IssuePriorityGridCellComponent,
+      cellRenderer: IssuePriorityGridCell,
     },
     this.#dataGridBuilderService.date('created', 'Created'),
     this.#dataGridBuilderService.date('updated', 'Updated'),
@@ -169,10 +161,9 @@ export class IssuesOverviewComponent {
     }
   }
 
-  async onCreate() {
-    const module = await import('@eam-js/projects/shared');
+  onCreate() {
     this.#dialogService
-      .open(module.CreateIssueDialogComponent)
+      .open(CreateIssueDialog)
       .afterClosed()
       .pipe(defined())
       .subscribe({

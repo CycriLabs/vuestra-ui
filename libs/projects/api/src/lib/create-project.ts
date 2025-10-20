@@ -4,7 +4,7 @@ import { ProjectType } from './project-type';
 
 export interface CreateProjectDto {
   title: string;
-  description: string;
+  description: string | null;
   state: ProjectState;
   type: ProjectType;
 }

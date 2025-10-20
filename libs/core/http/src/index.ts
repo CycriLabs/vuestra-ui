@@ -2,7 +2,9 @@ export {
   injectMutation,
   injectQuery,
   keepPreviousData,
+  mutationOptions,
   QueryClient,
+  queryOptions,
   type CreateMutationResult,
   type CreateQueryResult,
 } from '@tanstack/angular-query-experimental';

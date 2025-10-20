@@ -5,6 +5,7 @@ import {
   input,
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
+import { translate } from '@eam-js/core/i18n';
 import { IssueType, IssueTypeMapping } from '@eam-js/projects/api';
 
 const TYPE_ICON_MAP: Record<IssueType, string> = {
@@ -19,18 +20,18 @@ function deriveIcon(type: IssueType): string {
 }
 
 @Component({
-  selector: 'issue-type',
+  selector: 'issue-type-icon',
   imports: [MatIcon],
   template: `<mat-icon [attr.aria-label]="label()" [attr.title]="label()">
     {{ icon() }}
   </mat-icon>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class IssueTypeComponent {
+export class IssueTypeIcon {
   readonly type = input.required<IssueType>();
 
   protected readonly icon = computed(() => deriveIcon(this.type()));
-  protected readonly label = computed(
-    () => IssueTypeMapping[this.type()] || 'FEATURE'
+  protected readonly label = computed(() =>
+    translate(IssueTypeMapping[this.type()])
   );
 }
