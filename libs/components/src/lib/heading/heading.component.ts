@@ -8,9 +8,9 @@ import {
 @Component({
   selector: 'eamx-heading-title',
   standalone: false,
-  template: `<h2 class="mat-h2 my-2">
+  template: `<h1>
     <ng-content />
-  </h2>`,
+  </h1>`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-heading-title' },

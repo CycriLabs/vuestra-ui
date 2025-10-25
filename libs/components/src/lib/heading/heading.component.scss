@@ -29,6 +29,8 @@ $eamx-heading-padding: 16px !default;
   h4,
   h5,
   h6 {
-    font-weight: 100;
+    font: var(--mat-sys-headline-medium);
+    margin: 8px 0;
+    font-weight: 500;
   }
 }
