@@ -124,6 +124,13 @@ export class BreadcrumbComponent {
       url: `${url}${path}/`,
     };
     const newBreadcrumbs = label ? [...breadcrumbs, breadcrumb] : breadcrumbs;
+    // TODO: handle route parameters, perhaps this can be improved
+    route.snapshot.paramMap.keys.forEach(key => {
+      breadcrumb.url = breadcrumb.url.replace(
+        `:${key}`,
+        route.snapshot.paramMap.get(key) ?? `:${key}`
+      );
+    });
 
     if (route.firstChild) {
       return this.buildBreadcrumb(
