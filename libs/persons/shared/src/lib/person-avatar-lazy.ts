@@ -1,11 +1,12 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   inject,
   input,
 } from '@angular/core';
 import { ApiErrorBox } from '@eam-js/components/notification';
-import { PopoverModule, PopoverService } from '@eam-js/components/popover';
+import { PopoverModule } from '@eam-js/components/popover';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { injectQuery } from '@eam-js/core/http';
 import { PERSONS_KEYS, PersonsApiService } from '@eam-js/persons/data-access';
@@ -54,14 +55,14 @@ import { PersonCard } from './person-card';
 })
 export class PersonAvatarLazy {
   readonly personId = input.required<string>();
-  readonly showInfo = input<boolean>(false);
+  readonly showInfo = input(false, { transform: booleanAttribute });
 
-  private readonly popover = inject(PopoverService);
   private readonly service = inject(PersonsApiService);
 
   protected readonly personQuery = injectQuery(() => ({
     queryKey: PERSONS_KEYS.person(this.personId()),
     queryFn: () => lastValueFrom(this.service.readOne(this.personId())),
     staleTime: 5 * 60 * 1000, // 5 minutes
+    enabled: !!this.personId(),
   }));
 }
