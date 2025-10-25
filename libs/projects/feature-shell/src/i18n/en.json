@@ -71,6 +71,7 @@
     "noIssuesDescription": "There are no issues for this project."
   },
   "secIssuesOverview": {
+    "issues": "Issue Overview",
     "createIssue": "Create Issue",
     "deleteIssue": "Delete Issue",
     "type": "Type",

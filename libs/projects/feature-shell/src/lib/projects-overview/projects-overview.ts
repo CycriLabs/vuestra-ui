@@ -36,6 +36,9 @@ import { ProjectSearch } from './ui/project-search';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secOverview'">
+      <eamx-heading-actions-portal id="projects-shell-title__portal">
+        <h1>{{ t('projects') }}</h1>
+      </eamx-heading-actions-portal>
       <eamx-heading-actions-portal id="projects-shell-actions__portal">
         <button mat-stroked-button (click)="onCreateProject($event)">
           <mat-icon>create</mat-icon> {{ t('create') }}

@@ -71,6 +71,7 @@
     "noIssuesDescription": "Es gibt keine Aufgaben für dieses Projekt."
   },
   "secIssuesOverview": {
+    "issues": "Aufgabenübersicht",
     "createIssue": "Aufgabe erstellen",
     "deleteIssue": "Aufgabe löschen",
     "type": "Typ",

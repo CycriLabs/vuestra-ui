@@ -32,6 +32,9 @@ import { IssuesOverviewStore } from './issues-overview-store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secIssuesOverview'">
+      <eamx-heading-actions-portal id="projects-shell-title__portal">
+        <h1>{{ t('issues') }}</h1>
+      </eamx-heading-actions-portal>
       <eamx-heading-actions-portal id="projects-shell-actions__portal">
         <button mat-stroked-button (click)="onCreateIssue($event)">
           <mat-icon>create</mat-icon> {{ t('createIssue') }}

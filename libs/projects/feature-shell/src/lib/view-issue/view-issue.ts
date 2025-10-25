@@ -31,18 +31,15 @@ import { ViewIssueStore } from './view-issue-store';
     AttributeListComponent,
     DateTimeDisplayComponent,
     HeadingActionsPortalComponent,
+    NotificationComponent,
     SkeletonDirective,
     IssueActivity,
     IssueDetails,
-    NotificationComponent,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <eamx-heading-actions-portal
-        clear="true"
-        id="projects-shell-title__portal"
-      >
-        <div class="d-flex mat-h2 my-2">
+      <eamx-heading-actions-portal id="projects-shell-title__portal">
+        <h1 class="d-flex">
           <a
             *eamxSkeleton="issue.isLoading(); width: '200px'"
             [routerLink]="['/projects', issue.data()?.project?.slug]"
@@ -53,7 +50,7 @@ import { ViewIssueStore } from './view-issue-store';
           <span *eamxSkeleton="issue.isLoading(); width: '200px'">
             {{ issue.data()?.businessId }}: {{ issue.data()?.title }}
           </span>
-        </div>
+        </h1>
       </eamx-heading-actions-portal>
 
       <eamx-heading-actions-portal id="projects-shell-actions__portal">
