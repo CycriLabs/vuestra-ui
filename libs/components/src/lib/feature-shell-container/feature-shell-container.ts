@@ -14,7 +14,7 @@ import { HeadingModule } from '../heading';
   selector: 'eamx-feature-shell-container',
   imports: [RouterOutlet, TranslocoPipe, BreadcrumbComponent, HeadingModule],
   template: ` <eamx-heading>
-      <eamx-heading-title>
+      <eamx-heading-title [attr.id]="titleId()">
         {{ title() || fallbackTitle() | transloco }}
       </eamx-heading-title>
       <eamx-breadcrumb />
@@ -93,4 +93,5 @@ export class FeatureShellContainer {
   readonly hasSidebar = input<boolean>(true);
   readonly fallbackTitle = input<string>('');
   readonly actionsId = input<string>('');
+  readonly titleId = input<string>('');
 }
