@@ -28,7 +28,6 @@ import { NotificationComponent } from './notification.component';
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['notification.component.scss'],
   host: { class: 'd-block' },
 })
 export class ApiErrorBox {
