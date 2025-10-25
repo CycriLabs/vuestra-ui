@@ -1,1 +1,1 @@
-export { LabelComponent } from './label.component';
+export { LabelComponent, type LabelType } from './label.component';

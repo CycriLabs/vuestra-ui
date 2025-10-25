@@ -2,7 +2,11 @@ import { inject, Injector } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { composeMixins, Pagination } from '@eam-js/core/data-access';
-import { injectMutation, injectQuery } from '@eam-js/core/http';
+import {
+  injectMutation,
+  injectQuery,
+  keepPreviousData,
+} from '@eam-js/core/http';
 import { ProjectDto } from '@eam-js/projects/api';
 import {
   PROJECTS_KEYS,
@@ -39,6 +43,7 @@ export class ProjectsOverviewStore extends composeMixins(Pagination) {
           $skip: this.offset(),
         })
       ),
+    placeholderData: keepPreviousData,
   }));
 
   readonly createProjectMutation = injectMutation(() =>

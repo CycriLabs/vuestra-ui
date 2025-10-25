@@ -4,9 +4,16 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { LabelComponent } from '@eam-js/components/label';
+import { LabelComponent, LabelType } from '@eam-js/components/label';
 import { translate } from '@eam-js/core/i18n';
 import { ProjectState, ProjectStateMapping } from '@eam-js/projects/api';
+
+const COLOR_MAPPING: Record<ProjectState, LabelType> = {
+  ACTIVE: 'success',
+  INACTIVE: 'warn',
+  ARCHIVED: 'accent',
+  UNKNOWN: 'error',
+};
 
 @Component({
   selector: 'project-status-tag',
@@ -20,7 +27,5 @@ export class ProjectStatusTag {
   protected readonly label = computed(() =>
     translate(ProjectStateMapping[this.state()])
   );
-  protected readonly type = computed(() =>
-    this.state() === 'ACTIVE' ? 'success' : 'default'
-  );
+  protected readonly type = computed(() => COLOR_MAPPING[this.state()]);
 }

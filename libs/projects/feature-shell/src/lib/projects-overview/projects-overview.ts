@@ -8,8 +8,11 @@ import { MatButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
+import { PageEvent } from '@angular/material/paginator';
+import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
-import { ViewState } from '@eam-js/components/view-container';
+import { ApiErrorBox } from '@eam-js/components/notification';
+import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectList } from '@eam-js/projects/ui';
@@ -23,8 +26,11 @@ import { ProjectSearch } from './ui/project-search';
     MatCardModule,
     MatDialogModule,
     MatIcon,
-    HeadingActionsPortalComponent,
     TranslocoDirective,
+    ApiErrorBox,
+    EmptyState,
+    HeadingActionsPortalComponent,
+    SkeletonDirective,
     ProjectSearch,
     ProjectList,
   ],
@@ -39,7 +45,38 @@ import { ProjectSearch } from './ui/project-search';
       <mat-card>
         <mat-card-content>
           <project-search [(searchValue)]="searchValue" />
-          <project-list [view]="view()" (delete)="onDeleteProject($event)" />
+
+          @if (projectsQuery.isLoading()) {
+            <div
+              *eamxSkeleton="true; repeat: 4; className: 'mb-2'; height: '36px'"
+            ></div>
+          } @else if (projectsQuery.isError()) {
+            <eamx-api-error-box [query]="projectsQuery" />
+          } @else if (projectsQuery.isSuccess()) {
+            @if (projectsQuery.data().meta.totalCount === 0) {
+              <eamx-empty-state
+                icon="work"
+                [text]="t('noProjectsDescription')"
+                [title]="t('noProjectsTitle')"
+              >
+                <div class="d-flex gap-2" slot="actions">
+                  <button mat-stroked-button (click)="onCreateProject($event)">
+                    <mat-icon>add</mat-icon>
+                    {{ t('create') }}
+                  </button>
+                </div>
+              </eamx-empty-state>
+            } @else {
+              <project-list
+                [pageIndex]="pageIndex()"
+                [pageSize]="pageSize()"
+                [projects]="projectsQuery.data()"
+                [total]="totalCount()"
+                (delete)="onDeleteProject($event)"
+                (pageChange)="onPageChange($event)"
+              />
+            }
+          }
         </mat-card-content>
       </mat-card>
     </ng-container>
@@ -53,15 +90,18 @@ import { ProjectSearch } from './ui/project-search';
 export class ProjectsOverview {
   private readonly store = inject(ProjectsOverviewStore);
 
-  private readonly projectsQuery = this.store.projectsQuery;
+  protected readonly projectsQuery = this.store.projectsQuery;
+  readonly totalCount = computed(
+    () => this.projectsQuery.data()?.meta.totalCount || 0
+  );
+  protected readonly pageIndex = this.store.pageIndex;
+  protected readonly pageSize = this.store.pageSize;
 
-  protected readonly view = computed<ViewState<ProjectDto[]>>(() => ({
-    loaded: this.projectsQuery.isFetched(),
-    loading: this.projectsQuery.isLoading(),
-    error: this.projectsQuery.error()?.message,
-    data: this.projectsQuery.data()?.data || [],
-  }));
   protected readonly searchValue = this.store.searchValue;
+
+  protected onPageChange($event: PageEvent) {
+    this.store.setPage($event);
+  }
 
   onCreateProject($event: KeyboardEvent | MouseEvent) {
     if ($event.target instanceof HTMLInputElement) {
