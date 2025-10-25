@@ -5,7 +5,7 @@ export type {
   IFilterAngularComp,
   INoRowsOverlayAngularComp,
 } from 'ag-grid-angular';
-export { themeBalham } from 'ag-grid-community';
+export { themeMaterial } from 'ag-grid-community';
 export type {
   ColDef,
   GetRowIdFunc,

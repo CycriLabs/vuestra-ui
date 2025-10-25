@@ -1,10 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   input,
   output,
   ViewEncapsulation,
 } from '@angular/core';
+import { translate } from '@eam-js/core/i18n';
 import {
   ColDef,
   GetRowIdFunc,
@@ -13,7 +15,7 @@ import {
   IDatasource,
   type RowModelType,
   RowSelectionOptions,
-  themeBalham,
+  themeMaterial,
 } from './interfaces';
 
 @Component({
@@ -22,7 +24,7 @@ import {
   template: `
     <ag-grid-angular
       class="ag-theme-material h-100"
-      [columnDefs]="columnDefs()"
+      [columnDefs]="translatedColumnDefs()"
       [datasource]="datasource()"
       [getRowId]="getRowId()"
       [rowData]="rowData()"
@@ -64,7 +66,15 @@ export class DataGridComponent<T> {
   readonly gridReady = output<GridReadyEvent>();
   readonly selectionChanged = output<T[]>();
 
-  protected theme = themeBalham;
+  protected readonly translatedColumnDefs = computed(() => {
+    const columnDefs = this.columnDefs() ?? [];
+    return columnDefs.map(col => ({
+      ...col,
+      headerName: col.headerName ? translate(col.headerName) : col.headerName,
+    }));
+  });
+
+  protected theme = themeMaterial;
   private gridApi?: GridApi = undefined;
 
   onGridReady($event: GridReadyEvent) {
