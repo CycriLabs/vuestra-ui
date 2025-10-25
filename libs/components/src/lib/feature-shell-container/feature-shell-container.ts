@@ -48,7 +48,6 @@ import { HeadingModule } from '../heading';
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        transition: margin-left 200ms;
         height: 100%;
       }
 
