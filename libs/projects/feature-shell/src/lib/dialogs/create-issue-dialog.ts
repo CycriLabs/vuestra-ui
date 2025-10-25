@@ -35,7 +35,7 @@ import { ProjectsApiService } from '@eam-js/projects/data-access';
 import { ProjectsRepository } from '../projects-repository';
 
 export interface CreateIssueDialogData {
-  project: ProjectDto;
+  project?: ProjectDto;
 }
 
 @Component({
@@ -130,7 +130,7 @@ export class CreateIssueDialog {
   private readonly data = inject<CreateIssueDialogData>(MAT_DIALOG_DATA);
 
   protected readonly formGroup = new FormGroup({
-    project: new FormControl<ProjectDto>(this.data.project, {
+    project: new FormControl<ProjectDto | null>(null, {
       validators: Validators.required,
       nonNullable: true,
     }),
@@ -168,7 +168,9 @@ export class CreateIssueDialog {
     this.projectsApiService.read(params);
 
   constructor() {
-    this.formGroup.controls.project.patchValue(this.data.project);
+    if (this.data?.project) {
+      this.formGroup.controls.project.patchValue(this.data.project);
+    }
   }
 
   onCreate() {
@@ -178,6 +180,10 @@ export class CreateIssueDialog {
     }
 
     const { project, ...payload } = this.formGroup.getRawValue();
+    if (!project) {
+      return;
+    }
+
     this.mutation.mutate(
       {
         project,

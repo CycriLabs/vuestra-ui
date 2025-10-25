@@ -50,9 +50,7 @@ export const routes = [
       {
         path: `:${PATH_PARAM_PROJECT_SLUG}/issues/:${PATH_PARAM_BUSINESS_ID}`,
         loadComponent: () =>
-          import('./view-issue/view-issue.component').then(
-            m => m.ViewIssueComponent
-          ),
+          import('./view-issue/view-issue').then(m => m.ViewIssue),
         title: 'projects.viewIssue',
       },
       {

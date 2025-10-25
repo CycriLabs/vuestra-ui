@@ -28,6 +28,17 @@ import { ViewProjectStore } from './view-project-store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewProject'">
+      <eamx-heading-actions-portal
+        clear="true"
+        id="projects-shell-title__portal"
+      >
+        <div
+          *eamxSkeleton="projectQuery.isLoading(); width: '200px'"
+          class="d-flex mat-h2 my-2"
+        >
+          {{ projectQuery.data()?.title }}
+        </div>
+      </eamx-heading-actions-portal>
       <eamx-heading-actions-portal id="projects-shell-actions__portal">
         @let loading = projectQuery.isLoading();
         <button

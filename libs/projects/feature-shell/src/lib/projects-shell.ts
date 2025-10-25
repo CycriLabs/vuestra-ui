@@ -7,6 +7,7 @@ import { FeatureShellContainer } from '@eam-js/components/feature-shell-containe
   template: ` <eamx-feature-shell-container
     actionsId="projects-shell-actions__portal"
     fallbackTitle="projects.label"
+    titleId="projects-shell-title__portal"
     [hasSidebar]="false"
   />`,
   changeDetection: ChangeDetectionStrategy.OnPush,

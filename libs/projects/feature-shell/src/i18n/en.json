@@ -70,9 +70,38 @@
     "noIssuesTitle": "No Issues",
     "noIssuesDescription": "There are no issues for this project."
   },
-  "secIssue": {
+  "secIssuesOverview": {
+    "createIssue": "Create Issue",
+    "deleteIssue": "Delete Issue",
+    "type": "Type",
+    "key": "Key",
+    "title": "Title",
+    "priority": "Priority",
+    "created": "Created",
+    "updated": "Updated",
+    "startDate": "Start Date",
+    "dueDate": "Due Date",
+    "creator": "Creator",
+    "assignee": "Assignee",
+    "project": "Project"
+  },
+  "secViewIssue": {
+    "deleteIssue": "Delete Issue",
+    "people": "People",
+    "assignee": "Assignee",
+    "creator": "Creator",
+    "dates": "Dates",
+    "created": "Created",
+    "updated": "Updated",
+    "startDate": "Start Date",
+    "dueDate": "Due Date",
     "activity": "Activity",
     "comments": "Comments",
-    "history": "History"
+    "history": "History",
+    "noActivity": "No activity available",
+    "details": "Details",
+    "priority": "Priority",
+    "type": "Type",
+    "title": "Title"
   }
 }

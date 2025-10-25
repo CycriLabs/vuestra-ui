@@ -1,3 +1,4 @@
+import { HttpContext } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CreateCommentDto } from '@eam-js/comments/api';
@@ -8,6 +9,7 @@ import {
   injectMutation,
   injectQuery,
   QueryClient,
+  REDIRECT_ON_404,
 } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
 import { IssueRevisionDto } from '@eam-js/projects/api';
@@ -19,7 +21,7 @@ import {
   PROJECT_ISSUES_KEYS,
   ProjectIssuesApiService,
 } from '@eam-js/projects/data-access';
-import { injectParams } from '@eam-js/utilities/inject';
+import { injectParam } from '@eam-js/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_BUSINESS_ID, PATH_PARAM_PROJECT_SLUG } from '../routes';
 
@@ -32,25 +34,18 @@ export class ViewIssueStore {
   private readonly issueRevisionsApiService = inject(IssueRevisionsApiService);
   private readonly issueCommentsApiService = inject(IssueCommentsApiService);
 
-  private readonly projectSlug = injectParams(PATH_PARAM_PROJECT_SLUG);
-  private readonly businessId = injectParams(PATH_PARAM_BUSINESS_ID);
+  private readonly projectSlug = injectParam<string>(PATH_PARAM_PROJECT_SLUG);
+  private readonly businessId = injectParam<string>(PATH_PARAM_BUSINESS_ID);
 
   readonly issue = injectQuery(() => ({
-    queryKey: PROJECT_ISSUES_KEYS.issue(
-      this.projectSlug()!,
-      this.businessId()!
-    ),
+    queryKey: PROJECT_ISSUES_KEYS.issue(this.projectSlug(), this.businessId()),
     queryFn: () =>
       lastValueFrom(
         this.projectIssuesApiService.readOne(
-          this.projectSlug()!,
-          this.businessId()!,
+          this.projectSlug(),
+          this.businessId(),
           {
-            join: [
-              { field: 'creator' },
-              { field: 'project' },
-              { field: 'assignee' },
-            ],
+            context: new HttpContext().set(REDIRECT_ON_404, true),
           }
         )
       ),
@@ -58,16 +53,17 @@ export class ViewIssueStore {
 
   readonly issueActivity = injectQuery(() => ({
     queryKey: ISSUE_ACTIVITY_KEYS.revisions(
-      this.projectSlug()!,
-      this.businessId()!
+      this.projectSlug(),
+      this.businessId()
     ),
     queryFn: () =>
       lastValueFrom(
         this.issueRevisionsApiService.read(
-          this.projectSlug()!,
-          this.businessId()!
+          this.projectSlug(),
+          this.businessId()
         )
       ),
+    enabled: this.issue.isSuccess(),
   }));
 
   readonly issueHistoryView = computed<ViewState<IssueRevisionDto[]>>(() => ({
@@ -78,28 +74,26 @@ export class ViewIssueStore {
   }));
 
   readonly comments = injectQuery(() => ({
-    queryKey: ISSUE_COMMENTS_KEYS.issue(
-      this.projectSlug()!,
-      this.businessId()!
-    ),
+    queryKey: ISSUE_COMMENTS_KEYS.issue(this.projectSlug(), this.businessId()),
     queryFn: () =>
       lastValueFrom(
         this.issueCommentsApiService.read(
-          this.projectSlug()!,
-          this.businessId()!,
+          this.projectSlug(),
+          this.businessId(),
           {
             sort: ['created', 'DESC'],
           }
         )
       ),
+    enabled: this.issue.isSuccess(),
   }));
 
   readonly commentMutation = injectMutation(() => ({
     mutationFn: (comment: CreateCommentDto) =>
       lastValueFrom(
         this.issueCommentsApiService.create(
-          this.projectSlug()!,
-          this.businessId()!,
+          this.projectSlug(),
+          this.businessId(),
           createPayload(comment)
         )
       ),
@@ -109,8 +103,8 @@ export class ViewIssueStore {
       });
       this.queryClient.invalidateQueries({
         queryKey: ISSUE_COMMENTS_KEYS.issue(
-          this.projectSlug()!,
-          this.businessId()!
+          this.projectSlug(),
+          this.businessId()
         ),
       });
     },
@@ -120,14 +114,14 @@ export class ViewIssueStore {
     mutationFn: () =>
       lastValueFrom(
         this.projectIssuesApiService.delete(
-          this.projectSlug()!,
-          this.businessId()!
+          this.projectSlug(),
+          this.businessId()
         )
       ),
     onSuccess: () => this.issueDeleted(),
     onError: (error: HttpError) => {
       this.toastService.error({
-        title: 'Remove Issue',
+        title: 'Delete Issue',
         message: `The issue could not be deleted: ${error.message}`,
       });
     },

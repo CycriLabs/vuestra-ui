@@ -1,6 +1,6 @@
 {
-  "overview": "Projekte Übersicht",
-  "issues": "Aufgaben Übersicht",
+  "overview": "Projektübersicht",
+  "issues": "Aufgabenübersicht",
   "viewProject": "Projekt anzeigen",
   "viewIssue": "Aufgabe anzeigen",
   "notifications": {
@@ -70,9 +70,38 @@
     "noIssuesTitle": "Keine Aufgaben",
     "noIssuesDescription": "Es gibt keine Aufgaben für dieses Projekt."
   },
-  "secIssue": {
+  "secIssuesOverview": {
+    "createIssue": "Aufgabe erstellen",
+    "deleteIssue": "Aufgabe löschen",
+    "type": "Typ",
+    "key": "Schlüssel",
+    "title": "Titel",
+    "priority": "Priorität",
+    "created": "Erstellt am",
+    "updated": "Aktualisiert am",
+    "startDate": "Startdatum",
+    "dueDate": "Fälligkeitsdatum",
+    "creator": "Ersteller",
+    "assignee": "Zugewiesener",
+    "project": "Projekt"
+  },
+  "secViewIssue": {
+    "deleteIssue": "Aufgabe löschen",
+    "people": "Personen",
+    "assignee": "Zugewiesener",
+    "creator": "Ersteller",
+    "dates": "Daten",
+    "created": "Erstellt am",
+    "updated": "Aktualisiert am",
+    "startDate": "Startdatum",
+    "dueDate": "Fälligkeitsdatum",
     "activity": "Aktivität",
     "comments": "Kommentare",
-    "history": "Verlauf"
+    "history": "Verlauf",
+    "noActivity": "Keine Aktivitäten verfügbar",
+    "details": "Details",
+    "priority": "Priorität",
+    "type": "Typ",
+    "title": "Titel"
   }
 }

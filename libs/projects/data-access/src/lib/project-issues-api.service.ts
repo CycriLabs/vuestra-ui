@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
@@ -52,19 +52,30 @@ export class ProjectIssuesApiService {
   readOne(
     projectSlug: string,
     businessId: string,
-    collectionParams?: EntityRequestDto
+    options?: {
+      context?: HttpContext;
+      collectionParams?: EntityRequestDto;
+    }
   ): Observable<IssueDto> {
     return this.http.get<IssueDto>(
       this.api.queries.projectIssues(projectSlug, businessId),
-      createOptions({
-        collectionParams,
-      })
+      createOptions(options)
     );
   }
 
-  delete(projectSlug: string, businessId: string): Observable<IssueDto> {
-    return this.http.delete<IssueDto>(
+  delete(projectSlug: string, businessId: string): Observable<void> {
+    return this.http.delete<void>(
       this.api.commands.projectIssues(projectSlug, businessId)
+    );
+  }
+
+  bulkDelete(issues: IssueDto[]): Observable<void> {
+    // TODO: Adjust API to support bulk delete
+    return this.http.delete<void>(
+      this.api.commands.projectIssues(
+        issues[0].project.slug,
+        issues[0].businessId
+      )
     );
   }
 }

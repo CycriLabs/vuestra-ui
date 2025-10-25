@@ -1,8 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatIconModule } from '@angular/material/icon';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatIcon } from '@angular/material/icon';
 import {
   DataGridBuilderService,
   DataGridModule,
@@ -12,172 +11,178 @@ import {
 } from '@eam-js/components/data-grid';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { PopoverModule } from '@eam-js/components/popover';
-import { ToastService } from '@eam-js/components/toast';
-import { HttpError } from '@eam-js/core/http';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { IssueDto } from '@eam-js/projects/api';
-import {
-  IssuesApiService,
-  ProjectIssuesApiService,
-} from '@eam-js/projects/data-access';
+import { IssuesApiService } from '@eam-js/projects/data-access';
 import { IssuePriorityGridCell, IssueTypeGridCell } from '@eam-js/projects/ui';
 import { UserAvatarGridCellComponent } from '@eam-js/users/ui';
-import { defined, truthy } from '@eam-js/utilities/rxjs';
-import { forkJoin } from 'rxjs';
-import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
+import { defined } from '@eam-js/utilities/rxjs';
+import { IssuesOverviewStore } from './issues-overview-store';
 
 @Component({
   selector: 'issues-overview',
   imports: [
     MatButton,
     MatDialogModule,
-    MatIconModule,
+    MatIcon,
+    TranslocoDirective,
     HeadingActionsPortalComponent,
     DataGridModule,
     PopoverModule,
   ],
   template: `
-    <eamx-heading-actions-portal id="projects-shell-actions__portal">
-      <button mat-stroked-button (click)="onCreate()">
-        <mat-icon>create</mat-icon> Create
-      </button>
-      <button
-        mat-stroked-button
-        [disabled]="!selectionCount"
-        (click)="onDelete()"
-      >
-        <mat-icon>delete</mat-icon> Delete
-        {{ selectionCount > 0 ? '(' + selectionCount + ')' : '' }}
-      </button>
-    </eamx-heading-actions-portal>
+    <ng-container *transloco="let t; prefix: 'projects.secIssuesOverview'">
+      <eamx-heading-actions-portal id="projects-shell-actions__portal">
+        <button mat-stroked-button (click)="onCreateIssue($event)">
+          <mat-icon>create</mat-icon> {{ t('createIssue') }}
+        </button>
+        <button
+          mat-stroked-button
+          [disabled]="!selectionCount"
+          (click)="onDeleteIssue($event)"
+        >
+          <mat-icon>delete</mat-icon> {{ t('deleteIssue') }}
+          {{ selectionCount > 0 ? '(' + selectionCount + ')' : '' }}
+        </button>
+      </eamx-heading-actions-portal>
 
-    <eamx-data-grid
-      rowModelType="infinite"
-      [columnDefs]="columnDefs"
-      [datasource]="datasource"
-      [getRowId]="getRowId"
-      [rowSelection]="{ mode: 'multiRow', headerCheckbox: false }"
-      (gridReady)="onGridReady($event)"
-      (selectionChanged)="onSelectionChanged($event)"
-    />
+      <eamx-data-grid
+        rowModelType="infinite"
+        [columnDefs]="columnDefs"
+        [datasource]="datasource"
+        [getRowId]="getRowId"
+        [rowSelection]="{ mode: 'multiRow', headerCheckbox: false }"
+        (gridReady)="onGridReady($event)"
+        (selectionChanged)="onSelectionChanged($event)"
+      />
+    </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'd-flex flex-column h-100' },
+  providers: [IssuesOverviewStore],
+  host: {
+    class: 'd-flex flex-column h-100',
+    '(document:keydown.c)': 'onCreateIssue($event)',
+    '(document:keydown.d)': 'onDeleteIssue($event)',
+  },
 })
 export class IssuesOverview {
-  #dataGridBuilderService = inject(DataGridBuilderService<IssueDto>);
-  #dialogService = inject(MatDialog);
-  #confirmationSvc = inject(ConfirmationService);
-  #toastService = inject(ToastService);
-  #issuesApiService = inject(IssuesApiService);
-  #projectIssuesApiService = inject(ProjectIssuesApiService);
+  private readonly store = inject(IssuesOverviewStore);
+  private readonly dataGridBuilderService = inject<
+    DataGridBuilderService<IssueDto>
+  >(DataGridBuilderService);
+  private readonly issuesApiService = inject(IssuesApiService);
 
-  columnDefs = this.#dataGridBuilderService.model(
+  protected readonly columnDefs = this.dataGridBuilderService.model(
     {
-      ...this.#dataGridBuilderService.simple('type', 'Type'),
+      ...this.dataGridBuilderService.simple(
+        'type',
+        'projects.secIssuesOverview.type'
+      ),
       width: 100,
       cellRenderer: IssueTypeGridCell,
     },
-    this.#dataGridBuilderService.link(
+    this.dataGridBuilderService.link(
       'businessId',
-      'Key',
+      'projects.secIssuesOverview.key',
       data => `/projects/${data.project?.slug}/issues/${data.businessId}`
     ),
-    this.#dataGridBuilderService.link(
+    this.dataGridBuilderService.link(
       'title',
-      'Title',
+      'projects.secIssuesOverview.title',
       data => `/projects/${data.project?.slug}/issues/${data.businessId}`
     ),
     {
-      ...this.#dataGridBuilderService.simple('priority', 'Priority'),
+      ...this.dataGridBuilderService.simple(
+        'priority',
+        'projects.secIssuesOverview.priority'
+      ),
       cellRenderer: IssuePriorityGridCell,
     },
-    this.#dataGridBuilderService.date('created', 'Created'),
-    this.#dataGridBuilderService.date('updated', 'Updated'),
-    this.#dataGridBuilderService.date('startDate', 'Start Date'),
-    this.#dataGridBuilderService.date('dueDate', 'Due Date'),
+    this.dataGridBuilderService.date(
+      'created',
+      'projects.secIssuesOverview.created'
+    ),
+    this.dataGridBuilderService.date(
+      'updated',
+      'projects.secIssuesOverview.updated'
+    ),
+    this.dataGridBuilderService.date(
+      'startDate',
+      'projects.secIssuesOverview.startDate'
+    ),
+    this.dataGridBuilderService.date(
+      'dueDate',
+      'projects.secIssuesOverview.dueDate'
+    ),
     {
-      ...this.#dataGridBuilderService.simple('creator', 'Creator'),
+      ...this.dataGridBuilderService.simple(
+        'creator',
+        'projects.secIssuesOverview.creator'
+      ),
       cellRenderer: UserAvatarGridCellComponent,
     },
     {
-      ...this.#dataGridBuilderService.simple('assignee', 'Assignee'),
+      ...this.dataGridBuilderService.simple(
+        'assignee',
+        'projects.secIssuesOverview.assignee'
+      ),
       cellRenderer: UserAvatarGridCellComponent,
     },
     {
-      ...this.#dataGridBuilderService.link(
+      ...this.dataGridBuilderService.link(
         'project',
-        'Project',
+        'projects.secIssuesOverview.project',
         data => `/projects/${data.project?.slug}`
       ),
       valueGetter: 'data?.project?.title',
     }
   );
-  datasource = this.#dataGridBuilderService.createDatasource(params =>
-    this.#issuesApiService.read({
-      ...params,
-      join: [{ field: 'creator' }, { field: 'assignee' }, { field: 'project' }],
-    })
+  protected readonly datasource = this.dataGridBuilderService.createDatasource(
+    params =>
+      this.issuesApiService.read({
+        ...params,
+        join: [
+          { field: 'creator' },
+          { field: 'assignee' },
+          { field: 'project' },
+        ],
+      })
   );
-  getRowId = (params: GetRowIdParams) => params.data.businessId;
+  protected readonly getRowId = (params: GetRowIdParams) =>
+    params.data.businessId;
 
   private selection: IssueDto[] = [];
   private gridApi?: GridApi = undefined;
 
-  onDelete() {
-    this.#confirmationSvc
-      .open({
-        title: 'Delete Issues',
-        message: `Do you want to delete ${this.selectionCount} issue(s)?`,
-      })
-      .pipe(truthy())
-      .subscribe(() => this.deleteIssues());
-  }
-
-  private deleteIssues() {
-    if (this.selectionCount > 0) {
-      const requests = this.selection.map(issue =>
-        this.#projectIssuesApiService.delete(
-          issue.project.slug,
-          issue.businessId
-        )
-      );
-      forkJoin(requests).subscribe({
-        next: () => {
-          if (this.gridApi) {
-            this.gridApi.purgeInfiniteCache();
-            this.gridApi.deselectAll();
-          }
-          this.#toastService.success({
-            title: 'Delete Issue(s)',
-            message: `Deleted ${this.selectionCount} issue(s) successfully.`,
-          });
-        },
-        error: (err: HttpError) =>
-          this.#toastService.error({
-            title: 'Delete Issue(s)',
-            message: `Deleting issue(s) failed. ${err.message}`,
-          }),
-      });
+  onDeleteIssue($event: Event) {
+    if ($event.target instanceof HTMLInputElement) {
+      return true;
     }
+
+    return this.store.openDeleteIssuesDialog(this.selection);
   }
 
-  onCreate() {
-    this.#dialogService
-      .open(CreateIssueDialog)
+  onCreateIssue($event: Event) {
+    if ($event.target instanceof HTMLInputElement) {
+      return true;
+    }
+
+    const ref = this.store.openCreateIssueDialog();
+    if (!ref) {
+      return true;
+    }
+
+    ref
       .afterClosed()
       .pipe(defined())
       .subscribe({
-        next: (result: IssueDto) => {
-          this.#toastService.success({
-            title: 'Issue Created',
-            message: `The issue '${result.title}' was created successfully.`,
-          });
-
+        next: () => {
           if (this.gridApi) {
             this.gridApi.purgeInfiniteCache();
           }
         },
       });
+    return false;
   }
 
   onGridReady($event: GridReadyEvent) {
