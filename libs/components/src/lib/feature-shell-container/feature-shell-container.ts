@@ -15,7 +15,9 @@ import { HeadingModule } from '../heading';
   imports: [RouterOutlet, TranslocoPipe, BreadcrumbComponent, HeadingModule],
   template: ` <eamx-heading>
       <eamx-heading-title [attr.id]="titleId()">
-        {{ title() || fallbackTitle() | transloco }}
+        @if (!titleId()) {
+          {{ title() || fallbackTitle() | transloco }}
+        }
       </eamx-heading-title>
       <eamx-breadcrumb />
 
