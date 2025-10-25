@@ -7,13 +7,13 @@ import {
 
 @Component({
   selector: 'eamx-heading-title',
+  standalone: false,
   template: `<h2 class="mat-h2 my-2">
     <ng-content />
   </h2>`,
-  host: { class: 'eamx-heading-title' },
-  standalone: false,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'eamx-heading-title' },
 })
 export class HeadingTitleComponent {}
 
@@ -26,14 +26,14 @@ export class HeadingActionsDirective {}
 
 @Component({
   selector: 'eamx-heading',
+  standalone: false,
   template: `<div>
       <ng-content />
     </div>
     <ng-content select="eamx-heading-actions" />`,
   styleUrls: ['./heading.component.scss'],
-  standalone: false,
-  host: { class: 'eamx-heading' },
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'eamx-heading' },
 })
 export class HeadingComponent {}
