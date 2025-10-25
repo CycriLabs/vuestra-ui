@@ -31,10 +31,10 @@ import { PersonsOverviewStore } from './persons-overview-store';
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [PersonsOverviewStore],
   host: {
     '(document:keydown.c)': 'onCreatePerson($event)',
   },
-  providers: [PersonsOverviewStore],
 })
 export class PersonsOverview {
   private readonly store = inject(PersonsOverviewStore);
