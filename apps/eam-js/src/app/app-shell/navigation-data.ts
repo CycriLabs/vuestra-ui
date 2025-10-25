@@ -40,11 +40,12 @@ export function createNavigationData(): Signal<NavigationData> {
         title: 'organizations',
         icon: 'people',
         type: 'divider',
+        hidden: !user,
       },
       {
         title: 'employees',
         tooltip: 'sec-nav.tooltip-employees',
-        url: 'persons',
+        url: 'organizations',
         hidden: !user,
       },
       {
