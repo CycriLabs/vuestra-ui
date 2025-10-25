@@ -8,6 +8,7 @@ import {
   NavigationFacade,
   NavigationNode,
 } from '@eam-js/components/navigation';
+import { translate } from '@eam-js/core/i18n';
 
 export class CustomCommandClient implements CommandClient {
   private readonly navigationFacade = inject(NavigationFacade);
@@ -26,8 +27,14 @@ export class CustomCommandClient implements CommandClient {
   }
 
   private filterSearchResult(result: SearchResult[], params: SearchParams) {
-    return result.filter(node =>
-      node.title.toLowerCase().includes(params.query.toLowerCase())
+    return result.filter(
+      node =>
+        translate(node.title)
+          .toLowerCase()
+          .includes(params.query.toLowerCase()) ||
+        translate(node.description)
+          .toLowerCase()
+          .includes(params.query.toLowerCase())
     );
   }
 
