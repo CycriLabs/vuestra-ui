@@ -6,6 +6,7 @@ import {
 } from '@eam-js/components/attribute-list';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { PersonAvatarLazy } from '@eam-js/persons/shared';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectDescription } from './project-description';
 import { ProjectStatusTag } from './project-status-tag';
@@ -19,6 +20,7 @@ import { ProjectTypeTag } from './project-type-tag';
     AttributeListComponent,
     AttributeComponent,
     DateTimeDisplayComponent,
+    PersonAvatarLazy,
     ProjectStatusTag,
     ProjectDescription,
     ProjectTypeTag,
@@ -35,7 +37,9 @@ import { ProjectTypeTag } from './project-type-tag';
         <div class="d-flex">
           <eamx-attribute-list class="w-50">
             <eamx-attribute [key]="t('manager')">
-              {{ project().manager }}
+              @if (project().manager; as personId) {
+                <person-avatar-lazy showInfo="true" [personId]="personId" />
+              }
             </eamx-attribute>
             <eamx-attribute [key]="t('type')">
               <project-type-tag [type]="project().type" />
@@ -47,7 +51,9 @@ import { ProjectTypeTag } from './project-type-tag';
 
           <eamx-attribute-list class="w-50">
             <eamx-attribute [key]="t('creator')">
-              {{ project().creator }}
+              @if (project().creator; as personId) {
+                <person-avatar-lazy showInfo="true" [personId]="personId" />
+              }
             </eamx-attribute>
             <eamx-attribute [key]="t('created')">
               <eamx-date-time [date]="project().created" />

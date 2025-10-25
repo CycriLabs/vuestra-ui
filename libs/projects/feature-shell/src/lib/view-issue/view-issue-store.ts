@@ -37,7 +37,7 @@ export class ViewIssueStore {
   private readonly projectSlug = injectParam<string>(PATH_PARAM_PROJECT_SLUG);
   private readonly businessId = injectParam<string>(PATH_PARAM_BUSINESS_ID);
 
-  readonly issue = injectQuery(() => ({
+  readonly issueQuery = injectQuery(() => ({
     queryKey: PROJECT_ISSUES_KEYS.issue(this.projectSlug(), this.businessId()),
     queryFn: () =>
       lastValueFrom(
@@ -63,7 +63,7 @@ export class ViewIssueStore {
           this.businessId()
         )
       ),
-    enabled: this.issue.isSuccess(),
+    enabled: this.issueQuery.isSuccess(),
   }));
 
   readonly issueHistoryView = computed<ViewState<IssueRevisionDto[]>>(() => ({
@@ -85,7 +85,7 @@ export class ViewIssueStore {
           }
         )
       ),
-    enabled: this.issue.isSuccess(),
+    enabled: this.issueQuery.isSuccess(),
   }));
 
   readonly commentMutation = injectMutation(() => ({

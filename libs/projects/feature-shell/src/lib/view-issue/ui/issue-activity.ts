@@ -31,11 +31,11 @@ import { ViewIssueStore } from '../view-issue-store';
 
       <mat-tab-group mat-align-tabs="start" mat-stretch-tabs="false">
         <mat-tab [label]="t('comments')">
-          @if (issue.isSuccess()) {
+          @if (issueQuery.isSuccess()) {
             <create-comment
               businessType="issue"
               class="d-block p-3"
-              [businessIdentifier]="issue.data().businessId"
+              [businessIdentifier]="issueQuery.data().businessId"
               [error]="mutation.error()?.message || ''"
               [loading]="mutation.isPending()"
               (createComment)="createComment($event)"
@@ -107,7 +107,7 @@ import { ViewIssueStore } from '../view-issue-store';
 export class IssueActivity {
   private readonly store = inject(ViewIssueStore);
 
-  protected readonly issue = this.store.issue;
+  protected readonly issueQuery = this.store.issueQuery;
   protected readonly issueHistoryView = this.store.issueHistoryView;
   protected readonly comments = this.store.comments;
 

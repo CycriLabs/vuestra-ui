@@ -22,6 +22,7 @@ import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { WINDOW } from '@eam-js/core';
 import { CollectionDto } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { PersonAvatarLazy } from '@eam-js/persons/shared';
 import { ProjectDto } from '@eam-js/projects/api';
 import { fromEvent } from 'rxjs';
 import { ProjectListItem } from './project-list-item';
@@ -41,6 +42,7 @@ export const RIGHT_ARROW = 39;
     MatTableModule,
     TranslocoDirective,
     DateTimeDisplayComponent,
+    PersonAvatarLazy,
     ProjectStatusTag,
     ProjectTypeTag,
     ProjectListItem,
@@ -82,7 +84,7 @@ export const RIGHT_ARROW = 39;
           <th *matHeaderCellDef mat-header-cell>{{ t('manager') }}</th>
 
           <td *matCellDef="let element" mat-cell>
-            {{ element.manager }}
+            <person-avatar-lazy showInfo="true" [personId]="element.manager" />
           </td>
         </ng-container>
 
@@ -118,7 +120,7 @@ export const RIGHT_ARROW = 39;
       [length]="total()"
       [pageIndex]="pageIndex()"
       [pageSize]="pageSize()"
-      [pageSizeOptions]="[5, 10, 25, 100]"
+      [pageSizeOptions]="[10, 25, 50]"
       [showFirstLastButtons]="true"
       (page)="onPage($event)"
     />

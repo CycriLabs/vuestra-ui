@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
+import { MatButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
@@ -11,9 +11,10 @@ import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
-import { NotificationComponent } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { PersonAvatarLazy } from '@eam-js/persons/shared';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { IssueActivity } from './ui/issue-activity';
 import { IssueDetails } from './ui/issue-details';
@@ -23,16 +24,17 @@ import { ViewIssueStore } from './view-issue-store';
   selector: 'view-issue',
   imports: [
     RouterModule,
-    MatButtonModule,
+    MatButton,
     MatCardModule,
     MatIcon,
     TranslocoDirective,
+    ApiErrorBox,
     AttributeComponent,
     AttributeListComponent,
     DateTimeDisplayComponent,
     HeadingActionsPortalComponent,
-    NotificationComponent,
     SkeletonDirective,
+    PersonAvatarLazy,
     IssueActivity,
     IssueDetails,
   ],
@@ -41,21 +43,21 @@ import { ViewIssueStore } from './view-issue-store';
       <eamx-heading-actions-portal id="projects-shell-title__portal">
         <h1 class="d-flex">
           <a
-            *eamxSkeleton="issue.isLoading(); width: '200px'"
-            [routerLink]="['/projects', issue.data()?.project?.slug]"
+            *eamxSkeleton="issueQuery.isLoading(); width: '200px'"
+            [routerLink]="['/projects', issueQuery.data()?.project?.slug]"
           >
-            {{ issue.data()?.project?.title }}
+            {{ issueQuery.data()?.project?.title }}
           </a>
           <span class="mx-2">/</span>
-          <span *eamxSkeleton="issue.isLoading(); width: '200px'">
-            {{ issue.data()?.businessId }}: {{ issue.data()?.title }}
+          <span *eamxSkeleton="issueQuery.isLoading(); width: '200px'">
+            {{ issueQuery.data()?.businessId }}: {{ issueQuery.data()?.title }}
           </span>
         </h1>
       </eamx-heading-actions-portal>
 
       <eamx-heading-actions-portal id="projects-shell-actions__portal">
         <button
-          *eamxSkeleton="issue.isLoading(); type: 'eamx-btn'"
+          *eamxSkeleton="issueQuery.isLoading(); type: 'eamx-btn'"
           mat-stroked-button
           (click)="onDeleteIssue($event)"
         >
@@ -63,16 +65,15 @@ import { ViewIssueStore } from './view-issue-store';
         </button>
       </eamx-heading-actions-portal>
 
-      @if (issue.isError()) {
-        <eamx-notification class="p-3" type="error">
-          {{ issue.error().message }}
-        </eamx-notification>
-      } @else if (issue.isLoading()) {
+      @if (issueQuery.isError()) {
+        <eamx-api-error-box [query]="issueQuery" />
+      } @else if (issueQuery.isLoading()) {
         Loading..
-      } @else if (issue.isSuccess()) {
+      } @else if (issueQuery.isSuccess()) {
+        @let issue = issueQuery.data();
         <div class="grid grid-nogutter p-3">
           <div class="col-9 pr-3">
-            <issue-details class="d-block mb-3" [issue]="issue.data()" />
+            <issue-details class="d-block mb-3" [issue]="issue" />
 
             <issue-activity />
           </div>
@@ -85,14 +86,20 @@ import { ViewIssueStore } from './view-issue-store';
               <mat-card-content>
                 <eamx-attribute-list>
                   <eamx-attribute [key]="t('assignee')">
-                    <span>
-                      {{ issue.data().assignee }}
-                    </span>
+                    @if (issue.assignee; as personId) {
+                      <person-avatar-lazy
+                        showInfo="true"
+                        [personId]="personId"
+                      />
+                    }
                   </eamx-attribute>
                   <eamx-attribute [key]="t('creator')">
-                    <span>
-                      {{ issue.data().creator }}
-                    </span>
+                    @if (issue.creator; as personId) {
+                      <person-avatar-lazy
+                        showInfo="true"
+                        [personId]="personId"
+                      />
+                    }
                   </eamx-attribute>
                 </eamx-attribute-list>
               </mat-card-content>
@@ -105,16 +112,16 @@ import { ViewIssueStore } from './view-issue-store';
               <mat-card-content>
                 <eamx-attribute-list>
                   <eamx-attribute [key]="t('created')">
-                    <eamx-date-time [date]="issue.data().created" />
+                    <eamx-date-time [date]="issue.created" />
                   </eamx-attribute>
                   <eamx-attribute [key]="t('updated')">
-                    <eamx-date-time [date]="issue.data().updated" />
+                    <eamx-date-time [date]="issue.updated" />
                   </eamx-attribute>
                   <eamx-attribute [key]="t('startDate')">
-                    <eamx-date-time [date]="issue.data().startDate" />
+                    <eamx-date-time [date]="issue.startDate" />
                   </eamx-attribute>
                   <eamx-attribute [key]="t('dueDate')">
-                    <eamx-date-time [date]="issue.data().dueDate" />
+                    <eamx-date-time [date]="issue.dueDate" />
                   </eamx-attribute>
                 </eamx-attribute-list>
               </mat-card-content>
@@ -134,18 +141,18 @@ export class ViewIssue {
   private readonly store = inject(ViewIssueStore);
   private readonly confirmationSvc = inject(ConfirmationService);
 
-  protected readonly issue = this.store.issue;
+  protected readonly issueQuery = this.store.issueQuery;
 
   onDeleteIssue($event: Event): boolean {
     if (isTypingInForm($event)) {
       return true;
     }
 
-    if (!this.issue.isSuccess()) {
+    if (!this.issueQuery.isSuccess()) {
       return true;
     }
 
-    const issue = this.issue.data();
+    const issue = this.issueQuery.data();
     this.confirmationSvc
       .open({
         title: 'Delete Issue',

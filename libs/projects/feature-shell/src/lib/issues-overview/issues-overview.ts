@@ -10,7 +10,6 @@ import {
   GridReadyEvent,
 } from '@eam-js/components/data-grid';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
-import { PopoverModule } from '@eam-js/components/popover';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { IssueDto } from '@eam-js/projects/api';
 import { IssuesApiService } from '@eam-js/projects/data-access';
@@ -26,9 +25,8 @@ import { IssuesOverviewStore } from './issues-overview-store';
     MatDialogModule,
     MatIcon,
     TranslocoDirective,
-    HeadingActionsPortalComponent,
     DataGridModule,
-    PopoverModule,
+    HeadingActionsPortalComponent,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secIssuesOverview'">
