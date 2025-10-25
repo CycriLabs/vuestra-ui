@@ -48,11 +48,18 @@
   "secOverview": {
     "projects": "Projects",
     "create": "Create",
-    "createdOn": "Created on",
-    "view": "View",
-    "delete": "Delete",
     "noProjectsTitle": "No Projects Available",
-    "noProjectsDescription": "There are currently no projects matching your criteria. Add a new one."
+    "noProjectsDescription": "There are currently no projects matching your criteria. Add a new one.",
+    "table": {
+      "status": "Status",
+      "title": "Title",
+      "type": "Type",
+      "manager": "Manager",
+      "actions": "Actions",
+      "createdOn": "Created on",
+      "view": "View",
+      "delete": "Delete"
+    }
   },
   "secViewProject": {
     "create": "Create",

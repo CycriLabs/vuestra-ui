@@ -26,6 +26,7 @@ import { ProjectDto } from '@eam-js/projects/api';
 import { fromEvent } from 'rxjs';
 import { ProjectListItem } from './project-list-item';
 import { ProjectStatusTag } from './project-status-tag';
+import { ProjectTypeTag } from './project-type-tag';
 
 export const LEFT_ARROW = 37;
 export const RIGHT_ARROW = 39;
@@ -41,18 +42,23 @@ export const RIGHT_ARROW = 39;
     TranslocoDirective,
     DateTimeDisplayComponent,
     ProjectStatusTag,
+    ProjectTypeTag,
     ProjectListItem,
   ],
   template: `
-    <ng-container *transloco="let t; prefix: 'projects.secOverview'">
+    <ng-container *transloco="let t; prefix: 'projects.secOverview.table'">
       <table class="project-table" mat-table [dataSource]="projects().data">
         <ng-container matColumnDef="status">
+          <th *matHeaderCellDef mat-header-cell>{{ t('status') }}</th>
+
           <td *matCellDef="let element" mat-cell>
             <project-status-tag [state]="element.state" />
           </td>
         </ng-container>
 
         <ng-container matColumnDef="title">
+          <th *matHeaderCellDef mat-header-cell>{{ t('title') }}</th>
+
           <td *matCellDef="let element" mat-cell>
             <a class="text-medium-strong" [routerLink]="element.slug">
               {{ element.title }}
@@ -64,7 +70,25 @@ export const RIGHT_ARROW = 39;
           </td>
         </ng-container>
 
+        <ng-container matColumnDef="type">
+          <th *matHeaderCellDef mat-header-cell>{{ t('type') }}</th>
+
+          <td *matCellDef="let element" mat-cell>
+            <project-type-tag [type]="element.type" />
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="manager">
+          <th *matHeaderCellDef mat-header-cell>{{ t('manager') }}</th>
+
+          <td *matCellDef="let element" mat-cell>
+            {{ element.manager }}
+          </td>
+        </ng-container>
+
         <ng-container matColumnDef="actions">
+          <th *matHeaderCellDef mat-header-cell>{{ t('actions') }}</th>
+
           <td *matCellDef="let element" mat-cell>
             <div class="d-flex justify-content-end gap-2">
               <a mat-stroked-button [routerLink]="element.slug">
@@ -79,6 +103,7 @@ export const RIGHT_ARROW = 39;
           </td>
         </ng-container>
 
+        <tr *matHeaderRowDef="displayedColumns" mat-header-row></tr>
         <tr
           *matRowDef="let row; columns: displayedColumns"
           mat-row
@@ -106,6 +131,15 @@ export const RIGHT_ARROW = 39;
         .mat-column-status {
           width: 110px;
           text-align: center;
+        }
+
+        .mat-column-type {
+          width: 110px;
+          text-align: center;
+        }
+
+        .mat-column-manager {
+          width: 300px;
         }
 
         .mat-column-actions {
@@ -148,7 +182,13 @@ export class ProjectList {
   ).withWrap();
   protected readonly selectedItem = signal<ProjectDto | null>(null);
 
-  protected readonly displayedColumns = ['status', 'title', 'actions'];
+  protected readonly displayedColumns = [
+    'status',
+    'title',
+    'type',
+    'manager',
+    'actions',
+  ];
 
   constructor() {
     effect(() => {

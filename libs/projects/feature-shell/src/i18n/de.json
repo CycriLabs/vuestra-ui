@@ -48,11 +48,18 @@
   "secOverview": {
     "projects": "Projekte",
     "create": "Erstellen",
-    "createdOn": "Erstellt am",
-    "view": "Anzeigen",
-    "delete": "Löschen",
     "noProjectsTitle": "Keine Projekte verfügbar",
-    "noProjectsDescription": "Derzeit gibt es keine Projekte, die Ihren Kriterien entsprechen. Fügen Sie ein neues hinzu."
+    "noProjectsDescription": "Derzeit gibt es keine Projekte, die Ihren Kriterien entsprechen. Fügen Sie ein neues hinzu.",
+    "table": {
+      "status": "Status",
+      "title": "Titel",
+      "type": "Typ",
+      "manager": "Manager",
+      "actions": "Aktionen",
+      "createdOn": "Erstellt am",
+      "view": "Anzeigen",
+      "delete": "Löschen"
+    }
   },
   "secViewProject": {
     "create": "Erstellen",
