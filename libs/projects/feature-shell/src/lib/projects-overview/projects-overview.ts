@@ -15,7 +15,7 @@ import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { ProjectDto } from '@eam-js/projects/api';
-import { ProjectList } from '@eam-js/projects/ui';
+import { ProjectList } from '@eam-js/projects/shared';
 import { ProjectsOverviewStore } from './projects-overview-store';
 import { ProjectSearch } from './ui/project-search';
 

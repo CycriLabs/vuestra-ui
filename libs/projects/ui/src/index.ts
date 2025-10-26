@@ -4,5 +4,5 @@ export { IssueTypeGridCell } from './lib/issue-type-grid-cell';
 export { IssueTypeIcon } from './lib/issue-type-icon';
 export { ProjectDetails } from './lib/project-details';
 export { ProjectIssues } from './lib/project-issues';
-export { ProjectList } from './lib/project-list';
 export { ProjectStatusTag } from './lib/project-status-tag';
+export { ProjectTypeTag } from './lib/project-type-tag';

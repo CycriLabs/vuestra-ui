@@ -11,15 +11,19 @@ export class ProjectsApi extends ApiUrlBuilder {
 
   get commands() {
     return {
-      base: () => this.command().build(),
-      project: (slug: string) => this.command().build(slug),
+      base: () => this.command(),
+      projects: () => this.commands.base().build(),
+      project: (slug: string) => this.commands.base().build(slug),
     };
   }
 
   get queries() {
     return {
-      base: () => this.query().build(),
-      project: (slug: string) => this.query().build(slug),
+      base: () => this.query(),
+      projects: () => this.queries.base().build(),
+      project: (slug: string) => this.queries.base().build(slug),
+      projectAssignees: (slug: string) =>
+        this.queries.base().path(slug).path('assignees').build(),
     };
   }
 }

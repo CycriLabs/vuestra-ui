@@ -55,6 +55,7 @@
       "title": "Titel",
       "type": "Typ",
       "manager": "Manager",
+      "team": "Team",
       "actions": "Aktionen",
       "createdOn": "Erstellt am",
       "view": "Anzeigen",

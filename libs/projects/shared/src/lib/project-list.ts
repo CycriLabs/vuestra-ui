@@ -24,10 +24,10 @@ import { CollectionDto } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PersonAvatarLazy } from '@eam-js/persons/shared';
 import { ProjectDto } from '@eam-js/projects/api';
+import { ProjectStatusTag, ProjectTypeTag } from '@eam-js/projects/ui';
 import { fromEvent } from 'rxjs';
 import { ProjectListItem } from './project-list-item';
-import { ProjectStatusTag } from './project-status-tag';
-import { ProjectTypeTag } from './project-type-tag';
+import { ProjectTeam } from './project-team';
 
 export const LEFT_ARROW = 37;
 export const RIGHT_ARROW = 39;
@@ -43,6 +43,7 @@ export const RIGHT_ARROW = 39;
     TranslocoDirective,
     DateTimeDisplayComponent,
     PersonAvatarLazy,
+    ProjectTeam,
     ProjectStatusTag,
     ProjectTypeTag,
     ProjectListItem,
@@ -85,6 +86,14 @@ export const RIGHT_ARROW = 39;
 
           <td *matCellDef="let element" mat-cell>
             <person-avatar-lazy showInfo="true" [personId]="element.manager" />
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="team">
+          <th *matHeaderCellDef mat-header-cell>{{ t('team') }}</th>
+
+          <td *matCellDef="let element" mat-cell>
+            <project-team [projectSlug]="element.slug" />
           </td>
         </ng-container>
 
@@ -144,6 +153,10 @@ export const RIGHT_ARROW = 39;
           width: 300px;
         }
 
+        .mat-column-team {
+          width: 300px;
+        }
+
         .mat-column-actions {
           text-align: right;
           width: 300px;
@@ -189,6 +202,7 @@ export class ProjectList {
     'title',
     'type',
     'manager',
+    'team',
     'actions',
   ];
 
