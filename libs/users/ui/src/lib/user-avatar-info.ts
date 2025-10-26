@@ -1,11 +1,14 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
+import { MatIcon } from '@angular/material/icon';
 import { UserDto } from '@eam-js/users/api';
-import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
+import { UserAvatar } from './user-avatar';
 
+/**
+ * @deprecated Use `PersonCard` from `@eam-js/persons/shared` instead.
+ */
 @Component({
   selector: 'user-avatar-info',
-  imports: [MatIconModule, UserAvatarComponent],
+  imports: [MatIcon, UserAvatar],
   template: `
     <div class="d-flex align-items-center">
       <user-avatar class="d-block" [size]="size()" [user]="user()" />
@@ -27,7 +30,7 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class UserAvatarInfoComponent {
+export class UserAvatarInfo {
   readonly user = input.required<UserDto>();
   readonly size = input<'s' | 'm' | 'l' | 'xl'>('m');
 }

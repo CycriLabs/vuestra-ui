@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
-import { UserAvatarInfoComponent } from '@eam-js/users/ui';
+import { UserAvatarInfo } from '@eam-js/users/ui';
 import { ViewProfileStore } from './view-profile.store';
 
 @Component({
   selector: 'view-profile',
-  imports: [BreadcrumbComponent, HeadingModule, UserAvatarInfoComponent],
+  imports: [BreadcrumbComponent, HeadingModule, UserAvatarInfo],
   template: `<eamx-heading>
       <eamx-heading-title>Profile</eamx-heading-title>
       <eamx-breadcrumb />

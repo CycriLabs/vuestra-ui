@@ -8,7 +8,7 @@ import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ViewContainerComponent } from '@eam-js/components/view-container';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { UserAvatarComponent } from '@eam-js/users/ui';
+import { UserAvatar } from '@eam-js/users/ui';
 import { ViewIssueStore } from '../view-issue-store';
 
 @Component({
@@ -21,7 +21,7 @@ import { ViewIssueStore } from '../view-issue-store';
     NotificationComponent,
     SkeletonDirective,
     ViewContainerComponent,
-    UserAvatarComponent,
+    UserAvatar,
     CommentItemList,
     CreateComment,
   ],

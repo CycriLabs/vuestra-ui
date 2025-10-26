@@ -8,17 +8,12 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { UserDto } from '@eam-js/users/api';
-import { UserAvatarComponent } from '@eam-js/users/ui';
+import { UserAvatar } from '@eam-js/users/ui';
 import { AvatarUploadDialogComponent } from '../avatar-upload-dialog/avatar-upload-dialog.component';
 
 @Component({
   selector: 'avatar-upload',
-  imports: [
-    MatButtonModule,
-    MatDialogModule,
-    MatIconModule,
-    UserAvatarComponent,
-  ],
+  imports: [MatButtonModule, MatDialogModule, MatIconModule, UserAvatar],
   template: `
     <div class="mat-small text-muted mb-2">Profile picture</div>
 

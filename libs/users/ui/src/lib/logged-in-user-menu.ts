@@ -4,23 +4,23 @@ import {
   input,
   output,
 } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatIconModule } from '@angular/material/icon';
+import { MatIconButton } from '@angular/material/button';
+import { MatDivider } from '@angular/material/divider';
+import { MatIcon } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { RouterModule } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { UserDto } from '@eam-js/users/api';
-import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
+import { UserAvatar } from './user-avatar';
 
 @Component({
   selector: 'logged-in-user-menu',
   imports: [
-    RouterModule,
-    MatButtonModule,
-    MatDividerModule,
-    MatIconModule,
+    RouterLink,
+    MatIconButton,
+    MatDivider,
+    MatIcon,
     MatMenuModule,
-    UserAvatarComponent,
+    UserAvatar,
   ],
   template: `
     @if (user(); as user) {
@@ -36,7 +36,7 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
     }
 
     <mat-menu #menu="matMenu">
-      <button mat-menu-item [routerLink]="['users/profiles']">
+      <button mat-menu-item routerLink="users/profiles">
         <mat-icon>account_circle</mat-icon>
         <span>Profile</span>
       </button>
@@ -57,9 +57,8 @@ import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
     </mat-menu>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'd-flex' },
 })
-export class LoggedInUserMenuComponent {
+export class LoggedInUserMenu {
   readonly user = input<UserDto | null>();
 
   readonly signIn = output<void>();

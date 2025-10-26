@@ -7,6 +7,9 @@ import {
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { UserDto } from '@eam-js/users/api';
 
+/**
+ * @deprecated Use `PersonAvatar` from `@eam-js/persons/shared` instead.
+ */
 @Component({
   selector: 'user-avatar',
   imports: [AvatarComponent],
@@ -21,7 +24,7 @@ import { UserDto } from '@eam-js/users/api';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class UserAvatarComponent {
+export class UserAvatar {
   readonly user = input.required<UserDto>();
   readonly size = input<'s' | 'm' | 'l' | 'xl'>('m');
 

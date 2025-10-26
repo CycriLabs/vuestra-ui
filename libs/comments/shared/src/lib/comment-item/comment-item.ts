@@ -5,7 +5,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { CommentDto } from '@eam-js/comments/api';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { UserAvatarComponent } from '@eam-js/users/ui';
+import { UserAvatar } from '@eam-js/users/ui';
 
 @Component({
   selector: 'comment-item',
@@ -15,7 +15,7 @@ import { UserAvatarComponent } from '@eam-js/users/ui';
     MatFormFieldModule,
     MatInputModule,
     DateTimeDisplayComponent,
-    UserAvatarComponent,
+    UserAvatar,
   ],
   template: `
     <div class="grid">

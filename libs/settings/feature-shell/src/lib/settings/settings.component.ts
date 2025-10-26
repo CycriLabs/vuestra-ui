@@ -5,7 +5,7 @@ import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
 import { ROUTE_TITLE } from '@eam-js/core';
 import { AuthService } from '@eam-js/core/auth';
-import { UserAvatarInfoComponent } from '@eam-js/users/ui';
+import { UserAvatarInfo } from '@eam-js/users/ui';
 import { SettingsMenuComponent } from './settings-menu/settings-menu.component';
 
 @Component({
@@ -16,7 +16,7 @@ import { SettingsMenuComponent } from './settings-menu/settings-menu.component';
     MatButtonModule,
     BreadcrumbComponent,
     HeadingModule,
-    UserAvatarInfoComponent,
+    UserAvatarInfo,
     SettingsMenuComponent,
   ],
   template: `
