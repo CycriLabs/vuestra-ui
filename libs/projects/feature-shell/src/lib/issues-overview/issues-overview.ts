@@ -11,10 +11,10 @@ import {
 } from '@eam-js/components/data-grid';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { PersonAvatarGridCell } from '@eam-js/persons/shared';
 import { IssueDto } from '@eam-js/projects/api';
 import { IssuesApiService } from '@eam-js/projects/data-access';
 import { IssuePriorityGridCell, IssueTypeGridCell } from '@eam-js/projects/ui';
-import { UserAvatarGridCellComponent } from '@eam-js/users/ui';
 import { defined } from '@eam-js/utilities/rxjs';
 import { IssuesOverviewStore } from './issues-overview-store';
 
@@ -120,14 +120,14 @@ export class IssuesOverview {
         'creator',
         'projects.secIssuesOverview.creator'
       ),
-      cellRenderer: UserAvatarGridCellComponent,
+      cellRenderer: PersonAvatarGridCell,
     },
     {
       ...this.dataGridBuilderService.simple(
         'assignee',
         'projects.secIssuesOverview.assignee'
       ),
-      cellRenderer: UserAvatarGridCellComponent,
+      cellRenderer: PersonAvatarGridCell,
     },
     {
       ...this.dataGridBuilderService.link(

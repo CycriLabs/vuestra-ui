@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PersonsOverviewStore } from './persons-overview-store';
@@ -9,6 +10,7 @@ import { PersonsOverviewStore } from './persons-overview-store';
 @Component({
   selector: 'persons-overview',
   imports: [
+    RouterLink,
     MatButton,
     MatDialogModule,
     MatIcon,
@@ -25,7 +27,9 @@ import { PersonsOverviewStore } from './persons-overview-store';
 
       @if (personsQuery.isSuccess()) {
         @for (person of personsQuery.data().data; track person.id) {
-          <div>{{ person.firstName }} {{ person.lastName }}</div>
+          <a class="d-block" [routerLink]="[person.id]">
+            {{ person.firstName }} {{ person.lastName }}
+          </a>
         }
       }
     </ng-container>
