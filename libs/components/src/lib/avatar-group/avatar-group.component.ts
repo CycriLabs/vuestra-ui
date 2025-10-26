@@ -1,26 +1,37 @@
 import { NgClass, NgStyle } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  ViewEncapsulation,
+} from '@angular/core';
 
 @Component({
   selector: 'eamx-avatar-group',
   imports: [NgClass, NgStyle],
   template: `
-    <div [ngClass]="['avatar-group', styleClass()]" [ngStyle]="style()">
+    <div [ngClass]="['eamx-avatar-group', styleClass()]" [ngStyle]="style()">
       <ng-content />
     </div>
   `,
   styles: [
     `
-      .p-avatar-group {
+      .eamx-avatar-group {
         display: flex;
         align-items: center;
 
+        .eamx-avatar {
+          border-radius: 50%;
+          border: 1px solid var(--mat-sys-inverse-primary);
+        }
+
         .eamx-avatar + .eamx-avatar {
-          margin-left: -1rem;
+          margin-left: -0.5rem;
         }
       }
     `,
   ],
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarGroupComponent {
