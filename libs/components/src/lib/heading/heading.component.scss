@@ -19,6 +19,7 @@ $eamx-heading-padding: 16px !default;
   z-index: 1000;
 
   .eamx-heading-actions {
+    align-items: center;
     display: flex;
     gap: 8px;
   }

@@ -4,45 +4,46 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { MatDividerModule } from '@angular/material/divider';
+import { MatDivider } from '@angular/material/divider';
 import { ToastService } from '@eam-js/components/toast';
 import { AuthService } from '@eam-js/core/auth';
 import { HttpError } from '@eam-js/core/http';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UserDto } from '@eam-js/users/api';
 import { UsersApiService } from '@eam-js/users/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
-import { AvatarUploadComponent } from './avatar-upload/avatar-upload.component';
-import { PublicProfileFormComponent } from './public-profile-form/public-profile-form.component';
+import { AvatarUpload } from './ui/avatar-upload';
+import { PublicProfileForm } from './ui/public-profile-form';
 
 @Component({
   selector: 'public-profile-settings',
-  imports: [
-    MatDividerModule,
-    PublicProfileFormComponent,
-    AvatarUploadComponent,
-  ],
+  imports: [MatDivider, TranslocoDirective, PublicProfileForm, AvatarUpload],
   template: `
-    <h2 class="mat-h2 mb-0">Public profile</h2>
+    <ng-container *transloco="let t; prefix: 'settings.secProfile'">
+      <h2 class="mat-h2 m-0">
+        {{ t('publicProfile') }}
+      </h2>
 
-    <mat-divider class="mb-3" />
+      <mat-divider />
 
-    <div class="grid">
-      <div class="col-8">
-        <public-profile-form
-          [loading]="loading()"
-          [user]="user()"
-          (update)="onUpdate($event)"
-        />
+      <div class="grid p-3">
+        <div class="col-8">
+          <public-profile-form
+            [loading]="loading()"
+            [user]="user()"
+            (update)="onUpdate($event)"
+          />
+        </div>
+
+        <div class="col-4">
+          <avatar-upload [user]="user()" />
+        </div>
       </div>
-
-      <div class="col-4">
-        <avatar-upload [user]="user()" />
-      </div>
-    </div>
+    </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PublicProfileSettingsComponent {
+export class PublicProfileSettings {
   private readonly authService = inject(AuthService);
   private readonly toastService = inject(ToastService);
   private readonly usersApiService = inject(UsersApiService);

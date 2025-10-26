@@ -16,6 +16,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UserDto } from '@eam-js/users/api';
 
 @Component({
@@ -26,28 +27,33 @@ import { UserDto } from '@eam-js/users/api';
     MatDividerModule,
     MatFormFieldModule,
     MatInputModule,
+    TranslocoDirective,
     LoadingButtonDirective,
   ],
   template: `
-    <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
-      <mat-form-field class="w-100">
-        <mat-label>Name</mat-label>
-        <input formControlName="fullName" matInput placeholder="Name" />
-      </mat-form-field>
+    <ng-container *transloco="let t; prefix: 'settings.secProfile'">
+      <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+        <mat-form-field class="w-100">
+          <mat-label>{{ t('name') }}</mat-label>
+          <input formControlName="fullName" matInput />
+        </mat-form-field>
 
-      <mat-form-field class="w-100">
-        <mat-label>Location</mat-label>
-        <input formControlName="location" matInput placeholder="Location" />
-      </mat-form-field>
+        <mat-form-field class="w-100">
+          <mat-label>{{ t('location') }}</mat-label>
+          <input formControlName="location" matInput />
+        </mat-form-field>
 
-      <button mat-raised-button type="submit" [loading]="loading()">
-        Update
-      </button>
-    </form>
+        <div class="text-end">
+          <button mat-raised-button type="submit" [loading]="loading()">
+            {{ t('update') }}
+          </button>
+        </div>
+      </form>
+    </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PublicProfileFormComponent {
+export class PublicProfileForm {
   readonly user = input<UserDto | null>(null);
   readonly loading = input<boolean>(false);
 

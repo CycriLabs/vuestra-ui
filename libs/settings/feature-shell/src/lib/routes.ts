@@ -1,11 +1,11 @@
 import { DataRoutes } from '@eam-js/core';
 import { provideI18nFeatureScope } from '@eam-js/core/i18n';
-import { SettingsComponent } from './settings/settings.component';
+import { SettingsShell } from './settings/settings-shell';
 
 export const routes = [
   {
     path: '',
-    component: SettingsComponent,
+    component: SettingsShell,
     providers: [
       provideI18nFeatureScope(
         'settings',
@@ -17,25 +17,25 @@ export const routes = [
         path: 'public-profile',
         loadComponent: () =>
           import(
-            './settings/public-profile-settings/public-profile-settings.component'
-          ).then(m => m.PublicProfileSettingsComponent),
-        title: 'Public profile',
+            './settings/public-profile-settings/public-profile-settings'
+          ).then(m => m.PublicProfileSettings),
+        title: 'settings.publicProfile',
       },
       {
         path: 'preferences',
         loadComponent: () =>
-          import(
-            './settings/preferences-settings/preferences-settings.component'
-          ).then(m => m.PreferencesSettingsComponent),
-        title: 'Preferences',
+          import('./settings/preferences-settings/preferences-settings').then(
+            m => m.PreferencesSettings
+          ),
+        title: 'settings.preferences',
       },
       {
         path: 'appearance',
         loadComponent: () =>
-          import(
-            './settings/appearance-settings/appearance-settings.component'
-          ).then(m => m.AppearanceSettingsComponent),
-        title: 'Appearance',
+          import('./settings/appearance-settings/appearance-settings').then(
+            m => m.AppearanceSettings
+          ),
+        title: 'settings.appearance',
       },
       {
         path: '',

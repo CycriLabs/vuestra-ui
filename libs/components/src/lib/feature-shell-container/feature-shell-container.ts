@@ -23,6 +23,10 @@ import { HeadingModule } from '../heading';
 
       @if (actionsId()) {
         <eamx-heading-actions [attr.id]="actionsId()" />
+      } @else {
+        <eamx-heading-actions>
+          <ng-content select="[slot=actions]" />
+        </eamx-heading-actions>
       }
     </eamx-heading>
 

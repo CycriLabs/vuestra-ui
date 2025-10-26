@@ -1,5 +1,41 @@
 {
-  "preferences": {
-    "language-and-region": "Sprache & Region"
+  "label": "Einstellungen",
+  "goToYourPersonalProfile": "Gehe zu deinem persönlichen Profil",
+  "publicProfile": "Öffentliches Profil",
+  "preferences": "Präferenzen",
+  "appearance": "Darstellung",
+  "english": "Englisch",
+  "german": "Deutsch",
+  "menu": {
+    "general": "Allgemein",
+    "publicProfile": "Öffentliches Profil",
+    "preferences": "Präferenzen",
+    "appearance": "Darstellung",
+    "access": "Zugriff",
+    "organizations": "Organisationen",
+    "password": "Passwort"
+  },
+  "secProfile": {
+    "publicProfile": "Öffentliches Profil",
+    "profilePicture": "Profilbild",
+    "edit": "Bearbeiten",
+    "browse": "Suche",
+    "upload": "Hochladen",
+    "cancel": "Abbrechen",
+    "name": "Name",
+    "location": "Ort",
+    "update": "Aktualisieren"
+  },
+  "secPreferences": {
+    "languageAndRegion": "Sprache & Region",
+    "language": "Sprache"
+  },
+  "secAppearance": {
+    "themes": "Themen",
+    "theme": "Thema",
+    "nightTheme": "Nacht-Thema",
+    "autoNightMode": "Automatischer Nachtmodus (von 21:00 bis 7:00)",
+    "layout": "Layout",
+    "rightToLeft": "Rechts-nach-Links (RTL)"
   }
 }

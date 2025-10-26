@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { SettingsFacade } from '@eam-js/core';
-import { LayoutFormComponent } from './layout-form/layout-form.component';
-import { ThemesFormComponent } from './themes-form/themes-form.component';
+import { LayoutForm } from './ui/layout-form';
+import { ThemesForm } from './ui/themes-form';
 
 @Component({
   selector: 'appearance-settings',
-  imports: [LayoutFormComponent, ThemesFormComponent],
+  imports: [LayoutForm, ThemesForm],
   template: `
     <themes-form
       [autoNightMode]="settings().autoNightMode"
@@ -21,7 +21,7 @@ import { ThemesFormComponent } from './themes-form/themes-form.component';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AppearanceSettingsComponent {
+export class AppearanceSettings {
   private readonly settingsFacade = inject(SettingsFacade);
 
   protected readonly settings = toSignal(this.settingsFacade.settings$, {

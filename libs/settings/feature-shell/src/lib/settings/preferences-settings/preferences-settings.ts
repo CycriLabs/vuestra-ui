@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { SelectComponent } from '@eam-js/components/select';
 import { SettingsFacade } from '@eam-js/core';
-import { TranslocoPipe } from '@eam-js/core/i18n';
+import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
   selector: 'preferences-settings',
@@ -20,32 +20,34 @@ import { TranslocoPipe } from '@eam-js/core/i18n';
     MatDividerModule,
     MatIconModule,
     MatSlideToggleModule,
+    TranslocoDirective,
     SelectComponent,
-    TranslocoPipe,
   ],
   template: `
-    <h2 class="mat-h2 mb-0">
-      {{ 'settings.preferences.language-and-region' | transloco }}
-    </h2>
+    <ng-container *transloco="let t; prefix: 'settings.secPreferences'">
+      <h2 class="mat-h2 m-0">
+        {{ t('languageAndRegion') }}
+      </h2>
 
-    <mat-divider class="mb-3" />
+      <mat-divider />
 
-    <div class="d-flex align-items-center p-3 gap-3">
-      <mat-icon>translate</mat-icon>
-      <eamx-select
-        bindLabel="displayName"
-        bindValue="name"
-        class="flex-grow-1"
-        placeholder="Language"
-        [items]="languages"
-        [ngModel]="language()"
-        (ngModelChange)="onLanguageSelect($event)"
-      />
-    </div>
+      <div class="d-flex align-items-center p-3 gap-3">
+        <mat-icon>translate</mat-icon>
+        <eamx-select
+          bindLabel="displayName"
+          bindValue="name"
+          class="flex-grow-1"
+          [items]="languages"
+          [ngModel]="language()"
+          [placeholder]="t('language')"
+          (ngModelChange)="onLanguageSelect($event)"
+        />
+      </div>
+    </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PreferencesSettingsComponent {
+export class PreferencesSettings {
   private readonly settingsFacade = inject(SettingsFacade);
 
   private readonly settings = toSignal(this.settingsFacade.settings$, {
@@ -53,9 +55,10 @@ export class PreferencesSettingsComponent {
   });
 
   protected readonly language = computed(() => this.settings().language);
+  // TODO: this is not directly translated when switching language
   protected readonly languages = [
-    { name: 'en', displayName: 'English' },
-    { name: 'de', displayName: 'German' },
+    { name: 'en', displayName: translate('settings.english') },
+    { name: 'de', displayName: translate('settings.german') },
   ];
 
   onLanguageSelect($event: string) {
