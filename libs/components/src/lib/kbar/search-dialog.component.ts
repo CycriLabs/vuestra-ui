@@ -17,7 +17,7 @@ import { Router } from '@angular/router';
 import { WINDOW } from '@eam-js/core';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { fromEvent } from 'rxjs';
-import { ClickOutsideDirective } from '../click-outside';
+import { ClickOutside } from '../click-outside';
 import { KbdComponent } from '../kbd/kbd.component';
 import { CommandSearchItemDirective } from './command-search-item.directive';
 import { SearchResult } from './models';
@@ -26,7 +26,7 @@ import { Search } from './search.service';
 @Component({
   selector: 'eamx-search-dialog',
   imports: [
-    ClickOutsideDirective,
+    ClickOutside,
     KbdComponent,
     TranslocoDirective,
     CommandSearchItemDirective,
