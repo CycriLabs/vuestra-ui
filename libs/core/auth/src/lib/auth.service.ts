@@ -81,7 +81,10 @@ export class AuthService {
     this.oAuthService.initLoginFlow();
   }
 
-  signOut() {
+  signOut(redirectToSignIn = false) {
     this.oAuthService.logOut();
+    if (redirectToSignIn) {
+      this.runInitialLoginSequence(true);
+    }
   }
 }
