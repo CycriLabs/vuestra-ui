@@ -20,11 +20,12 @@ export class NavigationService {
   readonly currentNodes = computed(() => this.calculateCurrentNodes());
 
   constructor() {
-    this.navigationClient
-      .fetchNavigationData()
-      .then(navigationData => this.navigationData.set(navigationData()))
-      .catch(() => this.navigationData.set({}))
-      .finally(() => this._loading.set(false));
+    this.navigationClient.fetchNavigationData().subscribe({
+      next: navigationData => {
+        this.navigationData.set(navigationData);
+        this._loading.set(false);
+      },
+    });
   }
 
   private calculateCurrentNodes() {

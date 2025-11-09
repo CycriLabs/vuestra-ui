@@ -1,15 +1,18 @@
-import { inject, Injector, runInInjectionContext, Signal } from '@angular/core';
+import { inject, Injector, runInInjectionContext } from '@angular/core';
 import {
   NavigationClient,
   NavigationData,
 } from '@eam-js/components/navigation';
+import { from, Observable, switchMap } from 'rxjs';
 
 export class CustomNavigationClient implements NavigationClient {
   private readonly injector = inject(Injector);
 
-  async fetchNavigationData(): Promise<Signal<NavigationData>> {
-    return import('./navigation-data').then(m =>
-      runInInjectionContext(this.injector, () => m.createNavigationData())
+  fetchNavigationData(): Observable<NavigationData> {
+    return from(import('./navigation-data')).pipe(
+      switchMap(m =>
+        runInInjectionContext(this.injector, () => m.createNavigationData())
+      )
     );
   }
 }

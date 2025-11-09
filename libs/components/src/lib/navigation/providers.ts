@@ -1,4 +1,5 @@
-import { InjectionToken, Signal, Type } from '@angular/core';
+import { InjectionToken, Type } from '@angular/core';
+import { Observable } from 'rxjs';
 import { NavigationData } from './models';
 import { NavigationFacade } from './navigation.facade';
 import { NavigationService } from './navigation.service';
@@ -12,7 +13,7 @@ export const NAVIGATION_CLIENT = new InjectionToken<NavigationClient>(
 );
 
 export interface NavigationClient {
-  fetchNavigationData(): Promise<Signal<NavigationData>>;
+  fetchNavigationData(): Observable<NavigationData>;
 }
 
 export function provideNavigation(options: NavigationOptions) {
