@@ -166,7 +166,7 @@ export class CollectionSelectComponent<T>
   }
 
   onSelectedItems(items: T[]) {
-    this.selectedItems.emit(items);
+    this.selectedItems.emit(Array.isArray(items) ? items : [items]);
   }
 
   registerOnChange(fn: (value: unknown) => void): void {
