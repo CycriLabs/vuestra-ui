@@ -11,6 +11,7 @@ import {
   CreateIssueDto,
   IssueDto,
   ProjectIssuesApi,
+  UpdateIssueDto,
 } from '@eam-js/projects/api';
 import { map, Observable } from 'rxjs';
 
@@ -60,6 +61,17 @@ export class ProjectIssuesApiService {
     return this.http.get<IssueDto>(
       this.api.queries.projectIssues(projectSlug, businessId),
       createOptions(options)
+    );
+  }
+
+  update(
+    projectSlug: string,
+    businessId: string,
+    payload: ProcessRequestDto<UpdateIssueDto>
+  ): Observable<void> {
+    return this.http.post<void>(
+      this.api.commands.projectIssues(projectSlug, businessId),
+      payload
     );
   }
 

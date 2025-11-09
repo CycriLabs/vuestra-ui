@@ -15,4 +15,5 @@ export { type ProjectRequestParamDto } from './lib/project-request-param';
 export { ProjectStateMapping, type ProjectState } from './lib/project-state';
 export { ProjectTypeMapping, type ProjectType } from './lib/project-type';
 export { ProjectsApi } from './lib/projects-api';
+export { type UpdateIssueDto } from './lib/update-issue';
 export { type UpdateProjectDto } from './lib/update-project';

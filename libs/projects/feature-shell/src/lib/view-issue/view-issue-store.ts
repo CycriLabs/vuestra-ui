@@ -12,7 +12,7 @@ import {
   REDIRECT_ON_404,
 } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
-import { IssueRevisionDto } from '@eam-js/projects/api';
+import { IssueRevisionDto, UpdateIssueDto } from '@eam-js/projects/api';
 import {
   ISSUE_ACTIVITY_KEYS,
   ISSUE_COMMENTS_KEYS,
@@ -49,6 +49,24 @@ export class ViewIssueStore {
           }
         )
       ),
+  }));
+
+  readonly updateIssueMutation = injectMutation(() => ({
+    mutationFn: ({ payload }: { payload: UpdateIssueDto }) =>
+      lastValueFrom(
+        this.projectIssuesApiService.update(
+          this.projectSlug(),
+          this.businessId(),
+          createPayload(payload)
+        )
+      ),
+    onSuccess: () => this.issueQuery.refetch(),
+    onError: (error: HttpError) => {
+      this.toastService.error({
+        title: 'Update Issue',
+        message: `The issue could not be updated: ${error.message}`,
+      });
+    },
   }));
 
   readonly issueActivity = injectQuery(() => ({

@@ -14,7 +14,7 @@ import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { PersonAvatarLazy } from '@eam-js/persons/shared';
+import { PersonPicker } from '@eam-js/persons/shared';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { IssueActivity } from './ui/issue-activity';
 import { IssueDetails } from './ui/issue-details';
@@ -34,7 +34,7 @@ import { ViewIssueStore } from './view-issue-store';
     DateTimeDisplayComponent,
     HeadingActionsPortalComponent,
     SkeletonDirective,
-    PersonAvatarLazy,
+    PersonPicker,
     IssueActivity,
     IssueDetails,
   ],
@@ -86,20 +86,14 @@ import { ViewIssueStore } from './view-issue-store';
               <mat-card-content>
                 <eamx-attribute-list>
                   <eamx-attribute [key]="t('assignee')">
-                    @if (issue.assignee; as personId) {
-                      <person-avatar-lazy
-                        showInfo="true"
-                        [personId]="personId"
-                      />
-                    }
+                    <person-picker
+                      showInfo="true"
+                      [personId]="issue.assignee"
+                      (selected)="onUpdateAssignee($event)"
+                    />
                   </eamx-attribute>
                   <eamx-attribute [key]="t('creator')">
-                    @if (issue.creator; as personId) {
-                      <person-avatar-lazy
-                        showInfo="true"
-                        [personId]="personId"
-                      />
-                    }
+                    <person-picker showInfo="true" [personId]="issue.creator" />
                   </eamx-attribute>
                 </eamx-attribute-list>
               </mat-card-content>
@@ -142,6 +136,10 @@ export class ViewIssue {
   private readonly confirmationSvc = inject(ConfirmationService);
 
   protected readonly issueQuery = this.store.issueQuery;
+
+  onUpdateAssignee({ id }: { id: string }) {
+    this.store.updateIssueMutation.mutate({ payload: { assignee: id } });
+  }
 
   onDeleteIssue($event: Event): boolean {
     if (isTypingInForm($event)) {
