@@ -8,7 +8,8 @@ import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { ProjectDetails, ProjectIssues } from '@eam-js/projects/ui';
+import { ProjectDetails } from '@eam-js/projects/shared';
+import { ProjectIssues } from '@eam-js/projects/ui';
 import { ViewProjectStore } from './view-project-store';
 
 @Component({

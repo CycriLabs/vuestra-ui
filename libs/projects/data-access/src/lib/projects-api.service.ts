@@ -13,6 +13,7 @@ import {
   ProjectDto,
   ProjectRequestParamDto,
   ProjectsApi,
+  UpdateProjectDto,
 } from '@eam-js/projects/api';
 import { Observable } from 'rxjs';
 
@@ -60,6 +61,16 @@ export class ProjectsApiService {
       createOptions({
         ...options,
       })
+    );
+  }
+
+  update(
+    slug: string,
+    payload: ProcessRequestDto<UpdateProjectDto>
+  ): Observable<ProcessResponseDto<string>> {
+    return this.http.post<ProcessResponseDto<string>>(
+      this.api.commands.project(slug),
+      payload
     );
   }
 

@@ -12,3 +12,4 @@ export {
   ProjectIssuesApiService,
 } from './lib/project-issues-api.service';
 export { PROJECTS_KEYS, ProjectsApiService } from './lib/projects-api.service';
+export { ProjectsRepository } from './lib/projects-repository';

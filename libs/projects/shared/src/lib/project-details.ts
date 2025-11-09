@@ -1,16 +1,25 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  input,
+} from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import {
   AttributeComponent,
   AttributeListComponent,
 } from '@eam-js/components/attribute-list';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { injectMutation } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { PersonAvatarLazy } from '@eam-js/persons/shared';
+import { PersonAvatarLazy, PersonPicker } from '@eam-js/persons/shared';
 import { ProjectDto } from '@eam-js/projects/api';
-import { ProjectDescription } from './project-description';
-import { ProjectStatusTag } from './project-status-tag';
-import { ProjectTypeTag } from './project-type-tag';
+import { ProjectsRepository } from '@eam-js/projects/data-access';
+import {
+  ProjectDescription,
+  ProjectStatusTag,
+  ProjectTypeTag,
+} from '@eam-js/projects/ui';
 
 @Component({
   selector: 'project-details',
@@ -21,6 +30,7 @@ import { ProjectTypeTag } from './project-type-tag';
     AttributeComponent,
     DateTimeDisplayComponent,
     PersonAvatarLazy,
+    PersonPicker,
     ProjectStatusTag,
     ProjectDescription,
     ProjectTypeTag,
@@ -37,9 +47,11 @@ import { ProjectTypeTag } from './project-type-tag';
         <div class="d-flex">
           <eamx-attribute-list class="w-50">
             <eamx-attribute [key]="t('manager')">
-              @if (project().manager; as personId) {
-                <person-avatar-lazy showInfo="true" [personId]="personId" />
-              }
+              <person-picker
+                showInfo="true"
+                [personId]="project().manager"
+                (selected)="onManagerSelected($event)"
+              />
             </eamx-attribute>
             <eamx-attribute [key]="t('type')">
               <project-type-tag [type]="project().type" />
@@ -70,4 +82,17 @@ import { ProjectTypeTag } from './project-type-tag';
 })
 export class ProjectDetails {
   readonly project = input.required<ProjectDto>();
+
+  private readonly repository = inject(ProjectsRepository);
+
+  readonly updateProjectMutation = injectMutation(() =>
+    this.repository.updateProject()
+  );
+
+  onManagerSelected({ id }: { id: string }) {
+    this.updateProjectMutation.mutate({
+      projectSlug: this.project().slug,
+      payload: { manager: id },
+    });
+  }
 }
