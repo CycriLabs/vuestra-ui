@@ -1,1 +1,2 @@
-export { PERSONS_KEYS, PersonsApiService } from './lib/persons-api.service';
+export { PERSONS_KEYS, PersonsClient } from './lib/persons-client';
+export { PersonsRepository } from './lib/persons-repository';

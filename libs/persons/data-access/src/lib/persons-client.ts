@@ -12,12 +12,13 @@ import { Observable } from 'rxjs';
 export const PERSONS_KEYS = {
   all: () => ['persons'] as const,
   person: (id: string) => [...PERSONS_KEYS.all(), id] as const,
+  criteriaBase: () => [...PERSONS_KEYS.all(), 'criteria'] as const,
   criteria: (params?: CollectionRequestDto) =>
-    [...PERSONS_KEYS.all(), 'criteria', params] as const,
+    [...PERSONS_KEYS.criteriaBase(), params] as const,
 };
 
 @Injectable({ providedIn: 'root' })
-export class PersonsApiService {
+export class PersonsClient {
   private readonly http = inject(HttpClient);
   private readonly api = inject(PersonsApi);
 

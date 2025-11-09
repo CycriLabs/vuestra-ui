@@ -9,8 +9,7 @@ import { ApiErrorBox } from '@eam-js/components/notification';
 import { PopoverModule } from '@eam-js/components/popover';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { injectQuery } from '@eam-js/core/http';
-import { PERSONS_KEYS, PersonsApiService } from '@eam-js/persons/data-access';
-import { lastValueFrom } from 'rxjs';
+import { PersonsRepository } from '@eam-js/persons/data-access';
 import { PersonAvatar } from './person-avatar';
 import { PersonCard } from './person-card';
 
@@ -57,12 +56,9 @@ export class PersonAvatarLazy {
   readonly personId = input.required<string>();
   readonly showInfo = input(false, { transform: booleanAttribute });
 
-  private readonly service = inject(PersonsApiService);
+  private readonly repository = inject(PersonsRepository);
 
-  protected readonly personQuery = injectQuery(() => ({
-    queryKey: PERSONS_KEYS.person(this.personId()),
-    queryFn: () => lastValueFrom(this.service.readOne(this.personId())),
-    staleTime: 5 * 60 * 1000, // 5 minutes
-    enabled: !!this.personId(),
-  }));
+  protected readonly personQuery = injectQuery(() =>
+    this.repository.person(this.personId())
+  );
 }
