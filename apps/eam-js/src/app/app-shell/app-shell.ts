@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  HostListener,
   inject,
   InjectionToken,
   OnInit,
@@ -120,6 +119,9 @@ const sideBySideWidth = 992;
       useFactory: () => new CustomCommandClient(),
     },
   ],
+  host: {
+    '(window:resize)': 'onResize($event)',
+  },
 })
 export class AppShell implements OnInit {
   private readonly matIconRegistry = inject(MatIconRegistry);
@@ -135,13 +137,20 @@ export class AppShell implements OnInit {
   protected readonly user = this.authService.user;
 
   ngOnInit() {
-    this.onResize(this.window.innerWidth);
+    this.resize(this.window.innerWidth);
     this.matIconRegistry.setDefaultFontSetClass('material-symbols-outlined');
   }
 
-  @HostListener('window:resize', ['$event.target.innerWidth'])
-  onResize(width: number) {
-    this.isSideBySide.set(width > sideBySideWidth);
+  onResize($event: Event) {
+    const innerWidth =
+      $event.target && 'innerWidth' in $event.target
+        ? ($event.target as Window).innerWidth
+        : 500;
+    this.resize(innerWidth);
+  }
+
+  private resize(innerWidth: number) {
+    this.isSideBySide.set(innerWidth > sideBySideWidth);
   }
 
   onToggleSidenav() {
