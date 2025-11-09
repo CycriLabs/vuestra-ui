@@ -97,7 +97,7 @@ export class KbarButtonComponent {
   template: `
     @defer (when displaySearchDialog(); prefetch on idle) {
       @if (displaySearchDialog()) {
-        <eamx-search-dialog (onClose)="closeSearchDialog()">
+        <eamx-search-dialog (closeDialog)="closeSearchDialog()">
           @if (quickLinksTemplate()) {
             <ng-container [ngTemplateOutlet]="quickLinksTemplate()!" />
           }
