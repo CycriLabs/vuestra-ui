@@ -7,6 +7,11 @@ import {
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { PersonDto } from '@eam-js/persons/api';
 
+export type PersonAvatarModel = Pick<
+  PersonDto,
+  'firstName' | 'lastName' | 'email'
+>;
+
 @Component({
   selector: 'person-avatar',
   imports: [AvatarComponent],
@@ -35,7 +40,7 @@ import { PersonDto } from '@eam-js/persons/api';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PersonAvatar {
-  readonly person = input.required<PersonDto>();
+  readonly person = input.required<PersonAvatarModel>();
   readonly showInfo = input(false, { transform: booleanAttribute });
   readonly size = input<'s' | 'm' | 'l' | 'xl'>('m');
 }
