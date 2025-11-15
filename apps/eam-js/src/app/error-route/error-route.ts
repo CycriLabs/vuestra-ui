@@ -1,10 +1,10 @@
-import { ErrorViewComponent } from '@eam-js/components/error';
+import { ErrorView } from '@eam-js/components/error';
 import { DataRoutes } from '@eam-js/core/common';
 
 const routes = [
   {
     path: '',
-    component: ErrorViewComponent,
+    component: ErrorView,
   },
   {
     path: '**',

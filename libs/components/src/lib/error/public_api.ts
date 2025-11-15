@@ -1,1 +1,1 @@
-export { ErrorViewComponent } from './error-view/error-view.component';
+export { ErrorView } from './error-view';

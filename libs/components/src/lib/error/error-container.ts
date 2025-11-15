@@ -7,56 +7,67 @@ import {
   linkedSignal,
   output,
 } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 import { ApplicationError } from '@eam-js/core/common';
 
 @Component({
   selector: 'eamx-error-container',
-  imports: [DatePipe, MatButtonModule, MatIconModule],
+  imports: [DatePipe, MatButton, MatIconButton, MatIcon],
   template: `
     @if (errors().length) {
       <div class="d-flex align-items-center">
-        <button mat-icon-button [disabled]="index() === 0" (click)="previous()">
+        <button
+          data-testid="previous-error-button"
+          mat-icon-button
+          [disabled]="index() === 0"
+          (click)="previous()"
+        >
           <mat-icon>navigate_before</mat-icon>
         </button>
-        <span>Showing {{ index() + 1 }} of {{ errors().length }}.</span>
+
+        <span data-testid="error-count-display">
+          Showing {{ index() + 1 }} of {{ errors().length }}
+        </span>
+
         <button
+          data-testid="next-error-button"
           mat-icon-button
           [disabled]="index() === errors().length - 1"
           (click)="next()"
         >
           <mat-icon>navigate_next</mat-icon>
         </button>
+
         <span>
           Occurred on
-          {{ error().timestamp | date }}.
+          {{ error().timestamp | date }}
         </span>
       </div>
 
-      <p>{{ error().message }}</p>
-      <pre class="overflow-auto">{{ error().error.stack }}</pre>
+      <div class="d-flex flex-col" data-testid="error-details">
+        <p class="text-strong">{{ error().message }}</p>
 
-      <div class="error-actions">
+        <pre class="overflow-auto">{{ error().error.stack }}</pre>
+
         <button mat-raised-button (click)="onClearAll()">Clear All</button>
       </div>
     } @else {
-      <p>There were no errors recently.</p>
+      <p data-testid="errors-empty">There were no errors recently.</p>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'd-block mb-2' },
 })
-export class ErrorContainerComponent {
+export class ErrorContainer {
   readonly errors = input<ApplicationError[]>([]);
 
   readonly clearAll = output<void>();
 
-  readonly index = linkedSignal({
+  protected readonly index = linkedSignal({
     source: this.errors,
     computation: () => 0,
   });
-  readonly error = computed(() => this.errors()[this.index()]);
+  protected readonly error = computed(() => this.errors()[this.index()]);
 
   previous() {
     this.index.set(Math.max(0, this.index() - 1));

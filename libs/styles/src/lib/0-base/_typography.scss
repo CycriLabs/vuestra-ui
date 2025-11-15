@@ -14,6 +14,11 @@ a {
   font: var(--mat-sys-body-small);
 }
 
+.text-strong {
+  font: var(--mat-sys-body-large);
+  font-weight: bold;
+}
+
 .text-medium-strong {
   font: var(--mat-sys-body-medium);
   font-weight: bold;
