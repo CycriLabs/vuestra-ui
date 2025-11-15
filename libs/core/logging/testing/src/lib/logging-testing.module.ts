@@ -6,6 +6,11 @@ import {
   provideLogging,
 } from '@eam-js/core/logging';
 
+/**
+ * Logging testing module that provides a mock logger for testing purposes.
+ *
+ * @deprecated Use provideLoggerTesting from 'logging/testing' instead.
+ */
 @NgModule({
   providers: [
     provideLogging({
