@@ -3,8 +3,8 @@ import { ICellRendererAngularComp, ICellRendererParams } from '../interfaces';
 
 @Component({
   selector: 'eamx-data-grid-link',
-  template: `<a [routerLink]="link">{{ value }}</a>`,
   standalone: false,
+  template: `<a [routerLink]="link">{{ value }}</a>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LinkComponent implements ICellRendererAngularComp {

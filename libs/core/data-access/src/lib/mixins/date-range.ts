@@ -1,6 +1,6 @@
 import { computed } from '@angular/core';
 import { endOfQuarter, startOfQuarter } from '@eam-js/core/time';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+import { linkedQueryParam } from 'ngxtension/linked-query-param';
 import { Constructor } from './base';
 
 // Mixin function that adds date range behavior

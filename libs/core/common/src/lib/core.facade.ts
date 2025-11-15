@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { defined } from '@eam-js/utilities/rxjs';
 import { Store } from '@ngrx/store';
+import { filter } from 'rxjs';
 import { routerSelectors } from './state/router/router.selectors';
 
 @Injectable({ providedIn: 'root' })
@@ -18,7 +18,7 @@ export class CoreFacade {
   selectRouteParam(param: string) {
     return this.store
       .select(routerSelectors.selectRouteParam(param))
-      .pipe(defined());
+      .pipe(filter(data => data !== undefined && data !== null));
   }
 
   selectRouteData() {

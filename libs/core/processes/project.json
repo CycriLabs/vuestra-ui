@@ -4,7 +4,7 @@
   "sourceRoot": "libs/core/processes/src",
   "prefix": "",
   "projectType": "library",
-  "tags": ["type:lib", "type:api"],
+  "tags": ["type:lib", "type:api", "scope:core"],
   "targets": {
     "test": {
       "executor": "@nx/vite:test",

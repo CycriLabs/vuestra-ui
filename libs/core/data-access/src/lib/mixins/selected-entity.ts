@@ -1,4 +1,4 @@
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+import { linkedQueryParam } from 'ngxtension/linked-query-param';
 import { Constructor } from './base';
 
 export function SelectedEntity<TBase extends Constructor>(

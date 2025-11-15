@@ -1,5 +1,5 @@
 import { computed } from '@angular/core';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+import { linkedQueryParam } from 'ngxtension/linked-query-param';
 import { Constructor } from './base';
 
 export interface PageEvent {

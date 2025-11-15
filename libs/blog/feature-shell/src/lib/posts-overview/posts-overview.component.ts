@@ -7,8 +7,8 @@ import { PostsStore } from './posts-overview.store';
   imports: [PostsListComponent],
   template: `<posts-list [view]="view()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'p-3' },
   providers: [PostsStore],
+  host: { class: 'p-3' },
 })
 export class PostsOverviewComponent {
   private readonly store = inject(PostsStore);

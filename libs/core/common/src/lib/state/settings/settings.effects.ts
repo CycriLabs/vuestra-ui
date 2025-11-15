@@ -1,7 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { TranslocoService } from '@eam-js/core/i18n';
 import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
-import { defined } from '@eam-js/utilities/rxjs';
 import {
   Actions,
   ROOT_EFFECTS_INIT,
@@ -10,7 +9,7 @@ import {
 } from '@ngrx/effects';
 import { concatLatestFrom } from '@ngrx/operators';
 import { Store } from '@ngrx/store';
-import { map, switchMap, tap } from 'rxjs';
+import { filter, map, switchMap, tap } from 'rxjs';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
 import { ThemeManagerService } from '../../theming';
 import { StyleManager } from '../../theming/style-manager.service';
@@ -41,7 +40,7 @@ export class SettingsEffects {
       map(() =>
         this.localStorageService.getSavedState<SettingsState>('settings')
       ),
-      defined(),
+      filter(data => data !== undefined && data !== null),
       map(settings => actionReloadSettings({ settings }))
     )
   );

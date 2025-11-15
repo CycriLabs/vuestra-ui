@@ -12,11 +12,6 @@ import {
 @Component({
   selector: 'eamx-stats',
   template: `<ng-content />`,
-  host: {
-    class: 'eamx-stats',
-    '[class.stats--horizontal]': 'direction() === "horizontal"',
-    '[class.stats--vertical]': 'direction() === "vertical"',
-  },
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
@@ -61,6 +56,11 @@ import {
       }
     `,
   ],
+  host: {
+    class: 'eamx-stats',
+    '[class.stats--horizontal]': 'direction() === "horizontal"',
+    '[class.stats--vertical]': 'direction() === "vertical"',
+  },
 })
 export class Stats {
   readonly direction = input<'horizontal' | 'vertical'>('horizontal');

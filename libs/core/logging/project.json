@@ -4,7 +4,7 @@
   "projectType": "library",
   "sourceRoot": "libs/core/logging/src",
   "prefix": "",
-  "tags": ["type:lib"],
+  "tags": ["type:lib", "scope:core"],
   "targets": {
     "test": {
       "executor": "@nx/vite:test",

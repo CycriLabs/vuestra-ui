@@ -20,7 +20,6 @@ import { QuillEditorComponent } from 'ngx-quill';
   styleUrls: ['./text-editor.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'eamx-text-editor' },
   providers: [
     {
       multi: true,
@@ -28,6 +27,7 @@ import { QuillEditorComponent } from 'ngx-quill';
       useExisting: forwardRef(() => TextEditorComponent),
     },
   ],
+  host: { class: 'eamx-text-editor' },
 })
 export class TextEditorComponent implements ControlValueAccessor {
   private readonly quillEditor = viewChild.required(QuillEditorComponent);

@@ -4,7 +4,7 @@
   "sourceRoot": "libs/core/i18n/src",
   "prefix": "",
   "projectType": "library",
-  "tags": ["type:lib"],
+  "tags": ["type:lib", "scope:core"],
   "targets": {
     "test": {
       "executor": "@nx/vite:test",

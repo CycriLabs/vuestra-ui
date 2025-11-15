@@ -29,8 +29,8 @@ import { PostStore } from './view-post.store';
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'p-3 overflow-auto' },
   providers: [PostStore],
+  host: { class: 'p-3 overflow-auto' },
 })
 export class ViewPostComponent {
   private readonly store = inject(PostStore);
