@@ -6,7 +6,7 @@ import {
 import { provideEffects } from '@ngrx/effects';
 import { RouterState, provideRouterStore } from '@ngrx/router-store';
 import { provideStore } from '@ngrx/store';
-import { CustomErrorHandler } from './errors/custom-error-handler.service';
+import { CustomErrorHandler } from './errors/custom-error-handler';
 import { reducers } from './state/core.state';
 import { SettingsEffects } from './state/settings/settings.effects';
 

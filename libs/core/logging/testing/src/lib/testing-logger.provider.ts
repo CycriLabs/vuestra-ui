@@ -1,12 +1,28 @@
 import { Provider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { LOG_TARGET, MemoryLogTarget } from '@eam-js/core/logging';
+import {
+  LOG_TARGET,
+  Logger,
+  LoggingConfiguration,
+  LoggingLevel,
+  MemoryLogTarget,
+} from '@eam-js/core/logging';
 
 /**
  * Provides a mock logger for testing purposes.
  */
 export function provideLoggerTesting(): Provider[] {
-  return [{ provide: LOG_TARGET, useClass: MemoryLogTarget, multi: true }];
+  return [
+    {
+      provide: LoggingConfiguration,
+      useValue: {
+        level: LoggingLevel.TRACE,
+        details: true,
+      },
+    },
+    Logger,
+    { provide: LOG_TARGET, useClass: MemoryLogTarget, multi: true },
+  ];
 }
 
 /**
