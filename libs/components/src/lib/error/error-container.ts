@@ -45,12 +45,14 @@ import { ApplicationError } from '@eam-js/core/common';
         </span>
       </div>
 
-      <div class="d-flex flex-col" data-testid="error-details">
+      <div class="d-flex flex-column" data-testid="error-details">
         <p class="text-strong">{{ error().message }}</p>
 
         <pre class="overflow-auto">{{ error().error.stack }}</pre>
 
-        <button mat-raised-button (click)="onClearAll()">Clear All</button>
+        <div>
+          <button mat-raised-button (click)="onClearAll()">Clear All</button>
+        </div>
       </div>
     } @else {
       <p data-testid="errors-empty">There were no errors recently.</p>
