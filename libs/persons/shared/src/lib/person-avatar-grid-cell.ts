@@ -9,21 +9,27 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
   selector: 'person-avatar-grid-cell',
   imports: [PersonAvatarLazy],
   template: `
-    <person-avatar-lazy class="cursor-pointer" [personId]="personId" />
+    @if (personId) {
+      <person-avatar-lazy class="cursor-pointer" [personId]="personId" />
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-inline-block' },
 })
 export class PersonAvatarGridCell implements ICellRendererAngularComp {
-  personId = '';
+  private _personId = '';
 
   agInit(params: ICellRendererParams): void {
     if (params.value) {
-      this.personId = params.value;
+      this._personId = params.value;
     }
   }
 
   refresh(): boolean {
     return false;
+  }
+
+  get personId(): string {
+    return this._personId;
   }
 }

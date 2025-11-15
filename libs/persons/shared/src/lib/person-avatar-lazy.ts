@@ -5,7 +5,7 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { ApiErrorBox } from '@eam-js/components/notification';
+import { ApiErrorAvatar } from '@eam-js/components/notification';
 import { PopoverModule } from '@eam-js/components/popover';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { injectQuery } from '@eam-js/core/http';
@@ -16,7 +16,7 @@ import { PersonCard } from './person-card';
 @Component({
   selector: 'person-avatar-lazy',
   imports: [
-    ApiErrorBox,
+    ApiErrorAvatar,
     PopoverModule,
     SkeletonComponent,
     PersonAvatar,
@@ -35,7 +35,7 @@ import { PersonCard } from './person-card';
         }
       </div>
     } @else if (personQuery.isError()) {
-      <eamx-api-error-box [query]="personQuery" />
+      <eamx-api-error-avatar [query]="personQuery" />
     } @else if (personQuery.isSuccess()) {
       <person-avatar
         class="cursor-pointer"
