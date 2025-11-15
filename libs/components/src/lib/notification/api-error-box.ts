@@ -1,10 +1,5 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
-import { CreateMutationResult, CreateQueryResult } from '@eam-js/core/http';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ApiErrorBase } from './api-error-base';
 import { NotificationComponent } from './notification.component';
 
 @Component({
@@ -30,35 +25,4 @@ import { NotificationComponent } from './notification.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'd-block' },
 })
-export class ApiErrorBox {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  readonly query = input<CreateQueryResult<any, any>>();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  readonly mutation = input<CreateMutationResult<any, any, any, any>>();
-
-  protected readonly hasError = computed(() => {
-    const query = this.query();
-    if (query) {
-      return query.isError();
-    }
-    const mutation = this.mutation();
-    if (mutation) {
-      return mutation.isError();
-    }
-    return false;
-  });
-  protected readonly error = computed(() => {
-    const hasError = this.hasError();
-    if (hasError) {
-      const query = this.query();
-      if (query) {
-        return query.error();
-      }
-      const mutation = this.mutation();
-      if (mutation) {
-        return mutation.error();
-      }
-    }
-    return null;
-  });
-}
+export class ApiErrorBox extends ApiErrorBase {}
