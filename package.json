@@ -60,7 +60,7 @@
     "@angular/router": "20.3.2",
     "@angular/ssr": "20.3.3",
     "@jsverse/transloco": "^8.1.0",
-    "@ng-select/ng-select": "^20.4.2",
+    "@ng-select/ng-select": "^20.7.0",
     "@ngrx/effects": "^20.1.0",
     "@ngrx/operators": "^20.1.0",
     "@ngrx/router-store": "^20.1.0",
