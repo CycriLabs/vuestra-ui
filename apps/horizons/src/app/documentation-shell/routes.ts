@@ -1,4 +1,4 @@
-import { DataRoutes } from '@eam-js/core';
+import { DataRoutes } from '@eam-js/core/common';
 
 export const componentRoutes: DataRoutes = [
   {

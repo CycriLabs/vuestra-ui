@@ -1,4 +1,4 @@
-import { DataRoutes } from '@eam-js/core';
+import { DataRoutes } from '@eam-js/core/common';
 import { DashboardComponent } from './dashboard/dashboard.component';
 
 export const routes = [

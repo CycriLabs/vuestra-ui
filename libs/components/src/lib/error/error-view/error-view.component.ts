@@ -2,7 +2,7 @@ import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
-import { ErrorService } from '@eam-js/core';
+import { ErrorService } from '@eam-js/core/common';
 import { ErrorContainerComponent } from '../error-container/error-container.component';
 
 @Component({

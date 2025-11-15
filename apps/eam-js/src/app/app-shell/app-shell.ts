@@ -21,8 +21,8 @@ import {
 } from '@eam-js/components/kbar';
 import { NavMenu, provideNavigation } from '@eam-js/components/navigation';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { WINDOW } from '@eam-js/core';
 import { AuthService } from '@eam-js/core/auth';
+import { WINDOW } from '@eam-js/core/common';
 import { LoggedInUserMenu } from '@eam-js/users/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AppCommandBarLinksComponent } from './app-command-bar-links';

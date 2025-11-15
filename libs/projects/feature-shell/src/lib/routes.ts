@@ -3,7 +3,7 @@ import {
   MAT_DIALOG_DEFAULT_OPTIONS,
   MatDialogConfig,
 } from '@angular/material/dialog';
-import { DataRoutes } from '@eam-js/core';
+import { DataRoutes } from '@eam-js/core/common';
 import { provideI18nFeatureScope } from '@eam-js/core/i18n';
 import { ProjectsRepository } from './projects-repository';
 import { ProjectsShell } from './projects-shell';

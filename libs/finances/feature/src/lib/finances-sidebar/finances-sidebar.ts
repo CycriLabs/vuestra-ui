@@ -5,7 +5,7 @@ import {
   inject,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { CoreFacade } from '@eam-js/core';
+import { CoreFacade } from '@eam-js/core/common';
 import { AccountsSidebar } from './accounts-sidebar';
 import { SettingsSidebar } from './settings-sidebar';
 

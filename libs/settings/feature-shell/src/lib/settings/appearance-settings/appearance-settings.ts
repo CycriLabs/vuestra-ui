@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { SettingsFacade } from '@eam-js/core';
+import { SettingsFacade } from '@eam-js/core/common';
 import { LayoutForm } from './ui/layout-form';
 import { ThemesForm } from './ui/themes-form';
 

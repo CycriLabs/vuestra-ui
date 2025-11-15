@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { ApplicationError } from '@eam-js/core';
+import { ApplicationError } from '@eam-js/core/common';
 
 @Component({
   selector: 'eamx-error-container',

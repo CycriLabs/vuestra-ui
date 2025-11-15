@@ -10,7 +10,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { SelectComponent } from '@eam-js/components/select';
-import { SettingsFacade } from '@eam-js/core';
+import { SettingsFacade } from '@eam-js/core/common';
 import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({

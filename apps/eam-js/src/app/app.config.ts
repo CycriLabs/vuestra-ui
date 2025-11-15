@@ -17,8 +17,8 @@ import {
   withViewTransitions,
 } from '@angular/router';
 import { provideToast } from '@eam-js/components/toast';
-import { AppTitleStrategy, provideCore } from '@eam-js/core';
 import { provideAuth } from '@eam-js/core/auth';
+import { AppTitleStrategy, provideCore } from '@eam-js/core/common';
 import {
   ENVIRONMENT_CONFIG,
   EnvironmentConfig,

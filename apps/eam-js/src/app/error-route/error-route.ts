@@ -1,5 +1,5 @@
 import { ErrorViewComponent } from '@eam-js/components/error';
-import { DataRoutes } from '@eam-js/core';
+import { DataRoutes } from '@eam-js/core/common';
 
 const routes = [
   {

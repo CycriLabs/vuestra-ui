@@ -13,7 +13,7 @@ import {
   MatSlideToggleModule,
 } from '@angular/material/slide-toggle';
 import { SelectComponent } from '@eam-js/components/select';
-import { THEMES } from '@eam-js/core';
+import { THEMES } from '@eam-js/core/common';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({

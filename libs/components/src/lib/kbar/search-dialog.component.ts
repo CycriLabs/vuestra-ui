@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { WINDOW } from '@eam-js/core';
+import { WINDOW } from '@eam-js/core/common';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { fromEvent } from 'rxjs';
 import { ClickOutside } from '../click-outside';

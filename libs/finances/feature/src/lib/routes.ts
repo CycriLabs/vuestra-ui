@@ -3,7 +3,7 @@ import {
   type AutoFocusTarget,
   type MatDialogConfig,
 } from '@angular/material/dialog';
-import { DataRoutes } from '@eam-js/core';
+import { DataRoutes } from '@eam-js/core/common';
 import { provideI18nFeatureScope } from '@eam-js/core/i18n';
 import { AccountsStore } from './accounts.store';
 import { financesRoutes, FinancesShell } from './finances-shell';

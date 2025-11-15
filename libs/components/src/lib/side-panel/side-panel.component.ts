@@ -20,7 +20,7 @@ import {
   OnDestroy,
   Renderer2,
 } from '@angular/core';
-import { WINDOW } from '@eam-js/core';
+import { WINDOW } from '@eam-js/core/common';
 
 const defaultHeight = 400;
 const defaultWidth = 400;

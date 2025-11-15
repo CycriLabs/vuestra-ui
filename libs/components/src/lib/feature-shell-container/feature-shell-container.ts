@@ -5,7 +5,7 @@ import {
   input,
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ROUTE_TITLE } from '@eam-js/core';
+import { ROUTE_TITLE } from '@eam-js/core/common';
 import { TranslocoPipe } from '@eam-js/core/i18n';
 import { BreadcrumbComponent } from '../breadcrumb';
 import { HeadingModule } from '../heading';

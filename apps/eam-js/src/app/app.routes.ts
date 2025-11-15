@@ -1,5 +1,5 @@
-import { DataRoutes } from '@eam-js/core';
 import { AuthGuard } from '@eam-js/core/auth';
+import { DataRoutes } from '@eam-js/core/common';
 
 export const appRoutes: DataRoutes = [
   {

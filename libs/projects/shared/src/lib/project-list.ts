@@ -19,7 +19,7 @@ import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatTableModule } from '@angular/material/table';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { WINDOW } from '@eam-js/core';
+import { WINDOW } from '@eam-js/core/common';
 import { CollectionDto } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PersonAvatarLazy } from '@eam-js/persons/shared';

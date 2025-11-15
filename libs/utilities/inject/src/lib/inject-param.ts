@@ -1,6 +1,6 @@
 import { computed, inject, type Signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { CoreFacade } from '@eam-js/core';
+import { CoreFacade } from '@eam-js/core/common';
 
 export function injectParam<T>(key: string): Signal<T> {
   const coreFacade = inject(CoreFacade);
