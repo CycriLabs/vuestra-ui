@@ -1,11 +1,52 @@
-export { AppTitleStrategy } from './lib/app-title-strategy';
-export { CoreFacade } from './lib/core.facade';
-export { provideCore } from './lib/core.providers';
-export type { DataRoute, DataRoutes } from './lib/data-route';
-export type { ApplicationError } from './lib/errors/application-error';
-export { ErrorService } from './lib/errors/error.service';
-export { LocalStorageService } from './lib/local-storage/local-storage.service';
-export { ROUTE_TITLE } from './lib/route-title.providers';
-export { SettingsFacade } from './lib/state/settings/settings.facade';
-export { THEMES } from './lib/theming';
-export { WINDOW } from './lib/window.providers';
+export {
+  /**
+   * @deprecated Use exports from '@eam-js/core/common' instead.
+   */
+  AppTitleStrategy,
+  /**
+   * @deprecated Use exports from '@eam-js/core/common' instead.
+   */
+  CoreFacade,
+  /**
+   * @deprecated Use exports from '@eam-js/core/common' instead.
+   */
+  ErrorService,
+  /**
+   * @deprecated Use exports from '@eam-js/core/common' instead.
+   */
+  LocalStorageService,
+  /**
+   * @deprecated Use exports from '@eam-js/core/common' instead.
+   */
+  provideCore,
+  /**
+   * @deprecated Use exports from '@eam-js/core/common' instead.
+   */
+  ROUTE_TITLE,
+  /**
+   * @deprecated Use exports from '@eam-js/core/common' instead.
+   */
+  SettingsFacade,
+  /**
+   * @deprecated Use exports from '@eam-js/core/common' instead.
+   */
+  THEMES,
+  /**
+   * @deprecated Use exports from '@eam-js/core/common' instead.
+   */
+  WINDOW,
+} from '@eam-js/core/common';
+export type {
+  /**
+   * @deprecated Use exports from '@eam-js/core/common' instead.
+   */
+  ApplicationError,
+  /**
+   * @deprecated Use exports from '@eam-js/core/common' instead.
+   */
+  DataRoute,
+  /**
+   * @deprecated Use exports from '@eam-js/core/common' instead.
+   */
+  DataRoutes,
+} from '@eam-js/core/common';

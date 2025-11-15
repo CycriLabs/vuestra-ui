@@ -93,7 +93,8 @@
       "@eam-js/persons/api": ["libs/persons/api/src/index.ts"],
       "@eam-js/persons/data-access": ["libs/persons/data-access/src/index.ts"],
       "@eam-js/persons/feature": ["libs/persons/feature/src/index.ts"],
-      "@eam-js/persons/shared": ["libs/persons/shared/src/index.ts"]
+      "@eam-js/persons/shared": ["libs/persons/shared/src/index.ts"],
+      "@eam-js/core/common": ["libs/core/common/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"],
