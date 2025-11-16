@@ -1,7 +1,6 @@
 import { HttpContext } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CreateCommentDto } from '@eam-js/comments/api';
 import { ToastService } from '@eam-js/components/toast';
 import { ViewState } from '@eam-js/components/view-container';
 import {
@@ -110,12 +109,16 @@ export class ViewIssueStore {
   }));
 
   readonly commentMutation = injectMutation(() => ({
-    mutationFn: (comment: CreateCommentDto) =>
+    mutationFn: (content: string) =>
       lastValueFrom(
         this.issueCommentsApiService.create(
           this.projectSlug(),
           this.businessId(),
-          createPayload(comment)
+          createPayload({
+            businessType: 'issue',
+            businessIdentifier: this.businessId(),
+            content,
+          })
         )
       ),
     onSuccess: () => {

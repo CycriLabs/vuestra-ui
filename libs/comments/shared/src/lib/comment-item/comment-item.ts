@@ -5,7 +5,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { CommentDto } from '@eam-js/comments/api';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { UserAvatar } from '@eam-js/users/ui';
+import { PersonAvatarLazy } from '@eam-js/persons/shared';
 
 @Component({
   selector: 'comment-item',
@@ -15,19 +15,14 @@ import { UserAvatar } from '@eam-js/users/ui';
     MatFormFieldModule,
     MatInputModule,
     DateTimeDisplayComponent,
-    UserAvatar,
+    PersonAvatarLazy,
   ],
   template: `
-    <div class="grid">
-      <div class="col-fixed">
-        <user-avatar [user]="{ id: '', name: comment().creator }" />
-      </div>
+    <div class="d-flex gap-3 align-items-center p-2">
+      <person-avatar-lazy [personId]="comment().creator" />
 
-      <div class="col">
-        <div>
-          {{ comment().creator }}
-          <eamx-date-time class="text-muted" [date]="comment().created" />
-        </div>
+      <div class="d-flex flex-column gap-1">
+        <eamx-date-time class="text-muted" [date]="comment().created" />
 
         {{ comment().content }}
       </div>

@@ -3,37 +3,35 @@ import {
   Component,
   ElementRef,
   input,
-  output,
   viewChild,
 } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { CreateCommentDto } from '@eam-js/comments/api';
+import { MatButton } from '@angular/material/button';
+import { MatFormField, MatHint } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { CommentDto } from '@eam-js/comments/api';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationComponent } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
+import { CreateMutationResult } from '@eam-js/core/http';
 
 @Component({
   selector: 'create-comment',
   imports: [
-    MatButtonModule,
-    MatFormFieldModule,
-    MatInputModule,
+    MatButton,
+    MatFormField,
+    MatHint,
+    MatInput,
+    ApiErrorBox,
     LoadingButtonDirective,
-    NotificationComponent,
   ],
-  template: `@if (error()) {
-      <eamx-notification class="mb-3" type="error">
-        <div aria-hidden="true" (click)="onReset()">
-          {{ error() }}
-        </div>
-      </eamx-notification>
+  template: `@if (mutation().isError()) {
+      <eamx-api-error-box class="mb-3" [mutation]="mutation()" />
     }
 
     <mat-form-field class="w-100">
       <textarea
         #content
         matInput
+        [disabled]="mutation().isPending()"
         (keydown.control.enter)="onCreateComment(content.value)"
       ></textarea>
       <mat-hint>Use Ctrl + Enter for confirmation.</mat-hint>
@@ -42,7 +40,7 @@ import { NotificationComponent } from '@eam-js/components/notification';
     <div class="text-end">
       <button
         mat-raised-button
-        [loading]="loading()"
+        [loading]="mutation().isPending()"
         (click)="onCreateComment(content.value)"
       >
         Comment
@@ -51,13 +49,8 @@ import { NotificationComponent } from '@eam-js/components/notification';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateComment {
-  readonly businessIdentifier = input.required<string>();
-  readonly businessType = input.required<string>();
-  readonly error = input<string>('');
-  readonly loading = input<boolean>(false);
-
-  readonly createComment = output<CreateCommentDto>();
-  readonly resetState = output<void>();
+  readonly mutation =
+    input.required<CreateMutationResult<CommentDto, Error, string, unknown>>();
 
   private readonly contentRef =
     viewChild.required<ElementRef<HTMLTextAreaElement>>('content');
@@ -67,17 +60,25 @@ export class CreateComment {
       return;
     }
 
-    this.createComment.emit({
-      businessType: this.businessType(),
-      businessIdentifier: this.businessIdentifier(),
-      content,
+    this.mutation().mutate(content, {
+      onSuccess: () => {
+        this.contentRef().nativeElement.value = '';
+        this.focusTextArea();
+      },
+      onError: () => {
+        this.focusTextArea();
+      },
     });
-
-    this.contentRef().nativeElement.focus();
-    this.contentRef().nativeElement.value = '';
   }
 
   onReset() {
-    this.resetState.emit();
+    this.mutation().reset();
+  }
+
+  private focusTextArea() {
+    // Slight delay to ensure textarea is enabled again before focusing
+    setTimeout(() => {
+      this.contentRef().nativeElement.focus();
+    }, 10);
   }
 }

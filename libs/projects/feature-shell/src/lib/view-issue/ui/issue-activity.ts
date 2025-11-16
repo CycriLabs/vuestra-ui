@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatTabsModule } from '@angular/material/tabs';
-import { CreateCommentDto } from '@eam-js/comments/api';
 import { CommentItemList, CreateComment } from '@eam-js/comments/shared';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { NotificationComponent } from '@eam-js/components/notification';
@@ -32,15 +31,7 @@ import { ViewIssueStore } from '../view-issue-store';
       <mat-tab-group mat-align-tabs="start" mat-stretch-tabs="false">
         <mat-tab [label]="t('comments')">
           @if (issueQuery.isSuccess()) {
-            <create-comment
-              businessType="issue"
-              class="d-block p-3"
-              [businessIdentifier]="issueQuery.data().businessId"
-              [error]="mutation.error()?.message || ''"
-              [loading]="mutation.isPending()"
-              (createComment)="createComment($event)"
-              (resetState)="mutation.reset()"
-            />
+            <create-comment class="d-block p-3" [mutation]="mutation" />
           }
 
           @if (comments.isSuccess()) {
@@ -109,10 +100,4 @@ export class IssueActivity {
   protected readonly comments = this.store.comments;
 
   protected readonly mutation = this.store.commentMutation;
-
-  createComment(payload: CreateCommentDto) {
-    if (this.comments.isSuccess()) {
-      this.store.commentMutation.mutate(payload);
-    }
-  }
 }

@@ -1,32 +1,27 @@
-import { DatePipe, UpperCasePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
 import { PostDto } from '@eam-js/blog/api';
-import { AvatarComponent } from '@eam-js/components/avatar';
 import { TruncatePipe } from '@eam-js/components/truncate';
+import { PersonAvatarLazy } from '@eam-js/persons/shared';
 
 @Component({
   selector: 'post-preview',
   imports: [
     DatePipe,
-    UpperCasePipe,
     RouterLink,
     MatButtonModule,
     MatCardModule,
-    AvatarComponent,
     TruncatePipe,
+    PersonAvatarLazy,
   ],
   template: `
     <mat-card>
       <mat-card-header>
-        <eamx-avatar
-          mat-card-avatar
-          shape="circle"
-          size="l"
-          [label]="(post().creator[0] | uppercase) || undefined"
-        />
+        <person-avatar-lazy [personId]="post().creator" />
+
         <mat-card-title>
           <a [routerLink]="[post().slug]"> {{ post().title }}</a>
         </mat-card-title>

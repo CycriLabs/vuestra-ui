@@ -5,7 +5,6 @@ import {
   PostCommentsApiService,
   PostsApiService,
 } from '@eam-js/blog/data-access';
-import { CreateCommentDto } from '@eam-js/comments/api';
 import { ToastService } from '@eam-js/components/toast';
 import { injectMutation, injectQuery, QueryClient } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
@@ -37,11 +36,15 @@ export class PostStore {
   }));
 
   readonly commentMutation = injectMutation(() => ({
-    mutationFn: (comment: CreateCommentDto) =>
+    mutationFn: (content: string) =>
       lastValueFrom(
         this.postCommentsApiService.create(
-          comment.businessIdentifier,
-          createPayload(comment)
+          this.slug()!,
+          createPayload({
+            businessType: 'post',
+            businessIdentifier: this.slug()!,
+            content,
+          })
         )
       ),
     onSuccess: () => {
