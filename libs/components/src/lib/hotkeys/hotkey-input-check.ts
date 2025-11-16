@@ -7,5 +7,9 @@ export function isTypingInForm($event: Event): boolean {
     return true;
   }
 
+  if (target.isContentEditable) {
+    return true;
+  }
+
   return false;
 }
