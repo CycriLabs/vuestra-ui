@@ -30,6 +30,6 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PostCardComponent {
+export class PostCard {
   readonly post = input.required<PostDto>();
 }

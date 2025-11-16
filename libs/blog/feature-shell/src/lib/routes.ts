@@ -6,13 +6,10 @@ export const routes = [
   {
     path: '',
     loadComponent: () =>
-      import('./posts-overview/posts-overview.component').then(
-        m => m.PostsOverviewComponent
-      ),
+      import('./posts-overview/posts-overview').then(m => m.PostsOverview),
   },
   {
     path: `:${PATH_PARAM_POST_SLUG}`,
-    loadComponent: () =>
-      import('./view-post/view-post.component').then(m => m.ViewPostComponent),
+    loadComponent: () => import('./view-post/view-post').then(m => m.ViewPost),
   },
 ] as DataRoutes;

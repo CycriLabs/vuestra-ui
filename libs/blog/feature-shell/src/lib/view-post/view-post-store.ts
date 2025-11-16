@@ -8,7 +8,7 @@ import {
 import { ToastService } from '@eam-js/components/toast';
 import { injectMutation, injectQuery, QueryClient } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
-import { injectParams } from '@eam-js/utilities/inject';
+import { injectParam } from '@eam-js/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_POST_SLUG } from '../routes';
 
@@ -18,18 +18,18 @@ export class PostStore {
   private readonly postsApiService = inject(PostsApiService);
   private readonly postCommentsApiService = inject(PostCommentsApiService);
 
-  private readonly slug = injectParams(PATH_PARAM_POST_SLUG);
+  private readonly slug = injectParam<string>(PATH_PARAM_POST_SLUG);
 
   readonly post = injectQuery(() => ({
-    queryKey: POST_KEYS.post(this.slug()!),
-    queryFn: () => lastValueFrom(this.postsApiService.readOne(this.slug()!)),
+    queryKey: POST_KEYS.post(this.slug()),
+    queryFn: () => lastValueFrom(this.postsApiService.readOne(this.slug())),
   }));
 
   readonly comments = injectQuery(() => ({
-    queryKey: POST_COMMENTS_KEYS.post(this.slug()!),
+    queryKey: POST_COMMENTS_KEYS.post(this.slug()),
     queryFn: () =>
       lastValueFrom(
-        this.postCommentsApiService.read(this.slug()!, {
+        this.postCommentsApiService.read(this.slug(), {
           sort: ['created', 'DESC'],
         })
       ),
@@ -39,10 +39,10 @@ export class PostStore {
     mutationFn: (content: string) =>
       lastValueFrom(
         this.postCommentsApiService.create(
-          this.slug()!,
+          this.slug(),
           createPayload({
             businessType: 'post',
-            businessIdentifier: this.slug()!,
+            businessIdentifier: this.slug(),
             content,
           })
         )
@@ -52,7 +52,7 @@ export class PostStore {
         message: 'Comment created successfully',
       });
       this.queryClient.invalidateQueries({
-        queryKey: POST_COMMENTS_KEYS.post(this.slug()!),
+        queryKey: POST_COMMENTS_KEYS.post(this.slug()),
       });
     },
   }));

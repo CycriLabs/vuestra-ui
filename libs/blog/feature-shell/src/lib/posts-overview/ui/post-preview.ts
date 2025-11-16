@@ -20,7 +20,7 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
   template: `
     <mat-card>
       <mat-card-header>
-        <person-avatar-lazy [personId]="post().creator" />
+        <person-avatar-lazy mat-card-avatar [personId]="post().creator" />
 
         <mat-card-title>
           <a [routerLink]="[post().slug]"> {{ post().title }}</a>
@@ -44,6 +44,6 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PostPreviewComponent {
+export class PostPreview {
   readonly post = input.required<PostDto>();
 }

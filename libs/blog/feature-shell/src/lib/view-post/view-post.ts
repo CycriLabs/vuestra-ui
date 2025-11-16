@@ -1,18 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { NotificationComponent } from '@eam-js/components/notification';
-import { PostCardComponent } from './post-card/post-card.component';
-import { PostCommentsComponent } from './post-comments.component';
-import { PostHeaderComponent } from './post-header/post-header.component';
-import { PostStore } from './view-post.store';
+import { PostComments } from './post-comments';
+import { PostCard } from './ui/post-card';
+import { PostHeader } from './ui/post-header';
+import { PostStore } from './view-post-store';
 
 @Component({
   selector: 'view-post',
-  imports: [
-    NotificationComponent,
-    PostHeaderComponent,
-    PostCardComponent,
-    PostCommentsComponent,
-  ],
+  imports: [NotificationComponent, PostHeader, PostCard, PostComments],
   template: `
     @if (post.isPending()) {
       <span>Loading...</span>
@@ -32,7 +27,7 @@ import { PostStore } from './view-post.store';
   providers: [PostStore],
   host: { class: 'p-3 overflow-auto' },
 })
-export class ViewPostComponent {
+export class ViewPost {
   private readonly store = inject(PostStore);
 
   post = this.store.post;

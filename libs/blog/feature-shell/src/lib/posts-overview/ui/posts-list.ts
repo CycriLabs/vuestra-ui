@@ -6,7 +6,7 @@ import {
   ViewContainerComponent,
   ViewState,
 } from '@eam-js/components/view-container';
-import { PostPreviewComponent } from '../post-preview/post-preview.component';
+import { PostPreview } from './post-preview';
 
 @Component({
   selector: 'posts-list',
@@ -14,7 +14,7 @@ import { PostPreviewComponent } from '../post-preview/post-preview.component';
     NotificationComponent,
     SkeletonDirective,
     ViewContainerComponent,
-    PostPreviewComponent,
+    PostPreview,
   ],
   template: `
     <eamx-view-container
@@ -63,6 +63,6 @@ import { PostPreviewComponent } from '../post-preview/post-preview.component';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PostsListComponent {
+export class PostsList {
   readonly view = input.required<ViewState<PostDto[]>>();
 }

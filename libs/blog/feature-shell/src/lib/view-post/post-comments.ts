@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
 import { CommentItemList, CreateComment } from '@eam-js/comments/shared';
-import { PostStore } from './view-post.store';
+import { PostStore } from './view-post-store';
 
 @Component({
   selector: 'post-comments',
@@ -28,7 +28,7 @@ import { PostStore } from './view-post.store';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PostCommentsComponent {
+export class PostComments {
   private readonly store = inject(PostStore);
 
   protected readonly post = this.store.post;
