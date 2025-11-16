@@ -8,7 +8,7 @@ import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ViewContainerComponent } from '@eam-js/components/view-container';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { UserAvatar } from '@eam-js/users/ui';
+import { PersonAvatarLazy } from '@eam-js/persons/shared';
 import { ViewIssueStore } from '../view-issue-store';
 
 @Component({
@@ -21,7 +21,7 @@ import { ViewIssueStore } from '../view-issue-store';
     NotificationComponent,
     SkeletonDirective,
     ViewContainerComponent,
-    UserAvatar,
+    PersonAvatarLazy,
     CommentItemList,
     CreateComment,
   ],
@@ -56,25 +56,22 @@ import { ViewIssueStore } from '../view-issue-store';
             [viewTmp]="viewTmp"
           >
             <ng-template #viewTmp let-v="view">
-              @for (revision of v.data || []; track revision) {
-                <div class="grid grid-nogutter p-3">
-                  <div class="col-fixed">
-                    <user-avatar
-                      [user]="{ id: '', name: revision.revisionInfo.modifier }"
+              <div class="d-flex flex-column">
+                @for (revision of v.data || []; track revision) {
+                  <div class="d-flex gap-3 align-items-center p-2">
+                    <person-avatar-lazy
+                      [personId]="revision.revisionInfo.modifier"
                     />
-                  </div>
-                  <div class="col">
-                    <div>
-                      {{ revision.revisionInfo.modifier }}
+                    <div class="d-flex flex-column gap-1">
                       <eamx-date-time
                         class="text-muted"
                         [date]="revision.revisionInfo.timestamp"
                       />
+                      <span>{{ revision.revisionType }}</span>
                     </div>
-                    {{ revision.revisionType }}
                   </div>
-                </div>
-              }
+                }
+              </div>
             </ng-template>
 
             <ng-template #emptyTmp>
