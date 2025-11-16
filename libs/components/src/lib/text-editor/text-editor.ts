@@ -17,19 +17,19 @@ import { QuillEditorComponent } from 'ngx-quill';
     [placeholder]="placeholder()"
     [styles]="{ height: height() }"
   /> `,
-  styleUrls: ['./text-editor.component.scss'],
+  styleUrls: ['./text-editor.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {
       multi: true,
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => TextEditorComponent),
+      useExisting: forwardRef(() => TextEditor),
     },
   ],
   host: { class: 'eamx-text-editor' },
 })
-export class TextEditorComponent implements ControlValueAccessor {
+export class TextEditor implements ControlValueAccessor {
   private readonly quillEditor = viewChild.required(QuillEditorComponent);
 
   readonly height = input<string>('200px');
