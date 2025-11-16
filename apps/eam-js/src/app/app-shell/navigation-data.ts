@@ -24,7 +24,7 @@ export function createNavigationData(): Observable<NavigationData> {
         {
           title: 'settings',
           tooltip: 'sec-nav.tooltip-settings',
-          url: 'settings',
+          url: 'profile/settings',
           hidden: !user,
         },
       ],

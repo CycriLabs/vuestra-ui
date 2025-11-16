@@ -43,7 +43,7 @@ import { UserAvatar } from './user-avatar';
 
       <mat-divider />
 
-      <button mat-menu-item routerLink="settings">
+      <button mat-menu-item routerLink="profile/settings">
         <mat-icon>settings</mat-icon>
         <span>Settings</span>
       </button>

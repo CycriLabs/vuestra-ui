@@ -37,8 +37,8 @@ export const appRoutes: DataRoutes = [
     canActivate: [AuthGuard],
   },
   {
-    path: 'settings',
-    loadChildren: () => import('@eam-js/settings/feature-shell'),
+    path: 'profile',
+    loadChildren: () => import('@eam-js/users/feature-shell'),
     title: 'settings',
     canActivate: [AuthGuard],
   },
