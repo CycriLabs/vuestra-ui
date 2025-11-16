@@ -106,7 +106,7 @@ export class ProjectsOverview {
     this.store.setPage($event);
   }
 
-  onCreateProject($event: KeyboardEvent | MouseEvent) {
+  onCreateProject($event: Event) {
     if ($event.target instanceof HTMLInputElement) {
       return true;
     }

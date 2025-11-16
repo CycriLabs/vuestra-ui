@@ -4,7 +4,6 @@ import {
   CollectionDto,
   CollectionRequestDto,
   createOptions,
-  EntityRequestDto,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
@@ -55,7 +54,7 @@ export class ProjectIssuesApiService {
     businessId: string,
     options?: {
       context?: HttpContext;
-      collectionParams?: EntityRequestDto;
+      collectionParams?: CollectionRequestDto;
     }
   ): Observable<IssueDto> {
     return this.http.get<IssueDto>(

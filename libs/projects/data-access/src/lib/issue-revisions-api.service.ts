@@ -2,8 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
+  CollectionRequestDto,
   createOptions,
-  EntityRequestDto,
 } from '@eam-js/core/http';
 import { IssueRevisionDto, ProjectIssuesApi } from '@eam-js/projects/api';
 import { Observable } from 'rxjs';
@@ -21,7 +21,7 @@ export class IssueRevisionsApiService {
   read(
     projectSlug: string,
     businessId: string,
-    collectionParams?: EntityRequestDto
+    collectionParams?: CollectionRequestDto
   ): Observable<CollectionDto<IssueRevisionDto>> {
     return this.http.get<CollectionDto<IssueRevisionDto>>(
       this.api.queries.revisions(projectSlug, businessId),

@@ -60,7 +60,10 @@ export class ViewIssueStore {
           createPayload(payload)
         )
       ),
-    onSuccess: () => this.issueQuery.refetch(),
+    onSuccess: () => {
+      this.issueQuery.refetch();
+      this.issueActivity.refetch();
+    },
     onError: (error: HttpError) => {
       this.toastService.error({
         title: 'Update Issue',

@@ -3,14 +3,20 @@ import {
   Component,
   computed,
   input,
+  output,
 } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import {
   AttributeComponent,
   AttributeListComponent,
 } from '@eam-js/components/attribute-list';
+import { InteractiveEditor } from '@eam-js/components/text-editor';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { IssueDto, IssueTypeMapping } from '@eam-js/projects/api';
+import {
+  IssueDto,
+  IssueTypeMapping,
+  UpdateIssueDto,
+} from '@eam-js/projects/api';
 import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
 
 @Component({
@@ -20,6 +26,7 @@ import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
     TranslocoDirective,
     AttributeComponent,
     AttributeListComponent,
+    InteractiveEditor,
     IssuePriorityTag,
     IssueTypeIcon,
   ],
@@ -47,7 +54,10 @@ import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
             </eamx-attribute>
           </eamx-attribute-list>
 
-          <div [innerHTML]="issue().description"></div>
+          <eamx-interactive-editor
+            [content]="issue().description"
+            (edited)="onDescriptionUpdate($event)"
+          />
         </mat-card-content>
       </mat-card>
     </ng-container>
@@ -57,5 +67,11 @@ import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
 export class IssueDetails {
   readonly issue = input.required<IssueDto>();
 
+  readonly update = output<UpdateIssueDto>();
+
   readonly type = computed(() => IssueTypeMapping[this.issue().type] || '');
+
+  onDescriptionUpdate(description: string) {
+    this.update.emit({ description });
+  }
 }

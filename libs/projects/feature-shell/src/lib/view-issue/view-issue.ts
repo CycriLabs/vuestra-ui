@@ -15,6 +15,7 @@ import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PersonPicker } from '@eam-js/persons/shared';
+import { UpdateIssueDto } from '@eam-js/projects/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { IssueActivity } from './ui/issue-activity';
 import { IssueDetails } from './ui/issue-details';
@@ -73,7 +74,11 @@ import { ViewIssueStore } from './view-issue-store';
         @let issue = issueQuery.data();
         <div class="grid grid-nogutter p-3">
           <div class="col-9 pr-3">
-            <issue-details class="d-block mb-3" [issue]="issue" />
+            <issue-details
+              class="d-block mb-3"
+              [issue]="issue"
+              (update)="onIssueUpdate($event)"
+            />
 
             <issue-activity />
           </div>
@@ -139,6 +144,10 @@ export class ViewIssue {
 
   onUpdateAssignee({ id }: { id: string }) {
     this.store.updateIssueMutation.mutate({ payload: { assignee: id } });
+  }
+
+  onIssueUpdate(update: UpdateIssueDto) {
+    this.store.updateIssueMutation.mutate({ payload: update });
   }
 
   onDeleteIssue($event: Event): boolean {
