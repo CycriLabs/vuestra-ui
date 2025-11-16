@@ -5,9 +5,7 @@ export const routes = [
   {
     path: 'profiles',
     loadComponent: () =>
-      import('./view-profile/view-profile.component').then(
-        m => m.ViewProfileComponent
-      ),
+      import('./view-profile/view-profile').then(m => m.ViewProfile),
     title: 'Profile',
     canActivate: [AuthGuard],
   },

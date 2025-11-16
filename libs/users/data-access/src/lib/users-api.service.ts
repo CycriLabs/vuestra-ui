@@ -1,19 +1,21 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { UserDto } from '@eam-js/users/api';
+import { type PersonDto } from '@eam-js/persons/api';
+import { UserDto, UsersApi } from '@eam-js/users/api';
 import { Observable } from 'rxjs';
 
 export const USERS_KEYS = {
   all: () => ['users'] as const,
-  user: (id: string) => ['users', id] as const,
+  me: () => [USERS_KEYS.all(), 'me'] as const,
 };
 
 @Injectable({ providedIn: 'root' })
 export class UsersApiService {
   private readonly http = inject(HttpClient);
+  private readonly api = inject(UsersApi);
 
-  readById(id: string): Observable<UserDto> {
-    return this.http.get<UserDto>(`users/${id}`);
+  me(): Observable<PersonDto> {
+    return this.http.get<PersonDto>(this.api.queries.me());
   }
 
   update(id: string, body: Partial<UserDto>): Observable<UserDto> {

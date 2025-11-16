@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { HeadingModule } from '@eam-js/components/heading';
-import { UserAvatarInfo } from '@eam-js/users/ui';
-import { ViewProfileStore } from './view-profile.store';
+import { injectQuery } from '@eam-js/core/http';
+import { PersonAvatar } from '@eam-js/persons/shared';
+import { UsersRepository } from '@eam-js/users/data-access';
 
 @Component({
   selector: 'view-profile',
-  imports: [BreadcrumbComponent, HeadingModule, UserAvatarInfo],
+  imports: [BreadcrumbComponent, HeadingModule, PersonAvatar],
   template: `<eamx-heading>
       <eamx-heading-title>Profile</eamx-heading-title>
       <eamx-breadcrumb />
@@ -14,14 +15,13 @@ import { ViewProfileStore } from './view-profile.store';
 
     @if (user.isSuccess()) {
       <div class="d-flex p-3">
-        <user-avatar-info [user]="user.data()" />
+        <person-avatar showInfo [person]="user.data()" />
       </div>
     } `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [ViewProfileStore],
 })
-export class ViewProfileComponent {
-  private readonly store = inject(ViewProfileStore);
+export class ViewProfile {
+  private readonly repository = inject(UsersRepository);
 
-  user = this.store.user;
+  readonly user = injectQuery(() => this.repository.user());
 }
