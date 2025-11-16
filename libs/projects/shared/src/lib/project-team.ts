@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { AvatarGroupComponent } from '@eam-js/components/avatar-group';
-import { ApiErrorBox } from '@eam-js/components/notification';
+import { ApiErrorAvatar } from '@eam-js/components/notification';
 import { PopoverModule } from '@eam-js/components/popover';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { injectQuery } from '@eam-js/core/http';
@@ -20,7 +20,7 @@ import { lastValueFrom } from 'rxjs';
 @Component({
   selector: 'project-team',
   imports: [
-    ApiErrorBox,
+    ApiErrorAvatar,
     AvatarGroupComponent,
     AvatarComponent,
     PopoverModule,
@@ -37,7 +37,7 @@ import { lastValueFrom } from 'rxjs';
         <eamx-skeleton class="eamx-avatar border-0" size="28px" type="circle" />
       </eamx-avatar-group>
     } @else if (teamQuery.isError()) {
-      <eamx-api-error-box [query]="teamQuery" />
+      <eamx-api-error-avatar [query]="teamQuery" />
     } @else if (teamQuery.isSuccess()) {
       <eamx-avatar-group>
         @for (member of teamQuery.data().data; track member.id) {
