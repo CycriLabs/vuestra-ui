@@ -39,15 +39,6 @@ import {
     `
       .eamx-data-grid {
         height: 100%;
-
-        // Inerhit background color from parent element.
-        // This is important for tables in e.g. dialogs which may have a different
-        // background color compared to the global page background
-        .ag-root-wrapper,
-        .ag-header,
-        .ag-row-even:not(.ag-row-hover):not(.ag-row-selected) {
-          background-color: inherit;
-        }
       }
     `,
   ],
@@ -74,7 +65,9 @@ export class DataGridComponent<T> {
     }));
   });
 
-  protected theme = themeMaterial;
+  protected theme = themeMaterial
+    .withParams({ browserColorScheme: 'light' }, 'light')
+    .withParams({ browserColorScheme: 'dark' }, 'dark');
   private gridApi?: GridApi = undefined;
 
   onGridReady($event: GridReadyEvent) {

@@ -14,8 +14,12 @@ export class ThemeManagerService {
 
     if (theme.isDefault) {
       this.styleManager.removeStyle('theme');
+      // TODO: not the optimal place to set this
+      document.body.dataset['agThemeMode'] = 'light';
     } else {
       this.styleManager.setStyle('theme', `${theme.name}.css`);
+      // TODO: not the optimal place to set this
+      document.body.dataset['agThemeMode'] = theme.isDark ? 'dark' : 'light';
     }
   }
 }
