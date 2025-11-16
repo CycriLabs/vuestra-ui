@@ -12,7 +12,7 @@ import {
   ProjectIssuesApi,
   UpdateIssueDto,
 } from '@eam-js/projects/api';
-import { map, Observable } from 'rxjs';
+import { map, Observable, of } from 'rxjs';
 
 export const PROJECT_ISSUES_KEYS = {
   all: () => ['projectIssues'] as const,
@@ -81,6 +81,10 @@ export class ProjectIssuesApiService {
   }
 
   bulkDelete(issues: IssueDto[]): Observable<void> {
+    if (issues.length === 0) {
+      return of();
+    }
+
     // TODO: Adjust API to support bulk delete
     return this.http.delete<void>(
       this.api.commands.projectIssues(

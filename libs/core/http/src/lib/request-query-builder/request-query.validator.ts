@@ -100,7 +100,7 @@ export function validateParamOption(options: ParamsOptions, name: string) {
   if (option && option.disabled) {
     return;
   }
-  if (!isObject(option) || isNil(option.field) || isNil(option.type)) {
+  if (!isObject(option) || isNil(option?.field) || isNil(option?.type)) {
     throw new RequestQueryException(`Invalid param option in Crud`);
   }
 }

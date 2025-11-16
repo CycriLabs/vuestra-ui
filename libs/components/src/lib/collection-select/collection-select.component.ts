@@ -99,9 +99,8 @@ export class CollectionSelectComponent<T>
   readonly error = signal<string>('');
   optionControl = new UntypedFormControl();
 
-  private onChange: (value: unknown) => void = () => {
-    // TODO: implement
-  };
+  // TODO: implement
+  // private onChange: (value: unknown) => void = () => {};
   private formSubscription = Subscription.EMPTY;
   private loaderSubscription = Subscription.EMPTY;
 

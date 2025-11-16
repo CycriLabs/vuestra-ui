@@ -34,6 +34,10 @@ export class ResizeObserverDirective implements OnInit, OnDestroy {
   }
 
   private observe(entries: ResizeObserverEntry[]): void {
+    if (entries.length === 0) {
+      return;
+    }
+
     const rect = entries[0].contentRect;
 
     this.resized.emit({ rect });

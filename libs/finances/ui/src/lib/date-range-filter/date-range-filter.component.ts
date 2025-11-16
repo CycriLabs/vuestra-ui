@@ -55,7 +55,10 @@ export class DateRangeFilterComponent {
 
   constructor() {
     effect(() =>
-      this.rangeFormGroup.patchValue({ start: this.start(), end: this.end() })
+      this.rangeFormGroup.patchValue({
+        start: this.start(),
+        end: this.end(),
+      })
     );
   }
 }

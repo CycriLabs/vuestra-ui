@@ -51,7 +51,7 @@ export class AttachReceiptDialog {
   private readonly file = signal<File | null>(null);
 
   onFileInput(fileList: File[]) {
-    if (fileList?.length === 1) {
+    if (fileList?.length === 1 && fileList[0]) {
       this.file.set(fileList[0]);
     }
   }

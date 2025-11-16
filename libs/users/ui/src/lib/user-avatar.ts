@@ -36,6 +36,6 @@ export class UserAvatar {
   );
   readonly hasAvatar = computed(() => !!this.user().avatar);
   readonly label = computed(() =>
-    !this.hasAvatar() ? this.user().name?.[0].toUpperCase() : undefined
+    !this.hasAvatar() ? this.user().name?.[0]?.toUpperCase() : undefined
   );
 }

@@ -36,7 +36,7 @@ export function createAuthConfig(
 
     // The SPA's id. The SPA is registered with this id at the auth-server
     // clientId: 'server.code',
-    clientId: options.clientId,
+    clientId: options.clientId || 'eam-js',
 
     responseType: 'code',
 

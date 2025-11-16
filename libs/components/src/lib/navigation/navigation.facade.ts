@@ -13,6 +13,6 @@ export class NavigationFacade {
     () => this.navigationService.navigationViews()['SideNav'] || []
   );
   readonly currentSideNavNode = computed(
-    () => this.navigationService.currentNodes()['SideNav'] || {}
+    () => this.navigationService.currentNodes()['SideNav'] || { nodes: [] }
   );
 }

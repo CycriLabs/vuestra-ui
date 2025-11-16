@@ -39,7 +39,7 @@ export class NavigationService {
   ): Map<string, CurrentNodes> {
     const navMap = new Map<string, CurrentNodes>();
     Object.keys(navigation).forEach((view: string) =>
-      navigation[view].forEach((node: NavigationNode) =>
+      navigation[view]?.forEach((node: NavigationNode) =>
         this.walkNodes(view, navMap, node)
       )
     );

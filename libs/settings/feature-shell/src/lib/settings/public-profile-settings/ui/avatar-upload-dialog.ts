@@ -86,16 +86,15 @@ export class AvatarUploadDialog {
   }
 
   onUpload() {
-    if (this.file) {
+    const file = this.file;
+    if (file) {
       toObservable(this.authService.user)
         .pipe(
           first(),
           defined(),
-          switchMap(user =>
-            this.usersApiService.uploadAvatar(user?.id, this.file!)
-          )
+          switchMap(user => this.usersApiService.uploadAvatar(user?.id, file))
         )
-        .subscribe(user => {
+        .subscribe(() => {
           // TODO(Marc): must the user be reloaded here?!?
           // this.authService.user.set(user);
           this.dialogRef.close();

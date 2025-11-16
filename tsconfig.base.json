@@ -22,6 +22,10 @@
     "isolatedModules": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "allowUnreachableCode": false,
+    "noUncheckedSideEffectImports": true,
     "paths": {
       "@eam-js/attachments/api": ["libs/attachments/api/src/index.ts"],
       "@eam-js/attachments/data-access": [

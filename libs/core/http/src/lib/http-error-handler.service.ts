@@ -39,7 +39,11 @@ export class HttpErrorHandler {
     }
 
     const error = errResponse.error as HttpErrorResponseDetails;
-    if (Array.isArray(error.details) && error.details.length === 1) {
+    if (
+      Array.isArray(error.details) &&
+      error.details.length === 1 &&
+      error.details[0]
+    ) {
       return error.details[0].detail;
     } else if (Array.isArray(error.details) && error.details.length > 1) {
       return 'An error occurred. Please check the details.';
@@ -54,7 +58,11 @@ export class HttpErrorHandler {
     }
 
     const matches = /Exception: (.*)$/.exec(error.message);
-    return matches ? matches[matches.length - 1] : error.message;
+    const match =
+      matches && matches[matches.length - 1]
+        ? matches[matches.length - 1]
+        : null;
+    return match ? match : error.message;
   }
 
   private handleErrorCodes(error: HttpErrorResponse): string {

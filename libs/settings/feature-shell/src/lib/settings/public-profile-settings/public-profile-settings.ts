@@ -57,7 +57,7 @@ export class PublicProfileSettings {
         .update($event.id, $event)
         .pipe(indicate(loading => this.loading.set(loading)))
         .subscribe({
-          next: user => {
+          next: () => {
             // TODO(Marc):: must the user be reloaded here?!?
             // this.authFacade.updateUser(user)
           },
