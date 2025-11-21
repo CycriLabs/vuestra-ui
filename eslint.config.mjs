@@ -30,10 +30,18 @@ export default [
             {
               sourceTag: 'type:api',
               onlyDependOnLibsWithTags: ['type:lib', 'type:api'],
+              bannedExternalImports: [
+                '@jsverse/transloco',
+                '@tanstack/angular-query-experimental',
+              ],
             },
             {
               sourceTag: 'type:util',
               onlyDependOnLibsWithTags: ['type:lib', 'type:api', 'type:util'],
+              bannedExternalImports: [
+                '@jsverse/transloco',
+                '@tanstack/angular-query-experimental',
+              ],
             },
             {
               sourceTag: 'type:data-access',
@@ -43,6 +51,10 @@ export default [
                 'type:util',
                 'type:data-access',
               ],
+              bannedExternalImports: [
+                '@jsverse/transloco',
+                '@tanstack/angular-query-experimental',
+              ],
             },
             {
               sourceTag: 'type:ui',
@@ -51,6 +63,10 @@ export default [
                 'type:api',
                 'type:util',
                 'type:ui',
+              ],
+              bannedExternalImports: [
+                '@jsverse/transloco',
+                '@tanstack/angular-query-experimental',
               ],
             },
             {
@@ -63,6 +79,10 @@ export default [
                 'type:ui',
                 'type:shared-feature',
               ],
+              bannedExternalImports: [
+                '@jsverse/transloco',
+                '@tanstack/angular-query-experimental',
+              ],
             },
             {
               sourceTag: 'type:feature',
@@ -73,6 +93,10 @@ export default [
                 'type:data-access',
                 'type:ui',
                 'type:shared-feature',
+              ],
+              bannedExternalImports: [
+                '@jsverse/transloco',
+                '@tanstack/angular-query-experimental',
               ],
             },
             {
@@ -85,6 +109,10 @@ export default [
                 'type:ui',
                 'type:shared-feature',
                 'type:feature',
+              ],
+              bannedExternalImports: [
+                '@jsverse/transloco',
+                '@tanstack/angular-query-experimental',
               ],
             },
             {
