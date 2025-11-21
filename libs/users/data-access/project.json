@@ -7,11 +7,7 @@
   "tags": ["type:data-access"],
   "targets": {
     "test": {
-      "executor": "@nx/vite:test",
-      "outputs": ["{options.reportsDirectory}"],
-      "options": {
-        "reportsDirectory": "../../../coverage/libs/users/data-access"
-      }
+      "executor": "@nx/vite:test"
     },
     "lint": {
       "executor": "@nx/eslint:lint"

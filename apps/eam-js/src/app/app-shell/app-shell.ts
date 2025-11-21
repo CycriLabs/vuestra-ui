@@ -12,7 +12,6 @@ import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import {
   COMMAND_CLIENT,
   KbarButtonComponent,
@@ -21,10 +20,8 @@ import {
 } from '@eam-js/components/kbar';
 import { NavMenu, provideNavigation } from '@eam-js/components/navigation';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { AuthService } from '@eam-js/core/auth';
 import { WINDOW } from '@eam-js/core/common';
-import { LoggedInUserMenu } from '@eam-js/users/ui';
-import { truthy } from '@eam-js/utilities/rxjs';
+import { LoggedInUserMenu } from '@eam-js/users/shared';
 import { AppCommandBarLinksComponent } from './app-command-bar-links';
 import { CustomCommandClient } from './command-client';
 import { CustomNavigationClient } from './navigation-client';
@@ -72,17 +69,17 @@ const sideBySideWidth = 992;
           </ng-template>
         </eamx-kbar>
         <eamx-kbar-button />
-      } @placeholder {
+      } @placeholder (minimum 1s) {
         <eamx-skeleton class="mr-2" width="250px" />
       }
 
       <a mat-button routerLink="blog">Blog</a>
 
-      <logged-in-user-menu
-        [user]="user()"
-        (signIn)="onSignIn()"
-        (signOut)="onSignOut()"
-      />
+      @defer (prefetch on idle) {
+        <logged-in-user-menu />
+      } @placeholder (minimum 1s) {
+        <eamx-skeleton size="28px" type="circle" />
+      }
     </mat-toolbar>
 
     <mat-sidenav-container
@@ -125,8 +122,6 @@ const sideBySideWidth = 992;
 })
 export class AppShell implements OnInit {
   private readonly matIconRegistry = inject(MatIconRegistry);
-  private readonly confirmationService = inject(ConfirmationService);
-  private readonly authService = inject(AuthService);
   private readonly window = inject(WINDOW);
 
   protected readonly isSidenavOpen = inject(IS_SIDENAV_OPEN);
@@ -134,7 +129,6 @@ export class AppShell implements OnInit {
   protected readonly mode = computed(() =>
     this.isSideBySide() ? 'side' : 'over'
   );
-  protected readonly user = this.authService.user;
 
   ngOnInit() {
     this.resize(this.window.innerWidth);
@@ -155,19 +149,5 @@ export class AppShell implements OnInit {
 
   onToggleSidenav() {
     this.isSidenavOpen.set(!this.isSidenavOpen());
-  }
-
-  onSignIn() {
-    this.authService.signIn();
-  }
-
-  onSignOut() {
-    this.confirmationService
-      .open({
-        title: 'Sign Out',
-        message: 'Are you sure you want to sign out?',
-      })
-      .pipe(truthy())
-      .subscribe(() => this.authService.signOut());
   }
 }

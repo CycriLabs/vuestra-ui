@@ -1,4 +1,9 @@
 {
+  "profile": {
+    "viewProfile": "Profil",
+    "userError": "Für den angegebenen Benutzer ist kein Personenprofil verfügbar.",
+    "createPerson": "Personenprofil erstellen"
+  },
   "label": "Einstellungen",
   "goToYourPersonalProfile": "Gehe zu deinem persönlichen Profil",
   "publicProfile": "Öffentliches Profil",

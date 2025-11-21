@@ -13,6 +13,7 @@ export const routes = [
         lang => import(`../i18n/${lang}.json`)
       ),
     ],
+    canActivate: [AuthGuard],
     children: [
       {
         path: 'public-profile',
@@ -49,7 +50,13 @@ export const routes = [
     path: 'profiles',
     loadComponent: () =>
       import('./view-profile/view-profile').then(m => m.ViewProfile),
-    title: 'Profile',
+    providers: [
+      provideI18nFeatureScope(
+        'settings',
+        lang => import(`../i18n/${lang}.json`)
+      ),
+    ],
+    title: 'settings.profile.viewProfile',
     canActivate: [AuthGuard],
   },
   {
