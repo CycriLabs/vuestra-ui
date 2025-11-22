@@ -15,6 +15,7 @@ export class CustomCommandClient implements CommandClient {
 
   private readonly navigationNodes = computed(() =>
     this.calculateNavList([
+      ...this.navigationFacade.hiddenNavNodes(),
       ...this.navigationFacade.topNavNodes(),
       ...this.navigationFacade.sideNavNodes(),
     ])
@@ -61,7 +62,7 @@ export class CustomCommandClient implements CommandClient {
   private createSearchResult(node: NavigationNode): SearchResult {
     return {
       id: `${node.id || Math.random()}`,
-      type: 'navigation',
+      type: 'document_search',
       title: node.title || '',
       description: node.tooltip || '',
       url: node.url || '',

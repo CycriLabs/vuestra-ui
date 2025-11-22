@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
+import { MatButton } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-command-bar-links',
-  imports: [MatButtonModule],
+  imports: [RouterLink, MatButton],
   template: ` <div class="grid px-2 flex-grow-1 align-self-start">
     <div class="col-6 d-flex flex-column gap-1">
       <div class="text-uppercase text-muted text-small">Finances</div>
@@ -23,7 +24,10 @@ import { MatButtonModule } from '@angular/material/button';
     <div class="col-6 d-flex flex-column gap-1">
       <div class="text-uppercase text-muted text-small">Personal</div>
       <a mat-stroked-button routerLink="/users/profiles">Profile</a>
-      <a mat-stroked-button routerLink="/settings">Settings</a>
+      <a mat-stroked-button routerLink="/profile/settings">Settings</a>
+      <a mat-stroked-button routerLink="/profile/settings/appearance">
+        Appearance
+      </a>
     </div>
 
     <div class="col-6 d-flex flex-column gap-1">

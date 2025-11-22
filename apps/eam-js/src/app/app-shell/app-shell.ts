@@ -14,7 +14,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
 import {
   COMMAND_CLIENT,
-  KbarButtonComponent,
+  KbarButton,
   KbarComponent,
   Search,
 } from '@eam-js/components/kbar';
@@ -42,7 +42,7 @@ const sideBySideWidth = 992;
     MatSidenavModule,
     MatToolbarModule,
     KbarComponent,
-    KbarButtonComponent,
+    KbarButton,
     LoggedInUserMenu,
     NavMenu,
     SkeletonComponent,

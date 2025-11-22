@@ -9,6 +9,14 @@ export function createNavigationData(): Observable<NavigationData> {
 
   return toObservable(user).pipe(
     map(user => ({
+      HiddenNav: [
+        {
+          title: 'appearance',
+          tooltip: 'sec-nav.tooltip-settings-appearance',
+          url: 'profile/settings/appearance',
+          hidden: !user,
+        },
+      ],
       TopNav: [
         {
           title: 'blog',
