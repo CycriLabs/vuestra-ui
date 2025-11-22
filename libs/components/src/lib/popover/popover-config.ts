@@ -16,4 +16,6 @@ export class PopoverConfig<D = any> {
   height?: string = '';
   position?: ConnectionPositionPair[];
   disableClose?: boolean = false;
+  triggerMode?: 'click' | 'hover' = 'click';
+  hideDelay?: number = 100;
 }

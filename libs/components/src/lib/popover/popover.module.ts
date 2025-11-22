@@ -1,14 +1,14 @@
 import { OverlayModule } from '@angular/cdk/overlay';
 import { PortalModule } from '@angular/cdk/portal';
 import { NgModule } from '@angular/core';
-import { PopoverContainerComponent } from './popover-container.component';
-import { PopoverTriggerDirective } from './popover-trigger.directive';
+import { PopoverContainer } from './popover-container';
+import { PopoverTrigger } from './popover-trigger';
 import { PopoverService } from './popover.service';
 
 @NgModule({
   imports: [OverlayModule, PortalModule],
-  declarations: [PopoverContainerComponent, PopoverTriggerDirective],
+  declarations: [PopoverContainer, PopoverTrigger],
   providers: [PopoverService],
-  exports: [PopoverTriggerDirective],
+  exports: [PopoverTrigger],
 })
 export class PopoverModule {}

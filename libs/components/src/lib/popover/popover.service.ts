@@ -12,7 +12,7 @@ import {
 } from '@angular/cdk/portal';
 import { inject, Injectable, Injector, TemplateRef } from '@angular/core';
 import { PopoverConfig } from './popover-config';
-import { PopoverContainerComponent } from './popover-container.component';
+import { PopoverContainer } from './popover-container';
 import { PopoverRef } from './popover-ref';
 
 @Injectable()
@@ -95,7 +95,7 @@ export class PopoverService {
   private attachPopoverContainer(
     overlay: OverlayRef,
     config: PopoverConfig
-  ): PopoverContainerComponent {
+  ): PopoverContainer {
     const userInjector = config.injector || config.viewContainerRef?.injector;
     const injector = Injector.create({
       parent: userInjector || this.injector,
@@ -103,7 +103,7 @@ export class PopoverService {
     });
 
     const containerPortal = new ComponentPortal(
-      PopoverContainerComponent,
+      PopoverContainer,
       config.viewContainerRef,
       injector
     );
@@ -113,7 +113,7 @@ export class PopoverService {
 
   private attachPopoverContent<T, R>(
     componentOrTemplateRef: ComponentType<T> | TemplateRef<T>,
-    popoverContainer: PopoverContainerComponent,
+    popoverContainer: PopoverContainer,
     overlayRef: OverlayRef,
     config: PopoverConfig
   ): PopoverRef<T, R> {
@@ -125,10 +125,15 @@ export class PopoverService {
     const injector = this.createInjector(config, popoverRef, this.injector);
     if (componentOrTemplateRef instanceof TemplateRef) {
       popoverContainer.attachTemplatePortal(
-        new TemplatePortal<T>(componentOrTemplateRef, null!, <any>{
-          $implicit: config.data,
-          popoverRef,
-        })
+        new TemplatePortal<T>(
+          componentOrTemplateRef,
+          null!,
+          <any>{
+            $implicit: config.data,
+            popoverRef,
+          },
+          injector
+        )
       );
     } else {
       const contentRef = popoverContainer.attachComponentPortal<T>(
