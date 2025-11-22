@@ -59,7 +59,6 @@ export class Search {
     this.router.events
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-
         filter(event => event instanceof NavigationEnd)
       )
       .subscribe(() => this.updateSearchQuery(''));

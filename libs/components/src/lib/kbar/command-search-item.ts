@@ -8,7 +8,7 @@ import type { SearchResult } from './models';
     '[class.active]': 'isActive()',
   },
 })
-export class CommandSearchItemDirective implements Highlightable {
+export class CommandSearchItem implements Highlightable {
   readonly item = input<SearchResult | undefined>(undefined);
 
   private readonly elementRef = inject(ElementRef<HTMLLIElement>);

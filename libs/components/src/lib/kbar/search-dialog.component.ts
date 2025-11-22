@@ -7,29 +7,63 @@ import {
   ElementRef,
   inject,
   Injector,
+  input,
   output,
   signal,
   viewChild,
   viewChildren,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { WINDOW } from '@eam-js/core/common';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { fromEvent } from 'rxjs';
 import { ClickOutside } from '../click-outside';
 import { KbdComponent } from '../kbd/kbd.component';
-import { CommandSearchItemDirective } from './command-search-item.directive';
+import { CommandSearchItem } from './command-search-item';
 import { SearchResult } from './models';
 import { Search } from './search.service';
 
 @Component({
+  selector: 'search-item',
+  imports: [MatIcon, TranslocoDirective],
+  template: `
+    <a
+      *transloco="let t"
+      class="d-flex justify-content-between align-items-center gap-2"
+    >
+      <mat-icon>{{ result().type }}</mat-icon>
+
+      <div class="d-flex flex-column">
+        <span class="mat-body-strong mat-text-primary">
+          {{ t(result().title) }}
+        </span>
+        <span class="text-small text-muted">
+          {{ t(result().description) }}
+        </span>
+      </div>
+
+      <div class="flex-grow-1"></div>
+
+      <mat-icon>chevron_right</mat-icon>
+    </a>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SearchItem {
+  readonly result = input.required<SearchResult>();
+}
+
+@Component({
   selector: 'eamx-search-dialog',
   imports: [
+    MatIcon,
     ClickOutside,
     KbdComponent,
     TranslocoDirective,
-    CommandSearchItemDirective,
+    CommandSearchItem,
+    SearchItem,
   ],
   template: `
     <ng-container *transloco="let t">
@@ -44,21 +78,7 @@ import { Search } from './search.service';
               for="search-input"
               id="search-label"
             >
-              <svg
-                aria-hidden="true"
-                height="20"
-                viewBox="0 0 20 20"
-                width="20"
-              >
-                <path
-                  d="M14.386 14.386l4.0877 4.0877-4.0877-4.0877c-2.9418 2.9419-7.7115 2.9419-10.6533 0-2.9419-2.9418-2.9419-7.7115 0-10.6533 2.9418-2.9419 7.7115-2.9419 10.6533 0 2.9419 2.9418 2.9419 7.7115 0 10.6533z"
-                  fill="none"
-                  fill-rule="evenodd"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
+              <mat-icon>search</mat-icon>
             </label>
             <input
               #searchInput
@@ -71,6 +91,7 @@ import { Search } from './search.service';
               [value]="searchQuery()"
               (keyup)="updateSearchQuery(searchInput.value)"
             />
+
             <button
               class="d-flex border-0 clear-search-button"
               title="Clear the query"
@@ -78,14 +99,9 @@ import { Search } from './search.service';
               [class.d-none]="!searchQuery()"
               (click)="clearInput()"
             >
-              <svg style="height: 8px" viewBox="0 0 14 14">
-                <path
-                  d="M8.41,7l5.3-5.29A1,1,0,1,0,12.29.29L7,5.59,1.71.29A1,1,0,0,0,.29,1.71L5.59,7,.29,12.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0L7,8.41l5.29,5.3a1,1,0,0,0,1.42,0,1,1,0,0,0,0-1.42Z"
-                  fill="none"
-                  stroke="currentColor"
-                />
-              </svg>
+              <mat-icon>close_small</mat-icon>
             </button>
+
             <eamx-kbd class="d-flex" size="xs" (click)="onCloseDialog()">
               ESC
             </eamx-kbd>
@@ -97,50 +113,7 @@ import { Search } from './search.service';
                 <ul class="search-results">
                   @for (result of searchResults(); track result.id) {
                     <li class="p-2" commandSearchItem [item]="result">
-                      <a class="d-flex justify-content-between px-2">
-                        <div class="d-flex">
-                          <div class="mr-2" style="height: 24px">
-                            <svg
-                              class="d-block h-100"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              viewBox="0 0 24 24"
-                            >
-                              <path
-                                d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"
-                              />
-                              <polyline points="13 2 13 9 20 9" />
-                            </svg>
-                          </div>
-
-                          <div class="d-flex flex-column">
-                            <span class="mat-body-strong mat-text-primary">
-                              {{ t(result.title) }}
-                            </span>
-                            <span class="text-small text-muted">
-                              {{ t(result.description) }}
-                            </span>
-                          </div>
-                        </div>
-
-                        <div style="height: 24px">
-                          <svg
-                            class="d-block h-100"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                          >
-                            <polyline points="9 10 4 15 9 20" />
-                            <path d="M20 4v7a4 4 0 0 1-4 4H4" />
-                          </svg>
-                        </div>
-                      </a>
+                      <search-item [result]="result" />
                     </li>
                   }
                 </ul>
@@ -161,14 +134,14 @@ import { Search } from './search.service';
                     class="mb-3 text-muted"
                     fill="none"
                     stroke="currentColor"
-                    style="height: 40px"
                     viewBox="0 0 20 20"
+                    [style.height.px]="40"
                   >
                     <path
                       d="M15.5 4.8c2 3 1.7 7-1 9.7h0l4.3 4.3-4.3-4.3a7.8 7.8 0 01-9.8 1m-2.2-2.2A7.8 7.8 0 0113.2 2.4M2 18L18 2"
                     />
                   </svg>
-                  <h2 class="mat-h2">
+                  <h2 class="mat-h2 mat-text-default">
                     No results for <strong>“{{ searchQuery() }}“</strong>.
                   </h2>
                 </div>
@@ -213,13 +186,14 @@ import { Search } from './search.service';
     }
 
     .search-container {
-      background-color: var(--mat-sys-surface);
+      background-color: var(--mat-sys-background);
       border-radius: var(--mat-sys-corner-medium);
       box-shadow: var(--mat-sys-level3);
       width: 750px;
       max-width: 90vw;
 
       .search-bar {
+        color: var(--mat-sys-on-surface);
         min-height: 56px;
 
         input[type='search']::-webkit-search-cancel-button,
@@ -240,6 +214,7 @@ import { Search } from './search.service';
 
         .clear-search-button {
           background: none;
+          color: var(--mat-sys-on-surface);
           cursor: pointer;
         }
       }
@@ -258,11 +233,13 @@ import { Search } from './search.service';
         box-shadow:
           inset 1px 1px 2px hsla(230, 6%, 60%, 0.24),
           inset 2px 2px 8px hsla(230, 6%, 60%, 0.1);
-        background-color: rgba(245, 245, 250, 0.6);
+        background-color: var(--mat-sys-surface);
+        color: var(--mat-sys-on-surface);
       }
 
       .search-footer {
         border-top: 1px solid var(--mat-sys-outline-variant);
+        color: var(--mat-sys-on-background);
         font-size: 14px;
       }
     }
@@ -281,7 +258,7 @@ export class SearchDialogComponent {
     viewChild.required<ElementRef<HTMLDialogElement>>('searchDialog');
   private readonly searchInput =
     viewChild.required<ElementRef<HTMLInputElement>>('searchInput');
-  private readonly items = viewChildren(CommandSearchItemDirective);
+  private readonly items = viewChildren(CommandSearchItem);
 
   private readonly keyManager = new ActiveDescendantKeyManager(
     this.items,
