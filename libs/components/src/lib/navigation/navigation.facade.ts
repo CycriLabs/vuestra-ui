@@ -6,6 +6,9 @@ export class NavigationFacade {
   private readonly navigationService = inject(NavigationService);
 
   readonly loading = this.navigationService.loading;
+  readonly hiddenNavNodes = computed(
+    () => this.navigationService.navigationViews()['HiddenNav'] || []
+  );
   readonly topNavNodes = computed(
     () => this.navigationService.navigationViews()['TopNav'] || []
   );
