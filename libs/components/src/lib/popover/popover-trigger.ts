@@ -58,9 +58,7 @@ export class PopoverTrigger implements OnDestroy {
   private mouseoverTimer: any;
 
   ngOnDestroy() {
-    if (this.popoverRef) {
-      this.popoverRef.close();
-    }
+    this.closePopover();
   }
 
   handleClick(): void {
@@ -138,9 +136,20 @@ export class PopoverTrigger implements OnDestroy {
   }
 
   private closePopover(): void {
-    if (this.popoverRef) {
-      this.popoverRef = undefined;
+    if (this.mouseoverTimer) {
+      clearTimeout(this.mouseoverTimer);
+      this.mouseoverTimer = undefined;
     }
+
+    if (this.popoverRef) {
+      // create a local copy to first unset the global ref and then close it
+      // if we don't do ths, the ref.close() call would trigger another
+      // closePopover call causting an infinite loop (via afterClosed$ subscription)
+      const ref = this.popoverRef;
+      this.popoverRef = undefined;
+      ref.close();
+    }
+
     this.setIsPopoverOpen(false);
   }
 
