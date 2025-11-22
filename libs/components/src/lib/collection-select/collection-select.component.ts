@@ -5,6 +5,7 @@ import {
   contentChild,
   forwardRef,
   input,
+  model,
   OnDestroy,
   output,
   signal,
@@ -13,9 +14,9 @@ import {
 } from '@angular/core';
 import {
   ControlValueAccessor,
+  FormsModule,
   NG_VALUE_ACCESSOR,
   ReactiveFormsModule,
-  UntypedFormControl,
 } from '@angular/forms';
 import type { CollectionDto, CollectionRequestDto } from '@eam-js/core/http';
 import { indicate } from '@eam-js/utilities/rxjs';
@@ -48,7 +49,7 @@ export type DataLoader<T> = (
 
 @Component({
   selector: 'eamx-collection-select',
-  imports: [ReactiveFormsModule, SelectComponent],
+  imports: [FormsModule, ReactiveFormsModule, SelectComponent],
   template: `
     <eamx-select
       class="w-100"
@@ -59,6 +60,7 @@ export type DataLoader<T> = (
       [multiple]="multiple()"
       [optionsTemplate]="optionsTemplate()"
       [placeholder]="placeholder()"
+      [(ngModel)]="selected"
       (scrollToEnd)="onScrollToEnd($event)"
       (search)="onSearch($event)"
       (selectedItems)="onSelectedItems($event)"
@@ -70,14 +72,6 @@ export type DataLoader<T> = (
 export class CollectionSelectComponent<T>
   implements OnDestroy, ControlValueAccessor
 {
-  private readonly selectComponent = viewChild.required(SelectComponent);
-  protected readonly labelTemplate = contentChild(NgLabelTemplateDirective, {
-    read: TemplateRef,
-  });
-  protected readonly optionsTemplate = contentChild(NgOptionTemplateDirective, {
-    read: TemplateRef,
-  });
-
   readonly dataLoader = input<DataLoader<T>>(() => EMPTY_COLLECTION$);
   readonly placeholder = input('');
   readonly fixedPlaceholder = input(true, { transform: booleanAttribute });
@@ -89,30 +83,24 @@ export class CollectionSelectComponent<T>
   readonly noResultText = '';
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly focus = input(false, { transform: booleanAttribute });
-  readonly selected = input<T>();
+  readonly selected = model<T>();
 
-  // selectOption: Observable<T[] | null> = output<T[] | null>();
   readonly selectedItems = output<T[]>();
+
+  private readonly selectComponent = viewChild.required(SelectComponent);
+  protected readonly labelTemplate = contentChild(NgLabelTemplateDirective, {
+    read: TemplateRef,
+  });
+  protected readonly optionsTemplate = contentChild(NgOptionTemplateDirective, {
+    read: TemplateRef,
+  });
 
   readonly items = signal<T[]>([]);
   readonly loading = signal<boolean>(false);
   readonly error = signal<string>('');
-  optionControl = new UntypedFormControl();
 
-  // TODO: implement
-  // private onChange: (value: unknown) => void = () => {};
   private formSubscription = Subscription.EMPTY;
   private loaderSubscription = Subscription.EMPTY;
-
-  constructor() {
-    /* this.selectOption = this.optionControl.valueChanges.pipe(
-      filter(value => !!value),
-      map(value => (this.multiSelect ? value : [value]))
-    );
-    this.formSubscription = this.selectOption.subscribe(value =>
-      this.onChange(value)
-    );*/
-  }
 
   ngOnDestroy(): void {
     this.formSubscription.unsubscribe();
