@@ -13,8 +13,9 @@ import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
+import { injectQuery } from '@eam-js/core/http';
 import { PersonDto } from '@eam-js/persons/api';
-import { PersonsClient } from '@eam-js/persons/data-access';
+import { PersonsClient, PersonsRepository } from '@eam-js/persons/data-access';
 import { PersonAvatar, PersonAvatarModel } from './person-avatar';
 import { PersonAvatarLazy } from './person-avatar-lazy';
 
@@ -23,13 +24,17 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
   imports: [
     ClickOutside,
     CollectionSelectComponent,
-
     PersonAvatarLazy,
     PersonAvatar,
   ],
   template: `
-    @if (personId(); as personId) {
-      <person-avatar-lazy [personId]="personId" [showInfo]="showInfo()" />
+    @if (!selectMode() && personId(); as personId) {
+      <person-avatar-lazy
+        cardTrigger="hover"
+        [personId]="personId"
+        [showInfo]="showInfo()"
+        (click)="onSelectMode()"
+      />
     } @else if (!selectMode()) {
       <person-avatar
         class="cursor-pointer"
@@ -38,18 +43,16 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
         (click)="onSelectMode()"
       />
     } @else if (selectMode()) {
-      <div (clickOutside)="selectMode.set(false)">
-        <eamx-collection-select
-          bindLabel="email"
-          filterProperty="email"
-          orderByProperty="email"
-          [dataLoader]="personLoader"
-          [placeholder]="'Pick a person'"
-          (selectedItems)="onSelect($event)"
-        />
-
-        <div>Assign Person Component Placeholder</div>
-      </div>
+      <eamx-collection-select
+        bindLabel="email"
+        filterProperty="email"
+        orderByProperty="email"
+        [dataLoader]="personLoader"
+        [placeholder]="'Pick a person'"
+        [selected]="personQuery.data()"
+        (clickOutside)="selectMode.set(false)"
+        (selectedItems)="onSelect($event)"
+      />
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -61,6 +64,12 @@ export class PersonPicker {
   readonly selected = output<PersonDto>();
 
   private readonly client = inject(PersonsClient);
+  private readonly repository = inject(PersonsRepository);
+
+  protected readonly personQuery = injectQuery(() => ({
+    ...this.repository.person(this.personId()!),
+    enabled: !!this.personId(),
+  }));
 
   protected readonly unknown = computed<PersonAvatarModel>(() => ({
     // TODO: add translation support

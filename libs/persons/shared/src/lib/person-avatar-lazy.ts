@@ -40,7 +40,10 @@ import { PersonCard } from './person-card';
       <person-avatar
         class="cursor-pointer"
         size="m"
+        [eamxPopoverHideDelay]="1000"
+        [eamxPopoverShowDelay]="1000"
         [eamxPopoverTriggerFor]="personPopover"
+        [eamxPopoverTriggerMode]="cardTrigger()"
         [person]="personQuery.data()"
         [showInfo]="showInfo()"
       />
@@ -54,6 +57,7 @@ import { PersonCard } from './person-card';
 })
 export class PersonAvatarLazy {
   readonly personId = input.required<string>();
+  readonly cardTrigger = input<'hover' | 'click'>('click');
   readonly showInfo = input(false, { transform: booleanAttribute });
 
   private readonly repository = inject(PersonsRepository);
