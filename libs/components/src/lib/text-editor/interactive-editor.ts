@@ -24,6 +24,7 @@ import { TextEditor } from './text-editor';
       <form
         [formGroup]="group"
         (keydown.control.enter)="onSave()"
+        (keydown.escape)="onCancel()"
         (ngSubmit)="onSave()"
       >
         <eamx-text-editor formControlName="content" [height]="height()" />
