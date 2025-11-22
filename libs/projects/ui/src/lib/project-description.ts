@@ -1,23 +1,28 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  booleanAttribute,
   input,
+  output,
 } from '@angular/core';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
+import { InteractiveEditor } from '@eam-js/components/text-editor';
 
 @Component({
   selector: 'project-description',
-  imports: [SkeletonDirective],
+  imports: [InteractiveEditor],
   template: `
-    <div
-      *eamxSkeleton="loading(); width: 'rand'; repeat: 4; className: 'mb-1'"
-      [innerHTML]="description()"
-    ></div>
+    <eamx-interactive-editor
+      [content]="description()"
+      (edited)="onUpdate($event)"
+    />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectDescription {
   readonly description = input.required<string>();
-  readonly loading = input(false, { transform: booleanAttribute });
+
+  readonly update = output<string>();
+
+  onUpdate(updatedDescription: string) {
+    this.update.emit(updatedDescription);
+  }
 }

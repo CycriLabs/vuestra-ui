@@ -5,6 +5,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -104,7 +105,7 @@ export class ViewProject {
   protected readonly issuesQuery = this.store.issuesQuery;
 
   onDeleteProject($event: Event) {
-    if ($event.target instanceof HTMLInputElement) {
+    if (isTypingInForm($event)) {
       return true;
     }
 
@@ -118,7 +119,7 @@ export class ViewProject {
   }
 
   onCreateIssue($event: Event) {
-    if ($event.target instanceof HTMLInputElement) {
+    if (isTypingInForm($event)) {
       return true;
     }
 

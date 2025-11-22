@@ -79,6 +79,7 @@
     "creator": "Ersteller",
     "created": "Erstellt am",
     "updated": "Zuletzt aktualisiert",
+    "noProjectDescription": "Keine Projektbeschreibung vorhanden. Klicken Sie zum Bearbeiten.",
     "recentIssues": "Aktuelle Aufgaben",
     "noIssuesTitle": "Keine Aufgaben",
     "noIssuesDescription": "Es gibt keine Aufgaben für dieses Projekt."

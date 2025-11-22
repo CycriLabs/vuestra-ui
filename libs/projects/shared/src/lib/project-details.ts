@@ -42,8 +42,6 @@ import {
       </mat-card-header>
 
       <mat-card-content>
-        <project-description [description]="project().description || ''" />
-
         <div class="d-flex">
           <eamx-attribute-list class="w-50">
             <eamx-attribute [key]="t('manager')">
@@ -76,6 +74,12 @@ import {
           </eamx-attribute-list>
         </div>
       </mat-card-content>
+
+      <project-description
+        class="p-3"
+        [description]="project().description || t('noProjectDescription')"
+        (update)="onDescriptionUpdate($event)"
+      />
     </mat-card>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -93,6 +97,13 @@ export class ProjectDetails {
     this.updateProjectMutation.mutate({
       projectSlug: this.project().slug,
       payload: { manager: id },
+    });
+  }
+
+  onDescriptionUpdate(description: string) {
+    this.updateProjectMutation.mutate({
+      projectSlug: this.project().slug,
+      payload: { description },
     });
   }
 }

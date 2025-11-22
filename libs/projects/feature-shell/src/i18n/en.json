@@ -79,6 +79,7 @@
     "creator": "Creator",
     "created": "Created on",
     "updated": "Last updated",
+    "noProjectDescription": "No project description provided. Click to edit.",
     "recentIssues": "Recent Issues",
     "noIssuesTitle": "No Issues",
     "noIssuesDescription": "There are no issues for this project."
