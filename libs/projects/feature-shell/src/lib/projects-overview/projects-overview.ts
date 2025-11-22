@@ -11,6 +11,7 @@ import { MatIcon } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -107,7 +108,7 @@ export class ProjectsOverview {
   }
 
   onCreateProject($event: Event) {
-    if ($event.target instanceof HTMLInputElement) {
+    if (isTypingInForm($event)) {
       return true;
     }
 

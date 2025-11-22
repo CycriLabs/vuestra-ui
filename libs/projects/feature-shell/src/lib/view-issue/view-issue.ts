@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
 import {
@@ -144,6 +145,7 @@ import { ViewIssueStore } from './view-issue-store';
 export class ViewIssue {
   private readonly store = inject(ViewIssueStore);
   private readonly confirmationSvc = inject(ConfirmationService);
+  private readonly dialogService = inject(MatDialog);
 
   protected readonly issueQuery = this.store.issueQuery;
 
@@ -157,6 +159,10 @@ export class ViewIssue {
 
   onDeleteIssue($event: Event): boolean {
     if (isTypingInForm($event)) {
+      return true;
+    }
+
+    if (this.dialogService.openDialogs.length > 0) {
       return true;
     }
 

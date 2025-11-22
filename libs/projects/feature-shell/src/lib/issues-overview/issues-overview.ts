@@ -10,6 +10,7 @@ import {
   GridReadyEvent,
 } from '@eam-js/components/data-grid';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PersonAvatarGridCell } from '@eam-js/persons/shared';
 import { IssueDto } from '@eam-js/projects/api';
@@ -156,7 +157,7 @@ export class IssuesOverview {
   private gridApi?: GridApi = undefined;
 
   onDeleteIssue($event: Event) {
-    if ($event.target instanceof HTMLInputElement) {
+    if (isTypingInForm($event)) {
       return true;
     }
 
@@ -164,7 +165,7 @@ export class IssuesOverview {
   }
 
   onCreateIssue($event: Event) {
-    if ($event.target instanceof HTMLInputElement) {
+    if (isTypingInForm($event)) {
       return true;
     }
 
