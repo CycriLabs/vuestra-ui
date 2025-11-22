@@ -60,6 +60,14 @@ export const componentRoutes: DataRoutes = [
     title: 'Label',
   },
   {
+    path: 'popover',
+    loadComponent: () =>
+      import('../documentation/popover-docs/popover-docs').then(
+        m => m.PopoverDocs
+      ),
+    title: 'Popover',
+  },
+  {
     path: 'stat',
     loadComponent: () =>
       import('../documentation/stat-docs/stat-docs').then(m => m.StatDocs),
