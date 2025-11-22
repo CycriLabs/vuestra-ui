@@ -14,7 +14,7 @@ import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { PersonPicker } from '@eam-js/persons/shared';
+import { PersonAvatarLazy, PersonPicker } from '@eam-js/persons/shared';
 import { UpdateIssueDto } from '@eam-js/projects/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { IssueActivity } from './ui/issue-activity';
@@ -38,6 +38,7 @@ import { ViewIssueStore } from './view-issue-store';
     PersonPicker,
     IssueActivity,
     IssueDetails,
+    PersonAvatarLazy,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
@@ -98,7 +99,11 @@ import { ViewIssueStore } from './view-issue-store';
                     />
                   </eamx-attribute>
                   <eamx-attribute [key]="t('creator')">
-                    <person-picker showInfo="true" [personId]="issue.creator" />
+                    <person-avatar-lazy
+                      cardTrigger="hover"
+                      showInfo="true"
+                      [personId]="issue.creator"
+                    />
                   </eamx-attribute>
                 </eamx-attribute-list>
               </mat-card-content>

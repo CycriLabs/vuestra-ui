@@ -10,7 +10,7 @@ export interface ProjectDto {
   manager?: string;
   startDate?: string;
   dueDate?: string;
-  creator?: string;
+  creator: string;
   created: string;
   updated: string;
 }

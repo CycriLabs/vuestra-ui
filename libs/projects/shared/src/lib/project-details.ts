@@ -61,9 +61,11 @@ import {
 
           <eamx-attribute-list class="w-50">
             <eamx-attribute [key]="t('creator')">
-              @if (project().creator; as personId) {
-                <person-avatar-lazy showInfo="true" [personId]="personId" />
-              }
+              <person-avatar-lazy
+                cardTrigger="hover"
+                showInfo="true"
+                [personId]="project().creator"
+              />
             </eamx-attribute>
             <eamx-attribute [key]="t('created')">
               <eamx-date-time [date]="project().created" />
