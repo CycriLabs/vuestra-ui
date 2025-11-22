@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 
 export const USERS_KEYS = {
   all: () => ['users'] as const,
-  me: () => [USERS_KEYS.all(), 'me'] as const,
+  me: () => [...USERS_KEYS.all(), 'me'] as const,
 };
 
 @Injectable({ providedIn: 'root' })
