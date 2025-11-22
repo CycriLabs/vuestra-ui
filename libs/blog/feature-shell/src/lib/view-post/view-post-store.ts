@@ -23,6 +23,7 @@ export class PostStore {
   readonly post = injectQuery(() => ({
     queryKey: POST_KEYS.post(this.slug()),
     queryFn: () => lastValueFrom(this.postsApiService.readOne(this.slug())),
+    enabled: !!this.slug(),
   }));
 
   readonly comments = injectQuery(() => ({
@@ -33,6 +34,7 @@ export class PostStore {
           sort: ['created', 'DESC'],
         })
       ),
+    enabled: !!this.slug(),
   }));
 
   readonly commentMutation = injectMutation(() => ({
