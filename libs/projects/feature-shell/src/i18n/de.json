@@ -9,6 +9,11 @@
       "message": "Das Projekt wurde erfolgreich erstellt.",
       "errorTitle": "Projekt nicht erstellt"
     },
+    "projectUpdated": {
+      "title": "Projekt aktualisiert",
+      "message": "Das Projekt wurde erfolgreich aktualisiert.",
+      "errorTitle": "Projekt nicht aktualisiert"
+    },
     "deleteProject": {
       "title": "Projekt löschen",
       "message": "Sind Sie sicher, dass Sie das Projekt '{{project.title}}' löschen möchten?"

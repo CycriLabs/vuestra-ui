@@ -22,13 +22,10 @@ export class ProjectsRepository {
         payload: UpdateProjectDto;
       }) =>
         lastValueFrom(this.client.update(projectSlug, createPayload(payload))),
-      onSuccess: (result, variables) => {
+      onSuccess: (_, variables) => {
         this.toast.success({
-          title: 'persons.notifications.personCreated.title',
-          message: 'persons.notifications.personCreated.message',
-          params: {
-            person: result.data,
-          },
+          title: 'projects.notifications.projectUpdated.title',
+          message: 'projects.notifications.projectUpdated.message',
         });
         this.queryClient.invalidateQueries({
           queryKey: PROJECTS_KEYS.project(variables.projectSlug),
