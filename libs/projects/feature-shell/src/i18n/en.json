@@ -26,6 +26,11 @@
     "issueCreated": {
       "title": "Issue Created",
       "message": "The issue '{{issue.title}}' was created successfully."
+    },
+    "milestoneCreated": {
+      "title": "Milestone Created",
+      "message": "The milestone '{{milestone.version}}' was created successfully.",
+      "errorTitle": "Milestone Not Created"
     }
   },
   "createProjectDialog": {
@@ -47,6 +52,17 @@
     "title": "Title",
     "titleHint": "Concisely summarize the issue in one or two sentences.",
     "description": "Describe the issue in detail...",
+    "cancel": "Cancel",
+    "create": "Create"
+  },
+  "createMilestoneDialog": {
+    "dialogTitle": "Create New Milestone",
+    "project": "Project",
+    "version": "Enter the milestone title",
+    "versionHint": "Please enter a valid milestone title.",
+    "startDate": "Start Date",
+    "dueDate": "Due Date",
+    "description": "Describe the milestone...",
     "cancel": "Cancel",
     "create": "Create"
   },
@@ -83,6 +99,11 @@
     "recentIssues": "Recent Issues",
     "noIssuesTitle": "No Issues",
     "noIssuesDescription": "There are no issues for this project."
+  },
+  "secViewMilestones": {
+    "addMilestone": "Add Milestone",
+    "noMilestones": "No Milestones",
+    "noMilestonesDescription": "There are currently no milestones for this project."
   },
   "secIssuesOverview": {
     "issues": "Issue Overview",

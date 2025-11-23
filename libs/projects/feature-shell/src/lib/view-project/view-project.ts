@@ -3,14 +3,16 @@ import { MatButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
+import { MatTabsModule } from '@angular/material/tabs';
 import { RouterLink } from '@angular/router';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { ProjectDetails } from '@eam-js/projects/shared';
 import { ProjectIssues } from '@eam-js/projects/ui';
+import { ProjectDetails } from './project-details';
+import { ProjectMilestones } from './project-milestones';
 import { ViewProjectStore } from './view-project-store';
 
 @Component({
@@ -21,12 +23,14 @@ import { ViewProjectStore } from './view-project-store';
     MatCardModule,
     MatDialogModule,
     MatIcon,
+    MatTabsModule,
     TranslocoDirective,
     HeadingActionsPortalComponent,
     ApiErrorBox,
     SkeletonDirective,
     ProjectDetails,
     ProjectIssues,
+    ProjectMilestones,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewProject'">
@@ -65,13 +69,14 @@ import { ViewProjectStore } from './view-project-store';
 
       <div class="d-flex gap-3">
         <div class="flex-grow-2">
-          @if (projectQuery.isError()) {
-            <eamx-api-error-box [query]="projectQuery" />
-          } @else if (projectQuery.isLoading()) {
-            <div *eamxSkeleton="true; height: '200px'"></div>
-          } @else if (projectQuery.isSuccess()) {
-            <project-details [project]="projectQuery.data()" />
-          }
+          <mat-tab-group mat-stretch-tabs="false">
+            <mat-tab label="Details">
+              <project-details class="d-block p-2" />
+            </mat-tab>
+            <mat-tab label="Milestones">
+              <project-milestones class="d-block p-2" />
+            </mat-tab>
+          </mat-tab-group>
         </div>
 
         <div class="flex-grow-1">

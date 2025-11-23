@@ -1,25 +1,14 @@
-import { HttpContext } from '@angular/common/http';
 import { inject, Injector } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import {
-  injectMutation,
-  injectQuery,
-  REDIRECT_ON_404,
-} from '@eam-js/core/http';
+import { injectMutation, injectQuery } from '@eam-js/core/http';
 import { ProjectDto } from '@eam-js/projects/api';
-import {
-  PROJECT_ISSUES_KEYS,
-  ProjectIssuesApiService,
-  PROJECTS_KEYS,
-  ProjectsApiService,
-} from '@eam-js/projects/data-access';
+import { ProjectsRepository } from '@eam-js/projects/data-access';
 import { injectParam } from '@eam-js/utilities/inject';
 import { truthy } from '@eam-js/utilities/rxjs';
-import { lastValueFrom } from 'rxjs';
 import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
-import { ProjectsRepository } from '../projects-repository';
+import { CreateMilestoneDialog } from '../dialogs/create-milestone-dialog';
 import { PATH_PARAM_PROJECT_SLUG } from '../routes';
 
 export class ViewProjectStore {
@@ -27,32 +16,21 @@ export class ViewProjectStore {
   private readonly router = inject(Router);
   private readonly dialogService = inject(MatDialog);
   private readonly confirmationService = inject(ConfirmationService);
-  private readonly projectsApiService = inject(ProjectsApiService);
-  private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
   private readonly projectsRepository = inject(ProjectsRepository);
 
   private readonly projectSlug = injectParam<string>(PATH_PARAM_PROJECT_SLUG);
 
-  readonly projectQuery = injectQuery(() => ({
-    queryKey: PROJECTS_KEYS.project(this.projectSlug()),
-    queryFn: () =>
-      lastValueFrom(
-        this.projectsApiService.readOne(this.projectSlug(), {
-          context: new HttpContext().set(REDIRECT_ON_404, true),
-        })
-      ),
-  }));
+  readonly projectQuery = injectQuery(() =>
+    this.projectsRepository.project(this.projectSlug())
+  );
 
-  readonly issuesQuery = injectQuery(() => ({
-    queryKey: PROJECT_ISSUES_KEYS.issues(this.projectSlug()),
-    queryFn: () =>
-      lastValueFrom(
-        this.projectIssuesApiService.read(this.projectSlug(), {
-          $top: 5,
-          sort: ['created', 'DESC'],
-        })
-      ),
-  }));
+  readonly issuesQuery = injectQuery(() =>
+    this.projectsRepository.issues(this.projectSlug())
+  );
+
+  readonly milestonesQuery = injectQuery(() =>
+    this.projectsRepository.milestones(this.projectSlug())
+  );
 
   readonly deleteMutation = injectMutation(() =>
     this.projectsRepository.deleteProject()
@@ -92,5 +70,20 @@ export class ViewProjectStore {
       .afterClosed()
       .pipe(truthy())
       .subscribe(() => this.issuesQuery.refetch());
+  }
+
+  openCreateMilestoneDialog(project: ProjectDto) {
+    if (this.dialogService.openDialogs.length > 0) {
+      return;
+    }
+
+    this.dialogService
+      .open<CreateMilestoneDialog>(CreateMilestoneDialog, {
+        injector: this.injector,
+        data: { project },
+      })
+      .afterClosed()
+      .pipe(truthy())
+      .subscribe(() => this.milestonesQuery.refetch());
   }
 }

@@ -1,5 +1,6 @@
 export type { CreateBusinessIdentifierDefinitionDto } from './lib/create-business-identifier-definition';
 export type { CreateIssueDto } from './lib/create-issue';
+export type { CreateMilestoneDto } from './lib/create-milestone';
 export type {
   CreateProjectDto,
   CreateProjectPayloadDto,
@@ -9,11 +10,15 @@ export { IssuePriorityMapping, type IssuePriority } from './lib/issue-priority';
 export type { IssueRevisionDto } from './lib/issue-revision';
 export { IssueTypeMapping, type IssueType } from './lib/issue-type';
 export { IssuesApi } from './lib/issues-api';
+export type { MilestoneDto } from './lib/milestone';
+export { type MilestonesRequestParamDTO } from './lib/milestone-request-param';
 export type { ProjectDto } from './lib/project';
 export { ProjectIssuesApi } from './lib/project-issues-api';
+export { ProjectMilestonesApi } from './lib/project-milestones-api';
 export { type ProjectRequestParamDto } from './lib/project-request-param';
 export { ProjectStateMapping, type ProjectState } from './lib/project-state';
 export { ProjectTypeMapping, type ProjectType } from './lib/project-type';
 export { ProjectsApi } from './lib/projects-api';
 export { type UpdateIssueDto } from './lib/update-issue';
+export type { UpdateMilestoneDto } from './lib/update-milestone';
 export { type UpdateProjectDto } from './lib/update-project';
