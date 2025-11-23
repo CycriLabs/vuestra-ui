@@ -31,8 +31,10 @@ import {
   IssueTypeMapping,
   ProjectDto,
 } from '@eam-js/projects/api';
-import { ProjectsApiService } from '@eam-js/projects/data-access';
-import { ProjectsRepository } from '../projects-repository';
+import {
+  ProjectsApiService,
+  ProjectsRepository,
+} from '@eam-js/projects/data-access';
 
 export interface CreateIssueDialogData {
   project?: ProjectDto;

@@ -25,6 +25,7 @@ import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
 import { TextEditorComponent } from '@eam-js/components/text-editor';
+import { injectMutation } from '@eam-js/core/http';
 import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 import {
   CreateProjectPayloadDto,
@@ -32,7 +33,7 @@ import {
   ProjectType,
   ProjectTypeMapping,
 } from '@eam-js/projects/api';
-import { ProjectsOverviewStore } from '../projects-overview/projects-overview-store';
+import { ProjectsRepository } from '@eam-js/projects/data-access';
 
 @Component({
   selector: 'create-project-dialog',
@@ -119,8 +120,8 @@ import { ProjectsOverviewStore } from '../projects-overview/projects-overview-st
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateProjectDialog {
-  private readonly store = inject(ProjectsOverviewStore);
   private readonly dialogRef = inject(MatDialogRef);
+  private readonly projectsRepository = inject(ProjectsRepository);
 
   protected readonly formGroup = new FormGroup({
     project: new FormGroup({
@@ -150,9 +151,11 @@ export class CreateProjectDialog {
     }),
   });
 
-  protected readonly mutation = this.store.createProjectMutation;
-  protected readonly error = this.store.createProjectMutation.error;
-  protected readonly loading = this.store.createProjectMutation.isPending;
+  readonly mutation = injectMutation(() =>
+    this.projectsRepository.createProject()
+  );
+  protected readonly error = this.mutation.error;
+  protected readonly loading = this.mutation.isPending;
 
   protected readonly typeOptions = Object.entries(ProjectTypeMapping).map(
     ([value, label]) => ({ value, label: translate(label) })
