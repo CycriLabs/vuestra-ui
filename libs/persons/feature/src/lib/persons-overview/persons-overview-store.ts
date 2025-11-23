@@ -1,7 +1,11 @@
 import { computed, inject, Injector } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { composeMixins, Pagination } from '@eam-js/core/data-access';
-import { injectMutation, injectQuery } from '@eam-js/core/http';
+import {
+  injectMutation,
+  injectQuery,
+  keepPreviousData,
+} from '@eam-js/core/http';
 import { PersonsRepository } from '@eam-js/persons/data-access';
 import { CreatePersonDialog } from '../dialogs/create-person-dialog';
 
@@ -15,9 +19,10 @@ export class PersonsOverviewStore extends composeMixins(Pagination) {
     $skip: this.offset(),
   }));
 
-  readonly personsQuery = injectQuery(() =>
-    this.repository.persons(this.criteria())
-  );
+  readonly personsQuery = injectQuery(() => ({
+    ...this.repository.persons(this.criteria()),
+    placeholderData: keepPreviousData,
+  }));
 
   readonly createPersonMutation = injectMutation(() =>
     this.repository.createPerson()
