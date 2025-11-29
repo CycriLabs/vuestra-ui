@@ -36,8 +36,8 @@ import { TransactionsStore } from './transactions.store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <div class="d-flex gap-2">
-        <mat-form-field class="w-100">
+      <div class="flex gap-2">
+        <mat-form-field class="w-full">
           <mat-label>{{ t('sec-transactions.search-placeholder') }}</mat-label>
           <mat-icon matPrefix>search</mat-icon>
           <input matInput type="search" [formControl]="searchControl" />

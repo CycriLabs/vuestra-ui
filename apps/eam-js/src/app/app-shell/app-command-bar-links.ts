@@ -8,21 +8,20 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   imports: [RouterLink, MatButton, TranslocoDirective],
   template: `
     <ng-container *transloco="let t">
-      <div class="grid px-2 flex-grow-1 align-self-start">
-        <div class="col-6 d-flex flex-column gap-1">
-          <div class="text-uppercase text-muted text-small">
+      <div class="grid grid-cols-1 gap-2 p-2 lg:grid-cols-2">
+        <div class="flex flex-col gap-1">
+          <div class="text-muted text-small uppercase">
             {{ t('organizations') }}
           </div>
+
           <a mat-stroked-button routerLink="/organizations">
             {{ t('organization-administration') }}
           </a>
           <a mat-stroked-button routerLink="/organizations/persons">
             {{ t('employees') }}
           </a>
-        </div>
 
-        <div class="col-6 d-flex flex-column gap-1">
-          <div class="text-uppercase text-muted text-small">
+          <div class="text-muted text-small uppercase">
             {{ t('finances') }}
           </div>
           <a mat-stroked-button routerLink="/finances/dashboard">
@@ -36,16 +35,14 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           </a>
         </div>
 
-        <div class="col-6 d-flex flex-column gap-1">
-          <div class="text-uppercase text-muted text-small">
+        <div class="flex flex-col gap-1">
+          <div class="text-muted text-small uppercase">
             {{ t('projects') }}
           </div>
           <a mat-stroked-button routerLink="/projects">{{ t('overview') }}</a>
           <a mat-stroked-button routerLink="/issues">{{ t('issues') }}</a>
-        </div>
 
-        <div class="col-6 d-flex flex-column gap-1">
-          <div class="text-uppercase text-muted text-small">
+          <div class="text-muted text-small uppercase">
             {{ t('personal') }}
           </div>
           <a mat-stroked-button routerLink="/users/profiles">
@@ -57,10 +54,8 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           <a mat-stroked-button routerLink="/profile/settings/appearance">
             {{ t('appearance') }}
           </a>
-        </div>
 
-        <div class="col-6 d-flex flex-column gap-1">
-          <div class="text-uppercase text-muted text-small">
+          <div class="text-muted text-small uppercase">
             {{ t('about') }}
           </div>
           <a mat-stroked-button routerLink="/blog">{{ t('blog') }}</a>
@@ -69,6 +64,6 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'w-100 overflow-hidden overflow-y-auto' },
+  host: { class: 'w-full overflow-hidden overflow-y-auto' },
 })
-export class AppCommandBarLinksComponent {}
+export class AppCommandBarLinks {}

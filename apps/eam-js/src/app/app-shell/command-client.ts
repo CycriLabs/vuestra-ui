@@ -3,7 +3,7 @@ import {
   CommandClient,
   SearchParams,
   SearchResult,
-} from '@eam-js/components/kbar';
+} from '@eam-js/components/command-bar';
 import {
   NavigationFacade,
   NavigationNode,

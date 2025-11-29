@@ -72,7 +72,7 @@ import { AccountDetailsStore } from './account-details.store';
         </button>
       </eamx-heading-actions-portal>
 
-      <div class="d-flex mb-3 gap-2">
+      <div class="flex mb-3 gap-2">
         <div [style.width.px]="300">
           @if (accountsLoading()) {
             <account-card-mini-skeleton />
@@ -81,7 +81,7 @@ import { AccountDetailsStore } from './account-details.store';
           }
         </div>
 
-        <div class="flex-grow-1"></div>
+        <div class="grow"></div>
 
         <date-range-filter
           [end]="range().end"
@@ -91,7 +91,7 @@ import { AccountDetailsStore } from './account-details.store';
       </div>
 
       <mat-card appearance="outlined" class="mb-3">
-        <mat-card-content class="d-flex flex-column">
+        <mat-card-content class="flex flex-col">
           <eamc-chart
             eamxResizeObserver
             [config]="chartConfig()"
@@ -104,7 +104,7 @@ import { AccountDetailsStore } from './account-details.store';
       </mat-card>
 
       <mat-card appearance="outlined">
-        <mat-card-content class="d-flex flex-column">
+        <mat-card-content class="flex flex-col">
           <transaction-list
             [loading]="transactionsLoading()"
             [pageIndex]="pageIndex()"
@@ -126,7 +126,7 @@ import { AccountDetailsStore } from './account-details.store';
           -->
           @if (selectedTransaction()) {
             <transaction-details
-              class="d-block"
+              class="block"
               [accounts]="accounts()"
               [transaction]="selectedTransaction()!"
               [transactionUpdate]="transactionUpdater"

@@ -44,10 +44,10 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
       />
     </eamx-heading-actions-portal>
 
-    <div class="d-flex gap-2">
-      <div class="d-flex flex-column gap-2" [style.width.px]="300">
+    <div class="flex gap-2">
+      <div class="flex flex-col gap-2" [style.width.px]="300">
         <mat-card appearance="outlined">
-          <mat-card-content class="d-flex flex-column">
+          <mat-card-content class="flex flex-col">
             <eamc-chart
               eamxResizeObserver
               [config]="chartConfig()"
@@ -69,7 +69,7 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
         </eamx-stats>
       </div>
 
-      <div class="flex-grow-1">
+      <div class="grow">
         <mat-card appearance="outlined">
           <mat-card-header>
             <mat-card-title>Categories</mat-card-title>
@@ -82,7 +82,7 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
               text="You have not created or assigned any expense categories to your transactions yet."
               title="No categories found"
             >
-              <div class="d-flex gap-2" slot="actions">
+              <div class="flex gap-2" slot="actions">
                 <button mat-button (click)="onInitializeDefaultCategories()">
                   Use default categories
                 </button>

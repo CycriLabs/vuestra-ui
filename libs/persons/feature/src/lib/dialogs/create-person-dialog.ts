@@ -67,43 +67,45 @@ export interface CreatePersonDialogData {
         {{ t(mode() === 'CREATE' ? 'createTitle' : 'editTitle') }}
       </div>
 
-      <div class="d-flex flex-column gap-2 pt-2" mat-dialog-content>
-        @if (error(); as error) {
-          <eamx-api-error-box [mutation]="mutation" />
-        }
-
-        <eamx-select
-          bindValue="value"
-          formControlName="personType"
-          [items]="personTypeOptions"
-          [placeholder]="t('personType')"
-        />
-
-        <mat-form-field>
-          <mat-label>{{ t('firstName') }}</mat-label>
-          <input formControlName="firstName" matInput type="text" />
-          @if (isInvalid('firstName')) {
-            <mat-error>{{ t('firstNameError') }}</mat-error>
-          } @else {
-            <mat-hint> {{ t('firstNameHint') }} </mat-hint>
+      <div mat-dialog-content>
+        <div class="flex flex-col gap-2 pt-2">
+          @if (error(); as error) {
+            <eamx-api-error-box [mutation]="mutation" />
           }
-        </mat-form-field>
 
-        <mat-form-field>
-          <mat-label>{{ t('lastName') }}</mat-label>
-          <input formControlName="lastName" matInput type="text" />
-          <mat-hint> {{ t('lastNameHint') }} </mat-hint>
-        </mat-form-field>
+          <eamx-select
+            bindValue="value"
+            formControlName="personType"
+            [items]="personTypeOptions"
+            [placeholder]="t('personType')"
+          />
 
-        <mat-form-field>
-          <mat-label>{{ t('email') }}</mat-label>
-          <input formControlName="email" matInput type="email" />
-          @if (isInvalid('email')) {
-            <mat-error>{{ t('emailError') }}</mat-error>
-          } @else {
-            <mat-hint> {{ t('emailHint') }} </mat-hint>
-          }
-        </mat-form-field>
+          <mat-form-field>
+            <mat-label>{{ t('firstName') }}</mat-label>
+            <input formControlName="firstName" matInput type="text" />
+            @if (isInvalid('firstName')) {
+              <mat-error>{{ t('firstNameError') }}</mat-error>
+            } @else {
+              <mat-hint> {{ t('firstNameHint') }} </mat-hint>
+            }
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>{{ t('lastName') }}</mat-label>
+            <input formControlName="lastName" matInput type="text" />
+            <mat-hint> {{ t('lastNameHint') }} </mat-hint>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>{{ t('email') }}</mat-label>
+            <input formControlName="email" matInput type="email" />
+            @if (isInvalid('email')) {
+              <mat-error>{{ t('emailError') }}</mat-error>
+            } @else {
+              <mat-hint> {{ t('emailHint') }} </mat-hint>
+            }
+          </mat-form-field>
+        </div>
       </div>
 
       <div mat-dialog-actions>

@@ -40,14 +40,14 @@ export function humanReadableFileSize(
       [icon]="icon()"
       [image]="previewUrl()"
     />
-    <div class="d-flex flex-column">
+    <div class="flex flex-col">
       <span class="text-medium-strong"
         >{{ file().name }} ({{ fileSize() }})</span
       >
       <span class="text-small text-muted">{{ file().type }}</span>
     </div>
 
-    <div class="flex-grow-1"></div>
+    <div class="grow"></div>
 
     <button mat-icon-button (click)="remove.emit()">
       <eamx-icon>delete</eamx-icon>
@@ -62,7 +62,7 @@ export function humanReadableFileSize(
     `,
   ],
   host: {
-    class: 'd-flex align-items-center gap-2 p-2 rounded-3',
+    class: 'flex items-center gap-2 p-2 rounded-md',
   },
 })
 export class FileListItemComponent {
@@ -118,7 +118,7 @@ export class FileListComponent {
     >
       <input
         #fileInput
-        class="d-none"
+        class="hidden"
         type="file"
         [accept]="accept()"
         [attr.directory]="directory() || undefined"
@@ -134,7 +134,7 @@ export class FileListComponent {
     </div>
 
     <file-list
-      class="d-flex flex-column gap-2 my-2"
+      class="flex flex-col gap-2 my-2"
       [files]="files()"
       (remove)="onRemoveFile($event)"
     />

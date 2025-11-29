@@ -19,15 +19,15 @@ import { NavigationNode } from '../models';
     <ng-container *transloco="let t">
       @if (node().type === 'divider') {
         <div
-          class="d-flex align-items-center nav-menu-item pr-2 gap-2 mat-text-primary"
+          class="nav-menu-item flex! items-center pr-2 gap-2 mat-text-primary"
         >
           @if (node().icon) {
             <mat-icon>{{ node().icon }}</mat-icon>
           }
-          <span class="text-uppercase text-small-strong">
+          <span class="uppercase text-small-strong">
             {{ t(node().title!) }}
           </span>
-          <div class="flex-grow-1 h-px divider"></div>
+          <div class="grow h-px divider"></div>
         </div>
       } @else {
         @if (!node().children) {

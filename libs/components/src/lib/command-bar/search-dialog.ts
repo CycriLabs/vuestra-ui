@@ -29,13 +29,10 @@ import { Search } from './search.service';
   selector: 'search-item',
   imports: [MatIcon, TranslocoDirective],
   template: `
-    <a
-      *transloco="let t"
-      class="d-flex justify-content-between align-items-center gap-2"
-    >
+    <a *transloco="let t" class="flex justify-between items-center gap-2">
       <mat-icon>{{ result().type }}</mat-icon>
 
-      <div class="d-flex flex-column">
+      <div class="flex flex-col">
         <span class="mat-body-strong mat-text-primary">
           {{ t(result().title) }}
         </span>
@@ -44,7 +41,7 @@ import { Search } from './search.service';
         </span>
       </div>
 
-      <div class="flex-grow-1"></div>
+      <div class="grow"></div>
 
       <mat-icon>chevron_right</mat-icon>
     </a>
@@ -67,14 +64,14 @@ export class SearchItem {
   ],
   template: `
     <ng-container *transloco="let t">
-      <dialog #searchDialog class="h-100">
+      <dialog #searchDialog class="h-full m-auto p-8">
         <div
-          class="d-flex flex-column h-100 search-container"
+          class="flex flex-col h-full search-container"
           (clickOutside)="onCloseDialog()"
         >
-          <div class="d-flex align-items-center px-3 gap-2 search-bar">
+          <div class="flex items-center px-3 gap-2 search-bar">
             <label
-              class="d-flex align-items-center"
+              class="flex items-center"
               for="search-input"
               id="search-label"
             >
@@ -83,7 +80,7 @@ export class SearchItem {
             <input
               #searchInput
               autocomplete="off"
-              class="flex-grow-1 h-100 search-input"
+              class="grow h-full search-input"
               id="search-input"
               maxlength="64"
               placeholder="What are you looking for?"
@@ -93,23 +90,23 @@ export class SearchItem {
             />
 
             <button
-              class="d-flex border-0 clear-search-button"
+              class="flex border-0 clear-search-button"
               title="Clear the query"
               type="reset"
-              [class.d-none]="!searchQuery()"
+              [class.hidden]="!searchQuery()"
               (click)="clearInput()"
             >
               <mat-icon>close_small</mat-icon>
             </button>
 
-            <eamx-kbd class="d-flex" size="xs" (click)="onCloseDialog()">
+            <eamx-kbd class="flex" size="xs" (click)="onCloseDialog()">
               ESC
             </eamx-kbd>
           </div>
 
-          <div class="d-flex flex-grow-1 overflow-hidden">
+          <div class="flex grow overflow-hidden">
             @if (searchResults() && searchResults()!.length > 0) {
-              <div class="position-relative overflow-y-auto w-50">
+              <div class="overflow-y-auto w-1/2">
                 <ul class="search-results">
                   @for (result of searchResults(); track result.id) {
                     <li class="p-2" commandSearchItem [item]="result">
@@ -118,18 +115,14 @@ export class SearchItem {
                   }
                 </ul>
               </div>
-              <div
-                class="position-relative overflow-y-auto w-50 preview-panel p-2"
-              >
+              <div class="overflow-y-auto w-1/2 preview-panel p-2">
                 {{ t(selectedItem()?.description ?? '') }}
               </div>
             } @else {
               @if (searchResults() === undefined) {
                 <ng-content />
               } @else if (searchResults()?.length === 0) {
-                <div
-                  class="d-flex flex-column justify-content-center text-center flex-grow-1 p-3"
-                >
+                <div class="flex flex-col justify-center text-center grow p-3">
                   <svg
                     class="mb-3 text-muted"
                     fill="none"
@@ -149,23 +142,21 @@ export class SearchItem {
             }
           </div>
 
-          <footer
-            class="d-flex align-items-center p-3 gap-3 border-top-1 search-footer"
-          >
-            <div class="d-flex align-items-center gap-1">
+          <footer class="flex items-center p-3 gap-3 search-footer">
+            <div class="flex items-center gap-1">
               <eamx-kbd size="sm">↵</eamx-kbd>
               <span>to select</span>
             </div>
 
-            <div class="d-flex align-items-center gap-1">
-              <div class="d-flex">
+            <div class="flex items-center gap-1">
+              <div class="flex">
                 <eamx-kbd class="mr-1" size="sm">↓</eamx-kbd>
                 <eamx-kbd size="sm">↑</eamx-kbd>
               </div>
               <span>to navigate</span>
             </div>
 
-            <div class="d-flex align-items-center gap-1">
+            <div class="flex items-center gap-1">
               <eamx-kbd size="sm">ESC</eamx-kbd>
               <span>to close</span>
             </div>
@@ -246,7 +237,7 @@ export class SearchItem {
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SearchDialogComponent {
+export class SearchDialog {
   readonly closeDialog = output();
 
   private readonly window = inject(WINDOW);

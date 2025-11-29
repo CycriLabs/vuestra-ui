@@ -8,7 +8,7 @@ import { TransactionsStore } from './transactions.store';
   selector: 'transactions-filter-panel',
   imports: [DateRangeFilterComponent, TransactionCategorySelector],
   template: `
-    <div class="d-flex flex-column h-100">
+    <div class="flex flex-col h-full">
       <transaction-category-selector
         formControlName="category"
         (selectionChanged)="onCategorySelect($event)"

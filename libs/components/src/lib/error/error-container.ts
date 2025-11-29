@@ -16,7 +16,7 @@ import { ApplicationError } from '@eam-js/core/common';
   imports: [DatePipe, MatButton, MatIconButton, MatIcon],
   template: `
     @if (errors().length) {
-      <div class="d-flex align-items-center">
+      <div class="flex items-center">
         <button
           data-testid="previous-error-button"
           mat-icon-button
@@ -45,7 +45,7 @@ import { ApplicationError } from '@eam-js/core/common';
         </span>
       </div>
 
-      <div class="d-flex flex-column" data-testid="error-details">
+      <div class="flex flex-col" data-testid="error-details">
         <p class="text-strong">{{ error().message }}</p>
 
         <pre class="overflow-auto">{{ error().error.stack }}</pre>

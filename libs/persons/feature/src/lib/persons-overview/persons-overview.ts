@@ -34,7 +34,7 @@ import { PersonsOverviewStore } from './persons-overview-store';
 
       @if (personsQuery.isSuccess()) {
         @for (person of personsQuery.data().data; track person.id) {
-          <a class="d-block" [routerLink]="[person.id]">
+          <a class="block" [routerLink]="[person.id]">
             {{ person.firstName }} {{ person.lastName }}
           </a>
         }

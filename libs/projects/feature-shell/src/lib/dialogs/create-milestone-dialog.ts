@@ -52,41 +52,43 @@ export interface CreateMilestoneDialogData {
     >
       <div mat-dialog-title>{{ t('dialogTitle') }}</div>
 
-      <div class="d-flex flex-column gap-2 pt-2" mat-dialog-content>
-        @if (error(); as error) {
-          <eamx-api-error-box [mutation]="mutation" />
-        }
+      <div mat-dialog-content>
+        <div class="flex flex-col gap-2 pt-2">
+          @if (error(); as error) {
+            <eamx-api-error-box [mutation]="mutation" />
+          }
 
-        <eamx-select
-          bindLabel="title"
-          filterProperty="title"
-          formControlName="project"
-          [disabled]="true"
-          [placeholder]="t('project')"
-        />
+          <eamx-select
+            bindLabel="title"
+            filterProperty="title"
+            formControlName="project"
+            [disabled]="true"
+            [placeholder]="t('project')"
+          />
 
-        <mat-form-field class="w-100">
-          <mat-label>{{ t('version') }}</mat-label>
-          <input formControlName="version" matInput type="text" />
-          <mat-hint>
-            <strong> {{ t('versionHint') }} </strong>
-          </mat-hint>
-        </mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>{{ t('version') }}</mat-label>
+            <input formControlName="version" matInput type="text" />
+            <mat-hint>
+              <strong> {{ t('versionHint') }} </strong>
+            </mat-hint>
+          </mat-form-field>
 
-        <mat-form-field class="w-100">
-          <mat-label>{{ t('startDate') }}</mat-label>
-          <input formControlName="startDate" matInput type="date" />
-        </mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>{{ t('startDate') }}</mat-label>
+            <input formControlName="startDate" matInput type="date" />
+          </mat-form-field>
 
-        <mat-form-field class="w-100">
-          <mat-label>{{ t('dueDate') }}</mat-label>
-          <input formControlName="dueDate" matInput type="date" />
-        </mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>{{ t('dueDate') }}</mat-label>
+            <input formControlName="dueDate" matInput type="date" />
+          </mat-form-field>
 
-        <eamx-text-editor
-          formControlName="description"
-          [placeholder]="t('description')"
-        />
+          <eamx-text-editor
+            formControlName="description"
+            [placeholder]="t('description')"
+          />
+        </div>
       </div>
 
       <div mat-dialog-actions>

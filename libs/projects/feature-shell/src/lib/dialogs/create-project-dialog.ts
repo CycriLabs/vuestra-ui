@@ -61,42 +61,44 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
     >
       <div mat-dialog-title>{{ t('dialogTitle') }}</div>
 
-      <div class="d-flex flex-column gap-2 pt-2" mat-dialog-content>
-        @if (error(); as error) {
-          <eamx-api-error-box [mutation]="mutation" />
-        }
+      <div mat-dialog-content>
+        <div class="flex flex-col gap-2 pt-2">
+          @if (error(); as error) {
+            <eamx-api-error-box [mutation]="mutation" />
+          }
 
-        <div formGroupName="project">
-          <mat-form-field class="w-100">
-            <mat-label>{{ t('title') }}</mat-label>
-            <input formControlName="title" matInput type="text" />
-            @if (isInvalid('title')) {
-              <mat-error>{{ t('titleError') }}</mat-error>
-            } @else {
-              <mat-hint> {{ t('titleHint') }} </mat-hint>
-            }
-          </mat-form-field>
-        </div>
+          <div formGroupName="project">
+            <mat-form-field class="w-full">
+              <mat-label>{{ t('title') }}</mat-label>
+              <input formControlName="title" matInput type="text" />
+              @if (isInvalid('title')) {
+                <mat-error>{{ t('titleError') }}</mat-error>
+              } @else {
+                <mat-hint> {{ t('titleHint') }} </mat-hint>
+              }
+            </mat-form-field>
+          </div>
 
-        <div formGroupName="identifierDefinition">
-          <mat-form-field class="w-100">
-            <mat-label>{{ t('pattern') }}</mat-label>
-            <input formControlName="pattern" matInput type="text" />
-          </mat-form-field>
-        </div>
+          <div formGroupName="identifierDefinition">
+            <mat-form-field class="w-full">
+              <mat-label>{{ t('pattern') }}</mat-label>
+              <input formControlName="pattern" matInput type="text" />
+            </mat-form-field>
+          </div>
 
-        <div formGroupName="project">
-          <eamx-select
-            bindValue="value"
-            formControlName="type"
-            [items]="typeOptions"
-            [placeholder]="t('type')"
-          />
+          <div formGroupName="project">
+            <eamx-select
+              bindValue="value"
+              formControlName="type"
+              [items]="typeOptions"
+              [placeholder]="t('type')"
+            />
 
-          <eamx-text-editor
-            formControlName="description"
-            [placeholder]="t('description')"
-          />
+            <eamx-text-editor
+              formControlName="description"
+              [placeholder]="t('description')"
+            />
+          </div>
         </div>
       </div>
 

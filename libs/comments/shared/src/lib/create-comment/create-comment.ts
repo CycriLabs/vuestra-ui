@@ -27,7 +27,7 @@ import { CreateMutationResult } from '@eam-js/core/http';
       <eamx-api-error-box class="mb-3" [mutation]="mutation()" />
     }
 
-    <mat-form-field class="w-100">
+    <mat-form-field class="w-full">
       <textarea
         #content
         matInput

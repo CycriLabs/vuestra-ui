@@ -8,7 +8,7 @@ import { AutofocusDirective } from '@eam-js/components/autofocus';
   selector: 'project-search',
   imports: [FormsModule, MatFormField, MatInput, AutofocusDirective],
   template: `
-    <mat-form-field class="w-100">
+    <mat-form-field class="w-full">
       <input
         eamxAutofocus
         matInput

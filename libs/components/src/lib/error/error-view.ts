@@ -16,12 +16,12 @@ import { ErrorContainer } from './error-container';
     </p>
 
     <eamx-error-container
-      class="d-block mb-3"
+      class="mb-3 block"
       [errors]="errors()"
       (clearAll)="onClearAll()"
     />
 
-    <div class="d-flex gap-3">
+    <div class="flex gap-3">
       <a mat-raised-button routerLink="/">Take Me Home</a>
       <button mat-stroked-button (click)="onGoBack()">Take Me Back</button>
     </div>

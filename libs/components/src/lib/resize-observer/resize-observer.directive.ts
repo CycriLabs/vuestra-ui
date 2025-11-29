@@ -11,9 +11,7 @@ export interface ResizedEvent {
   rect: DOMRectReadOnly;
 }
 
-@Directive({
-  selector: '[eamxResizeObserver]',
-})
+@Directive({ selector: '[eamxResizeObserver]' })
 export class ResizeObserverDirective implements OnInit, OnDestroy {
   readonly element = inject(ElementRef);
 

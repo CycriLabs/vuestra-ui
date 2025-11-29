@@ -75,7 +75,7 @@ export interface ScrollToEndEvent {
       multi: true,
     },
   ],
-  host: { class: 'd-block' },
+  host: { class: 'block' },
 })
 export class SelectComponent<T> implements ControlValueAccessor {
   private readonly injector = inject(Injector);

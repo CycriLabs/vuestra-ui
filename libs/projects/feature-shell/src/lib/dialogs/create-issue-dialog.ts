@@ -66,46 +66,48 @@ export interface CreateIssueDialogData {
     >
       <div mat-dialog-title>{{ t('dialogTitle') }}</div>
 
-      <div class="d-flex flex-column gap-2 pt-2" mat-dialog-content>
-        @if (error(); as error) {
-          <eamx-api-error-box [mutation]="mutation" />
-        }
+      <div mat-dialog-content>
+        <div class="flex flex-col gap-2 pt-2">
+          @if (error(); as error) {
+            <eamx-api-error-box [mutation]="mutation" />
+          }
 
-        <eamx-collection-select
-          bindLabel="title"
-          filterProperty="title"
-          formControlName="project"
-          orderByProperty="title"
-          [dataLoader]="projectLoader"
-          [placeholder]="t('project')"
-        />
+          <eamx-collection-select
+            bindLabel="title"
+            filterProperty="title"
+            formControlName="project"
+            orderByProperty="title"
+            [dataLoader]="projectLoader"
+            [placeholder]="t('project')"
+          />
 
-        <eamx-select
-          bindValue="value"
-          formControlName="type"
-          [items]="typeOptions"
-          [placeholder]="t('type')"
-        />
+          <eamx-select
+            bindValue="value"
+            formControlName="type"
+            [items]="typeOptions"
+            [placeholder]="t('type')"
+          />
 
-        <eamx-select
-          bindValue="value"
-          formControlName="priority"
-          [items]="priorityOptions"
-          [placeholder]="t('priority')"
-        />
+          <eamx-select
+            bindValue="value"
+            formControlName="priority"
+            [items]="priorityOptions"
+            [placeholder]="t('priority')"
+          />
 
-        <mat-form-field class="w-100">
-          <mat-label>{{ t('title') }}</mat-label>
-          <input formControlName="title" matInput type="text" />
-          <mat-hint>
-            <strong> {{ t('titleHint') }} </strong>
-          </mat-hint>
-        </mat-form-field>
+          <mat-form-field class="w-full">
+            <mat-label>{{ t('title') }}</mat-label>
+            <input formControlName="title" matInput type="text" />
+            <mat-hint>
+              <strong> {{ t('titleHint') }} </strong>
+            </mat-hint>
+          </mat-form-field>
 
-        <eamx-text-editor
-          formControlName="description"
-          [placeholder]="t('description')"
-        />
+          <eamx-text-editor
+            formControlName="description"
+            [placeholder]="t('description')"
+          />
+        </div>
       </div>
 
       <div mat-dialog-actions>

@@ -52,7 +52,7 @@ export type DataLoader<T> = (
   imports: [FormsModule, ReactiveFormsModule, SelectComponent],
   template: `
     <eamx-select
-      class="w-100"
+      class="w-full"
       [bindLabel]="bindLabel()"
       [fixedPlaceholder]="fixedPlaceholder()"
       [items]="items()"

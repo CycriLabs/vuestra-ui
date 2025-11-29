@@ -1,7 +1,0 @@
-// based on https://github.com/twbs/bootstrap/blob/main/scss/bootstrap-utilities.scss
-@use './lib/mixins/utilities' as mixin-util;
-@use './lib/utilities';
-
-@each $key, $utility in utilities.$utilities {
-  @include mixin-util.generate-utility($utility, null);
-}

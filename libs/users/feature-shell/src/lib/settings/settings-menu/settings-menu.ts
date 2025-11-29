@@ -10,11 +10,11 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   template: `
     <ng-container *transloco="let t; prefix: 'settings.menu'">
       <mat-list>
-        <div class="d-flex align-items-center gap-2" mat-subheader>
-          <span class="text-uppercase text-small-strong">
+        <div class="flex items-center gap-2" mat-subheader>
+          <span class="uppercase text-small-strong">
             {{ t('general') }}
           </span>
-          <div class="w-100 h-px divider"></div>
+          <div class="w-full h-px divider"></div>
         </div>
 
         <mat-list-item>
@@ -36,11 +36,11 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           </a>
         </mat-list-item>
 
-        <div class="d-flex align-items-center gap-2" mat-subheader>
-          <span class="text-uppercase text-small-strong">
+        <div class="flex items-center gap-2" mat-subheader>
+          <span class="uppercase text-small-strong">
             {{ t('access') }}
           </span>
-          <div class="w-100 h-px divider"></div>
+          <div class="w-full h-px divider"></div>
         </div>
 
         <mat-list-item>

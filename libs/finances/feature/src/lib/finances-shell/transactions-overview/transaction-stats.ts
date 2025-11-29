@@ -1,39 +1,17 @@
 import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
+import { Stat, Stats } from '@eam-js/components/stat';
 
 @Component({
   selector: 'transaction-stats',
-  imports: [CurrencyPipe, MatCardModule],
+  imports: [CurrencyPipe, MatCardModule, Stats, Stat],
   template: `
-    <div class="grid grid-nogutter gap-2 mb-2">
-      <div class="col">
-        <mat-card appearance="outlined">
-          <mat-card-content class="d-flex flex-column">
-            <span class="text-muted text-small">Transactions</span>
-            <span class="mat-body-strong">{{ totalCount() }}</span>
-          </mat-card-content>
-        </mat-card>
-      </div>
-
-      <div class="col">
-        <mat-card appearance="outlined">
-          <mat-card-content class="d-flex flex-column">
-            <span class="text-muted text-small">Debit</span>
-            <span class="mat-body-strong">{{ debit() | currency: '€' }}</span>
-          </mat-card-content>
-        </mat-card>
-      </div>
-
-      <div class="col">
-        <mat-card appearance="outlined">
-          <mat-card-content class="d-flex flex-column">
-            <span class="text-muted text-small">Credit</span>
-            <span class="mat-body-strong">{{ credit() | currency: '€' }}</span>
-          </mat-card-content>
-        </mat-card>
-      </div>
-    </div>
+    <eamx-stats class="w-full" direction="horizontal">
+      <eamx-stat title="Transactions" [value]="totalCount()" />
+      <eamx-stat title="Debit" [value]="debit() | currency: '€'" />
+      <eamx-stat title="Credit" [value]="credit() | currency: '€'" />
+    </eamx-stats>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

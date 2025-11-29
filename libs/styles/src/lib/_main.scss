@@ -3,7 +3,6 @@
 @use 'mixins';
 @use './0-base/base-dir';
 @use './1-layouts/layouts-dir';
-@use './2-theming/theming-dir';
 
 html {
   background-color: var(--mat-sys-surface);

@@ -1,5 +1,3 @@
-$hamburgerShownMargin: 0 8px 0 0;
-
 .app-toolbar.mat-toolbar {
   color: var(--mat-sys-primary);
   background: var(--mat-sys-primary-container);
@@ -15,6 +13,6 @@ $hamburgerShownMargin: 0 8px 0 0;
 .hamburger.mdc-button {
   border-radius: 0;
   height: 100% !important;
-  margin: $hamburgerShownMargin;
+  margin: 0;
   padding: 0;
 }

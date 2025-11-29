@@ -70,18 +70,18 @@ import { CategoriesStore } from '../categories.store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <div class="d-flex flex-column p-3">
-        <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">
-          <span class="text-uppercase text-medium-strong">
+      <div class="flex flex-col p-3">
+        <div class="flex items-center gap-2 mat-text-primary mb-2">
+          <span class="uppercase text-medium-strong">
             {{ t('sec-transactions.details') }}
           </span>
-          <div class="flex-grow-1 h-px divider"></div>
+          <div class="grow h-px divider"></div>
           <button mat-icon-button (click)="closePanel.emit()">
             <mat-icon>close</mat-icon>
           </button>
         </div>
 
-        <div class="mb-3 d-flex align-items-center gap-2">
+        <div class="mb-3 flex items-center gap-2">
           <div>
             <transaction-amount [transaction]="transaction()" />
             <eamx-date-time
@@ -90,7 +90,7 @@ import { CategoriesStore } from '../categories.store';
             />
           </div>
 
-          <div class="flex-grow-1"></div>
+          <div class="grow"></div>
 
           @if (transaction().status === 'DRAFT') {
             <button mat-icon-button (click)="discard()">
@@ -128,7 +128,7 @@ import { CategoriesStore } from '../categories.store';
           [placeholder]="t('sec-transactions.category')"
         />
 
-        <mat-form-field class="w-100">
+        <mat-form-field class="w-full">
           <mat-label>
             {{ t('sec-transactions.description') }}
           </mat-label>
@@ -140,7 +140,7 @@ import { CategoriesStore } from '../categories.store';
           />
         </mat-form-field>
 
-        <mat-form-field class="w-100">
+        <mat-form-field class="w-full">
           <mat-label>
             {{ t('sec-transactions.amount') }}
           </mat-label>
@@ -153,7 +153,7 @@ import { CategoriesStore } from '../categories.store';
           />
         </mat-form-field>
 
-        <mat-form-field class="w-100">
+        <mat-form-field class="w-full">
           <mat-label>{{ t('sec-transactions.issue-date') }}</mat-label>
           <input
             disabled="true"
@@ -164,11 +164,11 @@ import { CategoriesStore } from '../categories.store';
           <mat-datepicker #datepicker />
         </mat-form-field>
 
-        <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">
-          <span class="text-uppercase text-medium-strong">
+        <div class="flex items-center gap-2 mat-text-primary mb-2">
+          <span class="uppercase text-medium-strong">
             {{ t('sec-transactions.items') }}
           </span>
-          <div class="flex-grow-1 h-px divider"></div>
+          <div class="grow h-px divider"></div>
         </div>
 
         @for (item of transactionItems(); track item.id) {
@@ -180,7 +180,7 @@ import { CategoriesStore } from '../categories.store';
             [placeholder]="t('sec-transactions.category')"
           />
 
-          <mat-form-field class="w-100">
+          <mat-form-field class="w-full">
             <mat-label>{{ t('sec-transactions.description') }}</mat-label>
             <input
               disabled="true"
@@ -190,7 +190,7 @@ import { CategoriesStore } from '../categories.store';
             />
           </mat-form-field>
 
-          <mat-form-field class="w-100">
+          <mat-form-field class="w-full">
             <mat-label>{{ t('sec-transactions.amount') }}</mat-label>
             <input
               disabled="true"
@@ -202,11 +202,11 @@ import { CategoriesStore } from '../categories.store';
           </mat-form-field>
         }
 
-        <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">
-          <span class="text-uppercase text-medium-strong">
+        <div class="flex items-center gap-2 mat-text-primary mb-2">
+          <span class="uppercase text-medium-strong">
             {{ t('sec-transactions.attachments') }}
           </span>
-          <div class="flex-grow-1 h-px divider"></div>
+          <div class="grow h-px divider"></div>
         </div>
 
         @if (!attachments.hasValue() || attachments.value().length === 0) {
@@ -223,11 +223,11 @@ import { CategoriesStore } from '../categories.store';
         }
 
         @if (attachments.hasValue() && attachments.value().length !== 0) {
-          <div class="d-flex flex-wrap">
+          <div class="flex flex-wrap">
             @for (attachment of attachments.value(); track attachment.id) {
               <div
                 aria-disabled="true"
-                class="d-flex flex-column align-items-center mr-3 mb-3 cursor-pointer"
+                class="flex flex-col items-center mr-3 mb-3 cursor-pointer"
                 (click)="download(attachment.id)"
                 (keyup.enter)="download(attachment.id)"
               >
@@ -239,8 +239,8 @@ import { CategoriesStore } from '../categories.store';
         }
 
         @if (image()) {
-          <div class="d-flex justify-content-center">
-            <img alt="Attachment" class="w-100" [src]="image()" />
+          <div class="flex justify-center">
+            <img alt="Attachment" class="w-full" [src]="image()" />
           </div>
         }
       </div>

@@ -23,13 +23,13 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
     TransactionStatusPipe,
   ],
   template: `
-    <div class="grid">
+    <div class="grid grid-cols-12">
       <div
-        class="col-6 cursor-pointer"
+        class="col-span-6 cursor-pointer"
         role="presentation"
         (click)="onSelectTransaction()"
       >
-        <div class="d-flex align-items-center gap-3">
+        <div class="flex items-center gap-3">
           <eamx-avatar
             shape="circle"
             [color]="transaction().category?.color || undefined"
@@ -54,13 +54,13 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
         </div>
       </div>
 
-      <div class="col-2">
+      <div class="col-span-2">
         <transaction-category [category]="transaction().category" />
       </div>
 
-      <div class="col-2"></div>
+      <div class="col-span-2"></div>
 
-      <div class="col-2 text-end">
+      <div class="col-span-2 text-end">
         <transaction-amount [transaction]="transaction()" />
       </div>
     </div>

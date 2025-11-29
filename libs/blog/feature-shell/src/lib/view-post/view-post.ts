@@ -16,11 +16,15 @@ import { PostStore } from './view-post-store';
         {{ post.error().message }}
       </eamx-notification>
     } @else if (post.isSuccess()) {
-      <post-header class="d-block p-3" [post]="post.data()" />
+      <div class="grid grid-cols-6">
+        <div class="col-span-4 col-start-2 flex flex-col gap-4">
+          <post-header [post]="post.data()" />
 
-      <post-card [post]="post.data()" />
+          <post-card [post]="post.data()" />
 
-      <post-comments />
+          <post-comments />
+        </div>
+      </div>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

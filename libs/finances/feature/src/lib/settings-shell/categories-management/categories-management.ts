@@ -83,7 +83,7 @@ import {
                 [text]="t('sec-settings.no-categories-description')"
                 [title]="t('sec-settings.no-categories')"
               >
-                <div class="d-flex gap-2" slot="actions">
+                <div class="flex gap-2" slot="actions">
                   <button mat-button (click)="onInitializeDefaultCategories()">
                     {{ t('sec-settings.use-default-categories') }}
                   </button>
@@ -111,7 +111,7 @@ import {
                 </ng-template>
               </mat-menu>
               @for (category of entities(); track category.id) {
-                <div class="d-flex justify-content-between align-items-center">
+                <div class="flex justify-between items-center">
                   <transaction-category [category]="category" />
 
                   <button
@@ -134,7 +134,7 @@ import {
         <mat-card appearance="outlined">
           <mat-card-content>
             @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
-              <div class="d-flex justify-content-between align-items-center">
+              <div class="flex justify-between items-center">
                 <eamx-skeleton height="26px" type="eamx-badge" width="200px" />
                 <eamx-skeleton size="40px" type="circle" />
               </div>

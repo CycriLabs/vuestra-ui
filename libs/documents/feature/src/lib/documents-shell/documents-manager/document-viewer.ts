@@ -20,8 +20,8 @@ import { map } from 'rxjs';
 @Component({
   selector: 'image-viewer',
   template: `
-    <div class="d-flex justify-content-center">
-      <img class="w-100" [alt]="alt()" [src]="image()" />
+    <div class="flex justify-center">
+      <img class="w-full" [alt]="alt()" [src]="image()" />
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,7 +34,7 @@ export class ImageViewer {
 @Component({
   selector: 'pdf-viewer',
   imports: [PDFEditor],
-  template: ` <pdf-editor class="d-block text-center" [src]="pdf()" /> `,
+  template: ` <pdf-editor class="block text-center" [src]="pdf()" /> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PdfViewer {
@@ -47,7 +47,7 @@ export class PdfViewer {
     <ng-template #viewer />
 
     <ng-template #noViewer>
-      <div class="d-flex justify-content-center p-4">
+      <div class="flex justify-center p-4">
         <p>No viewer available for document type {{ document().fileType }}.</p>
       </div>
     </ng-template>

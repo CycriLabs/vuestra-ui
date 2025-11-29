@@ -5,14 +5,10 @@ import { PostDto } from '@eam-js/blog/api';
   selector: 'post-header',
   template: `
     <section>
-      <div class="grid grid-nogutter">
-        <div class="col-9 col-offset-1">
-          <h1 class="mat-h1">
-            {{ post().title }}
-          </h1>
-          <!--<ul>add some labels here</ul>-->
-        </div>
-      </div>
+      <h1 class="mat-h1">
+        {{ post().title }}
+      </h1>
+      <!--<ul>add some labels here</ul>-->
     </section>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

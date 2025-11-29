@@ -66,7 +66,7 @@ import { MerchantsStore } from './merchants.store';
                 [text]="t('sec-settings.no-merchants-description')"
                 [title]="t('sec-settings.no-merchants')"
               >
-                <div class="d-flex gap-2" slot="actions">
+                <div class="flex gap-2" slot="actions">
                   <button mat-stroked-button (click)="onCreate()">
                     <mat-icon>add</mat-icon>
                     {{ t('sec-settings.add-merchant') }}
@@ -75,7 +75,7 @@ import { MerchantsStore } from './merchants.store';
               </eamx-empty-state>
             } @else {
               @for (merchant of entities(); track merchant.id) {
-                <div class="d-flex justify-content-between align-items-center">
+                <div class="flex justify-between items-center">
                   <div>
                     <eamx-avatar
                       shape="circle"
@@ -102,7 +102,7 @@ import { MerchantsStore } from './merchants.store';
         <mat-card appearance="outlined">
           <mat-card-content>
             @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
-              <div class="d-flex justify-content-between align-items-center">
+              <div class="flex justify-between items-center">
                 <eamx-skeleton height="26px" type="eamx-badge" width="200px" />
                 <eamx-skeleton size="40px" type="circle" />
               </div>

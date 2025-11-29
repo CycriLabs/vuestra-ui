@@ -11,10 +11,7 @@ import { TransactionDto } from '@eam-js/finances/api';
 @Component({
   selector: 'transaction-amount',
   imports: [CurrencyPipe, MatIcon],
-  template: ` <span
-    class="d-inline-flex align-items-center"
-    [class]="trendClass()"
-  >
+  template: ` <span class="inline-flex items-center" [class]="trendClass()">
     <span>{{ transaction().amount | currency: currency() }}</span>
     <mat-icon>{{ trendIcon() }}</mat-icon>
   </span>`,

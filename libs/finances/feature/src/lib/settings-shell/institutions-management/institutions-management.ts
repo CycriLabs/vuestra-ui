@@ -66,7 +66,7 @@ import { InstitutionsStore } from './institutions.store';
                 [text]="t('sec-settings.no-institutions-description')"
                 [title]="t('sec-settings.no-institutions')"
               >
-                <div class="d-flex gap-2" slot="actions">
+                <div class="flex gap-2" slot="actions">
                   <button mat-stroked-button (click)="onCreate()">
                     <mat-icon>add</mat-icon>
                     {{ t('sec-settings.add-institution') }}
@@ -75,7 +75,7 @@ import { InstitutionsStore } from './institutions.store';
               </eamx-empty-state>
             } @else {
               @for (entity of entities(); track entity.id) {
-                <div class="d-flex justify-content-between align-items-center">
+                <div class="flex justify-between items-center">
                   <div>
                     <eamx-avatar
                       shape="circle"
@@ -102,7 +102,7 @@ import { InstitutionsStore } from './institutions.store';
         <mat-card appearance="outlined">
           <mat-card-content>
             @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
-              <div class="d-flex justify-content-between align-items-center">
+              <div class="flex justify-between items-center">
                 <eamx-skeleton height="26px" type="eamx-badge" width="200px" />
                 <eamx-skeleton size="40px" type="circle" />
               </div>

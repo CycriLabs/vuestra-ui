@@ -55,32 +55,34 @@ export interface CreateTagDialogData {
       {{ mode() === 'CREATE' ? 'Create new tag' : 'Update tag' }}
     </div>
 
-    <div class="d-flex flex-column gap-2" mat-dialog-content>
-      @if (error()) {
-        <eamx-notification type="error">
-          {{ error() }}
-        </eamx-notification>
-      }
+    <div mat-dialog-content>
+      <div class="flex flex-col gap-2">
+        @if (error()) {
+          <eamx-notification type="error">
+            {{ error() }}
+          </eamx-notification>
+        }
 
-      <eamx-avatar
-        class="text-center"
-        shape="circle"
-        shortLabel="true"
-        [color]="formGroup.controls.color.value"
-        [label]="formGroup.controls.name.value"
-      />
+        <eamx-avatar
+          class="text-center"
+          shape="circle"
+          shortLabel="true"
+          [color]="formGroup.controls.color.value"
+          [label]="formGroup.controls.name.value"
+        />
 
-      <mat-form-field>
-        <mat-label>Name</mat-label>
-        <input formControlName="name" matInput type="text" />
-        <mat-hint> Pick a short name for the tag. </mat-hint>
-      </mat-form-field>
+        <mat-form-field>
+          <mat-label>Name</mat-label>
+          <input formControlName="name" matInput type="text" />
+          <mat-hint> Pick a short name for the tag. </mat-hint>
+        </mat-form-field>
 
-      <mat-form-field>
-        <mat-label>Color</mat-label>
-        <input formControlName="color" matInput type="color" />
-        <mat-hint> Specify the color of your tag. </mat-hint>
-      </mat-form-field>
+        <mat-form-field>
+          <mat-label>Color</mat-label>
+          <input formControlName="color" matInput type="color" />
+          <mat-hint> Specify the color of your tag. </mat-hint>
+        </mat-form-field>
+      </div>
     </div>
 
     <div mat-dialog-actions>

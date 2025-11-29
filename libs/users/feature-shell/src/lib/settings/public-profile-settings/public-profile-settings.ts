@@ -26,8 +26,8 @@ import { PublicProfileForm } from './ui/public-profile-form';
 
       <mat-divider />
 
-      <div class="grid p-3">
-        <div class="col-8">
+      <div class="grid grid-cols-12 gap-4 p-3">
+        <div class="col-span-8">
           <public-profile-form
             [loading]="loading()"
             [user]="user()"
@@ -35,7 +35,7 @@ import { PublicProfileForm } from './ui/public-profile-form';
           />
         </div>
 
-        <div class="col-4">
+        <div class="col-span-4">
           <avatar-upload [user]="user()" />
         </div>
       </div>

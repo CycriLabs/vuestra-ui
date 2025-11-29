@@ -27,11 +27,12 @@ import { UsersRepository } from '@eam-js/users/data-access';
         <eamx-breadcrumb />
       </eamx-heading>
 
-      <div class="d-flex p-3">
+      <div class="flex p-3">
         @if (user.isError()) {
           <eamx-notification type="error">
-            <div class="d-flex flex-column gap-3">
+            <div class="flex flex-col gap-3">
               <span>{{ t('userError') }}</span>
+
               <button mat-button (click)="onCreatePerson()">
                 {{ t('createPerson') }}
               </button>

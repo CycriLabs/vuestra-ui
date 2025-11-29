@@ -41,7 +41,7 @@ export type SidePanelPosition = 'left' | 'right' | 'top' | 'bottom';
   imports: [DragDropModule],
   template: `
     @if (opened()) {
-      <div class="eamx-side-panel-container position-absolute">
+      <div class="eamx-side-panel-container absolute">
         <div
           cdkDrag
           class="resizer"
@@ -49,8 +49,9 @@ export type SidePanelPosition = 'left' | 'right' | 'top' | 'bottom';
           [style]="resizerStyle()"
           (cdkDragMoved)="onDragMoved($event)"
         ></div>
+
         <div
-          class="side-panel position-absolute overflow-auto"
+          class="side-panel absolute overflow-auto"
           [@state]="{
             value: 'visible',
             params: {

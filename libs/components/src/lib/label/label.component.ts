@@ -62,9 +62,9 @@ export class LabelComponent {
 
   protected readonly classes = computed(() => ({
     'eamx-label': true,
-    'd-inline-block': !this.hasIcon(),
-    'd-inline-flex': this.hasIcon(),
-    'align-items-center': this.hasIcon(),
+    'inline-block': !this.hasIcon(),
+    'inline-flex': this.hasIcon(),
+    'items-center': this.hasIcon(),
     'gap-1': this.hasIcon(),
     'py-1': true,
     'px-2': true,

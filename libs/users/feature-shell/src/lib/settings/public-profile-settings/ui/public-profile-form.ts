@@ -33,12 +33,12 @@ import { UserDto } from '@eam-js/users/api';
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
       <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
-        <mat-form-field class="w-100">
+        <mat-form-field class="w-full">
           <mat-label>{{ t('name') }}</mat-label>
           <input formControlName="fullName" matInput />
         </mat-form-field>
 
-        <mat-form-field class="w-100">
+        <mat-form-field class="w-full">
           <mat-label>{{ t('location') }}</mat-label>
           <input formControlName="location" matInput />
         </mat-form-field>

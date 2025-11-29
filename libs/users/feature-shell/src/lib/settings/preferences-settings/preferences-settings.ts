@@ -31,12 +31,12 @@ import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 
       <mat-divider />
 
-      <div class="d-flex align-items-center p-3 gap-3">
+      <div class="flex items-center p-3 gap-3">
         <mat-icon>translate</mat-icon>
         <eamx-select
           bindLabel="displayName"
           bindValue="name"
-          class="flex-grow-1"
+          class="grow"
           [items]="languages"
           [ngModel]="language()"
           [placeholder]="t('language')"

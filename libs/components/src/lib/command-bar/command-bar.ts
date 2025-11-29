@@ -12,11 +12,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { ESCAPE, SEARCH_TRIGGER_KEY } from './keys';
 import { IS_SEARCH_DIALOG_OPEN } from './providers';
-import { SearchDialogComponent } from './search-dialog.component';
+import { SearchDialog } from './search-dialog';
 
 @Component({
-  selector: 'eamx-kbar',
-  imports: [NgTemplateOutlet, SearchDialogComponent],
+  selector: 'eamx-command-bar',
+  imports: [NgTemplateOutlet, SearchDialog],
   template: `
     @defer (when displaySearchDialog(); prefetch on idle) {
       @if (displaySearchDialog()) {
@@ -33,7 +33,7 @@ import { SearchDialogComponent } from './search-dialog.component';
     '(window:keydown)': 'setSearchDialogVisibilityOnKeyPress($event)',
   },
 })
-export class KbarComponent implements OnInit {
+export class CommandBar implements OnInit {
   readonly quickLinksTemplate =
     contentChild<TemplateRef<unknown>>('quickLinks');
 

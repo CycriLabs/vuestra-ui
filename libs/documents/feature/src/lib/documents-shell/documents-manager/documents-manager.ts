@@ -12,7 +12,7 @@ import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentDto } from '@eam-js/attachments/api';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
-import { NotificationComponent } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { PopoverModule } from '@eam-js/components/popover';
 import { SidePanelComponent } from '@eam-js/components/side-panel';
 import { ToastService } from '@eam-js/components/toast';
@@ -30,8 +30,8 @@ import { DocumentsStore } from './documents.store';
     MatDialogModule,
     MatIcon,
     MatPaginator,
+    ApiErrorBox,
     HeadingActionsPortalComponent,
-    NotificationComponent,
     PopoverModule,
     SidePanelComponent,
     TranslocoDirective,
@@ -46,26 +46,26 @@ import { DocumentsStore } from './documents.store';
       </eamx-heading-actions-portal>
 
       @if (documentsError()) {
-        <eamx-notification type="error">
-          {{ documentsError() }}
-        </eamx-notification>
+        <eamx-api-error-box [query]="documentsQuery" />
       } @else {
-        <div>
-          <mat-paginator
-            [length]="totalCount()"
-            [pageIndex]="pageIndex()"
-            [pageSize]="pageSize()"
-            [pageSizeOptions]="[5, 10, 25, 100]"
-            (page)="onPage($event)"
-          />
-        </div>
+        <mat-paginator
+          [length]="totalCount()"
+          [pageIndex]="pageIndex()"
+          [pageSize]="pageSize()"
+          [pageSizeOptions]="[5, 10, 25, 100]"
+          (page)="onPage($event)"
+        />
 
-        <div class="d-flex flex-wrap gap-2">
-          @for (document of documents.data()?.data || []; track document.id) {
+        <div class="flex flex-wrap gap-2">
+          @for (
+            document of documentsQuery.data()?.data || [];
+            track document.id
+          ) {
             <mat-card appearance="outlined" [style.width.px]="'200'">
               <mat-card-content>
                 <div>{{ document.displayName }}</div>
               </mat-card-content>
+
               <mat-card-actions>
                 <button (click)="onOpen(document)">
                   {{ t('open-document') }}
@@ -99,8 +99,8 @@ import { DocumentsStore } from './documents.store';
 
       <ng-template #documentPopover let-document>
         @if (image()) {
-          <div class="d-flex justify-content-center">
-            <img alt="Attachment" class="w-100" [src]="image()" />
+          <div class="flex justify-center">
+            <img alt="Attachment" class="w-full" [src]="image()" />
           </div>
         }
       </ng-template>
@@ -115,7 +115,7 @@ export class DocumentsManager {
   private readonly dialogService = inject(MatDialog);
   private readonly toastService = inject(ToastService);
 
-  protected readonly documents = this.documentsStore.documentsQuery;
+  protected readonly documentsQuery = this.documentsStore.documentsQuery;
   protected readonly documentsError = this.documentsStore.error;
   protected readonly totalCount = this.documentsStore.totalCount;
   protected readonly pageIndex = this.documentsStore.pageIndex;

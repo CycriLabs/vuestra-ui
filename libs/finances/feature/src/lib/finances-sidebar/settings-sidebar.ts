@@ -18,9 +18,9 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-settings'">
-      <div class="d-flex align-items-center gap-2">
+      <div class="flex items-center gap-2">
         <div
-          class="d-flex align-items-center gap-2 cursor-pointer"
+          class="flex items-center gap-2 cursor-pointer"
           [routerLink]="['/finances']"
         >
           <mat-icon>chevron_left</mat-icon>
@@ -31,11 +31,11 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 
       <section>
         <mat-list>
-          <div class="d-flex align-items-center gap-2" mat-subheader>
-            <span class="text-uppercase text-small-strong">
+          <div class="flex items-center gap-2" mat-subheader>
+            <span class="uppercase text-small-strong">
               {{ t('accounts') }}
             </span>
-            <div class="w-100 h-px divider"></div>
+            <div class="w-full h-px divider"></div>
           </div>
 
           <mat-list-item>
@@ -52,11 +52,11 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
             </a>
           </mat-list-item>
 
-          <div class="d-flex align-items-center gap-2" mat-subheader>
-            <span class="text-uppercase text-small-strong">
+          <div class="flex items-center gap-2" mat-subheader>
+            <span class="uppercase text-small-strong">
               {{ t('transactions') }}
             </span>
-            <div class="w-100 h-px divider"></div>
+            <div class="w-full h-px divider"></div>
           </div>
 
           <mat-list-item>

@@ -22,12 +22,12 @@ import { DocumentViewer } from './document-viewer';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'documents.sec-manager'">
-      <div class="d-flex align-items-center gap-2 mat-text-primary mb-2">
-        <div class="d-flex flex-column gap-2 p-4">
+      <div class="mat-text-primary mb-2 flex items-center gap-2">
+        <div class="flex flex-col gap-2 p-4">
           <h2>{{ document().displayName }}</h2>
         </div>
 
-        <div class="flex-grow-1 h-px divider"></div>
+        <div class="divider h-px grow"></div>
         <button mat-icon-button (click)="closePanel.emit()">
           <mat-icon>close</mat-icon>
         </button>

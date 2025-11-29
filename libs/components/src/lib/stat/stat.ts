@@ -136,7 +136,7 @@ export class StatActions {}
 })
 export class Stat {
   readonly title = input.required<string>();
-  readonly value = input.required<string>();
+  readonly value = input.required<string | number | null>();
   readonly description = input<string>('');
 
   protected readonly actions = contentChild(StatActions, { read: TemplateRef });

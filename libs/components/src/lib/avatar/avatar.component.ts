@@ -76,7 +76,7 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
     `,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'd-inline-block eamx-avatar' },
+  host: { class: 'inline-block eamx-avatar' },
 })
 export class AvatarComponent {
   readonly label = input<string | undefined>();
