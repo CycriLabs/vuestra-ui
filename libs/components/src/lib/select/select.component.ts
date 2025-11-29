@@ -120,7 +120,11 @@ export class SelectComponent<T> implements ControlValueAccessor {
   }
 
   onChange(items: T[]) {
-    this.selectedItems.emit(items);
+    if (Array.isArray(items)) {
+      this.selectedItems.emit(items);
+    } else {
+      this.selectedItems.emit([items]);
+    }
   }
 
   writeValue(obj: T): void {
