@@ -4,6 +4,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   selector: 'eamx-attribute-list',
   template: `<ng-content />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'd-block' },
+  host: { class: 'block' },
 })
 export class AttributeListComponent {}

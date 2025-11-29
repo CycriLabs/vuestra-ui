@@ -23,7 +23,7 @@ import { first, switchMap } from 'rxjs';
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
       <div mat-dialog-content [style.height.px]="260">
-        <div class="text-center">
+        <div class="flex flex-col items-center gap-4">
           <input
             #fileInput
             hidden
@@ -31,21 +31,16 @@ import { first, switchMap } from 'rxjs';
             (change)="onFileInput(fileInput.files)"
           />
 
-          <button mat-raised-button (click)="fileInput.click()">
-            <mat-icon>add</mat-icon> {{ t('browse') }}
-          </button>
+          <div class="flex gap-2 justify-center">
+            <button mat-raised-button (click)="fileInput.click()">
+              <mat-icon>add</mat-icon> {{ t('browse') }}
+            </button>
 
-          <button
-            class="ml-3"
-            mat-raised-button
-            [disabled]="!file"
-            (click)="onUpload()"
-          >
-            <mat-icon>upload</mat-icon> {{ t('upload') }}
-          </button>
-        </div>
+            <button mat-raised-button [disabled]="!file" (click)="onUpload()">
+              <mat-icon>upload</mat-icon> {{ t('upload') }}
+            </button>
+          </div>
 
-        <div class="text-center mt-3">
           @if (imageUrl(); as imageUrl) {
             <img
               #preview

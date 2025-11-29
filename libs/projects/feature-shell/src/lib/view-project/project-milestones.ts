@@ -32,7 +32,7 @@ import { ViewProjectStore } from './view-project-store';
       } @else if (projectQuery.isLoading()) {
         <div *eamxSkeleton="true; height: '200px'"></div>
       } @else if (projectQuery.isSuccess()) {
-        <div class="text-end mb-3">
+        <div class="mb-3 text-end">
           <button mat-stroked-button (click)="onAddMilestone($event)">
             {{ t('addMilestone') }}
           </button>
@@ -51,7 +51,7 @@ import { ViewProjectStore } from './view-project-store';
                   [text]="t('noMilestonesDescription')"
                   [title]="t('noMilestones')"
                 >
-                  <div class="d-flex gap-2" slot="actions">
+                  <div class="flex gap-2" slot="actions">
                     <button mat-stroked-button (click)="onAddMilestone($event)">
                       <mat-icon>add</mat-icon>
                       {{ t('addMilestone') }}
@@ -66,9 +66,7 @@ import { ViewProjectStore } from './view-project-store';
                       milestone of milestonesQuery.data().data;
                       track milestone.id
                     ) {
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
+                      <div class="flex items-center justify-between">
                         <div>
                           {{ milestone.version }}
                         </div>
@@ -79,7 +77,7 @@ import { ViewProjectStore } from './view-project-store';
                       </div>
 
                       @if (!$last) {
-                        <mat-divider class="my-2 divider" />
+                        <mat-divider class="divider my-2" />
                       }
                     }
                   </ul>

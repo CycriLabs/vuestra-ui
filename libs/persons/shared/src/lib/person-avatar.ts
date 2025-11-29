@@ -16,7 +16,7 @@ export type PersonAvatarModel = Pick<
   selector: 'person-avatar',
   imports: [AvatarComponent],
   template: `
-    <div class="d-flex gap-2 align-items-center">
+    <div class="flex gap-2 items-center">
       <eamx-avatar
         class="mat-text-primary"
         shape="circle"
@@ -26,7 +26,7 @@ export type PersonAvatarModel = Pick<
       />
 
       @if (showInfo()) {
-        <div class="d-flex flex-column">
+        <div class="flex flex-col">
           <span class="text-medium-strong">
             {{ person().firstName }} {{ person().lastName }}
           </span>

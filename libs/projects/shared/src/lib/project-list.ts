@@ -66,7 +66,7 @@ export const RIGHT_ARROW = 39;
             <a class="text-medium-strong" [routerLink]="element.slug">
               {{ element.title }}
             </a>
-            <small class="d-flex gap-1 text-muted text-small">
+            <small class="flex gap-1 text-muted text-small">
               {{ t('createdOn') }}
               <eamx-date-time [date]="element.created" />
             </small>
@@ -101,7 +101,7 @@ export const RIGHT_ARROW = 39;
           <th *matHeaderCellDef mat-header-cell>{{ t('actions') }}</th>
 
           <td *matCellDef="let element" mat-cell>
-            <div class="d-flex justify-content-end gap-2">
+            <div class="flex justify-end gap-2">
               <a mat-stroked-button [routerLink]="element.slug">
                 <mat-icon>pageview</mat-icon>
                 {{ t('view') }}

@@ -69,13 +69,14 @@ import { TransactionsStore } from './transactions.store';
       </eamx-heading-actions-portal>
 
       <transaction-stats
+        class="block mb-4"
         [credit]="2430.0"
         [debit]="3000.0"
         [totalCount]="totalCount()"
       />
 
       <mat-card appearance="outlined">
-        <mat-card-content class="d-flex flex-column">
+        <mat-card-content class="flex flex-col">
           @if (transactionsError()) {
             <eamx-notification type="error">
               {{ transactionsError() }}
@@ -105,7 +106,7 @@ import { TransactionsStore } from './transactions.store';
           -->
           @if (selectedTransaction()) {
             <transaction-details
-              class="d-block"
+              class="block"
               [accounts]="accounts()"
               [transaction]="selectedTransaction()!"
               (closePanel)="deselectTransaction()"

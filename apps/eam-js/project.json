@@ -14,7 +14,7 @@
         "browser": "apps/eam-js/src/main.ts",
         "polyfills": [],
         "tsConfig": "apps/eam-js/tsconfig.app.json",
-        "inlineStyleLanguage": "scss",
+        "inlineStyleLanguage": "css",
         "assets": [
           {
             "glob": "**/*",
@@ -28,11 +28,7 @@
         ],
         "styles": [
           {
-            "input": "node_modules/modern-normalize/modern-normalize.css",
-            "bundleName": "modern-normalize"
-          },
-          {
-            "input": "libs/styles/src/utilities.scss",
+            "input": "libs/styles/src/utilities.css",
             "bundleName": "utilities"
           },
           {

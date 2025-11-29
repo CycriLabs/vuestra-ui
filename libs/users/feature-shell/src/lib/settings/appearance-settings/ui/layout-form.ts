@@ -30,7 +30,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 
       <mat-divider />
 
-      <div class="d-flex align-items-center p-3 gap-3">
+      <div class="flex items-center p-3 gap-3">
         <mat-icon>format_textdirection_r_to_l</mat-icon>
         <mat-slide-toggle [checked]="rtl()" (change)="onRtlToggle($event)">
           {{ t('rightToLeft') }}

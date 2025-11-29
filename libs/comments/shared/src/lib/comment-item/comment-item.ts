@@ -18,20 +18,20 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
     PersonAvatarLazy,
   ],
   template: `
-    <div class="d-flex gap-3 align-items-center p-2">
+    <div class="flex items-center gap-3 p-2">
       <person-avatar-lazy [personId]="comment().creator" />
 
-      <div class="d-flex flex-column gap-1">
-        <eamx-date-time class="text-muted" [date]="comment().created" />
+      <div class="flex flex-col gap-1">
+        <eamx-date-time
+          class="text-muted text-small"
+          [date]="comment().created"
+        />
 
         {{ comment().content }}
       </div>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    class: 'd-block p-3',
-  },
 })
 export class CommentItem {
   readonly comment = input.required<CommentDto>();

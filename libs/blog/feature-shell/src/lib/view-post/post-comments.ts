@@ -17,35 +17,29 @@ import { PostStore } from './view-post-store';
     CreateComment,
   ],
   template: `
-    <div class="grid grid-nogutter">
-      <div class="col-9 col-offset-1">
-        <mat-card>
-          <mat-card-content>
-            @if (post.isSuccess()) {
-              <create-comment businessType="post" [mutation]="mutation" />
-            }
+    <mat-card>
+      <mat-card-content>
+        <div class="flex flex-col gap-3">
+          @if (post.isSuccess()) {
+            <create-comment businessType="post" [mutation]="mutation" />
+          }
 
-            <mat-divider class="my-3" />
+          <mat-divider />
 
-            @if (comments.isLoading()) {
-              <div
-                *eamxSkeleton="
-                  true;
-                  repeat: 4;
-                  className: 'mb-2';
-                  height: '72px'
-                "
-              ></div>
-            } @else if (comments.isError()) {
-              <eamx-api-error-box [query]="comments" />
-            }
-            @if (comments.isSuccess()) {
-              <comment-item-list [comments]="comments.data().data" />
-            }
-          </mat-card-content>
-        </mat-card>
-      </div>
-    </div>
+          @if (comments.isLoading()) {
+            <div
+              *eamxSkeleton="true; repeat: 4; className: 'mb-2'; height: '72px'"
+            ></div>
+          } @else if (comments.isError()) {
+            <eamx-api-error-box [query]="comments" />
+          }
+
+          @if (comments.isSuccess()) {
+            <comment-item-list [comments]="comments.data().data" />
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

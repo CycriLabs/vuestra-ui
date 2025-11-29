@@ -23,7 +23,7 @@ import {
   standalone: false,
   template: `
     <ag-grid-angular
-      class="ag-theme-material h-100"
+      class="ag-theme-material h-full"
       [columnDefs]="translatedColumnDefs()"
       [datasource]="datasource()"
       [getRowId]="getRowId()"
@@ -35,16 +35,9 @@ import {
       (selectionChanged)="onSelectionChanged()"
     />
   `,
-  styles: [
-    `
-      .eamx-data-grid {
-        height: 100%;
-      }
-    `,
-  ],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'd-flex flex-column eamx-data-grid' },
+  host: { class: 'flex flex-col h-full' },
 })
 export class DataGridComponent<T> {
   readonly rowModelType = input<RowModelType>('clientSide');

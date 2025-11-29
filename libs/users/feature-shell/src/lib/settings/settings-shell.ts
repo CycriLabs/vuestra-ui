@@ -22,6 +22,7 @@ import { SettingsMenu } from './settings-menu/settings-menu';
             {{ t('goToYourPersonalProfile') }}
           </a>
         </ng-container>
+
         <ng-container slot="sidebar">
           <settings-menu />
         </ng-container>

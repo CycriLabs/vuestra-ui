@@ -15,9 +15,9 @@ import { NavigationFacade } from '../navigation.facade';
   imports: [MatIconModule, SkeletonComponent, NavMenuItem],
   template: `
     @if (loading()) {
-      <div class="d-flex flex-column gap-2">
+      <div class="flex flex-col gap-2">
         @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
-          <div class="d-flex justify-content-between p-2">
+          <div class="flex justify-between p-2">
             <eamx-skeleton height="16px" width="200px" />
             <eamx-skeleton size="16px" type="circle" />
           </div>

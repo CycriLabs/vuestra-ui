@@ -23,6 +23,6 @@ import { NotificationComponent } from './notification.component';
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'd-block' },
+  host: { class: 'block' },
 })
 export class ApiErrorBox extends ApiErrorBase {}

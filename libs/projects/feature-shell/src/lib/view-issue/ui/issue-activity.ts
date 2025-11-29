@@ -31,7 +31,7 @@ import { ViewIssueStore } from '../view-issue-store';
       <mat-tab-group mat-align-tabs="start" mat-stretch-tabs="false">
         <mat-tab [label]="t('comments')">
           @if (issueQuery.isSuccess()) {
-            <create-comment class="d-block p-3" [mutation]="mutation" />
+            <create-comment class="block p-3" [mutation]="mutation" />
           }
 
           @if (comments.isSuccess()) {
@@ -47,13 +47,13 @@ import { ViewIssueStore } from '../view-issue-store';
             [viewTmp]="viewTmp"
           >
             <ng-template #viewTmp let-v="view">
-              <div class="d-flex flex-column">
+              <div class="flex flex-col">
                 @for (revision of v.data || []; track revision) {
-                  <div class="d-flex gap-3 align-items-center p-2">
+                  <div class="flex gap-3 items-center p-2">
                     <person-avatar-lazy
                       [personId]="revision.revisionInfo.modifier"
                     />
-                    <div class="d-flex flex-column gap-1">
+                    <div class="flex flex-col gap-1">
                       <eamx-date-time
                         class="text-muted"
                         [date]="revision.revisionInfo.timestamp"

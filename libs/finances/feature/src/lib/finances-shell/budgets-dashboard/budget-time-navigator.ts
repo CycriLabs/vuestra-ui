@@ -87,7 +87,7 @@ export const FORMATS = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideDateFnsAdapter(FORMATS)],
   host: {
-    class: 'd-flex align-items-end gap-2',
+    class: 'flex items-end gap-2',
   },
 })
 export class BudgetTimeNavigator {

@@ -1,14 +1,14 @@
 import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
+import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'not-found',
-  imports: [RouterLink, MatButtonModule],
+  imports: [RouterLink, MatButton],
   template: `
-    <div class="d-flex justify-content-center">
-      <div class="error-box">
+    <div class="flex justify-center">
+      <div class="w-100 flex flex-col gap-3">
         <h1 class="mat-text-primary">404</h1>
         <h3 class="mat-text-primary">Page Not Found</h3>
         <p>
@@ -17,23 +17,16 @@ import { RouterLink } from '@angular/router';
           view.
         </p>
 
-        <button class="mr-3" mat-raised-button routerLink="/">
-          Take Me Home
-        </button>
+        <button mat-raised-button routerLink="/">Take Me Home</button>
         <button mat-stroked-button (click)="goBack()">Take Me Back</button>
       </div>
     </div>
   `,
   styles: [
     `
-      .error-box {
-        max-width: 400px;
-      }
-
       h1 {
         font-size: 8rem;
         text-transform: uppercase;
-        margin: 8px 0;
       }
     `,
   ],

@@ -68,7 +68,7 @@ import {
                 [text]="t('sec-settings.no-accounts-description')"
                 [title]="t('sec-settings.no-accounts')"
               >
-                <div class="d-flex gap-2" slot="actions">
+                <div class="flex gap-2" slot="actions">
                   <button mat-stroked-button (click)="onCreate()">
                     <mat-icon>add</mat-icon>
                     {{ t('sec-settings.add-account') }}
@@ -77,7 +77,7 @@ import {
               </eamx-empty-state>
             } @else {
               @for (entity of entities(); track entity.id) {
-                <div class="d-flex align-items-center">
+                <div class="flex items-center">
                   <div class="mr-2">
                     <eamx-avatar
                       shape="circle"
@@ -86,7 +86,7 @@ import {
                     />
                   </div>
 
-                  <div class="d-flex flex-column flex-grow-1">
+                  <div class="flex flex-col grow">
                     <span class="mat-body-strong">{{ entity.name }}</span>
                     <span>{{ entity.description || '&nbsp;' }}</span>
                   </div>
@@ -112,7 +112,7 @@ import {
         <mat-card appearance="outlined">
           <mat-card-content>
             @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
-              <div class="d-flex justify-content-between align-items-center">
+              <div class="flex justify-between items-center">
                 <eamx-skeleton height="26px" type="eamx-badge" width="200px" />
                 <eamx-skeleton size="40px" type="circle" />
               </div>

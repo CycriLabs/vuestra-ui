@@ -63,7 +63,7 @@ import { ProjectSearch } from './ui/project-search';
                 [text]="t('noProjectsDescription')"
                 [title]="t('noProjectsTitle')"
               >
-                <div class="d-flex gap-2" slot="actions">
+                <div class="flex gap-2" slot="actions">
                   <button mat-stroked-button (click)="onCreateProject($event)">
                     <mat-icon>add</mat-icon>
                     {{ t('create') }}

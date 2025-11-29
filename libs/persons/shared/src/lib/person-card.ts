@@ -8,7 +8,7 @@ import { PersonAvatar } from './person-avatar';
   imports: [RouterLink, PersonAvatar],
   template: `
     <a
-      class="d-flex flex-row gap-4 align-items-center"
+      class="flex gap-4 items-center"
       [routerLink]="['/organizations/persons', person().id]"
     >
       <person-avatar showInfo="true" [person]="person()" />

@@ -47,8 +47,8 @@ import { ViewProjectStore } from './view-project-store';
         </mat-card-header>
 
         <mat-card-content>
-          <div class="d-flex">
-            <eamx-attribute-list class="w-50">
+          <div class="flex">
+            <eamx-attribute-list class="w-1/2">
               <eamx-attribute [key]="t('manager')">
                 <person-picker
                   showInfo="true"
@@ -64,7 +64,7 @@ import { ViewProjectStore } from './view-project-store';
               </eamx-attribute>
             </eamx-attribute-list>
 
-            <eamx-attribute-list class="w-50">
+            <eamx-attribute-list class="w-1/2">
               <eamx-attribute [key]="t('creator')">
                 <person-avatar-lazy
                   cardTrigger="hover"

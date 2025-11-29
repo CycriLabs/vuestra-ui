@@ -24,11 +24,11 @@ import { PersonCard } from './person-card';
   ],
   template: `
     @if (personQuery.isLoading()) {
-      <div class="d-flex gap-2 align-items-center">
+      <div class="flex gap-2 items-center">
         <eamx-skeleton size="2rem" type="circle" />
 
         @if (showInfo()) {
-          <div class="d-flex flex-column gap-1">
+          <div class="flex flex-col gap-1">
             <eamx-skeleton height="20px" type="rect" width="120px" />
             <eamx-skeleton height="16px" type="rect" width="80px" />
           </div>

@@ -23,18 +23,18 @@ const iconMap = {
   selector: 'eamx-notification',
   imports: [MatIcon],
   template: `
-    <div class="notification d-flex {{ type() }}">
-      <div class="icon d-flex align-items-center justify-content-center">
+    <div class="notification flex {{ type() }}">
+      <div class="icon flex items-center justify-center">
         <mat-icon>{{ icon() }}</mat-icon>
       </div>
-      <div class="p-3 flex-grow-1">
+      <div class="grow p-3">
         <ng-content />
       </div>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['notification.component.scss'],
-  host: { class: 'd-block' },
+  host: { class: 'block' },
 })
 export class NotificationComponent {
   readonly type = input<NOTIFICATION_TYPE>('info');

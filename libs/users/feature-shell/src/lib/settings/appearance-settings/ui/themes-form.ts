@@ -34,12 +34,12 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 
       <mat-divider />
 
-      <div class="d-flex align-items-center p-3 gap-3">
+      <div class="flex items-center gap-3 p-3">
         <mat-icon>color_lens</mat-icon>
         <eamx-select
           bindLabel="displayName"
           bindValue="name"
-          class="flex-grow-1"
+          class="grow"
           [items]="themes"
           [ngModel]="theme()"
           [placeholder]="t('theme')"
@@ -47,7 +47,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
         />
       </div>
 
-      <div class="d-flex align-items-center p-3 gap-3">
+      <div class="flex items-center gap-3 p-3">
         <mat-icon>wb_incandescent</mat-icon>
         <mat-slide-toggle
           [checked]="autoNightMode()"
@@ -57,12 +57,12 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
         </mat-slide-toggle>
       </div>
 
-      <div class="d-flex align-items-center p-3 gap-3">
+      <div class="flex items-center gap-3 p-3">
         <mat-icon>color_lens</mat-icon>
         <eamx-select
           bindLabel="displayName"
           bindValue="name"
-          class="flex-grow-1"
+          class="grow"
           [items]="nightThemes"
           [ngModel]="nightTheme()"
           [placeholder]="t('nightTheme')"

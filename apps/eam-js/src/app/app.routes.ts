@@ -50,7 +50,7 @@ export const appRoutes: DataRoutes = [
   },
   {
     path: 'error',
-    loadChildren: () => import('./error-route/error-route'),
+    loadChildren: () => import('./error.routes'),
     title: 'error',
   },
   {

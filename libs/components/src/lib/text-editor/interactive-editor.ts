@@ -30,7 +30,7 @@ import { TextEditor } from './text-editor';
         <eamx-text-editor formControlName="content" [height]="height()" />
         <span class="text-muted text-small">Press Ctrl + Enter for saving</span>
 
-        <div class="d-flex justify-content-end gap-3">
+        <div class="flex justify-end gap-3">
           <button mat-button type="button" (click)="onCancel()">Cancel</button>
           <button mat-raised-button type="submit">Save</button>
         </div>
@@ -45,7 +45,6 @@ import { TextEditor } from './text-editor';
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {},
 })
 export class InteractiveEditor {
   readonly content = input<string>('');

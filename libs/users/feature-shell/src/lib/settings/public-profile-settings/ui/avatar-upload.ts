@@ -27,11 +27,11 @@ import { AvatarUploadDialog } from './avatar-upload-dialog';
         {{ t('profilePicture') }}
       </div>
 
-      <div class="position-relative">
-        <user-avatar class="d-block mr-3" size="xl" [user]="user()!" />
+      <div class="relative">
+        <user-avatar class="block mr-3" size="xl" [user]="user()!" />
 
         <button
-          class="position-absolute ml-2 mb-2 left-0 bottom-0"
+          class="absolute ml-2 mb-2 left-0 bottom-0"
           mat-raised-button
           (click)="openAvatarUploadDialog()"
         >

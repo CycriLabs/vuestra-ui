@@ -17,17 +17,17 @@ export const isApple =
     window.navigator.userAgent.includes('Mac'));
 
 @Component({
-  selector: 'eamx-kbar-button',
+  selector: 'eamx-command-bar-button',
   imports: [MatIcon, KbdComponent],
   template: `
     <button
-      class="d-flex align-items-center gap-3 p-2 rounded border-0"
+      class="flex items-center gap-2 p-2 rounded"
       title="Search"
       type="button"
       (click)="toggleDialog($event)"
     >
       <mat-icon>search</mat-icon>
-      <span class="flex-grow-1 text-start">Search...</span>
+      <span class="grow-1 text-start">Search...</span>
       <span [attr.aria-label]="'Open search dialog with ' + searchTitle">
         <eamx-kbd class="mr-1" size="xs">{{ searchLabel }}</eamx-kbd>
         <eamx-kbd size="xs">{{ searchKey }}</eamx-kbd>
@@ -48,7 +48,7 @@ export const isApple =
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class KbarButton {
+export class CommandBarButton {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly isSearchDialogOpen = inject(IS_SEARCH_DIALOG_OPEN);
 

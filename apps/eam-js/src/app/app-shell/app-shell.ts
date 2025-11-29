@@ -14,15 +14,15 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
 import {
   COMMAND_CLIENT,
-  KbarButton,
-  KbarComponent,
+  CommandBar,
+  CommandBarButton,
   Search,
-} from '@eam-js/components/kbar';
+} from '@eam-js/components/command-bar';
 import { NavMenu, provideNavigation } from '@eam-js/components/navigation';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { WINDOW } from '@eam-js/core/common';
 import { LoggedInUserMenu } from '@eam-js/users/shared';
-import { AppCommandBarLinksComponent } from './app-command-bar-links';
+import { AppCommandBarLinks } from './app-command-bar-links';
 import { CustomCommandClient } from './command-client';
 import { CustomNavigationClient } from './navigation-client';
 
@@ -41,12 +41,12 @@ const sideBySideWidth = 992;
     MatIconModule,
     MatSidenavModule,
     MatToolbarModule,
-    KbarComponent,
-    KbarButton,
+    CommandBar,
+    CommandBarButton,
     LoggedInUserMenu,
     NavMenu,
     SkeletonComponent,
-    AppCommandBarLinksComponent,
+    AppCommandBarLinks,
   ],
   template: `
     <mat-toolbar class="app-toolbar gap-2">
@@ -60,17 +60,17 @@ const sideBySideWidth = 992;
         </a>
       }
 
-      <div class="flex-grow-1"></div>
+      <div class="grow-1"></div>
 
       @defer (prefetch on idle) {
-        <eamx-kbar>
+        <eamx-command-bar>
           <ng-template #quickLinks>
             <app-command-bar-links />
           </ng-template>
-        </eamx-kbar>
-        <eamx-kbar-button />
+        </eamx-command-bar>
+        <eamx-command-bar-button />
       } @placeholder (minimum 1s) {
-        <eamx-skeleton class="mr-2" width="250px" />
+        <eamx-skeleton width="250px" />
       }
 
       <a mat-button routerLink="blog">Blog</a>
@@ -83,15 +83,15 @@ const sideBySideWidth = 992;
     </mat-toolbar>
 
     <mat-sidenav-container
-      class="app-sidenav-container flex-grow-1"
+      class="app-sidenav-container grow-1"
       (backdropClick)="onToggleSidenav()"
     >
       <mat-sidenav
-        class="app-sidenav border-0"
+        class="app-sidenav"
         [mode]="mode()"
         [opened]="isSidenavOpen()"
       >
-        <eamx-nav-menu class="mt-3 overflow-hidden" />
+        <eamx-nav-menu class="overflow-hidden" />
       </mat-sidenav>
 
       <mat-sidenav-content>

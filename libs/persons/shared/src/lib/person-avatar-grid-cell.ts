@@ -14,7 +14,7 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'd-inline-block' },
+  host: { class: 'inline-block' },
 })
 export class PersonAvatarGridCell implements ICellRendererAngularComp {
   private _personId = '';

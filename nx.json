@@ -4,23 +4,23 @@
     "@nx/angular:application": {
       "e2eTestRunner": "none",
       "linter": "eslint",
-      "style": "scss",
+      "style": "css",
       "unitTestRunner": "vitest"
     },
     "@nx/angular:library": {
       "linter": "eslint",
       "unitTestRunner": "vitest",
       "prefix": "",
-      "style": "scss",
+      "style": "css",
       "changeDetection": "OnPush"
     },
     "@nx/angular:component": {
-      "style": "scss",
+      "style": "css",
       "changeDetection": "OnPush",
       "type": "component"
     },
     "@nx/angular:scam": {
-      "style": "scss",
+      "style": "css",
       "changeDetection": "OnPush",
       "export": false,
       "inlineScam": false,

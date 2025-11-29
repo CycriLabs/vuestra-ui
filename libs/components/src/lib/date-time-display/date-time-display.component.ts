@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   imports: [DatePipe],
   template: `{{ date() | date: format() }}`,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'd-block' },
+  host: { class: 'block' },
 })
 export class DateTimeDisplayComponent {
   readonly date = input<Date | string | number | undefined>('');

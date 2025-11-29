@@ -39,6 +39,7 @@ import { ViewProjectStore } from './view-project-store';
           {{ projectQuery.data()?.title }}
         </h1>
       </eamx-heading-actions-portal>
+
       <eamx-heading-actions-portal id="projects-shell-actions__portal">
         @let loading = projectQuery.isLoading();
         <button
@@ -67,19 +68,19 @@ import { ViewProjectStore } from './view-project-store';
         </button>
       </eamx-heading-actions-portal>
 
-      <div class="d-flex gap-3">
-        <div class="flex-grow-2">
+      <div class="grid grid-cols-12 gap-4">
+        <div class="col-span-9">
           <mat-tab-group mat-stretch-tabs="false">
             <mat-tab label="Details">
-              <project-details class="d-block p-2" />
+              <project-details class="block p-2" />
             </mat-tab>
             <mat-tab label="Milestones">
-              <project-milestones class="d-block p-2" />
+              <project-milestones class="block p-2" />
             </mat-tab>
           </mat-tab-group>
         </div>
 
-        <div class="flex-grow-1">
+        <div class="col-span-3">
           @if (issuesQuery.isError()) {
             <eamx-api-error-box [query]="issuesQuery" />
           } @else if (issuesQuery.isLoading()) {

@@ -38,7 +38,7 @@ import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
         </mat-card-header>
 
         <mat-card-content>
-          <eamx-attribute-list class="w-50">
+          <eamx-attribute-list class="w-1/2">
             <eamx-attribute [key]="t('priority')">
               <issue-priority-tag [priority]="issue().priority" />
             </eamx-attribute>

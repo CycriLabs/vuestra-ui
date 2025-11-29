@@ -84,7 +84,7 @@ docker run -p 80:80 eam-js
 A new application can be created with the following command:
 
 ```bash
-npx nx g @nx/angular:application apps/my-app --style=scss --tags=type:app --e2eTestRunner=none
+npx nx g @nx/angular:application apps/my-app --style=css --tags=type:app --e2eTestRunner=none
 ```
 
 ### Creating new libraries

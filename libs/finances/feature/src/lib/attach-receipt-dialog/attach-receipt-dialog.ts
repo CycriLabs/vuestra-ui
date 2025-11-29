@@ -25,6 +25,7 @@ export interface AttachReceiptDialogData {
   imports: [MatDialogModule, MatButton, FileUpload],
   template: `
     <div mat-dialog-title>Attach a receipt</div>
+
     <div mat-dialog-content>
       <div class="py-2"></div>
 

@@ -49,7 +49,7 @@ const ICONS = [
   selector: 'category-icon-selector',
   imports: [Icon],
   template: `
-    <div class="d-flex flex-wrap gap-1">
+    <div class="flex flex-wrap gap-3">
       @for (icon of icons; track icon) {
         <eamx-icon class="cursor-pointer" (click)="iconSelected.emit(icon)">
           {{ icon }}

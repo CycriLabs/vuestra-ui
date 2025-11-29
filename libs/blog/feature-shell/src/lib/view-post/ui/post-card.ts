@@ -8,24 +8,16 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
   selector: 'post-card',
   imports: [MatDivider, DateTimeDisplayComponent, PersonAvatarLazy],
   template: `
-    <div class="grid grid-nogutter mb-2">
-      <div class="col-1 col-offset-1"></div>
-      <div class="col-7">
-        <div class="d-flex flex-column gap-3">
-          <div class="d-flex justify-content-between align-items-end">
-            <person-avatar-lazy [personId]="post().creator" [showInfo]="true" />
+    <div class="flex flex-col gap-3">
+      <div class="flex justify-between items-end">
+        <person-avatar-lazy [personId]="post().creator" [showInfo]="true" />
 
-            <eamx-date-time
-              class="text-muted text-small"
-              [date]="post().created"
-            />
-          </div>
-
-          <mat-divider />
-
-          <div [innerHTML]="post().content"></div>
-        </div>
+        <eamx-date-time class="text-muted text-small" [date]="post().created" />
       </div>
+
+      <mat-divider />
+
+      <div [innerHTML]="post().content"></div>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

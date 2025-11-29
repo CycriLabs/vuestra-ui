@@ -94,7 +94,7 @@ import { DashboardStore } from './dashboard.store';
 
       @if (dashboardQuery.isEnabled()) {
         <div class="p-3">
-          <div class="dashboard-container p-1 rounded-1">
+          <div class="dashboard-container p-1 rounded-md">
             @if (dashboardQuery.isLoading()) {
               Loading....
             } @else if (dashboardQuery.isError()) {

@@ -49,20 +49,22 @@ export interface CreateReceiptTransactionDialogData {
     <form [formGroup]="formGroup" (ngSubmit)="onCreate()">
       <div mat-dialog-title>Add receipt transaction</div>
 
-      <div class="d-flex flex-column gap-2" mat-dialog-content>
-        <eamx-collection-select
-          bindLabel="name"
-          filterProperty="name"
-          formControlName="account"
-          orderByProperty="name"
-          placeholder="Account"
-          [dataLoader]="accountLoader"
-        />
+      <div mat-dialog-content>
+        <div class="flex flex-col gap-2">
+          <eamx-collection-select
+            bindLabel="name"
+            filterProperty="name"
+            formControlName="account"
+            orderByProperty="name"
+            placeholder="Account"
+            [dataLoader]="accountLoader"
+          />
 
-        <eamx-file-upload
-          accept="image/*"
-          (filesChanged)="onFileInput($event)"
-        />
+          <eamx-file-upload
+            accept="image/*"
+            (filesChanged)="onFileInput($event)"
+          />
+        </div>
       </div>
 
       <div mat-dialog-actions>

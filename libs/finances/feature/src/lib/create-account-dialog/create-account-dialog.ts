@@ -57,30 +57,34 @@ export interface CreateAccountDialogData {
         {{ mode() === 'CREATE' ? 'Create new account' : 'Update account' }}
       </div>
 
-      <div class="d-flex flex-column gap-2" mat-dialog-content>
-        @if (error()) {
-          <eamx-notification type="error">
-            {{ error() }}
-          </eamx-notification>
-        }
+      <div mat-dialog-content>
+        <div class="flex flex-col gap-2">
+          @if (error()) {
+            <eamx-notification type="error">
+              {{ error() }}
+            </eamx-notification>
+          }
 
-        <mat-form-field>
-          <mat-label>Name</mat-label>
-          <input formControlName="name" matInput type="text" />
-          <mat-hint> Pick a short name for the account. </mat-hint>
-        </mat-form-field>
+          <mat-form-field>
+            <mat-label>Name</mat-label>
+            <input formControlName="name" matInput type="text" />
+            <mat-hint> Pick a short name for the account. </mat-hint>
+          </mat-form-field>
 
-        <mat-form-field>
-          <mat-label>Description</mat-label>
-          <input formControlName="description" matInput type="text" />
-          <mat-hint> Optionally add a description for your account. </mat-hint>
-        </mat-form-field>
+          <mat-form-field>
+            <mat-label>Description</mat-label>
+            <input formControlName="description" matInput type="text" />
+            <mat-hint>
+              Optionally add a description for your account.
+            </mat-hint>
+          </mat-form-field>
 
-        <mat-form-field>
-          <mat-label>Currency</mat-label>
-          <input formControlName="currency" matInput type="text" />
-          <mat-hint> Specify the main currency of your account. </mat-hint>
-        </mat-form-field>
+          <mat-form-field>
+            <mat-label>Currency</mat-label>
+            <input formControlName="currency" matInput type="text" />
+            <mat-hint> Specify the main currency of your account. </mat-hint>
+          </mat-form-field>
+        </div>
       </div>
 
       <div mat-dialog-actions>

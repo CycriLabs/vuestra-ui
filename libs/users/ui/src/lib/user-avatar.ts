@@ -15,7 +15,7 @@ import { UserDto } from '@eam-js/users/api';
   imports: [AvatarComponent],
   template: `
     <eamx-avatar
-      class="d-flex"
+      class="flex"
       shape="circle"
       [image]="imageUrl()"
       [label]="label()"

@@ -13,7 +13,7 @@ import { QuillEditorComponent } from 'ngx-quill';
   selector: 'eamx-text-editor',
   imports: [QuillEditorComponent],
   template: `<quill-editor
-    class="w-100"
+    class="w-full"
     [placeholder]="placeholder()"
     [styles]="{ height: height() }"
   /> `,

@@ -56,3 +56,45 @@ a {
     font: var(--mat-sys-body-small);
   }
 }
+
+.mat-text {
+  &-default {
+    color: var(--mat-sys-secondary);
+  }
+
+  &-primary {
+    color: var(--mat-sys-primary);
+  }
+
+  &-accent {
+    color: var(--mat-sys-tertiary);
+  }
+
+  &-warn {
+    color: var(--mat-sys-error);
+  }
+
+  &-success {
+    color: var(--eam-sys-color-success);
+  }
+
+  &-positive {
+    color: var(--eam-sys-color-success);
+  }
+
+  &-red {
+    color: var(--eam-sys-color-error);
+  }
+
+  &-negative {
+    color: var(--eam-sys-color-error);
+  }
+}
+
+a {
+  color: var(--mat-sys-primary);
+}
+
+.text-muted {
+  color: var(--mat-sys-outline);
+}

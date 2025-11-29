@@ -73,65 +73,67 @@ export interface CreateTransactionDialogData {
   template: `<form [formGroup]="formGroup" (ngSubmit)="onCreate()">
     <div mat-dialog-title>Add transaction</div>
 
-    <div class="d-flex flex-column gap-3" mat-dialog-content>
-      <eamx-collection-select
-        bindLabel="name"
-        filterProperty="name"
-        formControlName="account"
-        orderByProperty="name"
-        placeholder="Account"
-        [dataLoader]="accountLoader"
-      />
-
-      <eamx-select
-        bindValue="value"
-        formControlName="type"
-        placeholder="Transaction Type"
-        [items]="typeOptions"
-      />
-
-      <eamx-collection-select
-        bindLabel="name"
-        filterProperty="name"
-        formControlName="category"
-        orderByProperty="name"
-        placeholder="Category"
-        [dataLoader]="categoryLoader"
-      >
-        <ng-template let-item="item" ng-label-tmp>
-          <transaction-category [category]="item" />
-        </ng-template>
-        <ng-template let-item="item" ng-option-tmp>
-          <transaction-category [category]="item" />
-        </ng-template>
-      </eamx-collection-select>
-
-      <mat-form-field class="w-100">
-        <mat-label>Description</mat-label>
-        <input formControlName="description" matInput type="text" />
-        <mat-hint align="start">
-          <strong>Optionally add a description for your account.</strong>
-        </mat-hint>
-      </mat-form-field>
-
-      <mat-form-field class="w-100">
-        <mat-label>Amount</mat-label>
-        <input formControlName="amount" matInput step=".01" type="number" />
-        <mat-hint align="start">
-          <strong>Specify the transaction amount.</strong>
-        </mat-hint>
-      </mat-form-field>
-
-      <mat-form-field class="w-100">
-        <mat-label>Issue Date</mat-label>
-        <input
-          formControlName="issueDate"
-          matInput
-          [matDatepicker]="datepicker"
+    <div mat-dialog-content>
+      <div class="flex flex-col gap-2">
+        <eamx-collection-select
+          bindLabel="name"
+          filterProperty="name"
+          formControlName="account"
+          orderByProperty="name"
+          placeholder="Account"
+          [dataLoader]="accountLoader"
         />
-        <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
-        <mat-datepicker #datepicker />
-      </mat-form-field>
+
+        <eamx-select
+          bindValue="value"
+          formControlName="type"
+          placeholder="Transaction Type"
+          [items]="typeOptions"
+        />
+
+        <eamx-collection-select
+          bindLabel="name"
+          filterProperty="name"
+          formControlName="category"
+          orderByProperty="name"
+          placeholder="Category"
+          [dataLoader]="categoryLoader"
+        >
+          <ng-template let-item="item" ng-label-tmp>
+            <transaction-category [category]="item" />
+          </ng-template>
+          <ng-template let-item="item" ng-option-tmp>
+            <transaction-category [category]="item" />
+          </ng-template>
+        </eamx-collection-select>
+
+        <mat-form-field class="w-full">
+          <mat-label>Description</mat-label>
+          <input formControlName="description" matInput type="text" />
+          <mat-hint align="start">
+            <strong>Optionally add a description for your account.</strong>
+          </mat-hint>
+        </mat-form-field>
+
+        <mat-form-field class="w-full">
+          <mat-label>Amount</mat-label>
+          <input formControlName="amount" matInput step=".01" type="number" />
+          <mat-hint align="start">
+            <strong>Specify the transaction amount.</strong>
+          </mat-hint>
+        </mat-form-field>
+
+        <mat-form-field class="w-full">
+          <mat-label>Issue Date</mat-label>
+          <input
+            formControlName="issueDate"
+            matInput
+            [matDatepicker]="datepicker"
+          />
+          <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
+          <mat-datepicker #datepicker />
+        </mat-form-field>
+      </div>
     </div>
 
     <div mat-dialog-actions>

@@ -59,38 +59,40 @@ export interface CreateMerchantDialogData {
       {{ mode() === 'CREATE' ? 'Create new merchant' : 'Update merchant' }}
     </div>
 
-    <div class="d-flex flex-column gap-2" mat-dialog-content>
-      @if (error()) {
-        <eamx-notification type="error">
-          {{ error() }}
-        </eamx-notification>
-      }
+    <div mat-dialog-content>
+      <div class="flex flex-col gap-2">
+        @if (error()) {
+          <eamx-notification type="error">
+            {{ error() }}
+          </eamx-notification>
+        }
 
-      <eamx-avatar
-        class="text-center"
-        shape="circle"
-        shortLabel="true"
-        [color]="formGroup.controls.color.value"
-        [label]="formGroup.controls.name.value"
-      />
+        <eamx-avatar
+          class="text-center"
+          shape="circle"
+          shortLabel="true"
+          [color]="formGroup.controls.color.value"
+          [label]="formGroup.controls.name.value"
+        />
 
-      <mat-form-field>
-        <mat-label>Name</mat-label>
-        <input formControlName="name" matInput type="text" />
-        <mat-hint> Pick a short name for the merchant. </mat-hint>
-      </mat-form-field>
+        <mat-form-field>
+          <mat-label>Name</mat-label>
+          <input formControlName="name" matInput type="text" />
+          <mat-hint> Pick a short name for the merchant. </mat-hint>
+        </mat-form-field>
 
-      <mat-form-field>
-        <mat-label>Color</mat-label>
-        <input formControlName="color" matInput type="color" />
-        <mat-hint> Specify the color of your merchant. </mat-hint>
-      </mat-form-field>
+        <mat-form-field>
+          <mat-label>Color</mat-label>
+          <input formControlName="color" matInput type="color" />
+          <mat-hint> Specify the color of your merchant. </mat-hint>
+        </mat-form-field>
 
-      <mat-form-field>
-        <mat-label>Icon URL</mat-label>
-        <input formControlName="iconUrl" matInput type="text" />
-        <mat-hint> Specify the URL to an icon of the merchant. </mat-hint>
-      </mat-form-field>
+        <mat-form-field>
+          <mat-label>Icon URL</mat-label>
+          <input formControlName="iconUrl" matInput type="text" />
+          <mat-hint> Specify the URL to an icon of the merchant. </mat-hint>
+        </mat-form-field>
+      </div>
     </div>
 
     <div mat-dialog-actions>

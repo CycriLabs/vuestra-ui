@@ -47,25 +47,27 @@ export interface ReplaceCategoryDialogData {
     <form [formGroup]="formGroup" (ngSubmit)="onExecute()">
       <div mat-dialog-title>Replace category</div>
 
-      <div class="d-flex flex-column gap-2" mat-dialog-content>
-        @if (error()) {
-          <eamx-notification type="error">
-            {{ error() }}
+      <div mat-dialog-content>
+        <div class="flex flex-col gap-2">
+          @if (error()) {
+            <eamx-notification type="error">
+              {{ error() }}
+            </eamx-notification>
+          }
+
+          <eamx-notification type="warning">
+            Replacing a category will update all transactions that are assigned
+            to it with the new category. In addition, the old category will be
+            deleted.
           </eamx-notification>
-        }
 
-        <eamx-notification type="warning">
-          Replacing a category will update all transactions that are assigned to
-          it with the new category. In addition, the old category will be
-          deleted.
-        </eamx-notification>
+          <transaction-category class="text-center" [category]="data.entity" />
 
-        <transaction-category class="text-center" [category]="data.entity" />
-
-        <transaction-category-selector
-          formControlName="newCategory"
-          multiple="false"
-        />
+          <transaction-category-selector
+            formControlName="newCategory"
+            multiple="false"
+          />
+        </div>
       </div>
 
       <div mat-dialog-actions>
