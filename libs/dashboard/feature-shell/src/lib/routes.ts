@@ -1,10 +1,17 @@
 import { DataRoutes } from '@eam-js/core/common';
-import { DashboardComponent } from './dashboard/dashboard.component';
+import { DashboardDisplay } from './dashboard/dashboard-display';
+
+export const PATH_PARAM_DASHBOARD_ID = 'dashboardId';
 
 export const routes = [
   {
     path: '',
-    component: DashboardComponent,
-    title: '',
+    component: DashboardDisplay,
+    title: 'dashboard',
+  },
+  {
+    path: `:${PATH_PARAM_DASHBOARD_ID}`,
+    component: DashboardDisplay,
+    title: 'dashboard',
   },
 ] as DataRoutes;

@@ -174,7 +174,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
       }
 
       .empty-state__media mat-icon {
-        color: rgba(0, 0, 0, 0.54);
+        color: var(--mat-sys-on-background);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -185,7 +185,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         font-weight: 400;
         line-height: 1.334;
         margin-bottom: 8px;
-        color: rgba(0, 0, 0, 0.6);
+        color: var(--mat-sys-on-background);
         max-width: 100%;
       }
 
@@ -194,7 +194,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         font-weight: 500;
         line-height: 1.6;
         margin-bottom: 4px;
-        color: rgba(0, 0, 0, 0.87);
+        color: var(--mat-sys-on-background);
         max-width: 100%;
       }
 
@@ -202,7 +202,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         font-size: 0.875rem;
         font-weight: 400;
         line-height: 1.43;
-        color: rgba(0, 0, 0, 0.6);
+        color: var(--mat-sys-on-background);
         margin-bottom: 16px;
         margin-left: auto;
         margin-right: auto;
@@ -284,26 +284,6 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
 
       .empty-state--large .empty-state__text {
         margin-bottom: 24px;
-      }
-
-      /* Dark theme support (if using Angular Material theming) */
-      /* @media (prefers-color-scheme: dark) { */
-      .dark-theme {
-        .empty-state__headline {
-          color: rgba(255, 255, 255, 0.7);
-        }
-
-        .empty-state__title {
-          color: rgba(255, 255, 255, 0.87);
-        }
-
-        .empty-state__text {
-          color: rgba(255, 255, 255, 0.6);
-        }
-
-        .empty-state__media mat-icon {
-          color: rgba(255, 255, 255, 0.54);
-        }
       }
 
       /* Responsive adjustments */
