@@ -17,7 +17,7 @@ import { ConfigService } from '@eam-js/core/common';
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'block flex h-12 items-center px-4',
+    class: 'flex h-12 items-center px-4 backdrop-blur-sm sticky top-0 z-50',
   },
 })
 export class AppTopBar {

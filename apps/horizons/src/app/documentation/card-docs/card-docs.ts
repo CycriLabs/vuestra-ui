@@ -1,26 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardSubtitle,
-  CardTitle,
-} from '@eam-js/components/card';
+import { Button } from '@eam-js/components/button';
+import { CardImports } from '@eam-js/components/card';
 import { DemoComponents } from '../../../components/demo-components';
 
 @Component({
-  imports: [
-    ReactiveFormsModule,
-    DemoComponents,
-    Card,
-    CardHeader,
-    CardContent,
-    CardFooter,
-    CardTitle,
-    CardSubtitle,
-  ],
+  imports: [ReactiveFormsModule, Button, ...CardImports, DemoComponents],
   template: `
     <demo-container>
       <demo-title>Card Component</demo-title>
@@ -76,8 +61,8 @@ import { DemoComponents } from '../../../components/demo-components';
           </eamx-card-content>
 
           <eamx-card-footer class="flex-col gap-2">
-            <button class="w-full" type="submit">Login</button>
-            <button class="w-full" type="reset">Reset</button>
+            <button class="w-full" eamxButton type="submit">Login</button>
+            <button class="w-full" eamxButton type="reset">Reset</button>
           </eamx-card-footer>
         </eamx-card>
       </demo-section>

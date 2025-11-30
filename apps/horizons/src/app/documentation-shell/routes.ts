@@ -24,6 +24,14 @@ export const componentRoutes: DataRoutes = [
     title: 'Badge',
   },
   {
+    path: 'button',
+    loadComponent: () =>
+      import('../documentation/button-docs/button-docs').then(
+        m => m.ButtonDocs
+      ),
+    title: 'Button',
+  },
+  {
     path: 'card',
     loadComponent: () =>
       import('../documentation/card-docs/card-docs').then(m => m.CardDocs),

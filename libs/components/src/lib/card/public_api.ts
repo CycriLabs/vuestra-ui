@@ -1,3 +1,12 @@
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardSubtitle,
+  CardTitle,
+} from './card';
+
 export {
   Card,
   CardContent,
@@ -6,3 +15,12 @@ export {
   CardSubtitle,
   CardTitle,
 } from './card';
+
+export const CardImports = [
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardSubtitle,
+  CardTitle,
+] as const;

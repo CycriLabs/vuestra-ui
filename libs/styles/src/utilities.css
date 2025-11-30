@@ -24,6 +24,7 @@
 
   --color-ring: var(--eamx-ring);
   --color-border: var(--eamx-border);
+  --color-input: var(--eamx-input);
   --color-card: var(--eamx-card);
   --color-card-foreground: var(--eamx-card-foreground);
 }
