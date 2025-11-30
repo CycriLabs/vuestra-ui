@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
-import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { CardImports } from '@eam-js/components/card';
+import { DividerComponent } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { ApiErrorBox } from '@eam-js/components/notification';
@@ -16,7 +16,7 @@ import { ViewProjectStore } from './view-project-store';
   selector: 'project-milestones',
   imports: [
     MatButton,
-    MatDivider,
+    DividerComponent,
     MatIconButton,
     MatIcon,
     TranslocoDirective,
@@ -77,7 +77,7 @@ import { ViewProjectStore } from './view-project-store';
                       </div>
 
                       @if (!$last) {
-                        <mat-divider class="divider my-2" />
+                        <eamx-divider />
                       }
                     }
                   </ul>

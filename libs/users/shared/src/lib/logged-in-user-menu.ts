@@ -6,12 +6,12 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
-import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltip } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { DividerComponent } from '@eam-js/components/divider';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { AuthService } from '@eam-js/core/auth';
 import { injectQuery } from '@eam-js/core/http';
@@ -24,11 +24,11 @@ import { truthy } from '@eam-js/utilities/rxjs';
   imports: [
     RouterLink,
     MatIconButton,
-    MatDivider,
     MatIcon,
     MatMenuModule,
     MatTooltip,
     PersonAvatar,
+    DividerComponent,
     SkeletonComponent,
   ],
   template: `
@@ -41,7 +41,7 @@ import { truthy } from '@eam-js/utilities/rxjs';
         />
       } @else if (person.isError()) {
         <person-avatar
-          class="cursor-pointer logged-in-user-warn"
+          class="logged-in-user-warn cursor-pointer"
           matTooltip="No person profile found for this user"
           [matMenuTriggerFor]="menu"
           [person]="placeholder()"
@@ -61,14 +61,14 @@ import { truthy } from '@eam-js/utilities/rxjs';
         <span>Profile</span>
       </button>
 
-      <mat-divider />
+      <eamx-divider />
 
       <button mat-menu-item routerLink="profile/settings">
         <mat-icon>settings</mat-icon>
         <span>Settings</span>
       </button>
 
-      <mat-divider />
+      <eamx-divider />
 
       <button mat-menu-item (click)="onSignOut()">
         <mat-icon>exit_to_app</mat-icon>

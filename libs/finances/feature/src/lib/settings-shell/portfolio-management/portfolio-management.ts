@@ -10,11 +10,11 @@ import {
   MatMiniFabButton,
 } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { CardImports } from '@eam-js/components/card';
+import { DividerComponent } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { NotificationComponent } from '@eam-js/components/notification';
@@ -34,7 +34,7 @@ import {
     TranslocoDirective,
     MatButton,
     MatDialogModule,
-    MatDivider,
+    DividerComponent,
     MatIcon,
     MatIconButton,
     MatSlideToggle,
@@ -102,7 +102,7 @@ import {
                 </div>
 
                 @if (!$last) {
-                  <mat-divider class="divider my-2" />
+                  <eamx-divider />
                 }
               }
             }
@@ -118,7 +118,7 @@ import {
               </div>
 
               @if (!$last) {
-                <mat-divider class="divider my-2" />
+                <eamx-divider />
               }
             }
           </eamx-card-content>

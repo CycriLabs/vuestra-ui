@@ -6,11 +6,11 @@ import {
   output,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatDividerModule } from '@angular/material/divider';
 import {
   MatSlideToggleChange,
   MatSlideToggleModule,
 } from '@angular/material/slide-toggle';
+import { DividerComponent } from '@eam-js/components/divider';
 import { Icon } from '@eam-js/components/icon';
 import { SelectComponent } from '@eam-js/components/select';
 import { THEMES } from '@eam-js/core/common';
@@ -20,7 +20,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   selector: 'themes-form',
   imports: [
     FormsModule,
-    MatDividerModule,
+    DividerComponent,
     Icon,
     MatSlideToggleModule,
     TranslocoDirective,
@@ -32,7 +32,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
         {{ t('themes') }}
       </h2>
 
-      <mat-divider />
+      <eamx-divider />
 
       <div class="flex items-center gap-3 p-3">
         <eamx-icon>color_lens</eamx-icon>

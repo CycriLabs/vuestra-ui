@@ -5,8 +5,8 @@ import {
   output,
 } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
+import { DividerComponent } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { CollectionDto } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -17,7 +17,7 @@ import { ProjectIssue } from './project-issue';
   selector: 'project-issues',
   imports: [
     MatButton,
-    MatDivider,
+    DividerComponent,
     MatIcon,
     TranslocoDirective,
     EmptyState,
@@ -29,8 +29,9 @@ import { ProjectIssue } from './project-issue';
 
       @for (issue of issues().data; track issue.businessId) {
         <project-issue [issue]="issue" />
+
         @if (!$last) {
-          <mat-divider class="my-2 divider" />
+          <eamx-divider />
         }
       } @empty {
         <eamx-empty-state

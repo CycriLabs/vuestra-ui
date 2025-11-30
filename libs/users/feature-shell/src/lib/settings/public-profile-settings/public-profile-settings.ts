@@ -4,7 +4,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { MatDivider } from '@angular/material/divider';
+import { DividerComponent } from '@eam-js/components/divider';
 import { ToastService } from '@eam-js/components/toast';
 import { AuthService } from '@eam-js/core/auth';
 import { HttpError } from '@eam-js/core/http';
@@ -17,14 +17,19 @@ import { PublicProfileForm } from './ui/public-profile-form';
 
 @Component({
   selector: 'public-profile-settings',
-  imports: [MatDivider, TranslocoDirective, PublicProfileForm, AvatarUpload],
+  imports: [
+    DividerComponent,
+    TranslocoDirective,
+    PublicProfileForm,
+    AvatarUpload,
+  ],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
       <h2 class="mat-h2 m-0">
         {{ t('publicProfile') }}
       </h2>
 
-      <mat-divider />
+      <eamx-divider />
 
       <div class="grid grid-cols-12 gap-4 p-3">
         <div class="col-span-8">

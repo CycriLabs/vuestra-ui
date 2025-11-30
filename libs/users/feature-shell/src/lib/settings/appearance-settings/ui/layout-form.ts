@@ -5,11 +5,11 @@ import {
   output,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatDivider } from '@angular/material/divider';
 import {
   MatSlideToggleChange,
   MatSlideToggleModule,
 } from '@angular/material/slide-toggle';
+import { DividerComponent } from '@eam-js/components/divider';
 import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
@@ -17,7 +17,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   selector: 'layout-form',
   imports: [
     FormsModule,
-    MatDivider,
+    DividerComponent,
     Icon,
     MatSlideToggleModule,
     TranslocoDirective,
@@ -28,7 +28,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
         {{ t('layout') }}
       </h2>
 
-      <mat-divider />
+      <eamx-divider />
 
       <div class="flex items-center gap-3 p-3">
         <eamx-icon>format_textdirection_r_to_l</eamx-icon>

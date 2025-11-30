@@ -12,7 +12,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
@@ -24,7 +23,6 @@ import { UserDto } from '@eam-js/users/api';
   imports: [
     ReactiveFormsModule,
     MatButtonModule,
-    MatDividerModule,
     MatFormFieldModule,
     MatInputModule,
     TranslocoDirective,
