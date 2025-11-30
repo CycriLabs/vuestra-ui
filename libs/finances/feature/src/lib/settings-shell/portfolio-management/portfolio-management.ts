@@ -4,19 +4,15 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import {
-  MatButton,
-  MatIconButton,
-  MatMiniFabButton,
-} from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { AvatarComponent } from '@eam-js/components/avatar';
+import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { DividerComponent } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { Icon } from '@eam-js/components/icon';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -32,16 +28,14 @@ import {
   selector: 'portfolio-management',
   imports: [
     TranslocoDirective,
-    MatButton,
     MatDialogModule,
-    DividerComponent,
-    MatIcon,
-    MatIconButton,
     MatSlideToggle,
-    MatMiniFabButton,
     AvatarComponent,
+    Button,
     ...CardImports,
+    DividerComponent,
     EmptyState,
+    Icon,
     HeadingActionsPortalComponent,
     NotificationComponent,
     SkeletonComponent,
@@ -49,11 +43,11 @@ import {
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button mat-flat-button (click)="onCreate()">
-          <mat-icon>add</mat-icon> {{ t('sec-settings.add-account') }}
+        <button eamx-button (click)="onCreate()">
+          <eamx-icon>add</eamx-icon> {{ t('sec-settings.add-account') }}
         </button>
-        <button mat-mini-fab (click)="onRefresh()">
-          <mat-icon>refresh</mat-icon>
+        <button eamx-button (click)="onRefresh()">
+          <eamx-icon>refresh</eamx-icon>
         </button>
       </eamx-heading-actions-portal>
 
@@ -69,8 +63,8 @@ import {
                 [title]="t('sec-settings.no-accounts')"
               >
                 <div class="flex gap-2" slot="actions">
-                  <button mat-stroked-button (click)="onCreate()">
-                    <mat-icon>add</mat-icon>
+                  <button eamx-button (click)="onCreate()">
+                    <eamx-icon>add</eamx-icon>
                     {{ t('sec-settings.add-account') }}
                   </button>
                 </div>
@@ -96,8 +90,12 @@ import {
                     (change)="onStatusChange(entity)"
                   />
 
-                  <button mat-icon-button (click)="onSelect(entity)">
-                    <mat-icon>more_horiz</mat-icon>
+                  <button
+                    eamx-button
+                    variant="outline"
+                    (click)="onSelect(entity)"
+                  >
+                    <eamx-icon>more_horiz</eamx-icon>
                   </button>
                 </div>
 

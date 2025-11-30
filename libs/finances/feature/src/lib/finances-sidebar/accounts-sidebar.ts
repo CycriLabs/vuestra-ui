@@ -1,13 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import {
-  MatButton,
-  MatIconButton,
-  MatMiniFabButton,
-} from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
+import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
+import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { RepeatPipe } from '@eam-js/components/repeat';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -20,32 +16,30 @@ import { CreateAccountDialog } from '../create-account-dialog';
   selector: 'accounts-sidebar',
   imports: [
     TranslocoDirective,
-    MatButton,
     MatDialogModule,
-    MatIcon,
-    MatIconButton,
-    MatMiniFabButton,
     ApiErrorBox,
+    Button,
     EmptyState,
+    Icon,
     RepeatPipe,
     AccountCardMini,
     AccountCardMiniSkeleton,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <div class="flex items-center gap-2 mb-2">
-        <h3 class="m-0">{{ t('portfolio') }}</h3>
+      <div class="mb-2 flex items-center gap-2">
+        <h3>{{ t('portfolio') }}</h3>
 
         <div class="grow"></div>
 
-        <button mat-icon-button (click)="settings()">
-          <mat-icon>settings</mat-icon>
+        <button eamx-button variant="outline" (click)="settings()">
+          <eamx-icon>settings</eamx-icon>
         </button>
-        <button mat-mini-fab (click)="refresh()">
-          <mat-icon>refresh</mat-icon>
+        <button eamx-button (click)="refresh()">
+          <eamx-icon>refresh</eamx-icon>
         </button>
-        <button mat-mini-fab (click)="addAccount()">
-          <mat-icon>add</mat-icon>
+        <button eamx-button (click)="addAccount()">
+          <eamx-icon>add</eamx-icon>
         </button>
       </div>
 
@@ -66,9 +60,9 @@ import { CreateAccountDialog } from '../create-account-dialog';
               [text]="t('sec-settings.no-accounts-description')"
               [title]="t('sec-settings.no-accounts')"
             >
-              <div class="flex gap-2" slot="actions">
-                <button mat-stroked-button (click)="addAccount()">
-                  <mat-icon>add</mat-icon>
+              <div slot="actions">
+                <button eamx-button (click)="addAccount()">
+                  <eamx-icon>add</eamx-icon>
                   {{ t('sec-settings.add-account') }}
                 </button>
               </div>

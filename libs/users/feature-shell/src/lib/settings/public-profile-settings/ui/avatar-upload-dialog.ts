@@ -7,10 +7,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { MatButton } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { Button } from '@eam-js/components/button';
+import { Icon } from '@eam-js/components/icon';
 import { AuthService } from '@eam-js/core/auth';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UsersApiService } from '@eam-js/users/data-access';
@@ -19,7 +19,7 @@ import { first, switchMap } from 'rxjs';
 
 @Component({
   selector: 'avatar-upload-dialog',
-  imports: [MatButton, MatDialogModule, MatIcon, TranslocoDirective],
+  imports: [MatDialogModule, TranslocoDirective, Button, Icon],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
       <div mat-dialog-content [style.height.px]="260">
@@ -31,13 +31,13 @@ import { first, switchMap } from 'rxjs';
             (change)="onFileInput(fileInput.files)"
           />
 
-          <div class="flex gap-2 justify-center">
-            <button mat-raised-button (click)="fileInput.click()">
-              <mat-icon>add</mat-icon> {{ t('browse') }}
+          <div class="flex justify-center gap-2">
+            <button eamx-button (click)="fileInput.click()">
+              <eamx-icon>add</eamx-icon> {{ t('browse') }}
             </button>
 
-            <button mat-raised-button [disabled]="!file" (click)="onUpload()">
-              <mat-icon>upload</mat-icon> {{ t('upload') }}
+            <button eamx-button [disabled]="!file" (click)="onUpload()">
+              <eamx-icon>upload</eamx-icon> {{ t('upload') }}
             </button>
           </div>
 
@@ -54,7 +54,7 @@ import { first, switchMap } from 'rxjs';
       </div>
 
       <div mat-dialog-actions>
-        <button mat-stroked-button (click)="onCancel()">
+        <button eamx-button variant="outline" (click)="onCancel()">
           {{ t('cancel') }}
         </button>
       </div>

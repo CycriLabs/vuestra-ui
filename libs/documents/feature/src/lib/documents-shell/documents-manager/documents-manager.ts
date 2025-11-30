@@ -4,14 +4,14 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentDto } from '@eam-js/attachments/api';
+import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { PopoverModule } from '@eam-js/components/popover';
 import { SidePanelComponent } from '@eam-js/components/side-panel';
@@ -25,13 +25,13 @@ import { DocumentsStore } from './documents.store';
 @Component({
   selector: 'documents-manager',
   imports: [
-    MatButton,
     MatDialogModule,
-    MatIcon,
     MatPaginator,
     ApiErrorBox,
+    Button,
     ...CardImports,
     HeadingActionsPortalComponent,
+    Icon,
     PopoverModule,
     SidePanelComponent,
     TranslocoDirective,
@@ -40,8 +40,8 @@ import { DocumentsStore } from './documents.store';
   template: `
     <ng-container *transloco="let t; prefix: 'documents.sec-manager'">
       <eamx-heading-actions-portal id="documents-shell-actions__portal">
-        <button mat-flat-button (click)="uploadDocument()">
-          <mat-icon>add</mat-icon> {{ t('upload-document') }}
+        <button eamx-button (click)="uploadDocument()">
+          <eamx-icon>add</eamx-icon> {{ t('upload-document') }}
         </button>
       </eamx-heading-actions-portal>
 

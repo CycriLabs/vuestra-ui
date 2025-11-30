@@ -1,14 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import {
-  MatButton,
-  MatIconButton,
-  MatMiniFabButton,
-} from '@angular/material/button';
-import { MatCard, MatCardContent } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
+import { Button } from '@eam-js/components/button';
+import { CardImports } from '@eam-js/components/card';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { Icon } from '@eam-js/components/icon';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SidePanelComponent } from '@eam-js/components/side-panel';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -33,13 +29,10 @@ import { TransactionsStore } from './transactions.store';
   selector: 'transactions-overview',
   imports: [
     TranslocoDirective,
-    MatButton,
-    MatCard,
-    MatCardContent,
     MatDialogModule,
-    MatIconButton,
-    MatMiniFabButton,
-    MatIcon,
+    Button,
+    ...CardImports,
+    Icon,
     HeadingActionsPortalComponent,
     NotificationComponent,
     SidePanelComponent,
@@ -51,32 +44,32 @@ import { TransactionsStore } from './transactions.store';
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button disabled mat-icon-button>
-          <mat-icon>more_horiz</mat-icon>
+        <button disabled eamx-button variant="outline">
+          <eamx-icon>more_horiz</eamx-icon>
         </button>
-        <button disabled mat-stroked-button>
-          <mat-icon>add</mat-icon> {{ t('sec-transactions.import') }}
+        <button disabled eamx-button variant="outline">
+          <eamx-icon>add</eamx-icon> {{ t('sec-transactions.import') }}
         </button>
-        <button mat-flat-button (click)="addTransaction()">
-          <mat-icon>add</mat-icon> {{ t('sec-transactions.add-transaction') }}
+        <button eamx-button (click)="addTransaction()">
+          <eamx-icon>add</eamx-icon> {{ t('sec-transactions.add-transaction') }}
         </button>
-        <button mat-flat-button (click)="addReceipt()">
-          <mat-icon>add</mat-icon> {{ t('sec-transactions.add-receipt') }}
+        <button eamx-button (click)="addReceipt()">
+          <eamx-icon>add</eamx-icon> {{ t('sec-transactions.add-receipt') }}
         </button>
-        <button mat-mini-fab (click)="refresh()">
-          <mat-icon>refresh</mat-icon>
+        <button eamx-button (click)="refresh()">
+          <eamx-icon>refresh</eamx-icon>
         </button>
       </eamx-heading-actions-portal>
 
       <transaction-stats
-        class="block mb-4"
+        class="mb-4 block"
         [credit]="2430.0"
         [debit]="3000.0"
         [totalCount]="totalCount()"
       />
 
-      <mat-card appearance="outlined">
-        <mat-card-content class="flex flex-col">
+      <eamx-card>
+        <eamx-card-content class="flex flex-col">
           @if (transactionsError()) {
             <eamx-notification type="error">
               {{ transactionsError() }}
@@ -94,8 +87,8 @@ import { TransactionsStore } from './transactions.store';
               (selectTransaction)="selectTransaction($event)"
             />
           }
-        </mat-card-content>
-      </mat-card>
+        </eamx-card-content>
+      </eamx-card>
 
       @defer (when selectedTransaction(); prefetch on idle) {
         <eamx-side-panel position="right" [opened]="selectedTransaction()">

@@ -13,7 +13,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import {
@@ -22,12 +21,13 @@ import {
   MatDialogRef,
 } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
+import { Button } from '@eam-js/components/button';
 import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
+import { Icon } from '@eam-js/components/icon';
 import {
   NgLabelTemplateDirective,
   NgOptionTemplateDirective,
@@ -57,102 +57,109 @@ export interface CreateTransactionDialogData {
   imports: [
     FormsModule,
     ReactiveFormsModule,
-    MatButtonModule,
     MatCheckboxModule,
     MatDatepickerModule,
     MatDialogModule,
     MatFormFieldModule,
-    MatIconModule,
     MatInput,
+    Button,
     CollectionSelectComponent,
+    Icon,
     SelectComponent,
     NgOptionTemplateDirective,
     NgLabelTemplateDirective,
     TransactionCategory,
   ],
-  template: `<form [formGroup]="formGroup" (ngSubmit)="onCreate()">
-    <div mat-dialog-title>Add transaction</div>
+  template: `
+    <form [formGroup]="formGroup" (ngSubmit)="onCreate()">
+      <div mat-dialog-title>Add transaction</div>
 
-    <div mat-dialog-content>
-      <div class="flex flex-col gap-2">
-        <eamx-collection-select
-          bindLabel="name"
-          filterProperty="name"
-          formControlName="account"
-          orderByProperty="name"
-          placeholder="Account"
-          [dataLoader]="accountLoader"
-        />
-
-        <eamx-select
-          bindValue="value"
-          formControlName="type"
-          placeholder="Transaction Type"
-          [items]="typeOptions"
-        />
-
-        <eamx-collection-select
-          bindLabel="name"
-          filterProperty="name"
-          formControlName="category"
-          orderByProperty="name"
-          placeholder="Category"
-          [dataLoader]="categoryLoader"
-        >
-          <ng-template let-item="item" ng-label-tmp>
-            <transaction-category [category]="item" />
-          </ng-template>
-          <ng-template let-item="item" ng-option-tmp>
-            <transaction-category [category]="item" />
-          </ng-template>
-        </eamx-collection-select>
-
-        <mat-form-field class="w-full">
-          <mat-label>Description</mat-label>
-          <input formControlName="description" matInput type="text" />
-          <mat-hint align="start">
-            <strong>Optionally add a description for your account.</strong>
-          </mat-hint>
-        </mat-form-field>
-
-        <mat-form-field class="w-full">
-          <mat-label>Amount</mat-label>
-          <input formControlName="amount" matInput step=".01" type="number" />
-          <mat-hint align="start">
-            <strong>Specify the transaction amount.</strong>
-          </mat-hint>
-        </mat-form-field>
-
-        <mat-form-field class="w-full">
-          <mat-label>Issue Date</mat-label>
-          <input
-            formControlName="issueDate"
-            matInput
-            [matDatepicker]="datepicker"
+      <div mat-dialog-content>
+        <div class="flex flex-col gap-2">
+          <eamx-collection-select
+            bindLabel="name"
+            filterProperty="name"
+            formControlName="account"
+            orderByProperty="name"
+            placeholder="Account"
+            [dataLoader]="accountLoader"
           />
-          <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
-          <mat-datepicker #datepicker />
-        </mat-form-field>
-      </div>
-    </div>
 
-    <div mat-dialog-actions>
-      <mat-checkbox
-        class="mr-2"
-        [ngModelOptions]="{ standalone: true }"
-        [(ngModel)]="checked"
-      >
-        Create more transactions
-      </mat-checkbox>
-      <button mat-stroked-button type="button" (click)="onCancel()">
-        Cancel
-      </button>
-      <button mat-raised-button type="submit">
-        <mat-icon>add</mat-icon>
-        Create
-      </button>
-    </div>
-  </form> `,
+          <eamx-select
+            bindValue="value"
+            formControlName="type"
+            placeholder="Transaction Type"
+            [items]="typeOptions"
+          />
+
+          <eamx-collection-select
+            bindLabel="name"
+            filterProperty="name"
+            formControlName="category"
+            orderByProperty="name"
+            placeholder="Category"
+            [dataLoader]="categoryLoader"
+          >
+            <ng-template let-item="item" ng-label-tmp>
+              <transaction-category [category]="item" />
+            </ng-template>
+            <ng-template let-item="item" ng-option-tmp>
+              <transaction-category [category]="item" />
+            </ng-template>
+          </eamx-collection-select>
+
+          <mat-form-field class="w-full">
+            <mat-label>Description</mat-label>
+            <input formControlName="description" matInput type="text" />
+            <mat-hint align="start">
+              <strong>Optionally add a description for your account.</strong>
+            </mat-hint>
+          </mat-form-field>
+
+          <mat-form-field class="w-full">
+            <mat-label>Amount</mat-label>
+            <input formControlName="amount" matInput step=".01" type="number" />
+            <mat-hint align="start">
+              <strong>Specify the transaction amount.</strong>
+            </mat-hint>
+          </mat-form-field>
+
+          <mat-form-field class="w-full">
+            <mat-label>Issue Date</mat-label>
+            <input
+              formControlName="issueDate"
+              matInput
+              [matDatepicker]="datepicker"
+            />
+            <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
+            <mat-datepicker #datepicker />
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div mat-dialog-actions>
+        <mat-checkbox
+          class="mr-2"
+          [ngModelOptions]="{ standalone: true }"
+          [(ngModel)]="checked"
+        >
+          Create more transactions
+        </mat-checkbox>
+        <button
+          eamx-button
+          type="button"
+          variant="outline"
+          (click)="onCancel()"
+        >
+          Cancel
+        </button>
+        <button eamx-button type="submit">
+          <eamx-icon>add</eamx-icon>
+          Create
+        </button>
+      </div>
+    </form>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideDateFnsAdapter()],
 })

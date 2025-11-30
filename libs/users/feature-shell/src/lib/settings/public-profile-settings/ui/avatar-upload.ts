@@ -4,9 +4,9 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatIconModule } from '@angular/material/icon';
+import { Button } from '@eam-js/components/button';
+import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UserDto } from '@eam-js/users/api';
 import { UserAvatar } from '@eam-js/users/ui';
@@ -14,13 +14,7 @@ import { AvatarUploadDialog } from './avatar-upload-dialog';
 
 @Component({
   selector: 'avatar-upload',
-  imports: [
-    MatButtonModule,
-    MatDialogModule,
-    MatIconModule,
-    TranslocoDirective,
-    UserAvatar,
-  ],
+  imports: [MatDialogModule, TranslocoDirective, Button, Icon, UserAvatar],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
       <div class="mat-small text-muted mb-2">
@@ -28,14 +22,14 @@ import { AvatarUploadDialog } from './avatar-upload-dialog';
       </div>
 
       <div class="relative">
-        <user-avatar class="block mr-3" size="xl" [user]="user()!" />
+        <user-avatar class="mr-3 block" size="xl" [user]="user()!" />
 
         <button
-          class="absolute ml-2 mb-2 left-0 bottom-0"
-          mat-raised-button
+          class="absolute bottom-0 left-0 mb-2 ml-2"
+          eamx-button
           (click)="openAvatarUploadDialog()"
         >
-          <mat-icon>edit</mat-icon> {{ t('edit') }}
+          <eamx-icon>edit</eamx-icon> {{ t('edit') }}
         </button>
       </div>
     </ng-container>

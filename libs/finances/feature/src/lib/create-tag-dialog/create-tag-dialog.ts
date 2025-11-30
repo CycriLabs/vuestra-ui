@@ -11,16 +11,16 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { MatButton } from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
-import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { AvatarComponent } from '@eam-js/components/avatar';
+import { Button } from '@eam-js/components/button';
+import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { HttpError } from '@eam-js/core/http';
@@ -39,14 +39,14 @@ export interface CreateTagDialogData {
   selector: 'create-tag-dialog',
   imports: [
     ReactiveFormsModule,
-    MatButton,
     MatDialogModule,
-    MatIcon,
     MatFormField,
     MatHint,
     MatInput,
     MatLabel,
     AvatarComponent,
+    Button,
+    Icon,
     LoadingButtonDirective,
     NotificationComponent,
   ],
@@ -86,11 +86,11 @@ export interface CreateTagDialogData {
     </div>
 
     <div mat-dialog-actions>
-      <button mat-stroked-button type="button" (click)="onCancel()">
+      <button eamx-button type="button" variant="outline" (click)="onCancel()">
         Cancel
       </button>
-      <button mat-raised-button type="submit" [loading]="loading()">
-        <mat-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</mat-icon>
+      <button eamx-button type="submit" [loading]="loading()">
+        <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</eamx-icon>
         {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
       </button>
     </div>

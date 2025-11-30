@@ -5,13 +5,13 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
+import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { Icon } from '@eam-js/components/icon';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
 import { Stat, Stats } from '@eam-js/components/stat';
 import { truthy } from '@eam-js/utilities/rxjs';
@@ -24,12 +24,12 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
   selector: 'budgets-dashboard',
   imports: [
     DatePipe,
-    ChartComponent,
-    MatButton,
     MatDialogModule,
-    MatIcon,
+    Button,
     ...CardImports,
+    ChartComponent,
     EmptyState,
+    Icon,
     HeadingActionsPortalComponent,
     ResizeObserverDirective,
     Stats,
@@ -56,8 +56,8 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
               [width]="chartWidth()"
               (widthChanged)="chartWidth.set($event)"
             />
-            <button mat-button (click)="onAddCategory()">
-              <mat-icon>add</mat-icon>
+            <button eamx-button (click)="onAddCategory()">
+              <eamx-icon>add</eamx-icon>
               New Budget
             </button>
           </eamx-card-content>
@@ -83,11 +83,15 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
               title="No categories found"
             >
               <div class="flex gap-2" slot="actions">
-                <button mat-button (click)="onInitializeDefaultCategories()">
+                <button
+                  eamx-button
+                  variant="secondary"
+                  (click)="onInitializeDefaultCategories()"
+                >
                   Use default categories
                 </button>
-                <button mat-stroked-button (click)="onAddCategory()">
-                  <mat-icon>add</mat-icon>
+                <button eamx-button (click)="onAddCategory()">
+                  <eamx-icon>add</eamx-icon>
                   New Category
                 </button>
               </div>

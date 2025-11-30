@@ -5,10 +5,10 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import { MatFormField, MatHint } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { CommentDto } from '@eam-js/comments/api';
+import { Button } from '@eam-js/components/button';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { CreateMutationResult } from '@eam-js/core/http';
@@ -16,11 +16,11 @@ import { CreateMutationResult } from '@eam-js/core/http';
 @Component({
   selector: 'create-comment',
   imports: [
-    MatButton,
     MatFormField,
     MatHint,
     MatInput,
     ApiErrorBox,
+    Button,
     LoadingButtonDirective,
   ],
   template: `@if (mutation().isError()) {
@@ -39,7 +39,7 @@ import { CreateMutationResult } from '@eam-js/core/http';
 
     <div class="text-end">
       <button
-        mat-raised-button
+        eamx-button
         [loading]="mutation().isPending()"
         (click)="onCreateComment(content.value)"
       >

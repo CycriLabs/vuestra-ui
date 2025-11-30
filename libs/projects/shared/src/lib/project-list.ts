@@ -13,12 +13,12 @@ import {
   viewChildren,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatTableModule } from '@angular/material/table';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Button } from '@eam-js/components/button';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { Icon } from '@eam-js/components/icon';
 import { WINDOW } from '@eam-js/core/common';
 import { CollectionDto } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -36,12 +36,12 @@ export const RIGHT_ARROW = 39;
   selector: 'project-list',
   imports: [
     RouterLink,
-    MatButton,
-    MatIcon,
     MatPaginator,
     MatTableModule,
     TranslocoDirective,
+    Button,
     DateTimeDisplayComponent,
+    Icon,
     PersonAvatarLazy,
     ProjectTeam,
     ProjectStatusTag,
@@ -66,7 +66,7 @@ export const RIGHT_ARROW = 39;
             <a class="text-medium-strong" [routerLink]="element.slug">
               {{ element.title }}
             </a>
-            <small class="flex gap-1 text-muted text-small">
+            <small class="text-muted text-small flex gap-1">
               {{ t('createdOn') }}
               <eamx-date-time [date]="element.created" />
             </small>
@@ -102,12 +102,12 @@ export const RIGHT_ARROW = 39;
 
           <td *matCellDef="let element" mat-cell>
             <div class="flex justify-end gap-2">
-              <a mat-stroked-button [routerLink]="element.slug">
-                <mat-icon>pageview</mat-icon>
+              <a eamx-button variant="outline" [routerLink]="element.slug">
+                <eamx-icon>pageview</eamx-icon>
                 {{ t('view') }}
               </a>
-              <button mat-stroked-button (click)="onDeleteProject(element)">
-                <mat-icon>delete</mat-icon>
+              <button eamx-button (click)="onDeleteProject(element)">
+                <eamx-icon>delete</eamx-icon>
                 {{ t('delete') }}
               </button>
             </div>

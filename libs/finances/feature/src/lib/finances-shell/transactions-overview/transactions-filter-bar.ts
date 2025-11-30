@@ -7,14 +7,14 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { MatFabButton } from '@angular/material/button';
 import {
   MatFormField,
   MatLabel,
   MatPrefix,
 } from '@angular/material/form-field';
-import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
+import { Button } from '@eam-js/components/button';
+import { Icon } from '@eam-js/components/icon';
 import { PopoverModule, PopoverService } from '@eam-js/components/popover';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { debounceTime } from 'rxjs';
@@ -25,13 +25,13 @@ import { TransactionsStore } from './transactions.store';
   selector: 'transactions-filter-bar',
   imports: [
     ReactiveFormsModule,
-    MatFabButton,
     MatFormField,
     MatInput,
     MatLabel,
     MatPrefix,
-    MatIcon,
     TranslocoDirective,
+    Button,
+    Icon,
     PopoverModule,
   ],
   template: `
@@ -39,12 +39,12 @@ import { TransactionsStore } from './transactions.store';
       <div class="flex gap-2">
         <mat-form-field class="w-full">
           <mat-label>{{ t('sec-transactions.search-placeholder') }}</mat-label>
-          <mat-icon matPrefix>search</mat-icon>
+          <eamx-icon matPrefix>search</eamx-icon>
           <input matInput type="search" [formControl]="searchControl" />
         </mat-form-field>
 
-        <button #filterButton matFab (click)="toggleFilterDialog()">
-          <mat-icon>filter_list</mat-icon>
+        <button #filterButton eamxButton (click)="toggleFilterDialog()">
+          <eamx-icon>filter_list</eamx-icon>
         </button>
       </div>
     </ng-container>

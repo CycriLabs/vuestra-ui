@@ -51,9 +51,9 @@ import { NavigationNode } from '../models';
                 (click)="headerClicked()"
               >
                 {{ t(node().title!) }}
-                <eamx-icon class="rotating-icon"
-                  >keyboard_arrow_right</eamx-icon
-                >
+                <eamx-icon class="rotating-icon">
+                  keyboard_arrow_right
+                </eamx-icon>
               </a>
             }
             @if (node().url === null) {

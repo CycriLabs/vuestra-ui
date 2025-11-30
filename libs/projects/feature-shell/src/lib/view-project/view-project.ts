@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import { MatDialogModule } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
 import { RouterLink } from '@angular/router';
+import { Button } from '@eam-js/components/button';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
+import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -18,13 +18,13 @@ import { ViewProjectStore } from './view-project-store';
   selector: 'view-project',
   imports: [
     RouterLink,
-    MatButton,
     MatDialogModule,
-    MatIcon,
     MatTabsModule,
     TranslocoDirective,
     HeadingActionsPortalComponent,
     ApiErrorBox,
+    Button,
+    Icon,
     SkeletonDirective,
     ProjectDetails,
     ProjectIssues,
@@ -43,26 +43,29 @@ import { ViewProjectStore } from './view-project-store';
         <button
           *eamxSkeleton="loading; type: 'eamx-btn'"
           disabled
-          mat-stroked-button
+          eamx-button
+          variant="outline"
           [routerLink]="['edit']"
         >
-          <mat-icon>edit</mat-icon> {{ t('edit') }}
+          <eamx-icon>edit</eamx-icon> {{ t('edit') }}
         </button>
         <button
           *eamxSkeleton="loading; type: 'eamx-btn'"
-          mat-stroked-button
+          eamx-button
+          variant="outline"
           [disabled]="projectQuery.isError()"
           (click)="onDeleteProject($event)"
         >
-          <mat-icon>delete</mat-icon> {{ t('delete') }}
+          <eamx-icon>delete</eamx-icon> {{ t('delete') }}
         </button>
         <button
           *eamxSkeleton="loading; type: 'eamx-btn'"
-          mat-stroked-button
+          eamx-button
+          variant="outline"
           [disabled]="projectQuery.isError()"
           (click)="onCreateIssue($event)"
         >
-          <mat-icon>add</mat-icon> {{ t('issue') }}
+          <eamx-icon>add</eamx-icon> {{ t('issue') }}
         </button>
       </eamx-heading-actions-portal>
 

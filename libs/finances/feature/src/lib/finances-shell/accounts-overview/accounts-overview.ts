@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButton, MatMiniFabButton } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
+import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { RepeatPipe } from '@eam-js/components/repeat';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -15,13 +15,12 @@ import { CreateAccountDialog } from '../../create-account-dialog';
 @Component({
   selector: 'accounts-overview',
   imports: [
-    TranslocoDirective,
-    MatButton,
     MatDialogModule,
-    MatIcon,
-    MatMiniFabButton,
+    TranslocoDirective,
     ApiErrorBox,
+    Button,
     EmptyState,
+    Icon,
     HeadingActionsPortalComponent,
     RepeatPipe,
     AccountCard,
@@ -30,19 +29,19 @@ import { CreateAccountDialog } from '../../create-account-dialog';
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button mat-flat-button (click)="addAccount()">
-          <mat-icon>add</mat-icon> {{ t('sec-accounts.add-account') }}
+        <button eamx-button (click)="addAccount()">
+          <eamx-icon>add</eamx-icon> {{ t('sec-accounts.add-account') }}
         </button>
 
-        <button mat-mini-fab (click)="refresh()">
-          <mat-icon>refresh</mat-icon>
+        <button eamx-button (click)="refresh()">
+          <eamx-icon>refresh</eamx-icon>
         </button>
       </eamx-heading-actions-portal>
 
       @if (isAccountsLoading()) {
         <div class="flex flex-wrap gap-2">
           @for (i of 6 | repeat; track i) {
-            <account-card-skeleton class="grow col-3 p-0" />
+            <account-card-skeleton class="col-3 grow p-0" />
           }
         </div>
       } @else if (accountsError()) {
@@ -50,7 +49,7 @@ import { CreateAccountDialog } from '../../create-account-dialog';
       } @else {
         <div class="flex flex-wrap gap-2">
           @for (account of accounts(); track account.id) {
-            <account-card class="grow col-3 p-0" [account]="account" />
+            <account-card class="col-3 grow p-0" [account]="account" />
           } @empty {
             <eamx-empty-state
               icon="wallet"
@@ -58,8 +57,8 @@ import { CreateAccountDialog } from '../../create-account-dialog';
               [title]="t('sec-settings.no-accounts')"
             >
               <div class="flex gap-2" slot="actions">
-                <button mat-stroked-button (click)="addAccount()">
-                  <mat-icon>add</mat-icon>
+                <button eamx-button (click)="addAccount()">
+                  <eamx-icon>add</eamx-icon>
                   {{ t('sec-settings.add-account') }}
                 </button>
               </div>

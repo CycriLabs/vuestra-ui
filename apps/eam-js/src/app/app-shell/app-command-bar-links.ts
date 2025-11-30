@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
+import { Button } from '@eam-js/components/button';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
   selector: 'app-command-bar-links',
-  imports: [RouterLink, MatButton, TranslocoDirective],
+  imports: [RouterLink, Button, TranslocoDirective],
   template: `
     <ng-container *transloco="let t">
       <div class="grid grid-cols-1 gap-2 p-2 lg:grid-cols-2">
@@ -14,23 +14,23 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
             {{ t('organizations') }}
           </div>
 
-          <a mat-stroked-button routerLink="/organizations">
+          <a eamx-button routerLink="/organizations" variant="outline">
             {{ t('organization-administration') }}
           </a>
-          <a mat-stroked-button routerLink="/organizations/persons">
+          <a eamx-button routerLink="/organizations/persons" variant="outline">
             {{ t('employees') }}
           </a>
 
           <div class="text-muted text-small uppercase">
             {{ t('finances') }}
           </div>
-          <a mat-stroked-button routerLink="/finances/dashboard">
+          <a eamx-button routerLink="/finances/dashboard" variant="outline">
             {{ t('dashboard') }}
           </a>
-          <a mat-stroked-button routerLink="/finances/accounts">{{
-            t('accounts')
-          }}</a>
-          <a mat-stroked-button routerLink="/finances/transactions">
+          <a eamx-button routerLink="/finances/accounts" variant="outline">
+            {{ t('accounts') }}
+          </a>
+          <a eamx-button routerLink="/finances/transactions" variant="outline">
             {{ t('transactions') }}
           </a>
         </div>
@@ -39,26 +39,36 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           <div class="text-muted text-small uppercase">
             {{ t('projects') }}
           </div>
-          <a mat-stroked-button routerLink="/projects">{{ t('overview') }}</a>
-          <a mat-stroked-button routerLink="/issues">{{ t('issues') }}</a>
+          <a eamx-button routerLink="/projects" variant="outline">
+            {{ t('overview') }}
+          </a>
+          <a eamx-button routerLink="/issues" variant="outline">
+            {{ t('issues') }}
+          </a>
 
           <div class="text-muted text-small uppercase">
             {{ t('personal') }}
           </div>
-          <a mat-stroked-button routerLink="/users/profiles">
+          <a eamx-button routerLink="/users/profiles" variant="outline">
             {{ t('profile') }}
           </a>
-          <a mat-stroked-button routerLink="/profile/settings">
+          <a eamx-button routerLink="/profile/settings" variant="outline">
             {{ t('settings') }}
           </a>
-          <a mat-stroked-button routerLink="/profile/settings/appearance">
+          <a
+            eamx-button
+            routerLink="/profile/settings/appearance"
+            variant="outline"
+          >
             {{ t('appearance') }}
           </a>
 
           <div class="text-muted text-small uppercase">
             {{ t('about') }}
           </div>
-          <a mat-stroked-button routerLink="/blog">{{ t('blog') }}</a>
+          <a eamx-button routerLink="/blog" variant="outline">
+            {{ t('blog') }}
+          </a>
         </div>
       </div>
     </ng-container>

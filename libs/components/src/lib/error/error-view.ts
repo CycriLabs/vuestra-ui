@@ -1,13 +1,13 @@
 import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { ErrorService } from '@eam-js/core/common';
+import { Button } from '../button';
 import { ErrorContainer } from './error-container';
 
 @Component({
   selector: 'eamx-error-view',
-  imports: [RouterLink, MatButton, ErrorContainer],
+  imports: [RouterLink, Button, ErrorContainer],
   template: `
     <h2 class="mat-h2 mat-text-primary">An Error Occurred</h2>
     <p>
@@ -22,8 +22,10 @@ import { ErrorContainer } from './error-container';
     />
 
     <div class="flex gap-3">
-      <a mat-raised-button routerLink="/">Take Me Home</a>
-      <button mat-stroked-button (click)="onGoBack()">Take Me Back</button>
+      <a eamxButton routerLink="/">Take Me Home</a>
+      <button eamxButton variant="outline" (click)="onGoBack()">
+        Take Me Back
+      </button>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

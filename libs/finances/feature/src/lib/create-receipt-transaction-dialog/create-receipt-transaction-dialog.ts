@@ -10,19 +10,19 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIcon } from '@angular/material/icon';
+import { Button } from '@eam-js/components/button';
 import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
 import { FileUpload } from '@eam-js/components/file-upload';
+import { Icon } from '@eam-js/components/icon';
 import { createPayload } from '@eam-js/core/processes';
 import { AccountDto } from '@eam-js/finances/api';
 import {
@@ -39,9 +39,9 @@ export interface CreateReceiptTransactionDialogData {
   imports: [
     ReactiveFormsModule,
     MatDialogModule,
-    MatButtonModule,
     MatFormFieldModule,
-    MatIcon,
+    Button,
+    Icon,
     CollectionSelectComponent,
     FileUpload,
   ],
@@ -68,11 +68,16 @@ export interface CreateReceiptTransactionDialogData {
       </div>
 
       <div mat-dialog-actions>
-        <button mat-stroked-button type="button" (click)="onCancel()">
+        <button
+          eamx-button
+          type="button"
+          variant="outline"
+          (click)="onCancel()"
+        >
           Cancel
         </button>
-        <button mat-raised-button type="submit">
-          <mat-icon>add</mat-icon>
+        <button eamx-button type="submit">
+          <eamx-icon>add</eamx-icon>
           Create
         </button>
       </div>

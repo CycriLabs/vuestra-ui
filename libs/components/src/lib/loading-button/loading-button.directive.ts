@@ -6,19 +6,15 @@ import {
   input,
   Renderer2,
 } from '@angular/core';
-import { MatButton } from '@angular/material/button';
+import { Button } from '../button';
 
 const LOADING_CLASS = 'eamx-loading-button';
 
-@Directive({
-  selector: `button[mat-button][loading],
-    button[mat-raised-button][loading],
-    button[mat-stroked-button][loading]`,
-})
+@Directive({ selector: `button[eamx-button][loading]` })
 export class LoadingButtonDirective {
   readonly loading = input(false, { transform: booleanAttribute });
 
-  private readonly matButton = inject(MatButton);
+  private readonly button = inject(Button, { optional: true });
   private readonly renderer = inject(Renderer2);
 
   constructor() {
@@ -28,11 +24,12 @@ export class LoadingButtonDirective {
   }
 
   private setState(isLoading: boolean) {
-    if (!this.matButton) {
+    if (!this.button) {
       return;
     }
-    const nativeElement = this.matButton._elementRef.nativeElement;
-    this.matButton.disabled = isLoading;
+
+    const nativeElement = this.button.elementRef.nativeElement;
+    this.button.disabled.set(isLoading);
     if (isLoading) {
       this.renderer.addClass(nativeElement, LOADING_CLASS);
     } else {

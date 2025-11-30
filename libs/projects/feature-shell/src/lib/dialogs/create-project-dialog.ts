@@ -11,7 +11,6 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { MatButton } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import {
   MatError,
@@ -19,8 +18,9 @@ import {
   MatHint,
   MatLabel,
 } from '@angular/material/form-field';
-import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
+import { Button } from '@eam-js/components/button';
+import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
@@ -39,16 +39,16 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
   selector: 'create-project-dialog',
   imports: [
     ReactiveFormsModule,
-    MatButton,
     MatDialogModule,
     MatError,
     MatFormField,
     MatHint,
     MatInput,
-    MatIcon,
     MatLabel,
     TranslocoDirective,
     ApiErrorBox,
+    Button,
+    Icon,
     SelectComponent,
     TextEditorComponent,
     LoadingButtonDirective,
@@ -104,16 +104,17 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
 
       <div mat-dialog-actions>
         <button
-          mat-stroked-button
+          eamx-button
           tabIndex="-1"
           type="button"
+          variant="outline"
           (click)="onCancel()"
         >
           {{ t('cancel') }}
         </button>
 
-        <button mat-raised-button type="submit" [loading]="loading()">
-          <mat-icon>add</mat-icon>
+        <button eamx-button type="submit" [loading]="loading()">
+          <eamx-icon>add</eamx-icon>
           {{ t('create') }}
         </button>
       </div>

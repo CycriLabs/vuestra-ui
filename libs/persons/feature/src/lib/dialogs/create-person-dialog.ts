@@ -10,7 +10,6 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { MatButton } from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
@@ -22,8 +21,9 @@ import {
   MatHint,
   MatLabel,
 } from '@angular/material/form-field';
-import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
+import { Button } from '@eam-js/components/button';
+import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
@@ -44,16 +44,16 @@ export interface CreatePersonDialogData {
   selector: 'create-person-dialog',
   imports: [
     ReactiveFormsModule,
-    MatButton,
     MatDialogModule,
     MatError,
     MatFormField,
     MatHint,
     MatInput,
-    MatIcon,
     MatLabel,
     TranslocoDirective,
     ApiErrorBox,
+    Button,
+    Icon,
     SelectComponent,
     LoadingButtonDirective,
   ],
@@ -110,15 +110,16 @@ export interface CreatePersonDialogData {
 
       <div mat-dialog-actions>
         <button
-          mat-stroked-button
+          eamxButton
           tabindex="-1"
           type="button"
+          variant="outline"
           (click)="onCancel()"
         >
           {{ t('cancel') }}
         </button>
-        <button mat-raised-button type="submit" [loading]="loading()">
-          <mat-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</mat-icon>
+        <button eamx-button type="submit" [loading]="loading()">
+          <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</eamx-icon>
           {{ t(mode() === 'CREATE' ? 'create' : 'update') }}
         </button>
       </div>

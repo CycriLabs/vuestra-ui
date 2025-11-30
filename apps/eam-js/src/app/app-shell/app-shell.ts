@@ -7,11 +7,11 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import { MatIconRegistry } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
+import { Button } from '@eam-js/components/button';
 import {
   COMMAND_CLIENT,
   CommandBar,
@@ -38,9 +38,9 @@ const sideBySideWidth = 992;
   selector: 'app-shell',
   imports: [
     RouterModule,
-    MatButton,
     MatSidenavModule,
     MatToolbarModule,
+    Button,
     CommandBar,
     CommandBarButton,
     Icon,
@@ -56,7 +56,7 @@ const sideBySideWidth = 992;
       </button>
 
       @if (isSideBySide()) {
-        <a mat-button routerLink="/">
+        <a eamx-button routerLink="/" variant="none">
           Enterprise Administration & Management
         </a>
       }
@@ -74,7 +74,7 @@ const sideBySideWidth = 992;
         <eamx-skeleton width="250px" />
       }
 
-      <a mat-button routerLink="blog">Blog</a>
+      <a eamx-button routerLink="blog" variant="none">Blog</a>
 
       @defer (prefetch on idle) {
         <logged-in-user-menu />

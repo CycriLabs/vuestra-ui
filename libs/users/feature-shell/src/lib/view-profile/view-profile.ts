@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
+import { Button } from '@eam-js/components/button';
 import { HeadingModule } from '@eam-js/components/heading';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { AuthService } from '@eam-js/core/auth';
@@ -13,9 +13,9 @@ import { UsersRepository } from '@eam-js/users/data-access';
 @Component({
   selector: 'view-profile',
   imports: [
-    MatButton,
     TranslocoDirective,
     BreadcrumbComponent,
+    Button,
     HeadingModule,
     PersonAvatar,
     NotificationComponent,
@@ -33,7 +33,11 @@ import { UsersRepository } from '@eam-js/users/data-access';
             <div class="flex flex-col gap-3">
               <span>{{ t('userError') }}</span>
 
-              <button mat-button (click)="onCreatePerson()">
+              <button
+                eamx-button
+                variant="destructive"
+                (click)="onCreatePerson()"
+              >
                 {{ t('createPerson') }}
               </button>
             </div>

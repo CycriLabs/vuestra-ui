@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Button } from '../button';
 
 export interface ConfirmationDialogData {
   title: string;
@@ -15,7 +15,7 @@ export interface ConfirmationDialogData {
 
 @Component({
   selector: 'eamx-confirmation-dialog',
-  imports: [MatButton, MatDialogModule, TranslocoDirective],
+  imports: [MatDialogModule, TranslocoDirective, Button],
   template: `
     <ng-container *transloco="let t">
       <h1 mat-dialog-title>{{ t(title, params) }}</h1>
@@ -25,10 +25,10 @@ export interface ConfirmationDialogData {
       </div>
 
       <div mat-dialog-actions>
-        <button mat-stroked-button tabindex="-1" (click)="cancel()">
+        <button eamx-button tabindex="-1" variant="outline" (click)="cancel()">
           {{ t('confirmationService.cancel') }}
         </button>
-        <button mat-raised-button (click)="confirm()">
+        <button eamx-button (click)="confirm()">
           {{ t('confirmationService.confirm') }}
         </button>
       </div>

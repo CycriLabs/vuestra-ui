@@ -4,14 +4,14 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import { MatDialogModule } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
+import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
+import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -23,13 +23,13 @@ import { ProjectSearch } from './ui/project-search';
 @Component({
   selector: 'project-overview',
   imports: [
-    MatButton,
     MatDialogModule,
-    MatIcon,
     TranslocoDirective,
     ApiErrorBox,
+    Button,
     ...CardImports,
     EmptyState,
+    Icon,
     HeadingActionsPortalComponent,
     SkeletonDirective,
     ProjectSearch,
@@ -41,8 +41,8 @@ import { ProjectSearch } from './ui/project-search';
         <h1>{{ t('projects') }}</h1>
       </eamx-heading-actions-portal>
       <eamx-heading-actions-portal id="projects-shell-actions__portal">
-        <button mat-stroked-button (click)="onCreateProject($event)">
-          <mat-icon>create</mat-icon> {{ t('create') }}
+        <button eamx-button (click)="onCreateProject($event)">
+          <eamx-icon>create</eamx-icon> {{ t('create') }}
         </button>
       </eamx-heading-actions-portal>
 
@@ -64,8 +64,8 @@ import { ProjectSearch } from './ui/project-search';
                 [title]="t('noProjectsTitle')"
               >
                 <div class="flex gap-2" slot="actions">
-                  <button mat-stroked-button (click)="onCreateProject($event)">
-                    <mat-icon>add</mat-icon>
+                  <button eamx-button (click)="onCreateProject($event)">
+                    <eamx-icon>add</eamx-icon>
                     {{ t('create') }}
                   </button>
                 </div>

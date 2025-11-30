@@ -1,11 +1,11 @@
 import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
+import { Button } from '@eam-js/components/button';
 
 @Component({
   selector: 'not-found',
-  imports: [RouterLink, MatButton],
+  imports: [RouterLink, Button],
   template: `
     <div class="flex justify-center">
       <div class="flex w-100 flex-col gap-3">
@@ -17,8 +17,10 @@ import { RouterLink } from '@angular/router';
           view.
         </p>
 
-        <button mat-raised-button routerLink="/">Take Me Home</button>
-        <button mat-stroked-button (click)="goBack()">Take Me Back</button>
+        <button eamxButton routerLink="/">Take Me Home</button>
+        <button eamxButton variant="outline" (click)="goBack()">
+          Take Me Back
+        </button>
       </div>
     </div>
   `,

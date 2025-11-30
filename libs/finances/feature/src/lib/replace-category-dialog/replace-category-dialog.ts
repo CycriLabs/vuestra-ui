@@ -10,13 +10,13 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { MatButton } from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
+import { Button } from '@eam-js/components/button';
+import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { HttpError } from '@eam-js/core/http';
@@ -35,10 +35,10 @@ export interface ReplaceCategoryDialogData {
   selector: 'replace-category-dialog',
   imports: [
     ReactiveFormsModule,
-    MatButton,
     MatDialogModule,
-    MatIcon,
+    Button,
     LoadingButtonDirective,
+    Icon,
     NotificationComponent,
     TransactionCategorySelector,
     TransactionCategory,
@@ -71,11 +71,16 @@ export interface ReplaceCategoryDialogData {
       </div>
 
       <div mat-dialog-actions>
-        <button mat-stroked-button type="button" (click)="onCancel()">
+        <button
+          eamx-button
+          type="button"
+          variant="outline"
+          (click)="onCancel()"
+        >
           Cancel
         </button>
-        <button mat-raised-button type="submit" [loading]="loading()">
-          <mat-icon>swap_horiz</mat-icon> Replace
+        <button eamx-button type="submit" [loading]="loading()">
+          <eamx-icon>swap_horiz</eamx-icon> Replace
         </button>
       </div>
     </form>

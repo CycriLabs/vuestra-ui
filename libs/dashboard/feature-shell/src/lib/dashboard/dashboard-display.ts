@@ -8,13 +8,14 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatButton, MatMiniFabButton } from '@angular/material/button';
+import { MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import {
   MatSlideToggle,
   MatSlideToggleChange,
 } from '@angular/material/slide-toggle';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
+import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingModule } from '@eam-js/components/heading';
 import { ApiErrorBox } from '@eam-js/components/notification';
@@ -28,13 +29,13 @@ import { DashboardStore } from './dashboard.store';
   selector: 'dashboard-display',
   imports: [
     FormsModule,
-    MatButton,
     MatIcon,
     MatMiniFabButton,
     MatSlideToggle,
     TranslocoDirective,
     ApiErrorBox,
     BreadcrumbComponent,
+    Button,
     EmptyState,
     HeadingModule,
     SelectComponent,
@@ -48,21 +49,27 @@ import { DashboardStore } from './dashboard.store';
 
         <eamx-heading-actions>
           @if (editMode()) {
-            <button mat-stroked-button [disabled]="!dirty()" (click)="onSave()">
+            <button
+              eamxButton
+              variant="outline"
+              [disabled]="!dirty()"
+              (click)="onSave()"
+            >
               Save
             </button>
             <button
-              mat-stroked-button
+              eamxButton
+              variant="outline"
               [disabled]="!dirty()"
               (click)="onDiscard()"
             >
               Discard
             </button>
-            <button mat-stroked-button (click)="onAddWidget()">
+            <button eamxButton variant="outline" (click)="onAddWidget()">
               Add Widget
             </button>
           } @else {
-            <button mat-stroked-button (click)="onCreateDashboard()">
+            <button eamxButton variant="outline" (click)="onCreateDashboard()">
               Create
             </button>
           }
@@ -94,7 +101,7 @@ import { DashboardStore } from './dashboard.store';
 
       @if (dashboardQuery.isEnabled()) {
         <div class="p-3">
-          <div class="dashboard-container p-1 rounded-md">
+          <div class="dashboard-container rounded-md p-1">
             @if (dashboardQuery.isLoading()) {
               Loading....
             } @else if (dashboardQuery.isError()) {

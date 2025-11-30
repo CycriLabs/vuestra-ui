@@ -6,6 +6,7 @@ import {
   HOST_TAG_NAME,
   inject,
   input,
+  model,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, fromEvent } from 'rxjs';
@@ -13,7 +14,7 @@ import { cva, VariantProps } from '../core';
 import { injectButtonConfig } from './default-config.providers';
 
 export const buttonVariants = cva(
-  'cursor-pointer rounded-md disabled:pointer-events-none disabled:opacity-50 disabled:select-none inline-flex shrink-0 items-center justify-center gap-2 ',
+  'cursor-pointer rounded-md disabled:pointer-events-none disabled:opacity-50 disabled:select-none inline-flex shrink-0 items-center justify-center gap-2 text-sm font-medium',
   {
     variants: {
       variant: {
@@ -25,6 +26,7 @@ export const buttonVariants = cva(
           'bg-error text-on-error hover:bg-error/90 active:bg-error/80 active:shadow-inner',
         outline:
           'bg-background hover:bg-secondary hover:text-on-secondary dark:bg-input/30 dark:border-input dark:hover:bg-input/50 border shadow-xs active:bg-secondary/50 dark:active:bg-input/60 active:shadow-inner',
+        none: 'hover:bg-secondary/80',
         link: 'text-primary underline-offset-4 hover:underline active:text-primary/80',
       },
       size: {
@@ -46,7 +48,8 @@ export const buttonVariants = cva(
 export type ButtonVariants = VariantProps<typeof buttonVariants>;
 
 @Directive({
-  selector: 'button[eamxButton], a[eamxButton]',
+  selector:
+    'button[eamxButton], a[eamxButton], button[eamx-button], a[eamx-button]',
   host: {
     'data-slot': 'button',
     '[class]': 'computedClass()',
@@ -57,10 +60,10 @@ export type ButtonVariants = VariantProps<typeof buttonVariants>;
 })
 export class Button {
   protected readonly isAnchor = inject(HOST_TAG_NAME) === 'a';
-  private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly config = injectButtonConfig();
+  readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly disabled = model<string | boolean>(false);
   readonly variant = input<ButtonVariants['variant']>(this.config.variant);
   public readonly size = input<ButtonVariants['size']>(this.config.size);
 
@@ -72,7 +75,7 @@ export class Button {
     if (this.isAnchor) {
       fromEvent(this.elementRef.nativeElement, 'click')
         .pipe(
-          filter(() => this.disabled()),
+          filter(() => booleanAttribute(this.disabled())),
           takeUntilDestroyed()
         )
         .subscribe((event: Event) => {

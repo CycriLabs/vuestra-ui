@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
+import { Button } from '@eam-js/components/button';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
+import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -22,11 +22,11 @@ import { ViewIssueStore } from './view-issue-store';
   selector: 'view-issue',
   imports: [
     RouterLink,
-    MatButton,
-    MatIcon,
     TranslocoDirective,
     ApiErrorBox,
+    Button,
     HeadingActionsPortalComponent,
+    Icon,
     SkeletonDirective,
     IssueActivity,
     IssueDetails,
@@ -54,10 +54,11 @@ import { ViewIssueStore } from './view-issue-store';
       <eamx-heading-actions-portal id="projects-shell-actions__portal">
         <button
           *eamxSkeleton="issueQuery.isLoading(); type: 'eamx-btn'"
-          mat-stroked-button
+          eamx-button
+          variant="outline"
           (click)="onDeleteIssue($event)"
         >
-          <mat-icon>delete</mat-icon> {{ t('deleteIssue') }}
+          <eamx-icon>delete</eamx-icon> {{ t('deleteIssue') }}
         </button>
       </eamx-heading-actions-portal>
 

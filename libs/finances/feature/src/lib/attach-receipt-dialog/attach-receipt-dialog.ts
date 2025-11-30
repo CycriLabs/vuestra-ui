@@ -4,12 +4,12 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
+import { Button } from '@eam-js/components/button';
 import { FileUpload } from '@eam-js/components/file-upload';
 import { createPayload } from '@eam-js/core/processes';
 import { AccountDto, TransactionDto } from '@eam-js/finances/api';
@@ -22,7 +22,7 @@ export interface AttachReceiptDialogData {
 
 @Component({
   selector: 'attach-receipt-dialog',
-  imports: [MatDialogModule, MatButton, FileUpload],
+  imports: [MatDialogModule, Button, FileUpload],
   template: `
     <div mat-dialog-title>Attach a receipt</div>
 
@@ -32,12 +32,15 @@ export interface AttachReceiptDialogData {
       <eamx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
 
       <div class="form--button-container">
-        <button mat-stroked-button type="button" (click)="onCancel()">
+        <button
+          eamx-button
+          type="button"
+          variant="outline"
+          (click)="onCancel()"
+        >
           Cancel
         </button>
-        <button mat-raised-button type="submit" (click)="onAttach()">
-          Attach
-        </button>
+        <button eamx-button type="submit" (click)="onAttach()">Attach</button>
       </div>
     </div>
   `,

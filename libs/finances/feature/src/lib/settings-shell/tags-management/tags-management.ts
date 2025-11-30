@@ -4,18 +4,14 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import {
-  MatButton,
-  MatIconButton,
-  MatMiniFabButton,
-} from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
 import { AvatarComponent } from '@eam-js/components/avatar';
+import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { DividerComponent } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { Icon } from '@eam-js/components/icon';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -27,16 +23,14 @@ import { TagsStore } from './tags.store';
 @Component({
   selector: 'tags-management',
   imports: [
-    TranslocoDirective,
-    MatButton,
     MatDialogModule,
-    MatIcon,
-    MatIconButton,
-    MatMiniFabButton,
+    TranslocoDirective,
     AvatarComponent,
+    Button,
     ...CardImports,
     DividerComponent,
     EmptyState,
+    Icon,
     HeadingActionsPortalComponent,
     NotificationComponent,
     SkeletonComponent,
@@ -44,11 +38,11 @@ import { TagsStore } from './tags.store';
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button mat-flat-button (click)="onCreate()">
-          <mat-icon>add</mat-icon> {{ t('sec-settings.add-tag') }}
+        <button eamx-button (click)="onCreate()">
+          <eamx-icon>add</eamx-icon> {{ t('sec-settings.add-tag') }}
         </button>
-        <button mat-mini-fab (click)="onRefresh()">
-          <mat-icon>refresh</mat-icon>
+        <button eamx-button (click)="onRefresh()">
+          <eamx-icon>refresh</eamx-icon>
         </button>
       </eamx-heading-actions-portal>
 
@@ -64,8 +58,8 @@ import { TagsStore } from './tags.store';
                 [title]="t('sec-settings.no-tags')"
               >
                 <div class="flex gap-2" slot="actions">
-                  <button mat-stroked-button (click)="onCreate()">
-                    <mat-icon>add</mat-icon>
+                  <button eamx-button (click)="onCreate()">
+                    <eamx-icon>add</eamx-icon>
                     {{ t('sec-settings.add-tag') }}
                   </button>
                 </div>
@@ -83,8 +77,8 @@ import { TagsStore } from './tags.store';
                     {{ tag.name }}
                   </div>
 
-                  <button mat-icon-button (click)="onSelect(tag)">
-                    <mat-icon>more_horiz</mat-icon>
+                  <button eamx-button (click)="onSelect(tag)">
+                    <eamx-icon>more_horiz</eamx-icon>
                   </button>
                 </div>
 

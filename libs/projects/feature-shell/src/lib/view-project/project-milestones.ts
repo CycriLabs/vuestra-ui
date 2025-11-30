@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButton, MatIconButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
+import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { DividerComponent } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
+import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { injectMutation } from '@eam-js/core/http';
@@ -15,14 +15,13 @@ import { ViewProjectStore } from './view-project-store';
 @Component({
   selector: 'project-milestones',
   imports: [
-    MatButton,
-    DividerComponent,
-    MatIconButton,
-    MatIcon,
     TranslocoDirective,
     ApiErrorBox,
+    Button,
     ...CardImports,
+    DividerComponent,
     EmptyState,
+    Icon,
     SkeletonDirective,
   ],
   template: `
@@ -33,7 +32,7 @@ import { ViewProjectStore } from './view-project-store';
         <div *eamxSkeleton="true; height: '200px'"></div>
       } @else if (projectQuery.isSuccess()) {
         <div class="mb-3 text-end">
-          <button mat-stroked-button (click)="onAddMilestone($event)">
+          <button eamx-button (click)="onAddMilestone($event)">
             {{ t('addMilestone') }}
           </button>
         </div>
@@ -52,8 +51,8 @@ import { ViewProjectStore } from './view-project-store';
                   [title]="t('noMilestones')"
                 >
                   <div class="flex gap-2" slot="actions">
-                    <button mat-stroked-button (click)="onAddMilestone($event)">
-                      <mat-icon>add</mat-icon>
+                    <button eamx-button (click)="onAddMilestone($event)">
+                      <eamx-icon>add</eamx-icon>
                       {{ t('addMilestone') }}
                     </button>
                   </div>
@@ -61,7 +60,7 @@ import { ViewProjectStore } from './view-project-store';
               } @else {
                 <div>
                   <div>Metadata</div>
-                  <ul>
+                  <ul class="mt-2 flex flex-col gap-2">
                     @for (
                       milestone of milestonesQuery.data().data;
                       track milestone.id
@@ -71,8 +70,8 @@ import { ViewProjectStore } from './view-project-store';
                           {{ milestone.version }}
                         </div>
 
-                        <button mat-icon-button>
-                          <mat-icon>more_horiz</mat-icon>
+                        <button eamx-button variant="outline">
+                          <eamx-icon>more_horiz</eamx-icon>
                         </button>
                       </div>
 

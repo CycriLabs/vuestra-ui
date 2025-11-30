@@ -4,19 +4,15 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import {
-  MatButton,
-  MatIconButton,
-  MatMiniFabButton,
-} from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
+import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { DividerComponent } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { Icon } from '@eam-js/components/icon';
 import { NotificationComponent } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -37,38 +33,36 @@ import {
 @Component({
   selector: 'categories-management',
   imports: [
-    TranslocoDirective,
-    MatButton,
     MatDialogModule,
-    MatIcon,
-    MatIconButton,
-    MatMiniFabButton,
     MatMenuModule,
-    TransactionCategory,
+    TranslocoDirective,
+    Button,
     ...CardImports,
     DividerComponent,
+    Icon,
     EmptyState,
     HeadingActionsPortalComponent,
     NotificationComponent,
     SkeletonComponent,
+    TransactionCategory,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button mat-icon-button [matMenuTriggerFor]="generalMenu">
-          <mat-icon>more_horiz</mat-icon>
+        <button eamx-button [matMenuTriggerFor]="generalMenu">
+          <eamx-icon>more_horiz</eamx-icon>
         </button>
         <mat-menu #generalMenu="matMenu">
           <button mat-menu-item (click)="onDeleteAll()">
-            <mat-icon>delete</mat-icon>
+            <eamx-icon>delete</eamx-icon>
             <span>{{ t('sec-settings.delete-all-categories') }}</span>
           </button>
         </mat-menu>
-        <button mat-flat-button (click)="onCreate()">
-          <mat-icon>add</mat-icon> {{ t('sec-settings.add-category') }}
+        <button eamx-button (click)="onCreate()">
+          <eamx-icon>add</eamx-icon> {{ t('sec-settings.add-category') }}
         </button>
-        <button mat-mini-fab (click)="onRefresh()">
-          <mat-icon>refresh</mat-icon>
+        <button eamx-button (click)="onRefresh()">
+          <eamx-icon>refresh</eamx-icon>
         </button>
       </eamx-heading-actions-portal>
 
@@ -84,11 +78,11 @@ import {
                 [title]="t('sec-settings.no-categories')"
               >
                 <div class="flex gap-2" slot="actions">
-                  <button mat-button (click)="onInitializeDefaultCategories()">
+                  <button eamx-button (click)="onInitializeDefaultCategories()">
                     {{ t('sec-settings.use-default-categories') }}
                   </button>
-                  <button mat-stroked-button (click)="onCreate()">
-                    <mat-icon>add</mat-icon>
+                  <button eamx-button (click)="onCreate()">
+                    <eamx-icon>add</eamx-icon>
                     {{ t('sec-settings.add-category') }}
                   </button>
                 </div>
@@ -97,15 +91,15 @@ import {
               <mat-menu #itemMenu="matMenu">
                 <ng-template let-category="category" matMenuContent>
                   <button mat-menu-item (click)="onSelect(category)">
-                    <mat-icon>edit</mat-icon>
+                    <eamx-icon>edit</eamx-icon>
                     <span>{{ t('sec-settings.edit-category') }}</span>
                   </button>
                   <button mat-menu-item (click)="onReplace(category)">
-                    <mat-icon>swap_horiz</mat-icon>
+                    <eamx-icon>swap_horiz</eamx-icon>
                     <span>{{ t('sec-settings.replace-category') }}</span>
                   </button>
                   <button mat-menu-item (click)="onDelete(category)">
-                    <mat-icon>delete</mat-icon>
+                    <eamx-icon>delete</eamx-icon>
                     <span>{{ t('sec-settings.delete-category') }}</span>
                   </button>
                 </ng-template>
@@ -115,11 +109,11 @@ import {
                   <transaction-category [category]="category" />
 
                   <button
-                    mat-icon-button
+                    eamx-button
                     [matMenuTriggerData]="{ category }"
                     [matMenuTriggerFor]="itemMenu"
                   >
-                    <mat-icon>more_horiz</mat-icon>
+                    <eamx-icon>more_horiz</eamx-icon>
                   </button>
                 </div>
 

@@ -7,23 +7,23 @@ import {
   linkedSignal,
   output,
 } from '@angular/core';
-import { MatButton, MatIconButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
 import { ApplicationError } from '@eam-js/core/common';
+import { Button } from '../button';
+import { Icon } from '../icon';
 
 @Component({
   selector: 'eamx-error-container',
-  imports: [DatePipe, MatButton, MatIconButton, MatIcon],
+  imports: [DatePipe, Button, Icon],
   template: `
     @if (errors().length) {
       <div class="flex items-center">
         <button
           data-testid="previous-error-button"
-          mat-icon-button
+          eamx-button
           [disabled]="index() === 0"
           (click)="previous()"
         >
-          <mat-icon>navigate_before</mat-icon>
+          <eamx-icon>navigate_before</eamx-icon>
         </button>
 
         <span data-testid="error-count-display">
@@ -32,11 +32,11 @@ import { ApplicationError } from '@eam-js/core/common';
 
         <button
           data-testid="next-error-button"
-          mat-icon-button
+          eamx-button
           [disabled]="index() === errors().length - 1"
           (click)="next()"
         >
-          <mat-icon>navigate_next</mat-icon>
+          <eamx-icon>navigate_next</eamx-icon>
         </button>
 
         <span>
@@ -51,7 +51,7 @@ import { ApplicationError } from '@eam-js/core/common';
         <pre class="overflow-auto">{{ error().error.stack }}</pre>
 
         <div>
-          <button mat-raised-button (click)="onClearAll()">Clear All</button>
+          <button eamx-button (click)="onClearAll()">Clear All</button>
         </div>
       </div>
     } @else {

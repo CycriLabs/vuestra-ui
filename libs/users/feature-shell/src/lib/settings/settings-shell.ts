@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
+import { Button } from '@eam-js/components/button';
 import { FeatureShellContainer } from '@eam-js/components/feature-shell-container';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { SettingsMenu } from './settings-menu/settings-menu';
@@ -9,7 +9,7 @@ import { SettingsMenu } from './settings-menu/settings-menu';
   selector: 'settings-shell',
   imports: [
     RouterLink,
-    MatButton,
+    Button,
     TranslocoDirective,
     FeatureShellContainer,
     SettingsMenu,
@@ -18,7 +18,7 @@ import { SettingsMenu } from './settings-menu/settings-menu';
     <ng-container *transloco="let t; prefix: 'settings'">
       <eamx-feature-shell-container fallbackTitle="settings.label">
         <ng-container slot="actions">
-          <a mat-stroked-button routerLink="/users/profiles">
+          <a eamx-button routerLink="/users/profiles" variant="outline">
             {{ t('goToYourPersonalProfile') }}
           </a>
         </ng-container>

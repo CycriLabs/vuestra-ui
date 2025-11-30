@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButton } from '@angular/material/button';
 import { MatDialogModule } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
+import { Button } from '@eam-js/components/button';
 import {
   DataGridBuilderService,
   DataGridModule,
@@ -11,6 +10,7 @@ import {
 } from '@eam-js/components/data-grid';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
+import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PersonAvatarGridCell } from '@eam-js/persons/shared';
 import { IssueDto } from '@eam-js/projects/api';
@@ -22,12 +22,12 @@ import { IssuesOverviewStore } from './issues-overview-store';
 @Component({
   selector: 'issues-overview',
   imports: [
-    MatButton,
     MatDialogModule,
-    MatIcon,
     TranslocoDirective,
+    Button,
     DataGridModule,
     HeadingActionsPortalComponent,
+    Icon,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secIssuesOverview'">
@@ -36,15 +36,16 @@ import { IssuesOverviewStore } from './issues-overview-store';
       </eamx-heading-actions-portal>
 
       <eamx-heading-actions-portal id="projects-shell-actions__portal">
-        <button mat-stroked-button (click)="onCreateIssue($event)">
-          <mat-icon>create</mat-icon> {{ t('createIssue') }}
+        <button eamx-button variant="outline" (click)="onCreateIssue($event)">
+          <eamx-icon>create</eamx-icon> {{ t('createIssue') }}
         </button>
         <button
-          mat-stroked-button
+          eamx-button
+          variant="outline"
           [disabled]="!selectionCount"
           (click)="onDeleteIssue($event)"
         >
-          <mat-icon>delete</mat-icon> {{ t('deleteIssue') }}
+          <eamx-icon>delete</eamx-icon> {{ t('deleteIssue') }}
           {{ selectionCount > 0 ? '(' + selectionCount + ')' : '' }}
         </button>
       </eamx-heading-actions-portal>

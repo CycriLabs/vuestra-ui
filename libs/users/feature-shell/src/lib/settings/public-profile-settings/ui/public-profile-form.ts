@@ -11,9 +11,9 @@ import {
   UntypedFormGroup,
   Validators,
 } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { Button } from '@eam-js/components/button';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UserDto } from '@eam-js/users/api';
@@ -22,10 +22,10 @@ import { UserDto } from '@eam-js/users/api';
   selector: 'public-profile-form',
   imports: [
     ReactiveFormsModule,
-    MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
     TranslocoDirective,
+    Button,
     LoadingButtonDirective,
   ],
   template: `
@@ -42,7 +42,7 @@ import { UserDto } from '@eam-js/users/api';
         </mat-form-field>
 
         <div class="text-end">
-          <button mat-raised-button type="submit" [loading]="loading()">
+          <button eamx-button type="submit" [loading]="loading()">
             {{ t('update') }}
           </button>
         </div>

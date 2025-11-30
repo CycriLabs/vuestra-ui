@@ -12,13 +12,13 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { MatButton } from '@angular/material/button';
+import { Button } from '../button';
 import { EditorView } from './editor-view';
 import { TextEditor } from './text-editor';
 
 @Component({
   selector: 'eamx-interactive-editor',
-  imports: [ReactiveFormsModule, MatButton, EditorView, TextEditor],
+  imports: [ReactiveFormsModule, Button, EditorView, TextEditor],
   template: `
     @if (isEditing()) {
       <form
@@ -31,8 +31,15 @@ import { TextEditor } from './text-editor';
         <span class="text-muted text-small">Press Ctrl + Enter for saving</span>
 
         <div class="flex justify-end gap-3">
-          <button mat-button type="button" (click)="onCancel()">Cancel</button>
-          <button mat-raised-button type="submit">Save</button>
+          <button
+            eamx-button
+            type="button"
+            variant="outline"
+            (click)="onCancel()"
+          >
+            Cancel
+          </button>
+          <button eamx-button type="submit">Save</button>
         </div>
       </form>
     } @else {

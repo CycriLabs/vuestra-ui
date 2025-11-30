@@ -9,14 +9,14 @@ import {
 import { outputFromObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatButton, MatIconButton } from '@angular/material/button';
 import {
   MatDatepicker,
   MatDatepickerModule,
 } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIcon } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { Button } from '@eam-js/components/button';
+import { Icon } from '@eam-js/components/icon';
 import { isBefore, startOfMonth } from '@eam-js/core/time';
 
 export const FORMATS = {
@@ -34,25 +34,25 @@ export const FORMATS = {
 @Component({
   selector: 'budget-time-navigator',
   imports: [
-    DatePipe,
-    MatIconButton,
-    MatButton,
     ReactiveFormsModule,
+    DatePipe,
     MatDatepickerModule,
     MatFormFieldModule,
-    MatIcon,
     MatInputModule,
+    Button,
+    Icon,
   ],
   template: `
-    <button mat-icon-button (click)="jumpToPreviousMonth()">
-      <mat-icon>chevron_left</mat-icon>
+    <button eamx-button variant="outline" (click)="jumpToPreviousMonth()">
+      <eamx-icon>chevron_left</eamx-icon>
     </button>
     <button
-      mat-icon-button
+      eamx-button
+      variant="outline"
       [disabled]="isMaxDate()"
       (click)="jumpToNextMonth()"
     >
-      <mat-icon>chevron_right</mat-icon>
+      <eamx-icon>chevron_right</eamx-icon>
     </button>
 
     <mat-form-field class="date-display" (click)="picker.open()">
@@ -69,11 +69,11 @@ export const FORMATS = {
         (monthSelected)="setMonthAndYear($event, picker)"
       />
     </mat-form-field>
-    <button mat-button (click)="picker.open()">
+    <button eamx-button (click)="picker.open()">
       {{ currentDate() | date: 'MM/yyyy' }}
     </button>
 
-    <button mat-stroked-button (click)="jumpToToday()">Today</button>
+    <button eamx-button variant="outline" (click)="jumpToToday()">Today</button>
   `,
   styles: [
     `
