@@ -47,14 +47,14 @@ import {
   input,
   output,
 } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
+import { Icon } from '../icon';
 
 export type EmptyStateJustification = 'start' | 'center' | 'end';
 export type EmptyStateSize = 'small' | 'medium' | 'large';
 
 @Component({
   selector: 'eamx-empty-state',
-  imports: [NgClass, MatIcon],
+  imports: [NgClass, Icon],
   template: `
     <div [ngClass]="containerClasses()" [style]="containerStyle()">
       <!-- Media Section -->
@@ -68,13 +68,13 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
               [style.width]="'auto'"
             />
           } @else if (icon()) {
-            <mat-icon
+            <eamx-icon
               [style.font-size.px]="mediaSize()"
               [style.height.px]="mediaSize()"
               [style.width.px]="mediaSize()"
             >
               {{ icon() }}
-            </mat-icon>
+            </eamx-icon>
           }
           <!-- Custom media content slot -->
           <ng-content select="[slot=media]" />

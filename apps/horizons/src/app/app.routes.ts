@@ -17,7 +17,7 @@ export const appRoutes: Routes = [
       },
       {
         path: '**',
-        loadComponent: () => import('./not-found/not-found.component'),
+        loadComponent: () => import('./not-found/not-found-view'),
         data: {
           title: '404 Not Found',
         },

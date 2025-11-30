@@ -5,15 +5,15 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
+import { Icon } from '@eam-js/components/icon';
 import { TransactionDto } from '@eam-js/finances/api';
 
 @Component({
   selector: 'transaction-amount',
-  imports: [CurrencyPipe, MatIcon],
+  imports: [CurrencyPipe, Icon],
   template: ` <span class="inline-flex items-center" [class]="trendClass()">
     <span>{{ transaction().amount | currency: currency() }}</span>
-    <mat-icon>{{ trendIcon() }}</mat-icon>
+    <eamx-icon>{{ trendIcon() }}</eamx-icon>
   </span>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

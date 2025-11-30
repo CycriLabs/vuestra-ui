@@ -54,7 +54,7 @@ export class DemoDescription {}
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'demo-container d-flex flex-column gap-3',
+    class: 'demo-container flex flex-col gap-3',
   },
 })
 export class DemoContainer {}

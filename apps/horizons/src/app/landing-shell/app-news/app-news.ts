@@ -7,7 +7,7 @@ import News from '../../../../public/data/news.json';
   imports: [Icon],
   template: `
     @if (isNewsActive()) {
-      <div class="d-flex justify-content-between align-items-center">
+      <div class="flex items-center justify-between">
         {{ announcement.content }}
 
         <a aria-hidden="true" (click)="hideNews()">

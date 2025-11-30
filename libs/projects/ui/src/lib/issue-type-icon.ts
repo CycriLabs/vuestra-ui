@@ -4,7 +4,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
+import { Icon } from '@eam-js/components/icon';
 import { translate } from '@eam-js/core/i18n';
 import { IssueType, IssueTypeMapping } from '@eam-js/projects/api';
 
@@ -21,10 +21,10 @@ function deriveIcon(type: IssueType): string {
 
 @Component({
   selector: 'issue-type-icon',
-  imports: [MatIcon],
-  template: `<mat-icon [attr.aria-label]="label()" [attr.title]="label()">
+  imports: [Icon],
+  template: `<eamx-icon [attr.aria-label]="label()" [attr.title]="label()">
     {{ icon() }}
-  </mat-icon>`,
+  </eamx-icon>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueTypeIcon {

@@ -7,11 +7,11 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatDividerModule } from '@angular/material/divider';
-import { MatIconModule } from '@angular/material/icon';
 import {
   MatSlideToggleChange,
   MatSlideToggleModule,
 } from '@angular/material/slide-toggle';
+import { Icon } from '@eam-js/components/icon';
 import { SelectComponent } from '@eam-js/components/select';
 import { THEMES } from '@eam-js/core/common';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -21,7 +21,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   imports: [
     FormsModule,
     MatDividerModule,
-    MatIconModule,
+    Icon,
     MatSlideToggleModule,
     TranslocoDirective,
     SelectComponent,
@@ -35,7 +35,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
       <mat-divider />
 
       <div class="flex items-center gap-3 p-3">
-        <mat-icon>color_lens</mat-icon>
+        <eamx-icon>color_lens</eamx-icon>
         <eamx-select
           bindLabel="displayName"
           bindValue="name"
@@ -48,7 +48,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
       </div>
 
       <div class="flex items-center gap-3 p-3">
-        <mat-icon>wb_incandescent</mat-icon>
+        <eamx-icon>wb_incandescent</eamx-icon>
         <mat-slide-toggle
           [checked]="autoNightMode()"
           (change)="onAutoNightModeToggle($event)"
@@ -58,7 +58,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
       </div>
 
       <div class="flex items-center gap-3 p-3">
-        <mat-icon>color_lens</mat-icon>
+        <eamx-icon>color_lens</eamx-icon>
         <eamx-select
           bindLabel="displayName"
           bindValue="name"

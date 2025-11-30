@@ -24,6 +24,12 @@ export const componentRoutes: DataRoutes = [
     title: 'Badge',
   },
   {
+    path: 'card',
+    loadComponent: () =>
+      import('../documentation/card-docs/card-docs').then(m => m.CardDocs),
+    title: 'Card',
+  },
+  {
     path: 'divider',
     loadComponent: () =>
       import('../documentation/divider-docs/divider-docs').then(
@@ -100,6 +106,17 @@ export const routes = [
     loadComponent: () =>
       import('./documentation-shell').then(m => m.DocumentationShell),
     title: 'Documentation',
-    children: [...componentRoutes, ...chartRoutes],
+    children: [
+      {
+        path: 'typography',
+        loadComponent: () =>
+          import('../documentation/typography/typography-docs').then(
+            m => m.TypographyDocs
+          ),
+        title: 'Typography',
+      },
+      ...componentRoutes,
+      ...chartRoutes,
+    ],
   },
 ] as DataRoutes;

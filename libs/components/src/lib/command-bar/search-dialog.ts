@@ -14,12 +14,12 @@ import {
   viewChildren,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { WINDOW } from '@eam-js/core/common';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { fromEvent } from 'rxjs';
 import { ClickOutside } from '../click-outside';
+import { Icon } from '../icon';
 import { KbdComponent } from '../kbd/kbd.component';
 import { CommandSearchItem } from './command-search-item';
 import { SearchResult } from './models';
@@ -27,10 +27,10 @@ import { Search } from './search.service';
 
 @Component({
   selector: 'search-item',
-  imports: [MatIcon, TranslocoDirective],
+  imports: [Icon, TranslocoDirective],
   template: `
-    <a *transloco="let t" class="flex justify-between items-center gap-2">
-      <mat-icon>{{ result().type }}</mat-icon>
+    <a *transloco="let t" class="flex items-center justify-between gap-2">
+      <eamx-icon>{{ result().type }}</eamx-icon>
 
       <div class="flex flex-col">
         <span class="mat-body-strong mat-text-primary">
@@ -43,7 +43,7 @@ import { Search } from './search.service';
 
       <div class="grow"></div>
 
-      <mat-icon>chevron_right</mat-icon>
+      <eamx-icon>chevron_right</eamx-icon>
     </a>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,8 +55,8 @@ export class SearchItem {
 @Component({
   selector: 'eamx-search-dialog',
   imports: [
-    MatIcon,
     ClickOutside,
+    Icon,
     KbdComponent,
     TranslocoDirective,
     CommandSearchItem,
@@ -64,23 +64,23 @@ export class SearchItem {
   ],
   template: `
     <ng-container *transloco="let t">
-      <dialog #searchDialog class="h-full m-auto p-8">
+      <dialog #searchDialog class="m-auto h-full p-8">
         <div
-          class="flex flex-col h-full search-container"
+          class="search-container flex h-full flex-col"
           (clickOutside)="onCloseDialog()"
         >
-          <div class="flex items-center px-3 gap-2 search-bar">
+          <div class="search-bar flex items-center gap-2 px-3">
             <label
               class="flex items-center"
               for="search-input"
               id="search-label"
             >
-              <mat-icon>search</mat-icon>
+              <eamx-icon>search</eamx-icon>
             </label>
             <input
               #searchInput
               autocomplete="off"
-              class="grow h-full search-input"
+              class="search-input h-full grow"
               id="search-input"
               maxlength="64"
               placeholder="What are you looking for?"
@@ -90,13 +90,13 @@ export class SearchItem {
             />
 
             <button
-              class="flex border-0 clear-search-button"
+              class="clear-search-button flex border-0"
               title="Clear the query"
               type="reset"
               [class.hidden]="!searchQuery()"
               (click)="clearInput()"
             >
-              <mat-icon>close_small</mat-icon>
+              <eamx-icon>close_small</eamx-icon>
             </button>
 
             <eamx-kbd class="flex" size="xs" (click)="onCloseDialog()">
@@ -106,7 +106,7 @@ export class SearchItem {
 
           <div class="flex grow overflow-hidden">
             @if (searchResults() && searchResults()!.length > 0) {
-              <div class="overflow-y-auto w-1/2">
+              <div class="w-1/2 overflow-y-auto">
                 <ul class="search-results">
                   @for (result of searchResults(); track result.id) {
                     <li class="p-2" commandSearchItem [item]="result">
@@ -115,16 +115,16 @@ export class SearchItem {
                   }
                 </ul>
               </div>
-              <div class="overflow-y-auto w-1/2 preview-panel p-2">
+              <div class="preview-panel w-1/2 overflow-y-auto p-2">
                 {{ t(selectedItem()?.description ?? '') }}
               </div>
             } @else {
               @if (searchResults() === undefined) {
                 <ng-content />
               } @else if (searchResults()?.length === 0) {
-                <div class="flex flex-col justify-center text-center grow p-3">
+                <div class="flex grow flex-col justify-center p-3 text-center">
                   <svg
-                    class="mb-3 text-muted"
+                    class="text-muted mb-3"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 20 20"
@@ -142,7 +142,7 @@ export class SearchItem {
             }
           </div>
 
-          <footer class="flex items-center p-3 gap-3 search-footer">
+          <footer class="search-footer flex items-center gap-3 p-3">
             <div class="flex items-center gap-1">
               <eamx-kbd size="sm">↵</eamx-kbd>
               <span>to select</span>

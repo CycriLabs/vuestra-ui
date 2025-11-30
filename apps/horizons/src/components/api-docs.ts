@@ -21,16 +21,13 @@ import { RouterLink } from '@angular/router';
       </a>
     </h3>
 
-    <div class="api-docs">
+    <div class="api-docs rounded-lg border p-4">
       <ng-content />
     </div>
   `,
   styles: [
     `
       .api-docs {
-        background-color: #f8fafc;
-        padding: 16px;
-        border-radius: 6px;
         border-left: 4px solid #3b82f6;
       }
 

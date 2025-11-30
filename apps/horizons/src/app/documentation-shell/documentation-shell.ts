@@ -22,6 +22,14 @@ import { chartRoutes, componentRoutes } from './routes';
       <hr />
 
       <ul>
+        <li>
+          <a routerLink="/documentation/typography">Typography</a>
+        </li>
+      </ul>
+
+      <hr />
+
+      <ul>
         @for (route of componentRoutes; track route.path) {
           <li>
             <a [routerLink]="route.path">{{ route.title }}</a>

@@ -1,0 +1,91 @@
+/** Headings **/
+.eamx-h1 {
+  @apply text-8xl;
+}
+
+.eamx-h2 {
+  @apply text-7xl;
+}
+
+.eamx-h3 {
+  @apply text-6xl;
+}
+
+.eamx-h3 {
+  @apply text-5xl;
+}
+
+.eamx-h4 {
+  @apply text-4xl;
+}
+
+.eamx-h5 {
+  @apply text-3xl;
+}
+
+.eamx-h6 {
+  @apply text-2xl;
+}
+
+/** Sizing **/
+.eamx-text-sm {
+  @apply text-sm;
+}
+
+.eamx-text-base {
+  @apply text-base;
+}
+
+.eamx-text-lg {
+  @apply text-lg;
+}
+
+/** Weights **/
+.eamx-text-normal {
+  @apply font-normal;
+}
+
+.eamx-text-medium {
+  @apply font-medium;
+}
+
+.eamx-text-semibold {
+  @apply font-semibold;
+}
+
+.eamx-text-bold {
+  @apply font-bold;
+}
+
+/** Colors **/
+.eamx-text-primary {
+  color: var(--eamx-primary);
+}
+
+.eamx-text-secondary {
+  color: var(--eamx-secondary);
+}
+
+.eamx-text-accent {
+  color: var(--eamx-accent);
+}
+
+.eamx-text-error {
+  color: var(--eamx-error);
+}
+
+/** Text muted **/
+.eamx-text-muted-sm {
+  color: var(--eamx-on-muted);
+  @apply text-sm;
+}
+
+.eamx-text-muted {
+  color: var(--eamx-on-muted);
+  @apply text-base;
+}
+
+.eamx-text-muted-lg {
+  color: var(--eamx-on-muted);
+  @apply text-lg;
+}

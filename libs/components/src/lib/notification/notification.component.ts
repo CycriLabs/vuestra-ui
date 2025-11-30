@@ -4,7 +4,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
+import { Icon } from '../icon';
 
 export declare type NOTIFICATION_TYPE =
   | 'error'
@@ -21,11 +21,11 @@ const iconMap = {
 
 @Component({
   selector: 'eamx-notification',
-  imports: [MatIcon],
+  imports: [Icon],
   template: `
     <div class="notification flex {{ type() }}">
       <div class="icon flex items-center justify-center">
-        <mat-icon>{{ icon() }}</mat-icon>
+        <eamx-icon>{{ icon() }}</eamx-icon>
       </div>
       <div class="grow p-3">
         <ng-content />

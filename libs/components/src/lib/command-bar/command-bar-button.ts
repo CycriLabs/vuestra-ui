@@ -5,7 +5,7 @@ import {
   inject,
   PLATFORM_ID,
 } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
+import { Icon } from '../icon';
 import { KbdComponent } from '../kbd';
 import { COMMAND, CONTROL, SEARCH_TRIGGER_KEY } from './keys';
 import { IS_SEARCH_DIALOG_OPEN } from './providers';
@@ -18,16 +18,16 @@ export const isApple =
 
 @Component({
   selector: 'eamx-command-bar-button',
-  imports: [MatIcon, KbdComponent],
+  imports: [Icon, KbdComponent],
   template: `
     <button
-      class="flex items-center gap-2 p-2 rounded"
+      class="flex items-center gap-2 rounded p-2"
       title="Search"
       type="button"
       (click)="toggleDialog($event)"
     >
-      <mat-icon>search</mat-icon>
-      <span class="grow-1 text-start">Search...</span>
+      <eamx-icon>search</eamx-icon>
+      <span class="grow text-start">Search...</span>
       <span [attr.aria-label]="'Open search dialog with ' + searchTitle">
         <eamx-kbd class="mr-1" size="xs">{{ searchLabel }}</eamx-kbd>
         <eamx-kbd size="xs">{{ searchKey }}</eamx-kbd>

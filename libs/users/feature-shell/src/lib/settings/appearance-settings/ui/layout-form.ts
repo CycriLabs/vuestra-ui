@@ -6,11 +6,11 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatDivider } from '@angular/material/divider';
-import { MatIcon } from '@angular/material/icon';
 import {
   MatSlideToggleChange,
   MatSlideToggleModule,
 } from '@angular/material/slide-toggle';
+import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
@@ -18,7 +18,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   imports: [
     FormsModule,
     MatDivider,
-    MatIcon,
+    Icon,
     MatSlideToggleModule,
     TranslocoDirective,
   ],
@@ -30,8 +30,8 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 
       <mat-divider />
 
-      <div class="flex items-center p-3 gap-3">
-        <mat-icon>format_textdirection_r_to_l</mat-icon>
+      <div class="flex items-center gap-3 p-3">
+        <eamx-icon>format_textdirection_r_to_l</eamx-icon>
         <mat-slide-toggle [checked]="rtl()" (change)="onRtlToggle($event)">
           {{ t('rightToLeft') }}
         </mat-slide-toggle>

@@ -1,10 +1,41 @@
-@import 'tailwindcss';
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
 
-.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field
-  .mdc-notched-outline__notch {
-  border-right-style: hidden;
+@import '@angular/cdk/overlay-prebuilt.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: InterVariable, sans-serif;
+  --font-sans--font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+
+  --color-background: var(--eamx-background);
+  --color-foreground: var(--eamx-foreground);
+  --color-primary: var(--eamx-primary);
+  --color-on-primary: var(--eamx-on-primary);
+  --color-secondary: var(--eamx-secondary);
+  --color-on-secondary: var(--eamx-on-secondary);
+  --color-error: var(--eamx-error);
+  --color-on-error: var(--eamx-on-error);
+  --color-muted: var(--eamx-muted);
+  --color-on-muted: var(--eamx-on-muted);
+
+  --color-ring: var(--eamx-ring);
+  --color-border: var(--eamx-border);
+  --color-card: var(--eamx-card);
+  --color-card-foreground: var(--eamx-card-foreground);
 }
 
-.mat-mdc-input-element {
-  box-shadow: none !important;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
 }
+
+@import './lib/themes/default-theme.css';

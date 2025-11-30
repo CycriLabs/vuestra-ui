@@ -29,7 +29,7 @@ export class DemoControls {}
     }
 
     <div class="demo-section-wrapper" [style.width.px]="currentWidth()">
-      <div class="demo-section">
+      <div class="rounded-xl border p-4">
         <ng-content />
       </div>
 
@@ -45,18 +45,12 @@ export class DemoControls {}
     </div>
 
     @if (controlsContent()) {
-      <div class="controls-section">
+      <div class="rounded-xl border p-4">
         <ng-container *ngTemplateOutlet="controlsContent()" />
       </div>
     }
   `,
   styles: `
-    :host {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
     .demo-section-title {
       a {
         display: none;
@@ -71,14 +65,6 @@ export class DemoControls {}
 
     .demo-section-wrapper {
       position: relative;
-
-      .demo-section {
-        display: block;
-        padding: 20px;
-        border: 1px solid #e5e7eb;
-        border-radius: 8px;
-        background-color: #ffffff;
-      }
 
       .demo-section h3 {
         margin-top: 0;
@@ -111,15 +97,11 @@ export class DemoControls {}
         background-color: oklch(70.7% 0.022 261.325);
       }
     }
-
-    .controls-section {
-      padding: 16px;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      background-color: #efefef;
-    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'flex flex-col gap-4',
+  },
 })
 export class DemoSection {
   private readonly defaultWidth = linkedSignal(() => this.width());

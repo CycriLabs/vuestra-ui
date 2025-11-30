@@ -7,8 +7,8 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
+import { MatButton } from '@angular/material/button';
+import { MatIconRegistry } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
@@ -18,6 +18,7 @@ import {
   CommandBarButton,
   Search,
 } from '@eam-js/components/command-bar';
+import { Icon } from '@eam-js/components/icon';
 import { NavMenu, provideNavigation } from '@eam-js/components/navigation';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { WINDOW } from '@eam-js/core/common';
@@ -37,12 +38,12 @@ const sideBySideWidth = 992;
   selector: 'app-shell',
   imports: [
     RouterModule,
-    MatButtonModule,
-    MatIconModule,
+    MatButton,
     MatSidenavModule,
     MatToolbarModule,
     CommandBar,
     CommandBarButton,
+    Icon,
     LoggedInUserMenu,
     NavMenu,
     SkeletonComponent,
@@ -50,8 +51,8 @@ const sideBySideWidth = 992;
   ],
   template: `
     <mat-toolbar class="app-toolbar gap-2">
-      <button class="hamburger" mat-button (click)="onToggleSidenav()">
-        <mat-icon class="m-0">menu</mat-icon>
+      <button class="h-full w-12 cursor-pointer" (click)="onToggleSidenav()">
+        <eamx-icon size="s">menu</eamx-icon>
       </button>
 
       @if (isSideBySide()) {
@@ -60,7 +61,7 @@ const sideBySideWidth = 992;
         </a>
       }
 
-      <div class="grow-1"></div>
+      <div class="grow"></div>
 
       @defer (prefetch on idle) {
         <eamx-command-bar>
@@ -83,7 +84,7 @@ const sideBySideWidth = 992;
     </mat-toolbar>
 
     <mat-sidenav-container
-      class="app-sidenav-container grow-1"
+      class="app-sidenav-container grow"
       (backdropClick)="onToggleSidenav()"
     >
       <mat-sidenav

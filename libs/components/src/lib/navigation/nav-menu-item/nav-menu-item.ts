@@ -7,27 +7,27 @@ import {
   input,
   linkedSignal,
 } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Icon } from '../../icon';
 import { NavigationNode } from '../models';
 
 @Component({
   selector: 'eamx-nav-menu-item',
-  imports: [RouterLink, TranslocoDirective, MatIcon, NavMenuItem],
+  imports: [RouterLink, TranslocoDirective, Icon, NavMenuItem],
   template: `
     <ng-container *transloco="let t">
       @if (node().type === 'divider') {
         <div
-          class="nav-menu-item flex! items-center pr-2 gap-2 mat-text-primary"
+          class="nav-menu-item mat-text-primary flex! items-center gap-2 pr-2"
         >
           @if (node().icon) {
-            <mat-icon>{{ node().icon }}</mat-icon>
+            <eamx-icon>{{ node().icon }}</eamx-icon>
           }
-          <span class="uppercase text-small-strong">
+          <span class="text-small-strong uppercase">
             {{ t(node().title!) }}
           </span>
-          <div class="grow h-px divider"></div>
+          <div class="divider h-px grow"></div>
         </div>
       } @else {
         @if (!node().children) {
@@ -51,7 +51,9 @@ import { NavigationNode } from '../models';
                 (click)="headerClicked()"
               >
                 {{ t(node().title!) }}
-                <mat-icon class="rotating-icon">keyboard_arrow_right</mat-icon>
+                <eamx-icon class="rotating-icon"
+                  >keyboard_arrow_right</eamx-icon
+                >
               </a>
             }
             @if (node().url === null) {
@@ -64,7 +66,9 @@ import { NavigationNode } from '../models';
                 (click)="headerClicked()"
               >
                 {{ t(node().title!) }}
-                <mat-icon class="rotating-icon">keyboard_arrow_right</mat-icon>
+                <eamx-icon class="rotating-icon"
+                  >keyboard_arrow_right</eamx-icon
+                >
               </button>
             }
 

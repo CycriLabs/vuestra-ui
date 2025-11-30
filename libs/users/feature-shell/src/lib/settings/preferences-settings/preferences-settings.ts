@@ -7,8 +7,8 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatDividerModule } from '@angular/material/divider';
-import { MatIconModule } from '@angular/material/icon';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { Icon } from '@eam-js/components/icon';
 import { SelectComponent } from '@eam-js/components/select';
 import { SettingsFacade } from '@eam-js/core/common';
 import { translate, TranslocoDirective } from '@eam-js/core/i18n';
@@ -18,7 +18,7 @@ import { translate, TranslocoDirective } from '@eam-js/core/i18n';
   imports: [
     FormsModule,
     MatDividerModule,
-    MatIconModule,
+    Icon,
     MatSlideToggleModule,
     TranslocoDirective,
     SelectComponent,
@@ -31,8 +31,8 @@ import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 
       <mat-divider />
 
-      <div class="flex items-center p-3 gap-3">
-        <mat-icon>translate</mat-icon>
+      <div class="flex items-center gap-3 p-3">
+        <eamx-icon>translate</eamx-icon>
         <eamx-select
           bindLabel="displayName"
           bindValue="name"

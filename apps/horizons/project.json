@@ -28,7 +28,7 @@
             "bundleName": "utilities"
           },
           {
-            "input": "apps/horizons/src/styles.scss"
+            "input": "apps/horizons/src/styles.css"
           }
         ],
         "stylePreprocessorOptions": {
