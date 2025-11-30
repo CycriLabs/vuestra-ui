@@ -9,12 +9,12 @@ import {
   MatIconButton,
   MatMiniFabButton,
 } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { AvatarComponent } from '@eam-js/components/avatar';
+import { CardImports } from '@eam-js/components/card';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { NotificationComponent } from '@eam-js/components/notification';
@@ -33,7 +33,6 @@ import {
   imports: [
     TranslocoDirective,
     MatButton,
-    MatCardModule,
     MatDialogModule,
     MatDivider,
     MatIcon,
@@ -41,6 +40,7 @@ import {
     MatSlideToggle,
     MatMiniFabButton,
     AvatarComponent,
+    ...CardImports,
     EmptyState,
     HeadingActionsPortalComponent,
     NotificationComponent,
@@ -60,8 +60,8 @@ import {
       @if (query.isError()) {
         <eamx-notification type="error"> {{ error() }} </eamx-notification>
       } @else if (query.isSuccess()) {
-        <mat-card appearance="outlined">
-          <mat-card-content>
+        <eamx-card>
+          <eamx-card-content>
             @if (entities().length === 0) {
               <eamx-empty-state
                 icon="wallet"
@@ -86,7 +86,7 @@ import {
                     />
                   </div>
 
-                  <div class="flex flex-col grow">
+                  <div class="flex grow flex-col">
                     <span class="mat-body-strong">{{ entity.name }}</span>
                     <span>{{ entity.description || '&nbsp;' }}</span>
                   </div>
@@ -102,27 +102,27 @@ import {
                 </div>
 
                 @if (!$last) {
-                  <mat-divider class="my-2 divider" />
+                  <mat-divider class="divider my-2" />
                 }
               }
             }
-          </mat-card-content>
-        </mat-card>
+          </eamx-card-content>
+        </eamx-card>
       } @else if (query.isLoading()) {
-        <mat-card appearance="outlined">
-          <mat-card-content>
+        <eamx-card appearance="outlined">
+          <eamx-card-content>
             @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
-              <div class="flex justify-between items-center">
+              <div class="flex items-center justify-between">
                 <eamx-skeleton height="26px" type="eamx-badge" width="200px" />
                 <eamx-skeleton size="40px" type="circle" />
               </div>
 
               @if (!$last) {
-                <mat-divider class="my-2 divider" />
+                <mat-divider class="divider my-2" />
               }
             }
-          </mat-card-content>
-        </mat-card>
+          </eamx-card-content>
+        </eamx-card>
       }
     </ng-container>
   `,

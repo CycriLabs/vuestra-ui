@@ -72,8 +72,8 @@ export class DividerComponent {
   readonly color = input<string>();
   readonly inset = input<boolean>(false);
   readonly length = input<string | number>();
-  readonly opacity = input<string | number>();
-  readonly thickness = input<string | number>();
+  readonly opacity = input<string | number>(1);
+  readonly thickness = input<string | number>(1);
   readonly vertical = input<boolean>(false);
   readonly role = input<string>('separator');
 

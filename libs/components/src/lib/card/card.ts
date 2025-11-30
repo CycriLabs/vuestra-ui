@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, Directive } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Directive,
+  input,
+} from '@angular/core';
 import { cva, type VariantProps } from '../core';
 
 export const cardVariants = cva(
@@ -59,6 +64,13 @@ export class CardContent {}
 
 @Directive({
   selector: 'eamx-card-footer',
-  host: { class: 'flex items-center px-6 [.border-t]:pt-6' },
+  host: {
+    class: 'flex items-center px-6 [.border-t]:pt-6 gap-1.5',
+    '[class.justify-start]': 'align() === "start"',
+    '[class.justify-center]': 'align() === "center"',
+    '[class.justify-end]': 'align() === "end"',
+  },
 })
-export class CardFooter {}
+export class CardFooter {
+  readonly align = input<'start' | 'center' | 'end'>('start');
+}

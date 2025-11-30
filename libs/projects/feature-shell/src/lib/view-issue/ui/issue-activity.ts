@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
 import { MatTabsModule } from '@angular/material/tabs';
 import { CommentItemList, CreateComment } from '@eam-js/comments/shared';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
@@ -13,7 +12,6 @@ import { ViewIssueStore } from '../view-issue-store';
 @Component({
   selector: 'issue-activity',
   imports: [
-    MatCardModule,
     MatTabsModule,
     TranslocoDirective,
     DateTimeDisplayComponent,
@@ -49,7 +47,7 @@ import { ViewIssueStore } from '../view-issue-store';
             <ng-template #viewTmp let-v="view">
               <div class="flex flex-col">
                 @for (revision of v.data || []; track revision) {
-                  <div class="flex gap-3 items-center p-2">
+                  <div class="flex items-center gap-3 p-2">
                     <person-avatar-lazy
                       [personId]="revision.revisionInfo.modifier"
                     />

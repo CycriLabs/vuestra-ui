@@ -1,9 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
 import { PostDto } from '@eam-js/blog/api';
+import { Button } from '@eam-js/components/button';
+import { CardImports } from '@eam-js/components/card';
 import { TruncatePipe } from '@eam-js/components/truncate';
 import { PersonAvatarLazy } from '@eam-js/persons/shared';
 
@@ -12,35 +12,36 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
   imports: [
     DatePipe,
     RouterLink,
-    MatButtonModule,
-    MatCardModule,
+    Button,
+    ...CardImports,
     TruncatePipe,
     PersonAvatarLazy,
   ],
   template: `
-    <mat-card>
-      <mat-card-header>
-        <person-avatar-lazy mat-card-avatar [personId]="post().creator" />
+    <eamx-card>
+      <eamx-card-header>
+        <!-- TODO: Card Avatar support missing -->
+        <person-avatar-lazy [personId]="post().creator" />
 
-        <mat-card-title>
+        <eamx-card-title>
           <a [routerLink]="[post().slug]"> {{ post().title }}</a>
-        </mat-card-title>
-        <mat-card-subtitle>{{ post().created | date }}</mat-card-subtitle>
-      </mat-card-header>
+        </eamx-card-title>
+        <eamx-card-subtitle>{{ post().created | date }}</eamx-card-subtitle>
+      </eamx-card-header>
 
-      @if (post().image) {
-        <img mat-card-image [alt]="post().title" [src]="post().image" />
-      }
+      <eamx-card-content>
+        @if (post().image) {
+          <img [alt]="post().title" [src]="post().image" />
+        }
 
-      <mat-card-content>
         <p>{{ post().content || '' | truncate: 160 }}</p>
-      </mat-card-content>
+      </eamx-card-content>
 
-      <mat-card-actions align="end">
-        <button disabled mat-button>LIKE</button>
-        <button disabled mat-button>SHARE</button>
-      </mat-card-actions>
-    </mat-card>
+      <eamx-card-footer align="end">
+        <button disabled eamxButton>LIKE</button>
+        <button disabled eamxButton>SHARE</button>
+      </eamx-card-footer>
+    </eamx-card>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

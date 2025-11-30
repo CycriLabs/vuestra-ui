@@ -5,10 +5,10 @@ import {
   inject,
 } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { PageEvent } from '@angular/material/paginator';
+import { CardImports } from '@eam-js/components/card';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
@@ -24,11 +24,11 @@ import { ProjectSearch } from './ui/project-search';
   selector: 'project-overview',
   imports: [
     MatButton,
-    MatCardModule,
     MatDialogModule,
     MatIcon,
     TranslocoDirective,
     ApiErrorBox,
+    ...CardImports,
     EmptyState,
     HeadingActionsPortalComponent,
     SkeletonDirective,
@@ -46,8 +46,8 @@ import { ProjectSearch } from './ui/project-search';
         </button>
       </eamx-heading-actions-portal>
 
-      <mat-card>
-        <mat-card-content>
+      <eamx-card>
+        <eamx-card-content>
           <project-search [(searchValue)]="searchValue" />
 
           @if (projectsQuery.isLoading()) {
@@ -81,8 +81,8 @@ import { ProjectSearch } from './ui/project-search';
               />
             }
           }
-        </mat-card-content>
-      </mat-card>
+        </eamx-card-content>
+      </eamx-card>
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

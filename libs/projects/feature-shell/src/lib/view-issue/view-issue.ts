@@ -1,9 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
-import { RouterModule } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
@@ -22,9 +21,8 @@ import { ViewIssueStore } from './view-issue-store';
 @Component({
   selector: 'view-issue',
   imports: [
-    RouterModule,
+    RouterLink,
     MatButton,
-    MatCardModule,
     MatIcon,
     TranslocoDirective,
     ApiErrorBox,

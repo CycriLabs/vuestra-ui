@@ -4,11 +4,11 @@ import {
   input,
   output,
 } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
 import {
   AttributeComponent,
   AttributeListComponent,
 } from '@eam-js/components/attribute-list';
+import { CardImports } from '@eam-js/components/card';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PersonAvatarLazy, PersonPicker } from '@eam-js/persons/shared';
 import { IssueDto } from '@eam-js/projects/api';
@@ -16,20 +16,20 @@ import { IssueDto } from '@eam-js/projects/api';
 @Component({
   selector: 'issue-persons',
   imports: [
-    MatCardModule,
     TranslocoDirective,
     AttributeListComponent,
     AttributeComponent,
+    ...CardImports,
     PersonPicker,
     PersonAvatarLazy,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <mat-card>
-        <mat-card-header>
-          <mat-card-title>{{ t('people') }}</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
+      <eamx-card>
+        <eamx-card-header>
+          <eamx-card-title>{{ t('people') }}</eamx-card-title>
+        </eamx-card-header>
+        <eamx-card-content>
           <eamx-attribute-list>
             <eamx-attribute [key]="t('assignee')">
               <person-picker
@@ -46,8 +46,8 @@ import { IssueDto } from '@eam-js/projects/api';
               />
             </eamx-attribute>
           </eamx-attribute-list>
-        </mat-card-content>
-      </mat-card>
+        </eamx-card-content>
+      </eamx-card>
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

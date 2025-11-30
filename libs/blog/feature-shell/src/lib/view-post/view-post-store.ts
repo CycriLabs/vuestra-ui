@@ -20,7 +20,7 @@ export class PostStore {
 
   private readonly slug = injectParam<string>(PATH_PARAM_POST_SLUG);
 
-  readonly post = injectQuery(() => ({
+  readonly postQuery = injectQuery(() => ({
     queryKey: POST_KEYS.post(this.slug()),
     queryFn: () => lastValueFrom(this.postsApiService.readOne(this.slug())),
     enabled: !!this.slug(),

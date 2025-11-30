@@ -5,11 +5,11 @@ import {
   input,
   output,
 } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
 import {
   AttributeComponent,
   AttributeListComponent,
 } from '@eam-js/components/attribute-list';
+import { CardImports } from '@eam-js/components/card';
 import { InteractiveEditor } from '@eam-js/components/text-editor';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import {
@@ -22,22 +22,22 @@ import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
 @Component({
   selector: 'issue-details',
   imports: [
-    MatCardModule,
     TranslocoDirective,
     AttributeComponent,
     AttributeListComponent,
+    ...CardImports,
     InteractiveEditor,
     IssuePriorityTag,
     IssueTypeIcon,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <mat-card>
-        <mat-card-header>
-          <mat-card-title>{{ t('details') }}</mat-card-title>
-        </mat-card-header>
+      <eamx-card>
+        <eamx-card-header>
+          <eamx-card-title>{{ t('details') }}</eamx-card-title>
+        </eamx-card-header>
 
-        <mat-card-content>
+        <eamx-card-content>
           <eamx-attribute-list class="w-1/2">
             <eamx-attribute [key]="t('priority')">
               <issue-priority-tag [priority]="issue().priority" />
@@ -58,8 +58,8 @@ import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
             [content]="issue().description"
             (edited)="onDescriptionUpdate($event)"
           />
-        </mat-card-content>
-      </mat-card>
+        </eamx-card-content>
+      </eamx-card>
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

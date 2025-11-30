@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -20,7 +19,6 @@ import { ViewProjectStore } from './view-project-store';
   imports: [
     RouterLink,
     MatButton,
-    MatCardModule,
     MatDialogModule,
     MatIcon,
     MatTabsModule,

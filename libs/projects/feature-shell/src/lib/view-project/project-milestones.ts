@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButton, MatIconButton } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatDivider } from '@angular/material/divider';
 import { MatIcon } from '@angular/material/icon';
+import { CardImports } from '@eam-js/components/card';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { ApiErrorBox } from '@eam-js/components/notification';
@@ -16,14 +16,14 @@ import { ViewProjectStore } from './view-project-store';
   selector: 'project-milestones',
   imports: [
     MatButton,
-    MatCardModule,
     MatDivider,
     MatIconButton,
     MatIcon,
-    ApiErrorBox,
     TranslocoDirective,
-    SkeletonDirective,
+    ApiErrorBox,
+    ...CardImports,
     EmptyState,
+    SkeletonDirective,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewMilestones'">
@@ -38,8 +38,8 @@ import { ViewProjectStore } from './view-project-store';
           </button>
         </div>
 
-        <mat-card appearance="outlined">
-          <mat-card-content>
+        <eamx-card>
+          <eamx-card-content>
             @if (milestonesQuery.isLoading()) {
               <div *eamxSkeleton="true; height: '150px'"></div>
             } @else if (milestonesQuery.isError()) {
@@ -84,8 +84,8 @@ import { ViewProjectStore } from './view-project-store';
                 </div>
               }
             }
-          </mat-card-content>
-        </mat-card>
+          </eamx-card-content>
+        </eamx-card>
       }
     </ng-container>
   `,

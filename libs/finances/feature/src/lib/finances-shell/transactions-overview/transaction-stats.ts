@@ -1,11 +1,10 @@
 import { CurrencyPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
 import { Stat, Stats } from '@eam-js/components/stat';
 
 @Component({
   selector: 'transaction-stats',
-  imports: [CurrencyPipe, MatCardModule, Stats, Stat],
+  imports: [CurrencyPipe, Stats, Stat],
   template: `
     <eamx-stats class="w-full" direction="horizontal">
       <eamx-stat title="Transactions" [value]="totalCount()" />

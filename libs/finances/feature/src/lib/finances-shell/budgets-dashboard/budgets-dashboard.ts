@@ -6,10 +6,10 @@ import {
   signal,
 } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
+import { CardImports } from '@eam-js/components/card';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
@@ -26,11 +26,11 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
     DatePipe,
     ChartComponent,
     MatButton,
-    MatCardModule,
     MatDialogModule,
     MatIcon,
-    HeadingActionsPortalComponent,
+    ...CardImports,
     EmptyState,
+    HeadingActionsPortalComponent,
     ResizeObserverDirective,
     Stats,
     Stat,
@@ -46,8 +46,8 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
 
     <div class="flex gap-2">
       <div class="flex flex-col gap-2" [style.width.px]="300">
-        <mat-card appearance="outlined">
-          <mat-card-content class="flex flex-col">
+        <eamx-card>
+          <eamx-card-content class="flex flex-col">
             <eamc-chart
               eamxResizeObserver
               [config]="chartConfig()"
@@ -60,8 +60,8 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
               <mat-icon>add</mat-icon>
               New Budget
             </button>
-          </mat-card-content>
-        </mat-card>
+          </eamx-card-content>
+        </eamx-card>
 
         <eamx-stats direction="vertical">
           <eamx-stat title="Income" value="0.00 €" />
@@ -70,14 +70,14 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
       </div>
 
       <div class="grow">
-        <mat-card appearance="outlined">
-          <mat-card-header>
-            <mat-card-title>Categories</mat-card-title>
-            <mat-card-subtitle>
+        <eamx-card>
+          <eamx-card-header>
+            <eamx-card-title>Categories</eamx-card-title>
+            <eamx-card-subtitle>
               Budget for {{ budgetDate() | date: 'MMMM yyyy' }}
-            </mat-card-subtitle>
-          </mat-card-header>
-          <mat-card-content>
+            </eamx-card-subtitle>
+          </eamx-card-header>
+          <eamx-card-content>
             <eamx-empty-state
               text="You have not created or assigned any expense categories to your transactions yet."
               title="No categories found"
@@ -92,8 +92,8 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
                 </button>
               </div>
             </eamx-empty-state>
-          </mat-card-content>
-        </mat-card>
+          </eamx-card-content>
+        </eamx-card>
       </div>
     </div>
   `,

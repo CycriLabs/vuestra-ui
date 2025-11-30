@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
 import {
   AttributeComponent,
   AttributeListComponent,
 } from '@eam-js/components/attribute-list';
+import { CardImports } from '@eam-js/components/card';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
@@ -21,10 +21,10 @@ import { ViewProjectStore } from './view-project-store';
 @Component({
   selector: 'project-details',
   imports: [
-    MatCardModule,
     TranslocoDirective,
     AttributeListComponent,
     AttributeComponent,
+    ...CardImports,
     DateTimeDisplayComponent,
     SkeletonDirective,
     PersonAvatarLazy,
@@ -41,12 +41,12 @@ import { ViewProjectStore } from './view-project-store';
       <div *eamxSkeleton="true; height: '200px'"></div>
     } @else if (projectQuery.isSuccess()) {
       @let project = projectQuery.data();
-      <mat-card *transloco="let t; prefix: 'projects.secViewProject'">
-        <mat-card-header>
-          <mat-card-title>{{ t('detailsTitle') }}</mat-card-title>
-        </mat-card-header>
+      <eamx-card *transloco="let t; prefix: 'projects.secViewProject'">
+        <eamx-card-header>
+          <eamx-card-title>{{ t('detailsTitle') }}</eamx-card-title>
+        </eamx-card-header>
 
-        <mat-card-content>
+        <eamx-card-content>
           <div class="flex">
             <eamx-attribute-list class="w-1/2">
               <eamx-attribute [key]="t('manager')">
@@ -80,14 +80,14 @@ import { ViewProjectStore } from './view-project-store';
               </eamx-attribute>
             </eamx-attribute-list>
           </div>
-        </mat-card-content>
 
-        <project-description
-          class="p-3"
-          [description]="project.description || t('noProjectDescription')"
-          (update)="onDescriptionUpdate(project.slug, $event)"
-        />
-      </mat-card>
+          <project-description
+            class="p-3"
+            [description]="project.description || t('noProjectDescription')"
+            (update)="onDescriptionUpdate(project.slug, $event)"
+          />
+        </eamx-card-content>
+      </eamx-card>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
