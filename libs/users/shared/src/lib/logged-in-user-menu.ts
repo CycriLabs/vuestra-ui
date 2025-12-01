@@ -11,7 +11,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltip } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { DividerComponent } from '@eam-js/components/divider';
+import { Divider } from '@eam-js/components/divider';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { AuthService } from '@eam-js/core/auth';
 import { injectQuery } from '@eam-js/core/http';
@@ -28,7 +28,7 @@ import { truthy } from '@eam-js/utilities/rxjs';
     MatMenuModule,
     MatTooltip,
     PersonAvatar,
-    DividerComponent,
+    Divider,
     SkeletonComponent,
   ],
   template: `

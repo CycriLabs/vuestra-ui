@@ -9,7 +9,7 @@ import { AvatarComponent } from '@eam-js/components/avatar';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { MatDialog, MatDialogModule } from '@eam-js/components/dialog';
-import { DividerComponent } from '@eam-js/components/divider';
+import { Divider } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
@@ -33,7 +33,7 @@ import {
     AvatarComponent,
     Button,
     ...CardImports,
-    DividerComponent,
+    Divider,
     EmptyState,
     Icon,
     HeadingActionsPortalComponent,

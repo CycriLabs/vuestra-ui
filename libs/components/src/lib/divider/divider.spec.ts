@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DividerComponent } from './divider';
+import { Divider } from './divider';
 
-describe('DividerComponent', () => {
-  let component: DividerComponent;
-  let fixture: ComponentFixture<DividerComponent>;
+describe('Divider', () => {
+  let component: Divider;
+  let fixture: ComponentFixture<Divider>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DividerComponent],
+      imports: [Divider],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(DividerComponent);
+    fixture = TestBed.createComponent(Divider);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

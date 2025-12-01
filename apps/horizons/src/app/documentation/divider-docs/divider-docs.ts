@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { DividerComponent } from '@eam-js/components/divider';
+import { Divider } from '@eam-js/components/divider';
 import { map } from 'rxjs';
 import { DemoComponents } from '../../../components/demo-components';
 
 @Component({
-  imports: [ReactiveFormsModule, DemoComponents, DividerComponent],
+  imports: [ReactiveFormsModule, DemoComponents, Divider],
   template: `
     <demo-container>
       <demo-title>Divider Component</demo-title>

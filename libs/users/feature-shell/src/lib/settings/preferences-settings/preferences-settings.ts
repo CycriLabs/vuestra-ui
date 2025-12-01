@@ -7,7 +7,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { DividerComponent } from '@eam-js/components/divider';
+import { Divider } from '@eam-js/components/divider';
 import { Icon } from '@eam-js/components/icon';
 import { SelectComponent } from '@eam-js/components/select';
 import { SettingsFacade } from '@eam-js/core/common';
@@ -17,7 +17,7 @@ import { translate, TranslocoDirective } from '@eam-js/core/i18n';
   selector: 'preferences-settings',
   imports: [
     FormsModule,
-    DividerComponent,
+    Divider,
     Icon,
     MatSlideToggleModule,
     TranslocoDirective,

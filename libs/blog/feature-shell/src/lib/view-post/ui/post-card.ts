@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { DividerComponent } from '@eam-js/components/divider';
+import { Divider } from '@eam-js/components/divider';
 import { PersonAvatarLazy } from '@eam-js/persons/shared';
 
 @Component({
   selector: 'post-card',
-  imports: [DividerComponent, DateTimeDisplayComponent, PersonAvatarLazy],
+  imports: [Divider, DateTimeDisplayComponent, PersonAvatarLazy],
   template: `
     <div class="flex flex-col gap-3">
       <div class="flex items-end justify-between">

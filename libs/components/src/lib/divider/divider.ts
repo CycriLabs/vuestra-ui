@@ -68,7 +68,7 @@ import {
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DividerComponent {
+export class Divider {
   readonly color = input<string>();
   readonly inset = input<boolean>(false);
   readonly length = input<string | number>();

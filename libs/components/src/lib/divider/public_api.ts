@@ -1,1 +1,1 @@
-export { DividerComponent } from './divider';
+export { Divider } from './divider';

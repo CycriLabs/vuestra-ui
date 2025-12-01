@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CommentItemList, CreateComment } from '@eam-js/comments/shared';
 import { CardImports } from '@eam-js/components/card';
-import { DividerComponent } from '@eam-js/components/divider';
+import { Divider } from '@eam-js/components/divider';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { PostStore } from './view-post-store';
@@ -11,7 +11,7 @@ import { PostStore } from './view-post-store';
   imports: [
     ApiErrorBox,
     ...CardImports,
-    DividerComponent,
+    Divider,
     SkeletonDirective,
     CommentItemList,
     CreateComment,

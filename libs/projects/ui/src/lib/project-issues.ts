@@ -5,7 +5,7 @@ import {
   output,
 } from '@angular/core';
 import { Button } from '@eam-js/components/button';
-import { DividerComponent } from '@eam-js/components/divider';
+import { Divider } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { Icon } from '@eam-js/components/icon';
 import { CollectionDto } from '@eam-js/core/http';
@@ -18,7 +18,7 @@ import { ProjectIssue } from './project-issue';
   imports: [
     TranslocoDirective,
     Button,
-    DividerComponent,
+    Divider,
     EmptyState,
     Icon,
     ProjectIssue,

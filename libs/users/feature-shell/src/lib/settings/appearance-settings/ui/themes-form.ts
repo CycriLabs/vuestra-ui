@@ -10,7 +10,7 @@ import {
   MatSlideToggleChange,
   MatSlideToggleModule,
 } from '@angular/material/slide-toggle';
-import { DividerComponent } from '@eam-js/components/divider';
+import { Divider } from '@eam-js/components/divider';
 import { Icon } from '@eam-js/components/icon';
 import { SelectComponent } from '@eam-js/components/select';
 import { THEMES } from '@eam-js/core/common';
@@ -20,7 +20,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   selector: 'themes-form',
   imports: [
     FormsModule,
-    DividerComponent,
+    Divider,
     Icon,
     MatSlideToggleModule,
     TranslocoDirective,

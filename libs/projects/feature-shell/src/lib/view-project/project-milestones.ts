@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
-import { DividerComponent } from '@eam-js/components/divider';
+import { Divider } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
@@ -19,7 +19,7 @@ import { ViewProjectStore } from './view-project-store';
     ApiErrorBox,
     Button,
     ...CardImports,
-    DividerComponent,
+    Divider,
     EmptyState,
     Icon,
     SkeletonDirective,
