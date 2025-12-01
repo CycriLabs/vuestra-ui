@@ -5,7 +5,7 @@ import { CardImports } from '@eam-js/components/card';
 import { MatDialog, MatDialogModule } from '@eam-js/components/dialog';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
-import { NotificationComponent } from '@eam-js/components/notification';
+import { NotificationBox } from '@eam-js/components/notification';
 import { SidePanelComponent } from '@eam-js/components/side-panel';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TransactionDto } from '@eam-js/finances/api';
@@ -34,7 +34,7 @@ import { TransactionsStore } from './transactions.store';
     ...CardImports,
     Icon,
     HeadingActionsPortalComponent,
-    NotificationComponent,
+    NotificationBox,
     SidePanelComponent,
     TransactionsFilterBar,
     TransactionDetailsComponent,
@@ -71,9 +71,9 @@ import { TransactionsStore } from './transactions.store';
       <eamx-card>
         <eamx-card-content class="flex flex-col">
           @if (transactionsError()) {
-            <eamx-notification type="error">
+            <eamx-notification-box type="error">
               {{ transactionsError() }}
-            </eamx-notification>
+            </eamx-notification-box>
           } @else {
             <transactions-filter-bar />
 

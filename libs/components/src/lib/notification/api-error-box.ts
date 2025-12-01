@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ApiErrorBase } from './api-error-base';
-import { NotificationComponent } from './notification.component';
+import { NotificationBox } from './notification-box';
 
 @Component({
   selector: 'eamx-api-error-box',
-  imports: [NotificationComponent],
+  imports: [NotificationBox],
   template: `
     @if (error(); as error) {
-      <eamx-notification type="error">
+      <eamx-notification-box type="error">
         <div>{{ error.message }}</div>
         @if (error?.errors?.length > 0) {
           <div class="mt-2">
@@ -19,7 +19,7 @@ import { NotificationComponent } from './notification.component';
             </ul>
           </div>
         }
-      </eamx-notification>
+      </eamx-notification-box>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

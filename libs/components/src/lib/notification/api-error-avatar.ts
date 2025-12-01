@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AvatarComponent } from '../avatar';
 import { PopoverModule } from '../popover';
 import { ApiErrorBase } from './api-error-base';
-import { NotificationComponent } from './notification.component';
+import { NotificationBox } from './notification-box';
 
 @Component({
   selector: 'eamx-api-error-avatar',
-  imports: [AvatarComponent, NotificationComponent, PopoverModule],
+  imports: [AvatarComponent, NotificationBox, PopoverModule],
   template: `
     @if (error(); as error) {
       <eamx-avatar
@@ -17,7 +17,7 @@ import { NotificationComponent } from './notification.component';
       />
 
       <ng-template #errorPopover>
-        <eamx-notification type="error">
+        <eamx-notification-box type="error">
           <div>{{ error.message }}</div>
           @if (error?.errors?.length > 0) {
             <div class="mt-2">
@@ -29,7 +29,7 @@ import { NotificationComponent } from './notification.component';
               </ul>
             </div>
           }
-        </eamx-notification>
+        </eamx-notification-box>
       </ng-template>
     }
   `,

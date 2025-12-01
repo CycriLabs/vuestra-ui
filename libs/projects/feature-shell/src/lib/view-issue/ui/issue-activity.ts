@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatTabsModule } from '@angular/material/tabs';
 import { CommentItemList, CreateComment } from '@eam-js/comments/shared';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { NotificationComponent } from '@eam-js/components/notification';
+import { NotificationBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { ViewContainerComponent } from '@eam-js/components/view-container';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -15,7 +15,7 @@ import { ViewIssueStore } from '../view-issue-store';
     MatTabsModule,
     TranslocoDirective,
     DateTimeDisplayComponent,
-    NotificationComponent,
+    NotificationBox,
     SkeletonDirective,
     ViewContainerComponent,
     PersonAvatarLazy,
@@ -64,9 +64,9 @@ import { ViewIssueStore } from '../view-issue-store';
             </ng-template>
 
             <ng-template #emptyTmp>
-              <eamx-notification type="info">
+              <eamx-notification-box type="info">
                 {{ t('noActivity') }}
-              </eamx-notification>
+              </eamx-notification-box>
             </ng-template>
 
             <ng-template #loadingTmp>
@@ -81,7 +81,9 @@ import { ViewIssueStore } from '../view-issue-store';
             </ng-template>
 
             <ng-template #errorTmp let-v="view">
-              <eamx-notification type="error">{{ v.error }}</eamx-notification>
+              <eamx-notification-box type="error">
+                {{ v.error }}
+              </eamx-notification-box>
             </ng-template>
           </eamx-view-container>
         </mat-tab>

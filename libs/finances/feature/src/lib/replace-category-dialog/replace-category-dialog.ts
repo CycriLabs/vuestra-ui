@@ -18,7 +18,7 @@ import {
 } from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationComponent } from '@eam-js/components/notification';
+import { NotificationBox } from '@eam-js/components/notification';
 import { HttpError } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
 import { CategoryDto, DeleteCategoryDto } from '@eam-js/finances/api';
@@ -39,7 +39,7 @@ export interface ReplaceCategoryDialogData {
     Button,
     LoadingButtonDirective,
     Icon,
-    NotificationComponent,
+    NotificationBox,
     TransactionCategorySelector,
     TransactionCategory,
   ],
@@ -50,16 +50,16 @@ export interface ReplaceCategoryDialogData {
       <div mat-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification type="error">
+            <eamx-notification-box type="error">
               {{ error() }}
-            </eamx-notification>
+            </eamx-notification-box>
           }
 
-          <eamx-notification type="warning">
+          <eamx-notification-box type="warning">
             Replacing a category will update all transactions that are assigned
             to it with the new category. In addition, the old category will be
             deleted.
-          </eamx-notification>
+          </eamx-notification-box>
 
           <transaction-category class="text-center" [category]="data.entity" />
 

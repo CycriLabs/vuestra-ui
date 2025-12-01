@@ -22,7 +22,7 @@ import {
 import { Icon } from '@eam-js/components/icon';
 import { LabelComponent } from '@eam-js/components/label';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationComponent } from '@eam-js/components/notification';
+import { NotificationBox } from '@eam-js/components/notification';
 import { HttpError } from '@eam-js/core/http';
 import { createPayload, ProcessRequestDto } from '@eam-js/core/processes';
 import {
@@ -52,7 +52,7 @@ export interface CreateCategoryDialogData {
     Icon,
     LabelComponent,
     LoadingButtonDirective,
-    NotificationComponent,
+    NotificationBox,
     CategoryIconSelector,
   ],
   template: `
@@ -64,9 +64,9 @@ export interface CreateCategoryDialogData {
       <div mat-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification type="error">
+            <eamx-notification-box type="error">
               {{ error() }}
-            </eamx-notification>
+            </eamx-notification-box>
           }
 
           <eamx-label

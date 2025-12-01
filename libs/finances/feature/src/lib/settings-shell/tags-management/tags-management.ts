@@ -12,7 +12,7 @@ import { Divider } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
-import { NotificationComponent } from '@eam-js/components/notification';
+import { NotificationBox } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TagDto } from '@eam-js/finances/api';
@@ -32,7 +32,7 @@ import { TagsStore } from './tags.store';
     EmptyState,
     Icon,
     HeadingActionsPortalComponent,
-    NotificationComponent,
+    NotificationBox,
     SkeletonComponent,
   ],
   template: `
@@ -47,7 +47,9 @@ import { TagsStore } from './tags.store';
       </eamx-heading-actions-portal>
 
       @if (query.isError()) {
-        <eamx-notification type="error"> {{ error() }} </eamx-notification>
+        <eamx-notification-box type="error">
+          {{ error() }}
+        </eamx-notification-box>
       } @else if (query.isSuccess()) {
         <eamx-card>
           <eamx-card-content>

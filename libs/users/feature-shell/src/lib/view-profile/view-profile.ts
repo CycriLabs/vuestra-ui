@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { Button } from '@eam-js/components/button';
 import { HeadingModule } from '@eam-js/components/heading';
-import { NotificationComponent } from '@eam-js/components/notification';
+import { NotificationBox } from '@eam-js/components/notification';
 import { AuthService } from '@eam-js/core/auth';
 import { injectMutation, injectQuery } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -18,7 +18,7 @@ import { UsersRepository } from '@eam-js/users/data-access';
     Button,
     HeadingModule,
     PersonAvatar,
-    NotificationComponent,
+    NotificationBox,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.profile'">
@@ -29,7 +29,7 @@ import { UsersRepository } from '@eam-js/users/data-access';
 
       <div class="flex p-3">
         @if (user.isError()) {
-          <eamx-notification type="error">
+          <eamx-notification-box type="error">
             <div class="flex flex-col gap-3">
               <span>{{ t('userError') }}</span>
 
@@ -41,7 +41,7 @@ import { UsersRepository } from '@eam-js/users/data-access';
                 {{ t('createPerson') }}
               </button>
             </div>
-          </eamx-notification>
+          </eamx-notification-box>
         } @else if (user.isSuccess()) {
           <person-avatar showInfo [person]="user.data()" />
         }

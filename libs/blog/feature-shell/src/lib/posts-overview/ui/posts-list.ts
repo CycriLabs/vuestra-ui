@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
-import { NotificationComponent } from '@eam-js/components/notification';
+import { NotificationBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import {
   ViewContainerComponent,
@@ -11,7 +11,7 @@ import { PostPreview } from './post-preview';
 @Component({
   selector: 'posts-list',
   imports: [
-    NotificationComponent,
+    NotificationBox,
     SkeletonDirective,
     ViewContainerComponent,
     PostPreview,
@@ -33,7 +33,9 @@ import { PostPreview } from './post-preview';
       </ng-template>
 
       <ng-template #emptyTmp>
-        <eamx-notification type="info">No posts available</eamx-notification>
+        <eamx-notification-box type="info">
+          No posts available
+        </eamx-notification-box>
       </ng-template>
 
       <ng-template #loadingTmp>
@@ -43,7 +45,9 @@ import { PostPreview } from './post-preview';
       </ng-template>
 
       <ng-template #errorTmp let-v="view">
-        <eamx-notification type="error">{{ v.error }}</eamx-notification>
+        <eamx-notification-box type="error">
+          {{ v.error }}
+        </eamx-notification-box>
       </ng-template>
     </eamx-view-container>
   `,

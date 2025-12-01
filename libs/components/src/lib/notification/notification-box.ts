@@ -20,7 +20,7 @@ const iconMap = {
 };
 
 @Component({
-  selector: 'eamx-notification',
+  selector: 'eamx-notification-box',
   imports: [Icon],
   template: `
     <div class="notification flex {{ type() }}">
@@ -33,10 +33,10 @@ const iconMap = {
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['notification.component.scss'],
+  styleUrls: ['./notification-box.scss'],
   host: { class: 'block' },
 })
-export class NotificationComponent {
+export class NotificationBox {
   readonly type = input<NOTIFICATION_TYPE>('info');
 
   readonly icon = computed(() => iconMap[this.type()]);
