@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Button } from '@eam-js/components/button';
+import { MatDialog, MatDialogModule } from '@eam-js/components/dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';

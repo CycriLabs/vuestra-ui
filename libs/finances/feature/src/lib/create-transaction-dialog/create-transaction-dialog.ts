@@ -15,11 +15,6 @@ import {
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
@@ -27,6 +22,11 @@ import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
 import {
   NgLabelTemplateDirective,

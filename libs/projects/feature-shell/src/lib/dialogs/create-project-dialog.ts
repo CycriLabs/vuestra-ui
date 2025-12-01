@@ -11,7 +11,6 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import {
   MatError,
   MatFormField,
@@ -20,6 +19,7 @@ import {
 } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
+import { MatDialogModule, MatDialogRef } from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';

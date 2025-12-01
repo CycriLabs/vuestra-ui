@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { map, Observable } from 'rxjs';
+import { MatDialog } from '../dialog';
 import {
   ConfirmationDialogComponent,
   ConfirmationDialogData,

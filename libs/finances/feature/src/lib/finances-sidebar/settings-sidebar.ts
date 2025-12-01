@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { Router, RouterLink } from '@angular/router';
+import { MatDialog, MatDialogModule } from '@eam-js/components/dialog';
 import { KbdComponent } from '@eam-js/components/kbd';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
@@ -20,7 +20,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
     <ng-container *transloco="let t; prefix: 'finances.sec-settings'">
       <div class="flex items-center gap-2">
         <div
-          class="flex items-center gap-2 cursor-pointer"
+          class="flex cursor-pointer items-center gap-2"
           [routerLink]="['/finances']"
         >
           <mat-icon>chevron_left</mat-icon>
@@ -32,10 +32,10 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
       <section>
         <mat-list>
           <div class="flex items-center gap-2" mat-subheader>
-            <span class="uppercase text-small-strong">
+            <span class="text-small-strong uppercase">
               {{ t('accounts') }}
             </span>
-            <div class="w-full h-px divider"></div>
+            <div class="divider h-px w-full"></div>
           </div>
 
           <mat-list-item>
@@ -53,10 +53,10 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           </mat-list-item>
 
           <div class="flex items-center gap-2" mat-subheader>
-            <span class="uppercase text-small-strong">
+            <span class="text-small-strong uppercase">
               {{ t('transactions') }}
             </span>
-            <div class="w-full h-px divider"></div>
+            <div class="divider h-px w-full"></div>
           </div>
 
           <mat-list-item>

@@ -2,7 +2,7 @@ import {
   MAT_DIALOG_DEFAULT_OPTIONS,
   type AutoFocusTarget,
   type MatDialogConfig,
-} from '@angular/material/dialog';
+} from '@eam-js/components/dialog';
 import { DataRoutes } from '@eam-js/core/common';
 import { provideI18nFeatureScope } from '@eam-js/core/i18n';
 import { AccountsStore } from './accounts.store';

@@ -14,13 +14,13 @@ import { FormsModule } from '@angular/forms';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentsApiService } from '@eam-js/attachments/data-access';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { MatDialog, MatDialogModule } from '@eam-js/components/dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { LabelComponent } from '@eam-js/components/label';
 import { SelectComponent } from '@eam-js/components/select';
@@ -71,11 +71,11 @@ import { CategoriesStore } from '../categories.store';
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <div class="flex flex-col p-3">
-        <div class="flex items-center gap-2 mat-text-primary mb-2">
-          <span class="uppercase text-medium-strong">
+        <div class="mat-text-primary mb-2 flex items-center gap-2">
+          <span class="text-medium-strong uppercase">
             {{ t('sec-transactions.details') }}
           </span>
-          <div class="grow h-px divider"></div>
+          <div class="divider h-px grow"></div>
           <button mat-icon-button (click)="closePanel.emit()">
             <mat-icon>close</mat-icon>
           </button>
@@ -164,11 +164,11 @@ import { CategoriesStore } from '../categories.store';
           <mat-datepicker #datepicker />
         </mat-form-field>
 
-        <div class="flex items-center gap-2 mat-text-primary mb-2">
-          <span class="uppercase text-medium-strong">
+        <div class="mat-text-primary mb-2 flex items-center gap-2">
+          <span class="text-medium-strong uppercase">
             {{ t('sec-transactions.items') }}
           </span>
-          <div class="grow h-px divider"></div>
+          <div class="divider h-px grow"></div>
         </div>
 
         @for (item of transactionItems(); track item.id) {
@@ -202,11 +202,11 @@ import { CategoriesStore } from '../categories.store';
           </mat-form-field>
         }
 
-        <div class="flex items-center gap-2 mat-text-primary mb-2">
-          <span class="uppercase text-medium-strong">
+        <div class="mat-text-primary mb-2 flex items-center gap-2">
+          <span class="text-medium-strong uppercase">
             {{ t('sec-transactions.attachments') }}
           </span>
-          <div class="grow h-px divider"></div>
+          <div class="divider h-px grow"></div>
         </div>
 
         @if (!attachments.hasValue() || attachments.value().length === 0) {
@@ -227,7 +227,7 @@ import { CategoriesStore } from '../categories.store';
             @for (attachment of attachments.value(); track attachment.id) {
               <div
                 aria-disabled="true"
-                class="flex flex-col items-center mr-3 mb-3 cursor-pointer"
+                class="mr-3 mb-3 flex cursor-pointer flex-col items-center"
                 (click)="download(attachment.id)"
                 (keyup.enter)="download(attachment.id)"
               >

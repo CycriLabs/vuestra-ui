@@ -1,6 +1,6 @@
 import { inject, Injector } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { MatDialog } from '@eam-js/components/dialog';
 import { ToastService } from '@eam-js/components/toast';
 import { HttpError } from '@eam-js/core/http';
 import { IssueDto } from '@eam-js/projects/api';

@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatDialogModule } from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
 import {
   DataGridBuilderService,
@@ -8,6 +7,7 @@ import {
   GridApi,
   GridReadyEvent,
 } from '@eam-js/components/data-grid';
+import { MatDialogModule } from '@eam-js/components/dialog';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
