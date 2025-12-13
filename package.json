@@ -59,7 +59,7 @@
     "@angular/platform-server": "20.3.2",
     "@angular/router": "20.3.2",
     "@angular/ssr": "20.3.3",
-    "@jsverse/transloco": "^8.1.0",
+    "@jsverse/transloco": "^8.2.0",
     "@ng-select/ng-select": "^20.7.0",
     "@ngrx/effects": "^20.1.0",
     "@ngrx/operators": "^20.1.0",
