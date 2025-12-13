@@ -4,22 +4,7 @@
 @use './0-base/base-dir';
 @use './1-layouts/layouts-dir';
 
-html {
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-
-  @include mat.theme(
-    (
-      color: (
-        theme-type: light,
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
-      ),
-      typography: Roboto,
-      density: 0,
-    )
-  );
-}
+@use './themes/azure-blue';
 
 /** fix for material styles with tailwindcss */
 .mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field.mat-mdc-form-field

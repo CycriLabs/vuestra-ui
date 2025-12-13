@@ -40,3 +40,19 @@
 }
 
 @import './lib/themes/default-theme.css';
+
+/* Helper to include color palettes for custom themes */
+html {
+  --azure-blue-primary: var(--color-sky-700);
+  --azure-blue-secondary: var(--color-blue-200);
+  --azure-blue-on-secondary: var(--color-blue-700);
+  --cyan-orange-primary: var(--color-cyan-700);
+  --cyan-orange-secondary: var(--color-orange-200);
+  --cyan-orange-on-secondary: var(--color-orange-700);
+  --magenta-violet-primary: var(--color-fuchsia-700);
+  --magenta-violet-secondary: var(--color-violet-200);
+  --magenta-violet-on-secondary: var(--color-violet-700);
+  --rose-red-primary: var(--color-pink-700);
+  --rose-red-secondary: var(--color-pink-200);
+  --rose-red-on-secondary: var(--color-pink-700);
+}
