@@ -13,7 +13,8 @@ import { HeadingModule } from '../heading';
 @Component({
   selector: 'eamx-feature-shell-container',
   imports: [RouterOutlet, TranslocoPipe, BreadcrumbComponent, HeadingModule],
-  template: ` <eamx-heading>
+  template: `
+    <eamx-heading>
       <eamx-heading-title [attr.id]="titleId()">
         @if (!titleId()) {
           {{ title() || fallbackTitle() | transloco }}
@@ -45,7 +46,8 @@ import { HeadingModule } from '../heading';
           <router-outlet />
         </div>
       </div>
-    </div>`,
+    </div>
+  `,
   styles: [
     `
       .layout-main-container {
@@ -53,6 +55,7 @@ import { HeadingModule } from '../heading';
         flex-direction: column;
         justify-content: space-between;
         height: 100%;
+        overflow: auto;
       }
 
       .layout-main {

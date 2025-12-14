@@ -16,7 +16,7 @@ import { Icon } from '../icon';
   imports: [DatePipe, Button, Icon],
   template: `
     @if (errors().length) {
-      <div class="flex items-center">
+      <div class="flex items-center gap-3">
         <button
           data-testid="previous-error-button"
           eamx-button
@@ -45,20 +45,23 @@ import { Icon } from '../icon';
         </span>
       </div>
 
-      <div class="flex flex-col" data-testid="error-details">
-        <p class="text-strong">{{ error().message }}</p>
+      <p class="text-strong">{{ error().message }}</p>
 
-        <pre class="overflow-auto">{{ error().error.stack }}</pre>
+      <!-- prettier-ignore -->
+      <pre class="bg-black text-white text-surface-200 p-4 rounded-md overflow-x-auto text-sm">{{ error().error.stack }}</pre>
 
-        <div>
-          <button eamx-button (click)="onClearAll()">Clear All</button>
-        </div>
-      </div>
+      <button class="self-start" eamx-button (click)="onClearAll()">
+        Clear All
+      </button>
     } @else {
       <p data-testid="errors-empty">There were no errors recently.</p>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'flex flex-col gap-3',
+    ['data-testid']: 'error-details',
+  },
 })
 export class ErrorContainer {
   readonly errors = input<ApplicationError[]>([]);

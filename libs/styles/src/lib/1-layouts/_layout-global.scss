@@ -3,10 +3,6 @@ body {
   height: 100vh;
 }
 
-body {
-  margin: 0;
-}
-
 .main-app-container {
   display: flex;
   flex-direction: column;
@@ -20,4 +16,5 @@ body {
 .root-router-outlet ~ * {
   display: block;
   height: 100%;
+  overflow-y: auto;
 }

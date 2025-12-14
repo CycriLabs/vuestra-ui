@@ -156,7 +156,7 @@ describe('ErrorView', () => {
     expect(noErrorsText).toBeNull();
 
     const clearButton = fixture.debugElement.query(
-      By.css('[data-testid="error-details"] button')
+      By.css('[data-testid="error-details"] > button')
     );
     clearButton.nativeElement.click();
     fixture.detectChanges();

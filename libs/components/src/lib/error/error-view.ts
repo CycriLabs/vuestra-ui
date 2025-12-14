@@ -9,17 +9,14 @@ import { ErrorContainer } from './error-container';
   selector: 'eamx-error-view',
   imports: [RouterLink, Button, ErrorContainer],
   template: `
-    <h2 class="mat-h2 mat-text-primary">An Error Occurred</h2>
+    <h2 class="text-primary text-xl">An Error Occurred</h2>
+
     <p>
       We're sorry, but an error occurred on the page. Please report the error
       listed below to our support team.
     </p>
 
-    <eamx-error-container
-      class="mb-3 block"
-      [errors]="errors()"
-      (clearAll)="onClearAll()"
-    />
+    <eamx-error-container [errors]="errors()" (clearAll)="onClearAll()" />
 
     <div class="flex gap-3">
       <a eamxButton routerLink="/">Take Me Home</a>
@@ -29,7 +26,7 @@ import { ErrorContainer } from './error-container';
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'p-3' },
+  host: { class: 'flex! flex-col gap-3 p-3' },
 })
 export class ErrorView {
   private readonly errorService = inject(ErrorService);
@@ -43,5 +40,9 @@ export class ErrorView {
 
   onGoBack() {
     this.location.back();
+  }
+
+  throw() {
+    throw new Error('Test Error');
   }
 }
