@@ -3,6 +3,7 @@ import {
   Component,
   inject,
   model,
+  signal,
 } from '@angular/core';
 import {
   FormArray,
@@ -28,11 +29,14 @@ import {
   MatDialogRef,
 } from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
+import { LoadingButtonDirective } from '@eam-js/components/loading-button';
+import { NotificationBox } from '@eam-js/components/notification';
 import {
   NgLabelTemplateDirective,
   NgOptionTemplateDirective,
   SelectComponent,
 } from '@eam-js/components/select';
+import { HttpError } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
 import {
   AccountDto,
@@ -47,6 +51,7 @@ import {
   CategoriesApiService,
 } from '@eam-js/finances/data-access';
 import { TransactionCategory } from '@eam-js/finances/ui';
+import { indicate } from '@eam-js/utilities/rxjs';
 
 export interface CreateTransactionDialogData {
   entity: AccountDto | null;
@@ -65,6 +70,8 @@ export interface CreateTransactionDialogData {
     Button,
     CollectionSelectComponent,
     Icon,
+    NotificationBox,
+    LoadingButtonDirective,
     SelectComponent,
     NgOptionTemplateDirective,
     NgLabelTemplateDirective,
@@ -76,6 +83,12 @@ export interface CreateTransactionDialogData {
 
       <div mat-dialog-content>
         <div class="flex flex-col gap-2">
+          @if (error()) {
+            <eamx-notification-box type="error">
+              {{ error() }}
+            </eamx-notification-box>
+          }
+
           <eamx-collection-select
             bindLabel="name"
             filterProperty="name"
@@ -153,7 +166,7 @@ export interface CreateTransactionDialogData {
         >
           Cancel
         </button>
-        <button eamx-button type="submit">
+        <button eamx-button type="submit" [loading]="loading()">
           <eamx-icon>add</eamx-icon>
           Create
         </button>
@@ -220,6 +233,9 @@ export class CreateTransactionDialog {
    */
   private transactionCreated = false;
 
+  readonly loading = signal(false);
+  readonly error = signal('');
+
   constructor() {
     this.initFormGroup();
   }
@@ -249,13 +265,17 @@ export class CreateTransactionDialog {
           categoryId: payload.category?.id ?? null,
         })
       )
-      .subscribe(() => {
-        this.transactionCreated = true;
-        if (this.checked()) {
-          this.initFormGroup();
-        } else {
-          this.dialogRef.close(this.transactionCreated);
-        }
+      .pipe(indicate(this.loading.set))
+      .subscribe({
+        next: () => {
+          this.transactionCreated = true;
+          if (this.checked()) {
+            this.initFormGroup();
+          } else {
+            this.dialogRef.close(this.transactionCreated);
+          }
+        },
+        error: (err: HttpError) => this.error.set(err.message),
       });
   }
 

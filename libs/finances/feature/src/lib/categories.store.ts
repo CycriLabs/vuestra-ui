@@ -1,5 +1,11 @@
 import { computed, inject } from '@angular/core';
-import { injectMutation, injectQuery, QueryClient } from '@eam-js/core/http';
+import { ToastService } from '@eam-js/components/toast';
+import {
+  HttpError,
+  injectMutation,
+  injectQuery,
+  QueryClient,
+} from '@eam-js/core/http';
 import { createPayload, ProcessRequestDto } from '@eam-js/core/processes';
 import { CategoryDto, DeleteCategoryDto } from '@eam-js/finances/api';
 import {
@@ -10,6 +16,7 @@ import { linkedQueryParam } from '@eam-js/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 
 export class CategoriesStore {
+  private readonly toastService = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(CategoriesApiService);
 
@@ -33,6 +40,12 @@ export class CategoriesStore {
     mutationFn: (payload: ProcessRequestDto<DeleteCategoryDto>) =>
       lastValueFrom(this.service.delete(payload)),
     onSuccess: () => this.reload(),
+    onError: (error: HttpError) => {
+      this.toastService.error({
+        title: 'Could not delete categories',
+        message: error.message,
+      });
+    },
   }));
 
   readonly selectedEntity = computed(() => {
