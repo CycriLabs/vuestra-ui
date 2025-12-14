@@ -27,7 +27,7 @@ export class AccountsStore {
     () => this.queryParamAccountId() || this.pathPramAccountId()
   );
 
-  readonly accounts = injectQuery(() => ({
+  readonly accountsQuery = injectQuery(() => ({
     queryKey: ACCOUNTS_KEYS.all(),
     queryFn: () => lastValueFrom(this.service.read()),
   }));
@@ -35,13 +35,13 @@ export class AccountsStore {
   readonly selectedEntity = computed(() => {
     const id = this.selectedEntityId();
     return id
-      ? this.accounts.data()?.data.find(entity => entity.id === id) || null
+      ? this.accountsQuery.data()?.data.find(entity => entity.id === id) || null
       : null;
   });
 
-  readonly entities = computed(() => this.accounts.data()?.data || []);
-  readonly error = computed(() => this.accounts.error()?.message || null);
-  readonly loading = computed(() => this.accounts.isLoading());
+  readonly entities = computed(() => this.accountsQuery.data()?.data || []);
+  readonly error = computed(() => this.accountsQuery.error()?.message || null);
+  readonly loading = computed(() => this.accountsQuery.isLoading());
 
   readonly statusMutation = injectMutation(() => ({
     mutationFn: ({ id, payload }: { id: string; payload: UpdateAccountDto }) =>

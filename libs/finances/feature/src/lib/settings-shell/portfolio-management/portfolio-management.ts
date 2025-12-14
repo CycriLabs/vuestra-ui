@@ -13,7 +13,7 @@ import { Divider } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountDto, AccountStatus } from '@eam-js/finances/api';
@@ -30,6 +30,7 @@ import {
     TranslocoDirective,
     MatDialogModule,
     MatSlideToggle,
+    ApiErrorBox,
     AvatarComponent,
     Button,
     ...CardImports,
@@ -37,7 +38,6 @@ import {
     EmptyState,
     Icon,
     HeadingActionsPortalComponent,
-    NotificationBox,
     SkeletonComponent,
   ],
   template: `
@@ -52,9 +52,7 @@ import {
       </eamx-heading-actions-portal>
 
       @if (query.isError()) {
-        <eamx-notification-box type="error">
-          {{ error() }}
-        </eamx-notification-box>
+        <eamx-api-error-box [query]="query" />
       } @else if (query.isSuccess()) {
         <eamx-card>
           <eamx-card-content>
@@ -132,9 +130,8 @@ export class PortfolioManagement {
   private readonly dialogService = inject(MatDialog);
   private readonly store = inject(AccountsStore);
 
-  protected readonly query = this.store.accounts;
+  protected readonly query = this.store.accountsQuery;
   protected readonly entities = this.store.entities;
-  protected readonly error = this.store.error;
 
   constructor() {
     effect(() => {

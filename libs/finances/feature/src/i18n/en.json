@@ -27,7 +27,9 @@
     "items": "Transaction Items",
     "attachments": "Attachments",
     "no-attachments": "No Attachments",
-    "no-attachments-description": "There are no attachments. Add attachments to display them here."
+    "no-attachments-description": "There are no attachments. Add attachments to display them here.",
+    "no-transactions": "No Transactions Found",
+    "no-transactions-description": "You have not created any transactions for this account yet."
   },
   "sec-settings": {
     "back": "Back",

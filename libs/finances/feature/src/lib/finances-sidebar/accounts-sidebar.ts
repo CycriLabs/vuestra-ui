@@ -44,11 +44,11 @@ import { CreateAccountDialog } from '../create-account-dialog';
       </div>
 
       <div class="flex flex-col gap-2">
-        @if (isAccountsLoading()) {
+        @if (accountsQuery.isLoading()) {
           @for (i of 6 | repeat; track i) {
             <account-card-mini-skeleton />
           }
-        } @else if (accountsError()) {
+        } @else if (accountsQuery.isError()) {
           <eamx-api-error-box [query]="accountsQuery" />
         } @else {
           @for (account of accounts(); track account.id) {
@@ -79,10 +79,8 @@ export class AccountsSidebar {
   private readonly dialogService = inject(MatDialog);
   private readonly store = inject(AccountsStore);
 
-  protected readonly accountsQuery = this.store.accounts;
+  protected readonly accountsQuery = this.store.accountsQuery;
   protected readonly accounts = this.store.entities;
-  protected readonly accountsError = this.store.error;
-  protected readonly isAccountsLoading = this.store.accounts.isLoading;
 
   refresh() {
     this.store.reload();

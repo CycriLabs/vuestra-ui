@@ -38,13 +38,13 @@ import { CreateAccountDialog } from '../../create-account-dialog';
         </button>
       </eamx-heading-actions-portal>
 
-      @if (isAccountsLoading()) {
+      @if (accountsQuery.isLoading()) {
         <div class="flex flex-wrap gap-2">
           @for (i of 6 | repeat; track i) {
             <account-card-skeleton class="col-3 grow p-0" />
           }
         </div>
-      } @else if (accountsError()) {
+      } @else if (accountsQuery.isError()) {
         <eamx-api-error-box [query]="accountsQuery" />
       } @else {
         <div class="flex flex-wrap gap-2">
@@ -74,10 +74,8 @@ export class AccountsOverview {
   private readonly dialogService = inject(MatDialog);
   private readonly accountsStore = inject(AccountsStore);
 
-  protected readonly accountsQuery = this.accountsStore.accounts;
+  protected readonly accountsQuery = this.accountsStore.accountsQuery;
   protected readonly accounts = this.accountsStore.entities;
-  protected readonly isAccountsLoading = this.accountsStore.accounts.isLoading;
-  protected readonly accountsError = this.accountsStore.error;
 
   addAccount() {
     this.dialogService

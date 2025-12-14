@@ -27,7 +27,9 @@
     "items": "Transaktionspositionen",
     "attachments": "Anhänge",
     "no-attachments": "Keine Anhänge",
-    "no-attachments-description": "Es sind keine Anhänge vorhanden. Fügen Sie Anhänge hinzu, um sie hier anzuzeigen."
+    "no-attachments-description": "Es sind keine Anhänge vorhanden. Fügen Sie Anhänge hinzu, um sie hier anzuzeigen.",
+    "no-transactions": "Keine Transaktionen gefunden",
+    "no-transactions-description": "Sie haben noch keine Transaktionen für dieses Konto erstellt."
   },
   "sec-settings": {
     "back": "Zurück",

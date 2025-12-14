@@ -72,7 +72,7 @@ import { AccountDetailsStore } from './account-details.store';
 
       <div class="mb-3 flex gap-2">
         <div [style.width.px]="300">
-          @if (accountsLoading()) {
+          @if (accountsQuery.isLoading()) {
             <account-card-mini-skeleton />
           } @else if (entity()) {
             <account-card-mini [account]="entity()!" />
@@ -109,6 +109,7 @@ import { AccountDetailsStore } from './account-details.store';
             [pageSize]="pageSize()"
             [total]="totalCount()"
             [transactions]="transactions()"
+            (addTransaction)="addTransaction()"
             (page)="onPage($event)"
             (selectTransaction)="selectTransaction($event)"
           />
@@ -144,10 +145,10 @@ export class AccountDetails {
   private readonly store = inject(AccountDetailsStore);
   private readonly service = inject(AccountBalancesApiService);
 
+  protected readonly accountsQuery = this.accountsStore.accountsQuery;
   protected readonly accounts = this.accountsStore.entities;
   protected readonly entity = this.accountsStore.selectedEntity;
   protected readonly selectedAccountId = this.accountsStore.selectedEntityId;
-  protected readonly accountsLoading = this.accountsStore.loading;
 
   protected readonly totalCount = this.store.totalCount;
   protected readonly pageSize = this.store.pageSize;

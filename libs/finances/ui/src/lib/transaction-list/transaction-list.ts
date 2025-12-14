@@ -6,32 +6,59 @@ import {
   output,
 } from '@angular/core';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { Button } from '@eam-js/components/button';
+import { EmptyState } from '@eam-js/components/empty-state';
+import { Icon } from '@eam-js/components/icon';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TransactionDto } from '@eam-js/finances/api';
 import { TransactionListItem } from './transaction-list-item';
 import { TransactionListSkeleton } from './transaction-list-skeleton';
 
 @Component({
   selector: 'transaction-list',
-  imports: [MatPaginatorModule, TransactionListItem, TransactionListSkeleton],
+  imports: [
+    MatPaginatorModule,
+    TranslocoDirective,
+    Button,
+    EmptyState,
+    Icon,
+    TransactionListItem,
+    TransactionListSkeleton,
+  ],
   template: `
-    @if (loading()) {
-      <transaction-list-skeleton />
-    } @else {
-      @for (transaction of transactions(); track transaction.id) {
-        <transaction-list-item
-          [transaction]="transaction"
-          (selectTransaction)="onSelectTransaction($event)"
-        />
+    <ng-container *transloco="let t; prefix: 'finances'">
+      @if (loading()) {
+        <transaction-list-skeleton />
+      } @else {
+        @for (transaction of transactions(); track transaction.id) {
+          <transaction-list-item
+            [transaction]="transaction"
+            (selectTransaction)="onSelectTransaction($event)"
+          />
+        } @empty {
+          <eamx-empty-state
+            icon="wallet"
+            [text]="t('sec-transactions.no-transactions-description')"
+            [title]="t('sec-transactions.no-transactions')"
+          >
+            <div class="flex gap-2" slot="actions">
+              <button eamx-button (click)="onAddTransaction()">
+                <eamx-icon>add</eamx-icon>
+                {{ t('sec-transactions.add-transaction') }}
+              </button>
+            </div>
+          </eamx-empty-state>
+        }
       }
-    }
 
-    <mat-paginator
-      [length]="total()"
-      [pageIndex]="pageIndex()"
-      [pageSize]="pageSize()"
-      [pageSizeOptions]="[5, 10, 25, 100]"
-      (page)="onPage($event)"
-    />
+      <mat-paginator
+        [length]="total()"
+        [pageIndex]="pageIndex()"
+        [pageSize]="pageSize()"
+        [pageSizeOptions]="[5, 10, 25, 100]"
+        (page)="onPage($event)"
+      />
+    </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -42,8 +69,13 @@ export class TransactionList {
   readonly pageIndex = input.required<number>();
   readonly loading = input(false, { transform: booleanAttribute });
 
+  readonly addTransaction = output<void>();
   readonly selectTransaction = output<TransactionDto>();
   readonly page = output<PageEvent>();
+
+  onAddTransaction() {
+    this.addTransaction.emit();
+  }
 
   onSelectTransaction(transaction: TransactionDto) {
     this.selectTransaction.emit(transaction);
