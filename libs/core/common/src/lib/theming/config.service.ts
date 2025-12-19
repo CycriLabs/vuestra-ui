@@ -26,7 +26,7 @@ export class ConfigService {
   );
   readonly isDarkMode = computed(() => this.appState().darkMode);
   readonly darkModeIcon = computed(() =>
-    this.isDarkMode() ? 'dark_mode' : 'light_mode'
+    this.isDarkMode() ? 'light_mode' : 'dark_mode'
   );
 
   private initialized = false;

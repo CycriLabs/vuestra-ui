@@ -6,6 +6,9 @@
   "projectType": "library",
   "tags": ["type:data-access"],
   "targets": {
+    "test": {
+      "executor": "@nx/vitest:test"
+    },
     "lint": {
       "executor": "@nx/eslint:lint"
     }

@@ -1,17 +1,13 @@
 {
   "name": "dashboard-api",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "projectType": "library",
   "sourceRoot": "libs/dashboard/api/src",
   "prefix": "",
+  "projectType": "library",
   "tags": ["type:api"],
   "targets": {
     "test": {
-      "executor": "@nx/vite:test",
-      "outputs": ["{options.reportsDirectory}"],
-      "options": {
-        "reportsDirectory": "../../../coverage/libs/dashboard/api"
-      }
+      "executor": "@nx/vitest:test"
     },
     "lint": {
       "executor": "@nx/eslint:lint"

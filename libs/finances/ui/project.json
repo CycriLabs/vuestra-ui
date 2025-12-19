@@ -7,11 +7,7 @@
   "tags": ["type:ui"],
   "targets": {
     "test": {
-      "executor": "@nx/vite:test",
-      "outputs": ["{options.reportsDirectory}"],
-      "options": {
-        "reportsDirectory": "../../../coverage/libs/finances/ui"
-      }
+      "executor": "@nx/vitest:test"
     },
     "lint": {
       "executor": "@nx/eslint:lint"

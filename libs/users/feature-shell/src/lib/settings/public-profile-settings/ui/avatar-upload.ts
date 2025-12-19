@@ -4,8 +4,8 @@ import {
   inject,
   input,
 } from '@angular/core';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
-import { MatDialog, MatDialogModule } from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UserDto } from '@eam-js/users/api';

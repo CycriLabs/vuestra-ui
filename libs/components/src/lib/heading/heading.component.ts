@@ -7,10 +7,11 @@ import {
 
 @Component({
   selector: 'eamx-heading-title',
-  standalone: false,
-  template: `<h1>
-    <ng-content />
-  </h1>`,
+  template: `
+    <h1>
+      <ng-content />
+    </h1>
+  `,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-heading-title' },
@@ -18,19 +19,20 @@ import {
 export class HeadingTitleComponent {}
 
 @Directive({
-  selector: 'eamx-heading-actions',
-  standalone: false,
+  selector:
+    'eamx-heading-actions, [eamx-heading-actions], [eamxHeadingActions]',
   host: { class: 'eamx-heading-actions' },
 })
 export class HeadingActionsDirective {}
 
 @Component({
   selector: 'eamx-heading',
-  standalone: false,
-  template: `<div>
+  template: `
+    <div>
       <ng-content />
     </div>
-    <ng-content select="eamx-heading-actions" />`,
+    <ng-content select="eamx-heading-actions" />
+  `,
   styleUrls: ['./heading.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,

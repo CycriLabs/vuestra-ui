@@ -8,6 +8,8 @@ import {
 } from '@angular/core';
 import { translate } from '@eam-js/core/i18n';
 import {
+  AgGridAngular,
+  AllCommunityModule,
   ColDef,
   GetRowIdFunc,
   GridApi,
@@ -20,13 +22,14 @@ import {
 
 @Component({
   selector: 'eamx-data-grid',
-  standalone: false,
+  imports: [AgGridAngular],
   template: `
     <ag-grid-angular
       class="ag-theme-material h-full"
       [columnDefs]="translatedColumnDefs()"
       [datasource]="datasource()"
       [getRowId]="getRowId()"
+      [modules]="modules"
       [rowData]="rowData()"
       [rowModelType]="rowModelType()"
       [rowSelection]="rowSelection()"
@@ -49,6 +52,8 @@ export class DataGridComponent<T> {
 
   readonly gridReady = output<GridReadyEvent>();
   readonly selectionChanged = output<T[]>();
+
+  protected readonly modules = [AllCommunityModule];
 
   protected readonly translatedColumnDefs = computed(() => {
     const columnDefs = this.columnDefs() ?? [];

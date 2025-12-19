@@ -6,6 +6,9 @@
   "projectType": "library",
   "tags": ["type:shared-feature"],
   "targets": {
+    "test": {
+      "executor": "@nx/vitest:test"
+    },
     "lint": {
       "executor": "@nx/eslint:lint"
     }

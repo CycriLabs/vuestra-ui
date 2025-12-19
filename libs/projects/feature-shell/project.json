@@ -1,17 +1,13 @@
 {
   "name": "projects-feature-shell",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "projectType": "library",
   "sourceRoot": "libs/projects/feature-shell/src",
   "prefix": "",
+  "projectType": "library",
   "tags": ["type:feature"],
   "targets": {
     "test": {
-      "executor": "@nx/vite:test",
-      "outputs": ["{options.reportsDirectory}"],
-      "options": {
-        "reportsDirectory": "../../../coverage/libs/projects/feature-shell"
-      }
+      "executor": "@nx/vitest:test"
     },
     "lint": {
       "executor": "@nx/eslint:lint"

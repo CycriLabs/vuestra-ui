@@ -5,10 +5,10 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
-import { MatDialog, MatDialogModule } from '@eam-js/components/dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';

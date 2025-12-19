@@ -57,13 +57,13 @@ export class CardSubtitle {}
 export class CardHeader {}
 
 @Directive({
-  selector: 'eamx-card-content',
+  selector: 'eamx-card-content, [eamx-card-content], [eamxCardContent]',
   host: { class: 'px-6' },
 })
 export class CardContent {}
 
 @Directive({
-  selector: 'eamx-card-footer',
+  selector: 'eamx-card-footer, [eamx-card-footer], [eamxCardFooter]',
   host: {
     class: 'flex items-center px-6 [.border-t]:pt-6 gap-1.5',
     '[class.justify-start]': 'align() === "start"',

@@ -17,7 +17,7 @@ workflows in [CONTRIBUTING.md](.github/CONTRIBUTING.md) for more information.
 To run the tests locally, execute the following command:
 
 ```bash
-TZ=utc npm run nx -- affected --target=test --parallel --maxParallel=5 --passWithNoTests --base=origin/develop
+npm run affected:test
 ```
 
 ### Running the Application

@@ -15,7 +15,6 @@ import { PopoverService } from './popover.service';
 
 @Directive({
   selector: '[eamxPopoverTriggerFor]',
-  standalone: false,
   host: {
     class: 'eamx-popover-trigger',
     'aria-haspopup': 'true',

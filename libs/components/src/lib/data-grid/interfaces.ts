@@ -5,7 +5,11 @@ export type {
   IFilterAngularComp,
   INoRowsOverlayAngularComp,
 } from 'ag-grid-angular';
-export { colorSchemeDark, themeMaterial } from 'ag-grid-community';
+export {
+  AllCommunityModule,
+  colorSchemeDark,
+  themeMaterial,
+} from 'ag-grid-community';
 export type {
   ColDef,
   GetRowIdFunc,

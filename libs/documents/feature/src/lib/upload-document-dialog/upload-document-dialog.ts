@@ -4,9 +4,9 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { CreateAttachmentDto } from '@eam-js/attachments/api';
 import { Button } from '@eam-js/components/button';
-import { MatDialogModule, MatDialogRef } from '@eam-js/components/dialog';
 import { FileUpload } from '@eam-js/components/file-upload';
 import { Icon } from '@eam-js/components/icon';
 import { createPayload } from '@eam-js/core/processes';
