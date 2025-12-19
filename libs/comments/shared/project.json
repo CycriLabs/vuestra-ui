@@ -2,10 +2,13 @@
   "name": "comments-shared",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/comments/shared/src",
-  "prefix": "lib",
+  "prefix": "",
   "projectType": "library",
   "tags": ["type:shared-feature"],
   "targets": {
+    "test": {
+      "executor": "@nx/vitest:test"
+    },
     "lint": {
       "executor": "@nx/eslint:lint"
     }

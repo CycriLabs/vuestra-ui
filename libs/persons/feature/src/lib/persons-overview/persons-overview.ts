@@ -4,11 +4,11 @@ import {
   computed,
   inject,
 } from '@angular/core';
+import { MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
-import { MatDialogModule } from '@eam-js/components/dialog';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PersonsOverviewStore } from './persons-overview-store';

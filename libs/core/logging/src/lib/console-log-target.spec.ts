@@ -21,7 +21,7 @@ describe('ConsoleLogTarget', () => {
       providers: [
         {
           provide: CURRENT_DATE_FACTORY,
-          useFactory: () => () => new Date(2000, 1, 1, 12, 35),
+          useFactory: () => () => new Date(Date.UTC(2000, 1, 1, 12, 35)),
         },
         provideLogging({
           level: LoggingLevel.DEBUG,

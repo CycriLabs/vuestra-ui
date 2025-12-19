@@ -6,11 +6,7 @@ import {
 } from './heading.component';
 
 @NgModule({
-  declarations: [
-    HeadingComponent,
-    HeadingTitleComponent,
-    HeadingActionsDirective,
-  ],
+  imports: [HeadingComponent, HeadingTitleComponent, HeadingActionsDirective],
   exports: [HeadingComponent, HeadingTitleComponent, HeadingActionsDirective],
 })
 export class HeadingModule {}

@@ -7,7 +7,7 @@ describe('HeadingComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [HeadingComponent],
+      imports: [HeadingComponent],
     });
     fixture = TestBed.createComponent(HeadingComponent);
     component = fixture.componentInstance;

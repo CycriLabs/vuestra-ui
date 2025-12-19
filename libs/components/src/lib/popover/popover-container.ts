@@ -15,7 +15,6 @@ import { PopoverRef } from './popover-ref';
 
 @Component({
   selector: 'eamx-popover-container',
-  standalone: false,
   template: ` <ng-template cdkPortalOutlet /> `,
   styleUrls: ['popover-container.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

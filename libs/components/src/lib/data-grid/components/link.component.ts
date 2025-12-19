@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ICellRendererAngularComp, ICellRendererParams } from '../interfaces';
 
 @Component({
   selector: 'eamx-data-grid-link',
-  standalone: false,
+  imports: [RouterLink],
   template: `<a [routerLink]="link">{{ value }}</a>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

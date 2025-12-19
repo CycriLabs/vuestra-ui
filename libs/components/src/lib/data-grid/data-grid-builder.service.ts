@@ -30,7 +30,7 @@ function formatDate(params: ValueFormatterParams): string {
   return ngFormatDate(params.value, 'yyyy-MM-dd HH:mm:ss ZZZ', 'en-US');
 }
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DataGridBuilderService<T> {
   createDatasource(
     dataFetcher: (

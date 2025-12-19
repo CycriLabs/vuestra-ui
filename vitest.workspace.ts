@@ -1,6 +1,4 @@
-import { defineWorkspace } from 'vitest/config';
-
-export default defineWorkspace([
+export default [
   'apps/eam-js/vite.config.mts',
   'apps/horizons/vite.config.mts',
   'libs/attachments/api/vite.config.mts',
@@ -45,4 +43,4 @@ export default defineWorkspace([
   'libs/users/ui/vite.config.mts',
   'libs/utilities/inject/vite.config.mts',
   'libs/utilities/rxjs/vite.config.mts',
-]);
+];

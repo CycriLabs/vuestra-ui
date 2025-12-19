@@ -7,9 +7,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Button } from '@eam-js/components/button';
-import { MatDialogModule, MatDialogRef } from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
 import { AuthService } from '@eam-js/core/auth';
 import { TranslocoDirective } from '@eam-js/core/i18n';

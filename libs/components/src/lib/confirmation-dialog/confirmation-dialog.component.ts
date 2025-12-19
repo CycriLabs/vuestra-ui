@@ -3,7 +3,7 @@ import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
-} from '@eam-js/components/dialog';
+} from '@angular/material/dialog';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { Button } from '../button';
 

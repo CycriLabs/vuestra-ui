@@ -7,10 +7,9 @@
     "inlineSources": true,
     "types": []
   },
+  "include": ["src/**/*.ts"],
   "exclude": [
-    "src/test-setup.ts",
     "src/**/*.spec.ts",
-    "jest.config.ts",
     "src/**/*.test.ts",
     "vite.config.ts",
     "vite.config.mts",
@@ -23,6 +22,5 @@
     "src/**/*.test.jsx",
     "src/**/*.spec.jsx",
     "src/test-setup.ts"
-  ],
-  "include": ["src/**/*.ts"]
+  ]
 }
