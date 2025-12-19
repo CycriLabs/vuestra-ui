@@ -8,8 +8,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { MatIconButton } from '@angular/material/button';
 import { AvatarComponent } from '../avatar';
+import { Button } from '../button';
 import { Icon } from '../icon';
 import { FileEntry, type FileSystemFileEntry } from './file-entry';
 
@@ -32,7 +32,7 @@ export function humanReadableFileSize(
 
 @Component({
   selector: 'file-list-item',
-  imports: [MatIconButton, AvatarComponent, Icon],
+  imports: [AvatarComponent, Button, Icon],
   template: `
     <eamx-avatar
       shape="circle"
@@ -49,7 +49,7 @@ export function humanReadableFileSize(
 
     <div class="grow"></div>
 
-    <button mat-icon-button (click)="remove.emit()">
+    <button eamx-button (click)="remove.emit()">
       <eamx-icon>delete</eamx-icon>
     </button>
   `,
@@ -107,7 +107,7 @@ export class FileListComponent {
 
 @Component({
   selector: 'eamx-file-upload',
-  imports: [FileListComponent],
+  imports: [Button, FileListComponent],
   template: `
     <div
       class="drop-zone"
@@ -130,11 +130,13 @@ export class FileListComponent {
         (change)="onFileChange($event)"
       />
       <span class="drop-text">Drag & Drop your files or</span>
-      <button [disabled]="disabled()" (click)="choose()">Browse</button>
+      <button eamx-button [disabled]="disabled()" (click)="choose()">
+        Browse
+      </button>
     </div>
 
     <file-list
-      class="flex flex-col gap-2 my-2"
+      class="my-2 flex flex-col gap-2"
       [files]="files()"
       (remove)="onRemoveFile($event)"
     />
