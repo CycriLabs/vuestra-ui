@@ -1,0 +1,25 @@
+@reference "tailwindcss";
+
+.layout-top-bar {
+  @apply fixed top-0 z-50 flex h-12 w-full items-center px-4 backdrop-blur-sm;
+}
+
+.layout-content {
+  @apply flex px-4 pt-14 pb-0;
+}
+
+.layout-sidebar {
+  @apply sticky top-14 h-[calc(100vh-4rem)] w-[260px] overflow-y-auto p-6;
+}
+
+.layout-news-active .layout-top-bar {
+  @apply top-8;
+}
+
+.layout-news-active .layout-content {
+  @apply pt-24;
+}
+
+.layout-news-active .layout-sidebar {
+  @apply h-[calc(100vh-7rem)];
+}

@@ -8,21 +8,20 @@ import { ConfigService } from '@eam-js/core/common';
   selector: 'app-top-bar',
   imports: [RouterLink, Button, Icon],
   template: `
-    <a eamx-button routerLink="/" variant="none">Home</a>
-    <a eamx-button routerLink="/documentation/components" variant="none">
-      Components
-    </a>
+    <div class="layout-top-bar">
+      <a eamx-button routerLink="/" variant="none">Home</a>
+      <a eamx-button routerLink="/documentation/components" variant="none">
+        Components
+      </a>
 
-    <div class="grow"></div>
+      <div class="grow"></div>
 
-    <button [aria-label]="'darkMode'" (click)="toggleDarkMode()">
-      <eamx-icon>{{ darkModeIcon() }}</eamx-icon>
-    </button>
+      <button aria-label="darkMode" (click)="toggleDarkMode()">
+        <eamx-icon>{{ darkModeIcon() }}</eamx-icon>
+      </button>
+    </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    class: 'flex h-12 items-center px-4 backdrop-blur-sm sticky top-0 z-50',
-  },
 })
 export class AppTopBar {
   private readonly configService = inject(ConfigService);

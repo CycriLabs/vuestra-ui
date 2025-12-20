@@ -103,25 +103,9 @@ import { Icon } from '@eam-js/components/icon';
       </main>
     </div>
   `,
-  styles: `
-    .getting-started {
-      text-align: center;
-      padding: 2rem;
-      background: #f5f5f5;
-      border-radius: 8px;
-    }
-
-    .getting-started h2 {
-      margin-bottom: 1rem;
-      color: #333;
-    }
-
-    .getting-started p {
-      color: #666;
-      font-size: 1.1rem;
-      margin-bottom: 1.5rem;
-    }
-  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'layout-content',
+  },
 })
 export class WelcomeShell {}
