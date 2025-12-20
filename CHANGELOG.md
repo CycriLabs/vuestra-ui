@@ -1,3 +1,67 @@
+# [0.28.0](https://github.com/CycriLabs/eam-js/compare/0.27.0...0.28.0) (2025-12-20)
+
+### Bug Fixes
+
+- **components:** clear timers on popover destroy ([9e27656](https://github.com/CycriLabs/eam-js/commit/9e27656e28dca041fba9d0db83403ca726beff23))
+- **components:** fix reactivity of navigation based on logged in user ([4727c60](https://github.com/CycriLabs/eam-js/commit/4727c60382e947b149af80e058140777e9a4bdb6))
+- **components:** fix updating dialog state on closeDialog event ([82fd4c7](https://github.com/CycriLabs/eam-js/commit/82fd4c7f4eec198138a83eac253f7144dc6d6560))
+- import cdk outlet in popover component ([25eb3ee](https://github.com/CycriLabs/eam-js/commit/25eb3ee8f42973f9c5c970bfdf6ccf4e5faa0be3))
+- **projects:** adapt notification messages on project update ([e1f9919](https://github.com/CycriLabs/eam-js/commit/e1f9919b98e9c0ec987a1bc3b7652015cbdd4b3e))
+
+### Features
+
+- bump @jsverse/transloco to 8.2.0 ([359db68](https://github.com/CycriLabs/eam-js/commit/359db6818dec6b5f560af396754a0bc9d4b191e6))
+- bump @ng-select/ng-select to 20.7.0 ([ef75f77](https://github.com/CycriLabs/eam-js/commit/ef75f7733f31d518913647bbb8166ca89377768c))
+- bump @ng-select/ng-select to 21.1.3 ([9bd4d57](https://github.com/CycriLabs/eam-js/commit/9bd4d5739c075c15f0f0156f4015500f9a31e2b4))
+- bump @ngrx/\* to 21.0.0 ([43e8fb5](https://github.com/CycriLabs/eam-js/commit/43e8fb5ac6612e6101e353d8711f05e207f8a021))
+- bump @nrwl/nx to 22.3.1 ([9e8a7b6](https://github.com/CycriLabs/eam-js/commit/9e8a7b6423d243072300c3ba177219bf1f85db39))
+- bump @nx/\* to 22.3.3 ([1989cb1](https://github.com/CycriLabs/eam-js/commit/1989cb16e48b59323f02302b66985a0d74e5221b))
+- bump @tanstack/angular-query-experimental to 5.90.16 ([dff7069](https://github.com/CycriLabs/eam-js/commit/dff7069b584f207d3110cd856203d55381e01f02))
+- bump ag-grid-\* to 35.0.0 ([11ff1e5](https://github.com/CycriLabs/eam-js/commit/11ff1e5b309f4c8e0972a84ad13cbd8a066941bf))
+- bump gridstack to 12.4.1 ([d3acaaa](https://github.com/CycriLabs/eam-js/commit/d3acaaa715c178edf1051836fe033e90029c81bd))
+- bump ngx-quill to 30.0.1 ([656923b](https://github.com/CycriLabs/eam-js/commit/656923be1d9fbaf2e0d333488ce81e5d14f87d12))
+- bump ngxtension to 7.0.2 ([451e9de](https://github.com/CycriLabs/eam-js/commit/451e9de5ee72d3e1c691a8b8d5b308e17efc043d))
+- bump pdfjs-dist to 5.4.449 ([6e788ea](https://github.com/CycriLabs/eam-js/commit/6e788ea7f54096765de1402a957e1e43a9645ab1))
+- bump tailwindcss to 4.1.18 ([254d3fd](https://github.com/CycriLabs/eam-js/commit/254d3fdb756e86f2015e70b9b206fee8c0fa647e))
+- **components:** add button component ([d4978a5](https://github.com/CycriLabs/eam-js/commit/d4978a557789714fc4963650333c5ddfd6110ce6))
+- **components:** add dark mode support to data-grid ([ce9faaa](https://github.com/CycriLabs/eam-js/commit/ce9faaade858cfc0ee35d0734c16714e526fb2d5))
+- **components:** add editor display and interactive editor for inline edits ([f43a0cd](https://github.com/CycriLabs/eam-js/commit/f43a0cd5499b6b8ec6cb34021ca44356f6d9b3b9))
+- **components:** add error avatar component ([d2328ba](https://github.com/CycriLabs/eam-js/commit/d2328ba6dabeb9e60e2494f724d1411b1352798f))
+- **components:** add hover mode to popover ([#71](https://github.com/CycriLabs/eam-js/issues/71)) ([7307882](https://github.com/CycriLabs/eam-js/commit/73078825c2bc14c37a14d2bcbbb89190f2310880))
+- **components:** add selected items support to collection-select ([2c8e7c0](https://github.com/CycriLabs/eam-js/commit/2c8e7c0edd1a0be967791896ebf1150452349165))
+- **components:** add support for hidden nodes in navigation facade ([77071a2](https://github.com/CycriLabs/eam-js/commit/77071a2659e20ffba846395aed5cf79a82eefe1e))
+- **components:** add support to cancel editor mode via esc key ([ce73e91](https://github.com/CycriLabs/eam-js/commit/ce73e915e5b9c927649c69b60b4ec9c7f9f1c7a1))
+- **components:** extend typing check by contentEditable attribute ([c96907d](https://github.com/CycriLabs/eam-js/commit/c96907dd0840c39cd8e59adc0d9c2a19f2cac8a4))
+- **components:** return array of items in collection select always ([cd6c21d](https://github.com/CycriLabs/eam-js/commit/cd6c21d99f6ea323f08761c62f9864b88f7676f4))
+- **core:** allow to redirect to sing in page after sign out ([5148b7d](https://github.com/CycriLabs/eam-js/commit/5148b7daae720fbb7cf72de7acf2870cff29edf4))
+- **core:** move top-level to common lib ([f449672](https://github.com/CycriLabs/eam-js/commit/f449672e3f00f690fe2fa6a3ed1dbd4eb71d9b45))
+- **dashboard:** add user dashboard editor ([#263](https://github.com/CycriLabs/eam-js/issues/263)) ([bd9a8da](https://github.com/CycriLabs/eam-js/commit/bd9a8da3c2dc6c53287ef4be69b87b2a623cee98))
+- **eam-js:** add additional settings links ([2738e9d](https://github.com/CycriLabs/eam-js/commit/2738e9d725ead3cf1980881eb0418bf03b010f1c))
+- **eam-js:** improve translations of command bar ([4c1433b](https://github.com/CycriLabs/eam-js/commit/4c1433b2fc085142164aed8b69927f17f701a01f))
+- **finances:** add empty state for transactions to account details ([f30d27c](https://github.com/CycriLabs/eam-js/commit/f30d27c2cc1667a5a6dc8af7b4ec584299b1871c))
+- **horizons:** add basic popover docu ([9c86621](https://github.com/CycriLabs/eam-js/commit/9c8662193d53d1442f2134f719c7a6e0c33ad244))
+- **horizons:** add tailwind integration ([1ec4277](https://github.com/CycriLabs/eam-js/commit/1ec4277f145d532a002e57388cd90a356973ef9e))
+- integrate tailwindcss ([a9ca1ec](https://github.com/CycriLabs/eam-js/commit/a9ca1ec4499d1024e00dff383d7f6a20d758fe43))
+- **persons:** add hover mode to person picker & edit mode for existing selection ([026d29a](https://github.com/CycriLabs/eam-js/commit/026d29a0d757112807f2d7e952c9d7d204451307))
+- **persons:** add paginator support ([a1e833e](https://github.com/CycriLabs/eam-js/commit/a1e833ee5808f4bcb086c8c970f5247380be4c7a))
+- **persons:** add person picker ([1d9091e](https://github.com/CycriLabs/eam-js/commit/1d9091e149b433eba46329e52bff1a98ec9c066e))
+- **persons:** improve grid cell rendering for errored person cells ([44d233b](https://github.com/CycriLabs/eam-js/commit/44d233b60ffc6d9d1b6a6bbf80fb5f770304c3af))
+- **persons:** introduce persons repository for shared data access ([6de6255](https://github.com/CycriLabs/eam-js/commit/6de62553ebb46a09d34317e842601e635dbefeb0))
+- **projects:** add issue assignee update ([e345a1e](https://github.com/CycriLabs/eam-js/commit/e345a1e0bb10f05e4b41649e181cb183ab2f92f4))
+- **projects:** add milestone view ([#255](https://github.com/CycriLabs/eam-js/issues/255)) ([33701e8](https://github.com/CycriLabs/eam-js/commit/33701e87fffb42f68816b5007436c6114dc4ca33))
+- **projects:** add project description update ([f5c2b89](https://github.com/CycriLabs/eam-js/commit/f5c2b89a04f0209334cbe4aa246ac44e4b757407))
+- **projects:** add project manager update action ([2a8fc04](https://github.com/CycriLabs/eam-js/commit/2a8fc04febe2d0df3efc96895cafc4970d2ceec4))
+- **projects:** enable issue description updates ([76b412b](https://github.com/CycriLabs/eam-js/commit/76b412bc1cc7425c629828d244a7e78d900fac50))
+- **projects:** improve error display of project team ([82d8371](https://github.com/CycriLabs/eam-js/commit/82d8371f7f0daa840f46bbe4b5c8a5c180944938))
+- **projects:** show user of issue activity ([65bf5c8](https://github.com/CycriLabs/eam-js/commit/65bf5c832a61681f1ff4421cdccbb6685d74d25b))
+- show user info for comments ([28ed200](https://github.com/CycriLabs/eam-js/commit/28ed200dcc9997a0ee8b6e9c2a166ea1f06b33e5))
+- **users:** add shared lib for logged in user ([77dd700](https://github.com/CycriLabs/eam-js/commit/77dd700d0bb16236f4d8f96ae4a276b716936fba))
+- **users:** merge settings lib to users ([a4a635c](https://github.com/CycriLabs/eam-js/commit/a4a635cd8d18ca6fd105d49156bae93f5a4d02de))
+
+### Performance Improvements
+
+- **blog:** avoid blog/commentsrequest with missing slug ([12026c7](https://github.com/CycriLabs/eam-js/commit/12026c7627766da2de07d3b69f638fa621602043))
+
 # [0.27.0](https://github.com/CycriLabs/eam-js/compare/0.26.0...0.27.0) (2025-10-26)
 
 ### Bug Fixes
