@@ -5,11 +5,11 @@ import {
   inject,
 } from '@angular/core';
 import { MatDialogModule } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PersonsOverviewStore } from './persons-overview-store';
 
@@ -18,17 +18,17 @@ import { PersonsOverviewStore } from './persons-overview-store';
   imports: [
     RouterLink,
     MatDialogModule,
-    MatIcon,
-    Button,
-    TranslocoDirective,
     MatPaginator,
+    TranslocoDirective,
+    Button,
+    Icon,
     HeadingActionsPortalComponent,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'persons'">
       <eamx-heading-actions-portal id="persons-shell-actions__portal">
         <button eamxButton (click)="onCreatePerson($event)">
-          <mat-icon>add</mat-icon> {{ t('sec-persons.add-person') }}
+          <eamx-icon>add</eamx-icon> {{ t('sec-persons.add-person') }}
         </button>
       </eamx-heading-actions-portal>
 

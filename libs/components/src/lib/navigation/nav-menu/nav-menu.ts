@@ -5,14 +5,13 @@ import {
   inject,
   ViewEncapsulation,
 } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
 import { SkeletonComponent } from '../../skeleton';
 import { NavMenuItem } from '../nav-menu-item/nav-menu-item';
 import { NavigationFacade } from '../navigation.facade';
 
 @Component({
   selector: 'eamx-nav-menu',
-  imports: [MatIconModule, SkeletonComponent, NavMenuItem],
+  imports: [SkeletonComponent, NavMenuItem],
   template: `
     @if (loading()) {
       <div class="flex flex-col gap-2">

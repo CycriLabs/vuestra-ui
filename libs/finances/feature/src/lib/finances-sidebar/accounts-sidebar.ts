@@ -27,11 +27,7 @@ import { CreateAccountDialog } from '../create-account-dialog';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <div class="mb-2 flex items-center gap-2">
-        <h3>{{ t('portfolio') }}</h3>
-
-        <div class="grow"></div>
-
+      <div class="flex items-center justify-end gap-2">
         <button eamx-button variant="outline" (click)="settings()">
           <eamx-icon>settings</eamx-icon>
         </button>
@@ -73,6 +69,9 @@ import { CreateAccountDialog } from '../create-account-dialog';
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'flex flex-col gap-2',
+  },
 })
 export class AccountsSidebar {
   private readonly router = inject(Router);

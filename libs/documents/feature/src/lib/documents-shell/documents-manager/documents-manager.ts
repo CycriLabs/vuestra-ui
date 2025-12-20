@@ -67,10 +67,11 @@ import { DocumentsStore } from './documents.store';
               </eamx-card-content>
 
               <eamx-card-footer>
-                <button (click)="onOpen(document)">
+                <button eamxButton (click)="onOpen(document)">
                   {{ t('open-document') }}
                 </button>
                 <button
+                  eamxButton
                   [eamxPopoverTriggerData]="{ document }"
                   [eamxPopoverTriggerFor]="documentPopover"
                   (eamxPopoverClosed)="image.set(null)"

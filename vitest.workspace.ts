@@ -33,7 +33,6 @@ export default [
   'libs/projects/feature-shell/vite.config.mts',
   'libs/projects/shared/vite.config.mts',
   'libs/projects/ui/vite.config.mts',
-  'libs/settings/feature-shell/vite.config.mts',
   'libs/tickets/api/vite.config.mts',
   'libs/tickets/feature-shell/vite.config.mts',
   'libs/tickets/data-access/vite.config.mts',

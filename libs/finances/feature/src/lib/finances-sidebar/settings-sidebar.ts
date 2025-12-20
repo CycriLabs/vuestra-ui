@@ -3,6 +3,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { Router, RouterLink } from '@angular/router';
+import { Icon } from '@eam-js/components/icon';
 import { KbdComponent } from '@eam-js/components/kbd';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
@@ -14,6 +15,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
     MatDialogModule,
     MatIcon,
     MatListModule,
+    Icon,
     KbdComponent,
   ],
   template: `
@@ -23,7 +25,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           class="flex cursor-pointer items-center gap-2"
           [routerLink]="['/finances']"
         >
-          <mat-icon>chevron_left</mat-icon>
+          <eamx-icon>chevron_left</eamx-icon>
           <span class="mat-body-strong">{{ t('back') }}</span>
         </div>
         <eamx-kbd size="sm">ESC</eamx-kbd>

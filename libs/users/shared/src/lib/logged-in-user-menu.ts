@@ -5,13 +5,14 @@ import {
   inject,
   ViewEncapsulation,
 } from '@angular/core';
-import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltip } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
+import { Button } from '@eam-js/components/button';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Divider } from '@eam-js/components/divider';
+import { Icon } from '@eam-js/components/icon';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { AuthService } from '@eam-js/core/auth';
 import { injectQuery } from '@eam-js/core/http';
@@ -23,13 +24,14 @@ import { truthy } from '@eam-js/utilities/rxjs';
   selector: 'logged-in-user-menu',
   imports: [
     RouterLink,
-    MatIconButton,
     MatIcon,
     MatMenuModule,
     MatTooltip,
-    PersonAvatar,
+    Button,
     Divider,
+    Icon,
     SkeletonComponent,
+    PersonAvatar,
   ],
   template: `
     @if (user()) {
@@ -50,8 +52,8 @@ import { truthy } from '@eam-js/utilities/rxjs';
         <eamx-skeleton size="28px" type="circle" />
       }
     } @else {
-      <button mat-icon-button (click)="onSignIn()">
-        <mat-icon>lock</mat-icon>
+      <button eamxButton variant="none" (click)="onSignIn()">
+        <eamx-icon>lock</eamx-icon>
       </button>
     }
 

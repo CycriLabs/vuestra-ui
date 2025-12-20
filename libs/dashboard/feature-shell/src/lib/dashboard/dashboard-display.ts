@@ -8,8 +8,6 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatMiniFabButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
 import {
   MatSlideToggle,
   MatSlideToggleChange,
@@ -18,6 +16,7 @@ import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingModule } from '@eam-js/components/heading';
+import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -29,8 +28,6 @@ import { DashboardStore } from './dashboard.store';
   selector: 'dashboard-display',
   imports: [
     FormsModule,
-    MatIcon,
-    MatMiniFabButton,
     MatSlideToggle,
     TranslocoDirective,
     ApiErrorBox,
@@ -38,6 +35,7 @@ import { DashboardStore } from './dashboard.store';
     Button,
     EmptyState,
     HeadingModule,
+    Icon,
     SelectComponent,
     GridstackComponent,
   ],
@@ -123,8 +121,8 @@ import { DashboardStore } from './dashboard.store';
           [title]="'No Dashboard'"
         >
           <ng-container slot="actions">
-            <button mat-mini-fab (click)="onCreateDashboard()">
-              <mat-icon>add</mat-icon>
+            <button eamxButton (click)="onCreateDashboard()">
+              <eamx-icon>add</eamx-icon>
             </button>
           </ng-container>
         </eamx-empty-state>

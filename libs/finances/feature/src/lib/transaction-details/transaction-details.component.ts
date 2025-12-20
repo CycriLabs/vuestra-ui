@@ -12,16 +12,16 @@ import {
 import { rxResource } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
-import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentsApiService } from '@eam-js/attachments/data-access';
+import { Button } from '@eam-js/components/button';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { EmptyState } from '@eam-js/components/empty-state';
+import { Icon } from '@eam-js/components/icon';
 import { LabelComponent } from '@eam-js/components/label';
 import { SelectComponent } from '@eam-js/components/select';
 import { ToastService } from '@eam-js/components/toast';
@@ -56,13 +56,12 @@ import { CategoriesStore } from '../categories.store';
     MatDatepickerModule,
     MatDialogModule,
     MatFormField,
-    MatIconButton,
-    MatIcon,
     MatInput,
     MatLabel,
-    MatMiniFabButton,
+    Button,
     DateTimeDisplayComponent,
     EmptyState,
+    Icon,
     LabelComponent,
     SelectComponent,
     TransactionAmountComponent,
@@ -70,22 +69,24 @@ import { CategoriesStore } from '../categories.store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <div class="flex flex-col p-3">
-        <div class="mat-text-primary mb-2 flex items-center gap-2">
-          <span class="text-medium-strong uppercase">
+      <div class="flex flex-col gap-3 p-3">
+        <div class="flex items-center gap-3">
+          <span class="text-primary text-medium-strong uppercase">
             {{ t('sec-transactions.details') }}
           </span>
+
           <div class="divider h-px grow"></div>
-          <button mat-icon-button (click)="closePanel.emit()">
-            <mat-icon>close</mat-icon>
+
+          <button eamxButton variant="none" (click)="closePanel.emit()">
+            <eamx-icon>close</eamx-icon>
           </button>
         </div>
 
-        <div class="mb-3 flex items-center gap-2">
+        <div class="flex items-center gap-3">
           <div>
             <transaction-amount [transaction]="transaction()" />
             <eamx-date-time
-              class="text-small text-muted"
+              class="eamx-text-muted-sm"
               [date]="transaction().issueDate"
             />
           </div>
@@ -93,13 +94,14 @@ import { CategoriesStore } from '../categories.store';
           <div class="grow"></div>
 
           @if (transaction().status === 'DRAFT') {
-            <button mat-icon-button (click)="discard()">
-              <mat-icon>delete</mat-icon>
+            <button eamxButton variant="none" (click)="discard()">
+              <eamx-icon>delete</eamx-icon>
             </button>
-            <button mat-icon-button (click)="apply()">
-              <mat-icon>check</mat-icon>
+            <button eamxButton variant="none" (click)="apply()">
+              <eamx-icon>check</eamx-icon>
             </button>
           }
+
           <eamx-label
             [color]="transaction().status | transactionStatus: true"
             [label]="transaction().status | transactionStatus"
@@ -122,16 +124,13 @@ import { CategoriesStore } from '../categories.store';
 
         <eamx-select
           bindLabel="name"
-          class="mb-2"
           [items]="categories()"
           [ngModel]="transaction().category"
           [placeholder]="t('sec-transactions.category')"
         />
 
         <mat-form-field class="w-full">
-          <mat-label>
-            {{ t('sec-transactions.description') }}
-          </mat-label>
+          <mat-label>{{ t('sec-transactions.description') }}</mat-label>
           <input
             disabled="true"
             matInput
@@ -141,9 +140,7 @@ import { CategoriesStore } from '../categories.store';
         </mat-form-field>
 
         <mat-form-field class="w-full">
-          <mat-label>
-            {{ t('sec-transactions.amount') }}
-          </mat-label>
+          <mat-label>{{ t('sec-transactions.amount') }}</mat-label>
           <input
             disabled="true"
             matInput
@@ -164,17 +161,17 @@ import { CategoriesStore } from '../categories.store';
           <mat-datepicker #datepicker />
         </mat-form-field>
 
-        <div class="mat-text-primary mb-2 flex items-center gap-2">
-          <span class="text-medium-strong uppercase">
+        <div class="flex items-center gap-3">
+          <span class="text-primary text-medium-strong uppercase">
             {{ t('sec-transactions.items') }}
           </span>
+
           <div class="divider h-px grow"></div>
         </div>
 
         @for (item of transactionItems(); track item.id) {
           <eamx-select
             bindLabel="name"
-            class="mb-2"
             [items]="categories()"
             [ngModel]="item.category"
             [placeholder]="t('sec-transactions.category')"
@@ -202,10 +199,11 @@ import { CategoriesStore } from '../categories.store';
           </mat-form-field>
         }
 
-        <div class="mat-text-primary mb-2 flex items-center gap-2">
-          <span class="text-medium-strong uppercase">
+        <div class="flex items-center gap-3">
+          <span class="text-primary text-medium-strong uppercase">
             {{ t('sec-transactions.attachments') }}
           </span>
+
           <div class="divider h-px grow"></div>
         </div>
 
@@ -215,8 +213,8 @@ import { CategoriesStore } from '../categories.store';
             [title]="t('sec-transactions.no-attachments')"
           >
             <ng-container slot="actions">
-              <button mat-mini-fab (click)="attachReceipt()">
-                <mat-icon>add</mat-icon>
+              <button eamxButton (click)="attachReceipt()">
+                <eamx-icon>add</eamx-icon>
               </button>
             </ng-container>
           </eamx-empty-state>
@@ -231,7 +229,7 @@ import { CategoriesStore } from '../categories.store';
                 (click)="download(attachment.id)"
                 (keyup.enter)="download(attachment.id)"
               >
-                <mat-icon>attach_file</mat-icon>
+                <eamx-icon>attach_file</eamx-icon>
                 <span class="text-small">{{ attachment.displayName }}</span>
               </div>
             }
@@ -250,17 +248,17 @@ import { CategoriesStore } from '../categories.store';
   providers: [provideDateFnsAdapter(), CategoriesStore],
 })
 export class TransactionDetailsComponent {
-  private readonly sanitizer = inject(DomSanitizer);
-  private readonly dialogService = inject(MatDialog);
-  private readonly toastService = inject(ToastService);
-  private readonly categoriesStore = inject(CategoriesStore);
-  private readonly service = inject(AccountTransactionsApiService);
-
   readonly accounts = input.required<AccountDto[]>();
   readonly transaction = input.required<TransactionDto>();
   readonly transactionUpdate = input<(transaction: TransactionDto) => void>();
 
   readonly closePanel = output<void>();
+
+  private readonly sanitizer = inject(DomSanitizer);
+  private readonly dialogService = inject(MatDialog);
+  private readonly toastService = inject(ToastService);
+  private readonly categoriesStore = inject(CategoriesStore);
+  private readonly service = inject(AccountTransactionsApiService);
 
   protected readonly categories = this.categoriesStore.entities;
   protected readonly selectedAccount = computed(() =>

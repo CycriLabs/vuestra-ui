@@ -14,12 +14,14 @@ import { AccountStatus } from '../account-status';
     >
       <eamx-avatar shape="circle" shortLabel="true" [label]="account().name" />
 
-      <div class="flex flex-col grow">
-        <div class="flex items-center mb-1 gap-2">
-          <span class="grow mat-body-strong">{{ account().name }}</span>
-          <account-status class="text-small" [account]="account()" />
+      <div class="flex grow flex-col">
+        <div class="flex items-center gap-2">
+          <span class="eamx-text-bold grow">{{ account().name }}</span>
+          <account-status [account]="account()" />
         </div>
-        <span>{{ account().description || '&nbsp;' }}</span>
+        <span class="eamx-text-sm">
+          {{ account().description || '&nbsp;' }}
+        </span>
       </div>
     </a>
   `,

@@ -4,22 +4,16 @@ import {
   input,
   output,
 } from '@angular/core';
-import { MatIconButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
 import { AttachmentDto } from '@eam-js/attachments/api';
+import { Button } from '@eam-js/components/button';
+import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { DocumentViewer } from './document-viewer';
 
 @Component({
   selector: 'document-details',
-  imports: [
-    MatIconButton,
-    MatIcon,
-    MatTabsModule,
-    TranslocoDirective,
-    DocumentViewer,
-  ],
+  imports: [MatTabsModule, TranslocoDirective, Button, Icon, DocumentViewer],
   template: `
     <ng-container *transloco="let t; prefix: 'documents.sec-manager'">
       <div class="mat-text-primary mb-2 flex items-center gap-2">
@@ -28,8 +22,8 @@ import { DocumentViewer } from './document-viewer';
         </div>
 
         <div class="divider h-px grow"></div>
-        <button mat-icon-button (click)="closePanel.emit()">
-          <mat-icon>close</mat-icon>
+        <button eamxButton variant="none" (click)="closePanel.emit()">
+          <eamx-icon>close</eamx-icon>
         </button>
       </div>
 
