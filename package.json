@@ -65,7 +65,7 @@
     "@ngrx/operators": "21.0.0",
     "@ngrx/router-store": "21.0.0",
     "@ngrx/store": "21.0.0",
-    "@tailwindcss/postcss": "^4.1.17",
+    "@tailwindcss/postcss": "^4.1.18",
     "@tanstack/angular-query-experimental": "^5.90.16",
     "ag-grid-angular": "^35.0.0",
     "ag-grid-community": "^35.0.0",
@@ -81,7 +81,7 @@
     "postcss": "^8.5.6",
     "quill": "^2.0.3",
     "rxjs": "^7.8.2",
-    "tailwindcss": "^4.1.17"
+    "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
     "@analogjs/vite-plugin-angular": "2.2.0",
