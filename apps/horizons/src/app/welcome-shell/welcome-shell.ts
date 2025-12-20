@@ -1,104 +1,109 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Button } from '@eam-js/components/button';
+import { CardImports } from '@eam-js/components/card';
+import { Icon } from '@eam-js/components/icon';
 
-// TODO: rework using components from the ui-lib
 @Component({
   selector: 'welcome-shell',
+  imports: [RouterLink, Button, ...CardImports, Icon],
   template: `
-    <div class="welcome-container">
-      <header class="welcome-header">
-        <h1>Welcome to EAM Component Library</h1>
-        <p>Explore our collection of reusable Angular components</p>
+    <div class="m-auto max-w-3/4">
+      <header class="mb-3 space-y-3 text-center">
+        <h1 class="text-primary text-4xl font-bold">
+          Welcome to EAM Component Library
+        </h1>
+        <p class="text-lg">
+          Browse the component library to see examples and documentation for
+          each component.
+        </p>
+
+        <div class="flex justify-center gap-3">
+          <a eamxButton routerLink="/documentation">Get Started</a>
+          <a
+            eamxButton
+            routerLink="/documentation/components"
+            variant="outline"
+          >
+            View Components
+          </a>
+          <a
+            eamxButton
+            href="https://github.com/cycrilabs/eam-js"
+            target="_blank"
+            variant="outline"
+          >
+            <eamx-icon>star</eamx-icon> Star on GitHub
+          </a>
+        </div>
       </header>
 
-      <main class="welcome-content">
-        <section class="features-grid">
-          <div class="feature-card">
-            <h3>Modern Components</h3>
-            <p>Built with Angular standalone components and signals</p>
-          </div>
+      <main class="space-y-4">
+        <section class="grid grid-cols-3 gap-4">
+          <eamx-card>
+            <eamx-card-header>
+              <eamx-card-title>Modern Components</eamx-card-title>
+            </eamx-card-header>
 
-          <div class="feature-card">
-            <h3>TypeScript First</h3>
-            <p>Fully typed components with excellent IntelliSense support</p>
-          </div>
+            <eamx-card-content>
+              <p>Built with Angular standalone components and signals</p>
+            </eamx-card-content>
+          </eamx-card>
 
-          <div class="feature-card">
-            <h3>Accessible</h3>
-            <p>Following WCAG guidelines for inclusive web experiences</p>
-          </div>
+          <eamx-card>
+            <eamx-card-header>
+              <eamx-card-title>TypeScript First</eamx-card-title>
+            </eamx-card-header>
 
-          <div class="feature-card">
-            <h3>Performant</h3>
-            <p>Optimized for speed with OnPush change detection</p>
-          </div>
-        </section>
+            <eamx-card-content>
+              <p>Fully typed components with excellent IntelliSense support</p>
+            </eamx-card-content>
+          </eamx-card>
 
-        <section class="getting-started">
-          <h2>Getting Started</h2>
-          <p>
-            Browse the component library to see examples and documentation for
-            each component.
-          </p>
-          <button
-            class="getting-started-button"
-            type="button"
-            (click)="navigateToDocumentation()"
-          >
-            View Documentation
-          </button>
+          <eamx-card>
+            <eamx-card-header>
+              <eamx-card-title>Accessible</eamx-card-title>
+            </eamx-card-header>
+
+            <eamx-card-content>
+              <p>Following WCAG guidelines for inclusive web experiences</p>
+            </eamx-card-content>
+          </eamx-card>
+
+          <eamx-card>
+            <eamx-card-header>
+              <eamx-card-title>Performant</eamx-card-title>
+            </eamx-card-header>
+
+            <eamx-card-content>
+              <p>Optimized for speed with OnPush change detection</p>
+            </eamx-card-content>
+          </eamx-card>
+
+          <eamx-card>
+            <eamx-card-header>
+              <eamx-card-title>Customizable</eamx-card-title>
+            </eamx-card-header>
+
+            <eamx-card-content>
+              <p>Easily styled and themed to fit your application's design</p>
+            </eamx-card-content>
+          </eamx-card>
+
+          <eamx-card>
+            <eamx-card-header>
+              <eamx-card-title>Comprehensive Docs</eamx-card-title>
+            </eamx-card-header>
+
+            <eamx-card-content>
+              <p>Detailed documentation and examples for every component</p>
+            </eamx-card-content>
+          </eamx-card>
         </section>
       </main>
     </div>
   `,
   styles: `
-    .welcome-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 2rem;
-    }
-
-    .welcome-header {
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-
-    .welcome-header h1 {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
-      color: #333;
-    }
-
-    .welcome-header p {
-      font-size: 1.2rem;
-      color: #666;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-      margin-bottom: 3rem;
-    }
-
-    .feature-card {
-      padding: 2rem;
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
-      background: #fff;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
-
-    .feature-card h3 {
-      margin-bottom: 1rem;
-      color: #333;
-    }
-
-    .feature-card p {
-      color: #666;
-      line-height: 1.6;
-    }
-
     .getting-started {
       text-align: center;
       padding: 2rem;
@@ -116,33 +121,7 @@ import { Router } from '@angular/router';
       font-size: 1.1rem;
       margin-bottom: 1.5rem;
     }
-
-    .getting-started-button {
-      background: #007acc;
-      color: white;
-      border: none;
-      padding: 0.75rem 1.5rem;
-      border-radius: 4px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background-color 0.2s;
-    }
-
-    .getting-started-button:hover {
-      background: #005a9e;
-    }
-
-    .getting-started-button:focus {
-      outline: 2px solid #007acc;
-      outline-offset: 2px;
-    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WelcomeShell {
-  private readonly router = inject(Router);
-
-  navigateToDocumentation(): void {
-    this.router.navigate(['documentation']);
-  }
-}
+export class WelcomeShell {}

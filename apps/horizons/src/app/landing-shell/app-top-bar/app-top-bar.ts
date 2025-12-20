@@ -1,13 +1,17 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { ConfigService } from '@eam-js/core/common';
 
 @Component({
   selector: 'app-top-bar',
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Button, Icon],
   template: `
-    <a routerLink="/">Home</a>
+    <a eamx-button routerLink="/" variant="none">Home</a>
+    <a eamx-button routerLink="/documentation/components" variant="none">
+      Components
+    </a>
 
     <div class="grow"></div>
 

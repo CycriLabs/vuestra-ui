@@ -116,6 +116,22 @@ export const routes = [
     title: 'Documentation',
     children: [
       {
+        path: 'components',
+        loadComponent: () =>
+          import('../documentation/components-overview').then(
+            m => m.ComponentsOverview
+          ),
+        title: 'Components Overview',
+      },
+      {
+        path: 'getting-started',
+        loadComponent: () =>
+          import('../documentation/getting-started').then(
+            m => m.GettingStarted
+          ),
+        title: 'Getting Started',
+      },
+      {
         path: 'typography',
         loadComponent: () =>
           import('../documentation/typography/typography-docs').then(

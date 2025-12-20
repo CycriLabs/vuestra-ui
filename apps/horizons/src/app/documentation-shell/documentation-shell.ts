@@ -1,62 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
-import { chartRoutes, componentRoutes } from './routes';
+import { RouterOutlet } from '@angular/router';
+import { DocumentationSidebar } from './documentation-sidebar';
 
 @Component({
   selector: 'documentation-shell',
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, DocumentationSidebar],
   template: `
     <nav class="sidebar">
-      <ul>
-        <li>
-          <a routerLink="/documentation/getting-started">Getting Started</a>
-        </li>
-        <li>
-          <a routerLink="/documentation/api">API Reference</a>
-        </li>
-        <li>
-          <a routerLink="/documentation/guides">Guides</a>
-        </li>
-      </ul>
-
-      <hr />
-
-      <ul>
-        <li>
-          <a routerLink="/documentation/typography">Typography</a>
-        </li>
-      </ul>
-
-      <hr />
-
-      <ul>
-        @for (route of componentRoutes; track route.path) {
-          <li>
-            <a [routerLink]="route.path">{{ route.title }}</a>
-          </li>
-        }
-      </ul>
-
-      <hr />
-
-      <ul>
-        @for (route of chartRoutes; track route.path) {
-          <li>
-            <a [routerLink]="route.path">{{ route.title }}</a>
-          </li>
-        }
-      </ul>
-
-      <hr />
-
-      <ul>
-        <li>
-          <a routerLink="/documentation/changelog">Changelog</a>
-        </li>
-        <li>
-          <a routerLink="/documentation/contributing">Contributing</a>
-        </li>
-      </ul>
+      <documentation-sidebar />
     </nav>
 
     <main class="main-content">
@@ -86,7 +37,4 @@ import { chartRoutes, componentRoutes } from './routes';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DocumentationShell {
-  readonly componentRoutes = componentRoutes;
-  readonly chartRoutes = chartRoutes;
-}
+export class DocumentationShell {}
