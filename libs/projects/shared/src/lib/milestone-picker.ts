@@ -46,7 +46,7 @@ import { ProjectMilestonesApiService } from '@eam-js/projects/data-access';
         filterProperty="version"
         orderByProperty="version"
         [dataLoader]="milestoneLoader"
-        [placeholder]="'Select milestone'"
+        [placeholder]="placeholder()"
         [selected]="milestone()"
         (clickOutside)="selectMode.set(false)"
         (selectedItems)="onSelect($event)"
@@ -59,6 +59,7 @@ export class MilestonePicker {
   readonly milestone = input<MilestoneDto | undefined>();
   readonly projectSlug = input.required<string>();
   readonly emptyLabel = input('None');
+  readonly placeholder = input('Select milestone');
 
   readonly selected = output<MilestoneDto | undefined>();
 
@@ -74,6 +75,8 @@ export class MilestonePicker {
   }
 
   onSelect(selectedItems: MilestoneDto[]) {
+    // Allow clearing milestone selection (unlike PersonPicker where assignee is required)
+    // Users can deselect to set milestone to "None"
     if (selectedItems.length === 0) {
       this.selected.emit(undefined);
       this.selectMode.set(false);

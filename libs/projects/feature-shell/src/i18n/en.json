@@ -133,6 +133,7 @@
     "dueDate": "Due Date",
     "milestone": "Milestone",
     "noMilestone": "None",
+    "selectMilestone": "Select milestone",
     "activity": "Activity",
     "comments": "Comments",
     "history": "History",

@@ -133,6 +133,7 @@
     "dueDate": "Fälligkeitsdatum",
     "milestone": "Meilenstein",
     "noMilestone": "Keiner",
+    "selectMilestone": "Meilenstein auswählen",
     "activity": "Aktivität",
     "comments": "Kommentare",
     "history": "Verlauf",

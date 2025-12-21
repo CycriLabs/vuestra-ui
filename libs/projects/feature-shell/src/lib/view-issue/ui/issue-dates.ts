@@ -49,6 +49,7 @@ import { MilestonePicker } from '@eam-js/projects/shared';
               <milestone-picker
                 [emptyLabel]="t('noMilestone')"
                 [milestone]="issue().milestone"
+                [placeholder]="t('selectMilestone')"
                 [projectSlug]="issue().project.slug"
                 (selected)="onMilestoneUpdate($event)"
               />
