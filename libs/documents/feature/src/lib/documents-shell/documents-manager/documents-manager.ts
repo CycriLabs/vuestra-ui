@@ -14,7 +14,7 @@ import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { PopoverModule } from '@eam-js/components/popover';
-import { SidePanelComponent } from '@eam-js/components/side-panel';
+import { SidePanel, SidePanelHeadless } from '@eam-js/components/side-panel';
 import { ToastService } from '@eam-js/components/toast';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { truthy } from '@eam-js/utilities/rxjs';
@@ -33,7 +33,8 @@ import { DocumentsStore } from './documents.store';
     HeadingActionsPortalComponent,
     Icon,
     PopoverModule,
-    SidePanelComponent,
+    SidePanel,
+    SidePanelHeadless,
     TranslocoDirective,
     DocumentDetails,
   ],
@@ -87,15 +88,15 @@ import { DocumentsStore } from './documents.store';
 
       <eamx-side-panel
         position="right"
-        [opened]="!!selectedDocument()"
+        [opened]="selectedDocument()"
         [width]="1024"
       >
-        @if (selectedDocument(); as document) {
+        <ng-template headless>
           <document-details
-            [document]="document"
+            [document]="selectedDocument()!"
             (closePanel)="deselectEntity()"
           />
-        }
+        </ng-template>
       </eamx-side-panel>
 
       <ng-template #documentPopover let-document>

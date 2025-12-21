@@ -1,1 +1,5 @@
-export * from './side-panel.component';
+export {
+  SidePanel,
+  SidePanelHeadless,
+  type SidePanelPosition,
+} from './side-panel';

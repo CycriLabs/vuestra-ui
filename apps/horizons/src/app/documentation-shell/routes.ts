@@ -94,6 +94,14 @@ export const componentRoutes: DataRoutes = [
     title: 'Popover',
   },
   {
+    path: 'side-panel',
+    loadComponent: () =>
+      import('./documentation/side-panel-docs/side-panel-docs').then(
+        m => m.SidePanelDocs
+      ),
+    title: 'Side Panel',
+  },
+  {
     path: 'stat',
     loadComponent: () =>
       import('./documentation/stat-docs/stat-docs').then(m => m.StatDocs),

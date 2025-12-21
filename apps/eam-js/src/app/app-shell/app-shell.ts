@@ -106,6 +106,11 @@ const sideBySideWidth = 992;
         --mat-sidenav-container-shape: 0px;
         width: 260px;
       }
+
+      .app-sidenav-container .mat-sidenav-content {
+        /* Prevent horizontal scrollbar when side-panel is opened */
+        overflow-x: hidden;
+      }
     `,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
