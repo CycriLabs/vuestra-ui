@@ -70,6 +70,14 @@ export const componentRoutes: DataRoutes = [
     title: 'Label',
   },
   {
+    path: 'notification',
+    loadComponent: () =>
+      import('./documentation/notification-doc/notification-docs').then(
+        m => m.NotificationDocs
+      ),
+    title: 'Notification',
+  },
+  {
     path: 'popover',
     loadComponent: () =>
       import('./documentation/popover-docs/popover-docs').then(

@@ -21,5 +21,6 @@
 }
 
 .layout-news-active .layout-sidebar {
+  @apply top-24;
   @apply h-[calc(100vh-7rem)];
 }

@@ -6,11 +6,7 @@ import {
 } from '@angular/core';
 import { Icon } from '../icon';
 
-export declare type NOTIFICATION_TYPE =
-  | 'error'
-  | 'info'
-  | 'success'
-  | 'warning';
+export type NotificationType = 'error' | 'info' | 'success' | 'warning';
 
 const iconMap = {
   info: 'notifications_none',
@@ -37,7 +33,7 @@ const iconMap = {
   host: { class: 'block' },
 })
 export class NotificationBox {
-  readonly type = input<NOTIFICATION_TYPE>('info');
+  readonly type = input<NotificationType>('info');
 
   readonly icon = computed(() => iconMap[this.type()]);
 }
