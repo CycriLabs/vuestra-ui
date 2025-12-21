@@ -108,7 +108,7 @@ export class ViewIssue {
   }
 
   onUpdateMilestone(id: string | undefined) {
-    this.store.updateIssueMutation.mutate({ payload: { milestone: id } });
+    this.store.updateIssueMutation.mutate({ payload: { milestoneId: id } });
   }
 
   onIssueUpdate(update: UpdateIssueDto) {
