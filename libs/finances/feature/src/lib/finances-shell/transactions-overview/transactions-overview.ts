@@ -6,7 +6,7 @@ import { CardImports } from '@eam-js/components/card';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
 import { NotificationBox } from '@eam-js/components/notification';
-import { SidePanelComponent } from '@eam-js/components/side-panel';
+import { SidePanel, SidePanelHeadless } from '@eam-js/components/side-panel';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TransactionDto } from '@eam-js/finances/api';
 import { TransactionList } from '@eam-js/finances/ui';
@@ -35,7 +35,8 @@ import { TransactionsStore } from './transactions.store';
     Icon,
     HeadingActionsPortalComponent,
     NotificationBox,
-    SidePanelComponent,
+    SidePanel,
+    SidePanelHeadless,
     TransactionsFilterBar,
     TransactionDetailsComponent,
     TransactionList,
@@ -90,21 +91,16 @@ import { TransactionsStore } from './transactions.store';
         </eamx-card-content>
       </eamx-card>
 
-      @defer (when selectedTransaction(); prefetch on idle) {
+      @defer (prefetch on idle) {
         <eamx-side-panel position="right" [opened]="selectedTransaction()">
-          <!-- TODO:
-          this is a workaround; removing the @if causes an error on
-          close because the null value of the transaction is propagated to the
-          transaction-details component faster than the side-panel is closed
-          -->
-          @if (selectedTransaction()) {
+          <ng-template headless>
             <transaction-details
               class="block"
               [accounts]="accounts()"
               [transaction]="selectedTransaction()!"
               (closePanel)="deselectTransaction()"
             />
-          }
+          </ng-template>
         </eamx-side-panel>
       }
     </ng-container>
