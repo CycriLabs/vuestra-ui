@@ -6,8 +6,8 @@ export interface UpdateIssueDto {
   description?: string;
   type?: IssueType;
   priority?: IssuePriority;
-  startDate?: string;
-  dueDate?: string;
-  assignee?: string;
-  milestoneId?: string;
+  startDate?: string | null;
+  dueDate?: string | null;
+  assignee?: string | null;
+  milestoneId?: string | null;
 }

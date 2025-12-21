@@ -83,7 +83,9 @@ import { ViewIssueStore } from './view-issue-store';
 
             <issue-dates
               [issue]="issue"
+              (updateDueDate)="onUpdateDueDate($event)"
               (updateMilestone)="onUpdateMilestone($event)"
+              (updateStartDate)="onUpdateStartDate($event)"
             />
           </div>
         </div>
@@ -105,6 +107,18 @@ export class ViewIssue {
 
   onUpdateAssignee(id: string) {
     this.store.updateIssueMutation.mutate({ payload: { assignee: id } });
+  }
+
+  onUpdateStartDate(date: Date | null) {
+    this.store.updateIssueMutation.mutate({
+      payload: { startDate: date ? date.toISOString() : null },
+    });
+  }
+
+  onUpdateDueDate(date: Date | null) {
+    this.store.updateIssueMutation.mutate({
+      payload: { dueDate: date ? date.toISOString() : null },
+    });
   }
 
   onUpdateMilestone(id: string | undefined) {
