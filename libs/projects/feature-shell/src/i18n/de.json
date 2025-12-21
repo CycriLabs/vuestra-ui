@@ -53,7 +53,8 @@
     "titleHint": "Fassen Sie das Problem in ein oder zwei Sätzen zusammen.",
     "description": "Beschreiben Sie das Problem im Detail...",
     "cancel": "Abbrechen",
-    "create": "Erstellen"
+    "create": "Erstellen",
+    "createMoreIssues": "Weitere Aufgaben erstellen"
   },
   "createMilestoneDialog": {
     "dialogTitle": "Neuen Meilenstein erstellen",

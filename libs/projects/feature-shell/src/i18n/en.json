@@ -53,7 +53,8 @@
     "titleHint": "Concisely summarize the issue in one or two sentences.",
     "description": "Describe the issue in detail...",
     "cancel": "Cancel",
-    "create": "Create"
+    "create": "Create",
+    "createMoreIssues": "Create more issues"
   },
   "createMilestoneDialog": {
     "dialogTitle": "Create New Milestone",
