@@ -6,7 +6,7 @@ import { Icon } from '@eam-js/components/icon';
 
 @Component({
   selector: 'welcome-shell',
-  imports: [RouterLink, Button, ...CardImports, Icon],
+  imports: [RouterLink, Button, CardImports, Icon],
   template: `
     <div class="m-auto max-w-3/4">
       <header class="mb-3 space-y-3 text-center">

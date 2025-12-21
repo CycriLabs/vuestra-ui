@@ -4,7 +4,7 @@ import { SkeletonComponent } from '@eam-js/components/skeleton';
 
 @Component({
   selector: 'account-card-skeleton',
-  imports: [...CardImports, SkeletonComponent],
+  imports: [CardImports, SkeletonComponent],
   template: `<eamx-card appearance="outlined" class="w-full">
     <eamx-card-content class="flex flex-col gap-1">
       <eamx-skeleton height="28px" width="90px" />

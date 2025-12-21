@@ -24,7 +24,7 @@ import { ViewProjectStore } from './view-project-store';
     TranslocoDirective,
     AttributeListComponent,
     AttributeComponent,
-    ...CardImports,
+    CardImports,
     DateTimeDisplayComponent,
     SkeletonDirective,
     PersonAvatarLazy,

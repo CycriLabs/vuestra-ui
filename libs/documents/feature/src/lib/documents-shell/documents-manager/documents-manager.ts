@@ -29,7 +29,7 @@ import { DocumentsStore } from './documents.store';
     MatPaginator,
     ApiErrorBox,
     Button,
-    ...CardImports,
+    CardImports,
     HeadingActionsPortalComponent,
     Icon,
     PopoverModule,

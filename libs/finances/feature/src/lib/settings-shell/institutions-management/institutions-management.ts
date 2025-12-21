@@ -30,7 +30,7 @@ import { InstitutionsStore } from './institutions.store';
     TranslocoDirective,
     AvatarComponent,
     Button,
-    ...CardImports,
+    CardImports,
     Divider,
     EmptyState,
     Icon,

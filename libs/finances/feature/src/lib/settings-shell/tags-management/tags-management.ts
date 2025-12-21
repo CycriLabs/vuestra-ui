@@ -27,7 +27,7 @@ import { TagsStore } from './tags.store';
     TranslocoDirective,
     AvatarComponent,
     Button,
-    ...CardImports,
+    CardImports,
     Divider,
     EmptyState,
     Icon,

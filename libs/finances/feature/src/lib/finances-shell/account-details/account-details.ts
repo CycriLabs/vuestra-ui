@@ -43,7 +43,7 @@ import { AccountDetailsStore } from './account-details.store';
   imports: [
     TranslocoDirective,
     MatDialogModule,
-    ...CardImports,
+    CardImports,
     ChartComponent,
     Button,
     HeadingActionsPortalComponent,

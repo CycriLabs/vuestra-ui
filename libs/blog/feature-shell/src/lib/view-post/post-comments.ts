@@ -10,7 +10,7 @@ import { PostStore } from './view-post-store';
   selector: 'post-comments',
   imports: [
     ApiErrorBox,
-    ...CardImports,
+    CardImports,
     Divider,
     SkeletonDirective,
     CommentItemList,

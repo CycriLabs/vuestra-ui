@@ -20,7 +20,7 @@ import { MilestonePicker } from '@eam-js/projects/shared';
     TranslocoDirective,
     AttributeListComponent,
     AttributeComponent,
-    ...CardImports,
+    CardImports,
     DateTimeDisplayComponent,
     MilestonePicker,
   ],

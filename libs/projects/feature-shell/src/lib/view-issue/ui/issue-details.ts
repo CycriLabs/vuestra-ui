@@ -25,7 +25,7 @@ import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
     TranslocoDirective,
     AttributeComponent,
     AttributeListComponent,
-    ...CardImports,
+    CardImports,
     InteractiveEditor,
     IssuePriorityTag,
     IssueTypeIcon,

@@ -13,7 +13,7 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
     DatePipe,
     RouterLink,
     Button,
-    ...CardImports,
+    CardImports,
     TruncatePipe,
     PersonAvatarLazy,
   ],

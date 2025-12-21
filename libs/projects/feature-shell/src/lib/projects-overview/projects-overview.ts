@@ -27,7 +27,7 @@ import { ProjectSearch } from './ui/project-search';
     TranslocoDirective,
     ApiErrorBox,
     Button,
-    ...CardImports,
+    CardImports,
     EmptyState,
     Icon,
     HeadingActionsPortalComponent,

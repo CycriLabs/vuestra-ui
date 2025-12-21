@@ -19,7 +19,7 @@ import { IssueDto } from '@eam-js/projects/api';
     TranslocoDirective,
     AttributeListComponent,
     AttributeComponent,
-    ...CardImports,
+    CardImports,
     PersonPicker,
     PersonAvatarLazy,
   ],

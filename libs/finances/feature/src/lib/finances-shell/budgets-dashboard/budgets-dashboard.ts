@@ -26,7 +26,7 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
     DatePipe,
     MatDialogModule,
     Button,
-    ...CardImports,
+    CardImports,
     ChartComponent,
     EmptyState,
     Icon,

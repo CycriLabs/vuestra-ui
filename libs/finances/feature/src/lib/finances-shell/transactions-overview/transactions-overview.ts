@@ -31,7 +31,7 @@ import { TransactionsStore } from './transactions.store';
     TranslocoDirective,
     MatDialogModule,
     Button,
-    ...CardImports,
+    CardImports,
     Icon,
     HeadingActionsPortalComponent,
     NotificationBox,

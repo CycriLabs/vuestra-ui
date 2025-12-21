@@ -37,7 +37,7 @@ import {
     MatMenuModule,
     TranslocoDirective,
     Button,
-    ...CardImports,
+    CardImports,
     Divider,
     Icon,
     EmptyState,

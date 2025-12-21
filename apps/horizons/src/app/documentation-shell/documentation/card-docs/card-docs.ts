@@ -5,7 +5,7 @@ import { CardImports } from '@eam-js/components/card';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [ReactiveFormsModule, Button, ...CardImports, DemoComponents],
+  imports: [ReactiveFormsModule, Button, CardImports, DemoComponents],
   template: `
     <demo-container>
       <demo-title>Card Component</demo-title>

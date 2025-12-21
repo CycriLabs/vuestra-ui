@@ -7,7 +7,7 @@ import { AccountStatus } from '../account-status';
 
 @Component({
   selector: 'account-card',
-  imports: [RouterLink, ...CardImports, TranslocoDirective, AccountStatus],
+  imports: [RouterLink, CardImports, TranslocoDirective, AccountStatus],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <eamx-card

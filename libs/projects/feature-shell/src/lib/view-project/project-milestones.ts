@@ -18,7 +18,7 @@ import { ViewProjectStore } from './view-project-store';
     TranslocoDirective,
     ApiErrorBox,
     Button,
-    ...CardImports,
+    CardImports,
     Divider,
     EmptyState,
     Icon,
