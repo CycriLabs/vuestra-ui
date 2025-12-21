@@ -47,6 +47,7 @@ import { MilestonePicker } from '@eam-js/projects/shared';
             </eamx-attribute>
             <eamx-attribute [key]="t('milestone')">
               <milestone-picker
+                [emptyLabel]="t('noMilestone')"
                 [milestone]="issue().milestone"
                 [projectSlug]="issue().project.slug"
                 (selected)="onMilestoneUpdate($event)"

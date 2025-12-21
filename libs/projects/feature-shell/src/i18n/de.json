@@ -132,6 +132,7 @@
     "startDate": "Startdatum",
     "dueDate": "Fälligkeitsdatum",
     "milestone": "Meilenstein",
+    "noMilestone": "Keiner",
     "activity": "Aktivität",
     "comments": "Kommentare",
     "history": "Verlauf",

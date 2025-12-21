@@ -24,7 +24,7 @@ import { ProjectMilestonesApiService } from '@eam-js/projects/data-access';
         role="button"
         tabindex="0"
         (click)="onSelectMode()"
-        (keydown.enter)="onSelectMode()"
+        (keydown.enter)="onSelectMode(); $event.preventDefault()"
         (keydown.space)="onSelectMode(); $event.preventDefault()"
       >
         {{ milestone.version }}
@@ -35,10 +35,10 @@ import { ProjectMilestonesApiService } from '@eam-js/projects/data-access';
         role="button"
         tabindex="0"
         (click)="onSelectMode()"
-        (keydown.enter)="onSelectMode()"
+        (keydown.enter)="onSelectMode(); $event.preventDefault()"
         (keydown.space)="onSelectMode(); $event.preventDefault()"
       >
-        None
+        {{ emptyLabel() }}
       </span>
     } @else if (selectMode()) {
       <eamx-collection-select
@@ -58,6 +58,7 @@ import { ProjectMilestonesApiService } from '@eam-js/projects/data-access';
 export class MilestonePicker {
   readonly milestone = input<MilestoneDto | undefined>();
   readonly projectSlug = input.required<string>();
+  readonly emptyLabel = input('None');
 
   readonly selected = output<MilestoneDto | undefined>();
 
