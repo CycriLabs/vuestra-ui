@@ -9,4 +9,5 @@ export interface UpdateIssueDto {
   startDate?: string;
   dueDate?: string;
   assignee?: string;
+  milestone?: string;
 }

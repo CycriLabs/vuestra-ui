@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  input,
+  output,
+} from '@angular/core';
 import {
   AttributeComponent,
   AttributeListComponent,
@@ -6,7 +11,8 @@ import {
 import { CardImports } from '@eam-js/components/card';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { IssueDto } from '@eam-js/projects/api';
+import { IssueDto, MilestoneDto } from '@eam-js/projects/api';
+import { MilestonePicker } from '@eam-js/projects/shared';
 
 @Component({
   selector: 'issue-dates',
@@ -16,6 +22,7 @@ import { IssueDto } from '@eam-js/projects/api';
     AttributeComponent,
     ...CardImports,
     DateTimeDisplayComponent,
+    MilestonePicker,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
@@ -38,6 +45,13 @@ import { IssueDto } from '@eam-js/projects/api';
             <eamx-attribute [key]="t('dueDate')">
               <eamx-date-time [date]="issue().dueDate" />
             </eamx-attribute>
+            <eamx-attribute [key]="t('milestone')">
+              <milestone-picker
+                [milestone]="issue().milestone"
+                [projectSlug]="issue().project.slug"
+                (selected)="onMilestoneUpdate($event)"
+              />
+            </eamx-attribute>
           </eamx-attribute-list>
         </eamx-card-content>
       </eamx-card>
@@ -47,4 +61,10 @@ import { IssueDto } from '@eam-js/projects/api';
 })
 export class IssueDates {
   readonly issue = input.required<IssueDto>();
+
+  readonly updateMilestone = output<string | undefined>();
+
+  onMilestoneUpdate(milestone: MilestoneDto | undefined) {
+    this.updateMilestone.emit(milestone?.id);
+  }
 }
