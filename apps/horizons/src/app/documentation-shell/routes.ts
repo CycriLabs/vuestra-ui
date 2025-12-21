@@ -64,6 +64,14 @@ export const componentRoutes: DataRoutes = [
     title: 'Icon',
   },
   {
+    path: 'interactive-datepicker',
+    loadComponent: () =>
+      import('./documentation/interactive-datepicker-docs/interactive-datepicker-docs').then(
+        m => m.InteractiveDatepickerDocs
+      ),
+    title: 'Interactive Datepicker',
+  },
+  {
     path: 'label',
     loadComponent: () =>
       import('./documentation/label-docs/label-docs').then(m => m.LabelDocs),
