@@ -1,7 +1,13 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  model,
+} from '@angular/core';
 import {
   FormControl,
   FormGroup,
+  FormsModule,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
@@ -11,6 +17,7 @@ import {
   MatDialogRef,
 } from '@angular/material/dialog';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatInput } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
 import {
@@ -43,12 +50,14 @@ export interface CreateIssueDialogData {
 @Component({
   selector: 'create-issue-dialog',
   imports: [
+    FormsModule,
     ReactiveFormsModule,
     MatDialogModule,
     MatFormField,
     MatHint,
     MatInput,
     MatLabel,
+    MatCheckboxModule,
     TranslocoDirective,
     ApiErrorBox,
     Button,
@@ -111,6 +120,13 @@ export interface CreateIssueDialogData {
       </div>
 
       <div mat-dialog-actions>
+        <mat-checkbox
+          class="mr-2"
+          [ngModelOptions]="{ standalone: true }"
+          [(ngModel)]="checked"
+        >
+          {{ t('createMoreIssues') }}
+        </mat-checkbox>
         <button
           eamx-button
           tabIndex="-1"
@@ -167,6 +183,16 @@ export class CreateIssueDialog {
   protected readonly mutation = injectMutation(() => this.store.createIssue());
   protected readonly error = this.mutation.error;
   protected readonly loading = this.mutation.isPending;
+  protected readonly checked = model(false);
+
+  /**
+   * Indicates whether an issue has been created. This flag is used to
+   * indicate the success of the issue creation process and refresh the
+   * issue list on close. This happens if an issue is created,
+   * followed by the creation of another issue. Then, instead, the dialog
+   * is closed.
+   */
+  private issueCreated = false;
 
   // TODO move
   private readonly projectsApiService = inject(ProjectsApiService);
@@ -174,6 +200,11 @@ export class CreateIssueDialog {
     this.projectsApiService.read(params);
 
   constructor() {
+    this.initFormGroup();
+  }
+
+  private initFormGroup() {
+    this.formGroup.reset();
     if (this.data?.project) {
       this.formGroup.controls.project.patchValue(this.data.project);
     }
@@ -196,12 +227,19 @@ export class CreateIssueDialog {
         request: payload,
       },
       {
-        onSuccess: () => this.dialogRef.close(true),
+        onSuccess: () => {
+          this.issueCreated = true;
+          if (this.checked()) {
+            this.initFormGroup();
+          } else {
+            this.dialogRef.close(this.issueCreated);
+          }
+        },
       }
     );
   }
 
   onCancel() {
-    this.dialogRef.close(false);
+    this.dialogRef.close(this.issueCreated);
   }
 }
