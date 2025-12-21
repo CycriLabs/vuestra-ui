@@ -2,12 +2,14 @@ import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   effect,
+  inject,
   input,
   output,
-  signal,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import {
@@ -59,6 +61,8 @@ import { MatInputModule } from '@angular/material/input';
   },
 })
 export class InteractiveDatepickerComponent {
+  private readonly destroyRef = inject(DestroyRef);
+
   readonly date = input<Date | string | number | null | undefined>();
   readonly format = input<string>('yyyy-MM-dd');
   readonly placeholder = input<string>('Select date');
@@ -68,42 +72,38 @@ export class InteractiveDatepickerComponent {
   protected readonly dateControl = new FormControl<Date | null>(null);
   protected readonly picker = viewChild.required<MatDatepicker<Date>>('picker');
 
-  private readonly dateSignal = signal<
-    Date | string | number | null | undefined
-  >(undefined);
-
   constructor() {
-    // Sync input date to internal signal and form control
+    // Sync input date to form control
     effect(() => {
       const dateValue = this.date();
-      this.dateSignal.set(dateValue);
 
       if (dateValue) {
         const dateObj = this.toDate(dateValue);
-        this.dateControl.setValue(dateObj, { emitEvent: false });
+        if (dateObj) {
+          this.dateControl.setValue(dateObj, { emitEvent: false });
+        }
       } else {
         this.dateControl.setValue(null, { emitEvent: false });
       }
     });
 
     // Listen to form control changes
-    effect(() => {
-      const subscription = this.dateControl.valueChanges.subscribe(value => {
+    this.dateControl.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(value => {
         this.dateChange.emit(value);
       });
-
-      return () => subscription.unsubscribe();
-    });
   }
 
   openPicker() {
     this.picker().open();
   }
 
-  private toDate(value: Date | string | number): Date {
+  private toDate(value: Date | string | number): Date | null {
     if (value instanceof Date) {
       return value;
     }
-    return new Date(value);
+    const date = new Date(value);
+    return isNaN(date.getTime()) ? null : date;
   }
 }
