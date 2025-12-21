@@ -6,4 +6,5 @@ export interface CreateIssueDto {
   description: string;
   type: IssueType;
   priority: IssuePriority;
+  milestoneId?: string;
 }

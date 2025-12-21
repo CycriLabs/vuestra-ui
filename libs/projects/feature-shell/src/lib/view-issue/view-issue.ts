@@ -81,7 +81,10 @@ import { ViewIssueStore } from './view-issue-store';
               (updateAssignee)="onUpdateAssignee($event)"
             />
 
-            <issue-dates [issue]="issue" />
+            <issue-dates
+              [issue]="issue"
+              (updateMilestone)="onUpdateMilestone($event)"
+            />
           </div>
         </div>
       }
@@ -102,6 +105,10 @@ export class ViewIssue {
 
   onUpdateAssignee(id: string) {
     this.store.updateIssueMutation.mutate({ payload: { assignee: id } });
+  }
+
+  onUpdateMilestone(id: string | undefined) {
+    this.store.updateIssueMutation.mutate({ payload: { milestoneId: id } });
   }
 
   onIssueUpdate(update: UpdateIssueDto) {
