@@ -15,6 +15,22 @@
       rel="stylesheet"
     />
     <link href="favicon.ico" rel="icon" type="image/x-icon" />
+
+    <script>
+      (function () {
+        const APP_CONFIG_KEY = 'appConfigState';
+        const storedConfig = localStorage.getItem(APP_CONFIG_KEY);
+
+        if (storedConfig) {
+          const parsedConfig = JSON.parse(storedConfig);
+          if (parsedConfig.darkMode) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        }
+      })();
+    </script>
   </head>
   <body>
     <app-shell class="main-app-container"></app-shell>

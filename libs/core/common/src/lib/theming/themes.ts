@@ -1,7 +1,7 @@
 export interface Theme {
   readonly name: string;
   readonly displayName: string;
-  readonly isDark?: boolean;
+  readonly isDark: boolean;
   readonly isDefault?: boolean;
 }
 

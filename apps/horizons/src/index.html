@@ -7,12 +7,27 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 
     <link href="https://rsms.me/inter/inter.css" rel="stylesheet" />
-
     <link
       href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined"
       rel="stylesheet"
     />
     <link href="favicon.ico" rel="icon" type="image/x-icon" />
+
+    <script>
+      (function () {
+        const APP_CONFIG_KEY = 'appConfigState';
+        const storedConfig = localStorage.getItem(APP_CONFIG_KEY);
+
+        if (storedConfig) {
+          const parsedConfig = JSON.parse(storedConfig);
+          if (parsedConfig.darkMode) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        }
+      })();
+    </script>
   </head>
   <body>
     <app-shell></app-shell>

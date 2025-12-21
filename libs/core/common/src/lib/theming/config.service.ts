@@ -46,6 +46,13 @@ export class ConfigService {
     });
   }
 
+  setDarkMode(isDarkMode: boolean) {
+    this.appState.update(state => ({
+      ...state,
+      darkMode: isDarkMode,
+    }));
+  }
+
   toggleDarkMode() {
     this.appState.update(state => ({
       ...state,
