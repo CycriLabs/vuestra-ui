@@ -1,1 +1,1 @@
-export { InteractiveDatepickerComponent } from './interactive-datepicker.component';
+export { InteractiveDatepicker } from './interactive-datepicker';

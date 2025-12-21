@@ -6,23 +6,19 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
-import { InteractiveDatepickerComponent } from '@eam-js/components/interactive-datepicker';
+import { InteractiveDatepicker } from '@eam-js/components/interactive-datepicker';
 import { map } from 'rxjs';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [
-    ReactiveFormsModule,
-    DemoComponents,
-    InteractiveDatepickerComponent,
-  ],
+  imports: [ReactiveFormsModule, DemoComponents, InteractiveDatepicker],
   template: `
     <demo-container>
       <demo-title>Interactive Datepicker Component</demo-title>
       <demo-description>
         The <code>eamx-interactive-datepicker</code> component displays a
-        formatted date that opens a Material datepicker when clicked. This is
-        useful for inline date editing in forms, tables, or detail views.
+        formatted date that opens a datepicker when clicked. This is useful for
+        inline date editing in forms, tables, or detail views.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">

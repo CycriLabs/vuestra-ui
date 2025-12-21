@@ -9,6 +9,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   host: { class: 'block' },
 })
 export class DateTimeDisplayComponent {
-  readonly date = input<Date | string | number | undefined>('');
+  readonly date = input<Date | string | number | null | undefined>('');
   readonly format = input<string>('yyyy-MM-dd HH:mm:ss');
 }
