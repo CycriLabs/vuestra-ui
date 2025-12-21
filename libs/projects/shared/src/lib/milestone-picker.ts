@@ -25,7 +25,7 @@ import { ProjectMilestonesApiService } from '@eam-js/projects/data-access';
         tabindex="0"
         (click)="onSelectMode()"
         (keydown.enter)="onSelectMode()"
-        (keydown.space)="onSelectMode()"
+        (keydown.space)="onSelectMode(); $event.preventDefault()"
       >
         {{ milestone.version }}
       </span>
@@ -36,7 +36,7 @@ import { ProjectMilestonesApiService } from '@eam-js/projects/data-access';
         tabindex="0"
         (click)="onSelectMode()"
         (keydown.enter)="onSelectMode()"
-        (keydown.space)="onSelectMode()"
+        (keydown.space)="onSelectMode(); $event.preventDefault()"
       >
         None
       </span>
