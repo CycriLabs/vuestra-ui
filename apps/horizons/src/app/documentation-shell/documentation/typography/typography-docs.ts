@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { DemoComponents } from '../../../components/demo-components';
+import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
   imports: [ReactiveFormsModule, DemoComponents],

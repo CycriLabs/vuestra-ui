@@ -4,7 +4,7 @@ import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Button, type ButtonVariants } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { map } from 'rxjs';
-import { DemoComponents } from '../../../components/demo-components';
+import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
   imports: [ReactiveFormsModule, Button, Icon, DemoComponents],

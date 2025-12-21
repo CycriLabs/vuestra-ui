@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Stat, StatActions, Stats } from '@eam-js/components/stat';
 import { map } from 'rxjs';
-import { DemoComponents } from '../../../components/demo-components';
+import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
   imports: [ReactiveFormsModule, DemoComponents, Stats, Stat, StatActions],

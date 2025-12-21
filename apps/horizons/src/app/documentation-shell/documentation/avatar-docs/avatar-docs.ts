@@ -7,7 +7,7 @@ import {
   AvatarSize,
 } from '@eam-js/components/avatar';
 import { map } from 'rxjs';
-import { DemoComponents } from '../../../components/demo-components';
+import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
   imports: [ReactiveFormsModule, DemoComponents, AvatarComponent],

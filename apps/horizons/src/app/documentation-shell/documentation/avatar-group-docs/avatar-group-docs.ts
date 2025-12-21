@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { AvatarGroupComponent } from '@eam-js/components/avatar-group';
-import { DemoComponents } from '../../../components/demo-components';
+import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
   selector: 'avatar-group',

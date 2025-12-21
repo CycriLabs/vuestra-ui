@@ -23,6 +23,9 @@ import { Button } from '@eam-js/components/button';
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'layout-content',
+  },
 })
 export default class NotFoundView {
   private readonly location = inject(Location);

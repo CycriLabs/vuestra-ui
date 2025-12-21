@@ -4,15 +4,13 @@ export const componentRoutes: DataRoutes = [
   {
     path: 'avatar',
     loadComponent: () =>
-      import('../documentation/avatar-docs/avatar-docs').then(
-        m => m.AvatarDocs
-      ),
+      import('./documentation/avatar-docs/avatar-docs').then(m => m.AvatarDocs),
     title: 'Avatar',
   },
   {
     path: 'avatar-group',
     loadComponent: () =>
-      import('../documentation/avatar-group-docs/avatar-group-docs').then(
+      import('./documentation/avatar-group-docs/avatar-group-docs').then(
         m => m.AvatarGroupDocs
       ),
     title: 'Avatar Group',
@@ -20,27 +18,25 @@ export const componentRoutes: DataRoutes = [
   {
     path: 'badge',
     loadComponent: () =>
-      import('../documentation/badge-docs/badge-docs').then(m => m.BadgeDocs),
+      import('./documentation/badge-docs/badge-docs').then(m => m.BadgeDocs),
     title: 'Badge',
   },
   {
     path: 'button',
     loadComponent: () =>
-      import('../documentation/button-docs/button-docs').then(
-        m => m.ButtonDocs
-      ),
+      import('./documentation/button-docs/button-docs').then(m => m.ButtonDocs),
     title: 'Button',
   },
   {
     path: 'card',
     loadComponent: () =>
-      import('../documentation/card-docs/card-docs').then(m => m.CardDocs),
+      import('./documentation/card-docs/card-docs').then(m => m.CardDocs),
     title: 'Card',
   },
   {
     path: 'divider',
     loadComponent: () =>
-      import('../documentation/divider-docs/divider-docs').then(
+      import('./documentation/divider-docs/divider-docs').then(
         m => m.DividerDocs
       ),
     title: 'Divider',
@@ -48,7 +44,7 @@ export const componentRoutes: DataRoutes = [
   {
     path: 'empty-state',
     loadComponent: () =>
-      import('../documentation/empty-state-docs/empty-state-docs').then(
+      import('./documentation/empty-state-docs/empty-state-docs').then(
         m => m.EmptyStateDocs
       ),
     title: 'Empty State',
@@ -56,7 +52,7 @@ export const componentRoutes: DataRoutes = [
   {
     path: 'file-upload',
     loadComponent: () =>
-      import('../documentation/file-upload-docs/file-upload-docs').then(
+      import('./documentation/file-upload-docs/file-upload-docs').then(
         m => m.FileUploadDocs
       ),
     title: 'File Upload',
@@ -64,19 +60,19 @@ export const componentRoutes: DataRoutes = [
   {
     path: 'icon',
     loadComponent: () =>
-      import('../documentation/icon-docs/icon-docs').then(m => m.IconDocs),
+      import('./documentation/icon-docs/icon-docs').then(m => m.IconDocs),
     title: 'Icon',
   },
   {
     path: 'label',
     loadComponent: () =>
-      import('../documentation/label-docs/label-docs').then(m => m.LabelDocs),
+      import('./documentation/label-docs/label-docs').then(m => m.LabelDocs),
     title: 'Label',
   },
   {
     path: 'popover',
     loadComponent: () =>
-      import('../documentation/popover-docs/popover-docs').then(
+      import('./documentation/popover-docs/popover-docs').then(
         m => m.PopoverDocs
       ),
     title: 'Popover',
@@ -84,7 +80,7 @@ export const componentRoutes: DataRoutes = [
   {
     path: 'stat',
     loadComponent: () =>
-      import('../documentation/stat-docs/stat-docs').then(m => m.StatDocs),
+      import('./documentation/stat-docs/stat-docs').then(m => m.StatDocs),
     title: 'Stat',
   },
 ];
@@ -93,7 +89,7 @@ export const chartRoutes: DataRoutes = [
   {
     path: 'donut-chart',
     loadComponent: () =>
-      import('../documentation/charts/donut-chart-docs').then(
+      import('./documentation/charts/donut-chart-docs').then(
         m => m.DonutChartDocs
       ),
     title: 'Donut Chart',
@@ -101,7 +97,7 @@ export const chartRoutes: DataRoutes = [
   {
     path: 'line-chart',
     loadComponent: () =>
-      import('../documentation/charts/line-chart-docs').then(
+      import('./documentation/charts/line-chart-docs').then(
         m => m.LineChartDocs
       ),
     title: 'Line Chart',
@@ -118,7 +114,7 @@ export const routes = [
       {
         path: 'components',
         loadComponent: () =>
-          import('../documentation/components-overview').then(
+          import('./documentation/components-overview').then(
             m => m.ComponentsOverview
           ),
         title: 'Components Overview',
@@ -126,15 +122,13 @@ export const routes = [
       {
         path: 'getting-started',
         loadComponent: () =>
-          import('../documentation/getting-started').then(
-            m => m.GettingStarted
-          ),
+          import('./documentation/getting-started').then(m => m.GettingStarted),
         title: 'Getting Started',
       },
       {
         path: 'typography',
         loadComponent: () =>
-          import('../documentation/typography/typography-docs').then(
+          import('./documentation/typography/typography-docs').then(
             m => m.TypographyDocs
           ),
         title: 'Typography',
