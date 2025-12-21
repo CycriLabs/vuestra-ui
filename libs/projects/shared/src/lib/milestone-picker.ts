@@ -20,23 +20,23 @@ import { ProjectMilestonesApiService } from '@eam-js/projects/data-access';
   template: `
     @if (!selectMode() && milestone(); as milestone) {
       <span
-        class="cursor-pointer"
+        class="block w-full cursor-pointer"
         role="button"
         tabindex="0"
         (click)="onSelectMode()"
-        (keydown.enter)="onSelectMode(); $event.preventDefault()"
-        (keydown.space)="onSelectMode(); $event.preventDefault()"
+        (keydown.enter)="onSelectMode()"
+        (keydown.space)="onSelectMode()"
       >
         {{ milestone.version }}
       </span>
     } @else if (!selectMode()) {
       <span
-        class="text-muted-foreground cursor-pointer"
+        class="eamx-text-muted block w-full cursor-pointer"
         role="button"
         tabindex="0"
         (click)="onSelectMode()"
-        (keydown.enter)="onSelectMode(); $event.preventDefault()"
-        (keydown.space)="onSelectMode(); $event.preventDefault()"
+        (keydown.enter)="onSelectMode()"
+        (keydown.space)="onSelectMode()"
       >
         {{ emptyLabel() }}
       </span>
@@ -72,10 +72,11 @@ export class MilestonePicker {
 
   onSelectMode() {
     this.selectMode.set(true);
+    return false;
   }
 
   onSelect(selectedItems: MilestoneDto[]) {
-    // Allow clearing milestone selection (unlike PersonPicker where assignee is required)
+    // Allow clearing milestone selection
     // Users can deselect to set milestone to "None"
     if (selectedItems.length === 0) {
       this.selected.emit(undefined);
