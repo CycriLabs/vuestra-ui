@@ -53,7 +53,7 @@ import { ViewIssueStore } from '../view-issue-store';
                     />
                     <div class="flex flex-col gap-1">
                       <eamx-date-time
-                        class="text-muted"
+                        class="eamx-text-muted"
                         [date]="revision.revisionInfo.timestamp"
                       />
                       <span>{{ revision.revisionType }}</span>

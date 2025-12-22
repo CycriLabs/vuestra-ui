@@ -10,7 +10,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
     <ng-container *transloco="let t">
       <div class="grid grid-cols-1 gap-2 p-2 lg:grid-cols-2">
         <div class="flex flex-col gap-1">
-          <div class="text-muted text-small uppercase">
+          <div class="eamx-text-muted-xs uppercase">
             {{ t('organizations') }}
           </div>
 
@@ -21,7 +21,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
             {{ t('employees') }}
           </a>
 
-          <div class="text-muted text-small uppercase">
+          <div class="eamx-text-muted-xs uppercase">
             {{ t('finances') }}
           </div>
           <a eamx-button routerLink="/finances/dashboard" variant="outline">
@@ -36,7 +36,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
         </div>
 
         <div class="flex flex-col gap-1">
-          <div class="text-muted text-small uppercase">
+          <div class="eamx-text-muted-xs uppercase">
             {{ t('projects') }}
           </div>
           <a eamx-button routerLink="/projects" variant="outline">
@@ -46,7 +46,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
             {{ t('issues') }}
           </a>
 
-          <div class="text-muted text-small uppercase">
+          <div class="eamx-text-muted-xs uppercase">
             {{ t('personal') }}
           </div>
           <a eamx-button routerLink="/users/profiles" variant="outline">
@@ -63,7 +63,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
             {{ t('appearance') }}
           </a>
 
-          <div class="text-muted text-small uppercase">
+          <div class="eamx-text-muted-xs uppercase">
             {{ t('about') }}
           </div>
           <a eamx-button routerLink="/blog" variant="outline">

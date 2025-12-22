@@ -36,7 +36,7 @@ import { Search } from './search.service';
         <span class="mat-body-strong mat-text-primary">
           {{ t(result().title) }}
         </span>
-        <span class="text-small text-muted">
+        <span class="eamx-text-muted-xs">
           {{ t(result().description) }}
         </span>
       </div>
@@ -124,7 +124,7 @@ export class SearchItem {
               } @else if (searchResults()?.length === 0) {
                 <div class="flex grow flex-col justify-center p-3 text-center">
                   <svg
-                    class="text-muted mb-3"
+                    class="eamx-text-muted mb-3"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 20 20"

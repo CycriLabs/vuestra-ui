@@ -12,7 +12,7 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
       <div class="flex items-end justify-between">
         <person-avatar-lazy [personId]="post().creator" [showInfo]="true" />
 
-        <eamx-date-time class="text-muted text-small" [date]="post().created" />
+        <eamx-date-time class="eamx-text-muted-xs" [date]="post().created" />
       </div>
 
       <eamx-divider length="100%" />

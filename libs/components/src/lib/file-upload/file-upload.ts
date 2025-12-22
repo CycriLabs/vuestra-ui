@@ -44,7 +44,7 @@ export function humanReadableFileSize(
       <span class="text-medium-strong"
         >{{ file().name }} ({{ fileSize() }})</span
       >
-      <span class="text-small text-muted">{{ file().type }}</span>
+      <span class="eamx-text-muted-xs">{{ file().type }}</span>
     </div>
 
     <div class="grow"></div>

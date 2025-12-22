@@ -17,7 +17,7 @@ import { AvatarUploadDialog } from './avatar-upload-dialog';
   imports: [MatDialogModule, TranslocoDirective, Button, Icon, UserAvatar],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
-      <div class="mat-small text-muted mb-2">
+      <div class="eamx-text-muted-xs mb-2">
         {{ t('profilePicture') }}
       </div>
 

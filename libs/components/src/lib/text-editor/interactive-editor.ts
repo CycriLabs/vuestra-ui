@@ -28,7 +28,7 @@ import { TextEditor } from './text-editor';
         (ngSubmit)="onSave()"
       >
         <eamx-text-editor formControlName="content" [height]="height()" />
-        <span class="text-muted text-small">Press Ctrl + Enter for saving</span>
+        <span class="eamx-text-muted-xs">Press Ctrl + Enter for saving</span>
 
         <div class="flex justify-end gap-3">
           <button

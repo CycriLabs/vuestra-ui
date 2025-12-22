@@ -16,7 +16,7 @@ export type PersonAvatarModel = Pick<
   selector: 'person-avatar',
   imports: [AvatarComponent],
   template: `
-    <div class="flex gap-2 items-center">
+    <div class="flex items-center gap-2">
       <eamx-avatar
         class="mat-text-primary"
         shape="circle"
@@ -30,7 +30,7 @@ export type PersonAvatarModel = Pick<
           <span class="text-medium-strong">
             {{ person().firstName }} {{ person().lastName }}
           </span>
-          <span class="text-muted text-small">
+          <span class="eamx-text-muted-xs">
             {{ person().email }}
           </span>
         </div>

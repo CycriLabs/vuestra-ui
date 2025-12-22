@@ -75,6 +75,11 @@
 }
 
 /** Text muted **/
+.eamx-text-muted-xs {
+  color: var(--eamx-on-muted);
+  @apply text-xs;
+}
+
 .eamx-text-muted-sm {
   color: var(--eamx-on-muted);
   @apply text-sm;

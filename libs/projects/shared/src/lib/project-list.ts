@@ -66,7 +66,7 @@ export const RIGHT_ARROW = 39;
             <a class="text-medium-strong" [routerLink]="element.slug">
               {{ element.title }}
             </a>
-            <small class="text-muted text-small flex gap-1">
+            <small class="eamx-text-muted-xs flex gap-1">
               {{ t('createdOn') }}
               <eamx-date-time [date]="element.created" />
             </small>

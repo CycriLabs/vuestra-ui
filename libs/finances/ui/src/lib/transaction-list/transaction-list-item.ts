@@ -40,7 +40,7 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
             {{ transaction().description }}
             <br />
             <eamx-date-time
-              class="text-small text-muted"
+              class="eamx-text-muted-xs"
               [date]="transaction().issueDate"
             />
           </div>
