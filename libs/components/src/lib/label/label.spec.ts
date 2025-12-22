@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { LabelComponent } from './label.component';
+import { LabelComponent } from './label';
 
 describe('LabelComponent', () => {
   beforeEach(() => {

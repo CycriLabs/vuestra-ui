@@ -4,16 +4,15 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { LabelComponent } from '@eam-js/components/label';
-import { LabelType } from '@eam-js/components/label/label.component';
+import { LabelComponent, LabelType } from '@eam-js/components/label';
 import { translate } from '@eam-js/core/i18n';
 import { IssuePriority, IssuePriorityMapping } from '@eam-js/projects/api';
 
 const LABEL_TYPE_MAP: Record<IssuePriority, LabelType> = {
   URGENT: 'error',
-  HIGH: 'warn',
+  HIGH: 'warning',
   NORMAL: 'primary',
-  LOW: 'accent',
+  LOW: 'secondary',
 };
 
 @Component({

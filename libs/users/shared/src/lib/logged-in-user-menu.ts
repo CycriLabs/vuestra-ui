@@ -83,10 +83,10 @@ import { truthy } from '@eam-js/utilities/rxjs';
       .logged-in-user-warn .eamx-avatar .avatar {
         background-color: color-mix(
           in srgb,
-          var(--eam-sys-error-container) 60%,
+          var(--eamx-error-container) 60%,
           transparent
         ) !important;
-        color: var(--eam-sys-on-error-container) !important;
+        color: var(--eamx-on-error-container) !important;
       }
     `,
   ],
