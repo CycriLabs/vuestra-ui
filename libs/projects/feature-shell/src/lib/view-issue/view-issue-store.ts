@@ -15,7 +15,9 @@ import { IssueRevisionDto, UpdateIssueDto } from '@eam-js/projects/api';
 import {
   ISSUE_ACTIVITY_KEYS,
   ISSUE_COMMENTS_KEYS,
+  ISSUE_RELATIONSHIPS_KEYS,
   IssueCommentsApiService,
+  IssueRelationshipsApiService,
   IssueRevisionsApiService,
   PROJECT_ISSUES_KEYS,
   ProjectIssuesApiService,
@@ -30,6 +32,9 @@ export class ViewIssueStore {
   private readonly toastService = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
   private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
+  private readonly issueRelationshipsApiService = inject(
+    IssueRelationshipsApiService
+  );
   private readonly issueRevisionsApiService = inject(IssueRevisionsApiService);
   private readonly issueCommentsApiService = inject(IssueCommentsApiService);
 
@@ -69,6 +74,21 @@ export class ViewIssueStore {
         message: `The issue could not be updated: ${error.message}`,
       });
     },
+  }));
+
+  readonly issueRelationshipsQuery = injectQuery(() => ({
+    queryKey: ISSUE_RELATIONSHIPS_KEYS.relationships(
+      this.projectSlug(),
+      this.businessId()
+    ),
+    queryFn: () =>
+      lastValueFrom(
+        this.issueRelationshipsApiService.read(
+          this.projectSlug(),
+          this.businessId()
+        )
+      ),
+    enabled: this.issueQuery.isSuccess(),
   }));
 
   readonly issueActivity = injectQuery(() => ({

@@ -135,6 +135,12 @@
     "milestone": "Milestone",
     "noMilestone": "None",
     "selectMilestone": "Select milestone",
+    "relationships": "Relationships",
+    "noRelationships": "No relationships available",
+    "relationshipTypes": {
+      "BLOCKS": "blocks",
+      "BLOCKED_BY": "is blocked by"
+    },
     "activity": "Activity",
     "comments": "Comments",
     "history": "History",

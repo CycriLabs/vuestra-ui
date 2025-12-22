@@ -15,6 +15,7 @@ import { IssueActivity } from './ui/issue-activity';
 import { IssueDates } from './ui/issue-dates';
 import { IssueDetails } from './ui/issue-details';
 import { IssuePersons } from './ui/issue-persons';
+import { IssueRelationships } from './ui/issue-relationships';
 import { ViewIssueSkeleton } from './ui/view-issue-skeleton';
 import { ViewIssueStore } from './view-issue-store';
 
@@ -33,6 +34,7 @@ import { ViewIssueStore } from './view-issue-store';
     ViewIssueSkeleton,
     IssuePersons,
     IssueDates,
+    IssueRelationships,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
@@ -71,6 +73,8 @@ import { ViewIssueStore } from './view-issue-store';
         <div class="grid grid-cols-12 gap-4">
           <div class="col-span-9 flex flex-col gap-4">
             <issue-details [issue]="issue" (update)="onIssueUpdate($event)" />
+
+            <issue-relationships />
 
             <issue-activity />
           </div>

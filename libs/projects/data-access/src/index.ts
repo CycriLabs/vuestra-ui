@@ -3,6 +3,10 @@ export {
   IssueCommentsApiService,
 } from './lib/issue-comments-api.service';
 export {
+  ISSUE_RELATIONSHIPS_KEYS,
+  IssueRelationshipsApiService,
+} from './lib/issue-relationships-api.service';
+export {
   ISSUE_ACTIVITY_KEYS,
   IssueRevisionsApiService,
 } from './lib/issue-revisions-api.service';

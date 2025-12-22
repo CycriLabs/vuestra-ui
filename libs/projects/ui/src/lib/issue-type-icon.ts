@@ -22,10 +22,15 @@ function deriveIcon(type: IssueType): string {
 @Component({
   selector: 'issue-type-icon',
   imports: [Icon],
-  template: `<eamx-icon [attr.aria-label]="label()" [attr.title]="label()">
-    {{ icon() }}
-  </eamx-icon>`,
+  template: `
+    <eamx-icon [attr.aria-label]="label()" [attr.title]="label()">
+      {{ icon() }}
+    </eamx-icon>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'flex',
+  },
 })
 export class IssueTypeIcon {
   readonly type = input.required<IssueType>();

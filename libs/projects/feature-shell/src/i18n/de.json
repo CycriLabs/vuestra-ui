@@ -135,6 +135,12 @@
     "milestone": "Meilenstein",
     "noMilestone": "Keiner",
     "selectMilestone": "Meilenstein auswählen",
+    "relationships": "Verknüpfungen",
+    "noRelationships": "Keine Verknüpfungen verfügbar",
+    "relationshipTypes": {
+      "BLOCKS": "blockiert",
+      "BLOCKED_BY": "wird blockiert von"
+    },
     "activity": "Aktivität",
     "comments": "Kommentare",
     "history": "Verlauf",
