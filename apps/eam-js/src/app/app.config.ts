@@ -8,14 +8,7 @@ import {
 } from '@angular/core';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
-import {
-  provideRouter,
-  RouterFeatures,
-  TitleStrategy,
-  withViewTransitions,
-} from '@angular/router';
+import { provideRouter, TitleStrategy } from '@angular/router';
 import { provideToast } from '@eam-js/components/toast';
 import { provideAuth } from '@eam-js/core/auth';
 import { AppTitleStrategy, provideCore } from '@eam-js/core/common';
@@ -29,25 +22,11 @@ import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
 import { enUS } from '@eam-js/core/time';
 import { appRoutes } from './app.routes';
 
-// check if the user prefers reduced motion and disable animations accordingly
-const prefersReducedMotion =
-  typeof matchMedia === 'function'
-    ? matchMedia('(prefers-reduced-motion)').matches
-    : false;
-const animationsProvider = prefersReducedMotion
-  ? provideNoopAnimations()
-  : provideAnimationsAsync();
-const routerFeatures: RouterFeatures[] = [];
-if (!prefersReducedMotion) {
-  routerFeatures.push(withViewTransitions());
-}
-
 export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
   return makeEnvironmentProviders([
     { provide: ENVIRONMENT_CONFIG, useValue: config },
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    animationsProvider,
     provideLogging({
       level: config.loggerLevel || LoggingLevel.TRACE,
       details: config.loggerDetails || false,
@@ -83,7 +62,7 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
       loader: I18nLoader,
     }),
     provideToast(),
-    provideRouter(appRoutes, ...routerFeatures),
+    provideRouter(appRoutes),
     { provide: TitleStrategy, useClass: AppTitleStrategy },
     { provide: MAT_DATE_LOCALE, useValue: enUS },
     {
