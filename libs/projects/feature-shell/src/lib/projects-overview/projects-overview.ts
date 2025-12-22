@@ -4,35 +4,39 @@ import {
   computed,
   inject,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { MatDialogModule } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
+import { AutofocusDirective } from '@eam-js/components/autofocus';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
+import { Input } from '@eam-js/components/input';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectList } from '@eam-js/projects/shared';
 import { ProjectsOverviewStore } from './projects-overview-store';
-import { ProjectSearch } from './ui/project-search';
 
 @Component({
   selector: 'project-overview',
   imports: [
+    FormsModule,
     MatDialogModule,
     TranslocoDirective,
     ApiErrorBox,
+    AutofocusDirective,
     Button,
     CardImports,
     EmptyState,
     Icon,
+    Input,
     HeadingActionsPortalComponent,
     SkeletonDirective,
-    ProjectSearch,
     ProjectList,
   ],
   template: `
@@ -40,6 +44,7 @@ import { ProjectSearch } from './ui/project-search';
       <eamx-heading-actions-portal id="projects-shell-title__portal">
         <h1>{{ t('projects') }}</h1>
       </eamx-heading-actions-portal>
+
       <eamx-heading-actions-portal id="projects-shell-actions__portal">
         <button eamx-button (click)="onCreateProject($event)">
           <eamx-icon>create</eamx-icon> {{ t('create') }}
@@ -48,7 +53,13 @@ import { ProjectSearch } from './ui/project-search';
 
       <eamx-card>
         <eamx-card-content>
-          <project-search [(searchValue)]="searchValue" />
+          <input
+            eamxAutofocus
+            eamxInput
+            placeholder="Search for projects..."
+            type="text"
+            [(ngModel)]="searchValue"
+          />
 
           @if (projectsQuery.isLoading()) {
             <div
