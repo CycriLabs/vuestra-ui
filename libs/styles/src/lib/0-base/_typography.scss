@@ -71,19 +71,19 @@ a {
   }
 
   &-success {
-    color: var(--eam-sys-color-success);
+    color: var(--eamx-success);
   }
 
   &-positive {
-    color: var(--eam-sys-color-success);
+    color: var(--eamx-success);
   }
 
   &-red {
-    color: var(--eam-sys-color-error);
+    color: var(--eamx-error);
   }
 
   &-negative {
-    color: var(--eam-sys-color-error);
+    color: var(--eamx-error);
   }
 }
 

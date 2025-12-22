@@ -17,18 +17,18 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="types" title="Types">
-        <div class="d-flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2">
           <eamx-label label="Default Label" type="default" />
           <eamx-label label="Primary Label" type="primary" />
-          <eamx-label label="Accent Label" type="accent" />
-          <eamx-label label="Warn Label" type="warn" />
+          <eamx-label label="Secondary Label" type="secondary" />
           <eamx-label label="Success Label" type="success" />
+          <eamx-label label="Warning Label" type="warning" />
           <eamx-label label="Error Label" type="error" />
         </div>
       </demo-section>
 
       <demo-section id="colors" title="Colors">
-        <div class="d-flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2">
           <eamx-label color="#ff6347" label="Custom Color" />
           <eamx-label color="#4caf50" label="Custom Color" />
           <eamx-label color="#2196f3" label="Custom Color" />
@@ -36,7 +36,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="icons" title="Icons">
-        <div class="d-flex flex-wrap gap-2">
+        <div class="flex flex-wrap gap-2">
           <eamx-label label="Icon Label" prependIcon="health_and_safety" />
           <eamx-label appendIcon="forest" color="#4caf50" label="Icon Label" />
         </div>

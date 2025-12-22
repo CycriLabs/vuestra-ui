@@ -15,6 +15,17 @@
   --eamx-input: oklch(0.922 0 0);
   --eamx-card: oklch(1 0 0);
   --eamx-card-foreground: oklch(0.145 0 0);
+
+  /* Not necessarily to be refined in different themes */
+  --eamx-success: #14532d;
+  --eamx-on-success-container: #14532d;
+  --eamx-success-container: #86efac;
+  --eamx-warning: #666600;
+  --eamx-on-warning-container: #666600;
+  --eamx-warning-container: #ffff62;
+  --eamx-error: #dd0031;
+  --eamx-on-error-container: #dd0031;
+  --eamx-error-container: #ffcdd8;
 }
 
 .dark {

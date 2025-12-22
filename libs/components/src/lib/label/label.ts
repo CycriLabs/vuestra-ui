@@ -4,32 +4,59 @@ import {
   computed,
   input,
 } from '@angular/core';
+import { cva } from '../core';
 import { Icon } from '../icon';
+
+export const labelVariants = cva(
+  'font-semibold rounded-sm whitespace-nowrap py-1 px-2 text-xs',
+  {
+    variants: {
+      type: {
+        default: 'bg-background text-foreground',
+        primary: 'bg-primary text-on-primary',
+        secondary: 'bg-secondary text-on-secondary',
+        success: 'bg-success-container text-on-success-container',
+        warning: 'bg-warning-container text-on-warning-container',
+        error: 'bg-error-container text-on-error-container',
+        none: 'text-inherit',
+      },
+      icon: {
+        true: 'inline-flex items-center gap-1',
+        false: '',
+      },
+    },
+    defaultVariants: {
+      type: 'default',
+      icon: false,
+    },
+  }
+);
 
 export type LabelType =
   | 'default'
   | 'primary'
-  | 'accent'
-  | 'warn'
+  | 'secondary'
   | 'success'
+  | 'warning'
   | 'error';
 
 @Component({
   selector: 'eamx-label',
   imports: [Icon],
   template: `
-    <span [class]="classes()" [style]="styles()">
-      @if (prependIcon()) {
-        <eamx-icon size="s">{{ prependIcon() }}</eamx-icon>
-      }
-      {{ label() }}
-      @if (appendIcon()) {
-        <eamx-icon size="s">{{ appendIcon() }}</eamx-icon>
-      }
-    </span>
+    @if (prependIcon()) {
+      <eamx-icon size="s">{{ prependIcon() }}</eamx-icon>
+    }
+    {{ label() }}
+    @if (appendIcon()) {
+      <eamx-icon size="s">{{ appendIcon() }}</eamx-icon>
+    }
   `,
-  styleUrls: ['./label.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[class]': 'computedClass()',
+    '[style]': 'styles()',
+  },
 })
 export class LabelComponent {
   /**
@@ -60,18 +87,9 @@ export class LabelComponent {
     () => !!this.prependIcon() || !!this.appendIcon()
   );
 
-  protected readonly classes = computed(() => ({
-    'eamx-label': true,
-    'inline-block': !this.hasIcon(),
-    'inline-flex': this.hasIcon(),
-    'items-center': this.hasIcon(),
-    'gap-1': this.hasIcon(),
-    'py-1': true,
-    'px-2': true,
-    'rounded-2': true,
-    'text-small-strong': true,
-    [this.type()]: !this.color(),
-  }));
+  protected readonly computedClass = computed(() =>
+    labelVariants({ type: this.type(), icon: this.hasIcon() })
+  );
 
   protected readonly styles = computed(() =>
     this.color()

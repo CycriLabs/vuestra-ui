@@ -7,16 +7,15 @@ import {
   signal,
 } from '@angular/core';
 import { ClickOutside } from '@eam-js/components/click-outside';
-import { LabelComponent } from '@eam-js/components/label';
-import { LabelType } from '@eam-js/components/label/label.component';
+import { LabelComponent, LabelType } from '@eam-js/components/label';
 import { translate } from '@eam-js/core/i18n';
 import { IssuePriority, IssuePriorityMapping } from '@eam-js/projects/api';
 
 const LABEL_TYPE_MAP: Record<IssuePriority, LabelType> = {
   URGENT: 'error',
-  HIGH: 'warn',
+  HIGH: 'warning',
   NORMAL: 'primary',
-  LOW: 'accent',
+  LOW: 'secondary',
 };
 
 const PRIORITY_OPTIONS: IssuePriority[] = ['URGENT', 'HIGH', 'NORMAL', 'LOW'];
@@ -50,7 +49,7 @@ const DEFAULT_LABEL_TYPE: LabelType = 'default';
           (clickOutside)="selectMode.set(false)"
         >
           <div
-            class="bg-card flex min-w-[120px] flex-col gap-1 rounded-lg border p-2 shadow-lg"
+            class="bg-card flex min-w-30 flex-col gap-1 rounded-lg border p-2 shadow-lg"
           >
             @for (priorityOption of priorityOptions; track priorityOption) {
               <button
@@ -66,6 +65,7 @@ const DEFAULT_LABEL_TYPE: LabelType = 'default';
                 "
               >
                 <eamx-label
+                  class="block w-full"
                   [label]="getPriorityLabel(priorityOption)"
                   [type]="getPriorityType(priorityOption)"
                 />

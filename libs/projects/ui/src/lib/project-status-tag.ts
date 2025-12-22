@@ -10,8 +10,8 @@ import { ProjectState, ProjectStateMapping } from '@eam-js/projects/api';
 
 const COLOR_MAPPING: Record<ProjectState, LabelType> = {
   ACTIVE: 'success',
-  INACTIVE: 'warn',
-  ARCHIVED: 'accent',
+  INACTIVE: 'warning',
+  ARCHIVED: 'secondary',
   UNKNOWN: 'error',
 };
 
