@@ -7,6 +7,10 @@ export type {
 } from './lib/create-project';
 export type { IssueDto } from './lib/issue';
 export { IssuePriorityMapping, type IssuePriority } from './lib/issue-priority';
+export {
+  type IssueRelationshipDto,
+  type IssueRelationshipType,
+} from './lib/issue-relationship';
 export type { IssueRevisionDto } from './lib/issue-revision';
 export { IssueTypeMapping, type IssueType } from './lib/issue-type';
 export { IssuesApi } from './lib/issues-api';

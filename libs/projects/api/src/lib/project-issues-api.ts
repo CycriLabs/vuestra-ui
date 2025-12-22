@@ -26,6 +26,8 @@ export class ProjectIssuesApi extends ApiUrlBuilder {
         this.query().path(projectSlug, 'issues').build(),
       projectIssues: (projectSlug: string, businessId: string) =>
         this.query().path(projectSlug, 'issues', businessId).build(),
+      relationships: (projectSlug: string, businessId: string) =>
+        this.query().build(`${projectSlug}/issues/${businessId}/relationships`),
       revisions: (projectSlug: string, businessId: string) =>
         this.query().build(`${projectSlug}/issues/${businessId}/revisions`),
       comments: (projectSlug: string, businessId: string) =>

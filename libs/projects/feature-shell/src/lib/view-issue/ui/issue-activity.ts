@@ -24,7 +24,7 @@ import { ViewIssueStore } from '../view-issue-store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <h3>{{ t('activity') }}</h3>
+      <h3 class="text-xl font-bold">{{ t('activity') }}</h3>
 
       <mat-tab-group mat-align-tabs="start" mat-stretch-tabs="false">
         <mat-tab [label]="t('comments')">
