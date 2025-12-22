@@ -21,7 +21,7 @@ const ISSUE_TYPES: IssueType[] = ['EPIC', 'STORY', 'FEATURE', 'BUG'];
         class="flex cursor-pointer items-center gap-1"
         role="button"
         tabindex="0"
-        [attr.aria-label]="'Select issue type'"
+        [attr.aria-label]="selectAriaLabel"
         (click)="onSelectMode()"
         (keydown.enter)="onSelectMode()"
         (keydown.space)="onSelectMode()"
@@ -33,7 +33,7 @@ const ISSUE_TYPES: IssueType[] = ['EPIC', 'STORY', 'FEATURE', 'BUG'];
       <div
         class="rounded-md border border-gray-300 bg-white p-2 shadow-lg dark:border-gray-700 dark:bg-gray-800"
         role="listbox"
-        [attr.aria-label]="'Issue type options'"
+        [attr.aria-label]="optionsAriaLabel"
         (clickOutside)="selectMode.set(false)"
       >
         @for (issueType of issueTypes; track issueType) {
@@ -64,6 +64,8 @@ export class IssueTypePicker {
 
   protected readonly selectMode = signal(false);
   protected readonly issueTypes = ISSUE_TYPES;
+  protected readonly selectAriaLabel = translate('Select issue type');
+  protected readonly optionsAriaLabel = translate('Issue type options');
 
   protected getTypeLabel(type: IssueType): string {
     return translate(IssueTypeMapping[type]);
@@ -71,7 +73,6 @@ export class IssueTypePicker {
 
   onSelectMode() {
     this.selectMode.set(true);
-    return false;
   }
 
   onSelect(issueType: IssueType) {
