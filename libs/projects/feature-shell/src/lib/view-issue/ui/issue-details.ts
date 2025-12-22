@@ -13,11 +13,13 @@ import { CardImports } from '@eam-js/components/card';
 import { InteractiveEditor } from '@eam-js/components/text-editor';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import {
+  IssuePriority,
   IssueDto,
   IssueTypeMapping,
   UpdateIssueDto,
 } from '@eam-js/projects/api';
-import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
+import { IssuePriorityPicker } from '@eam-js/projects/shared';
+import { IssueTypeIcon } from '@eam-js/projects/ui';
 
 @Component({
   selector: 'issue-details',
@@ -27,7 +29,7 @@ import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
     AttributeListComponent,
     CardImports,
     InteractiveEditor,
-    IssuePriorityTag,
+    IssuePriorityPicker,
     IssueTypeIcon,
   ],
   template: `
@@ -40,7 +42,10 @@ import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
         <eamx-card-content>
           <eamx-attribute-list class="w-1/2">
             <eamx-attribute [key]="t('priority')">
-              <issue-priority-tag [priority]="issue().priority" />
+              <issue-priority-picker
+                [priority]="issue().priority"
+                (selected)="onPriorityUpdate($event)"
+              />
             </eamx-attribute>
 
             <eamx-attribute [key]="t('type')">
@@ -73,5 +78,9 @@ export class IssueDetails {
 
   onDescriptionUpdate(description: string) {
     this.update.emit({ description });
+  }
+
+  onPriorityUpdate(priority: IssuePriority) {
+    this.update.emit({ priority });
   }
 }
