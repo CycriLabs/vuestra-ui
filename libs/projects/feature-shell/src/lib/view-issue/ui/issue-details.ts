@@ -13,13 +13,13 @@ import { CardImports } from '@eam-js/components/card';
 import { InteractiveEditor } from '@eam-js/components/text-editor';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import {
-  IssuePriority,
   IssueDto,
+  IssuePriority,
+  IssueType,
   IssueTypeMapping,
   UpdateIssueDto,
 } from '@eam-js/projects/api';
-import { IssuePriorityPicker } from '@eam-js/projects/shared';
-import { IssueTypeIcon } from '@eam-js/projects/ui';
+import { IssuePriorityPicker, IssueTypePicker } from '@eam-js/projects/shared';
 
 @Component({
   selector: 'issue-details',
@@ -30,7 +30,7 @@ import { IssueTypeIcon } from '@eam-js/projects/ui';
     CardImports,
     InteractiveEditor,
     IssuePriorityPicker,
-    IssueTypeIcon,
+    IssueTypePicker,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
@@ -49,9 +49,10 @@ import { IssueTypeIcon } from '@eam-js/projects/ui';
             </eamx-attribute>
 
             <eamx-attribute [key]="t('type')">
-              <span>
-                <issue-type-icon [type]="issue().type" />
-              </span>
+              <issue-type-picker
+                [type]="issue().type"
+                (selected)="onTypeUpdate($event)"
+              />
             </eamx-attribute>
 
             <eamx-attribute [key]="t('title')">
@@ -82,5 +83,9 @@ export class IssueDetails {
 
   onPriorityUpdate(priority: IssuePriority) {
     this.update.emit({ priority });
+  }
+
+  onTypeUpdate(type: IssueType) {
+    this.update.emit({ type });
   }
 }
