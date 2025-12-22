@@ -25,7 +25,7 @@ import { ProjectIssue } from './project-issue';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewProject'">
-      <h4>{{ t('recentIssues') }}</h4>
+      <h4 class="text-xl font-semibold">{{ t('recentIssues') }}</h4>
 
       @for (issue of issues().data; track issue.businessId) {
         <project-issue [issue]="issue" />
@@ -54,6 +54,9 @@ import { ProjectIssue } from './project-issue';
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    class: 'flex flex-col gap-2',
+  },
 })
 export class ProjectIssues {
   readonly issues = input.required<CollectionDto<IssueDto>>();

@@ -8,7 +8,7 @@ import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
   selector: 'simple-issue-list',
   imports: [RouterLink, PersonAvatarLazy, IssueTypeIcon, IssuePriorityTag],
   template: `
-    <ul class="flex flex-col border">
+    <ul class="flex flex-col rounded-xl border">
       @for (issue of issues(); track issue.businessId) {
         <a
           class="flex items-center gap-3 border-b p-2 last:border-0"
