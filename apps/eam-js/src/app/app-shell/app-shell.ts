@@ -102,9 +102,28 @@ const sideBySideWidth = 992;
   `,
   styles: [
     `
+      .app-toolbar.mat-toolbar {
+        color: var(--eamx-primary);
+        background: var(--eamx-secondary);
+        box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.3);
+        position: fixed;
+        top: 0;
+        right: 0;
+        left: 0;
+        padding: 0 16px 0 0;
+        z-index: 10;
+      }
+
       .app-sidenav-container mat-sidenav {
         --mat-sidenav-container-shape: 0px;
         width: 260px;
+      }
+
+      .mat-sidenav.app-sidenav {
+        box-shadow:
+          0 2px 2px 0 rgba(0, 0, 0, 0.14),
+          0 3px 1px -2px rgba(0, 0, 0, 0.2),
+          0 1px 5px 0 rgba(0, 0, 0, 0.12);
       }
 
       .app-sidenav-container .mat-sidenav-content {

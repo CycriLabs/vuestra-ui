@@ -31,7 +31,7 @@ export interface AttachReceiptDialogData {
 
       <eamx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
 
-      <div class="form--button-container">
+      <div class="flex justify-end gap-2">
         <button
           eamx-button
           type="button"

@@ -37,10 +37,10 @@ export const isApple =
   styles: [
     `
       button {
-        color: var(--mat-sys-on-background);
+        color: var(--eamx-foreground);
         cursor: pointer;
         font-size: 14px;
-        background-color: var(--mat-sys-primary-container);
+        background-color: var(--eamx-secondary);
         box-shadow: var(--mat-sys-level2);
         min-width: 250px;
       }
