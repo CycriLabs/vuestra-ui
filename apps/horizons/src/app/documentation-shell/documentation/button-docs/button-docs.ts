@@ -1,13 +1,19 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Field, form } from '@angular/forms/signals';
 import { Button, type ButtonVariants } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
-import { map } from 'rxjs';
+import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { DemoComponents } from '../../../../components/demo-components';
 
+interface ButtonOptions {
+  variant: NonNullable<ButtonVariants['variant']>;
+  size: NonNullable<ButtonVariants['size']>;
+  disabled: boolean;
+  loading: boolean;
+}
+
 @Component({
-  imports: [ReactiveFormsModule, Button, Icon, DemoComponents],
+  imports: [Field, DemoComponents, Button, Icon, LoadingButtonDirective],
   template: `
     <demo-container>
       <demo-title>Button Component</demo-title>
@@ -91,21 +97,26 @@ import { DemoComponents } from '../../../../components/demo-components';
         </div>
       </demo-section>
 
+      <demo-section id="loading-state" title="Loading State">
+        <button eamxButton [loading]="true">Submit</button>
+      </demo-section>
+
       <demo-section id="kitchen-sink" title="Kitchen Sink">
         <button
           eamxButton
-          [disabled]="disabled()"
-          [size]="size()"
-          [variant]="variant()"
+          [disabled]="optionsModel().disabled"
+          [loading]="optionsModel().loading"
+          [size]="optionsModel().size"
+          [variant]="optionsModel().variant"
         >
           Default
         </button>
 
         <ng-template demo-controls>
-          <form [formGroup]="options">
+          <form>
             <label>
               Variant:
-              <select formControlName="variant">
+              <select [field]="options.variant">
                 <option value="default">Default</option>
                 <option value="destructive">Destructive</option>
                 <option value="secondary">Secondary</option>
@@ -116,7 +127,7 @@ import { DemoComponents } from '../../../../components/demo-components';
 
             <label>
               Size:
-              <select formControlName="size">
+              <select [field]="options.size">
                 <option value="sm">Small</option>
                 <option value="default">Default</option>
                 <option value="lg">Large</option>
@@ -125,7 +136,12 @@ import { DemoComponents } from '../../../../components/demo-components';
 
             <label>
               Disabled:
-              <input formControlName="disabled" type="checkbox" />
+              <input type="checkbox" [field]="options.disabled" />
+            </label>
+
+            <label>
+              Loading:
+              <input type="checkbox" [field]="options.loading" />
             </label>
           </form>
         </ng-template>
@@ -149,30 +165,11 @@ import { DemoComponents } from '../../../../components/demo-components';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonDocs {
-  private readonly variantControl = new FormControl<ButtonVariants['variant']>(
-    'default'
-  );
-  private readonly sizeControl = new FormControl<ButtonVariants['size']>(
-    'default'
-  );
-  private readonly disabledControl = new FormControl(false);
-
-  protected readonly options = inject(FormBuilder).group({
-    variant: this.variantControl,
-    size: this.sizeControl,
-    disabled: this.disabledControl,
+  readonly optionsModel = signal<ButtonOptions>({
+    variant: 'default',
+    size: 'default',
+    disabled: false,
+    loading: false,
   });
-
-  protected readonly variant = toSignal(
-    this.variantControl.valueChanges.pipe(map(v => v ?? 'default')),
-    { initialValue: 'default' }
-  );
-  protected readonly size = toSignal(
-    this.sizeControl.valueChanges.pipe(map(v => v || 'default')),
-    { initialValue: 'default' }
-  );
-  protected readonly disabled = toSignal(
-    this.disabledControl.valueChanges.pipe(map(v => v || false)),
-    { initialValue: false }
-  );
+  readonly options = form(this.optionsModel);
 }
