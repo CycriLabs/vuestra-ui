@@ -71,7 +71,7 @@ import { CategoriesStore } from '../categories.store';
     <ng-container *transloco="let t; prefix: 'finances'">
       <div class="flex flex-col gap-3 p-3">
         <div class="flex items-center gap-3">
-          <span class="text-primary text-medium-strong uppercase">
+          <span class="text-primary eamx-text-sm eamx-text-bold uppercase">
             {{ t('sec-transactions.details') }}
           </span>
 
@@ -162,7 +162,7 @@ import { CategoriesStore } from '../categories.store';
         </mat-form-field>
 
         <div class="flex items-center gap-3">
-          <span class="text-primary text-medium-strong uppercase">
+          <span class="text-primary eamx-text-sm eamx-text-bold uppercase">
             {{ t('sec-transactions.items') }}
           </span>
 
@@ -200,7 +200,7 @@ import { CategoriesStore } from '../categories.store';
         }
 
         <div class="flex items-center gap-3">
-          <span class="text-primary text-medium-strong uppercase">
+          <span class="text-primary eamx-text-sm eamx-text-bold uppercase">
             {{ t('sec-transactions.attachments') }}
           </span>
 
@@ -230,7 +230,7 @@ import { CategoriesStore } from '../categories.store';
                 (keyup.enter)="download(attachment.id)"
               >
                 <eamx-icon>attach_file</eamx-icon>
-                <span class="text-small">{{ attachment.displayName }}</span>
+                <span class="eamx-text-xs">{{ attachment.displayName }}</span>
               </div>
             }
           </div>

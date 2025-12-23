@@ -1,13 +1,9 @@
 /** Headings **/
 .eamx-h1 {
-  @apply text-8xl;
-}
-
-.eamx-h2 {
   @apply text-7xl;
 }
 
-.eamx-h3 {
+.eamx-h2 {
   @apply text-6xl;
 }
 
@@ -28,6 +24,10 @@
 }
 
 /** Sizing **/
+.eamx-text-xs {
+  @apply text-xs;
+}
+
 .eamx-text-sm {
   @apply text-sm;
 }

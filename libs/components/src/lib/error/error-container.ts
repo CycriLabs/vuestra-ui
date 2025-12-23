@@ -45,7 +45,7 @@ import { Icon } from '../icon';
         </span>
       </div>
 
-      <p class="text-strong">{{ error().message }}</p>
+      <p class="eamx-text-bold">{{ error().message }}</p>
 
       <!-- prettier-ignore -->
       <pre class="bg-black text-white text-surface-200 p-4 rounded-md overflow-x-auto text-sm">{{ error().error.stack }}</pre>

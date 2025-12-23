@@ -26,7 +26,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           [routerLink]="['/finances']"
         >
           <eamx-icon>chevron_left</eamx-icon>
-          <span class="mat-body-strong">{{ t('back') }}</span>
+          <span class="eamx-text-base eamx-text-bold">{{ t('back') }}</span>
         </div>
         <eamx-kbd size="sm">ESC</eamx-kbd>
       </div>
@@ -34,7 +34,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
       <section>
         <mat-list>
           <div class="flex items-center gap-2" mat-subheader>
-            <span class="text-small-strong uppercase">
+            <span class="eamx-text-xs eamx-text-semibold uppercase">
               {{ t('accounts') }}
             </span>
             <div class="divider h-px w-full"></div>
@@ -55,7 +55,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           </mat-list-item>
 
           <div class="flex items-center gap-2" mat-subheader>
-            <span class="text-small-strong uppercase">
+            <span class="eamx-text-xs eamx-text-semibold uppercase">
               {{ t('transactions') }}
             </span>
             <div class="divider h-px w-full"></div>

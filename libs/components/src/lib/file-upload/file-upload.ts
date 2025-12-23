@@ -41,7 +41,7 @@ export function humanReadableFileSize(
       [image]="previewUrl()"
     />
     <div class="flex flex-col">
-      <span class="text-medium-strong"
+      <span class="eamx-text-sm eamx-text-bold"
         >{{ file().name }} ({{ fileSize() }})</span
       >
       <span class="eamx-text-muted-xs">{{ file().type }}</span>

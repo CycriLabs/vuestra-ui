@@ -33,7 +33,7 @@ import { Search } from './search.service';
       <eamx-icon>{{ result().type }}</eamx-icon>
 
       <div class="flex flex-col">
-        <span class="mat-body-strong mat-text-primary">
+        <span class="eamx-text-base eamx-text-bold text-primary">
           {{ t(result().title) }}
         </span>
         <span class="eamx-text-muted-xs">
@@ -134,7 +134,7 @@ export class SearchItem {
                       d="M15.5 4.8c2 3 1.7 7-1 9.7h0l4.3 4.3-4.3-4.3a7.8 7.8 0 01-9.8 1m-2.2-2.2A7.8 7.8 0 0113.2 2.4M2 18L18 2"
                     />
                   </svg>
-                  <h2 class="mat-h2 mat-text-default">
+                  <h2 class="eamx-h5 text-on-muted">
                     No results for <strong>“{{ searchQuery() }}“</strong>.
                   </h2>
                 </div>

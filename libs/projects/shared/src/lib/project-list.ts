@@ -63,7 +63,7 @@ export const RIGHT_ARROW = 39;
           <th *matHeaderCellDef mat-header-cell>{{ t('title') }}</th>
 
           <td *matCellDef="let element" mat-cell>
-            <a class="text-medium-strong" [routerLink]="element.slug">
+            <a class="eamx-text-sm eamx-text-bold" [routerLink]="element.slug">
               {{ element.title }}
             </a>
             <small class="eamx-text-muted-xs flex gap-1">

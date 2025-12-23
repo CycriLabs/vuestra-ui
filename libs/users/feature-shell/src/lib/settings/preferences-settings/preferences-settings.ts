@@ -25,7 +25,7 @@ import { translate, TranslocoDirective } from '@eam-js/core/i18n';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secPreferences'">
-      <h2 class="mat-h2 m-0">
+      <h2 class="eamx-h5">
         {{ t('languageAndRegion') }}
       </h2>
 

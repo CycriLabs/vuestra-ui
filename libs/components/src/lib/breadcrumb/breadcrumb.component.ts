@@ -25,7 +25,7 @@ interface Breadcrumb {
   imports: [RouterLink, TranslocoDirective],
   template: `
     <ng-container *transloco="let t">
-      <ol class="eamx-breadcrumb mat-caption">
+      <ol class="eamx-breadcrumb eamx-text-xs">
         @for (breadcrumb of breadcrumbs(); track $index) {
           <li
             class="eamx-breadcrumb-item"

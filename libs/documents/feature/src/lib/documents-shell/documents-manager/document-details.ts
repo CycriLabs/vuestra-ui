@@ -16,7 +16,7 @@ import { DocumentViewer } from './document-viewer';
   imports: [MatTabsModule, TranslocoDirective, Button, Icon, DocumentViewer],
   template: `
     <ng-container *transloco="let t; prefix: 'documents.sec-manager'">
-      <div class="mat-text-primary mb-2 flex items-center gap-2">
+      <div class="text-primary mb-2 flex items-center gap-2">
         <div class="flex flex-col gap-2 p-4">
           <h2>{{ document().displayName }}</h2>
         </div>

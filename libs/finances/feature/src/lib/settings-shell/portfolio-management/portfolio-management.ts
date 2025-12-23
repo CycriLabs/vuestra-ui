@@ -81,7 +81,9 @@ import {
                   </div>
 
                   <div class="flex grow flex-col">
-                    <span class="mat-body-strong">{{ entity.name }}</span>
+                    <span class="eamx-text-base eamx-text-bold">{{
+                      entity.name
+                    }}</span>
                     <span>{{ entity.description || '&nbsp;' }}</span>
                   </div>
 

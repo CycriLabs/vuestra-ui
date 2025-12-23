@@ -20,7 +20,7 @@ import { PublicProfileForm } from './ui/public-profile-form';
   imports: [Divider, TranslocoDirective, PublicProfileForm, AvatarUpload],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
-      <h2 class="mat-h2 m-0">
+      <h2 class="eamx-h5">
         {{ t('publicProfile') }}
       </h2>
 

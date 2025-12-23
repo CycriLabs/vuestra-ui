@@ -18,13 +18,11 @@ import { NavigationNode } from '../models';
   template: `
     <ng-container *transloco="let t">
       @if (node().type === 'divider') {
-        <div
-          class="nav-menu-item mat-text-primary flex! items-center gap-2 pr-2"
-        >
+        <div class="nav-menu-item text-primary flex! items-center gap-2 pr-2">
           @if (node().icon) {
             <eamx-icon>{{ node().icon }}</eamx-icon>
           }
-          <span class="text-small-strong uppercase">
+          <span class="eamx-text-xs eamx-text-semibold uppercase">
             {{ t(node().title!) }}
           </span>
           <div class="divider h-px grow"></div>

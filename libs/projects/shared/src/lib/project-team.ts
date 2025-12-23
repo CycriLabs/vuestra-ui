@@ -42,7 +42,7 @@ import { lastValueFrom } from 'rxjs';
       <eamx-avatar-group>
         @for (member of teamQuery.data().data; track member.id) {
           <eamx-avatar
-            class="mat-text-primary cursor-pointer"
+            class="text-primary cursor-pointer"
             shape="circle"
             shortLabel="true"
             [eamxPopoverTriggerData]="{ member }"

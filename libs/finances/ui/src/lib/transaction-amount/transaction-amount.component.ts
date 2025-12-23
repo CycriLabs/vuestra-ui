@@ -22,7 +22,7 @@ export class TransactionAmountComponent {
   readonly currency = input<string>('€');
 
   protected readonly trendClass = computed(() =>
-    this.transaction().amount > 0 ? 'mat-text-positive' : 'mat-text-negative'
+    this.transaction().amount > 0 ? 'text-success' : 'text-error'
   );
   protected readonly trendIcon = computed(() =>
     this.transaction().amount > 0 ? 'arrow_upwards' : 'arrow_downwards'
