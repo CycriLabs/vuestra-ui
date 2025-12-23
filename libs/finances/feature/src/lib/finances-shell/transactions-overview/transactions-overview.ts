@@ -70,7 +70,7 @@ import { TransactionsStore } from './transactions.store';
       />
 
       <eamx-card>
-        <eamx-card-content class="flex flex-col">
+        <eamx-card-content class="flex flex-col gap-4">
           @if (transactionsError()) {
             <eamx-notification-box type="error">
               {{ transactionsError() }}
