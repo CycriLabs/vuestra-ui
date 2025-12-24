@@ -1,12 +1,14 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Field, form } from '@angular/forms/signals';
 import { Stat, StatActions, Stats } from '@eam-js/components/stat';
-import { map } from 'rxjs';
 import { DemoComponents } from '../../../../components/demo-components';
 
+interface StatOptions {
+  direction: 'horizontal' | 'vertical';
+}
+
 @Component({
-  imports: [ReactiveFormsModule, DemoComponents, Stats, Stat, StatActions],
+  imports: [Field, DemoComponents, Stats, Stat, StatActions],
   template: `
     <demo-container>
       <demo-title>Stat Component</demo-title>
@@ -33,7 +35,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="stats" title="Stats">
-        <eamx-stats [direction]="direction()">
+        <eamx-stats [direction]="optionsModel().direction">
           <eamx-stat
             description="Stable"
             label="Label 1"
@@ -55,10 +57,10 @@ import { DemoComponents } from '../../../../components/demo-components';
         </eamx-stats>
 
         <ng-template demo-controls>
-          <form [formGroup]="options">
+          <form>
             <label>
               Direction:
-              <select formControlName="direction">
+              <select [field]="optionsForm.direction">
                 <option value="horizontal">Horizontal</option>
                 <option value="vertical">Vertical</option>
               </select>
@@ -83,16 +85,8 @@ import { DemoComponents } from '../../../../components/demo-components';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatDocs {
-  private readonly directionControl = new FormControl<
-    'horizontal' | 'vertical'
-  >('horizontal');
-
-  protected readonly options = inject(FormBuilder).group({
-    direction: this.directionControl,
+  readonly optionsModel = signal<StatOptions>({
+    direction: 'horizontal',
   });
-
-  protected readonly direction = toSignal(
-    this.directionControl.valueChanges.pipe(map(v => v || 'horizontal')),
-    { initialValue: 'horizontal' }
-  );
+  readonly optionsForm = form(this.optionsModel);
 }

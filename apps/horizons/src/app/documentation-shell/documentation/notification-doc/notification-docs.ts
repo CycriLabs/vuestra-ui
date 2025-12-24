@@ -1,16 +1,19 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Field, form } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import {
   NotificationBox,
   NotificationType,
 } from '@eam-js/components/notification';
-import { map } from 'rxjs';
 import { DemoComponents } from '../../../../components/demo-components';
 
+interface NotificationOptions {
+  type: NotificationType;
+  message: string;
+}
+
 @Component({
-  imports: [ReactiveFormsModule, DemoComponents, NotificationBox, Button],
+  imports: [Field, DemoComponents, NotificationBox, Button],
   template: `
     <demo-container>
       <demo-title>Notification Box Component</demo-title>
@@ -76,15 +79,15 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="playground" title="Playground">
-        <eamx-notification-box [type]="type()">
-          {{ message() }}
+        <eamx-notification-box [type]="optionsModel().type">
+          {{ optionsModel().message }}
         </eamx-notification-box>
 
         <ng-template demo-controls>
-          <form class="flex flex-col gap-3" [formGroup]="options">
+          <form class="flex flex-col gap-3">
             <label>
               Type:
-              <select formControlName="type">
+              <select [field]="options.type">
                 <option value="info">Info</option>
                 <option value="success">Success</option>
                 <option value="warning">Warning</option>
@@ -94,7 +97,7 @@ import { DemoComponents } from '../../../../components/demo-components';
 
             <label>
               Message:
-              <input formControlName="message" type="text" />
+              <input type="text" [field]="options.message" />
             </label>
           </form>
         </ng-template>
@@ -117,27 +120,9 @@ import { DemoComponents } from '../../../../components/demo-components';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotificationDocs {
-  private readonly typeControl = new FormControl<NotificationType>('info');
-  private readonly messageControl = new FormControl<string>(
-    'This is a notification message.'
-  );
-
-  protected readonly options = inject(FormBuilder).group({
-    type: this.typeControl,
-    message: this.messageControl,
+  readonly optionsModel = signal<NotificationOptions>({
+    type: 'info',
+    message: 'This is a notification message.',
   });
-
-  protected readonly type = toSignal(
-    this.typeControl.valueChanges.pipe(map(v => v ?? 'info')),
-    { initialValue: 'info' }
-  );
-
-  protected readonly message = toSignal(
-    this.messageControl.valueChanges.pipe(
-      map(v =>
-        v && v.trim().length > 0 ? v : 'This is a notification message.'
-      )
-    ),
-    { initialValue: 'This is a notification message.' }
-  );
+  readonly options = form(this.optionsModel);
 }

@@ -1,12 +1,18 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Field, form, max, min } from '@angular/forms/signals';
 import { Divider } from '@eam-js/components/divider';
-import { map } from 'rxjs';
 import { DemoComponents } from '../../../../components/demo-components';
 
+interface DividerOptions {
+  inset: boolean;
+  vertical: boolean;
+  thickness: number;
+  opacity: number;
+  color: string;
+}
+
 @Component({
-  imports: [ReactiveFormsModule, DemoComponents, Divider],
+  imports: [Field, DemoComponents, Divider],
   template: `
     <demo-container>
       <demo-title>Divider Component</demo-title>
@@ -18,48 +24,37 @@ import { DemoComponents } from '../../../../components/demo-components';
       <demo-section id="basic-usage" title="Basic Usage">
         <eamx-divider
           length="100px"
-          [color]="color()"
-          [inset]="inset()"
-          [opacity]="opacity()"
-          [thickness]="thickness()"
-          [vertical]="vertical()"
+          [color]="optionsModel().color"
+          [inset]="optionsModel().inset"
+          [opacity]="optionsModel().opacity"
+          [thickness]="optionsModel().thickness"
+          [vertical]="optionsModel().vertical"
         />
 
         <ng-template demo-controls>
-          <form [formGroup]="options">
+          <form>
             <label>
               Inset:
-              <input formControlName="inset" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.inset" />
             </label>
             <label>
               Vertical:
-              <input formControlName="vertical" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.vertical" />
             </label>
             <label>
               Thickness:
-              <input
-                formControlName="thickness"
-                max="10"
-                min="1"
-                type="range"
-              />
+              <input type="range" [field]="optionsForm.thickness" />
             </label>
             <label>
               Opacity:
-              <input
-                formControlName="opacity"
-                max="1"
-                min="0"
-                step="0.1"
-                type="range"
-              />
+              <input step="0.1" type="range" [field]="optionsForm.opacity" />
             </label>
             <label>
               Color:
               <input
-                formControlName="color"
                 placeholder="e.g. red"
                 type="text"
+                [field]="optionsForm.color"
               />
             </label>
           </form>
@@ -97,32 +92,25 @@ import { DemoComponents } from '../../../../components/demo-components';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DividerDocs {
-  protected readonly options = inject(FormBuilder).group({
-    inset: [false],
-    vertical: [false],
-    thickness: [1],
-    opacity: [1],
-    color: [''],
+  readonly optionsModel = signal<DividerOptions>({
+    inset: false,
+    vertical: false,
+    thickness: 1,
+    opacity: 1,
+    color: '',
   });
-
-  protected readonly inset = toSignal(
-    this.options.controls.inset.valueChanges.pipe(map(v => v || false)),
-    { initialValue: false }
-  );
-  protected readonly vertical = toSignal(
-    this.options.controls.vertical.valueChanges.pipe(map(v => v || false)),
-    { initialValue: false }
-  );
-  protected readonly thickness = toSignal(
-    this.options.controls.thickness.valueChanges.pipe(map(v => v || 1)),
-    { initialValue: 1 }
-  );
-  protected readonly opacity = toSignal(
-    this.options.controls.opacity.valueChanges.pipe(map(v => v || 1)),
-    { initialValue: 1 }
-  );
-  protected readonly color = toSignal(
-    this.options.controls.color.valueChanges.pipe(map(v => v || '')),
-    { initialValue: '' }
-  );
+  readonly optionsForm = form(this.optionsModel, schemaPath => {
+    min(schemaPath.thickness, 1, {
+      message: 'The thickness must be at least 1',
+    });
+    max(schemaPath.thickness, 10, {
+      message: 'The thickness cannot be more than 10',
+    });
+    min(schemaPath.opacity, 0, {
+      message: 'The opacity must be at least 0',
+    });
+    max(schemaPath.opacity, 1, {
+      message: 'The opacity cannot be more than 1',
+    });
+  });
 }

@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -70,11 +71,11 @@ import {
 })
 export class Divider {
   readonly color = input<string>();
-  readonly inset = input<boolean>(false);
+  readonly inset = input(false, { transform: booleanAttribute });
   readonly length = input<string | number>();
   readonly opacity = input<string | number>(1);
   readonly thickness = input<string | number>(1);
-  readonly vertical = input<boolean>(false);
+  readonly vertical = input(false, { transform: booleanAttribute });
   readonly role = input<string>('separator');
 
   // Computed properties for styling and classes
@@ -111,7 +112,7 @@ export class Divider {
 
     const color = this.color();
     if (color) {
-      styles['color'] = color;
+      styles['border-color'] = color;
     }
 
     const length = this.length();
