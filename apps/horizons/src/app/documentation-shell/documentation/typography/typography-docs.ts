@@ -1,9 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [ReactiveFormsModule, DemoComponents],
+  imports: [DemoComponents],
   template: `
     <demo-container>
       <demo-title>Typography</demo-title>

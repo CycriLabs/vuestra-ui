@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
 import { FileUpload } from '@eam-js/components/file-upload';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [ReactiveFormsModule, DemoComponents, FileUpload],
+  imports: [DemoComponents, FileUpload],
   template: `
     <demo-container>
       <demo-title>File upload</demo-title>

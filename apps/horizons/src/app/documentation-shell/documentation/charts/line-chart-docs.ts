@@ -2,16 +2,27 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  inject,
   signal,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { Field, form } from '@angular/forms/signals';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { DemoComponents } from '../../../../components/demo-components';
 
+interface LineChartOptions {
+  background: boolean;
+  backgroundColor: string;
+  crosshair: boolean;
+  zoom: boolean;
+  xGrid: boolean;
+  yGrid: boolean;
+  xAxis: boolean;
+  yAxis: boolean;
+  xAxisTicks: boolean;
+  yAxisTicks: boolean;
+}
+
 @Component({
-  imports: [ReactiveFormsModule, DemoComponents, ChartComponent],
+  imports: [Field, DemoComponents, ChartComponent],
   template: `
     <demo-container>
       <demo-title>Line Chart</demo-title>
@@ -32,46 +43,46 @@ import { DemoComponents } from '../../../../components/demo-components';
         />
 
         <ng-template demo-controls>
-          <form [formGroup]="options">
+          <form>
             <label>
               Enable Background:
-              <input formControlName="background" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.background" />
             </label>
             <label>
               Background Color:
-              <input formControlName="backgroundColor" type="color" />
+              <input type="color" [field]="optionsForm.backgroundColor" />
             </label>
             <label>
               Enable Crosshair:
-              <input formControlName="crosshair" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.crosshair" />
             </label>
             <label>
               Enable Zoom:
-              <input formControlName="zoom" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.zoom" />
             </label>
             <label>
               Enable X Grid:
-              <input formControlName="xGrid" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.xGrid" />
             </label>
             <label>
               Enable Y Grid:
-              <input formControlName="yGrid" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.yGrid" />
             </label>
             <label>
               Enable X Axis:
-              <input formControlName="xAxis" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.xAxis" />
             </label>
             <label>
               Enable Y Axis:
-              <input formControlName="yAxis" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.yAxis" />
             </label>
             <label>
               Enable X Axis Ticks:
-              <input formControlName="xAxisTicks" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.xAxisTicks" />
             </label>
             <label>
               Enable Y Axis Ticks:
-              <input formControlName="yAxisTicks" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.yAxisTicks" />
             </label>
           </form>
         </ng-template>
@@ -81,76 +92,34 @@ import { DemoComponents } from '../../../../components/demo-components';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LineChartDocs {
-  private readonly formBuilder = inject(FormBuilder);
-
-  protected readonly options = this.formBuilder.nonNullable.group({
-    background: [true],
-    backgroundColor: ['#ffffff'],
-    crosshair: [false],
-    zoom: [false],
-    xGrid: [false],
-    yGrid: [false],
-    xAxis: [true],
-    yAxis: [true],
-    xAxisTicks: [true],
-    yAxisTicks: [true],
+  protected readonly optionsModel = signal<LineChartOptions>({
+    background: true,
+    backgroundColor: '#ffffff',
+    crosshair: false,
+    zoom: false,
+    xGrid: false,
+    yGrid: false,
+    xAxis: true,
+    yAxis: true,
+    xAxisTicks: true,
+    yAxisTicks: true,
   });
-
-  private readonly enableBackground = toSignal(
-    this.options.controls.background.valueChanges,
-    { initialValue: true }
-  );
-  readonly backgroundColor = toSignal(
-    this.options.controls.backgroundColor.valueChanges,
-    { initialValue: '#ffffff' }
-  );
-  private readonly enableCrosshair = toSignal(
-    this.options.controls.crosshair.valueChanges,
-    { initialValue: false }
-  );
-  private readonly enableZoom = toSignal(
-    this.options.controls.zoom.valueChanges,
-    { initialValue: false }
-  );
-  private readonly enableXGrid = toSignal(
-    this.options.controls.xGrid.valueChanges,
-    { initialValue: false }
-  );
-  private readonly enableYGrid = toSignal(
-    this.options.controls.yGrid.valueChanges,
-    { initialValue: false }
-  );
-  private readonly enableXAxis = toSignal(
-    this.options.controls.xAxis.valueChanges,
-    { initialValue: true }
-  );
-  private readonly enableYAxis = toSignal(
-    this.options.controls.yAxis.valueChanges,
-    { initialValue: true }
-  );
-  private readonly enableXAxisTicks = toSignal(
-    this.options.controls.xAxisTicks.valueChanges,
-    { initialValue: true }
-  );
-  private readonly enableYAxisTicks = toSignal(
-    this.options.controls.yAxisTicks.valueChanges,
-    { initialValue: true }
-  );
+  protected readonly optionsForm = form(this.optionsModel);
 
   protected readonly chartWidth = signal<number>(800);
   protected readonly chartHeight = signal<number>(300);
   protected readonly chartConfig = computed<ChartConfig>(() => ({
     type: 'line',
-    enableBackground: this.enableBackground(),
-    backgroundColor: this.backgroundColor(),
-    enableCrosshair: this.enableCrosshair(),
-    enableZoom: this.enableZoom(),
-    enableXGrid: this.enableXGrid(),
-    enableYGrid: this.enableYGrid(),
-    enableXAxis: this.enableXAxis(),
-    enableYAxis: this.enableYAxis(),
-    enableXAxisTicks: this.enableXAxisTicks(),
-    enableYAxisTicks: this.enableYAxisTicks(),
+    enableBackground: this.optionsModel().background,
+    backgroundColor: this.optionsModel().backgroundColor,
+    enableCrosshair: this.optionsModel().crosshair,
+    enableZoom: this.optionsModel().zoom,
+    enableXGrid: this.optionsModel().xGrid,
+    enableYGrid: this.optionsModel().yGrid,
+    enableXAxis: this.optionsModel().xAxis,
+    enableYAxis: this.optionsModel().yAxis,
+    enableXAxisTicks: this.optionsModel().xAxisTicks,
+    enableYAxisTicks: this.optionsModel().yAxisTicks,
   }));
   protected readonly chartData = computed<ChartData[]>(() => [
     {

@@ -1,17 +1,10 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal,
-} from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Field, form } from '@angular/forms/signals';
 import { InteractiveDatepicker } from '@eam-js/components/interactive-datepicker';
-import { map } from 'rxjs';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [ReactiveFormsModule, DemoComponents, InteractiveDatepicker],
+  imports: [Field, DemoComponents, InteractiveDatepicker],
   template: `
     <demo-container>
       <demo-title>Interactive Datepicker Component</demo-title>
@@ -38,15 +31,15 @@ import { DemoComponents } from '../../../../components/demo-components';
         </p>
         <eamx-interactive-datepicker
           [date]="customDate()"
-          [format]="dateFormat()"
+          [format]="optionsModel().format"
           (dateChange)="onCustomDateChange($event)"
         />
 
         <ng-template demo-controls>
-          <form [formGroup]="formatOptions">
+          <form>
             <label>
               Format:
-              <select formControlName="format">
+              <select [field]="optionsForm.format">
                 <option value="yyyy-MM-dd">yyyy-MM-dd</option>
                 <option value="MM/dd/yyyy">MM/dd/yyyy</option>
                 <option value="dd.MM.yyyy">dd.MM.yyyy</option>
@@ -119,16 +112,10 @@ import { DemoComponents } from '../../../../components/demo-components';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InteractiveDatepickerDocs {
-  private readonly formatControl = new FormControl<string>('yyyy-MM-dd');
-
-  protected readonly formatOptions = inject(FormBuilder).group({
-    format: this.formatControl,
+  protected readonly optionsModel = signal({
+    format: 'yyyy-MM-dd',
   });
-
-  protected readonly dateFormat = toSignal(
-    this.formatControl.valueChanges.pipe(map(v => v || 'yyyy-MM-dd')),
-    { initialValue: 'yyyy-MM-dd' }
-  );
+  protected readonly optionsForm = form(this.optionsModel);
 
   protected readonly basicDate = signal<Date | null>(new Date());
   protected readonly customDate = signal<Date | null>(new Date());

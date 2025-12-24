@@ -1,16 +1,22 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Field, form } from '@angular/forms/signals';
 import {
   AvatarComponent,
   AvatarShape,
   AvatarSize,
 } from '@eam-js/components/avatar';
-import { map } from 'rxjs';
 import { DemoComponents } from '../../../../components/demo-components';
 
+interface AvatarOptions {
+  label: string;
+  shortLabel: boolean;
+  shape: AvatarShape;
+  size: AvatarSize;
+  color: string;
+}
+
 @Component({
-  imports: [ReactiveFormsModule, DemoComponents, AvatarComponent],
+  imports: [Field, DemoComponents, AvatarComponent],
   template: `
     <demo-container>
       <demo-title>Avatar Component</demo-title>
@@ -28,32 +34,37 @@ import { DemoComponents } from '../../../../components/demo-components';
           color="#3b82f6"
           shape="circle"
           size="m"
-          [label]="label()"
-          [shortLabel]="shortLabel()"
+          [label]="optionsModel().label"
+          [shortLabel]="optionsModel().shortLabel"
         />
 
         <ng-template demo-controls>
-          <form [formGroup]="options">
+          <form>
             <label>
               Label:
-              <input formControlName="label" />
+              <input [field]="optionsForm.label" />
             </label>
             <label>
               Short Label:
-              <input formControlName="shortLabel" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.shortLabel" />
             </label>
           </form>
         </ng-template>
       </demo-section>
 
       <demo-section id="sizes" title="Sizes">
-        <eamx-avatar color="#3b82f6" label="A" shape="circle" [size]="size()" />
+        <eamx-avatar
+          color="#3b82f6"
+          label="A"
+          shape="circle"
+          [size]="optionsModel().size"
+        />
 
         <ng-template demo-controls>
-          <form [formGroup]="options">
+          <form>
             <label>
               Size:
-              <select formControlName="size">
+              <select [field]="optionsForm.size">
                 <option value="s">Small</option>
                 <option value="m">Medium</option>
                 <option value="l">Large</option>
@@ -65,13 +76,18 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="shape" title="Shape">
-        <eamx-avatar color="#ff0000" label="A" size="m" [shape]="shape()" />
+        <eamx-avatar
+          color="#ff0000"
+          label="A"
+          size="m"
+          [shape]="optionsModel().shape"
+        />
 
         <ng-template demo-controls>
-          <form [formGroup]="options">
+          <form>
             <label>
               Shape:
-              <select formControlName="shape">
+              <select [field]="optionsForm.shape">
                 <option value="circle">Circle</option>
                 <option value="square">Square</option>
               </select>
@@ -85,14 +101,14 @@ import { DemoComponents } from '../../../../components/demo-components';
           label="Colored"
           shape="circle"
           size="m"
-          [color]="color()"
+          [color]="optionsModel().color"
         />
 
         <ng-template demo-controls>
-          <form [formGroup]="options">
+          <form>
             <label>
               Color:
-              <input formControlName="color" type="color" />
+              <input type="color" [field]="optionsForm.color" />
             </label>
           </form>
         </ng-template>
@@ -120,34 +136,32 @@ import { DemoComponents } from '../../../../components/demo-components';
           label="Styled"
           shape="circle"
           size="m"
-          [style]="{
-            border: '2px solid #f97316',
-          }"
+          [style.border]="'2px solid #f97316'"
         />
       </demo-section>
 
       <demo-section id="sink" title="Sink">
         <eamx-avatar
-          [color]="color()"
-          [label]="label()"
-          [shape]="shape()"
-          [shortLabel]="shortLabel()"
-          [size]="size()"
+          [color]="optionsModel().color"
+          [label]="optionsModel().label"
+          [shape]="optionsModel().shape"
+          [shortLabel]="optionsModel().shortLabel"
+          [size]="optionsModel().size"
         />
 
         <ng-template demo-controls>
-          <form [formGroup]="options">
+          <form>
             <label>
               Label:
-              <input formControlName="label" />
+              <input [field]="optionsForm.label" />
             </label>
             <label>
               Short Label:
-              <input formControlName="shortLabel" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.shortLabel" />
             </label>
             <label>
               Size:
-              <select formControlName="size">
+              <select [field]="optionsForm.size">
                 <option value="s">Small</option>
                 <option value="m">Medium</option>
                 <option value="l">Large</option>
@@ -156,14 +170,14 @@ import { DemoComponents } from '../../../../components/demo-components';
             </label>
             <label>
               Shape:
-              <select formControlName="shape">
+              <select [field]="optionsForm.shape">
                 <option value="circle">Circle</option>
                 <option value="square">Square</option>
               </select>
             </label>
             <label>
               Color:
-              <input formControlName="color" type="color" />
+              <input type="color" [field]="optionsForm.color" />
             </label>
           </form>
         </ng-template>
@@ -182,38 +196,12 @@ import { DemoComponents } from '../../../../components/demo-components';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarDocs {
-  private readonly labelControl = new FormControl('John Doe');
-  private readonly shortLabelControl = new FormControl(false);
-  private readonly sizeControl = new FormControl('m' as AvatarSize);
-  private readonly shapeControl = new FormControl('circle' as AvatarShape);
-  private readonly colorControl = new FormControl('#10b981' as string);
-
-  protected readonly options = inject(FormBuilder).group({
-    label: this.labelControl,
-    shortLabel: this.shortLabelControl,
-    size: this.sizeControl,
-    shape: this.shapeControl,
-    color: this.colorControl,
+  protected readonly optionsModel = signal<AvatarOptions>({
+    label: 'John Doe',
+    shortLabel: false,
+    shape: 'circle',
+    size: 'm',
+    color: '#10b981',
   });
-
-  protected readonly label = toSignal(
-    this.labelControl.valueChanges.pipe(map(v => v || 'John Doe')),
-    { initialValue: 'John Doe' }
-  );
-  protected readonly shortLabel = toSignal(
-    this.shortLabelControl.valueChanges.pipe(map(v => v || false)),
-    { initialValue: false }
-  );
-  protected readonly size = toSignal(
-    this.sizeControl.valueChanges.pipe(map(v => v || 'm')),
-    { initialValue: 'm' }
-  );
-  protected readonly shape = toSignal(
-    this.shapeControl.valueChanges.pipe(map(v => v || 'circle')),
-    { initialValue: 'circle' }
-  );
-  protected readonly color = toSignal(
-    this.colorControl.valueChanges.pipe(map(v => v || '#10b981')),
-    { initialValue: '#10b981' }
-  );
+  protected readonly optionsForm = form(this.optionsModel);
 }

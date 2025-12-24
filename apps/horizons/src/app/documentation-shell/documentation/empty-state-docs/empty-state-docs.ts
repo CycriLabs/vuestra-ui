@@ -1,12 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { EmptyState } from '@eam-js/components/empty-state';
-import { map } from 'rxjs';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [ReactiveFormsModule, DemoComponents, EmptyState],
+  imports: [DemoComponents, EmptyState],
   template: `
     <demo-container>
       <demo-title>Empty states</demo-title>
@@ -96,17 +93,6 @@ import { DemoComponents } from '../../../../components/demo-components';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EmptyStateDocs {
-  private readonly labelControl = new FormControl('John Doe');
-
-  protected readonly options = inject(FormBuilder).group({
-    label: this.labelControl,
-  });
-
-  protected readonly label = toSignal(
-    this.labelControl.valueChanges.pipe(map(v => v || 'John Doe')),
-    { initialValue: 'John Doe' }
-  );
-
   onClickAction() {
     alert('You clicked the action button');
   }

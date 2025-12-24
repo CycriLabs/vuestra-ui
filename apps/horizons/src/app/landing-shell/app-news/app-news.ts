@@ -8,11 +8,15 @@ import { NEWS_ACTIVE } from '../news-provider';
   imports: [Icon],
   template: `
     @if (newsActive()) {
-      <div class="fixed top-0 left-0 h-8 w-full">
-        <div class="flex items-center justify-between">
-          {{ announcement.content }}
+      <div class="bg-background fixed top-0 left-0 h-8 w-full">
+        <div class="flex h-full items-center justify-between px-4">
+          <span class="grow text-center">{{ announcement.content }}</span>
 
-          <a aria-hidden="true" (click)="hideNews()">
+          <a
+            aria-hidden="true"
+            class="inline-flex cursor-pointer"
+            (click)="hideNews()"
+          >
             <eamx-icon>close</eamx-icon>
           </a>
         </div>

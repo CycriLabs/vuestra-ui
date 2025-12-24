@@ -1,12 +1,17 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Field, form } from '@angular/forms/signals';
 import { BadgeComponent, BadgeType } from '@eam-js/components/badge';
-import { map } from 'rxjs';
 import { DemoComponents } from '../../../../components/demo-components';
 
+interface BadgeOptions {
+  label: string;
+  type: BadgeType;
+  pill: boolean;
+  outline: boolean;
+}
+
 @Component({
-  imports: [ReactiveFormsModule, DemoComponents, BadgeComponent],
+  imports: [Field, DemoComponents, BadgeComponent],
   template: `
     <demo-container>
       <demo-title>Badge Component</demo-title>
@@ -24,13 +29,13 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="type" title="Type">
-        <eamx-badge [type]="type()" />
+        <eamx-badge [type]="optionsModel().type" />
 
         <ng-template demo-controls>
-          <form [formGroup]="options">
+          <form>
             <label>
               Type:
-              <select formControlName="type">
+              <select [field]="optionsForm.type">
                 <option value="primary">Primary</option>
                 <option value="secondary">Secondary</option>
                 <option value="success">Success</option>
@@ -44,19 +49,23 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="sink" title="Sink">
-        <eamx-badge [outline]="outline()" [pill]="pill()" [type]="type()">
-          {{ label() }}
+        <eamx-badge
+          [outline]="optionsModel().outline"
+          [pill]="optionsModel().pill"
+          [type]="optionsModel().type"
+        >
+          {{ optionsModel().label }}
         </eamx-badge>
 
         <ng-template demo-controls>
-          <form [formGroup]="options">
+          <form>
             <label>
               Label:
-              <input formControlName="label" type="text" />
+              <input type="text" [field]="optionsForm.label" />
             </label>
             <label>
               Type:
-              <select formControlName="type">
+              <select [field]="optionsForm.type">
                 <option value="primary">Primary</option>
                 <option value="secondary">Secondary</option>
                 <option value="success">Success</option>
@@ -67,11 +76,11 @@ import { DemoComponents } from '../../../../components/demo-components';
             </label>
             <label>
               Pill:
-              <input formControlName="pill" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.pill" />
             </label>
             <label>
               Outline:
-              <input formControlName="outline" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.outline" />
             </label>
           </form>
         </ng-template>
@@ -90,34 +99,11 @@ import { DemoComponents } from '../../../../components/demo-components';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BadgeDocs {
-  private readonly labelControl = new FormControl<string>('Badge');
-  private readonly typeControl = new FormControl<BadgeType>(
-    'primary' satisfies BadgeType
-  );
-  private readonly pillControl = new FormControl(false);
-  private readonly outlineControl = new FormControl(false);
-
-  protected readonly options = inject(FormBuilder).group({
-    label: this.labelControl,
-    type: this.typeControl,
-    pill: this.pillControl,
-    outline: this.outlineControl,
+  protected readonly optionsModel = signal<BadgeOptions>({
+    label: 'Badge',
+    type: 'primary',
+    pill: false,
+    outline: false,
   });
-
-  protected readonly label = toSignal(
-    this.labelControl.valueChanges.pipe(map(v => v ?? 'Badge')),
-    { initialValue: 'Badge' }
-  );
-  protected readonly type = toSignal(
-    this.typeControl.valueChanges.pipe(map(v => v || 'primary')),
-    { initialValue: 'primary' }
-  );
-  protected readonly pill = toSignal(
-    this.pillControl.valueChanges.pipe(map(v => v || false)),
-    { initialValue: false }
-  );
-  protected readonly outline = toSignal(
-    this.outlineControl.valueChanges.pipe(map(v => v || false)),
-    { initialValue: false }
-  );
+  readonly optionsForm = form(this.optionsModel);
 }

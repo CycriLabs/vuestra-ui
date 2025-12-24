@@ -9,14 +9,20 @@ import { ConfigService } from '@eam-js/core/common';
   imports: [RouterLink, Button, Icon],
   template: `
     <div class="layout-top-bar">
-      <a eamx-button routerLink="/" variant="none">Home</a>
-      <a eamx-button routerLink="/documentation/components" variant="none">
+      <a eamx-button routerLink="/" variant="link">Home</a>
+      <a eamx-button routerLink="/documentation/components" variant="link">
         Components
       </a>
 
       <div class="grow"></div>
 
-      <button aria-label="darkMode" (click)="toggleDarkMode()">
+      <button
+        aria-label="darkMode"
+        eamx-button
+        size="icon-sm"
+        variant="outline"
+        (click)="toggleDarkMode()"
+      >
         <eamx-icon>{{ darkModeIcon() }}</eamx-icon>
       </button>
     </div>

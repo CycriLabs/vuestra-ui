@@ -2,16 +2,20 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  inject,
   signal,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { Field, form } from '@angular/forms/signals';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { DemoComponents } from '../../../../components/demo-components';
 
+interface DonutChartOptions {
+  background: boolean;
+  backgroundColor: string;
+  randomData: boolean;
+}
+
 @Component({
-  imports: [ReactiveFormsModule, DemoComponents, ChartComponent],
+  imports: [Field, DemoComponents, ChartComponent],
   template: `
     <demo-container>
       <demo-title>Donut Chart</demo-title>
@@ -32,18 +36,18 @@ import { DemoComponents } from '../../../../components/demo-components';
         />
 
         <ng-template demo-controls>
-          <form [formGroup]="options">
+          <form>
             <label>
               Enable Background:
-              <input formControlName="background" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.background" />
             </label>
             <label>
               Background Color:
-              <input formControlName="backgroundColor" type="color" />
+              <input type="color" [field]="optionsForm.backgroundColor" />
             </label>
             <label>
               Use Random Data:
-              <input formControlName="randomData" type="checkbox" />
+              <input type="checkbox" [field]="optionsForm.randomData" />
             </label>
           </form>
         </ng-template>
@@ -53,33 +57,19 @@ import { DemoComponents } from '../../../../components/demo-components';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DonutChartDocs {
-  private readonly formBuilder = inject(FormBuilder);
-
-  protected readonly options = this.formBuilder.nonNullable.group({
-    background: [true],
-    backgroundColor: ['#ffffff'],
-    randomData: [true],
+  protected readonly optionsModel = signal<DonutChartOptions>({
+    background: true,
+    backgroundColor: '#ffffff',
+    randomData: false,
   });
-
-  private readonly enableBackground = toSignal(
-    this.options.controls.background.valueChanges,
-    { initialValue: true }
-  );
-  readonly backgroundColor = toSignal(
-    this.options.controls.backgroundColor.valueChanges,
-    { initialValue: '#ffffff' }
-  );
-  private readonly randomData = toSignal(
-    this.options.controls.randomData.valueChanges,
-    { initialValue: false }
-  );
+  protected readonly optionsForm = form(this.optionsModel);
 
   protected readonly chartWidth = signal<number>(800);
   protected readonly chartHeight = signal<number>(300);
   protected readonly chartConfig = computed<ChartConfig>(() => ({
     type: 'donut',
-    enableBackground: this.enableBackground(),
-    backgroundColor: this.backgroundColor(),
+    enableBackground: this.optionsModel().background,
+    backgroundColor: this.optionsModel().backgroundColor,
     enableCrosshair: false,
     enableZoom: false,
     enableXGrid: false,
@@ -90,7 +80,7 @@ export class DonutChartDocs {
     enableYAxisTicks: false,
   }));
   protected readonly chartData = computed<ChartData[]>(() =>
-    this.randomData()
+    this.optionsModel().randomData
       ? [
           {
             data: Array.from({ length: 5 }, (_, i) => ({
