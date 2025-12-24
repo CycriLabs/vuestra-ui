@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   input,
   output,
   signal,
@@ -10,50 +11,55 @@ import { translate } from '@eam-js/core/i18n';
 import { IssueType, IssueTypeMapping } from '@eam-js/projects/api';
 import { IssueTypeIcon } from '@eam-js/projects/ui';
 
-const ISSUE_TYPES: IssueType[] = ['EPIC', 'STORY', 'FEATURE', 'BUG'];
-
 @Component({
   selector: 'issue-type-picker',
   imports: [ClickOutside, IssueTypeIcon],
   template: `
-    @if (!selectMode() && type(); as issueType) {
-      <span
+    <div class="relative">
+      <button
         class="flex cursor-pointer items-center gap-1"
         role="button"
         tabindex="0"
-        [attr.aria-label]="selectAriaLabel"
+        type="button"
+        [attr.aria-expanded]="selectMode()"
+        [attr.aria-label]="selectAriaLabel()"
         (click)="onSelectMode()"
         (keydown.enter)="onSelectMode()"
-        (keydown.space)="onSelectMode()"
+        (keydown.space)="onSelectMode(); $event.preventDefault()"
       >
-        <issue-type-icon [type]="issueType" />
-        <span>{{ getTypeLabel(issueType) }}</span>
-      </span>
-    } @else if (selectMode()) {
-      <div
-        class="rounded-md border border-gray-300 bg-white p-2 shadow-lg dark:border-gray-700 dark:bg-gray-800"
-        role="listbox"
-        [attr.aria-label]="optionsAriaLabel"
-        (clickOutside)="selectMode.set(false)"
-      >
-        @for (issueType of issueTypes; track issueType) {
+        <issue-type-icon [type]="type()" />
+        <span>{{ typeLabel() }}</span>
+      </button>
+
+      @if (selectMode()) {
+        <div
+          class="absolute top-full left-0 z-10 mt-1"
+          role="listbox"
+          [attr.aria-label]="optionsAriaLabel"
+          (clickOutside)="selectMode.set(false)"
+        >
           <div
-            class="flex cursor-pointer items-center gap-2 rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
-            role="option"
-            tabindex="0"
-            [attr.aria-selected]="issueType === type()"
-            [class.bg-gray-100]="issueType === type()"
-            [class.dark:bg-gray-700]="issueType === type()"
-            (click)="onSelect(issueType)"
-            (keydown.enter)="onSelect(issueType)"
-            (keydown.space)="onSelect(issueType)"
+            class="bg-card flex min-w-40 flex-col gap-1 rounded-lg border p-2 shadow-lg"
           >
-            <issue-type-icon [type]="issueType" />
-            <span>{{ getTypeLabel(issueType) }}</span>
+            @for (issueType of issueTypes; track issueType) {
+              <button
+                class="flex w-full cursor-pointer items-center gap-2 rounded px-2 py-1 text-left hover:bg-gray-100 focus:bg-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                role="option"
+                tabindex="0"
+                type="button"
+                [attr.aria-selected]="issueType === type()"
+                (click)="onSelect(issueType)"
+                (keydown.enter)="onSelect(issueType)"
+                (keydown.space)="onSelect(issueType); $event.preventDefault()"
+              >
+                <issue-type-icon [type]="issueType" />
+                <span>{{ getTypeLabel(issueType) }}</span>
+              </button>
+            }
           </div>
-        }
-      </div>
-    }
+        </div>
+      }
+    </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -63,9 +69,16 @@ export class IssueTypePicker {
   readonly selected = output<IssueType>();
 
   protected readonly selectMode = signal(false);
-  protected readonly issueTypes = ISSUE_TYPES;
-  protected readonly selectAriaLabel = translate('Select issue type');
+  protected readonly issueTypes = Object.keys(IssueTypeMapping) as IssueType[];
   protected readonly optionsAriaLabel = translate('Issue type options');
+
+  protected readonly typeLabel = computed(() =>
+    translate(IssueTypeMapping[this.type()])
+  );
+
+  protected readonly selectAriaLabel = computed(
+    () => `Change issue type from ${this.typeLabel()}`
+  );
 
   protected getTypeLabel(type: IssueType): string {
     return translate(IssueTypeMapping[type]);
