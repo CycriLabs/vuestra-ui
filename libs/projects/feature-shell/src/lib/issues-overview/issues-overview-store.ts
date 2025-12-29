@@ -3,8 +3,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { ToastService } from '@eam-js/components/toast';
 import { HttpError } from '@eam-js/core/http';
+import { createPayload } from '@eam-js/core/processes';
 import { IssueDto } from '@eam-js/projects/api';
-import { ProjectIssuesApiService } from '@eam-js/projects/data-access';
+import { IssuesApiService } from '@eam-js/projects/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
 
@@ -13,7 +14,7 @@ export class IssuesOverviewStore {
   private readonly confirmationSvc = inject(ConfirmationService);
   private readonly dialogService = inject(MatDialog);
   private readonly toastService = inject(ToastService);
-  private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
+  private readonly issuesApiService = inject(IssuesApiService);
 
   openCreateIssueDialog() {
     if (this.dialogService.openDialogs.length > 0) {
@@ -46,23 +47,25 @@ export class IssuesOverviewStore {
   }
 
   private deleteIssues(selection: IssueDto[]) {
-    this.projectIssuesApiService.bulkDelete(selection).subscribe({
-      next: () => {
-        // TODO: Refresh data grid
-        // if (this.gridApi) {
-        //   this.gridApi.purgeInfiniteCache();
-        //   this.gridApi.deselectAll();
-        // }
-        this.toastService.success({
-          title: 'Delete Issue(s)',
-          message: `Deleted ${selection.length} issue(s) successfully.`,
-        });
-      },
-      error: (err: HttpError) =>
-        this.toastService.error({
-          title: 'Delete Issue(s)',
-          message: `Deleting issue(s) failed. ${err.message}`,
-        }),
-    });
+    this.issuesApiService
+      .bulkDelete(createPayload({ issueIds: selection.map(issue => issue.id) }))
+      .subscribe({
+        next: () => {
+          // TODO: Refresh data grid
+          // if (this.gridApi) {
+          //   this.gridApi.purgeInfiniteCache();
+          //   this.gridApi.deselectAll();
+          // }
+          this.toastService.success({
+            title: 'Delete Issue(s)',
+            message: `Deleted ${selection.length} issue(s) successfully.`,
+          });
+        },
+        error: (err: HttpError) =>
+          this.toastService.error({
+            title: 'Delete Issue(s)',
+            message: `Deleting issue(s) failed. ${err.message}`,
+          }),
+      });
   }
 }

@@ -1,3 +1,4 @@
+export { type BulkDeleteIssuesDto } from './lib/bulk-delete-issues';
 export type { CreateBusinessIdentifierDefinitionDto } from './lib/create-business-identifier-definition';
 export type { CreateIssueDto } from './lib/create-issue';
 export type { CreateMilestoneDto } from './lib/create-milestone';

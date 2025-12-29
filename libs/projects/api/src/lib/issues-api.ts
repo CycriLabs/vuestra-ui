@@ -9,6 +9,13 @@ export class IssuesApi extends ApiUrlBuilder {
     super(IssuesApi.context);
   }
 
+  get commands() {
+    return {
+      base: () => this.command(),
+      bulkDelete: () => this.commands.base().path('bulk-delete').build(),
+    };
+  }
+
   get queries() {
     return {
       base: () => this.query().build(),
