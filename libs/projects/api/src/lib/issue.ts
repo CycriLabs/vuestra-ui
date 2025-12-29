@@ -4,6 +4,7 @@ import { MilestoneDto } from './milestone';
 import { ProjectDto } from './project';
 
 export interface IssueDto {
+  id: string;
   businessId: string;
   title: string;
   description: string;
