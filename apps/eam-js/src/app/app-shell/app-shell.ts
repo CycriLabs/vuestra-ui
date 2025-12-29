@@ -9,7 +9,6 @@ import {
 } from '@angular/core';
 import { MatIconRegistry } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
-import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import {
@@ -39,7 +38,6 @@ const sideBySideWidth = 992;
   imports: [
     RouterModule,
     MatSidenavModule,
-    MatToolbarModule,
     Button,
     CommandBar,
     CommandBarButton,
@@ -50,7 +48,7 @@ const sideBySideWidth = 992;
     AppCommandBarLinks,
   ],
   template: `
-    <mat-toolbar class="app-toolbar gap-2">
+    <nav class="app-toolbar gap-2">
       <button class="h-full w-12 cursor-pointer" (click)="onToggleSidenav()">
         <eamx-icon size="s">menu</eamx-icon>
       </button>
@@ -81,7 +79,7 @@ const sideBySideWidth = 992;
       } @placeholder (minimum 1s) {
         <eamx-skeleton size="28px" type="circle" />
       }
-    </mat-toolbar>
+    </nav>
 
     <mat-sidenav-container
       class="app-sidenav-container grow"
@@ -102,7 +100,10 @@ const sideBySideWidth = 992;
   `,
   styles: [
     `
-      .app-toolbar.mat-toolbar {
+      .app-toolbar {
+        display: flex;
+        align-items: center;
+        height: 64px;
         color: var(--eamx-primary);
         background: var(--eamx-secondary);
         box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.3);

@@ -25,7 +25,7 @@ import {
   imports: [AgGridAngular],
   template: `
     <ag-grid-angular
-      class="ag-theme-material h-full"
+      class="h-full"
       [columnDefs]="translatedColumnDefs()"
       [datasource]="datasource()"
       [getRowId]="getRowId()"
