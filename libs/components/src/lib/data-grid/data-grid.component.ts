@@ -17,7 +17,7 @@ import {
   IDatasource,
   type RowModelType,
   RowSelectionOptions,
-  themeMaterial,
+  theme,
 } from './interfaces';
 
 @Component({
@@ -63,7 +63,7 @@ export class DataGridComponent<T> {
     }));
   });
 
-  protected theme = themeMaterial
+  protected theme = theme
     .withParams({ browserColorScheme: 'light' }, 'light')
     .withParams({ browserColorScheme: 'dark' }, 'dark');
   private gridApi?: GridApi = undefined;

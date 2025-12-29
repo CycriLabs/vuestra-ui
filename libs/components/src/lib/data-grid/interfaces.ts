@@ -8,7 +8,7 @@ export type {
 export {
   AllCommunityModule,
   colorSchemeDark,
-  themeMaterial,
+  themeQuartz as theme,
 } from 'ag-grid-community';
 export type {
   ColDef,
