@@ -1,6 +1,8 @@
 import { EnvironmentProviders } from '@angular/core';
-import { provideToastr } from 'ngx-toastr';
+import { provideToastr, ToastNoAnimation } from 'ngx-toastr';
 
 export function provideToast(): EnvironmentProviders {
-  return provideToastr();
+  return provideToastr({
+    toastComponent: ToastNoAnimation,
+  });
 }
