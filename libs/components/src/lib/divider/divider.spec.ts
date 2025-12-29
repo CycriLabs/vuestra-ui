@@ -55,7 +55,7 @@ describe('Divider', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const divider = compiled.querySelector('hr') as HTMLElement;
 
-    expect(divider.style.color).toBe('red');
+    expect(divider.style.borderColor).toBe('red');
   });
 
   it('should apply thickness style', () => {
