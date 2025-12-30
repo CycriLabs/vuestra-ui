@@ -12,6 +12,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UpdateIssueDto } from '@eam-js/projects/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { IssueActivity } from './ui/issue-activity';
+import { IssueChildren } from './ui/issue-children';
 import { IssueDates } from './ui/issue-dates';
 import { IssueDetails } from './ui/issue-details';
 import { IssuePersons } from './ui/issue-persons';
@@ -35,6 +36,7 @@ import { ViewIssueStore } from './view-issue-store';
     IssuePersons,
     IssueDates,
     IssueRelationships,
+    IssueChildren,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
@@ -46,6 +48,20 @@ import { ViewIssueStore } from './view-issue-store';
           >
             {{ issueQuery.data()?.project?.title }}
           </a>
+          @if (issueQuery.data()?.parentId) {
+            <span>/</span>
+            <a
+              *eamxSkeleton="issueParentQuery.isLoading(); width: '200px'"
+              [routerLink]="[
+                '/projects',
+                issueParentQuery.data()?.project?.slug,
+                'issues',
+                issueParentQuery.data()?.businessId,
+              ]"
+            >
+              {{ issueParentQuery.data()?.businessId }}
+            </a>
+          }
           <span>/</span>
           <span *eamxSkeleton="issueQuery.isLoading(); width: '200px'">
             {{ issueQuery.data()?.businessId }}: {{ issueQuery.data()?.title }}
@@ -73,6 +89,8 @@ import { ViewIssueStore } from './view-issue-store';
         <div class="grid grid-cols-12 gap-4">
           <div class="col-span-9 flex flex-col gap-4">
             <issue-details [issue]="issue" (update)="onIssueUpdate($event)" />
+
+            <issue-children />
 
             <issue-relationships />
 
@@ -108,6 +126,7 @@ export class ViewIssue {
   private readonly dialogService = inject(MatDialog);
 
   protected readonly issueQuery = this.store.issueQuery;
+  protected readonly issueParentQuery = this.store.issueParentQuery;
 
   onUpdateAssignee(id: string) {
     this.store.updateIssueMutation.mutate({ payload: { assignee: id } });

@@ -9,6 +9,15 @@ import { ProcessRequestDto } from '@eam-js/core/processes';
 import { BulkDeleteIssuesDto, IssueDto, IssuesApi } from '@eam-js/projects/api';
 import { Observable, of } from 'rxjs';
 
+export const ISSUES_KEYS = {
+  all: () => ['issues'] as const,
+  criteria: (criteria: CollectionRequestDto) =>
+    [...ISSUES_KEYS.all(), 'criteria', criteria] as const,
+  issue: (id: string) => [...ISSUES_KEYS.all(), 'issue', id] as const,
+  children: (parentId: string, criteria: CollectionRequestDto) =>
+    [...ISSUES_KEYS.all(), 'children', parentId, criteria] as const,
+};
+
 @Injectable({ providedIn: 'root' })
 export class IssuesApiService {
   private readonly http = inject(HttpClient);
@@ -18,11 +27,15 @@ export class IssuesApiService {
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<IssueDto>> {
     return this.http.get<CollectionDto<IssueDto>>(
-      this.api.queries.base(),
+      this.api.queries.read(),
       createOptions({
         collectionParams,
       })
     );
+  }
+
+  readOne(id: string): Observable<IssueDto> {
+    return this.http.get<IssueDto>(this.api.queries.readOne(id));
   }
 
   bulkDelete(
@@ -33,5 +46,17 @@ export class IssuesApiService {
     }
 
     return this.http.post<void>(this.api.commands.bulkDelete(), payload);
+  }
+
+  readChildren(
+    parentId: string,
+    collectionParams: CollectionRequestDto
+  ): Observable<CollectionDto<IssueDto>> {
+    return this.http.get<CollectionDto<IssueDto>>(
+      this.api.queries.readChildren(parentId),
+      createOptions({
+        collectionParams,
+      })
+    );
   }
 }

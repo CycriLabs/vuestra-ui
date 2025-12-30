@@ -135,6 +135,8 @@
     "milestone": "Milestone",
     "noMilestone": "None",
     "selectMilestone": "Select milestone",
+    "children": "Child Issues",
+    "noChildren": "No child issues available",
     "relationships": "Relationships",
     "noRelationships": "No relationships available",
     "relationshipTypes": {

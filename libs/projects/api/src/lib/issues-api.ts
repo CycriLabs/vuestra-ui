@@ -18,7 +18,11 @@ export class IssuesApi extends ApiUrlBuilder {
 
   get queries() {
     return {
-      base: () => this.query().build(),
+      base: () => this.query(),
+      read: () => this.queries.base().build(),
+      readOne: (id: string) => this.queries.base().path(id).build(),
+      readChildren: (parentId: string) =>
+        this.queries.base().path(parentId).path('children').build(),
     };
   }
 }

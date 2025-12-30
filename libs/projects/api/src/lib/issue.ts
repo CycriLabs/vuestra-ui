@@ -7,14 +7,15 @@ export interface IssueDto {
   id: string;
   businessId: string;
   title: string;
-  description: string;
   type: IssueType;
   priority: IssuePriority;
+  project: ProjectDto;
+  description?: string;
   startDate?: string;
   dueDate?: string;
   assignee?: string;
   milestone?: MilestoneDto;
-  project: ProjectDto;
+  parentId?: string;
   creator: string;
   created: string;
   updated: string;

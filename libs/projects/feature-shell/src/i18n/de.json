@@ -135,6 +135,8 @@
     "milestone": "Meilenstein",
     "noMilestone": "Keiner",
     "selectMilestone": "Meilenstein auswählen",
+    "children": "Unteraufgaben",
+    "noChildren": "Keine Unteraufgaben verfügbar",
     "relationships": "Verknüpfungen",
     "noRelationships": "Keine Verknüpfungen verfügbar",
     "relationshipTypes": {

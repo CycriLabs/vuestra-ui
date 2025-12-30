@@ -10,7 +10,7 @@ export {
   ISSUE_ACTIVITY_KEYS,
   IssueRevisionsApiService,
 } from './lib/issue-revisions-api.service';
-export { IssuesApiService } from './lib/issues-api.service';
+export { ISSUES_KEYS, IssuesApiService } from './lib/issues-api.service';
 export {
   PROJECT_ISSUES_KEYS,
   ProjectIssuesApiService,

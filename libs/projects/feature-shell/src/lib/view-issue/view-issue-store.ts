@@ -19,6 +19,8 @@ import {
   IssueCommentsApiService,
   IssueRelationshipsApiService,
   IssueRevisionsApiService,
+  ISSUES_KEYS,
+  IssuesApiService,
   PROJECT_ISSUES_KEYS,
   ProjectIssuesApiService,
 } from '@eam-js/projects/data-access';
@@ -32,6 +34,7 @@ export class ViewIssueStore {
   private readonly toastService = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
   private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
+  private readonly issuesApiService = inject(IssuesApiService);
   private readonly issueRelationshipsApiService = inject(
     IssueRelationshipsApiService
   );
@@ -54,6 +57,25 @@ export class ViewIssueStore {
         )
       ),
   }));
+
+  private readonly id = computed(() => this.issueQuery.data()?.id);
+  private readonly parentId = computed(() => this.issueQuery.data()?.parentId);
+
+  readonly issueParentQuery = injectQuery(() => ({
+    queryKey: ISSUES_KEYS.issue(this.parentId()!),
+    queryFn: () =>
+      lastValueFrom(this.issuesApiService.readOne(this.parentId()!)),
+    enabled: !!this.parentId(),
+  }));
+
+  readonly issueChildrenQuery = injectQuery(() => ({
+    queryKey: ISSUES_KEYS.children(this.id()!, {}),
+    queryFn: () =>
+      lastValueFrom(this.issuesApiService.readChildren(this.id()!, {})),
+    enabled: !!this.id(),
+  }));
+
+  // readonly issueChildrenQueries = computed(() => );
 
   readonly updateIssueMutation = injectMutation(() => ({
     mutationFn: ({ payload }: { payload: UpdateIssueDto }) =>
