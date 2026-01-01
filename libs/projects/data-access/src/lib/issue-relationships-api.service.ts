@@ -5,13 +5,14 @@ import {
   CollectionRequestDto,
   createOptions,
 } from '@eam-js/core/http';
-import { ProcessRequestDto } from '@eam-js/core/processes';
+import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
   CreateIssueRelationshipDto,
+  DeleteIssueRelationshipDto,
   IssueRelationshipDto,
   ProjectIssuesApi,
 } from '@eam-js/projects/api';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 
 export const ISSUE_RELATIONSHIPS_KEYS = {
   relationships: (projectSlug: string, businessId: string) =>
@@ -26,12 +27,13 @@ export class IssueRelationshipsApiService {
   create(
     projectSlug: string,
     businessId: string,
-    dto: ProcessRequestDto<CreateIssueRelationshipDto>
+    payload: ProcessRequestDto<CreateIssueRelationshipDto>
   ): Observable<IssueRelationshipDto> {
-    return this.http.post<IssueRelationshipDto>(
-      this.api.commands.relationships(projectSlug, businessId),
-      dto
-    );
+    return this.http
+      .post<
+        ProcessResponseDto<IssueRelationshipDto>
+      >(this.api.commands.createRelationship(projectSlug, businessId), payload)
+      .pipe(map(response => response.data));
   }
 
   read(
@@ -45,5 +47,17 @@ export class IssueRelationshipsApiService {
         collectionParams,
       })
     );
+  }
+
+  remove(
+    projectSlug: string,
+    businessId: string,
+    payload: ProcessRequestDto<DeleteIssueRelationshipDto>
+  ): Observable<string> {
+    return this.http
+      .post<
+        ProcessResponseDto<string>
+      >(this.api.commands.removeRelationship(projectSlug, businessId), payload)
+      .pipe(map(response => response.data));
   }
 }

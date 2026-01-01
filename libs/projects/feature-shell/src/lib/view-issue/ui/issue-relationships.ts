@@ -38,7 +38,7 @@ import { SimpleIssueList } from './simple-issue-list';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <div class="mb-4 flex items-center justify-between">
+      <div class="flex items-center justify-between">
         <h3 class="text-xl font-bold">{{ t('relationships') }}</h3>
 
         <button eamx-button variant="none" (click)="onAddRelationship()">
@@ -52,7 +52,18 @@ import { SimpleIssueList } from './simple-issue-list';
             {{ t('relationshipTypes.' + group.key) }}
           </h4>
 
-          <simple-issue-list [issues]="group.value" />
+          <simple-issue-list [issues]="group.value">
+            <ng-template #actions let-issue>
+              <button
+                eamx-button
+                size="icon-xs"
+                variant="none"
+                (click)="onRemoveRelationship(issue, $event)"
+              >
+                <eamx-icon size="s">delete</eamx-icon>
+              </button>
+            </ng-template>
+          </simple-issue-list>
         } @empty {
           @if (showAddRelationship() === false) {
             <button eamx-button variant="none" (click)="onAddRelationship()">
@@ -195,5 +206,18 @@ export class IssueRelationships {
 
   protected onCancelAdd() {
     this.showAddRelationship.set(false);
+  }
+
+  protected onRemoveRelationship(issue: IssueDto, event: Event) {
+    event.stopPropagation();
+    event.preventDefault();
+
+    const relationships = this.relationshipsQuery.data()?.data ?? [];
+    const relationship = relationships.find(r => r.targetIssue.id === issue.id);
+    if (relationship) {
+      this.store.removeIssueRelationshipsMutation.mutate({
+        payload: { relationshipId: relationship.id },
+      });
+    }
   }
 }

@@ -7,6 +7,7 @@ export type {
   CreateProjectDto,
   CreateProjectPayloadDto,
 } from './lib/create-project';
+export type { DeleteIssueRelationshipDto } from './lib/delete-issue-relationship';
 export type { IssueDto } from './lib/issue';
 export { IssuePriorityMapping, type IssuePriority } from './lib/issue-priority';
 export {
