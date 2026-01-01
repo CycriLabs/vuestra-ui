@@ -8,7 +8,7 @@ import { NEWS_ACTIVE } from '../news-provider';
   imports: [Icon],
   template: `
     @if (newsActive()) {
-      <div class="bg-background fixed top-0 left-0 h-8 w-full">
+      <div class="bg-background fixed top-0 left-0 z-10 h-8 w-full">
         <div class="flex h-full items-center justify-between px-4">
           <span class="grow text-center">{{ announcement.content }}</span>
 

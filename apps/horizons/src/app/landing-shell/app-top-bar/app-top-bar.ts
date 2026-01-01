@@ -19,11 +19,11 @@ import { ConfigService } from '@eam-js/core/common';
       <button
         aria-label="darkMode"
         eamx-button
-        size="icon-sm"
+        size="icon-s"
         variant="outline"
         (click)="toggleDarkMode()"
       >
-        <eamx-icon>{{ darkModeIcon() }}</eamx-icon>
+        <eamx-icon size="s">{{ darkModeIcon() }}</eamx-icon>
       </button>
     </div>
   `,
