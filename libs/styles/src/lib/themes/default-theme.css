@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
   --eamx-background: oklch(100% 0 0);
-  --eamx-foreground: oklch(14.5% 0 0);
+  --eamx-foreground: oklch(25.2% 0 0);
   --eamx-primary: var(--color-pink-700);
   --eamx-on-primary: var(--color-white);
   --eamx-secondary: var(--color-pink-200);
@@ -30,8 +30,8 @@
 
 .dark {
   color-scheme: dark;
-  --eamx-background: oklch(14.5% 0 0);
-  --eamx-foreground: oklch(98.5% 0 0);
+  --eamx-background: oklch(25.2% 0 0);
+  --eamx-foreground: oklch(100% 0 0);
   --eamx-primary: var(--color-pink-700);
   --eamx-on-primary: var(--color-white);
   --eamx-secondary: var(--color-pink-200);

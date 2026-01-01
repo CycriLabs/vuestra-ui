@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
+import { Input } from '@eam-js/components/input';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [Button, CardImports, DemoComponents],
+  imports: [Button, CardImports, DemoComponents, Input],
   template: `
     <demo-container>
       <demo-title>Card Component</demo-title>
@@ -36,6 +37,7 @@ import { DemoComponents } from '../../../../components/demo-components';
                 <div class="grid gap-2">
                   <label for="email">Email</label>
                   <input
+                    eamxInput
                     id="email"
                     placeholder="m@example.com"
                     required
