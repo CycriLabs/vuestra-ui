@@ -1,6 +1,7 @@
 export { type BulkDeleteIssuesDto } from './lib/bulk-delete-issues';
 export type { CreateBusinessIdentifierDefinitionDto } from './lib/create-business-identifier-definition';
 export type { CreateIssueDto } from './lib/create-issue';
+export { type CreateIssueRelationshipDto } from './lib/create-issue-relationship';
 export type { CreateMilestoneDto } from './lib/create-milestone';
 export type {
   CreateProjectDto,
@@ -9,6 +10,7 @@ export type {
 export type { IssueDto } from './lib/issue';
 export { IssuePriorityMapping, type IssuePriority } from './lib/issue-priority';
 export {
+  IssueRelationshipTypeMapping,
   type IssueRelationshipDto,
   type IssueRelationshipType,
 } from './lib/issue-relationship';

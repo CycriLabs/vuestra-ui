@@ -143,6 +143,9 @@
       "BLOCKS": "blocks",
       "BLOCKED_BY": "is blocked by"
     },
+    "selectIssue": "Select Issue",
+    "cancel": "Cancel",
+    "addRelationship": "Add Relationship",
     "activity": "Activity",
     "comments": "Comments",
     "history": "History",
