@@ -75,5 +75,9 @@
   "personType": {
     "natural": "Natural Person",
     "juristic": "Juristic Person"
+  },
+  "issueRelationships": {
+    "blocks": "blocks",
+    "blockedBy": "is blocked by"
   }
 }

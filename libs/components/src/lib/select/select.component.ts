@@ -7,6 +7,7 @@ import {
   inject,
   Injector,
   input,
+  model,
   output,
   signal,
   TemplateRef,
@@ -15,6 +16,7 @@ import {
 } from '@angular/core';
 import { outputFromObservable, toObservable } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import { NgSelectComponent, NgSelectModule } from '@ng-select/ng-select';
 import { debounceTime, defer } from 'rxjs';
 
@@ -77,7 +79,9 @@ export interface ScrollToEndEvent {
   ],
   host: { class: 'block' },
 })
-export class SelectComponent<T> implements ControlValueAccessor {
+export class SelectComponent<T>
+  implements ControlValueAccessor, FormValueControl<T[] | null>
+{
   private readonly injector = inject(Injector);
   private readonly searchTerm = signal<string>('');
   private readonly selectComponent = viewChild.required(NgSelectComponent);
@@ -100,6 +104,8 @@ export class SelectComponent<T> implements ControlValueAccessor {
   readonly scrollToEnd = output<ScrollToEndEvent>();
   readonly selectedItems = output<T[]>();
 
+  readonly value = model<T[] | null>([]);
+
   onOpen() {
     if (this.items().length === 0) {
       this.searchTerm.set('');
@@ -120,11 +126,13 @@ export class SelectComponent<T> implements ControlValueAccessor {
   }
 
   onChange(items: T[]) {
-    if (Array.isArray(items)) {
-      this.selectedItems.emit(items);
-    } else {
-      this.selectedItems.emit([items]);
-    }
+    const result = (Array.isArray(items) ? items : [items]).filter(Boolean);
+    this.value.set(
+      this.bindValue() && result
+        ? result.map(i => (i as any)[this.bindValue()])
+        : result
+    );
+    this.selectedItems.emit(result);
   }
 
   writeValue(obj: T): void {

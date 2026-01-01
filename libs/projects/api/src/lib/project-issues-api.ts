@@ -11,12 +11,23 @@ export class ProjectIssuesApi extends ApiUrlBuilder {
 
   get commands() {
     return {
-      issues: (projectSlug: string) =>
-        this.command().path(projectSlug, 'issues').build(),
+      base: (projectSlug: string) =>
+        this.command().path(projectSlug).path('issues'),
+      issues: (projectSlug: string) => this.commands.base(projectSlug).build(),
       projectIssues: (projectSlug: string, businessId: string) =>
-        this.command().path(projectSlug, 'issues', businessId).build(),
+        this.commands.base(projectSlug).path(businessId).build(),
+      relationships: (projectSlug: string, businessId: string) =>
+        this.commands
+          .base(projectSlug)
+          .path(businessId)
+          .path('relationships')
+          .build(),
       comments: (projectSlug: string, businessId: string) =>
-        this.command().build(`${projectSlug}/issues/${businessId}/comments`),
+        this.commands
+          .base(projectSlug)
+          .path(businessId)
+          .path('comments')
+          .build(),
     };
   }
 

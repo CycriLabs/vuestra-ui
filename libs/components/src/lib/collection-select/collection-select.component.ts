@@ -18,6 +18,7 @@ import {
   NG_VALUE_ACCESSOR,
   ReactiveFormsModule,
 } from '@angular/forms';
+import { FormValueControl } from '@angular/forms/signals';
 import type { CollectionDto, CollectionRequestDto } from '@eam-js/core/http';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { map, Observable, of, Subscription } from 'rxjs';
@@ -70,7 +71,7 @@ export type DataLoader<T> = (
   providers: [DEFAULT_VALUE_ACCESSOR],
 })
 export class CollectionSelectComponent<T>
-  implements OnDestroy, ControlValueAccessor
+  implements OnDestroy, ControlValueAccessor, FormValueControl<T[] | null>
 {
   readonly dataLoader = input<DataLoader<T>>(() => EMPTY_COLLECTION$);
   readonly placeholder = input('');
@@ -98,6 +99,7 @@ export class CollectionSelectComponent<T>
   readonly items = signal<T[]>([]);
   readonly loading = signal<boolean>(false);
   readonly error = signal<string>('');
+  readonly value = model<T[] | null>([]);
 
   private formSubscription = Subscription.EMPTY;
   private loaderSubscription = Subscription.EMPTY;
@@ -153,7 +155,9 @@ export class CollectionSelectComponent<T>
   }
 
   onSelectedItems(items: T[]) {
-    this.selectedItems.emit(Array.isArray(items) ? items : [items]);
+    const result = Array.isArray(items) ? items : [items];
+    this.value.set(result);
+    this.selectedItems.emit(result);
   }
 
   registerOnChange(fn: (value: unknown) => void): void {

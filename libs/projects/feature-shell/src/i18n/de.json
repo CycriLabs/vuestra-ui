@@ -143,6 +143,9 @@
       "BLOCKS": "blockiert",
       "BLOCKED_BY": "wird blockiert von"
     },
+    "selectIssue": "Aufgabe auswählen",
+    "cancel": "Abbrechen",
+    "addRelationship": "Verknüpfung hinzufügen",
     "activity": "Aktivität",
     "comments": "Kommentare",
     "history": "Verlauf",

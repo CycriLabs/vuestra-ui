@@ -11,7 +11,11 @@ import {
   REDIRECT_ON_404,
 } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
-import { IssueRevisionDto, UpdateIssueDto } from '@eam-js/projects/api';
+import {
+  CreateIssueRelationshipDto,
+  IssueRevisionDto,
+  UpdateIssueDto,
+} from '@eam-js/projects/api';
 import {
   ISSUE_ACTIVITY_KEYS,
   ISSUE_COMMENTS_KEYS,
@@ -74,8 +78,6 @@ export class ViewIssueStore {
       lastValueFrom(this.issuesApiService.readChildren(this.id()!, {})),
     enabled: !!this.id(),
   }));
-
-  // readonly issueChildrenQueries = computed(() => );
 
   readonly updateIssueMutation = injectMutation(() => ({
     mutationFn: ({ payload }: { payload: UpdateIssueDto }) =>
@@ -193,12 +195,28 @@ export class ViewIssueStore {
     },
   }));
 
+  readonly addIssueRelationshipsMutation = injectMutation(() => ({
+    mutationFn: ({ payload }: { payload: CreateIssueRelationshipDto }) =>
+      lastValueFrom(
+        this.issueRelationshipsApiService.create(
+          this.projectSlug(),
+          this.businessId(),
+          createPayload(payload)
+        )
+      ),
+    onSuccess: () => this.relationshipAdded(),
+  }));
+
   private issueDeleted() {
     this.toastService.success({
       title: 'Delete Issue',
       message: 'The issue was deleted successfully.',
     });
     this.goToOverview();
+  }
+
+  private relationshipAdded() {
+    this.issueRelationshipsQuery.refetch();
   }
 
   private goToOverview() {
