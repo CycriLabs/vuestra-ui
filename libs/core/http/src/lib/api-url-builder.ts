@@ -49,34 +49,30 @@ export abstract class ApiUrlBuilder {
    *
    * @param paths Path segment or array of segments
    */
-  path(...paths: string[]): ApiUrlBuilder {
-    if (typeof paths === 'string' || typeof paths === 'undefined') {
-      this.url = paths ? `${this.url}/${paths}` : this.url;
-    } else {
-      // paths is always an array due to rest parameter
-      this.url = paths.filter(Boolean).reduce((acc, p) => {
+  path(...paths: Array<string | undefined>): ApiUrlBuilder {
+    this.url = paths
+      .filter((p): p is string => Boolean(p))
+      .reduce((acc, p) => {
         return p ? `${acc}/${p}` : acc;
       }, this.url);
-    }
     return this;
   }
+
   /**
    * Builds the final URL, optionally appending path segments.
    *
    * @param path Optional path segments to append before building
    * @returns The complete URL string
    */
-  build(): string;
-  build(...path: string[]): string;
-  build(path?: string): string {
+  build(...paths: Array<string | undefined>): string {
     if (!this.initialized) {
       throw new Error(
         'API URL is not initialized. Call query() or command() first.'
       );
     }
 
-    if (path !== undefined) {
-      this.path(path);
+    if (paths.length > 0) {
+      this.path(...paths);
     }
 
     this.initialized = false; // Reset for next use
