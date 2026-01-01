@@ -61,7 +61,7 @@ import { IssuePriorityPicker, IssueTypePicker } from '@eam-js/projects/shared';
           </eamx-attribute-list>
 
           <eamx-interactive-editor
-            [content]="issue().description"
+            [content]="issue().description || ''"
             (edited)="onDescriptionUpdate($event)"
           />
         </eamx-card-content>

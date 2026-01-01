@@ -32,8 +32,8 @@ import { HeadingModule } from '../heading';
     </eamx-heading>
 
     <div
-      class="layout-wrapper layout-static overflow-auto"
-      [class.layout-static-inactive]="!hasSidebar()"
+      class="layout-wrapper overflow-auto"
+      [class.layout-sidebar-inactive]="!hasSidebar()"
     >
       @if (hasSidebar()) {
         <div class="layout-sidebar p-3">
@@ -50,16 +50,8 @@ import { HeadingModule } from '../heading';
   `,
   styles: [
     `
-      .layout-main-container {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        height: 100%;
-        overflow: auto;
-      }
-
-      .layout-main {
-        flex: 1 1 auto;
+      .layout-wrapper {
+        height: calc(100vh - 148px);
       }
 
       .layout-sidebar {
@@ -70,26 +62,21 @@ import { HeadingModule } from '../heading';
         width: 300px;
       }
 
-      .layout-wrapper {
-        height: calc(100vh - 148px);
+      .layout-main-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        margin-left: 300px;
+        overflow: auto;
+      }
 
-        &.layout-static {
-          .layout-main-container {
-            margin-left: 300px;
-          }
+      .layout-main {
+        flex: 1 1 auto;
+      }
 
-          &.layout-static-inactive {
-            .layout-sidebar {
-              transform: translateX(-100%);
-              left: 0;
-            }
-
-            .layout-main-container {
-              margin-left: 0;
-              padding-left: 2rem;
-            }
-          }
-        }
+      .layout-wrapper.layout-sidebar-inactive .layout-main-container {
+        margin-left: 0;
       }
     `,
   ],
