@@ -33,9 +33,11 @@ export const buttonVariants = cva(
         default: 'h-9 px-4',
         sm: 'h-8 px-3',
         lg: 'h-10 px-6',
+        'icon-xs': 'size-7',
+        'icon-s': 'size-8',
         icon: 'size-9',
-        'icon-sm': 'size-8',
-        'icon-lg': 'size-10',
+        'icon-l': 'size-10',
+        'icon-xl': 'size-11',
       },
     },
     defaultVariants: {
