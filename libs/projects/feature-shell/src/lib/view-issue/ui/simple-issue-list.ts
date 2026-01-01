@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  contentChild,
+  input,
+  TemplateRef,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PersonAvatarLazy } from '@eam-js/persons/shared';
 import { IssueDto } from '@eam-js/projects/api';
@@ -6,7 +13,13 @@ import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
 
 @Component({
   selector: 'simple-issue-list',
-  imports: [RouterLink, PersonAvatarLazy, IssueTypeIcon, IssuePriorityTag],
+  imports: [
+    NgTemplateOutlet,
+    RouterLink,
+    PersonAvatarLazy,
+    IssueTypeIcon,
+    IssuePriorityTag,
+  ],
   template: `
     <ul class="flex flex-col rounded-xl border">
       @for (issue of issues(); track issue.businessId) {
@@ -31,6 +44,13 @@ import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
             />
           }
           <issue-priority-tag [priority]="issue.priority" />
+
+          @if (actionsTemplate(); as actionsTemplate) {
+            <ng-container
+              [ngTemplateOutlet]="actionsTemplate"
+              [ngTemplateOutletContext]="{ $implicit: issue }"
+            />
+          }
         </a>
       }
     </ul>
@@ -39,4 +59,8 @@ import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
 })
 export class SimpleIssueList {
   readonly issues = input.required<IssueDto[]>();
+
+  readonly actionsTemplate = contentChild('actions', {
+    read: TemplateRef<unknown>,
+  });
 }

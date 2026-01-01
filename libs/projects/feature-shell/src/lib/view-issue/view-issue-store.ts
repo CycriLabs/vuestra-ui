@@ -13,6 +13,7 @@ import {
 import { createPayload } from '@eam-js/core/processes';
 import {
   CreateIssueRelationshipDto,
+  DeleteIssueRelationshipDto,
   IssueRevisionDto,
   UpdateIssueDto,
 } from '@eam-js/projects/api';
@@ -204,7 +205,19 @@ export class ViewIssueStore {
           createPayload(payload)
         )
       ),
-    onSuccess: () => this.relationshipAdded(),
+    onSuccess: () => this.relationshipsUpdated(),
+  }));
+
+  readonly removeIssueRelationshipsMutation = injectMutation(() => ({
+    mutationFn: ({ payload }: { payload: DeleteIssueRelationshipDto }) =>
+      lastValueFrom(
+        this.issueRelationshipsApiService.remove(
+          this.projectSlug(),
+          this.businessId(),
+          createPayload(payload)
+        )
+      ),
+    onSuccess: () => this.relationshipsUpdated(),
   }));
 
   private issueDeleted() {
@@ -215,7 +228,7 @@ export class ViewIssueStore {
     this.goToOverview();
   }
 
-  private relationshipAdded() {
+  private relationshipsUpdated() {
     this.issueRelationshipsQuery.refetch();
   }
 

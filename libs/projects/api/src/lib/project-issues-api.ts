@@ -17,10 +17,16 @@ export class ProjectIssuesApi extends ApiUrlBuilder {
       projectIssues: (projectSlug: string, businessId: string) =>
         this.commands.base(projectSlug).path(businessId).build(),
       relationships: (projectSlug: string, businessId: string) =>
+        this.commands.base(projectSlug).path(businessId).path('relationships'),
+      createRelationship: (projectSlug: string, businessId: string) =>
         this.commands
-          .base(projectSlug)
-          .path(businessId)
-          .path('relationships')
+          .relationships(projectSlug, businessId)
+          .path('create')
+          .build(),
+      removeRelationship: (projectSlug: string, businessId: string) =>
+        this.commands
+          .relationships(projectSlug, businessId)
+          .path('remove')
           .build(),
       comments: (projectSlug: string, businessId: string) =>
         this.commands
