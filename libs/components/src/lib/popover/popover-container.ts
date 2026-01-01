@@ -17,30 +17,10 @@ import { PopoverRef } from './popover-ref';
   selector: 'eamx-popover-container',
   imports: [CdkPortalOutlet],
   template: ` <ng-template cdkPortalOutlet /> `,
-  styles: [
-    `
-      :host {
-        display: block;
-        padding: 24px;
-        border-radius: 4px;
-        background-color: var(--mat-sys-surface);
-        color: var(--mat-sys-on-surface);
-        box-shadow: var(--mat-sys-level1);
-        box-sizing: border-box;
-        overflow: auto;
-        outline: 0;
-
-        width: 100%;
-        height: 100%;
-
-        min-height: inherit;
-        max-height: inherit;
-      }
-    `,
-  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'eamx-popover-container',
+    class:
+      'eamx-popover-container block p-4 rounded shadow-sm w-full h-full bg-card text-card-foreground',
     '(mouseover)': 'handleMouseOver()',
     '(mouseleave)': 'handleMouseLeave()',
   },

@@ -174,7 +174,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
       }
 
       .empty-state__media mat-icon {
-        color: var(--mat-sys-on-background);
+        color: var(--eamx-foreground);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -185,7 +185,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         font-weight: 400;
         line-height: 1.334;
         margin-bottom: 8px;
-        color: var(--mat-sys-on-background);
+        color: var(--eamx-foreground);
         max-width: 100%;
       }
 
@@ -194,7 +194,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         font-weight: 500;
         line-height: 1.6;
         margin-bottom: 4px;
-        color: var(--mat-sys-on-background);
+        color: var(--eamx-foreground);
         max-width: 100%;
       }
 
@@ -202,7 +202,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         font-size: 0.875rem;
         font-weight: 400;
         line-height: 1.43;
-        color: var(--mat-sys-on-background);
+        color: var(--eamx-foreground);
         margin-bottom: 16px;
         margin-left: auto;
         margin-right: auto;
