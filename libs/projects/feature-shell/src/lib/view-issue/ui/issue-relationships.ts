@@ -6,35 +6,27 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { Field, form, required } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
-import {
-  CollectionSelectComponent,
-  DataLoader,
-} from '@eam-js/components/collection-select';
 import { Icon } from '@eam-js/components/icon';
-import { SelectComponent } from '@eam-js/components/select';
-import { translate, TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import {
+  CreateIssueRelationshipDto,
   IssueDto,
   IssueRelationshipType,
-  IssueRelationshipTypeMapping,
 } from '@eam-js/projects/api';
-import { IssuesApiService } from '@eam-js/projects/data-access';
 import { ViewIssueStore } from '../view-issue-store';
+import { AddRelationshipForm } from './add-relationship-form';
 import { SimpleIssueList } from './simple-issue-list';
 
 @Component({
   selector: 'issue-relationships',
   imports: [
-    Field,
     KeyValuePipe,
     TranslocoDirective,
     Button,
-    CollectionSelectComponent,
     Icon,
-    SelectComponent,
     SimpleIssueList,
+    AddRelationshipForm,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
@@ -73,48 +65,10 @@ import { SimpleIssueList } from './simple-issue-list';
         }
 
         @if (showAddRelationship()) {
-          <form>
-            <div class="flex flex-col gap-2">
-              <div class="flex gap-2">
-                <eamx-select
-                  bindValue="value"
-                  class="w-48"
-                  [field]="relationshipForm.type"
-                  [items]="typeOptions"
-                  [placeholder]="t('type')"
-                />
-
-                <eamx-collection-select
-                  bindLabel="title"
-                  class="grow"
-                  filterProperty="title"
-                  orderByProperty="title"
-                  [dataLoader]="issueLoader"
-                  [field]="relationshipForm.issue"
-                  [placeholder]="t('selectIssue')"
-                />
-              </div>
-
-              <div class="flex justify-end gap-2">
-                <button
-                  eamx-button
-                  type="submit"
-                  (click)="onExecuteAdd($event)"
-                >
-                  {{ t('addRelationship') }}
-                </button>
-
-                <button
-                  eamx-button
-                  type="reset"
-                  variant="secondary"
-                  (click)="onCancelAdd()"
-                >
-                  {{ t('cancel') }}
-                </button>
-              </div>
-            </div>
-          </form>
+          <add-relationship-form
+            (cancelAdd)="onCancelAdd()"
+            (executeAdd)="onExecuteAdd($event)"
+          />
         }
       }
     </ng-container>
@@ -144,60 +98,15 @@ export class IssueRelationships {
 
   protected readonly showAddRelationship = signal(false);
 
-  protected readonly typeOptions = Object.entries(
-    IssueRelationshipTypeMapping
-  ).map(([value, label]) => ({ value, label: translate(label) }));
-
-  // TODO move
-  private readonly issuesApiService = inject(IssuesApiService);
-  protected readonly issueLoader: DataLoader<IssueDto> = params =>
-    this.issuesApiService.read(params);
-
-  // new relationship form
-  protected readonly relationshipModel = signal<{
-    type: IssueRelationshipType[] | null;
-    issue: IssueDto[] | null;
-  }>({
-    type: null,
-    issue: null,
-  });
-  protected readonly relationshipForm = form(
-    this.relationshipModel,
-    schemaPath => {
-      required(schemaPath.type, {
-        message: 'issueRelationshipTypeRequired',
-      });
-      required(schemaPath.issue, {
-        message: 'issueRequired',
-      });
-    }
-  );
-
   protected onAddRelationship() {
     this.showAddRelationship.set(true);
   }
 
-  protected onExecuteAdd(event: Event) {
-    event.preventDefault();
-
-    if (!this.relationshipForm().valid()) {
-      this.relationshipForm().markAsTouched();
-      return;
-    }
-
+  protected onExecuteAdd(payload: CreateIssueRelationshipDto) {
     this.store.addIssueRelationshipsMutation.mutate(
-      {
-        payload: {
-          type: this.relationshipModel().type![0],
-          targetIssueId: this.relationshipModel().issue![0].id,
-        },
-      },
+      { payload },
       {
         onSuccess: () => {
-          this.relationshipForm().reset({
-            type: null,
-            issue: null,
-          });
           this.showAddRelationship.set(false);
         },
       }
