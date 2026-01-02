@@ -5,12 +5,13 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { Field, form, required } from '@angular/forms/signals';
+import { Field, form, required, submit } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
+import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { SelectComponent } from '@eam-js/components/select';
 import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 import {
@@ -21,6 +22,11 @@ import {
 } from '@eam-js/projects/api';
 import { IssuesApiService } from '@eam-js/projects/data-access';
 
+export interface UiBtxRequest<T> {
+  payload: T;
+  callback?: (value: void | PromiseLike<void>) => void;
+}
+
 @Component({
   selector: 'add-relationship-form',
   imports: [
@@ -28,11 +34,12 @@ import { IssuesApiService } from '@eam-js/projects/data-access';
     TranslocoDirective,
     Button,
     CollectionSelectComponent,
+    LoadingButtonDirective,
     SelectComponent,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <form>
+      <form (submit)="onExecuteAdd($event)">
         <div class="flex flex-col gap-2">
           <div class="flex gap-2">
             <eamx-select
@@ -55,10 +62,6 @@ import { IssuesApiService } from '@eam-js/projects/data-access';
           </div>
 
           <div class="flex justify-end gap-2">
-            <button eamx-button type="submit" (click)="onExecuteAdd($event)">
-              {{ t('addRelationship') }}
-            </button>
-
             <button
               eamx-button
               type="reset"
@@ -66,6 +69,20 @@ import { IssuesApiService } from '@eam-js/projects/data-access';
               (click)="onCancelAdd()"
             >
               {{ t('cancel') }}
+            </button>
+
+            <button
+              eamx-button
+              type="submit"
+              [disabled]="
+                relationshipForm().invalid() || relationshipForm().submitting()
+              "
+              [loading]="
+                relationshipForm().valid() && relationshipForm().submitting()
+              "
+              (click)="onExecuteAdd($event)"
+            >
+              {{ t('addRelationship') }}
             </button>
           </div>
         </div>
@@ -75,7 +92,7 @@ import { IssuesApiService } from '@eam-js/projects/data-access';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AddRelationshipForm {
-  readonly executeAdd = output<CreateIssueRelationshipDto>();
+  readonly executeAdd = output<UiBtxRequest<CreateIssueRelationshipDto>>();
   readonly cancelAdd = output<void>();
 
   // TODO move
@@ -109,14 +126,21 @@ export class AddRelationshipForm {
   protected onExecuteAdd(event: Event) {
     event.preventDefault();
 
-    if (!this.relationshipForm().valid()) {
-      this.relationshipForm().markAsTouched();
-      return;
-    }
+    submit(this.relationshipForm, async f => {
+      const value = f().value();
 
-    this.executeAdd.emit({
-      type: this.relationshipModel().type![0],
-      targetIssueId: this.relationshipModel().issue![0].id,
+      const promise = new Promise<void>(resolve => {
+        this.executeAdd.emit({
+          payload: {
+            type: value.type![0],
+            targetIssueId: value.issue![0].id,
+          },
+          callback: resolve,
+        });
+      });
+
+      const result = await promise;
+      return result;
     });
   }
 

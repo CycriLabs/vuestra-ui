@@ -15,7 +15,7 @@ import {
   IssueRelationshipType,
 } from '@eam-js/projects/api';
 import { ViewIssueStore } from '../view-issue-store';
-import { AddRelationshipForm } from './add-relationship-form';
+import { AddRelationshipForm, UiBtxRequest } from './add-relationship-form';
 import { SimpleIssueList } from './simple-issue-list';
 
 @Component({
@@ -102,11 +102,14 @@ export class IssueRelationships {
     this.showAddRelationship.set(true);
   }
 
-  protected onExecuteAdd(payload: CreateIssueRelationshipDto) {
+  protected onExecuteAdd(request: UiBtxRequest<CreateIssueRelationshipDto>) {
     this.store.addIssueRelationshipsMutation.mutate(
-      { payload },
+      { payload: request.payload },
       {
         onSuccess: () => {
+          if (request.callback) {
+            request.callback();
+          }
           this.showAddRelationship.set(false);
         },
       }

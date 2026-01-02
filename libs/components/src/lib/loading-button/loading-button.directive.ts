@@ -7,7 +7,6 @@ import {
   Injector,
   input,
   Renderer2,
-  untracked,
 } from '@angular/core';
 import { Button } from '../button';
 
@@ -22,12 +21,7 @@ export class LoadingButtonDirective {
   private readonly injector = inject(Injector);
 
   constructor() {
-    // Defer DOM manipulation until after hydration
     afterNextRender(() => {
-      // Set initial state
-      this.setState(untracked(this.loading));
-
-      // Then watch for changes - pass injector for context
       effect(
         () => {
           this.setState(this.loading());
@@ -43,7 +37,6 @@ export class LoadingButtonDirective {
     }
 
     const nativeElement = this.button.elementRef.nativeElement;
-    this.button.disabled.set(isLoading);
     if (isLoading) {
       // Remove any existing spinner first
       const existingSpinner = nativeElement.querySelector(
