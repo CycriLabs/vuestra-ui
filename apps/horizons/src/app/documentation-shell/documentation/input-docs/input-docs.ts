@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Label } from '@eam-js/components/form-field';
 import { Input } from '@eam-js/components/input';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [DemoComponents, Input],
+  imports: [DemoComponents, Input, Label],
   template: `
     <demo-container>
       <demo-title>Input Component</demo-title>
@@ -34,12 +35,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       <demo-section id="with-label-usage" title="With Label Usage">
         <form>
           <div class="grid w-full max-w-sm items-center gap-3">
-            <label
-              class="text-sm leading-none font-medium select-none"
-              for="email-label"
-            >
-              Email
-            </label>
+            <label eamxLabel for="email-label"> Email </label>
             <input
               eamxInput
               id="email-label"

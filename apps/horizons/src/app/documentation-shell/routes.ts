@@ -58,6 +58,14 @@ export const componentRoutes: DataRoutes = [
     title: 'File Upload',
   },
   {
+    path: 'form-field',
+    loadComponent: () =>
+      import('./documentation/form-field-docs/form-field-docs').then(
+        m => m.FormFieldDocs
+      ),
+    title: 'Form Field',
+  },
+  {
     path: 'icon',
     loadComponent: () =>
       import('./documentation/icon-docs/icon-docs').then(m => m.IconDocs),
