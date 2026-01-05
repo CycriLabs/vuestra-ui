@@ -5,47 +5,50 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { MatFormField, MatHint } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { CommentDto } from '@eam-js/comments/api';
 import { Button } from '@eam-js/components/button';
+import { FormField, Hint } from '@eam-js/components/form-field';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
+import { Textarea } from '@eam-js/components/textarea';
 import { CreateMutationResult } from '@eam-js/core/http';
 
 @Component({
   selector: 'create-comment',
   imports: [
-    MatFormField,
-    MatHint,
-    MatInput,
     ApiErrorBox,
     Button,
+    FormField,
+    Hint,
     LoadingButtonDirective,
+    Textarea,
   ],
-  template: `@if (mutation().isError()) {
+  template: `
+    @if (mutation().isError()) {
       <eamx-api-error-box class="mb-3" [mutation]="mutation()" />
     }
 
-    <mat-form-field class="w-full">
+    <eamx-form-field class="w-full">
       <textarea
         #content
-        matInput
+        eamxTextarea
         [disabled]="mutation().isPending()"
         (keydown.control.enter)="onCreateComment(content.value)"
       ></textarea>
-      <mat-hint>Use Ctrl + Enter for confirmation.</mat-hint>
-    </mat-form-field>
+      <eamx-hint>Use Ctrl + Enter for confirmation.</eamx-hint>
+    </eamx-form-field>
 
     <div class="text-end">
       <button
         eamx-button
+        [disabled]="mutation().isPending()"
         [loading]="mutation().isPending()"
         (click)="onCreateComment(content.value)"
       >
         Comment
       </button>
-    </div>`,
+    </div>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateComment {
