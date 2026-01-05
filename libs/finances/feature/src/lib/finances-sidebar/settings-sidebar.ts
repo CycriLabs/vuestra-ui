@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatIcon } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
 import { Router, RouterLink } from '@angular/router';
 import { Icon } from '@eam-js/components/icon';
 import { KbdComponent } from '@eam-js/components/kbd';
+import { ListImports } from '@eam-js/components/list';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
@@ -13,14 +12,13 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
     RouterLink,
     TranslocoDirective,
     MatDialogModule,
-    MatIcon,
-    MatListModule,
     Icon,
     KbdComponent,
+    ListImports,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-settings'">
-      <div class="flex items-center gap-2">
+      <div class="mb-3 flex items-center gap-2">
         <div
           class="flex cursor-pointer items-center gap-2"
           [routerLink]="['/finances']"
@@ -32,60 +30,50 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
       </div>
 
       <section>
-        <mat-list>
-          <div class="flex items-center gap-2" mat-subheader>
-            <span class="eamx-text-xs eamx-text-semibold uppercase">
-              {{ t('accounts') }}
-            </span>
-            <div class="divider h-px w-full"></div>
-          </div>
+        <eamx-list>
+          <eamx-list-subheader [label]="t('accounts')" />
 
-          <mat-list-item>
-            <mat-icon matListItemIcon>wallet</mat-icon>
+          <eamx-list-item>
+            <eamx-icon>wallet</eamx-icon>
             <a [routerLink]="['settings', 'portfolio']">
               {{ t('portfolio') }}
             </a>
-          </mat-list-item>
+          </eamx-list-item>
 
-          <mat-list-item>
-            <mat-icon matListItemIcon>apartment</mat-icon>
+          <eamx-list-item>
+            <eamx-icon>apartment</eamx-icon>
             <a [routerLink]="['settings', 'institutions']">
               {{ t('institutions') }}
             </a>
-          </mat-list-item>
+          </eamx-list-item>
 
-          <div class="flex items-center gap-2" mat-subheader>
-            <span class="eamx-text-xs eamx-text-semibold uppercase">
-              {{ t('transactions') }}
-            </span>
-            <div class="divider h-px w-full"></div>
-          </div>
+          <eamx-list-subheader [label]="t('transactions')" />
 
-          <mat-list-item>
-            <mat-icon matListItemIcon>category</mat-icon>
+          <eamx-list-item>
+            <eamx-icon>category</eamx-icon>
             <a [routerLink]="['settings', 'categories']">
               {{ t('categories') }}
             </a>
-          </mat-list-item>
-          <mat-list-item>
-            <mat-icon matListItemIcon>point_of_sale</mat-icon>
+          </eamx-list-item>
+          <eamx-list-item>
+            <eamx-icon>point_of_sale</eamx-icon>
             <a [routerLink]="['settings', 'merchants']">
               {{ t('merchants') }}
             </a>
-          </mat-list-item>
-          <mat-list-item>
-            <mat-icon matListItemIcon>sell</mat-icon>
+          </eamx-list-item>
+          <eamx-list-item>
+            <eamx-icon>sell</eamx-icon>
             <a [routerLink]="['settings', 'tags']">
               {{ t('tags') }}
             </a>
-          </mat-list-item>
-          <mat-list-item>
-            <mat-icon matListItemIcon>rule_settings</mat-icon>
+          </eamx-list-item>
+          <eamx-list-item>
+            <eamx-icon>rule_settings</eamx-icon>
             <a [routerLink]="['settings', 'rules']">
               {{ t('rules') }}
             </a>
-          </mat-list-item>
-        </mat-list>
+          </eamx-list-item>
+        </eamx-list>
       </section>
     </ng-container>
   `,
