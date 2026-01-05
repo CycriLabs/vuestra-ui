@@ -1,57 +1,47 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
 import { RouterLink } from '@angular/router';
+import { Icon } from '@eam-js/components/icon';
+import { ListImports } from '@eam-js/components/list';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
   selector: 'settings-menu',
-  imports: [RouterLink, MatIcon, MatListModule, TranslocoDirective],
+  imports: [RouterLink, TranslocoDirective, Icon, ListImports],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.menu'">
-      <mat-list>
-        <div class="flex items-center gap-2" mat-subheader>
-          <span class="eamx-text-xs eamx-text-semibold uppercase">
-            {{ t('general') }}
-          </span>
-          <div class="divider h-px w-full"></div>
-        </div>
+      <eamx-list>
+        <eamx-list-subheader [label]="t('general')" />
 
-        <mat-list-item>
-          <mat-icon matListItemIcon>person</mat-icon>
+        <eamx-list-item>
+          <eamx-icon>person</eamx-icon>
           <a [routerLink]="['public-profile']">
             {{ t('publicProfile') }}
           </a>
-        </mat-list-item>
-        <mat-list-item>
-          <mat-icon matListItemIcon>language</mat-icon>
+        </eamx-list-item>
+        <eamx-list-item>
+          <eamx-icon>language</eamx-icon>
           <a [routerLink]="['preferences']">
             {{ t('preferences') }}
           </a>
-        </mat-list-item>
-        <mat-list-item>
-          <mat-icon matListItemIcon>style</mat-icon>
+        </eamx-list-item>
+        <eamx-list-item>
+          <eamx-icon>style</eamx-icon>
           <a [routerLink]="['appearance']">
             {{ t('appearance') }}
           </a>
-        </mat-list-item>
+        </eamx-list-item>
 
-        <div class="flex items-center gap-2" mat-subheader>
-          <span class="eamx-text-xs eamx-text-semibold uppercase">
-            {{ t('access') }}
-          </span>
-          <div class="divider h-px w-full"></div>
-        </div>
+        <eamx-list-subheader [label]="t('access')" />
 
-        <mat-list-item>
-          <mat-icon matListItemIcon>location_city</mat-icon>
+        <eamx-list-item>
+          <eamx-icon>location_city</eamx-icon>
           <a>{{ t('organizations') }}</a>
-        </mat-list-item>
-        <mat-list-item>
-          <mat-icon matListItemIcon>password</mat-icon>
+        </eamx-list-item>
+        <eamx-list-item>
+          <eamx-icon>password</eamx-icon>
           <a>{{ t('password') }}</a>
-        </mat-list-item>
-      </mat-list>
+        </eamx-list-item>
+      </eamx-list>
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
