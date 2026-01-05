@@ -121,6 +121,14 @@ export const componentRoutes: DataRoutes = [
       import('./documentation/stat-docs/stat-docs').then(m => m.StatDocs),
     title: 'Stat',
   },
+  {
+    path: 'textarea',
+    loadComponent: () =>
+      import('./documentation/textarea-docs/textarea-docs').then(
+        m => m.TextareaDocs
+      ),
+    title: 'Textarea',
+  },
 ];
 
 export const chartRoutes: DataRoutes = [
