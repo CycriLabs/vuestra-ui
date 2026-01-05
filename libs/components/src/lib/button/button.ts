@@ -53,7 +53,6 @@ export type ButtonVariants = VariantProps<typeof buttonVariants>;
   selector:
     'button[eamxButton], a[eamxButton], button[eamx-button], a[eamx-button]',
   host: {
-    'data-slot': 'button',
     '[class]': 'computedClass()',
     '[attr.tabindex]': 'disabled() ? -1 : undefined',
     '[attr.disabled]': '!isAnchor && disabled() || null',

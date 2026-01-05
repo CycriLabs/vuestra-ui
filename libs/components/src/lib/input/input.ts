@@ -10,7 +10,6 @@ export const inputVariants = cva(
   selector: '[eamxInput], [eamx-input]',
   providers: [{ provide: FormFieldControl, useExisting: Input }],
   host: {
-    'data-slot': 'input',
     '[class]': 'computedClass()',
   },
 })
