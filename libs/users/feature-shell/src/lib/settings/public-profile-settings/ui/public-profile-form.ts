@@ -1,19 +1,14 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  effect,
   input,
+  linkedSignal,
   output,
 } from '@angular/core';
-import {
-  ReactiveFormsModule,
-  UntypedFormControl,
-  UntypedFormGroup,
-  Validators,
-} from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
+import { Field, form, maxLength, submit } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
+import { FormField, Label } from '@eam-js/components/form-field';
+import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UserDto } from '@eam-js/users/api';
@@ -21,28 +16,34 @@ import { UserDto } from '@eam-js/users/api';
 @Component({
   selector: 'public-profile-form',
   imports: [
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
+    Field,
     TranslocoDirective,
     Button,
+    FormField,
+    Label,
+    Input,
     LoadingButtonDirective,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
-      <form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
-        <mat-form-field class="w-full">
-          <mat-label>{{ t('name') }}</mat-label>
-          <input formControlName="fullName" matInput />
-        </mat-form-field>
+      <form class="flex flex-col gap-2" (submit)="onSubmit($event)">
+        <eamx-form-field>
+          <label eamxLabel for="fullName">{{ t('name') }}</label>
+          <input eamxInput id="fullName" [field]="form.fullName" />
+        </eamx-form-field>
 
-        <mat-form-field class="w-full">
-          <mat-label>{{ t('location') }}</mat-label>
-          <input formControlName="location" matInput />
-        </mat-form-field>
+        <eamx-form-field>
+          <label eamxLabel for="location">{{ t('location') }}</label>
+          <input eamxInput id="location" [field]="form.location" />
+        </eamx-form-field>
 
         <div class="text-end">
-          <button eamx-button type="submit" [loading]="loading()">
+          <button
+            eamx-button
+            type="submit"
+            [disabled]="form().invalid() || form().submitting()"
+            [loading]="form().valid() && form().submitting()"
+          >
             {{ t('update') }}
           </button>
         </div>
@@ -53,34 +54,36 @@ import { UserDto } from '@eam-js/users/api';
 })
 export class PublicProfileForm {
   readonly user = input<UserDto | null>(null);
-  readonly loading = input<boolean>(false);
 
   readonly update = output<Partial<UserDto>>();
 
-  readonly formGroup = new UntypedFormGroup({
-    id: new UntypedFormControl(-1),
-    fullName: new UntypedFormControl('', Validators.maxLength(40)),
-    location: new UntypedFormControl('', Validators.maxLength(40)),
+  protected readonly model = linkedSignal({
+    source: this.user,
+    computation: source => ({
+      fullName: source?.fullName ?? '',
+      location: source?.location ?? '',
+    }),
   });
 
-  constructor() {
-    effect(() => {
-      const user = this.user();
-      if (user) {
-        this.formGroup.patchValue({
-          id: user.id,
-          fullName: user.fullName,
-          location: user.location,
-        });
-      }
+  protected readonly form = form(this.model, schemaPath => {
+    maxLength(schemaPath.fullName, 40, {
+      message: 'The full name cannot be more than 40 characters',
     });
-  }
+    maxLength(schemaPath.location, 40, {
+      message: 'The location cannot be more than 40 characters',
+    });
+  });
 
-  onSubmit() {
-    if (this.formGroup.invalid) {
-      this.formGroup.markAllAsTouched();
-      return;
-    }
-    this.update.emit(this.formGroup.value);
+  onSubmit(event: Event) {
+    event.preventDefault();
+
+    submit(this.form, async f => {
+      const value = f().value();
+
+      this.update.emit({
+        id: this.user()?.id,
+        ...value,
+      });
+    });
   }
 }
