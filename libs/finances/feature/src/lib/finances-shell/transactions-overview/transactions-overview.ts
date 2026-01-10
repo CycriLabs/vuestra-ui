@@ -84,6 +84,7 @@ import { TransactionsStore } from './transactions.store';
               [pageSize]="pageSize()"
               [total]="totalCount()"
               [transactions]="transactions()"
+              (addTransaction)="addTransaction()"
               (page)="onPage($event)"
               (selectTransaction)="selectTransaction($event)"
             />
