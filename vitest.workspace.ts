@@ -36,6 +36,8 @@ export default [
   'libs/tickets/api/vite.config.mts',
   'libs/tickets/feature-shell/vite.config.mts',
   'libs/tickets/data-access/vite.config.mts',
+  'libs/time-logs/api/vite.config.mts',
+  'libs/time-logs/data-access/vite.config.mts',
   'libs/users/api/vite.config.mts',
   'libs/users/data-access/vite.config.mts',
   'libs/users/feature-shell/vite.config.mts',

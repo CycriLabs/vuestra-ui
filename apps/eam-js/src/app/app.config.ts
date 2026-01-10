@@ -1,3 +1,4 @@
+import { OVERLAY_DEFAULT_CONFIG } from '@angular/cdk/overlay';
 import { DATE_PIPE_DEFAULT_OPTIONS } from '@angular/common';
 import {
   EnvironmentProviders,
@@ -72,6 +73,12 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
     {
       provide: DATE_PIPE_DEFAULT_OPTIONS,
       useValue: { dateFormat: 'yyyy-MM-dd HH:mm:ss' },
+    },
+    {
+      provide: OVERLAY_DEFAULT_CONFIG,
+      useValue: {
+        usePopover: false,
+      },
     },
   ]);
 }

@@ -31,9 +31,7 @@ import { PROJECTS_KEYS, ProjectsApiService } from './projects-api.service';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsRepository {
-  private readonly toast = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
-  private readonly client = inject(ProjectsApiService);
   private readonly toastService = inject(ToastService);
   private readonly projectsApiService = inject(ProjectsApiService);
   private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
@@ -118,9 +116,11 @@ export class ProjectsRepository {
         projectSlug: string;
         payload: UpdateProjectDto;
       }) =>
-        lastValueFrom(this.client.update(projectSlug, createPayload(payload))),
+        lastValueFrom(
+          this.projectsApiService.update(projectSlug, createPayload(payload))
+        ),
       onSuccess: (_, variables) => {
-        this.toast.success({
+        this.toastService.success({
           title: 'projects.notifications.projectUpdated.title',
           message: 'projects.notifications.projectUpdated.message',
         });

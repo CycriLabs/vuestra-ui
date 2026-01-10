@@ -29,6 +29,7 @@ import {
   PROJECT_ISSUES_KEYS,
   ProjectIssuesApiService,
 } from '@eam-js/projects/data-access';
+import { TimeLogsRepository } from '@eam-js/time-logs/data-access';
 import { injectParam } from '@eam-js/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_BUSINESS_ID, PATH_PARAM_PROJECT_SLUG } from '../routes';
@@ -45,6 +46,7 @@ export class ViewIssueStore {
   );
   private readonly issueRevisionsApiService = inject(IssueRevisionsApiService);
   private readonly issueCommentsApiService = inject(IssueCommentsApiService);
+  private readonly timeLogsRepository = inject(TimeLogsRepository);
 
   private readonly projectSlug = injectParam<string>(PATH_PARAM_PROJECT_SLUG);
   private readonly businessId = injectParam<string>(PATH_PARAM_BUSINESS_ID);
@@ -138,7 +140,7 @@ export class ViewIssueStore {
     data: this.issueActivity.data()?.data || [],
   }));
 
-  readonly comments = injectQuery(() => ({
+  readonly commentsQuery = injectQuery(() => ({
     queryKey: ISSUE_COMMENTS_KEYS.issue(this.projectSlug(), this.businessId()),
     queryFn: () =>
       lastValueFrom(
@@ -219,6 +221,22 @@ export class ViewIssueStore {
       ),
     onSuccess: () => this.relationshipsUpdated(),
   }));
+
+  readonly timeLogsSummaryQuery = injectQuery(() =>
+    this.timeLogsRepository.readTimeLogsSummaryByEntity({
+      businessModule: 'PROJECTS',
+      businessType: 'ISSUE',
+      businessIdentifier: this.businessId(),
+    })
+  );
+
+  readonly timeLogsQuery = injectQuery(() =>
+    this.timeLogsRepository.readTimeLogs({
+      businessModule: 'PROJECTS',
+      businessType: 'ISSUE',
+      businessIdentifier: this.businessId(),
+    })
+  );
 
   private issueDeleted() {
     this.toastService.success({

@@ -1,0 +1,16 @@
+{
+  "name": "time-logs-data-access",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/time-logs/data-access/src",
+  "prefix": "",
+  "projectType": "library",
+  "tags": ["type:data-access"],
+  "targets": {
+    "test": {
+      "executor": "@nx/vitest:test"
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}
