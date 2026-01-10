@@ -6,7 +6,6 @@ import {
   HOST_TAG_NAME,
   inject,
   input,
-  model,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, fromEvent } from 'rxjs';
@@ -14,20 +13,20 @@ import { cva, VariantProps } from '../core';
 import { injectButtonConfig } from './default-config.providers';
 
 export const buttonVariants = cva(
-  'cursor-pointer rounded-md inline-flex shrink-0 items-center justify-center gap-2 text-sm font-medium disabled:pointer-events-none disabled:opacity-50 disabled:select-none hover:-translate-y-px hover:shadow active:translate-y-0',
+  'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium hover:-translate-y-px hover:shadow active:translate-y-0 disabled:pointer-events-none disabled:opacity-50 disabled:select-none',
   {
     variants: {
       variant: {
         default:
-          'bg-primary text-on-primary hover:bg-primary/90 active:bg-primary/80 active:shadow-inner',
+          'bg-primary text-on-primary active:bg-primary/80 hover:bg-primary/90 active:shadow-inner',
         secondary:
-          'bg-secondary text-on-secondary hover:bg-secondary/80 active:bg-secondary/70 active:shadow-inner',
+          'bg-secondary text-on-secondary active:bg-secondary/70 hover:bg-secondary/80 active:shadow-inner',
         destructive:
-          'bg-error text-on-error hover:bg-error/90 active:bg-error/80 active:shadow-inner',
+          'bg-error text-on-error active:bg-error/80 hover:bg-error/90 active:shadow-inner',
         outline:
-          'bg-background hover:bg-secondary hover:text-on-secondary border shadow-xs active:bg-secondary/50 active:shadow-inner',
+          'bg-background active:bg-secondary/50 hover:bg-secondary hover:text-on-secondary border shadow-xs active:shadow-inner',
         none: 'hover:bg-secondary/80',
-        link: 'text-primary underline-offset-4 hover:underline active:text-primary/80',
+        link: 'text-primary active:text-primary/80 underline-offset-4 hover:underline',
       },
       size: {
         default: 'h-9 px-4',
@@ -64,7 +63,7 @@ export class Button {
   private readonly config = injectButtonConfig();
   readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  readonly disabled = model<string | boolean>(false);
+  readonly disabled = input(false, { transform: booleanAttribute });
   readonly variant = input<ButtonVariants['variant']>(this.config.variant);
   public readonly size = input<ButtonVariants['size']>(this.config.size);
 
