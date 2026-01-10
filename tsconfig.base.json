@@ -79,23 +79,27 @@
       ],
       "@eam-js/projects/shared": ["libs/projects/shared/src/index.ts"],
       "@eam-js/projects/ui": ["libs/projects/ui/src/index.ts"],
+      "@eam-js/persons/api": ["libs/persons/api/src/index.ts"],
+      "@eam-js/persons/data-access": ["libs/persons/data-access/src/index.ts"],
+      "@eam-js/persons/feature": ["libs/persons/feature/src/index.ts"],
+      "@eam-js/persons/shared": ["libs/persons/shared/src/index.ts"],
       "@eam-js/styles": ["libs/styles/src/index.ts"],
       "@eam-js/tickets/api": ["libs/tickets/api/src/index.ts"],
       "@eam-js/tickets/data-access": ["libs/tickets/data-access/src/index.ts"],
       "@eam-js/tickets/feature-shell": [
         "libs/tickets/feature-shell/src/index.ts"
       ],
+      "@eam-js/time-logs/api": ["libs/time-logs/api/src/index.ts"],
+      "@eam-js/time-logs/data-access": [
+        "libs/time-logs/data-access/src/index.ts"
+      ],
       "@eam-js/users/api": ["libs/users/api/src/index.ts"],
       "@eam-js/users/data-access": ["libs/users/data-access/src/index.ts"],
       "@eam-js/users/feature-shell": ["libs/users/feature-shell/src/index.ts"],
       "@eam-js/users/ui": ["libs/users/ui/src/index.ts"],
+      "@eam-js/users/shared": ["libs/users/shared/src/index.ts"],
       "@eam-js/utilities/inject": ["libs/utilities/inject/src/index.ts"],
-      "@eam-js/utilities/rxjs": ["libs/utilities/rxjs/src/index.ts"],
-      "@eam-js/persons/api": ["libs/persons/api/src/index.ts"],
-      "@eam-js/persons/data-access": ["libs/persons/data-access/src/index.ts"],
-      "@eam-js/persons/feature": ["libs/persons/feature/src/index.ts"],
-      "@eam-js/persons/shared": ["libs/persons/shared/src/index.ts"],
-      "@eam-js/users/shared": ["libs/users/shared/src/index.ts"]
+      "@eam-js/utilities/rxjs": ["libs/utilities/rxjs/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"],

@@ -67,6 +67,14 @@
     "cancel": "Abbrechen",
     "create": "Erstellen"
   },
+  "createTimeLogDialog": {
+    "dialogTitle": "Zeitprotokoll erstellen",
+    "issue": "Aufgabe",
+    "description": "Beschreibung",
+    "descriptionHint": "Beschreiben Sie die geleistete Arbeit...",
+    "cancel": "Abbrechen",
+    "create": "Erstellen"
+  },
   "secOverview": {
     "projects": "Projekte",
     "create": "Erstellen",
@@ -153,6 +161,10 @@
     "details": "Details",
     "priority": "Priorität",
     "type": "Typ",
-    "title": "Titel"
+    "title": "Titel",
+    "timeLogs": "Zeitprotokolle",
+    "estimated": "Geschätzt",
+    "logged": "Protokolliert",
+    "remaining": "Verbleibend"
   }
 }

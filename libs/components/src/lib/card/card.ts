@@ -42,7 +42,7 @@ export class CardSubtitle {}
 @Component({
   selector: `eamx-card-header`,
   template: `
-    <div class="eamx-card-header-text">
+    <div class="grow">
       <ng-content
         select="eamx-card-title, eamx-card-subtitle,
       [eamx-card-title], [eamx-card-subtitle],
@@ -52,7 +52,7 @@ export class CardSubtitle {}
     <ng-content />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex px-6 gap-1.5' },
+  host: { class: 'flex items-center px-6 gap-1.5' },
 })
 export class CardHeader {}
 

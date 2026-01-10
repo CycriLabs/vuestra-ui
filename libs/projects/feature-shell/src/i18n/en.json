@@ -67,6 +67,14 @@
     "cancel": "Cancel",
     "create": "Create"
   },
+  "createTimeLogDialog": {
+    "dialogTitle": "Create Time Log",
+    "issue": "Issue",
+    "description": "Description",
+    "descriptionHint": "Describe the work done...",
+    "cancel": "Cancel",
+    "create": "Create"
+  },
   "secOverview": {
     "projects": "Projects",
     "create": "Create",
@@ -153,6 +161,10 @@
     "details": "Details",
     "priority": "Priority",
     "type": "Type",
-    "title": "Title"
+    "title": "Title",
+    "timeLogs": "Time Logs",
+    "estimated": "Estimated",
+    "logged": "Logged",
+    "remaining": "Remaining"
   }
 }

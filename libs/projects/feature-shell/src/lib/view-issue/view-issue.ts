@@ -11,12 +11,17 @@ import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UpdateIssueDto } from '@eam-js/projects/api';
 import { truthy } from '@eam-js/utilities/rxjs';
+import {
+  CreateTimeLogDialog,
+  CreateTimeLogDialogData,
+} from '../dialogs/create-time-log-dialog';
 import { IssueActivity } from './ui/issue-activity';
 import { IssueChildren } from './ui/issue-children';
 import { IssueDates } from './ui/issue-dates';
 import { IssueDetails } from './ui/issue-details';
 import { IssuePersons } from './ui/issue-persons';
 import { IssueRelationships } from './ui/issue-relationships';
+import { IssueTimeLogs } from './ui/issue-time-logs';
 import { ViewIssueSkeleton } from './ui/view-issue-skeleton';
 import { ViewIssueStore } from './view-issue-store';
 
@@ -37,6 +42,7 @@ import { ViewIssueStore } from './view-issue-store';
     IssueDates,
     IssueRelationships,
     IssueChildren,
+    IssueTimeLogs,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
@@ -109,6 +115,12 @@ import { ViewIssueStore } from './view-issue-store';
               (updateMilestone)="onUpdateMilestone($event)"
               (updateStartDate)="onUpdateStartDate($event)"
             />
+
+            <issue-time-logs
+              [estimated]="600"
+              [logged]="timeLogsSummaryQuery.data()?.data ?? []"
+              (addTimeLog)="onAddTimeLog()"
+            />
           </div>
         </div>
       }
@@ -127,6 +139,7 @@ export class ViewIssue {
 
   protected readonly issueQuery = this.store.issueQuery;
   protected readonly issueParentQuery = this.store.issueParentQuery;
+  protected readonly timeLogsSummaryQuery = this.store.timeLogsSummaryQuery;
 
   onUpdateAssignee(id: string) {
     this.store.updateIssueMutation.mutate({ payload: { assignee: id } });
@@ -150,6 +163,21 @@ export class ViewIssue {
 
   onIssueUpdate(update: UpdateIssueDto) {
     this.store.updateIssueMutation.mutate({ payload: update });
+  }
+
+  onAddTimeLog() {
+    if (!this.issueQuery.isSuccess()) {
+      return;
+    }
+
+    this.dialogService.open<CreateTimeLogDialog, CreateTimeLogDialogData>(
+      CreateTimeLogDialog,
+      {
+        data: {
+          issue: this.issueQuery.data(),
+        },
+      }
+    );
   }
 
   onDeleteIssue($event: Event): boolean {

@@ -54,6 +54,7 @@ import { ProjectsOverviewStore } from './projects-overview-store';
       <eamx-card>
         <eamx-card-content>
           <input
+            class="mb-4"
             eamxAutofocus
             eamxInput
             placeholder="Search for projects..."
