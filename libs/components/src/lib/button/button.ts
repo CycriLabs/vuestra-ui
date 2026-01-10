@@ -14,7 +14,7 @@ import { cva, VariantProps } from '../core';
 import { injectButtonConfig } from './default-config.providers';
 
 export const buttonVariants = cva(
-  'cursor-pointer rounded-md disabled:pointer-events-none disabled:opacity-50 disabled:select-none inline-flex shrink-0 items-center justify-center gap-2 text-sm font-medium',
+  'cursor-pointer rounded-md inline-flex shrink-0 items-center justify-center gap-2 text-sm font-medium disabled:pointer-events-none disabled:opacity-50 disabled:select-none hover:-translate-y-px hover:shadow active:translate-y-0',
   {
     variants: {
       variant: {
@@ -25,7 +25,7 @@ export const buttonVariants = cva(
         destructive:
           'bg-error text-on-error hover:bg-error/90 active:bg-error/80 active:shadow-inner',
         outline:
-          'bg-background hover:bg-secondary hover:text-on-secondary dark:bg-input/30 dark:border-input dark:hover:bg-input/50 border shadow-xs active:bg-secondary/50 dark:active:bg-input/60 active:shadow-inner',
+          'bg-background hover:bg-secondary hover:text-on-secondary border shadow-xs active:bg-secondary/50 active:shadow-inner',
         none: 'hover:bg-secondary/80',
         link: 'text-primary underline-offset-4 hover:underline active:text-primary/80',
       },

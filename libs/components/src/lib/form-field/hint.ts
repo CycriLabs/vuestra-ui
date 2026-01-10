@@ -6,7 +6,7 @@ import { Directive, input } from '@angular/core';
 @Directive({
   selector: 'eamx-hint, [eamx-hint], [eamxHint]',
   host: {
-    class: 'eamx-text-muted-sm block',
+    class: 'eamx-text-muted-xs block',
     '[class.align-end]': 'align() === "end"',
     '[id]': 'id',
     // Remove align attribute to prevent it from interfering with layout.

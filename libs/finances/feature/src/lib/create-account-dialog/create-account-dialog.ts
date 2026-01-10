@@ -5,21 +5,16 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { Field, form, required, submit } from '@angular/forms/signals';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
-import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
+import { FormField, Hint, Label } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
+import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { HttpError } from '@eam-js/core/http';
@@ -31,7 +26,7 @@ import {
 } from '@eam-js/finances/api';
 import { AccountsApiService } from '@eam-js/finances/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
-import { Observable } from 'rxjs';
+import { lastValueFrom, Observable } from 'rxjs';
 
 export interface CreateAccountDialogData {
   entity: AccountDto | null;
@@ -40,19 +35,19 @@ export interface CreateAccountDialogData {
 @Component({
   selector: 'create-account-dialog',
   imports: [
-    ReactiveFormsModule,
+    Field,
     MatDialogModule,
-    MatFormField,
-    MatHint,
-    MatInput,
-    MatLabel,
     Button,
+    FormField,
     Icon,
+    Input,
+    Label,
     LoadingButtonDirective,
     NotificationBox,
+    Hint,
   ],
   template: `
-    <form [formGroup]="formGroup" (ngSubmit)="onExecute()">
+    <form (submit)="onExecute($event)">
       <div mat-dialog-title>
         {{ mode() === 'CREATE' ? 'Create new account' : 'Update account' }}
       </div>
@@ -65,25 +60,35 @@ export interface CreateAccountDialogData {
             </eamx-notification-box>
           }
 
-          <mat-form-field>
-            <mat-label>Name</mat-label>
-            <input formControlName="name" matInput type="text" />
-            <mat-hint> Pick a short name for the account. </mat-hint>
-          </mat-form-field>
+          <eamx-form-field>
+            <label eamxLabel for="name">Name</label>
+            <input eamxInput id="name" type="text" [field]="form.name" />
+            <eamx-hint>Pick a short name for the account.</eamx-hint>
+          </eamx-form-field>
 
-          <mat-form-field>
-            <mat-label>Description</mat-label>
-            <input formControlName="description" matInput type="text" />
-            <mat-hint>
+          <eamx-form-field>
+            <label eamxLabel for="description">Description</label>
+            <input
+              eamxInput
+              id="description"
+              type="text"
+              [field]="form.description"
+            />
+            <eamx-hint>
               Optionally add a description for your account.
-            </mat-hint>
-          </mat-form-field>
+            </eamx-hint>
+          </eamx-form-field>
 
-          <mat-form-field>
-            <mat-label>Currency</mat-label>
-            <input formControlName="currency" matInput type="text" />
-            <mat-hint> Specify the main currency of your account. </mat-hint>
-          </mat-form-field>
+          <eamx-form-field>
+            <label eamxLabel for="currency">Currency</label>
+            <input
+              eamxInput
+              id="currency"
+              type="text"
+              [field]="form.currency"
+            />
+            <eamx-hint>Specify the main currency of your account.</eamx-hint>
+          </eamx-form-field>
         </div>
       </div>
 
@@ -110,55 +115,51 @@ export class CreateAccountDialog {
   private readonly dialogRef = inject(MatDialogRef);
   private readonly data = inject<CreateAccountDialogData>(MAT_DIALOG_DATA);
 
-  readonly formGroup = new FormGroup({
-    name: new FormControl<string>('', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    description: new FormControl<string>(''),
-    currency: new FormControl<string>('', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
+  protected readonly model = signal({
+    name: '',
+    description: '',
+    currency: '',
+    status: AccountStatus.ACTIVE,
+  });
+
+  protected readonly form = form(this.model, schemaPath => {
+    required(schemaPath.name);
+    required(schemaPath.currency);
   });
 
   readonly mode = computed(() => (this.data ? 'UPDATE' : 'CREATE'));
   readonly loading = signal(false);
   readonly error = signal('');
 
-  constructor() {
-    if (this.data?.entity) {
-      this.formGroup.patchValue(this.data.entity);
-    }
-  }
+  onExecute(event: Event) {
+    event.preventDefault();
 
-  onExecute() {
-    if (this.formGroup.invalid) {
-      this.formGroup.markAllAsTouched();
-      return;
-    }
+    submit(this.form, async f => {
+      const payload = f().value();
+      const serviceMethod =
+        this.mode() === 'CREATE'
+          ? (payload: ProcessRequestDto<CreateAccountDto>) =>
+              this.service.create(payload)
+          : (payload: ProcessRequestDto<CreateAccountDto>) =>
+              this.service.update(this.data.entity!.id, payload);
 
-    const { ...payload } = this.formGroup.getRawValue();
-
-    const serviceMethod =
-      this.mode() === 'CREATE'
-        ? (payload: ProcessRequestDto<CreateAccountDto>) =>
-            this.service.create(payload)
-        : (payload: ProcessRequestDto<CreateAccountDto>) =>
-            this.service.update(this.data.entity!.id, payload);
-    (
-      serviceMethod(
-        createPayload({
-          ...payload,
-          status: AccountStatus.ACTIVE,
-        })
-      ) as Observable<unknown>
-    )
-      .pipe(indicate(this.loading.set))
-      .subscribe({
-        next: () => this.dialogRef.close(true),
-        error: (err: HttpError) => this.error.set(err.message),
-      });
+      try {
+        await lastValueFrom(
+          (
+            serviceMethod(
+              createPayload({
+                ...payload,
+                status: AccountStatus.ACTIVE,
+              })
+            ) as Observable<unknown>
+          ).pipe(indicate(this.loading.set))
+        );
+        this.dialogRef.close(true);
+      } catch (err: unknown) {
+        this.error.set((err as HttpError).message);
+        return;
+      }
+    });
   }
 
   onCancel() {
