@@ -1,4 +1,3 @@
-/* eslint-disable max-lines */
 import { CdkDragMove, DragDropModule } from '@angular/cdk/drag-drop';
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import {
@@ -47,11 +46,13 @@ export class SidePanelHeadless {
           (cdkDragMoved)="onDragMoved($event)"
         ></div>
 
-        @if (headlessTemplate(); as headlessTemplate) {
-          <ng-container [ngTemplateOutlet]="headlessTemplate.templateRef" />
-        } @else {
-          <ng-content />
-        }
+        <div class="grow">
+          @if (headlessTemplate(); as headlessTemplate) {
+            <ng-container [ngTemplateOutlet]="headlessTemplate.templateRef" />
+          } @else {
+            <ng-content />
+          }
+        </div>
       </div>
     }
   `,
@@ -60,6 +61,7 @@ export class SidePanelHeadless {
       .side-panel-container {
         background-color: var(--eamx-background);
         color: var(--eamx-foreground);
+        display: flex;
         overflow: auto;
         position: absolute;
         z-index: 1000;
@@ -98,10 +100,7 @@ export class SidePanelHeadless {
       }
 
       .resizer {
-        position: absolute;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        border-width: 2px;
         border-color: transparent;
         border-style: solid;
         transition: border-color 1s ease;
@@ -114,32 +113,12 @@ export class SidePanelHeadless {
 
       .resizer.left,
       .resizer.right {
-        width: 12px;
-        height: 100%;
         cursor: ew-resize;
       }
 
       .resizer.top,
       .resizer.bottom {
-        width: 100%;
-        height: 12px;
         cursor: ns-resize;
-      }
-
-      .resizer.left {
-        border-width: 0 0 0 4px;
-      }
-
-      .resizer.right {
-        border-width: 0 4px 0 0;
-      }
-
-      .resizer.top {
-        border-width: 4px 0 0 0;
-      }
-
-      .resizer.bottom {
-        border-width: 0 0 4px 0;
       }
 
       .side-panel-enter-left {
