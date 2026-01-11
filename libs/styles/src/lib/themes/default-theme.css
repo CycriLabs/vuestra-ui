@@ -26,6 +26,9 @@
   --eamx-error: #dd0031;
   --eamx-on-error-container: #dd0031;
   --eamx-error-container: #ffcdd8;
+  --eamx-info: #0074d9;
+  --eamx-on-info-container: #0074d9;
+  --eamx-info-container: #009fe3;
 }
 
 .dark {

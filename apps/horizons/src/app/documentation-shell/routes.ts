@@ -108,6 +108,14 @@ export const componentRoutes: DataRoutes = [
     title: 'Popover',
   },
   {
+    path: 'progress',
+    loadComponent: () =>
+      import('./documentation/components/progress-docs').then(
+        m => m.ProgressDocs
+      ),
+    title: 'Progress',
+  },
+  {
     path: 'side-panel',
     loadComponent: () =>
       import('./documentation/components/side-panel-docs').then(

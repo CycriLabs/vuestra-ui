@@ -35,6 +35,9 @@
   --color-error: var(--eamx-error);
   --color-on-error-container: var(--eamx-on-error-container);
   --color-error-container: var(--eamx-error-container);
+  --color-info: var(--eamx-info);
+  --color-on-info-container: var(--eamx-on-info-container);
+  --color-info-container: var(--eamx-info-container);
 
   --color-ring: var(--eamx-ring);
   --color-border: var(--eamx-border);
