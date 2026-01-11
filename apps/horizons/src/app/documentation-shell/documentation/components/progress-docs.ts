@@ -19,6 +19,8 @@ import { DemoComponents } from '../../../../components/demo-components';
 
       <demo-section id="labeled-progress" title="Labeled Progress">
         <eamx-progress label="Estimated" percentage="23" />
+        <eamx-progress label="Estimated" percentage="23" valueLabel="3w" />
+        <eamx-progress percentage="23" valueLabel="90c" />
       </demo-section>
 
       <demo-section id="sizes" title="Sizes">

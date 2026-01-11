@@ -37,10 +37,12 @@ export const barVariants = cva('rounded-full', {
 @Component({
   selector: 'eamx-progress',
   template: `
-    @if (label()) {
+    @if (label() || valueLabel()) {
       <div class="mb-1 flex justify-between">
         <span class="text-body text-sm font-medium">{{ label() }}</span>
-        <span class="text-body text-sm font-medium">{{ percentage() }}%</span>
+        <span class="text-body text-sm font-medium">
+          {{ displayValueLabel() }}
+        </span>
       </div>
     }
 
@@ -53,10 +55,14 @@ export const barVariants = cva('rounded-full', {
 export class Progress {
   readonly percentage = input.required({ transform: numberAttribute });
   readonly label = input<string>();
+  readonly valueLabel = input<string>();
   readonly size = input<ProgressSize>('m');
   readonly type = input<ProgressType>('primary');
 
   protected readonly barClasses = computed(() =>
     barVariants({ size: this.size(), type: this.type() })
+  );
+  protected readonly displayValueLabel = computed(() =>
+    this.valueLabel() ? this.valueLabel() : `${this.percentage()}%`
   );
 }
