@@ -4,18 +4,20 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { LabelComponent } from '@eam-js/components/label';
+import { Badge } from '@eam-js/components/badge';
 import { translateObjectSignal } from '@eam-js/core/i18n';
 import { CategoryDto } from '@eam-js/finances/api';
 
 @Component({
   selector: 'transaction-category',
-  imports: [LabelComponent],
-  template: `<eamx-label
-    [color]="color()"
-    [label]="translatedLabel()"
-    [prependIcon]="icon()"
-  />`,
+  imports: [Badge],
+  template: `
+    <eamx-badge
+      [color]="color()"
+      [label]="translatedLabel()"
+      [prependIcon]="icon()"
+    />
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TransactionCategory {

@@ -4,14 +4,14 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { LabelComponent } from '@eam-js/components/label';
+import { Badge } from '@eam-js/components/badge';
 import { translate } from '@eam-js/core/i18n';
 import { ProjectType, ProjectTypeMapping } from '@eam-js/projects/api';
 
 @Component({
   selector: 'project-type-tag',
-  imports: [LabelComponent],
-  template: `<eamx-label type="primary" [label]="label()" />`,
+  imports: [Badge],
+  template: `<eamx-badge type="primary" [label]="label()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectTypeTag {

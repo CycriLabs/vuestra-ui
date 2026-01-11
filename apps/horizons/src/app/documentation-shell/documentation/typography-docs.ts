@@ -43,25 +43,50 @@ import { DemoComponents } from '../../../components/demo-components';
       <demo-section id="colors" title="Colors">
         <div class="eamx-text-primary">Primary Text</div>
         <div class="eamx-text-secondary">Secondary Text</div>
-        <div class="eamx-text-error">Error Text</div>
       </demo-section>
 
       <demo-section id="utilities" title="Utility Classes">
         <div class="text-primary">This text is colored primary.</div>
         <div class="text-secondary">This text is colored secondary.</div>
-        <div class="text-error">This text is colored error.</div>
       </demo-section>
 
       <demo-section id="boxes" title="Boxes">
         <div class="flex flex-col gap-4">
-          <div class="bg-primary text-on-primary rounded-lg p-8">
+          <div class="bg-primary text-on-primary rounded-lg p-4">
             This text is colored primary on primary background.
           </div>
-          <div class="bg-secondary text-on-secondary rounded-lg p-8">
+          <div class="bg-secondary text-on-secondary rounded-lg p-4">
             This text is colored secondary on secondary background.
           </div>
-          <div class="bg-error text-on-error rounded-lg p-8">
+        </div>
+      </demo-section>
+
+      <demo-section id="status" title="Status Text">
+        <div class="text-success">Success Text</div>
+        <div class="text-error">Error Text</div>
+        <div class="text-warning">Warning Text</div>
+        <div class="text-info">Info Text</div>
+      </demo-section>
+
+      <demo-section id="status-boxes" title="Status Boxes">
+        <div class="flex flex-col gap-4">
+          <div
+            class="bg-success-container text-on-success-container rounded-lg p-4"
+          >
+            This text is colored success on success background.
+          </div>
+          <div
+            class="bg-error-container text-on-error-container rounded-lg p-4"
+          >
             This text is colored error on error background.
+          </div>
+          <div
+            class="bg-warning-container text-on-warning-container rounded-lg p-4"
+          >
+            This text is colored warning on warning background.
+          </div>
+          <div class="bg-info-container text-on-info-container rounded-lg p-4">
+            This text is colored info on info background.
           </div>
         </div>
       </demo-section>

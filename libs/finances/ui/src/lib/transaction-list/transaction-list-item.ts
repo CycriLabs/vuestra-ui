@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { LabelComponent } from '@eam-js/components/label';
+import { Badge } from '@eam-js/components/badge';
 import { TransactionDto } from '@eam-js/finances/api';
 import { TransactionAmountComponent } from '../transaction-amount/transaction-amount.component';
 import { TransactionCategory } from '../transaction-category/transaction-category';
@@ -17,7 +17,7 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
   imports: [
     AvatarComponent,
     DateTimeDisplayComponent,
-    LabelComponent,
+    Badge,
     TransactionAmountComponent,
     TransactionCategory,
     TransactionStatusPipe,
@@ -46,7 +46,7 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
           </div>
 
           @if (transaction().status === 'DRAFT') {
-            <eamx-label
+            <eamx-badge
               [color]="transaction().status | transactionStatus: true"
               [label]="transaction().status | transactionStatus"
             />

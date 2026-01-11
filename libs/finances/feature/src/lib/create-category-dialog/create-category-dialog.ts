@@ -20,7 +20,7 @@ import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
-import { LabelComponent } from '@eam-js/components/label';
+import { Badge } from '@eam-js/components/badge';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { HttpError } from '@eam-js/core/http';
@@ -50,7 +50,7 @@ export interface CreateCategoryDialogData {
     MatLabel,
     Button,
     Icon,
-    LabelComponent,
+    Badge,
     LoadingButtonDirective,
     NotificationBox,
     CategoryIconSelector,
@@ -69,7 +69,7 @@ export interface CreateCategoryDialogData {
             </eamx-notification-box>
           }
 
-          <eamx-label
+          <eamx-badge
             class="text-center"
             [color]="formGroup.controls.color.value"
             [label]="formGroup.controls.name.value"

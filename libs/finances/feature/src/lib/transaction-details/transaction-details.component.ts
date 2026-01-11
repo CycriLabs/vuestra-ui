@@ -18,11 +18,11 @@ import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentsApiService } from '@eam-js/attachments/data-access';
+import { Badge } from '@eam-js/components/badge';
 import { Button } from '@eam-js/components/button';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { Icon } from '@eam-js/components/icon';
-import { LabelComponent } from '@eam-js/components/label';
 import { SelectComponent } from '@eam-js/components/select';
 import { ToastService } from '@eam-js/components/toast';
 import { HttpError } from '@eam-js/core/http';
@@ -62,7 +62,7 @@ import { CategoriesStore } from '../categories.store';
     DateTimeDisplayComponent,
     EmptyState,
     Icon,
-    LabelComponent,
+    Badge,
     SelectComponent,
     TransactionAmountComponent,
     TransactionStatusPipe,
@@ -102,7 +102,7 @@ import { CategoriesStore } from '../categories.store';
             </button>
           }
 
-          <eamx-label
+          <eamx-badge
             [color]="transaction().status | transactionStatus: true"
             [label]="transaction().status | transactionStatus"
           />

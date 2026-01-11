@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { Field, form } from '@angular/forms/signals';
-import { BadgeComponent, BadgeType } from '@eam-js/components/badge';
+import { Badge, BadgeType } from '@eam-js/components/badge';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface BadgeOptions {
@@ -11,7 +11,7 @@ interface BadgeOptions {
 }
 
 @Component({
-  imports: [Field, DemoComponents, BadgeComponent],
+  imports: [Field, DemoComponents, Badge],
   template: `
     <demo-container>
       <demo-title>Badge Component</demo-title>
@@ -22,10 +22,19 @@ interface BadgeOptions {
 
       <demo-section id="basic-usage" title="Basic Usage">
         <eamx-badge />
+        <eamx-badge label="Basic Label" />
       </demo-section>
 
-      <demo-section id="count" title="Count">
-        <eamx-badge [count]="10"> Notifications </eamx-badge>
+      <demo-section id="types" title="Types">
+        <div class="flex flex-wrap gap-2">
+          <eamx-badge label="Default Label" type="default" />
+          <eamx-badge label="Primary Label" type="primary" />
+          <eamx-badge label="Secondary Label" type="secondary" />
+          <eamx-badge label="Success Label" type="success" />
+          <eamx-badge label="Warning Label" type="warning" />
+          <eamx-badge label="Error Label" type="error" />
+          <eamx-badge label="Info Label" type="info" />
+        </div>
       </demo-section>
 
       <demo-section id="type" title="Type">
@@ -39,7 +48,7 @@ interface BadgeOptions {
                 <option value="primary">Primary</option>
                 <option value="secondary">Secondary</option>
                 <option value="success">Success</option>
-                <option value="danger">Danger</option>
+                <option value="error">Error</option>
                 <option value="warning">Warning</option>
                 <option value="info">Info</option>
               </select>
@@ -48,14 +57,28 @@ interface BadgeOptions {
         </ng-template>
       </demo-section>
 
+      <demo-section id="colors" title="Colors">
+        <div class="flex flex-wrap gap-2">
+          <eamx-badge color="#ff6347" label="Custom Color" />
+          <eamx-badge color="#4caf50" label="Custom Color" />
+          <eamx-badge color="#2196f3" label="Custom Color" />
+        </div>
+      </demo-section>
+
+      <demo-section id="icons" title="Icons">
+        <div class="flex flex-wrap gap-2">
+          <eamx-badge label="Icon Label" prependIcon="health_and_safety" />
+          <eamx-badge appendIcon="forest" color="#4caf50" label="Icon Label" />
+        </div>
+      </demo-section>
+
       <demo-section id="sink" title="Sink">
         <eamx-badge
+          [label]="optionsModel().label"
           [outline]="optionsModel().outline"
           [pill]="optionsModel().pill"
           [type]="optionsModel().type"
-        >
-          {{ optionsModel().label }}
-        </eamx-badge>
+        />
 
         <ng-template demo-controls>
           <form>

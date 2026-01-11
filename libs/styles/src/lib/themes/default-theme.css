@@ -4,10 +4,14 @@
   --eamx-foreground: oklch(25.2% 0 0);
   --eamx-primary: var(--color-pink-700);
   --eamx-on-primary: var(--color-white);
-  --eamx-secondary: var(--color-pink-200);
-  --eamx-on-secondary: var(--color-pink-700);
-  --eamx-error: var(--color-red-600);
-  --eamx-on-error: var(--color-white);
+  --eamx-primary-subtle: var(--color-pink-200);
+  --eamx-primary-container: var(--color-pink-50);
+  --eamx-on-primary-container: var(--color-pink-900);
+  --eamx-secondary: var(--color-fuchsia-200);
+  --eamx-on-secondary: var(--color-fuchsia-700);
+  --eamx-secondary-subtle: var(--color-fuchsia-200);
+  --eamx-secondary-container: var(--color-fuchsia-50);
+  --eamx-on-secondary-container: var(--color-fuchsia-900);
   --eamx-muted: oklch(0.97 0 0);
   --eamx-on-muted: oklch(0.556 0 0);
   --eamx-ring: var(--eamx-primary);
@@ -19,20 +23,20 @@
   /* Not necessarily to be refined in different themes */
   --eamx-success: var(--color-emerald-700);
   --eamx-success-subtle: var(--color-emerald-200);
-  --eamx-on-success-container: var(--color-emerald-900);
   --eamx-success-container: var(--color-emerald-50);
+  --eamx-on-success-container: var(--color-emerald-900);
   --eamx-warning: var(--color-orange-500);
   --eamx-warning-subtle: var(--color-orange-200);
-  --eamx-on-warning-container: var(--color-orange-900);
   --eamx-warning-container: var(--color-orange-50);
+  --eamx-on-warning-container: var(--color-orange-900);
   --eamx-error: var(--color-rose-700);
   --eamx-error-subtle: var(--color-rose-200);
-  --eamx-on-error-container: var(--color-rose-900);
   --eamx-error-container: var(--color-rose-50);
+  --eamx-on-error-container: var(--color-rose-900);
   --eamx-info: var(--color-blue-700);
   --eamx-info-subtle: var(--color-blue-200);
-  --eamx-on-info-container: var(--color-blue-900);
   --eamx-info-container: var(--color-blue-50);
+  --eamx-on-info-container: var(--color-blue-900);
 }
 
 .dark {
@@ -43,8 +47,6 @@
   --eamx-on-primary: var(--color-white);
   --eamx-secondary: var(--color-pink-200);
   --eamx-on-secondary: var(--color-pink-700);
-  --eamx-error: var(--color-red-600);
-  --eamx-on-error: var(--color-white);
   --eamx-muted: oklch(0.269 0 0);
   --eamx-on-muted: oklch(0.708 0 0);
   --eamx-ring: var(--eamx-primary);

@@ -6,12 +6,12 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { Badge, BadgeType } from '@eam-js/components/badge';
 import { ClickOutside } from '@eam-js/components/click-outside';
-import { LabelComponent, LabelType } from '@eam-js/components/label';
 import { translate } from '@eam-js/core/i18n';
 import { IssuePriority, IssuePriorityMapping } from '@eam-js/projects/api';
 
-const LABEL_TYPE_MAP: Record<IssuePriority, LabelType> = {
+const BADGE_TYPE_MAP: Record<IssuePriority, BadgeType> = {
   URGENT: 'error',
   HIGH: 'warning',
   NORMAL: 'primary',
@@ -20,11 +20,11 @@ const LABEL_TYPE_MAP: Record<IssuePriority, LabelType> = {
 
 const PRIORITY_OPTIONS: IssuePriority[] = ['URGENT', 'HIGH', 'NORMAL', 'LOW'];
 
-const DEFAULT_LABEL_TYPE: LabelType = 'default';
+const DEFAULT_BADGE_TYPE: BadgeType = 'default';
 
 @Component({
   selector: 'issue-priority-picker',
-  imports: [ClickOutside, LabelComponent],
+  imports: [ClickOutside, Badge],
   template: `
     <div class="relative inline-block">
       <button
@@ -38,7 +38,7 @@ const DEFAULT_LABEL_TYPE: LabelType = 'default';
         (keydown.enter)="onSelectMode()"
         (keydown.space)="onSelectMode(); $event.preventDefault()"
       >
-        <eamx-label [label]="label()" [type]="type()" />
+        <eamx-badge [label]="label()" [type]="type()" />
       </button>
 
       @if (selectMode()) {
@@ -64,7 +64,7 @@ const DEFAULT_LABEL_TYPE: LabelType = 'default';
                   onSelect(priorityOption); $event.preventDefault()
                 "
               >
-                <eamx-label
+                <eamx-badge
                   class="block w-full"
                   [label]="getPriorityLabel(priorityOption)"
                   [type]="getPriorityType(priorityOption)"
@@ -91,7 +91,7 @@ export class IssuePriorityPicker {
   );
 
   protected readonly type = computed(
-    () => LABEL_TYPE_MAP[this.priority()] || DEFAULT_LABEL_TYPE
+    () => BADGE_TYPE_MAP[this.priority()] || DEFAULT_BADGE_TYPE
   );
 
   onSelectMode() {
@@ -107,7 +107,7 @@ export class IssuePriorityPicker {
     return translate(IssuePriorityMapping[priority]);
   }
 
-  protected getPriorityType(priority: IssuePriority): LabelType {
-    return LABEL_TYPE_MAP[priority] || DEFAULT_LABEL_TYPE;
+  protected getPriorityType(priority: IssuePriority): BadgeType {
+    return BADGE_TYPE_MAP[priority] || DEFAULT_BADGE_TYPE;
   }
 }

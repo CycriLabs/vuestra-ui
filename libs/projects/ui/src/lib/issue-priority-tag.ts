@@ -4,11 +4,11 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { LabelComponent, LabelType } from '@eam-js/components/label';
+import { Badge, BadgeType } from '@eam-js/components/badge';
 import { translate } from '@eam-js/core/i18n';
 import { IssuePriority, IssuePriorityMapping } from '@eam-js/projects/api';
 
-const LABEL_TYPE_MAP: Record<IssuePriority, LabelType> = {
+const BADGE_TYPE_MAP: Record<IssuePriority, BadgeType> = {
   URGENT: 'error',
   HIGH: 'warning',
   NORMAL: 'primary',
@@ -17,8 +17,8 @@ const LABEL_TYPE_MAP: Record<IssuePriority, LabelType> = {
 
 @Component({
   selector: 'issue-priority-tag',
-  imports: [LabelComponent],
-  template: ` <eamx-label [label]="label()" [type]="type()" />`,
+  imports: [Badge],
+  template: ` <eamx-badge [label]="label()" [type]="type()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssuePriorityTag {
@@ -28,6 +28,6 @@ export class IssuePriorityTag {
     translate(IssuePriorityMapping[this.priority()])
   );
   protected readonly type = computed(
-    () => LABEL_TYPE_MAP[this.priority()] || 'default'
+    () => BADGE_TYPE_MAP[this.priority()] || 'default'
   );
 }

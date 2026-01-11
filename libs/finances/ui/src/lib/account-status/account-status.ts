@@ -4,17 +4,15 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { BadgeComponent } from '@eam-js/components/badge';
+import { Badge } from '@eam-js/components/badge';
 import { AccountDto } from '@eam-js/finances/api';
 import { AccountStatusPipe } from './account-status.pipe';
 
 @Component({
   selector: 'account-status',
-  imports: [BadgeComponent, AccountStatusPipe],
+  imports: [Badge, AccountStatusPipe],
   template: `
-    <eamx-badge [type]="type()">
-      {{ account().status | accountStatus }}
-    </eamx-badge>
+    <eamx-badge [label]="account().status | accountStatus" [type]="type()" />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
