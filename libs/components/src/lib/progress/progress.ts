@@ -26,10 +26,10 @@ export const barVariants = cva('rounded-full', {
     type: {
       primary: 'bg-primary',
       secondary: 'bg-secondary',
-      success: 'bg-success-container',
-      error: 'bg-error-container',
-      warning: 'bg-warning-container',
-      info: 'bg-info-container',
+      success: 'bg-success',
+      error: 'bg-error',
+      warning: 'bg-warning',
+      info: 'bg-info',
     },
   },
 });
@@ -44,7 +44,7 @@ export const barVariants = cva('rounded-full', {
       </div>
     }
 
-    <div class="bg-muted w-full" [class]="barClasses()">
+    <div class="bg-muted! w-full" [class]="barClasses()">
       <div [class]="barClasses()" [style.width.%]="percentage()"></div>
     </div>
   `,

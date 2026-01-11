@@ -4,6 +4,7 @@ import {
   computed,
   input,
 } from '@angular/core';
+import { cva } from '../core';
 import { Icon } from '../icon';
 
 export type NotificationType = 'error' | 'info' | 'success' | 'warning';
@@ -15,25 +16,46 @@ const iconMap = {
   error: 'clear',
 };
 
+export const notificationVariants = cva(
+  'flex w-full items-start gap-3 rounded-sm border p-3 text-sm',
+  {
+    variants: {
+      type: {
+        info: 'bg-info-container text-on-info-container border-info-subtle',
+        success:
+          'bg-success-container text-on-success-container border-success-subtle',
+        warning:
+          'bg-warning-container text-on-warning-container border-warning-subtle',
+        error: 'bg-error-container text-on-error-container border-error-subtle',
+      },
+    },
+  }
+);
+
 @Component({
   selector: 'eamx-notification-box',
   imports: [Icon],
   template: `
-    <div class="notification flex {{ type() }}">
-      <div class="icon flex items-center justify-center">
-        <eamx-icon>{{ icon() }}</eamx-icon>
-      </div>
-      <div class="grow p-3">
-        <ng-content />
-      </div>
+    <div class="flex p-0.5">
+      <eamx-icon size="s">{{ icon() }}</eamx-icon>
+    </div>
+
+    <div class="grow">
+      <ng-content />
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['./notification-box.scss'],
-  host: { class: 'block' },
+  host: {
+    '[class]': 'computedClass()',
+    role: 'alert',
+  },
 })
 export class NotificationBox {
   readonly type = input<NotificationType>('info');
 
-  readonly icon = computed(() => iconMap[this.type()]);
+  protected readonly icon = computed(() => iconMap[this.type()]);
+
+  protected readonly computedClass = computed(() =>
+    notificationVariants({ type: this.type() })
+  );
 }
