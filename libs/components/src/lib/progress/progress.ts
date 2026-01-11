@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -16,7 +17,21 @@ export type ProgressType =
   | 'warning'
   | 'info';
 
-export const barVariants = cva('rounded-full', {
+export const barVariants = cva('bg-muted flex w-full rounded-full', {
+  variants: {
+    size: {
+      s: 'h-1',
+      m: 'h-2',
+      l: 'h-3',
+    },
+    inverted: {
+      true: 'justify-end',
+      false: '',
+    },
+  },
+});
+
+export const progressVariants = cva('rounded-full', {
   variants: {
     size: {
       s: 'h-1',
@@ -46,21 +61,46 @@ export const barVariants = cva('rounded-full', {
       </div>
     }
 
-    <div class="bg-muted! w-full" [class]="barClasses()">
-      <div [class]="barClasses()" [style.width.%]="percentage()"></div>
+    <div [class]="barClasses()">
+      <div [class]="progressClasses()" [style.width.%]="percentage()"></div>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Progress {
+  /**
+   * The progress percentage (0-100). Will be transformed to a number and used
+   * as the width of the progress bar.
+   */
   readonly percentage = input.required({ transform: numberAttribute });
+  /**
+   * An optional label to display above the progress bar.
+   */
   readonly label = input<string>();
+  /**
+   * An optional label to display the progress value. If not provided, the
+   * percentage value will be displayed instead.
+   */
   readonly valueLabel = input<string>();
+  /**
+   * The size of the progress bar.
+   */
   readonly size = input<ProgressSize>('m');
+  /**
+   * The color type of the progress bar.
+   */
   readonly type = input<ProgressType>('primary');
+  /**
+   * Inverts the progress bar, making the filled portion represent the remaining
+   * progress.
+   */
+  readonly inverted = input(false, { transform: booleanAttribute });
 
   protected readonly barClasses = computed(() =>
-    barVariants({ size: this.size(), type: this.type() })
+    barVariants({ size: this.size(), inverted: this.inverted() })
+  );
+  protected readonly progressClasses = computed(() =>
+    progressVariants({ size: this.size(), type: this.type() })
   );
   protected readonly displayValueLabel = computed(() =>
     this.valueLabel() ? this.valueLabel() : `${this.percentage()}%`

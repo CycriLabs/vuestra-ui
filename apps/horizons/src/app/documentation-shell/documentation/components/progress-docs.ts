@@ -14,7 +14,11 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
-        <eamx-progress percentage="50" />
+        <eamx-progress percentage="30" />
+      </demo-section>
+
+      <demo-section id="inverted" title="Inverted Progress">
+        <eamx-progress inverted percentage="30" />
       </demo-section>
 
       <demo-section id="labeled-progress" title="Labeled Progress">
