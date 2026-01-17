@@ -1,6 +1,11 @@
 export type { AccountDto } from './lib/account';
 export { AccountBalancesApi } from './lib/account-balances-api';
 export { AccountStatus, AccountStatusNames } from './lib/account-status';
+export {
+  AccountingAiApi,
+  type ChatRequestDto,
+  type ChatResponseDto,
+} from './lib/accounting-ai-api';
 export { AccountsApi } from './lib/accounts-api';
 export type { ApplyDraftTransactionDto } from './lib/apply-draft-transaction';
 export { CategoriesApi } from './lib/categories-api';

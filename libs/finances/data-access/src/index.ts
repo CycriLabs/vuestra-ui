@@ -3,6 +3,7 @@ export {
   ACCOUNT_TRANSACTIONS_KEYS,
   AccountTransactionsApiService,
 } from './lib/account-transactions-api.service';
+export { AccountingAiApiService } from './lib/accounting-ai-api.service';
 export { ACCOUNTS_KEYS, AccountsApiService } from './lib/accounts-api.service';
 export {
   CATEGORIES_KEYS,

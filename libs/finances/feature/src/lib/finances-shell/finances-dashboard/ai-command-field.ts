@@ -1,0 +1,181 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  InjectionToken,
+  input,
+  model,
+  signal,
+} from '@angular/core';
+import { FormValueControl } from '@angular/forms/signals';
+import { Button } from '@eam-js/components/button';
+import { NotificationBox } from '@eam-js/components/notification';
+import { Textarea } from '@eam-js/components/textarea';
+import { HttpError } from '@eam-js/core/http';
+import { ChatResponseDto } from '@eam-js/finances/api';
+import { MarkdownToHtml } from './markdown-to-html';
+
+export interface AiCommandService {
+  suggest(text: string, signal?: AbortSignal): Promise<ChatResponseDto>;
+}
+
+export const AI_COMMAND_SERVICE = new InjectionToken<AiCommandService>(
+  '[@eam-js/components/ai-command-service] AI Command Service'
+);
+
+type Status = 'idle' | 'loading' | 'ready' | 'error';
+
+@Component({
+  selector: 'ai-command-field',
+  imports: [MarkdownToHtml, Button, Textarea, NotificationBox],
+  template: `
+    <div class="relative inline-block w-full">
+      <textarea
+        class="resize-none pr-14 pb-14"
+        eamxTextarea
+        rows="5"
+        [placeholder]="placeholder()"
+        [value]="value()"
+        (blur)="onBlur()"
+        (input)="onInput($event)"
+        (keydown.enter)="$event.preventDefault()"
+        (keyup.enter)="submitRequest()"
+      >
+      </textarea>
+      <button
+        class="absolute right-2 bottom-2"
+        eamxButton
+        title="Get AI suggestion"
+        type="button"
+        [disabled]="isSubmitDisabled()"
+        (click)="submitRequest()"
+      >
+        <svg
+          aria-hidden="true"
+          fill="currentColor"
+          focusable="false"
+          height="18"
+          viewBox="0 0 24 24"
+          width="18"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M1 12c6.075 0 11 4.925 11 11 0-6.075 4.925-11 11-11-6.075 0-11-4.925-11-11 0 6.075-4.925 11-11 11Z"
+          />
+        </svg>
+      </button>
+    </div>
+
+    @if (status() !== 'idle') {
+      <eamx-notification-box [type]="suggestionType()">
+        @if (status() === 'loading') {
+          Thinking...
+        } @else if (status() === 'ready' && suggestion()) {
+          <div [innerHTML]="suggestion() | markdownToHtml"></div>
+        } @else if (status() === 'error') {
+          {{ error() }}
+        }
+
+        @if (status() === 'ready' && suggestion()) {
+          <div class="text-right">
+            <button eamxButton (click)="accept()">Accept</button>
+          </div>
+        }
+      </eamx-notification-box>
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AiCommandField implements FormValueControl<string> {
+  readonly placeholder = input<string>('');
+  readonly value = model<string>('');
+  readonly touched = model<boolean>(false);
+
+  private readonly service = inject(AI_COMMAND_SERVICE);
+  private abortController: AbortController | null = null;
+
+  protected readonly status = signal<Status>('idle');
+  protected readonly suggestion = signal<string>('');
+  protected readonly error = signal<string>('');
+  protected readonly isSubmitDisabled = computed(
+    () => this.status() === 'loading'
+  );
+  protected readonly suggestionType = computed(() => {
+    switch (this.status()) {
+      case 'loading':
+        return 'info';
+      case 'ready':
+        return 'success';
+      case 'error':
+        return 'error';
+      default:
+        return 'info';
+    }
+  });
+
+  protected onInput(event: Event) {
+    const target = event.target as HTMLTextAreaElement;
+    this.value.set(target.value);
+  }
+
+  protected onBlur() {
+    this.touched.set(true);
+  }
+
+  protected submitRequest() {
+    this.cancelPendingOperations();
+    this.requestSuggestion(this.value());
+  }
+
+  protected accept() {
+    this.value.set(this.suggestion());
+    this.resetToIdle();
+  }
+
+  private cancelPendingOperations() {
+    if (this.abortController) {
+      this.abortController.abort();
+      this.abortController = null;
+    }
+  }
+
+  private resetToIdle() {
+    this.status.set('idle');
+    this.error.set('');
+    this.suggestion.set('');
+  }
+
+  private async requestSuggestion(text: string) {
+    this.abortController = new AbortController();
+    this.status.set('loading');
+    this.error.set('');
+
+    try {
+      const response = await this.service.suggest(
+        text,
+        this.abortController.signal
+      );
+
+      if (response.response?.length > 0) {
+        this.suggestion.set(response.response);
+        this.status.set('ready');
+      } else {
+        this.resetToIdle();
+      }
+    } catch (error: unknown) {
+      if ((error as any).name === 'AbortError') {
+        return;
+      }
+      this.status.set('error');
+      this.error.set(
+        error instanceof HttpError
+          ? error.message
+          : 'An unexpected error occurred.'
+      );
+      this.suggestion.set('');
+    } finally {
+      this.abortController = null;
+    }
+  }
+}
