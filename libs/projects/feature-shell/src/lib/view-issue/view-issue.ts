@@ -112,12 +112,13 @@ import { ViewIssueStore } from './view-issue-store';
             <issue-dates
               [issue]="issue"
               (updateDueDate)="onUpdateDueDate($event)"
+              (updateEstimation)="onUpdateEstimation($event)"
               (updateMilestone)="onUpdateMilestone($event)"
               (updateStartDate)="onUpdateStartDate($event)"
             />
 
             <issue-time-logs
-              [estimated]="600"
+              [estimated]="issue.estimation"
               [logged]="timeLogsSummaryQuery.data()?.data ?? []"
               (addTimeLog)="onAddTimeLog()"
             />
@@ -161,6 +162,10 @@ export class ViewIssue {
     this.store.updateIssueMutation.mutate({ payload: { milestoneId: id } });
   }
 
+  onUpdateEstimation(estimation: number | undefined) {
+    this.store.updateIssueMutation.mutate({ payload: { estimation } });
+  }
+
   onIssueUpdate(update: UpdateIssueDto) {
     this.store.updateIssueMutation.mutate({ payload: update });
   }
@@ -170,14 +175,18 @@ export class ViewIssue {
       return;
     }
 
-    this.dialogService.open<CreateTimeLogDialog, CreateTimeLogDialogData>(
-      CreateTimeLogDialog,
-      {
+    this.dialogService
+      .open<CreateTimeLogDialog, CreateTimeLogDialogData>(CreateTimeLogDialog, {
         data: {
           issue: this.issueQuery.data(),
         },
-      }
-    );
+      })
+      .afterClosed()
+      .subscribe(result => {
+        if (result) {
+          this.store.timeLogsSummaryQuery.refetch();
+        }
+      });
   }
 
   onDeleteIssue($event: Event): boolean {

@@ -13,6 +13,10 @@ export interface IssueDto {
   description?: string;
   startDate?: string;
   dueDate?: string;
+  /**
+   * Estimation in minutes for working on the issue.
+   */
+  estimation?: number;
   assignee?: string;
   milestone?: MilestoneDto;
   parentId?: string;

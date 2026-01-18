@@ -11,6 +11,7 @@ import {
 import { CardImports } from '@eam-js/components/card';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { InteractiveDatepicker } from '@eam-js/components/interactive-datepicker';
+import { InteractiveInput } from '@eam-js/components/interactive-input';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { IssueDto, MilestoneDto } from '@eam-js/projects/api';
 import { MilestonePicker } from '@eam-js/projects/shared';
@@ -23,6 +24,7 @@ import { MilestonePicker } from '@eam-js/projects/shared';
     AttributeComponent,
     CardImports,
     InteractiveDatepicker,
+    InteractiveInput,
     DateTimeDisplayComponent,
     MilestonePicker,
   ],
@@ -53,6 +55,13 @@ import { MilestonePicker } from '@eam-js/projects/shared';
                 (dateChange)="onDueDateChange($event)"
               />
             </eamx-attribute>
+            <eamx-attribute [key]="t('estimation')">
+              <eamx-interactive-input
+                type="number"
+                [value]="issue().estimation"
+                (valueChange)="onEstimationUpdate($event)"
+              />
+            </eamx-attribute>
             <eamx-attribute [key]="t('milestone')">
               <milestone-picker
                 [emptyLabel]="t('noMilestone')"
@@ -75,6 +84,7 @@ export class IssueDates {
   readonly updateStartDate = output<Date | null>();
   readonly updateDueDate = output<Date | null>();
   readonly updateMilestone = output<string | undefined>();
+  readonly updateEstimation = output<number | undefined>();
 
   onStartDateChange(date: Date | null) {
     this.updateStartDate.emit(date);
@@ -86,5 +96,13 @@ export class IssueDates {
 
   onMilestoneUpdate(milestone: MilestoneDto | undefined) {
     this.updateMilestone.emit(milestone?.id);
+  }
+
+  onEstimationUpdate(estimation: string | number | undefined) {
+    if (estimation === undefined || estimation === '') {
+      return;
+    }
+
+    this.updateEstimation.emit(Number(estimation));
   }
 }

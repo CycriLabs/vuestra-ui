@@ -72,6 +72,8 @@
     "issue": "Aufgabe",
     "description": "Beschreibung",
     "descriptionHint": "Beschreiben Sie die geleistete Arbeit...",
+    "startTime": "Startzeit",
+    "endTime": "Endzeit",
     "cancel": "Abbrechen",
     "create": "Erstellen"
   },
@@ -140,6 +142,7 @@
     "updated": "Aktualisiert am",
     "startDate": "Startdatum",
     "dueDate": "Fälligkeitsdatum",
+    "estimation": "Schätzung (Minuten)",
     "milestone": "Meilenstein",
     "noMilestone": "Keiner",
     "selectMilestone": "Meilenstein auswählen",
