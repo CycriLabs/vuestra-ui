@@ -34,6 +34,14 @@ export const componentRoutes: DataRoutes = [
     title: 'Card',
   },
   {
+    path: 'checkbox',
+    loadComponent: () =>
+      import('./documentation/components/checkbox-docs').then(
+        m => m.CheckboxDocs
+      ),
+    title: 'Checkbox',
+  },
+  {
     path: 'divider',
     loadComponent: () =>
       import('./documentation/components/divider-docs').then(
