@@ -34,6 +34,12 @@ export const componentRoutes: DataRoutes = [
     title: 'Card',
   },
   {
+    path: 'chat',
+    loadComponent: () =>
+      import('./documentation/components/chat-docs').then(m => m.ChatDocs),
+    title: 'Chat',
+  },
+  {
     path: 'divider',
     loadComponent: () =>
       import('./documentation/components/divider-docs').then(

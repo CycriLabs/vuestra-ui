@@ -10,11 +10,11 @@ import {
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
+import { MarkdownToHtml } from '@eam-js/components/markdown-to-html';
 import { NotificationBox } from '@eam-js/components/notification';
 import { Textarea } from '@eam-js/components/textarea';
 import { HttpError } from '@eam-js/core/http';
 import { ChatResponseDto } from '@eam-js/finances/api';
-import { MarkdownToHtml } from './markdown-to-html';
 
 export interface AiCommandService {
   suggest(text: string, signal?: AbortSignal): Promise<ChatResponseDto>;
