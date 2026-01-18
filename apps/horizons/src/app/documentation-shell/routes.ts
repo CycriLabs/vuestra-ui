@@ -118,6 +118,14 @@ export const componentRoutes: DataRoutes = [
     title: 'Progress',
   },
   {
+    path: 'radio-group',
+    loadComponent: () =>
+      import('./documentation/components/radio-group-docs').then(
+        m => m.RadioGroupDocs
+      ),
+    title: 'Radio Group',
+  },
+  {
     path: 'side-panel',
     loadComponent: () =>
       import('./documentation/components/side-panel-docs').then(
