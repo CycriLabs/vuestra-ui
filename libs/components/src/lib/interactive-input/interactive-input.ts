@@ -5,7 +5,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { ClickOutside } from '@eam-js/components/click-outside';
+import { ClickOutside } from '../click-outside';
 import { Input } from '../input';
 
 @Component({
@@ -17,9 +17,9 @@ import { Input } from '../input';
         eamxInput
         [type]="type()"
         [value]="value()"
+        (clickOutside)="resetSelectMode()"
         (keyup.enter)="onSubmit($event)"
         (keyup.escape)="resetSelectMode()"
-        (clickOutside)="resetSelectMode()"
       />
     } @else {
       <span

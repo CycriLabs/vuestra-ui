@@ -1,0 +1,146 @@
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  model,
+  output,
+} from '@angular/core';
+import { FormCheckboxControl } from '@angular/forms/signals';
+import { cva } from '../core';
+import { FormFieldControl } from '../form-field/form-field-control';
+
+export const switchVariants = cva(
+  'focus-visible:ring-ring focus-visible:ring-offset-background inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+  {
+    variants: {
+      checked: {
+        true: 'bg-primary',
+        false: 'bg-input',
+      },
+    },
+    defaultVariants: {
+      checked: false,
+    },
+  }
+);
+
+export const switchThumbVariants = cva(
+  'bg-background pointer-events-none block h-5 w-5 rounded-full shadow-lg ring-0 transition-transform',
+  {
+    variants: {
+      checked: {
+        true: 'translate-x-5',
+        false: 'translate-x-0',
+      },
+    },
+    defaultVariants: {
+      checked: false,
+    },
+  }
+);
+
+/**
+ * Switch (Toggle) Component
+ *
+ * A controlled component for boolean input with a modern toggle UI.
+ * The parent component controls the state via the `checked` input and
+ * responds to `checkedChange` events to update that state.
+ *
+ * @example
+ * ```html
+ * <eamx-switch
+ *   [checked]="isEnabled()"
+ *   (checkedChange)="isEnabled.set($event)"
+ * />
+ * ```
+ */
+@Component({
+  selector: 'eamx-switch',
+  template: `
+    <button
+      role="switch"
+      type="button"
+      [attr.aria-checked]="checked()"
+      [attr.aria-describedby]="ariaDescribedby()"
+      [attr.aria-label]="ariaLabel()"
+      [attr.aria-labelledby]="ariaLabelledby()"
+      [class]="computedSwitchClass()"
+      [disabled]="disabled()"
+      (click)="toggle()"
+      (keydown.enter)="onEnterKey($event)"
+      (keydown.space)="onSpaceKey($event)"
+    >
+      <span [class]="computedThumbClass()"></span>
+    </button>
+    @if (showLabels() && (onLabel() || offLabel())) {
+      <span
+        class="text-foreground ml-2 text-sm select-none"
+        [class.text-muted-foreground]="disabled()"
+      >
+        {{ checked() ? onLabel() : offLabel() }}
+      </span>
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [{ provide: FormFieldControl, useExisting: Switch }],
+  host: {
+    '[class]': '"inline-flex items-center"',
+  },
+})
+export class Switch extends FormFieldControl implements FormCheckboxControl {
+  /** The checked state of the switch. This is a controlled input - the parent manages the state. */
+  readonly checked = model(false);
+  /** Whether the switch is disabled. */
+  readonly disabled = input(false, { transform: booleanAttribute });
+  /** Label to display when checked (requires showLabels=true). */
+  readonly onLabel = input<string>('');
+  /** Label to display when unchecked (requires showLabels=true). */
+  readonly offLabel = input<string>('');
+  /** Whether to display on/off labels. */
+  readonly showLabels = input(false, { transform: booleanAttribute });
+  /** ARIA label for the switch. */
+  readonly ariaLabel = input<string>();
+  /** ID of the element that labels this switch. */
+  readonly ariaLabelledby = input<string>();
+  /** ID of the element that describes this switch. */
+  readonly ariaDescribedby = input<string>();
+
+  /** Emits when the user toggles the switch. Parent should update the `checked` input in response. */
+  readonly checkedChange = output<boolean>();
+
+  protected readonly computedSwitchClass = computed(() =>
+    switchVariants({ checked: this.checked() })
+  );
+
+  protected readonly computedThumbClass = computed(() =>
+    switchThumbVariants({ checked: this.checked() })
+  );
+
+  /**
+   * Toggles the switch state and emits the new value.
+   * The parent component should respond to the checkedChange event
+   * by updating the checked input to complete the controlled component pattern.
+   */
+  toggle(): void {
+    if (this.disabled()) {
+      return;
+    }
+    const newValue = !this.checked();
+    this.checked.set(newValue);
+    this.checkedChange.emit(newValue);
+  }
+
+  /** Handles Space key press to toggle the switch. */
+  onSpaceKey(event: Event): void {
+    event.preventDefault();
+    this.toggle();
+  }
+
+  /** Handles Enter key press to toggle the switch. */
+  onEnterKey(event: Event): void {
+    event.preventDefault();
+    this.toggle();
+  }
+}

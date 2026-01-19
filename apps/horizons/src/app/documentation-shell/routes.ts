@@ -124,6 +124,12 @@ export const componentRoutes: DataRoutes = [
     title: 'Stat',
   },
   {
+    path: 'switch',
+    loadComponent: () =>
+      import('./documentation/components/switch-docs').then(m => m.SwitchDocs),
+    title: 'Switch',
+  },
+  {
     path: 'textarea',
     loadComponent: () =>
       import('./documentation/components/textarea-docs').then(
