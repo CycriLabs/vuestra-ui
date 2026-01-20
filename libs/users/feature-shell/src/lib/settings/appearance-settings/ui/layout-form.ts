@@ -4,24 +4,15 @@ import {
   input,
   output,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import {
-  MatSlideToggleChange,
-  MatSlideToggleModule,
-} from '@angular/material/slide-toggle';
 import { Divider } from '@eam-js/components/divider';
+import { Label } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
+import { Switch } from '@eam-js/components/switch';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
   selector: 'layout-form',
-  imports: [
-    FormsModule,
-    Divider,
-    Icon,
-    MatSlideToggleModule,
-    TranslocoDirective,
-  ],
+  imports: [TranslocoDirective, Divider, Label, Icon, Switch],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secAppearance'">
       <h2 class="eamx-h5">
@@ -32,9 +23,16 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 
       <div class="flex items-center gap-3 p-3">
         <eamx-icon>format_textdirection_r_to_l</eamx-icon>
-        <mat-slide-toggle [checked]="rtl()" (change)="onRtlToggle($event)">
+
+        <label class="flex items-center" eamxLabel for="rtl-switch">
+          <eamx-switch
+            class="mr-2"
+            id="rtl-switch"
+            [checked]="rtl()"
+            (checkedChange)="onRtlToggle($event)"
+          />
           {{ t('rightToLeft') }}
-        </mat-slide-toggle>
+        </label>
       </div>
     </ng-container>
   `,
@@ -45,7 +43,7 @@ export class LayoutForm {
 
   readonly toggleRtl = output<boolean>();
 
-  onRtlToggle($event: MatSlideToggleChange) {
-    this.toggleRtl.emit($event.checked);
+  onRtlToggle($event: boolean) {
+    this.toggleRtl.emit($event);
   }
 }

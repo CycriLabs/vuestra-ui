@@ -6,13 +6,11 @@ import {
   output,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  MatSlideToggleChange,
-  MatSlideToggleModule,
-} from '@angular/material/slide-toggle';
 import { Divider } from '@eam-js/components/divider';
+import { Label } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { SelectComponent } from '@eam-js/components/select';
+import { Switch } from '@eam-js/components/switch';
 import { THEMES } from '@eam-js/core/common';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
@@ -20,11 +18,12 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   selector: 'themes-form',
   imports: [
     FormsModule,
+    TranslocoDirective,
     Divider,
     Icon,
-    MatSlideToggleModule,
-    TranslocoDirective,
+    Label,
     SelectComponent,
+    Switch,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secAppearance'">
@@ -49,12 +48,16 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 
       <div class="flex items-center gap-3 p-3">
         <eamx-icon>wb_incandescent</eamx-icon>
-        <mat-slide-toggle
-          [checked]="autoNightMode()"
-          (change)="onAutoNightModeToggle($event)"
-        >
+
+        <label class="flex items-center" eamxLabel for="rtl-switch">
+          <eamx-switch
+            class="mr-2"
+            id="rtl-switch"
+            [checked]="autoNightMode()"
+            (checkedChange)="onAutoNightModeToggle($event)"
+          />
           {{ t('autoNightMode') }}
-        </mat-slide-toggle>
+        </label>
       </div>
 
       <div class="flex items-center gap-3 p-3">
@@ -89,8 +92,8 @@ export class ThemesForm {
     this.selectTheme.emit($event);
   }
 
-  onAutoNightModeToggle($event: MatSlideToggleChange) {
-    this.toggleAutoNightMode.emit($event.checked);
+  onAutoNightModeToggle($event: boolean) {
+    this.toggleAutoNightMode.emit($event);
   }
 
   onNightThemeSelect($event: string) {

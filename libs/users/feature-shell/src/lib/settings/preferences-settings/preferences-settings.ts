@@ -6,7 +6,6 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { Divider } from '@eam-js/components/divider';
 import { Icon } from '@eam-js/components/icon';
 import { SelectComponent } from '@eam-js/components/select';
@@ -15,14 +14,7 @@ import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
   selector: 'preferences-settings',
-  imports: [
-    FormsModule,
-    Divider,
-    Icon,
-    MatSlideToggleModule,
-    TranslocoDirective,
-    SelectComponent,
-  ],
+  imports: [FormsModule, Divider, Icon, TranslocoDirective, SelectComponent],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secPreferences'">
       <h2 class="eamx-h5">

@@ -24,7 +24,7 @@ export class DashboardStore {
     PATH_PARAM_DASHBOARD_ID
   );
   readonly editMode = linkedQueryParam('editMode', {
-    parse: paramToBoolean(),
+    parse: paramToBoolean({ defaultValue: false }),
   });
 
   private readonly selectedDashboardId = linkedSignal(

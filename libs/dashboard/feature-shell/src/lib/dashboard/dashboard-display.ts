@@ -8,17 +8,16 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {
-  MatSlideToggle,
-  MatSlideToggleChange,
-} from '@angular/material/slide-toggle';
+import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
+import { Label } from '@eam-js/components/form-field';
 import { HeadingModule } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
+import { Switch } from '@eam-js/components/switch';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { DashboardDto, UpdateWidgetDto } from '@eam-js/dashboard/api';
 import { GridstackComponent, nodesCB } from 'gridstack/dist/angular';
@@ -28,7 +27,6 @@ import { DashboardStore } from './dashboard.store';
   selector: 'dashboard-display',
   imports: [
     FormsModule,
-    MatSlideToggle,
     TranslocoDirective,
     ApiErrorBox,
     BreadcrumbComponent,
@@ -36,7 +34,9 @@ import { DashboardStore } from './dashboard.store';
     EmptyState,
     HeadingModule,
     Icon,
+    Label,
     SelectComponent,
+    Switch,
     GridstackComponent,
   ],
   template: `
@@ -72,13 +72,10 @@ import { DashboardStore } from './dashboard.store';
             </button>
           }
 
-          <mat-slide-toggle
-            labelPosition="before"
-            [checked]="editMode()"
-            (change)="onToggleEditMode($event)"
-          >
-            Edit Mode
-          </mat-slide-toggle>
+          <label class="flex items-center" eamxLabel for="edit-mode">
+            <eamx-switch class="mr-2" id="edit-mode" [(checked)]="editMode" />
+            Edit mode
+          </label>
 
           @if (dashboardsQuery.isLoading()) {
             Loading ...

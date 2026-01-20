@@ -5,7 +5,6 @@ import {
   inject,
 } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { AvatarComponent } from '@eam-js/components/avatar';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
@@ -15,6 +14,7 @@ import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
+import { Switch } from '@eam-js/components/switch';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountDto, AccountStatus } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
@@ -29,7 +29,6 @@ import {
   imports: [
     TranslocoDirective,
     MatDialogModule,
-    MatSlideToggle,
     ApiErrorBox,
     AvatarComponent,
     Button,
@@ -39,6 +38,7 @@ import {
     Icon,
     HeadingActionsPortalComponent,
     SkeletonComponent,
+    Switch,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
@@ -87,9 +87,9 @@ import {
                     <span>{{ entity.description || '&nbsp;' }}</span>
                   </div>
 
-                  <mat-slide-toggle
+                  <eamx-switch
                     [checked]="entity.status === 'ACTIVE'"
-                    (change)="onStatusChange(entity)"
+                    (checkedChange)="onStatusChange(entity)"
                   />
 
                   <button
