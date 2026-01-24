@@ -3,8 +3,14 @@ import {
   Component,
   inject,
   signal,
+  type Signal,
 } from '@angular/core';
-import { Field, form, required, submit } from '@angular/forms/signals';
+import {
+  FormField as SignalFormField,
+  form,
+  required,
+  submit,
+} from '@angular/forms/signals';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import {
   MAT_DIALOG_DATA,
@@ -43,7 +49,7 @@ interface CreateTimeLogFormModel {
 @Component({
   selector: 'create-time-log-dialog',
   imports: [
-    Field,
+    SignalFormField,
     MatTimepickerModule,
     MatDialogModule,
     TranslocoDirective,
@@ -75,7 +81,7 @@ interface CreateTimeLogFormModel {
             filterProperty="title"
             orderByProperty="title"
             [dataLoader]="issueLoader"
-            [field]="form.issue"
+            [formField]="form.issue"
             [placeholder]="t('issue')"
           />
 
@@ -85,7 +91,7 @@ interface CreateTimeLogFormModel {
               eamxInput
               id="description"
               type="text"
-              [field]="form.description"
+              [formField]="form.description"
             />
             <eamx-hint>{{ t('descriptionHint') }}</eamx-hint>
           </eamx-form-field>
@@ -95,7 +101,7 @@ interface CreateTimeLogFormModel {
 
             <input
               eamxInput
-              [field]="form.startTime"
+              [formField]="form.startTime"
               [matTimepicker]="startTimePicker"
             />
             <mat-timepicker #startTimePicker />
@@ -106,7 +112,7 @@ interface CreateTimeLogFormModel {
 
             <input
               eamxInput
-              [field]="form.endTime"
+              [formField]="form.endTime"
               [matTimepicker]="endTimePicker"
             />
             <mat-timepicker #endTimePicker />
@@ -160,7 +166,7 @@ export class CreateTimeLogDialog {
     this.repository.createTimeLog()
   );
   protected readonly error = this.mutation.error;
-  protected readonly loading = this.mutation.isPending;
+  protected readonly loading: Signal<boolean> = this.mutation.isPending;
 
   // TODO move
   private readonly issuesApiService = inject(IssuesApiService);

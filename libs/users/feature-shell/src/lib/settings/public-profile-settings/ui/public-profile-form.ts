@@ -5,7 +5,12 @@ import {
   linkedSignal,
   output,
 } from '@angular/core';
-import { Field, form, maxLength, submit } from '@angular/forms/signals';
+import {
+  FormField as SignalFormField,
+  form,
+  maxLength,
+  submit,
+} from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import { FormField, Label } from '@eam-js/components/form-field';
 import { Input } from '@eam-js/components/input';
@@ -16,7 +21,7 @@ import { UserDto } from '@eam-js/users/api';
 @Component({
   selector: 'public-profile-form',
   imports: [
-    Field,
+    SignalFormField,
     TranslocoDirective,
     Button,
     FormField,
@@ -29,12 +34,12 @@ import { UserDto } from '@eam-js/users/api';
       <form class="flex flex-col gap-2" (submit)="onSubmit($event)">
         <eamx-form-field>
           <label eamxLabel for="fullName">{{ t('name') }}</label>
-          <input eamxInput id="fullName" [field]="form.fullName" />
+          <input eamxInput id="fullName" [formField]="form.fullName" />
         </eamx-form-field>
 
         <eamx-form-field>
           <label eamxLabel for="location">{{ t('location') }}</label>
-          <input eamxInput id="location" [field]="form.location" />
+          <input eamxInput id="location" [formField]="form.location" />
         </eamx-form-field>
 
         <div class="text-end">

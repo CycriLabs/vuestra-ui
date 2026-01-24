@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { Field, form } from '@angular/forms/signals';
+import { FormField, form } from '@angular/forms/signals';
 import { Badge, BadgeType } from '@eam-js/components/badge';
 import { DemoComponents } from '../../../../components/demo-components';
 
@@ -11,7 +11,7 @@ interface BadgeOptions {
 }
 
 @Component({
-  imports: [Field, DemoComponents, Badge],
+  imports: [FormField, DemoComponents, Badge],
   template: `
     <demo-container>
       <demo-title>Badge Component</demo-title>
@@ -44,7 +44,7 @@ interface BadgeOptions {
           <form>
             <label>
               Type:
-              <select [field]="optionsForm.type">
+              <select [formField]="optionsForm.type">
                 <option value="primary">Primary</option>
                 <option value="secondary">Secondary</option>
                 <option value="success">Success</option>
@@ -84,11 +84,11 @@ interface BadgeOptions {
           <form>
             <label>
               Label:
-              <input type="text" [field]="optionsForm.label" />
+              <input type="text" [formField]="optionsForm.label" />
             </label>
             <label>
               Type:
-              <select [field]="optionsForm.type">
+              <select [formField]="optionsForm.type">
                 <option value="primary">Primary</option>
                 <option value="secondary">Secondary</option>
                 <option value="success">Success</option>
@@ -99,11 +99,11 @@ interface BadgeOptions {
             </label>
             <label>
               Pill:
-              <input type="checkbox" [field]="optionsForm.pill" />
+              <input type="checkbox" [formField]="optionsForm.pill" />
             </label>
             <label>
               Outline:
-              <input type="checkbox" [field]="optionsForm.outline" />
+              <input type="checkbox" [formField]="optionsForm.outline" />
             </label>
           </form>
         </ng-template>

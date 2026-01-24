@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { Field, form } from '@angular/forms/signals';
+import { FormField, form } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import {
   NotificationBox,
@@ -13,7 +13,7 @@ interface NotificationOptions {
 }
 
 @Component({
-  imports: [Field, DemoComponents, NotificationBox, Button],
+  imports: [FormField, DemoComponents, NotificationBox, Button],
   template: `
     <demo-container>
       <demo-title>Notification Box Component</demo-title>
@@ -87,7 +87,7 @@ interface NotificationOptions {
           <form class="flex flex-col gap-3">
             <label>
               Type:
-              <select [field]="options.type">
+              <select [formField]="options.type">
                 <option value="info">Info</option>
                 <option value="success">Success</option>
                 <option value="warning">Warning</option>
@@ -97,7 +97,7 @@ interface NotificationOptions {
 
             <label>
               Message:
-              <input type="text" [field]="options.message" />
+              <input type="text" [formField]="options.message" />
             </label>
           </form>
         </ng-template>

@@ -4,7 +4,7 @@ import {
   computed,
   signal,
 } from '@angular/core';
-import { Field, form } from '@angular/forms/signals';
+import { FormField, form } from '@angular/forms/signals';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { DemoComponents } from '../../../../components/demo-components';
 
@@ -22,7 +22,7 @@ interface LineChartOptions {
 }
 
 @Component({
-  imports: [Field, DemoComponents, ChartComponent],
+  imports: [FormField, DemoComponents, ChartComponent],
   template: `
     <demo-container>
       <demo-title>Line Chart</demo-title>
@@ -46,43 +46,43 @@ interface LineChartOptions {
           <form>
             <label>
               Enable Background:
-              <input type="checkbox" [field]="optionsForm.background" />
+              <input type="checkbox" [formField]="optionsForm.background" />
             </label>
             <label>
               Background Color:
-              <input type="color" [field]="optionsForm.backgroundColor" />
+              <input type="color" [formField]="optionsForm.backgroundColor" />
             </label>
             <label>
               Enable Crosshair:
-              <input type="checkbox" [field]="optionsForm.crosshair" />
+              <input type="checkbox" [formField]="optionsForm.crosshair" />
             </label>
             <label>
               Enable Zoom:
-              <input type="checkbox" [field]="optionsForm.zoom" />
+              <input type="checkbox" [formField]="optionsForm.zoom" />
             </label>
             <label>
               Enable X Grid:
-              <input type="checkbox" [field]="optionsForm.xGrid" />
+              <input type="checkbox" [formField]="optionsForm.xGrid" />
             </label>
             <label>
               Enable Y Grid:
-              <input type="checkbox" [field]="optionsForm.yGrid" />
+              <input type="checkbox" [formField]="optionsForm.yGrid" />
             </label>
             <label>
               Enable X Axis:
-              <input type="checkbox" [field]="optionsForm.xAxis" />
+              <input type="checkbox" [formField]="optionsForm.xAxis" />
             </label>
             <label>
               Enable Y Axis:
-              <input type="checkbox" [field]="optionsForm.yAxis" />
+              <input type="checkbox" [formField]="optionsForm.yAxis" />
             </label>
             <label>
               Enable X Axis Ticks:
-              <input type="checkbox" [field]="optionsForm.xAxisTicks" />
+              <input type="checkbox" [formField]="optionsForm.xAxisTicks" />
             </label>
             <label>
               Enable Y Axis Ticks:
-              <input type="checkbox" [field]="optionsForm.yAxisTicks" />
+              <input type="checkbox" [formField]="optionsForm.yAxisTicks" />
             </label>
           </form>
         </ng-template>

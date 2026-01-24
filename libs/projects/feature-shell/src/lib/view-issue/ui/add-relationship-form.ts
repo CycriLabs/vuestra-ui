@@ -5,7 +5,12 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { Field, form, required, submit } from '@angular/forms/signals';
+import {
+  FormField as SignalFormField,
+  form,
+  required,
+  submit,
+} from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import {
   CollectionSelectComponent,
@@ -30,7 +35,7 @@ export interface UiBtxRequest<T> {
 @Component({
   selector: 'add-relationship-form',
   imports: [
-    Field,
+    SignalFormField,
     TranslocoDirective,
     Button,
     CollectionSelectComponent,
@@ -45,7 +50,7 @@ export interface UiBtxRequest<T> {
             <eamx-select
               bindValue="value"
               class="w-48"
-              [field]="relationshipForm.type"
+              [formField]="relationshipForm.type"
               [items]="typeOptions"
               [placeholder]="t('type')"
             />
@@ -56,7 +61,7 @@ export interface UiBtxRequest<T> {
               filterProperty="title"
               orderByProperty="title"
               [dataLoader]="issueLoader"
-              [field]="relationshipForm.issue"
+              [formField]="relationshipForm.issue"
               [placeholder]="t('selectIssue')"
             />
           </div>
