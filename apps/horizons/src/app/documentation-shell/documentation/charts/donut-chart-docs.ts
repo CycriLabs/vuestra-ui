@@ -4,7 +4,7 @@ import {
   computed,
   signal,
 } from '@angular/core';
-import { Field, form } from '@angular/forms/signals';
+import { FormField, form } from '@angular/forms/signals';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { DemoComponents } from '../../../../components/demo-components';
 
@@ -15,7 +15,7 @@ interface DonutChartOptions {
 }
 
 @Component({
-  imports: [Field, DemoComponents, ChartComponent],
+  imports: [FormField, DemoComponents, ChartComponent],
   template: `
     <demo-container>
       <demo-title>Donut Chart</demo-title>
@@ -39,15 +39,15 @@ interface DonutChartOptions {
           <form>
             <label>
               Enable Background:
-              <input type="checkbox" [field]="optionsForm.background" />
+              <input type="checkbox" [formField]="optionsForm.background" />
             </label>
             <label>
               Background Color:
-              <input type="color" [field]="optionsForm.backgroundColor" />
+              <input type="color" [formField]="optionsForm.backgroundColor" />
             </label>
             <label>
               Use Random Data:
-              <input type="checkbox" [field]="optionsForm.randomData" />
+              <input type="checkbox" [formField]="optionsForm.randomData" />
             </label>
           </form>
         </ng-template>

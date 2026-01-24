@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { Field, form } from '@angular/forms/signals';
+import { FormField, form } from '@angular/forms/signals';
 import {
   AvatarComponent,
   AvatarShape,
@@ -16,7 +16,7 @@ interface AvatarOptions {
 }
 
 @Component({
-  imports: [Field, DemoComponents, AvatarComponent],
+  imports: [FormField, DemoComponents, AvatarComponent],
   template: `
     <demo-container>
       <demo-title>Avatar Component</demo-title>
@@ -42,11 +42,11 @@ interface AvatarOptions {
           <form>
             <label>
               Label:
-              <input [field]="optionsForm.label" />
+              <input [formField]="optionsForm.label" />
             </label>
             <label>
               Short Label:
-              <input type="checkbox" [field]="optionsForm.shortLabel" />
+              <input type="checkbox" [formField]="optionsForm.shortLabel" />
             </label>
           </form>
         </ng-template>
@@ -64,7 +64,7 @@ interface AvatarOptions {
           <form>
             <label>
               Size:
-              <select [field]="optionsForm.size">
+              <select [formField]="optionsForm.size">
                 <option value="s">Small</option>
                 <option value="m">Medium</option>
                 <option value="l">Large</option>
@@ -87,7 +87,7 @@ interface AvatarOptions {
           <form>
             <label>
               Shape:
-              <select [field]="optionsForm.shape">
+              <select [formField]="optionsForm.shape">
                 <option value="circle">Circle</option>
                 <option value="square">Square</option>
               </select>
@@ -108,7 +108,7 @@ interface AvatarOptions {
           <form>
             <label>
               Color:
-              <input type="color" [field]="optionsForm.color" />
+              <input type="color" [formField]="optionsForm.color" />
             </label>
           </form>
         </ng-template>
@@ -153,15 +153,15 @@ interface AvatarOptions {
           <form>
             <label>
               Label:
-              <input [field]="optionsForm.label" />
+              <input [formField]="optionsForm.label" />
             </label>
             <label>
               Short Label:
-              <input type="checkbox" [field]="optionsForm.shortLabel" />
+              <input type="checkbox" [formField]="optionsForm.shortLabel" />
             </label>
             <label>
               Size:
-              <select [field]="optionsForm.size">
+              <select [formField]="optionsForm.size">
                 <option value="s">Small</option>
                 <option value="m">Medium</option>
                 <option value="l">Large</option>
@@ -170,14 +170,14 @@ interface AvatarOptions {
             </label>
             <label>
               Shape:
-              <select [field]="optionsForm.shape">
+              <select [formField]="optionsForm.shape">
                 <option value="circle">Circle</option>
                 <option value="square">Square</option>
               </select>
             </label>
             <label>
               Color:
-              <input type="color" [field]="optionsForm.color" />
+              <input type="color" [formField]="optionsForm.color" />
             </label>
           </form>
         </ng-template>

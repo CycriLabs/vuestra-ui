@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { Field, form } from '@angular/forms/signals';
+import { FormField, form } from '@angular/forms/signals';
 import { Button, type ButtonVariants } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
@@ -13,7 +13,7 @@ interface ButtonOptions {
 }
 
 @Component({
-  imports: [Field, DemoComponents, Button, Icon, LoadingButtonDirective],
+  imports: [FormField, DemoComponents, Button, Icon, LoadingButtonDirective],
   template: `
     <demo-container>
       <demo-title>Button Component</demo-title>
@@ -116,7 +116,7 @@ interface ButtonOptions {
           <form>
             <label>
               Variant:
-              <select [field]="options.variant">
+              <select [formField]="options.variant">
                 <option value="default">Default</option>
                 <option value="destructive">Destructive</option>
                 <option value="secondary">Secondary</option>
@@ -127,7 +127,7 @@ interface ButtonOptions {
 
             <label>
               Size:
-              <select [field]="options.size">
+              <select [formField]="options.size">
                 <option value="sm">Small</option>
                 <option value="default">Default</option>
                 <option value="lg">Large</option>
@@ -136,12 +136,12 @@ interface ButtonOptions {
 
             <label>
               Disabled:
-              <input type="checkbox" [field]="options.disabled" />
+              <input type="checkbox" [formField]="options.disabled" />
             </label>
 
             <label>
               Loading:
-              <input type="checkbox" [field]="options.loading" />
+              <input type="checkbox" [formField]="options.loading" />
             </label>
           </form>
         </ng-template>

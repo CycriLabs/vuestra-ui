@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { Field, form } from '@angular/forms/signals';
+import { FormField, form } from '@angular/forms/signals';
 import { InteractiveDatepicker } from '@eam-js/components/interactive-datepicker';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [Field, DemoComponents, InteractiveDatepicker],
+  imports: [FormField, DemoComponents, InteractiveDatepicker],
   template: `
     <demo-container>
       <demo-title>Interactive Datepicker Component</demo-title>
@@ -39,7 +39,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           <form>
             <label>
               Format:
-              <select [field]="optionsForm.format">
+              <select [formField]="optionsForm.format">
                 <option value="yyyy-MM-dd">yyyy-MM-dd</option>
                 <option value="MM/dd/yyyy">MM/dd/yyyy</option>
                 <option value="dd.MM.yyyy">dd.MM.yyyy</option>

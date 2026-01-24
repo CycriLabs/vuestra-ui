@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { Field, form } from '@angular/forms/signals';
+import { FormField, form } from '@angular/forms/signals';
 import {
   SidePanel,
   SidePanelHeadless,
@@ -28,7 +28,7 @@ export class DummySidePanelContent {
 
 @Component({
   imports: [
-    Field,
+    FormField,
     DemoComponents,
     SidePanel,
     SidePanelHeadless,
@@ -47,7 +47,7 @@ export class DummySidePanelContent {
 
         <ng-template demo-controls>
           <label>
-            <input type="checkbox" [field]="options.open" />
+            <input type="checkbox" [formField]="options.open" />
             Open Side Panel
           </label>
         </ng-template>
@@ -59,13 +59,13 @@ export class DummySidePanelContent {
         <ng-template demo-controls>
           <form>
             <label>
-              <input type="checkbox" [field]="options.open" />
+              <input type="checkbox" [formField]="options.open" />
               Open Side Panel
             </label>
 
             <label>
               Type:
-              <select [field]="options.position">
+              <select [formField]="options.position">
                 <option value="left">Left</option>
                 <option value="top">Top</option>
                 <option value="right">Right</option>
@@ -81,7 +81,7 @@ export class DummySidePanelContent {
 
         <ng-template demo-controls>
           <label>
-            <input type="checkbox" [field]="lazyOptions.open" />
+            <input type="checkbox" [formField]="lazyOptions.open" />
             Open Side Panel
           </label>
         </ng-template>

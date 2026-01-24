@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { Field, form } from '@angular/forms/signals';
+import { FormField, form } from '@angular/forms/signals';
 import { Stat, StatActions, Stats } from '@eam-js/components/stat';
 import { DemoComponents } from '../../../../components/demo-components';
 
@@ -8,7 +8,7 @@ interface StatOptions {
 }
 
 @Component({
-  imports: [Field, DemoComponents, Stats, Stat, StatActions],
+  imports: [FormField, DemoComponents, Stats, Stat, StatActions],
   template: `
     <demo-container>
       <demo-title>Stat Component</demo-title>
@@ -60,7 +60,7 @@ interface StatOptions {
           <form>
             <label>
               Direction:
-              <select [field]="optionsForm.direction">
+              <select [formField]="optionsForm.direction">
                 <option value="horizontal">Horizontal</option>
                 <option value="vertical">Vertical</option>
               </select>

@@ -5,7 +5,12 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { Field, form, required, submit } from '@angular/forms/signals';
+import {
+  FormField as SignalFormField,
+  form,
+  required,
+  submit,
+} from '@angular/forms/signals';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
@@ -35,7 +40,7 @@ export interface CreateAccountDialogData {
 @Component({
   selector: 'create-account-dialog',
   imports: [
-    Field,
+    SignalFormField,
     MatDialogModule,
     Button,
     FormField,
@@ -62,7 +67,7 @@ export interface CreateAccountDialogData {
 
           <eamx-form-field>
             <label eamxLabel for="name">Name</label>
-            <input eamxInput id="name" type="text" [field]="form.name" />
+            <input eamxInput id="name" type="text" [formField]="form.name" />
             <eamx-hint>Pick a short name for the account.</eamx-hint>
           </eamx-form-field>
 
@@ -72,7 +77,7 @@ export interface CreateAccountDialogData {
               eamxInput
               id="description"
               type="text"
-              [field]="form.description"
+              [formField]="form.description"
             />
             <eamx-hint>
               Optionally add a description for your account.
@@ -85,7 +90,7 @@ export interface CreateAccountDialogData {
               eamxInput
               id="currency"
               type="text"
-              [field]="form.currency"
+              [formField]="form.currency"
             />
             <eamx-hint>Specify the main currency of your account.</eamx-hint>
           </eamx-form-field>

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { Field, form, max, min } from '@angular/forms/signals';
+import { FormField, form, max, min } from '@angular/forms/signals';
 import { Divider } from '@eam-js/components/divider';
 import { DemoComponents } from '../../../../components/demo-components';
 
@@ -12,7 +12,7 @@ interface DividerOptions {
 }
 
 @Component({
-  imports: [Field, DemoComponents, Divider],
+  imports: [FormField, DemoComponents, Divider],
   template: `
     <demo-container>
       <demo-title>Divider Component</demo-title>
@@ -35,26 +35,30 @@ interface DividerOptions {
           <form>
             <label>
               Inset:
-              <input type="checkbox" [field]="optionsForm.inset" />
+              <input type="checkbox" [formField]="optionsForm.inset" />
             </label>
             <label>
               Vertical:
-              <input type="checkbox" [field]="optionsForm.vertical" />
+              <input type="checkbox" [formField]="optionsForm.vertical" />
             </label>
             <label>
               Thickness:
-              <input type="range" [field]="optionsForm.thickness" />
+              <input type="range" [formField]="optionsForm.thickness" />
             </label>
             <label>
               Opacity:
-              <input step="0.1" type="range" [field]="optionsForm.opacity" />
+              <input
+                step="0.1"
+                type="range"
+                [formField]="optionsForm.opacity"
+              />
             </label>
             <label>
               Color:
               <input
                 placeholder="e.g. red"
                 type="text"
-                [field]="optionsForm.color"
+                [formField]="optionsForm.color"
               />
             </label>
           </form>
