@@ -10,7 +10,7 @@ jobs:
     name: Release
     uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_push_branch_release.yml@2
     with:
-      node-js-version: 22.x
+      node-js-version: 24.x
       author-name: Marc Scheib
       author-email: marc.scheib@cycrilabs.com
       image-tag: latest
