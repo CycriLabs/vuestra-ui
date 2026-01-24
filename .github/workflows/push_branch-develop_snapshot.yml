@@ -11,7 +11,7 @@ jobs:
     name: Push Snapshot
     uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_push_branch_snapshot.yml@2
     with:
-      node-js-version: 22.x
-      base-branch: develop
+      node-js-version: 24.x
+      base-branch: main
       image-tag: next
       use-docker-bake: true

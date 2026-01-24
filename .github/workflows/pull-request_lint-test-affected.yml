@@ -11,5 +11,5 @@ jobs:
     name: Lint & Test affected
     uses: CycriLabs/eam-gha-workflows/.github/workflows/fe_pull-request_lint-test-affected.yml@2
     with:
-      node-js-version: 22.x
+      node-js-version: 24.x
       base-branch: develop
