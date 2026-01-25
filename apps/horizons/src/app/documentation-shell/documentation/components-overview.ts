@@ -3,7 +3,6 @@ import {
   Component,
   computed,
   input,
-  model,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -12,6 +11,7 @@ import { Label, UIFormField } from '@eam-js/components/form-field';
 import { Input } from '@eam-js/components/input';
 import { NotificationBox } from '@eam-js/components/notification';
 import { DataRoute } from '@eam-js/core/common';
+import { linkedQueryParam } from '@eam-js/utilities/inject';
 import { chartRoutes, componentRoutes } from '../routes';
 
 interface ComponentData {
@@ -109,7 +109,9 @@ export class ComponentCard {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ComponentsOverview {
-  protected readonly searchTerm = model<string>('');
+  protected readonly searchTerm = linkedQueryParam<string>('search', {
+    defaultValue: '',
+  });
 
   protected readonly components = computed(() =>
     componentRoutes

@@ -240,6 +240,15 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'tabs',
+    loadComponent: () =>
+      import('./documentation/components/tabs-docs').then(m => m.TabsDocs),
+    title: 'Tabs',
+    data: {
+      description: 'Create tabbed interfaces for content navigation.',
+    },
+  },
+  {
     path: 'textarea',
     loadComponent: () =>
       import('./documentation/components/textarea-docs').then(
