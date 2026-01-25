@@ -42,7 +42,7 @@ describe('ConfigService', () => {
     });
 
     TestBed.configureTestingModule({
-      providers: [ConfigService, { provide: PLATFORM_ID, useValue: 'browser' }],
+      providers: [{ provide: PLATFORM_ID, useValue: 'browser' }],
     });
 
     service = TestBed.inject(ConfigService);
@@ -60,7 +60,7 @@ describe('ConfigService', () => {
   });
 
   it('should load initial state from localStorage if available', () => {
-    const initialState: AppState = { darkMode: false };
+    const initialState: AppState = { darkMode: false, theme: 'rose-red' };
 
     expect(service.appState()).toEqual(initialState);
   });
@@ -77,6 +77,7 @@ describe('ConfigService', () => {
 
     expect(JSON.parse(mockLocalStorage.getItem(STORAGE_KEY))).toEqual({
       darkMode: true,
+      theme: 'rose-red',
     });
   });
 
@@ -117,13 +118,13 @@ describe('ConfigService', () => {
   });
 
   it('should update computed signals correctly', () => {
-    service.appState.set({ darkMode: true });
-    expect(service.theme()).toBe('dark');
+    service.appState.set({ darkMode: true, theme: 'azure-blue' });
+    expect(service.theme()).toBe('azure-blue');
     expect(service.isDarkMode()).toBe(true);
     expect(service.darkModeIcon()).toBe('light_mode');
 
-    service.appState.set({ darkMode: false });
-    expect(service.theme()).toBe('light');
+    service.appState.set({ darkMode: false, theme: 'azure-blue' });
+    expect(service.theme()).toBe('azure-blue');
     expect(service.isDarkMode()).toBe(false);
     expect(service.darkModeIcon()).toBe('dark_mode');
   });
