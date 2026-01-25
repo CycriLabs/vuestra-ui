@@ -65,6 +65,7 @@ export const switchThumbVariants = cva(
       [attr.aria-describedby]="ariaDescribedby()"
       [attr.aria-label]="ariaLabel()"
       [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.id]="id()"
       [class]="computedSwitchClass()"
       [disabled]="disabled()"
       (click)="toggle()"
@@ -74,17 +75,22 @@ export const switchThumbVariants = cva(
       <span [class]="computedThumbClass()"></span>
     </button>
     @if (showLabels() && (onLabel() || offLabel())) {
-      <span
+      <label
         class="text-foreground ml-2 text-sm select-none"
+        [attr.for]="id()"
         [class.text-muted-foreground]="disabled()"
       >
         {{ checked() ? onLabel() : offLabel() }}
-      </span>
+      </label>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'inline-flex items-center',
+    '[attr.id]': 'null',
+    '[attr.aria-label]': 'null',
+    '[attr.aria-labelledby]': 'null',
+    '[attr.aria-describedby]': 'null',
   },
 })
 export class Switch implements FormCheckboxControl {
@@ -98,6 +104,8 @@ export class Switch implements FormCheckboxControl {
   readonly offLabel = input<string>('');
   /** Whether to display on/off labels. */
   readonly showLabels = input(false, { transform: booleanAttribute });
+  /** ID of the switch element. */
+  readonly id = input<string>();
   /** ARIA label for the switch. */
   readonly ariaLabel = input<string>();
   /** ID of the element that labels this switch. */
