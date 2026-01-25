@@ -11,7 +11,7 @@ import { concatLatestFrom } from '@ngrx/operators';
 import { Store } from '@ngrx/store';
 import { filter, map, switchMap, tap } from 'rxjs';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
-import { ThemeManagerService } from '../../theming';
+import { ConfigService } from '../../theming';
 import { StyleManager } from '../../theming/style-manager.service';
 import {
   actionReloadSettings,
@@ -29,7 +29,7 @@ export class SettingsEffects {
   private readonly actions$ = inject(Actions);
   private readonly store = inject(Store);
   private readonly localStorageService = inject(LocalStorageService);
-  private readonly themeManagerService = inject(ThemeManagerService);
+  private readonly configService = inject(ConfigService);
   private readonly styleManager = inject(StyleManager);
   private readonly transloco = inject(TranslocoService);
   private readonly currentDateFactory = inject(CURRENT_DATE_FACTORY);
@@ -71,7 +71,7 @@ export class SettingsEffects {
       this.actions$.pipe(
         ofType(actionSettingsChangeTheme, actionReloadSettings),
         concatLatestFrom(() => this.getEffectTheme()),
-        tap(([, theme]) => this.themeManagerService.setTheme(theme))
+        tap(([, theme]) => this.configService.setTheme(theme))
       ),
     { dispatch: false }
   );

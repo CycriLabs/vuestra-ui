@@ -7,10 +7,12 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Theme variables for tailwind */
-/* Adding these variables here will automatically create additional */
-/* color utilities in tailwind like bg-primary, text-primary, etc. */
-/* Simply remove the --color prefix and replace by bg-, text-, border-, etc. */
+/**
+ Theme variables for tailwind
+ Adding these variables here will automatically create additional
+ color utilities in tailwind like bg-primary, text-primary, etc.
+ Simply remove the --color prefix and replace by bg-, text-, border-, etc.
+*/
 @theme inline {
   --font-sans: InterVariable, sans-serif;
   --font-sans--font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';

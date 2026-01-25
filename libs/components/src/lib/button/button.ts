@@ -26,7 +26,7 @@ export const buttonVariants = cva(
         outline:
           'bg-background active:bg-secondary/50 hover:bg-secondary hover:text-on-secondary border shadow-xs active:shadow-inner',
         none: 'hover:bg-secondary/80',
-        link: 'text-primary active:text-primary/80 underline-offset-4 hover:underline',
+        link: 'text-primary active:text-primary/80 underline-offset-4 hover:translate-y-0 hover:underline hover:shadow-none',
       },
       size: {
         default: 'h-9 px-4',
