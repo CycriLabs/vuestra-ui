@@ -9,7 +9,6 @@ import {
 } from '@angular/core';
 import { FormCheckboxControl } from '@angular/forms/signals';
 import { cva } from '../core';
-import { FormFieldControl } from '../form-field/form-field-control';
 
 export const switchVariants = cva(
   'focus-visible:ring-ring focus-visible:ring-offset-background inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
@@ -84,12 +83,11 @@ export const switchThumbVariants = cva(
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [{ provide: FormFieldControl, useExisting: Switch }],
   host: {
-    '[class]': '"inline-flex items-center"',
+    class: 'inline-flex items-center',
   },
 })
-export class Switch extends FormFieldControl implements FormCheckboxControl {
+export class Switch implements FormCheckboxControl {
   /** The checked state of the switch. This is a controlled input - the parent manages the state. */
   readonly checked = model(false);
   /** Whether the switch is disabled. */
