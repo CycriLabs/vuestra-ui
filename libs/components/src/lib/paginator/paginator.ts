@@ -1,0 +1,398 @@
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  input,
+  numberAttribute,
+  output,
+  signal,
+} from '@angular/core';
+import { Button } from '../button';
+import { Icon } from '../icon';
+
+export type PaginatorSize = 'sm' | 'md' | 'lg';
+
+@Component({
+  selector: 'eamx-paginator',
+  imports: [Button, Icon],
+  template: `
+    <nav aria-label="Pagination" role="navigation" [class]="containerClasses()">
+      <!-- Page size selector -->
+      @if (showPageSizeSelector()) {
+        <div [class]="pageSizeClasses()">
+          <label class="text-sm" for="pageSize">Rows per page:</label>
+          <select
+            id="pageSize"
+            [class]="selectClasses()"
+            [value]="pageSizeSignal()"
+            (change)="onPageSizeSelectChange($event)"
+          >
+            @for (option of pageSizeOptions(); track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </div>
+      }
+
+      <!-- First page button -->
+      @if (!simpleMode() && showFirstLastButtons()) {
+        <button
+          aria-label="First page"
+          eamxButton
+          type="button"
+          variant="outline"
+          [disabled]="isFirstPage()"
+          [size]="buttonSize()"
+          (click)="goToFirstPage()"
+        >
+          <eamx-icon>first_page</eamx-icon>
+        </button>
+      }
+
+      <!-- Previous page button -->
+      @if (!simpleMode()) {
+        <button
+          aria-label="Previous page"
+          eamxButton
+          type="button"
+          variant="outline"
+          [disabled]="isFirstPage()"
+          [size]="buttonSize()"
+          (click)="goToPreviousPage()"
+        >
+          <eamx-icon>chevron_left</eamx-icon>
+        </button>
+      }
+
+      <!-- Page number buttons -->
+      @if (showPageNumbers() || simpleMode()) {
+        @for (page of visiblePages(); track page) {
+          @if (page === '...') {
+            <span [class]="ellipsisClasses()">...</span>
+          } @else {
+            <button
+              aria-label="Page {{ page }}"
+              eamxButton
+              type="button"
+              [attr.aria-current]="isCurrentPage(page) ? 'page' : null"
+              [disabled]="disabled()"
+              [size]="buttonSize()"
+              [variant]="isCurrentPage(page) ? 'default' : 'outline'"
+              (click)="goToPage(+page)"
+            >
+              {{ page }}
+            </button>
+          }
+        }
+      }
+
+      <!-- Page info (only shown when not showing page numbers) -->
+      @if (!showPageNumbers() && !simpleMode() && showPageInfo()) {
+        <div aria-live="polite" [class]="pageInfoClasses()">
+          <span class="font-medium">{{ currentPage() }}</span>
+          <span class="text-muted">of</span>
+          <span class="font-medium">{{ computedTotalPages() }}</span>
+        </div>
+      }
+
+      <!-- Next page button -->
+      @if (!simpleMode()) {
+        <button
+          aria-label="Next page"
+          eamxButton
+          type="button"
+          variant="outline"
+          [disabled]="isLastPage()"
+          [size]="buttonSize()"
+          (click)="goToNextPage()"
+        >
+          <eamx-icon>chevron_right</eamx-icon>
+        </button>
+      }
+
+      <!-- Last page button -->
+      @if (!simpleMode() && showFirstLastButtons()) {
+        <button
+          aria-label="Last page"
+          eamxButton
+          type="button"
+          variant="outline"
+          [disabled]="isLastPage()"
+          [size]="buttonSize()"
+          (click)="goToLastPage()"
+        >
+          <eamx-icon>last_page</eamx-icon>
+        </button>
+      }
+    </nav>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Paginator {
+  /**
+   * The current page number (1-based index).
+   */
+  readonly currentPage = input.required({ transform: numberAttribute });
+
+  /**
+   * The total number of items across all pages.
+   * When provided with pageSize, totalPages will be calculated automatically.
+   */
+  readonly totalItems = input.required<number>();
+
+  /**
+   * Whether to show first and last page buttons.
+   */
+  readonly showFirstLastButtons = input(false, { transform: booleanAttribute });
+
+  /**
+   * Whether to show page information (current page / total pages).
+   * Only shown when page numbers are not displayed.
+   */
+  readonly showPageInfo = input(true, { transform: booleanAttribute });
+
+  /**
+   * Whether to show clickable page number buttons.
+   */
+  readonly showPageNumbers = input(false, { transform: booleanAttribute });
+
+  /**
+   * Maximum number of page buttons to show at once.
+   * Shows first, last, current, and adjacent pages with ellipsis for skipped ranges.
+   */
+  readonly maxPageButtons = input(7, { transform: numberAttribute });
+
+  /**
+   * Simple mode: only shows page number buttons without prev/next navigation.
+   * Automatically enables showPageNumbers.
+   */
+  readonly simpleMode = input(false, { transform: booleanAttribute });
+
+  /**
+   * Whether to show the page size selector dropdown.
+   */
+  readonly showPageSizeSelector = input(false, {
+    transform: booleanAttribute,
+  });
+
+  /**
+   * The current page size (rows per page).
+   * When used with totalItems, determines how many pages to show.
+   */
+  readonly pageSize = input(25, { transform: numberAttribute });
+
+  /**
+   * Available page size options for the dropdown.
+   */
+  readonly pageSizeOptions = input<number[]>([10, 25, 50, 100]);
+
+  /**
+   * The size of the paginator buttons.
+   */
+  readonly size = input<PaginatorSize>('md');
+
+  /**
+   * Whether the paginator is disabled.
+   */
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+  /**
+   * Event emitted when the page changes.
+   * Emits the new page number (1-based index).
+   */
+  readonly pageChange = output<number>();
+
+  /**
+   * Event emitted when the page size changes.
+   * Emits the new page size value.
+   */
+  readonly pageSizeChange = output<number>();
+
+  protected readonly pageSizeSignal = signal<number | null>(null);
+
+  /**
+   * Computed total pages - either from direct input or calculated from totalItems/pageSize
+   */
+  protected readonly computedTotalPages = computed(() => {
+    const items = this.totalItems();
+    const size = this.pageSizeSignal() ?? this.pageSize();
+
+    if (items !== undefined && size !== undefined && size > 0) {
+      return Math.ceil(items / size);
+    }
+
+    return 1; // Default to 1 page if nothing is configured
+  });
+
+  constructor() {
+    // Initialize the signal from the input
+    effect(() => {
+      const initialSize = this.pageSize();
+      if (initialSize !== undefined && this.pageSizeSignal() === null) {
+        this.pageSizeSignal.set(initialSize);
+      }
+    });
+  }
+
+  protected readonly isFirstPage = computed(
+    () => this.currentPage() <= 1 || this.disabled()
+  );
+
+  protected readonly isLastPage = computed(
+    () => this.currentPage() >= this.computedTotalPages() || this.disabled()
+  );
+
+  protected readonly buttonSize = computed(() => {
+    const sizeMap = {
+      sm: 'sm' as const,
+      md: 'default' as const,
+      lg: 'lg' as const,
+    };
+    return sizeMap[this.size()];
+  });
+
+  protected readonly containerClasses = computed(() => {
+    const classes = ['flex', 'items-center', 'gap-2'];
+    return classes.join(' ');
+  });
+
+  protected readonly pageInfoClasses = computed(() => {
+    const classes = [
+      'flex',
+      'items-center',
+      'gap-1.5',
+      'px-3',
+      'text-sm',
+      'select-none',
+    ];
+    return classes.join(' ');
+  });
+
+  protected readonly pageSizeClasses = computed(() => {
+    const classes = [
+      'flex',
+      'items-center',
+      'gap-2',
+      'text-sm',
+      'mr-4',
+      'select-none',
+    ];
+    return classes.join(' ');
+  });
+
+  protected readonly selectClasses = computed(() => {
+    const classes = [
+      'rounded-md',
+      'border',
+      'border-outline',
+      'bg-surface',
+      'px-2',
+      'py-1',
+      'text-sm',
+      'focus:outline-none',
+      'focus:ring-2',
+      'focus:ring-primary',
+      'cursor-pointer',
+    ];
+    return classes.join(' ');
+  });
+
+  protected readonly ellipsisClasses = computed(() => {
+    const classes = ['px-2', 'text-sm', 'select-none'];
+    return classes.join(' ');
+  });
+
+  /**
+   * Computes which page numbers to display based on current page and total pages.
+   * Uses smart algorithm to show first, last, current, and adjacent pages with ellipsis.
+   */
+  protected readonly visiblePages = computed(() => {
+    const current = this.currentPage();
+    const total = this.computedTotalPages();
+    const max = this.maxPageButtons();
+
+    if (total <= max) {
+      // Show all pages if total is less than max
+      return Array.from({ length: total }, (_, i) => (i + 1).toString());
+    }
+
+    const pages: string[] = [];
+
+    // Calculate the range of pages to show around the current page
+    const leftSiblingIndex = Math.max(current - 1, 1);
+    const rightSiblingIndex = Math.min(current + 1, total);
+
+    const shouldShowLeftEllipsis = leftSiblingIndex > 2;
+    const shouldShowRightEllipsis = rightSiblingIndex < total - 1;
+
+    // Always show first page
+    pages.push('1');
+
+    // Add left ellipsis or fill the gap
+    if (shouldShowLeftEllipsis) {
+      pages.push('...');
+    }
+
+    // Show current page and siblings (but not if they're 1 or total)
+    for (let i = leftSiblingIndex; i <= rightSiblingIndex; i++) {
+      if (i > 1 && i < total) {
+        pages.push(i.toString());
+      }
+    }
+
+    // Add right ellipsis or fill the gap
+    if (shouldShowRightEllipsis) {
+      pages.push('...');
+    }
+
+    // Always show last page (if it's different from first page)
+    if (total > 1) {
+      pages.push(total.toString());
+    }
+
+    return pages;
+  });
+
+  protected goToFirstPage(): void {
+    if (!this.isFirstPage()) {
+      this.pageChange.emit(1);
+    }
+  }
+
+  protected goToPreviousPage(): void {
+    if (!this.isFirstPage()) {
+      this.pageChange.emit(this.currentPage() - 1);
+    }
+  }
+
+  protected goToNextPage(): void {
+    if (!this.isLastPage()) {
+      this.pageChange.emit(this.currentPage() + 1);
+    }
+  }
+
+  protected goToLastPage(): void {
+    if (!this.isLastPage()) {
+      this.pageChange.emit(this.computedTotalPages());
+    }
+  }
+
+  protected goToPage(page: number): void {
+    if (page >= 1 && page <= this.computedTotalPages() && !this.disabled()) {
+      this.pageChange.emit(page);
+    }
+  }
+
+  protected onPageSizeSelectChange(event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    const newSize = Number(select.value);
+    this.pageSizeSignal.set(newSize);
+    this.pageSizeChange.emit(newSize);
+  }
+
+  protected isCurrentPage(page: string): boolean {
+    return Number(page) === this.currentPage();
+  }
+}

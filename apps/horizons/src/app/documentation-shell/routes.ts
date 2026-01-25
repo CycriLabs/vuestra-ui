@@ -147,6 +147,17 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'paginator',
+    loadComponent: () =>
+      import('./documentation/components/paginator-docs').then(
+        m => m.PaginatorDocs
+      ),
+    title: 'Paginator',
+    data: {
+      description: 'Navigate through paginated content.',
+    },
+  },
+  {
     path: 'popover',
     loadComponent: () =>
       import('./documentation/components/popover-docs').then(
