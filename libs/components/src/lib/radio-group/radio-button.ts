@@ -1,0 +1,94 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  ViewEncapsulation,
+} from '@angular/core';
+import { cva } from '../core';
+import { RadioGroup } from './radio-group';
+
+export const radioGroupOptionVariants = cva(
+  'flex cursor-pointer items-center gap-2 select-none',
+  {
+    variants: {
+      disabled: {
+        true: 'cursor-not-allowed opacity-50',
+        false: '',
+      },
+    },
+    defaultVariants: {
+      disabled: false,
+    },
+  }
+);
+
+export const radioGroupOptionInputVariants = cva(
+  'border-primary text-primary ring-offset-background focus-visible:ring-ring size-4 shrink-0 rounded-full border transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+  {
+    variants: {
+      checked: {
+        true: 'border-primary',
+        false: 'border-input',
+      },
+    },
+    defaultVariants: {
+      checked: false,
+    },
+  }
+);
+
+@Component({
+  selector: 'eamx-radio-button',
+  template: `
+    <label [class]="computedClass()">
+      <input
+        type="radio"
+        [checked]="isChecked()"
+        [class]="computedInputClass()"
+        [disabled]="isDisabled()"
+        [value]="value()"
+        (change)="onOptionChange()"
+      />
+      <span class="text-sm leading-none font-medium">
+        <ng-content />
+      </span>
+    </label>
+  `,
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class RadioButton {
+  readonly value = input.required<string>();
+  readonly disabled = signal(false);
+  readonly checked = signal(false);
+
+  private readonly radioGroup = inject(RadioGroup, { optional: true });
+
+  protected readonly isChecked = computed(() =>
+    this.radioGroup ? this.radioGroup.value() === this.value() : this.checked()
+  );
+  protected readonly isDisabled = computed(() =>
+    this.radioGroup
+      ? this.radioGroup.disabled() || this.disabled()
+      : this.disabled()
+  );
+
+  protected readonly computedClass = computed(() =>
+    radioGroupOptionVariants({
+      disabled: this.isDisabled(),
+    })
+  );
+
+  protected readonly computedInputClass = computed(() =>
+    radioGroupOptionInputVariants({ checked: this.isChecked() })
+  );
+
+  onOptionChange(): void {
+    if (this.radioGroup && !this.isDisabled()) {
+      this.radioGroup.selectOption(this.value());
+    }
+  }
+}
