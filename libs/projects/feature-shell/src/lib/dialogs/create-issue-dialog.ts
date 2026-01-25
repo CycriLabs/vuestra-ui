@@ -2,7 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
-  model,
+  signal,
 } from '@angular/core';
 import {
   FormControl,
@@ -17,13 +17,14 @@ import {
   MatDialogRef,
 } from '@angular/material/dialog';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatInput } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
+import { Checkbox } from '@eam-js/components/checkbox';
 import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
+import { Label } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
@@ -57,12 +58,13 @@ export interface CreateIssueDialogData {
     MatHint,
     MatInput,
     MatLabel,
-    MatCheckboxModule,
     TranslocoDirective,
     ApiErrorBox,
     Button,
+    Checkbox,
     CollectionSelectComponent,
     Icon,
+    Label,
     LoadingButtonDirective,
     SelectComponent,
     TextEditorComponent,
@@ -120,13 +122,12 @@ export interface CreateIssueDialogData {
       </div>
 
       <div mat-dialog-actions>
-        <mat-checkbox
-          class="mr-2"
-          [ngModelOptions]="{ standalone: true }"
-          [(ngModel)]="checked"
-        >
-          {{ t('createMoreIssues') }}
-        </mat-checkbox>
+        <div class="flex items-center gap-2">
+          <eamx-checkbox id="more" [(checked)]="checked" />
+          <label eamxLabel for="more">
+            {{ t('createMoreIssues') }}
+          </label>
+        </div>
         <button
           eamx-button
           tabIndex="-1"
@@ -136,8 +137,12 @@ export interface CreateIssueDialogData {
         >
           {{ t('cancel') }}
         </button>
-        <!-- TODO: loading state not working with new buttons -->
-        <button eamx-button type="submit" [loading]="loading()">
+        <button
+          eamx-button
+          type="submit"
+          [disabled]="loading()"
+          [loading]="loading()"
+        >
           <eamx-icon>add</eamx-icon>
           {{ t('create') }}
         </button>
@@ -183,7 +188,7 @@ export class CreateIssueDialog {
   protected readonly mutation = injectMutation(() => this.store.createIssue());
   protected readonly error = this.mutation.error;
   protected readonly loading = this.mutation.isPending;
-  protected readonly checked = model(false);
+  protected readonly checked = signal(false);
 
   /**
    * Indicates whether an issue has been created. This flag is used to

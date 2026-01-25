@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
-  model,
   signal,
 } from '@angular/core';
 import {
@@ -14,7 +13,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import {
   MAT_DIALOG_DATA,
@@ -24,10 +22,12 @@ import {
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
+import { Checkbox } from '@eam-js/components/checkbox';
 import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
+import { Label } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
@@ -62,14 +62,15 @@ export interface CreateTransactionDialogData {
   imports: [
     FormsModule,
     ReactiveFormsModule,
-    MatCheckboxModule,
     MatDatepickerModule,
     MatDialogModule,
     MatFormFieldModule,
     MatInput,
     Button,
+    Checkbox,
     CollectionSelectComponent,
     Icon,
+    Label,
     NotificationBox,
     LoadingButtonDirective,
     SelectComponent,
@@ -151,13 +152,10 @@ export interface CreateTransactionDialogData {
       </div>
 
       <div mat-dialog-actions>
-        <mat-checkbox
-          class="mr-2"
-          [ngModelOptions]="{ standalone: true }"
-          [(ngModel)]="checked"
-        >
-          Create more transactions
-        </mat-checkbox>
+        <div class="flex items-center gap-2">
+          <eamx-checkbox id="more" [(checked)]="checked" />
+          <label eamxLabel for="more"> Create more transactions </label>
+        </div>
         <button
           eamx-button
           type="button"
@@ -166,7 +164,12 @@ export interface CreateTransactionDialogData {
         >
           Cancel
         </button>
-        <button eamx-button type="submit" [loading]="loading()">
+        <button
+          eamx-button
+          type="submit"
+          [disabled]="loading()"
+          [loading]="loading()"
+        >
           <eamx-icon>add</eamx-icon>
           Create
         </button>
@@ -223,7 +226,7 @@ export class CreateTransactionDialog {
     }),
     items: new FormArray([]),
   });
-  protected readonly checked = model(false);
+  protected readonly checked = signal(false);
   /**
    * Indicates whether a transaction has been created. This flag is used to
    * indicate the success of the transaction creation process and refresh the
