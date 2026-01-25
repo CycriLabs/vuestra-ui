@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FormField, Hint, Label } from '@eam-js/components/form-field';
+import { Hint, Label, UIFormField } from '@eam-js/components/form-field';
 import { Input } from '@eam-js/components/input';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [DemoComponents, FormField, Hint, Input, Label],
+  imports: [DemoComponents, UIFormField, Hint, Input, Label],
   template: `
     <demo-container>
       <demo-title>Form Field Component</demo-title>

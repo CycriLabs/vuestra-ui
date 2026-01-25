@@ -5,12 +5,7 @@ import {
   signal,
   type Signal,
 } from '@angular/core';
-import {
-  FormField as SignalFormField,
-  form,
-  required,
-  submit,
-} from '@angular/forms/signals';
+import { FormField, form, required, submit } from '@angular/forms/signals';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import {
   MAT_DIALOG_DATA,
@@ -23,7 +18,7 @@ import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
-import { FormField, Hint, Label } from '@eam-js/components/form-field';
+import { Hint, Label, UIFormField } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
@@ -49,14 +44,14 @@ interface CreateTimeLogFormModel {
 @Component({
   selector: 'create-time-log-dialog',
   imports: [
-    SignalFormField,
+    FormField,
     MatTimepickerModule,
     MatDialogModule,
     TranslocoDirective,
     ApiErrorBox,
     Button,
     CollectionSelectComponent,
-    FormField,
+    UIFormField,
     Hint,
     Icon,
     Input,

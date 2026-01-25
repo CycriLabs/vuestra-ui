@@ -11,7 +11,7 @@ import {
 import { cva } from '../core';
 import { FormFieldControl } from './form-field-control';
 
-export const formFieldVariants = cva('block relative space-y-2', {
+export const formFieldVariants = cva('relative block space-y-2', {
   variants: {},
   defaultVariants: {},
 });
@@ -40,7 +40,7 @@ export function getMatFormFieldMissingControlError(): Error {
     '[class]': 'computedClass()',
   },
 })
-export class FormField implements AfterContentInit, AfterContentChecked {
+export class UIFormField implements AfterContentInit, AfterContentChecked {
   public readonly control = contentChild(FormFieldControl);
   public readonly errorChildren = contentChildren(Error);
 

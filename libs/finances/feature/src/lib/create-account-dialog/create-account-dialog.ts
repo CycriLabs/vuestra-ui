@@ -5,19 +5,14 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import {
-  FormField as SignalFormField,
-  form,
-  required,
-  submit,
-} from '@angular/forms/signals';
+import { form, FormField, required, submit } from '@angular/forms/signals';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
-import { FormField, Hint, Label } from '@eam-js/components/form-field';
+import { Hint, Label, UIFormField } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
@@ -40,10 +35,10 @@ export interface CreateAccountDialogData {
 @Component({
   selector: 'create-account-dialog',
   imports: [
-    SignalFormField,
+    FormField,
     MatDialogModule,
     Button,
-    FormField,
+    UIFormField,
     Icon,
     Input,
     Label,

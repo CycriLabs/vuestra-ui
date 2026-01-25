@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { CommentDto } from '@eam-js/comments/api';
 import { Button } from '@eam-js/components/button';
-import { FormField, Hint } from '@eam-js/components/form-field';
+import { Hint, UIFormField } from '@eam-js/components/form-field';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { Textarea } from '@eam-js/components/textarea';
@@ -18,7 +18,7 @@ import { CreateMutationResult } from '@eam-js/core/http';
   imports: [
     ApiErrorBox,
     Button,
-    FormField,
+    UIFormField,
     Hint,
     LoadingButtonDirective,
     Textarea,

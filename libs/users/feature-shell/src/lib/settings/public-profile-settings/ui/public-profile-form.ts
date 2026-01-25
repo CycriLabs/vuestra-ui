@@ -5,14 +5,9 @@ import {
   linkedSignal,
   output,
 } from '@angular/core';
-import {
-  FormField as SignalFormField,
-  form,
-  maxLength,
-  submit,
-} from '@angular/forms/signals';
+import { FormField, form, maxLength, submit } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
-import { FormField, Label } from '@eam-js/components/form-field';
+import { Label, UIFormField } from '@eam-js/components/form-field';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -21,10 +16,10 @@ import { UserDto } from '@eam-js/users/api';
 @Component({
   selector: 'public-profile-form',
   imports: [
-    SignalFormField,
+    FormField,
     TranslocoDirective,
     Button,
-    FormField,
+    UIFormField,
     Label,
     Input,
     LoadingButtonDirective,
