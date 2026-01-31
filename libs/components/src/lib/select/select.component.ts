@@ -3,7 +3,6 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  forwardRef,
   inject,
   Injector,
   input,
@@ -11,13 +10,12 @@ import {
   output,
   signal,
   TemplateRef,
-  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 import { outputFromObservable, toObservable } from '@angular/core/rxjs-interop';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
-import { NgSelectComponent, NgSelectModule } from '@ng-select/ng-select';
+import { NgSelectModule } from '@ng-select/ng-select';
 import { debounceTime, defer } from 'rxjs';
 
 export interface ScrollToEndEvent {
@@ -27,7 +25,7 @@ export interface ScrollToEndEvent {
 
 @Component({
   selector: 'eamx-select',
-  imports: [NgTemplateOutlet, NgSelectModule],
+  imports: [FormsModule, NgTemplateOutlet, NgSelectModule],
   template: `
     <ng-select
       appendTo="body"
@@ -39,6 +37,7 @@ export interface ScrollToEndEvent {
       [multiple]="multiple()"
       [placeholder]="placeholder()"
       [virtualScroll]="virtualScroll()"
+      [(ngModel)]="value"
       (change)="onChange($event)"
       (open)="onOpen()"
       (scrollToEnd)="onScrollToEnd()"
@@ -70,21 +69,11 @@ export interface ScrollToEndEvent {
   styleUrls: ['select.component.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => SelectComponent),
-      multi: true,
-    },
-  ],
   host: { class: 'block' },
 })
-export class SelectComponent<T>
-  implements ControlValueAccessor, FormValueControl<T[] | null>
-{
+export class SelectComponent<T> implements FormValueControl<T | T[] | null> {
   private readonly injector = inject(Injector);
   private readonly searchTerm = signal<string>('');
-  private readonly selectComponent = viewChild.required(NgSelectComponent);
 
   readonly labelTemplate = input<TemplateRef<unknown>>();
   readonly optionsTemplate = input<TemplateRef<unknown>>();
@@ -102,9 +91,9 @@ export class SelectComponent<T>
     ).pipe(debounceTime(200))
   );
   readonly scrollToEnd = output<ScrollToEndEvent>();
-  readonly selectedItems = output<T[]>();
+  readonly selectedItems = output<T | T[]>();
 
-  readonly value = model<T[] | null>([]);
+  readonly value = model<T | T[] | null>(null);
 
   onOpen() {
     if (this.items().length === 0) {
@@ -125,30 +114,8 @@ export class SelectComponent<T>
     });
   }
 
-  onChange(items: T[]) {
-    const result = (Array.isArray(items) ? items : [items]).filter(Boolean);
-    this.value.set(
-      this.bindValue() && result
-        ? result.map(i => (i as any)[this.bindValue()])
-        : result
-    );
-    this.selectedItems.emit(result);
-  }
-
-  writeValue(obj: T): void {
-    // workaround, see https://github.com/angular/angular/issues/29218 for details
-    setTimeout(() => this.selectComponent().writeValue(obj));
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.selectComponent().setDisabledState(isDisabled);
-  }
-
-  registerOnChange(fn: (modelValue: T) => void): void {
-    this.selectComponent().registerOnChange(fn);
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.selectComponent().registerOnTouched(fn);
+  onChange(items: T | T[]) {
+    this.value.set(items);
+    this.selectedItems.emit(items);
   }
 }

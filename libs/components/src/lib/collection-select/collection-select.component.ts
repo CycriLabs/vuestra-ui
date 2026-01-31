@@ -3,21 +3,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   contentChild,
-  forwardRef,
   input,
   model,
-  OnDestroy,
   output,
   signal,
   TemplateRef,
-  viewChild,
 } from '@angular/core';
-import {
-  ControlValueAccessor,
-  FormsModule,
-  NG_VALUE_ACCESSOR,
-  ReactiveFormsModule,
-} from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import type { CollectionDto, CollectionRequestDto } from '@eam-js/core/http';
 import { indicate } from '@eam-js/utilities/rxjs';
@@ -28,12 +20,6 @@ import {
   ScrollToEndEvent,
   SelectComponent,
 } from '../select/public_api';
-
-const DEFAULT_VALUE_ACCESSOR = {
-  provide: NG_VALUE_ACCESSOR,
-  useExisting: forwardRef(() => CollectionSelectComponent),
-  multi: true,
-};
 
 const EMPTY_COLLECTION$ = of({
   data: [],
@@ -50,7 +36,7 @@ export type DataLoader<T> = (
 
 @Component({
   selector: 'eamx-collection-select',
-  imports: [FormsModule, ReactiveFormsModule, SelectComponent],
+  imports: [FormsModule, SelectComponent],
   template: `
     <eamx-select
       class="w-full"
@@ -61,18 +47,17 @@ export type DataLoader<T> = (
       [multiple]="multiple()"
       [optionsTemplate]="optionsTemplate()"
       [placeholder]="placeholder()"
-      [(ngModel)]="selected"
+      [(value)]="value"
       (scrollToEnd)="onScrollToEnd($event)"
       (search)="onSearch($event)"
       (selectedItems)="onSelectedItems($event)"
     />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [DEFAULT_VALUE_ACCESSOR],
 })
-export class CollectionSelectComponent<T>
-  implements OnDestroy, ControlValueAccessor, FormValueControl<T[] | null>
-{
+export class CollectionSelectComponent<T> implements FormValueControl<
+  T | T[] | null
+> {
   readonly dataLoader = input<DataLoader<T>>(() => EMPTY_COLLECTION$);
   readonly placeholder = input('');
   readonly fixedPlaceholder = input(true, { transform: booleanAttribute });
@@ -84,11 +69,9 @@ export class CollectionSelectComponent<T>
   readonly noResultText = '';
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly focus = input(false, { transform: booleanAttribute });
-  readonly selected = model<T>();
 
-  readonly selectedItems = output<T[]>();
+  readonly selectedItems = output<T | T[]>();
 
-  private readonly selectComponent = viewChild.required(SelectComponent);
   protected readonly labelTemplate = contentChild(NgLabelTemplateDirective, {
     read: TemplateRef,
   });
@@ -99,14 +82,9 @@ export class CollectionSelectComponent<T>
   readonly items = signal<T[]>([]);
   readonly loading = signal<boolean>(false);
   readonly error = signal<string>('');
-  readonly value = model<T[] | null>([]);
+  readonly value = model<T | T[] | null>(null);
 
-  private formSubscription = Subscription.EMPTY;
   private loaderSubscription = Subscription.EMPTY;
-
-  ngOnDestroy(): void {
-    this.formSubscription.unsubscribe();
-  }
 
   onSearch(searchValue: string) {
     this.items.set([]);
@@ -154,26 +132,8 @@ export class CollectionSelectComponent<T>
       });
   }
 
-  onSelectedItems(items: T[]) {
-    const result = Array.isArray(items) ? items : [items];
-    this.value.set(result);
-    this.selectedItems.emit(result);
-  }
-
-  registerOnChange(fn: (value: unknown) => void): void {
-    this.selectComponent().registerOnChange(fn);
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.selectComponent().registerOnTouched(fn);
-  }
-
-  setDisabledState(isDisabled: boolean): void {
-    this.selectComponent().setDisabledState(isDisabled);
-  }
-
-  writeValue(value: T): void {
-    // workaround, see https://github.com/angular/angular/issues/29218 for details
-    setTimeout(() => this.selectComponent().writeValue(value));
+  onSelectedItems(items: T | T[]) {
+    this.value.set(items);
+    this.selectedItems.emit(items);
   }
 }
