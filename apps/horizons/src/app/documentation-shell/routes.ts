@@ -6,6 +6,10 @@ export const componentRoutes: DataRoutes = [
     loadComponent: () =>
       import('./documentation/components/avatar-docs').then(m => m.AvatarDocs),
     title: 'Avatar',
+    data: {
+      description:
+        'Display user avatars with customizable size, shape, and color.',
+    },
   },
   {
     path: 'avatar-group',
@@ -14,24 +18,38 @@ export const componentRoutes: DataRoutes = [
         m => m.AvatarGroupDocs
       ),
     title: 'Avatar Group',
+    data: {
+      description:
+        'Display a collection of avatars in a compact, overlapping group.',
+    },
   },
   {
     path: 'badge',
     loadComponent: () =>
       import('./documentation/components/badge-docs').then(m => m.BadgeDocs),
     title: 'Badge',
+    data: {
+      description:
+        'Display a badge with customizable labels, colors, and styles.',
+    },
   },
   {
     path: 'button',
     loadComponent: () =>
       import('./documentation/components/button-docs').then(m => m.ButtonDocs),
     title: 'Button',
+    data: {
+      description: 'Style buttons with various variants and sizes.',
+    },
   },
   {
     path: 'card',
     loadComponent: () =>
       import('./documentation/components/card-docs').then(m => m.CardDocs),
     title: 'Card',
+    data: {
+      description: 'Display content within a styled container.',
+    },
   },
   {
     path: 'checkbox',
@@ -40,6 +58,9 @@ export const componentRoutes: DataRoutes = [
         m => m.CheckboxDocs
       ),
     title: 'Checkbox',
+    data: {
+      description: 'Styled checkbox component for forms.',
+    },
   },
   {
     path: 'divider',
@@ -48,6 +69,9 @@ export const componentRoutes: DataRoutes = [
         m => m.DividerDocs
       ),
     title: 'Divider',
+    data: {
+      description: 'Visual separator for content sections.',
+    },
   },
   {
     path: 'empty-state',
@@ -56,6 +80,9 @@ export const componentRoutes: DataRoutes = [
         m => m.EmptyStateDocs
       ),
     title: 'Empty State',
+    data: {
+      description: 'Display empty states with icon and message.',
+    },
   },
   {
     path: 'file-upload',
@@ -64,6 +91,9 @@ export const componentRoutes: DataRoutes = [
         m => m.FileUploadDocs
       ),
     title: 'File Upload',
+    data: {
+      description: 'Upload files with drag and drop support.',
+    },
   },
   {
     path: 'form-field',
@@ -72,18 +102,27 @@ export const componentRoutes: DataRoutes = [
         m => m.FormFieldDocs
       ),
     title: 'Form Field',
+    data: {
+      description: 'Wrapper for form inputs with labels and validation.',
+    },
   },
   {
     path: 'icon',
     loadComponent: () =>
       import('./documentation/components/icon-docs').then(m => m.IconDocs),
     title: 'Icon',
+    data: {
+      description: 'Display Material Icons with customizable size.',
+    },
   },
   {
     path: 'input',
     loadComponent: () =>
       import('./documentation/components/input-docs').then(m => m.InputDocs),
     title: 'Input',
+    data: {
+      description: 'Styled text input component for forms.',
+    },
   },
   {
     path: 'interactive-datepicker',
@@ -92,6 +131,9 @@ export const componentRoutes: DataRoutes = [
         m => m.InteractiveDatepickerDocs
       ),
     title: 'Interactive Datepicker',
+    data: {
+      description: 'Select dates with an interactive calendar picker.',
+    },
   },
   {
     path: 'notification',
@@ -100,6 +142,9 @@ export const componentRoutes: DataRoutes = [
         m => m.NotificationDocs
       ),
     title: 'Notification',
+    data: {
+      description: 'Display notifications and alerts to users.',
+    },
   },
   {
     path: 'popover',
@@ -108,6 +153,9 @@ export const componentRoutes: DataRoutes = [
         m => m.PopoverDocs
       ),
     title: 'Popover',
+    data: {
+      description: 'Display content in a floating popover.',
+    },
   },
   {
     path: 'progress',
@@ -116,6 +164,9 @@ export const componentRoutes: DataRoutes = [
         m => m.ProgressDocs
       ),
     title: 'Progress',
+    data: {
+      description: 'Display progress with a customizable bar.',
+    },
   },
   {
     path: 'radio-group',
@@ -124,6 +175,9 @@ export const componentRoutes: DataRoutes = [
         m => m.RadioGroupDocs
       ),
     title: 'Radio Group',
+    data: {
+      description: 'Group of radio buttons for single selection.',
+    },
   },
   {
     path: 'side-panel',
@@ -132,18 +186,27 @@ export const componentRoutes: DataRoutes = [
         m => m.SidePanelDocs
       ),
     title: 'Side Panel',
+    data: {
+      description: 'Slide-in panel for displaying content.',
+    },
   },
   {
     path: 'stat',
     loadComponent: () =>
       import('./documentation/components/stat-docs').then(m => m.StatDocs),
     title: 'Stat',
+    data: {
+      description: 'Display statistics with label and value.',
+    },
   },
   {
     path: 'switch',
     loadComponent: () =>
       import('./documentation/components/switch-docs').then(m => m.SwitchDocs),
     title: 'Switch',
+    data: {
+      description: 'Toggle switch for boolean inputs.',
+    },
   },
   {
     path: 'textarea',
@@ -152,6 +215,9 @@ export const componentRoutes: DataRoutes = [
         m => m.TextareaDocs
       ),
     title: 'Textarea',
+    data: {
+      description: 'Multi-line text input component.',
+    },
   },
 ];
 
@@ -163,6 +229,9 @@ export const chartRoutes: DataRoutes = [
         m => m.DonutChartDocs
       ),
     title: 'Donut Chart',
+    data: {
+      description: 'Display data in a donut chart visualization.',
+    },
   },
   {
     path: 'line-chart',
@@ -171,6 +240,9 @@ export const chartRoutes: DataRoutes = [
         m => m.LineChartDocs
       ),
     title: 'Line Chart',
+    data: {
+      description: 'Display data trends in a line chart.',
+    },
   },
 ];
 

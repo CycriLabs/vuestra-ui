@@ -11,6 +11,9 @@ import { chartRoutes, componentRoutes } from './routes';
         <a routerLink="/documentation/getting-started">Getting Started</a>
       </li>
       <li>
+        <a routerLink="/documentation/components">Components</a>
+      </li>
+      <li>
         <a routerLink="/documentation/api">API Reference</a>
       </li>
       <li>
