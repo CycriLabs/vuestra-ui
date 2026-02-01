@@ -4,9 +4,9 @@ import {
   input,
   output,
 } from '@angular/core';
-import { AvatarComponent } from '@eam-js/components/avatar';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { Avatar } from '@eam-js/components/avatar';
 import { Badge } from '@eam-js/components/badge';
+import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { TransactionDto } from '@eam-js/finances/api';
 import { TransactionAmountComponent } from '../transaction-amount/transaction-amount.component';
 import { TransactionCategory } from '../transaction-category/transaction-category';
@@ -15,7 +15,7 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
 @Component({
   selector: 'transaction-list-item',
   imports: [
-    AvatarComponent,
+    Avatar,
     DateTimeDisplayComponent,
     Badge,
     TransactionAmountComponent,

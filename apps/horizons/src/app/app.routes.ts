@@ -12,8 +12,7 @@ export const appRoutes: Routes = [
       },
       {
         path: '',
-        loadComponent: () =>
-          import('./welcome-shell/welcome-shell').then(m => m.WelcomeShell),
+        loadChildren: () => import('./welcome-shell'),
       },
       {
         path: '**',

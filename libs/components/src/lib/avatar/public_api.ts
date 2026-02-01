@@ -1,5 +1,1 @@
-export {
-  AvatarComponent,
-  type AvatarShape,
-  type AvatarSize,
-} from './avatar.component';
+export { Avatar, type AvatarShape, type AvatarSize } from './avatar';
