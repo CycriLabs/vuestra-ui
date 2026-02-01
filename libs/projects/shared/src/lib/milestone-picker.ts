@@ -47,7 +47,7 @@ import { ProjectMilestonesApiService } from '@eam-js/projects/data-access';
         orderByProperty="version"
         [dataLoader]="milestoneLoader"
         [placeholder]="placeholder()"
-        [selected]="milestone()"
+        [value]="milestone()"
         (clickOutside)="selectMode.set(false)"
         (selectedItems)="onSelect($event)"
       />
@@ -75,20 +75,16 @@ export class MilestonePicker {
     return false;
   }
 
-  onSelect(selectedItems: MilestoneDto[]) {
+  onSelect(selectedItems: MilestoneDto | undefined) {
     // Allow clearing milestone selection
     // Users can deselect to set milestone to "None"
-    if (selectedItems.length === 0) {
+    if (!selectedItems) {
       this.selected.emit(undefined);
       this.selectMode.set(false);
       return;
     }
 
-    if (selectedItems.length !== 1) {
-      return;
-    }
-
-    this.selected.emit(selectedItems[0]);
+    this.selected.emit(selectedItems);
     this.selectMode.set(false);
   }
 }

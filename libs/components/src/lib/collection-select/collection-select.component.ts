@@ -55,9 +55,9 @@ export type DataLoader<T> = (
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CollectionSelectComponent<T> implements FormValueControl<
-  T | T[] | null
-> {
+export class CollectionSelectComponent<
+  T,
+> implements FormValueControl<T | null> {
   readonly dataLoader = input<DataLoader<T>>(() => EMPTY_COLLECTION$);
   readonly placeholder = input('');
   readonly fixedPlaceholder = input(true, { transform: booleanAttribute });
@@ -70,7 +70,7 @@ export class CollectionSelectComponent<T> implements FormValueControl<
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly focus = input(false, { transform: booleanAttribute });
 
-  readonly selectedItems = output<T | T[]>();
+  readonly selectedItems = output<T>();
 
   protected readonly labelTemplate = contentChild(NgLabelTemplateDirective, {
     read: TemplateRef,
@@ -82,7 +82,7 @@ export class CollectionSelectComponent<T> implements FormValueControl<
   readonly items = signal<T[]>([]);
   readonly loading = signal<boolean>(false);
   readonly error = signal<string>('');
-  readonly value = model<T | T[] | null>(null);
+  readonly value = model<T | null>(null);
 
   private loaderSubscription = Subscription.EMPTY;
 
@@ -132,7 +132,7 @@ export class CollectionSelectComponent<T> implements FormValueControl<
       });
   }
 
-  onSelectedItems(items: T | T[]) {
+  onSelectedItems(items: T) {
     this.value.set(items);
     this.selectedItems.emit(items);
   }

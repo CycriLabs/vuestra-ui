@@ -6,9 +6,9 @@ import {
   signal,
 } from '@angular/core';
 import {
-  FormField as SignalFormField,
   form,
   required,
+  FormField as SignalFormField,
   submit,
 } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
@@ -111,7 +111,7 @@ export class AddRelationshipForm {
 
   protected readonly relationshipModel = signal<{
     type: IssueRelationshipType[] | null;
-    issue: IssueDto[] | null;
+    issue: IssueDto | null;
   }>({
     type: null,
     issue: null,
@@ -138,7 +138,7 @@ export class AddRelationshipForm {
         this.executeAdd.emit({
           payload: {
             type: value.type![0],
-            targetIssueId: value.issue![0].id,
+            targetIssueId: value.issue!.id,
           },
           callback: resolve,
         });

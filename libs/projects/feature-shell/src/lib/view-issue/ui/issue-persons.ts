@@ -10,6 +10,7 @@ import {
 } from '@eam-js/components/attribute-list';
 import { CardImports } from '@eam-js/components/card';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { PersonDto } from '@eam-js/persons/api';
 import { PersonAvatarLazy, PersonPicker } from '@eam-js/persons/shared';
 import { IssueDto } from '@eam-js/projects/api';
 
@@ -57,7 +58,7 @@ export class IssuePersons {
 
   readonly updateAssignee = output<string>();
 
-  onUpdateAssignee({ id }: { id: string }) {
-    this.updateAssignee.emit(id);
+  onUpdateAssignee(person: PersonDto | undefined): void {
+    this.updateAssignee.emit(person ? person.id : '');
   }
 }

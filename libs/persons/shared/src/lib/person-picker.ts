@@ -49,7 +49,7 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
         orderByProperty="email"
         [dataLoader]="personLoader"
         [placeholder]="'Pick a person'"
-        [selected]="personQuery.data()"
+        [value]="personQuery.data()"
         (clickOutside)="selectMode.set(false)"
         (selectedItems)="onSelect($event)"
       />
@@ -61,7 +61,7 @@ export class PersonPicker {
   readonly personId = input<string>();
   readonly showInfo = input(false, { transform: booleanAttribute });
 
-  readonly selected = output<PersonDto>();
+  readonly selected = output<PersonDto | undefined>();
 
   private readonly client = inject(PersonsClient);
   private readonly repository = inject(PersonsRepository);
@@ -86,12 +86,8 @@ export class PersonPicker {
     this.selectMode.set(true);
   }
 
-  onSelect(selectedItems: PersonDto[]) {
-    if (selectedItems.length !== 1) {
-      return;
-    }
-
-    this.selected.emit(selectedItems[0]);
+  onSelect(selectedItems: PersonDto | undefined) {
+    this.selected.emit(selectedItems);
     this.selectMode.set(false);
   }
 }

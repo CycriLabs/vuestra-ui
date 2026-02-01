@@ -35,7 +35,7 @@ export interface CreateTimeLogDialogData {
 }
 
 interface CreateTimeLogFormModel {
-  issue: IssueDto[];
+  issue: IssueDto | null;
   description: string;
   startTime: Date | null;
   endTime: Date | null;
@@ -146,7 +146,7 @@ export class CreateTimeLogDialog {
   private readonly data = inject<CreateTimeLogDialogData>(MAT_DIALOG_DATA);
 
   protected readonly model = signal<CreateTimeLogFormModel>({
-    issue: this.data.issue ? [this.data.issue] : [],
+    issue: this.data.issue || null,
     description: '',
     startTime: null,
     endTime: null,
@@ -173,8 +173,12 @@ export class CreateTimeLogDialog {
 
     submit(this.form, async f => {
       const formValue = f().value();
+      if (!formValue.issue || !formValue.startTime || !formValue.endTime) {
+        return;
+      }
+
       const payload: CreateTimeLogDto = {
-        businessIdentifier: formValue.issue[0].businessId,
+        businessIdentifier: formValue.issue.businessId,
         businessType: 'ISSUE',
         businessModule: 'PROJECTS',
         description: formValue.description,

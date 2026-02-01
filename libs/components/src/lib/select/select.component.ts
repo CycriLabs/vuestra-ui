@@ -71,7 +71,7 @@ export interface ScrollToEndEvent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
-export class SelectComponent<T> implements FormValueControl<T | T[] | null> {
+export class SelectComponent<T> implements FormValueControl<T | null> {
   private readonly injector = inject(Injector);
   private readonly searchTerm = signal<string>('');
 
@@ -91,9 +91,9 @@ export class SelectComponent<T> implements FormValueControl<T | T[] | null> {
     ).pipe(debounceTime(200))
   );
   readonly scrollToEnd = output<ScrollToEndEvent>();
-  readonly selectedItems = output<T | T[]>();
+  readonly selectedItems = output<T>();
 
-  readonly value = model<T | T[] | null>(null);
+  readonly value = model<T | null>(null);
 
   onOpen() {
     if (this.items().length === 0) {
@@ -114,7 +114,7 @@ export class SelectComponent<T> implements FormValueControl<T | T[] | null> {
     });
   }
 
-  onChange(items: T | T[]) {
+  onChange(items: T) {
     this.value.set(items);
     this.selectedItems.emit(items);
   }

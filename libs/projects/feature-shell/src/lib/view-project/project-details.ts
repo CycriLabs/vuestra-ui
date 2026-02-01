@@ -9,6 +9,7 @@ import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { injectMutation } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { PersonDto } from '@eam-js/persons/api';
 import { PersonAvatarLazy, PersonPicker } from '@eam-js/persons/shared';
 import { ProjectsRepository } from '@eam-js/projects/data-access';
 import {
@@ -102,10 +103,10 @@ export class ProjectDetails {
     this.repository.updateProject()
   );
 
-  onManagerSelected(projectSlug: string, { id }: { id: string }) {
+  onManagerSelected(projectSlug: string, person: PersonDto | undefined) {
     this.updateProjectMutation.mutate({
       projectSlug,
-      payload: { manager: id },
+      payload: { manager: person?.id },
     });
   }
 
