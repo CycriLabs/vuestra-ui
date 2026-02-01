@@ -4,7 +4,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { AvatarComponent } from '@eam-js/components/avatar';
+import { Avatar } from '@eam-js/components/avatar';
 import { UserDto } from '@eam-js/users/api';
 
 /**
@@ -12,7 +12,7 @@ import { UserDto } from '@eam-js/users/api';
  */
 @Component({
   selector: 'user-avatar',
-  imports: [AvatarComponent],
+  imports: [Avatar],
   template: `
     <eamx-avatar
       class="flex"

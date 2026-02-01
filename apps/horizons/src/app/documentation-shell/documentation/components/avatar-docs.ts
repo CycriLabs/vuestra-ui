@@ -1,10 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
-import {
-  AvatarComponent,
-  AvatarShape,
-  AvatarSize,
-} from '@eam-js/components/avatar';
+import { Avatar, AvatarShape, AvatarSize } from '@eam-js/components/avatar';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface AvatarOptions {
@@ -16,7 +12,7 @@ interface AvatarOptions {
 }
 
 @Component({
-  imports: [FormField, DemoComponents, AvatarComponent],
+  imports: [FormField, DemoComponents, Avatar],
   template: `
     <demo-container>
       <demo-title>Avatar Component</demo-title>

@@ -47,6 +47,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { Button } from '../button';
 import { Icon } from '../icon';
 
 export type EmptyStateJustification = 'start' | 'center' | 'end';
@@ -54,7 +55,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
 
 @Component({
   selector: 'eamx-empty-state',
-  imports: [NgClass, Icon],
+  imports: [NgClass, Button, Icon],
   template: `
     <div [ngClass]="containerClasses()" [style]="containerStyle()">
       <!-- Media Section -->
@@ -76,10 +77,11 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
               {{ icon() }}
             </eamx-icon>
           }
-          <!-- Custom media content slot -->
-          <ng-content select="[slot=media]" />
         </div>
       }
+
+      <!-- Custom media content slot -->
+      <ng-content select="[slot=media]" />
 
       <!-- Headline Section -->
       @if (headline()) {
@@ -115,7 +117,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         <div class="empty-state__actions">
           @if (actionText()) {
             <button
-              class="empty-state__action-btn"
+              eamx-button
               [disabled]="disabled()"
               [style.color]="actionColor()"
               (click)="onActionClick($event)"
@@ -131,11 +133,6 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
   `,
   styles: [
     `
-      :host {
-        display: block;
-        width: 100%;
-      }
-
       .empty-state {
         display: flex;
         flex-direction: column;
@@ -235,10 +232,6 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         justify-content: flex-end;
       }
 
-      .empty-state__action-btn {
-        margin: 4px;
-      }
-
       /* Size variants */
       .empty-state--small {
         padding: 16px;
@@ -308,11 +301,6 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
           flex-direction: column;
           align-items: stretch;
         }
-
-        .empty-state__action-btn {
-          width: 100%;
-          margin: 4px 0;
-        }
       }
 
       @media (max-width: 400px) {
@@ -326,7 +314,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'eamx-empty-state',
+    class: 'eamx-empty-state block w-full',
     role: 'region',
     '[attr.aria-label]': 'title() || headline() || "Empty state"',
   },

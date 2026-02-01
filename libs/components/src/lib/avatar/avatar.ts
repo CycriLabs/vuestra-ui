@@ -17,7 +17,7 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
   template: `
     <div [ngClass]="containerClasses()" [ngStyle]="style()" [style]="styles()">
       @if (label()) {
-        <span class="avatar-text">
+        <span class="block overflow-hidden whitespace-nowrap">
           {{ displayLabel() }}
         </span>
       } @else if (icon()) {
@@ -78,7 +78,7 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-block eamx-avatar' },
 })
-export class AvatarComponent {
+export class Avatar {
   readonly label = input<string | undefined>();
   readonly shortLabel = input(false, { transform: booleanAttribute });
   readonly icon = input<string | undefined>();

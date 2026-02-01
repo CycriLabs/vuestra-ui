@@ -8,7 +8,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { AvatarComponent } from '../avatar';
+import { Avatar } from '../avatar';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { FileEntry, type FileSystemFileEntry } from './file-entry';
@@ -32,7 +32,7 @@ export function humanReadableFileSize(
 
 @Component({
   selector: 'file-list-item',
-  imports: [AvatarComponent, Button, Icon],
+  imports: [Avatar, Button, Icon],
   template: `
     <eamx-avatar
       shape="circle"

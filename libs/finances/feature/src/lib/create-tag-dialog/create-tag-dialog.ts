@@ -18,7 +18,7 @@ import {
 } from '@angular/material/dialog';
 import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { AvatarComponent } from '@eam-js/components/avatar';
+import { Avatar } from '@eam-js/components/avatar';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
@@ -44,7 +44,7 @@ export interface CreateTagDialogData {
     MatHint,
     MatInput,
     MatLabel,
-    AvatarComponent,
+    Avatar,
     Button,
     Icon,
     LoadingButtonDirective,

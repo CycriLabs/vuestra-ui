@@ -4,8 +4,8 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { AvatarComponent } from '@eam-js/components/avatar';
-import { AvatarGroupComponent } from '@eam-js/components/avatar-group';
+import { Avatar } from '@eam-js/components/avatar';
+import { AvatarGroup } from '@eam-js/components/avatar-group';
 import { ApiErrorAvatar } from '@eam-js/components/notification';
 import { PopoverModule } from '@eam-js/components/popover';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
@@ -21,8 +21,8 @@ import { lastValueFrom } from 'rxjs';
   selector: 'project-team',
   imports: [
     ApiErrorAvatar,
-    AvatarGroupComponent,
-    AvatarComponent,
+    AvatarGroup,
+    Avatar,
     PopoverModule,
     SkeletonComponent,
     PersonCard,

@@ -5,7 +5,7 @@ import {
   inject,
 } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { AvatarComponent } from '@eam-js/components/avatar';
+import { Avatar } from '@eam-js/components/avatar';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { Divider } from '@eam-js/components/divider';
@@ -30,7 +30,7 @@ import {
     TranslocoDirective,
     MatDialogModule,
     ApiErrorBox,
-    AvatarComponent,
+    Avatar,
     Button,
     CardImports,
     Divider,

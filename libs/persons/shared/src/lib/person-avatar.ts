@@ -4,7 +4,7 @@ import {
   Component,
   input,
 } from '@angular/core';
-import { AvatarComponent } from '@eam-js/components/avatar';
+import { Avatar } from '@eam-js/components/avatar';
 import { PersonDto } from '@eam-js/persons/api';
 
 export type PersonAvatarModel = Pick<
@@ -14,7 +14,7 @@ export type PersonAvatarModel = Pick<
 
 @Component({
   selector: 'person-avatar',
-  imports: [AvatarComponent],
+  imports: [Avatar],
   template: `
     <div class="flex items-center gap-2">
       <eamx-avatar

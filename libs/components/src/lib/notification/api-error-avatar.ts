@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { AvatarComponent } from '../avatar';
+import { Avatar } from '../avatar';
 import { PopoverModule } from '../popover';
 import { ApiErrorBase } from './api-error-base';
 import { NotificationBox } from './notification-box';
 
 @Component({
   selector: 'eamx-api-error-avatar',
-  imports: [AvatarComponent, NotificationBox, PopoverModule],
+  imports: [Avatar, NotificationBox, PopoverModule],
   template: `
     @if (error(); as error) {
       <eamx-avatar

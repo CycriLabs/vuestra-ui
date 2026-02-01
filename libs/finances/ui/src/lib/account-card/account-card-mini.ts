@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AvatarComponent } from '@eam-js/components/avatar';
+import { Avatar } from '@eam-js/components/avatar';
 import { AccountDto } from '@eam-js/finances/api';
 import { AccountStatus } from '../account-status';
 
 @Component({
   selector: 'account-card-mini',
-  imports: [RouterLink, AvatarComponent, AccountStatus],
+  imports: [RouterLink, Avatar, AccountStatus],
   template: `
     <a
       class="flex items-center gap-2"
