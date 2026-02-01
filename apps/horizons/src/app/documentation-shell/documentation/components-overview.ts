@@ -1,6 +1,16 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  model,
+} from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CardImports } from '@eam-js/components/card';
+import { Label, UIFormField } from '@eam-js/components/form-field';
+import { Input } from '@eam-js/components/input';
+import { NotificationBox } from '@eam-js/components/notification';
 import { DataRoute } from '@eam-js/core/common';
 import { chartRoutes, componentRoutes } from '../routes';
 
@@ -37,7 +47,14 @@ export class ComponentCard {
 
 @Component({
   selector: 'components-overview',
-  imports: [ComponentCard],
+  imports: [
+    FormsModule,
+    ComponentCard,
+    Input,
+    Label,
+    NotificationBox,
+    UIFormField,
+  ],
   template: `
     <div class="mx-auto max-w-6xl p-8">
       <div class="mb-8">
@@ -48,34 +65,68 @@ export class ComponentCard {
         </p>
       </div>
 
+      <!-- I want to have a search input to search for components here -->
+      <div class="mb-4">
+        <eamx-form-field>
+          <label eamx-label for="component-search">Search components</label>
+          <input
+            eamx-input
+            id="component-search"
+            placeholder="Search components..."
+            type="text"
+            [(ngModel)]="searchTerm"
+          />
+        </eamx-form-field>
+      </div>
+
       <div class="mb-12">
         <h2 class="mb-4 text-2xl font-semibold">UI Components</h2>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          @for (component of components; track component.path) {
+          @for (component of components(); track component.path) {
             <component-card [component]="component" />
+          } @empty {
+            <eamx-notification-box type="info">
+              No components found.
+            </eamx-notification-box>
           }
         </div>
       </div>
 
-      @if (charts.length > 0) {
-        <div>
-          <h2 class="mb-4 text-2xl font-semibold">Chart Components</h2>
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            @for (chart of charts; track chart.path) {
-              <component-card [component]="chart" />
-            }
-          </div>
+      <div>
+        <h2 class="mb-4 text-2xl font-semibold">Chart Components</h2>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          @for (chart of charts(); track chart.path) {
+            <component-card [component]="chart" />
+          } @empty {
+            <eamx-notification-box type="info">
+              No charts found.
+            </eamx-notification-box>
+          }
         </div>
-      }
+      </div>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ComponentsOverview {
-  readonly components = componentRoutes.map(route =>
-    this.mapRouteToCard(route)
+  protected readonly searchTerm = model<string>('');
+
+  protected readonly components = computed(() =>
+    componentRoutes
+      .filter(route => this.filterRoutesBySearchTerm(route))
+      .map(route => this.mapRouteToCard(route))
   );
-  readonly charts = chartRoutes.map(route => this.mapRouteToCard(route));
+  protected readonly charts = computed(() =>
+    chartRoutes
+      .filter(route => this.filterRoutesBySearchTerm(route))
+      .map(route => this.mapRouteToCard(route))
+  );
+
+  private filterRoutesBySearchTerm(route: DataRoute): boolean {
+    const term = this.searchTerm().toLowerCase();
+    const title = route.title as string;
+    return title?.toLowerCase().includes(term) ?? false;
+  }
 
   private mapRouteToCard(route: DataRoute): ComponentData {
     return {
