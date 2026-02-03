@@ -146,11 +146,8 @@ export class AddRelationshipForm {
 
       try {
         const result = await promise;
-        console.log('Add relationship success');
-
         return result;
       } catch {
-        console.log('Add relationship failed');
         return;
       }
     });
