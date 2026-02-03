@@ -5,22 +5,17 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { form, FormField, required, submit } from '@angular/forms/signals';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
-import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { Avatar } from '@eam-js/components/avatar';
 import { Button } from '@eam-js/components/button';
+import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
+import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
@@ -35,7 +30,7 @@ import {
 } from '@eam-js/finances/api';
 import { InstitutionsApiService } from '@eam-js/finances/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
-import { Observable } from 'rxjs';
+import { lastValueFrom, Observable } from 'rxjs';
 import { getRandomHexColor } from '../utils';
 
 export interface CreateInstitutionDialogData {
@@ -45,79 +40,86 @@ export interface CreateInstitutionDialogData {
 @Component({
   selector: 'create-institution-dialog',
   imports: [
-    ReactiveFormsModule,
+    FormField,
     MatDialogModule,
-    MatFormField,
-    MatHint,
-    MatInput,
-    MatLabel,
     Avatar,
     Button,
+    FormFieldImports,
     Icon,
+    Input,
     LoadingButtonDirective,
     NotificationBox,
     SelectComponent,
   ],
-  template: `<form [formGroup]="formGroup" (ngSubmit)="onExecute()">
-    <div mat-dialog-title>
-      {{
-        mode() === 'CREATE' ? 'Create new institution' : 'Update institution'
-      }}
-    </div>
-
-    <div mat-dialog-content>
-      <div class="flex flex-col gap-2">
-        @if (error()) {
-          <eamx-notification-box type="error">
-            {{ error() }}
-          </eamx-notification-box>
-        }
-
-        <eamx-avatar
-          class="text-center"
-          shape="circle"
-          shortLabel="true"
-          [color]="formGroup.controls.color.value"
-          [label]="formGroup.controls.name.value"
-        />
-
-        <mat-form-field>
-          <mat-label>Name</mat-label>
-          <input formControlName="name" matInput type="text" />
-          <mat-hint> Pick a short name for the institution. </mat-hint>
-        </mat-form-field>
-
-        <mat-form-field>
-          <mat-label>Color</mat-label>
-          <input formControlName="color" matInput type="color" />
-          <mat-hint> Specify the color of your institution. </mat-hint>
-        </mat-form-field>
-
-        <eamx-select
-          bindValue="value"
-          formControlName="type"
-          placeholder="Institution Type"
-          [items]="typeOptions"
-        />
-
-        <mat-form-field>
-          <mat-label>Icon URL</mat-label>
-          <input formControlName="iconUrl" matInput type="text" />
-          <mat-hint> Specify the URL to an icon of the institution. </mat-hint>
-        </mat-form-field>
+  template: `
+    <form (submit)="onExecute($event)">
+      <div mat-dialog-title>
+        {{
+          mode() === 'CREATE' ? 'Create new institution' : 'Update institution'
+        }}
       </div>
-    </div>
 
-    <div mat-dialog-actions>
-      <button eamx-button type="button" variant="outline" (click)="onCancel()">
-        Cancel
-      </button>
-      <button eamx-button type="submit" [loading]="loading()">
-        <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </eamx-icon>
-        {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
-      </button>
-    </div>
-  </form> `,
+      <div mat-dialog-content>
+        <div class="flex flex-col gap-2">
+          @if (error()) {
+            <eamx-notification-box type="error">
+              {{ error() }}
+            </eamx-notification-box>
+          }
+
+          <eamx-avatar
+            class="text-center"
+            shape="circle"
+            shortLabel="true"
+            [color]="model().color"
+            [label]="model().name"
+          />
+
+          <eamx-form-field>
+            <label eamxLabel for="name">Name</label>
+            <input eamxInput type="text" [formField]="form.name" />
+            <eamx-hint> Pick a short name for the institution. </eamx-hint>
+          </eamx-form-field>
+
+          <eamx-form-field>
+            <label eamxLabel for="color">Color</label>
+            <input eamxInput type="color" [formField]="form.color" />
+            <eamx-hint> Specify the color of your institution. </eamx-hint>
+          </eamx-form-field>
+
+          <eamx-select
+            bindValue="value"
+            placeholder="Institution Type"
+            [formField]="form.type"
+            [items]="typeOptions"
+          />
+
+          <eamx-form-field>
+            <label eamxLabel for="iconUrl">Icon URL</label>
+            <input eamxInput type="text" [formField]="form.iconUrl" />
+            <eamx-hint>
+              Specify the URL to an icon of the institution.
+            </eamx-hint>
+          </eamx-form-field>
+        </div>
+      </div>
+
+      <div mat-dialog-actions>
+        <button
+          eamx-button
+          type="button"
+          variant="outline"
+          (click)="onCancel()"
+        >
+          Cancel
+        </button>
+        <button eamx-button type="submit" [loading]="loading()">
+          <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </eamx-icon>
+          {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
+        </button>
+      </div>
+    </form>
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateInstitutionDialog {
@@ -130,22 +132,17 @@ export class CreateInstitutionDialog {
     label: InstitutionTypeNames[type],
   }));
 
-  readonly formGroup = new FormGroup({
-    name: new FormControl<string>('', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    color: new FormControl<string>(getRandomHexColor(), {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    type: new FormControl<InstitutionType>(InstitutionType.DEPOSITORY, {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    iconUrl: new FormControl<string | undefined>(undefined, {
-      nonNullable: true,
-    }),
+  protected readonly model = signal({
+    name: '',
+    color: getRandomHexColor(),
+    type: InstitutionType.DEPOSITORY,
+    iconUrl: '',
+  });
+
+  protected readonly form = form(this.model, schemaPath => {
+    required(schemaPath.name);
+    required(schemaPath.color);
+    required(schemaPath.type);
   });
 
   readonly mode = computed(() => (this.data ? 'UPDATE' : 'CREATE'));
@@ -156,29 +153,38 @@ export class CreateInstitutionDialog {
     if (!this.data || !this.data.entity) {
       return;
     }
-    this.formGroup.patchValue(this.data.entity);
+    this.model.set({ ...this.data.entity });
   }
 
-  onExecute() {
-    if (this.formGroup.invalid) {
-      this.formGroup.markAllAsTouched();
-      return;
-    }
+  onExecute(event: Event) {
+    event.preventDefault();
 
-    const { ...payload } = this.formGroup.getRawValue();
+    submit(this.form, async f => {
+      const payload = f().value();
 
-    const serviceMethod =
-      this.mode() === 'CREATE'
-        ? (payload: ProcessRequestDto<CreateInstitutionDto>) =>
-            this.service.create(payload)
-        : (payload: ProcessRequestDto<UpdateInstitutionDto>) =>
-            this.service.update(this.data.entity!.id, payload);
-    (serviceMethod(createPayload(payload)) as Observable<unknown>)
-      .pipe(indicate(this.loading.set))
-      .subscribe({
-        next: () => this.dialogRef.close(true),
-        error: (err: HttpError) => this.error.set(err.message),
-      });
+      const serviceMethod =
+        this.mode() === 'CREATE'
+          ? (payload: ProcessRequestDto<CreateInstitutionDto>) =>
+              this.service.create(payload)
+          : (payload: ProcessRequestDto<UpdateInstitutionDto>) =>
+              this.service.update(this.data.entity!.id, payload);
+
+      try {
+        await lastValueFrom(
+          (
+            serviceMethod(
+              createPayload({
+                ...payload,
+              })
+            ) as Observable<unknown>
+          ).pipe(indicate(this.loading.set))
+        );
+        this.dialogRef.close(true);
+      } catch (err: unknown) {
+        this.error.set((err as HttpError).message);
+        return;
+      }
+    });
   }
 
   onCancel() {

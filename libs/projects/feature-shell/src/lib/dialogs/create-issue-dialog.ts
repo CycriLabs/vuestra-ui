@@ -4,28 +4,21 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { form, FormField, required, submit } from '@angular/forms/signals';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
-import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
 import { Checkbox } from '@eam-js/components/checkbox';
 import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
-import { Label } from '@eam-js/components/form-field';
+import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
+import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
@@ -44,6 +37,14 @@ import {
   ProjectsRepository,
 } from '@eam-js/projects/data-access';
 
+const initialModel = {
+  project: null as ProjectDto | null,
+  title: '',
+  description: '',
+  type: 'FEATURE' as IssueType,
+  priority: 'NORMAL' as IssuePriority,
+};
+
 export interface CreateIssueDialogData {
   project?: ProjectDto;
 }
@@ -51,20 +52,16 @@ export interface CreateIssueDialogData {
 @Component({
   selector: 'create-issue-dialog',
   imports: [
-    FormsModule,
-    ReactiveFormsModule,
+    FormField,
     MatDialogModule,
-    MatFormField,
-    MatHint,
-    MatInput,
-    MatLabel,
     TranslocoDirective,
     ApiErrorBox,
     Button,
     Checkbox,
     CollectionSelectComponent,
+    FormFieldImports,
     Icon,
-    Label,
+    Input,
     LoadingButtonDirective,
     SelectComponent,
     TextEditorComponent,
@@ -72,8 +69,7 @@ export interface CreateIssueDialogData {
   template: `
     <form
       *transloco="let t; prefix: 'projects.createIssueDialog'"
-      [formGroup]="formGroup"
-      (ngSubmit)="onCreate()"
+      (submit)="onCreate($event)"
     >
       <div mat-dialog-title>{{ t('dialogTitle') }}</div>
 
@@ -89,33 +85,32 @@ export interface CreateIssueDialogData {
             formControlName="project"
             orderByProperty="title"
             [dataLoader]="projectLoader"
+            [formField]="form.project"
             [placeholder]="t('project')"
           />
 
           <eamx-select
             bindValue="value"
-            formControlName="type"
+            [formField]="form.type"
             [items]="typeOptions"
             [placeholder]="t('type')"
           />
 
           <eamx-select
             bindValue="value"
-            formControlName="priority"
+            [formField]="form.priority"
             [items]="priorityOptions"
             [placeholder]="t('priority')"
           />
 
-          <mat-form-field class="w-full">
-            <mat-label>{{ t('title') }}</mat-label>
-            <input formControlName="title" matInput type="text" />
-            <mat-hint>
-              <strong> {{ t('titleHint') }} </strong>
-            </mat-hint>
-          </mat-form-field>
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="title">{{ t('title') }}</label>
+            <input eamxInput type="text" [formField]="form.title" />
+            <eamx-hint>{{ t('titleHint') }}</eamx-hint>
+          </eamx-form-field>
 
           <eamx-text-editor
-            formControlName="description"
+            [formField]="form.description"
             [placeholder]="t('description')"
           />
         </div>
@@ -156,28 +151,16 @@ export class CreateIssueDialog {
   private readonly dialogRef = inject(MatDialogRef);
   private readonly data = inject<CreateIssueDialogData>(MAT_DIALOG_DATA);
 
-  protected readonly formGroup = new FormGroup({
-    project: new FormControl<ProjectDto | null>(null, {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    title: new FormControl<string>('', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    description: new FormControl<string>('', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    type: new FormControl<IssueType>('FEATURE', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    priority: new FormControl<IssuePriority>('NORMAL', {
-      nonNullable: true,
-      validators: Validators.required,
-    }),
+  protected readonly model = signal({ ...initialModel });
+
+  protected readonly form = form(this.model, schemaPath => {
+    required(schemaPath.project);
+    required(schemaPath.title);
+    required(schemaPath.description);
+    required(schemaPath.type);
+    required(schemaPath.priority);
   });
+
   protected readonly typeOptions = Object.entries(IssueTypeMapping).map(
     ([value, label]) => ({ value, label: translate(label) })
   );
@@ -209,39 +192,38 @@ export class CreateIssueDialog {
   }
 
   private initFormGroup() {
-    this.formGroup.reset();
-    if (this.data?.project) {
-      this.formGroup.controls.project.patchValue(this.data.project);
-    }
+    this.model.set({
+      ...initialModel,
+      project: this.data?.project || null,
+    });
   }
 
-  onCreate() {
-    if (this.formGroup.invalid) {
-      this.formGroup.markAllAsTouched();
-      return;
-    }
+  onCreate(event: Event) {
+    event.preventDefault();
 
-    const { project, ...payload } = this.formGroup.getRawValue();
-    if (!project) {
-      return;
-    }
-
-    this.mutation.mutate(
-      {
-        project,
-        request: payload,
-      },
-      {
-        onSuccess: () => {
-          this.issueCreated = true;
-          if (this.checked()) {
-            this.initFormGroup();
-          } else {
-            this.dialogRef.close(this.issueCreated);
-          }
-        },
+    submit(this.form, async f => {
+      const formValue = f().value();
+      if (!formValue.project) {
+        return;
       }
-    );
+
+      this.mutation.mutate(
+        {
+          project: formValue.project,
+          request: formValue,
+        },
+        {
+          onSuccess: () => {
+            this.issueCreated = true;
+            if (this.checked()) {
+              this.initFormGroup();
+            } else {
+              this.dialogRef.close(this.issueCreated);
+            }
+          },
+        }
+      );
+    });
   }
 
   onCancel() {

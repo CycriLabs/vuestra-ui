@@ -5,7 +5,6 @@ import {
   inject,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
 import { Divider } from '@eam-js/components/divider';
 import { Icon } from '@eam-js/components/icon';
 import { SelectComponent } from '@eam-js/components/select';
@@ -14,7 +13,7 @@ import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
   selector: 'preferences-settings',
-  imports: [FormsModule, Divider, Icon, TranslocoDirective, SelectComponent],
+  imports: [TranslocoDirective, Divider, Icon, SelectComponent],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secPreferences'">
       <h2 class="eamx-h5">
@@ -30,9 +29,9 @@ import { translate, TranslocoDirective } from '@eam-js/core/i18n';
           bindValue="name"
           class="grow"
           [items]="languages"
-          [ngModel]="language()"
           [placeholder]="t('language')"
-          (ngModelChange)="onLanguageSelect($event)"
+          [value]="language()"
+          (valueChange)="onLanguageSelect($event)"
         />
       </div>
     </ng-container>
@@ -53,7 +52,9 @@ export class PreferencesSettings {
     { name: 'de', displayName: translate('settings.german') },
   ];
 
-  onLanguageSelect($event: string) {
-    this.settingsFacade.selectLanguage($event);
+  onLanguageSelect($event: string | null) {
+    if ($event) {
+      this.settingsFacade.selectLanguage($event);
+    }
   }
 }

@@ -1,19 +1,25 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal,
+} from '@angular/core';
+import {
+  disabled,
+  form,
+  FormField,
+  required,
+  submit,
+} from '@angular/forms/signals';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
-import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
+import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
+import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
@@ -30,25 +36,22 @@ export interface CreateMilestoneDialogData {
 @Component({
   selector: 'create-milestone-dialog',
   imports: [
-    ReactiveFormsModule,
     MatDialogModule,
-    MatFormField,
-    MatHint,
-    MatInput,
-    MatLabel,
     TranslocoDirective,
     ApiErrorBox,
     Button,
+    FormFieldImports,
     Icon,
-    SelectComponent,
+    Input,
     LoadingButtonDirective,
+    SelectComponent,
     TextEditorComponent,
+    FormField,
   ],
   template: `
     <form
       *transloco="let t; prefix: 'projects.createMilestoneDialog'"
-      [formGroup]="formGroup"
-      (ngSubmit)="onCreate()"
+      (submit)="onCreate($event)"
     >
       <div mat-dialog-title>{{ t('dialogTitle') }}</div>
 
@@ -61,31 +64,28 @@ export interface CreateMilestoneDialogData {
           <eamx-select
             bindLabel="title"
             filterProperty="title"
-            formControlName="project"
-            [disabled]="true"
+            [formField]="form.project"
             [placeholder]="t('project')"
           />
 
-          <mat-form-field class="w-full">
-            <mat-label>{{ t('version') }}</mat-label>
-            <input formControlName="version" matInput type="text" />
-            <mat-hint>
-              <strong> {{ t('versionHint') }} </strong>
-            </mat-hint>
-          </mat-form-field>
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="version">{{ t('version') }}</label>
+            <input eamxInput type="text" [formField]="form.version" />
+            <eamx-hint>{{ t('versionHint') }}</eamx-hint>
+          </eamx-form-field>
 
-          <mat-form-field class="w-full">
-            <mat-label>{{ t('startDate') }}</mat-label>
-            <input formControlName="startDate" matInput type="date" />
-          </mat-form-field>
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="startDate">{{ t('startDate') }}</label>
+            <input eamxInput type="date" [formField]="form.startDate" />
+          </eamx-form-field>
 
-          <mat-form-field class="w-full">
-            <mat-label>{{ t('dueDate') }}</mat-label>
-            <input formControlName="dueDate" matInput type="date" />
-          </mat-form-field>
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="dueDate">{{ t('dueDate') }}</label>
+            <input eamxInput type="date" [formField]="form.dueDate" />
+          </eamx-form-field>
 
           <eamx-text-editor
-            formControlName="description"
+            [formField]="form.description"
             [placeholder]="t('description')"
           />
         </div>
@@ -115,18 +115,18 @@ export class CreateMilestoneDialog {
   private readonly dialogRef = inject(MatDialogRef);
   private readonly data = inject<CreateMilestoneDialogData>(MAT_DIALOG_DATA);
 
-  protected readonly formGroup = new FormGroup({
-    project: new FormControl<ProjectDto | null>(null, {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    version: new FormControl<string>('', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    startDate: new FormControl<Date | null>(null),
-    dueDate: new FormControl<Date | null>(null),
-    description: new FormControl<string>(''),
+  protected readonly model = signal({
+    project: null as ProjectDto | null,
+    version: '',
+    startDate: null as Date | null,
+    dueDate: null as Date | null,
+    description: '',
+  });
+
+  protected readonly form = form(this.model, schemaPath => {
+    required(schemaPath.project);
+    required(schemaPath.version);
+    disabled(schemaPath.project);
   });
 
   protected readonly mutation = injectMutation(() =>
@@ -136,36 +136,41 @@ export class CreateMilestoneDialog {
   protected readonly loading = this.mutation.isPending;
 
   constructor() {
-    if (this.data.project) {
-      this.formGroup.controls.project.patchValue(this.data.project);
-      this.formGroup.controls.project.disable();
+    if (this.data?.project) {
+      this.model.set({
+        ...this.model(),
+        project: this.data.project,
+      });
+      // this.form.project().
+      // this.formGroup.controls.project.disable();
     }
   }
 
-  onCreate() {
-    if (this.formGroup.invalid) {
-      this.formGroup.markAllAsTouched();
-      return;
-    }
+  onCreate(event: Event) {
+    event.preventDefault();
 
-    const { ...payload } = this.formGroup.getRawValue();
-    if (!this.data.project) {
-      return;
-    }
-
-    this.mutation.mutate(
-      {
-        project: this.data.project,
-        request: {
-          ...payload,
-          startDate: payload.startDate ? payload.startDate.toISOString() : null,
-          dueDate: payload.dueDate ? payload.dueDate.toISOString() : null,
-        },
-      },
-      {
-        onSuccess: () => this.dialogRef.close(true),
+    submit(this.form, async f => {
+      const formValue = f().value();
+      if (!this.data.project) {
+        return;
       }
-    );
+
+      this.mutation.mutate(
+        {
+          project: this.data.project,
+          request: {
+            ...formValue,
+            startDate: formValue.startDate
+              ? formValue.startDate.toISOString()
+              : null,
+            dueDate: formValue.dueDate ? formValue.dueDate.toISOString() : null,
+          },
+        },
+        {
+          onSuccess: () => this.dialogRef.close(true),
+        }
+      );
+    });
   }
 
   onCancel() {

@@ -7,8 +7,6 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { MatSlideToggleChange } from '@angular/material/slide-toggle';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
@@ -26,7 +24,6 @@ import { DashboardStore } from './dashboard.store';
 @Component({
   selector: 'dashboard-display',
   imports: [
-    FormsModule,
     TranslocoDirective,
     ApiErrorBox,
     BreadcrumbComponent,
@@ -86,8 +83,8 @@ import { DashboardStore } from './dashboard.store';
               bindLabel="name"
               placeholder="Select Dashboard"
               [items]="dashboardsQuery.data().data"
-              [ngModel]="dashboardQuery.data()"
               [style.width.px]="200"
+              [value]="dashboardQuery.data()"
               (selectedItems)="onSelect($event)"
             />
           }
@@ -186,15 +183,10 @@ export class DashboardDisplay {
     this.store.createDefaultDashboard();
   }
 
-  onSelect(selected: DashboardDto[]) {
-    const dashboard = selected[0];
+  onSelect(dashboard: DashboardDto | undefined) {
     if (dashboard) {
       this.store.selectDashboard(dashboard.id);
     }
-  }
-
-  onToggleEditMode(event: MatSlideToggleChange) {
-    this.store.editMode.set(event.checked);
   }
 
   onSave() {

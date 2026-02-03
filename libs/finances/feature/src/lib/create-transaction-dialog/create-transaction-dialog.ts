@@ -4,14 +4,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import {
-  FormArray,
-  FormControl,
-  FormGroup,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { form, FormField, required, submit } from '@angular/forms/signals';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import {
@@ -19,16 +12,15 @@ import {
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
 import { Checkbox } from '@eam-js/components/checkbox';
 import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
-import { Label } from '@eam-js/components/form-field';
+import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
+import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import {
@@ -41,6 +33,7 @@ import { createPayload } from '@eam-js/core/processes';
 import {
   AccountDto,
   CategoryDto,
+  TransactionItemDto,
   TransactionStatus,
   TransactionType,
   TransactionTypeNames,
@@ -53,6 +46,17 @@ import {
 import { TransactionCategory } from '@eam-js/finances/ui';
 import { indicate } from '@eam-js/utilities/rxjs';
 
+const initialModel = {
+  account: null as AccountDto | null,
+  type: TransactionType.PURCHASE,
+  status: TransactionStatus.FINAL,
+  category: null as CategoryDto | null,
+  description: '',
+  amount: 0,
+  issueDate: new Date(),
+  items: [] as TransactionItemDto[],
+};
+
 export interface CreateTransactionDialogData {
   entity: AccountDto | null;
 }
@@ -60,26 +64,24 @@ export interface CreateTransactionDialogData {
 @Component({
   selector: 'create-transaction-dialog',
   imports: [
-    FormsModule,
-    ReactiveFormsModule,
     MatDatepickerModule,
     MatDialogModule,
-    MatFormFieldModule,
-    MatInput,
     Button,
     Checkbox,
     CollectionSelectComponent,
+    FormFieldImports,
     Icon,
-    Label,
+    Input,
     NotificationBox,
     LoadingButtonDirective,
     SelectComponent,
     NgOptionTemplateDirective,
     NgLabelTemplateDirective,
     TransactionCategory,
+    FormField,
   ],
   template: `
-    <form [formGroup]="formGroup" (ngSubmit)="onCreate()">
+    <form (submit)="onCreate($event)">
       <div mat-dialog-title>Add transaction</div>
 
       <div mat-dialog-content>
@@ -93,26 +95,26 @@ export interface CreateTransactionDialogData {
           <eamx-collection-select
             bindLabel="name"
             filterProperty="name"
-            formControlName="account"
             orderByProperty="name"
             placeholder="Account"
             [dataLoader]="accountLoader"
+            [formField]="form.account"
           />
 
           <eamx-select
             bindValue="value"
-            formControlName="type"
             placeholder="Transaction Type"
+            [formField]="form.type"
             [items]="typeOptions"
           />
 
           <eamx-collection-select
             bindLabel="name"
             filterProperty="name"
-            formControlName="category"
             orderByProperty="name"
             placeholder="Category"
             [dataLoader]="categoryLoader"
+            [formField]="form.category"
           >
             <ng-template let-item="item" ng-label-tmp>
               <transaction-category [category]="item" />
@@ -122,32 +124,35 @@ export interface CreateTransactionDialogData {
             </ng-template>
           </eamx-collection-select>
 
-          <mat-form-field class="w-full">
-            <mat-label>Description</mat-label>
-            <input formControlName="description" matInput type="text" />
-            <mat-hint align="start">
-              <strong>Optionally add a description for your account.</strong>
-            </mat-hint>
-          </mat-form-field>
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="description">Description</label>
+            <input eamxInput type="text" [formField]="form.description" />
+            <eamx-hint>
+              Optionally add a description for your account.
+            </eamx-hint>
+          </eamx-form-field>
 
-          <mat-form-field class="w-full">
-            <mat-label>Amount</mat-label>
-            <input formControlName="amount" matInput step=".01" type="number" />
-            <mat-hint align="start">
-              <strong>Specify the transaction amount.</strong>
-            </mat-hint>
-          </mat-form-field>
-
-          <mat-form-field class="w-full">
-            <mat-label>Issue Date</mat-label>
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="amount">Amount</label>
             <input
-              formControlName="issueDate"
-              matInput
+              eamxInput
+              step=".01"
+              type="number"
+              [formField]="form.amount"
+            />
+            <eamx-hint>Specify the transaction amount.</eamx-hint>
+          </eamx-form-field>
+
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="issueDate">Issue Date</label>
+            <input
+              eamxInput
+              [formField]="form.issueDate"
               [matDatepicker]="datepicker"
             />
             <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
             <mat-datepicker #datepicker />
-          </mat-form-field>
+          </eamx-form-field>
         </div>
       </div>
 
@@ -198,34 +203,17 @@ export class CreateTransactionDialog {
     label: TransactionTypeNames[type],
   }));
 
-  protected readonly formGroup = new FormGroup({
-    account: new FormControl<AccountDto | null>(null, {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    type: new FormControl<TransactionType>(TransactionType.PURCHASE, {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    status: new FormControl<TransactionStatus>(TransactionStatus.FINAL, {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    category: new FormControl<AccountDto | null>(null),
-    description: new FormControl<string>('', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    amount: new FormControl<number>(0, {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    issueDate: new FormControl<Date>(new Date(), {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    items: new FormArray([]),
+  protected readonly model = signal({ ...initialModel });
+
+  protected readonly form = form(this.model, schemaPath => {
+    required(schemaPath.account);
+    required(schemaPath.type);
+    required(schemaPath.status);
+    required(schemaPath.description);
+    required(schemaPath.amount);
+    required(schemaPath.issueDate);
   });
+
   protected readonly checked = signal(false);
   /**
    * Indicates whether a transaction has been created. This flag is used to
@@ -244,42 +232,41 @@ export class CreateTransactionDialog {
   }
 
   private initFormGroup() {
-    this.formGroup.reset();
-    if (this.data) {
-      this.formGroup.patchValue({
-        account: this.data.entity,
-      });
+    this.model.set({ ...initialModel });
+    if (this.data && this.data.entity) {
+      this.model.set({ ...this.model(), account: this.data.entity });
     }
   }
 
-  onCreate() {
-    const { account, ...payload } = this.formGroup.getRawValue();
-    if (this.formGroup.invalid || !account) {
-      this.formGroup.markAllAsTouched();
-      return;
-    }
+  onCreate(event: Event) {
+    event.preventDefault();
 
-    this.service
-      .create(
-        account.id,
-        createPayload({
-          ...payload,
-          issueDate: payload.issueDate.toISOString(),
-          categoryId: payload.category?.id ?? null,
-        })
-      )
-      .pipe(indicate(this.loading.set))
-      .subscribe({
-        next: () => {
-          this.transactionCreated = true;
-          if (this.checked()) {
-            this.initFormGroup();
-          } else {
-            this.dialogRef.close(this.transactionCreated);
-          }
-        },
-        error: (err: HttpError) => this.error.set(err.message),
-      });
+    submit(this.form, async f => {
+      const payload = f().value();
+
+      this.service
+        .create(
+          payload.account!.id,
+          createPayload({
+            ...payload,
+            issueDate: payload.issueDate.toISOString(),
+            categoryId: payload.category?.id ?? null,
+            items: [],
+          })
+        )
+        .pipe(indicate(this.loading.set))
+        .subscribe({
+          next: () => {
+            this.transactionCreated = true;
+            if (this.checked()) {
+              this.initFormGroup();
+            } else {
+              this.dialogRef.close(this.transactionCreated);
+            }
+          },
+          error: (err: HttpError) => this.error.set(err.message),
+        });
+    });
   }
 
   onCancel() {

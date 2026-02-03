@@ -10,19 +10,18 @@ import {
   signal,
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { FormsModule } from '@angular/forms';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatFormField, MatLabel } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentsApiService } from '@eam-js/attachments/data-access';
 import { Badge } from '@eam-js/components/badge';
 import { Button } from '@eam-js/components/button';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { EmptyState } from '@eam-js/components/empty-state';
+import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
+import { Input } from '@eam-js/components/input';
 import { SelectComponent } from '@eam-js/components/select';
 import { ToastService } from '@eam-js/components/toast';
 import { HttpError } from '@eam-js/core/http';
@@ -51,18 +50,16 @@ import { CategoriesStore } from '../categories.store';
   selector: 'transaction-details',
   imports: [
     DecimalPipe,
-    FormsModule,
     TranslocoDirective,
     MatDatepickerModule,
     MatDialogModule,
-    MatFormField,
-    MatInput,
-    MatLabel,
+    Badge,
     Button,
     DateTimeDisplayComponent,
     EmptyState,
+    FormFieldImports,
+    Input,
     Icon,
-    Badge,
     SelectComponent,
     TransactionAmountComponent,
     TransactionStatusPipe,
@@ -110,56 +107,68 @@ import { CategoriesStore } from '../categories.store';
 
         <eamx-select
           bindLabel="name"
+          disabled
           [items]="accounts()"
-          [ngModel]="selectedAccount()"
           [placeholder]="t('sec-transactions.account')"
+          [value]="selectedAccount()"
         />
 
         <eamx-select
           bindValue="value"
+          disabled
           [items]="typeOptions"
-          [ngModel]="transaction().type"
           [placeholder]="t('sec-transactions.type')"
+          [value]="transaction().type"
         />
 
         <eamx-select
           bindLabel="name"
+          disabled
           [items]="categories()"
-          [ngModel]="transaction().category"
           [placeholder]="t('sec-transactions.category')"
+          [value]="transaction().category"
         />
 
-        <mat-form-field class="w-full">
-          <mat-label>{{ t('sec-transactions.description') }}</mat-label>
+        <eamx-form-field class="w-full">
+          <label eamxLabel for="description">
+            {{ t('sec-transactions.description') }}
+          </label>
           <input
-            disabled="true"
-            matInput
+            disabled
+            eamxInput
+            id="description"
             type="text"
             [value]="transaction().description"
           />
-        </mat-form-field>
+        </eamx-form-field>
 
-        <mat-form-field class="w-full">
-          <mat-label>{{ t('sec-transactions.amount') }}</mat-label>
+        <eamx-form-field class="w-full">
+          <label eamxLabel for="amount">
+            {{ t('sec-transactions.amount') }}
+          </label>
           <input
-            disabled="true"
-            matInput
+            disabled
+            eamxInput
+            id="amount"
             step=".01"
             type="number"
             [value]="transaction().amount | number: '1.2-2'"
           />
-        </mat-form-field>
+        </eamx-form-field>
 
-        <mat-form-field class="w-full">
-          <mat-label>{{ t('sec-transactions.issue-date') }}</mat-label>
+        <eamx-form-field class="w-full">
+          <label eamxLabel for="issue-date">
+            {{ t('sec-transactions.issue-date') }}
+          </label>
           <input
-            disabled="true"
-            matInput
+            disabled
+            eamxInput
+            id="issue-date"
             [matDatepicker]="datepicker"
             [value]="transaction().issueDate"
           />
           <mat-datepicker #datepicker />
-        </mat-form-field>
+        </eamx-form-field>
 
         <div class="flex items-center gap-3">
           <span class="text-primary eamx-text-sm eamx-text-bold uppercase">
@@ -172,31 +181,38 @@ import { CategoriesStore } from '../categories.store';
         @for (item of transactionItems(); track item.id) {
           <eamx-select
             bindLabel="name"
+            disabled
             [items]="categories()"
-            [ngModel]="item.category"
             [placeholder]="t('sec-transactions.category')"
+            [value]="item.category"
           />
 
-          <mat-form-field class="w-full">
-            <mat-label>{{ t('sec-transactions.description') }}</mat-label>
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="description-{{ item.id }}">
+              {{ t('sec-transactions.description') }}
+            </label>
             <input
-              disabled="true"
-              matInput
+              disabled
+              eamxInput
+              id="description-{{ item.id }}"
               type="text"
               [value]="item.description || ''"
             />
-          </mat-form-field>
+          </eamx-form-field>
 
-          <mat-form-field class="w-full">
-            <mat-label>{{ t('sec-transactions.amount') }}</mat-label>
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="amount-{{ item.id }}">
+              {{ t('sec-transactions.amount') }}
+            </label>
             <input
-              disabled="true"
-              matInput
+              disabled
+              eamxInput
+              id="amount-{{ item.id }}"
               step=".01"
               type="number"
               [value]="item.amount | number: '1.2-2'"
             />
-          </mat-form-field>
+          </eamx-form-field>
         }
 
         <div class="flex items-center gap-3">

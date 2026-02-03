@@ -32,6 +32,7 @@ export interface ScrollToEndEvent {
       dropdownPosition="auto"
       [bindLabel]="bindLabel()"
       [bindValue]="bindValue()"
+      [disabled]="disabled()"
       [fixedPlaceholder]="fixedPlaceholder()"
       [items]="items()"
       [multiple]="multiple()"
@@ -79,6 +80,7 @@ export class SelectComponent<T> implements FormValueControl<T | null> {
   readonly optionsTemplate = input<TemplateRef<unknown>>();
   readonly bindLabel = input('');
   readonly bindValue = input('');
+  readonly disabled = input(false, { transform: booleanAttribute });
   readonly items = input<unknown[]>([]);
   readonly placeholder = input('');
   readonly fixedPlaceholder = input(true, { transform: booleanAttribute });
@@ -115,7 +117,6 @@ export class SelectComponent<T> implements FormValueControl<T | null> {
   }
 
   onChange(items: T) {
-    this.value.set(items);
     this.selectedItems.emit(items);
   }
 }

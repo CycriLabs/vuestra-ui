@@ -5,7 +5,6 @@ import {
   input,
   output,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { Divider } from '@eam-js/components/divider';
 import { Label } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
@@ -16,15 +15,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
   selector: 'themes-form',
-  imports: [
-    FormsModule,
-    TranslocoDirective,
-    Divider,
-    Icon,
-    Label,
-    SelectComponent,
-    Switch,
-  ],
+  imports: [TranslocoDirective, Divider, Icon, Label, SelectComponent, Switch],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secAppearance'">
       <h2 class="eamx-h5">
@@ -40,9 +31,9 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           bindValue="name"
           class="grow"
           [items]="themes"
-          [ngModel]="theme()"
           [placeholder]="t('theme')"
-          (ngModelChange)="onThemeSelect($event)"
+          [value]="theme()"
+          (valueChange)="onThemeSelect($event)"
         />
       </div>
 
@@ -67,9 +58,9 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           bindValue="name"
           class="grow"
           [items]="nightThemes"
-          [ngModel]="nightTheme()"
           [placeholder]="t('nightTheme')"
-          (ngModelChange)="onNightThemeSelect($event)"
+          [value]="nightTheme()"
+          (valueChange)="onNightThemeSelect($event)"
         />
       </div>
     </ng-container>
@@ -88,15 +79,19 @@ export class ThemesForm {
   protected readonly themes = THEMES;
   protected readonly nightThemes = THEMES.filter(theme => theme.isDark);
 
-  onThemeSelect($event: string) {
-    this.selectTheme.emit($event);
+  onThemeSelect($event: string | undefined | null) {
+    if ($event) {
+      this.selectTheme.emit($event);
+    }
   }
 
   onAutoNightModeToggle($event: boolean) {
     this.toggleAutoNightMode.emit($event);
   }
 
-  onNightThemeSelect($event: string) {
-    this.selectNightTheme.emit($event);
+  onNightThemeSelect($event: string | undefined | null) {
+    if ($event) {
+      this.selectNightTheme.emit($event);
+    }
   }
 }

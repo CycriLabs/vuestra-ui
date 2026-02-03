@@ -3,27 +3,18 @@ import {
   Component,
   computed,
   inject,
+  signal,
 } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { form, FormField, required, submit } from '@angular/forms/signals';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
-import {
-  MatError,
-  MatFormField,
-  MatHint,
-  MatLabel,
-} from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
+import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
+import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
@@ -43,25 +34,21 @@ export interface CreatePersonDialogData {
 @Component({
   selector: 'create-person-dialog',
   imports: [
-    ReactiveFormsModule,
+    FormField,
     MatDialogModule,
-    MatError,
-    MatFormField,
-    MatHint,
-    MatInput,
-    MatLabel,
     TranslocoDirective,
     ApiErrorBox,
     Button,
+    FormFieldImports,
     Icon,
-    SelectComponent,
+    Input,
     LoadingButtonDirective,
+    SelectComponent,
   ],
   template: `
     <form
       *transloco="let t; prefix: 'persons.createPersonDialog'"
-      [formGroup]="formGroup"
-      (ngSubmit)="onCreate()"
+      (submit)="onCreate($event)"
     >
       <div mat-dialog-title>
         {{ t(mode() === 'CREATE' ? 'createTitle' : 'editTitle') }}
@@ -75,36 +62,36 @@ export interface CreatePersonDialogData {
 
           <eamx-select
             bindValue="value"
-            formControlName="personType"
+            [formField]="form.personType"
             [items]="personTypeOptions"
             [placeholder]="t('personType')"
           />
 
-          <mat-form-field>
-            <mat-label>{{ t('firstName') }}</mat-label>
-            <input formControlName="firstName" matInput type="text" />
-            @if (isInvalid('firstName')) {
-              <mat-error>{{ t('firstNameError') }}</mat-error>
+          <eamx-form-field>
+            <label eamxLabel for="first-name">{{ t('firstName') }}</label>
+            <input eamxInput type="text" [formField]="form.firstName" />
+            @if (form.firstName().invalid()) {
+              <eamx-error>{{ t('firstNameError') }}</eamx-error>
             } @else {
-              <mat-hint> {{ t('firstNameHint') }} </mat-hint>
+              <eamx-hint> {{ t('firstNameHint') }} </eamx-hint>
             }
-          </mat-form-field>
+          </eamx-form-field>
 
-          <mat-form-field>
-            <mat-label>{{ t('lastName') }}</mat-label>
-            <input formControlName="lastName" matInput type="text" />
-            <mat-hint> {{ t('lastNameHint') }} </mat-hint>
-          </mat-form-field>
+          <eamx-form-field>
+            <label eamxLabel for="last-name">{{ t('lastName') }}</label>
+            <input eamxInput type="text" [formField]="form.lastName" />
+            <eamx-hint> {{ t('lastNameHint') }} </eamx-hint>
+          </eamx-form-field>
 
-          <mat-form-field>
-            <mat-label>{{ t('email') }}</mat-label>
-            <input formControlName="email" matInput type="email" />
-            @if (isInvalid('email')) {
-              <mat-error>{{ t('emailError') }}</mat-error>
+          <eamx-form-field>
+            <label eamxLabel for="email">{{ t('email') }}</label>
+            <input eamxInput type="email" [formField]="form.email" />
+            @if (form.email().invalid()) {
+              <eamx-error>{{ t('emailError') }}</eamx-error>
             } @else {
-              <mat-hint> {{ t('emailHint') }} </mat-hint>
+              <eamx-hint> {{ t('emailHint') }} </eamx-hint>
             }
-          </mat-form-field>
+          </eamx-form-field>
         </div>
       </div>
 
@@ -132,20 +119,17 @@ export class CreatePersonDialog {
   private readonly dialogRef = inject(MatDialogRef);
   private readonly data = inject<CreatePersonDialogData>(MAT_DIALOG_DATA);
 
-  protected readonly formGroup = new FormGroup({
-    personType: new FormControl<PersonType>('NATURAL', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    firstName: new FormControl<string>('', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    lastName: new FormControl<string>(''),
-    email: new FormControl<string>('', {
-      validators: [Validators.required, Validators.email],
-      nonNullable: true,
-    }),
+  protected readonly model = signal({
+    personType: 'NATURAL' as PersonType,
+    firstName: '',
+    lastName: '',
+    email: '',
+  });
+
+  protected readonly form = form(this.model, schemaPath => {
+    required(schemaPath.personType);
+    required(schemaPath.firstName);
+    required(schemaPath.email);
   });
 
   protected readonly personTypeOptions = Object.entries(PersonTypeMapping).map(
@@ -161,33 +145,33 @@ export class CreatePersonDialog {
     if (!this.data || !this.data.entity) {
       return;
     }
-    this.formGroup.patchValue(this.data.entity);
+
+    this.model.set({
+      ...this.data.entity,
+      lastName: '',
+    });
   }
 
-  onCreate() {
-    if (this.formGroup.invalid) {
-      this.formGroup.markAllAsTouched();
-      return;
-    }
+  onCreate(event: Event) {
+    event.preventDefault();
 
-    const payload = {
-      ...this.formGroup.getRawValue(),
-    } satisfies CreatePersonDto;
+    submit(this.form, async f => {
+      const formValue = f().value();
 
-    this.store.createPersonMutation.mutate(
-      { payload },
-      {
-        onSuccess: () => this.dialogRef.close(true),
-      }
-    );
+      const payload = {
+        ...formValue,
+      } satisfies CreatePersonDto;
+
+      this.store.createPersonMutation.mutate(
+        { payload },
+        {
+          onSuccess: () => this.dialogRef.close(true),
+        }
+      );
+    });
   }
 
   onCancel() {
     this.dialogRef.close(false);
-  }
-
-  protected isInvalid(controlName: string) {
-    const control = this.formGroup.get(controlName);
-    return control?.invalid && control.touched;
   }
 }

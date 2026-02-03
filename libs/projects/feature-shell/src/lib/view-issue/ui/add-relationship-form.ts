@@ -144,8 +144,15 @@ export class AddRelationshipForm {
         });
       });
 
-      const result = await promise;
-      return result;
+      try {
+        const result = await promise;
+        console.log('Add relationship success');
+
+        return result;
+      } catch {
+        console.log('Add relationship failed');
+        return;
+      }
     });
   }
 

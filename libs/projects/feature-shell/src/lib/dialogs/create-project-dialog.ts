@@ -1,26 +1,15 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  effect,
   inject,
+  signal,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { form, FormField, required, submit } from '@angular/forms/signals';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import {
-  MatError,
-  MatFormField,
-  MatHint,
-  MatLabel,
-} from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
+import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
+import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SelectComponent } from '@eam-js/components/select';
@@ -38,26 +27,22 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
 @Component({
   selector: 'create-project-dialog',
   imports: [
-    ReactiveFormsModule,
+    FormField,
     MatDialogModule,
-    MatError,
-    MatFormField,
-    MatHint,
-    MatInput,
-    MatLabel,
     TranslocoDirective,
     ApiErrorBox,
     Button,
+    FormFieldImports,
     Icon,
+    LoadingButtonDirective,
     SelectComponent,
     TextEditorComponent,
-    LoadingButtonDirective,
+    Input,
   ],
   template: `
     <form
       *transloco="let t; prefix: 'projects.createProjectDialog'"
-      [formGroup]="formGroup"
-      (ngSubmit)="onCreate()"
+      (submit)="onCreate($event)"
     >
       <div mat-dialog-title>{{ t('dialogTitle') }}</div>
 
@@ -67,38 +52,36 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
             <eamx-api-error-box [mutation]="mutation" />
           }
 
-          <div formGroupName="project">
-            <mat-form-field class="w-full">
-              <mat-label>{{ t('title') }}</mat-label>
-              <input formControlName="title" matInput type="text" />
-              @if (isInvalid('title')) {
-                <mat-error>{{ t('titleError') }}</mat-error>
-              } @else {
-                <mat-hint> {{ t('titleHint') }} </mat-hint>
-              }
-            </mat-form-field>
-          </div>
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="title">{{ t('title') }}</label>
+            <input eamxInput type="text" [formField]="form.project.title" />
+            @if (form.project.title().invalid()) {
+              <eamx-error>{{ t('titleError') }}</eamx-error>
+            } @else {
+              <eamx-hint> {{ t('titleHint') }} </eamx-hint>
+            }
+          </eamx-form-field>
 
-          <div formGroupName="identifierDefinition">
-            <mat-form-field class="w-full">
-              <mat-label>{{ t('pattern') }}</mat-label>
-              <input formControlName="pattern" matInput type="text" />
-            </mat-form-field>
-          </div>
-
-          <div formGroupName="project">
-            <eamx-select
-              bindValue="value"
-              formControlName="type"
-              [items]="typeOptions"
-              [placeholder]="t('type')"
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="pattern">{{ t('pattern') }}</label>
+            <input
+              eamxInput
+              type="text"
+              [formField]="form.identifierDefinition.pattern"
             />
+          </eamx-form-field>
 
-            <eamx-text-editor
-              formControlName="description"
-              [placeholder]="t('description')"
-            />
-          </div>
+          <eamx-select
+            bindValue="value"
+            [formField]="form.project.type"
+            [items]="typeOptions"
+            [placeholder]="t('type')"
+          />
+
+          <eamx-text-editor
+            formControlName="description"
+            [placeholder]="t('description')"
+          />
         </div>
       </div>
 
@@ -126,32 +109,22 @@ export class CreateProjectDialog {
   private readonly dialogRef = inject(MatDialogRef);
   private readonly projectsRepository = inject(ProjectsRepository);
 
-  protected readonly formGroup = new FormGroup({
-    project: new FormGroup({
-      title: new FormControl<string>('', {
-        validators: Validators.required,
-        nonNullable: true,
-      }),
-      description: new FormControl<string>(''),
-      state: new FormControl<ProjectState>('ACTIVE', {
-        validators: Validators.required,
-        nonNullable: true,
-      }),
-      type: new FormControl<ProjectType>('SOFTWARE', {
-        validators: Validators.required,
-        nonNullable: true,
-      }),
-    }),
-    identifierDefinition: new FormGroup({
-      pattern: new FormControl<string>('', {
-        validators: Validators.required,
-        nonNullable: true,
-      }),
-      patternId: new FormControl<string>('', {
-        validators: Validators.required,
-        nonNullable: true,
-      }),
-    }),
+  protected readonly model = signal({
+    project: {
+      title: '',
+      description: '',
+      state: 'ACTIVE' as ProjectState,
+      type: 'SOFTWARE' as ProjectType,
+    },
+    identifierDefinition: {
+      pattern: '',
+    },
+  });
+  protected readonly form = form(this.model, schemaPath => {
+    required(schemaPath.project.title);
+    required(schemaPath.project.state);
+    required(schemaPath.project.type);
+    required(schemaPath.identifierDefinition.pattern);
   });
 
   readonly mutation = injectMutation(() =>
@@ -164,44 +137,30 @@ export class CreateProjectDialog {
     ([value, label]) => ({ value, label: translate(label) })
   );
 
-  constructor() {
-    // Sync patternId with pattern value
-    const pattern = toSignal(
-      this.formGroup.controls.identifierDefinition.controls.pattern
-        .valueChanges,
-      { initialValue: '' }
-    );
-    effect(() =>
-      this.formGroup.controls.identifierDefinition.controls.patternId.patchValue(
-        pattern()
-      )
-    );
-  }
+  onCreate(event: Event) {
+    event.preventDefault();
 
-  onCreate() {
-    if (this.formGroup.invalid) {
-      this.formGroup.markAllAsTouched();
-      return;
-    }
+    submit(this.form, async f => {
+      const formValue = f().value();
 
-    const payload = {
-      ...this.formGroup.getRawValue(),
-    } satisfies CreateProjectPayloadDto;
+      const payload = {
+        ...formValue,
+        identifierDefinition: {
+          ...formValue.identifierDefinition,
+          patternId: formValue.identifierDefinition.pattern,
+        },
+      } satisfies CreateProjectPayloadDto;
 
-    this.mutation.mutate(
-      { payload },
-      {
-        onSuccess: () => this.dialogRef.close(true),
-      }
-    );
+      this.mutation.mutate(
+        { payload },
+        {
+          onSuccess: () => this.dialogRef.close(true),
+        }
+      );
+    });
   }
 
   onCancel() {
     this.dialogRef.close(false);
-  }
-
-  protected isInvalid(controlName: string) {
-    const control = this.formGroup.get(controlName);
-    return control?.invalid && control.touched;
   }
 }

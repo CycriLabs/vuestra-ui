@@ -5,22 +5,17 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { form, FormField, required, submit } from '@angular/forms/signals';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
-import { MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
 import { Badge } from '@eam-js/components/badge';
+import { Button } from '@eam-js/components/button';
+import { FormFieldImports } from '@eam-js/components/form-field';
+import { Icon } from '@eam-js/components/icon';
+import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { HttpError } from '@eam-js/core/http';
@@ -33,7 +28,7 @@ import {
 import { CategoriesApiService } from '@eam-js/finances/data-access';
 import { CategoryIconSelector } from '@eam-js/finances/ui';
 import { indicate } from '@eam-js/utilities/rxjs';
-import { Observable } from 'rxjs';
+import { lastValueFrom, Observable } from 'rxjs';
 
 export interface CreateCategoryDialogData {
   entity: CategoryDto | null;
@@ -42,21 +37,19 @@ export interface CreateCategoryDialogData {
 @Component({
   selector: 'create-category-dialog',
   imports: [
-    ReactiveFormsModule,
+    FormField,
     MatDialogModule,
-    MatFormField,
-    MatHint,
-    MatInput,
-    MatLabel,
-    Button,
-    Icon,
     Badge,
+    Button,
+    FormFieldImports,
+    Icon,
+    Input,
     LoadingButtonDirective,
     NotificationBox,
     CategoryIconSelector,
   ],
   template: `
-    <form [formGroup]="formGroup" (ngSubmit)="onExecute()">
+    <form (submit)="onExecute($event)">
       <div mat-dialog-title>
         {{ mode() === 'CREATE' ? 'Create new category' : 'Update category' }}
       </div>
@@ -71,25 +64,25 @@ export interface CreateCategoryDialogData {
 
           <eamx-badge
             class="text-center"
-            [color]="formGroup.controls.color.value"
-            [label]="formGroup.controls.name.value"
-            [prependIcon]="formGroup.controls.icon.value"
+            [color]="model().color"
+            [label]="model().name"
+            [prependIcon]="model().icon"
           />
 
-          <mat-form-field>
-            <mat-label>Name</mat-label>
-            <input formControlName="name" matInput type="text" />
-            <mat-hint> Pick a short name for the category. </mat-hint>
-          </mat-form-field>
+          <eamx-form-field>
+            <label eamxLabel for="name">Name</label>
+            <input eamxInput type="text" [formField]="form.name" />
+            <eamx-hint> Pick a short name for the category. </eamx-hint>
+          </eamx-form-field>
 
-          <mat-form-field>
-            <mat-label>Color</mat-label>
-            <input formControlName="color" matInput type="color" />
-            <mat-hint> Specify the color of your category. </mat-hint>
-          </mat-form-field>
+          <eamx-form-field>
+            <label eamxLabel for="color">Color</label>
+            <input eamxInput type="color" [formField]="form.color" />
+            <eamx-hint> Specify the color of your category. </eamx-hint>
+          </eamx-form-field>
 
           <div>
-            <mat-label>Icon</mat-label>
+            <label eamxLabel for="icon">Icon</label>
             <category-icon-selector (iconSelected)="onIconSelected($event)" />
           </div>
         </div>
@@ -118,19 +111,16 @@ export class CreateCategoryDialog {
   private readonly dialogRef = inject(MatDialogRef);
   private readonly data = inject<CreateCategoryDialogData>(MAT_DIALOG_DATA);
 
-  readonly formGroup = new FormGroup({
-    name: new FormControl<string>('Uncategorized', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    color: new FormControl<string>('#737373', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    icon: new FormControl<string>('category', {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
+  protected readonly model = signal({
+    name: 'Uncategorized',
+    color: '#737373',
+    icon: 'category',
+  });
+
+  protected readonly form = form(this.model, schemaPath => {
+    required(schemaPath.name);
+    required(schemaPath.color);
+    required(schemaPath.icon);
   });
 
   readonly mode = computed(() => (this.data ? 'UPDATE' : 'CREATE'));
@@ -141,33 +131,45 @@ export class CreateCategoryDialog {
     if (!this.data || !this.data.entity) {
       return;
     }
-    this.formGroup.patchValue(this.data.entity);
+    this.model.set({ ...this.data.entity });
   }
 
   onIconSelected(icon: string) {
-    this.formGroup.get('icon')?.setValue(icon);
+    this.model.set({
+      ...this.model(),
+      icon,
+    });
   }
 
-  onExecute() {
-    if (this.formGroup.invalid) {
-      this.formGroup.markAllAsTouched();
-      return;
-    }
+  onExecute(event: Event) {
+    event.preventDefault();
 
-    const { ...payload } = this.formGroup.getRawValue();
+    submit(this.form, async f => {
+      const payload = f().value();
 
-    const serviceMethod =
-      this.mode() === 'CREATE'
-        ? (payload: ProcessRequestDto<CreateCategoryDto>) =>
-            this.service.create(payload)
-        : (payload: ProcessRequestDto<UpdateCategoryDto>) =>
-            this.service.update(this.data.entity!.id, payload);
-    (serviceMethod(createPayload(payload)) as Observable<unknown>)
-      .pipe(indicate(this.loading.set))
-      .subscribe({
-        next: () => this.dialogRef.close(true),
-        error: (err: HttpError) => this.error.set(err.message),
-      });
+      const serviceMethod =
+        this.mode() === 'CREATE'
+          ? (payload: ProcessRequestDto<CreateCategoryDto>) =>
+              this.service.create(payload)
+          : (payload: ProcessRequestDto<UpdateCategoryDto>) =>
+              this.service.update(this.data.entity!.id, payload);
+
+      try {
+        await lastValueFrom(
+          (
+            serviceMethod(
+              createPayload({
+                ...payload,
+              })
+            ) as Observable<unknown>
+          ).pipe(indicate(this.loading.set))
+        );
+        this.dialogRef.close(true);
+      } catch (err: unknown) {
+        this.error.set((err as HttpError).message);
+        return;
+      }
+    });
   }
 
   onCancel() {

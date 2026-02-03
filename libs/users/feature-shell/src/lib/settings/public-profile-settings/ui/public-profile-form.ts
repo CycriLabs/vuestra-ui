@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { FormField, form, maxLength, submit } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
-import { Label, UIFormField } from '@eam-js/components/form-field';
+import { FormFieldImports } from '@eam-js/components/form-field';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -19,8 +19,7 @@ import { UserDto } from '@eam-js/users/api';
     FormField,
     TranslocoDirective,
     Button,
-    UIFormField,
-    Label,
+    FormFieldImports,
     Input,
     LoadingButtonDirective,
   ],
