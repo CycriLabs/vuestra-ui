@@ -2,7 +2,7 @@ import { computed } from '@angular/core';
 import { linkedQueryParam } from 'ngxtension/linked-query-param';
 import { Constructor } from './base';
 
-export interface PageEvent {
+interface PageEvent {
   /** The current page index. */
   pageIndex: number;
   /** Index of the page that was selected previously. */

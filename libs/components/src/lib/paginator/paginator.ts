@@ -17,15 +17,15 @@ export type PaginatorSize = 'sm' | 'md' | 'lg';
  * Change event object that is emitted when the user selects a
  * different page size or navigates to another page.
  */
-export class PageEvent {
+export interface PageEvent {
   /** The current page index. */
-  pageIndex!: number;
+  pageIndex: number;
   /** Index of the page that was selected previously. */
   previousPageIndex?: number;
   /** The current page size. */
-  pageSize!: number;
+  pageSize: number;
   /** The current total number of items being paged. */
-  length!: number;
+  length: number;
 }
 
 @Component({

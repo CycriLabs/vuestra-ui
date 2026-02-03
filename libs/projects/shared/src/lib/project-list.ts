@@ -13,12 +13,12 @@ import {
   viewChildren,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatTableModule } from '@angular/material/table';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { Icon } from '@eam-js/components/icon';
+import { PageEvent, Paginator } from '@eam-js/components/paginator';
 import { WINDOW } from '@eam-js/core/common';
 import { CollectionDto } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -36,12 +36,12 @@ export const RIGHT_ARROW = 39;
   selector: 'project-list',
   imports: [
     RouterLink,
-    MatPaginator,
     MatTableModule,
     TranslocoDirective,
     Button,
     DateTimeDisplayComponent,
     Icon,
+    Paginator,
     PersonAvatarLazy,
     ProjectTeam,
     ProjectStatusTag,
@@ -123,14 +123,16 @@ export const RIGHT_ARROW = 39;
       </table>
     </ng-container>
 
-    <mat-paginator
+    <eamx-paginator
       #paginator
-      class="project-table-paginator"
-      [length]="total()"
-      [pageIndex]="pageIndex()"
+      align="end"
+      [currentPage]="pageIndex()"
       [pageSize]="pageSize()"
-      [pageSizeOptions]="[10, 25, 50]"
       [showFirstLastButtons]="true"
+      [showPageInfo]="true"
+      [showPageNumbers]="true"
+      [showPageSizeSelector]="true"
+      [totalItems]="total()"
       (page)="onPage($event)"
     />
   `,
@@ -168,10 +170,6 @@ export const RIGHT_ARROW = 39;
           }
         }
       }
-
-      .project-table-paginator {
-        background: var(--eamx-surface-background);
-      }
     `,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -189,7 +187,7 @@ export class ProjectList {
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly window = inject(WINDOW);
   private readonly injector = inject(Injector);
-  private readonly paginator = viewChild.required<MatPaginator>('paginator');
+  private readonly paginator = viewChild.required<Paginator>('paginator');
   private readonly items = viewChildren(ProjectListItem);
   private readonly keyManager = new ActiveDescendantKeyManager(
     this.items,
@@ -235,10 +233,10 @@ export class ProjectList {
           const keyCode = event.keyCode;
           switch (keyCode) {
             case RIGHT_ARROW:
-              this.paginator().nextPage();
+              this.paginator().goToNextPage();
               break;
             case LEFT_ARROW:
-              this.paginator().previousPage();
+              this.paginator().goToPreviousPage();
               break;
             default: {
               return;

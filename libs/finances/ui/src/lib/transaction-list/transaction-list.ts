@@ -5,10 +5,10 @@ import {
   input,
   output,
 } from '@angular/core';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { Icon } from '@eam-js/components/icon';
+import { PageEvent, Paginator } from '@eam-js/components/paginator';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TransactionDto } from '@eam-js/finances/api';
 import { TransactionListItem } from './transaction-list-item';
@@ -17,11 +17,11 @@ import { TransactionListSkeleton } from './transaction-list-skeleton';
 @Component({
   selector: 'transaction-list',
   imports: [
-    MatPaginatorModule,
     TranslocoDirective,
     Button,
     EmptyState,
     Icon,
+    Paginator,
     TransactionListItem,
     TransactionListSkeleton,
   ],
@@ -51,11 +51,15 @@ import { TransactionListSkeleton } from './transaction-list-skeleton';
         }
       }
 
-      <mat-paginator
-        [length]="total()"
-        [pageIndex]="pageIndex()"
+      <eamx-paginator
+        align="end"
+        [currentPage]="pageIndex()"
         [pageSize]="pageSize()"
-        [pageSizeOptions]="[5, 10, 25, 100]"
+        [showFirstLastButtons]="true"
+        [showPageInfo]="true"
+        [showPageNumbers]="true"
+        [showPageSizeSelector]="true"
+        [totalItems]="total()"
         (page)="onPage($event)"
       />
     </ng-container>

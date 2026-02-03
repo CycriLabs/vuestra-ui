@@ -5,7 +5,7 @@ import {
   signal,
 } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { PageEvent } from '@angular/material/paginator';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentDto } from '@eam-js/attachments/api';
 import { Button } from '@eam-js/components/button';
@@ -13,6 +13,7 @@ import { CardImports } from '@eam-js/components/card';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
+import { Paginator } from '@eam-js/components/paginator';
 import { PopoverModule } from '@eam-js/components/popover';
 import { SidePanel, SidePanelHeadless } from '@eam-js/components/side-panel';
 import { ToastService } from '@eam-js/components/toast';
@@ -26,12 +27,12 @@ import { DocumentsStore } from './documents.store';
   selector: 'documents-manager',
   imports: [
     MatDialogModule,
-    MatPaginator,
     ApiErrorBox,
     Button,
     CardImports,
     HeadingActionsPortalComponent,
     Icon,
+    Paginator,
     PopoverModule,
     SidePanel,
     SidePanelHeadless,
@@ -49,11 +50,16 @@ import { DocumentsStore } from './documents.store';
       @if (documentsError()) {
         <eamx-api-error-box [query]="documentsQuery" />
       } @else {
-        <mat-paginator
-          [length]="totalCount()"
-          [pageIndex]="pageIndex()"
+        <eamx-paginator
+          align="end"
+          class="mb-2 block"
+          [currentPage]="pageIndex()"
           [pageSize]="pageSize()"
-          [pageSizeOptions]="[5, 10, 25, 100]"
+          [showFirstLastButtons]="true"
+          [showPageInfo]="true"
+          [showPageNumbers]="true"
+          [showPageSizeSelector]="true"
+          [totalItems]="totalCount()"
           (page)="onPage($event)"
         />
 
