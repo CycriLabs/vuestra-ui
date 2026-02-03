@@ -19,18 +19,18 @@ export function Pagination<TBase extends Constructor>(Base: TBase) {
       parse: x => (x ? Number(x) : 10),
     });
     readonly pageIndex = linkedQueryParam<number>('pageIndex', {
-      parse: x => (x ? Number(x) : 0),
+      parse: x => (x ? Number(x) : this.getFirstPage()),
     });
-    readonly offset = computed(() => this.pageIndex() * this.pageSize());
+    readonly offset = computed(() => (this.pageIndex() - 1) * this.pageSize());
 
     setPageSize(size: number): void {
       this.pageSize.set(Math.max(1, size));
-      this.pageIndex.set(0); // Reset to first page
+      this.pageIndex.set(this.getFirstPage()); // Reset to first page
       this.onPaginationChange?.();
     }
 
     setPageIndex(index: number): void {
-      this.pageIndex.set(Math.max(0, index));
+      this.pageIndex.set(Math.max(this.getFirstPage(), index));
       this.onPaginationChange?.();
     }
 
@@ -40,7 +40,7 @@ export function Pagination<TBase extends Constructor>(Base: TBase) {
     }
 
     previousPage(): void {
-      this.pageIndex.set(Math.max(0, this.pageIndex() - 1));
+      this.pageIndex.set(Math.max(this.getFirstPage(), this.pageIndex()));
       this.onPaginationChange?.();
     }
 
@@ -50,6 +50,10 @@ export function Pagination<TBase extends Constructor>(Base: TBase) {
     }
 
     // Hook for subclasses to override
+    getFirstPage(): number {
+      return 1;
+    }
+
     onPaginationChange?(): void;
   };
 }
