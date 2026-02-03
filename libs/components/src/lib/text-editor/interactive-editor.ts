@@ -1,33 +1,27 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  effect,
   input,
+  linkedSignal,
   output,
   signal,
 } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { form, FormField, required, submit } from '@angular/forms/signals';
 import { Button } from '../button';
 import { EditorView } from './editor-view';
 import { TextEditor } from './text-editor';
 
 @Component({
   selector: 'eamx-interactive-editor',
-  imports: [ReactiveFormsModule, Button, EditorView, TextEditor],
+  imports: [FormField, Button, EditorView, TextEditor],
   template: `
     @if (isEditing()) {
       <form
-        [formGroup]="group"
-        (keydown.control.enter)="onSave()"
+        (keydown.control.enter)="onSave($event)"
         (keydown.escape)="onCancel()"
-        (ngSubmit)="onSave()"
+        (submit)="onSave($event)"
       >
-        <eamx-text-editor formControlName="content" [height]="height()" />
+        <eamx-text-editor [formField]="form.content" [height]="height()" />
         <span class="eamx-text-muted-xs">Press Ctrl + Enter for saving</span>
 
         <div class="flex justify-end gap-3">
@@ -59,31 +53,31 @@ export class InteractiveEditor {
 
   readonly edited = output<string>();
 
-  protected readonly group = new FormGroup({
-    content: new FormControl<string>('', {
-      validators: Validators.required,
-      nonNullable: true,
+  protected readonly model = linkedSignal({
+    source: this.content,
+    computation: content => ({
+      content,
     }),
   });
-  protected readonly isEditing = signal(false);
+  protected readonly form = form(this.model, schemaPath => {
+    required(schemaPath.content);
+  });
 
-  constructor() {
-    effect(() => {
-      this.group.get('content')?.setValue(this.content(), { emitEvent: false });
-    });
-  }
+  protected readonly isEditing = signal(false);
 
   onEdit() {
     this.isEditing.set(true);
   }
 
-  onSave() {
-    if (this.group.invalid) {
-      return;
-    }
+  onSave(event: Event) {
+    event.preventDefault();
 
-    this.isEditing.set(false);
-    this.edited.emit(this.group.getRawValue().content);
+    submit(this.form, async f => {
+      const formValue = f().value();
+
+      this.isEditing.set(false);
+      this.edited.emit(formValue.content);
+    });
   }
 
   onCancel() {
