@@ -1,1 +1,1 @@
-export { Paginator, type PaginatorSize } from './paginator';
+export { Paginator, type PageEvent, type PaginatorSize } from './paginator';

@@ -3,16 +3,30 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
   input,
+  linkedSignal,
   numberAttribute,
   output,
-  signal,
 } from '@angular/core';
 import { Button } from '../button';
 import { Icon } from '../icon';
 
 export type PaginatorSize = 'sm' | 'md' | 'lg';
+
+/**
+ * Change event object that is emitted when the user selects a
+ * different page size or navigates to another page.
+ */
+export class PageEvent {
+  /** The current page index. */
+  pageIndex!: number;
+  /** Index of the page that was selected previously. */
+  previousPageIndex?: number;
+  /** The current page size. */
+  pageSize!: number;
+  /** The current total number of items being paged. */
+  length!: number;
+}
 
 @Component({
   selector: 'eamx-paginator',
@@ -26,13 +40,23 @@ export type PaginatorSize = 'sm' | 'md' | 'lg';
           <select
             id="pageSize"
             [class]="selectClasses()"
-            [value]="pageSizeSignal()"
             (change)="onPageSizeSelectChange($event)"
           >
             @for (option of pageSizeOptions(); track option) {
-              <option [value]="option">{{ option }}</option>
+              <option
+                [selected]="option === calculatedPageSize()"
+                [value]="option"
+              >
+                {{ option }}
+              </option>
             }
           </select>
+        </div>
+      }
+
+      @if (showPageInfo()) {
+        <div aria-live="polite" [class]="pageInfoClasses()">
+          <span class="font-medium"> {{ rangeLabel() }}</span>
         </div>
       }
 
@@ -92,7 +116,7 @@ export type PaginatorSize = 'sm' | 'md' | 'lg';
       @if (!showPageNumbers() && !simpleMode() && showPageInfo()) {
         <div aria-live="polite" [class]="pageInfoClasses()">
           <span class="font-medium">{{ currentPage() }}</span>
-          <span class="text-muted">of</span>
+          <span>of</span>
           <span class="font-medium">{{ computedTotalPages() }}</span>
         </div>
       }
@@ -141,6 +165,11 @@ export class Paginator {
    * When provided with pageSize, totalPages will be calculated automatically.
    */
   readonly totalItems = input.required<number>();
+
+  /**
+   * Alignment of the paginator within its container.
+   */
+  readonly align = input<'start' | 'center' | 'end'>('start');
 
   /**
    * Whether to show first and last page buttons.
@@ -202,22 +231,14 @@ export class Paginator {
    * Event emitted when the page changes.
    * Emits the new page number (1-based index).
    */
-  readonly pageChange = output<number>();
-
-  /**
-   * Event emitted when the page size changes.
-   * Emits the new page size value.
-   */
-  readonly pageSizeChange = output<number>();
-
-  protected readonly pageSizeSignal = signal<number | null>(null);
+  readonly page = output<PageEvent>();
 
   /**
    * Computed total pages - either from direct input or calculated from totalItems/pageSize
    */
   protected readonly computedTotalPages = computed(() => {
     const items = this.totalItems();
-    const size = this.pageSizeSignal() ?? this.pageSize();
+    const size = this.calculatedPageSize();
 
     if (items !== undefined && size !== undefined && size > 0) {
       return Math.ceil(items / size);
@@ -226,15 +247,10 @@ export class Paginator {
     return 1; // Default to 1 page if nothing is configured
   });
 
-  constructor() {
-    // Initialize the signal from the input
-    effect(() => {
-      const initialSize = this.pageSize();
-      if (initialSize !== undefined && this.pageSizeSignal() === null) {
-        this.pageSizeSignal.set(initialSize);
-      }
-    });
-  }
+  protected readonly calculatedPageSize = linkedSignal({
+    source: this.pageSize,
+    computation: size => size,
+  });
 
   protected readonly isFirstPage = computed(
     () => this.currentPage() <= 1 || this.disabled()
@@ -243,6 +259,23 @@ export class Paginator {
   protected readonly isLastPage = computed(
     () => this.currentPage() >= this.computedTotalPages() || this.disabled()
   );
+
+  protected readonly rangeLabel = computed(() => {
+    if (this.totalItems() == 0 || this.calculatedPageSize() == 0) {
+      return `0 of ${this.totalItems()}`;
+    }
+
+    const length = Math.max(this.totalItems(), 0);
+    const startIndex = (this.currentPage() - 1) * this.calculatedPageSize();
+
+    // If the start index exceeds the list length, do not try and fix the end index to the end.
+    const endIndex =
+      startIndex < length
+        ? Math.min(startIndex + this.calculatedPageSize(), length)
+        : startIndex + this.calculatedPageSize();
+
+    return `${startIndex + 1} - ${endIndex} of ${length}`;
+  });
 
   protected readonly buttonSize = computed(() => {
     const sizeMap = {
@@ -255,6 +288,17 @@ export class Paginator {
 
   protected readonly containerClasses = computed(() => {
     const classes = ['flex', 'items-center', 'gap-2'];
+    switch (this.align()) {
+      case 'start':
+        classes.push('justify-start');
+        break;
+      case 'center':
+        classes.push('justify-center');
+        break;
+      case 'end':
+        classes.push('justify-end');
+        break;
+    }
     return classes.join(' ');
   });
 
@@ -355,41 +399,71 @@ export class Paginator {
     return pages;
   });
 
-  protected goToFirstPage(): void {
+  goToFirstPage(): void {
     if (!this.isFirstPage()) {
-      this.pageChange.emit(1);
+      this.page.emit({
+        pageIndex: 1,
+        length: this.totalItems(),
+        pageSize: this.calculatedPageSize(),
+        previousPageIndex: this.currentPage(),
+      });
     }
   }
 
-  protected goToPreviousPage(): void {
+  goToPreviousPage(): void {
     if (!this.isFirstPage()) {
-      this.pageChange.emit(this.currentPage() - 1);
+      this.page.emit({
+        pageIndex: this.currentPage() - 1,
+        length: this.totalItems(),
+        pageSize: this.calculatedPageSize(),
+        previousPageIndex: this.currentPage(),
+      });
     }
   }
 
-  protected goToNextPage(): void {
+  goToNextPage(): void {
     if (!this.isLastPage()) {
-      this.pageChange.emit(this.currentPage() + 1);
+      this.page.emit({
+        pageIndex: this.currentPage() + 1,
+        length: this.totalItems(),
+        pageSize: this.calculatedPageSize(),
+        previousPageIndex: this.currentPage(),
+      });
     }
   }
 
-  protected goToLastPage(): void {
+  goToLastPage(): void {
     if (!this.isLastPage()) {
-      this.pageChange.emit(this.computedTotalPages());
+      this.page.emit({
+        pageIndex: this.computedTotalPages(),
+        length: this.totalItems(),
+        pageSize: this.calculatedPageSize(),
+        previousPageIndex: this.currentPage(),
+      });
     }
   }
 
-  protected goToPage(page: number): void {
+  goToPage(page: number): void {
     if (page >= 1 && page <= this.computedTotalPages() && !this.disabled()) {
-      this.pageChange.emit(page);
+      this.page.emit({
+        pageIndex: page,
+        length: this.totalItems(),
+        pageSize: this.calculatedPageSize(),
+        previousPageIndex: this.currentPage(),
+      });
     }
   }
 
   protected onPageSizeSelectChange(event: Event): void {
     const select = event.target as HTMLSelectElement;
     const newSize = Number(select.value);
-    this.pageSizeSignal.set(newSize);
-    this.pageSizeChange.emit(newSize);
+    this.calculatedPageSize.set(newSize);
+    this.page.emit({
+      pageIndex: 1,
+      length: this.totalItems(),
+      pageSize: newSize,
+      previousPageIndex: this.currentPage(),
+    });
   }
 
   protected isCurrentPage(page: string): boolean {

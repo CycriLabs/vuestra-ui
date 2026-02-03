@@ -18,7 +18,7 @@ import { DemoComponents } from '../../../../components/demo-components';
         <eamx-paginator
           [currentPage]="basicPage()"
           [totalItems]="100"
-          (pageChange)="basicPage.set($event)"
+          (page)="basicPage.set($event.pageIndex)"
         />
       </demo-section>
 
@@ -30,7 +30,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           [currentPage]="firstLastPage()"
           [showFirstLastButtons]="true"
           [totalItems]="100"
-          (pageChange)="firstLastPage.set($event)"
+          (page)="firstLastPage.set($event.pageIndex)"
         />
       </demo-section>
 
@@ -39,7 +39,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           [currentPage]="pageNumbersPage()"
           [showPageNumbers]="true"
           [totalItems]="100"
-          (pageChange)="pageNumbersPage.set($event)"
+          (page)="pageNumbersPage.set($event.pageIndex)"
         />
       </demo-section>
 
@@ -52,7 +52,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           [showFirstLastButtons]="true"
           [showPageNumbers]="true"
           [totalItems]="100"
-          (pageChange)="manyPagesPage.set($event)"
+          (page)="manyPagesPage.set($event.pageIndex)"
         />
       </demo-section>
 
@@ -61,7 +61,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           [currentPage]="simplePage()"
           [simpleMode]="true"
           [totalItems]="100"
-          (pageChange)="simplePage.set($event)"
+          (page)="simplePage.set($event.pageIndex)"
         />
       </demo-section>
 
@@ -78,8 +78,7 @@ import { DemoComponents } from '../../../../components/demo-components';
             [showFirstLastButtons]="true"
             [showPageSizeSelector]="true"
             [totalItems]="100"
-            (pageChange)="pageSizePage.set($event)"
-            (pageSizeChange)="currentPageSize.set($event)"
+            (page)="pageSizePage.set($event.pageIndex)"
           />
         </div>
       </demo-section>
@@ -103,8 +102,10 @@ import { DemoComponents } from '../../../../components/demo-components';
             [showPageNumbers]="true"
             [showPageSizeSelector]="true"
             [totalItems]="250"
-            (pageChange)="itemsPage.set($event)"
-            (pageSizeChange)="itemsPageSize.set($event)"
+            (page)="
+              itemsPage.set($event.pageIndex);
+              itemsPageSize.set($event.pageSize)
+            "
           />
         </div>
       </demo-section>
@@ -119,8 +120,10 @@ import { DemoComponents } from '../../../../components/demo-components';
           [showPageNumbers]="true"
           [showPageSizeSelector]="true"
           [totalItems]="100"
-          (pageChange)="fullFeaturedPage.set($event)"
-          (pageSizeChange)="fullPageSize.set($event)"
+          (page)="
+            fullFeaturedPage.set($event.pageIndex);
+            fullPageSize.set($event.pageSize)
+          "
         />
       </demo-section>
 
@@ -133,7 +136,7 @@ import { DemoComponents } from '../../../../components/demo-components';
               [currentPage]="smallPage()"
               [showPageNumbers]="true"
               [totalItems]="100"
-              (pageChange)="smallPage.set($event)"
+              (page)="smallPage.set($event.pageIndex)"
             />
           </div>
           <div class="flex flex-col gap-2">
@@ -143,7 +146,7 @@ import { DemoComponents } from '../../../../components/demo-components';
               [currentPage]="mediumPage()"
               [showPageNumbers]="true"
               [totalItems]="100"
-              (pageChange)="mediumPage.set($event)"
+              (page)="mediumPage.set($event.pageIndex)"
             />
           </div>
           <div class="flex flex-col gap-2">
@@ -153,7 +156,42 @@ import { DemoComponents } from '../../../../components/demo-components';
               [currentPage]="largePage()"
               [showPageNumbers]="true"
               [totalItems]="100"
-              (pageChange)="largePage.set($event)"
+              (page)="largePage.set($event.pageIndex)"
+            />
+          </div>
+        </div>
+      </demo-section>
+
+      <demo-section id="alignments" title="Alignments">
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-col gap-2">
+            <span class="text-sm font-medium">Start</span>
+            <eamx-paginator
+              align="start"
+              [currentPage]="smallPage()"
+              [showPageNumbers]="true"
+              [totalItems]="100"
+              (page)="smallPage.set($event.pageIndex)"
+            />
+          </div>
+          <div class="flex flex-col gap-2">
+            <span class="text-sm font-medium">Center</span>
+            <eamx-paginator
+              align="center"
+              [currentPage]="mediumPage()"
+              [showPageNumbers]="true"
+              [totalItems]="100"
+              (page)="mediumPage.set($event.pageIndex)"
+            />
+          </div>
+          <div class="flex flex-col gap-2">
+            <span class="text-sm font-medium">End</span>
+            <eamx-paginator
+              align="end"
+              [currentPage]="largePage()"
+              [showPageNumbers]="true"
+              [totalItems]="100"
+              (page)="largePage.set($event.pageIndex)"
             />
           </div>
         </div>
@@ -223,6 +261,10 @@ import { DemoComponents } from '../../../../components/demo-components';
             buttons (default: 'm')
           </li>
           <li>
+            <code>align</code>: 'start' | 'center' | 'end' - Alignment of the
+            paginator within its container (default: 'start')
+          </li>
+          <li>
             <code>disabled</code>: boolean - Whether the paginator is disabled
             (default: false)
           </li>
@@ -231,12 +273,8 @@ import { DemoComponents } from '../../../../components/demo-components';
         <h3>Outputs</h3>
         <ul>
           <li>
-            <code>pageChange</code>: number - Event emitted when the page
-            changes. Emits the new page number (1-based index)
-          </li>
-          <li>
-            <code>pageSizeChange</code>: number - Event emitted when the page
-            size changes. Emits the new page size value
+            <code>page</code>: number - Event emitted when the page changes.
+            Emits the new page number (1-based index)
           </li>
         </ul>
 
@@ -299,7 +337,7 @@ export class PaginatorDocs {
   readonly pageSizePage = signal(1);
   readonly currentPageSize = signal(25);
   readonly itemsPage = signal(1);
-  readonly itemsPageSize = signal(25);
+  readonly itemsPageSize = signal(50);
   readonly fullFeaturedPage = signal(1);
   readonly fullPageSize = signal(10);
   readonly smallPage = signal(1);
