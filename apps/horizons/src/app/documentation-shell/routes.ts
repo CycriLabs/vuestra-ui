@@ -239,6 +239,18 @@ export const componentRoutes: DataRoutes = [
       description: 'Multi-line text input component.',
     },
   },
+  {
+    path: 'typography',
+    loadComponent: () =>
+      import('./documentation/components/typography-docs').then(
+        m => m.TypographyDocs
+      ),
+    title: 'Typography',
+    data: {
+      description:
+        'Set of typography classes to style text elements consistently.',
+    },
+  },
 ];
 
 export const chartRoutes: DataRoutes = [
@@ -266,35 +278,52 @@ export const chartRoutes: DataRoutes = [
   },
 ];
 
+export const generalRoutes: DataRoutes = [
+  {
+    path: 'getting-started',
+    loadComponent: () =>
+      import('./documentation/getting-started').then(m => m.GettingStarted),
+    title: 'Getting Started',
+  },
+  {
+    path: 'components',
+    loadComponent: () =>
+      import('./documentation/components-overview').then(
+        m => m.ComponentsOverview
+      ),
+    title: 'Components Overview',
+  },
+  {
+    path: 'api',
+    loadComponent: () =>
+      import('./documentation/api-reference').then(m => m.ApiReference),
+    title: 'API Reference',
+  },
+  {
+    path: 'guides',
+    loadComponent: () => import('./documentation/guides').then(m => m.Guides),
+    title: 'Guides',
+  },
+  {
+    path: 'changelog',
+    loadComponent: () =>
+      import('./documentation/changelog').then(m => m.Changelog),
+    title: 'Changelog',
+  },
+  {
+    path: 'contributing',
+    loadComponent: () =>
+      import('./documentation/contributing').then(m => m.Contributing),
+    title: 'Contributing',
+  },
+];
+
 export const routes = [
   {
     path: '',
     loadComponent: () =>
       import('./documentation-shell').then(m => m.DocumentationShell),
     title: 'Documentation',
-    children: [
-      {
-        path: 'components',
-        loadComponent: () =>
-          import('./documentation/components-overview').then(
-            m => m.ComponentsOverview
-          ),
-        title: 'Components Overview',
-      },
-      {
-        path: 'getting-started',
-        loadComponent: () =>
-          import('./documentation/getting-started').then(m => m.GettingStarted),
-        title: 'Getting Started',
-      },
-      {
-        path: 'typography',
-        loadComponent: () =>
-          import('./documentation/typography-docs').then(m => m.TypographyDocs),
-        title: 'Typography',
-      },
-      ...componentRoutes,
-      ...chartRoutes,
-    ],
+    children: [...generalRoutes, ...componentRoutes, ...chartRoutes],
   },
 ] as DataRoutes;
