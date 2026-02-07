@@ -45,5 +45,5 @@
   "vitest.maximumConfigs": 1000,
   "vitest.experimentalStaticAstCollect": true,
   "vitest.cliArguments": "--max-old-space-size=32768",
-  "tailwindCSS.classFunctions": ["cva", "cx"]
+  "tailwindCSS.classFunctions": ["cva", "cx", "signal"]
 }
