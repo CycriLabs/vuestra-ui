@@ -3,5 +3,5 @@
   "trailingComma": "es5",
   "arrowParens": "avoid",
   "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwindFunctions": ["cva"]
+  "tailwindFunctions": ["cva", "signal"]
 }

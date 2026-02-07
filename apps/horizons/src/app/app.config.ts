@@ -9,6 +9,7 @@ import {
   withEventReplay,
 } from '@angular/platform-browser';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideLogging } from '@eam-js/core/logging';
 import { enUS } from 'date-fns/locale/en-US';
 import { appRoutes } from './app.routes';
 
@@ -17,6 +18,7 @@ export const appConfig: ApplicationConfig = {
     provideClientHydration(withEventReplay()),
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
+    provideLogging(),
     provideRouter(
       appRoutes,
       withInMemoryScrolling({

@@ -63,6 +63,15 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'dialog',
+    loadComponent: () =>
+      import('./documentation/components/dialog-docs').then(m => m.DialogDocs),
+    title: 'Dialog',
+    data: {
+      description: 'Display modal dialogs to the user.',
+    },
+  },
+  {
     path: 'divider',
     loadComponent: () =>
       import('./documentation/components/divider-docs').then(
