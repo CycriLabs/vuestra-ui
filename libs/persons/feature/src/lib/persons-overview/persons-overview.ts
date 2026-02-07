@@ -5,12 +5,11 @@ import {
   inject,
 } from '@angular/core';
 import { MatDialogModule } from '@angular/material/dialog';
-import { PageEvent } from '@angular/material/paginator';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
-import { Paginator } from '@eam-js/components/paginator';
+import { PageEvent, Paginator } from '@eam-js/components/paginator';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PersonsOverviewStore } from './persons-overview-store';
 

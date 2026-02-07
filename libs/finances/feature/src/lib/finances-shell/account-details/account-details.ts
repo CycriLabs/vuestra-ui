@@ -8,12 +8,12 @@ import {
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { PageEvent } from '@angular/material/paginator';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
+import { PageEvent } from '@eam-js/components/paginator';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
 import { SidePanel, SidePanelHeadless } from '@eam-js/components/side-panel';
 import { TranslocoDirective } from '@eam-js/core/i18n';
