@@ -1,6 +1,5 @@
 {
   "recommendations": [
-    "nrwl.angular-console",
     "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
     "k--kato.intellij-idea-keybindings",
