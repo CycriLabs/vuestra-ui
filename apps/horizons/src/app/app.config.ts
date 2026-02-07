@@ -1,5 +1,6 @@
 import {
   ApplicationConfig,
+  isDevMode,
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
@@ -9,6 +10,7 @@ import {
   withEventReplay,
 } from '@angular/platform-browser';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
 import { provideLogging } from '@eam-js/core/logging';
 import { enUS } from 'date-fns/locale/en-US';
 import { appRoutes } from './app.routes';
@@ -19,6 +21,15 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideLogging(),
+    provideI18n({
+      config: {
+        availableLangs: ['en-US'],
+        defaultLang: 'en-US',
+        reRenderOnLangChange: true,
+        prodMode: !isDevMode(),
+      },
+      loader: I18nLoader,
+    }),
     provideRouter(
       appRoutes,
       withInMemoryScrolling({

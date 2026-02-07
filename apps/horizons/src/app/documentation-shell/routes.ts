@@ -63,6 +63,17 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'confirmation-dialog',
+    loadComponent: () =>
+      import('./documentation/components/confirmation-dialog-docs').then(
+        m => m.ConfirmationDialogDocs
+      ),
+    title: 'Confirmation Dialog',
+    data: {
+      description: 'Display confirmation dialogs to the user.',
+    },
+  },
+  {
     path: 'dialog',
     loadComponent: () =>
       import('./documentation/components/dialog-docs').then(m => m.DialogDocs),
