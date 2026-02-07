@@ -5,8 +5,8 @@ import {
   signal,
 } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
+import { DialogImports, DialogRef } from '@eam-js/components/dialog';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
@@ -28,10 +28,10 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
   selector: 'create-project-dialog',
   imports: [
     FormField,
-    MatDialogModule,
     TranslocoDirective,
     ApiErrorBox,
     Button,
+    DialogImports,
     FormFieldImports,
     Icon,
     LoadingButtonDirective,
@@ -44,9 +44,9 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
       *transloco="let t; prefix: 'projects.createProjectDialog'"
       (submit)="onCreate($event)"
     >
-      <div mat-dialog-title>{{ t('dialogTitle') }}</div>
+      <div eamx-dialog-title>{{ t('dialogTitle') }}</div>
 
-      <div mat-dialog-content>
+      <div eamx-dialog-content>
         <div class="flex flex-col gap-2 pt-2">
           @if (error(); as error) {
             <eamx-api-error-box [mutation]="mutation" />
@@ -85,7 +85,7 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
         </div>
       </div>
 
-      <div mat-dialog-actions>
+      <div eamx-dialog-actions>
         <button
           eamx-button
           tabIndex="-1"
@@ -106,7 +106,7 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateProjectDialog {
-  private readonly dialogRef = inject(MatDialogRef);
+  private readonly dialogRef = inject(DialogRef);
   private readonly projectsRepository = inject(ProjectsRepository);
 
   protected readonly model = signal({

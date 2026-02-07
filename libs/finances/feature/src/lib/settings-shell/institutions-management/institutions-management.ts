@@ -4,10 +4,10 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Avatar } from '@eam-js/components/avatar';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
+import { Dialog } from '@eam-js/components/dialog';
 import { Divider } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
@@ -26,7 +26,6 @@ import { InstitutionsStore } from './institutions.store';
 @Component({
   selector: 'institutions-management',
   imports: [
-    MatDialogModule,
     TranslocoDirective,
     Avatar,
     Button,
@@ -117,7 +116,7 @@ import { InstitutionsStore } from './institutions.store';
 })
 export class InstitutionsManagement {
   private readonly store = inject(InstitutionsStore);
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
 
   protected readonly query = this.store.institutions;
   protected readonly entities = this.store.entities;
@@ -134,11 +133,8 @@ export class InstitutionsManagement {
 
   onCreate() {
     this.dialogService
-      .open<CreateInstitutionDialog, CreateInstitutionDialogData, boolean>(
-        CreateInstitutionDialog
-      )
-      .afterClosed()
-      .pipe(truthy())
+      .open<boolean, CreateInstitutionDialogData>(CreateInstitutionDialog)
+      .closed.pipe(truthy())
       .subscribe(() => this.store.reload());
   }
 
@@ -152,14 +148,10 @@ export class InstitutionsManagement {
 
   onModify(entity: InstitutionDto) {
     this.dialogService
-      .open<CreateInstitutionDialog, CreateInstitutionDialogData, boolean>(
-        CreateInstitutionDialog,
-        {
-          data: { entity },
-        }
-      )
-      .afterClosed()
-      .subscribe(result => {
+      .open<boolean, CreateInstitutionDialogData>(CreateInstitutionDialog, {
+        data: { entity },
+      })
+      .closed.subscribe(result => {
         this.store.deselectEntity();
         if (result) {
           this.store.reload();

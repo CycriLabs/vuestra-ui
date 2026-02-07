@@ -1,6 +1,6 @@
 import { inject, Injector } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { Dialog } from '@eam-js/components/dialog';
 import { composeMixins, Pagination } from '@eam-js/core/data-access';
 import { injectMutation, injectQuery } from '@eam-js/core/http';
 import { ProjectDto } from '@eam-js/projects/api';
@@ -12,7 +12,7 @@ import { CreateProjectDialog } from '../dialogs/create-project-dialog';
 export class ProjectsOverviewStore extends composeMixins(Pagination) {
   private readonly injector = inject(Injector);
   private readonly confirmationService = inject(ConfirmationService);
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
   private readonly projectsRepository = inject(ProjectsRepository);
 
   readonly searchValue = linkedQueryParam<string>('searchValue', {
@@ -40,7 +40,7 @@ export class ProjectsOverviewStore extends composeMixins(Pagination) {
       return;
     }
 
-    this.dialogService.open<CreateProjectDialog>(CreateProjectDialog, {
+    this.dialogService.open(CreateProjectDialog, {
       injector: this.injector,
     });
   }

@@ -1,5 +1,5 @@
 import { computed, inject, Injector } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { Dialog } from '@eam-js/components/dialog';
 import { composeMixins, Pagination } from '@eam-js/core/data-access';
 import {
   injectMutation,
@@ -11,7 +11,7 @@ import { CreatePersonDialog } from '../dialogs/create-person-dialog';
 
 export class PersonsOverviewStore extends composeMixins(Pagination) {
   private readonly injector = inject(Injector);
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
   private readonly repository = inject(PersonsRepository);
 
   private readonly criteria = computed(() => ({
@@ -33,7 +33,7 @@ export class PersonsOverviewStore extends composeMixins(Pagination) {
       return;
     }
 
-    this.dialogService.open<CreatePersonDialog>(CreatePersonDialog, {
+    this.dialogService.open(CreatePersonDialog, {
       injector: this.injector,
     });
   }

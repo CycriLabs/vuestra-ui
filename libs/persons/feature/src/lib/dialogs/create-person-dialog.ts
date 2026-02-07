@@ -6,12 +6,12 @@ import {
   signal,
 } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
+import {
+  DIALOG_DATA,
+  DialogImports,
+  DialogRef,
+} from '@eam-js/components/dialog';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
@@ -35,10 +35,10 @@ export interface CreatePersonDialogData {
   selector: 'create-person-dialog',
   imports: [
     FormField,
-    MatDialogModule,
     TranslocoDirective,
     ApiErrorBox,
     Button,
+    DialogImports,
     FormFieldImports,
     Icon,
     Input,
@@ -50,11 +50,11 @@ export interface CreatePersonDialogData {
       *transloco="let t; prefix: 'persons.createPersonDialog'"
       (submit)="onCreate($event)"
     >
-      <div mat-dialog-title>
+      <div eamx-dialog-title>
         {{ t(mode() === 'CREATE' ? 'createTitle' : 'editTitle') }}
       </div>
 
-      <div mat-dialog-content>
+      <div eamx-dialog-content>
         <div class="flex flex-col gap-2 pt-2">
           @if (error(); as error) {
             <eamx-api-error-box [mutation]="mutation" />
@@ -95,7 +95,7 @@ export interface CreatePersonDialogData {
         </div>
       </div>
 
-      <div mat-dialog-actions>
+      <div eamx-dialog-actions>
         <button
           eamxButton
           tabindex="-1"
@@ -116,8 +116,8 @@ export interface CreatePersonDialogData {
 })
 export class CreatePersonDialog {
   private readonly store = inject(PersonsOverviewStore);
-  private readonly dialogRef = inject(MatDialogRef);
-  private readonly data = inject<CreatePersonDialogData>(MAT_DIALOG_DATA);
+  private readonly dialogRef = inject(DialogRef);
+  private readonly data = inject<CreatePersonDialogData>(DIALOG_DATA);
 
   protected readonly model = signal({
     personType: 'NATURAL' as PersonType,

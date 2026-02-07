@@ -4,7 +4,6 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { MatDialogModule } from '@angular/material/dialog';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
@@ -17,7 +16,6 @@ import { PersonsOverviewStore } from './persons-overview-store';
   selector: 'persons-overview',
   imports: [
     RouterLink,
-    MatDialogModule,
     TranslocoDirective,
     Button,
     Icon,

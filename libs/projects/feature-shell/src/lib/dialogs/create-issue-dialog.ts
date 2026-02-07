@@ -5,17 +5,17 @@ import {
   signal,
 } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
 import { Checkbox } from '@eam-js/components/checkbox';
 import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
+import {
+  DIALOG_DATA,
+  DialogImports,
+  DialogRef,
+} from '@eam-js/components/dialog';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
@@ -53,12 +53,12 @@ export interface CreateIssueDialogData {
   selector: 'create-issue-dialog',
   imports: [
     FormField,
-    MatDialogModule,
     TranslocoDirective,
     ApiErrorBox,
     Button,
     Checkbox,
     CollectionSelectComponent,
+    DialogImports,
     FormFieldImports,
     Icon,
     Input,
@@ -71,9 +71,9 @@ export interface CreateIssueDialogData {
       *transloco="let t; prefix: 'projects.createIssueDialog'"
       (submit)="onCreate($event)"
     >
-      <div mat-dialog-title>{{ t('dialogTitle') }}</div>
+      <div eamx-dialog-title>{{ t('dialogTitle') }}</div>
 
-      <div mat-dialog-content>
+      <div eamx-dialog-content>
         <div class="flex flex-col gap-2 pt-2">
           @if (error(); as error) {
             <eamx-api-error-box [mutation]="mutation" />
@@ -116,7 +116,7 @@ export interface CreateIssueDialogData {
         </div>
       </div>
 
-      <div mat-dialog-actions>
+      <div eamx-dialog-actions>
         <div class="flex items-center gap-2">
           <eamx-checkbox id="more" [(checked)]="checked" />
           <label eamxLabel for="more">
@@ -148,8 +148,8 @@ export interface CreateIssueDialogData {
 })
 export class CreateIssueDialog {
   private readonly store = inject(ProjectsRepository);
-  private readonly dialogRef = inject(MatDialogRef);
-  private readonly data = inject<CreateIssueDialogData>(MAT_DIALOG_DATA);
+  private readonly dialogRef = inject(DialogRef);
+  private readonly data = inject<CreateIssueDialogData>(DIALOG_DATA);
 
   protected readonly model = signal({ ...initialModel });
 

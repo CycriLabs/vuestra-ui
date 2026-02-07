@@ -4,10 +4,10 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Avatar } from '@eam-js/components/avatar';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
+import { Dialog } from '@eam-js/components/dialog';
 import { Divider } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
@@ -28,7 +28,6 @@ import {
   selector: 'portfolio-management',
   imports: [
     TranslocoDirective,
-    MatDialogModule,
     ApiErrorBox,
     Avatar,
     Button,
@@ -129,7 +128,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PortfolioManagement {
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
   private readonly store = inject(AccountsStore);
 
   protected readonly query = this.store.accountsQuery;
@@ -146,9 +145,8 @@ export class PortfolioManagement {
 
   onCreate() {
     this.dialogService
-      .open<CreateAccountDialog, void, boolean>(CreateAccountDialog)
-      .afterClosed()
-      .pipe(truthy())
+      .open<boolean, void>(CreateAccountDialog)
+      .closed.pipe(truthy())
       .subscribe(() => this.store.reload());
   }
 
@@ -162,14 +160,10 @@ export class PortfolioManagement {
 
   onModify(entity: AccountDto) {
     this.dialogService
-      .open<CreateAccountDialog, CreateAccountDialogData, boolean>(
-        CreateAccountDialog,
-        {
-          data: { entity },
-        }
-      )
-      .afterClosed()
-      .subscribe(result => {
+      .open<boolean, CreateAccountDialogData>(CreateAccountDialog, {
+        data: { entity },
+      })
+      .closed.subscribe(result => {
         this.store.deselectEntity();
         if (result) {
           this.store.reload();

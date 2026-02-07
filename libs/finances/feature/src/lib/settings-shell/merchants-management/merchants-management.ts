@@ -4,10 +4,10 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Avatar } from '@eam-js/components/avatar';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
+import { Dialog } from '@eam-js/components/dialog';
 import { Divider } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
@@ -26,7 +26,6 @@ import { MerchantsStore } from './merchants.store';
 @Component({
   selector: 'merchants-management',
   imports: [
-    MatDialogModule,
     TranslocoDirective,
     Avatar,
     Button,
@@ -117,7 +116,7 @@ import { MerchantsStore } from './merchants.store';
 })
 export class MerchantsManagement {
   private readonly store = inject(MerchantsStore);
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
 
   protected readonly query = this.store.merchants;
   protected readonly entities = this.store.entities;
@@ -134,11 +133,8 @@ export class MerchantsManagement {
 
   onCreate() {
     this.dialogService
-      .open<CreateMerchantDialog, CreateMerchantDialogData, boolean>(
-        CreateMerchantDialog
-      )
-      .afterClosed()
-      .pipe(truthy())
+      .open<boolean, CreateMerchantDialogData>(CreateMerchantDialog)
+      .closed.pipe(truthy())
       .subscribe(() => this.store.reload());
   }
 
@@ -152,14 +148,10 @@ export class MerchantsManagement {
 
   onModify(entity: MerchantDto) {
     this.dialogService
-      .open<CreateMerchantDialog, CreateMerchantDialogData, boolean>(
-        CreateMerchantDialog,
-        {
-          data: { entity },
-        }
-      )
-      .afterClosed()
-      .subscribe(result => {
+      .open<boolean, CreateMerchantDialogData>(CreateMerchantDialog, {
+        data: { entity },
+      })
+      .closed.subscribe(result => {
         this.store.deselectEntity();
         if (result) {
           this.store.reload();

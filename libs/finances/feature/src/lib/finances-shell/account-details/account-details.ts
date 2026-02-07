@@ -7,10 +7,10 @@ import {
   signal,
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
+import { Dialog } from '@eam-js/components/dialog';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
 import { PageEvent } from '@eam-js/components/paginator';
@@ -42,7 +42,6 @@ import { AccountDetailsStore } from './account-details.store';
   selector: 'account-details',
   imports: [
     TranslocoDirective,
-    MatDialogModule,
     CardImports,
     ChartComponent,
     Button,
@@ -136,7 +135,7 @@ import { AccountDetailsStore } from './account-details.store';
   providers: [AccountDetailsStore],
 })
 export class AccountDetails {
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
   private readonly accountsStore = inject(AccountsStore);
   private readonly store = inject(AccountDetailsStore);
   private readonly service = inject(AccountBalancesApiService);
@@ -194,28 +193,22 @@ export class AccountDetails {
 
   addTransaction() {
     this.dialogService
-      .open<CreateTransactionDialog, CreateTransactionDialogData, boolean>(
-        CreateTransactionDialog,
-        {
-          data: { entity: this.entity() },
-        }
-      )
-      .afterClosed()
-      .pipe(truthy())
+      .open<boolean, CreateTransactionDialogData>(CreateTransactionDialog, {
+        data: { entity: this.entity() },
+      })
+      .closed.pipe(truthy())
       .subscribe(() => this.refresh());
   }
 
   addReceipt() {
     this.dialogService
-      .open<
+      .open<boolean, CreateReceiptTransactionDialogData>(
         CreateReceiptTransactionDialog,
-        CreateReceiptTransactionDialogData,
-        boolean
-      >(CreateReceiptTransactionDialog, {
-        data: { entity: this.entity() },
-      })
-      .afterClosed()
-      .pipe(truthy())
+        {
+          data: { entity: this.entity() },
+        }
+      )
+      .closed.pipe(truthy())
       .subscribe(() => this.refresh());
   }
 

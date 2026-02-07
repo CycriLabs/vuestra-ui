@@ -4,12 +4,12 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
+import {
+  DIALOG_DATA,
+  DialogImports,
+  DialogRef,
+} from '@eam-js/components/dialog';
 import { FileUpload } from '@eam-js/components/file-upload';
 import { createPayload } from '@eam-js/core/processes';
 import { AccountDto, TransactionDto } from '@eam-js/finances/api';
@@ -22,16 +22,16 @@ export interface AttachReceiptDialogData {
 
 @Component({
   selector: 'attach-receipt-dialog',
-  imports: [MatDialogModule, Button, FileUpload],
+  imports: [Button, DialogImports, FileUpload],
   template: `
-    <div mat-dialog-title>Attach a receipt</div>
+    <div eamx-dialog-title>Attach a receipt</div>
 
-    <div mat-dialog-content>
+    <div eamx-dialog-content>
       <div class="py-2"></div>
 
       <eamx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
 
-      <div class="flex justify-end gap-2">
+      <div eamx-dialog-actions>
         <button
           eamx-button
           type="button"
@@ -48,9 +48,8 @@ export interface AttachReceiptDialogData {
 })
 export class AttachReceiptDialog {
   private readonly service = inject(AccountTransactionsApiService);
-  private readonly dialogRef =
-    inject<MatDialogRef<AttachReceiptDialog, boolean>>(MatDialogRef);
-  private readonly data = inject<AttachReceiptDialogData>(MAT_DIALOG_DATA);
+  private readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
+  private readonly data = inject<AttachReceiptDialogData>(DIALOG_DATA);
 
   private readonly file = signal<File | null>(null);
 

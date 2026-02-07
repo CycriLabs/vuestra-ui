@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatDialogModule } from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
 import {
   DataGridBuilderService,
@@ -22,7 +21,6 @@ import { IssuesOverviewStore } from './issues-overview-store';
 @Component({
   selector: 'issues-overview',
   imports: [
-    MatDialogModule,
     TranslocoDirective,
     Button,
     DataGridComponent,
@@ -176,16 +174,13 @@ export class IssuesOverview {
       return true;
     }
 
-    ref
-      .afterClosed()
-      .pipe(defined())
-      .subscribe({
-        next: () => {
-          if (this.gridApi) {
-            this.gridApi.purgeInfiniteCache();
-          }
-        },
-      });
+    ref.closed.pipe(defined()).subscribe({
+      next: () => {
+        if (this.gridApi) {
+          this.gridApi.purgeInfiniteCache();
+        }
+      },
+    });
     return false;
   }
 

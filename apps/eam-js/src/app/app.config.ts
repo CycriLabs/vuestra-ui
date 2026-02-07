@@ -10,6 +10,7 @@ import {
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { provideRouter, TitleStrategy } from '@angular/router';
+import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@eam-js/components/dialog';
 import { provideToast } from '@eam-js/components/toast';
 import { provideAuth } from '@eam-js/core/auth';
 import { AppTitleStrategy, provideCore } from '@eam-js/core/common';
@@ -80,5 +81,6 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
         usePopover: false,
       },
     },
+    DEFAULT_DIALOG_CONFIG_PROVIDER,
   ]);
 }

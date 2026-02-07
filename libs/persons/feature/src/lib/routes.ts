@@ -1,8 +1,4 @@
-import {
-  MAT_DIALOG_DEFAULT_OPTIONS,
-  type AutoFocusTarget,
-  type MatDialogConfig,
-} from '@angular/material/dialog';
+import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@eam-js/components/dialog';
 import { DataRoutes } from '@eam-js/core/common';
 import { provideI18nFeatureScope } from '@eam-js/core/i18n';
 import { PersonsShell } from './persons-shell';
@@ -14,15 +10,7 @@ export const routes = [
     path: '',
     component: PersonsShell,
     providers: [
-      {
-        provide: MAT_DIALOG_DEFAULT_OPTIONS,
-        useValue: {
-          width: '800px',
-          maxWidth: '800px',
-          disableClose: true,
-          autoFocus: 'first-tabbable' satisfies AutoFocusTarget,
-        } satisfies MatDialogConfig,
-      },
+      DEFAULT_DIALOG_CONFIG_PROVIDER,
       provideI18nFeatureScope(
         'persons',
         lang => import(`../i18n/${lang}.json`)

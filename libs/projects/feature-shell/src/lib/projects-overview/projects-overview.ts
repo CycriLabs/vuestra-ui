@@ -5,7 +5,6 @@ import {
   inject,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MatDialogModule } from '@angular/material/dialog';
 import { AutofocusDirective } from '@eam-js/components/autofocus';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
@@ -26,7 +25,6 @@ import { ProjectsOverviewStore } from './projects-overview-store';
   selector: 'project-overview',
   imports: [
     FormsModule,
-    MatDialogModule,
     TranslocoDirective,
     ApiErrorBox,
     AutofocusDirective,

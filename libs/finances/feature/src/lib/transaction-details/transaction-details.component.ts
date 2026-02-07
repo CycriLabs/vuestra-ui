@@ -12,12 +12,12 @@ import {
 import { rxResource } from '@angular/core/rxjs-interop';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentsApiService } from '@eam-js/attachments/data-access';
 import { Badge } from '@eam-js/components/badge';
 import { Button } from '@eam-js/components/button';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { Dialog } from '@eam-js/components/dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
@@ -52,7 +52,6 @@ import { CategoriesStore } from '../categories.store';
     DecimalPipe,
     TranslocoDirective,
     MatDatepickerModule,
-    MatDialogModule,
     Badge,
     Button,
     DateTimeDisplayComponent,
@@ -271,7 +270,7 @@ export class TransactionDetailsComponent {
   readonly closePanel = output<void>();
 
   private readonly sanitizer = inject(DomSanitizer);
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
   private readonly toastService = inject(ToastService);
   private readonly categoriesStore = inject(CategoriesStore);
   private readonly service = inject(AccountTransactionsApiService);
@@ -358,17 +357,13 @@ export class TransactionDetailsComponent {
 
   attachReceipt() {
     this.dialogService
-      .open<AttachReceiptDialog, AttachReceiptDialogData, boolean>(
-        AttachReceiptDialog,
-        {
-          data: {
-            account: this.selectedAccount(),
-            transaction: this.transaction(),
-          },
-        }
-      )
-      .afterClosed()
-      .pipe(truthy())
+      .open<boolean, AttachReceiptDialogData>(AttachReceiptDialog, {
+        data: {
+          account: this.selectedAccount(),
+          transaction: this.transaction(),
+        },
+      })
+      .closed.pipe(truthy())
       .subscribe(() => this.attachments.reload());
   }
 }

@@ -5,16 +5,16 @@ import {
   signal,
 } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
 import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
+import {
+  DIALOG_DATA,
+  DialogImports,
+  DialogRef,
+} from '@eam-js/components/dialog';
 import { FileUpload } from '@eam-js/components/file-upload';
 import { Icon } from '@eam-js/components/icon';
 import { NotificationBox } from '@eam-js/components/notification';
@@ -35,8 +35,8 @@ export interface CreateReceiptTransactionDialogData {
   selector: 'create-receipt-transaction-dialog',
   imports: [
     FormField,
-    MatDialogModule,
     Button,
+    DialogImports,
     CollectionSelectComponent,
     FileUpload,
     Icon,
@@ -44,9 +44,9 @@ export interface CreateReceiptTransactionDialogData {
   ],
   template: `
     <form (submit)="onCreate($event)">
-      <div mat-dialog-title>Add receipt transaction</div>
+      <div eamx-dialog-title>Add receipt transaction</div>
 
-      <div mat-dialog-content>
+      <div eamx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
             <eamx-notification-box type="error">
@@ -70,7 +70,7 @@ export interface CreateReceiptTransactionDialogData {
         </div>
       </div>
 
-      <div mat-dialog-actions>
+      <div eamx-dialog-actions>
         <button
           eamx-button
           type="button"
@@ -91,10 +91,9 @@ export interface CreateReceiptTransactionDialogData {
 export class CreateReceiptTransactionDialog {
   private readonly accountsService = inject(AccountsApiService);
   private readonly service = inject(AccountTransactionsApiService);
-  private readonly dialogRef =
-    inject<MatDialogRef<CreateReceiptTransactionDialog, boolean>>(MatDialogRef);
+  private readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
   private readonly data =
-    inject<CreateReceiptTransactionDialogData>(MAT_DIALOG_DATA);
+    inject<CreateReceiptTransactionDialogData>(DIALOG_DATA);
 
   protected readonly formModel = signal<{
     account: AccountDto | null;

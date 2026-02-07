@@ -14,6 +14,6 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 })
 export class DialogContainer extends CdkDialogContainer {
   readonly hostClasses = signal(
-    'bg-background block rounded-lg border p-4 shadow-lg'
+    'bg-background block w-full rounded-lg border p-4 shadow-lg'
   );
 }

@@ -7,17 +7,17 @@ import {
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
 import { Checkbox } from '@eam-js/components/checkbox';
 import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
+import {
+  DIALOG_DATA,
+  DialogImports,
+  DialogRef,
+} from '@eam-js/components/dialog';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
@@ -65,10 +65,10 @@ export interface CreateTransactionDialogData {
   selector: 'create-transaction-dialog',
   imports: [
     MatDatepickerModule,
-    MatDialogModule,
     Button,
     Checkbox,
     CollectionSelectComponent,
+    DialogImports,
     FormFieldImports,
     Icon,
     Input,
@@ -82,9 +82,9 @@ export interface CreateTransactionDialogData {
   ],
   template: `
     <form (submit)="onCreate($event)">
-      <div mat-dialog-title>Add transaction</div>
+      <div eamx-dialog-title>Add transaction</div>
 
-      <div mat-dialog-content>
+      <div eamx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
             <eamx-notification-box type="error">
@@ -156,7 +156,7 @@ export interface CreateTransactionDialogData {
         </div>
       </div>
 
-      <div mat-dialog-actions>
+      <div eamx-dialog-actions>
         <div class="flex items-center gap-2">
           <eamx-checkbox id="more" [(checked)]="checked" />
           <label eamxLabel for="more"> Create more transactions </label>
@@ -188,9 +188,8 @@ export class CreateTransactionDialog {
   private readonly accountsService = inject(AccountsApiService);
   private readonly categoriesService = inject(CategoriesApiService);
   private readonly service = inject(AccountTransactionsApiService);
-  private readonly dialogRef =
-    inject<MatDialogRef<CreateTransactionDialog, boolean>>(MatDialogRef);
-  private readonly data = inject<CreateTransactionDialogData>(MAT_DIALOG_DATA);
+  private readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
+  private readonly data = inject<CreateTransactionDialogData>(DIALOG_DATA);
 
   protected readonly accountLoader: DataLoader<AccountDto> = params =>
     this.accountsService.read(params);

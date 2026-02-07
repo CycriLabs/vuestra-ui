@@ -4,10 +4,10 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Avatar } from '@eam-js/components/avatar';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
+import { Dialog } from '@eam-js/components/dialog';
 import { Divider } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
@@ -23,7 +23,6 @@ import { TagsStore } from './tags.store';
 @Component({
   selector: 'tags-management',
   imports: [
-    MatDialogModule,
     TranslocoDirective,
     Avatar,
     Button,
@@ -114,7 +113,7 @@ import { TagsStore } from './tags.store';
 })
 export class TagsManagement {
   private readonly store = inject(TagsStore);
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
 
   protected readonly query = this.store.tags;
   protected readonly entities = this.store.entities;
@@ -131,9 +130,8 @@ export class TagsManagement {
 
   onCreate() {
     this.dialogService
-      .open<CreateTagDialog, void, boolean>(CreateTagDialog)
-      .afterClosed()
-      .pipe(truthy())
+      .open<boolean, void>(CreateTagDialog)
+      .closed.pipe(truthy())
       .subscribe(() => this.store.reload());
   }
 
@@ -147,11 +145,10 @@ export class TagsManagement {
 
   onModify(entity: TagDto) {
     this.dialogService
-      .open<CreateTagDialog, CreateTagDialogData, boolean>(CreateTagDialog, {
+      .open<boolean, CreateTagDialogData>(CreateTagDialog, {
         data: { entity },
       })
-      .afterClosed()
-      .subscribe(result => {
+      .closed.subscribe(result => {
         this.store.deselectEntity();
         if (result) {
           this.store.reload();

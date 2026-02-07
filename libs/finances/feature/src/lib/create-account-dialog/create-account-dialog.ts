@@ -6,12 +6,12 @@ import {
   signal,
 } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
+import {
+  DIALOG_DATA,
+  DialogImports,
+  DialogRef,
+} from '@eam-js/components/dialog';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
@@ -36,8 +36,8 @@ export interface CreateAccountDialogData {
   selector: 'create-account-dialog',
   imports: [
     FormField,
-    MatDialogModule,
     Button,
+    DialogImports,
     FormFieldImports,
     Icon,
     Input,
@@ -46,11 +46,11 @@ export interface CreateAccountDialogData {
   ],
   template: `
     <form (submit)="onExecute($event)">
-      <div mat-dialog-title>
+      <div eamx-dialog-title>
         {{ mode() === 'CREATE' ? 'Create new account' : 'Update account' }}
       </div>
 
-      <div mat-dialog-content>
+      <div eamx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
             <eamx-notification-box type="error">
@@ -90,7 +90,7 @@ export interface CreateAccountDialogData {
         </div>
       </div>
 
-      <div mat-dialog-actions>
+      <div eamx-dialog-actions>
         <button
           eamx-button
           type="button"
@@ -110,8 +110,8 @@ export interface CreateAccountDialogData {
 })
 export class CreateAccountDialog {
   private readonly service = inject(AccountsApiService);
-  private readonly dialogRef = inject(MatDialogRef);
-  private readonly data = inject<CreateAccountDialogData>(MAT_DIALOG_DATA);
+  private readonly dialogRef = inject(DialogRef);
+  private readonly data = inject<CreateAccountDialogData>(DIALOG_DATA);
 
   protected readonly model = signal({
     name: '',

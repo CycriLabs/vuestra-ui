@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatDialogModule } from '@angular/material/dialog';
 import { MatTabsModule } from '@angular/material/tabs';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
@@ -18,7 +17,6 @@ import { ViewProjectStore } from './view-project-store';
   selector: 'view-project',
   imports: [
     RouterLink,
-    MatDialogModule,
     MatTabsModule,
     TranslocoDirective,
     HeadingActionsPortalComponent,

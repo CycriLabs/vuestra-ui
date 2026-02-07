@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
+import { Dialog } from '@eam-js/components/dialog';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
 import { NotificationBox } from '@eam-js/components/notification';
@@ -29,7 +29,6 @@ import { TransactionsStore } from './transactions.store';
   selector: 'transactions-overview',
   imports: [
     TranslocoDirective,
-    MatDialogModule,
     Button,
     CardImports,
     Icon,
@@ -110,7 +109,7 @@ import { TransactionsStore } from './transactions.store';
   providers: [TransactionsStore],
 })
 export class TransactionsOverview {
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
   private readonly accountsStore = inject(AccountsStore);
   private readonly store = inject(TransactionsStore);
 
@@ -125,23 +124,17 @@ export class TransactionsOverview {
 
   addTransaction() {
     this.dialogService
-      .open<CreateTransactionDialog, CreateTransactionDialogData, boolean>(
-        CreateTransactionDialog
-      )
-      .afterClosed()
-      .pipe(truthy())
+      .open<boolean, CreateTransactionDialogData>(CreateTransactionDialog)
+      .closed.pipe(truthy())
       .subscribe(() => this.store.reload());
   }
 
   addReceipt() {
     this.dialogService
-      .open<
-        CreateReceiptTransactionDialog,
-        CreateReceiptTransactionDialogData,
-        boolean
-      >(CreateReceiptTransactionDialog)
-      .afterClosed()
-      .pipe(truthy())
+      .open<boolean, CreateReceiptTransactionDialogData>(
+        CreateReceiptTransactionDialog
+      )
+      .closed.pipe(truthy())
       .subscribe(() => this.store.reload());
   }
 

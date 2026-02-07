@@ -10,12 +10,12 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
+import {
+  DIALOG_DATA,
+  DialogImports,
+  DialogRef,
+} from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
@@ -35,8 +35,8 @@ export interface ReplaceCategoryDialogData {
   selector: 'replace-category-dialog',
   imports: [
     ReactiveFormsModule,
-    MatDialogModule,
     Button,
+    DialogImports,
     LoadingButtonDirective,
     Icon,
     NotificationBox,
@@ -45,9 +45,9 @@ export interface ReplaceCategoryDialogData {
   ],
   template: `
     <form [formGroup]="formGroup" (ngSubmit)="onExecute()">
-      <div mat-dialog-title>Replace category</div>
+      <div eamx-dialog-title>Replace category</div>
 
-      <div mat-dialog-content>
+      <div eamx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
             <eamx-notification-box type="error">
@@ -70,7 +70,7 @@ export interface ReplaceCategoryDialogData {
         </div>
       </div>
 
-      <div mat-dialog-actions>
+      <div eamx-dialog-actions>
         <button
           eamx-button
           type="button"
@@ -89,11 +89,12 @@ export interface ReplaceCategoryDialogData {
 })
 export class ReplaceCategoryDialog {
   private readonly service = inject(CategoriesApiService);
-  private readonly dialogRef = inject(MatDialogRef);
-  protected readonly data = inject<ReplaceCategoryDialogData>(MAT_DIALOG_DATA);
+  private readonly dialogRef = inject(DialogRef);
+  protected readonly data = inject<ReplaceCategoryDialogData>(DIALOG_DATA);
 
   protected readonly loading = signal(false);
   protected readonly error = signal('');
+
   protected readonly formGroup = new FormGroup({
     category: new FormControl<CategoryDto | null>(null, {
       validators: Validators.required,

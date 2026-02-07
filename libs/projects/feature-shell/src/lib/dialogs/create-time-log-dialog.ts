@@ -7,17 +7,17 @@ import {
 } from '@angular/core';
 import { FormField, form, required, submit } from '@angular/forms/signals';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
 import { MatTimepickerModule } from '@angular/material/timepicker';
 import { Button } from '@eam-js/components/button';
 import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
+import {
+  DIALOG_DATA,
+  DialogImports,
+  DialogRef,
+} from '@eam-js/components/dialog';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
@@ -46,11 +46,11 @@ interface CreateTimeLogFormModel {
   imports: [
     FormField,
     MatTimepickerModule,
-    MatDialogModule,
     TranslocoDirective,
     ApiErrorBox,
     Button,
     CollectionSelectComponent,
+    DialogImports,
     FormFieldImports,
     Icon,
     Input,
@@ -61,9 +61,9 @@ interface CreateTimeLogFormModel {
       *transloco="let t; prefix: 'projects.createTimeLogDialog'"
       (submit)="onCreate($event)"
     >
-      <div mat-dialog-title>{{ t('dialogTitle') }}</div>
+      <div eamx-dialog-title>{{ t('dialogTitle') }}</div>
 
-      <div mat-dialog-content>
+      <div eamx-dialog-content>
         <div class="flex flex-col gap-2 pt-2">
           @if (error(); as error) {
             <eamx-api-error-box [mutation]="mutation" />
@@ -113,7 +113,7 @@ interface CreateTimeLogFormModel {
         </div>
       </div>
 
-      <div mat-dialog-actions>
+      <div eamx-dialog-actions>
         <button
           eamx-button
           tabIndex="-1"
@@ -140,8 +140,8 @@ interface CreateTimeLogFormModel {
 })
 export class CreateTimeLogDialog {
   private readonly repository = inject(TimeLogsRepository);
-  private readonly dialogRef = inject(MatDialogRef);
-  private readonly data = inject<CreateTimeLogDialogData>(MAT_DIALOG_DATA);
+  private readonly dialogRef = inject(DialogRef);
+  private readonly data = inject<CreateTimeLogDialogData>(DIALOG_DATA);
 
   protected readonly model = signal<CreateTimeLogFormModel>({
     issue: this.data.issue || null,

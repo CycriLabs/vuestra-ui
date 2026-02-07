@@ -1,7 +1,7 @@
 import { inject, Injector } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { Dialog } from '@eam-js/components/dialog';
 import { injectMutation, injectQuery } from '@eam-js/core/http';
 import { ProjectDto } from '@eam-js/projects/api';
 import { ProjectsRepository } from '@eam-js/projects/data-access';
@@ -14,7 +14,7 @@ import { PATH_PARAM_PROJECT_SLUG } from '../routes';
 export class ViewProjectStore {
   private readonly injector = inject(Injector);
   private readonly router = inject(Router);
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
   private readonly confirmationService = inject(ConfirmationService);
   private readonly projectsRepository = inject(ProjectsRepository);
 
@@ -63,12 +63,11 @@ export class ViewProjectStore {
     }
 
     this.dialogService
-      .open<CreateIssueDialog>(CreateIssueDialog, {
+      .open(CreateIssueDialog, {
         injector: this.injector,
         data: { project },
       })
-      .afterClosed()
-      .pipe(truthy())
+      .closed.pipe(truthy())
       .subscribe(() => this.issuesQuery.refetch());
   }
 
@@ -78,12 +77,11 @@ export class ViewProjectStore {
     }
 
     this.dialogService
-      .open<CreateMilestoneDialog>(CreateMilestoneDialog, {
+      .open(CreateMilestoneDialog, {
         injector: this.injector,
         data: { project },
       })
-      .afterClosed()
-      .pipe(truthy())
+      .closed.pipe(truthy())
       .subscribe(() => this.milestonesQuery.refetch());
   }
 }

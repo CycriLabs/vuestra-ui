@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Router, RouterLink } from '@angular/router';
+import { Dialog } from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
 import { KbdComponent } from '@eam-js/components/kbd';
 import { ListImports } from '@eam-js/components/list';
@@ -8,14 +8,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
   selector: 'settings-sidebar',
-  imports: [
-    RouterLink,
-    TranslocoDirective,
-    MatDialogModule,
-    Icon,
-    KbdComponent,
-    ListImports,
-  ],
+  imports: [RouterLink, TranslocoDirective, Icon, KbdComponent, ListImports],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-settings'">
       <div class="mb-3 flex items-center gap-2">
@@ -84,7 +77,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 })
 export class SettingsSidebar {
   private readonly router = inject(Router);
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
 
   handleKeyEvent() {
     // the settings view heavily works with dialogs; if a dialog is open,

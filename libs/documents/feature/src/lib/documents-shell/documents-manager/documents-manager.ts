@@ -4,11 +4,11 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentDto } from '@eam-js/attachments/api';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
+import { Dialog } from '@eam-js/components/dialog';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
@@ -25,7 +25,6 @@ import { DocumentsStore } from './documents.store';
 @Component({
   selector: 'documents-manager',
   imports: [
-    MatDialogModule,
     ApiErrorBox,
     Button,
     CardImports,
@@ -119,7 +118,7 @@ import { DocumentsStore } from './documents.store';
 export class DocumentsManager {
   private readonly documentsStore = inject(DocumentsStore);
   private readonly sanitizer = inject(DomSanitizer);
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
   private readonly toastService = inject(ToastService);
 
   protected readonly documentsQuery = this.documentsStore.documentsQuery;
@@ -132,9 +131,8 @@ export class DocumentsManager {
 
   protected uploadDocument() {
     this.dialogService
-      .open<UploadDocumentDialog, void, boolean>(UploadDocumentDialog)
-      .afterClosed()
-      .pipe(truthy())
+      .open<boolean>(UploadDocumentDialog)
+      .closed.pipe(truthy())
       .subscribe(() => {
         this.toastService.success({
           message: 'documents.sec-manager.document-upload-success',

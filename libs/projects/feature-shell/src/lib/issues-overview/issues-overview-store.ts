@@ -1,6 +1,6 @@
 import { inject, Injector } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { Dialog } from '@eam-js/components/dialog';
 import { ToastService } from '@eam-js/components/toast';
 import { HttpError } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
@@ -12,7 +12,7 @@ import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
 export class IssuesOverviewStore {
   private readonly injector = inject(Injector);
   private readonly confirmationSvc = inject(ConfirmationService);
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
   private readonly toastService = inject(ToastService);
   private readonly issuesApiService = inject(IssuesApiService);
 
@@ -21,7 +21,7 @@ export class IssuesOverviewStore {
       return;
     }
 
-    return this.dialogService.open<CreateIssueDialog>(CreateIssueDialog, {
+    return this.dialogService.open(CreateIssueDialog, {
       injector: this.injector,
     });
   }

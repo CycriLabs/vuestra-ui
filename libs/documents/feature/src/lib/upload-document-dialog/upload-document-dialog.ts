@@ -4,9 +4,9 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { CreateAttachmentDto } from '@eam-js/attachments/api';
 import { Button } from '@eam-js/components/button';
+import { DialogImports, DialogRef } from '@eam-js/components/dialog';
 import { FileUpload } from '@eam-js/components/file-upload';
 import { Icon } from '@eam-js/components/icon';
 import { createPayload } from '@eam-js/core/processes';
@@ -14,15 +14,15 @@ import { DocumentsApiService } from '@eam-js/documents/data-access';
 
 @Component({
   selector: 'upload-document-dialog',
-  imports: [MatDialogModule, Button, Icon, FileUpload],
+  imports: [Button, DialogImports, Icon, FileUpload],
   template: `
-    <div mat-dialog-title>Upload document</div>
+    <div eamx-dialog-title>Upload document</div>
 
-    <div mat-dialog-content>
+    <div eamx-dialog-content>
       <eamx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
     </div>
 
-    <div mat-dialog-actions>
+    <div eamx-dialog-actions>
       <button eamx-button type="button" variant="outline" (click)="onCancel()">
         Cancel
       </button>
@@ -36,8 +36,7 @@ import { DocumentsApiService } from '@eam-js/documents/data-access';
 })
 export class UploadDocumentDialog {
   private readonly service = inject(DocumentsApiService);
-  private readonly dialogRef =
-    inject<MatDialogRef<UploadDocumentDialog, boolean>>(MatDialogRef);
+  private readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
 
   private readonly file = signal<File | null>(null);
 

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Button } from '@eam-js/components/button';
+import { Dialog } from '@eam-js/components/dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
@@ -16,7 +16,6 @@ import { CreateAccountDialog } from '../create-account-dialog';
   selector: 'accounts-sidebar',
   imports: [
     TranslocoDirective,
-    MatDialogModule,
     ApiErrorBox,
     Button,
     EmptyState,
@@ -75,7 +74,7 @@ import { CreateAccountDialog } from '../create-account-dialog';
 })
 export class AccountsSidebar {
   private readonly router = inject(Router);
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
   private readonly store = inject(AccountsStore);
 
   protected readonly accountsQuery = this.store.accountsQuery;
@@ -87,9 +86,8 @@ export class AccountsSidebar {
 
   addAccount() {
     this.dialogService
-      .open<CreateAccountDialog, void, boolean>(CreateAccountDialog)
-      .afterClosed()
-      .pipe(truthy())
+      .open<boolean>(CreateAccountDialog)
+      .closed.pipe(truthy())
       .subscribe(() => this.store.reload());
   }
 

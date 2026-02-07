@@ -11,12 +11,12 @@ import {
   required,
   submit,
 } from '@angular/forms/signals';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
+import {
+  DIALOG_DATA,
+  DialogImports,
+  DialogRef,
+} from '@eam-js/components/dialog';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
@@ -36,10 +36,10 @@ export interface CreateMilestoneDialogData {
 @Component({
   selector: 'create-milestone-dialog',
   imports: [
-    MatDialogModule,
     TranslocoDirective,
     ApiErrorBox,
     Button,
+    DialogImports,
     FormFieldImports,
     Icon,
     Input,
@@ -53,9 +53,9 @@ export interface CreateMilestoneDialogData {
       *transloco="let t; prefix: 'projects.createMilestoneDialog'"
       (submit)="onCreate($event)"
     >
-      <div mat-dialog-title>{{ t('dialogTitle') }}</div>
+      <div eamx-dialog-title>{{ t('dialogTitle') }}</div>
 
-      <div mat-dialog-content>
+      <div eamx-dialog-content>
         <div class="flex flex-col gap-2 pt-2">
           @if (error(); as error) {
             <eamx-api-error-box [mutation]="mutation" />
@@ -91,7 +91,7 @@ export interface CreateMilestoneDialogData {
         </div>
       </div>
 
-      <div mat-dialog-actions>
+      <div eamx-dialog-actions>
         <button
           eamx-button
           tabIndex="-1"
@@ -112,8 +112,8 @@ export interface CreateMilestoneDialogData {
 })
 export class CreateMilestoneDialog {
   private readonly store = inject(ProjectsRepository);
-  private readonly dialogRef = inject(MatDialogRef);
-  private readonly data = inject<CreateMilestoneDialogData>(MAT_DIALOG_DATA);
+  private readonly dialogRef = inject(DialogRef);
+  private readonly data = inject<CreateMilestoneDialogData>(DIALOG_DATA);
 
   protected readonly model = signal({
     project: null as ProjectDto | null,

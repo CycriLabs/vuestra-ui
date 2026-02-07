@@ -7,9 +7,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Button } from '@eam-js/components/button';
+import { DialogImports, DialogRef } from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
 import { AuthService } from '@eam-js/core/auth';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -19,7 +19,7 @@ import { first, switchMap } from 'rxjs';
 
 @Component({
   selector: 'avatar-upload-dialog',
-  imports: [MatDialogModule, TranslocoDirective, Button, Icon],
+  imports: [TranslocoDirective, Button, DialogImports, Icon],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
       <div mat-dialog-content [style.height.px]="260">
@@ -66,7 +66,7 @@ export class AvatarUploadDialog {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly authService = inject(AuthService);
   private readonly usersApiService = inject(UsersApiService);
-  private readonly dialogRef = inject(MatDialogRef);
+  private readonly dialogRef = inject(DialogRef);
 
   readonly preview = viewChild<ElementRef<HTMLImageElement>>('preview');
 

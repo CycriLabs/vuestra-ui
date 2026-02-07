@@ -4,8 +4,8 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Button } from '@eam-js/components/button';
+import { Dialog } from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UserDto } from '@eam-js/users/api';
@@ -14,7 +14,7 @@ import { AvatarUploadDialog } from './avatar-upload-dialog';
 
 @Component({
   selector: 'avatar-upload',
-  imports: [MatDialogModule, TranslocoDirective, Button, Icon, UserAvatar],
+  imports: [TranslocoDirective, Button, Icon, UserAvatar],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
       <div class="eamx-text-muted-xs mb-2">
@@ -39,10 +39,10 @@ import { AvatarUploadDialog } from './avatar-upload-dialog';
 export class AvatarUpload {
   readonly user = input<UserDto | null>(null);
 
-  private readonly dialog = inject(MatDialog);
+  private readonly dialog = inject(Dialog);
 
   openAvatarUploadDialog() {
-    this.dialog.open<AvatarUploadDialog>(AvatarUploadDialog, {
+    this.dialog.open(AvatarUploadDialog, {
       height: '370px',
       width: '400px',
     });

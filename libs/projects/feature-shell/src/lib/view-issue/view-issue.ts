@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { Dialog } from '@eam-js/components/dialog';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
@@ -136,7 +136,7 @@ import { ViewIssueStore } from './view-issue-store';
 export class ViewIssue {
   private readonly store = inject(ViewIssueStore);
   private readonly confirmationSvc = inject(ConfirmationService);
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
 
   protected readonly issueQuery = this.store.issueQuery;
   protected readonly issueParentQuery = this.store.issueParentQuery;
@@ -176,13 +176,12 @@ export class ViewIssue {
     }
 
     this.dialogService
-      .open<CreateTimeLogDialog, CreateTimeLogDialogData>(CreateTimeLogDialog, {
+      .open<boolean, CreateTimeLogDialogData>(CreateTimeLogDialog, {
         data: {
           issue: this.issueQuery.data(),
         },
       })
-      .afterClosed()
-      .subscribe(result => {
+      .closed.subscribe(result => {
         if (result) {
           this.store.timeLogsSummaryQuery.refetch();
         }

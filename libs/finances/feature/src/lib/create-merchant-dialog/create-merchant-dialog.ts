@@ -6,13 +6,13 @@ import {
   signal,
 } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
-import {
-  MAT_DIALOG_DATA,
-  MatDialogModule,
-  MatDialogRef,
-} from '@angular/material/dialog';
 import { Avatar } from '@eam-js/components/avatar';
 import { Button } from '@eam-js/components/button';
+import {
+  DIALOG_DATA,
+  DialogImports,
+  DialogRef,
+} from '@eam-js/components/dialog';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
@@ -37,9 +37,9 @@ export interface CreateMerchantDialogData {
 @Component({
   selector: 'create-merchant-dialog',
   imports: [
-    MatDialogModule,
     Avatar,
     Button,
+    DialogImports,
     FormFieldImports,
     Icon,
     Input,
@@ -49,11 +49,11 @@ export interface CreateMerchantDialogData {
   ],
   template: `
     <form (submit)="onExecute($event)">
-      <div mat-dialog-title>
+      <div eamx-dialog-title>
         {{ mode() === 'CREATE' ? 'Create new merchant' : 'Update merchant' }}
       </div>
 
-      <div mat-dialog-content>
+      <div eamx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
             <eamx-notification-box type="error">
@@ -89,7 +89,7 @@ export interface CreateMerchantDialogData {
         </div>
       </div>
 
-      <div mat-dialog-actions>
+      <div eamx-dialog-actions>
         <button
           eamx-button
           type="button"
@@ -109,8 +109,8 @@ export interface CreateMerchantDialogData {
 })
 export class CreateMerchantDialog {
   private readonly service = inject(MerchantsApiService);
-  private readonly dialogRef = inject(MatDialogRef);
-  private readonly data = inject<CreateMerchantDialogData>(MAT_DIALOG_DATA);
+  private readonly dialogRef = inject(DialogRef);
+  private readonly data = inject<CreateMerchantDialogData>(DIALOG_DATA);
 
   protected readonly model = signal({
     name: '',

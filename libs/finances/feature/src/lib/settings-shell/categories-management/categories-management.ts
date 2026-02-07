@@ -4,11 +4,11 @@ import {
   effect,
   inject,
 } from '@angular/core';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatMenuModule } from '@angular/material/menu';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { Dialog } from '@eam-js/components/dialog';
 import { Divider } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
@@ -33,7 +33,6 @@ import {
 @Component({
   selector: 'categories-management',
   imports: [
-    MatDialogModule,
     MatMenuModule,
     TranslocoDirective,
     Button,
@@ -148,7 +147,7 @@ import {
   providers: [CategoriesStore],
 })
 export class CategoriesManagement {
-  private readonly dialogService = inject(MatDialog);
+  private readonly dialogService = inject(Dialog);
   private readonly confirmationService = inject(ConfirmationService);
   private readonly store = inject(CategoriesStore);
 
@@ -167,11 +166,8 @@ export class CategoriesManagement {
 
   onCreate() {
     this.dialogService
-      .open<CreateCategoryDialog, CreateCategoryDialogData, boolean>(
-        CreateCategoryDialog
-      )
-      .afterClosed()
-      .pipe(truthy())
+      .open<boolean, CreateCategoryDialogData>(CreateCategoryDialog)
+      .closed.pipe(truthy())
       .subscribe(() => this.store.reload());
   }
 
@@ -185,14 +181,10 @@ export class CategoriesManagement {
 
   onModify(entity: CategoryDto) {
     this.dialogService
-      .open<CreateCategoryDialog, CreateCategoryDialogData, boolean>(
-        CreateCategoryDialog,
-        {
-          data: { entity },
-        }
-      )
-      .afterClosed()
-      .subscribe(result => {
+      .open<boolean, CreateCategoryDialogData>(CreateCategoryDialog, {
+        data: { entity },
+      })
+      .closed.subscribe(result => {
         this.store.deselectEntity();
         if (result) {
           this.store.reload();
@@ -202,14 +194,10 @@ export class CategoriesManagement {
 
   onReplace(entity: CategoryDto) {
     this.dialogService
-      .open<ReplaceCategoryDialog, ReplaceCategoryDialogData, boolean>(
-        ReplaceCategoryDialog,
-        {
-          data: { entity },
-        }
-      )
-      .afterClosed()
-      .subscribe(result => {
+      .open<boolean, ReplaceCategoryDialogData>(ReplaceCategoryDialog, {
+        data: { entity },
+      })
+      .closed.subscribe(result => {
         this.store.deselectEntity();
         if (result) {
           this.store.reload();
