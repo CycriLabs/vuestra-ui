@@ -13,7 +13,6 @@ import {
   viewChildren,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatTableModule } from '@angular/material/table';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
@@ -36,7 +35,6 @@ export const RIGHT_ARROW = 39;
   selector: 'project-list',
   imports: [
     RouterLink,
-    MatTableModule,
     TranslocoDirective,
     Button,
     DateTimeDisplayComponent,
@@ -50,125 +48,109 @@ export const RIGHT_ARROW = 39;
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secOverview.table'">
-      <table class="project-table" mat-table [dataSource]="projects().data">
-        <ng-container matColumnDef="status">
-          <th *matHeaderCellDef mat-header-cell>{{ t('status') }}</th>
-
-          <td *matCellDef="let element" mat-cell>
-            <project-status-tag [state]="element.state" />
-          </td>
-        </ng-container>
-
-        <ng-container matColumnDef="title">
-          <th *matHeaderCellDef mat-header-cell>{{ t('title') }}</th>
-
-          <td *matCellDef="let element" mat-cell>
-            <a class="eamx-text-sm eamx-text-bold" [routerLink]="element.slug">
-              {{ element.title }}
-            </a>
-            <small class="eamx-text-muted-xs flex gap-1">
-              {{ t('createdOn') }}
-              <eamx-date-time [date]="element.created" />
-            </small>
-          </td>
-        </ng-container>
-
-        <ng-container matColumnDef="type">
-          <th *matHeaderCellDef mat-header-cell>{{ t('type') }}</th>
-
-          <td *matCellDef="let element" mat-cell>
-            <project-type-tag [type]="element.type" />
-          </td>
-        </ng-container>
-
-        <ng-container matColumnDef="manager">
-          <th *matHeaderCellDef mat-header-cell>{{ t('manager') }}</th>
-
-          <td *matCellDef="let element" mat-cell>
-            <person-avatar-lazy showInfo="true" [personId]="element.manager" />
-          </td>
-        </ng-container>
-
-        <ng-container matColumnDef="team">
-          <th *matHeaderCellDef mat-header-cell>{{ t('team') }}</th>
-
-          <td *matCellDef="let element" mat-cell>
-            <project-team [projectSlug]="element.slug" />
-          </td>
-        </ng-container>
-
-        <ng-container matColumnDef="actions">
-          <th *matHeaderCellDef mat-header-cell>{{ t('actions') }}</th>
-
-          <td *matCellDef="let element" mat-cell>
-            <div class="flex justify-end gap-2">
-              <a eamx-button variant="outline" [routerLink]="element.slug">
-                <eamx-icon>pageview</eamx-icon>
-                {{ t('view') }}
-              </a>
-              <button eamx-button (click)="onDeleteProject(element)">
-                <eamx-icon>delete</eamx-icon>
-                {{ t('delete') }}
-              </button>
+      <div class="mb-2 overflow-auto" role="table">
+        <div role="rowgroup">
+          <div
+            class="grid min-w-300 grid-cols-[110px_minmax(320px,1fr)_110px_300px_300px_300px] items-center gap-x-4 border-b p-2"
+            role="row"
+          >
+            <div class="eamx-text-muted-xs text-center" role="columnheader">
+              {{ t('status') }}
             </div>
-          </td>
-        </ng-container>
+            <div class="eamx-text-muted-xs" role="columnheader">
+              {{ t('title') }}
+            </div>
+            <div class="eamx-text-muted-xs text-center" role="columnheader">
+              {{ t('type') }}
+            </div>
+            <div class="eamx-text-muted-xs" role="columnheader">
+              {{ t('manager') }}
+            </div>
+            <div class="eamx-text-muted-xs" role="columnheader">
+              {{ t('team') }}
+            </div>
+            <div class="eamx-text-muted-xs text-right" role="columnheader">
+              {{ t('actions') }}
+            </div>
+          </div>
+        </div>
 
-        <tr *matHeaderRowDef="displayedColumns" mat-header-row></tr>
-        <tr
-          *matRowDef="let row; columns: displayedColumns"
-          mat-row
-          [projectListItem]="row"
-        ></tr>
-      </table>
+        <div role="rowgroup">
+          @for (project of projects().data; track project.slug) {
+            <div
+              class="project-grid-row grid min-w-300 grid-cols-[110px_minmax(320px,1fr)_110px_300px_300px_300px] items-center gap-x-4 border-b p-2"
+              role="row"
+              [projectListItem]="project"
+            >
+              <div class="text-center" role="cell">
+                <project-status-tag [state]="project.state" />
+              </div>
+
+              <div role="cell">
+                <a
+                  class="eamx-text-sm eamx-text-bold"
+                  [routerLink]="project.slug"
+                >
+                  {{ project.title }}
+                </a>
+                <small class="eamx-text-muted-xs flex gap-1">
+                  {{ t('createdOn') }}
+                  <eamx-date-time [date]="project.created" />
+                </small>
+              </div>
+
+              <div class="text-center" role="cell">
+                <project-type-tag [type]="project.type" />
+              </div>
+
+              <div role="cell">
+                @if (project.manager) {
+                  <person-avatar-lazy
+                    showInfo="true"
+                    [personId]="project.manager"
+                  />
+                }
+              </div>
+
+              <div role="cell">
+                <project-team [projectSlug]="project.slug" />
+              </div>
+
+              <div role="cell">
+                <div class="flex justify-end gap-2">
+                  <a eamx-button variant="outline" [routerLink]="project.slug">
+                    <eamx-icon>pageview</eamx-icon>
+                    {{ t('view') }}
+                  </a>
+                  <button eamx-button (click)="onDeleteProject(project)">
+                    <eamx-icon>delete</eamx-icon>
+                    {{ t('delete') }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <eamx-paginator
+        #paginator
+        align="end"
+        [currentPage]="pageIndex()"
+        [pageSize]="pageSize()"
+        [showFirstLastButtons]="true"
+        [showPageInfo]="true"
+        [showPageNumbers]="true"
+        [showPageSizeSelector]="true"
+        [totalItems]="total()"
+        (page)="onPage($event)"
+      />
     </ng-container>
-
-    <eamx-paginator
-      #paginator
-      align="end"
-      [currentPage]="pageIndex()"
-      [pageSize]="pageSize()"
-      [showFirstLastButtons]="true"
-      [showPageInfo]="true"
-      [showPageNumbers]="true"
-      [showPageSizeSelector]="true"
-      [totalItems]="total()"
-      (page)="onPage($event)"
-    />
   `,
   styles: [
     `
-      .project-table {
-        background: var(--eamx-surface-background);
-
-        .mat-column-status {
-          width: 110px;
-          text-align: center;
-        }
-
-        .mat-column-type {
-          width: 110px;
-          text-align: center;
-        }
-
-        .mat-column-manager {
-          width: 300px;
-        }
-
-        .mat-column-team {
-          width: 300px;
-        }
-
-        .mat-column-actions {
-          text-align: right;
-          width: 300px;
-        }
-
-        tr {
-          &.active {
-            background-color: var(--mat-sys-primary-container);
-          }
-        }
+      .project-grid-row.active {
+        background-color: var(--mat-sys-primary-container);
       }
     `,
   ],
@@ -194,15 +176,6 @@ export class ProjectList {
     this.injector
   ).withWrap();
   protected readonly selectedItem = signal<ProjectDto | null>(null);
-
-  protected readonly displayedColumns = [
-    'status',
-    'title',
-    'type',
-    'manager',
-    'team',
-    'actions',
-  ];
 
   constructor() {
     effect(() => {

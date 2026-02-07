@@ -11,7 +11,7 @@ import { ProjectDto } from '@eam-js/projects/api';
 export class ProjectListItem implements Highlightable {
   readonly item = input<ProjectDto>(undefined, { alias: 'projectListItem' });
 
-  private readonly elementRef = inject(ElementRef<HTMLLIElement>);
+  private readonly elementRef = inject(ElementRef<HTMLElement>);
 
   protected readonly isActive = signal(false);
 
