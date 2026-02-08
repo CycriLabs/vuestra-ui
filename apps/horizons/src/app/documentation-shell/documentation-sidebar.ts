@@ -7,14 +7,29 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
   imports: [RouterLink],
   template: `
     <ul>
+      <li class="flex items-center font-bold">
+        <svg
+          class="mr-2 h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M19 9l-7 7-7-7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+          />
+        </svg>
+
+        Sections
+      </li>
       @for (route of generalRoutes; track route.path) {
         <li class="menu-item block py-1 pl-6 text-sm">
           <a [routerLink]="route.path">{{ route.title }}</a>
         </li>
       }
     </ul>
-
-    <hr />
 
     <ul>
       <li class="flex items-center font-bold">
@@ -40,8 +55,6 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
         </li>
       }
     </ul>
-
-    <hr />
 
     <ul>
       <li class="flex items-center font-bold">
