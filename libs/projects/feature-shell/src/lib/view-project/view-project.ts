@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  ViewEncapsulation,
+} from '@angular/core';
 import { MatTabsModule } from '@angular/material/tabs';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
@@ -8,7 +14,10 @@ import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { IssuesRequestParamDto } from '@eam-js/projects/api';
+import { IssueTable } from '@eam-js/projects/shared';
 import { ProjectIssues } from '@eam-js/projects/ui';
+import { linkedQueryParam } from '@eam-js/utilities/inject';
 import { ProjectDetails } from './project-details';
 import { ProjectMilestones } from './project-milestones';
 import { ViewProjectStore } from './view-project-store';
@@ -24,8 +33,9 @@ import { ViewProjectStore } from './view-project-store';
     Button,
     Icon,
     SkeletonDirective,
-    ProjectDetails,
+    IssueTable,
     ProjectIssues,
+    ProjectDetails,
     ProjectMilestones,
   ],
   template: `
@@ -67,14 +77,25 @@ import { ViewProjectStore } from './view-project-store';
         </button>
       </eamx-heading-actions-portal>
 
-      <div class="grid grid-cols-12 gap-4">
+      <div class="grid h-full grid-cols-12 gap-4">
         <div class="col-span-9">
-          <mat-tab-group mat-stretch-tabs="false">
-            <mat-tab label="Details">
+          <mat-tab-group
+            class="h-full"
+            mat-stretch-tabs="false"
+            [(selectedIndex)]="selectedTab"
+          >
+            <mat-tab [label]="t('details')">
               <project-details class="block p-2" />
             </mat-tab>
-            <mat-tab label="Milestones">
+            <mat-tab [label]="t('milestones')">
               <project-milestones class="block p-2" />
+            </mat-tab>
+            <mat-tab [label]="t('issues')">
+              <ng-template matTabContent>
+                @if (projectQuery.isSuccess()) {
+                  <issue-table class="p-2" [filter]="issueFilter()" />
+                }
+              </ng-template>
             </mat-tab>
           </mat-tab-group>
         </div>
@@ -96,6 +117,14 @@ import { ViewProjectStore } from './view-project-store';
       </div>
     </ng-container>
   `,
+  styles: [
+    `
+      .mat-mdc-tab-body-wrapper {
+        height: 100%;
+      }
+    `,
+  ],
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ViewProjectStore],
   host: {
@@ -108,6 +137,11 @@ export class ViewProject {
 
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly issuesQuery = this.store.issuesQuery;
+
+  protected selectedTab = linkedQueryParam('selectedTab');
+  protected readonly issueFilter = computed<IssuesRequestParamDto>(() => ({
+    project: [this.projectQuery.data()?.id || ''],
+  }));
 
   onDeleteProject($event: Event) {
     if (isTypingInForm($event)) {

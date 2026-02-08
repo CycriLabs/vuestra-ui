@@ -2,6 +2,7 @@ import { ProjectState } from './project-state';
 import { ProjectType } from './project-type';
 
 export interface ProjectDto {
+  id: string;
   title: string;
   slug: string;
   description?: string;

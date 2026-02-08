@@ -4,9 +4,15 @@ import {
   CollectionDto,
   CollectionRequestDto,
   createOptions,
+  toHttpParams,
 } from '@eam-js/core/http';
 import { ProcessRequestDto } from '@eam-js/core/processes';
-import { BulkDeleteIssuesDto, IssueDto, IssuesApi } from '@eam-js/projects/api';
+import {
+  BulkDeleteIssuesDto,
+  IssueDto,
+  IssuesApi,
+  IssuesRequestParamDto,
+} from '@eam-js/projects/api';
 import { Observable, of } from 'rxjs';
 
 export const ISSUES_KEYS = {
@@ -24,12 +30,13 @@ export class IssuesApiService {
   private readonly api = inject(IssuesApi);
 
   read(
-    collectionParams: CollectionRequestDto
+    collectionParams: IssuesRequestParamDto
   ): Observable<CollectionDto<IssueDto>> {
     return this.http.get<CollectionDto<IssueDto>>(
       this.api.queries.read(),
       createOptions({
         collectionParams,
+        params: toHttpParams(collectionParams),
       })
     );
   }

@@ -44,7 +44,7 @@ import { ViewProjectStore } from './view-project-store';
       @let project = projectQuery.data();
       <eamx-card *transloco="let t; prefix: 'projects.secViewProject'">
         <eamx-card-header>
-          <eamx-card-title>{{ t('detailsTitle') }}</eamx-card-title>
+          <eamx-card-title>{{ t('details') }}</eamx-card-title>
         </eamx-card-header>
 
         <eamx-card-content>

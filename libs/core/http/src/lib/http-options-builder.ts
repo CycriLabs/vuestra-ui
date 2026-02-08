@@ -10,12 +10,10 @@ export interface RequestOptions {
       };
   observe?: 'body';
   params?: HttpParams;
-  collectionParams?: CollectionRequestDto;
   reportProgress?: boolean;
   withCredentials?: boolean;
   body?: unknown;
 }
-
 export declare type JsonRequestOptions = RequestOptions & {
   responseType?: 'json';
 };
@@ -66,13 +64,19 @@ function mergeParams(
 }
 
 export function createOptions(
-  options?: BinaryRequestOptions
+  options?: BinaryRequestOptions & {
+    collectionParams?: CollectionRequestDto;
+  }
 ): RequestOptions | undefined;
 export function createOptions(
-  options?: JsonRequestOptions
+  options?: JsonRequestOptions & {
+    collectionParams?: CollectionRequestDto;
+  }
 ): RequestOptions | undefined;
 export function createOptions(
-  options?: RequestOptions
+  options?: RequestOptions & {
+    collectionParams?: CollectionRequestDto;
+  }
 ): RequestOptions | undefined {
   if (!options) {
     return undefined;

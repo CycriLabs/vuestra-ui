@@ -3,70 +3,101 @@ import { describe, expect, it } from 'vitest';
 import { createOptions, toHttpParams } from './http-options-builder';
 
 describe('HttpOptionsBuilder', () => {
-  it('should create options without parameters', () => {
-    const options = createOptions();
+  describe('createOptions', () => {
+    it('should create options without parameters', () => {
+      const options = createOptions();
 
-    expect(options).toBeUndefined();
-  });
-
-  it('should create options with collection params', () => {
-    const options = createOptions({
-      collectionParams: {
-        $skip: 0,
-        $top: 10,
-      },
+      expect(options).toBeUndefined();
     });
 
-    options?.params?.toString();
-
-    expect(options?.params?.toString()).toEqual('$top=10&$skip=0');
-  });
-
-  it('should create options with collection params', () => {
-    const options = createOptions({
-      collectionParams: {
-        $skip: 0,
-        $top: 10,
-      },
-    });
-
-    expect(options?.params?.toString()).toEqual('$top=10&$skip=0');
-  });
-
-  it('should merge collection params with additional params', () => {
-    const options = createOptions({
-      collectionParams: {
-        $skip: 0,
-        $top: 10,
-      },
-      params: new HttpParams().set('filter', 'active'),
-    });
-
-    expect(options?.params?.toString()).toEqual(
-      '$top=10&$skip=0&filter=active'
-    );
-  });
-
-  it('should ignore empty collection params', () => {
-    const options = createOptions({
-      params: new HttpParams().set('filter', 'active'),
-    });
-
-    expect(options?.params?.toString()).toEqual('filter=active');
-  });
-
-  it('should ignore handle multiple params', () => {
-    const options = createOptions({
-      params: new HttpParams({
-        fromObject: {
-          filter: ['active', 'inactive'],
+    it('should create options with collection params', () => {
+      const options = createOptions({
+        collectionParams: {
+          $skip: 0,
+          $top: 10,
         },
-      }),
+      });
+
+      expect(options?.params?.toString()).toEqual('$top=10&$skip=0');
     });
 
-    expect(options?.params?.toString()).toEqual(
-      'filter=active&filter=inactive'
-    );
+    it('should create options with collection params', () => {
+      const options = createOptions({
+        collectionParams: {
+          $skip: 0,
+          $top: 10,
+        },
+      });
+
+      expect(options?.params?.toString()).toEqual('$top=10&$skip=0');
+    });
+
+    it('should merge collection params with additional params', () => {
+      const options = createOptions({
+        collectionParams: {
+          $skip: 0,
+          $top: 10,
+        },
+        params: new HttpParams().set('filter', 'active'),
+      });
+
+      expect(options?.params?.toString()).toEqual(
+        '$top=10&$skip=0&filter=active'
+      );
+    });
+
+    it('should ignore additional params in collection params', () => {
+      const options = createOptions({
+        collectionParams: {
+          $skip: 3,
+          $top: 7,
+          $unknown: 'active',
+        } as any,
+      });
+
+      expect(options?.params?.toString()).toEqual('$top=7&$skip=3');
+    });
+
+    it('should ignore empty collection params', () => {
+      const options = createOptions({
+        params: new HttpParams().set('filter', 'active'),
+      });
+
+      expect(options?.params?.toString()).toEqual('filter=active');
+    });
+
+    it('should handle multiple params per key', () => {
+      const options = createOptions({
+        params: new HttpParams({
+          fromObject: {
+            filter: ['active', 'inactive'],
+          },
+        }),
+      });
+
+      expect(options?.params?.toString()).toEqual(
+        'filter=active&filter=inactive'
+      );
+    });
+
+    it('should handle plain objects', () => {
+      const options = createOptions({
+        collectionParams: {
+          $top: 7,
+          $skip: 3,
+        },
+        params: new HttpParams({
+          fromObject: {
+            filter: ['active', 'inactive'],
+            name: 'Test',
+          },
+        }),
+      });
+
+      expect(options?.params?.toString()).toEqual(
+        '$top=7&$skip=3&filter=active&filter=inactive&name=Test'
+      );
+    });
   });
 
   describe('toHttpParams', () => {

@@ -1,20 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
-import {
-  DataGridBuilderService,
-  DataGridComponent,
-  GetRowIdParams,
-  GridApi,
-  GridReadyEvent,
-} from '@eam-js/components/data-grid';
+import { GridApi, GridReadyEvent } from '@eam-js/components/data-grid';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { PersonAvatarGridCell } from '@eam-js/persons/shared';
 import { IssueDto } from '@eam-js/projects/api';
-import { IssuesApiService } from '@eam-js/projects/data-access';
-import { IssuePriorityGridCell, IssueTypeGridCell } from '@eam-js/projects/ui';
+import { IssueTable } from '@eam-js/projects/shared';
 import { defined } from '@eam-js/utilities/rxjs';
 import { IssuesOverviewStore } from './issues-overview-store';
 
@@ -23,9 +15,9 @@ import { IssuesOverviewStore } from './issues-overview-store';
   imports: [
     TranslocoDirective,
     Button,
-    DataGridComponent,
     HeadingActionsPortalComponent,
     Icon,
+    IssueTable,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secIssuesOverview'">
@@ -48,14 +40,9 @@ import { IssuesOverviewStore } from './issues-overview-store';
         </button>
       </eamx-heading-actions-portal>
 
-      <eamx-data-grid
-        rowModelType="infinite"
-        [columnDefs]="columnDefs"
-        [datasource]="datasource"
-        [getRowId]="getRowId"
-        [rowSelection]="{ mode: 'multiRow', headerCheckbox: false }"
+      <issue-table
         (gridReady)="onGridReady($event)"
-        (selectionChanged)="onSelectionChanged($event)"
+        (selectionChange)="onSelectionChanged($event)"
       />
     </ng-container>
   `,
@@ -69,89 +56,6 @@ import { IssuesOverviewStore } from './issues-overview-store';
 })
 export class IssuesOverview {
   private readonly store = inject(IssuesOverviewStore);
-  private readonly dataGridBuilderService = inject<
-    DataGridBuilderService<IssueDto>
-  >(DataGridBuilderService);
-  private readonly issuesApiService = inject(IssuesApiService);
-
-  protected readonly columnDefs = this.dataGridBuilderService.model(
-    {
-      ...this.dataGridBuilderService.simple(
-        'type',
-        'projects.secIssuesOverview.type'
-      ),
-      width: 100,
-      cellRenderer: IssueTypeGridCell,
-    },
-    this.dataGridBuilderService.link(
-      'businessId',
-      'projects.secIssuesOverview.key',
-      data => `/projects/${data.project?.slug}/issues/${data.businessId}`
-    ),
-    this.dataGridBuilderService.link(
-      'title',
-      'projects.secIssuesOverview.title',
-      data => `/projects/${data.project?.slug}/issues/${data.businessId}`
-    ),
-    {
-      ...this.dataGridBuilderService.simple(
-        'priority',
-        'projects.secIssuesOverview.priority'
-      ),
-      cellRenderer: IssuePriorityGridCell,
-    },
-    this.dataGridBuilderService.date(
-      'created',
-      'projects.secIssuesOverview.created'
-    ),
-    this.dataGridBuilderService.date(
-      'updated',
-      'projects.secIssuesOverview.updated'
-    ),
-    this.dataGridBuilderService.date(
-      'startDate',
-      'projects.secIssuesOverview.startDate'
-    ),
-    this.dataGridBuilderService.date(
-      'dueDate',
-      'projects.secIssuesOverview.dueDate'
-    ),
-    {
-      ...this.dataGridBuilderService.simple(
-        'creator',
-        'projects.secIssuesOverview.creator'
-      ),
-      cellRenderer: PersonAvatarGridCell,
-    },
-    {
-      ...this.dataGridBuilderService.simple(
-        'assignee',
-        'projects.secIssuesOverview.assignee'
-      ),
-      cellRenderer: PersonAvatarGridCell,
-    },
-    {
-      ...this.dataGridBuilderService.link(
-        'project',
-        'projects.secIssuesOverview.project',
-        data => `/projects/${data.project?.slug}`
-      ),
-      valueGetter: 'data?.project?.title',
-    }
-  );
-  protected readonly datasource = this.dataGridBuilderService.createDatasource(
-    params =>
-      this.issuesApiService.read({
-        ...params,
-        join: [
-          { field: 'creator' },
-          { field: 'assignee' },
-          { field: 'project' },
-        ],
-      })
-  );
-  protected readonly getRowId = (params: GetRowIdParams) =>
-    params.data.businessId;
 
   private selection: IssueDto[] = [];
   private gridApi?: GridApi = undefined;
