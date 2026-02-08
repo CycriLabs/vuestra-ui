@@ -3,9 +3,7 @@ import {
   Component,
   computed,
   inject,
-  ViewEncapsulation,
 } from '@angular/core';
-import { MatTabsModule } from '@angular/material/tabs';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
@@ -13,6 +11,7 @@ import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
+import { TabImports } from '@eam-js/components/tabs';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { IssuesRequestParamDto } from '@eam-js/projects/api';
 import { IssueTable } from '@eam-js/projects/shared';
@@ -26,13 +25,13 @@ import { ViewProjectStore } from './view-project-store';
   selector: 'view-project',
   imports: [
     RouterLink,
-    MatTabsModule,
     TranslocoDirective,
-    HeadingActionsPortalComponent,
     ApiErrorBox,
     Button,
+    HeadingActionsPortalComponent,
     Icon,
     SkeletonDirective,
+    TabImports,
     IssueTable,
     ProjectIssues,
     ProjectDetails,
@@ -79,25 +78,25 @@ import { ViewProjectStore } from './view-project-store';
 
       <div class="grid h-full grid-cols-12 gap-4">
         <div class="col-span-9">
-          <mat-tab-group
-            class="h-full"
-            mat-stretch-tabs="false"
-            [(selectedIndex)]="selectedTab"
+          <eamx-tab-group
+            class="block h-full"
+            stretchTabs="true"
+            [(selectedTab)]="selectedTab"
           >
-            <mat-tab [label]="t('details')">
-              <project-details class="block p-2" />
-            </mat-tab>
-            <mat-tab [label]="t('milestones')">
-              <project-milestones class="block p-2" />
-            </mat-tab>
-            <mat-tab [label]="t('issues')">
-              <ng-template matTabContent>
+            <eamx-tab value="details" [label]="t('details')">
+              <project-details class="block" />
+            </eamx-tab>
+            <eamx-tab value="milestones" [label]="t('milestones')">
+              <project-milestones class="block" />
+            </eamx-tab>
+            <eamx-tab value="issues" [label]="t('issues')">
+              <ng-template ngTabContent>
                 @if (projectQuery.isSuccess()) {
-                  <issue-table class="p-2" [filter]="issueFilter()" />
+                  <issue-table [filter]="issueFilter()" />
                 }
               </ng-template>
-            </mat-tab>
-          </mat-tab-group>
+            </eamx-tab>
+          </eamx-tab-group>
         </div>
 
         <div class="col-span-3">
@@ -117,14 +116,6 @@ import { ViewProjectStore } from './view-project-store';
       </div>
     </ng-container>
   `,
-  styles: [
-    `
-      .mat-mdc-tab-body-wrapper {
-        height: 100%;
-      }
-    `,
-  ],
-  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ViewProjectStore],
   host: {
@@ -138,7 +129,9 @@ export class ViewProject {
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly issuesQuery = this.store.issuesQuery;
 
-  protected selectedTab = linkedQueryParam('selectedTab');
+  protected selectedTab = linkedQueryParam('selectedTab', {
+    defaultValue: 'details',
+  });
   protected readonly issueFilter = computed<IssuesRequestParamDto>(() => ({
     project: [this.projectQuery.data()?.id || ''],
   }));

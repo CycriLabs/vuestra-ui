@@ -4,16 +4,16 @@ import {
   input,
   output,
 } from '@angular/core';
-import { MatTabsModule } from '@angular/material/tabs';
 import { AttachmentDto } from '@eam-js/attachments/api';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
+import { TabImports } from '@eam-js/components/tabs';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { DocumentViewer } from './document-viewer';
 
 @Component({
   selector: 'document-details',
-  imports: [MatTabsModule, TranslocoDirective, Button, Icon, DocumentViewer],
+  imports: [TranslocoDirective, Button, Icon, TabImports, DocumentViewer],
   template: `
     <ng-container *transloco="let t; prefix: 'documents.sec-manager'">
       <div class="text-primary mb-2 flex items-center gap-2">
@@ -27,17 +27,17 @@ import { DocumentViewer } from './document-viewer';
         </button>
       </div>
 
-      <mat-tab-group>
-        <mat-tab label="Details"> Details </mat-tab>
-        <mat-tab label="Content">
-          <ng-template matTabContent>
+      <eamx-tab-group stretchTabs="true">
+        <eamx-tab value="details" [label]="'Details'"> Details </eamx-tab>
+        <eamx-tab value="content" [label]="'Content'">
+          <ng-template ngTabContent>
             <document-viewer [document]="document()" />
           </ng-template>
-        </mat-tab>
-        <mat-tab label="Metadata"> Metadata </mat-tab>
-        <mat-tab label="Notes"> Notes </mat-tab>
-        <mat-tab label="History"> History </mat-tab>
-      </mat-tab-group>
+        </eamx-tab>
+        <eamx-tab value="metadata" [label]="'Metadata'"> Metadata </eamx-tab>
+        <eamx-tab value="notes" [label]="'Notes'"> Notes </eamx-tab>
+        <eamx-tab value="history" [label]="'History'"> History </eamx-tab>
+      </eamx-tab-group>
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

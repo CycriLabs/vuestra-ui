@@ -27,7 +27,7 @@ import { UITabBody } from './tab-body';
     }
 
     <div
-      class="flex gap-2 overflow-hidden aria-[orientation='horizontal']:flex-col aria-[orientation='vertical']:flex-row"
+      class="flex h-full gap-2 overflow-hidden aria-[orientation='horizontal']:flex-col aria-[orientation='vertical']:flex-row"
       ngTabs
       [attr.aria-orientation]="orientation()"
     >
@@ -59,18 +59,16 @@ import { UITabBody } from './tab-body';
         }
       </ul>
 
-      <div>
-        @for (tab of tabs(); track $index) {
-          <section
-            class="focus-visible:outline-ring grid min-h-25 flex-1 place-items-center p-4 focus-visible:rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-4"
-            ngTabPanel
-            [hidden]="selectedTab() !== tab.value() ? true : null"
-            [value]="tab.value()"
-          >
-            <eamx-tab-body [content]="tab.content!" />
-          </section>
-        }
-      </div>
+      @for (tab of tabs(); track $index) {
+        <section
+          class="focus-visible:outline-ring min-h-25 grow focus-visible:rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-4"
+          ngTabPanel
+          [hidden]="selectedTab() !== tab.value() ? true : null"
+          [value]="tab.value()"
+        >
+          <eamx-tab-body [content]="tab.content!" />
+        </section>
+      }
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

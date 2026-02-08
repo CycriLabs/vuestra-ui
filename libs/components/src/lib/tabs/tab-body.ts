@@ -23,11 +23,7 @@ export class UITabBodyHost extends CdkPortalOutlet {
 @Component({
   selector: 'eamx-tab-body',
   imports: [UITabBodyHost],
-  template: `
-    <div #content>
-      <ng-template eamxTabBodyHost />
-    </div>
-  `,
+  template: ` <ng-template eamxTabBodyHost /> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UITabBody {
