@@ -14,7 +14,12 @@ import {
   QueryClient,
 } from '@tanstack/angular-query-experimental';
 import { withDevtools } from '@tanstack/angular-query-experimental/devtools';
-import { API_URL, BATCHES_URL, HttpConfiguration } from './configuration';
+import {
+  API_URL,
+  BATCHES_URL,
+  HttpConfiguration,
+  MODULE_CONFIGS,
+} from './configuration';
 import { HttpConfigOptions } from './http-config-options';
 import { HttpErrorHandler } from './http-error-handler.service';
 import { HttpErrorInterceptor } from './http-error.interceptor';
@@ -36,6 +41,22 @@ export function provideHttp(config: HttpConfigOptions): EnvironmentProviders {
     {
       provide: BATCHES_URL,
       useFactory: () => config.batchesUrl,
+    },
+    {
+      provide: MODULE_CONFIGS,
+      useValue: {
+        moduleName: 'api',
+        url: config.apiUrl,
+      },
+      multi: true,
+    },
+    {
+      provide: MODULE_CONFIGS,
+      useValue: {
+        moduleName: 'batches',
+        url: config.batchesUrl,
+      },
+      multi: true,
     },
     {
       provide: QUERY_CLIENT,

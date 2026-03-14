@@ -3,6 +3,8 @@ import { HttpConfiguration } from './configuration';
 
 /**
  * Builder class for creating API URLs with a consistent pattern.
+ *
+ * @deprecated Use RequestBuilder instead for more flexible request construction.
  */
 export abstract class ApiUrlBuilder {
   static readonly business = 'business';

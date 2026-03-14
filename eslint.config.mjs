@@ -149,6 +149,12 @@ export default [
     },
   },
   {
+    files: ['**/*.spec.ts', '**/*.spec.js'],
+    rules: {
+      'max-lines': 'off',
+    },
+  },
+  {
     files: ['**/*.html'],
     languageOptions: {
       parser: angularTemplateParser,
