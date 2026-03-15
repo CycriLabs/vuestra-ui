@@ -1,29 +1,10 @@
-import { Injectable } from '@angular/core';
-import { ApiUrlBuilder } from '@eam-js/core/http';
+export class ProjectsApi {
+  static readonly QUERY_PROJECTS = '{api}/business/query/projects';
+  static readonly QUERY_PROJECT = '{api}/business/query/projects/{slug}';
+  static readonly QUERY_ASSIGNEES =
+    '{api}/business/query/projects/{slug}/assignees';
 
-@Injectable({ providedIn: 'root' })
-export class ProjectsApi extends ApiUrlBuilder {
-  static readonly context = 'projects';
-
-  constructor() {
-    super(ProjectsApi.context);
-  }
-
-  get commands() {
-    return {
-      base: () => this.command(),
-      projects: () => this.commands.base().build(),
-      project: (slug: string) => this.commands.base().build(slug),
-    };
-  }
-
-  get queries() {
-    return {
-      base: () => this.query(),
-      projects: () => this.queries.base().build(),
-      project: (slug: string) => this.queries.base().build(slug),
-      projectAssignees: (slug: string) =>
-        this.queries.base().path(slug).path('assignees').build(),
-    };
-  }
+  static readonly CMD_CREATE = '{api}/business/command/projects';
+  static readonly CMD_UPDATE = '{api}/business/command/projects/{slug}';
+  static readonly CMD_DELETE = '{api}/business/command/projects/{slug}';
 }

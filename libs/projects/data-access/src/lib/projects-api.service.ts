@@ -1,10 +1,9 @@
-import { HttpClient, HttpContext } from '@angular/common/http';
+import { HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
-  toHttpParams,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import { PersonDto } from '@eam-js/persons/api';
@@ -28,25 +27,23 @@ export const PROJECTS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(ProjectsApi);
+  private readonly rb = inject(RequestBuilder);
 
   create(
     payload: ProcessRequestDto<CreateProjectPayloadDto>
   ): Observable<ProcessResponseDto<void>> {
-    return this.http.post<ProcessResponseDto<void>>(
-      this.api.commands.projects(),
-      payload
-    );
+    return this.rb.post<
+      ProcessResponseDto<void>,
+      ProcessRequestDto<CreateProjectPayloadDto>
+    >(ProjectsApi.CMD_CREATE, {
+      value: payload,
+    });
   }
 
   read(params: ProjectRequestParamDto): Observable<CollectionDto<ProjectDto>> {
-    return this.http.get<CollectionDto<ProjectDto>>(
-      this.api.queries.projects(),
-      {
-        params: toHttpParams(params),
-      }
-    );
+    return this.rb.get<CollectionDto<ProjectDto>>(ProjectsApi.QUERY_PROJECTS, {
+      query: params,
+    });
   }
 
   readOne(
@@ -56,28 +53,33 @@ export class ProjectsApiService {
       collectionParams?: CollectionRequestDto;
     }
   ): Observable<ProjectDto> {
-    return this.http.get<ProjectDto>(
-      this.api.queries.project(slug),
-      createOptions({
-        ...options,
-      })
-    );
+    return this.rb.get<ProjectDto>(ProjectsApi.QUERY_PROJECT, {
+      path: { slug },
+      query: options?.collectionParams,
+      context: options?.context,
+    });
   }
 
   update(
     slug: string,
     payload: ProcessRequestDto<UpdateProjectDto>
   ): Observable<ProcessResponseDto<string>> {
-    return this.http.post<ProcessResponseDto<string>>(
-      this.api.commands.project(slug),
-      payload
+    return this.rb.post<
+      ProcessResponseDto<string>,
+      ProcessRequestDto<UpdateProjectDto>
+    >(
+      ProjectsApi.CMD_UPDATE,
+      { value: payload },
+      {
+        path: { slug },
+      }
     );
   }
 
   delete(slug: string): Observable<ProcessResponseDto<string>> {
-    return this.http.delete<ProcessResponseDto<string>>(
-      this.api.commands.project(slug)
-    );
+    return this.rb.delete<ProcessResponseDto<string>>(ProjectsApi.CMD_DELETE, {
+      path: { slug },
+    });
   }
 
   getProjectAssignees(
@@ -86,11 +88,9 @@ export class ProjectsApiService {
       collectionParams?: CollectionRequestDto;
     }
   ): Observable<CollectionDto<PersonDto>> {
-    return this.http.get<CollectionDto<PersonDto>>(
-      this.api.queries.projectAssignees(slug),
-      createOptions({
-        ...options,
-      })
-    );
+    return this.rb.get<CollectionDto<PersonDto>>(ProjectsApi.QUERY_ASSIGNEES, {
+      path: { slug },
+      query: options?.collectionParams,
+    });
   }
 }
