@@ -1,7 +1,7 @@
 import { IssuePriority } from './issue-priority';
 import { IssueType } from './issue-type';
 import { MilestoneDto } from './milestone';
-import { ProjectDto } from './project';
+import { ProjectDto } from './projects-api';
 
 export interface IssueDto {
   id: string;

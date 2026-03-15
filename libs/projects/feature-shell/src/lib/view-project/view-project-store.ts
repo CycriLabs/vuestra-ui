@@ -32,6 +32,10 @@ export class ViewProjectStore {
     this.projectsRepository.milestones(this.projectSlug())
   );
 
+  readonly workflowQuery = injectQuery(() =>
+    this.projectsRepository.workflow(this.projectQuery.data()?.workflowId ?? '')
+  );
+
   readonly deleteMutation = injectMutation(() =>
     this.projectsRepository.deleteProject()
   );

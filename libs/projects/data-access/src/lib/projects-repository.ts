@@ -28,6 +28,7 @@ import {
   ProjectMilestonesApiService,
 } from './project-milestones-api.service';
 import { PROJECTS_KEYS, ProjectsApiService } from './projects-api.service';
+import { WORKFLOWS_KEYS, WorkflowsApiService } from './workflows-api.service';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsRepository {
@@ -38,6 +39,7 @@ export class ProjectsRepository {
   private readonly projectMilestonesApiService = inject(
     ProjectMilestonesApiService
   );
+  private readonly workflowsApiService = inject(WorkflowsApiService);
 
   projects(params: ProjectRequestParamDto) {
     return queryOptions({
@@ -82,6 +84,15 @@ export class ProjectsRepository {
             sort: ['created', 'DESC'],
           })
         ),
+    });
+  }
+
+  workflow(workflowId: string) {
+    return queryOptions({
+      queryKey: WORKFLOWS_KEYS.workflow(workflowId),
+      queryFn: () =>
+        lastValueFrom(this.workflowsApiService.readOne(workflowId)),
+      enabled: !!workflowId,
     });
   }
 

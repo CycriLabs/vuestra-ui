@@ -29,6 +29,10 @@
             "bundleName": "utilities"
           },
           {
+            "input": "node_modules/ng-diagram/styles.css",
+            "bundleName": "ng-diagram"
+          },
+          {
             "input": "libs/styles/src/styles.scss"
           },
           {
