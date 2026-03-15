@@ -76,7 +76,7 @@
     "gridstack": "^12.4.2",
     "marked": "^17.0.1",
     "ngx-quill": "^30.0.1",
-    "ngx-toastr": "^20.0.4",
+    "ngx-toastr": "^20.0.5",
     "ngxtension": "^7.2.0",
     "pdfjs-dist": "^5.4.530",
     "postcss": "^8.5.6",
