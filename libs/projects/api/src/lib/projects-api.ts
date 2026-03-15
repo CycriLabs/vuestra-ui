@@ -1,3 +1,74 @@
+import { CollectionRequestDto } from '@eam-js/core/http';
+
+export type ProjectType = 'SOFTWARE' | 'MARKETING' | 'BUSINESS';
+
+export const ProjectTypeMapping: Record<ProjectType, string> = {
+  ['SOFTWARE']: 'projectType.software',
+  ['MARKETING']: 'projectType.marketing',
+  ['BUSINESS']: 'projectType.business',
+};
+
+export type ProjectState = 'ACTIVE' | 'INACTIVE' | 'ARCHIVED' | 'UNKNOWN';
+
+export const ProjectStateMapping: Record<ProjectState, string> = {
+  ['ACTIVE']: 'projectState.active',
+  ['INACTIVE']: 'projectState.inactive',
+  ['ARCHIVED']: 'projectState.archived',
+  ['UNKNOWN']: 'projectState.unknown',
+};
+
+export interface CreateBusinessIdentifierDefinitionDto {
+  patternId: string;
+  pattern: string;
+  start?: number;
+  step?: number;
+  format?: string;
+}
+
+export interface CreateProjectDto {
+  title: string;
+  description: string | null;
+  state: ProjectState;
+  type: ProjectType;
+}
+
+export interface CreateProjectPayloadDto {
+  project: CreateProjectDto;
+  identifierDefinition: CreateBusinessIdentifierDefinitionDto;
+}
+
+export interface ProjectRequestParamDto extends CollectionRequestDto {
+  title?: string;
+  states?: ProjectState[];
+  types?: ProjectType[];
+}
+
+export interface ProjectDto {
+  id: string;
+  title: string;
+  slug: string;
+  description?: string;
+  state: ProjectState;
+  type: ProjectType;
+  manager?: string;
+  startDate?: string;
+  dueDate?: string;
+  workflowId?: string;
+  creator: string;
+  created: string;
+  updated: string;
+}
+
+export interface UpdateProjectDto {
+  title?: string;
+  description?: string;
+  state?: ProjectState;
+  type?: ProjectType;
+  manager?: string;
+  startDate?: string;
+  dueDate?: string;
+}
+
 export class ProjectsApi {
   static readonly QUERY_PROJECTS = '{api}/business/query/projects';
   static readonly QUERY_PROJECT = '{api}/business/query/projects/{slug}';

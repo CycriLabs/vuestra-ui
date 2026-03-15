@@ -21,3 +21,7 @@ export {
 } from './lib/project-milestones-api.service';
 export { PROJECTS_KEYS, ProjectsApiService } from './lib/projects-api.service';
 export { ProjectsRepository } from './lib/projects-repository';
+export {
+  WORKFLOWS_KEYS,
+  WorkflowsApiService,
+} from './lib/workflows-api.service';

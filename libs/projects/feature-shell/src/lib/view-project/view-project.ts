@@ -17,8 +17,10 @@ import { IssuesRequestParamDto } from '@eam-js/projects/api';
 import { IssueTable } from '@eam-js/projects/shared';
 import { ProjectIssues } from '@eam-js/projects/ui';
 import { linkedQueryParam } from '@eam-js/utilities/inject';
+import { CreateProjectWorkflow } from './create-project-workflow';
 import { ProjectDetails } from './project-details';
 import { ProjectMilestones } from './project-milestones';
+import { ProjectWorkflow } from './project-workflow';
 import { ViewProjectStore } from './view-project-store';
 
 @Component({
@@ -36,6 +38,8 @@ import { ViewProjectStore } from './view-project-store';
     ProjectIssues,
     ProjectDetails,
     ProjectMilestones,
+    ProjectWorkflow,
+    CreateProjectWorkflow,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewProject'">
@@ -89,6 +93,16 @@ import { ViewProjectStore } from './view-project-store';
             <eamx-tab value="milestones" [label]="t('milestones')">
               <project-milestones class="block" />
             </eamx-tab>
+            <eamx-tab value="workflow" [label]="t('workflow')">
+              @if (workflowQuery.isSuccess()) {
+                <project-workflow
+                  class="block"
+                  [workflow]="workflowQuery.data()"
+                />
+              } @else if (!workflowQuery.isEnabled()) {
+                <create-project-workflow class="block" />
+              }
+            </eamx-tab>
             <eamx-tab value="issues" [label]="t('issues')">
               <ng-template ngTabContent>
                 @if (projectQuery.isSuccess()) {
@@ -128,6 +142,7 @@ export class ViewProject {
 
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly issuesQuery = this.store.issuesQuery;
+  protected readonly workflowQuery = this.store.workflowQuery;
 
   protected selectedTab = linkedQueryParam('selectedTab', {
     defaultValue: 'details',

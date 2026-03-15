@@ -1,0 +1,73 @@
+export interface BaseDto {
+  creator: string;
+  created: string;
+  updated: string;
+}
+
+export interface CreateWorkflowStateDto {
+  name: string;
+  description?: string;
+  color?: string;
+  position?: number;
+}
+
+export interface CreateWorkflowTransitionDto {
+  name: string;
+  fromStateName: string;
+  toStateName: string;
+  description?: string;
+  color?: string;
+}
+
+export interface CreateWorkflowDto {
+  name: string;
+  description?: string;
+  standard: boolean;
+  states: CreateWorkflowStateDto[];
+  transitions: CreateWorkflowTransitionDto[];
+}
+
+export interface WorkflowStateDto extends BaseDto {
+  name: string;
+  description?: string;
+  /**
+   * Color for visual representation. Accepts hex codes with '#' prefix (e.g., "#FF5733")
+   * or standard CSS color names (e.g., "blue", "red").
+   */
+  color?: string;
+  /**
+   * Position for ordering in Kanban board columns.
+   * Lower values appear first (leftmost).
+   */
+  position?: number;
+}
+
+export interface WorkflowTransitionDto extends BaseDto {
+  name: string;
+  fromStateId: string;
+  toStateId: string;
+  description?: string;
+  color?: string;
+}
+
+export interface WorkflowDto extends BaseDto {
+  name: string;
+  description?: string;
+  standard: boolean;
+  states: WorkflowStateDto[];
+  transitions: WorkflowTransitionDto[];
+}
+
+export interface UpdateWorkflowDto {
+  name?: string;
+  description?: string;
+  standard?: boolean;
+  states?: CreateWorkflowStateDto[];
+  transitions?: CreateWorkflowTransitionDto[];
+}
+
+export class WorkflowsApi {
+  static readonly QUERY_WORKFLOWS = '{api}/business/query/projects/workflows';
+  static readonly QUERY_WORKFLOW =
+    '{api}/business/query/projects/workflows/{id}';
+}
