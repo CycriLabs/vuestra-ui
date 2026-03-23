@@ -55,6 +55,10 @@ import { IssuePriorityPicker, IssueTypePicker } from '@eam-js/projects/shared';
               />
             </eamx-attribute>
 
+            <eamx-attribute [key]="t('state')">
+              <span>{{ issue().workflowState?.name }}</span>
+            </eamx-attribute>
+
             <eamx-attribute [key]="t('title')">
               <span>{{ issue().title }}</span>
             </eamx-attribute>
