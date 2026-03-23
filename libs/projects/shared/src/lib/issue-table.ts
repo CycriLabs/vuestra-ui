@@ -67,6 +67,13 @@ export class IssueTable {
     ),
     {
       ...this.dataGridBuilderService.simple(
+        'workflowState',
+        'projects.secIssuesOverview.state'
+      ),
+      valueGetter: 'data?.workflowState?.name',
+    },
+    {
+      ...this.dataGridBuilderService.simple(
         'priority',
         'projects.secIssuesOverview.priority'
       ),

@@ -2,6 +2,7 @@ import { IssuePriority } from './issue-priority';
 import { IssueType } from './issue-type';
 import { MilestoneDto } from './milestone';
 import { ProjectDto } from './projects-api';
+import { WorkflowStateDto } from './workflows-api';
 
 export interface IssueDto {
   id: string;
@@ -9,6 +10,8 @@ export interface IssueDto {
   title: string;
   type: IssueType;
   priority: IssuePriority;
+  workflowStateId?: string;
+  workflowState?: WorkflowStateDto;
   project: ProjectDto;
   description?: string;
   startDate?: string;
