@@ -75,7 +75,7 @@
     "express": "^4.21.2",
     "gridstack": "^12.4.2",
     "marked": "^17.0.4",
-    "ng-diagram": "^1.1.1",
+    "ng-diagram": "^1.1.2",
     "ngx-quill": "^30.0.1",
     "ngx-toastr": "^20.0.5",
     "ngxtension": "^7.2.0",
