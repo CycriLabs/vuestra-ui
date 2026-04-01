@@ -9,7 +9,7 @@ import { Button } from '@eam-js/components/button';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox } from '@eam-js/components/notification';
+import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TabImports } from '@eam-js/components/tabs';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -40,6 +40,7 @@ import { ViewProjectStore } from './view-project-store';
     ProjectMilestones,
     ProjectWorkflow,
     CreateProjectWorkflow,
+    NotificationBox,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewProject'">
@@ -82,6 +83,12 @@ import { ViewProjectStore } from './view-project-store';
 
       <div class="grid h-full grid-cols-12 gap-4">
         <div class="col-span-9">
+          @if (projectQuery.isSuccess() && !projectQuery.data().workflowId) {
+            <eamx-notification-box class="mb-4" type="info">
+              {{ t('no-workflow-assigned') }}
+            </eamx-notification-box>
+          }
+
           <eamx-tab-group
             class="block h-full"
             stretchTabs="true"

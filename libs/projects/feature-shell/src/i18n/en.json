@@ -112,7 +112,8 @@
     "noProjectDescription": "No project description provided. Click to edit.",
     "recentIssues": "Recent Issues",
     "noIssuesTitle": "No Issues",
-    "noIssuesDescription": "There are no issues for this project."
+    "noIssuesDescription": "There are no issues for this project.",
+    "no-workflow-assigned": "No workflow assigned. Please assign a workflow to create issues."
   },
   "secViewMilestones": {
     "addMilestone": "Add Milestone",

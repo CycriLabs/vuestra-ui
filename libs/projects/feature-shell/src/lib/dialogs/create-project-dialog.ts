@@ -4,7 +4,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { form, FormField, required, submit } from '@angular/forms/signals';
+import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import { DialogImports, DialogRef } from '@eam-js/components/dialog';
 import { FormFieldImports } from '@eam-js/components/form-field';
@@ -28,6 +28,7 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
   selector: 'create-project-dialog',
   imports: [
     FormField,
+    FormRoot,
     TranslocoDirective,
     ApiErrorBox,
     Button,
@@ -42,7 +43,7 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
   template: `
     <form
       *transloco="let t; prefix: 'projects.createProjectDialog'"
-      (submit)="onCreate($event)"
+      [formRoot]="form"
     >
       <div eamx-dialog-title>{{ t('dialogTitle') }}</div>
 
@@ -85,7 +86,7 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
         </div>
       </div>
 
-      <div eamx-dialog-actions>
+      <div align="end" eamx-dialog-actions>
         <button
           eamx-button
           tabIndex="-1"
@@ -120,12 +121,37 @@ export class CreateProjectDialog {
       pattern: '',
     },
   });
-  protected readonly form = form(this.model, schemaPath => {
-    required(schemaPath.project.title);
-    required(schemaPath.project.state);
-    required(schemaPath.project.type);
-    required(schemaPath.identifierDefinition.pattern);
-  });
+  protected readonly form = form(
+    this.model,
+    schemaPath => {
+      required(schemaPath.project.title);
+      required(schemaPath.project.state);
+      required(schemaPath.project.type);
+      required(schemaPath.identifierDefinition.pattern);
+    },
+    {
+      submission: {
+        action: async f => {
+          const formValue = f().value();
+
+          const payload = {
+            ...formValue,
+            identifierDefinition: {
+              ...formValue.identifierDefinition,
+              patternId: formValue.identifierDefinition.pattern,
+            },
+          } satisfies CreateProjectPayloadDto;
+
+          this.mutation.mutate(
+            { payload },
+            {
+              onSuccess: () => this.dialogRef.close(true),
+            }
+          );
+        },
+      },
+    }
+  );
 
   readonly mutation = injectMutation(() =>
     this.projectsRepository.createProject()
@@ -136,29 +162,6 @@ export class CreateProjectDialog {
   protected readonly typeOptions = Object.entries(ProjectTypeMapping).map(
     ([value, label]) => ({ value, label: translate(label) })
   );
-
-  onCreate(event: Event) {
-    event.preventDefault();
-
-    submit(this.form, async f => {
-      const formValue = f().value();
-
-      const payload = {
-        ...formValue,
-        identifierDefinition: {
-          ...formValue.identifierDefinition,
-          patternId: formValue.identifierDefinition.pattern,
-        },
-      } satisfies CreateProjectPayloadDto;
-
-      this.mutation.mutate(
-        { payload },
-        {
-          onSuccess: () => this.dialogRef.close(true),
-        }
-      );
-    });
-  }
 
   onCancel() {
     this.dialogRef.close(false);

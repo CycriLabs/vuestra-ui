@@ -112,7 +112,8 @@
     "noProjectDescription": "Keine Projektbeschreibung vorhanden. Klicken Sie zum Bearbeiten.",
     "recentIssues": "Aktuelle Aufgaben",
     "noIssuesTitle": "Keine Aufgaben",
-    "noIssuesDescription": "Es gibt keine Aufgaben für dieses Projekt."
+    "noIssuesDescription": "Es gibt keine Aufgaben für dieses Projekt.",
+    "no-workflow-assigned": "Kein Workflow zugewiesen. Bitte weisen Sie einen Workflow zu, um Aufgaben zu erstellen."
   },
   "secViewMilestones": {
     "addMilestone": "Meilenstein hinzufügen",

@@ -4,7 +4,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { form, FormField, required, submit } from '@angular/forms/signals';
+import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import { Checkbox } from '@eam-js/components/checkbox';
 import {
@@ -53,6 +53,7 @@ export interface CreateIssueDialogData {
   selector: 'create-issue-dialog',
   imports: [
     FormField,
+    FormRoot,
     TranslocoDirective,
     ApiErrorBox,
     Button,
@@ -69,7 +70,7 @@ export interface CreateIssueDialogData {
   template: `
     <form
       *transloco="let t; prefix: 'projects.createIssueDialog'"
-      (submit)="onCreate($event)"
+      [formRoot]="form"
     >
       <div eamx-dialog-title>{{ t('dialogTitle') }}</div>
 
@@ -123,6 +124,9 @@ export interface CreateIssueDialogData {
             {{ t('createMoreIssues') }}
           </label>
         </div>
+
+        <div class="grow"></div>
+
         <button
           eamx-button
           tabIndex="-1"
@@ -153,13 +157,44 @@ export class CreateIssueDialog {
 
   protected readonly model = signal({ ...initialModel });
 
-  protected readonly form = form(this.model, schemaPath => {
-    required(schemaPath.project);
-    required(schemaPath.title);
-    required(schemaPath.description);
-    required(schemaPath.type);
-    required(schemaPath.priority);
-  });
+  protected readonly form = form(
+    this.model,
+    schemaPath => {
+      required(schemaPath.project);
+      required(schemaPath.title);
+      required(schemaPath.description);
+      required(schemaPath.type);
+      required(schemaPath.priority);
+    },
+    {
+      submission: {
+        action: async f => {
+          const formValue = f().value();
+          if (!formValue.project) {
+            return;
+          }
+
+          this.mutation.mutate(
+            {
+              project: formValue.project,
+              request: formValue,
+            },
+            {
+              onSuccess: () => {
+                this.issueCreated = true;
+                if (this.checked()) {
+                  f().reset();
+                  this.initFormGroup();
+                } else {
+                  this.dialogRef.close(this.issueCreated);
+                }
+              },
+            }
+          );
+        },
+      },
+    }
+  );
 
   protected readonly typeOptions = Object.entries(IssueTypeMapping).map(
     ([value, label]) => ({ value, label: translate(label) })
@@ -195,34 +230,6 @@ export class CreateIssueDialog {
     this.model.set({
       ...initialModel,
       project: this.data?.project || null,
-    });
-  }
-
-  onCreate(event: Event) {
-    event.preventDefault();
-
-    submit(this.form, async f => {
-      const formValue = f().value();
-      if (!formValue.project) {
-        return;
-      }
-
-      this.mutation.mutate(
-        {
-          project: formValue.project,
-          request: formValue,
-        },
-        {
-          onSuccess: () => {
-            this.issueCreated = true;
-            if (this.checked()) {
-              this.initFormGroup();
-            } else {
-              this.dialogRef.close(this.issueCreated);
-            }
-          },
-        }
-      );
     });
   }
 
