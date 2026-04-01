@@ -1,5 +1,5 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { RequestBuilder } from '@eam-js/core/http';
 import { type PersonDto } from '@eam-js/persons/api';
 import { UserDto, UsersApi } from '@eam-js/users/api';
 import { Observable } from 'rxjs';
@@ -11,20 +11,23 @@ export const USERS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class UsersApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(UsersApi);
+  private readonly rb = inject(RequestBuilder);
 
   me(): Observable<PersonDto> {
-    return this.http.get<PersonDto>(this.api.queries.me());
+    return this.rb.get<PersonDto>(UsersApi.QUERY_ME);
   }
 
   update(id: string, body: Partial<UserDto>): Observable<UserDto> {
-    return this.http.patch<UserDto>(`users/${id}`, body);
+    return this.rb.patch<UserDto, Partial<UserDto>>(`users/${id}`, {
+      value: body,
+    });
   }
 
   uploadAvatar(id: string, file: File): Observable<UserDto> {
     const data = new FormData();
     data.append('avatar', file);
-    return this.http.post<UserDto>(`users/${id}/avatars`, data);
+    return this.rb.post<UserDto, FormData>(`users/${id}/avatars`, {
+      value: data,
+    });
   }
 }

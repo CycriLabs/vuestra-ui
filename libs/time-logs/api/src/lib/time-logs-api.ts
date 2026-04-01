@@ -1,25 +1,4 @@
-import { Injectable } from '@angular/core';
-import { ApiUrlBuilder } from '@eam-js/core/http';
-
-@Injectable({ providedIn: 'root' })
-export class TimeLogsApi extends ApiUrlBuilder {
-  static readonly context = 'time-logs';
-
-  constructor() {
-    super(TimeLogsApi.context);
-  }
-
-  get commands() {
-    return {
-      base: () => this.command(),
-      timeLogs: () => this.commands.base().build(),
-    };
-  }
-
-  get queries() {
-    return {
-      base: () => this.query(),
-      timeLogs: () => this.queries.base().build(),
-    };
-  }
+export class TimeLogsApi {
+  static readonly QUERY_TIME_LOGS = '{api}/business/query/time-logs';
+  static readonly COMMAND_TIME_LOGS = '{api}/business/command/time-logs';
 }

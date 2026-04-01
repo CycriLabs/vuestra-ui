@@ -1,6 +1,5 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { CollectionDto, createOptions, toHttpParams } from '@eam-js/core/http';
+import { CollectionDto, RequestBuilder } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
   CreateTimeLogDto,
@@ -19,27 +18,24 @@ export const TIME_LOGS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class TimeLogsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(TimeLogsApi);
+  private readonly rb = inject(RequestBuilder);
 
   create(
     payload: ProcessRequestDto<CreateTimeLogDto>
   ): Observable<ProcessResponseDto<TimeLogDto>> {
-    return this.http.post<ProcessResponseDto<TimeLogDto>>(
-      this.api.commands.timeLogs(),
-      payload
-    );
+    return this.rb.post<
+      ProcessResponseDto<TimeLogDto>,
+      ProcessRequestDto<CreateTimeLogDto>
+    >(TimeLogsApi.COMMAND_TIME_LOGS, {
+      value: payload,
+    });
   }
 
   read(
     requestParams: TimeLogRequestParamsDto
   ): Observable<CollectionDto<TimeLogDto>> {
-    return this.http.get<CollectionDto<TimeLogDto>>(
-      this.api.queries.timeLogs(),
-      createOptions({
-        params: toHttpParams(requestParams),
-        collectionParams: requestParams,
-      })
-    );
+    return this.rb.get<CollectionDto<TimeLogDto>>(TimeLogsApi.QUERY_TIME_LOGS, {
+      query: requestParams,
+    });
   }
 }
