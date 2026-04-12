@@ -1,9 +1,8 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
@@ -21,35 +20,38 @@ export const CATEGORIES_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class CategoriesApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(CategoriesApi);
+  private readonly rb = inject(RequestBuilder);
 
   createDefaultCategories(
     payload: ProcessRequestDto<unknown>
   ): Observable<CategoryDto[]> {
-    return this.http
+    return this.rb
       .post<
-        CollectionDto<CategoryDto>
-      >(this.api.commands.defaultCategories(), payload)
+        CollectionDto<CategoryDto>,
+        ProcessRequestDto<unknown>
+      >(CategoriesApi.COMMAND_DEFAULT_CATEGORIES, { value: payload })
       .pipe(map(response => response.data));
   }
 
   create(
     payload: ProcessRequestDto<CreateCategoryDto>
   ): Observable<CategoryDto> {
-    return this.http
-      .post<ProcessResponseDto<CategoryDto>>(this.api.commands.base(), payload)
+    return this.rb
+      .post<
+        ProcessResponseDto<CategoryDto>,
+        ProcessRequestDto<CreateCategoryDto>
+      >(CategoriesApi.COMMAND_CATEGORIES, { value: payload })
       .pipe(map(response => response.data));
   }
 
   read(
     collectionParams?: CollectionRequestDto
   ): Observable<CollectionDto<CategoryDto>> {
-    return this.http.get<CollectionDto<CategoryDto>>(
-      this.api.queries.base(),
-      createOptions({
-        collectionParams,
-      })
+    return this.rb.get<CollectionDto<CategoryDto>>(
+      CategoriesApi.QUERY_CATEGORIES,
+      {
+        query: collectionParams,
+      }
     );
   }
 
@@ -57,10 +59,17 @@ export class CategoriesApiService {
     id: string,
     payload: ProcessRequestDto<UpdateCategoryDto>
   ): Observable<void> {
-    return this.http.patch<void>(this.api.commands.category(id), payload);
+    return this.rb.patch<void, ProcessRequestDto<UpdateCategoryDto>>(
+      CategoriesApi.COMMAND_CATEGORY,
+      { value: payload },
+      { path: { id } }
+    );
   }
 
   delete(payload: ProcessRequestDto<DeleteCategoryDto>): Observable<void> {
-    return this.http.post<void>(this.api.commands.delete(), payload);
+    return this.rb.post<void, ProcessRequestDto<DeleteCategoryDto>>(
+      CategoriesApi.COMMAND_DELETE_CATEGORY,
+      { value: payload }
+    );
   }
 }

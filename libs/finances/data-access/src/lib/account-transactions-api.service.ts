@@ -1,9 +1,9 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
@@ -36,17 +36,17 @@ export const ACCOUNT_TRANSACTIONS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class AccountTransactionsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(AccountsApi);
+  private readonly rb = inject(RequestBuilder);
 
   create(
     accountId: string,
     payload: ProcessRequestDto<CreateTransactionDto>
   ): Observable<TransactionDto> {
-    return this.http
+    return this.rb
       .post<
-        ProcessResponseDto<TransactionDto>
-      >(this.api.commands.transactions(accountId), payload)
+        ProcessResponseDto<TransactionDto>,
+        ProcessRequestDto<CreateTransactionDto>
+      >(AccountsApi.COMMAND_ACCOUNT_TRANSACTIONS, { value: payload }, { path: { id: accountId } })
       .pipe(map(response => response.data));
   }
 
@@ -55,12 +55,9 @@ export class AccountTransactionsApiService {
     params: HttpParams,
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<TransactionDto>> {
-    return this.http.get<CollectionDto<TransactionDto>>(
-      this.api.queries.transactions(accountId),
-      createOptions({
-        params,
-        collectionParams,
-      })
+    return this.rb.get<CollectionDto<TransactionDto>>(
+      AccountsApi.QUERY_ACCOUNT_TRANSACTIONS,
+      { path: { id: accountId }, query: { ...collectionParams, ...params } }
     );
   }
 
@@ -68,10 +65,11 @@ export class AccountTransactionsApiService {
     accountId: string,
     payload: ProcessRequestDto<DiscardDraftTransactionDto>
   ): Observable<TransactionDto> {
-    return this.http
+    return this.rb
       .post<
-        ProcessResponseDto<TransactionDto>
-      >(this.api.commands.discardDraftTransaction(accountId), payload)
+        ProcessResponseDto<TransactionDto>,
+        ProcessRequestDto<DiscardDraftTransactionDto>
+      >(AccountsApi.COMMAND_ACCOUNT_DISCARD_DRAFT_TRANSACTION, { value: payload }, { path: { id: accountId } })
       .pipe(map(response => response.data));
   }
 
@@ -79,10 +77,11 @@ export class AccountTransactionsApiService {
     accountId: string,
     payload: ProcessRequestDto<ApplyDraftTransactionDto>
   ): Observable<TransactionDto> {
-    return this.http
+    return this.rb
       .post<
-        ProcessResponseDto<TransactionDto>
-      >(this.api.commands.applyDraftTransaction(accountId), payload)
+        ProcessResponseDto<TransactionDto>,
+        ProcessRequestDto<ApplyDraftTransactionDto>
+      >(AccountsApi.COMMAND_ACCOUNT_APPLY_DRAFT_TRANSACTION, { value: payload }, { path: { id: accountId } })
       .pipe(map(response => response.data));
   }
 
@@ -90,10 +89,11 @@ export class AccountTransactionsApiService {
     accountId: string,
     payload: FormData
   ): Observable<TransactionDto> {
-    return this.http
+    return this.rb
       .post<
-        ProcessResponseDto<TransactionDto>
-      >(this.api.commands.receiptTransactions(accountId), payload)
+        ProcessResponseDto<TransactionDto>,
+        FormData
+      >(AccountsApi.COMMAND_ACCOUNT_RECEIPT_TRANSACTIONS, { value: payload }, { path: { id: accountId } })
       .pipe(map(response => response.data));
   }
 
@@ -101,10 +101,11 @@ export class AccountTransactionsApiService {
     accountId: string,
     payload: FormData
   ): Observable<TransactionDto> {
-    return this.http
+    return this.rb
       .post<
-        ProcessResponseDto<TransactionDto>
-      >(this.api.commands.attachReceipt(accountId), payload)
+        ProcessResponseDto<TransactionDto>,
+        FormData
+      >(AccountsApi.COMMAND_ACCOUNT_ATTACH_RECEIPT, { value: payload }, { path: { id: accountId } })
       .pipe(map(response => response.data));
   }
 
@@ -112,10 +113,11 @@ export class AccountTransactionsApiService {
     accountId: string,
     params: HttpParams
   ): Observable<CollectionDto<DataPointDto>> {
-    return this.http.get<CollectionDto<DataPointDto>>(
-      this.api.queries.transactionsData(accountId),
+    return this.rb.get<CollectionDto<DataPointDto>>(
+      AccountsApi.QUERY_ACCOUNT_TRANSACTION_DATA,
       {
-        params,
+        path: { id: accountId },
+        query: params,
       }
     );
   }

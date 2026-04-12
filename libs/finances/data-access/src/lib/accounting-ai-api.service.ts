@@ -1,5 +1,5 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { RequestBuilder } from '@eam-js/core/http';
 import {
   AccountingAiApi,
   ChatRequestDto,
@@ -9,10 +9,12 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AccountingAiApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(AccountingAiApi);
+  private readonly rb = inject(RequestBuilder);
 
   chat(message: ChatRequestDto): Observable<ChatResponseDto> {
-    return this.http.post<ChatResponseDto>(this.api.commands.chat(), message);
+    return this.rb.post<ChatResponseDto, ChatRequestDto>(
+      AccountingAiApi.COMMAND_ACCOUNTING_AI,
+      { value: message }
+    );
   }
 }

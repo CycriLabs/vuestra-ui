@@ -1,4 +1,3 @@
-import { HttpParams } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -165,15 +164,10 @@ export class AccountDetails {
           }
         : undefined,
     stream: ({ params }) =>
-      this.service.read(
-        params.id,
-        new HttpParams({
-          fromObject: {
-            startDate: params.range.start.toISOString().slice(0, -1),
-            endDate: params.range.end.toISOString().slice(0, -1),
-          },
-        })
-      ),
+      this.service.read(params.id, {
+        startDate: params.range.start.toISOString().slice(0, -1),
+        endDate: params.range.end.toISOString().slice(0, -1),
+      }),
   });
 
   readonly chartWidth = signal<number>(800);

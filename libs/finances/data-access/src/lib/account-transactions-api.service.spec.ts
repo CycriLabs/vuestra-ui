@@ -1,0 +1,141 @@
+import { HttpParams } from '@angular/common/http';
+import { HttpTestingController } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideHttpTesting } from '@eam-js/core/http/testing';
+import { firstValueFrom } from 'rxjs';
+import { AccountTransactionsApiService } from './account-transactions-api.service';
+
+describe('AccountTransactionsApiService', () => {
+  let httpController: HttpTestingController;
+  let service: AccountTransactionsApiService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpTesting()],
+    });
+
+    httpController = TestBed.inject(HttpTestingController);
+    service = TestBed.inject(AccountTransactionsApiService);
+  });
+
+  afterEach(() => {
+    httpController.verify();
+  });
+
+  it('should create a transaction', async () => {
+    const response = { data: {} };
+
+    const result$ = service.create('123', {} as any);
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'POST',
+        url: `https://api.cycrilabs.com/api/business/command/accounting/accounts/123/transactions`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response.data);
+  });
+
+  it('should fetch transactions', async () => {
+    const response = {};
+
+    const result$ = service.read('123', new HttpParams(), {
+      $skip: 0,
+      $top: 10,
+    });
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `https://api.cycrilabs.com/api/business/query/accounting/accounts/123/transactions?$skip=0&$top=10`,
+      })
+      .flush(response);
+
+    expect(await result).toBeDefined();
+  });
+
+  it('should discard a draft transaction', async () => {
+    const response = { data: {} };
+
+    const result$ = service.discardDraftTransaction('123', {} as any);
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'POST',
+        url: `https://api.cycrilabs.com/api/business/command/accounting/accounts/123/transactions/discard-draft-transaction`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response.data);
+  });
+
+  it('should apply a draft transaction', async () => {
+    const response = { data: {} };
+
+    const result$ = service.applyDraftTransaction('123', {} as any);
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'POST',
+        url: `https://api.cycrilabs.com/api/business/command/accounting/accounts/123/transactions/apply-draft-transaction`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response.data);
+  });
+
+  it('should create a receipt transaction', async () => {
+    const response = { data: {} };
+    const formData = new FormData();
+
+    const result$ = service.createReceipt('123', formData);
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'POST',
+        url: `https://api.cycrilabs.com/api/business/command/accounting/accounts/123/transactions/receipt-transaction`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response.data);
+  });
+
+  it('should attach a receipt to a transaction', async () => {
+    const response = { data: {} };
+    const formData = new FormData();
+
+    const result$ = service.attachReceipt('123', formData);
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'POST',
+        url: `https://api.cycrilabs.com/api/business/command/accounting/accounts/123/transactions/attach-receipt`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response.data);
+  });
+
+  it('should fetch transaction data', async () => {
+    const response = {};
+
+    const result$ = service.readData('123', new HttpParams());
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `https://api.cycrilabs.com/api/business/query/accounting/accounts/123/transactions/data`,
+      })
+      .flush(response);
+
+    expect(await result).toBeDefined();
+  });
+});

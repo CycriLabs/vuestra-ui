@@ -1,9 +1,8 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
@@ -20,25 +19,27 @@ export const MERCHANTS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class MerchantsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(MerchantsApi);
+  private readonly rb = inject(RequestBuilder);
 
   create(
     payload: ProcessRequestDto<CreateMerchantDto>
   ): Observable<MerchantDto> {
-    return this.http
-      .post<ProcessResponseDto<MerchantDto>>(this.api.commands.base(), payload)
+    return this.rb
+      .post<
+        ProcessResponseDto<MerchantDto>,
+        ProcessRequestDto<CreateMerchantDto>
+      >(MerchantsApi.COMMAND_MERCHANTS, { value: payload })
       .pipe(map(response => response.data));
   }
 
   read(
     collectionParams?: CollectionRequestDto
   ): Observable<CollectionDto<MerchantDto>> {
-    return this.http.get<CollectionDto<MerchantDto>>(
-      this.api.queries.base(),
-      createOptions({
-        collectionParams,
-      })
+    return this.rb.get<CollectionDto<MerchantDto>>(
+      MerchantsApi.QUERY_MERCHANTS,
+      {
+        query: collectionParams,
+      }
     );
   }
 
@@ -46,6 +47,10 @@ export class MerchantsApiService {
     id: string,
     payload: ProcessRequestDto<UpdateMerchantDto>
   ): Observable<void> {
-    return this.http.patch<void>(this.api.commands.merchant(id), payload);
+    return this.rb.patch<void, ProcessRequestDto<UpdateMerchantDto>>(
+      MerchantsApi.COMMAND_MERCHANT,
+      { value: payload },
+      { path: { id } }
+    );
   }
 }

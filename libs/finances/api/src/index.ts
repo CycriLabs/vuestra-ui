@@ -30,6 +30,7 @@ export { MerchantsApi } from './lib/merchants-api';
 export type { CreateTagDto, TagDto, UpdateTagDto } from './lib/tag';
 export { TagsApi } from './lib/tags-api';
 export type { TransactionDto, TransactionItemDto } from './lib/transaction';
+export type { TransactionQueryParams } from './lib/transaction-query-params';
 export {
   TransactionStatus,
   TransactionStatusNames,

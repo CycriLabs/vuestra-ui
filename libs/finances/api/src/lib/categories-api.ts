@@ -1,27 +1,15 @@
-import { Injectable } from '@angular/core';
-import { ApiUrlBuilder } from '@eam-js/core/http';
+export class CategoriesApi {
+  static readonly QUERY_CATEGORIES =
+    '{api}/business/query/accounting/categories';
+  static readonly QUERY_CATEGORY =
+    '{api}/business/query/accounting/categories/{id}';
 
-@Injectable({ providedIn: 'root' })
-export class CategoriesApi extends ApiUrlBuilder {
-  static readonly context = 'accounting/categories';
-
-  constructor() {
-    super(CategoriesApi.context);
-  }
-
-  get commands() {
-    return {
-      base: () => this.command().build(),
-      category: (id: string) => this.command().build(id),
-      defaultCategories: () => this.command().build('defaults'),
-      delete: () => this.command().build('delete'),
-    };
-  }
-
-  get queries() {
-    return {
-      base: () => this.query().build(),
-      category: (id: string) => this.query().build(id),
-    };
-  }
+  static readonly COMMAND_DEFAULT_CATEGORIES =
+    '{api}/business/command/accounting/categories/defaults';
+  static readonly COMMAND_CATEGORIES =
+    '{api}/business/command/accounting/categories';
+  static readonly COMMAND_CATEGORY =
+    '{api}/business/command/accounting/categories/{id}';
+  static readonly COMMAND_DELETE_CATEGORY =
+    '{api}/business/command/accounting/categories/delete';
 }

@@ -1,22 +1,24 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { CollectionDto } from '@eam-js/core/http';
+import { CollectionDto, RequestBuilder } from '@eam-js/core/http';
 import { AccountBalancesApi, DataPointDto } from '@eam-js/finances/api';
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AccountBalancesApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(AccountBalancesApi);
+  private readonly rb = inject(RequestBuilder);
 
   read(
     id: string,
-    params: HttpParams
+    queryParams: {
+      startDate: string;
+      endDate: string;
+    }
   ): Observable<CollectionDto<DataPointDto>> {
-    return this.http.get<CollectionDto<DataPointDto>>(
-      this.api.queries.base(id),
+    return this.rb.get<CollectionDto<DataPointDto>>(
+      AccountBalancesApi.QUERY_ACCOUNT_BALANCES,
       {
-        params,
+        path: { id },
+        query: queryParams,
       }
     );
   }

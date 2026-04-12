@@ -1,9 +1,8 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
@@ -20,30 +19,33 @@ export const TAGS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class TagsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(TagsApi);
+  private readonly rb = inject(RequestBuilder);
 
   create(payload: ProcessRequestDto<CreateTagDto>): Observable<TagDto> {
-    return this.http
-      .post<ProcessResponseDto<TagDto>>(this.api.commands.base(), payload)
+    return this.rb
+      .post<
+        ProcessResponseDto<TagDto>,
+        ProcessRequestDto<CreateTagDto>
+      >(TagsApi.COMMAND_TAGS, { value: payload })
       .pipe(map(response => response.data));
   }
 
   read(
     collectionParams?: CollectionRequestDto
   ): Observable<CollectionDto<TagDto>> {
-    return this.http.get<CollectionDto<TagDto>>(
-      this.api.queries.base(),
-      createOptions({
-        collectionParams,
-      })
-    );
+    return this.rb.get<CollectionDto<TagDto>>(TagsApi.QUERY_TAGS, {
+      query: collectionParams,
+    });
   }
 
   update(
     id: string,
     payload: ProcessRequestDto<UpdateTagDto>
   ): Observable<void> {
-    return this.http.patch<void>(this.api.commands.tag(id), payload);
+    return this.rb.patch<void, ProcessRequestDto<UpdateTagDto>>(
+      TagsApi.COMMAND_TAG,
+      { value: payload },
+      { path: { id } }
+    );
   }
 }

@@ -1,9 +1,8 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
@@ -20,27 +19,25 @@ export const INSTITUTIONS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class InstitutionsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(InstitutionsApi);
+  private readonly rb = inject(RequestBuilder);
 
   create(
     payload: ProcessRequestDto<CreateInstitutionDto>
   ): Observable<InstitutionDto> {
-    return this.http
+    return this.rb
       .post<
-        ProcessResponseDto<InstitutionDto>
-      >(this.api.commands.base(), payload)
+        ProcessResponseDto<InstitutionDto>,
+        ProcessRequestDto<CreateInstitutionDto>
+      >(InstitutionsApi.COMMAND_INSTITUTIONS, { value: payload })
       .pipe(map(response => response.data));
   }
 
   read(
     collectionParams?: CollectionRequestDto
   ): Observable<CollectionDto<InstitutionDto>> {
-    return this.http.get<CollectionDto<InstitutionDto>>(
-      this.api.queries.base(),
-      createOptions({
-        collectionParams,
-      })
+    return this.rb.get<CollectionDto<InstitutionDto>>(
+      InstitutionsApi.QUERY_INSTITUTIONS,
+      { query: collectionParams }
     );
   }
 
@@ -48,6 +45,10 @@ export class InstitutionsApiService {
     id: string,
     payload: ProcessRequestDto<UpdateInstitutionDto>
   ): Observable<void> {
-    return this.http.patch<void>(this.api.commands.institution(id), payload);
+    return this.rb.patch<void, ProcessRequestDto<UpdateInstitutionDto>>(
+      InstitutionsApi.COMMAND_INSTITUTION,
+      { value: payload },
+      { path: { id } }
+    );
   }
 }

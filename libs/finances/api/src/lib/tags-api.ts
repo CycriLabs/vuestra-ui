@@ -1,25 +1,7 @@
-import { Injectable } from '@angular/core';
-import { ApiUrlBuilder } from '@eam-js/core/http';
+export class TagsApi {
+  static readonly QUERY_TAGS = '{api}/business/query/accounting/tags';
+  static readonly QUERY_TAG = '{api}/business/query/accounting/tags/{id}';
 
-@Injectable({ providedIn: 'root' })
-export class TagsApi extends ApiUrlBuilder {
-  static readonly context = 'accounting/tags';
-
-  constructor() {
-    super(TagsApi.context);
-  }
-
-  get commands() {
-    return {
-      base: () => this.command().build(),
-      tag: (id: string) => this.command().build(id),
-    };
-  }
-
-  get queries() {
-    return {
-      base: () => this.query().build(),
-      tag: (id: string) => this.query().build(id),
-    };
-  }
+  static readonly COMMAND_TAGS = '{api}/business/command/accounting/tags';
+  static readonly COMMAND_TAG = '{api}/business/command/accounting/tags/{id}';
 }

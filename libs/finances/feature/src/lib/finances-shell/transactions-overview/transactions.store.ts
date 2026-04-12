@@ -1,4 +1,3 @@
-import { HttpParams } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
 import { composeMixins, DateRange, Pagination } from '@eam-js/core/data-access';
 import { injectQuery, QueryClient } from '@eam-js/core/http';
@@ -35,17 +34,14 @@ export class TransactionsStore extends composeMixins(Pagination, DateRange) {
     ),
     queryFn: () =>
       lastValueFrom(
-        this.service.read(
-          new HttpParams({
-            fromObject: {
-              startDate: this.startDate().toISOString().slice(0, -1),
-              endDate: this.endDate().toISOString().slice(0, -1),
-              category: this.categoryFilter(),
-              description: this.descriptionFilter(),
-            },
-          }),
-          { $skip: this.offset(), $top: this.pageSize() }
-        )
+        this.service.read({
+          $skip: this.offset(),
+          $top: this.pageSize(),
+          startDate: this.startDate().toISOString().slice(0, -1),
+          endDate: this.endDate().toISOString().slice(0, -1),
+          category: this.categoryFilter(),
+          description: this.descriptionFilter(),
+        })
       ),
   }));
 

@@ -1,11 +1,10 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { CollectionDto, RequestBuilder } from '@eam-js/core/http';
 import {
-  CollectionDto,
-  CollectionRequestDto,
-  createOptions,
-} from '@eam-js/core/http';
-import { TransactionDto, TransactionsApi } from '@eam-js/finances/api';
+  TransactionDto,
+  TransactionQueryParams,
+  TransactionsApi,
+} from '@eam-js/finances/api';
 import { Observable } from 'rxjs';
 
 export const TRANSACTIONS_KEYS = {
@@ -30,19 +29,16 @@ export const TRANSACTIONS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class TransactionsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(TransactionsApi);
+  private readonly rb = inject(RequestBuilder);
 
   read(
-    params: HttpParams,
-    collectionParams: CollectionRequestDto
+    collectionParams: TransactionQueryParams = {}
   ): Observable<CollectionDto<TransactionDto>> {
-    return this.http.get<CollectionDto<TransactionDto>>(
-      this.api.queries.base(),
-      createOptions({
-        params,
-        collectionParams,
-      })
+    return this.rb.get<CollectionDto<TransactionDto>>(
+      TransactionsApi.QUERY_TRANSACTIONS,
+      {
+        query: { ...collectionParams },
+      }
     );
   }
 }

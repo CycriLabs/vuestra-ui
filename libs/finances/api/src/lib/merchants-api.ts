@@ -1,25 +1,10 @@
-import { Injectable } from '@angular/core';
-import { ApiUrlBuilder } from '@eam-js/core/http';
+export class MerchantsApi {
+  static readonly QUERY_MERCHANTS = '{api}/business/query/accounting/merchants';
+  static readonly QUERY_MERCHANT =
+    '{api}/business/query/accounting/merchants/{id}';
 
-@Injectable({ providedIn: 'root' })
-export class MerchantsApi extends ApiUrlBuilder {
-  static readonly context = 'accounting/merchants';
-
-  constructor() {
-    super(MerchantsApi.context);
-  }
-
-  get commands() {
-    return {
-      base: () => this.command().build(),
-      merchant: (id: string) => this.command().build(id),
-    };
-  }
-
-  get queries() {
-    return {
-      base: () => this.query().build(),
-      merchant: (id: string) => this.query().build(id),
-    };
-  }
+  static readonly COMMAND_MERCHANTS =
+    '{api}/business/command/accounting/merchants';
+  static readonly COMMAND_MERCHANT =
+    '{api}/business/command/accounting/merchants/{id}';
 }
