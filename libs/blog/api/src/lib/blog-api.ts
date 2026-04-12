@@ -1,25 +1,9 @@
-import { Injectable } from '@angular/core';
-import { ApiUrlBuilder } from '@eam-js/core/http';
+export class BlogApi {
+  static readonly QUERY_POSTS = '{api}/business/query/blog/posts';
+  static readonly QUERY_POST = '{api}/business/query/blog/posts/{slug}';
+  static readonly QUERY_COMMENTS =
+    '{api}/business/query/blog/posts/{slug}/comments';
 
-@Injectable({ providedIn: 'root' })
-export class BlogApi extends ApiUrlBuilder {
-  static readonly context = 'blog/posts';
-
-  constructor() {
-    super(BlogApi.context);
-  }
-
-  get commands() {
-    return {
-      postComments: (slug: string) => this.command().build(`${slug}/comments`),
-    };
-  }
-
-  get queries() {
-    return {
-      base: () => this.query().build(),
-      post: (slug: string) => this.query().build(slug),
-      postComments: (slug: string) => this.query().build(`${slug}/comments`),
-    };
-  }
+  static readonly COMMAND_CREATE_COMMENT =
+    '{api}/business/command/blog/posts/{slug}/comments';
 }

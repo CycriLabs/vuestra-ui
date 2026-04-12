@@ -1,10 +1,9 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { BlogApi, PostDto } from '@eam-js/blog/api';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { Observable } from 'rxjs';
 
@@ -15,21 +14,19 @@ export const POST_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class PostsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(BlogApi);
+  private readonly rb = inject(RequestBuilder);
 
   read(
     collectionParams?: CollectionRequestDto
   ): Observable<CollectionDto<PostDto>> {
-    return this.http.get<CollectionDto<PostDto>>(
-      this.api.queries.base(),
-      createOptions({
-        collectionParams,
-      })
-    );
+    return this.rb.get<CollectionDto<PostDto>>(BlogApi.QUERY_POSTS, {
+      query: collectionParams,
+    });
   }
 
   readOne(slug: string): Observable<PostDto> {
-    return this.http.get<PostDto>(this.api.queries.post(slug));
+    return this.rb.get<PostDto>(BlogApi.QUERY_POST, {
+      path: { slug },
+    });
   }
 }
