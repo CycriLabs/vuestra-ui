@@ -32,7 +32,7 @@ export class TimeLogsApiService {
   }
 
   read(
-    requestParams: TimeLogRequestParamsDto
+    requestParams: TimeLogRequestParamsDto = {}
   ): Observable<CollectionDto<TimeLogDto>> {
     return this.rb.get<CollectionDto<TimeLogDto>>(TimeLogsApi.QUERY_TIME_LOGS, {
       query: requestParams,
