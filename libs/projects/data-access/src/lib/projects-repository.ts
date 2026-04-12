@@ -68,7 +68,12 @@ export class ProjectsRepository {
         lastValueFrom(
           this.projectIssuesApiService.read(projectSlug, {
             $top: 5,
-            sort: ['created', 'DESC'],
+            $sort: [
+              {
+                field: 'created',
+                order: 'DESC',
+              },
+            ],
           })
         ),
     });
@@ -81,7 +86,12 @@ export class ProjectsRepository {
         lastValueFrom(
           this.projectMilestonesApiService.read(projectSlug, {
             $top: 5,
-            sort: ['created', 'DESC'],
+            $sort: [
+              {
+                field: 'created',
+                order: 'DESC',
+              },
+            ],
           })
         ),
     });

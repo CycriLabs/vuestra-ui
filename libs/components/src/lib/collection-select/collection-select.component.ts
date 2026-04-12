@@ -117,7 +117,7 @@ export class CollectionSelectComponent<
             ],
           }
         : {}),
-      sort: { field: this.orderByProperty(), order: 'ASC' },
+      $sort: [{ field: this.orderByProperty(), order: 'ASC' }],
     })
       .pipe(
         indicate(loading => this.loading.set(loading)),

@@ -31,7 +31,12 @@ export class PostStore {
     queryFn: () =>
       lastValueFrom(
         this.postCommentsApiService.read(this.slug(), {
-          sort: ['created', 'DESC'],
+          $sort: [
+            {
+              field: 'created',
+              order: 'DESC',
+            },
+          ],
         })
       ),
     enabled: !!this.slug(),

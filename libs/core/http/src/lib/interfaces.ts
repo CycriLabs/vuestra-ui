@@ -1,4 +1,13 @@
-import { CreateEntityParams, CreateQueryParams } from './request-query-builder';
+export interface SortQueryParamDTO {
+  field: string;
+  order: 'ASC' | 'DESC';
+}
+
+export interface CollectionRequestDto {
+  $top?: number;
+  $skip?: number;
+  $sort?: SortQueryParamDTO[];
+}
 
 export interface CollectionMetaDto {
   count: number;
@@ -10,8 +19,3 @@ export interface CollectionDto<T> {
   data: T[];
   meta: CollectionMetaDto;
 }
-
-export type {
-  CreateQueryParams as CollectionRequestDto,
-  CreateEntityParams as EntityRequestDto,
-};
