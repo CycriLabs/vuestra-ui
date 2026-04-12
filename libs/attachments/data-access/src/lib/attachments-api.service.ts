@@ -1,37 +1,31 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { AttachmentDto, AttachmentsApi } from '@eam-js/attachments/api';
 import {
-  CollectionDto,
-  CollectionRequestDto,
-  createOptions,
-} from '@eam-js/core/http';
+  AttachmentDto,
+  AttachmentsApi,
+  AttachmentsFilterParamDto,
+} from '@eam-js/attachments/api';
+import { CollectionDto, RequestBuilder } from '@eam-js/core/http';
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AttachmentsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly attachmentsApi = inject(AttachmentsApi);
+  private readonly rb = inject(RequestBuilder);
 
   read(
-    params: HttpParams,
-    collectionParams: CollectionRequestDto
+    query: AttachmentsFilterParamDto = {}
   ): Observable<CollectionDto<AttachmentDto>> {
-    return this.http.get<CollectionDto<AttachmentDto>>(
-      this.attachmentsApi.queries.base(),
-      createOptions({
-        params,
-        collectionParams,
-      })
+    return this.rb.get<CollectionDto<AttachmentDto>>(
+      AttachmentsApi.QUERY_ATTACHMENTS,
+      {
+        query,
+      }
     );
   }
 
   download(id: string): Observable<Blob> {
-    return this.http.get<Blob>(
-      this.attachmentsApi.queries.attachment(id),
-      createOptions({
-        responseType: 'blob',
-      })
-    );
+    return this.rb.get<Blob>(AttachmentsApi.QUERY_DOWNLOAD, {
+      responseType: 'blob',
+      path: { id },
+    });
   }
 }

@@ -1,5 +1,4 @@
 import { DecimalPipe } from '@angular/common';
-import { HttpParams } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -297,15 +296,10 @@ export class TransactionDetailsComponent {
     }),
     stream: ({ params }) =>
       this.attachmentsService
-        .read(
-          new HttpParams({
-            fromObject: {
-              businessType: 'ACCOUNT_TRANSACTION',
-              businessIdentifier: params.transaction.id,
-            },
-          }),
-          {}
-        )
+        .read({
+          businessType: 'ACCOUNT_TRANSACTION',
+          businessIdentifier: params.transaction.id,
+        })
         .pipe(map(response => response.data)),
   });
 

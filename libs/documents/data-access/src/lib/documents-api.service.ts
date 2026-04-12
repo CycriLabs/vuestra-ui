@@ -1,15 +1,10 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   AttachmentDto,
   AttachmentsApi,
   AttachmentsFilterParamDto,
 } from '@eam-js/attachments/api';
-import {
-  CollectionDto,
-  CollectionRequestDto,
-  createOptions,
-} from '@eam-js/core/http';
+import { CollectionDto, RequestBuilder } from '@eam-js/core/http';
 import { ProcessResponseDto } from '@eam-js/core/processes';
 import { DocumentsApi } from '@eam-js/documents/api';
 import { map, Observable } from 'rxjs';
@@ -25,44 +20,32 @@ export const DOCUMENTS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class DocumentsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(DocumentsApi);
-  private readonly attachmentsApi = inject(AttachmentsApi);
+  private readonly rb = inject(RequestBuilder);
 
   read(
-    filterParams: AttachmentsFilterParamDto,
-    collectionParams: CollectionRequestDto
+    query: AttachmentsFilterParamDto
   ): Observable<CollectionDto<AttachmentDto>> {
-    const params = new HttpParams({
-      fromObject: {
-        ...filterParams,
-        // businessModule: 'DOCUMENTS',
-        // businessType: 'DOCUMENT',
-      } satisfies AttachmentsFilterParamDto,
-    });
-    return this.http.get<CollectionDto<AttachmentDto>>(
-      this.attachmentsApi.queries.base(),
-      createOptions({
-        params,
-        collectionParams,
-      })
+    return this.rb.get<CollectionDto<AttachmentDto>>(
+      AttachmentsApi.QUERY_ATTACHMENTS,
+      {
+        query,
+      }
     );
   }
 
   download(id: string): Observable<Blob> {
-    return this.http.get<Blob>(
-      this.attachmentsApi.queries.attachment(id),
-      createOptions({
-        responseType: 'blob',
-      })
-    );
+    return this.rb.get<Blob>(AttachmentsApi.QUERY_DOWNLOAD, {
+      responseType: 'blob',
+      path: { id },
+    });
   }
 
   upload(payload: FormData): Observable<AttachmentDto> {
-    return this.http
+    return this.rb
       .post<
-        ProcessResponseDto<AttachmentDto>
-      >(this.api.commands.uploadDocument(), payload)
+        ProcessResponseDto<AttachmentDto>,
+        FormData
+      >(DocumentsApi.COMMAND_UPLOAD_DOCUMENT, { value: payload })
       .pipe(map(response => response.data));
   }
 }
