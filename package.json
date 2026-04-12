@@ -73,7 +73,7 @@
     "class-variance-authority": "^0.7.1",
     "date-fns": "^4.1.0",
     "express": "^4.21.2",
-    "gridstack": "^12.4.2",
+    "gridstack": "^12.6.0",
     "marked": "^17.0.5",
     "ng-diagram": "^1.1.2",
     "ngx-quill": "^30.0.1",
