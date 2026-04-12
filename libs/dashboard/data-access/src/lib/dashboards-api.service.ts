@@ -1,10 +1,9 @@
-import { HttpClient, HttpContext } from '@angular/common/http';
+import { HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
-  toHttpParams,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
@@ -27,25 +26,24 @@ export const DASHBOARDS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class DashboardsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(DashboardsApi);
+  private readonly rb = inject(RequestBuilder);
 
   create(
     payload: ProcessRequestDto<CreateDashboardDto>
   ): Observable<ProcessResponseDto<void>> {
-    return this.http.post<ProcessResponseDto<void>>(
-      this.api.commands.dashboards(),
-      payload
-    );
+    return this.rb.post<
+      ProcessResponseDto<void>,
+      ProcessRequestDto<CreateDashboardDto>
+    >(DashboardsApi.COMMAND_DASHBOARDS, { value: payload });
   }
 
   read(
     params: CollectionRequestDto = {}
   ): Observable<CollectionDto<DashboardDto>> {
-    return this.http.get<CollectionDto<DashboardDto>>(
-      this.api.queries.dashboards(),
+    return this.rb.get<CollectionDto<DashboardDto>>(
+      DashboardsApi.QUERY_DASHBOARDS,
       {
-        params: toHttpParams(params),
+        query: params,
       }
     );
   }
@@ -57,21 +55,28 @@ export class DashboardsApiService {
       collectionParams?: CollectionRequestDto;
     }
   ): Observable<DashboardDto> {
-    return this.http.get<DashboardDto>(
-      this.api.queries.dashboard(slug),
-      createOptions({
-        ...options,
-      })
-    );
+    return this.rb.get<DashboardDto>(DashboardsApi.QUERY_DASHBOARD, {
+      path: { id: slug },
+      query: options?.collectionParams,
+      context: options?.context,
+    });
   }
 
   updateWidgets(
     dashboardId: string,
     payload: ProcessRequestDto<UpdateWidgetDto[]>
   ): Observable<ProcessResponseDto<void>> {
-    return this.http.put<ProcessResponseDto<void>>(
-      this.api.commands.dashboardWidgets(dashboardId),
-      payload
+    return this.rb.put<
+      ProcessResponseDto<void>,
+      ProcessRequestDto<UpdateWidgetDto[]>
+    >(
+      DashboardsApi.COMMAND_WIDGETS,
+      {
+        value: payload,
+      },
+      {
+        path: { dashboardId },
+      }
     );
   }
 }

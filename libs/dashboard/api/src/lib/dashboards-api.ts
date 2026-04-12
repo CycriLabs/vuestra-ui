@@ -1,33 +1,12 @@
-import { Injectable } from '@angular/core';
-import { ApiUrlBuilder } from '@eam-js/core/http';
+export class DashboardsApi {
+  static readonly QUERY_DASHBOARDS = '{api}/business/query/user-dashboards';
+  static readonly QUERY_DASHBOARD = '{api}/business/query/user-dashboards/{id}';
 
-@Injectable({ providedIn: 'root' })
-export class DashboardsApi extends ApiUrlBuilder {
-  static readonly context = 'user-dashboards';
-
-  constructor() {
-    super(DashboardsApi.context);
-  }
-
-  get commands() {
-    return {
-      base: () => this.command(),
-      dashboards: () => this.commands.base().build(),
-      dashboard: (id: string) => this.commands.base().build(id),
-      dashboardWidgets: (dashboardId: string) =>
-        this.commands.base().path(dashboardId).path('widgets').build(),
-      widgets: (dashboardId: string) =>
-        this.commands.base().path(dashboardId).path('widgets').build(),
-      widget: (dashboardId: string, widgetId: string) =>
-        this.commands.base().path(dashboardId).path('widgets').build(widgetId),
-    };
-  }
-
-  get queries() {
-    return {
-      base: () => this.query(),
-      dashboards: () => this.queries.base().build(),
-      dashboard: (id: string) => this.queries.base().build(id),
-    };
-  }
+  static readonly COMMAND_DASHBOARDS = '{api}/business/command/user-dashboards';
+  static readonly COMMAND_DASHBOARD =
+    '{api}/business/command/user-dashboards/{id}';
+  static readonly COMMAND_WIDGETS =
+    '{api}/business/command/user-dashboards/{dashboardId}/widgets';
+  static readonly COMMAND_WIDGET =
+    '{api}/business/command/user-dashboards/{dashboardId}/widgets/{widgetId}';
 }
