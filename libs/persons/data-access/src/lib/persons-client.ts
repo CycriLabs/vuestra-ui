@@ -1,9 +1,9 @@
-import { HttpClient, HttpContext } from '@angular/common/http';
+import { HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import { CreatePersonDto, PersonDto, PersonsApi } from '@eam-js/persons/api';
@@ -19,27 +19,23 @@ export const PERSONS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class PersonsClient {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(PersonsApi);
+  private readonly rb = inject(RequestBuilder);
 
   create(
     payload: ProcessRequestDto<CreatePersonDto>
   ): Observable<ProcessResponseDto<PersonDto>> {
-    return this.http.post<ProcessResponseDto<PersonDto>>(
-      this.api.commands.person(),
-      payload
-    );
+    return this.rb.post<
+      ProcessResponseDto<PersonDto>,
+      ProcessRequestDto<CreatePersonDto>
+    >(PersonsApi.COMMAND_PERSONS, { value: payload });
   }
 
   read(
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<PersonDto>> {
-    return this.http.get<CollectionDto<PersonDto>>(
-      this.api.queries.persons(),
-      createOptions({
-        collectionParams,
-      })
-    );
+    return this.rb.get<CollectionDto<PersonDto>>(PersonsApi.QUERY_PERSONS, {
+      query: collectionParams,
+    });
   }
 
   readOne(
@@ -48,6 +44,9 @@ export class PersonsClient {
       context?: HttpContext;
     }
   ): Observable<PersonDto> {
-    return this.http.get<PersonDto>(this.api.queries.person(id), options);
+    return this.rb.get<PersonDto>(PersonsApi.QUERY_PERSON, {
+      path: { id },
+      context: options?.context,
+    });
   }
 }
