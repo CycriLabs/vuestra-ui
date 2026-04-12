@@ -1,9 +1,9 @@
-import { HttpClient, HttpContext } from '@angular/common/http';
+import { HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
@@ -25,17 +25,23 @@ export const PROJECT_MILESTONES_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class ProjectMilestonesApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(ProjectMilestonesApi);
+  private readonly rb = inject(RequestBuilder);
 
   create(
     projectSlug: string,
     payload: ProcessRequestDto<CreateMilestoneDto>
   ): Observable<MilestoneDto> {
-    return this.http
+    return this.rb
       .post<
-        ProcessResponseDto<MilestoneDto>
-      >(this.api.commands.milestones(projectSlug), payload)
+        ProcessResponseDto<MilestoneDto>,
+        ProcessRequestDto<CreateMilestoneDto>
+      >(
+        ProjectMilestonesApi.COMMAND_MILESTONES,
+        { value: payload },
+        {
+          path: { projectSlug },
+        }
+      )
       .pipe(map(response => response.data));
   }
 
@@ -43,11 +49,12 @@ export class ProjectMilestonesApiService {
     projectSlug: string,
     collectionParams?: MilestonesRequestParamDTO
   ): Observable<CollectionDto<MilestoneDto>> {
-    return this.http.get<CollectionDto<MilestoneDto>>(
-      this.api.queries.milestones(projectSlug),
-      createOptions({
-        collectionParams,
-      })
+    return this.rb.get<CollectionDto<MilestoneDto>>(
+      ProjectMilestonesApi.QUERY_MILESTONES,
+      {
+        path: { projectSlug },
+        query: collectionParams,
+      }
     );
   }
 
@@ -59,10 +66,11 @@ export class ProjectMilestonesApiService {
       collectionParams?: CollectionRequestDto;
     }
   ): Observable<MilestoneDto> {
-    return this.http.get<MilestoneDto>(
-      this.api.queries.milestone(projectSlug, businessId),
-      createOptions(options)
-    );
+    return this.rb.get<MilestoneDto>(ProjectMilestonesApi.QUERY_MILESTONE, {
+      path: { projectSlug, id: businessId },
+      context: options?.context,
+      query: options?.collectionParams,
+    });
   }
 
   update(
@@ -70,15 +78,20 @@ export class ProjectMilestonesApiService {
     businessId: string,
     payload: ProcessRequestDto<UpdateMilestoneDto>
   ): Observable<void> {
-    return this.http.post<void>(
-      this.api.commands.milestone(projectSlug, businessId),
-      payload
+    return this.rb.post<void, ProcessRequestDto<UpdateMilestoneDto>>(
+      ProjectMilestonesApi.COMMAND_MILESTONE,
+      {
+        value: payload,
+      },
+      {
+        path: { projectSlug, id: businessId },
+      }
     );
   }
 
   delete(projectSlug: string, businessId: string): Observable<void> {
-    return this.http.delete<void>(
-      this.api.commands.milestone(projectSlug, businessId)
-    );
+    return this.rb.delete<void>(ProjectMilestonesApi.COMMAND_MILESTONE, {
+      path: { projectSlug, id: businessId },
+    });
   }
 }

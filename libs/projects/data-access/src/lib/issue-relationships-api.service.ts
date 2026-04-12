@@ -1,9 +1,8 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
@@ -21,18 +20,24 @@ export const ISSUE_RELATIONSHIPS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class IssueRelationshipsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(ProjectIssuesApi);
+  private readonly rb = inject(RequestBuilder);
 
   create(
     projectSlug: string,
     businessId: string,
     payload: ProcessRequestDto<CreateIssueRelationshipDto>
   ): Observable<IssueRelationshipDto> {
-    return this.http
+    return this.rb
       .post<
-        ProcessResponseDto<IssueRelationshipDto>
-      >(this.api.commands.createRelationship(projectSlug, businessId), payload)
+        ProcessResponseDto<IssueRelationshipDto>,
+        ProcessRequestDto<CreateIssueRelationshipDto>
+      >(
+        ProjectIssuesApi.COMMAND_ISSUE_CREATE_RELATIONSHIP,
+        { value: payload },
+        {
+          path: { projectSlug, id: businessId },
+        }
+      )
       .pipe(map(response => response.data));
   }
 
@@ -41,11 +46,12 @@ export class IssueRelationshipsApiService {
     businessId: string,
     collectionParams?: CollectionRequestDto
   ): Observable<CollectionDto<IssueRelationshipDto>> {
-    return this.http.get<CollectionDto<IssueRelationshipDto>>(
-      this.api.queries.relationships(projectSlug, businessId),
-      createOptions({
-        collectionParams,
-      })
+    return this.rb.get<CollectionDto<IssueRelationshipDto>>(
+      ProjectIssuesApi.QUERY_ISSUE_RELATIONSHIPS,
+      {
+        path: { projectSlug, id: businessId },
+        query: collectionParams,
+      }
     );
   }
 
@@ -54,10 +60,17 @@ export class IssueRelationshipsApiService {
     businessId: string,
     payload: ProcessRequestDto<DeleteIssueRelationshipDto>
   ): Observable<string> {
-    return this.http
+    return this.rb
       .post<
-        ProcessResponseDto<string>
-      >(this.api.commands.removeRelationship(projectSlug, businessId), payload)
+        ProcessResponseDto<string>,
+        ProcessRequestDto<DeleteIssueRelationshipDto>
+      >(
+        ProjectIssuesApi.COMMAND_ISSUE_REMOVE_RELATIONSHIP,
+        { value: payload },
+        {
+          path: { projectSlug, id: businessId },
+        }
+      )
       .pipe(map(response => response.data));
   }
 }

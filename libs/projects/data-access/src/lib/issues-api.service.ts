@@ -1,10 +1,8 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
-  toHttpParams,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { ProcessRequestDto } from '@eam-js/core/processes';
 import {
@@ -26,23 +24,20 @@ export const ISSUES_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class IssuesApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(IssuesApi);
+  private readonly rb = inject(RequestBuilder);
 
   read(
     collectionParams: IssuesRequestParamDto
   ): Observable<CollectionDto<IssueDto>> {
-    return this.http.get<CollectionDto<IssueDto>>(
-      this.api.queries.read(),
-      createOptions({
-        collectionParams,
-        params: toHttpParams(collectionParams),
-      })
-    );
+    return this.rb.get<CollectionDto<IssueDto>>(IssuesApi.QUERY_ISSUES, {
+      query: collectionParams,
+    });
   }
 
   readOne(id: string): Observable<IssueDto> {
-    return this.http.get<IssueDto>(this.api.queries.readOne(id));
+    return this.rb.get<IssueDto>(IssuesApi.QUERY_ISSUE, {
+      path: { id },
+    });
   }
 
   bulkDelete(
@@ -52,18 +47,24 @@ export class IssuesApiService {
       return of();
     }
 
-    return this.http.post<void>(this.api.commands.bulkDelete(), payload);
+    return this.rb.post<void, ProcessRequestDto<BulkDeleteIssuesDto>>(
+      IssuesApi.COMMAND_ISSUES_BULK_DELETE,
+      {
+        value: payload,
+      }
+    );
   }
 
   readChildren(
     parentId: string,
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<IssueDto>> {
-    return this.http.get<CollectionDto<IssueDto>>(
-      this.api.queries.readChildren(parentId),
-      createOptions({
-        collectionParams,
-      })
+    return this.rb.get<CollectionDto<IssueDto>>(
+      IssuesApi.QUERY_ISSUE_CHILDREN,
+      {
+        path: { id: parentId },
+        query: collectionParams,
+      }
     );
   }
 }

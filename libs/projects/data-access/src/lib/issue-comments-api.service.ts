@@ -1,10 +1,9 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { CommentDto, CreateCommentDto } from '@eam-js/comments/api';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import { ProjectIssuesApi } from '@eam-js/projects/api';
@@ -18,31 +17,38 @@ export const ISSUE_COMMENTS_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class IssueCommentsApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(ProjectIssuesApi);
+  private readonly rb = inject(RequestBuilder);
 
   create(
-    slug: string,
+    projectSlug: string,
     businessId: string,
     payload: ProcessRequestDto<CreateCommentDto>
   ): Observable<CommentDto> {
-    return this.http
+    return this.rb
       .post<
-        ProcessResponseDto<CommentDto>
-      >(this.api.commands.comments(slug, businessId), payload)
+        ProcessResponseDto<CommentDto>,
+        ProcessRequestDto<CreateCommentDto>
+      >(
+        ProjectIssuesApi.COMMAND_ISSUE_COMMENTS,
+        { value: payload },
+        {
+          path: { projectSlug, id: businessId },
+        }
+      )
       .pipe(map(response => response.data));
   }
 
   read(
-    slug: string,
+    projectSlug: string,
     businessId: string,
     collectionParams: CollectionRequestDto
   ): Observable<CollectionDto<CommentDto>> {
-    return this.http.get<CollectionDto<CommentDto>>(
-      this.api.queries.comments(slug, businessId),
-      createOptions({
-        collectionParams,
-      })
+    return this.rb.get<CollectionDto<CommentDto>>(
+      ProjectIssuesApi.QUERY_ISSUE_COMMENTS,
+      {
+        path: { projectSlug, id: businessId },
+        query: collectionParams,
+      }
     );
   }
 }

@@ -1,31 +1,11 @@
-import { Injectable } from '@angular/core';
-import { ApiUrlBuilder } from '@eam-js/core/http';
+export class ProjectMilestonesApi {
+  static readonly QUERY_MILESTONES =
+    '{api}/business/query/projects/{projectSlug}/milestones';
+  static readonly QUERY_MILESTONE =
+    '{api}/business/query/projects/{projectSlug}/milestones/{id}';
 
-@Injectable({ providedIn: 'root' })
-export class ProjectMilestonesApi extends ApiUrlBuilder {
-  static readonly context = 'projects';
-
-  constructor() {
-    super(ProjectMilestonesApi.context);
-  }
-
-  get commands() {
-    return {
-      base: (projectSlug: string) => this.command().path(projectSlug),
-      milestones: (projectSlug: string) =>
-        this.commands.base(projectSlug).path('milestones').build(),
-      milestone: (projectSlug: string, businessId: string) =>
-        this.commands.base(projectSlug).path('milestones', businessId).build(),
-    };
-  }
-
-  get queries() {
-    return {
-      base: (projectSlug: string) => this.query().path(projectSlug),
-      milestones: (projectSlug: string) =>
-        this.queries.base(projectSlug).path('milestones').build(),
-      milestone: (projectSlug: string, businessId: string) =>
-        this.queries.base(projectSlug).path('milestones', businessId).build(),
-    };
-  }
+  static readonly COMMAND_MILESTONES =
+    '{api}/business/command/projects/{projectSlug}/milestones';
+  static readonly COMMAND_MILESTONE =
+    '{api}/business/command/projects/{projectSlug}/milestones/{id}';
 }

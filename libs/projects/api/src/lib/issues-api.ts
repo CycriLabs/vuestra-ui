@@ -1,28 +1,10 @@
-import { Injectable } from '@angular/core';
-import { ApiUrlBuilder } from '@eam-js/core/http';
+export class IssuesApi {
+  static readonly QUERY_ISSUES = '{api}/business/query/projects/issues';
+  static readonly QUERY_ISSUE = '{api}/business/query/projects/issues/{id}';
+  static readonly QUERY_ISSUE_CHILDREN =
+    '{api}/business/query/projects/issues/{id}/children';
 
-@Injectable({ providedIn: 'root' })
-export class IssuesApi extends ApiUrlBuilder {
-  static readonly context = 'projects/issues';
-
-  constructor() {
-    super(IssuesApi.context);
-  }
-
-  get commands() {
-    return {
-      base: () => this.command(),
-      bulkDelete: () => this.commands.base().path('bulk-delete').build(),
-    };
-  }
-
-  get queries() {
-    return {
-      base: () => this.query(),
-      read: () => this.queries.base().build(),
-      readOne: (id: string) => this.queries.base().path(id).build(),
-      readChildren: (parentId: string) =>
-        this.queries.base().path(parentId).path('children').build(),
-    };
-  }
+  static readonly COMMAND_ISSUES = '{api}/business/command/projects/issues';
+  static readonly COMMAND_ISSUES_BULK_DELETE =
+    '{api}/business/command/projects/issues/bulk-delete';
 }

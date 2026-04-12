@@ -1,9 +1,9 @@
-import { HttpClient, HttpContext } from '@angular/common/http';
+import { HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
-  createOptions,
+  RequestBuilder,
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
@@ -24,16 +24,20 @@ export const PROJECT_ISSUES_KEYS = {
 
 @Injectable({ providedIn: 'root' })
 export class ProjectIssuesApiService {
-  private readonly http = inject(HttpClient);
-  private readonly api = inject(ProjectIssuesApi);
+  private readonly rb = inject(RequestBuilder);
 
   create(
     projectSlug: string,
     issue: ProcessRequestDto<CreateIssueDto>
   ): Observable<IssueDto> {
-    const url = this.api.commands.issues(projectSlug);
-    return this.http
-      .post<ProcessResponseDto<IssueDto>>(url, issue)
+    return this.rb
+      .post<ProcessResponseDto<IssueDto>, ProcessRequestDto<CreateIssueDto>>(
+        ProjectIssuesApi.COMMAND_ISSUES,
+        { value: issue },
+        {
+          path: { projectSlug },
+        }
+      )
       .pipe(map(response => response.data));
   }
 
@@ -41,12 +45,10 @@ export class ProjectIssuesApiService {
     projectSlug: string,
     collectionParams?: CollectionRequestDto
   ): Observable<CollectionDto<IssueDto>> {
-    return this.http.get<CollectionDto<IssueDto>>(
-      this.api.queries.issues(projectSlug),
-      createOptions({
-        collectionParams,
-      })
-    );
+    return this.rb.get<CollectionDto<IssueDto>>(ProjectIssuesApi.QUERY_ISSUES, {
+      path: { projectSlug },
+      query: collectionParams,
+    });
   }
 
   readOne(
@@ -57,10 +59,11 @@ export class ProjectIssuesApiService {
       collectionParams?: CollectionRequestDto;
     }
   ): Observable<IssueDto> {
-    return this.http.get<IssueDto>(
-      this.api.queries.projectIssues(projectSlug, businessId),
-      createOptions(options)
-    );
+    return this.rb.get<IssueDto>(ProjectIssuesApi.QUERY_ISSUE, {
+      path: { projectSlug, id: businessId },
+      query: options?.collectionParams,
+      context: options?.context,
+    });
   }
 
   update(
@@ -68,15 +71,18 @@ export class ProjectIssuesApiService {
     businessId: string,
     payload: ProcessRequestDto<UpdateIssueDto>
   ): Observable<void> {
-    return this.http.post<void>(
-      this.api.commands.projectIssues(projectSlug, businessId),
-      payload
+    return this.rb.post<void, ProcessRequestDto<UpdateIssueDto>>(
+      ProjectIssuesApi.COMMAND_ISSUE,
+      { value: payload },
+      {
+        path: { projectSlug, id: businessId },
+      }
     );
   }
 
   delete(projectSlug: string, businessId: string): Observable<void> {
-    return this.http.delete<void>(
-      this.api.commands.projectIssues(projectSlug, businessId)
-    );
+    return this.rb.delete<void>(ProjectIssuesApi.COMMAND_ISSUE, {
+      path: { projectSlug, id: businessId },
+    });
   }
 }

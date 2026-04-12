@@ -1,54 +1,25 @@
-import { Injectable } from '@angular/core';
-import { ApiUrlBuilder } from '@eam-js/core/http';
+export class ProjectIssuesApi {
+  static readonly QUERY_ISSUES =
+    '{api}/business/query/projects/{projectSlug}/issues';
+  static readonly QUERY_ISSUE =
+    '{api}/business/query/projects/{projectSlug}/issues/{id}';
+  static readonly QUERY_ISSUE_RELATIONSHIPS =
+    '{api}/business/query/projects/{projectSlug}/issues/{id}/relationships';
+  static readonly QUERY_ISSUE_REVISIONS =
+    '{api}/business/query/projects/{projectSlug}/issues/{id}/revisions';
+  static readonly QUERY_ISSUE_COMMENTS =
+    '{api}/business/query/projects/{projectSlug}/issues/{id}/comments';
 
-@Injectable({ providedIn: 'root' })
-export class ProjectIssuesApi extends ApiUrlBuilder {
-  static readonly context = 'projects';
-
-  constructor() {
-    super(ProjectIssuesApi.context);
-  }
-
-  get commands() {
-    return {
-      base: (projectSlug: string) =>
-        this.command().path(projectSlug).path('issues'),
-      issues: (projectSlug: string) => this.commands.base(projectSlug).build(),
-      projectIssues: (projectSlug: string, businessId: string) =>
-        this.commands.base(projectSlug).path(businessId).build(),
-      relationships: (projectSlug: string, businessId: string) =>
-        this.commands.base(projectSlug).path(businessId).path('relationships'),
-      createRelationship: (projectSlug: string, businessId: string) =>
-        this.commands
-          .relationships(projectSlug, businessId)
-          .path('create')
-          .build(),
-      removeRelationship: (projectSlug: string, businessId: string) =>
-        this.commands
-          .relationships(projectSlug, businessId)
-          .path('remove')
-          .build(),
-      comments: (projectSlug: string, businessId: string) =>
-        this.commands
-          .base(projectSlug)
-          .path(businessId)
-          .path('comments')
-          .build(),
-    };
-  }
-
-  get queries() {
-    return {
-      issues: (projectSlug: string) =>
-        this.query().path(projectSlug, 'issues').build(),
-      projectIssues: (projectSlug: string, businessId: string) =>
-        this.query().path(projectSlug, 'issues', businessId).build(),
-      relationships: (projectSlug: string, businessId: string) =>
-        this.query().build(`${projectSlug}/issues/${businessId}/relationships`),
-      revisions: (projectSlug: string, businessId: string) =>
-        this.query().build(`${projectSlug}/issues/${businessId}/revisions`),
-      comments: (projectSlug: string, businessId: string) =>
-        this.query().build(`${projectSlug}/issues/${businessId}/comments`),
-    };
-  }
+  static readonly COMMAND_ISSUES =
+    '{api}/business/command/projects/{projectSlug}/issues';
+  static readonly COMMAND_ISSUE =
+    '{api}/business/command/projects/{projectSlug}/issues/{id}';
+  static readonly COMMAND_ISSUE_RELATIONSHIPS =
+    '{api}/business/command/projects/{projectSlug}/issues/{id}/relationships';
+  static readonly COMMAND_ISSUE_CREATE_RELATIONSHIP =
+    '{api}/business/command/projects/{projectSlug}/issues/{id}/relationships/create';
+  static readonly COMMAND_ISSUE_REMOVE_RELATIONSHIP =
+    '{api}/business/command/projects/{projectSlug}/issues/{id}/relationships/remove';
+  static readonly COMMAND_ISSUE_COMMENTS =
+    '{api}/business/command/projects/{projectSlug}/issues/{id}/comments';
 }
