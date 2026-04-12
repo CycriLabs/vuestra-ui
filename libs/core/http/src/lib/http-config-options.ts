@@ -1,4 +1,5 @@
 export interface HttpConfigOptions {
+  apiGateway: string;
   apiUrl: string;
   batchesUrl: string;
   queryClient?: Partial<{

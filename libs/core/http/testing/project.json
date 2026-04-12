@@ -1,0 +1,16 @@
+{
+  "name": "core-http-testing",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/http/testing/src",
+  "prefix": "",
+  "projectType": "library",
+  "tags": ["type:lib", "scope:core"],
+  "targets": {
+    "test": {
+      "executor": "@nx/vitest:test"
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

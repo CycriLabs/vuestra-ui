@@ -18,16 +18,28 @@ export class UsersApiService {
   }
 
   update(id: string, body: Partial<UserDto>): Observable<UserDto> {
-    return this.rb.patch<UserDto, Partial<UserDto>>(`users/${id}`, {
-      value: body,
-    });
+    return this.rb.patch<UserDto, Partial<UserDto>>(
+      UsersApi.UPDATE,
+      {
+        value: body,
+      },
+      {
+        path: { id },
+      }
+    );
   }
 
   uploadAvatar(id: string, file: File): Observable<UserDto> {
     const data = new FormData();
     data.append('avatar', file);
-    return this.rb.post<UserDto, FormData>(`users/${id}/avatars`, {
-      value: data,
-    });
+    return this.rb.post<UserDto, FormData>(
+      UsersApi.UPLOAD_AVATAR,
+      {
+        value: data,
+      },
+      {
+        path: { id },
+      }
+    );
   }
 }

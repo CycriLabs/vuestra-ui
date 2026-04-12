@@ -99,7 +99,8 @@
       "@eam-js/users/ui": ["libs/users/ui/src/index.ts"],
       "@eam-js/users/shared": ["libs/users/shared/src/index.ts"],
       "@eam-js/utilities/inject": ["libs/utilities/inject/src/index.ts"],
-      "@eam-js/utilities/rxjs": ["libs/utilities/rxjs/src/index.ts"]
+      "@eam-js/utilities/rxjs": ["libs/utilities/rxjs/src/index.ts"],
+      "@eam-js/core/http/testing": ["libs/core/http/testing/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"],

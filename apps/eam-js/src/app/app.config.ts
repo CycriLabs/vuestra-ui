@@ -35,6 +35,8 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
     }),
     provideCore(),
     provideHttp({
+      // TODO: adapt
+      apiGateway: config.apiUrl,
       apiUrl: config.apiUrl,
       batchesUrl: config.batchesUrl,
       queryClient: {

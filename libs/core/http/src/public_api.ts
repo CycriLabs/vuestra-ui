@@ -9,7 +9,14 @@ export {
   type CreateQueryResult,
 } from '@tanstack/angular-query-experimental';
 export { ApiUrlBuilder } from './lib/api-url-builder';
-export { API_URL, BATCHES_URL, HttpConfiguration } from './lib/configuration';
+export {
+  API_GATEWAY,
+  API_URL,
+  BATCHES_URL,
+  HttpConfiguration,
+  MODULE_CONFIGS,
+} from './lib/configuration';
+export { type HttpConfigOptions } from './lib/http-config-options';
 export {
   HttpError,
   type HttpErrorResponseDetail,

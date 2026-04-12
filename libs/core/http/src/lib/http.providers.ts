@@ -15,6 +15,7 @@ import {
 } from '@tanstack/angular-query-experimental';
 import { withDevtools } from '@tanstack/angular-query-experimental/devtools';
 import {
+  API_GATEWAY,
   API_URL,
   BATCHES_URL,
   HttpConfiguration,
@@ -34,6 +35,10 @@ export const QUERY_CLIENT = new InjectionToken(
 
 export function provideHttp(config: HttpConfigOptions): EnvironmentProviders {
   return makeEnvironmentProviders([
+    {
+      provide: API_GATEWAY,
+      useValue: config.apiGateway,
+    },
     {
       provide: API_URL,
       useFactory: () => config.apiUrl,
