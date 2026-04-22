@@ -148,12 +148,7 @@ export class ViewIssueStore {
           this.projectSlug(),
           this.businessId(),
           {
-            $sort: [
-              {
-                field: 'created',
-                order: 'DESC',
-              },
-            ],
+            $sort: ['created,desc'],
           }
         )
       ),

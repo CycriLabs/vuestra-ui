@@ -1,12 +1,9 @@
-export interface SortQueryParamDTO {
-  field: string;
-  order: 'ASC' | 'DESC';
-}
+export type SortParameter = `${string},${'asc' | 'desc'}`;
 
 export interface CollectionRequestDto {
   $top?: number;
   $skip?: number;
-  $sort?: SortQueryParamDTO[];
+  $sort?: SortParameter[];
 }
 
 export interface CollectionMetaDto {

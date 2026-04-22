@@ -26,12 +26,7 @@ export class DocumentsStore extends composeMixins(
         this.service.read({
           $skip: this.offset(),
           $top: this.pageSize(),
-          $sort: [
-            {
-              field: 'created',
-              order: 'DESC',
-            },
-          ],
+          $sort: ['created,desc'],
         })
       ),
     placeholderData: keepPreviousData,

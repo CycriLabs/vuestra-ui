@@ -27,7 +27,7 @@ export type {
   CollectionDto,
   CollectionMetaDto,
   CollectionRequestDto,
-  SortQueryParamDTO,
+  SortParameter,
 } from './lib/interfaces';
 export {
   HeaderParameter,
