@@ -107,10 +107,15 @@ export class IssueRelationships {
       { payload: request.payload },
       {
         onSuccess: () => {
-          if (request.callback) {
-            request.callback();
+          if (request.successCallback) {
+            request.successCallback();
           }
           this.showAddRelationship.set(false);
+        },
+        onError: error => {
+          if (request.errorCallback) {
+            request.errorCallback(error);
+          }
         },
       }
     );

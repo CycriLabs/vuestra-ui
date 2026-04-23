@@ -5,12 +5,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import {
-  form,
-  required,
-  FormField as SignalFormField,
-  submit,
-} from '@angular/forms/signals';
+import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import {
   CollectionSelectComponent,
@@ -29,13 +24,15 @@ import { IssuesApiService } from '@eam-js/projects/data-access';
 
 export interface UiBtxRequest<T> {
   payload: T;
-  callback?: (value: void | PromiseLike<void>) => void;
+  successCallback?: (value: void | PromiseLike<void>) => void;
+  errorCallback?: (reason?: any) => void;
 }
 
 @Component({
   selector: 'add-relationship-form',
   imports: [
-    SignalFormField,
+    FormField,
+    FormRoot,
     TranslocoDirective,
     Button,
     CollectionSelectComponent,
@@ -44,7 +41,7 @@ export interface UiBtxRequest<T> {
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <form (submit)="onExecuteAdd($event)">
+      <form [formRoot]="relationshipForm">
         <div class="flex flex-col gap-2">
           <div class="flex gap-2">
             <eamx-select
@@ -79,13 +76,8 @@ export interface UiBtxRequest<T> {
             <button
               eamx-button
               type="submit"
-              [disabled]="
-                relationshipForm().invalid() || relationshipForm().submitting()
-              "
-              [loading]="
-                relationshipForm().valid() && relationshipForm().submitting()
-              "
-              (click)="onExecuteAdd($event)"
+              [disabled]="relationshipForm().submitting()"
+              [loading]="relationshipForm().submitting()"
             >
               {{ t('addRelationship') }}
             </button>
@@ -110,10 +102,10 @@ export class AddRelationshipForm {
   ).map(([value, label]) => ({ value, label: translate(label) }));
 
   protected readonly relationshipModel = signal<{
-    type: IssueRelationshipType[] | null;
+    type: IssueRelationshipType;
     issue: IssueDto | null;
   }>({
-    type: null,
+    type: 'BLOCKS',
     issue: null,
   });
   protected readonly relationshipForm = form(
@@ -125,33 +117,36 @@ export class AddRelationshipForm {
       required(schemaPath.issue, {
         message: 'issueRequired',
       });
+    },
+    {
+      submission: {
+        action: async f => {
+          const value = f().value();
+          const promise = new Promise<void>((resolve, reject) => {
+            this.executeAdd.emit({
+              payload: {
+                type: value.type,
+                targetIssueId: value.issue!.id,
+              },
+              successCallback: resolve,
+              errorCallback: reject,
+            });
+          });
+
+          try {
+            const result = await promise;
+            return result;
+          } catch (error: unknown) {
+            return { kind: 'serverError', message: (error as Error).message };
+          }
+        },
+        onInvalid: f => {
+          const firstError = f().errorSummary()[0];
+          firstError?.fieldTree().focusBoundControl();
+        },
+      },
     }
   );
-
-  protected onExecuteAdd(event: Event) {
-    event.preventDefault();
-
-    submit(this.relationshipForm, async f => {
-      const value = f().value();
-
-      const promise = new Promise<void>(resolve => {
-        this.executeAdd.emit({
-          payload: {
-            type: value.type![0],
-            targetIssueId: value.issue!.id,
-          },
-          callback: resolve,
-        });
-      });
-
-      try {
-        const result = await promise;
-        return result;
-      } catch {
-        return;
-      }
-    });
-  }
 
   protected onCancelAdd() {
     this.cancelAdd.emit();
