@@ -6,9 +6,9 @@ import {
   computed,
   contentChild,
   contentChildren,
-  ViewEncapsulation,
 } from '@angular/core';
 import { cva } from '../core';
+import { EamxError } from './error';
 import { FormFieldControl } from './form-field-control';
 
 export const formFieldVariants = cva('relative block space-y-2', {
@@ -34,7 +34,14 @@ export function getMatFormFieldMissingControlError(): Error {
       }
     }
   `,
-  encapsulation: ViewEncapsulation.None,
+  styles: [
+    `
+      :host:has(input.ng-invalid.ng-touched) {
+        /* TODO: requires variable for error color */
+        color: red;
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class]': 'computedClass()',
@@ -42,12 +49,13 @@ export function getMatFormFieldMissingControlError(): Error {
 })
 export class UIFormField implements AfterContentInit, AfterContentChecked {
   public readonly control = contentChild(FormFieldControl);
-  public readonly errorChildren = contentChildren(Error);
+  public readonly errorChildren = contentChildren(EamxError);
 
   protected readonly _hasDisplayedMessage = computed<'error' | 'hint'>(() =>
     this.errorChildren() &&
     this.errorChildren().length > 0 &&
-    this.control()?.errorState()
+    this.control()?.ngControl?.invalid &&
+    this.control()?.ngControl?.touched
       ? 'error'
       : 'hint'
   );
