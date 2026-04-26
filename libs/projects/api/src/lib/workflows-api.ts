@@ -70,4 +70,7 @@ export class WorkflowsApi {
   static readonly QUERY_WORKFLOWS = '{api}/business/query/projects/workflows';
   static readonly QUERY_WORKFLOW =
     '{api}/business/query/projects/workflows/{id}';
+
+  static readonly COMMAND_CREATE_WORKFLOW =
+    '{api}/business/command/projects/workflows';
 }

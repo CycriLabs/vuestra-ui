@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import { injectMutation, injectQuery } from '@eam-js/core/http';
-import { ProjectDto } from '@eam-js/projects/api';
+import { CreateWorkflowDto, ProjectDto } from '@eam-js/projects/api';
 import { ProjectsRepository } from '@eam-js/projects/data-access';
 import { injectParam } from '@eam-js/utilities/inject';
 import { truthy } from '@eam-js/utilities/rxjs';
@@ -38,6 +38,10 @@ export class ViewProjectStore {
 
   readonly deleteMutation = injectMutation(() =>
     this.projectsRepository.deleteProject()
+  );
+
+  readonly createWorkflowMutation = injectMutation(() =>
+    this.projectsRepository.createWorkflow()
   );
 
   deleteProjectConfirmation(project: ProjectDto) {
@@ -87,5 +91,11 @@ export class ViewProjectStore {
       })
       .closed.pipe(truthy())
       .subscribe(() => this.milestonesQuery.refetch());
+  }
+
+  createWorkflow(workflow: CreateWorkflowDto) {
+    this.createWorkflowMutation.mutate(workflow, {
+      onSuccess: () => this.workflowQuery.refetch(),
+    });
   }
 }

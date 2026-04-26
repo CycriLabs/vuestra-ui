@@ -13,7 +13,7 @@ import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TabImports } from '@eam-js/components/tabs';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { IssuesRequestParamDto } from '@eam-js/projects/api';
+import { CreateWorkflowDto, IssuesRequestParamDto } from '@eam-js/projects/api';
 import { IssueTable } from '@eam-js/projects/shared';
 import { ProjectIssues } from '@eam-js/projects/ui';
 import { linkedQueryParam } from '@eam-js/utilities/inject';
@@ -107,7 +107,11 @@ import { ViewProjectStore } from './view-project-store';
                   [workflow]="workflowQuery.data()"
                 />
               } @else if (!workflowQuery.isEnabled()) {
-                <create-project-workflow class="block" />
+                <create-project-workflow
+                  class="block"
+                  (create)="onCreateWorkflow($event)"
+                />
+                />
               }
             </eamx-tab>
             <eamx-tab value="issues" [label]="t('issues')">
@@ -184,5 +188,9 @@ export class ViewProject {
 
     this.store.openCreateIssueDialog(project);
     return false;
+  }
+
+  protected onCreateWorkflow($event: CreateWorkflowDto) {
+    this.store.createWorkflow($event);
   }
 }

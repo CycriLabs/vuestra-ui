@@ -4,8 +4,13 @@ import {
   CollectionRequestDto,
   RequestBuilder,
 } from '@eam-js/core/http';
-import { WorkflowDto, WorkflowsApi } from '@eam-js/projects/api';
-import { Observable } from 'rxjs';
+import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
+import {
+  CreateWorkflowDto,
+  WorkflowDto,
+  WorkflowsApi,
+} from '@eam-js/projects/api';
+import { map, Observable } from 'rxjs';
 
 export const WORKFLOWS_KEYS = {
   all: () => ['workflows'] as const,
@@ -17,6 +22,19 @@ export const WORKFLOWS_KEYS = {
 @Injectable({ providedIn: 'root' })
 export class WorkflowsApiService {
   private readonly rb = inject(RequestBuilder);
+
+  create(
+    request: ProcessRequestDto<CreateWorkflowDto>
+  ): Observable<WorkflowDto> {
+    return this.rb
+      .post<
+        ProcessResponseDto<WorkflowDto>,
+        ProcessRequestDto<CreateWorkflowDto>
+      >(WorkflowsApi.COMMAND_CREATE_WORKFLOW, {
+        value: request,
+      })
+      .pipe(map(response => response.data));
+  }
 
   read(
     collectionParams: CollectionRequestDto

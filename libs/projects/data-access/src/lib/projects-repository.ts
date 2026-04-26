@@ -14,6 +14,7 @@ import {
   CreateIssueDto,
   CreateMilestoneDto,
   CreateProjectPayloadDto,
+  CreateWorkflowDto,
   ProjectDto,
   ProjectRequestParamDto,
   UpdateProjectDto,
@@ -84,15 +85,6 @@ export class ProjectsRepository {
             $sort: ['created,desc'],
           })
         ),
-    });
-  }
-
-  workflow(workflowId: string) {
-    return queryOptions({
-      queryKey: WORKFLOWS_KEYS.workflow(workflowId),
-      queryFn: () =>
-        lastValueFrom(this.workflowsApiService.readOne(workflowId)),
-      enabled: !!workflowId,
     });
   }
 
@@ -215,6 +207,37 @@ export class ProjectsRepository {
       onError: (error: HttpError) => {
         this.toastService.error({
           title: 'projects.notifications.milestoneCreated.errorTitle',
+          message: error.message,
+        });
+      },
+    });
+  }
+
+  workflow(workflowId: string) {
+    return queryOptions({
+      queryKey: WORKFLOWS_KEYS.workflow(workflowId),
+      queryFn: () =>
+        lastValueFrom(this.workflowsApiService.readOne(workflowId)),
+      enabled: !!workflowId,
+    });
+  }
+
+  createWorkflow() {
+    return mutationOptions({
+      mutationFn: (payload: CreateWorkflowDto) =>
+        lastValueFrom(this.workflowsApiService.create(createPayload(payload))),
+      onSuccess: workflow => {
+        this.toastService.success({
+          title: 'projects.notifications.workflowCreated.title',
+          message: 'projects.notifications.workflowCreated.message',
+          params: {
+            workflow,
+          },
+        });
+      },
+      onError: (error: HttpError) => {
+        this.toastService.error({
+          title: 'projects.notifications.workflowCreated.errorTitle',
           message: error.message,
         });
       },
