@@ -52,5 +52,73 @@
     }
   },
   "defaultBase": "origin/develop",
-  "analytics": false
+  "analytics": false,
+  "plugins": [
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testTargetName": "test",
+        "testMode": "watch"
+      },
+      "include": [
+        "apps/eam-js/**/*",
+        "apps/horizons/**/*",
+        "libs/attachments/api/**/*",
+        "libs/attachments/data-access/**/*",
+        "libs/blog/api/**/*",
+        "libs/blog/data-access/**/*",
+        "libs/blog/feature-shell/**/*",
+        "libs/charts/**/*",
+        "libs/comments/api/**/*",
+        "libs/comments/shared/**/*",
+        "libs/components/**/*",
+        "libs/core/auth/**/*",
+        "libs/core/common/**/*",
+        "libs/core/data-access/**/*",
+        "libs/core/environment-config/**/*",
+        "libs/core/http/**/*",
+        "libs/core/i18n/**/*",
+        "libs/core/logging/**/*",
+        "libs/core/processes/**/*",
+        "libs/core/time/**/*",
+        "libs/dashboard/api/**/*",
+        "libs/dashboard/data-access/**/*",
+        "libs/dashboard/feature-shell/**/*",
+        "libs/documents/api/**/*",
+        "libs/documents/data-access/**/*",
+        "libs/documents/feature/**/*",
+        "libs/finances/api/**/*",
+        "libs/finances/data-access/**/*",
+        "libs/finances/feature/**/*",
+        "libs/finances/ui/**/*",
+        "libs/persons/api/**/*",
+        "libs/persons/data-access/**/*",
+        "libs/persons/feature/**/*",
+        "libs/persons/shared/**/*",
+        "libs/projects/api/**/*",
+        "libs/projects/data-access/**/*",
+        "libs/projects/feature-shell/**/*",
+        "libs/projects/shared/**/*",
+        "libs/projects/ui/**/*",
+        "libs/tickets/api/**/*",
+        "libs/tickets/data-access/**/*",
+        "libs/tickets/feature-shell/**/*",
+        "libs/time-logs/api/**/*",
+        "libs/time-logs/data-access/**/*",
+        "libs/users/api/**/*",
+        "libs/users/data-access/**/*",
+        "libs/users/feature-shell/**/*",
+        "libs/users/shared/**/*",
+        "libs/users/ui/**/*",
+        "libs/utilities/inject/**/*",
+        "libs/utilities/rxjs/**/*"
+      ]
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "targetName": "lint"
+      }
+    }
+  ]
 }
