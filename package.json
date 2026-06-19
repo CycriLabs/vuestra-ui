@@ -71,7 +71,7 @@
     "ag-grid-community": "^35.3.1",
     "angular-oauth2-oidc": "^20.0.2",
     "class-variance-authority": "^0.7.1",
-    "date-fns": "^4.1.0",
+    "date-fns": "^4.4.0",
     "express": "^4.21.2",
     "gridstack": "^12.6.0",
     "marked": "^18.0.2",
