@@ -65,7 +65,7 @@
     "@ngrx/operators": "^21.1.0",
     "@ngrx/router-store": "^21.1.0",
     "@ngrx/store": "^21.1.0",
-    "@tailwindcss/postcss": "^4.2.4",
+    "@tailwindcss/postcss": "^4.3.1",
     "@tanstack/angular-query-experimental": "^5.99.2",
     "ag-grid-angular": "^35.3.1",
     "ag-grid-community": "^35.3.1",
