@@ -44,6 +44,7 @@
         "./libs/core/environment-config/src/index.ts"
       ],
       "@eam-js/core/http": ["./libs/core/http/src/index.ts"],
+      "@eam-js/core/http/testing": ["./libs/core/http/testing/src/index.ts"],
       "@eam-js/core/i18n": ["./libs/core/i18n/src/index.ts"],
       "@eam-js/core/logging": ["./libs/core/logging/src/index.ts"],
       "@eam-js/core/logging/testing": [
@@ -84,6 +85,12 @@
       ],
       "@eam-js/persons/feature": ["./libs/persons/feature/src/index.ts"],
       "@eam-js/persons/shared": ["./libs/persons/shared/src/index.ts"],
+      "@eam-js/properties/api": ["./libs/properties/api/src/index.ts"],
+      "@eam-js/properties/data-access": [
+        "./libs/properties/data-access/src/index.ts"
+      ],
+      "@eam-js/properties/shared": ["./libs/properties/shared/src/index.ts"],
+      "@eam-js/properties/ui": ["./libs/properties/ui/src/index.ts"],
       "@eam-js/styles": ["./libs/styles/src/index.ts"],
       "@eam-js/tickets/api": ["./libs/tickets/api/src/index.ts"],
       "@eam-js/tickets/data-access": [
@@ -104,8 +111,7 @@
       "@eam-js/users/ui": ["./libs/users/ui/src/index.ts"],
       "@eam-js/users/shared": ["./libs/users/shared/src/index.ts"],
       "@eam-js/utilities/inject": ["./libs/utilities/inject/src/index.ts"],
-      "@eam-js/utilities/rxjs": ["./libs/utilities/rxjs/src/index.ts"],
-      "@eam-js/core/http/testing": ["./libs/core/http/testing/src/index.ts"]
+      "@eam-js/utilities/rxjs": ["./libs/utilities/rxjs/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"],
