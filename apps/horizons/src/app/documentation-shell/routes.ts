@@ -314,6 +314,12 @@ export const generalRoutes: DataRoutes = [
     title: 'Components Overview',
   },
   {
+    path: 'charts',
+    loadComponent: () =>
+      import('./documentation/charts-overview').then(m => m.ChartsOverview),
+    title: 'Charts Overview',
+  },
+  {
     path: 'api',
     loadComponent: () =>
       import('./documentation/api-reference').then(m => m.ApiReference),

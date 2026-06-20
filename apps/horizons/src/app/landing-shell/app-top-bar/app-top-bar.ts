@@ -15,6 +15,9 @@ import { ConfigService } from '@eam-js/core/common';
       <a eamx-button routerLink="/documentation/components" variant="link">
         Components
       </a>
+      <a eamx-button routerLink="/documentation/charts" variant="link">
+        Charts
+      </a>
 
       <div class="grow"></div>
 
