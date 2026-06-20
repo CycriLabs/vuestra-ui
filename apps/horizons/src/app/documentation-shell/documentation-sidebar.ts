@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { chartRoutes, componentRoutes, generalRoutes } from './routes';
 
 @Component({
   selector: 'documentation-sidebar',
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive],
   template: `
     <ul>
       <li class="flex items-center font-bold">
@@ -26,7 +26,9 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
       </li>
       @for (route of generalRoutes; track route.path) {
         <li class="menu-item block py-1 pl-6 text-sm">
-          <a [routerLink]="route.path">{{ route.title }}</a>
+          <a routerLinkActive="eamx-text-primary" [routerLink]="route.path">
+            {{ route.title }}
+          </a>
         </li>
       }
     </ul>
@@ -51,7 +53,9 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
       </li>
       @for (route of componentRoutes; track route.path) {
         <li class="menu-item block py-1 pl-6 text-sm">
-          <a [routerLink]="route.path">{{ route.title }}</a>
+          <a routerLinkActive="eamx-text-primary" [routerLink]="route.path">
+            {{ route.title }}
+          </a>
         </li>
       }
     </ul>
@@ -76,7 +80,9 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
       </li>
       @for (route of chartRoutes; track route.path) {
         <li class="menu-item block py-1 pl-6 text-sm">
-          <a [routerLink]="route.path">{{ route.title }}</a>
+          <a routerLinkActive="eamx-text-primary" [routerLink]="route.path">
+            {{ route.title }}
+          </a>
         </li>
       }
     </ul>
