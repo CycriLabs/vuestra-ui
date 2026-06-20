@@ -1,24 +1,36 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { FieldTree } from '@angular/forms/signals';
 import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  model,
-} from '@angular/core';
-import { FormValueControl } from '@angular/forms/signals';
-import { PropertyDefinition, PropertyValue } from '@eam-js/properties/api';
+  PropertyDefinition,
+  PropertyValues,
+  PropertyValueType,
+} from '@eam-js/properties/api';
 import { PropertyFormField } from './property-form-field';
 
+/**
+ * Renders a set of dynamic property definitions as signal-forms controls.
+ *
+ * `PropertyForm` is bound to the {@link FieldTree} of a host form sub-field that
+ * holds the property values (a {@link PropertyValues} record). Each definition
+ * is rendered as a child field, so the dynamic properties participate in the
+ * host form's validation, dirty/touched and submit state like any other field.
+ *
+ * ```ts
+ * model = signal({ name: '', properties: createPropertyValues(definitions) });
+ * form = form(this.model, path => {
+ *   apply(path.properties, propertiesSchema(definitions));
+ * });
+ * ```
+ * ```html
+ * <property-form [definitions]="definitions" [field]="form.properties" />
+ * ```
+ */
 @Component({
-  selector: 'eam-property-form',
+  selector: 'property-form',
   imports: [PropertyFormField],
   template: `
     @for (def of definitions(); track def.key) {
-      <property-form-field
-        [definition]="def"
-        [value]="valueFor(def.key)"
-        (valueChange)="onFieldChange($event)"
-      />
+      <property-form-field [definition]="def" [field]="fieldFor(def.key)" />
     } @empty {
       <span class="text-muted-foreground text-sm">No properties defined.</span>
     }
@@ -26,27 +38,13 @@ import { PropertyFormField } from './property-form-field';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-4' },
 })
-export class PropertyForm implements FormValueControl<PropertyValue[]> {
+export class PropertyForm {
   readonly definitions = input.required<PropertyDefinition[]>();
-  readonly value = model<PropertyValue[]>([]);
+  readonly field = input.required<FieldTree<PropertyValues>>();
 
-  private readonly valueMap = computed(
-    () => new Map(this.value().map(v => [v.key, v]))
-  );
-
-  protected valueFor(key: string): PropertyValue {
-    return this.valueMap().get(key) ?? { key, value: null };
-  }
-
-  protected onFieldChange(updated: PropertyValue): void {
-    const current = this.value();
-    const idx = current.findIndex(v => v.key === updated.key);
-    if (idx >= 0) {
-      const next = [...current];
-      next[idx] = updated;
-      this.value.set(next);
-    } else {
-      this.value.set([...current, updated]);
-    }
+  protected fieldFor(key: string): FieldTree<PropertyValueType> {
+    return (
+      this.field() as unknown as Record<string, FieldTree<PropertyValueType>>
+    )[key];
   }
 }

@@ -3,10 +3,8 @@ import {
   Component,
   computed,
   input,
-  model,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { FormValueControl } from '@angular/forms/signals';
+import { FieldTree, FormField } from '@angular/forms/signals';
 import { Checkbox } from '@eam-js/components/checkbox';
 import { Input } from '@eam-js/components/input';
 import { InteractiveDatepicker } from '@eam-js/components/interactive-datepicker';
@@ -14,17 +12,28 @@ import { SelectComponent } from '@eam-js/components/select';
 import { Textarea } from '@eam-js/components/textarea';
 import {
   MultiSelectPropertyDefinition,
+  NumberPropertyDefinition,
   PropertyDefinition,
-  PropertyValue,
+  PropertyValueType,
+  RangePropertyDefinition,
   SelectOption,
   SelectPropertyDefinition,
 } from '@eam-js/properties/api';
 
+/**
+ * Renders a single dynamic property as a signal-forms control.
+ *
+ * The `field` input is the {@link FieldTree} for the property's value (a child
+ * of the host form). Native inputs, the checkbox and the select bind to it
+ * directly through the `[formField]` directive; the datepicker — which does not
+ * implement the signal-forms control contract — is bridged via the field's
+ * value signal.
+ */
 @Component({
   selector: 'property-form-field',
   imports: [
     Checkbox,
-    FormsModule,
+    FormField,
     Input,
     InteractiveDatepicker,
     SelectComponent,
@@ -44,86 +53,121 @@ import {
         <input
           eamxInput
           type="text"
+          [formField]="stringField()"
           [placeholder]="definition().placeholder ?? ''"
-          [value]="asString()"
-          (input)="onStringChange($event)"
         />
       }
       @case ('textarea') {
         <textarea
           eamxTextarea
+          [formField]="stringField()"
           [placeholder]="definition().placeholder ?? ''"
-          [value]="asString()"
-          (input)="onStringChange($event)"
         ></textarea>
       }
       @case ('number') {
         <input
           eamxInput
           type="number"
+          [attr.step]="numericDef().step"
+          [formField]="numberField()"
           [placeholder]="definition().placeholder ?? ''"
-          [value]="asNumber()"
-          (input)="onNumberChange($event)"
+        />
+      }
+      @case ('range') {
+        <div class="flex items-center gap-3">
+          <input
+            class="w-full"
+            type="range"
+            [attr.step]="numericDef().step"
+            [formField]="numberField()"
+          />
+          <span
+            class="text-muted-foreground w-10 text-right text-sm tabular-nums"
+          >
+            {{ state().value() }}
+          </span>
+        </div>
+      }
+      @case ('color') {
+        <input
+          class="border-input h-9 w-16 cursor-pointer rounded-md border bg-transparent p-1"
+          type="color"
+          [formField]="stringField()"
         />
       }
       @case ('date') {
         <eamx-interactive-datepicker
-          [date]="asString()"
+          [date]="dateValue()"
           [placeholder]="definition().placeholder ?? 'Select date'"
           (dateChange)="onDateChange($event)"
         />
       }
       @case ('checkbox') {
-        <eamx-checkbox
-          [checked]="asBool()"
-          (checkedChange)="onBoolChange($event)"
-        />
+        <eamx-checkbox [formField]="boolField()" />
       }
       @case ('select') {
         <eamx-select
           bindLabel="label"
           bindValue="value"
+          [formField]="selectField()"
           [items]="selectOptions()"
           [placeholder]="definition().placeholder ?? ''"
-          [value]="asString()"
-          (valueChange)="onSelectChange($event)"
         />
       }
       @case ('multi-select') {
         <eamx-select
           bindLabel="label"
           bindValue="value"
+          [formField]="multiSelectField()"
           [items]="selectOptions()"
           [multiple]="true"
           [placeholder]="definition().placeholder ?? ''"
-          [value]="asStringArray()"
-          (valueChange)="onMultiSelectChange($event)"
         />
       }
+    }
+
+    @if (state().touched() && state().errors().length > 0) {
+      <span class="text-destructive text-xs">
+        {{ state().errors()[0].message }}
+      </span>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-1.5' },
 })
-export class PropertyFormField implements FormValueControl<PropertyValue> {
+export class PropertyFormField {
   readonly definition = input.required<PropertyDefinition>();
-  readonly value = model<PropertyValue>({ key: '', value: null });
+  readonly field = input.required<FieldTree<PropertyValueType>>();
 
-  protected readonly asString = computed(
-    () => (this.value().value as string | null) ?? ''
+  protected readonly state = computed(() => this.field()());
+
+  // The model holds a value union; each control needs a concretely-typed field
+  // tree, so we narrow the shared field accordingly per property type.
+  protected readonly stringField = computed(
+    () => this.field() as unknown as FieldTree<string>
+  );
+  protected readonly numberField = computed(
+    () => this.field() as unknown as FieldTree<number | null>
+  );
+  // `number` and `range` share the numeric min/max/step attributes.
+  protected readonly numericDef = computed(
+    () =>
+      this.definition() as NumberPropertyDefinition | RangePropertyDefinition
+  );
+  protected readonly boolField = computed(
+    () => this.field() as unknown as FieldTree<boolean>
+  );
+  protected readonly selectField = computed(
+    () => this.field() as unknown as FieldTree<string | null>
+  );
+  protected readonly multiSelectField = computed(
+    () => this.field() as unknown as FieldTree<string[]>
   );
 
-  protected readonly asNumber = computed(
-    () => (this.value().value as number | null) ?? ''
-  );
-
-  protected readonly asBool = computed(
-    () => (this.value().value as boolean | null) ?? false
-  );
-
-  protected readonly asStringArray = computed(
-    () => (this.value().value as string[] | null) ?? []
-  );
+  protected readonly dateValue = computed(() => {
+    const value = this.state().value();
+    return typeof value === 'string' ? value : null;
+  });
 
   protected readonly selectOptions = computed(
     () =>
@@ -134,32 +178,7 @@ export class PropertyFormField implements FormValueControl<PropertyValue> {
       ).options ?? ([] as SelectOption[])
   );
 
-  protected onStringChange(event: Event): void {
-    const v = (event.target as HTMLInputElement | HTMLTextAreaElement).value;
-    this.value.update(prev => ({ ...prev, value: v }));
-  }
-
-  protected onNumberChange(event: Event): void {
-    const raw = (event.target as HTMLInputElement).valueAsNumber;
-    this.value.update(prev => ({ ...prev, value: isNaN(raw) ? null : raw }));
-  }
-
-  protected onBoolChange(checked: boolean): void {
-    this.value.update(prev => ({ ...prev, value: checked }));
-  }
-
   protected onDateChange(date: Date | null): void {
-    this.value.update(prev => ({
-      ...prev,
-      value: date ? date.toISOString().slice(0, 10) : null,
-    }));
-  }
-
-  protected onSelectChange(selected: string | null): void {
-    this.value.update(prev => ({ ...prev, value: selected }));
-  }
-
-  protected onMultiSelectChange(selected: string[] | null): void {
-    this.value.update(prev => ({ ...prev, value: selected ?? [] }));
+    this.state().value.set(date ? date.toISOString().slice(0, 10) : null);
   }
 }

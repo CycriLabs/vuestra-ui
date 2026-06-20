@@ -17,16 +17,30 @@ import {
   imports: [DateTimeDisplayComponent],
   template: `
     <span class="text-sm font-medium">{{ definition().name }}</span>
+
     <span class="text-muted-foreground text-sm">
       @switch (definition().type) {
         @case ('date') {
           <eamx-date-time
             format="yyyy-MM-dd"
-            [date]="asString(value()?.value)"
+            [date]="asString(value()?.value ?? null)"
           />
         }
         @case ('checkbox') {
           {{ value()?.value ? 'Yes' : 'No' }}
+        }
+        @case ('color') {
+          @if (asString(value()?.value ?? null); as color) {
+            <span class="inline-flex items-center gap-1.5">
+              <span
+                class="border-input inline-block size-3.5 rounded-sm border"
+                [style.background-color]="color"
+              ></span>
+              {{ color }}
+            </span>
+          } @else {
+            —
+          }
         }
         @case ('select') {
           {{ selectLabel() }}

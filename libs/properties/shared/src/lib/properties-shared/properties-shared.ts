@@ -1,14 +1,16 @@
 import {
   CheckboxPropertyDefinition,
+  ColorPropertyDefinition,
   DatePropertyDefinition,
   MultiSelectPropertyDefinition,
   NumberPropertyDefinition,
   PropertyDefinition,
+  PropertyValue,
+  RangePropertyDefinition,
   SelectPropertyDefinition,
   TextareaPropertyDefinition,
   TextPropertyDefinition,
 } from '@eam-js/properties/api';
-import { PropertyValue } from '@eam-js/properties/api';
 
 export function isTextProperty(
   d: PropertyDefinition
@@ -26,6 +28,25 @@ export function isNumberProperty(
   d: PropertyDefinition
 ): d is NumberPropertyDefinition {
   return d.type === 'number';
+}
+
+export function isRangeProperty(
+  d: PropertyDefinition
+): d is RangePropertyDefinition {
+  return d.type === 'range';
+}
+
+/** True for any property backed by a numeric value (`number` or `range`). */
+export function isNumericProperty(
+  d: PropertyDefinition
+): d is NumberPropertyDefinition | RangePropertyDefinition {
+  return isNumberProperty(d) || isRangeProperty(d);
+}
+
+export function isColorProperty(
+  d: PropertyDefinition
+): d is ColorPropertyDefinition {
+  return d.type === 'color';
 }
 
 export function isDateProperty(
@@ -63,4 +84,41 @@ export function getPropertyValue(
   key: string
 ): PropertyValue | undefined {
   return values.find(v => v.key === key);
+}
+
+export function validatePropertyValue(
+  def: PropertyDefinition,
+  value: PropertyValue['value']
+): string[] {
+  const errors: string[] = [];
+  const isEmpty =
+    value === null ||
+    value === '' ||
+    (Array.isArray(value) && value.length === 0);
+
+  if (def.required && isEmpty) {
+    errors.push(`${def.name} is required`);
+  }
+
+  if (isEmpty) return errors;
+
+  if (
+    isTextProperty(def) &&
+    typeof value === 'string' &&
+    def.maxLength !== undefined &&
+    value.length > def.maxLength
+  ) {
+    errors.push(`Maximum length is ${def.maxLength} characters`);
+  }
+
+  if (isNumericProperty(def) && typeof value === 'number') {
+    if (def.min !== undefined && value < def.min) {
+      errors.push(`Minimum value is ${def.min}`);
+    }
+    if (def.max !== undefined && value > def.max) {
+      errors.push(`Maximum value is ${def.max}`);
+    }
+  }
+
+  return errors;
 }

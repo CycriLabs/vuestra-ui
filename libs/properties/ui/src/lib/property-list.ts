@@ -8,7 +8,7 @@ import { PropertyDefinition, PropertyValue } from '@eam-js/properties/api';
 import { PropertyField } from './property-field';
 
 @Component({
-  selector: 'eam-property-list',
+  selector: 'property-list',
   imports: [PropertyField],
   template: `
     @for (def of definitions(); track def.key) {
