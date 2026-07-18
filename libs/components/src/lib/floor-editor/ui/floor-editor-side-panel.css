@@ -1,0 +1,78 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.panel-section {
+  border: 1px solid var(--eamx-border, #e5e7eb);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  background: var(--eamx-card, #fff);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 0.5rem;
+  color: var(--eamx-foreground, #1f2937);
+}
+
+.section-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.form-grid {
+  display: grid;
+  /* minmax(0, …): native inputs have a ~150px intrinsic width that would
+     otherwise force the columns wider than the panel. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 0.5rem;
+}
+
+.form-grid > * {
+  min-width: 0;
+}
+
+.form-grid > .wide {
+  grid-column: span 2;
+}
+
+.check {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.check label {
+  cursor: pointer;
+}
+
+.range {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.range input {
+  width: 100%;
+  accent-color: var(--eamx-primary, #0369a1);
+}
+
+.hint-text {
+  font-size: 0.8125rem;
+  color: var(--eamx-on-muted, #6b7280);
+  margin: 0;
+}

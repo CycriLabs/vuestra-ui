@@ -116,6 +116,18 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'floor-editor',
+    loadComponent: () =>
+      import('./documentation/components/floor-editor-docs').then(
+        m => m.FloorEditorDocs
+      ),
+    title: 'Floor Editor',
+    data: {
+      description:
+        'Draw and edit 2D floor plans with walls, openings, furniture and markers.',
+    },
+  },
+  {
     path: 'form-field',
     loadComponent: () =>
       import('./documentation/components/form-field-docs').then(
