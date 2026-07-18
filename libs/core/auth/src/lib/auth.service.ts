@@ -52,12 +52,22 @@ export class AuthService {
 
   async runInitialLoginSequence(forceLogin = false): Promise<boolean> {
     try {
-      return forceLogin
+      const result = forceLogin
         ? await this.oAuthService.loadDiscoveryDocumentAndLogin()
         : await this.oAuthService.loadDiscoveryDocumentAndTryLogin();
+
+      if (forceLogin && !result) {
+        // A redirect to the identity provider was initiated. Return a
+        // never-resolving promise to keep APP_INITIALIZER pending until the
+        // browser navigates away, preventing a flash of the app shell.
+        // eslint-disable-next-line @typescript-eslint/no-empty-function
+        return new Promise<boolean>(() => {});
+      }
+
+      return result;
     } catch (e) {
-      this.logger.error(e);
-      return Promise.resolve(false);
+      this.logger.error('Error during authentication', e);
+      return false;
     }
   }
 

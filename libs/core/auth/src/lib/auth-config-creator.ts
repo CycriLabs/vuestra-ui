@@ -9,6 +9,7 @@ export interface AuthConfigOptions {
   postLogoutPathname?: string;
   forceLogin?: boolean;
   showDebugInformation?: boolean;
+  requireHttps?: boolean | 'remoteOnly';
   resourceServer?: {
     allowedUrls?: Array<string>;
     sendAccessToken: boolean;
@@ -25,14 +26,25 @@ export function createAuthConfig(
   options: Partial<AuthConfigOptions>
 ): AuthConfig {
   return {
-    // Url of the Identity Provider
-    issuer: options.issuer || `${options.iamServer}/realms/${options.realm}`,
+    // URL of the Identity Provider
+    // We check for the URL to start with http/https to simplify configuration,
+    // i.e. if nothing is configured, it should simply take the default on the
+    // deployed host
+    issuer:
+      options.issuer ||
+      `${options.iamServer?.startsWith('http') ? '' : window.location.origin}${options.iamServer}/realms/${options.realm}`,
 
     // URL of the SPA to redirect the user to after login
     redirectUri:
       options.redirectUri || window.location.origin + window.location.pathname,
     postLogoutRedirectUri:
       window.location.origin + '/' + (options.postLogoutPathname ?? ''),
+
+    // Allows to disable HTTPS check. Ideally only used during development
+    requireHttps: options.requireHttps ?? 'remoteOnly',
+
+    // Always preserve the original route with query parameters
+    preserveRequestedRoute: true,
 
     // The SPA's id. The SPA is registered with this id at the auth-server
     // clientId: 'server.code',
@@ -48,6 +60,5 @@ export function createAuthConfig(
     showDebugInformation: options.showDebugInformation || false,
 
     timeoutFactor: 0.75,
-    requireHttps: false,
   };
 }
