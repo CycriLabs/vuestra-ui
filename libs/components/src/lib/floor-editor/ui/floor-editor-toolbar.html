@@ -1,0 +1,127 @@
+<div class="toolbar">
+  <div aria-label="Tools" class="tool-group" role="group">
+    @for (t of tools; track t.id) {
+    <button
+      eamxButton
+      size="icon-s"
+      type="button"
+      [attr.aria-label]="t.label"
+      [attr.aria-pressed]="store.tool() === t.id"
+      [eamxTooltip]="t.label"
+      [variant]="store.tool() === t.id ? 'default' : 'outline'"
+      (click)="setTool(t.id)"
+    >
+      <eamx-icon size="s">{{ t.icon }}</eamx-icon>
+    </button>
+    }
+  </div>
+
+  <div class="add-wrap" (clickOutside)="closeAddMenu()">
+    <button
+      eamxButton
+      size="sm"
+      type="button"
+      variant="outline"
+      (click)="toggleAddMenu()"
+    >
+      <eamx-icon size="s">add</eamx-icon>
+      Add
+    </button>
+    @if (addMenuOpen()) {
+    <div class="add-menu">
+      <div class="add-actions">
+        <button
+          eamxButton
+          size="sm"
+          type="button"
+          variant="none"
+          (click)="addMarker()"
+        >
+          <eamx-icon size="s">place</eamx-icon>
+          Marker
+        </button>
+        <button
+          eamxButton
+          size="sm"
+          type="button"
+          variant="none"
+          (click)="addText()"
+        >
+          <eamx-icon size="s">text_fields</eamx-icon>
+          Text
+        </button>
+      </div>
+      <div class="furniture-grid">
+        @for (p of furniturePreviews; track p.type) {
+        <button
+          class="furn-btn"
+          type="button"
+          [attr.aria-label]="p.label"
+          [eamxTooltip]="p.label"
+          (click)="addFurniture(p.type)"
+        >
+          <svg preserveAspectRatio="xMidYMid meet" [attr.viewBox]="p.viewBox">
+            <svg:g eamxFloorFurniture [furniture]="p.furniture" />
+          </svg>
+        </button>
+        }
+      </div>
+    </div>
+    }
+  </div>
+
+  <span class="spacer"></span>
+
+  <div aria-label="History" class="tool-group" role="group">
+    <button
+      aria-label="Undo"
+      eamxButton
+      eamxTooltip="Undo (Ctrl+Z)"
+      size="icon-s"
+      type="button"
+      variant="outline"
+      [disabled]="!store.canUndo()"
+      (click)="store.undo()"
+    >
+      <eamx-icon size="s">undo</eamx-icon>
+    </button>
+    <button
+      aria-label="Redo"
+      eamxButton
+      eamxTooltip="Redo (Ctrl+Shift+Z)"
+      size="icon-s"
+      type="button"
+      variant="outline"
+      [disabled]="!store.canRedo()"
+      (click)="store.redo()"
+    >
+      <eamx-icon size="s">redo</eamx-icon>
+    </button>
+  </div>
+
+  <div class="floor-group">
+    <eamx-icon size="s">stacks</eamx-icon>
+    <eamx-select
+      ariaLabel="Floor"
+      bindLabel="name"
+      bindValue="id"
+      class="floor-select"
+      [clearable]="false"
+      [items]="store.plan().floors"
+      [searchable]="false"
+      [value]="store.activeFloorId()"
+      (valueChange)="switchFloor($event)"
+    />
+    <button
+      aria-label="Add floor"
+      eamxButton
+      eamxTooltip="Add floor"
+      size="icon-s"
+      type="button"
+      variant="outline"
+      (click)="store.addFloor()"
+    >
+      <eamx-icon size="s">add</eamx-icon>
+    </button>
+  </div>
+</div>
