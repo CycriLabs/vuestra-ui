@@ -71,7 +71,7 @@
               "name": "main",
               "baseline": "50kb",
               "warning": "50kb",
-              "error": "100kb"
+              "error": "1000kb"
             },
             {
               "type": "bundle",

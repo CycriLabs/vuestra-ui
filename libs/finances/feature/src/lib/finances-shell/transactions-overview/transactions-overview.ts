@@ -91,7 +91,7 @@ import { TransactionsStore } from './transactions.store';
         </eamx-card-content>
       </eamx-card>
 
-      @defer (prefetch on idle) {
+      @defer (on immediate) {
         <eamx-side-panel position="right" [opened]="selectedTransaction()">
           <ng-template headless>
             <transaction-details

@@ -1,19 +1,17 @@
 /// <reference types='vitest' />
 import angular from '@analogjs/vite-plugin-angular';
-import { resolve } from 'node:path';
+import { nxCopyAssetsPlugin } from '@nx/vite/plugins/nx-copy-assets.plugin';
+import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
 import { defineConfig } from 'vite';
 
 export default defineConfig(() => ({
   root: __dirname,
   cacheDir: '../../node_modules/.vite/apps/horizons',
-  plugins: [
-    angular({
-      tsconfig: resolve(__dirname, 'tsconfig.app.json'),
-    }),
-  ],
-  resolve: {
-    tsconfigPaths: true,
-  },
+  plugins: [angular(), nxViteTsPaths(), nxCopyAssetsPlugin(['*.md'])],
+  // Uncomment this if you are using workers.
+  // worker: {
+  //   plugins: () => [ nxViteTsPaths() ],
+  // },
   // Uncomment this if you are using workers.
   // worker: {
   //   plugins: () => [ tsconfigPaths() ],
