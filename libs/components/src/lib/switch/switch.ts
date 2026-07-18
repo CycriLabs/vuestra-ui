@@ -5,7 +5,6 @@ import {
   computed,
   input,
   model,
-  output,
 } from '@angular/core';
 import { FormCheckboxControl } from '@angular/forms/signals';
 import { cva } from '../core';
@@ -94,8 +93,6 @@ export const switchThumbVariants = cva(
   },
 })
 export class Switch implements FormCheckboxControl {
-  /** The checked state of the switch. This is a controlled input - the parent manages the state. */
-  readonly checked = model(false);
   /** Whether the switch is disabled. */
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Label to display when checked (requires showLabels=true). */
@@ -113,8 +110,8 @@ export class Switch implements FormCheckboxControl {
   /** ID of the element that describes this switch. */
   readonly ariaDescribedby = input<string>();
 
-  /** Emits when the user toggles the switch. Parent should update the `checked` input in response. */
-  readonly checkedChange = output<boolean>();
+  /** The checked state of the switch. This is a controlled input - the parent manages the state. */
+  readonly checked = model(false);
 
   protected readonly computedSwitchClass = computed(() =>
     switchVariants({ checked: this.checked() })
@@ -125,17 +122,15 @@ export class Switch implements FormCheckboxControl {
   );
 
   /**
-   * Toggles the switch state and emits the new value.
-   * The parent component should respond to the checkedChange event
-   * by updating the checked input to complete the controlled component pattern.
+   * Toggles the switch state. Updating the `checked` model emits the new
+   * value via the model's implicit `checkedChange` output, which the parent
+   * can respond to in the controlled component pattern.
    */
   toggle(): void {
     if (this.disabled()) {
       return;
     }
-    const newValue = !this.checked();
-    this.checked.set(newValue);
-    this.checkedChange.emit(newValue);
+    this.checked.set(!this.checked());
   }
 
   /** Handles Space key press to toggle the switch. */

@@ -110,3 +110,20 @@ This can be done by executing the following:
 ```bash
 npx nx g @nx/workspace:move --project common-http --destination libs/core/http --importPath=@eam-js/core/http --projectNameAndRootFormat=as-provided --newProjectName=core-http
 ```
+
+## Dependency updates
+
+The update of @nrwl/nx is executed via:
+
+```bash
+npm run update
+```
+
+Afterwards, the migration must be executed:
+
+```bash
+npx nx migrate
+# if dependency update fails because of peers
+npm i --force
+nx migrate --run-migrations --skip-install
+```

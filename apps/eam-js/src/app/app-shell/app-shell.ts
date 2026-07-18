@@ -61,7 +61,7 @@ const sideBySideWidth = 992;
 
       <div class="grow"></div>
 
-      @defer (prefetch on idle) {
+      @defer (on immediate) {
         <eamx-command-bar>
           <ng-template #quickLinks>
             <app-command-bar-links />
@@ -74,7 +74,7 @@ const sideBySideWidth = 992;
 
       <a eamx-button routerLink="blog" variant="none">Blog</a>
 
-      @defer (prefetch on idle) {
+      @defer (on immediate) {
         <logged-in-user-menu />
       } @placeholder (minimum 1s) {
         <eamx-skeleton size="28px" type="circle" />
