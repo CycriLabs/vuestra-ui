@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-} from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Divider } from '@eam-js/components/divider';
 import { Icon } from '@eam-js/components/icon';
 import { SelectComponent } from '@eam-js/components/select';
@@ -41,11 +35,7 @@ import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 export class PreferencesSettings {
   private readonly settingsFacade = inject(SettingsFacade);
 
-  private readonly settings = toSignal(this.settingsFacade.settings$, {
-    requireSync: true,
-  });
-
-  protected readonly language = computed(() => this.settings().language);
+  protected readonly language = this.settingsFacade.language;
   // TODO: this is not directly translated when switching language
   protected readonly languages = [
     { name: 'en', displayName: translate('settings.english') },

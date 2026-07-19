@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { SettingsFacade } from '@eam-js/core/common';
 import { LayoutForm } from './ui/layout-form';
 import { ThemesForm } from './ui/themes-form';
@@ -9,38 +8,34 @@ import { ThemesForm } from './ui/themes-form';
   imports: [LayoutForm, ThemesForm],
   template: `
     <themes-form
-      [autoNightMode]="settings().autoNightMode"
-      [nightTheme]="settings().nightTheme"
-      [theme]="settings().theme"
+      [autoNightMode]="settings.autoNightMode()"
+      [nightTheme]="settings.nightTheme()"
+      [theme]="settings.theme()"
       (selectNightTheme)="onNightThemeSelect($event)"
       (selectTheme)="onThemeSelect($event)"
       (toggleAutoNightMode)="onAutoNightModeToggle($event)"
     />
 
-    <layout-form [rtl]="settings().rtl" (toggleRtl)="onToggleRtl($event)" />
+    <layout-form [rtl]="settings.rtl()" (toggleRtl)="onToggleRtl($event)" />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppearanceSettings {
-  private readonly settingsFacade = inject(SettingsFacade);
-
-  protected readonly settings = toSignal(this.settingsFacade.settings$, {
-    requireSync: true,
-  });
+  protected readonly settings = inject(SettingsFacade);
 
   onThemeSelect($event: string) {
-    this.settingsFacade.selectTheme($event);
+    this.settings.selectTheme($event);
   }
 
   onNightThemeSelect($event: string) {
-    this.settingsFacade.selectNightTheme($event);
+    this.settings.selectNightTheme($event);
   }
 
   onAutoNightModeToggle($event: boolean) {
-    this.settingsFacade.setAutoNightMode($event);
+    this.settings.setAutoNightMode($event);
   }
 
   onToggleRtl($event: boolean) {
-    this.settingsFacade.toggleRtl($event);
+    this.settings.toggleRtl($event);
   }
 }

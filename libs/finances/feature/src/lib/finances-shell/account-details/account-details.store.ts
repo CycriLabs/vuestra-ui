@@ -22,7 +22,7 @@ export class AccountDetailsStore extends composeMixins(Pagination, DateRange) {
 
   readonly transactions = injectQuery(() => ({
     queryKey: ACCOUNT_TRANSACTIONS_KEYS.criteria(
-      this.accountsStore.selectedEntityId(),
+      this.accountsStore.selectedEntityId()!,
       this.startDate(),
       this.endDate(),
       this.pageSize(),
@@ -31,7 +31,7 @@ export class AccountDetailsStore extends composeMixins(Pagination, DateRange) {
     queryFn: () =>
       lastValueFrom(
         this.service.read(
-          this.accountsStore.selectedEntityId(),
+          this.accountsStore.selectedEntityId()!,
           new HttpParams({
             fromObject: {
               startDate: this.startDate().toISOString().slice(0, -1),

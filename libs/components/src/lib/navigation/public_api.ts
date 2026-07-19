@@ -5,6 +5,7 @@ export type {
   NavigationNode,
   NavigationViews,
 } from './models';
+export { LocationService } from './location.service';
 export { NavMenu } from './nav-menu/nav-menu';
 export { NavigationFacade } from './navigation.facade';
 export {

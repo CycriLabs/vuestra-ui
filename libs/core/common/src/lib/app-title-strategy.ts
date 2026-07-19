@@ -37,6 +37,12 @@ export class AppTitleStrategy extends TitleStrategy {
    * Signal that combines the translated title with the application title.
    */
   readonly appTitle = computed(() => this.createFullTitle(this.pageTitle()));
+  /**
+   * Signal to hold the raw (untranslated) title of the current route, or an
+   * empty string if the route defines no title.
+   */
+  private readonly _routeTitle = signal('');
+  readonly routeTitle = this._routeTitle.asReadonly();
 
   constructor() {
     super();
@@ -55,6 +61,7 @@ export class AppTitleStrategy extends TitleStrategy {
 
   override updateTitle(routerState: RouterStateSnapshot) {
     const routeTitle = this.buildTitle(routerState);
+    this._routeTitle.set(routeTitle ?? '');
     if (routeTitle) {
       this.activeTitle.set(routeTitle);
     } else {

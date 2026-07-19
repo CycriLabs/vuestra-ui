@@ -5,7 +5,7 @@ import { Dialog } from '@eam-js/components/dialog';
 import { injectMutation, injectQuery } from '@eam-js/core/http';
 import { CreateWorkflowDto, ProjectDto } from '@eam-js/projects/api';
 import { ProjectsRepository } from '@eam-js/projects/data-access';
-import { injectParam } from '@eam-js/utilities/inject';
+import { injectParams } from '@eam-js/utilities/inject';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
 import { CreateMilestoneDialog } from '../dialogs/create-milestone-dialog';
@@ -18,7 +18,9 @@ export class ViewProjectStore {
   private readonly confirmationService = inject(ConfirmationService);
   private readonly projectsRepository = inject(ProjectsRepository);
 
-  private readonly projectSlug = injectParam<string>(PATH_PARAM_PROJECT_SLUG);
+  private readonly projectSlug = injectParams<string>(PATH_PARAM_PROJECT_SLUG, {
+    required: true,
+  });
 
   readonly projectQuery = injectQuery(() =>
     this.projectsRepository.project(this.projectSlug())

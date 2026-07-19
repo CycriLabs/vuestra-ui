@@ -6,7 +6,7 @@ import {
   ACCOUNTS_KEYS,
   AccountsApiService,
 } from '@eam-js/finances/data-access';
-import { injectParam, linkedQueryParam } from '@eam-js/utilities/inject';
+import { injectParams, linkedQueryParam } from '@eam-js/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 
 const PATH_PARAM_ACCOUNT_ID = 'accountId';
@@ -16,7 +16,7 @@ export class AccountsStore {
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(AccountsApiService);
 
-  private readonly pathPramAccountId = injectParam<string>(
+  private readonly pathPramAccountId = injectParams<string>(
     PATH_PARAM_ACCOUNT_ID
   );
   private readonly queryParamAccountId = linkedQueryParam<string | null>(

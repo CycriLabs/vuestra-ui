@@ -1,14 +1,12 @@
 import {
   EnvironmentProviders,
   ErrorHandler,
+  inject,
   makeEnvironmentProviders,
+  provideAppInitializer,
 } from '@angular/core';
-import { provideEffects } from '@ngrx/effects';
-import { RouterState, provideRouterStore } from '@ngrx/router-store';
-import { provideStore } from '@ngrx/store';
 import { CustomErrorHandler } from './errors/custom-error-handler';
-import { reducers } from './state/core.state';
-import { SettingsEffects } from './state/settings/settings.effects';
+import { SettingsInitializer } from './state/settings/settings.initializer';
 
 export function provideCore(): EnvironmentProviders {
   return makeEnvironmentProviders([
@@ -16,18 +14,8 @@ export function provideCore(): EnvironmentProviders {
       provide: ErrorHandler,
       useClass: CustomErrorHandler,
     },
-    provideStore(reducers, {
-      runtimeChecks: {
-        strictActionImmutability: true,
-        strictStateImmutability: true,
-        strictActionSerializability: true,
-        strictStateSerializability: true,
-        strictActionTypeUniqueness: true,
-      },
-    }),
-    provideEffects([SettingsEffects]),
-    provideRouterStore({
-      routerState: RouterState.Minimal,
+    provideAppInitializer(() => {
+      inject(SettingsInitializer).init();
     }),
   ]);
 }

@@ -4,8 +4,7 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { CoreFacade } from '@eam-js/core/common';
+import { LocationService } from '@eam-js/components/navigation';
 import { AccountsSidebar } from './accounts-sidebar';
 import { SettingsSidebar } from './settings-sidebar';
 
@@ -25,11 +24,10 @@ import { SettingsSidebar } from './settings-sidebar';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FinancesSidebar {
-  private readonly coreFacade = inject(CoreFacade);
-  private readonly url = toSignal(this.coreFacade.selectUrl());
+  private readonly locationService = inject(LocationService);
 
   protected readonly sidebar = computed(() => {
-    if (this.url()?.startsWith('/finances/settings')) {
+    if (this.locationService.currentPath().startsWith('finances/settings')) {
       return 'settings';
     } else {
       return 'default';

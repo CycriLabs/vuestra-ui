@@ -9,7 +9,7 @@ import {
 } from '@eam-js/dashboard/api';
 import { DashboardsRepository } from '@eam-js/dashboard/data-access';
 import {
-  injectParam,
+  injectParams,
   linkedQueryParam,
   paramToBoolean,
 } from '@eam-js/utilities/inject';
@@ -20,9 +20,7 @@ export class DashboardStore {
   readonly router = inject(Router);
   readonly repository = inject(DashboardsRepository);
 
-  private readonly dashboardId = injectParam<string | undefined>(
-    PATH_PARAM_DASHBOARD_ID
-  );
+  private readonly dashboardId = injectParams<string>(PATH_PARAM_DASHBOARD_ID);
   readonly editMode = linkedQueryParam('editMode', {
     parse: paramToBoolean({ defaultValue: false }),
   });
