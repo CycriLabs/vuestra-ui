@@ -60,7 +60,7 @@
     "@angular/router": "22.0.7",
     "@angular/ssr": "22.0.7",
     "@jsverse/transloco": "^8.4.0",
-    "@ng-select/ng-select": "^23.2.0",
+    "@ng-select/ng-select": "^23.4.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@tanstack/angular-query-experimental": "^5.101.0",
     "ag-grid-angular": "^36.0.1",
