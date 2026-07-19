@@ -2,13 +2,15 @@ import { HttpContext } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { injectQuery, REDIRECT_ON_404 } from '@eam-js/core/http';
 import { PersonsRepository } from '@eam-js/persons/data-access';
-import { injectParam } from '@eam-js/utilities/inject';
+import { injectParams } from '@eam-js/utilities/inject';
 import { PATH_PARAM_UUID } from '../routes';
 
 export class ViewPersonStore {
   private readonly repository = inject(PersonsRepository);
 
-  private readonly personId = injectParam<string>(PATH_PARAM_UUID);
+  private readonly personId = injectParams<string>(PATH_PARAM_UUID, {
+    required: true,
+  });
 
   readonly personQuery = injectQuery(() =>
     this.repository.person(this.personId(), {

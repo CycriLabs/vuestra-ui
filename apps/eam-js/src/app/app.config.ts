@@ -67,7 +67,7 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
     }),
     provideToast(),
     provideRouter(appRoutes),
-    { provide: TitleStrategy, useClass: AppTitleStrategy },
+    { provide: TitleStrategy, useExisting: AppTitleStrategy },
     { provide: MAT_DATE_LOCALE, useValue: enUS },
     {
       provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,

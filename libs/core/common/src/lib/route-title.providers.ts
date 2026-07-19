@@ -1,17 +1,9 @@
 import { inject, InjectionToken, Signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
-import { CoreFacade } from './core.facade';
+import { AppTitleStrategy } from './app-title-strategy';
 
 export const ROUTE_TITLE = new InjectionToken<Signal<string>>(
   '[@eam-js/core] Route title',
   {
-    factory: () =>
-      toSignal(
-        inject(CoreFacade)
-          .selectTitle()
-          .pipe(map(title => title ?? '')),
-        { initialValue: '' }
-      ),
+    factory: () => inject(AppTitleStrategy).routeTitle,
   }
 );

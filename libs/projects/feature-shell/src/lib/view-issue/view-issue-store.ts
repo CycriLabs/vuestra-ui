@@ -30,7 +30,7 @@ import {
   ProjectIssuesApiService,
 } from '@eam-js/projects/data-access';
 import { TimeLogsRepository } from '@eam-js/time-logs/data-access';
-import { injectParam } from '@eam-js/utilities/inject';
+import { injectParams } from '@eam-js/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_BUSINESS_ID, PATH_PARAM_PROJECT_SLUG } from '../routes';
 
@@ -48,8 +48,12 @@ export class ViewIssueStore {
   private readonly issueCommentsApiService = inject(IssueCommentsApiService);
   private readonly timeLogsRepository = inject(TimeLogsRepository);
 
-  private readonly projectSlug = injectParam<string>(PATH_PARAM_PROJECT_SLUG);
-  private readonly businessId = injectParam<string>(PATH_PARAM_BUSINESS_ID);
+  private readonly projectSlug = injectParams<string>(PATH_PARAM_PROJECT_SLUG, {
+    required: true,
+  });
+  private readonly businessId = injectParams<string>(PATH_PARAM_BUSINESS_ID, {
+    required: true,
+  });
 
   readonly issueQuery = injectQuery(() => ({
     queryKey: PROJECT_ISSUES_KEYS.issue(this.projectSlug(), this.businessId()),

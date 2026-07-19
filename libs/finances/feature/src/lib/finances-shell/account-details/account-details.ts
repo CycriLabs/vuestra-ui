@@ -164,7 +164,7 @@ export class AccountDetails {
           }
         : undefined,
     stream: ({ params }) =>
-      this.service.read(params.id, {
+      this.service.read(params.id!, {
         startDate: params.range.start.toISOString().slice(0, -1),
         endDate: params.range.end.toISOString().slice(0, -1),
       }),
