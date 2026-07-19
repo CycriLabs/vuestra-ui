@@ -73,7 +73,6 @@
     "marked": "^18.0.5",
     "ng-diagram": "^1.2.4",
     "ngx-quill": "^30.1.2",
-    "ngx-toastr": "^20.0.5",
     "ngxtension": "^7.2.0",
     "pdfjs-dist": "^5.5.207",
     "postcss": "^8.5.15",

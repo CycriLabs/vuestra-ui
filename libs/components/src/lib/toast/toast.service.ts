@@ -1,39 +1,69 @@
-import { inject, Injectable } from '@angular/core';
+import {
+  ApplicationRef,
+  ComponentRef,
+  createComponent,
+  DOCUMENT,
+  EnvironmentInjector,
+  inject,
+  Injectable,
+} from '@angular/core';
 import { TranslocoService } from '@eam-js/core/i18n';
-import { ActiveToast, ToastrService } from 'ngx-toastr';
-import { ToastData } from './toast-data';
+import { ToastContainer } from './toast-container';
+import { ToastData, ToastRef, ToastType } from './toast-data';
+import { ToastStack } from './toast-stack';
+import { TOAST_CONFIG } from './toast.providers';
 
 @Injectable({ providedIn: 'root' })
 export class ToastService {
   private readonly translocoService = inject(TranslocoService);
-  private readonly toastr = inject(ToastrService);
+  private readonly toastStack = inject(ToastStack);
+  private readonly config = inject(TOAST_CONFIG);
+  private readonly environmentInjector = inject(EnvironmentInjector);
+  private readonly applicationRef = inject(ApplicationRef);
+  private readonly document = inject(DOCUMENT);
 
-  info({ message, title, params }: ToastData): ActiveToast<any> {
-    return this.toastr.info(
-      this.translate(message, params),
-      this.translate(title || '', params)
-    );
+  private containerRef: ComponentRef<ToastContainer> | null = null;
+
+  info(data: ToastData): ToastRef {
+    return this.open('info', data);
   }
 
-  warning({ message, title, params }: ToastData): ActiveToast<any> {
-    return this.toastr.warning(
-      this.translate(message, params),
-      this.translate(title || '', params)
-    );
+  warning(data: ToastData): ToastRef {
+    return this.open('warning', data);
   }
 
-  success({ message, title, params }: ToastData): ActiveToast<any> {
-    return this.toastr.success(
-      this.translate(message, params),
-      this.translate(title || '', params)
-    );
+  success(data: ToastData): ToastRef {
+    return this.open('success', data);
   }
 
-  error({ message, title, params }: ToastData): ActiveToast<any> {
-    return this.toastr.error(
-      this.translate(message, params),
-      this.translate(title || '', params)
-    );
+  error(data: ToastData): ToastRef {
+    return this.open('error', data);
+  }
+
+  private open(
+    type: ToastType,
+    { message, title, params, duration }: ToastData
+  ): ToastRef {
+    this.attachContainer();
+
+    return this.toastStack.add({
+      type,
+      message: this.translate(message, params),
+      title: this.translate(title || '', params),
+      duration: duration ?? this.config.duration,
+    });
+  }
+
+  private attachContainer(): void {
+    if (this.containerRef) {
+      return;
+    }
+
+    this.containerRef = createComponent(ToastContainer, {
+      environmentInjector: this.environmentInjector,
+    });
+    this.document.body.appendChild(this.containerRef.location.nativeElement);
+    this.applicationRef.attachView(this.containerRef.hostView);
   }
 
   private translate(key: string, params?: Record<string, unknown>): string {
