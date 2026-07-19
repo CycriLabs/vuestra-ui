@@ -8,9 +8,10 @@ import { MAT_DATE_LOCALE } from '@angular/material/core';
 import {
   provideClientHydration,
   withEventReplay,
-  withNoIncrementalHydration
+  withNoIncrementalHydration,
 } from '@angular/platform-browser';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideToast } from '@eam-js/components/toast';
 import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
 import { provideLogging } from '@eam-js/core/logging';
 import { enUS } from 'date-fns/locale/en-US';
@@ -22,6 +23,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideLogging(),
+    provideToast(),
     provideI18n({
       config: {
         availableLangs: ['en-US'],

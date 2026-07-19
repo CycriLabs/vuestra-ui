@@ -260,6 +260,15 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'toast',
+    loadComponent: () =>
+      import('./documentation/components/toast-docs').then(m => m.ToastDocs),
+    title: 'Toast',
+    data: {
+      description: 'Show temporary toast notifications to the user.',
+    },
+  },
+  {
     path: 'typography',
     loadComponent: () =>
       import('./documentation/components/typography-docs').then(
