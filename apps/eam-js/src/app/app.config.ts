@@ -45,10 +45,11 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
       },
     }),
     provideAuth({
-      issuer: config.authUrl,
-      clientId: 'eam-js',
-      realm: 'default',
-      forceLogin: false,
+      iamServer: config.auth.iamServer,
+      clientId: config.auth.clientId,
+      realm: config.auth.realm,
+      forceLogin: config.auth.forceLogin,
+      requireHttps: config.auth.requireHttps,
       resourceServer: {
         allowedUrls: [config.apiUrl, config.batchesUrl],
         sendAccessToken: true,

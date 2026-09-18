@@ -15,9 +15,7 @@ export function authAppInitializerFactory(
   return () => authService.runInitialLoginSequence(forceLogin);
 }
 
-export function provideAuth(
-  config: Partial<AuthConfigOptions> | null | undefined
-): EnvironmentProviders {
+export function provideAuth(config: AuthConfigOptions): EnvironmentProviders {
   return makeEnvironmentProviders([
     provideAppInitializer(() => {
       const initializerFn = authAppInitializerFactory(
