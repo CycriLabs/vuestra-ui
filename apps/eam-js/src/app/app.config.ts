@@ -15,8 +15,8 @@ import { provideToast } from '@eam-js/components/toast';
 import { provideAuth } from '@eam-js/core/auth';
 import { AppTitleStrategy, provideCore } from '@eam-js/core/common';
 import {
-  ENVIRONMENT_CONFIG,
   EnvironmentConfig,
+  provideEnvironmentConfig,
 } from '@eam-js/core/environment-config';
 import { provideHttp } from '@eam-js/core/http';
 import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
@@ -26,7 +26,7 @@ import { appRoutes } from './app.routes';
 
 export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
   return makeEnvironmentProviders([
-    { provide: ENVIRONMENT_CONFIG, useValue: config },
+    provideEnvironmentConfig(config),
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideLogging({
