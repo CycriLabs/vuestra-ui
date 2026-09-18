@@ -2,12 +2,18 @@
   "loggerLevel": 0,
   "loggerDetails": true,
   "apiUrl": "http://localhost:3333",
-  "authUrl": "http://keycloak:8080/realms/eam",
   "batchesUrl": "http://localhost:4444",
   "languages": ["en", "de"],
   "defaultLanguage": "en",
   "queryClient": {
     "retry": false,
     "refetchOnWindowFocus": false
+  },
+  "auth": {
+    "iamServer": "http://keycloak:8080",
+    "clientId": "eam-js",
+    "realm": "eam",
+    "forceLogin": false,
+    "requireHttps": false
   }
 }

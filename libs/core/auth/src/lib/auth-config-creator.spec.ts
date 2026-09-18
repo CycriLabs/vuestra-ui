@@ -4,7 +4,7 @@ import { AuthConfigOptions, createAuthConfig } from './auth-config-creator';
 describe('auth-config-creator', () => {
   describe('createAuthConfig', () => {
     it('should create auth config with required options', () => {
-      const options: Partial<AuthConfigOptions> = {
+      const options: AuthConfigOptions = {
         clientId: 'test-client-id',
         iamServer: 'https://iam.example.com',
         realm: 'test-realm',
@@ -23,7 +23,7 @@ describe('auth-config-creator', () => {
     });
 
     it('should handle different IAM server URLs', () => {
-      const options: Partial<AuthConfigOptions> = {
+      const options: AuthConfigOptions = {
         clientId: 'test-client-id',
         iamServer: 'https://auth.different-domain.org',
         realm: 'production',
