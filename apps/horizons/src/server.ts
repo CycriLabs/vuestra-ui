@@ -1,3 +1,4 @@
+/* eslint-disable import-x/order */
 import {
   AngularNodeAppEngine,
   createNodeRequestHandler,
