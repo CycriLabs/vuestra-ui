@@ -2,6 +2,7 @@ import angularTemplate from '@angular-eslint/eslint-plugin-template';
 import angularTemplateParser from '@angular-eslint/template-parser';
 import nx from '@nx/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
+import { importX } from 'eslint-plugin-import-x';
 
 export default [
   ...nx.configs['flat/base'],
@@ -125,6 +126,14 @@ export default [
     },
   },
   {
+    files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
+    plugins: { 'import-x': importX },
+    rules: {
+      'import-x/newline-after-import': 'error',
+      'import-x/order': ['error', { 'newlines-between': 'never' }],
+    },
+  },
+  {
     files: [
       '**/*.ts',
       '**/*.tsx',
@@ -186,6 +195,7 @@ export default [
         },
       ],
       '@angular-eslint/template/prefer-control-flow': ['error'],
+      '@angular-eslint/template/prefer-static-string-properties': 'warn',
     },
   },
   {
@@ -228,6 +238,10 @@ export default [
       '@angular-eslint/sort-lifecycle-methods': ['error'],
       '@angular-eslint/prefer-output-emitter-ref': ['error'],
       '@angular-eslint/prefer-output-readonly': ['error'],
+      '@angular-eslint/prefer-host-metadata-property': 'warn',
+      '@angular-eslint/prefer-service-decorator': 'warn',
+      '@angular-eslint/prefer-standalone': 'warn',
+      '@angular-eslint/use-component-view-encapsulation': 'warn',
     },
   },
 ];
