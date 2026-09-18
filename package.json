@@ -62,7 +62,7 @@
     "@jsverse/transloco": "^8.4.0",
     "@ng-select/ng-select": "^24.1.2",
     "@tailwindcss/postcss": "^4.3.3",
-    "@tanstack/angular-query-experimental": "^5.101.2",
+    "@tanstack/angular-query-experimental": "^5.103.1",
     "ag-grid-angular": "^36.2.0",
     "ag-grid-community": "^36.2.0",
     "angular-oauth2-oidc": "^22.0.2",
