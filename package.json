@@ -70,7 +70,7 @@
     "date-fns": "^4.4.0",
     "eslint-plugin-import-x": "^4.17.1",
     "express": "^4.21.2",
-    "gridstack": "^13.0.0",
+    "gridstack": "^13.3.0",
     "marked": "^18.0.6",
     "ng-diagram": "^1.2.4",
     "ngx-quill": "^31.0.1",
