@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
-import { GridApi, GridReadyEvent } from '@eam-js/components/data-grid';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
+import { QueryClient } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { IssueDto } from '@eam-js/projects/api';
+import { ISSUES_KEYS } from '@eam-js/projects/data-access';
 import { IssueTable } from '@eam-js/projects/shared';
 import { defined } from '@eam-js/utilities/rxjs';
 import { IssuesOverviewStore } from './issues-overview-store';
@@ -40,10 +41,7 @@ import { IssuesOverviewStore } from './issues-overview-store';
         </button>
       </eamx-heading-actions-portal>
 
-      <issue-table
-        (gridReady)="onGridReady($event)"
-        (selectionChange)="onSelectionChanged($event)"
-      />
+      <issue-table (selectionChange)="onSelectionChanged($event)" />
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -56,9 +54,9 @@ import { IssuesOverviewStore } from './issues-overview-store';
 })
 export class IssuesOverview {
   private readonly store = inject(IssuesOverviewStore);
+  private readonly queryClient = inject(QueryClient);
 
   private selection: IssueDto[] = [];
-  private gridApi?: GridApi = undefined;
 
   onDeleteIssue($event: Event) {
     if (isTypingInForm($event)) {
@@ -80,16 +78,10 @@ export class IssuesOverview {
 
     ref.closed.pipe(defined()).subscribe({
       next: () => {
-        if (this.gridApi) {
-          this.gridApi.purgeInfiniteCache();
-        }
+        this.queryClient.invalidateQueries({ queryKey: ISSUES_KEYS.all() });
       },
     });
     return false;
-  }
-
-  onGridReady($event: GridReadyEvent) {
-    this.gridApi = $event.api;
   }
 
   onSelectionChanged($event: IssueDto[]) {

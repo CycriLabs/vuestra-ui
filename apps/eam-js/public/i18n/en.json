@@ -49,6 +49,10 @@
     "confirm": "Confirm",
     "cancel": "Cancel"
   },
+  "table": {
+    "empty": "No data",
+    "loading": "Loading…"
+  },
   "issuePriority": {
     "low": "Low",
     "normal": "Normal",

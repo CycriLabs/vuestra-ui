@@ -49,6 +49,10 @@
     "confirm": "Bestätigen",
     "cancel": "Abbrechen"
   },
+  "table": {
+    "empty": "Keine Daten",
+    "loading": "Wird geladen…"
+  },
   "issuePriority": {
     "low": "Niedrig",
     "normal": "Normal",

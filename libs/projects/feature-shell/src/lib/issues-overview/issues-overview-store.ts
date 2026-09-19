@@ -2,10 +2,10 @@ import { inject, Injector } from '@angular/core';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import { ToastService } from '@eam-js/components/toast';
-import { HttpError } from '@eam-js/core/http';
+import { HttpError, QueryClient } from '@eam-js/core/http';
 import { createPayload } from '@eam-js/core/processes';
 import { IssueDto } from '@eam-js/projects/api';
-import { IssuesApiService } from '@eam-js/projects/data-access';
+import { ISSUES_KEYS, IssuesApiService } from '@eam-js/projects/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
 
@@ -15,6 +15,7 @@ export class IssuesOverviewStore {
   private readonly dialogService = inject(Dialog);
   private readonly toastService = inject(ToastService);
   private readonly issuesApiService = inject(IssuesApiService);
+  private readonly queryClient = inject(QueryClient);
 
   openCreateIssueDialog() {
     if (this.dialogService.openDialogs.length > 0) {
@@ -51,11 +52,7 @@ export class IssuesOverviewStore {
       .bulkDelete(createPayload({ issueIds: selection.map(issue => issue.id) }))
       .subscribe({
         next: () => {
-          // TODO: Refresh data grid
-          // if (this.gridApi) {
-          //   this.gridApi.purgeInfiniteCache();
-          //   this.gridApi.deselectAll();
-          // }
+          this.queryClient.invalidateQueries({ queryKey: ISSUES_KEYS.all() });
           this.toastService.success({
             title: 'Delete Issue(s)',
             message: `Deleted ${selection.length} issue(s) successfully.`,
