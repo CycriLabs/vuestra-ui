@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
+  Signal,
   signal,
 } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
@@ -97,7 +98,12 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
           {{ t('cancel') }}
         </button>
 
-        <button eamx-button type="submit" [loading]="loading()">
+        <button
+          eamx-button
+          type="submit"
+          [disabled]="loading()"
+          [loading]="loading()"
+        >
           <eamx-icon>add</eamx-icon>
           {{ t('create') }}
         </button>
@@ -157,7 +163,7 @@ export class CreateProjectDialog {
     this.projectsRepository.createProject()
   );
   protected readonly error = this.mutation.error;
-  protected readonly loading = this.mutation.isPending;
+  protected readonly loading: Signal<boolean> = this.mutation.isPending;
 
   protected readonly typeOptions = Object.entries(ProjectTypeMapping).map(
     ([value, label]) => ({ value, label: translate(label) })

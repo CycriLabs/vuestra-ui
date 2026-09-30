@@ -5,8 +5,11 @@ export {
   mutationOptions,
   QueryClient,
   queryOptions,
+  type CreateMutationOptions,
   type CreateMutationResult,
-  type CreateQueryResult,
+  type MutationKey,
+  type MutationStatus,
+  type QueryKey,
 } from '@tanstack/angular-query-experimental';
 export {
   API_GATEWAY,

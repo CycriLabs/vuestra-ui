@@ -97,6 +97,7 @@ export class CreateProjectWorkflow {
           edges: [
             {
               id: '1',
+              type: '',
               source: '1',
               sourcePort: 'port-right',
               targetPort: 'port-left',
@@ -130,8 +131,11 @@ export class CreateProjectWorkflow {
         )
         .map(node => ({
           name: node.data.label,
+          id: node.id,
         })),
-      transitions: edges.map(edge => ({
+      transitions: edges
+      .filter(edge => edge.type)
+      .map(edge => ({
         name: 'some edge',
         fromStateName: edge.source,
         toStateName: edge.target,

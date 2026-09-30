@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
+  Signal,
   signal,
 } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
@@ -83,7 +84,6 @@ export interface CreateIssueDialogData {
           <eamx-collection-select
             bindLabel="title"
             filterProperty="title"
-            formControlName="project"
             orderByProperty="title"
             [dataLoader]="projectLoader"
             [formField]="form.project"
@@ -205,7 +205,7 @@ export class CreateIssueDialog {
 
   protected readonly mutation = injectMutation(() => this.store.createIssue());
   protected readonly error = this.mutation.error;
-  protected readonly loading = this.mutation.isPending;
+  protected readonly loading: Signal<boolean> = this.mutation.isPending;
   protected readonly checked = signal(false);
 
   /**
