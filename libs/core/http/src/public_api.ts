@@ -7,6 +7,7 @@ export {
   queryOptions,
   type CreateMutationOptions,
   type CreateMutationResult,
+  type CreateQueryResult,
   type MutationKey,
   type MutationStatus,
   type QueryKey,

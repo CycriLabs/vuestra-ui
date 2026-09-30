@@ -1,0 +1,13 @@
+{
+  // one whole-repo pass instead of per-project tsc -b (projects aren't
+  // composite). No Angular template checking — plain tsc only
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": ["node", "vitest/globals", "vitest/importMeta", "vite/client"]
+  },
+  "include": ["apps/**/*.ts", "libs/**/*.ts", "tools/**/*.ts"],
+  "exclude": ["**/node_modules/**", "**/dist/**"]
+}

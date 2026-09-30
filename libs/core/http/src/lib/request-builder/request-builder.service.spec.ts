@@ -34,6 +34,7 @@ describe('RequestBuilderService', () => {
     TestBed.configureTestingModule({
       providers: [
         provideHttp({
+          apiGateway: 'https://eam.cycrilabs.com/api',
           apiUrl: 'https://eam.cycrilabs.com/api',
           batchesUrl: 'https://eam.cycrilabs.com/batches',
         }),

@@ -14,7 +14,6 @@ describe('EnvironmentConfigService', () => {
     loggerLevel: 1,
     loggerDetails: true,
     apiUrl: 'https://api.example.com',
-    authUrl: 'https://auth.example.com',
     batchesUrl: 'https://batches.example.com',
     languages: ['en', 'de'],
     defaultLanguage: 'en',
@@ -22,19 +21,30 @@ describe('EnvironmentConfigService', () => {
       retry: false,
       refetchOnWindowFocus: true,
     },
+    auth: {
+      iamServer: 'https://auth.example.com',
+      clientId: 'eam-js',
+      forceLogin: false,
+      realm: 'default',
+    },
   };
 
   const mockDefaultConfig: EnvironmentConfig = {
     loggerLevel: 0,
     loggerDetails: false,
     apiUrl: 'https://default-api.example.com',
-    authUrl: 'https://default-auth.example.com',
     batchesUrl: 'https://default-batches.example.com',
     languages: ['en', 'de'],
     defaultLanguage: 'en',
     queryClient: {
       retry: false,
       refetchOnWindowFocus: true,
+    },
+    auth: {
+      iamServer: 'https://default-auth.example.com',
+      clientId: 'eam-js',
+      forceLogin: false,
+      realm: 'default',
     },
   };
 

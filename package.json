@@ -28,6 +28,7 @@
     "test": "ng test",
     "lint": "nx workspace-lint && ng lint",
     "e2e": "ng e2e",
+    "typecheck": "tsc -p tsconfig.typecheck.json",
     "affected": "nx affected",
     "affected:lint": "nx affected:lint",
     "affected:test": "nx affected:test --passWithNoTests",

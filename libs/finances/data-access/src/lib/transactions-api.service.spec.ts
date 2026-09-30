@@ -1,4 +1,3 @@
-import { HttpParams } from '@angular/common/http';
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
@@ -25,7 +24,7 @@ describe('TransactionsApiService', () => {
   it('should fetch transactions', async () => {
     const response = {};
 
-    const result$ = service.read(new HttpParams(), {});
+    const result$ = service.read({});
     const result = firstValueFrom(result$);
 
     httpController
