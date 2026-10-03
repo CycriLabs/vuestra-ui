@@ -5,8 +5,8 @@
     "k--kato.intellij-idea-keybindings",
     "pkief.material-icon-theme",
     "eamodio.gitlens",
-    "GitHub.copilot-chat",
     "vitest.explorer",
-    "bradlc.vscode-tailwindcss"
+    "bradlc.vscode-tailwindcss",
+    "Angular.ng-template"
   ]
 }
