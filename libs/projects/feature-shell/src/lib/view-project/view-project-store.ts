@@ -34,8 +34,8 @@ export class ViewProjectStore {
     this.projectsRepository.milestones(this.projectSlug())
   );
 
-  readonly workflowQuery = injectQuery(() =>
-    this.projectsRepository.workflow(this.projectQuery.data()?.workflowId ?? '')
+  readonly workflowsQuery = injectQuery(() =>
+    this.projectsRepository.workflows()
   );
 
   readonly deleteMutation = injectMutation(() =>
@@ -44,6 +44,10 @@ export class ViewProjectStore {
 
   readonly createWorkflowMutation = injectMutation(() =>
     this.projectsRepository.createWorkflow()
+  );
+
+  readonly updateProjectMutation = injectMutation(() =>
+    this.projectsRepository.updateProject()
   );
 
   deleteProjectConfirmation(project: ProjectDto) {
@@ -95,9 +99,17 @@ export class ViewProjectStore {
       .subscribe(() => this.milestonesQuery.refetch());
   }
 
-  createWorkflow(workflow: CreateWorkflowDto) {
-    this.createWorkflowMutation.mutate(workflow, {
-      onSuccess: () => this.workflowQuery.refetch(),
+  attachWorkflow(project: ProjectDto, workflowId: string) {
+    this.updateProjectMutation.mutate({
+      projectSlug: project.slug,
+      payload: { workflowId },
+    });
+  }
+
+  createAndAttachWorkflow(project: ProjectDto, workflow: CreateWorkflowDto) {
+    this.createWorkflowMutation.mutate({
+      workflow,
+      projectSlug: project.slug,
     });
   }
 }

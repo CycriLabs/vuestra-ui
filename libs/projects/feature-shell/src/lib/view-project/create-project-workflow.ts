@@ -1,11 +1,16 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   input,
   output,
+  signal,
 } from '@angular/core';
+import { form, FormField, required } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
+import { Input } from '@eam-js/components/input';
+import { NotificationBox } from '@eam-js/components/notification';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { CreateWorkflowDto, WorkflowDto } from '@eam-js/projects/api';
 import {
@@ -17,6 +22,7 @@ import {
   Node,
   provideNgDiagram,
 } from 'ng-diagram';
+import { findRoots, rankNodes, WorkflowGraphEdge } from './workflow-layout';
 import {
   WorkflowEndNode,
   WorkflowStartNode,
@@ -26,17 +32,46 @@ import {
 
 @Component({
   selector: 'create-project-workflow',
-  imports: [Button, NgDiagramComponent, TranslocoDirective],
+  imports: [
+    FormField,
+    TranslocoDirective,
+    Button,
+    NgDiagramComponent,
+    Input,
+    NotificationBox,
+  ],
   template: `
-    <ng-container *transloco="let t">
+    <ng-container *transloco="let t; prefix: 'projects.secViewProject'">
       <div class="mb-2 flex justify-end gap-2">
-        <button eamxButton (click)="onSave()">
-          {{ t('save') }}
-        </button>
-        <button eamxButton (click)="onAddState()">
+        <ng-content />
+
+        <input
+          class="w-64"
+          eamxInput
+          type="text"
+          [formField]="detailsForm.name"
+          [placeholder]="t('workflow-name')"
+        />
+
+        <button eamxButton variant="outline" (click)="onAddState()">
           {{ t('add-state') }}
         </button>
+        <button
+          eamxButton
+          [disabled]="
+            pending() || detailsForm().invalid() || !stateNamesValid()
+          "
+          (click)="onSave()"
+        >
+          {{ saveLabel() }}
+        </button>
       </div>
+
+      @if (!stateNamesValid()) {
+        <eamx-notification-box class="mb-2" type="error">
+          {{ t('state-names-invalid') }}
+        </eamx-notification-box>
+      }
 
       <ng-diagram
         [config]="config"
@@ -53,10 +88,35 @@ import {
 })
 export class CreateProjectWorkflow {
   readonly workflow = input<WorkflowDto>();
+  readonly saveLabel = input.required<string>();
+  readonly pending = input(false);
 
   readonly create = output<CreateWorkflowDto>();
 
   private readonly modelService = inject(NgDiagramModelService);
+
+  protected readonly details = signal({ name: '' });
+  protected readonly detailsForm = form(this.details, schemaPath => {
+    required(schemaPath.name);
+  });
+
+  /** State names by node id. */
+  private readonly stateNames = computed(
+    () =>
+      new Map(
+        this.modelService
+          .nodes()
+          .filter(
+            (node): node is Node<WorkflowStateNodeData> => node.type === 'state'
+          )
+          .map(node => [node.id, node.data.label.trim()])
+      )
+  );
+
+  protected readonly stateNamesValid = computed(() => {
+    const names = [...this.stateNames().values()];
+    return names.every(Boolean) && new Set(names).size === names.length;
+  });
 
   protected readonly nodeTemplates = new NgDiagramNodeTemplateMap([
     ['start', WorkflowStartNode],
@@ -119,26 +179,51 @@ export class CreateProjectWorkflow {
   );
 
   protected onSave(): void {
-    const nodes = this.model.getNodes();
-    const edges = this.model.getEdges();
+    const stateNames = this.stateNames();
+    const nodes = this.modelService.nodes();
+    const edges = this.modelService.edges();
+    const name = (id: string) => stateNames.get(id) ?? '';
+
+    const stateNodes = nodes.filter(node => stateNames.has(node.id));
+    const stateIds = stateNodes.map(node => node.id);
+    // edges from the start or to the end node aren't transitions
+    const transitions: WorkflowGraphEdge[] = edges
+      .filter(
+        edge => stateNames.has(edge.source) && stateNames.has(edge.target)
+      )
+      .map(edge => ({ from: edge.source, to: edge.target }));
+
+    const startIds = new Set(
+      nodes.filter(node => node.type === 'start').map(node => node.id)
+    );
+    const startTargets = edges
+      .filter(edge => startIds.has(edge.source) && stateNames.has(edge.target))
+      .map(edge => edge.target);
+    const ranks = rankNodes(
+      stateIds,
+      transitions,
+      startTargets.length > 0 ? startTargets : findRoots(stateIds, transitions)
+    );
+    // default column order: distance from the start node, then left to right
+    const orderedStates = [...stateNodes].sort(
+      (a, b) =>
+        (ranks.get(a.id) ?? 0) - (ranks.get(b.id) ?? 0) ||
+        a.position.x - b.position.x ||
+        a.position.y - b.position.y
+    );
 
     const workflow: CreateWorkflowDto = {
-      name: 'New Workflow',
+      name: this.details().name.trim(),
       standard: false,
-      states: nodes
-        .filter(
-          (node): node is Node<WorkflowStateNodeData> => node.type === 'state'
-        )
-        .map(node => ({
-          name: node.data.label,
-          id: node.id,
-        })),
-      transitions: edges
-      .filter(edge => edge.type)
-      .map(edge => ({
-        name: 'some edge',
-        fromStateName: edge.source,
-        toStateName: edge.target,
+      states: orderedStates.map((node, position) => ({
+        name: name(node.id),
+        position,
+      })),
+      // the backend links transitions to states by name
+      transitions: transitions.map(({ from, to }) => ({
+        name: `${name(from)} → ${name(to)}`,
+        fromStateName: name(from),
+        toStateName: name(to),
       })),
     };
     this.create.emit(workflow);

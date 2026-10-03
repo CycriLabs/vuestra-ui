@@ -14,7 +14,7 @@ import {
   CreateIssueDto,
   CreateMilestoneDto,
   CreateProjectPayloadDto,
-  CreateWorkflowDto,
+  CreateWorkflowPayloadDto,
   ProjectDto,
   ProjectRequestParamDto,
   UpdateProjectDto,
@@ -213,6 +213,13 @@ export class ProjectsRepository {
     });
   }
 
+  workflows() {
+    return queryOptions({
+      queryKey: WORKFLOWS_KEYS.criteria({}),
+      queryFn: () => lastValueFrom(this.workflowsApiService.read({})),
+    });
+  }
+
   workflow(workflowId: string) {
     return queryOptions({
       queryKey: WORKFLOWS_KEYS.workflow(workflowId),
@@ -224,9 +231,17 @@ export class ProjectsRepository {
 
   createWorkflow() {
     return mutationOptions({
-      mutationFn: (payload: CreateWorkflowDto) =>
+      mutationFn: (payload: CreateWorkflowPayloadDto) =>
         lastValueFrom(this.workflowsApiService.create(createPayload(payload))),
-      onSuccess: workflow => {
+      onSuccess: (workflow, { projectSlug }) => {
+        this.queryClient.invalidateQueries({
+          queryKey: WORKFLOWS_KEYS.criteria({}),
+        });
+        if (projectSlug) {
+          this.queryClient.invalidateQueries({
+            queryKey: PROJECTS_KEYS.project(projectSlug),
+          });
+        }
         this.toastService.success({
           title: 'projects.notifications.workflowCreated.title',
           message: 'projects.notifications.workflowCreated.message',
