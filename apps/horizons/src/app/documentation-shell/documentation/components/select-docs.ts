@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { Label } from '@eam-js/components/form-field';
 import {
-  SelectV2,
-  SelectV2LabelDef,
-  SelectV2OptionDef,
-  SelectV2ScrollToEndEvent,
-} from '@eam-js/components/select-v2';
+  Select,
+  SelectLabelDef,
+  SelectOptionDef,
+  SelectScrollToEndEvent,
+} from '@eam-js/components/select';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface Framework {
@@ -30,18 +30,12 @@ const FRAMEWORKS: Framework[] = [
 ];
 
 @Component({
-  imports: [
-    DemoComponents,
-    Label,
-    SelectV2,
-    SelectV2LabelDef,
-    SelectV2OptionDef,
-  ],
+  imports: [DemoComponents, Label, Select, SelectLabelDef, SelectOptionDef],
   template: `
     <demo-container>
       <demo-title>Select Component</demo-title>
       <demo-description>
-        <code>eamx-select-v2</code> is a searchable select built on
+        <code>eamx-select</code> is a searchable select built on
         <code>&#64;angular/aria</code> combobox and listbox primitives. It
         supports single and multiple selection, custom templates and incremental
         loading, and works with signal forms via <code>[formField]</code>.
@@ -50,7 +44,7 @@ const FRAMEWORKS: Framework[] = [
       <demo-section id="basic-usage" title="Basic Usage">
         <div class="grid w-80 gap-3">
           <label eamxLabel for="framework">Framework</label>
-          <eamx-select-v2
+          <eamx-select
             bindLabel="name"
             bindValue="id"
             id="framework"
@@ -65,7 +59,7 @@ const FRAMEWORKS: Framework[] = [
 
       <demo-section id="multiple-usage" title="Multiple Selection">
         <div class="grid w-80 gap-3">
-          <eamx-select-v2
+          <eamx-select
             bindLabel="name"
             bindValue="id"
             multiple
@@ -79,14 +73,14 @@ const FRAMEWORKS: Framework[] = [
 
       <demo-section id="non-searchable-usage" title="Without Search">
         <div class="grid w-80 gap-3">
-          <eamx-select-v2
+          <eamx-select
             bindLabel="name"
             bindValue="id"
             placeholder="Select a framework"
             [items]="frameworks"
             [searchable]="false"
           />
-          <eamx-select-v2
+          <eamx-select
             bindLabel="name"
             bindValue="id"
             multiple
@@ -102,7 +96,7 @@ const FRAMEWORKS: Framework[] = [
 
       <demo-section id="template-usage" title="Custom Templates">
         <div class="w-80">
-          <eamx-select-v2
+          <eamx-select
             bindLabel="name"
             placeholder="Select a framework"
             [items]="frameworks"
@@ -117,13 +111,13 @@ const FRAMEWORKS: Framework[] = [
                 <span class="text-on-muted text-xs">{{ item.language }}</span>
               </div>
             </ng-template>
-          </eamx-select-v2>
+          </eamx-select>
         </div>
       </demo-section>
 
       <demo-section id="lazy-usage" title="Incremental Loading">
         <div class="w-80">
-          <eamx-select-v2
+          <eamx-select
             bindLabel="name"
             placeholder="Scroll to load more"
             [items]="lazyItems()"
@@ -135,7 +129,7 @@ const FRAMEWORKS: Framework[] = [
 
       <demo-section id="disabled-usage" title="Disabled">
         <div class="w-80">
-          <eamx-select-v2
+          <eamx-select
             bindLabel="name"
             disabled
             placeholder="Select a framework"
@@ -154,7 +148,7 @@ export class SelectDocs {
   protected readonly lazyItems = signal(createItems(0, 20));
   protected readonly loading = signal(false);
 
-  protected loadMore({ itemSize }: SelectV2ScrollToEndEvent) {
+  protected loadMore({ itemSize }: SelectScrollToEndEvent) {
     if (itemSize >= 200) {
       return;
     }

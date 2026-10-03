@@ -2,14 +2,14 @@ import { booleanAttribute, Component, input, output } from '@angular/core';
 import { Divider } from '@eam-js/components/divider';
 import { Label } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
-import { SelectV2 } from '@eam-js/components/select-v2';
+import { Select } from '@eam-js/components/select';
 import { Switch } from '@eam-js/components/switch';
 import { THEMES } from '@eam-js/core/common';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
   selector: 'themes-form',
-  imports: [TranslocoDirective, Divider, Icon, Label, SelectV2, Switch],
+  imports: [TranslocoDirective, Divider, Icon, Label, Select, Switch],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secAppearance'">
       <h2 class="eamx-h5">
@@ -20,7 +20,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 
       <div class="flex items-center gap-3 p-3">
         <eamx-icon>color_lens</eamx-icon>
-        <eamx-select-v2
+        <eamx-select
           bindLabel="displayName"
           bindValue="name"
           class="grow"
@@ -47,7 +47,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 
       <div class="flex items-center gap-3 p-3">
         <eamx-icon>color_lens</eamx-icon>
-        <eamx-select-v2
+        <eamx-select
           bindLabel="displayName"
           bindValue="name"
           class="grow"

@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SelectV2 } from './select-v2';
-import { SelectV2LabelDef } from './select-v2-templates';
+import { Select } from './select';
+import { SelectLabelDef } from './select-templates';
 
 interface Fruit {
   id: number;
@@ -16,9 +16,9 @@ const FRUITS: Fruit[] = [
 
 @Component({
   selector: 'test-host-component',
-  imports: [SelectV2, SelectV2LabelDef],
+  imports: [Select, SelectLabelDef],
   template: `
-    <eamx-select-v2
+    <eamx-select
       bindLabel="name"
       placeholder="Pick a fruit"
       [bindValue]="bindValue()"
@@ -35,7 +35,7 @@ const FRUITS: Fruit[] = [
           <b class="custom-label">{{ item.name }}!</b>
         </ng-template>
       }
-    </eamx-select-v2>
+    </eamx-select>
   `,
 })
 class TestHostComponent {
@@ -50,7 +50,7 @@ class TestHostComponent {
   readonly emitted = signal<unknown>(undefined);
 }
 
-describe('SelectV2', () => {
+describe('Select', () => {
   let fixture: ComponentFixture<TestHostComponent>;
   let host: TestHostComponent;
 

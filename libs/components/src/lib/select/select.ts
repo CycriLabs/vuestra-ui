@@ -29,26 +29,26 @@ import { debounceTime, defer } from 'rxjs';
 import { FormFieldControl } from '../form-field/form-field-control';
 import { Icon } from '../icon/icon';
 import {
-  SelectV2LabelContext,
-  SelectV2LabelDef,
-  SelectV2OptionContext,
-  SelectV2OptionDef,
-} from './select-v2-templates';
+  SelectLabelContext,
+  SelectLabelDef,
+  SelectOptionContext,
+  SelectOptionDef,
+} from './select-templates';
 import {
-  defaultSelectV2Compare,
+  defaultSelectCompare,
   isObject,
   POPUP_POSITIONS,
   readProperty,
   repositionOnGrowth,
   SCROLL_END_THRESHOLD,
-  SELECT_V2_CLASSES,
-  SelectV2CompareFn,
-  SelectV2ScrollToEndEvent,
-  selectV2TriggerVariants,
-} from './select-v2-utils';
+  SELECT_CLASSES,
+  SelectCompareFn,
+  SelectScrollToEndEvent,
+  selectTriggerVariants,
+} from './select-utils';
 
 @Component({
-  selector: 'eamx-select-v2',
+  selector: 'eamx-select',
   imports: [
     Combobox,
     ComboboxPopup,
@@ -59,15 +59,15 @@ import {
     Option,
     OverlayModule,
   ],
-  templateUrl: './select-v2.html',
-  providers: [{ provide: FormFieldControl, useExisting: SelectV2 }],
+  templateUrl: './select.html',
+  providers: [{ provide: FormFieldControl, useExisting: Select }],
   host: {
     class: 'block',
     '[attr.id]': 'null',
     '[attr.aria-label]': 'null',
   },
 })
-export class SelectV2<T>
+export class Select<T>
   extends FormFieldControl
   implements FormValueControl<T | null>
 {
@@ -86,7 +86,7 @@ export class SelectV2<T>
   readonly items = input<unknown[]>([]);
   readonly bindLabel = input('');
   readonly bindValue = input('');
-  readonly compareWith = input<SelectV2CompareFn>(defaultSelectV2Compare);
+  readonly compareWith = input<SelectCompareFn>(defaultSelectCompare);
   readonly placeholder = input('');
   readonly searchPlaceholder = input('Search…');
   readonly notFoundText = input('No results found');
@@ -102,14 +102,14 @@ export class SelectV2<T>
   readonly readonly = input(false, { transform: booleanAttribute });
   readonly id = input<string>();
   readonly ariaLabel = input<string>();
-  readonly labelTemplate = input<TemplateRef<SelectV2LabelContext>>();
-  readonly optionsTemplate = input<TemplateRef<SelectV2OptionContext>>();
+  readonly labelTemplate = input<TemplateRef<SelectLabelContext>>();
+  readonly optionsTemplate = input<TemplateRef<SelectOptionContext>>();
 
   readonly value = model<T | null>(null);
   readonly expanded = model(false);
 
   readonly touch = output<void>();
-  readonly scrollToEnd = output<SelectV2ScrollToEndEvent>();
+  readonly scrollToEnd = output<SelectScrollToEndEvent>();
   /** Emits the selected item (or items when `multiple`) after user changes. */
   readonly selectedItems = output<unknown>();
 
@@ -123,8 +123,8 @@ export class SelectV2<T>
     ).pipe(debounceTime(200))
   );
 
-  private readonly labelDef = contentChild(SelectV2LabelDef);
-  private readonly optionDef = contentChild(SelectV2OptionDef);
+  private readonly labelDef = contentChild(SelectLabelDef);
+  private readonly optionDef = contentChild(SelectOptionDef);
 
   protected readonly activeLabelTemplate = computed(
     () => this.labelTemplate() ?? this.labelDef()?.template
@@ -137,11 +137,11 @@ export class SelectV2<T>
     () => !this.disabled() && !this.readonly()
   );
 
-  protected readonly triggerClass = computed(() => selectV2TriggerVariants());
-  protected readonly popupClass = SELECT_V2_CLASSES.popup;
+  protected readonly triggerClass = computed(() => selectTriggerVariants());
+  protected readonly popupClass = SELECT_CLASSES.popup;
   protected readonly popupPositions = POPUP_POSITIONS;
-  protected readonly listboxClass = SELECT_V2_CLASSES.listbox;
-  protected readonly optionClass = SELECT_V2_CLASSES.option;
+  protected readonly listboxClass = SELECT_CLASSES.listbox;
+  protected readonly optionClass = SELECT_CLASSES.option;
 
   /** The current value normalized to a list. */
   private readonly values = computed<unknown[]>(() => {
@@ -249,7 +249,7 @@ export class SelectV2<T>
     }
   }
 
-  protected optionContext(item: unknown, index: number): SelectV2OptionContext {
+  protected optionContext(item: unknown, index: number): SelectOptionContext {
     return { $implicit: item, item, index, search: this.query() };
   }
 

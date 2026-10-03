@@ -1,11 +1,11 @@
 import { Directive, inject, TemplateRef } from '@angular/core';
 
-export interface SelectV2LabelContext<T = unknown> {
+export interface SelectLabelContext<T = unknown> {
   $implicit: T;
   item: T;
 }
 
-export interface SelectV2OptionContext<T = unknown> {
+export interface SelectOptionContext<T = unknown> {
   $implicit: T;
   item: T;
   index: number;
@@ -24,13 +24,13 @@ export interface SelectV2OptionContext<T = unknown> {
  */
 @Directive({ selector: 'ng-template[eamxSelectLabel]' })
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export class SelectV2LabelDef<T = any> {
-  readonly template = inject<TemplateRef<SelectV2LabelContext<T>>>(TemplateRef);
+export class SelectLabelDef<T = any> {
+  readonly template = inject<TemplateRef<SelectLabelContext<T>>>(TemplateRef);
 
   static ngTemplateContextGuard<T>(
-    _directive: SelectV2LabelDef<T>,
+    _directive: SelectLabelDef<T>,
     _context: unknown
-  ): _context is SelectV2LabelContext<T> {
+  ): _context is SelectLabelContext<T> {
     return true;
   }
 }
@@ -44,14 +44,13 @@ export class SelectV2LabelDef<T = any> {
  */
 @Directive({ selector: 'ng-template[eamxSelectOption]' })
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export class SelectV2OptionDef<T = any> {
-  readonly template =
-    inject<TemplateRef<SelectV2OptionContext<T>>>(TemplateRef);
+export class SelectOptionDef<T = any> {
+  readonly template = inject<TemplateRef<SelectOptionContext<T>>>(TemplateRef);
 
   static ngTemplateContextGuard<T>(
-    _directive: SelectV2OptionDef<T>,
+    _directive: SelectOptionDef<T>,
     _context: unknown
-  ): _context is SelectV2OptionContext<T> {
+  ): _context is SelectOptionContext<T> {
     return true;
   }
 }

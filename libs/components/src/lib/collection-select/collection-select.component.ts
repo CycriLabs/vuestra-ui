@@ -12,12 +12,9 @@ import type { CollectionDto, CollectionRequestDto } from '@eam-js/backend/api';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { map, Observable, of, Subscription } from 'rxjs';
 import { FormFieldControl } from '../form-field/form-field-control';
-import { SelectV2 } from '../select-v2/select-v2';
-import {
-  SelectV2LabelDef,
-  SelectV2OptionDef,
-} from '../select-v2/select-v2-templates';
-import { SelectV2ScrollToEndEvent } from '../select-v2/select-v2-utils';
+import { Select } from '../select/select';
+import { SelectLabelDef, SelectOptionDef } from '../select/select-templates';
+import { SelectScrollToEndEvent } from '../select/select-utils';
 
 const EMPTY_COLLECTION$ = of({
   data: [],
@@ -34,9 +31,9 @@ export type DataLoader<T> = (
 
 @Component({
   selector: 'eamx-collection-select',
-  imports: [SelectV2],
+  imports: [Select],
   template: `
-    <eamx-select-v2
+    <eamx-select
       class="w-full"
       [bindLabel]="bindLabel()"
       [clearable]="showClear()"
@@ -78,8 +75,8 @@ export class CollectionSelectComponent<T>
   readonly selectedItems = output<T>();
   readonly touch = output<void>();
 
-  protected readonly labelDef = contentChild(SelectV2LabelDef);
-  protected readonly optionDef = contentChild(SelectV2OptionDef);
+  protected readonly labelDef = contentChild(SelectLabelDef);
+  protected readonly optionDef = contentChild(SelectOptionDef);
 
   readonly items = signal<T[]>([]);
   readonly loading = signal<boolean>(false);
@@ -93,7 +90,7 @@ export class CollectionSelectComponent<T>
     this.fetchMore({ searchValue, $skip: 0 });
   }
 
-  onScrollToEnd({ itemSize, searchValue }: SelectV2ScrollToEndEvent) {
+  onScrollToEnd({ itemSize, searchValue }: SelectScrollToEndEvent) {
     this.fetchMore({ $skip: itemSize, searchValue });
   }
 

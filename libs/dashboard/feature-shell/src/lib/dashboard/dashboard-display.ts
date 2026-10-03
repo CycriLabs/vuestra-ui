@@ -13,7 +13,7 @@ import { Label } from '@eam-js/components/form-field';
 import { HeadingModule } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
-import { SelectV2 } from '@eam-js/components/select-v2';
+import { Select } from '@eam-js/components/select';
 import { Switch } from '@eam-js/components/switch';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { DashboardDto, UpdateWidgetDto } from '@eam-js/dashboard/api';
@@ -31,7 +31,7 @@ import { DashboardStore } from './dashboard.store';
     HeadingModule,
     Icon,
     Label,
-    SelectV2,
+    Select,
     Switch,
     GridstackComponent,
   ],
@@ -78,7 +78,7 @@ import { DashboardStore } from './dashboard.store';
           } @else if (dashboardsQuery.isError()) {
             <eamx-api-error-box [query]="dashboardsQuery" />
           } @else if (dashboardsQuery.isSuccess()) {
-            <eamx-select-v2
+            <eamx-select
               bindLabel="name"
               placeholder="Select Dashboard"
               [items]="dashboardsQuery.data().data"

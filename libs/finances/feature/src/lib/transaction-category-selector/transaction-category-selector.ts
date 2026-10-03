@@ -11,10 +11,7 @@ import {
   CollectionSelectComponent,
   DataLoader,
 } from '@eam-js/components/collection-select';
-import {
-  SelectV2LabelDef,
-  SelectV2OptionDef,
-} from '@eam-js/components/select-v2';
+import { SelectLabelDef, SelectOptionDef } from '@eam-js/components/select';
 import { CategoryDto } from '@eam-js/finances/api';
 import { CategoriesApiService } from '@eam-js/finances/data-access';
 import { TransactionCategory } from '@eam-js/finances/ui';
@@ -34,8 +31,8 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
   selector: 'transaction-category-selector',
   imports: [
     CollectionSelectComponent,
-    SelectV2OptionDef,
-    SelectV2LabelDef,
+    SelectOptionDef,
+    SelectLabelDef,
     TransactionCategory,
   ],
   template: `<eamx-collection-select

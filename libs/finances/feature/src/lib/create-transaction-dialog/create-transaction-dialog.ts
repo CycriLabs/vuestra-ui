@@ -20,10 +20,10 @@ import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import {
-  SelectV2LabelDef,
-  SelectV2OptionDef,
-  SelectV2,
-} from '@eam-js/components/select-v2';
+  SelectLabelDef,
+  SelectOptionDef,
+  Select,
+} from '@eam-js/components/select';
 import { ApiError } from '@eam-js/core/http';
 import {
   AccountDto,
@@ -69,9 +69,9 @@ export interface CreateTransactionDialogData {
     Input,
     NotificationBox,
     LoadingButtonDirective,
-    SelectV2,
-    SelectV2OptionDef,
-    SelectV2LabelDef,
+    Select,
+    SelectOptionDef,
+    SelectLabelDef,
     TransactionCategory,
     FormField,
   ],
@@ -102,7 +102,7 @@ export interface CreateTransactionDialogData {
 
           <eamx-form-field class="w-full">
             <label eamxLabel for="type">Transaction Type</label>
-            <eamx-select-v2
+            <eamx-select
               bindValue="value"
               id="type"
               placeholder="Transaction Type"

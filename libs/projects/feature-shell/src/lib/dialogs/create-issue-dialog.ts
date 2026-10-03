@@ -16,7 +16,7 @@ import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
-import { SelectV2 } from '@eam-js/components/select-v2';
+import { Select } from '@eam-js/components/select';
 import { TextEditorComponent } from '@eam-js/components/text-editor';
 import { injectMutation } from '@eam-js/core/http';
 import { translate, TranslocoDirective } from '@eam-js/core/i18n';
@@ -59,7 +59,7 @@ export interface CreateIssueDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
-    SelectV2,
+    Select,
     TextEditorComponent,
   ],
   template: `
@@ -90,7 +90,7 @@ export interface CreateIssueDialogData {
 
           <eamx-form-field class="w-full">
             <label eamxLabel for="type">{{ t('type') }}</label>
-            <eamx-select-v2
+            <eamx-select
               bindValue="value"
               id="type"
               [formField]="form.type"
@@ -102,7 +102,7 @@ export interface CreateIssueDialogData {
           <eamx-form-field class="w-full">
             <label eamxLabel for="priority">{{ t('priority') }}</label>
 
-            <eamx-select-v2
+            <eamx-select
               bindValue="value"
               id="priority"
               [formField]="form.priority"

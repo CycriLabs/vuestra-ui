@@ -13,7 +13,7 @@ import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
-import { SelectV2 } from '@eam-js/components/select-v2';
+import { Select } from '@eam-js/components/select';
 import { ApiError } from '@eam-js/core/http';
 import {
   CreateInstitutionDto,
@@ -43,7 +43,7 @@ export interface CreateInstitutionDialogData {
     Input,
     LoadingButtonDirective,
     NotificationBox,
-    SelectV2,
+    Select,
   ],
   template: `
     <form (submit)="onExecute($event)">
@@ -83,7 +83,7 @@ export interface CreateInstitutionDialogData {
 
           <eamx-form-field>
             <label eamxLabel for="type">Institution Type</label>
-            <eamx-select-v2
+            <eamx-select
               bindValue="value"
               id="type"
               placeholder="Institution Type"

@@ -11,7 +11,7 @@ import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
-import { SelectV2 } from '@eam-js/components/select-v2';
+import { Select } from '@eam-js/components/select';
 import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 import {
   CreatePersonDto,
@@ -37,7 +37,7 @@ export interface CreatePersonDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
-    SelectV2,
+    Select,
   ],
   template: `
     <form
@@ -56,7 +56,7 @@ export interface CreatePersonDialogData {
 
           <eamx-form-field>
             <label eamxLabel for="person-type">{{ t('personType') }}</label>
-            <eamx-select-v2
+            <eamx-select
               bindValue="value"
               id="person-type"
               [formField]="form.personType"

@@ -1,12 +1,12 @@
 import { ConnectedPosition, OverlayRef } from '@angular/cdk/overlay';
 import { cva } from '../core';
 
-export interface SelectV2ScrollToEndEvent {
+export interface SelectScrollToEndEvent {
   itemSize: number;
   searchValue: string;
 }
 
-export type SelectV2CompareFn = (a: unknown, b: unknown) => boolean;
+export type SelectCompareFn = (a: unknown, b: unknown) => boolean;
 
 /** Open below the trigger, or above when there is not enough space below. */
 export const POPUP_POSITIONS: ConnectedPosition[] = [
@@ -29,7 +29,7 @@ export const POPUP_POSITIONS: ConnectedPosition[] = [
 /** Distance in px from the bottom of the list at which `scrollToEnd` fires. */
 export const SCROLL_END_THRESHOLD = 32;
 
-export const selectV2TriggerVariants = cva(
+export const selectTriggerVariants = cva(
   'border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-expanded:border-ring aria-expanded:ring-ring/50 flex min-h-9 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none select-none focus-visible:ring-[3px] aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-expanded:ring-[3px] md:text-sm'
 );
 
@@ -38,7 +38,7 @@ export const selectV2TriggerVariants = cva(
  * `id` are compared by id, which keeps selections stable when items are
  * re-fetched (e.g. by `eamx-collection-select`).
  */
-export const defaultSelectV2Compare: SelectV2CompareFn = (a, b) => {
+export const defaultSelectCompare: SelectCompareFn = (a, b) => {
   if (a === b) {
     return true;
   }
@@ -57,7 +57,7 @@ export function readProperty(item: unknown, key: string): unknown {
 }
 
 /** Tailwind classes of the popup parts. */
-export const SELECT_V2_CLASSES = {
+export const SELECT_CLASSES = {
   popup:
     'bg-background text-foreground flex w-full flex-col overflow-hidden rounded-md border shadow-md',
   listbox: 'max-h-72 overflow-y-auto p-1 outline-none',

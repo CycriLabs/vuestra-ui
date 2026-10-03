@@ -6,7 +6,7 @@ import {
   DataLoader,
 } from '@eam-js/components/collection-select';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { SelectV2 } from '@eam-js/components/select-v2';
+import { Select } from '@eam-js/components/select';
 import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 import {
   CreateIssueRelationshipDto,
@@ -31,14 +31,14 @@ export interface UiBtxRequest<T> {
     Button,
     CollectionSelectComponent,
     LoadingButtonDirective,
-    SelectV2,
+    Select,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
       <form [formRoot]="relationshipForm">
         <div class="flex flex-col gap-2">
           <div class="flex gap-2">
-            <eamx-select-v2
+            <eamx-select
               bindValue="value"
               class="w-48"
               [formField]="relationshipForm.type"

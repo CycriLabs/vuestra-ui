@@ -21,7 +21,7 @@ import { EmptyState } from '@eam-js/components/empty-state';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
-import { SelectV2 } from '@eam-js/components/select-v2';
+import { Select } from '@eam-js/components/select';
 import { ToastService } from '@eam-js/components/toast';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -57,7 +57,7 @@ import { CategoriesStore } from '../categories.store';
     FormFieldImports,
     Input,
     Icon,
-    SelectV2,
+    Select,
     TransactionAmountComponent,
     TransactionStatusPipe,
   ],
@@ -106,7 +106,7 @@ import { CategoriesStore } from '../categories.store';
           <label eamxLabel for="account">
             {{ t('sec-transactions.account') }}
           </label>
-          <eamx-select-v2
+          <eamx-select
             bindLabel="name"
             disabled
             id="account"
@@ -120,7 +120,7 @@ import { CategoriesStore } from '../categories.store';
           <label eamxLabel for="type">
             {{ t('sec-transactions.type') }}
           </label>
-          <eamx-select-v2
+          <eamx-select
             bindValue="value"
             disabled
             id="type"
@@ -134,7 +134,7 @@ import { CategoriesStore } from '../categories.store';
           <label eamxLabel for="category">
             {{ t('sec-transactions.category') }}
           </label>
-          <eamx-select-v2
+          <eamx-select
             bindLabel="name"
             disabled
             id="category"
@@ -198,7 +198,7 @@ import { CategoriesStore } from '../categories.store';
             <label eamxLabel for="category-{{ item.id }}">
               {{ t('sec-transactions.category') }}
             </label>
-            <eamx-select-v2
+            <eamx-select
               bindLabel="name"
               disabled
               id="category-{{ item.id }}"
