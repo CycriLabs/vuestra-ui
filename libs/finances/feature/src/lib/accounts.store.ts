@@ -16,7 +16,7 @@ export class AccountsStore {
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(AccountsApiService);
 
-  private readonly pathPramAccountId = injectParams<string>(
+  private readonly pathPramAccountId = injectParams.global<string>(
     PATH_PARAM_ACCOUNT_ID
   );
   private readonly queryParamAccountId = linkedQueryParam<string | null>(

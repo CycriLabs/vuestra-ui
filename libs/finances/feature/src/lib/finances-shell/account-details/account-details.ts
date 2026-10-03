@@ -84,14 +84,16 @@ import { AccountDetailsStore } from './account-details.store';
 
       <eamx-card class="mb-3">
         <eamx-card-content class="flex flex-col">
-          <eamc-chart
-            eamxResizeObserver
-            [config]="chartConfig()"
-            [data]="chartData()"
-            [height]="chartHeight()"
-            [width]="chartWidth()"
-            (widthChanged)="chartWidth.set($event)"
-          />
+          @if (data.hasValue()) {
+            <eamc-chart
+              eamxResizeObserver
+              [config]="chartConfig()"
+              [data]="chartData()"
+              [height]="chartHeight()"
+              [width]="chartWidth()"
+              (widthChanged)="chartWidth.set($event)"
+            />
+          }
         </eamx-card-content>
       </eamx-card>
 
@@ -149,7 +151,7 @@ export class AccountDetails {
   protected readonly selectedTransaction = this.store.selectedEntity;
   protected readonly transactionUpdater = () => this.store.reload();
 
-  data = rxResource({
+  protected readonly data = rxResource({
     params: () =>
       this.selectedAccountId()
         ? {
