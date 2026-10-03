@@ -5,11 +5,11 @@ import {
   signal,
 } from '@angular/core';
 import { CreateAttachmentDto } from '@eam-js/attachments/api';
+import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import { DialogImports, DialogRef } from '@eam-js/components/dialog';
 import { FileUpload } from '@eam-js/components/file-upload';
 import { Icon } from '@eam-js/components/icon';
-import { createPayload } from '@eam-js/core/processes';
 import { DocumentsApiService } from '@eam-js/documents/data-access';
 
 @Component({

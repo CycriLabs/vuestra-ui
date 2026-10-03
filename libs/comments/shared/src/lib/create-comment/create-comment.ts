@@ -11,7 +11,7 @@ import { FormFieldImports } from '@eam-js/components/form-field';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { Textarea } from '@eam-js/components/textarea';
-import { CreateMutationResult } from '@eam-js/core/http';
+import { ApiError, CreateMutationResult } from '@eam-js/core/http';
 
 @Component({
   selector: 'create-comment',
@@ -52,7 +52,9 @@ import { CreateMutationResult } from '@eam-js/core/http';
 })
 export class CreateComment {
   readonly mutation =
-    input.required<CreateMutationResult<CommentDto, Error, string, unknown>>();
+    input.required<
+      CreateMutationResult<CommentDto, ApiError, string, unknown>
+    >();
 
   private readonly contentRef =
     viewChild.required<ElementRef<HTMLTextAreaElement>>('content');

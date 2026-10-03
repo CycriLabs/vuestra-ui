@@ -1,12 +1,13 @@
 import { inject, Injectable } from '@angular/core';
-import { BlogApi } from '@eam-js/blog/api';
-import { CommentDto, CreateCommentDto } from '@eam-js/comments/api';
 import {
   CollectionDto,
   CollectionRequestDto,
-  RequestBuilder,
-} from '@eam-js/core/http';
-import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
+  ProcessRequestDto,
+  ProcessResponseDto,
+} from '@eam-js/backend/api';
+import { BlogApi } from '@eam-js/blog/api';
+import { CommentDto, CreateCommentDto } from '@eam-js/comments/api';
+import { RequestBuilder } from '@eam-js/core/http';
 import { map, Observable } from 'rxjs';
 
 export const POST_COMMENTS_KEYS = {

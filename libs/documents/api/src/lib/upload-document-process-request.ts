@@ -1,5 +1,5 @@
 import { CreateAttachmentDto } from '@eam-js/attachments/api';
-import { ProcessRequestDto } from '@eam-js/core/processes';
+import { ProcessRequestDto } from '@eam-js/backend/api';
 
 export interface UploadDocumentProcessRequestDto {
   attachment: FormData;

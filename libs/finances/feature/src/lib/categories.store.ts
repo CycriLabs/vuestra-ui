@@ -1,12 +1,12 @@
 import { computed, inject } from '@angular/core';
+import { createPayload, ProcessRequestDto } from '@eam-js/backend/api';
 import { ToastService } from '@eam-js/components/toast';
 import {
-  HttpError,
+  ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
 } from '@eam-js/core/http';
-import { createPayload, ProcessRequestDto } from '@eam-js/core/processes';
 import { CategoryDto, DeleteCategoryDto } from '@eam-js/finances/api';
 import {
   CATEGORIES_KEYS,
@@ -40,7 +40,7 @@ export class CategoriesStore {
     mutationFn: (payload: ProcessRequestDto<DeleteCategoryDto>) =>
       lastValueFrom(this.service.delete(payload)),
     onSuccess: () => this.reload(),
-    onError: (error: HttpError) => {
+    onError: (error: ApiError) => {
       this.toastService.error({
         title: 'Could not delete categories',
         message: error.message,

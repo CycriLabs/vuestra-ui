@@ -4,8 +4,8 @@ import {
   AttachmentsApi,
   AttachmentsFilterParamDto,
 } from '@eam-js/attachments/api';
-import { CollectionDto, RequestBuilder } from '@eam-js/core/http';
-import { ProcessResponseDto } from '@eam-js/core/processes';
+import { CollectionDto, ProcessResponseDto } from '@eam-js/backend/api';
+import { RequestBuilder } from '@eam-js/core/http';
 import { DocumentsApi } from '@eam-js/documents/api';
 import { map, Observable } from 'rxjs';
 

@@ -12,7 +12,7 @@ import { FormValueControl } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { Textarea } from '@eam-js/components/textarea';
-import { HttpError } from '@eam-js/core/http';
+import { ApiError } from '@eam-js/core/http';
 import { ChatResponseDto } from '@eam-js/finances/api';
 import { MarkdownToHtml } from './markdown-to-html';
 
@@ -169,7 +169,7 @@ export class AiCommandField implements FormValueControl<string> {
       }
       this.status.set('error');
       this.error.set(
-        error instanceof HttpError
+        error instanceof ApiError
           ? error.message
           : 'An unexpected error occurred.'
       );

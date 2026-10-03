@@ -5,6 +5,7 @@ import {
   signal,
 } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
+import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import {
   CollectionSelectComponent,
@@ -18,8 +19,7 @@ import {
 import { FileUpload } from '@eam-js/components/file-upload';
 import { Icon } from '@eam-js/components/icon';
 import { NotificationBox } from '@eam-js/components/notification';
-import { HttpError } from '@eam-js/core/http';
-import { createPayload } from '@eam-js/core/processes';
+import { ApiError } from '@eam-js/core/http';
 import { AccountDto } from '@eam-js/finances/api';
 import {
   AccountsApiService,
@@ -144,7 +144,7 @@ export class CreateReceiptTransactionDialog {
         );
         this.dialogRef.close(true);
       } catch (err: unknown) {
-        this.error.set((err as HttpError).message);
+        this.error.set((err as ApiError).message);
         return;
       }
     });

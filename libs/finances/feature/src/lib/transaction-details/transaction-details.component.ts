@@ -13,6 +13,7 @@ import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentsApiService } from '@eam-js/attachments/data-access';
+import { createPayload } from '@eam-js/backend/api';
 import { Badge } from '@eam-js/components/badge';
 import { Button } from '@eam-js/components/button';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
@@ -23,9 +24,8 @@ import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { SelectComponent } from '@eam-js/components/select';
 import { ToastService } from '@eam-js/components/toast';
-import { HttpError } from '@eam-js/core/http';
+import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { createPayload } from '@eam-js/core/processes';
 import {
   AccountDto,
   TransactionDto,
@@ -324,7 +324,7 @@ export class TransactionDetailsComponent {
               this.transactionUpdate()!(transaction);
             }
           },
-          error: (error: HttpError) =>
+          error: (error: ApiError) =>
             this.toastService.error({
               title: 'Transaction not applied',
               message: error.message,

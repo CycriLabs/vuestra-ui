@@ -1,4 +1,4 @@
-import { CollectionRequestDto } from '@eam-js/core/http';
+import { CollectionRequestDto } from '@eam-js/backend/api';
 
 export type ProjectType = 'SOFTWARE' | 'MARKETING' | 'BUSINESS';
 

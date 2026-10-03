@@ -1,16 +1,16 @@
 import { HttpContext } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { createPayload } from '@eam-js/backend/api';
 import { ToastService } from '@eam-js/components/toast';
 import { ViewState } from '@eam-js/components/view-container';
 import {
-  HttpError,
+  ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
   REDIRECT_ON_404,
 } from '@eam-js/core/http';
-import { createPayload } from '@eam-js/core/processes';
 import {
   CreateIssueRelationshipDto,
   DeleteIssueRelationshipDto,
@@ -99,7 +99,7 @@ export class ViewIssueStore {
       this.issueQuery.refetch();
       this.issueActivity.refetch();
     },
-    onError: (error: HttpError) => {
+    onError: (error: ApiError) => {
       this.toastService.error({
         title: 'Update Issue',
         message: `The issue could not be updated: ${error.message}`,
@@ -194,7 +194,7 @@ export class ViewIssueStore {
         )
       ),
     onSuccess: () => this.issueDeleted(),
-    onError: (error: HttpError) => {
+    onError: (error: ApiError) => {
       this.toastService.error({
         title: 'Delete Issue',
         message: `The issue could not be deleted: ${error.message}`,

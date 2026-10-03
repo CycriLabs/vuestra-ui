@@ -1,11 +1,12 @@
 import { inject, Injectable } from '@angular/core';
-import { CommentDto, CreateCommentDto } from '@eam-js/comments/api';
 import {
   CollectionDto,
   CollectionRequestDto,
-  RequestBuilder,
-} from '@eam-js/core/http';
-import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
+  ProcessRequestDto,
+  ProcessResponseDto,
+} from '@eam-js/backend/api';
+import { CommentDto, CreateCommentDto } from '@eam-js/comments/api';
+import { RequestBuilder } from '@eam-js/core/http';
 import { ProjectIssuesApi } from '@eam-js/projects/api';
 import { map, Observable } from 'rxjs';
 

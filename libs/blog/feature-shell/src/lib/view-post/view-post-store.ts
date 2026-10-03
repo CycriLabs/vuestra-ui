@@ -1,4 +1,5 @@
 import { inject } from '@angular/core';
+import { createPayload } from '@eam-js/backend/api';
 import {
   POST_COMMENTS_KEYS,
   POST_KEYS,
@@ -7,7 +8,6 @@ import {
 } from '@eam-js/blog/data-access';
 import { ToastService } from '@eam-js/components/toast';
 import { injectMutation, injectQuery, QueryClient } from '@eam-js/core/http';
-import { createPayload } from '@eam-js/core/processes';
 import { injectParams } from '@eam-js/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_POST_SLUG } from '../routes';

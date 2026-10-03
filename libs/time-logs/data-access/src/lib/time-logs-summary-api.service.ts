@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { CollectionDto, RequestBuilder } from '@eam-js/core/http';
+import { CollectionDto } from '@eam-js/backend/api';
+import { RequestBuilder } from '@eam-js/core/http';
 import {
   TimeLogEntitySummaryRequestParamsDto,
   TimeLogsSummaryApi,

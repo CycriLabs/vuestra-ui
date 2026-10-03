@@ -1,6 +1,10 @@
 import { inject, Injectable } from '@angular/core';
-import { CollectionDto, RequestBuilder } from '@eam-js/core/http';
-import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
+import {
+  CollectionDto,
+  ProcessRequestDto,
+  ProcessResponseDto,
+} from '@eam-js/backend/api';
+import { RequestBuilder } from '@eam-js/core/http';
 import {
   CreateTimeLogDto,
   TimeLogDto,

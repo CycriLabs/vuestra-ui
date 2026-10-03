@@ -1,6 +1,6 @@
 import { computed, inject } from '@angular/core';
+import { createPayload } from '@eam-js/backend/api';
 import { injectMutation, injectQuery, QueryClient } from '@eam-js/core/http';
-import { createPayload } from '@eam-js/core/processes';
 import { AccountDto, UpdateAccountDto } from '@eam-js/finances/api';
 import {
   ACCOUNTS_KEYS,

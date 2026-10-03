@@ -4,6 +4,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import {
   DIALOG_DATA,
@@ -11,7 +12,6 @@ import {
   DialogRef,
 } from '@eam-js/components/dialog';
 import { FileUpload } from '@eam-js/components/file-upload';
-import { createPayload } from '@eam-js/core/processes';
 import { AccountDto, TransactionDto } from '@eam-js/finances/api';
 import { AccountTransactionsApiService } from '@eam-js/finances/data-access';
 

@@ -11,7 +11,7 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { HttpError } from './http-error';
+import { ApiError } from './http-error';
 import { HttpErrorHandler } from './http-error-handler.service';
 import { HttpErrorInterceptor } from './http-error.interceptor';
 
@@ -51,7 +51,7 @@ describe('HttpErrorInterceptor', () => {
     expect(response).toEqual(mockData);
   });
 
-  it('should transform HttpErrorResponse into HttpError', async () => {
+  it('should transform HttpErrorResponse into ApiError', async () => {
     const request$ = httpClient.get('/test');
     const responsePromise = firstValueFrom(request$);
 
@@ -61,10 +61,10 @@ describe('HttpErrorInterceptor', () => {
       statusText: 'Internal Server Error',
     });
 
-    await expect(responsePromise).rejects.toBeInstanceOf(HttpError);
+    await expect(responsePromise).rejects.toBeInstanceOf(ApiError);
   });
 
-  it('should include error message in HttpError', async () => {
+  it('should include error message in ApiError', async () => {
     const errorBody = [{ details: 'Validation failed' }];
 
     const request$ = httpClient.get('/test');
@@ -76,9 +76,9 @@ describe('HttpErrorInterceptor', () => {
     try {
       await responsePromise;
     } catch (error) {
-      expect(error).toBeInstanceOf(HttpError);
-      expect((error as HttpError).message).toBe(
-        'The server returned code undefined with message "Bad Request".'
+      expect(error).toBeInstanceOf(ApiError);
+      expect((error as ApiError).message).toBe(
+        'The server returned code 400 with message "Bad Request".'
       );
     }
   });
@@ -93,8 +93,8 @@ describe('HttpErrorInterceptor', () => {
     try {
       await responsePromise;
     } catch (error) {
-      expect(error).toBeInstanceOf(HttpError);
-      expect((error as HttpError).message).toBe('Authentication failed.');
+      expect(error).toBeInstanceOf(ApiError);
+      expect((error as ApiError).message).toBe('Authentication failed.');
     }
   });
 
@@ -108,8 +108,8 @@ describe('HttpErrorInterceptor', () => {
     try {
       await responsePromise;
     } catch (error) {
-      expect(error).toBeInstanceOf(HttpError);
-      expect((error as HttpError).message).toBe(
+      expect(error).toBeInstanceOf(ApiError);
+      expect((error as ApiError).message).toBe(
         'The server is currently not available.'
       );
     }

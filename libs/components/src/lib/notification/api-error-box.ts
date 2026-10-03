@@ -9,12 +9,17 @@ import { NotificationBox } from './notification-box';
     @if (error(); as error) {
       <eamx-notification-box type="error">
         <div>{{ error.message }}</div>
-        @if (error?.errors?.length > 0) {
+        @if (error.details.length > 0) {
           <div class="mt-2">
             <strong>Details:</strong>
             <ul>
-              @for (detail of error.errors; track $index) {
-                <li>{{ detail.errorCode }}: {{ detail.detail }}</li>
+              @for (detail of error.details; track $index) {
+                <li>
+                  @if (detail.code) {
+                    {{ detail.code }}:
+                  }
+                  {{ detail.message }}
+                </li>
               }
             </ul>
           </div>

@@ -1,9 +1,9 @@
 import { inject, Injector } from '@angular/core';
+import { createPayload } from '@eam-js/backend/api';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import { ToastService } from '@eam-js/components/toast';
-import { HttpError, QueryClient } from '@eam-js/core/http';
-import { createPayload } from '@eam-js/core/processes';
+import { ApiError, QueryClient } from '@eam-js/core/http';
 import { IssueDto } from '@eam-js/projects/api';
 import { ISSUES_KEYS, IssuesApiService } from '@eam-js/projects/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
@@ -58,7 +58,7 @@ export class IssuesOverviewStore {
             message: `Deleted ${selection.length} issue(s) successfully.`,
           });
         },
-        error: (err: HttpError) =>
+        error: (err: ApiError) =>
           this.toastService.error({
             title: 'Delete Issue(s)',
             message: `Deleting issue(s) failed. ${err.message}`,
