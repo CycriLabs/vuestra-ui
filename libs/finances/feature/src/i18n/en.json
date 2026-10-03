@@ -18,6 +18,8 @@
     "add-receipt": "Add Receipt",
     "search-placeholder": "Search by description...",
     "details": "Transaction Details",
+    "tab-details": "Details",
+    "tab-notes": "Notes",
     "account": "Account",
     "type": "Transaction Type",
     "category": "Category",
