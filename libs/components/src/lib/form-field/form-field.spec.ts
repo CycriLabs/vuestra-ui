@@ -93,7 +93,11 @@ describe('UIFormField with signal forms', () => {
     await fixture.whenStable();
   });
 
-  afterEach(() => element.remove());
+  afterEach(async () => {
+    // Let the select's pending focus timers run before it is destroyed.
+    await new Promise(resolve => setTimeout(resolve, 10));
+    element.remove();
+  });
 
   it('does not show errors for untouched fields', () => {
     expect(query('#title-field').hasAttribute('data-invalid')).toBe(false);

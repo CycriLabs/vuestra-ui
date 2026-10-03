@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, viewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Label } from '../form-field/label';
 import { Select } from './select';
 import { SelectLabelDef } from './select-templates';
 
@@ -16,10 +17,12 @@ const FRUITS: Fruit[] = [
 
 @Component({
   selector: 'test-host-component',
-  imports: [Select, SelectLabelDef],
+  imports: [Label, Select, SelectLabelDef],
   template: `
+    <label eamxLabel for="fruit">Fruit</label>
     <eamx-select
       bindLabel="name"
+      id="fruit"
       placeholder="Pick a fruit"
       [bindValue]="bindValue()"
       [disabled]="disabled()"
@@ -39,6 +42,7 @@ const FRUITS: Fruit[] = [
   `,
 })
 class TestHostComponent {
+  readonly select = viewChild.required(Select);
   readonly items = signal<Fruit[]>(FRUITS);
   readonly bindValue = signal('');
   readonly multiple = signal(false);
@@ -230,6 +234,39 @@ describe('Select', () => {
       expect(host.value()).toBe(42);
       expect(host.expanded()).toBe(true);
     });
+  });
+
+  it('opens the popup when focused programmatically', async () => {
+    host.select().focus();
+    await fixture.whenStable();
+
+    expect(document.activeElement).toBe(trigger());
+    expect(host.expanded()).toBe(true);
+  });
+
+  it('does not open on focus when disabled', async () => {
+    host.disabled.set(true);
+    await fixture.whenStable();
+    host.select().focus();
+    await fixture.whenStable();
+
+    expect(host.expanded()).toBe(false);
+  });
+
+  it('does not reopen after a selection', async () => {
+    await open();
+    options()[0].click();
+    await fixture.whenStable();
+
+    expect(host.expanded()).toBe(false);
+  });
+
+  it('opens the popup when its label is clicked', async () => {
+    fixture.nativeElement.querySelector('label').click();
+    await fixture.whenStable();
+
+    expect(trigger().id).toBe('fruit');
+    expect(host.expanded()).toBe(true);
   });
 
   it('does not open when disabled', async () => {

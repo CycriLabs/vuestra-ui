@@ -239,8 +239,15 @@ export class Select<T>
     return readProperty(item, this.bindValue());
   }
 
+  /**
+   * Focuses the trigger and opens the popup, like a click does. Used by
+   * signal forms (e.g. `focusFirstInvalidField`) and label clicks.
+   */
   focus(options?: FocusOptions) {
-    this.combobox().element.focus(options);
+    this.focusTrigger(options);
+    if (this.interactive()) {
+      this.expanded.set(true);
+    }
   }
 
   close(refocus = false) {
@@ -254,8 +261,12 @@ export class Select<T>
       this.searchTerm.set('');
     }
     if (refocus) {
-      this.focus();
+      this.focusTrigger();
     }
+  }
+
+  private focusTrigger(options?: FocusOptions) {
+    this.combobox().element.focus(options);
   }
 
   protected optionContext(item: unknown, index: number): SelectOptionContext {
