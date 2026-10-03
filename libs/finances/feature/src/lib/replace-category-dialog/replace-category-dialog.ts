@@ -1,10 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { form, FormField, minLength, submit } from '@angular/forms/signals';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import {
@@ -20,6 +15,7 @@ import { CategoryDto, DeleteCategoryDto } from '@eam-js/finances/api';
 import { CategoriesApiService } from '@eam-js/finances/data-access';
 import { TransactionCategory } from '@eam-js/finances/ui';
 import { indicate } from '@eam-js/utilities/rxjs';
+import { lastValueFrom } from 'rxjs';
 import { TransactionCategorySelector } from '../transaction-category-selector';
 
 export interface ReplaceCategoryDialogData {
@@ -29,7 +25,7 @@ export interface ReplaceCategoryDialogData {
 @Component({
   selector: 'replace-category-dialog',
   imports: [
-    ReactiveFormsModule,
+    FormField,
     Button,
     DialogImports,
     LoadingButtonDirective,
@@ -39,7 +35,7 @@ export interface ReplaceCategoryDialogData {
     TransactionCategory,
   ],
   template: `
-    <form [formGroup]="formGroup" (ngSubmit)="onExecute()">
+    <form (submit)="onExecute($event)">
       <div eamx-dialog-title>Replace category</div>
 
       <div eamx-dialog-content>
@@ -59,8 +55,8 @@ export interface ReplaceCategoryDialogData {
           <transaction-category class="text-center" [category]="data.entity" />
 
           <transaction-category-selector
-            formControlName="newCategory"
             multiple="false"
+            [formField]="form.newCategory"
           />
         </div>
       </div>
@@ -89,42 +85,34 @@ export class ReplaceCategoryDialog {
   protected readonly loading = signal(false);
   protected readonly error = signal('');
 
-  protected readonly formGroup = new FormGroup({
-    category: new FormControl<CategoryDto | null>(null, {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
-    newCategory: new FormControl<CategoryDto | null>(null, {
-      validators: Validators.required,
-      nonNullable: true,
-    }),
+  protected readonly model = signal({
+    newCategory: [] as CategoryDto[],
   });
 
-  constructor() {
-    if (this.data) {
-      this.formGroup.patchValue({
-        category: this.data.entity,
-      });
-    }
-  }
+  protected readonly form = form(this.model, schemaPath => {
+    minLength(schemaPath.newCategory, 1);
+  });
 
-  onExecute() {
-    if (this.formGroup.invalid) {
-      this.formGroup.markAllAsTouched();
-      return;
-    }
+  onExecute(event: Event) {
+    event.preventDefault();
 
-    const payload = {
-      category: this.formGroup.value.category!.id,
-      newCategory: this.formGroup.value.newCategory!.id,
-    } satisfies DeleteCategoryDto;
-    this.service
-      .delete(createPayload(payload))
-      .pipe(indicate(this.loading.set))
-      .subscribe({
-        next: () => this.dialogRef.close(true),
-        error: (err: ApiError) => this.error.set(err.message),
-      });
+    submit(this.form, async f => {
+      const payload = {
+        category: this.data.entity.id,
+        newCategory: f.newCategory().value()[0].id,
+      } satisfies DeleteCategoryDto;
+
+      try {
+        await lastValueFrom(
+          this.service
+            .delete(createPayload(payload))
+            .pipe(indicate(this.loading.set))
+        );
+        this.dialogRef.close(true);
+      } catch (err: unknown) {
+        this.error.set((err as ApiError).message);
+      }
+    });
   }
 
   onCancel() {

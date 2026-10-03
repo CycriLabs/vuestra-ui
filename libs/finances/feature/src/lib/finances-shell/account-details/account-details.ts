@@ -15,6 +15,7 @@ import { AccountBalancesApiService } from '@eam-js/finances/data-access';
 import {
   AccountCardMini,
   AccountCardMiniSkeleton,
+  DateRange,
   DateRangeFilterComponent,
   TransactionList,
 } from '@eam-js/finances/ui';
@@ -204,7 +205,7 @@ export class AccountDetails {
     this.data.reload();
   }
 
-  setDateRange($event: { start: Date; end: Date }) {
+  setDateRange($event: DateRange) {
     this.store.setDateRange($event.start, $event.end);
   }
 

@@ -1,17 +1,8 @@
-import {
-  Component,
-  DestroyRef,
-  effect,
-  inject,
-  input,
-  output,
-  viewChild,
-} from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { Component, computed, input, output, viewChild } from '@angular/core';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import {
   MatDatepicker,
+  MatDatepickerInputEvent,
   MatDatepickerModule,
 } from '@angular/material/datepicker';
 import { DateFormatOptions } from '@eam-js/core/l10n';
@@ -19,7 +10,7 @@ import { DateTimeDisplayComponent } from '../date-time-display';
 
 @Component({
   selector: 'eamx-interactive-datepicker',
-  imports: [ReactiveFormsModule, MatDatepickerModule, DateTimeDisplayComponent],
+  imports: [MatDatepickerModule, DateTimeDisplayComponent],
   template: `
     <div class="flex items-center">
       <button
@@ -37,8 +28,9 @@ import { DateTimeDisplayComponent } from '../date-time-display';
       <div class="w-0">
         <input
           class="w-0"
-          [formControl]="dateControl"
           [matDatepicker]="picker"
+          [value]="pickerDate()"
+          (dateChange)="onDateChange($event)"
         />
         <mat-datepicker #picker />
       </div>
@@ -53,37 +45,23 @@ export class InteractiveDatepicker {
 
   readonly dateChange = output<Date | null>();
 
-  private readonly destroyRef = inject(DestroyRef);
-
   protected readonly picker = viewChild.required<MatDatepicker<Date>>('picker');
-  protected readonly dateControl = new FormControl<Date | null>(null);
-
-  constructor() {
-    // Sync input date to form control
-    effect(() => {
-      const dateValue = this.date();
-
-      if (dateValue) {
-        const dateObj = this.toDate(dateValue);
-        if (dateObj) {
-          // this.dateControl.setValue(dateObj, { emitEvent: false });
-        }
-      } else {
-        // this.dateControl.setValue(null, { emitEvent: false });
-      }
-    });
-
-    // Listen to form control changes
-    this.dateControl.valueChanges
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(value => this.dateChange.emit(value));
-  }
+  protected readonly pickerDate = computed(() => this.toDate(this.date()));
 
   openPicker() {
     this.picker().open();
   }
 
-  private toDate(value: Date | string | number): Date | null {
+  protected onDateChange(event: MatDatepickerInputEvent<Date>) {
+    this.dateChange.emit(event.value);
+  }
+
+  private toDate(
+    value: Date | string | number | null | undefined
+  ): Date | null {
+    if (value == null) {
+      return null;
+    }
     if (value instanceof Date) {
       return value;
     }

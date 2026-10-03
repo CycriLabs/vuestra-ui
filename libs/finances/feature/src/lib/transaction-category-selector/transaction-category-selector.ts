@@ -35,22 +35,24 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
     SelectLabelDef,
     TransactionCategory,
   ],
-  template: `<eamx-collection-select
-    bindLabel="name"
-    filterProperty="name"
-    orderByProperty="name"
-    placeholder="Category"
-    [dataLoader]="categoryLoader"
-    [multiple]="multiple()"
-    (selectedItems)="onSelectedItems($event)"
-  >
-    <ng-template eamxSelectLabel let-item>
-      <transaction-category [category]="item" />
-    </ng-template>
-    <ng-template eamxSelectOption let-item>
-      <transaction-category [category]="item" />
-    </ng-template>
-  </eamx-collection-select>`,
+  template: `
+    <eamx-collection-select
+      bindLabel="name"
+      filterProperty="name"
+      orderByProperty="name"
+      placeholder="Category"
+      [dataLoader]="categoryLoader"
+      [multiple]="multiple()"
+      (selectedItems)="onSelectedItems($event)"
+    >
+      <ng-template eamxSelectLabel let-item>
+        <transaction-category [category]="item" />
+      </ng-template>
+      <ng-template eamxSelectOption let-item>
+        <transaction-category [category]="item" />
+      </ng-template>
+    </eamx-collection-select>
+  `,
 })
 export class TransactionCategorySelector implements FormValueControl<
   CategoryDto[]

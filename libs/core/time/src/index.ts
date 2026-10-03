@@ -1,3 +1,4 @@
+export { addMonths } from 'date-fns/addMonths';
 export { endOfMonth } from 'date-fns/endOfMonth';
 export { endOfQuarter } from 'date-fns/endOfQuarter';
 export { format } from 'date-fns/format';

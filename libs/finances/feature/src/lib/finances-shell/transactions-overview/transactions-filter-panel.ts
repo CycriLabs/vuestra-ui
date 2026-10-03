@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CategoryDto } from '@eam-js/finances/api';
-import { DateRangeFilterComponent } from '@eam-js/finances/ui';
+import { DateRange, DateRangeFilterComponent } from '@eam-js/finances/ui';
 import { TransactionCategorySelector } from '../../transaction-category-selector';
 import { TransactionsStore } from './transactions.store';
 
@@ -10,7 +10,6 @@ import { TransactionsStore } from './transactions.store';
   template: `
     <div class="flex h-full flex-col">
       <transaction-category-selector
-        formControlName="category"
         (selectionChanged)="onCategorySelect($event)"
       />
 
@@ -27,9 +26,8 @@ export class TransactionsFilterPanel {
 
   protected readonly startDate = this.store.startDate;
   protected readonly endDate = this.store.endDate;
-  protected readonly categoryFilter = this.store.categoryFilter;
 
-  setDateRange($event: { start: Date; end: Date }) {
+  setDateRange($event: DateRange) {
     this.store.setDateRange($event.start, $event.end);
   }
 

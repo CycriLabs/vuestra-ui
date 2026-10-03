@@ -1,7 +1,11 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, effect, input } from '@angular/core';
-import { outputFromObservable, toSignal } from '@angular/core/rxjs-interop';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import {
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  output,
+} from '@angular/core';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import {
   MatDatepicker,
@@ -11,7 +15,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
-import { isBefore, startOfMonth } from '@eam-js/core/time';
+import { addMonths, isBefore, startOfMonth } from '@eam-js/core/time';
 
 export const FORMATS = {
   parse: {
@@ -28,7 +32,6 @@ export const FORMATS = {
 @Component({
   selector: 'budget-time-navigator',
   imports: [
-    ReactiveFormsModule,
     DatePipe,
     MatDatepickerModule,
     MatFormFieldModule,
@@ -51,10 +54,11 @@ export const FORMATS = {
 
     <mat-form-field class="date-display" (click)="picker.open()">
       <input
+        disabled
         matInput
-        [formControl]="currentDateCtrl"
         [matDatepicker]="picker"
         [max]="maxDate"
+        [value]="currentDate()"
       />
       <mat-datepicker
         #picker
@@ -86,52 +90,35 @@ export const FORMATS = {
 export class BudgetTimeNavigator {
   readonly date = input.required<Date>();
 
+  readonly dateChanged = output<Date>();
+
   protected readonly maxDate = startOfMonth(new Date());
-  protected readonly currentDateCtrl = new FormControl(
-    { value: new Date(), disabled: true },
-    { nonNullable: true }
-  );
-  protected readonly currentDate = toSignal(this.currentDateCtrl.valueChanges, {
-    initialValue: new Date(),
-  });
+  protected readonly currentDate = linkedSignal(() => this.date());
   protected readonly isMaxDate = computed<boolean>(
     () => !isBefore(this.currentDate(), this.maxDate)
   );
 
-  readonly dateChanged = outputFromObservable(
-    this.currentDateCtrl.valueChanges
-  );
-
-  constructor() {
-    effect(() => {
-      this.currentDateCtrl.setValue(this.date());
-    });
-  }
-
   setMonthAndYear(monthAndYear: Date, datepicker: MatDatepicker<Date>) {
-    const ctrlValue = this.currentDateCtrl.value ?? new Date();
-    ctrlValue.setMonth(monthAndYear.getMonth());
-    ctrlValue.setFullYear(monthAndYear.getFullYear());
-    this.currentDateCtrl.setValue(ctrlValue);
+    const date = new Date(this.currentDate());
+    date.setFullYear(monthAndYear.getFullYear(), monthAndYear.getMonth());
+    this.selectDate(date);
     datepicker.close();
   }
 
   jumpToPreviousMonth() {
-    const currentDate = this.currentDateCtrl.value ?? new Date();
-    const previousMonth = new Date(currentDate);
-    previousMonth.setMonth(previousMonth.getMonth() - 1);
-    this.currentDateCtrl.setValue(previousMonth);
+    this.selectDate(addMonths(this.currentDate(), -1));
   }
 
   jumpToNextMonth() {
-    const currentDate = this.currentDateCtrl.value ?? new Date();
-    const nextMonth = new Date(currentDate);
-    nextMonth.setMonth(nextMonth.getMonth() + 1);
-    this.currentDateCtrl.setValue(nextMonth);
+    this.selectDate(addMonths(this.currentDate(), 1));
   }
 
   jumpToToday() {
-    const today = new Date();
-    this.currentDateCtrl.setValue(today);
+    this.selectDate(new Date());
+  }
+
+  private selectDate(date: Date) {
+    this.currentDate.set(date);
+    this.dateChanged.emit(date);
   }
 }

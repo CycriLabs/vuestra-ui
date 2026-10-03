@@ -6,7 +6,10 @@ export {
 } from './lib/account-card';
 export { AccountStatus, AccountStatusPipe } from './lib/account-status';
 export { CategoryIconSelector } from './lib/category-icon-selector/category-icon-selector';
-export { DateRangeFilterComponent } from './lib/date-range-filter/date-range-filter.component';
+export {
+  type DateRange,
+  DateRangeFilterComponent,
+} from './lib/date-range-filter/date-range-filter.component';
 export { TransactionAmountComponent } from './lib/transaction-amount/transaction-amount.component';
 export { TransactionCategory } from './lib/transaction-category/transaction-category';
 export { TransactionList } from './lib/transaction-list/transaction-list';
