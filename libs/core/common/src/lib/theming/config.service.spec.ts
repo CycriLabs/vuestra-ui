@@ -103,18 +103,46 @@ describe('ConfigService', () => {
     );
   });
 
-  it('should use view transitions if available', async () => {
-    const startViewTransition = vi.fn(callback => callback());
-    Object.defineProperty(document, 'startViewTransition', {
-      value: startViewTransition,
-      writable: true,
+  describe('view transitions', () => {
+    let startViewTransition: ReturnType<typeof vi.fn>;
+
+    beforeEach(() => {
+      startViewTransition = vi.fn(callback => {
+        callback();
+        return { ready: Promise.resolve() };
+      });
+      Object.defineProperty(document, 'startViewTransition', {
+        value: startViewTransition,
+        writable: true,
+        configurable: true,
+      });
     });
 
-    TestBed.tick();
-    service.toggleDarkMode();
-    TestBed.tick();
+    afterEach(() => {
+      delete (document as Partial<Document>).startViewTransition;
+    });
 
-    expect(startViewTransition).toHaveBeenCalled();
+    it('should use view transitions if available', () => {
+      TestBed.tick();
+      service.toggleDarkMode();
+      TestBed.tick();
+
+      expect(startViewTransition).toHaveBeenCalledTimes(1);
+    });
+
+    it('should not start a view transition on initial application', () => {
+      TestBed.tick();
+
+      expect(startViewTransition).not.toHaveBeenCalled();
+    });
+
+    it('should not start a view transition when only the theme changes', () => {
+      TestBed.tick();
+      service.setTheme('azure-blue');
+      TestBed.tick();
+
+      expect(startViewTransition).not.toHaveBeenCalled();
+    });
   });
 
   it('should update computed signals correctly', () => {

@@ -38,12 +38,19 @@ export class ConfigService {
 
     effect(() => {
       const state = this.appState();
+      untracked(() => this.saveAppState(state));
+    });
 
-      untracked(() => {
-        this.saveAppState(state);
-        this.handleThemeTransition(state);
-        this.handleDarkModeTransition(state);
-      });
+    effect(() => {
+      const theme = this.theme();
+      untracked(() => this.handleThemeTransition(theme));
+    });
+
+    let initial = true;
+    effect(() => {
+      const darkMode = !!this.isDarkMode();
+      untracked(() => this.handleDarkModeTransition(darkMode, !initial));
+      initial = false;
     });
   }
 
@@ -66,9 +73,9 @@ export class ConfigService {
     }));
   }
 
-  private handleThemeTransition(state: AppState): void {
+  private handleThemeTransition(themeName: string | undefined): void {
     if (isPlatformBrowser(this.platformId)) {
-      const theme = THEMES.find(t => t.name === state.theme);
+      const theme = THEMES.find(t => t.name === themeName);
       if (theme) {
         if (theme.isDefault) {
           this.styleManager.removeStyle('theme');
@@ -79,29 +86,24 @@ export class ConfigService {
     }
   }
 
-  private handleDarkModeTransition(state: AppState): void {
-    if (isPlatformBrowser(this.platformId)) {
-      if ((document as any).startViewTransition) {
-        this.startViewTransition(state);
-      } else {
-        this.toggleDarkModeClass(state);
-      }
+  private handleDarkModeTransition(darkMode: boolean, animate: boolean): void {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
     }
-  }
 
-  private startViewTransition(state: AppState): void {
-    document.startViewTransition(() => {
-      this.toggleDarkModeClass(state);
-    });
-  }
-
-  private toggleDarkModeClass(state: AppState): void {
-    if (state.darkMode) {
-      this.document.documentElement.classList.add(CLASS_DARK_MODE);
+    if (animate && 'startViewTransition' in this.document) {
+      const transition = this.document.startViewTransition(() =>
+        this.toggleDarkModeClass(darkMode)
+      );
+      // A newer transition (e.g. rapid toggling) skips this one and rejects `ready`
+      transition.ready.catch(() => undefined);
     } else {
-      this.document.documentElement.classList.remove(CLASS_DARK_MODE);
+      this.toggleDarkModeClass(darkMode);
     }
-    document.body.dataset['agThemeMode'] = state.darkMode ? 'dark' : 'light';
+  }
+
+  private toggleDarkModeClass(darkMode: boolean): void {
+    this.document.documentElement.classList.toggle(CLASS_DARK_MODE, darkMode);
   }
 
   private loadAppState(): AppState {
