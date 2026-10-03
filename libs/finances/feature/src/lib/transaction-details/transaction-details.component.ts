@@ -22,6 +22,7 @@ import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { Select } from '@eam-js/components/select';
+import { TabImports } from '@eam-js/components/tabs';
 import { ToastService } from '@eam-js/components/toast';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -36,6 +37,7 @@ import {
   TransactionAmountComponent,
   TransactionStatusPipe,
 } from '@eam-js/finances/ui';
+import { EntityNotes } from '@eam-js/notes/shared';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { map } from 'rxjs';
 import {
@@ -58,6 +60,8 @@ import { CategoriesStore } from '../categories.store';
     Input,
     Icon,
     Select,
+    TabImports,
+    EntityNotes,
     TransactionAmountComponent,
     TransactionStatusPipe,
   ],
@@ -102,182 +106,210 @@ import { CategoriesStore } from '../categories.store';
           />
         </div>
 
-        <eamx-form-field class="w-full">
-          <label eamxLabel for="account">
-            {{ t('sec-transactions.account') }}
-          </label>
-          <eamx-select
-            bindLabel="name"
-            disabled
-            id="account"
-            [items]="accounts()"
-            [placeholder]="t('sec-transactions.account')"
-            [value]="selectedAccount()"
-          />
-        </eamx-form-field>
+        <eamx-tab-group stretchTabs="true" [(selectedTab)]="selectedTab">
+          <eamx-tab value="details" [label]="t('sec-transactions.tab-details')">
+            <div class="flex flex-col gap-3 pt-3">
+              <eamx-form-field class="w-full">
+                <label eamxLabel for="account">
+                  {{ t('sec-transactions.account') }}
+                </label>
+                <eamx-select
+                  bindLabel="name"
+                  disabled
+                  id="account"
+                  [items]="accounts()"
+                  [placeholder]="t('sec-transactions.account')"
+                  [value]="selectedAccount()"
+                />
+              </eamx-form-field>
 
-        <eamx-form-field class="w-full">
-          <label eamxLabel for="type">
-            {{ t('sec-transactions.type') }}
-          </label>
-          <eamx-select
-            bindValue="value"
-            disabled
-            id="type"
-            [items]="typeOptions"
-            [placeholder]="t('sec-transactions.type')"
-            [value]="transaction().type"
-          />
-        </eamx-form-field>
+              <eamx-form-field class="w-full">
+                <label eamxLabel for="type">
+                  {{ t('sec-transactions.type') }}
+                </label>
+                <eamx-select
+                  bindValue="value"
+                  disabled
+                  id="type"
+                  [items]="typeOptions"
+                  [placeholder]="t('sec-transactions.type')"
+                  [value]="transaction().type"
+                />
+              </eamx-form-field>
 
-        <eamx-form-field class="w-full">
-          <label eamxLabel for="category">
-            {{ t('sec-transactions.category') }}
-          </label>
-          <eamx-select
-            bindLabel="name"
-            disabled
-            id="category"
-            [items]="categories()"
-            [placeholder]="t('sec-transactions.category')"
-            [value]="transaction().category"
-          />
-        </eamx-form-field>
+              <eamx-form-field class="w-full">
+                <label eamxLabel for="category">
+                  {{ t('sec-transactions.category') }}
+                </label>
+                <eamx-select
+                  bindLabel="name"
+                  disabled
+                  id="category"
+                  [items]="categories()"
+                  [placeholder]="t('sec-transactions.category')"
+                  [value]="transaction().category"
+                />
+              </eamx-form-field>
 
-        <eamx-form-field class="w-full">
-          <label eamxLabel for="description">
-            {{ t('sec-transactions.description') }}
-          </label>
-          <input
-            disabled
-            eamxInput
-            id="description"
-            type="text"
-            [value]="transaction().description"
-          />
-        </eamx-form-field>
+              <eamx-form-field class="w-full">
+                <label eamxLabel for="description">
+                  {{ t('sec-transactions.description') }}
+                </label>
+                <input
+                  disabled
+                  eamxInput
+                  id="description"
+                  type="text"
+                  [value]="transaction().description"
+                />
+              </eamx-form-field>
 
-        <eamx-form-field class="w-full">
-          <label eamxLabel for="amount">
-            {{ t('sec-transactions.amount') }}
-          </label>
-          <input
-            disabled
-            eamxInput
-            id="amount"
-            step=".01"
-            type="number"
-            [value]="transaction().amount | number: '1.2-2'"
-          />
-        </eamx-form-field>
+              <eamx-form-field class="w-full">
+                <label eamxLabel for="amount">
+                  {{ t('sec-transactions.amount') }}
+                </label>
+                <input
+                  disabled
+                  eamxInput
+                  id="amount"
+                  step=".01"
+                  type="number"
+                  [value]="transaction().amount | number: '1.2-2'"
+                />
+              </eamx-form-field>
 
-        <eamx-form-field class="w-full">
-          <label eamxLabel for="issue-date">
-            {{ t('sec-transactions.issue-date') }}
-          </label>
-          <input
-            disabled
-            eamxInput
-            id="issue-date"
-            [matDatepicker]="datepicker"
-            [value]="transaction().issueDate"
-          />
-          <mat-datepicker #datepicker />
-        </eamx-form-field>
+              <eamx-form-field class="w-full">
+                <label eamxLabel for="issue-date">
+                  {{ t('sec-transactions.issue-date') }}
+                </label>
+                <input
+                  disabled
+                  eamxInput
+                  id="issue-date"
+                  [matDatepicker]="datepicker"
+                  [value]="transaction().issueDate"
+                />
+                <mat-datepicker #datepicker />
+              </eamx-form-field>
 
-        <div class="flex items-center gap-3">
-          <span class="text-primary eamx-text-sm eamx-text-bold uppercase">
-            {{ t('sec-transactions.items') }}
-          </span>
+              <div class="flex items-center gap-3">
+                <span
+                  class="text-primary eamx-text-sm eamx-text-bold uppercase"
+                >
+                  {{ t('sec-transactions.items') }}
+                </span>
 
-          <div class="divider h-px grow"></div>
-        </div>
-
-        @for (item of transactionItems(); track item.id) {
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="category-{{ item.id }}">
-              {{ t('sec-transactions.category') }}
-            </label>
-            <eamx-select
-              bindLabel="name"
-              disabled
-              id="category-{{ item.id }}"
-              [items]="categories()"
-              [placeholder]="t('sec-transactions.category')"
-              [value]="item.category"
-            />
-          </eamx-form-field>
-
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="description-{{ item.id }}">
-              {{ t('sec-transactions.description') }}
-            </label>
-            <input
-              disabled
-              eamxInput
-              id="description-{{ item.id }}"
-              type="text"
-              [value]="item.description || ''"
-            />
-          </eamx-form-field>
-
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="amount-{{ item.id }}">
-              {{ t('sec-transactions.amount') }}
-            </label>
-            <input
-              disabled
-              eamxInput
-              id="amount-{{ item.id }}"
-              step=".01"
-              type="number"
-              [value]="item.amount | number: '1.2-2'"
-            />
-          </eamx-form-field>
-        }
-
-        <div class="flex items-center gap-3">
-          <span class="text-primary eamx-text-sm eamx-text-bold uppercase">
-            {{ t('sec-transactions.attachments') }}
-          </span>
-
-          <div class="divider h-px grow"></div>
-        </div>
-
-        @if (!attachments.hasValue() || attachments.value().length === 0) {
-          <eamx-empty-state
-            [text]="t('sec-transactions.no-attachments-description')"
-            [title]="t('sec-transactions.no-attachments')"
-          >
-            <ng-container slot="actions">
-              <button eamxButton (click)="attachReceipt()">
-                <eamx-icon>add</eamx-icon>
-              </button>
-            </ng-container>
-          </eamx-empty-state>
-        }
-
-        @if (attachments.hasValue() && attachments.value().length !== 0) {
-          <div class="flex flex-wrap">
-            @for (attachment of attachments.value(); track attachment.id) {
-              <div
-                aria-disabled="true"
-                class="mr-3 mb-3 flex cursor-pointer flex-col items-center"
-                (click)="download(attachment.id)"
-                (keyup.enter)="download(attachment.id)"
-              >
-                <eamx-icon>attach_file</eamx-icon>
-                <span class="eamx-text-xs">{{ attachment.displayName }}</span>
+                <div class="divider h-px grow"></div>
               </div>
-            }
-          </div>
-        }
 
-        @if (image()) {
-          <div class="flex justify-center">
-            <img alt="Attachment" class="w-full" [src]="image()" />
-          </div>
-        }
+              @for (item of transactionItems(); track item.id) {
+                <eamx-form-field class="w-full">
+                  <label eamxLabel for="category-{{ item.id }}">
+                    {{ t('sec-transactions.category') }}
+                  </label>
+                  <eamx-select
+                    bindLabel="name"
+                    disabled
+                    id="category-{{ item.id }}"
+                    [items]="categories()"
+                    [placeholder]="t('sec-transactions.category')"
+                    [value]="item.category"
+                  />
+                </eamx-form-field>
+
+                <eamx-form-field class="w-full">
+                  <label eamxLabel for="description-{{ item.id }}">
+                    {{ t('sec-transactions.description') }}
+                  </label>
+                  <input
+                    disabled
+                    eamxInput
+                    id="description-{{ item.id }}"
+                    type="text"
+                    [value]="item.description || ''"
+                  />
+                </eamx-form-field>
+
+                <eamx-form-field class="w-full">
+                  <label eamxLabel for="amount-{{ item.id }}">
+                    {{ t('sec-transactions.amount') }}
+                  </label>
+                  <input
+                    disabled
+                    eamxInput
+                    id="amount-{{ item.id }}"
+                    step=".01"
+                    type="number"
+                    [value]="item.amount | number: '1.2-2'"
+                  />
+                </eamx-form-field>
+              }
+
+              <div class="flex items-center gap-3">
+                <span
+                  class="text-primary eamx-text-sm eamx-text-bold uppercase"
+                >
+                  {{ t('sec-transactions.attachments') }}
+                </span>
+
+                <div class="divider h-px grow"></div>
+              </div>
+
+              @if (
+                !attachments.hasValue() || attachments.value().length === 0
+              ) {
+                <eamx-empty-state
+                  [text]="t('sec-transactions.no-attachments-description')"
+                  [title]="t('sec-transactions.no-attachments')"
+                >
+                  <ng-container slot="actions">
+                    <button eamxButton (click)="attachReceipt()">
+                      <eamx-icon>add</eamx-icon>
+                    </button>
+                  </ng-container>
+                </eamx-empty-state>
+              }
+
+              @if (attachments.hasValue() && attachments.value().length !== 0) {
+                <div class="flex flex-wrap">
+                  @for (
+                    attachment of attachments.value();
+                    track attachment.id
+                  ) {
+                    <div
+                      aria-disabled="true"
+                      class="mr-3 mb-3 flex cursor-pointer flex-col items-center"
+                      (click)="download(attachment.id)"
+                      (keyup.enter)="download(attachment.id)"
+                    >
+                      <eamx-icon>attach_file</eamx-icon>
+                      <span class="eamx-text-xs">{{
+                        attachment.displayName
+                      }}</span>
+                    </div>
+                  }
+                </div>
+              }
+
+              @if (image()) {
+                <div class="flex justify-center">
+                  <img alt="Attachment" class="w-full" [src]="image()" />
+                </div>
+              }
+            </div>
+          </eamx-tab>
+
+          <eamx-tab value="notes" [label]="t('sec-transactions.tab-notes')">
+            <ng-template ngTabContent>
+              <entity-notes
+                businessModule="ACCOUNTING"
+                businessType="ACCOUNT_TRANSACTION"
+                class="block pt-3"
+                [businessIdentifier]="transaction().id"
+              />
+            </ng-template>
+          </eamx-tab>
+        </eamx-tab-group>
       </div>
     </ng-container>
   `,
@@ -308,6 +340,7 @@ export class TransactionDetailsComponent {
     label: TransactionTypeNames[type],
   }));
   protected readonly image = signal<SafeUrl | null>(null);
+  protected readonly selectedTab = signal('details');
 
   // TODO: rework this part
   private readonly attachmentsService = inject(AttachmentsApiService);

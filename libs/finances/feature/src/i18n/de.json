@@ -18,6 +18,8 @@
     "add-receipt": "Beleg hinzufügen",
     "search-placeholder": "Suche nach Beschreibung...",
     "details": "Transaktionsdetails",
+    "tab-details": "Details",
+    "tab-notes": "Notizen",
     "account": "Konto",
     "type": "Transaktionstyp",
     "category": "Kategorie",
