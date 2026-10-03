@@ -1,12 +1,16 @@
 import { computed, Directive, input } from '@angular/core';
-import { CreateMutationResult, CreateQueryResult } from '@eam-js/core/http';
+import {
+  ApiError,
+  CreateMutationResult,
+  CreateQueryResult,
+} from '@eam-js/core/http';
 
 @Directive()
 export class ApiErrorBase {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  readonly query = input<CreateQueryResult<any, any>>();
+  readonly query = input<CreateQueryResult<any>>();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  readonly mutation = input<CreateMutationResult<any, any, any, any>>();
+  readonly mutation = input<CreateMutationResult<any, ApiError, any>>();
 
   protected readonly hasError = computed(() => {
     const query = this.query();
@@ -19,7 +23,7 @@ export class ApiErrorBase {
     }
     return false;
   });
-  protected readonly error = computed(() => {
+  protected readonly error = computed<ApiError | null>(() => {
     const hasError = this.hasError();
     if (hasError) {
       const query = this.query();

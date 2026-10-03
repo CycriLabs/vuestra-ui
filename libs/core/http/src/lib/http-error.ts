@@ -1,32 +1,35 @@
 import { HttpErrorResponse } from '@angular/common/http';
 
-export interface HttpErrorResponseDetail {
-  errorCode: string;
-  detail: string;
-  source: Record<string, string>;
-  value: unknown;
-}
-
-export interface HttpErrorResponseDetails {
-  statusCode: number;
-  reasonPhrase: string;
-  family: string;
-  errorCode: string;
+/**
+ * A single, backend independent error detail, e.g. a constraint violation.
+ */
+export interface ApiErrorDetail {
+  code?: string;
   message: string;
-  details: HttpErrorResponseDetail[];
+  source?: unknown;
+  value?: unknown;
 }
 
-export class HttpError implements Error {
-  readonly name = 'HttpError';
-  readonly statusCode?: number;
-  readonly error: string | object;
+/**
+ * Normalized error thrown for every failed HTTP request. Backend specific
+ * error bodies are mapped into this shape by {@link HttpErrorMapper}s.
+ */
+export class ApiError extends Error {
+  override readonly name = 'ApiError';
 
   constructor(
-    public readonly message: string,
-    public readonly original: HttpErrorResponse,
-    public readonly errors: HttpErrorResponseDetail[] = []
+    message: string,
+    readonly status: number,
+    readonly details: ApiErrorDetail[] = [],
+    readonly code?: string,
+    options?: { cause?: HttpErrorResponse }
   ) {
-    this.statusCode = original.status;
-    this.error = original.error;
+    super(message, options);
+  }
+}
+
+declare module '@tanstack/angular-query-experimental' {
+  interface Register {
+    defaultError: ApiError;
   }
 }

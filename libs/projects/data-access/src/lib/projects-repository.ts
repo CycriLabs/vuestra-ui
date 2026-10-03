@@ -1,15 +1,15 @@
 import { HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { createPayload } from '@eam-js/backend/api';
 import { ToastService } from '@eam-js/components/toast';
 import {
-  HttpError,
+  ApiError,
   keepPreviousData,
   mutationOptions,
   QueryClient,
   queryOptions,
   REDIRECT_ON_404,
 } from '@eam-js/core/http';
-import { createPayload } from '@eam-js/core/processes';
 import {
   CreateIssueDto,
   CreateMilestoneDto,
@@ -101,7 +101,7 @@ export class ProjectsRepository {
           queryKey: PROJECTS_KEYS.criteria({}),
         });
       },
-      onError: (error: HttpError) => {
+      onError: (error: ApiError) => {
         this.toastService.error({
           title: 'projects.notifications.projectCreated.errorTitle',
           message: error.message,
@@ -147,7 +147,7 @@ export class ProjectsRepository {
           },
         });
       },
-      onError: (error: HttpError) => {
+      onError: (error: ApiError) => {
         this.toastService.error({
           title: 'projects.notifications.projectDeleted.errorTitle',
           message: error.message,
@@ -174,7 +174,7 @@ export class ProjectsRepository {
           },
         });
       },
-      onError: (error: HttpError) => {
+      onError: (error: ApiError) => {
         this.toastService.error({
           title: 'projects.notifications.issueCreated.errorTitle',
           message: error.message,
@@ -204,7 +204,7 @@ export class ProjectsRepository {
           },
         });
       },
-      onError: (error: HttpError) => {
+      onError: (error: ApiError) => {
         this.toastService.error({
           title: 'projects.notifications.milestoneCreated.errorTitle',
           message: error.message,
@@ -250,7 +250,7 @@ export class ProjectsRepository {
           },
         });
       },
-      onError: (error: HttpError) => {
+      onError: (error: ApiError) => {
         this.toastService.error({
           title: 'projects.notifications.workflowCreated.errorTitle',
           message: error.message,

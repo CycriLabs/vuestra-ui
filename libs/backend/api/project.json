@@ -1,10 +1,10 @@
 {
-  "name": "core-processes",
+  "name": "backend-api",
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/core/processes/src",
+  "sourceRoot": "libs/backend/api/src",
   "prefix": "",
   "projectType": "library",
-  "tags": ["type:lib", "type:api", "scope:core"],
+  "tags": ["type:lib", "type:api"],
   "targets": {
     "test": {
       "executor": "@nx/vitest:test"

@@ -5,6 +5,7 @@ import {
   inject,
 } from '@angular/core';
 import { MatMenuModule } from '@angular/material/menu';
+import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
@@ -16,7 +17,6 @@ import { Icon } from '@eam-js/components/icon';
 import { NotificationBox } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { createPayload } from '@eam-js/core/processes';
 import { CategoryDto } from '@eam-js/finances/api';
 import { TransactionCategory } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';

@@ -10,6 +10,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import {
   DIALOG_DATA,
@@ -19,8 +20,7 @@ import {
 import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
-import { HttpError } from '@eam-js/core/http';
-import { createPayload } from '@eam-js/core/processes';
+import { ApiError } from '@eam-js/core/http';
 import { CategoryDto, DeleteCategoryDto } from '@eam-js/finances/api';
 import { CategoriesApiService } from '@eam-js/finances/data-access';
 import { TransactionCategory } from '@eam-js/finances/ui';
@@ -129,7 +129,7 @@ export class ReplaceCategoryDialog {
       .pipe(indicate(this.loading.set))
       .subscribe({
         next: () => this.dialogRef.close(true),
-        error: (err: HttpError) => this.error.set(err.message),
+        error: (err: ApiError) => this.error.set(err.message),
       });
   }
 

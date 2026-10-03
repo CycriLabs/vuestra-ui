@@ -21,7 +21,7 @@ export class HttpErrorInterceptor implements HttpInterceptor {
       catchError((errResponse: unknown) => {
         if (errResponse instanceof HttpErrorResponse) {
           return throwError(() =>
-            this.httpErrorHandler.createHttpError(errResponse)
+            this.httpErrorHandler.createApiError(errResponse, request)
           );
         }
         return throwError(() => errResponse);

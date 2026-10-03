@@ -1,16 +1,15 @@
 import { HttpContext } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { CollectionRequestDto, createPayload } from '@eam-js/backend/api';
 import { ToastService } from '@eam-js/components/toast';
 import {
-  CollectionRequestDto,
-  HttpError,
+  ApiError,
   keepPreviousData,
   mutationOptions,
   QueryClient,
   queryOptions,
   REDIRECT_ON_404,
 } from '@eam-js/core/http';
-import { createPayload } from '@eam-js/core/processes';
 import { CreateDashboardDto, UpdateWidgetDto } from '@eam-js/dashboard/api';
 import { lastValueFrom } from 'rxjs';
 import {
@@ -63,7 +62,7 @@ export class DashboardsRepository {
           queryKey: DASHBOARDS_KEYS.criteria({}),
         });
       },
-      onError: (error: HttpError) => {
+      onError: (error: ApiError) => {
         this.toastService.error({
           title: 'dashboards.notifications.dashboardCreated.errorTitle',
           message: error.message,
@@ -91,7 +90,7 @@ export class DashboardsRepository {
         });
         this.discardChanges(payload.dashboardId);
       },
-      onError: (error: HttpError) => {
+      onError: (error: ApiError) => {
         this.toastService.error({
           title: 'dashboards.notifications.dashboardUpdated.errorTitle',
           message: error.message,

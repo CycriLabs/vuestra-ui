@@ -14,12 +14,12 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { CollectionDto } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { Icon } from '@eam-js/components/icon';
 import { PageEvent, Paginator } from '@eam-js/components/paginator';
 import { WINDOW } from '@eam-js/core/common';
-import { CollectionDto } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PersonAvatarLazy } from '@eam-js/persons/shared';
 import { ProjectDto } from '@eam-js/projects/api';

@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
+  Signal,
   signal,
 } from '@angular/core';
 import {
@@ -36,6 +37,7 @@ export interface CreateMilestoneDialogData {
 @Component({
   selector: 'create-milestone-dialog',
   imports: [
+    FormField,
     TranslocoDirective,
     ApiErrorBox,
     Button,
@@ -46,7 +48,6 @@ export interface CreateMilestoneDialogData {
     LoadingButtonDirective,
     SelectComponent,
     TextEditorComponent,
-    FormField,
   ],
   template: `
     <form
@@ -133,7 +134,7 @@ export class CreateMilestoneDialog {
     this.store.createMilestone()
   );
   protected readonly error = this.mutation.error;
-  protected readonly loading = this.mutation.isPending;
+  protected readonly loading: Signal<boolean> = this.mutation.isPending;
 
   constructor() {
     if (this.data?.project) {

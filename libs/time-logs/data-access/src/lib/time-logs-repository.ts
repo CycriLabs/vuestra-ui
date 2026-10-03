@@ -1,12 +1,12 @@
 import { inject, Injectable } from '@angular/core';
+import { createPayload } from '@eam-js/backend/api';
 import { ToastService } from '@eam-js/components/toast';
 import {
-  HttpError,
+  ApiError,
   mutationOptions,
   QueryClient,
   queryOptions,
 } from '@eam-js/core/http';
-import { createPayload } from '@eam-js/core/processes';
 import {
   CreateTimeLogDto,
   TimeLogEntitySummaryRequestParamsDto,
@@ -46,7 +46,7 @@ export class TimeLogsRepository {
           queryKey: TIME_LOGS_KEYS.criteria({}),
         });
       },
-      onError: (error: HttpError) => {
+      onError: (error: ApiError) => {
         this.toast.error({
           title: 'timeLogs.notifications.timeLogCreated.errorTitle',
           message: error.message,

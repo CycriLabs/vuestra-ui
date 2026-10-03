@@ -10,6 +10,7 @@ import {
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { provideRouter, TitleStrategy } from '@angular/router';
+import { processErrorMapper, queryErrorMapper } from '@eam-js/backend/api';
 import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@eam-js/components/dialog';
 import { provideToast } from '@eam-js/components/toast';
 import { provideAuth } from '@eam-js/core/auth';
@@ -18,7 +19,7 @@ import {
   EnvironmentConfig,
   provideEnvironmentConfig,
 } from '@eam-js/core/environment-config';
-import { provideHttp } from '@eam-js/core/http';
+import { provideHttp, provideHttpErrorMappers } from '@eam-js/core/http';
 import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
 import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
 import { enUS } from '@eam-js/core/time';
@@ -44,6 +45,7 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
         refetchOnWindowFocus: config.queryClient?.refetchOnWindowFocus,
       },
     }),
+    provideHttpErrorMappers(processErrorMapper, queryErrorMapper),
     provideAuth({
       iamServer: config.auth.iamServer,
       clientId: config.auth.clientId,

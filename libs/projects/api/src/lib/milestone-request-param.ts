@@ -1,4 +1,4 @@
-import { CollectionRequestDto } from '@eam-js/core/http';
+import { CollectionRequestDto } from '@eam-js/backend/api';
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type, @typescript-eslint/no-empty-interface
 export interface MilestonesRequestParamDTO extends CollectionRequestDto {

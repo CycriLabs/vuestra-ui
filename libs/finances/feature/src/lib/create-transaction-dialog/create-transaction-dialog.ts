@@ -7,6 +7,7 @@ import {
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import { Checkbox } from '@eam-js/components/checkbox';
 import {
@@ -28,8 +29,7 @@ import {
   NgOptionTemplateDirective,
   SelectComponent,
 } from '@eam-js/components/select';
-import { HttpError } from '@eam-js/core/http';
-import { createPayload } from '@eam-js/core/processes';
+import { ApiError } from '@eam-js/core/http';
 import {
   AccountDto,
   CategoryDto,
@@ -263,7 +263,7 @@ export class CreateTransactionDialog {
               this.dialogRef.close(this.transactionCreated);
             }
           },
-          error: (err: HttpError) => this.error.set(err.message),
+          error: (err: ApiError) => this.error.set(err.message),
         });
     });
   }

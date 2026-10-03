@@ -30,6 +30,7 @@
       "@eam-js/attachments/data-access": [
         "./libs/attachments/data-access/src/index.ts"
       ],
+      "@eam-js/backend/api": ["./libs/backend/api/src/index.ts"],
       "@eam-js/blog/api": ["./libs/blog/api/src/index.ts"],
       "@eam-js/blog/data-access": ["./libs/blog/data-access/src/index.ts"],
       "@eam-js/blog/feature-shell": ["./libs/blog/feature-shell/src/index.ts"],
@@ -50,7 +51,6 @@
       "@eam-js/core/logging/testing": [
         "./libs/core/logging/testing/src/index.ts"
       ],
-      "@eam-js/core/processes": ["./libs/core/processes/src/index.ts"],
       "@eam-js/core/time": ["./libs/core/time/src/index.ts"],
       "@eam-js/dashboard/api": ["./libs/dashboard/api/src/index.ts"],
       "@eam-js/dashboard/data-access": [

@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
-import type { CollectionDto, CollectionRequestDto } from '@eam-js/core/http';
+import type { CollectionDto, CollectionRequestDto } from '@eam-js/backend/api';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { map, Observable, of, Subscription } from 'rxjs';
 import {

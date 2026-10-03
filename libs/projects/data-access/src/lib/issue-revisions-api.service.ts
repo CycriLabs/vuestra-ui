@@ -1,9 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import {
-  CollectionDto,
-  CollectionRequestDto,
-  RequestBuilder,
-} from '@eam-js/core/http';
+import { CollectionDto, CollectionRequestDto } from '@eam-js/backend/api';
+import { RequestBuilder } from '@eam-js/core/http';
 import { IssueRevisionDto, ProjectIssuesApi } from '@eam-js/projects/api';
 import { Observable } from 'rxjs';
 

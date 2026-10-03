@@ -6,6 +6,7 @@ import {
   signal,
 } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
+import { createPayload, ProcessRequestDto } from '@eam-js/backend/api';
 import { Badge } from '@eam-js/components/badge';
 import { Button } from '@eam-js/components/button';
 import {
@@ -18,8 +19,7 @@ import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
-import { HttpError } from '@eam-js/core/http';
-import { createPayload, ProcessRequestDto } from '@eam-js/core/processes';
+import { ApiError } from '@eam-js/core/http';
 import {
   CategoryDto,
   CreateCategoryDto,
@@ -166,7 +166,7 @@ export class CreateCategoryDialog {
         );
         this.dialogRef.close(true);
       } catch (err: unknown) {
-        this.error.set((err as HttpError).message);
+        this.error.set((err as ApiError).message);
         return;
       }
     });

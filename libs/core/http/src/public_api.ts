@@ -20,19 +20,14 @@ export {
   MODULE_CONFIGS,
 } from './lib/configuration';
 export { type HttpConfigOptions } from './lib/http-config-options';
+export { ApiError, type ApiErrorDetail } from './lib/http-error';
 export {
-  HttpError,
-  type HttpErrorResponseDetail,
-  type HttpErrorResponseDetails,
-} from './lib/http-error';
+  HTTP_ERROR_MAPPERS,
+  type HttpErrorMapper,
+  provideHttpErrorMappers,
+} from './lib/http-error-mapper';
 export { REDIRECT_ON_404 } from './lib/http-not-found.interceptor';
 export { provideHttp, QUERY_CLIENT } from './lib/http.providers';
-export type {
-  CollectionDto,
-  CollectionMetaDto,
-  CollectionRequestDto,
-  SortParameter,
-} from './lib/interfaces';
 export {
   HeaderParameter,
   PathParameter,

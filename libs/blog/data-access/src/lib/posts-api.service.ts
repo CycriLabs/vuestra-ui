@@ -1,10 +1,7 @@
 import { inject, Injectable } from '@angular/core';
+import { CollectionDto, CollectionRequestDto } from '@eam-js/backend/api';
 import { BlogApi, PostDto } from '@eam-js/blog/api';
-import {
-  CollectionDto,
-  CollectionRequestDto,
-  RequestBuilder,
-} from '@eam-js/core/http';
+import { RequestBuilder } from '@eam-js/core/http';
 import { Observable } from 'rxjs';
 
 export const POST_KEYS = {

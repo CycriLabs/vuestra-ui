@@ -7,6 +7,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { SortParameter } from '@eam-js/backend/api';
 import {
   CellDef,
   dateColumn,
@@ -17,11 +18,7 @@ import {
   templateColumn,
   textColumn,
 } from '@eam-js/components/table';
-import {
-  injectQuery,
-  keepPreviousData,
-  SortParameter,
-} from '@eam-js/core/http';
+import { injectQuery, keepPreviousData } from '@eam-js/core/http';
 import { PersonAvatarLazy } from '@eam-js/persons/shared';
 import { IssueDto, IssuesRequestParamDto } from '@eam-js/projects/api';
 import { ISSUES_KEYS, IssuesApiService } from '@eam-js/projects/data-access';

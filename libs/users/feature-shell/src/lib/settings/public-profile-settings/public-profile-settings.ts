@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Divider } from '@eam-js/components/divider';
 import { ToastService } from '@eam-js/components/toast';
 import { AuthService } from '@eam-js/core/auth';
-import { HttpError } from '@eam-js/core/http';
+import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UserDto } from '@eam-js/users/api';
 import { UsersApiService } from '@eam-js/users/data-access';
@@ -45,7 +45,7 @@ export class PublicProfileSettings {
           // TODO(Marc):: must the user be reloaded here?!?
           // this.authFacade.updateUser(user)
         },
-        error: (error: HttpError) =>
+        error: (error: ApiError) =>
           this.toastService.error({
             title: 'User update',
             message: `User update failed: ${error.message}`,

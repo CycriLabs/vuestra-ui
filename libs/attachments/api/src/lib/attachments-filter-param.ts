@@ -1,4 +1,4 @@
-import { CollectionRequestDto } from '@eam-js/core/http';
+import { CollectionRequestDto } from '@eam-js/backend/api';
 import { AttachmentStatus } from './attachment-status';
 
 export interface AttachmentsFilterParamDto extends CollectionRequestDto {
