@@ -15,4 +15,5 @@ export interface UpdateIssueDto {
   milestoneId?: string | null;
   assignee?: string | null;
   parentId?: string | null;
+  workflowStateId?: string;
 }

@@ -94,7 +94,11 @@ import { ViewIssueStore } from './view-issue-store';
         @let issue = issueQuery.data();
         <div class="grid grid-cols-12 gap-4">
           <div class="col-span-9 flex flex-col gap-4">
-            <issue-details [issue]="issue" (update)="onIssueUpdate($event)" />
+            <issue-details
+              [issue]="issue"
+              [workflow]="workflowQuery.data()"
+              (update)="onIssueUpdate($event)"
+            />
 
             <issue-children />
 
@@ -140,6 +144,7 @@ export class ViewIssue {
   protected readonly issueQuery = this.store.issueQuery;
   protected readonly issueParentQuery = this.store.issueParentQuery;
   protected readonly timeLogsSummaryQuery = this.store.timeLogsSummaryQuery;
+  protected readonly workflowQuery = this.store.workflowQuery;
 
   onUpdateAssignee(id: string) {
     this.store.updateIssueMutation.mutate({ payload: { assignee: id } });
