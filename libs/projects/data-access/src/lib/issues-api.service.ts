@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
@@ -22,7 +22,7 @@ export const ISSUES_KEYS = {
     [...ISSUES_KEYS.all(), 'children', parentId, criteria] as const,
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class IssuesApiService {
   private readonly rb = inject(RequestBuilder);
 

@@ -244,7 +244,7 @@ export default [
       '@angular-eslint/prefer-output-emitter-ref': ['error'],
       '@angular-eslint/prefer-output-readonly': ['error'],
       '@angular-eslint/prefer-host-metadata-property': 'warn',
-      '@angular-eslint/prefer-service-decorator': ['warn'],
+      '@angular-eslint/prefer-service-decorator': ['error'],
       '@angular-eslint/prefer-standalone': 'warn',
       '@angular-eslint/use-component-view-encapsulation': 'warn',
     },

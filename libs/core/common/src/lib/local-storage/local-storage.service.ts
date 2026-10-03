@@ -1,9 +1,9 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Logger } from '@eam-js/core/logging';
 import { WINDOW } from '../window.providers';
 import { ENCODER } from './encoder.providers';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class LocalStorageService {
   private readonly logger = inject(Logger);
   private readonly encoder = inject(ENCODER);

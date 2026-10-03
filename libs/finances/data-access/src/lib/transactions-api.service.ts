@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { CollectionDto } from '@eam-js/backend/api';
 import { RequestBuilder } from '@eam-js/core/http';
 import {
@@ -28,7 +28,7 @@ export const TRANSACTIONS_KEYS = {
   ],
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class TransactionsApiService {
   private readonly rb = inject(RequestBuilder);
 

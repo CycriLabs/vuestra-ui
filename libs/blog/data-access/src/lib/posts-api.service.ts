@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { CollectionDto, CollectionRequestDto } from '@eam-js/backend/api';
 import { BlogApi, PostDto } from '@eam-js/blog/api';
 import { RequestBuilder } from '@eam-js/core/http';
@@ -9,7 +9,7 @@ export const POST_KEYS = {
   post: (slug: string) => [...POST_KEYS.all(), slug] as const,
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class PostsApiService {
   private readonly rb = inject(RequestBuilder);
 

@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import {
   AttachmentDto,
   AttachmentsApi,
@@ -8,7 +8,7 @@ import { CollectionDto } from '@eam-js/backend/api';
 import { RequestBuilder } from '@eam-js/core/http';
 import { Observable } from 'rxjs';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class AttachmentsApiService {
   private readonly rb = inject(RequestBuilder);
 

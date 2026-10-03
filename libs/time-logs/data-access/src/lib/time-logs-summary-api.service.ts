@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { CollectionDto } from '@eam-js/backend/api';
 import { RequestBuilder } from '@eam-js/core/http';
 import {
@@ -14,7 +14,7 @@ export const TIME_LOGS_SUMMARY_KEYS = {
     [...TIME_LOGS_SUMMARY_KEYS.all(), 'criteria', criteria] as const,
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class TimeLogsSummaryApiService {
   private readonly rb = inject(RequestBuilder);
 

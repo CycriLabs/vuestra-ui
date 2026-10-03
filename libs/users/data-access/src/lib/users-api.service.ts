@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { RequestBuilder } from '@eam-js/core/http';
 import { type PersonDto } from '@eam-js/persons/api';
 import { UserDto, UsersApi } from '@eam-js/users/api';
@@ -9,7 +9,7 @@ export const USERS_KEYS = {
   me: () => [...USERS_KEYS.all(), 'me'] as const,
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class UsersApiService {
   private readonly rb = inject(RequestBuilder);
 

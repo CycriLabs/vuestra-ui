@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { queryOptions } from '@eam-js/core/http';
 import { milliseconds } from '@eam-js/core/time';
 import { lastValueFrom } from 'rxjs';
@@ -9,7 +9,7 @@ import { USERS_KEYS, UsersApiService } from './users-api.service';
  */
 const STALE_TIME_MS = milliseconds({ minutes: 15 });
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class UsersRepository {
   private readonly client = inject(UsersApiService);
 

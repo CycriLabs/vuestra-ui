@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
@@ -20,7 +20,7 @@ export const WORKFLOWS_KEYS = {
   workflow: (id: string) => [...WORKFLOWS_KEYS.all(), 'workflow', id] as const,
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class WorkflowsApiService {
   private readonly rb = inject(RequestBuilder);
 

@@ -1,4 +1,4 @@
-import { Injectable, effect, inject } from '@angular/core';
+import { Service, effect, inject } from '@angular/core';
 import { TranslocoService } from '@eam-js/core/i18n';
 import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
@@ -8,7 +8,7 @@ import { SettingsFacade, SettingsState } from './settings.facade';
 
 const SETTINGS_KEY = 'settings';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class SettingsInitializer {
   private readonly settingsFacade = inject(SettingsFacade);
   private readonly localStorageService = inject(LocalStorageService);

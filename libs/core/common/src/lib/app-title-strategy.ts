@@ -3,8 +3,8 @@ import {
   DestroyRef,
   effect,
   inject,
-  Injectable,
   linkedSignal,
+  Service,
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -15,7 +15,7 @@ import { filter } from 'rxjs';
 
 const APP_TITLE = 'Enterprise Administration & Management';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class AppTitleStrategy extends TitleStrategy {
   private readonly destroyRef = inject(DestroyRef);
   private readonly title = inject(Title);

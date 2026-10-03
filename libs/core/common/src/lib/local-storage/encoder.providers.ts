@@ -1,4 +1,4 @@
-import { inject, Injectable, InjectionToken } from '@angular/core';
+import { inject, InjectionToken, Service } from '@angular/core';
 import { WINDOW } from '../window.providers';
 
 export interface Encoder {
@@ -6,7 +6,7 @@ export interface Encoder {
   decode(value: string): string;
 }
 
-@Injectable({ providedIn: 'root' })
+@Service()
 class EncoderImpl implements Encoder {
   private readonly window = inject(WINDOW);
 

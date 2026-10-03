@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { RequestBuilder } from '@eam-js/core/http';
 import { PropertiesApi, PropertyDefinition } from '@eam-js/properties/api';
 import { Observable } from 'rxjs';
@@ -9,7 +9,7 @@ export const PROPERTIES_KEYS = {
     [...PROPERTIES_KEYS.all(), 'definitions', entityType] as const,
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class PropertiesClient {
   private readonly rb = inject(RequestBuilder);
 

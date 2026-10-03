@@ -1,5 +1,5 @@
 import { HttpParams } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
@@ -35,7 +35,7 @@ export const ACCOUNT_TRANSACTIONS_KEYS = {
   ],
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class AccountTransactionsApiService {
   private readonly rb = inject(RequestBuilder);
 

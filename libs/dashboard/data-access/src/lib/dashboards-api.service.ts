@@ -1,5 +1,5 @@
 import { HttpContext } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
@@ -25,7 +25,7 @@ export const DASHBOARDS_KEYS = {
     [...DASHBOARDS_KEYS.dashboard(id), 'team'] as const,
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class DashboardsApiService {
   private readonly rb = inject(RequestBuilder);
 

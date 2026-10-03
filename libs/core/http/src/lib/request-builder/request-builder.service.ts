@@ -6,7 +6,7 @@ import {
   HttpRequest,
   HttpResponse,
 } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { filter, map, Observable } from 'rxjs';
 import { HttpConfiguration } from '../configuration';
 import {
@@ -70,7 +70,7 @@ type RequestOptionParameters = {
  * query and header parameters with different serialization styles and explode
  * options.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class RequestBuilder {
   protected readonly http = inject(HttpClient);
   protected readonly httpConfiguration = inject(HttpConfiguration);

@@ -1,11 +1,11 @@
-import { Injectable, signal } from '@angular/core';
+import { Service, signal } from '@angular/core';
 import { ToastEntry, ToastRef } from './toast-data';
 
 /**
  * Holds the currently displayed toasts. Internal to the toast component,
  * use the `ToastService` to show toasts.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ToastStack {
   private readonly activeToasts = signal<ToastEntry[]>([]);
   private nextToastId = 0;

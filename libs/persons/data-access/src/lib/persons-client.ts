@@ -1,5 +1,5 @@
 import { HttpContext } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
@@ -18,7 +18,7 @@ export const PERSONS_KEYS = {
     [...PERSONS_KEYS.criteriaBase(), params] as const,
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class PersonsClient {
   private readonly rb = inject(RequestBuilder);
 

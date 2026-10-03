@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import {
   AttachmentDto,
   AttachmentsApi,
@@ -18,7 +18,7 @@ export const DOCUMENTS_KEYS = {
   ],
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class DocumentsApiService {
   private readonly rb = inject(RequestBuilder);
 

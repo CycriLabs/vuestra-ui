@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { CollectionDto, CollectionRequestDto } from '@eam-js/backend/api';
 import { RequestBuilder } from '@eam-js/core/http';
 import { IssueRevisionDto, ProjectIssuesApi } from '@eam-js/projects/api';
@@ -9,7 +9,7 @@ export const ISSUE_ACTIVITY_KEYS = {
     ['issueActivity', projectSlug, businessId] as const,
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class IssueRevisionsApiService {
   private readonly rb = inject(RequestBuilder);
 

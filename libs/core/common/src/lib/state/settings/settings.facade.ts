@@ -1,4 +1,4 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Service, computed, signal } from '@angular/core';
 
 export interface SettingsState {
   theme: string;
@@ -8,7 +8,7 @@ export interface SettingsState {
   language: string;
 }
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class SettingsFacade {
   private readonly _theme = signal('');
   private readonly _autoNightMode = signal(false);

@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { createPayload } from '@eam-js/backend/api';
 import { ToastService } from '@eam-js/components/toast';
 import {
@@ -19,7 +19,7 @@ import {
   TimeLogsSummaryApiService,
 } from './time-logs-summary-api.service';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class TimeLogsRepository {
   private readonly toast = inject(ToastService);
   private readonly queryClient = inject(QueryClient);

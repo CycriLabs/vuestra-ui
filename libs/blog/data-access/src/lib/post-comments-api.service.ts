@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
@@ -15,7 +15,7 @@ export const POST_COMMENTS_KEYS = {
   post: (slug: string) => [...POST_COMMENTS_KEYS.all(), slug] as const,
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class PostCommentsApiService {
   private readonly rb = inject(RequestBuilder);
 

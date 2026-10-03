@@ -1,9 +1,9 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { queryOptions } from '@eam-js/core/http';
 import { lastValueFrom } from 'rxjs';
 import { PROPERTIES_KEYS, PropertiesClient } from './properties-client';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class PropertiesRepository {
   private readonly client = inject(PropertiesClient);
 

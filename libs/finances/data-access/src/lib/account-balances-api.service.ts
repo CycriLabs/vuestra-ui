@@ -1,10 +1,10 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { CollectionDto } from '@eam-js/backend/api';
 import { RequestBuilder } from '@eam-js/core/http';
 import { AccountBalancesApi, DataPointDto } from '@eam-js/finances/api';
 import { Observable } from 'rxjs';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class AccountBalancesApiService {
   private readonly rb = inject(RequestBuilder);
 

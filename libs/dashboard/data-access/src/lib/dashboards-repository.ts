@@ -1,5 +1,5 @@
 import { HttpContext } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { CollectionRequestDto, createPayload } from '@eam-js/backend/api';
 import { ToastService } from '@eam-js/components/toast';
 import {
@@ -17,7 +17,7 @@ import {
   DashboardsApiService,
 } from './dashboards-api.service';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class DashboardsRepository {
   private readonly queryClient = inject(QueryClient);
   private readonly toastService = inject(ToastService);

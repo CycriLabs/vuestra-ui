@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import {
   CollectionDto,
   ProcessRequestDto,
@@ -20,7 +20,7 @@ export const TIME_LOGS_KEYS = {
   timeLog: (id: string) => [...TIME_LOGS_KEYS.all(), 'timeLog', id] as const,
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class TimeLogsApiService {
   private readonly rb = inject(RequestBuilder);
 

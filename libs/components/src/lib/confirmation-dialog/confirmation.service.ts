@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { Dialog, DialogContainer } from '../dialog';
 import {
@@ -6,7 +6,7 @@ import {
   ConfirmationDialogData,
 } from './confirmation-dialog';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ConfirmationService {
   private readonly dialog = inject(Dialog);
 

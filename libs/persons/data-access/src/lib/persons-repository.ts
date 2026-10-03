@@ -1,5 +1,5 @@
 import { HttpContext } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { CollectionRequestDto, createPayload } from '@eam-js/backend/api';
 import { ToastService } from '@eam-js/components/toast';
 import { mutationOptions, QueryClient, queryOptions } from '@eam-js/core/http';
@@ -13,7 +13,7 @@ import { PERSONS_KEYS, PersonsClient } from './persons-client';
  */
 const STALE_TIME_MS = milliseconds({ minutes: 5 });
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class PersonsRepository {
   private readonly toast = inject(ToastService);
   private readonly queryClient = inject(QueryClient);

@@ -1,11 +1,11 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { Logger } from '@eam-js/core/logging';
 import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
 import { ApplicationError } from './application-error';
 
 const ERROR_CACHE_SIZE = 10;
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ErrorService {
   private readonly logger = inject(Logger);
   private readonly currentDate = inject(CURRENT_DATE_FACTORY);

@@ -1,5 +1,5 @@
 import { HttpContext } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { createPayload } from '@eam-js/backend/api';
 import { ToastService } from '@eam-js/components/toast';
 import {
@@ -31,7 +31,7 @@ import {
 import { PROJECTS_KEYS, ProjectsApiService } from './projects-api.service';
 import { WORKFLOWS_KEYS, WorkflowsApiService } from './workflows-api.service';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ProjectsRepository {
   private readonly queryClient = inject(QueryClient);
   private readonly toastService = inject(ToastService);

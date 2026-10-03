@@ -5,7 +5,7 @@ import {
   DOCUMENT,
   EnvironmentInjector,
   inject,
-  Injectable,
+  Service,
 } from '@angular/core';
 import { TranslocoService } from '@eam-js/core/i18n';
 import { ToastContainer } from './toast-container';
@@ -13,7 +13,7 @@ import { ToastData, ToastRef, ToastType } from './toast-data';
 import { ToastStack } from './toast-stack';
 import { TOAST_CONFIG } from './toast.providers';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ToastService {
   private readonly translocoService = inject(TranslocoService);
   private readonly toastStack = inject(ToastStack);

@@ -1,5 +1,5 @@
 import { HttpContext } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import {
   CollectionDto,
   CollectionRequestDto,
@@ -23,7 +23,7 @@ export const PROJECT_ISSUES_KEYS = {
     [...PROJECT_ISSUES_KEYS.all(), projectSlug, businessId] as const,
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ProjectIssuesApiService {
   private readonly rb = inject(RequestBuilder);
 

@@ -3,8 +3,8 @@ import {
   computed,
   effect,
   inject,
-  Injectable,
   PLATFORM_ID,
+  Service,
   signal,
   untracked,
 } from '@angular/core';
@@ -19,7 +19,7 @@ export interface AppState {
   theme?: string;
 }
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ConfigService {
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
