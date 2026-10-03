@@ -11,7 +11,10 @@ import {
   DialogImports,
   DialogRef,
 } from '@eam-js/components/dialog';
-import { FormFieldImports } from '@eam-js/components/form-field';
+import {
+  focusFirstInvalidField,
+  FormFieldImports,
+} from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
@@ -198,6 +201,7 @@ export class CreateIssueDialog {
             }
           );
         },
+        onInvalid: focusFirstInvalidField,
       },
     }
   );

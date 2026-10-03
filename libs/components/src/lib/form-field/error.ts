@@ -6,7 +6,7 @@ import { Directive, input } from '@angular/core';
 @Directive({
   selector: 'eamx-error, [eamx-error], [eamxError]',
   host: {
-    class: 'text-destructive block text-sm font-medium',
+    class: 'text-error block text-sm font-medium',
     '[id]': 'id()',
   },
 })

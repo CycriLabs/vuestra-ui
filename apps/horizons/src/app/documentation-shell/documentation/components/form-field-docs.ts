@@ -5,13 +5,12 @@ import {
   form,
   FormField,
   FormRoot,
-  provideSignalFormsConfig,
   required,
 } from '@angular/forms/signals';
-import { NG_STATUS_CLASSES } from '@angular/forms/signals/compat';
 import { Button } from '@eam-js/components/button';
 import {
   EamxError,
+  focusFirstInvalidField,
   Hint,
   Label,
   UIFormField,
@@ -51,12 +50,33 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="validation" title="Validation">
-        <form [formRoot]="form">
+        <p>
+          A field shows its error state once it is invalid and touched, i.e.
+          after it was blurred or the form was submitted. The label and the
+          control turn red and <code>eamx-error</code> replaces
+          <code>eamx-hint</code>. Submitting an invalid form focuses the first
+          invalid control when <code>focusFirstInvalidField</code> is used as
+          <code>onInvalid</code> handler.
+        </p>
+
+        <form class="flex flex-col gap-4" [formRoot]="form">
           <eamx-form-field>
-            <label eamxLabel for="email">Email</label>
+            <label eamxLabel for="validation-name">Name</label>
             <input
               eamx-input
-              id="email"
+              id="validation-name"
+              placeholder="Name"
+              type="text"
+              [formField]="form.name"
+            />
+            <eamx-error>{{ form.name().errors()[0]?.message }}</eamx-error>
+          </eamx-form-field>
+
+          <eamx-form-field>
+            <label eamxLabel for="validation-email">Email</label>
+            <input
+              eamx-input
+              id="validation-email"
               placeholder="Email"
               type="email"
               [formField]="form.email"
@@ -66,9 +86,9 @@ import { DemoComponents } from '../../../../components/demo-components';
             <eamx-error>{{ form.email().errors()[0]?.message }}</eamx-error>
           </eamx-form-field>
 
-          <button eamxButton type="submit" [disabled]="form().invalid()">
-            Submit
-          </button>
+          <div>
+            <button eamxButton type="submit">Submit</button>
+          </div>
 
           @let email = form.email();
           <h3>Field State</h3>
@@ -95,26 +115,21 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
     </demo-container>
   `,
-  providers: [
-    provideSignalFormsConfig({
-      classes: NG_STATUS_CLASSES,
-    }),
-  ],
 })
 export class FormFieldDocs {
-  protected readonly model = signal<{ email: string }>({ email: '' });
+  protected readonly model = signal({ name: '', email: '' });
 
   protected readonly form = form(
     this.model,
     schema => {
-      email(schema.email, { message: 'An email is required' });
-      required(schema.email, { message: 'A valid email is required' });
+      required(schema.name, { message: 'A name is required' });
+      required(schema.email, { message: 'An email is required' });
+      email(schema.email, { message: 'A valid email is required' });
     },
     {
       submission: {
-        action: async f => {
-          return f().errors();
-        },
+        action: async () => undefined,
+        onInvalid: focusFirstInvalidField,
       },
     }
   );

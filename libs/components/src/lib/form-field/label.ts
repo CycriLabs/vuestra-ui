@@ -6,7 +6,8 @@ import { Directive } from '@angular/core';
 @Directive({
   selector: '[eamx-label],[eamxLabel]',
   host: {
-    class: 'text-sm leading-none font-medium select-none',
+    class:
+      'group-data-invalid/form-field:text-error text-sm leading-none font-medium select-none',
   },
 })
 export class Label {}

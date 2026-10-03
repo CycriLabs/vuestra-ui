@@ -1,6 +1,7 @@
 <div
   #combobox="ngCombobox"
   ngCombobox
+  [attr.aria-invalid]="showInvalid() || null"
   [attr.aria-label]="ariaLabel() || placeholder() || null"
   [attr.id]="id() || null"
   [class]="triggerClass()"

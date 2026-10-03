@@ -10,10 +10,13 @@ import { cva } from '../core';
 import { EamxError } from './error';
 import { FormFieldControl } from './form-field-control';
 
-export const formFieldVariants = cva('relative block space-y-2', {
-  variants: {},
-  defaultVariants: {},
-});
+export const formFieldVariants = cva(
+  'group/form-field relative block space-y-2',
+  {
+    variants: {},
+    defaultVariants: {},
+  }
+);
 
 export function getMatFormFieldMissingControlError(): Error {
   return Error('eamx-form-field must contain a FormFieldControl.');
@@ -33,16 +36,9 @@ export function getMatFormFieldMissingControlError(): Error {
       }
     }
   `,
-  styles: [
-    `
-      :host:has(input.ng-invalid.ng-touched) {
-        /* TODO: requires variable for error color */
-        color: red;
-      }
-    `,
-  ],
   host: {
     '[class]': 'computedClass()',
+    '[attr.data-invalid]': 'control()?.errorState() || null',
   },
 })
 export class UIFormField implements AfterContentInit, AfterContentChecked {
@@ -50,10 +46,7 @@ export class UIFormField implements AfterContentInit, AfterContentChecked {
   public readonly errorChildren = contentChildren(EamxError);
 
   protected readonly _hasDisplayedMessage = computed<'error' | 'hint'>(() =>
-    this.errorChildren() &&
-    this.errorChildren().length > 0 &&
-    this.control()?.ngControl?.invalid &&
-    this.control()?.ngControl?.touched
+    this.errorChildren().length > 0 && this.control()?.errorState()
       ? 'error'
       : 'hint'
   );

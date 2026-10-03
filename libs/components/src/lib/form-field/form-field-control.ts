@@ -1,18 +1,28 @@
-import { Directive, inject, signal } from '@angular/core';
-import { AbstractControl, NgControl } from '@angular/forms';
+import { computed, Directive, inject } from '@angular/core';
+import { FORM_FIELD } from '@angular/forms/signals';
 
+/**
+ * Base class for controls that can be placed inside an `eamx-form-field`.
+ *
+ * Reads the field state from the signal forms `[formField]` directive bound
+ * to the same element.
+ */
 @Directive()
 export class FormFieldControl {
   /**
-   * Gets the AbstractControlDirective for this control.
+   * The `[formField]` directive bound to this control, if any.
    */
-  public ngControl: NgControl | AbstractControl | null = inject(NgControl, {
+  public readonly formField = inject(FORM_FIELD, {
     optional: true,
     self: true,
   });
 
   /**
-   * Whether the control is in an error state.
+   * Whether the control is in an error state, i.e. it is invalid and has been
+   * touched (by blurring it or submitting the form).
    */
-  public readonly errorState = signal(false);
+  public readonly errorState = computed(() => {
+    const state = this.formField?.state();
+    return !!state && state.invalid() && state.touched();
+  });
 }

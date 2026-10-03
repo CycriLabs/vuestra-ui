@@ -6,6 +6,7 @@ import {
   model,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
 import type { CollectionDto, CollectionRequestDto } from '@eam-js/backend/api';
@@ -39,6 +40,7 @@ export type DataLoader<T> = (
       [clearable]="showClear()"
       [disabled]="disabled()"
       [filterLocally]="false"
+      [forceInvalid]="errorState()"
       [id]="id()"
       [items]="items()"
       [labelTemplate]="labelDef()?.template"
@@ -75,6 +77,8 @@ export class CollectionSelectComponent<T>
   readonly selectedItems = output<T>();
   readonly touch = output<void>();
 
+  private readonly select = viewChild.required(Select);
+
   protected readonly labelDef = contentChild(SelectLabelDef);
   protected readonly optionDef = contentChild(SelectOptionDef);
 
@@ -84,6 +88,10 @@ export class CollectionSelectComponent<T>
   readonly value = model<T | null>(null);
 
   private loaderSubscription = Subscription.EMPTY;
+
+  focus(options?: FocusOptions) {
+    this.select().focus(options);
+  }
 
   onSearch(searchValue: string) {
     this.items.set([]);

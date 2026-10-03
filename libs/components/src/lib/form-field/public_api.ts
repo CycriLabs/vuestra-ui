@@ -4,6 +4,7 @@ import { Hint } from './hint';
 import { Label } from './label';
 
 export { EamxError } from './error';
+export { focusFirstInvalidField } from './focus-first-invalid-field';
 export { UIFormField } from './form-field';
 export { Hint } from './hint';
 export { Label } from './label';

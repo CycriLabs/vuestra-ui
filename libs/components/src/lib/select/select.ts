@@ -100,6 +100,11 @@ export class Select<T>
   readonly filterLocally = input(true, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
+  /**
+   * Shows the error state regardless of the bound field. Used by wrapping
+   * controls (e.g. `eamx-collection-select`) that own the `[formField]`.
+   */
+  readonly forceInvalid = input(false, { transform: booleanAttribute });
   readonly id = input<string>();
   readonly ariaLabel = input<string>();
   readonly labelTemplate = input<TemplateRef<SelectLabelContext>>();
@@ -135,6 +140,10 @@ export class Select<T>
 
   protected readonly interactive = computed(
     () => !this.disabled() && !this.readonly()
+  );
+
+  protected readonly showInvalid = computed(
+    () => this.errorState() || this.forceInvalid()
   );
 
   protected readonly triggerClass = computed(() => selectTriggerVariants());

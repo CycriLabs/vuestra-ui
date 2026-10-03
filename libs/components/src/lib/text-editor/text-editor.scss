@@ -4,14 +4,14 @@
 .eamx-text-editor {
   display: block;
 
-  &.ng-invalid.ng-touched {
+  &.eamx-text-editor-invalid {
     .ql-container,
     .ql-toolbar {
-      border-color: var(--mat-sys-error);
+      border-color: var(--eamx-error);
     }
 
     .ql-editor.ql-blank::before {
-      color: var(--mat-sys-error);
+      color: var(--eamx-error);
     }
   }
 
