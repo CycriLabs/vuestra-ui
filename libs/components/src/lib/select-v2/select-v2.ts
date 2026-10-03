@@ -1,0 +1,354 @@
+import {
+  Combobox,
+  ComboboxPopup,
+  ComboboxWidget,
+} from '@angular/aria/combobox';
+import { Listbox, Option } from '@angular/aria/listbox';
+import { CdkConnectedOverlay, OverlayModule } from '@angular/cdk/overlay';
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  afterRenderEffect,
+  booleanAttribute,
+  Component,
+  computed,
+  contentChild,
+  ElementRef,
+  inject,
+  Injector,
+  input,
+  model,
+  output,
+  signal,
+  TemplateRef,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { outputFromObservable, toObservable } from '@angular/core/rxjs-interop';
+import { FormValueControl } from '@angular/forms/signals';
+import { debounceTime, defer } from 'rxjs';
+import { FormFieldControl } from '../form-field/form-field-control';
+import { Icon } from '../icon/icon';
+import {
+  SelectV2LabelContext,
+  SelectV2LabelDef,
+  SelectV2OptionContext,
+  SelectV2OptionDef,
+} from './select-v2-templates';
+import {
+  defaultSelectV2Compare,
+  isObject,
+  POPUP_POSITIONS,
+  readProperty,
+  repositionOnGrowth,
+  SCROLL_END_THRESHOLD,
+  SELECT_V2_CLASSES,
+  SelectV2CompareFn,
+  SelectV2ScrollToEndEvent,
+  selectV2TriggerVariants,
+} from './select-v2-utils';
+
+@Component({
+  selector: 'eamx-select-v2',
+  imports: [
+    Combobox,
+    ComboboxPopup,
+    ComboboxWidget,
+    Icon,
+    Listbox,
+    NgTemplateOutlet,
+    Option,
+    OverlayModule,
+  ],
+  templateUrl: './select-v2.html',
+  providers: [{ provide: FormFieldControl, useExisting: SelectV2 }],
+  host: {
+    class: 'block',
+    '[attr.id]': 'null',
+    '[attr.aria-label]': 'null',
+  },
+})
+export class SelectV2<T>
+  extends FormFieldControl
+  implements FormValueControl<T | null>
+{
+  private readonly injector = inject(Injector);
+  private readonly combobox = viewChild.required<Combobox>('combobox');
+  private readonly searchInput =
+    viewChild<ElementRef<HTMLInputElement>>('searchInput');
+  private readonly listbox = viewChild<Listbox<unknown>>('listbox');
+  private readonly overlay = viewChild(CdkConnectedOverlay);
+
+  /** Remembers selected items so labels survive when `items` changes. */
+  private readonly selectionCache = signal<unknown[]>([]);
+  /** Item count for which `scrollToEnd` was already emitted. */
+  private lastScrollToEndSize = -1;
+
+  readonly items = input<unknown[]>([]);
+  readonly bindLabel = input('');
+  readonly bindValue = input('');
+  readonly compareWith = input<SelectV2CompareFn>(defaultSelectV2Compare);
+  readonly placeholder = input('');
+  readonly searchPlaceholder = input('Search…');
+  readonly notFoundText = input('No results found');
+  readonly loadingText = input('Loading…');
+  readonly multiple = input(false, { transform: booleanAttribute });
+  /** Show a search field in the popup. When `false`, the list supports type-ahead instead. */
+  readonly searchable = input(true, { transform: booleanAttribute });
+  readonly clearable = input(true, { transform: booleanAttribute });
+  readonly loading = input(false, { transform: booleanAttribute });
+  /** Filter `items` client-side by their label while searching. */
+  readonly filterLocally = input(true, { transform: booleanAttribute });
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly readonly = input(false, { transform: booleanAttribute });
+  readonly id = input<string>();
+  readonly ariaLabel = input<string>();
+  readonly labelTemplate = input<TemplateRef<SelectV2LabelContext>>();
+  readonly optionsTemplate = input<TemplateRef<SelectV2OptionContext>>();
+
+  readonly value = model<T | null>(null);
+  readonly expanded = model(false);
+
+  readonly touch = output<void>();
+  readonly scrollToEnd = output<SelectV2ScrollToEndEvent>();
+  /** Emits the selected item (or items when `multiple`) after user changes. */
+  readonly selectedItems = output<unknown>();
+
+  protected readonly query = signal('');
+  private readonly searchTerm = signal('');
+
+  /** Debounced search term, emitted while typing and when the popup opens empty. */
+  readonly search = outputFromObservable(
+    defer(() =>
+      toObservable(this.searchTerm, { injector: this.injector })
+    ).pipe(debounceTime(200))
+  );
+
+  private readonly labelDef = contentChild(SelectV2LabelDef);
+  private readonly optionDef = contentChild(SelectV2OptionDef);
+
+  protected readonly activeLabelTemplate = computed(
+    () => this.labelTemplate() ?? this.labelDef()?.template
+  );
+  protected readonly activeOptionTemplate = computed(
+    () => this.optionsTemplate() ?? this.optionDef()?.template
+  );
+
+  protected readonly interactive = computed(
+    () => !this.disabled() && !this.readonly()
+  );
+
+  protected readonly triggerClass = computed(() => selectV2TriggerVariants());
+  protected readonly popupClass = SELECT_V2_CLASSES.popup;
+  protected readonly popupPositions = POPUP_POSITIONS;
+  protected readonly listboxClass = SELECT_V2_CLASSES.listbox;
+  protected readonly optionClass = SELECT_V2_CLASSES.option;
+
+  /** The current value normalized to a list. */
+  private readonly values = computed<unknown[]>(() => {
+    const value = this.value();
+    if (value === null || value === undefined) {
+      return [];
+    }
+    return this.multiple() && Array.isArray(value) ? value : [value];
+  });
+
+  /** The items that represent the current value (used for display). */
+  protected readonly displayItems = computed(() =>
+    this.values().map(value => this.findItem(value) ?? value)
+  );
+
+  protected readonly filteredItems = computed(() => {
+    const items = this.items() ?? [];
+    const query = this.query().trim().toLowerCase();
+    if (!query || !this.filterLocally()) {
+      return items;
+    }
+    return items.filter(item =>
+      this.labelOf(item).toLowerCase().includes(query)
+    );
+  });
+
+  private readonly renderedKeys = computed(() =>
+    this.filteredItems().map(item => this.keyOf(item))
+  );
+
+  /**
+   * Keys of the selected options that are currently rendered. The listbox
+   * drops values without a matching option, so selections hidden by the
+   * search query (or not loaded yet) must not be handed to it.
+   */
+  protected readonly listboxValue = computed(() =>
+    this.values().flatMap(value => {
+      const key = this.renderedKeys().find(k => this.compareWith()(k, value));
+      return key === undefined ? [] : [key];
+    })
+  );
+
+  constructor() {
+    super();
+
+    afterRenderEffect(() => {
+      if (this.expanded()) {
+        untracked(() => {
+          if (this.items().length === 0) {
+            this.searchTerm.set('');
+          }
+          setTimeout(() => this.searchInput()?.nativeElement.focus());
+        });
+      }
+    });
+
+    // Popup content renders after attach; re-measure so it can flip above.
+    afterRenderEffect(onCleanup => {
+      const overlayRef = this.overlay()?.overlayRef;
+      if (this.expanded() && overlayRef) {
+        onCleanup(repositionOnGrowth(overlayRef));
+      }
+    });
+
+    // Bring the selected option into view when the popup opens.
+    afterRenderEffect(() => {
+      const listbox = this.listbox();
+      if (this.expanded() && listbox) {
+        untracked(() => listbox.scrollActiveItemIntoView({ block: 'nearest' }));
+      }
+    });
+  }
+
+  labelOf(item: unknown): string {
+    const label = readProperty(item, this.bindLabel());
+    if (label !== undefined && label !== null && !isObject(label)) {
+      return String(label);
+    }
+    if (isObject(item) && !this.bindLabel()) {
+      return String(item['name'] ?? item['label'] ?? '');
+    }
+    return item === null || item === undefined ? '' : String(item);
+  }
+
+  keyOf(item: unknown): unknown {
+    return readProperty(item, this.bindValue());
+  }
+
+  focus(options?: FocusOptions) {
+    this.combobox().element.focus(options);
+  }
+
+  close(refocus = false) {
+    if (!this.expanded()) {
+      return;
+    }
+    this.expanded.set(false);
+    this.touch.emit();
+    if (this.query()) {
+      this.query.set('');
+      this.searchTerm.set('');
+    }
+    if (refocus) {
+      this.focus();
+    }
+  }
+
+  protected optionContext(item: unknown, index: number): SelectV2OptionContext {
+    return { $implicit: item, item, index, search: this.query() };
+  }
+
+  protected onQueryInput() {
+    this.searchTerm.set(this.query());
+    this.lastScrollToEndSize = -1;
+  }
+
+  protected onTriggerFocusout(event: FocusEvent) {
+    if (!this.expanded() && !event.relatedTarget) {
+      this.touch.emit();
+    }
+  }
+
+  protected onBackspace() {
+    if (this.multiple() && this.interactive() && !this.expanded()) {
+      const items = this.displayItems();
+      if (items.length > 0) {
+        this.removeItem(items[items.length - 1]);
+      }
+    }
+  }
+
+  protected onListboxChange(keys: unknown[]) {
+    const compare = this.compareWith();
+    const previous = this.listboxValue();
+    const has = (list: unknown[], key: unknown) =>
+      list.some(k => compare(k, key));
+    if (
+      keys.length === previous.length &&
+      keys.every(key => has(previous, key))
+    ) {
+      return;
+    }
+
+    if (!this.multiple()) {
+      // Explicit single selection toggles; re-picking the current option keeps it.
+      if (keys.length > 0) {
+        this.commit(keys.slice(-1));
+      }
+      this.close(true);
+      return;
+    }
+
+    // Keep selections that are not rendered and preserve the selection order.
+    const rendered = this.renderedKeys();
+    const kept = this.values().filter(
+      value => !has(rendered, value) || has(keys, value)
+    );
+    const added = keys.filter(key => !has(kept, key));
+    this.commit([...kept, ...added]);
+  }
+
+  protected onListScroll(event: Event) {
+    const element = event.target as HTMLElement;
+    const size = this.items().length;
+    const atEnd =
+      element.scrollTop + element.clientHeight >=
+      element.scrollHeight - SCROLL_END_THRESHOLD;
+    if (atEnd && size !== this.lastScrollToEndSize) {
+      this.lastScrollToEndSize = size;
+      this.scrollToEnd.emit({ itemSize: size, searchValue: this.query() });
+    }
+  }
+
+  protected removeItem(item: unknown, event?: Event) {
+    event?.stopPropagation();
+    const key = this.keyOf(item);
+    this.commit(this.values().filter(value => !this.compareWith()(key, value)));
+  }
+
+  protected clear(event: Event) {
+    event.stopPropagation();
+    this.commit([]);
+    this.touch.emit();
+  }
+
+  /** Writes listbox keys back into `value` and notifies listeners. */
+  private commit(keys: unknown[]) {
+    const items = keys.map(key => this.itemForKey(key));
+    this.selectionCache.set(items);
+
+    const values = this.bindValue() ? keys : items;
+    const next = this.multiple() ? values : (values[0] ?? null);
+    this.value.set(next as T | null);
+    this.selectedItems.emit(this.multiple() ? items : (items[0] ?? null));
+  }
+
+  private itemForKey(key: unknown): unknown {
+    const matches = (item: unknown) =>
+      this.compareWith()(this.keyOf(item), key);
+    return (
+      this.items()?.find(matches) ?? this.selectionCache().find(matches) ?? key
+    );
+  }
+
+  private findItem(value: unknown): unknown {
+    const matches = (item: unknown) =>
+      this.compareWith()(this.keyOf(item), value);
+    return this.items()?.find(matches) ?? this.selectionCache().find(matches);
+  }
+}

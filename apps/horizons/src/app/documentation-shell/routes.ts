@@ -211,6 +211,15 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'select',
+    loadComponent: () =>
+      import('./documentation/components/select-docs').then(m => m.SelectDocs),
+    title: 'Select',
+    data: {
+      description: 'Searchable single and multi select built on Angular Aria.',
+    },
+  },
+  {
     path: 'side-panel',
     loadComponent: () =>
       import('./documentation/components/side-panel-docs').then(
