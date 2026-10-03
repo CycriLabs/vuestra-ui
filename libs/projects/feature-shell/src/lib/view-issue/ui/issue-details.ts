@@ -12,8 +12,13 @@ import {
   IssueType,
   IssueTypeMapping,
   UpdateIssueDto,
+  WorkflowDto,
 } from '@eam-js/projects/api';
-import { IssuePriorityPicker, IssueTypePicker } from '@eam-js/projects/shared';
+import {
+  IssuePriorityPicker,
+  IssueStatePicker,
+  IssueTypePicker,
+} from '@eam-js/projects/shared';
 
 @Component({
   selector: 'issue-details',
@@ -25,6 +30,7 @@ import { IssuePriorityPicker, IssueTypePicker } from '@eam-js/projects/shared';
     InteractiveEditor,
     IssuePriorityPicker,
     IssueTypePicker,
+    IssueStatePicker,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
@@ -50,7 +56,12 @@ import { IssuePriorityPicker, IssueTypePicker } from '@eam-js/projects/shared';
             </eamx-attribute>
 
             <eamx-attribute [key]="t('state')">
-              <span>{{ issue().workflowState?.name }}</span>
+              <issue-state-picker
+                [state]="issue().workflowState"
+                [stateId]="issue().workflowStateId"
+                [workflow]="workflow()"
+                (selected)="onStateUpdate($event)"
+              />
             </eamx-attribute>
 
             <eamx-attribute [key]="t('title')">
@@ -69,6 +80,7 @@ import { IssuePriorityPicker, IssueTypePicker } from '@eam-js/projects/shared';
 })
 export class IssueDetails {
   readonly issue = input.required<IssueDto>();
+  readonly workflow = input<WorkflowDto>();
 
   readonly update = output<UpdateIssueDto>();
 
@@ -84,5 +96,9 @@ export class IssueDetails {
 
   onTypeUpdate(type: IssueType) {
     this.update.emit({ type });
+  }
+
+  onStateUpdate(workflowStateId: string) {
+    this.update.emit({ workflowStateId });
   }
 }

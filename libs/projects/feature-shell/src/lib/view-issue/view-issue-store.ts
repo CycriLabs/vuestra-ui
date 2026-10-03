@@ -28,6 +28,7 @@ import {
   IssuesApiService,
   PROJECT_ISSUES_KEYS,
   ProjectIssuesApiService,
+  ProjectsRepository,
 } from '@eam-js/projects/data-access';
 import { TimeLogsRepository } from '@eam-js/time-logs/data-access';
 import { injectParams } from '@eam-js/utilities/inject';
@@ -47,6 +48,7 @@ export class ViewIssueStore {
   private readonly issueRevisionsApiService = inject(IssueRevisionsApiService);
   private readonly issueCommentsApiService = inject(IssueCommentsApiService);
   private readonly timeLogsRepository = inject(TimeLogsRepository);
+  private readonly projectsRepository = inject(ProjectsRepository);
 
   private readonly projectSlug = injectParams<string>(PATH_PARAM_PROJECT_SLUG, {
     required: true,
@@ -78,6 +80,14 @@ export class ViewIssueStore {
       lastValueFrom(this.issuesApiService.readOne(this.parentId()!)),
     enabled: !!this.parentId(),
   }));
+
+  private readonly workflowId = computed(
+    () => this.issueQuery.data()?.project?.workflowId
+  );
+
+  readonly workflowQuery = injectQuery(() =>
+    this.projectsRepository.workflow(this.workflowId()!)
+  );
 
   readonly issueChildrenQuery = injectQuery(() => ({
     queryKey: ISSUES_KEYS.children(this.id()!, {}),
