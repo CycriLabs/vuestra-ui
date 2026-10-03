@@ -6,8 +6,10 @@ import {
   contentChild,
   contentChildren,
 } from '@angular/core';
+import { TranslocoPipe } from '@eam-js/core/i18n';
 import { cva } from '../core';
 import { EamxError } from './error';
+import { errorTranslation } from './error-message';
 import { FormFieldControl } from './form-field-control';
 
 export const formFieldVariants = cva(
@@ -24,12 +26,20 @@ export function getMatFormFieldMissingControlError(): Error {
 
 @Component({
   selector: 'eamx-form-field',
+  imports: [EamxError, TranslocoPipe],
   template: `
     <ng-content />
 
     @switch (_hasDisplayedMessage()) {
       @case ('error') {
         <ng-content select="eamx-error" />
+      }
+      @case ('generic-error') {
+        @if (firstError()?.message; as message) {
+          <eamx-error>{{ message }}</eamx-error>
+        } @else if (errorMessage(); as message) {
+          <eamx-error>{{ message.key | transloco: message.params }}</eamx-error>
+        }
       }
       @default {
         <ng-content select="eamx-hint" />
@@ -45,11 +55,27 @@ export class UIFormField implements AfterContentInit, AfterContentChecked {
   public readonly control = contentChild(FormFieldControl);
   public readonly errorChildren = contentChildren(EamxError);
 
-  protected readonly _hasDisplayedMessage = computed<'error' | 'hint'>(() =>
-    this.errorChildren().length > 0 && this.control()?.errorState()
-      ? 'error'
-      : 'hint'
+  /**
+   * The first validation error of the control. Shown with its own `message`,
+   * or with a generic translated message, unless an `eamx-error` is projected.
+   */
+  protected readonly firstError = computed(
+    () => this.control()?.formField?.state().errors()[0]
   );
+
+  protected readonly errorMessage = computed(() => {
+    const error = this.firstError();
+    return error ? errorTranslation(error) : undefined;
+  });
+
+  protected readonly _hasDisplayedMessage = computed<
+    'error' | 'generic-error' | 'hint'
+  >(() => {
+    if (!this.control()?.errorState()) {
+      return 'hint';
+    }
+    return this.errorChildren().length > 0 ? 'error' : 'generic-error';
+  });
 
   protected readonly computedClass = computed(() => formFieldVariants());
 

@@ -83,5 +83,18 @@
   "issueRelationships": {
     "blocks": "blockiert",
     "blockedBy": "wird blockiert von"
+  },
+  "formErrors": {
+    "required": "Dieses Feld ist erforderlich.",
+    "min": "Bitte geben Sie einen Wert von mindestens {{min}} ein.",
+    "max": "Bitte geben Sie einen Wert von höchstens {{max}} ein.",
+    "minDate": "Bitte geben Sie ein Datum am oder nach dem {{minDate}} ein.",
+    "maxDate": "Bitte geben Sie ein Datum am oder vor dem {{maxDate}} ein.",
+    "minLength": "Bitte geben Sie mindestens {{minLength}} Zeichen ein.",
+    "maxLength": "Bitte geben Sie höchstens {{maxLength}} Zeichen ein.",
+    "pattern": "Bitte geben Sie einen Wert im erwarteten Format ein.",
+    "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "parse": "Bitte geben Sie einen gültigen Wert ein.",
+    "invalid": "Bitte geben Sie einen gültigen Wert ein."
   }
 }

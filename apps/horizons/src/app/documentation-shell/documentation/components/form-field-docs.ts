@@ -9,7 +9,6 @@ import {
 } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import {
-  EamxError,
   focusFirstInvalidField,
   Hint,
   Label,
@@ -25,7 +24,6 @@ import { DemoComponents } from '../../../../components/demo-components';
     FormRoot,
     DemoComponents,
     Button,
-    EamxError,
     Hint,
     Input,
     Label,
@@ -53,9 +51,13 @@ import { DemoComponents } from '../../../../components/demo-components';
         <p>
           A field shows its error state once it is invalid and touched, i.e.
           after it was blurred or the form was submitted. The label and the
-          control turn red and <code>eamx-error</code> replaces
-          <code>eamx-hint</code>. Submitting an invalid form focuses the first
-          invalid control when <code>focusFirstInvalidField</code> is used as
+          control turn red and the first error replaces
+          <code>eamx-hint</code>. The error's <code>message</code> is shown if
+          the validator sets one, otherwise a generic translated message
+          (<code>formErrors.&lt;kind&gt;</code>). A projected
+          <code>eamx-error</code> overrides both. Submitting an invalid form
+          focuses the first invalid control when
+          <code>focusFirstInvalidField</code> is used as
           <code>onInvalid</code> handler.
         </p>
 
@@ -69,7 +71,6 @@ import { DemoComponents } from '../../../../components/demo-components';
               type="text"
               [formField]="form.name"
             />
-            <eamx-error>{{ form.name().errors()[0]?.message }}</eamx-error>
           </eamx-form-field>
 
           <eamx-form-field>
@@ -82,8 +83,6 @@ import { DemoComponents } from '../../../../components/demo-components';
               [formField]="form.email"
             />
             <eamx-hint>We'll never share your email.</eamx-hint>
-
-            <eamx-error>{{ form.email().errors()[0]?.message }}</eamx-error>
           </eamx-form-field>
 
           <div>

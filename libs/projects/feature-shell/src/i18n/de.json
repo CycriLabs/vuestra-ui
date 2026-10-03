@@ -37,7 +37,6 @@
     "dialogTitle": "Neues Projekt erstellen",
     "title": "Titel",
     "titleHint": "Geben Sie den Projekttitel ein",
-    "titleError": "Bitte geben Sie einen gültigen Projekttitel ein.",
     "pattern": "Aufgabenschlüssel",
     "type": "Projektart",
     "description": "Beschreiben Sie das Projekt...",

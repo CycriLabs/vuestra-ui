@@ -37,7 +37,6 @@
     "dialogTitle": "Create New Project",
     "title": "Title",
     "titleHint": "Enter the project title",
-    "titleError": "Please enter a valid project title.",
     "pattern": "Issue Pattern",
     "type": "Project Type",
     "description": "Describe the project...",

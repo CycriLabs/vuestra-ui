@@ -83,5 +83,18 @@
   "issueRelationships": {
     "blocks": "blocks",
     "blockedBy": "is blocked by"
+  },
+  "formErrors": {
+    "required": "This field is required.",
+    "min": "Please enter a value of at least {{min}}.",
+    "max": "Please enter a value of at most {{max}}.",
+    "minDate": "Please enter a date on or after {{minDate}}.",
+    "maxDate": "Please enter a date on or before {{maxDate}}.",
+    "minLength": "Please enter at least {{minLength}} characters.",
+    "maxLength": "Please enter at most {{maxLength}} characters.",
+    "pattern": "Please enter a value in the expected format.",
+    "email": "Please enter a valid email address.",
+    "parse": "Please enter a valid value.",
+    "invalid": "Please enter a valid value."
   }
 }

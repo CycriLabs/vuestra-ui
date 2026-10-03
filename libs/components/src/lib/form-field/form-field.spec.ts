@@ -1,6 +1,13 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { form, FormField, FormRoot, required } from '@angular/forms/signals';
+import {
+  form,
+  FormField,
+  FormRoot,
+  minLength,
+  required,
+} from '@angular/forms/signals';
+import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { Input } from '../input/input';
 import { Select } from '../select/select';
 import { focusFirstInvalidField } from './focus-first-invalid-field';
@@ -23,6 +30,11 @@ import { FormFieldImports } from './public_api';
         <eamx-error>Error</eamx-error>
       </eamx-form-field>
 
+      <eamx-form-field id="code-field">
+        <label eamxLabel for="code">Code</label>
+        <input eamxInput id="code" [formField]="form.code" />
+      </eamx-form-field>
+
       <button type="submit">Submit</button>
     </form>
   `,
@@ -30,13 +42,15 @@ import { FormFieldImports } from './public_api';
 class TestHostComponent {
   readonly types = ['A', 'B'];
   // Declared in reverse DOM order to verify focus follows the DOM.
-  readonly model = signal({ title: '', type: null as string | null });
+  readonly model = signal({ title: '', type: null as string | null, code: '' });
   readonly submitted = signal(false);
   readonly form = form(
     this.model,
     schemaPath => {
       required(schemaPath.title);
       required(schemaPath.type);
+      required(schemaPath.code, { message: 'Code is missing' });
+      minLength(schemaPath.code, 3);
     },
     {
       submission: {
@@ -57,6 +71,22 @@ describe('UIFormField with signal forms', () => {
     element.querySelector(selector) as T;
 
   beforeEach(async () => {
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: {
+            en: {
+              formErrors: {
+                required: 'Required',
+                minLength: 'At least {{minLength}} characters',
+              },
+            },
+          },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+          preloadLangs: true,
+        }),
+      ],
+    });
     fixture = TestBed.createComponent(TestHostComponent);
     element = fixture.nativeElement;
     document.body.appendChild(element);
@@ -103,5 +133,40 @@ describe('UIFormField with signal forms', () => {
 
     expect(query('#title-field').hasAttribute('data-invalid')).toBe(false);
     expect(query('#title').hasAttribute('aria-invalid')).toBe(false);
+  });
+
+  it('shows a projected eamx-error instead of the generic message', async () => {
+    query('#title').dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+
+    expect(query('#title-field eamx-error').textContent?.trim()).toBe('Error');
+  });
+
+  it('shows a generic translated message without a projected eamx-error', async () => {
+    query<HTMLButtonElement>('button[type="submit"]').click();
+    await fixture.whenStable();
+
+    expect(query('#type-field eamx-error').textContent?.trim()).toBe(
+      'Required'
+    );
+  });
+
+  it('prefers the message of the validation error', async () => {
+    query('#code').dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+
+    expect(query('#code-field eamx-error').textContent?.trim()).toBe(
+      'Code is missing'
+    );
+  });
+
+  it('interpolates the error params into the generic message', async () => {
+    fixture.componentInstance.model.update(m => ({ ...m, code: 'ab' }));
+    query('#code').dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+
+    expect(query('#code-field eamx-error').textContent?.trim()).toBe(
+      'At least 3 characters'
+    );
   });
 });

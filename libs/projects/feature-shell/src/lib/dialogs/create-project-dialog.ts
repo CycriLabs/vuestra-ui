@@ -2,7 +2,10 @@ import { Component, inject, Signal, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import { DialogImports, DialogRef } from '@eam-js/components/dialog';
-import { FormFieldImports } from '@eam-js/components/form-field';
+import {
+  focusFirstInvalidField,
+  FormFieldImports,
+} from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
@@ -50,18 +53,20 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
 
           <eamx-form-field class="w-full">
             <label eamxLabel for="title">{{ t('title') }}</label>
-            <input eamxInput type="text" [formField]="form.project.title" />
-            @if (form.project.title().invalid()) {
-              <eamx-error>{{ t('titleError') }}</eamx-error>
-            } @else {
-              <eamx-hint> {{ t('titleHint') }} </eamx-hint>
-            }
+            <input
+              eamxInput
+              id="title"
+              type="text"
+              [formField]="form.project.title"
+            />
+            <eamx-hint>{{ t('titleHint') }}</eamx-hint>
           </eamx-form-field>
 
           <eamx-form-field class="w-full">
             <label eamxLabel for="pattern">{{ t('pattern') }}</label>
             <input
               eamxInput
+              id="pattern"
               type="text"
               [formField]="form.identifierDefinition.pattern"
             />
@@ -79,7 +84,7 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
           </eamx-form-field>
 
           <eamx-text-editor
-            formControlName="description"
+            [formField]="form.project.description"
             [placeholder]="t('description')"
           />
         </div>
@@ -152,6 +157,7 @@ export class CreateProjectDialog {
             }
           );
         },
+        onInvalid: focusFirstInvalidField,
       },
     }
   );
