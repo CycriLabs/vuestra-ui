@@ -13,6 +13,7 @@ import {
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideToast } from '@eam-js/components/toast';
 import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
+import { provideL10n } from '@eam-js/core/l10n';
 import { provideLogging } from '@eam-js/core/logging';
 import { enUS } from '@eam-js/core/time';
 import { appRoutes } from './app.routes';
@@ -33,6 +34,7 @@ export const appConfig: ApplicationConfig = {
       },
       loader: I18nLoader,
     }),
+    provideL10n({ defaultLocale: 'en-US' }),
     provideRouter(
       appRoutes,
       withInMemoryScrolling({

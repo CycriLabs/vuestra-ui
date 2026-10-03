@@ -18,6 +18,7 @@ export default defineConfig({
       'libs/core/environment-config/vite.config.mts',
       'libs/core/http/vite.config.mts',
       'libs/core/i18n/vite.config.mts',
+      'libs/core/l10n/vite.config.mts',
       'libs/core/logging/vite.config.mts',
       'libs/core/logging/testing/vite.config.mts',
       'libs/core/time/vite.config.mts',

@@ -1,0 +1,16 @@
+{
+  "name": "core-l10n",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core/l10n/src",
+  "prefix": "",
+  "projectType": "library",
+  "tags": ["type:lib", "scope:core"],
+  "targets": {
+    "test": {
+      "executor": "@nx/vitest:test"
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

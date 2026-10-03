@@ -1,10 +1,11 @@
 import { Component, input, output, signal } from '@angular/core';
+import { TranslocoDecimalPipe } from '@eam-js/core/l10n';
 import { ClickOutside } from '../click-outside';
 import { Input } from '../input';
 
 @Component({
   selector: 'eamx-interactive-input',
-  imports: [ClickOutside, Input],
+  imports: [ClickOutside, Input, TranslocoDecimalPipe],
   template: `
     @if (selectMode()) {
       <input
@@ -24,7 +25,14 @@ import { Input } from '../input';
         (keydown.enter)="triggerSelectMode()"
         (keydown.space)="triggerSelectMode()"
       >
-        {{ value() ?? '-' }}
+        @let currentValue = value();
+        @if (currentValue === undefined || currentValue === null) {
+          -
+        } @else if (type() === 'number') {
+          {{ currentValue | translocoDecimal }}
+        } @else {
+          {{ currentValue }}
+        }
       </span>
     }
   `,

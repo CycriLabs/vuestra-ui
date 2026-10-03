@@ -1,13 +1,21 @@
-import { DatePipe } from '@angular/common';
 import { Component, input } from '@angular/core';
+import { DateFormatOptions, TranslocoDatePipe } from '@eam-js/core/l10n';
 
 @Component({
   selector: 'eamx-date-time',
-  imports: [DatePipe],
-  template: `{{ date() | date: format() }}`,
+  imports: [TranslocoDatePipe],
+  template: `
+    @let value = date();
+    @if (value || value === 0) {
+      {{ value | translocoDate: options() }}
+    }
+  `,
   host: { class: 'block' },
 })
 export class DateTimeDisplayComponent {
   readonly date = input<Date | string | number | null | undefined>('');
-  readonly format = input<string>('yyyy-MM-dd HH:mm:ss');
+  readonly options = input<DateFormatOptions>({
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
 }

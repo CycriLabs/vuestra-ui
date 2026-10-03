@@ -21,6 +21,7 @@ import {
 } from '@eam-js/core/environment-config';
 import { provideHttp, provideHttpErrorMappers } from '@eam-js/core/http';
 import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
+import { provideL10n } from '@eam-js/core/l10n';
 import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
 import { enUS } from '@eam-js/core/time';
 import { appRoutes } from './app.routes';
@@ -67,6 +68,10 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
         prodMode: !isDevMode(),
       },
       loader: I18nLoader,
+    }),
+    provideL10n({
+      langToLocaleMapping: { en: 'en-US', de: 'de-DE' },
+      defaultLocale: 'en-US',
     }),
     provideToast(),
     provideRouter(appRoutes),

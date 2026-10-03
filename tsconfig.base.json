@@ -47,6 +47,7 @@
       "@eam-js/core/http": ["./libs/core/http/src/index.ts"],
       "@eam-js/core/http/testing": ["./libs/core/http/testing/src/index.ts"],
       "@eam-js/core/i18n": ["./libs/core/i18n/src/index.ts"],
+      "@eam-js/core/l10n": ["./libs/core/l10n/src/index.ts"],
       "@eam-js/core/logging": ["./libs/core/logging/src/index.ts"],
       "@eam-js/core/logging/testing": [
         "./libs/core/logging/testing/src/index.ts"

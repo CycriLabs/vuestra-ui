@@ -79,6 +79,7 @@
         "libs/core/environment-config/**/*",
         "libs/core/http/**/*",
         "libs/core/i18n/**/*",
+        "libs/core/l10n/**/*",
         "libs/core/logging/**/*",
         "libs/core/time/**/*",
         "libs/dashboard/api/**/*",

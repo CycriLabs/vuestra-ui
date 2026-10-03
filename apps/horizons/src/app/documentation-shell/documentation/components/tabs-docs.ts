@@ -1,10 +1,10 @@
-import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { TabImports } from '@eam-js/components/tabs';
+import { TranslocoDatePipe } from '@eam-js/core/l10n';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [DatePipe, DemoComponents, TabImports],
+  imports: [DemoComponents, TabImports, TranslocoDatePipe],
   template: `
     <demo-container>
       <demo-title>Tabs Component</demo-title>
@@ -71,17 +71,29 @@ import { DemoComponents } from '../../../../components/demo-components';
         <eamx-tab-group selectedTab="first">
           <eamx-tab label="First" value="first">
             <ng-template ngTabContent>
-              Content 1 - Loaded: {{ getTimeLoaded(1) | date: 'medium' }}
+              Content 1 - Loaded:
+              {{
+                getTimeLoaded(1)
+                  | translocoDate: { dateStyle: 'medium', timeStyle: 'medium' }
+              }}
             </ng-template>
           </eamx-tab>
           <eamx-tab label="Second" value="second">
             <ng-template ngTabContent>
-              Content 2 - Loaded: {{ getTimeLoaded(2) | date: 'medium' }}
+              Content 2 - Loaded:
+              {{
+                getTimeLoaded(2)
+                  | translocoDate: { dateStyle: 'medium', timeStyle: 'medium' }
+              }}
             </ng-template>
           </eamx-tab>
           <eamx-tab label="Third" value="third">
             <ng-template ngTabContent>
-              Content 3 - Loaded: {{ getTimeLoaded(3) | date: 'medium' }}
+              Content 3 - Loaded:
+              {{
+                getTimeLoaded(3)
+                  | translocoDate: { dateStyle: 'medium', timeStyle: 'medium' }
+              }}
             </ng-template>
           </eamx-tab>
         </eamx-tab-group>

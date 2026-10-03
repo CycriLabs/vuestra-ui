@@ -14,6 +14,7 @@ import {
   MatDatepicker,
   MatDatepickerModule,
 } from '@angular/material/datepicker';
+import { DateFormatOptions } from '@eam-js/core/l10n';
 import { DateTimeDisplayComponent } from '../date-time-display';
 
 @Component({
@@ -27,7 +28,7 @@ import { DateTimeDisplayComponent } from '../date-time-display';
         (click)="openPicker()"
       >
         @if (date()) {
-          <eamx-date-time [date]="date()" [format]="format()" />
+          <eamx-date-time [date]="date()" [options]="options()" />
         } @else {
           <span class="eamx-text-muted">{{ placeholder() }}</span>
         }
@@ -47,7 +48,7 @@ import { DateTimeDisplayComponent } from '../date-time-display';
 })
 export class InteractiveDatepicker {
   readonly date = input<Date | string | number | null | undefined>();
-  readonly format = input<string>('yyyy-MM-dd');
+  readonly options = input<DateFormatOptions>({ dateStyle: 'medium' });
   readonly placeholder = input<string>('Select date');
 
   readonly dateChange = output<Date | null>();

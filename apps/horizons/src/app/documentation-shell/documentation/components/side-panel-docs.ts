@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import {
@@ -6,6 +5,7 @@ import {
   SidePanelHeadless,
   SidePanelPosition,
 } from '@eam-js/components/side-panel';
+import { TranslocoDatePipe } from '@eam-js/core/l10n';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface SidePanelOptions {
@@ -15,10 +15,12 @@ interface SidePanelOptions {
 
 @Component({
   selector: 'dummy-side-panel-content',
-  imports: [DatePipe],
+  imports: [TranslocoDatePipe],
   template: `
     <p>Demo Side Panel Content</p>
-    <time>{{ time | date: 'long' }}</time>
+    <time>{{
+      time | translocoDate: { dateStyle: 'long', timeStyle: 'long' }
+    }}</time>
   `,
 })
 export class DummySidePanelContent {

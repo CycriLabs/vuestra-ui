@@ -17,8 +17,8 @@ import {
       @switch (definition().type) {
         @case ('date') {
           <eamx-date-time
-            format="yyyy-MM-dd"
             [date]="asString(value()?.value ?? null)"
+            [options]="{ dateStyle: 'medium' }"
           />
         }
         @case ('checkbox') {

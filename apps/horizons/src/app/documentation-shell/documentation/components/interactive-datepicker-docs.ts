@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { InteractiveDatepicker } from '@eam-js/components/interactive-datepicker';
+import { DateFormatOptions } from '@eam-js/core/l10n';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
@@ -27,24 +28,30 @@ import { DemoComponents } from '../../../../components/demo-components';
 
       <demo-section id="custom-format" title="Custom Format">
         <p class="mb-2">
-          Customize the date format using the <code>format</code> input:
+          Customize the date format using the <code>options</code> input. The
+          date is formatted according to the active locale:
         </p>
         <eamx-interactive-datepicker
           [date]="customDate()"
-          [format]="optionsModel().format"
+          [options]="customOptions()"
           (dateChange)="onCustomDateChange($event)"
         />
 
         <ng-template demo-controls>
           <form>
             <label>
-              Format:
-              <select [formField]="optionsForm.format">
-                <option value="yyyy-MM-dd">yyyy-MM-dd</option>
-                <option value="MM/dd/yyyy">MM/dd/yyyy</option>
-                <option value="dd.MM.yyyy">dd.MM.yyyy</option>
-                <option value="MMMM d, yyyy">MMMM d, yyyy</option>
-                <option value="yyyy-MM-dd HH:mm">yyyy-MM-dd HH:mm</option>
+              Date style:
+              <select [formField]="optionsForm.dateStyle">
+                <option value="short">short</option>
+                <option value="medium">medium</option>
+                <option value="long">long</option>
+                <option value="full">full</option>
+              </select>
+            </label>
+            <label>
+              Time style:
+              <select [formField]="optionsForm.timeStyle">
+                <option value="none">none</option>
                 <option value="short">short</option>
                 <option value="medium">medium</option>
                 <option value="long">long</option>
@@ -58,8 +65,8 @@ import { DemoComponents } from '../../../../components/demo-components';
       <demo-section id="placeholder" title="Placeholder">
         <p class="mb-2">Show a placeholder when no date is selected:</p>
         <eamx-interactive-datepicker
+          placeholder="Click to select a date"
           [date]="nullDate()"
-          [placeholder]="'Click to select a date'"
           (dateChange)="onNullDateChange($event)"
         />
         <p class="mt-2 text-sm text-gray-600">
@@ -71,7 +78,7 @@ import { DemoComponents } from '../../../../components/demo-components';
         <p class="mb-2">
           The component also accepts string or number date values:
         </p>
-        <eamx-interactive-datepicker [date]="stringDate" [format]="'medium'" />
+        <eamx-interactive-datepicker [date]="stringDate" />
       </demo-section>
 
       <api-docs>
@@ -82,8 +89,9 @@ import { DemoComponents } from '../../../../components/demo-components';
             date value to display
           </li>
           <li>
-            <code>format</code>: string - The date format string (default:
-            'yyyy-MM-dd')
+            <code>options</code>: DateFormatOptions - Locale-aware format
+            options (default: <code>{{ defaultOptionsLabel }}</code
+            >)
           </li>
           <li>
             <code>placeholder</code>: string - Placeholder text when date is
@@ -111,10 +119,20 @@ import { DemoComponents } from '../../../../components/demo-components';
   `,
 })
 export class InteractiveDatepickerDocs {
-  protected readonly optionsModel = signal({
-    format: 'yyyy-MM-dd',
+  protected readonly defaultOptionsLabel = "{ dateStyle: 'medium' }";
+
+  protected readonly optionsModel = signal<{
+    dateStyle: NonNullable<DateFormatOptions['dateStyle']>;
+    timeStyle: NonNullable<DateFormatOptions['timeStyle']> | 'none';
+  }>({
+    dateStyle: 'medium',
+    timeStyle: 'none',
   });
   protected readonly optionsForm = form(this.optionsModel);
+  protected readonly customOptions = computed<DateFormatOptions>(() => {
+    const { dateStyle, timeStyle } = this.optionsModel();
+    return timeStyle === 'none' ? { dateStyle } : { dateStyle, timeStyle };
+  });
 
   protected readonly basicDate = signal<Date | null>(new Date());
   protected readonly customDate = signal<Date | null>(new Date());
