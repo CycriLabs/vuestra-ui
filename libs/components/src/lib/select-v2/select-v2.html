@@ -1,0 +1,229 @@
+<div
+  #combobox="ngCombobox"
+  ngCombobox
+  [attr.aria-label]="ariaLabel() || placeholder() || null"
+  [attr.id]="id() || null"
+  [class]="triggerClass()"
+  [disabled]="disabled()"
+  [readonly]="readonly()"
+  [(expanded)]="expanded"
+  (focusout)="onTriggerFocusout($event)"
+  (keydown.backspace)="onBackspace()"
+>
+  <div class="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+    @for (item of displayItems(); track $index) { @if (multiple()) {
+    <span
+      class="bg-muted text-foreground inline-flex max-w-full items-center gap-1 rounded-sm py-0.5 pr-1 pl-2 text-xs font-medium"
+    >
+      <span class="truncate">
+        <ng-container
+          [ngTemplateOutlet]="activeLabelTemplate() ?? defaultLabel"
+          [ngTemplateOutletContext]="{ $implicit: item, item }"
+        />
+      </span>
+      @if (interactive()) {
+      <button
+        class="text-on-muted hover:text-foreground inline-flex cursor-pointer rounded-sm"
+        tabindex="-1"
+        type="button"
+        [attr.aria-label]="'Remove ' + labelOf(item)"
+        (click)="removeItem(item, $event)"
+      >
+        <eamx-icon size="xs">close</eamx-icon>
+      </button>
+      }
+    </span>
+    } @else {
+    <span class="truncate">
+      <ng-container
+        [ngTemplateOutlet]="activeLabelTemplate() ?? defaultLabel"
+        [ngTemplateOutletContext]="{ $implicit: item, item }"
+      />
+    </span>
+    } } @empty {
+    <span class="text-on-muted truncate">{{ placeholder() }}</span>
+    }
+  </div>
+
+  @if (clearable() && interactive() && displayItems().length > 0) {
+  <button
+    aria-label="Clear"
+    class="text-on-muted hover:text-foreground inline-flex shrink-0 cursor-pointer rounded-sm"
+    tabindex="-1"
+    type="button"
+    (click)="clear($event)"
+  >
+    <eamx-icon size="s">close</eamx-icon>
+  </button>
+  }
+  <eamx-icon
+    aria-hidden="true"
+    class="text-on-muted shrink-0 transition-transform"
+    size="s"
+    [class.rotate-180]="expanded()"
+  >
+    expand_more
+  </eamx-icon>
+</div>
+
+<ng-template
+  [cdkConnectedOverlay]="{
+    origin: combobox.element,
+    usePopover: 'inline',
+    matchWidth: true,
+    positions: popupPositions,
+    viewportMargin: 8,
+  }"
+  [cdkConnectedOverlayDisableClose]="true"
+  [cdkConnectedOverlayOpen]="expanded()"
+  (detach)="close()"
+  (overlayOutsideClick)="close()"
+>
+  @if (searchable()) {
+  <!-- Searchable: a dialog with an inner search combobox controlling the listbox. -->
+  <ng-template ngComboboxPopup popupType="dialog" [combobox]="combobox">
+    <div
+      ngComboboxWidget
+      role="dialog"
+      [attr.aria-label]="ariaLabel() || placeholder() || null"
+      [class]="popupClass"
+    >
+      <div class="flex items-center gap-2 border-b px-3">
+        <eamx-icon aria-hidden="true" class="text-on-muted" size="s">
+          search
+        </eamx-icon>
+        <input
+          #searchCombobox="ngCombobox"
+          #searchInput
+          alwaysExpanded
+          aria-label="Search"
+          autocomplete="off"
+          class="placeholder:text-on-muted h-9 w-full min-w-0 bg-transparent text-base outline-none md:text-sm"
+          ngCombobox
+          [placeholder]="searchPlaceholder()"
+          [(value)]="query"
+          (input)="onQueryInput()"
+          (keydown.escape)="close(true)"
+          (keydown.tab)="close()"
+        />
+      </div>
+
+      <ng-template ngComboboxPopup [combobox]="searchCombobox">
+        <div
+          #listbox="ngListbox"
+          focusMode="activedescendant"
+          ngComboboxWidget
+          ngListbox
+          selectionMode="explicit"
+          tabindex="-1"
+          [activeDescendant]="listbox.activeDescendant()"
+          [class]="listboxClass"
+          [multi]="multiple()"
+          [value]="listboxValue()"
+          (mousedown)="$event.preventDefault()"
+          (scroll)="onListScroll($event)"
+          (valueChange)="onListboxChange($event)"
+        >
+          @for (item of filteredItems(); track $index) {
+          <div
+            #option="ngOption"
+            ngOption
+            [class]="optionClass"
+            [label]="labelOf(item)"
+            [value]="keyOf(item)"
+          >
+            <ng-container
+              [ngTemplateOutlet]="optionContent"
+              [ngTemplateOutletContext]="{
+                $implicit: item,
+                index: $index,
+                selected: option.selected(),
+              }"
+            />
+          </div>
+          }
+        </div>
+      </ng-template>
+
+      <ng-container [ngTemplateOutlet]="status" />
+    </div>
+  </ng-template>
+  } @else {
+  <!-- Non-searchable: the trigger keeps focus and relays keys to the listbox. -->
+  <ng-template ngComboboxPopup [combobox]="combobox">
+    <div [class]="popupClass">
+      <div
+        #listbox="ngListbox"
+        focusMode="activedescendant"
+        ngComboboxWidget
+        ngListbox
+        selectionMode="explicit"
+        tabindex="-1"
+        [activeDescendant]="listbox.activeDescendant()"
+        [attr.aria-label]="ariaLabel() || placeholder() || null"
+        [class]="listboxClass"
+        [multi]="multiple()"
+        [value]="listboxValue()"
+        (mousedown)="$event.preventDefault()"
+        (scroll)="onListScroll($event)"
+        (valueChange)="onListboxChange($event)"
+      >
+        @for (item of filteredItems(); track $index) {
+        <div
+          #option="ngOption"
+          ngOption
+          [class]="optionClass"
+          [label]="labelOf(item)"
+          [value]="keyOf(item)"
+        >
+          <ng-container
+            [ngTemplateOutlet]="optionContent"
+            [ngTemplateOutletContext]="{
+              $implicit: item,
+              index: $index,
+              selected: option.selected(),
+            }"
+          />
+        </div>
+        }
+      </div>
+
+      <ng-container [ngTemplateOutlet]="status" />
+    </div>
+  </ng-template>
+  }
+</ng-template>
+
+<!-- Shared by both popup variants; aria directives stay inline above because
+     they resolve their parent listbox/popup through DI at declaration site. -->
+<ng-template #optionContent let-index="index" let-item let-selected="selected">
+  <span class="min-w-0 flex-1 truncate">
+    <ng-container
+      [ngTemplateOutlet]="activeOptionTemplate() ?? defaultOption"
+      [ngTemplateOutletContext]="optionContext(item, index)"
+    />
+  </span>
+  <eamx-icon
+    aria-hidden="true"
+    class="text-primary shrink-0"
+    size="s"
+    [class.invisible]="!selected"
+  >
+    check
+  </eamx-icon>
+</ng-template>
+
+<ng-template #status>
+  @if (loading()) {
+  <div class="text-on-muted px-3 py-2 text-sm" role="status">
+    {{ loadingText() }}
+  </div>
+  } @else if (filteredItems().length === 0) {
+  <div class="text-on-muted px-3 py-2 text-sm" role="status">
+    {{ notFoundText() }}
+  </div>
+  }
+</ng-template>
+
+<ng-template #defaultLabel let-item>{{ labelOf(item) }}</ng-template>
+<ng-template #defaultOption let-item>{{ labelOf(item) }}</ng-template>
