@@ -14,7 +14,7 @@ import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideToast } from '@eam-js/components/toast';
 import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
 import { provideLogging } from '@eam-js/core/logging';
-import { enUS } from 'date-fns/locale/en-US';
+import { enUS } from '@eam-js/core/time';
 import { appRoutes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
