@@ -1,10 +1,17 @@
 import { Component } from '@angular/core';
-import { TabImports } from '@eam-js/components/tabs';
+import { IsActiveMatchOptions, RouterLink } from '@angular/router';
+import { TabImports, TabNavImports } from '@eam-js/components/tabs';
 import { TranslocoDatePipe } from '@eam-js/core/l10n';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [DemoComponents, TabImports, TranslocoDatePipe],
+  imports: [
+    DemoComponents,
+    RouterLink,
+    TabImports,
+    TabNavImports,
+    TranslocoDatePipe,
+  ],
   template: `
     <demo-container>
       <demo-title>Tabs Component</demo-title>
@@ -106,10 +113,40 @@ import { DemoComponents } from '../../../../components/demo-components';
           <eamx-tab disabled label="Third" value="third"> Content 3 </eamx-tab>
         </eamx-tab-group>
       </demo-section>
+
+      <demo-section id="tab-nav-bar" title="Tab Nav Bar">
+        <p>
+          Use <code>nav[eamx-tab-nav-bar]</code> with
+          <code>a[eamxTabLink]</code> when each tab is its own route. Render the
+          content with a <code>&lt;router-outlet /&gt;</code>. The active link
+          gets <code>aria-current="page"</code>.
+        </p>
+
+        <nav aria-label="Demo" eamx-tab-nav-bar>
+          @for (link of navLinks; track link) {
+            <a
+              eamxTabLink
+              routerLink="."
+              [queryParams]="{ navTab: link }"
+              [routerLinkActiveOptions]="navLinkActiveOptions"
+            >
+              {{ link }}
+            </a>
+          }
+          <a disabled eamxTabLink routerLink=".">Disabled</a>
+        </nav>
+      </demo-section>
     </demo-container>
   `,
 })
 export class TabsDocs {
+  protected readonly navLinks = ['first', 'second', 'third'];
+  protected readonly navLinkActiveOptions: IsActiveMatchOptions = {
+    paths: 'exact',
+    queryParams: 'subset',
+    matrixParams: 'ignored',
+    fragment: 'ignored',
+  };
   protected readonly tabLoadTimes: Date[] = [];
 
   getTimeLoaded(index: number) {
