@@ -7,7 +7,3 @@ export { milliseconds } from 'date-fns/milliseconds';
 export { parse } from 'date-fns/parse';
 export { startOfMonth } from 'date-fns/startOfMonth';
 export { startOfQuarter } from 'date-fns/startOfQuarter';
-export {
-  CURRENT_DATE_FACTORY,
-  type DateFactory,
-} from './lib/current-date.providers';

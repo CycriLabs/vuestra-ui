@@ -1,6 +1,13 @@
 import { TestBed } from '@angular/core/testing';
-import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
-import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  afterAll,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest';
 import { Logger } from './logger';
 import { LoggingLevel } from './logging-level';
 import { provideLogging } from './logging.providers';
@@ -17,12 +24,11 @@ describe('ConsoleLogTarget', () => {
   });
 
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(Date.UTC(2000, 1, 1, 12, 35)));
+
     TestBed.configureTestingModule({
       providers: [
-        {
-          provide: CURRENT_DATE_FACTORY,
-          useFactory: () => () => new Date(Date.UTC(2000, 1, 1, 12, 35)),
-        },
         provideLogging({
           level: LoggingLevel.DEBUG,
           details: true,
@@ -35,6 +41,7 @@ describe('ConsoleLogTarget', () => {
 
   afterEach(() => {
     consoleMock.mockClear();
+    vi.useRealTimers();
   });
 
   it('should not log empty messages', () => {

@@ -1,6 +1,5 @@
 import { Service, effect, inject } from '@angular/core';
 import { TranslocoService } from '@eam-js/core/i18n';
-import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
 import { ConfigService } from '../../theming';
 import { StyleManager } from '../../theming/style-manager.service';
@@ -15,7 +14,6 @@ export class SettingsInitializer {
   private readonly configService = inject(ConfigService);
   private readonly styleManager = inject(StyleManager);
   private readonly transloco = inject(TranslocoService);
-  private readonly currentDateFactory = inject(CURRENT_DATE_FACTORY);
 
   constructor() {
     effect(() =>
@@ -51,7 +49,7 @@ export class SettingsInitializer {
   }
 
   private isNightHour(): boolean {
-    const hour = this.currentDateFactory().getHours();
+    const hour = new Date().getHours();
     return hour >= 21 || hour <= 7;
   }
 }

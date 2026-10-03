@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { provideLoggerTesting } from '@eam-js/core/logging/testing';
-import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
 import { ErrorService } from './error.service';
 
 const CURRENT_DATE = new Date(2000, 1, 1, 12, 35);
@@ -9,14 +8,11 @@ describe('ErrorService', () => {
   let errorService: ErrorService;
 
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(CURRENT_DATE);
+
     TestBed.configureTestingModule({
-      providers: [
-        {
-          provide: CURRENT_DATE_FACTORY,
-          useFactory: () => () => CURRENT_DATE,
-        },
-        provideLoggerTesting(),
-      ],
+      providers: [provideLoggerTesting()],
       // Here we do not want to rethrow errors to have correct counter
       // otherwise, Angular testing module will rethrow them and fail the tests
       // with two errors: original and rethrown
@@ -27,6 +23,10 @@ describe('ErrorService', () => {
 
     // Clear any errors from initialization
     errorService.clearAll();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it('should set collect errors', () => {

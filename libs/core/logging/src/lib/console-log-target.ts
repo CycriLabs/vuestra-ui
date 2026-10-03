@@ -1,6 +1,5 @@
 /* eslint-disable no-console */
-import { inject, Injectable } from '@angular/core';
-import { CURRENT_DATE_FACTORY } from '@eam-js/core/time';
+import { Injectable } from '@angular/core';
 import { LogTarget } from './log-target';
 import { LoggingLevel } from './logging-level';
 
@@ -19,8 +18,6 @@ function getColor(level: LoggingLevel): string {
 
 @Injectable()
 export class ConsoleLogTarget implements LogTarget {
-  private readonly currentDateFactory = inject(CURRENT_DATE_FACTORY);
-
   log(level: LoggingLevel, message: unknown, additional: unknown[] = []): void {
     if (typeof message === 'object') {
       try {
@@ -41,6 +38,6 @@ export class ConsoleLogTarget implements LogTarget {
   }
 
   private createTimestamp() {
-    return this.currentDateFactory().toISOString();
+    return new Date().toISOString();
   }
 }
