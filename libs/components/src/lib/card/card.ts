@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  Directive,
-  input,
-} from '@angular/core';
+import { Component, Directive, input } from '@angular/core';
 import { cva, type VariantProps } from '../core';
 
 export const cardVariants = cva(
@@ -19,7 +14,6 @@ export type CardVariants = VariantProps<typeof cardVariants>;
   selector: 'eamx-card',
   imports: [],
   template: ` <ng-content /> `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class:
       'bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm',
@@ -51,7 +45,6 @@ export class CardSubtitle {}
     </div>
     <ng-content />
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex items-center px-6 gap-1.5' },
 })
 export class CardHeader {}

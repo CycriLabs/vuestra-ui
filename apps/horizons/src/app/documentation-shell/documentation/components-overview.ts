@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { Component, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Label, UIFormField } from '@eam-js/components/form-field';
 import { Input } from '@eam-js/components/input';
@@ -57,7 +57,6 @@ import { componentRoutes } from '../routes';
       </div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ComponentsOverview {
   protected readonly searchTerm = linkedQueryParam<string>('search', {

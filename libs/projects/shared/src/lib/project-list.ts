@@ -1,7 +1,6 @@
 import { ActiveDescendantKeyManager } from '@angular/cdk/a11y';
 import {
   afterNextRender,
-  ChangeDetectionStrategy,
   Component,
   effect,
   inject,
@@ -154,7 +153,6 @@ export const RIGHT_ARROW = 39;
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectList {
   readonly projects = input.required<CollectionDto<ProjectDto>>();

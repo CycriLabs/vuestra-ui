@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { InteractiveEditor } from '@eam-js/components/text-editor';
 
 @Component({
@@ -15,7 +10,6 @@ import { InteractiveEditor } from '@eam-js/components/text-editor';
       (edited)="onUpdate($event)"
     />
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectDescription {
   readonly description = input.required<string>();

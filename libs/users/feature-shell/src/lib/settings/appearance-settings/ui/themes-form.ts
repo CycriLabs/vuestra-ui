@@ -1,10 +1,4 @@
-import {
-  booleanAttribute,
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { booleanAttribute, Component, input, output } from '@angular/core';
 import { Divider } from '@eam-js/components/divider';
 import { Label } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
@@ -65,7 +59,6 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
       </div>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemesForm {
   readonly theme = input<string | undefined>();

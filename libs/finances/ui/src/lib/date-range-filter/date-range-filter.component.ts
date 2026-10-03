@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  effect,
-  input,
-} from '@angular/core';
+import { Component, effect, input } from '@angular/core';
 import { outputFromObservable } from '@angular/core/rxjs-interop';
 import {
   FormControl,
@@ -27,7 +22,6 @@ import { filter, map } from 'rxjs';
     <mat-datepicker-toggle matIconSuffix [for]="picker" />
     <mat-date-range-picker #picker />
   </mat-form-field>`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideDateFnsAdapter()],
 })
 export class DateRangeFilterComponent {

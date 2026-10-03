@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
@@ -127,7 +127,6 @@ import { ViewIssueStore } from './view-issue-store';
       }
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ViewIssueStore],
   host: {
     '(document:keydown.d)': 'onDeleteIssue($event)',

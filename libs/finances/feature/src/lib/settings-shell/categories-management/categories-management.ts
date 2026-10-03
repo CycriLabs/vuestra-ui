@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  effect,
-  inject,
-} from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { MatMenuModule } from '@angular/material/menu';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
@@ -143,7 +138,6 @@ import {
       }
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [CategoriesStore],
 })
 export class CategoriesManagement {

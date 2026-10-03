@@ -1,6 +1,5 @@
 import { DatePipe } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   input,
@@ -57,7 +56,6 @@ import { Icon } from '../icon';
       <p data-testid="errors-empty">There were no errors recently.</p>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'flex flex-col gap-3',
     ['data-testid']: 'error-details',

@@ -1,10 +1,4 @@
-import {
-  booleanAttribute,
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { booleanAttribute, Component, input, output } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { Icon } from '@eam-js/components/icon';
@@ -64,7 +58,6 @@ import { TransactionListSkeleton } from './transaction-list-skeleton';
       />
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TransactionList {
   readonly transactions = input.required<TransactionDto[]>();

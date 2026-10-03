@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-  signal,
-} from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { ClickOutside } from '../click-outside';
 import { Input } from '../input';
 
@@ -34,7 +28,6 @@ import { Input } from '../input';
       </span>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InteractiveInput {
   readonly type = input<'text' | 'number' | 'password'>('text');

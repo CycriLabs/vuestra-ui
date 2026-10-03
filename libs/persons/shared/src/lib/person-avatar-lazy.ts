@@ -1,10 +1,4 @@
-import {
-  booleanAttribute,
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  input,
-} from '@angular/core';
+import { booleanAttribute, Component, inject, input } from '@angular/core';
 import { ApiErrorAvatar } from '@eam-js/components/notification';
 import { PopoverModule } from '@eam-js/components/popover';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
@@ -24,7 +18,7 @@ import { PersonCard } from './person-card';
   ],
   template: `
     @if (personQuery.isLoading()) {
-      <div class="flex gap-2 items-center">
+      <div class="flex items-center gap-2">
         <eamx-skeleton size="2rem" type="circle" />
 
         @if (showInfo()) {
@@ -53,7 +47,6 @@ import { PersonCard } from './person-card';
       </ng-template>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PersonAvatarLazy {
   readonly personId = input.required<string>();

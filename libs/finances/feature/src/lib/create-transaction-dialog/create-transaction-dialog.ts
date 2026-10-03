@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -181,7 +176,6 @@ export interface CreateTransactionDialogData {
       </div>
     </form>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideDateFnsAdapter()],
 })
 export class CreateTransactionDialog {

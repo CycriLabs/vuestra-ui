@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   ViewEncapsulation,
   booleanAttribute,
@@ -88,7 +87,6 @@ import { NavigationNode } from '../models';
   `,
   styleUrls: ['nav-menu-item.scss'],
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-nav-item', '[class.expanded]': 'isLevel1Expanded()' },
 })
 export class NavMenuItem {

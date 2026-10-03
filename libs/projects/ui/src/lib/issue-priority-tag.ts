@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Badge, BadgeType } from '@eam-js/components/badge';
 import { translate } from '@eam-js/core/i18n';
 import { IssuePriority, IssuePriorityMapping } from '@eam-js/projects/api';
@@ -19,7 +14,6 @@ const BADGE_TYPE_MAP: Record<IssuePriority, BadgeType> = {
   selector: 'issue-priority-tag',
   imports: [Badge],
   template: ` <eamx-badge [label]="label()" [type]="type()" />`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssuePriorityTag {
   readonly priority = input.required<IssuePriority>();

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { Divider } from '@eam-js/components/divider';
 import { AppearanceSettingsDemo } from './demos/appearance-settings-demo';
 import { EmptyAvatarGroupDemo } from './demos/empty-avatar-group-demo';
@@ -34,6 +34,5 @@ import { ItemDemo } from './demos/item-demo';
       </div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExamplesView {}

@@ -1,6 +1,5 @@
 import {
   booleanAttribute,
-  ChangeDetectionStrategy,
   Component,
   computed,
   contentChildren,
@@ -35,7 +34,6 @@ export const radioGroupVariants = cva('flex flex-col gap-3', {
       <ng-content />
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RadioGroup<T> implements FormValueControl<T | null> {
   readonly orientation = input<'vertical' | 'horizontal'>('vertical');

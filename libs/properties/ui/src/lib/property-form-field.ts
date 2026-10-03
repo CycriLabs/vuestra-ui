@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
 import { Checkbox } from '@eam-js/components/checkbox';
 import { Input } from '@eam-js/components/input';
@@ -132,7 +127,6 @@ import {
       </span>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-1.5' },
 })
 export class PropertyFormField {

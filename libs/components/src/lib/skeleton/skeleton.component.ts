@@ -1,11 +1,5 @@
 import { NgClass } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  booleanAttribute,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, booleanAttribute, computed, input } from '@angular/core';
 
 export type SkeletonTypes =
   | 'text'
@@ -31,7 +25,6 @@ export type SkeletonAnimations = 'wave' | 'none';
   imports: [NgClass],
   template: `<div [ngClass]="classes()" [style]="style()"></div>`,
   styleUrls: [`./skeleton.component.scss`],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkeletonComponent {
   readonly type = input<SkeletonTypes>('rect');

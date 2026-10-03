@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Badge } from '@eam-js/components/badge';
 import { AccountDto } from '@eam-js/finances/api';
 import { AccountStatusPipe } from './account-status.pipe';
@@ -14,7 +9,6 @@ import { AccountStatusPipe } from './account-status.pipe';
   template: `
     <eamx-badge [label]="account().status | accountStatus" [type]="type()" />
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountStatus {
   readonly account = input.required<AccountDto>();

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CategoryDto } from '@eam-js/finances/api';
 import { DateRangeFilterComponent } from '@eam-js/finances/ui';
 import { TransactionCategorySelector } from '../../transaction-category-selector';
@@ -8,7 +8,7 @@ import { TransactionsStore } from './transactions.store';
   selector: 'transactions-filter-panel',
   imports: [DateRangeFilterComponent, TransactionCategorySelector],
   template: `
-    <div class="flex flex-col h-full">
+    <div class="flex h-full flex-col">
       <transaction-category-selector
         formControlName="category"
         (selectionChanged)="onCategorySelect($event)"
@@ -21,7 +21,6 @@ import { TransactionsStore } from './transactions.store';
       />
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TransactionsFilterPanel {
   private readonly store = inject(TransactionsStore);

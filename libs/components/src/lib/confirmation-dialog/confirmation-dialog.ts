@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { Button } from '../button';
 import { DIALOG_DATA, DialogImports, DialogRef } from '../dialog';
@@ -30,7 +30,6 @@ export interface ConfirmationDialogData {
       </div>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConfirmationDialog {
   private readonly dialogRef = inject(DialogRef);

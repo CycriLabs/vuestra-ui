@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { FieldTree } from '@angular/forms/signals';
 import {
   PropertyDefinition,
@@ -35,7 +35,6 @@ import { PropertyFormField } from './property-form-field';
       <span class="text-muted-foreground text-sm">No properties defined.</span>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-4' },
 })
 export class PropertyForm {

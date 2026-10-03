@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { Divider } from '@eam-js/components/divider';
@@ -20,7 +20,6 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
       <div [innerHTML]="post().content"></div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostCard {
   readonly post = input.required<PostDto>();

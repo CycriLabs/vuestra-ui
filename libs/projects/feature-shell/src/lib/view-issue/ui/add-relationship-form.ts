@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  output,
-  signal,
-} from '@angular/core';
+import { Component, inject, output, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import {
@@ -86,7 +80,6 @@ export interface UiBtxRequest<T> {
       </form>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AddRelationshipForm {
   readonly executeAdd = output<UiBtxRequest<CreateIssueRelationshipDto>>();

@@ -1,6 +1,5 @@
 import { DatePipe } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   inject,
@@ -26,7 +25,6 @@ import { ChartService } from './chart.service';
     ChartZoomComponent,
   ],
   templateUrl: './chart.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ChartService],
   host: {
     class: 'user-select-none',

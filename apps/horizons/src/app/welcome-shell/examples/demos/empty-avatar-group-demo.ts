@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { Avatar } from '@eam-js/components/avatar';
 import { AvatarGroup } from '@eam-js/components/avatar-group';
 import { Button } from '@eam-js/components/button';
@@ -40,6 +40,5 @@ import { Icon } from '@eam-js/components/icon';
       </div>
     </eamx-empty-state>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EmptyAvatarGroupDemo {}

@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Avatar } from '@eam-js/components/avatar';
 import { Badge } from '@eam-js/components/badge';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
@@ -65,7 +60,6 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
       </div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TransactionListItem {
   readonly transaction = input.required<TransactionDto>();

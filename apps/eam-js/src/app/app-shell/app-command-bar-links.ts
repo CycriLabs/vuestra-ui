@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -73,7 +73,6 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
       </div>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'w-full overflow-hidden overflow-y-auto' },
 })
 export class AppCommandBarLinks {}

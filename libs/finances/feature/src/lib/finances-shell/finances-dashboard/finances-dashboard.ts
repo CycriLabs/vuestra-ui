@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ChatResponseDto } from '@eam-js/finances/api';
 import { AccountingAiApiService } from '@eam-js/finances/data-access';
 import { lastValueFrom } from 'rxjs';
@@ -23,7 +23,6 @@ export class AiNexusCommandService implements AiCommandService {
   selector: 'finances-dashboard',
   imports: [AiCommandField],
   template: ` <ai-command-field [placeholder]="'Enter your command'" /> `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [{ provide: AI_COMMAND_SERVICE, useClass: AiNexusCommandService }],
 })
 export class FinancesDashboard {}

@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   inject,
@@ -58,7 +57,6 @@ export const radioGroupOptionInputVariants = cva(
     </label>
   `,
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RadioButton {
   readonly value = input.required<string>();

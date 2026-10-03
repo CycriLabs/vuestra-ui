@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import { ToastRef, ToastService, ToastType } from '@eam-js/components/toast';
@@ -148,7 +143,6 @@ interface ToastOptions {
       </api-docs>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ToastDocs {
   private readonly toastService = inject(ToastService);

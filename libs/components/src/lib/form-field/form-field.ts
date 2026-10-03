@@ -1,7 +1,6 @@
 import {
   AfterContentChecked,
   AfterContentInit,
-  ChangeDetectionStrategy,
   Component,
   computed,
   contentChild,
@@ -42,7 +41,6 @@ export function getMatFormFieldMissingControlError(): Error {
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class]': 'computedClass()',
   },

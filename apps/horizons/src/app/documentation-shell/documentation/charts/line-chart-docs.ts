@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  signal,
-} from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { DemoComponents } from '../../../../components/demo-components';
@@ -89,7 +84,6 @@ interface LineChartOptions {
       </demo-section>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LineChartDocs {
   protected readonly optionsModel = signal<LineChartOptions>({

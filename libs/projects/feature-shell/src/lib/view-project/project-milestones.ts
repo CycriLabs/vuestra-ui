@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { Divider } from '@eam-js/components/divider';
@@ -88,7 +88,6 @@ import { ViewProjectStore } from './view-project-store';
       }
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectMilestones {
   private readonly repository = inject(ProjectsRepository);

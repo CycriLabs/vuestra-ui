@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { CollectionDto } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import { Divider } from '@eam-js/components/divider';
@@ -53,7 +48,6 @@ import { ProjectIssue } from './project-issue';
       }
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'flex flex-col gap-2',
   },

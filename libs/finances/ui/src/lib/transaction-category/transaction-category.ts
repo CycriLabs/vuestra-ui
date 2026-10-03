@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Badge } from '@eam-js/components/badge';
 import { translateObjectSignal } from '@eam-js/core/i18n';
 import { CategoryDto } from '@eam-js/finances/api';
@@ -18,7 +13,6 @@ import { CategoryDto } from '@eam-js/finances/api';
       [prependIcon]="icon()"
     />
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TransactionCategory {
   readonly category = input<CategoryDto | null>();

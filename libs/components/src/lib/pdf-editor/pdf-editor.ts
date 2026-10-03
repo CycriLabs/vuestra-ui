@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   effect,
   ElementRef,
@@ -22,7 +21,6 @@ import { getDocument, GlobalWorkerOptions, PDFDocumentProxy } from 'pdfjs-dist';
     </div>
 
     <canvas #pdf></canvas>`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PDFEditor {
   readonly src = input.required<SafeUrl>();

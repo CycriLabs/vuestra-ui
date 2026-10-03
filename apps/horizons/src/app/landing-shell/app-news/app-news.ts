@@ -1,10 +1,4 @@
-import {
-  afterNextRender,
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal,
-} from '@angular/core';
+import { afterNextRender, Component, inject, signal } from '@angular/core';
 import { Icon } from '@eam-js/components/icon';
 import News from '../../../../public/data/news.json';
 import { NEWS_ACTIVE } from '../news-provider';
@@ -36,7 +30,6 @@ const STORAGE_KEY = 'horizons';
       </div>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppNews {
   protected readonly newsActive = inject(NEWS_ACTIVE);

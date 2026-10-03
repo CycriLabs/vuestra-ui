@@ -2,7 +2,6 @@ import { TabContent } from '@angular/aria/tabs';
 import { TemplatePortal } from '@angular/cdk/portal';
 import {
   booleanAttribute,
-  ChangeDetectionStrategy,
   Component,
   contentChild,
   inject,
@@ -23,7 +22,6 @@ import {
       <ng-content />
     </ng-template>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UITab implements OnInit {
   readonly label = input.required<string>();

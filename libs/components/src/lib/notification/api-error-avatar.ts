@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { Avatar } from '../avatar';
 import { PopoverModule } from '../popover';
 import { ApiErrorBase } from './api-error-base';
@@ -38,6 +38,5 @@ import { NotificationBox } from './notification-box';
       </ng-template>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ApiErrorAvatar extends ApiErrorBase {}

@@ -41,7 +41,6 @@
 import { NgClass } from '@angular/common';
 import {
   booleanAttribute,
-  ChangeDetectionStrategy,
   Component,
   computed,
   input,
@@ -312,7 +311,6 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'eamx-empty-state block w-full',
     role: 'region',

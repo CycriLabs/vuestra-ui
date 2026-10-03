@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   inject,
@@ -60,7 +59,6 @@ import { first, switchMap } from 'rxjs';
       </div>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarUploadDialog {
   private readonly sanitizer = inject(DomSanitizer);

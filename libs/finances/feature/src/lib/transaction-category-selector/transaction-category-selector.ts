@@ -1,6 +1,5 @@
 import {
   booleanAttribute,
-  ChangeDetectionStrategy,
   Component,
   inject,
   input,
@@ -55,7 +54,6 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
       <transaction-category [category]="item" />
     </ng-template>
   </eamx-collection-select>`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TransactionCategorySelector implements FormValueControl<
   CategoryDto[]

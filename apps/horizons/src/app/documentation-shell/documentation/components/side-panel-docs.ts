@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import {
   SidePanel,
@@ -20,7 +20,6 @@ interface SidePanelOptions {
     <p>Demo Side Panel Content</p>
     <time>{{ time | date: 'long' }}</time>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DummySidePanelContent {
   protected readonly time = new Date();
@@ -104,7 +103,6 @@ export class DummySidePanelContent {
       </ng-template>
     </eamx-side-panel>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SidePanelDocs {
   readonly optionsModel = signal<SidePanelOptions>({

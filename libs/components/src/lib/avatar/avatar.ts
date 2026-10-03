@@ -1,11 +1,5 @@
 import { NgClass, NgStyle } from '@angular/common';
-import {
-  booleanAttribute,
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { booleanAttribute, Component, computed, input } from '@angular/core';
 import { Icon } from '../icon';
 
 export type AvatarShape = 'square' | 'circle';
@@ -75,7 +69,6 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-block eamx-avatar' },
 })
 export class Avatar {

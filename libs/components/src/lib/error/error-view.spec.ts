@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
@@ -13,7 +13,6 @@ import { ErrorView } from './error-view';
   template: `<eamx-error-view />
 
     <button id="throw-error" (click)="addError()">Add Error</button> `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class TestHostComponent {
   counter = 0;

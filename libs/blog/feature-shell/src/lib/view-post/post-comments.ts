@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommentItemList, CreateComment } from '@eam-js/comments/shared';
 import { CardImports } from '@eam-js/components/card';
 import { Divider } from '@eam-js/components/divider';
@@ -41,7 +41,6 @@ import { PostStore } from './view-post-store';
       </eamx-card-content>
     </eamx-card>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostComments {
   private readonly store = inject(PostStore);

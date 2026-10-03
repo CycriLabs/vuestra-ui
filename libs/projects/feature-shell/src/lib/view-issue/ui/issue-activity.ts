@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommentItemList, CreateComment } from '@eam-js/comments/shared';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { NotificationBox } from '@eam-js/components/notification';
@@ -118,7 +118,6 @@ import { ViewIssueStore } from '../view-issue-store';
       </eamx-tab-group>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueActivity {
   private readonly store = inject(ViewIssueStore);

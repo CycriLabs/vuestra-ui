@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-} from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AppNews } from './app-news/app-news';
 import { AppTopBar } from './app-top-bar/app-top-bar';
@@ -18,7 +13,6 @@ import { NEWS_ACTIVE } from './news-provider';
 
     <router-outlet />
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class]': 'computedClass()',
   },

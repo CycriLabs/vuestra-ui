@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  ViewEncapsulation,
-} from '@angular/core';
+import { Component, computed, inject, ViewEncapsulation } from '@angular/core';
 import { SkeletonComponent } from '../../skeleton';
 import { NavMenuItem } from '../nav-menu-item/nav-menu-item';
 import { NavigationFacade } from '../navigation.facade';
@@ -47,7 +41,6 @@ import { NavigationFacade } from '../navigation.facade';
     `,
   ],
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-nav-menu' },
 })
 export class NavMenu {

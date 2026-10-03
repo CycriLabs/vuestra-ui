@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PostDto } from '@eam-js/blog/api';
 import { Button } from '@eam-js/components/button';
@@ -43,7 +43,6 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
       </eamx-card-footer>
     </eamx-card>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostPreview {
   readonly post = input.required<PostDto>();

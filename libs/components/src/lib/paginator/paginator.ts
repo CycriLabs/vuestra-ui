@@ -1,6 +1,5 @@
 import {
   booleanAttribute,
-  ChangeDetectionStrategy,
   Component,
   computed,
   input,
@@ -152,7 +151,6 @@ export interface PageEvent {
       }
     </nav>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Paginator {
   /**

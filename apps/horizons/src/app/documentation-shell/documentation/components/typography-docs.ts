@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
@@ -92,6 +92,5 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TypographyDocs {}

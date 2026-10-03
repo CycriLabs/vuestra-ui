@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { Label } from '@eam-js/components/form-field';
 import { RadioGroupImports } from '@eam-js/components/radio-group';
@@ -90,7 +90,6 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RadioGroupDocs {
   favoriteSeason = 'Spring';

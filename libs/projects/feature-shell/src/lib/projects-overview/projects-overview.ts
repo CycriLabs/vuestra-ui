@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-} from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AutofocusDirective } from '@eam-js/components/autofocus';
 import { Button } from '@eam-js/components/button';
@@ -95,7 +90,6 @@ import { ProjectsOverviewStore } from './projects-overview-store';
       </eamx-card>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ProjectsOverviewStore],
   host: {
     '(document:keydown.c)': 'onCreateProject($event)',

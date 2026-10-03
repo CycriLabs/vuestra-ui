@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CardImports } from '@eam-js/components/card';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -32,7 +32,6 @@ import { AccountStatus } from '../account-status';
       </eamx-card>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountCard {
   readonly account = input.required<AccountDto>();

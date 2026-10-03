@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  model,
-  ViewEncapsulation,
-} from '@angular/core';
+import { Component, input, model, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { QuillEditorComponent } from 'ngx-quill';
@@ -22,7 +16,6 @@ import { QuillEditorComponent } from 'ngx-quill';
   `,
   styleUrls: ['./text-editor.scss'],
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-text-editor' },
 })
 export class TextEditor implements FormValueControl<string> {

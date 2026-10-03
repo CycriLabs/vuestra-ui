@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  Directive,
-  ViewEncapsulation,
-} from '@angular/core';
+import { Component, Directive, ViewEncapsulation } from '@angular/core';
 
 @Component({
   selector: 'eamx-heading-title',
@@ -13,7 +8,6 @@ import {
     </h1>
   `,
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-heading-title' },
 })
 export class HeadingTitleComponent {}
@@ -35,7 +29,6 @@ export class HeadingActionsDirective {}
   `,
   styleUrls: ['./heading.component.scss'],
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-heading' },
 })
 export class HeadingComponent {}

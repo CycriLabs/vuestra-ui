@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  Injector,
-  model,
-} from '@angular/core';
+import { Component, inject, Injector, model } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Button } from '@eam-js/components/button';
@@ -42,7 +36,6 @@ import { TransactionsStore } from './transactions.store';
       </div>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TransactionsFilterBar {
   private readonly injector = inject(Injector);

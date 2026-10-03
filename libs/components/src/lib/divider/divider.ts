@@ -1,10 +1,4 @@
-import {
-  booleanAttribute,
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { booleanAttribute, Component, computed, input } from '@angular/core';
 
 @Component({
   selector: 'eamx-divider',
@@ -67,7 +61,6 @@ import {
       margin: 0 auto;
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Divider {
   readonly color = input<string>();

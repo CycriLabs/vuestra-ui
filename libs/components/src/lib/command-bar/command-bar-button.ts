@@ -1,10 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  PLATFORM_ID,
-} from '@angular/core';
+import { Component, inject, PLATFORM_ID } from '@angular/core';
 import { Icon } from '../icon';
 import { KbdComponent } from '../kbd';
 import { COMMAND, CONTROL, SEARCH_TRIGGER_KEY } from './keys';
@@ -46,7 +41,6 @@ export const isApple =
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CommandBarButton {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));

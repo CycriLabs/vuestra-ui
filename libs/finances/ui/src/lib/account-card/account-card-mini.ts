@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Avatar } from '@eam-js/components/avatar';
 import { AccountDto } from '@eam-js/finances/api';
@@ -25,7 +25,6 @@ import { AccountStatus } from '../account-status';
       </div>
     </a>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountCardMini {
   readonly account = input.required<AccountDto>();

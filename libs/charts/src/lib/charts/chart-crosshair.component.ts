@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  effect,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { ChartService } from './chart.service';
 
 @Component({
@@ -33,7 +27,6 @@ import { ChartService } from './chart.service';
       />
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartCrosshairComponent {
   private readonly chartService = inject(ChartService);

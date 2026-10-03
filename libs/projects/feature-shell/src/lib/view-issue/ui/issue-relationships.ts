@@ -1,11 +1,5 @@
 import { KeyValuePipe } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -73,7 +67,6 @@ import { SimpleIssueList } from './simple-issue-list';
       }
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueRelationships {
   private readonly store = inject(ViewIssueStore);

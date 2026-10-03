@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  linkedSignal,
-  output,
-} from '@angular/core';
+import { Component, input, linkedSignal, output } from '@angular/core';
 import { FormField, form, maxLength, submit } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import { FormFieldImports } from '@eam-js/components/form-field';
@@ -49,7 +43,6 @@ import { UserDto } from '@eam-js/users/api';
       </form>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublicProfileForm {
   readonly user = input<UserDto | null>(null);

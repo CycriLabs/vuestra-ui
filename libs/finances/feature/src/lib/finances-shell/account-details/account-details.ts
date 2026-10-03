@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { Button } from '@eam-js/components/button';
@@ -130,7 +124,6 @@ import { AccountDetailsStore } from './account-details.store';
       }
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [AccountDetailsStore],
 })
 export class AccountDetails {

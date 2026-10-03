@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { ViewIssueStore } from '../view-issue-store';
 import { SimpleIssueList } from './simple-issue-list';
@@ -19,7 +19,6 @@ import { SimpleIssueList } from './simple-issue-list';
       }
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueChildren {
   private readonly store = inject(ViewIssueStore);

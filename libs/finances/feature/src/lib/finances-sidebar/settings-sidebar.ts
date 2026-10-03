@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Dialog } from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
@@ -70,7 +70,6 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
       </section>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(window:keyup.esc)': 'handleKeyEvent()',
   },

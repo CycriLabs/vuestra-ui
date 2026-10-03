@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   input,
@@ -59,7 +58,6 @@ export const toastVariants = cva(
       <div>{{ toast().message }}</div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class]': 'computedClass()',
     '[attr.role]': 'role()',

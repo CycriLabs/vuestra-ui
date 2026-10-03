@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '@eam-js/components/icon';
 import { ListImports } from '@eam-js/components/list';
@@ -44,6 +44,5 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
       </eamx-list>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsMenu {}

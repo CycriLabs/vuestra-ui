@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {
   AttributeComponent,
   AttributeListComponent,
@@ -91,7 +91,6 @@ import { ViewProjectStore } from './view-project-store';
       </eamx-card>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectDetails {
   private readonly repository = inject(ProjectsRepository);

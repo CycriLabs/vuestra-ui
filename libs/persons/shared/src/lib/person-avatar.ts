@@ -1,9 +1,4 @@
-import {
-  booleanAttribute,
-  ChangeDetectionStrategy,
-  Component,
-  input,
-} from '@angular/core';
+import { booleanAttribute, Component, input } from '@angular/core';
 import { Avatar } from '@eam-js/components/avatar';
 import { PersonDto } from '@eam-js/persons/api';
 
@@ -37,7 +32,6 @@ export type PersonAvatarModel = Pick<
       }
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PersonAvatar {
   readonly person = input.required<PersonAvatarModel>();

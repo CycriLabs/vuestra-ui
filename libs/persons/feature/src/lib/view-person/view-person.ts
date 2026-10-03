@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { NotificationBox } from '@eam-js/components/notification';
 import { ViewPersonStore } from './view-person-store';
 
@@ -14,7 +14,6 @@ import { ViewPersonStore } from './view-person-store';
       {{ personQuery.data().firstName }} {{ personQuery.data().lastName }}
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ViewPersonStore],
 })
 export class ViewPerson {

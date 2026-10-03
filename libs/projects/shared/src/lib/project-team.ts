@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  input,
-} from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { Avatar } from '@eam-js/components/avatar';
 import { AvatarGroup } from '@eam-js/components/avatar-group';
 import { ApiErrorAvatar } from '@eam-js/components/notification';
@@ -58,7 +53,6 @@ import { lastValueFrom } from 'rxjs';
       </ng-template>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectTeam {
   readonly projectSlug = input.required<string>();

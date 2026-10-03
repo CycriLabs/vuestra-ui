@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Divider } from '@eam-js/components/divider';
 import { Icon } from '@eam-js/components/icon';
 import { SelectComponent } from '@eam-js/components/select';
@@ -30,7 +30,6 @@ import { translate, TranslocoDirective } from '@eam-js/core/i18n';
       </div>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PreferencesSettings {
   private readonly settingsFacade = inject(SettingsFacade);

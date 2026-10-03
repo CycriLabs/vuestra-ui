@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { FeatureShellContainer } from '@eam-js/components/feature-shell-container';
 
 @Component({
@@ -9,6 +9,5 @@ import { FeatureShellContainer } from '@eam-js/components/feature-shell-containe
     fallbackTitle="persons.label"
     [hasSidebar]="false"
   />`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PersonsShell {}

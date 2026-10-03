@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RepeatPipe } from '@eam-js/components/repeat';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 
@@ -35,6 +35,5 @@ import { SkeletonComponent } from '@eam-js/components/skeleton';
       }
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TransactionListSkeleton {}

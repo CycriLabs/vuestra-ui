@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { PostComments } from './post-comments';
 import { PostCard } from './ui/post-card';
@@ -25,7 +25,6 @@ import { PostStore } from './view-post-store';
       </div>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [PostStore],
   host: { class: 'p-3 overflow-auto' },
 })

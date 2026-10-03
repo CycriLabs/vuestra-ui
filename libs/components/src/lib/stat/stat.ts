@@ -1,6 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   contentChild,
   Directive,
@@ -13,7 +12,6 @@ import {
   selector: 'eamx-stats',
   template: `<ng-content />`,
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
       .eamx-stats {
@@ -129,7 +127,6 @@ export class StatActions {}
     `,
   ],
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'eamx-stat',
   },

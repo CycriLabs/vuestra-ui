@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  output,
-} from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { Icon } from '@eam-js/components/icon';
@@ -53,7 +47,6 @@ import { TimeLogSummaryDto } from '@eam-js/time-logs/api';
       </eamx-card>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueTimeLogs {
   /**

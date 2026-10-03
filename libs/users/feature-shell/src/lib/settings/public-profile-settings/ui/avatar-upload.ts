@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  input,
-} from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Dialog } from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
@@ -34,7 +29,6 @@ import { AvatarUploadDialog } from './avatar-upload-dialog';
       </div>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarUpload {
   readonly user = input<UserDto | null>(null);

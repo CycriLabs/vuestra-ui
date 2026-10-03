@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-} from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { LocationService } from '@eam-js/components/navigation';
 import { AccountsSidebar } from './accounts-sidebar';
 import { SettingsSidebar } from './settings-sidebar';
@@ -21,7 +16,6 @@ import { SettingsSidebar } from './settings-sidebar';
       }
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FinancesSidebar {
   private readonly locationService = inject(LocationService);

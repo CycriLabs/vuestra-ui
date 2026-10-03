@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  Signal,
-  signal,
-} from '@angular/core';
+import { Component, inject, Signal, signal } from '@angular/core';
 import {
   disabled,
   form,
@@ -109,7 +103,6 @@ export interface CreateMilestoneDialogData {
       </div>
     </form>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateMilestoneDialog {
   private readonly store = inject(ProjectsRepository);

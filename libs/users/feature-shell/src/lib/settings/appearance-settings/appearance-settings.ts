@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { SettingsFacade } from '@eam-js/core/common';
 import { LayoutForm } from './ui/layout-form';
 import { ThemesForm } from './ui/themes-form';
@@ -18,7 +18,6 @@ import { ThemesForm } from './ui/themes-form';
 
     <layout-form [rtl]="settings.rtl()" (toggleRtl)="onToggleRtl($event)" />
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppearanceSettings {
   protected readonly settings = inject(SettingsFacade);

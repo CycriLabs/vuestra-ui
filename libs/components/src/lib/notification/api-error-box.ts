@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { ApiErrorBase } from './api-error-base';
 import { NotificationBox } from './notification-box';
 
@@ -27,7 +27,6 @@ import { NotificationBox } from './notification-box';
       </eamx-notification-box>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
 export class ApiErrorBox extends ApiErrorBase {}

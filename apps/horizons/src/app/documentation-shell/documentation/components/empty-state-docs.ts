@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { DemoComponents } from '../../../../components/demo-components';
 
@@ -90,7 +90,6 @@ import { DemoComponents } from '../../../../components/demo-components';
       </api-docs>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EmptyStateDocs {
   onClickAction() {

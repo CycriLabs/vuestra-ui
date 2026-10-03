@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { NotificationBox } from '@eam-js/components/notification';
 
 @Component({
@@ -7,6 +7,5 @@ import { NotificationBox } from '@eam-js/components/notification';
   template: `
     <eamx-notification-box type="info"> Coming Soon </eamx-notification-box>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardView {}

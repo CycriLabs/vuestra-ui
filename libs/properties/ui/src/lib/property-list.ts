@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { PropertyDefinition, PropertyValue } from '@eam-js/properties/api';
 import { PropertyField } from './property-field';
 
@@ -17,7 +12,6 @@ import { PropertyField } from './property-field';
       <span class="text-muted-foreground text-sm">No properties defined.</span>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-3' },
 })
 export class PropertyList {

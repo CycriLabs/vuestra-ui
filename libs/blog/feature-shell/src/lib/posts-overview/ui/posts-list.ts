@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
 import { NotificationBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
@@ -65,7 +65,6 @@ import { PostPreview } from './post-preview';
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostsList {
   readonly view = input.required<ViewState<PostDto[]>>();

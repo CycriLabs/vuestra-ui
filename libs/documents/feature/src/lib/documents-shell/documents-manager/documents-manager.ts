@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentDto } from '@eam-js/attachments/api';
 import { Button } from '@eam-js/components/button';
@@ -112,7 +107,6 @@ import { DocumentsStore } from './documents.store';
       </ng-template>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DocumentsStore],
 })
 export class DocumentsManager {

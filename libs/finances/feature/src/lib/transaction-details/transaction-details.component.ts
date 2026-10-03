@@ -1,6 +1,5 @@
 import { DecimalPipe } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   inject,
@@ -258,7 +257,6 @@ import { CategoriesStore } from '../categories.store';
       </div>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideDateFnsAdapter(), CategoriesStore],
 })
 export class TransactionDetailsComponent {

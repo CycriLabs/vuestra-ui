@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { Avatar, AvatarShape, AvatarSize } from '@eam-js/components/avatar';
 import { DemoComponents } from '../../../../components/demo-components';
@@ -189,7 +189,6 @@ interface AvatarOptions {
       </api-docs>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarDocs {
   protected readonly optionsModel = signal<AvatarOptions>({

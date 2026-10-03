@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { PostDto } from '@eam-js/blog/api';
 
 @Component({
@@ -11,7 +11,6 @@ import { PostDto } from '@eam-js/blog/api';
       <!--<ul>add some labels here</ul>-->
     </section>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostHeader {
   readonly post = input.required<PostDto>();

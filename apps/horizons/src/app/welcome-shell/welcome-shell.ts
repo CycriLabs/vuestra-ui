@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
@@ -50,7 +50,6 @@ import { Icon } from '@eam-js/components/icon';
       </main>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'layout-content',
   },

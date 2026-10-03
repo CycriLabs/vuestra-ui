@@ -1,11 +1,5 @@
 import { DatePipe } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  effect,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { ScaledDataPoint } from './chart-data';
 import { ChartService } from './chart.service';
 
@@ -51,7 +45,6 @@ import { ChartService } from './chart.service';
         </svg:text>
       </svg:g>
     }`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartDataPointHighlightComponent {
   private readonly chartService = inject(ChartService);

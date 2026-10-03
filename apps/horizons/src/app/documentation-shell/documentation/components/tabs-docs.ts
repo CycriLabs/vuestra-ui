@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { TabImports } from '@eam-js/components/tabs';
 import { DemoComponents } from '../../../../components/demo-components';
 
@@ -96,7 +96,6 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabsDocs {
   protected readonly tabLoadTimes: Date[] = [];

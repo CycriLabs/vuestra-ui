@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Avatar } from '@eam-js/components/avatar';
 import { UserDto } from '@eam-js/users/api';
 
@@ -22,7 +17,6 @@ import { UserDto } from '@eam-js/users/api';
       [size]="size()"
     />
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserAvatar {
   readonly user = input.required<UserDto>();

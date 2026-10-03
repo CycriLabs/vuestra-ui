@@ -1,10 +1,5 @@
 import { DatePipe } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
@@ -100,7 +95,6 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
       </div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [BudgetStore, CategoriesStore],
 })
 export class BudgetsDashboard {

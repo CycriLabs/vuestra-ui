@@ -1,5 +1,5 @@
 import { JsonPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import {
   email,
   form,
@@ -95,7 +95,6 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     provideSignalFormsConfig({
       classes: NG_STATUS_CLASSES,

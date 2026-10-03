@@ -1,6 +1,5 @@
 import {
   booleanAttribute,
-  ChangeDetectionStrategy,
   Component,
   computed,
   inject,
@@ -55,7 +54,6 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
       />
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PersonPicker {
   readonly personId = input<string>();

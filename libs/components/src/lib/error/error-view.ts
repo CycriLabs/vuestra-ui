@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ErrorService } from '@eam-js/core/common';
 import { Button } from '../button';
@@ -25,7 +25,6 @@ import { ErrorContainer } from './error-container';
       </button>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex! flex-col gap-3 p-3' },
 })
 export class ErrorView {

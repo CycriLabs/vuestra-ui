@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { FeatureShellContainer } from '@eam-js/components/feature-shell-container';
@@ -29,6 +29,5 @@ import { SettingsMenu } from './settings-menu/settings-menu';
       </eamx-feature-shell-container>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsShell {}

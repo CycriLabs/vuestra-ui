@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { Button, type ButtonVariants } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
@@ -162,7 +162,6 @@ interface ButtonOptions {
       </api-docs>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonDocs {
   readonly optionsModel = signal<ButtonOptions>({

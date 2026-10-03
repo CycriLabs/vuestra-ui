@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Icon } from '@eam-js/components/icon';
 import { translate } from '@eam-js/core/i18n';
 import { IssueType, IssueTypeMapping } from '@eam-js/projects/api';
@@ -27,7 +22,6 @@ function deriveIcon(type: IssueType): string {
       {{ icon() }}
     </eamx-icon>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'flex',
   },

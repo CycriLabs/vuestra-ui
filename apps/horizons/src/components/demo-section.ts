@@ -1,7 +1,6 @@
 import { CdkDrag, CdkDragMove } from '@angular/cdk/drag-drop';
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   contentChild,
   Directive,
@@ -98,7 +97,6 @@ export class DemoControls {}
       }
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'flex flex-col gap-4',
   },

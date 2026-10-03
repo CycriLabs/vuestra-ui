@@ -1,6 +1,5 @@
 import {
   booleanAttribute,
-  ChangeDetectionStrategy,
   Component,
   computed,
   input,
@@ -65,7 +64,6 @@ export const progressVariants = cva('rounded-full', {
       <div [class]="progressClasses()" [style.width.%]="percentage()"></div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Progress {
   /**

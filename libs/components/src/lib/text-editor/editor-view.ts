@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  ViewEncapsulation,
-} from '@angular/core';
+import { Component, input, ViewEncapsulation } from '@angular/core';
 import { QuillViewComponent } from 'ngx-quill';
 
 @Component({
@@ -12,7 +7,6 @@ import { QuillViewComponent } from 'ngx-quill';
   template: `<quill-view class="w-full" [content]="content()" /> `,
   styleUrls: ['./text-editor.scss'],
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'eamx-text-editor' },
 })
 export class EditorView {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, output } from '@angular/core';
+import { Component, output } from '@angular/core';
 import { Icon } from '@eam-js/components/icon';
 
 const ICONS = [
@@ -57,7 +57,6 @@ const ICONS = [
       }
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CategoryIconSelector {
   readonly iconSelected = output<string>();

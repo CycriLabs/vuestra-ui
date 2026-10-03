@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import {
@@ -112,7 +106,6 @@ export interface CreatePersonDialogData {
       </div>
     </form>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreatePersonDialog {
   private readonly store = inject(PersonsOverviewStore);

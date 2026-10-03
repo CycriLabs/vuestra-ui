@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   inject,
@@ -133,7 +132,6 @@ const sideBySideWidth = 992;
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     provideNavigation({ client: CustomNavigationClient }),
     Search,

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { Avatar } from '@eam-js/components/avatar';
 import { AvatarGroup } from '@eam-js/components/avatar-group';
 import { DemoComponents } from '../../../../components/demo-components';
@@ -38,6 +38,5 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvatarGroupDocs {}

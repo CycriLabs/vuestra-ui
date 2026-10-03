@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { DocumentationSidebar } from './documentation-sidebar';
 
@@ -14,7 +14,6 @@ import { DocumentationSidebar } from './documentation-sidebar';
       <router-outlet />
     </main>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'layout-content',
   },

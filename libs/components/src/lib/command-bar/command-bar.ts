@@ -1,6 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   contentChild,
   DestroyRef,
@@ -28,7 +27,6 @@ import { SearchDialog } from './search-dialog';
       }
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(window:keydown)': 'setSearchDialogVisibilityOnKeyPress($event)',
   },

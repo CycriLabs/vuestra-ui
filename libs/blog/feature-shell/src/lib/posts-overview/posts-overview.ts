@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { PostsList } from './ui/posts-list';
+import { Component, inject } from '@angular/core';
 import { PostsStore } from './posts-overview-store';
+import { PostsList } from './ui/posts-list';
 
 @Component({
   selector: 'posts-overview',
   imports: [PostsList],
   template: `<posts-list [view]="view()" />`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [PostsStore],
   host: { class: 'p-3' },
 })

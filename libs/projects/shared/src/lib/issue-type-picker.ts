@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  output,
-  signal,
-} from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 import { ClickOutside } from '@eam-js/components/click-outside';
 import { translate } from '@eam-js/core/i18n';
 import { IssueType, IssueTypeMapping } from '@eam-js/projects/api';
@@ -61,7 +54,6 @@ import { IssueTypeIcon } from '@eam-js/projects/ui';
       }
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueTypePicker {
   readonly type = input.required<IssueType>();

@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  input,
-  output,
-  signal,
-} from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { ClickOutside } from '@eam-js/components/click-outside';
 import {
   CollectionSelectComponent,
@@ -53,7 +46,6 @@ import { ProjectMilestonesApiService } from '@eam-js/projects/data-access';
       />
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MilestonePicker {
   readonly milestone = input<MilestoneDto | undefined>();

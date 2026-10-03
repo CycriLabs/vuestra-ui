@@ -1,10 +1,4 @@
-import {
-  booleanAttribute,
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { booleanAttribute, Component, computed, input } from '@angular/core';
 import { cva } from '../core';
 import { Icon } from '../icon';
 
@@ -67,7 +61,6 @@ export type BadgeType =
       <eamx-icon size="s">{{ appendIcon() }}</eamx-icon>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class]': 'computedClass()',
     '[style]': 'styles()',

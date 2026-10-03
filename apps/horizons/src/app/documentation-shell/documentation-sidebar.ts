@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { chartRoutes, componentRoutes, generalRoutes } from './routes';
 
@@ -87,7 +87,6 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
       }
     </ul>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
       .menu-item {

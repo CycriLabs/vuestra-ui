@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  Injector,
-  input,
-} from '@angular/core';
+import { Component, computed, inject, Injector, input } from '@angular/core';
 import { WorkflowDto } from '@eam-js/projects/api';
 import {
   initializeModel,
@@ -31,7 +24,6 @@ import {
       [nodeTemplateMap]="nodeTemplates"
     />
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideNgDiagram()],
   host: {
     class: 'flex flex-col h-full',

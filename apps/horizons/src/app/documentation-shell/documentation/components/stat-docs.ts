@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { Stat, StatActions, Stats } from '@eam-js/components/stat';
 import { DemoComponents } from '../../../../components/demo-components';
@@ -82,7 +82,6 @@ interface StatOptions {
       </api-docs>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StatDocs {
   readonly optionsModel = signal<StatOptions>({

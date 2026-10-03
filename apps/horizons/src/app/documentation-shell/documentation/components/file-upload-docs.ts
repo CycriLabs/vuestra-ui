@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FileUpload } from '@eam-js/components/file-upload';
 import { DemoComponents } from '../../../../components/demo-components';
 
@@ -62,7 +62,6 @@ import { DemoComponents } from '../../../../components/demo-components';
       </api-docs>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FileUploadDocs {
   private readonly files = signal<File[]>([]);

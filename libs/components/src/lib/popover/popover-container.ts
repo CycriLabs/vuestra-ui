@@ -5,7 +5,6 @@ import {
   TemplatePortal,
 } from '@angular/cdk/portal';
 import {
-  ChangeDetectionStrategy,
   Component,
   ComponentRef,
   EmbeddedViewRef,
@@ -17,7 +16,6 @@ import { PopoverRef } from './popover-ref';
   selector: 'eamx-popover-container',
   imports: [CdkPortalOutlet],
   template: ` <ng-template cdkPortalOutlet /> `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class:
       'eamx-popover-container block p-4 rounded shadow-sm w-full h-full bg-card text-card-foreground',

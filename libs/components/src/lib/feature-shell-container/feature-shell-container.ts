@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  input,
-} from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ROUTE_TITLE } from '@eam-js/core/common';
 import { TranslocoPipe } from '@eam-js/core/i18n';
@@ -80,7 +75,6 @@ import { HeadingModule } from '../heading';
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FeatureShellContainer {
   protected readonly title = inject(ROUTE_TITLE);

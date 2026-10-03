@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   inject,
@@ -10,8 +9,8 @@ import {
 import { SortParameter } from '@eam-js/backend/api';
 import {
   CellDef,
-  dateColumn,
   DataTable,
+  dateColumn,
   linkColumn,
   TableColumn,
   TableState,
@@ -81,7 +80,6 @@ function issueLink(issue: IssueDto): string {
       </ng-template>
     </eamx-data-table>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col h-full min-h-0' },
 })
 export class IssueTable {

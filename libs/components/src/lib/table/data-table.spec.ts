@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
@@ -39,7 +39,6 @@ const ROWS: Row[] = [
       </ng-template>
     </eamx-data-table>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class TestHostComponent {
   readonly columns: TableColumn<Row>[] = [

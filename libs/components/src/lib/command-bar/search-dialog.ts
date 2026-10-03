@@ -1,7 +1,6 @@
 import { ActiveDescendantKeyManager } from '@angular/cdk/a11y';
 import {
   afterNextRender,
-  ChangeDetectionStrategy,
   Component,
   effect,
   ElementRef,
@@ -46,7 +45,6 @@ import { Search } from './search.service';
       <eamx-icon>chevron_right</eamx-icon>
     </a>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchItem {
   readonly result = input.required<SearchResult>();
@@ -235,7 +233,6 @@ export class SearchItem {
       }
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchDialog {
   readonly closeDialog = output();

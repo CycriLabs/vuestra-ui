@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { CardImports } from '@eam-js/components/card';
 
 @Component({
@@ -67,6 +67,5 @@ import { CardImports } from '@eam-js/components/card';
       </eamx-card>
     </section>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InfoView {}

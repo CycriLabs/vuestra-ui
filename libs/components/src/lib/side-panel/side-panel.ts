@@ -2,7 +2,6 @@ import { CdkDragMove, DragDropModule } from '@angular/cdk/drag-drop';
 import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
 import {
   booleanAttribute,
-  ChangeDetectionStrategy,
   Component,
   computed,
   contentChild,
@@ -190,7 +189,6 @@ export class SidePanelHeadless {
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SidePanel {
   readonly appendTo = input<string>('body');

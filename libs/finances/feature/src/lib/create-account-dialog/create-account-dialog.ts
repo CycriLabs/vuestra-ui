@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { createPayload, ProcessRequestDto } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
@@ -106,7 +100,6 @@ export interface CreateAccountDialogData {
       </div>
     </form>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateAccountDialog {
   private readonly service = inject(AccountsApiService);

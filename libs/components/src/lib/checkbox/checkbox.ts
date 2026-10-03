@@ -1,6 +1,5 @@
 import {
   booleanAttribute,
-  ChangeDetectionStrategy,
   Component,
   computed,
   effect,
@@ -65,7 +64,6 @@ export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[attr.id]': 'null',
     '[attr.aria-label]': 'null',

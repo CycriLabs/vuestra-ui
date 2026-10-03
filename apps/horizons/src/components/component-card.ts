@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CardImports } from '@eam-js/components/card';
 
@@ -24,7 +24,6 @@ export interface ComponentData {
       </eamx-card>
     </a>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'h-full',
   },

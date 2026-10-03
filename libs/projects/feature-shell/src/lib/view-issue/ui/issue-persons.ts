@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import {
   AttributeComponent,
   AttributeListComponent,
@@ -51,7 +46,6 @@ import { IssueDto } from '@eam-js/projects/api';
       </eamx-card>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssuePersons {
   readonly issue = input.required<IssueDto>();

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { InteractiveDatepicker } from '@eam-js/components/interactive-datepicker';
 import { DemoComponents } from '../../../../components/demo-components';
@@ -109,7 +109,6 @@ import { DemoComponents } from '../../../../components/demo-components';
       </api-docs>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InteractiveDatepickerDocs {
   protected readonly optionsModel = signal({

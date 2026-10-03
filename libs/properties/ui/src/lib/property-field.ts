@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import {
   MultiSelectPropertyDefinition,
@@ -54,7 +49,6 @@ import {
       }
     </span>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-0.5' },
 })
 export class PropertyField {

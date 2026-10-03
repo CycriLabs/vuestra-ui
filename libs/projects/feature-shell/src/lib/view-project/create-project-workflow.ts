@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   inject,
@@ -80,7 +79,6 @@ import {
       />
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideNgDiagram()],
   host: {
     class: 'flex flex-col h-full',

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
@@ -56,7 +56,6 @@ import { ConfigService } from '@eam-js/core/common';
       </eamx-radio-group>
     </ng-template>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppTopBar {
   private readonly configService = inject(ConfigService);

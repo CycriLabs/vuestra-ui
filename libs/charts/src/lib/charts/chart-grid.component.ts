@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ChartService } from './chart.service';
 
 @Component({
@@ -36,7 +36,6 @@ import { ChartService } from './chart.service';
       }
     </svg:g>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartGridComponent {
   private readonly chartService = inject(ChartService);

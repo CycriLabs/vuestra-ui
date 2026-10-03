@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   DestroyRef,
   effect,
@@ -44,7 +43,6 @@ import { DateTimeDisplayComponent } from '../date-time-display';
       </div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideDateFnsAdapter()],
 })
 export class InteractiveDatepicker {

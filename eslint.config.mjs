@@ -217,7 +217,12 @@ export default [
       '@angular-eslint/prefer-signals': ['error'],
       '@angular-eslint/no-duplicates-in-metadata-arrays': ['error'],
       '@angular-eslint/no-uncalled-signals': ['error'],
-      '@angular-eslint/prefer-on-push-component-change-detection': ['error'],
+      '@angular-eslint/prefer-on-push-component-change-detection': [
+        'warn',
+        {
+          allowExplicitOnPush: false,
+        },
+      ],
       '@angular-eslint/sort-keys-in-type-decorator': [
         'error',
         {
@@ -239,7 +244,7 @@ export default [
       '@angular-eslint/prefer-output-emitter-ref': ['error'],
       '@angular-eslint/prefer-output-readonly': ['error'],
       '@angular-eslint/prefer-host-metadata-property': 'warn',
-      '@angular-eslint/prefer-service-decorator': 'warn',
+      '@angular-eslint/prefer-service-decorator': ['warn'],
       '@angular-eslint/prefer-standalone': 'warn',
       '@angular-eslint/use-component-view-encapsulation': 'warn',
     },

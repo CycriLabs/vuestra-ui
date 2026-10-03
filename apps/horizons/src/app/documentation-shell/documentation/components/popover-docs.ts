@@ -1,11 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { PopoverModule, PopoverService } from '@eam-js/components/popover';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
   selector: 'popover-example',
   template: `Custom popover component`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PopoverExample {}
 
@@ -48,7 +47,6 @@ export class PopoverExample {}
       </demo-section>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PopoverDocs {
   private readonly popover = inject(PopoverService);

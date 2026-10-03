@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { Label } from '@eam-js/components/form-field';
 import { Textarea } from '@eam-js/components/textarea';
 import { DemoComponents } from '../../../../components/demo-components';
@@ -49,6 +49,5 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextareaDocs {}

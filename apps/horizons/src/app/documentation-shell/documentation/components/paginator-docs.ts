@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Paginator } from '@eam-js/components/paginator';
 import { DemoComponents } from '../../../../components/demo-components';
 
@@ -325,7 +325,6 @@ import { DemoComponents } from '../../../../components/demo-components';
       </api-docs>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PaginatorDocs {
   readonly Math = Math;

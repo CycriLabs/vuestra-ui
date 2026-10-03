@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal,
-  type Signal,
-} from '@angular/core';
+import { Component, inject, signal, type Signal } from '@angular/core';
 import { FormField, form, required, submit } from '@angular/forms/signals';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatTimepickerModule } from '@angular/material/timepicker';
@@ -135,7 +129,6 @@ interface CreateTimeLogFormModel {
       </div>
     </form>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideDateFnsAdapter()],
 })
 export class CreateTimeLogDialog {

@@ -1,10 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ErrorHandler,
-  signal,
-} from '@angular/core';
+import { Component, ErrorHandler, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { provideRouter, Router } from '@angular/router';
@@ -15,7 +10,6 @@ import { ErrorService } from './error.service';
 @Component({
   selector: 'app-error-view',
   template: `<h1>Error Occurred</h1>`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ErrorView {}
 
@@ -26,7 +20,6 @@ export class ErrorView {}
     <input type="text" [(ngModel)]="inputValue" />
     <button type="button" (click)="onSubmit()">Submit</button>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent {
   errorToThrow = new Error('Invalid number input');

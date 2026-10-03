@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { AttachmentDto } from '@eam-js/attachments/api';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
@@ -40,7 +35,6 @@ import { DocumentViewer } from './document-viewer';
       </eamx-tab-group>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocumentDetails {
   readonly document = input.required<AttachmentDto>();

@@ -1,10 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-} from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Icon } from '@eam-js/components/icon';
 import { TransactionDto } from '@eam-js/finances/api';
 
@@ -15,7 +10,6 @@ import { TransactionDto } from '@eam-js/finances/api';
     <span>{{ transaction().amount | currency: currency() }}</span>
     <eamx-icon>{{ trendIcon() }}</eamx-icon>
   </span>`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TransactionAmountComponent {
   readonly transaction = input.required<TransactionDto>();

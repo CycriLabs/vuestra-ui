@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { CardImports } from '@eam-js/components/card';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 
@@ -17,6 +17,5 @@ import { SkeletonComponent } from '@eam-js/components/skeleton';
       </div>
     </eamx-card-content>
   </eamx-card>`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountCardSkeleton {}

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { CommentDto } from '@eam-js/comments/api';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { PersonAvatarLazy } from '@eam-js/persons/shared';
@@ -17,7 +17,6 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
       </div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CommentItem {
   readonly comment = input.required<CommentDto>();

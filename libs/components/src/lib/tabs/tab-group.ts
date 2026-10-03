@@ -2,7 +2,6 @@ import { Tab, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
 import { Platform } from '@angular/cdk/platform';
 import {
   booleanAttribute,
-  ChangeDetectionStrategy,
   Component,
   contentChildren,
   inject,
@@ -71,7 +70,6 @@ import { UITabBody } from './tab-body';
       }
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UITabGroup {
   readonly alignTabs = input<'start' | 'center' | 'end'>('start');

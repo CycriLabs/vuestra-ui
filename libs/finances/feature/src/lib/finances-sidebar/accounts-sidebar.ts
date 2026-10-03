@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { Dialog } from '@eam-js/components/dialog';
@@ -67,7 +67,6 @@ import { CreateAccountDialog } from '../create-account-dialog';
       </div>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'flex flex-col gap-2',
   },

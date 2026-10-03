@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { Badge, BadgeType } from '@eam-js/components/badge';
 import { DemoComponents } from '../../../../components/demo-components';
@@ -119,7 +119,6 @@ interface BadgeOptions {
       </api-docs>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BadgeDocs {
   protected readonly optionsModel = signal<BadgeOptions>({

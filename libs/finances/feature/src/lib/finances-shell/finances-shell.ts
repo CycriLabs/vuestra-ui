@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { FeatureShellContainer } from '@eam-js/components/feature-shell-container';
 import { FinancesSidebar } from '../finances-sidebar/finances-sidebar';
 
@@ -15,6 +15,5 @@ import { FinancesSidebar } from '../finances-sidebar/finances-sidebar';
       </ng-container>
     </eamx-feature-shell-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FinancesShell {}

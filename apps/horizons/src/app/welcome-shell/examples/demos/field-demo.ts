@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Hint, Label, UIFormField } from '@eam-js/components/form-field';
 import { Input } from '@eam-js/components/input';
@@ -57,7 +57,6 @@ import { Textarea } from '@eam-js/components/textarea';
       </div>
     </form>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'w-full max-w-md rounded-lg border p-6',
   },

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Dialog } from '@eam-js/components/dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
@@ -67,7 +67,6 @@ import { CreateAccountDialog } from '../../create-account-dialog';
       }
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountsOverview {
   private readonly dialogService = inject(Dialog);

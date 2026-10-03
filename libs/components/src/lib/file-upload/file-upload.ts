@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   ElementRef,
@@ -53,7 +52,6 @@ export function humanReadableFileSize(
       <eamx-icon>delete</eamx-icon>
     </button>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
       :host {
@@ -93,7 +91,6 @@ export class FileListItemComponent {
       }
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FileListComponent {
   readonly files = input.required<File[]>();
@@ -162,7 +159,6 @@ export class FileListComponent {
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FileUpload {
   readonly accept = input('*');

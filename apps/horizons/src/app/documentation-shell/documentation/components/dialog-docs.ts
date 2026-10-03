@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Button } from '@eam-js/components/button';
 import {
@@ -35,7 +35,6 @@ import { DemoComponents } from '../../../../components/demo-components';
       <button eamxButton (click)="dialogRef.close()">Cancel</button>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CdkDialogOverviewExampleDialog {
   protected readonly dialogRef = inject<DialogRef<string>>(DialogRef<string>);
@@ -70,7 +69,6 @@ export class CdkDialogOverviewExampleDialog {
       </demo-section>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DialogDocs {
   private readonly dialog = inject(Dialog);

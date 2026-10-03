@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  output,
-} from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import {
   AttributeComponent,
   AttributeListComponent,
@@ -76,7 +71,6 @@ import { MilestonePicker } from '@eam-js/projects/shared';
       </eamx-card>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueDates {
   readonly issue = input.required<IssueDto>();

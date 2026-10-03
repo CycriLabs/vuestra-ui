@@ -1,6 +1,5 @@
 import {
   booleanAttribute,
-  ChangeDetectionStrategy,
   Component,
   contentChild,
   input,
@@ -53,7 +52,6 @@ export type DataLoader<T> = (
       (selectedItems)="onSelectedItems($event)"
     />
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CollectionSelectComponent<
   T,

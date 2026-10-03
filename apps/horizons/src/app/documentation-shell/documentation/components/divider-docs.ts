@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  signal,
-} from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { apply, form } from '@angular/forms/signals';
 import { Divider } from '@eam-js/components/divider';
 import { PropertyDefinition } from '@eam-js/properties/api';
@@ -99,7 +94,6 @@ const DIVIDER_PROPERTIES: PropertyDefinition[] = [
       </api-docs>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DividerDocs {
   protected readonly definitions = DIVIDER_PROPERTIES;

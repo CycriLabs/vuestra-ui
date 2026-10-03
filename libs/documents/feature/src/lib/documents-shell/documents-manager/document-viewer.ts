@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   effect,
   inject,
@@ -24,7 +23,6 @@ import { map } from 'rxjs';
       <img class="w-full" [alt]="alt()" [src]="image()" />
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImageViewer {
   readonly image = input.required<SafeUrl>();
@@ -35,7 +33,6 @@ export class ImageViewer {
   selector: 'pdf-viewer',
   imports: [PDFEditor],
   template: ` <pdf-editor class="block text-center" [src]="pdf()" /> `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PdfViewer {
   readonly pdf = input.required<SafeUrl>();
@@ -52,7 +49,6 @@ export class PdfViewer {
       </div>
     </ng-template>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DocumentViewer {
   private readonly service = inject(DocumentsApiService);

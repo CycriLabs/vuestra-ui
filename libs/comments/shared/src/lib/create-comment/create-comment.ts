@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  input,
-  viewChild,
-} from '@angular/core';
+import { Component, ElementRef, input, viewChild } from '@angular/core';
 import { CommentDto } from '@eam-js/comments/api';
 import { Button } from '@eam-js/components/button';
 import { FormFieldImports } from '@eam-js/components/form-field';
@@ -48,7 +42,6 @@ import { ApiError, CreateMutationResult } from '@eam-js/core/http';
       </button>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateComment {
   readonly mutation =

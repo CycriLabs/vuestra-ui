@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 
 @Component({
@@ -17,7 +17,5 @@ import { SkeletonComponent } from '@eam-js/components/skeleton';
       </div>
     </div>
   `,
-
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ViewIssueSkeleton {}

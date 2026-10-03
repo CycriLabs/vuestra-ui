@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  effect,
-  inject,
-  signal,
-  untracked,
-} from '@angular/core';
+import { Component, effect, inject, signal, untracked } from '@angular/core';
 import { ChartService } from './chart.service';
 
 @Component({
@@ -23,7 +16,6 @@ import { ChartService } from './chart.service';
         [attr.y]="selectionRect().y"
       />
     }`,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ChartZoomComponent {
   private readonly chartService = inject(ChartService);

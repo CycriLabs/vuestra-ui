@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Divider } from '@eam-js/components/divider';
 import { ToastService } from '@eam-js/components/toast';
 import { AuthService } from '@eam-js/core/auth';
@@ -29,7 +29,6 @@ import { PublicProfileForm } from './ui/public-profile-form';
       </div>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublicProfileSettings {
   private readonly authService = inject(AuthService);

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
 import { Button } from '@eam-js/components/button';
 import { HeadingModule } from '@eam-js/components/heading';
@@ -48,7 +48,6 @@ import { UsersRepository } from '@eam-js/users/data-access';
       </div>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ViewProfile {
   private readonly authService = inject(AuthService);

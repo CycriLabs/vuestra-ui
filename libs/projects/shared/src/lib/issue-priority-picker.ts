@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  output,
-  signal,
-} from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 import { Badge, BadgeType } from '@eam-js/components/badge';
 import { ClickOutside } from '@eam-js/components/click-outside';
 import { translate } from '@eam-js/core/i18n';
@@ -76,7 +69,6 @@ const DEFAULT_BADGE_TYPE: BadgeType = 'default';
       }
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssuePriorityPicker {
   readonly priority = input.required<IssuePriority>();

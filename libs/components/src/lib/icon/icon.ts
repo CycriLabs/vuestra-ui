@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  ViewEncapsulation,
-} from '@angular/core';
+import { Component, input, ViewEncapsulation } from '@angular/core';
 
 export type IconSize = 'xs' | 's' | 'm' | 'l' | 'xl';
 
@@ -70,7 +65,6 @@ export type IconSize = 'xs' | 's' | 'm' | 'l' | 'xl';
     `,
   ],
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class]': 'classes()',
     '[style]': 'styles()',

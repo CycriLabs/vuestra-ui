@@ -1,7 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
   booleanAttribute,
-  ChangeDetectionStrategy,
   Component,
   inject,
   Injector,
@@ -69,7 +68,6 @@ export interface ScrollToEndEvent {
   `,
   styleUrls: ['select.component.scss'],
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
 })
 export class SelectComponent<T> implements FormValueControl<T | null> {

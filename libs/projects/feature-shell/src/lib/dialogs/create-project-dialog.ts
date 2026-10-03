@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  Signal,
-  signal,
-} from '@angular/core';
+import { Component, inject, Signal, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import { DialogImports, DialogRef } from '@eam-js/components/dialog';
@@ -110,7 +104,6 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
       </div>
     </form>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateProjectDialog {
   private readonly dialogRef = inject(DialogRef);

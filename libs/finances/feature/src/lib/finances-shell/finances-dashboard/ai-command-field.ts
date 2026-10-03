@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   inject,
@@ -85,7 +84,6 @@ type Status = 'idle' | 'loading' | 'ready' | 'error';
       </eamx-notification-box>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AiCommandField implements FormValueControl<string> {
   readonly placeholder = input<string>('');

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Toast } from './toast';
 import { ToastEntry } from './toast-data';
 import { ToastStack } from './toast-stack';
@@ -15,7 +15,6 @@ import { ToastStack } from './toast-stack';
       <eamx-toast [toast]="toast" (closed)="dismiss(toast)" />
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class:
       'pointer-events-none fixed top-4 right-4 z-[9999] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2',

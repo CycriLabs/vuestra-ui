@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CreateAttachmentDto } from '@eam-js/attachments/api';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
@@ -32,7 +27,6 @@ import { DocumentsApiService } from '@eam-js/documents/data-access';
       </button>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UploadDocumentDialog {
   private readonly service = inject(DocumentsApiService);

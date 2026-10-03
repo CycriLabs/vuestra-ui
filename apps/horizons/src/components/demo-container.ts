@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  Directive,
-  ViewEncapsulation,
-} from '@angular/core';
+import { Component, Directive, ViewEncapsulation } from '@angular/core';
 
 @Directive({
   selector: `demo-title, [demo-title], [demoTitle]`,
@@ -52,7 +47,6 @@ export class DemoDescription {}
     `,
   ],
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'demo-container flex flex-col gap-3',
   },

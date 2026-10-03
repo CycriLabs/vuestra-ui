@@ -1,7 +1,6 @@
 import { CdkPortal, DomPortalOutlet, PortalOutlet } from '@angular/cdk/portal';
 import {
   AfterViewInit,
-  ChangeDetectionStrategy,
   Component,
   DOCUMENT,
   inject,
@@ -18,7 +17,6 @@ import {
       <ng-content />
     </ng-template>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 // TODO: rename to HeadingPortal
 export class HeadingActionsPortalComponent implements AfterViewInit, OnDestroy {

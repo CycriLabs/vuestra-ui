@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  input,
-  linkedSignal,
-  output,
-  signal,
-} from '@angular/core';
+import { Component, input, linkedSignal, output, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { Button } from '../button';
 import { EditorView } from './editor-view';
@@ -45,7 +38,6 @@ import { TextEditor } from './text-editor';
       />
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InteractiveEditor {
   readonly content = input<string>('');

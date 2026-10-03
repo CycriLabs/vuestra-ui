@@ -1,5 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Stat, Stats } from '@eam-js/components/stat';
 
 @Component({
@@ -12,7 +12,6 @@ import { Stat, Stats } from '@eam-js/components/stat';
       <eamx-stat title="Credit" [value]="credit() | currency: '€'" />
     </eamx-stats>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TransactionStats {
   readonly debit = input.required<number>();

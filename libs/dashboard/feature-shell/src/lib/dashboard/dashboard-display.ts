@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   computed,
   effect,
@@ -125,7 +124,6 @@ import { DashboardStore } from './dashboard.store';
   `,
   styleUrls: ['./dashboard-display.scss'],
   encapsulation: ViewEncapsulation.None,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [DashboardStore],
 })
 export class DashboardDisplay {

@@ -1,11 +1,5 @@
 import { DatePipe } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  effect,
-  input,
-} from '@angular/core';
+import { Component, computed, effect, input } from '@angular/core';
 import { outputFromObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
@@ -84,7 +78,6 @@ export const FORMATS = {
       }
     `,
   ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [provideDateFnsAdapter(FORMATS)],
   host: {
     class: 'flex items-end gap-2',

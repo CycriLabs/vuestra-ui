@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  output,
-} from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import {
   AttributeComponent,
   AttributeListComponent,
@@ -72,7 +66,6 @@ import { IssuePriorityPicker, IssueTypePicker } from '@eam-js/projects/shared';
       </eamx-card>
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssueDetails {
   readonly issue = input.required<IssueDto>();

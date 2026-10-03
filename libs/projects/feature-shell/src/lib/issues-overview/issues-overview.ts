@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
@@ -44,7 +44,6 @@ import { IssuesOverviewStore } from './issues-overview-store';
       <issue-table (selectionChange)="onSelectionChanged($event)" />
     </ng-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [IssuesOverviewStore],
   host: {
     class: 'flex flex-col h-full',

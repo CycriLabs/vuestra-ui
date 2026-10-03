@@ -1,9 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  input,
-} from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { CardImports } from '@eam-js/components/card';
 import { Input } from '@eam-js/components/input';
 import {
@@ -32,7 +27,6 @@ export interface WorkflowStateNodeData {
 
     <ng-diagram-port id="port-right" side="right" type="source" />
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WorkflowStartNode implements NgDiagramNodeTemplate {
   readonly node = input.required<Node>();
@@ -56,7 +50,6 @@ export class WorkflowStartNode implements NgDiagramNodeTemplate {
     <ng-diagram-port id="port-left" side="left" type="target" />
     <ng-diagram-port id="port-right" side="right" type="source" />
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WorkflowStateNode implements NgDiagramNodeTemplate<WorkflowStateNodeData> {
   readonly node = input.required<Node<WorkflowStateNodeData>>();
@@ -83,7 +76,6 @@ export class WorkflowStateNode implements NgDiagramNodeTemplate<WorkflowStateNod
     <ng-diagram-port id="port-left" side="left" type="target" />
     <ng-diagram-port id="port-right" side="right" type="source" />
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WorkflowStateViewNode implements NgDiagramNodeTemplate<WorkflowStateNodeData> {
   readonly node = input.required<Node<WorkflowStateNodeData>>();
@@ -104,7 +96,6 @@ export class WorkflowStateViewNode implements NgDiagramNodeTemplate<WorkflowStat
 
     <ng-diagram-port id="port-left" side="left" type="target" />
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WorkflowEndNode implements NgDiagramNodeTemplate {
   readonly node = input.required<Node>();

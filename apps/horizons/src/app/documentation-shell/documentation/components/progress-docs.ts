@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { Progress } from '@eam-js/components/progress';
 import { DemoComponents } from '../../../../components/demo-components';
 
@@ -43,6 +43,5 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
     </demo-container>
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProgressDocs {}
