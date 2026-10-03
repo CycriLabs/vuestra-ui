@@ -4,7 +4,6 @@ import {
   AttributeListComponent,
 } from '@eam-js/components/attribute-list';
 import { CardImports } from '@eam-js/components/card';
-import { InteractiveEditor } from '@eam-js/components/text-editor';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import {
   IssueDto,
@@ -27,7 +26,6 @@ import {
     AttributeComponent,
     AttributeListComponent,
     CardImports,
-    InteractiveEditor,
     IssuePriorityPicker,
     IssueTypePicker,
     IssueStatePicker,
@@ -40,7 +38,7 @@ import {
         </eamx-card-header>
 
         <eamx-card-content>
-          <eamx-attribute-list class="w-1/2">
+          <eamx-attribute-list>
             <eamx-attribute [key]="t('priority')">
               <issue-priority-picker
                 [priority]="issue().priority"
@@ -63,16 +61,7 @@ import {
                 (selected)="onStateUpdate($event)"
               />
             </eamx-attribute>
-
-            <eamx-attribute [key]="t('title')">
-              <span>{{ issue().title }}</span>
-            </eamx-attribute>
           </eamx-attribute-list>
-
-          <eamx-interactive-editor
-            [content]="issue().description || ''"
-            (edited)="onDescriptionUpdate($event)"
-          />
         </eamx-card-content>
       </eamx-card>
     </ng-container>
@@ -85,10 +74,6 @@ export class IssueDetails {
   readonly update = output<UpdateIssueDto>();
 
   readonly type = computed(() => IssueTypeMapping[this.issue().type] || '');
-
-  onDescriptionUpdate(description: string) {
-    this.update.emit({ description });
-  }
 
   onPriorityUpdate(priority: IssuePriority) {
     this.update.emit({ priority });

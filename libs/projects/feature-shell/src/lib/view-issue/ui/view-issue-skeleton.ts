@@ -13,6 +13,7 @@ import { SkeletonComponent } from '@eam-js/components/skeleton';
       </div>
       <div class="col-span-3 flex flex-col gap-4">
         <eamx-skeleton height="150px" />
+        <eamx-skeleton height="150px" />
         <eamx-skeleton height="250px" />
       </div>
     </div>

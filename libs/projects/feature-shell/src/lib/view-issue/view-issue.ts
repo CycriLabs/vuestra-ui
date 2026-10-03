@@ -18,6 +18,7 @@ import {
 import { IssueActivity } from './ui/issue-activity';
 import { IssueChildren } from './ui/issue-children';
 import { IssueDates } from './ui/issue-dates';
+import { IssueDescription } from './ui/issue-description';
 import { IssueDetails } from './ui/issue-details';
 import { IssuePersons } from './ui/issue-persons';
 import { IssueRelationships } from './ui/issue-relationships';
@@ -36,6 +37,7 @@ import { ViewIssueStore } from './view-issue-store';
     Icon,
     SkeletonDirective,
     IssueActivity,
+    IssueDescription,
     IssueDetails,
     ViewIssueSkeleton,
     IssuePersons,
@@ -94,10 +96,9 @@ import { ViewIssueStore } from './view-issue-store';
         @let issue = issueQuery.data();
         <div class="grid grid-cols-12 gap-4">
           <div class="col-span-9 flex flex-col gap-4">
-            <issue-details
+            <issue-description
               [issue]="issue"
-              [workflow]="workflowQuery.data()"
-              (update)="onIssueUpdate($event)"
+              (updateDescription)="onUpdateDescription($event)"
             />
 
             <issue-children />
@@ -108,6 +109,12 @@ import { ViewIssueStore } from './view-issue-store';
           </div>
 
           <div class="col-span-3 flex flex-col gap-4">
+            <issue-details
+              [issue]="issue"
+              [workflow]="workflowQuery.data()"
+              (update)="onIssueUpdate($event)"
+            />
+
             <issue-persons
               [issue]="issue"
               (updateAssignee)="onUpdateAssignee($event)"
@@ -168,6 +175,10 @@ export class ViewIssue {
 
   onUpdateEstimation(estimation: number | undefined) {
     this.store.updateIssueMutation.mutate({ payload: { estimation } });
+  }
+
+  onUpdateDescription(description: string) {
+    this.store.updateIssueMutation.mutate({ payload: { description } });
   }
 
   onIssueUpdate(update: UpdateIssueDto) {
