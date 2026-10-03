@@ -1,0 +1,14 @@
+{
+  "add": "Add Note",
+  "name": "Name",
+  "content": "Content",
+  "save": "Save",
+  "save-hint": "Press Ctrl + Enter for saving",
+  "cancel": "Cancel",
+  "edit": "Edit note",
+  "delete": "Delete note",
+  "delete-title": "Delete Note",
+  "delete-message": "Do you really want to delete the note \"{{ name }}\"?",
+  "no-notes": "No Notes",
+  "no-notes-description": "There are no notes yet. Add a note to keep track of additional information."
+}

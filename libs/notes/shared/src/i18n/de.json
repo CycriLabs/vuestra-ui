@@ -1,0 +1,14 @@
+{
+  "add": "Notiz hinzufügen",
+  "name": "Name",
+  "content": "Inhalt",
+  "save": "Speichern",
+  "save-hint": "Mit Strg + Enter speichern",
+  "cancel": "Abbrechen",
+  "edit": "Notiz bearbeiten",
+  "delete": "Notiz löschen",
+  "delete-title": "Notiz löschen",
+  "delete-message": "Möchten Sie die Notiz \"{{ name }}\" wirklich löschen?",
+  "no-notes": "Keine Notizen",
+  "no-notes-description": "Es sind keine Notizen vorhanden. Fügen Sie eine Notiz hinzu, um zusätzliche Informationen festzuhalten."
+}

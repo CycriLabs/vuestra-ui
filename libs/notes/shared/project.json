@@ -1,0 +1,16 @@
+{
+  "name": "notes-shared",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/notes/shared/src",
+  "prefix": "",
+  "projectType": "library",
+  "tags": ["type:shared-feature"],
+  "targets": {
+    "test": {
+      "executor": "@nx/vitest:test"
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}
