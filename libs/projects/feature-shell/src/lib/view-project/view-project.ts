@@ -1,38 +1,29 @@
-import { Component, computed, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { TabImports } from '@eam-js/components/tabs';
+import { TabNavImports } from '@eam-js/components/tabs';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { IssuesRequestParamDto } from '@eam-js/projects/api';
-import { IssueTable } from '@eam-js/projects/shared';
 import { ProjectIssues } from '@eam-js/projects/ui';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
-import { ProjectDetails } from './project-details';
-import { ProjectMilestones } from './project-milestones';
-import { ProjectWorkflows } from './project-workflows';
 import { ViewProjectStore } from './view-project-store';
 
 @Component({
   selector: 'view-project',
   imports: [
     RouterLink,
+    RouterOutlet,
     TranslocoDirective,
     ApiErrorBox,
     Button,
     HeadingActionsPortalComponent,
     Icon,
     SkeletonDirective,
-    TabImports,
-    IssueTable,
+    TabNavImports,
     ProjectIssues,
-    ProjectDetails,
-    ProjectMilestones,
-    ProjectWorkflows,
     NotificationBox,
   ],
   template: `
@@ -82,28 +73,19 @@ import { ViewProjectStore } from './view-project-store';
             </eamx-notification-box>
           }
 
-          <eamx-tab-group
-            class="block h-full"
-            stretchTabs="true"
-            [(selectedTab)]="selectedTab"
+          <nav
+            class="mb-2"
+            eamx-tab-nav-bar
+            stretchTabs
+            [attr.aria-label]="projectQuery.data()?.title"
           >
-            <eamx-tab value="details" [label]="t('details')">
-              <project-details class="block" />
-            </eamx-tab>
-            <eamx-tab value="milestones" [label]="t('milestones')">
-              <project-milestones class="block" />
-            </eamx-tab>
-            <eamx-tab value="workflow" [label]="t('workflow')">
-              <project-workflows />
-            </eamx-tab>
-            <eamx-tab value="issues" [label]="t('issues')">
-              <ng-template ngTabContent>
-                @if (projectQuery.isSuccess()) {
-                  <issue-table [filter]="issueFilter()" />
-                }
-              </ng-template>
-            </eamx-tab>
-          </eamx-tab-group>
+            <a eamxTabLink routerLink="details">{{ t('details') }}</a>
+            <a eamxTabLink routerLink="milestones">{{ t('milestones') }}</a>
+            <a eamxTabLink routerLink="workflow">{{ t('workflow') }}</a>
+            <a eamxTabLink routerLink="issues">{{ t('issues') }}</a>
+          </nav>
+
+          <router-outlet />
         </div>
 
         <div class="col-span-3">
@@ -134,13 +116,6 @@ export class ViewProject {
 
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly issuesQuery = this.store.issuesQuery;
-
-  protected selectedTab = linkedQueryParam('selectedTab', {
-    defaultValue: 'details',
-  });
-  protected readonly issueFilter = computed<IssuesRequestParamDto>(() => ({
-    project: [this.projectQuery.data()?.id || ''],
-  }));
 
   onDeleteProject($event: Event) {
     if (isTypingInForm($event)) {

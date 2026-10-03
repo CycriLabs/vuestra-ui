@@ -28,16 +28,47 @@ export const routes = [
         title: 'projects.issues',
       },
       {
-        path: `:${PATH_PARAM_PROJECT_SLUG}`,
-        loadComponent: () =>
-          import('./view-project/view-project').then(m => m.ViewProject),
-        title: 'projects.viewProject',
-      },
-      {
         path: `:${PATH_PARAM_PROJECT_SLUG}/issues/:${PATH_PARAM_BUSINESS_ID}`,
         loadComponent: () =>
           import('./view-issue/view-issue').then(m => m.ViewIssue),
         title: 'projects.viewIssue',
+      },
+      {
+        path: `:${PATH_PARAM_PROJECT_SLUG}`,
+        loadComponent: () =>
+          import('./view-project/view-project').then(m => m.ViewProject),
+        title: 'projects.viewProject',
+        children: [
+          {
+            path: 'details',
+            loadComponent: () =>
+              import('./view-project/project-details').then(
+                m => m.ProjectDetails
+              ),
+          },
+          {
+            path: 'milestones',
+            loadComponent: () =>
+              import('./view-project/project-milestones').then(
+                m => m.ProjectMilestones
+              ),
+          },
+          {
+            path: 'workflow',
+            loadComponent: () =>
+              import('./view-project/project-workflows').then(
+                m => m.ProjectWorkflows
+              ),
+          },
+          {
+            path: 'issues',
+            loadComponent: () =>
+              import('./view-project/project-issue-table').then(
+                m => m.ProjectIssueTable
+              ),
+          },
+          { path: '', pathMatch: 'full', redirectTo: 'details' },
+        ],
       },
       {
         path: '',
