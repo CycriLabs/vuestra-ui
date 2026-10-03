@@ -3,7 +3,7 @@ import { FieldTree, FormField } from '@angular/forms/signals';
 import { Checkbox } from '@eam-js/components/checkbox';
 import { Input } from '@eam-js/components/input';
 import { InteractiveDatepicker } from '@eam-js/components/interactive-datepicker';
-import { SelectComponent } from '@eam-js/components/select';
+import { SelectV2 } from '@eam-js/components/select-v2';
 import { Textarea } from '@eam-js/components/textarea';
 import {
   MultiSelectPropertyDefinition,
@@ -31,7 +31,7 @@ import {
     FormField,
     Input,
     InteractiveDatepicker,
-    SelectComponent,
+    SelectV2,
     Textarea,
   ],
   template: `
@@ -101,7 +101,7 @@ import {
         <eamx-checkbox [formField]="boolField()" />
       }
       @case ('select') {
-        <eamx-select
+        <eamx-select-v2
           bindLabel="label"
           bindValue="value"
           [formField]="selectField()"
@@ -110,7 +110,7 @@ import {
         />
       }
       @case ('multi-select') {
-        <eamx-select
+        <eamx-select-v2
           bindLabel="label"
           bindValue="value"
           [formField]="multiSelectField()"

@@ -7,7 +7,7 @@ import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
-import { SelectComponent } from '@eam-js/components/select';
+import { SelectV2 } from '@eam-js/components/select-v2';
 import { TextEditorComponent } from '@eam-js/components/text-editor';
 import { injectMutation } from '@eam-js/core/http';
 import { translate, TranslocoDirective } from '@eam-js/core/i18n';
@@ -31,7 +31,7 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
     FormFieldImports,
     Icon,
     LoadingButtonDirective,
-    SelectComponent,
+    SelectV2,
     TextEditorComponent,
     Input,
   ],
@@ -67,12 +67,16 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
             />
           </eamx-form-field>
 
-          <eamx-select
-            bindValue="value"
-            [formField]="form.project.type"
-            [items]="typeOptions"
-            [placeholder]="t('type')"
-          />
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="type">{{ t('type') }}</label>
+            <eamx-select-v2
+              bindValue="value"
+              id="type"
+              [formField]="form.project.type"
+              [items]="typeOptions"
+              [placeholder]="t('type')"
+            />
+          </eamx-form-field>
 
           <eamx-text-editor
             formControlName="description"

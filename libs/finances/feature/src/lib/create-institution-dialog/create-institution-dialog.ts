@@ -13,7 +13,7 @@ import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
-import { SelectComponent } from '@eam-js/components/select';
+import { SelectV2 } from '@eam-js/components/select-v2';
 import { ApiError } from '@eam-js/core/http';
 import {
   CreateInstitutionDto,
@@ -43,7 +43,7 @@ export interface CreateInstitutionDialogData {
     Input,
     LoadingButtonDirective,
     NotificationBox,
-    SelectComponent,
+    SelectV2,
   ],
   template: `
     <form (submit)="onExecute($event)">
@@ -81,12 +81,16 @@ export interface CreateInstitutionDialogData {
             <eamx-hint> Specify the color of your institution. </eamx-hint>
           </eamx-form-field>
 
-          <eamx-select
-            bindValue="value"
-            placeholder="Institution Type"
-            [formField]="form.type"
-            [items]="typeOptions"
-          />
+          <eamx-form-field>
+            <label eamxLabel for="type">Institution Type</label>
+            <eamx-select-v2
+              bindValue="value"
+              id="type"
+              placeholder="Institution Type"
+              [formField]="form.type"
+              [items]="typeOptions"
+            />
+          </eamx-form-field>
 
           <eamx-form-field>
             <label eamxLabel for="iconUrl">Icon URL</label>

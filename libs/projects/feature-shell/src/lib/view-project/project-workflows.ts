@@ -2,7 +2,7 @@ import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
-import { SelectComponent } from '@eam-js/components/select';
+import { SelectV2 } from '@eam-js/components/select-v2';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { injectQuery } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -19,7 +19,7 @@ import { ViewProjectStore } from './view-project-store';
     ApiErrorBox,
     Button,
     Icon,
-    SelectComponent,
+    SelectV2,
     SkeletonDirective,
     CreateProjectWorkflow,
     ProjectWorkflow,
@@ -52,11 +52,10 @@ import { ViewProjectStore } from './view-project-store';
             @if (workflowsQuery.isError()) {
               <eamx-api-error-box [query]="workflowsQuery" />
             } @else {
-              <eamx-select
+              <eamx-select-v2
                 bindLabel="name"
                 bindValue="id"
                 class="w-64"
-                [fixedPlaceholder]="false"
                 [items]="workflows()"
                 [placeholder]="t('select-workflow')"
                 [(value)]="selectedWorkflowId"

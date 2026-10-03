@@ -20,10 +20,10 @@ import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import {
-  NgLabelTemplateDirective,
-  NgOptionTemplateDirective,
-  SelectComponent,
-} from '@eam-js/components/select';
+  SelectV2LabelDef,
+  SelectV2OptionDef,
+  SelectV2,
+} from '@eam-js/components/select-v2';
 import { ApiError } from '@eam-js/core/http';
 import {
   AccountDto,
@@ -69,9 +69,9 @@ export interface CreateTransactionDialogData {
     Input,
     NotificationBox,
     LoadingButtonDirective,
-    SelectComponent,
-    NgOptionTemplateDirective,
-    NgLabelTemplateDirective,
+    SelectV2,
+    SelectV2OptionDef,
+    SelectV2LabelDef,
     TransactionCategory,
     FormField,
   ],
@@ -87,37 +87,49 @@ export interface CreateTransactionDialogData {
             </eamx-notification-box>
           }
 
-          <eamx-collection-select
-            bindLabel="name"
-            filterProperty="name"
-            orderByProperty="name"
-            placeholder="Account"
-            [dataLoader]="accountLoader"
-            [formField]="form.account"
-          />
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="account">Account</label>
+            <eamx-collection-select
+              bindLabel="name"
+              filterProperty="name"
+              id="account"
+              orderByProperty="name"
+              placeholder="Account"
+              [dataLoader]="accountLoader"
+              [formField]="form.account"
+            />
+          </eamx-form-field>
 
-          <eamx-select
-            bindValue="value"
-            placeholder="Transaction Type"
-            [formField]="form.type"
-            [items]="typeOptions"
-          />
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="type">Transaction Type</label>
+            <eamx-select-v2
+              bindValue="value"
+              id="type"
+              placeholder="Transaction Type"
+              [formField]="form.type"
+              [items]="typeOptions"
+            />
+          </eamx-form-field>
 
-          <eamx-collection-select
-            bindLabel="name"
-            filterProperty="name"
-            orderByProperty="name"
-            placeholder="Category"
-            [dataLoader]="categoryLoader"
-            [formField]="form.category"
-          >
-            <ng-template let-item="item" ng-label-tmp>
-              <transaction-category [category]="item" />
-            </ng-template>
-            <ng-template let-item="item" ng-option-tmp>
-              <transaction-category [category]="item" />
-            </ng-template>
-          </eamx-collection-select>
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="category">Category</label>
+            <eamx-collection-select
+              bindLabel="name"
+              filterProperty="name"
+              id="category"
+              orderByProperty="name"
+              placeholder="Category"
+              [dataLoader]="categoryLoader"
+              [formField]="form.category"
+            >
+              <ng-template eamxSelectLabel let-item>
+                <transaction-category [category]="item" />
+              </ng-template>
+              <ng-template eamxSelectOption let-item>
+                <transaction-category [category]="item" />
+              </ng-template>
+            </eamx-collection-select>
+          </eamx-form-field>
 
           <eamx-form-field class="w-full">
             <label eamxLabel for="description">Description</label>

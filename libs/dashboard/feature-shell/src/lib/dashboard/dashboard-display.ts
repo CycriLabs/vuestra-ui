@@ -13,7 +13,7 @@ import { Label } from '@eam-js/components/form-field';
 import { HeadingModule } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
-import { SelectComponent } from '@eam-js/components/select';
+import { SelectV2 } from '@eam-js/components/select-v2';
 import { Switch } from '@eam-js/components/switch';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { DashboardDto, UpdateWidgetDto } from '@eam-js/dashboard/api';
@@ -31,7 +31,7 @@ import { DashboardStore } from './dashboard.store';
     HeadingModule,
     Icon,
     Label,
-    SelectComponent,
+    SelectV2,
     Switch,
     GridstackComponent,
   ],
@@ -78,13 +78,13 @@ import { DashboardStore } from './dashboard.store';
           } @else if (dashboardsQuery.isError()) {
             <eamx-api-error-box [query]="dashboardsQuery" />
           } @else if (dashboardsQuery.isSuccess()) {
-            <eamx-select
+            <eamx-select-v2
               bindLabel="name"
               placeholder="Select Dashboard"
               [items]="dashboardsQuery.data().data"
               [style.width.px]="200"
               [value]="dashboardQuery.data()"
-              (selectedItems)="onSelect($event)"
+              (valueChange)="onSelect($event)"
             />
           }
         </eamx-heading-actions>
@@ -110,8 +110,8 @@ import { DashboardStore } from './dashboard.store';
       } @else {
         <eamx-empty-state
           icon="dashboard"
-          [text]="'You do not have a dashboard yet.'"
-          [title]="'No Dashboard'"
+          text="You do not have a dashboard yet."
+          title="No Dashboard"
         >
           <ng-container slot="actions">
             <button eamxButton (click)="onCreateDashboard()">
@@ -181,7 +181,7 @@ export class DashboardDisplay {
     this.store.createDefaultDashboard();
   }
 
-  onSelect(dashboard: DashboardDto | undefined) {
+  onSelect(dashboard: DashboardDto | null | undefined) {
     if (dashboard) {
       this.store.selectDashboard(dashboard.id);
     }

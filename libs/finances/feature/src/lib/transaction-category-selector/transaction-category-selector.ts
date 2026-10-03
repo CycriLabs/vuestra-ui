@@ -12,9 +12,9 @@ import {
   DataLoader,
 } from '@eam-js/components/collection-select';
 import {
-  NgLabelTemplateDirective,
-  NgOptionTemplateDirective,
-} from '@eam-js/components/select';
+  SelectV2LabelDef,
+  SelectV2OptionDef,
+} from '@eam-js/components/select-v2';
 import { CategoryDto } from '@eam-js/finances/api';
 import { CategoriesApiService } from '@eam-js/finances/data-access';
 import { TransactionCategory } from '@eam-js/finances/ui';
@@ -34,8 +34,8 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
   selector: 'transaction-category-selector',
   imports: [
     CollectionSelectComponent,
-    NgOptionTemplateDirective,
-    NgLabelTemplateDirective,
+    SelectV2OptionDef,
+    SelectV2LabelDef,
     TransactionCategory,
   ],
   template: `<eamx-collection-select
@@ -47,10 +47,10 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
     [multiple]="multiple()"
     (selectedItems)="onSelectedItems($event)"
   >
-    <ng-template let-item="item" ng-label-tmp>
+    <ng-template eamxSelectLabel let-item>
       <transaction-category [category]="item" />
     </ng-template>
-    <ng-template let-item="item" ng-option-tmp>
+    <ng-template eamxSelectOption let-item>
       <transaction-category [category]="item" />
     </ng-template>
   </eamx-collection-select>`,

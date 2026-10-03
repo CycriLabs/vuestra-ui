@@ -1,13 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { Divider } from '@eam-js/components/divider';
 import { Icon } from '@eam-js/components/icon';
-import { SelectComponent } from '@eam-js/components/select';
+import { SelectV2 } from '@eam-js/components/select-v2';
 import { SettingsFacade } from '@eam-js/core/common';
 import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 
 @Component({
   selector: 'preferences-settings',
-  imports: [TranslocoDirective, Divider, Icon, SelectComponent],
+  imports: [TranslocoDirective, Divider, Icon, SelectV2],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secPreferences'">
       <h2 class="eamx-h5">
@@ -18,7 +18,7 @@ import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 
       <div class="flex items-center gap-3 p-3">
         <eamx-icon>translate</eamx-icon>
-        <eamx-select
+        <eamx-select-v2
           bindLabel="displayName"
           bindValue="name"
           class="grow"

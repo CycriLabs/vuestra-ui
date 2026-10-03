@@ -16,7 +16,7 @@ import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
-import { SelectComponent } from '@eam-js/components/select';
+import { SelectV2 } from '@eam-js/components/select-v2';
 import { TextEditorComponent } from '@eam-js/components/text-editor';
 import { injectMutation } from '@eam-js/core/http';
 import { translate, TranslocoDirective } from '@eam-js/core/i18n';
@@ -59,7 +59,7 @@ export interface CreateIssueDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
-    SelectComponent,
+    SelectV2,
     TextEditorComponent,
   ],
   template: `
@@ -75,32 +75,45 @@ export interface CreateIssueDialogData {
             <eamx-api-error-box [mutation]="mutation" />
           }
 
-          <eamx-collection-select
-            bindLabel="title"
-            filterProperty="title"
-            orderByProperty="title"
-            [dataLoader]="projectLoader"
-            [formField]="form.project"
-            [placeholder]="t('project')"
-          />
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="project">{{ t('project') }}</label>
+            <eamx-collection-select
+              bindLabel="title"
+              filterProperty="title"
+              id="project"
+              orderByProperty="title"
+              [dataLoader]="projectLoader"
+              [formField]="form.project"
+              [placeholder]="t('project')"
+            />
+          </eamx-form-field>
 
-          <eamx-select
-            bindValue="value"
-            [formField]="form.type"
-            [items]="typeOptions"
-            [placeholder]="t('type')"
-          />
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="type">{{ t('type') }}</label>
+            <eamx-select-v2
+              bindValue="value"
+              id="type"
+              [formField]="form.type"
+              [items]="typeOptions"
+              [placeholder]="t('type')"
+            />
+          </eamx-form-field>
 
-          <eamx-select
-            bindValue="value"
-            [formField]="form.priority"
-            [items]="priorityOptions"
-            [placeholder]="t('priority')"
-          />
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="priority">{{ t('priority') }}</label>
+
+            <eamx-select-v2
+              bindValue="value"
+              id="priority"
+              [formField]="form.priority"
+              [items]="priorityOptions"
+              [placeholder]="t('priority')"
+            />
+          </eamx-form-field>
 
           <eamx-form-field class="w-full">
             <label eamxLabel for="title">{{ t('title') }}</label>
-            <input eamxInput type="text" [formField]="form.title" />
+            <input eamxInput id="title" type="text" [formField]="form.title" />
             <eamx-hint>{{ t('titleHint') }}</eamx-hint>
           </eamx-form-field>
 

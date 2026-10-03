@@ -17,7 +17,7 @@ import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
-import { SelectComponent } from '@eam-js/components/select';
+import { SelectV2 } from '@eam-js/components/select-v2';
 import { TextEditorComponent } from '@eam-js/components/text-editor';
 import { injectMutation } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -40,7 +40,7 @@ export interface CreateMilestoneDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
-    SelectComponent,
+    SelectV2,
     TextEditorComponent,
   ],
   template: `
@@ -56,12 +56,15 @@ export interface CreateMilestoneDialogData {
             <eamx-api-error-box [mutation]="mutation" />
           }
 
-          <eamx-select
-            bindLabel="title"
-            filterProperty="title"
-            [formField]="form.project"
-            [placeholder]="t('project')"
-          />
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="project">{{ t('project') }}</label>
+            <eamx-select-v2
+              bindLabel="title"
+              id="project"
+              [formField]="form.project"
+              [placeholder]="t('project')"
+            />
+          </eamx-form-field>
 
           <eamx-form-field class="w-full">
             <label eamxLabel for="version">{{ t('version') }}</label>

@@ -12,6 +12,7 @@ import {
   DialogRef,
 } from '@eam-js/components/dialog';
 import { FileUpload } from '@eam-js/components/file-upload';
+import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { NotificationBox } from '@eam-js/components/notification';
 import { ApiError } from '@eam-js/core/http';
@@ -34,6 +35,7 @@ export interface CreateReceiptTransactionDialogData {
     DialogImports,
     CollectionSelectComponent,
     FileUpload,
+    FormFieldImports,
     Icon,
     NotificationBox,
   ],
@@ -49,14 +51,18 @@ export interface CreateReceiptTransactionDialogData {
             </eamx-notification-box>
           }
 
-          <eamx-collection-select
-            bindLabel="name"
-            filterProperty="name"
-            orderByProperty="name"
-            placeholder="Account"
-            [dataLoader]="accountLoader"
-            [formField]="form.account"
-          />
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="account">Account</label>
+            <eamx-collection-select
+              bindLabel="name"
+              filterProperty="name"
+              id="account"
+              orderByProperty="name"
+              placeholder="Account"
+              [dataLoader]="accountLoader"
+              [formField]="form.account"
+            />
+          </eamx-form-field>
 
           <eamx-file-upload
             accept="image/*"

@@ -6,19 +6,18 @@ import {
   model,
   output,
   signal,
-  TemplateRef,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import type { CollectionDto, CollectionRequestDto } from '@eam-js/backend/api';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { map, Observable, of, Subscription } from 'rxjs';
+import { FormFieldControl } from '../form-field/form-field-control';
+import { SelectV2 } from '../select-v2/select-v2';
 import {
-  NgLabelTemplateDirective,
-  NgOptionTemplateDirective,
-  ScrollToEndEvent,
-  SelectComponent,
-} from '../select/public_api';
+  SelectV2LabelDef,
+  SelectV2OptionDef,
+} from '../select-v2/select-v2-templates';
+import { SelectV2ScrollToEndEvent } from '../select-v2/select-v2-utils';
 
 const EMPTY_COLLECTION$ = of({
   data: [],
@@ -35,47 +34,52 @@ export type DataLoader<T> = (
 
 @Component({
   selector: 'eamx-collection-select',
-  imports: [FormsModule, SelectComponent],
+  imports: [SelectV2],
   template: `
-    <eamx-select
+    <eamx-select-v2
       class="w-full"
       [bindLabel]="bindLabel()"
-      [fixedPlaceholder]="fixedPlaceholder()"
+      [clearable]="showClear()"
+      [disabled]="disabled()"
+      [filterLocally]="false"
+      [id]="id()"
       [items]="items()"
-      [labelTemplate]="labelTemplate()"
+      [labelTemplate]="labelDef()?.template"
+      [loading]="loading()"
       [multiple]="multiple()"
-      [optionsTemplate]="optionsTemplate()"
+      [optionsTemplate]="optionDef()?.template"
       [placeholder]="placeholder()"
       [(value)]="value"
       (scrollToEnd)="onScrollToEnd($event)"
       (search)="onSearch($event)"
       (selectedItems)="onSelectedItems($event)"
+      (touch)="touch.emit()"
     />
   `,
+  providers: [
+    { provide: FormFieldControl, useExisting: CollectionSelectComponent },
+  ],
+  host: { '[attr.id]': 'null' },
 })
-export class CollectionSelectComponent<
-  T,
-> implements FormValueControl<T | null> {
+export class CollectionSelectComponent<T>
+  extends FormFieldControl
+  implements FormValueControl<T | null>
+{
   readonly dataLoader = input<DataLoader<T>>(() => EMPTY_COLLECTION$);
   readonly placeholder = input('');
-  readonly fixedPlaceholder = input(true, { transform: booleanAttribute });
   readonly bindLabel = input('name');
   readonly filterProperty = input('name');
   readonly orderByProperty = input('name');
   readonly showClear = input(true, { transform: booleanAttribute });
-  readonly loadingText = '';
-  readonly noResultText = '';
   readonly multiple = input(false, { transform: booleanAttribute });
-  readonly focus = input(false, { transform: booleanAttribute });
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly id = input<string>();
 
   readonly selectedItems = output<T>();
+  readonly touch = output<void>();
 
-  protected readonly labelTemplate = contentChild(NgLabelTemplateDirective, {
-    read: TemplateRef,
-  });
-  protected readonly optionsTemplate = contentChild(NgOptionTemplateDirective, {
-    read: TemplateRef,
-  });
+  protected readonly labelDef = contentChild(SelectV2LabelDef);
+  protected readonly optionDef = contentChild(SelectV2OptionDef);
 
   readonly items = signal<T[]>([]);
   readonly loading = signal<boolean>(false);
@@ -89,7 +93,7 @@ export class CollectionSelectComponent<
     this.fetchMore({ searchValue, $skip: 0 });
   }
 
-  onScrollToEnd({ itemSize, searchValue }: ScrollToEndEvent) {
+  onScrollToEnd({ itemSize, searchValue }: SelectV2ScrollToEndEvent) {
     this.fetchMore({ $skip: itemSize, searchValue });
   }
 
@@ -108,7 +112,7 @@ export class CollectionSelectComponent<
         ? {
             filter: [
               {
-                field: 'name',
+                field: this.filterProperty(),
                 operator: '$cont',
                 value: searchValue,
               },
@@ -130,8 +134,8 @@ export class CollectionSelectComponent<
       });
   }
 
-  onSelectedItems(items: T) {
-    this.value.set(items);
-    this.selectedItems.emit(items);
+  onSelectedItems(items: unknown) {
+    this.value.set(items as T);
+    this.selectedItems.emit(items as T);
   }
 }

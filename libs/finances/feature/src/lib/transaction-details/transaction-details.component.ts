@@ -21,7 +21,7 @@ import { EmptyState } from '@eam-js/components/empty-state';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
-import { SelectComponent } from '@eam-js/components/select';
+import { SelectV2 } from '@eam-js/components/select-v2';
 import { ToastService } from '@eam-js/components/toast';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -57,7 +57,7 @@ import { CategoriesStore } from '../categories.store';
     FormFieldImports,
     Input,
     Icon,
-    SelectComponent,
+    SelectV2,
     TransactionAmountComponent,
     TransactionStatusPipe,
   ],
@@ -102,29 +102,47 @@ import { CategoriesStore } from '../categories.store';
           />
         </div>
 
-        <eamx-select
-          bindLabel="name"
-          disabled
-          [items]="accounts()"
-          [placeholder]="t('sec-transactions.account')"
-          [value]="selectedAccount()"
-        />
+        <eamx-form-field class="w-full">
+          <label eamxLabel for="account">
+            {{ t('sec-transactions.account') }}
+          </label>
+          <eamx-select-v2
+            bindLabel="name"
+            disabled
+            id="account"
+            [items]="accounts()"
+            [placeholder]="t('sec-transactions.account')"
+            [value]="selectedAccount()"
+          />
+        </eamx-form-field>
 
-        <eamx-select
-          bindValue="value"
-          disabled
-          [items]="typeOptions"
-          [placeholder]="t('sec-transactions.type')"
-          [value]="transaction().type"
-        />
+        <eamx-form-field class="w-full">
+          <label eamxLabel for="type">
+            {{ t('sec-transactions.type') }}
+          </label>
+          <eamx-select-v2
+            bindValue="value"
+            disabled
+            id="type"
+            [items]="typeOptions"
+            [placeholder]="t('sec-transactions.type')"
+            [value]="transaction().type"
+          />
+        </eamx-form-field>
 
-        <eamx-select
-          bindLabel="name"
-          disabled
-          [items]="categories()"
-          [placeholder]="t('sec-transactions.category')"
-          [value]="transaction().category"
-        />
+        <eamx-form-field class="w-full">
+          <label eamxLabel for="category">
+            {{ t('sec-transactions.category') }}
+          </label>
+          <eamx-select-v2
+            bindLabel="name"
+            disabled
+            id="category"
+            [items]="categories()"
+            [placeholder]="t('sec-transactions.category')"
+            [value]="transaction().category"
+          />
+        </eamx-form-field>
 
         <eamx-form-field class="w-full">
           <label eamxLabel for="description">
@@ -176,13 +194,19 @@ import { CategoriesStore } from '../categories.store';
         </div>
 
         @for (item of transactionItems(); track item.id) {
-          <eamx-select
-            bindLabel="name"
-            disabled
-            [items]="categories()"
-            [placeholder]="t('sec-transactions.category')"
-            [value]="item.category"
-          />
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="category-{{ item.id }}">
+              {{ t('sec-transactions.category') }}
+            </label>
+            <eamx-select-v2
+              bindLabel="name"
+              disabled
+              id="category-{{ item.id }}"
+              [items]="categories()"
+              [placeholder]="t('sec-transactions.category')"
+              [value]="item.category"
+            />
+          </eamx-form-field>
 
           <eamx-form-field class="w-full">
             <label eamxLabel for="description-{{ item.id }}">

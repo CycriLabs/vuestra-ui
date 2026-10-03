@@ -63,14 +63,18 @@ interface CreateTimeLogFormModel {
             <eamx-api-error-box [mutation]="mutation" />
           }
 
-          <eamx-collection-select
-            bindLabel="title"
-            filterProperty="title"
-            orderByProperty="title"
-            [dataLoader]="issueLoader"
-            [formField]="form.issue"
-            [placeholder]="t('issue')"
-          />
+          <eamx-form-field class="w-full">
+            <label eamxLabel for="issue">{{ t('issue') }}</label>
+            <eamx-collection-select
+              bindLabel="title"
+              filterProperty="title"
+              id="issue"
+              orderByProperty="title"
+              [dataLoader]="issueLoader"
+              [formField]="form.issue"
+              [placeholder]="t('issue')"
+            />
+          </eamx-form-field>
 
           <eamx-form-field class="w-full">
             <label eamx-label for="description">{{ t('description') }}</label>
