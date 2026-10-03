@@ -27,7 +27,13 @@ export interface CreateWorkflowDto {
   transitions: CreateWorkflowTransitionDto[];
 }
 
+export interface CreateWorkflowPayloadDto {
+  workflow: CreateWorkflowDto;
+  projectSlug?: string;
+}
+
 export interface WorkflowStateDto extends BaseDto {
+  id: string;
   name: string;
   description?: string;
   /**
@@ -51,6 +57,7 @@ export interface WorkflowTransitionDto extends BaseDto {
 }
 
 export interface WorkflowDto extends BaseDto {
+  id: string;
   name: string;
   description?: string;
   standard: boolean;

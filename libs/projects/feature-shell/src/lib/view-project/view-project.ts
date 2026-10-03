@@ -13,14 +13,13 @@ import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TabImports } from '@eam-js/components/tabs';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { CreateWorkflowDto, IssuesRequestParamDto } from '@eam-js/projects/api';
+import { IssuesRequestParamDto } from '@eam-js/projects/api';
 import { IssueTable } from '@eam-js/projects/shared';
 import { ProjectIssues } from '@eam-js/projects/ui';
 import { linkedQueryParam } from '@eam-js/utilities/inject';
-import { CreateProjectWorkflow } from './create-project-workflow';
 import { ProjectDetails } from './project-details';
 import { ProjectMilestones } from './project-milestones';
-import { ProjectWorkflow } from './project-workflow';
+import { ProjectWorkflows } from './project-workflows';
 import { ViewProjectStore } from './view-project-store';
 
 @Component({
@@ -38,8 +37,7 @@ import { ViewProjectStore } from './view-project-store';
     ProjectIssues,
     ProjectDetails,
     ProjectMilestones,
-    ProjectWorkflow,
-    CreateProjectWorkflow,
+    ProjectWorkflows,
     NotificationBox,
   ],
   template: `
@@ -101,18 +99,7 @@ import { ViewProjectStore } from './view-project-store';
               <project-milestones class="block" />
             </eamx-tab>
             <eamx-tab value="workflow" [label]="t('workflow')">
-              @if (workflowQuery.isSuccess()) {
-                <project-workflow
-                  class="block"
-                  [workflow]="workflowQuery.data()"
-                />
-              } @else if (!workflowQuery.isEnabled()) {
-                <create-project-workflow
-                  class="block"
-                  (create)="onCreateWorkflow($event)"
-                />
-                />
-              }
+              <project-workflows />
             </eamx-tab>
             <eamx-tab value="issues" [label]="t('issues')">
               <ng-template ngTabContent>
@@ -153,7 +140,6 @@ export class ViewProject {
 
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly issuesQuery = this.store.issuesQuery;
-  protected readonly workflowQuery = this.store.workflowQuery;
 
   protected selectedTab = linkedQueryParam('selectedTab', {
     defaultValue: 'details',
@@ -188,9 +174,5 @@ export class ViewProject {
 
     this.store.openCreateIssueDialog(project);
     return false;
-  }
-
-  protected onCreateWorkflow($event: CreateWorkflowDto) {
-    this.store.createWorkflow($event);
   }
 }

@@ -113,7 +113,15 @@
     "recentIssues": "Recent Issues",
     "noIssuesTitle": "No Issues",
     "noIssuesDescription": "There are no issues for this project.",
-    "no-workflow-assigned": "No workflow assigned. Please assign a workflow to create issues."
+    "no-workflow-assigned": "No workflow assigned. Please assign a workflow to create issues.",
+    "attach": "Attach",
+    "new-workflow": "New Workflow",
+    "select-workflow": "Select workflow",
+    "select-existing-workflow": "Select existing",
+    "create-and-attach": "Create & Attach",
+    "add-state": "Add State",
+    "workflow-name": "Workflow name",
+    "state-names-invalid": "Every state needs a unique, non-empty name."
   },
   "secViewMilestones": {
     "addMilestone": "Add Milestone",

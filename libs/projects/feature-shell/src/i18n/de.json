@@ -113,7 +113,15 @@
     "recentIssues": "Aktuelle Aufgaben",
     "noIssuesTitle": "Keine Aufgaben",
     "noIssuesDescription": "Es gibt keine Aufgaben für dieses Projekt.",
-    "no-workflow-assigned": "Kein Workflow zugewiesen. Bitte weisen Sie einen Workflow zu, um Aufgaben zu erstellen."
+    "no-workflow-assigned": "Kein Workflow zugewiesen. Bitte weisen Sie einen Workflow zu, um Aufgaben zu erstellen.",
+    "attach": "Zuweisen",
+    "new-workflow": "Neuer Aufgaben-Ablauf",
+    "select-workflow": "Aufgaben-Ablauf auswählen",
+    "select-existing-workflow": "Bestehenden auswählen",
+    "create-and-attach": "Erstellen & zuweisen",
+    "add-state": "Status hinzufügen",
+    "workflow-name": "Name des Aufgaben-Ablaufs",
+    "state-names-invalid": "Jeder Status benötigt einen eindeutigen, nicht leeren Namen."
   },
   "secViewMilestones": {
     "addMilestone": "Meilenstein hinzufügen",

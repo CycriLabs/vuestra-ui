@@ -67,6 +67,7 @@ export interface UpdateProjectDto {
   manager?: string;
   startDate?: string;
   dueDate?: string;
+  workflowId?: string;
 }
 
 export class ProjectsApi {

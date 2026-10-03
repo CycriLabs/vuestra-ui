@@ -36,6 +36,7 @@ export type { UpdateMilestoneDto } from './lib/update-milestone';
 export {
   WorkflowsApi,
   type BaseDto,
+  type CreateWorkflowPayloadDto,
   type CreateWorkflowStateDto,
   type CreateWorkflowTransitionDto,
   type UpdateWorkflowDto,

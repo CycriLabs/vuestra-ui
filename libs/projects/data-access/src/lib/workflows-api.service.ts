@@ -6,7 +6,7 @@ import {
 } from '@eam-js/core/http';
 import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/core/processes';
 import {
-  CreateWorkflowDto,
+  CreateWorkflowPayloadDto,
   WorkflowDto,
   WorkflowsApi,
 } from '@eam-js/projects/api';
@@ -24,12 +24,12 @@ export class WorkflowsApiService {
   private readonly rb = inject(RequestBuilder);
 
   create(
-    request: ProcessRequestDto<CreateWorkflowDto>
+    request: ProcessRequestDto<CreateWorkflowPayloadDto>
   ): Observable<WorkflowDto> {
     return this.rb
       .post<
         ProcessResponseDto<WorkflowDto>,
-        ProcessRequestDto<CreateWorkflowDto>
+        ProcessRequestDto<CreateWorkflowPayloadDto>
       >(WorkflowsApi.COMMAND_CREATE_WORKFLOW, {
         value: request,
       })
