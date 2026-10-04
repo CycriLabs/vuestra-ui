@@ -22,7 +22,7 @@ export class AiNexusCommandService implements AiCommandService {
 @Component({
   selector: 'finances-dashboard',
   imports: [AiCommandField],
-  template: ` <ai-command-field [placeholder]="'Enter your command'" /> `,
+  template: ` <ai-command-field placeholder="Enter your command" /> `,
   providers: [{ provide: AI_COMMAND_SERVICE, useClass: AiNexusCommandService }],
 })
 export class FinancesDashboard {}

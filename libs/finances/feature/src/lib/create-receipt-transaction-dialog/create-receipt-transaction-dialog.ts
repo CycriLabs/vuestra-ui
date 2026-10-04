@@ -16,6 +16,7 @@ import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { NotificationBox } from '@eam-js/components/notification';
 import { ApiError } from '@eam-js/core/http';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountDto } from '@eam-js/finances/api';
 import {
   AccountsApiService,
@@ -30,6 +31,7 @@ export interface CreateReceiptTransactionDialogData {
 @Component({
   selector: 'create-receipt-transaction-dialog',
   imports: [
+    TranslocoDirective,
     FormField,
     Button,
     DialogImports,
@@ -40,8 +42,10 @@ export interface CreateReceiptTransactionDialogData {
     NotificationBox,
   ],
   template: `
-    <form (submit)="onCreate($event)">
-      <div eamx-dialog-title icon="receipt_long">Add receipt transaction</div>
+    <form *transloco="let t; prefix: 'finances'" (submit)="onCreate($event)">
+      <div eamx-dialog-title icon="receipt_long">
+        {{ t('sec-receipt-transaction.title') }}
+      </div>
 
       <div eamx-dialog-content>
         <div class="flex flex-col gap-2">
@@ -52,15 +56,17 @@ export interface CreateReceiptTransactionDialogData {
           }
 
           <eamx-form-field class="w-full">
-            <label eamxLabel for="account">Account</label>
+            <label eamxLabel for="account">
+              {{ t('sec-receipt-transaction.account') }}
+            </label>
             <eamx-collection-select
               bindLabel="name"
               filterProperty="name"
               id="account"
               orderByProperty="name"
-              placeholder="Account"
               [dataLoader]="accountLoader"
               [formField]="form.account"
+              [placeholder]="t('sec-receipt-transaction.account')"
             />
           </eamx-form-field>
 
@@ -78,11 +84,11 @@ export interface CreateReceiptTransactionDialogData {
           variant="outline"
           (click)="onCancel()"
         >
-          Cancel
+          {{ t('dialog.cancel') }}
         </button>
         <button eamx-button type="submit">
           <eamx-icon>add</eamx-icon>
-          Create
+          {{ t('dialog.create') }}
         </button>
       </div>
     </form>

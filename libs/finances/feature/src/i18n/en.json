@@ -216,7 +216,9 @@
     "move-category-to-root": "Root category",
     "move-category-has-children": "This category has subcategories and can only be a root category.",
     "cancel": "Cancel",
-    "securities": "Securities"
+    "securities": "Securities",
+    "delete-all-categories-title": "Delete all categories",
+    "delete-all-categories-message": "Do you want to delete all categories?"
   },
   "category": {
     "uncategorized": "Uncategorized",
@@ -494,5 +496,109 @@
     },
     "toggle": "Show or hide subcategories of {{name}}",
     "no-data": "No data in the selected period."
+  },
+  "dialog": {
+    "cancel": "Cancel",
+    "create": "Create",
+    "update": "Save",
+    "name": "Name",
+    "color": "Color",
+    "icon": "Icon",
+    "icon-url": "Icon URL"
+  },
+  "sec-tag-dialog": {
+    "create-title": "Create new tag",
+    "edit-title": "Edit tag",
+    "name-hint": "Pick a short name for the tag.",
+    "color-hint": "Specify the color of the tag."
+  },
+  "sec-merchant-dialog": {
+    "create-title": "Create new merchant",
+    "edit-title": "Edit merchant",
+    "name-hint": "Pick a short name for the merchant.",
+    "color-hint": "Specify the color of the merchant.",
+    "icon-url-hint": "Specify the URL to an icon of the merchant."
+  },
+  "sec-institution-dialog": {
+    "create-title": "Create new institution",
+    "edit-title": "Edit institution",
+    "name-hint": "Pick a short name for the institution.",
+    "color-hint": "Specify the color of the institution.",
+    "type": "Institution type",
+    "icon-url-hint": "Specify the URL to an icon of the institution."
+  },
+  "institution-types": {
+    "DEPOSITORY": "Bank",
+    "CONTRACTUAL": "Insurance or pension fund",
+    "INVESTMENT": "Broker or asset manager"
+  },
+  "sec-category-dialog": {
+    "create-title": "Create new category",
+    "edit-title": "Edit category",
+    "subcategory-of": "Subcategory of {{name}}",
+    "classification": "Classification",
+    "classification-hint": "Income or expense category.",
+    "name-hint": "Pick a short name for the category.",
+    "color-hint": "Specify the color of the category."
+  },
+  "sec-replace-category": {
+    "title": "Replace category",
+    "warning": "All transactions of this category get the new category. Afterwards the old category is deleted.",
+    "replace": "Replace"
+  },
+  "sec-attach-receipt": {
+    "title": "Attach a receipt",
+    "attach": "Attach"
+  },
+  "sec-receipt-transaction": {
+    "title": "Create transaction from receipt",
+    "account": "Account"
+  },
+  "sec-transaction-dialog": {
+    "create-title": "Add transaction",
+    "account": "Account",
+    "kind": "Transaction kind",
+    "category": "Category",
+    "description": "Description",
+    "description-hint": "Optional, e.g. the name of the shop.",
+    "direction": "Direction",
+    "expense": "Expense",
+    "income": "Income",
+    "amount": "Amount",
+    "amount-hint": "Enter the amount without sign; expenses are booked as outflow.",
+    "issue-date": "Date",
+    "create-more": "Create more transactions"
+  },
+  "transaction-kinds": {
+    "STANDARD": "Standard",
+    "FUNDS_MOVEMENT": "Funds movement",
+    "CC_PAYMENT": "Credit card payment",
+    "LOAN_PAYMENT": "Loan payment",
+    "ONE_TIME": "One-time",
+    "FEE": "Fee",
+    "INTEREST": "Interest"
+  },
+  "sec-transaction-stats": {
+    "count": "Transactions",
+    "debit": "Debit",
+    "credit": "Credit"
+  },
+  "date-range": {
+    "start": "Start date",
+    "end": "End date"
+  },
+  "ai": {
+    "suggest": "Get AI suggestion",
+    "thinking": "Thinking …",
+    "accept": "Accept"
+  },
+  "errors": {
+    "delete-categories": "Could not delete categories",
+    "delete-trade": "Could not delete trade",
+    "update-tags": "Could not update tags",
+    "update-rule": "Could not update rule",
+    "load-attachment": "Could not load attachment",
+    "delete-valuation": "Could not delete valuation",
+    "transaction-not-applied": "Transaction not applied"
   }
 }

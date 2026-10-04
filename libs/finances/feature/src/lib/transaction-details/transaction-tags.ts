@@ -10,7 +10,7 @@ import {
   injectQuery,
   QueryClient,
 } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
 import { TagDto } from '@eam-js/finances/api';
 import { TAGS_KEYS, TagsApiService } from '@eam-js/finances/data-access';
 import { lastValueFrom } from 'rxjs';
@@ -84,6 +84,7 @@ import { lastValueFrom } from 'rxjs';
 export class TransactionTags {
   private readonly queryClient = inject(QueryClient);
   private readonly toastService = inject(ToastService);
+  private readonly transloco = inject(TranslocoService);
   private readonly service = inject(TagsApiService);
 
   /** ID of the ledger entry, e.g. a transaction. */
@@ -142,7 +143,7 @@ export class TransactionTags {
 
   private showError(error: ApiError) {
     this.toastService.error({
-      title: 'Could not update tags',
+      title: this.transloco.translate('finances.errors.update-tags'),
       message: error.message,
     });
   }

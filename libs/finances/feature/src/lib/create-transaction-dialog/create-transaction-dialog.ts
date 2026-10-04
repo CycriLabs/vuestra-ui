@@ -26,13 +26,13 @@ import {
   Select,
 } from '@eam-js/components/select';
 import { ApiError } from '@eam-js/core/http';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import {
   AccountDto,
   CategoryDto,
   TransactionItemDto,
   type TransactionKind,
   TransactionKinds,
-  TransactionKindNames,
   type TransactionStatus,
 } from '@eam-js/finances/api';
 import {
@@ -42,6 +42,7 @@ import {
 } from '@eam-js/finances/data-access';
 import { TransactionCategory } from '@eam-js/finances/ui';
 import { indicate } from '@eam-js/utilities/rxjs';
+import { injectTranslatedOptions } from '../utils';
 
 /** Whether money leaves (expense) or enters (income) the account. */
 type Direction = 'EXPENSE' | 'INCOME';
@@ -65,6 +66,7 @@ export interface CreateTransactionDialogData {
 @Component({
   selector: 'create-transaction-dialog',
   imports: [
+    TranslocoDirective,
     MatDatepickerModule,
     Button,
     Checkbox,
@@ -84,8 +86,10 @@ export interface CreateTransactionDialogData {
     FormField,
   ],
   template: `
-    <form (submit)="onCreate($event)">
-      <div eamx-dialog-title icon="payments">Add transaction</div>
+    <form *transloco="let t; prefix: 'finances'" (submit)="onCreate($event)">
+      <div eamx-dialog-title icon="payments">
+        {{ t('sec-transaction-dialog.create-title') }}
+      </div>
 
       <div eamx-dialog-content>
         <div class="flex flex-col gap-2">
@@ -96,39 +100,45 @@ export interface CreateTransactionDialogData {
           }
 
           <eamx-form-field class="w-full">
-            <label eamxLabel for="account">Account</label>
+            <label eamxLabel for="account">
+              {{ t('sec-transaction-dialog.account') }}
+            </label>
             <eamx-collection-select
               bindLabel="name"
               filterProperty="name"
               id="account"
               orderByProperty="name"
-              placeholder="Account"
               [dataLoader]="accountLoader"
               [formField]="form.account"
+              [placeholder]="t('sec-transaction-dialog.account')"
             />
           </eamx-form-field>
 
           <eamx-form-field class="w-full">
-            <label eamxLabel for="kind">Transaction Kind</label>
+            <label eamxLabel for="kind">
+              {{ t('sec-transaction-dialog.kind') }}
+            </label>
             <eamx-select
               bindValue="value"
               id="kind"
-              placeholder="Transaction Kind"
               [formField]="form.kind"
-              [items]="kindOptions"
+              [items]="kindOptions()"
+              [placeholder]="t('sec-transaction-dialog.kind')"
             />
           </eamx-form-field>
 
           <eamx-form-field class="w-full">
-            <label eamxLabel for="category">Category</label>
+            <label eamxLabel for="category">
+              {{ t('sec-transaction-dialog.category') }}
+            </label>
             <eamx-collection-select
               bindLabel="name"
               filterProperty="name"
               id="category"
               orderByProperty="name"
-              placeholder="Category"
               [dataLoader]="categoryLoader"
               [formField]="form.category"
+              [placeholder]="t('sec-transaction-dialog.category')"
             >
               <ng-template eamxSelectLabel let-item>
                 <transaction-category [category]="item" />
@@ -140,25 +150,35 @@ export interface CreateTransactionDialogData {
           </eamx-form-field>
 
           <eamx-form-field class="w-full">
-            <label eamxLabel for="description">Description</label>
+            <label eamxLabel for="description">
+              {{ t('sec-transaction-dialog.description') }}
+            </label>
             <input eamxInput type="text" [formField]="form.description" />
             <eamx-hint>
-              Optionally add a description for your account.
+              {{ t('sec-transaction-dialog.description-hint') }}
             </eamx-hint>
           </eamx-form-field>
 
-          <span class="sr-only" id="direction">Direction</span>
+          <span class="sr-only" id="direction">
+            {{ t('sec-transaction-dialog.direction') }}
+          </span>
           <eamx-radio-group
             ariaLabelledby="direction"
             orientation="horizontal"
             [formField]="form.direction"
           >
-            <eamx-radio-button value="EXPENSE">Expense</eamx-radio-button>
-            <eamx-radio-button value="INCOME">Income</eamx-radio-button>
+            <eamx-radio-button value="EXPENSE">
+              {{ t('sec-transaction-dialog.expense') }}
+            </eamx-radio-button>
+            <eamx-radio-button value="INCOME">
+              {{ t('sec-transaction-dialog.income') }}
+            </eamx-radio-button>
           </eamx-radio-group>
 
           <eamx-form-field class="w-full">
-            <label eamxLabel for="amount">Amount</label>
+            <label eamxLabel for="amount">
+              {{ t('sec-transaction-dialog.amount') }}
+            </label>
             <input
               eamxInput
               id="amount"
@@ -167,12 +187,14 @@ export interface CreateTransactionDialogData {
               [formField]="form.amount"
             />
             <eamx-hint>
-              Enter the amount without sign; expenses are booked as outflow.
+              {{ t('sec-transaction-dialog.amount-hint') }}
             </eamx-hint>
           </eamx-form-field>
 
           <eamx-form-field class="w-full">
-            <label eamxLabel for="issueDate">Issue Date</label>
+            <label eamxLabel for="issueDate">
+              {{ t('sec-transaction-dialog.issue-date') }}
+            </label>
             <input
               eamxInput
               [formField]="form.issueDate"
@@ -187,7 +209,9 @@ export interface CreateTransactionDialogData {
       <div eamx-dialog-actions>
         <div class="flex items-center gap-2">
           <eamx-checkbox id="more" [(checked)]="checked" />
-          <label eamxLabel for="more"> Create more transactions </label>
+          <label eamxLabel for="more">
+            {{ t('sec-transaction-dialog.create-more') }}
+          </label>
         </div>
         <button
           eamx-button
@@ -195,7 +219,7 @@ export interface CreateTransactionDialogData {
           variant="outline"
           (click)="onCancel()"
         >
-          Cancel
+          {{ t('dialog.cancel') }}
         </button>
         <button
           eamx-button
@@ -204,7 +228,7 @@ export interface CreateTransactionDialogData {
           [loading]="loading()"
         >
           <eamx-icon>add</eamx-icon>
-          Create
+          {{ t('dialog.create') }}
         </button>
       </div>
     </form>
@@ -224,10 +248,10 @@ export class CreateTransactionDialog {
   protected readonly categoryLoader: DataLoader<CategoryDto> = params =>
     this.categoriesService.read(params);
 
-  protected readonly kindOptions = TransactionKinds.map(kind => ({
-    value: kind,
-    label: TransactionKindNames[kind],
-  }));
+  protected readonly kindOptions = injectTranslatedOptions(
+    TransactionKinds,
+    'finances.transaction-kinds'
+  );
 
   protected readonly model = signal({ ...initialModel });
 

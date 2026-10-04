@@ -12,6 +12,7 @@ import { Button } from '@eam-js/components/button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { Textarea } from '@eam-js/components/textarea';
 import { ApiError } from '@eam-js/core/http';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { ChatResponseDto } from '@eam-js/finances/api';
 import { MarkdownToHtml } from './markdown-to-html';
 
@@ -27,62 +28,71 @@ type Status = 'idle' | 'loading' | 'ready' | 'error';
 
 @Component({
   selector: 'ai-command-field',
-  imports: [MarkdownToHtml, Button, Textarea, NotificationBox],
+  imports: [
+    MarkdownToHtml,
+    Button,
+    Textarea,
+    NotificationBox,
+    TranslocoDirective,
+  ],
   template: `
-    <div class="relative inline-block w-full">
-      <textarea
-        class="resize-none pr-14 pb-14"
-        eamxTextarea
-        rows="5"
-        [placeholder]="placeholder()"
-        [value]="value()"
-        (blur)="onBlur()"
-        (input)="onInput($event)"
-        (keydown.enter)="$event.preventDefault()"
-        (keyup.enter)="submitRequest()"
-      >
-      </textarea>
-      <button
-        class="absolute right-2 bottom-2"
-        eamxButton
-        title="Get AI suggestion"
-        type="button"
-        [disabled]="isSubmitDisabled()"
-        (click)="submitRequest()"
-      >
-        <svg
-          aria-hidden="true"
-          fill="currentColor"
-          focusable="false"
-          height="18"
-          viewBox="0 0 24 24"
-          width="18"
-          xmlns="http://www.w3.org/2000/svg"
+    <ng-container *transloco="let t; prefix: 'finances.ai'">
+      <div class="relative inline-block w-full">
+        <textarea
+          class="resize-none pr-14 pb-14"
+          eamxTextarea
+          rows="5"
+          [placeholder]="placeholder()"
+          [value]="value()"
+          (blur)="onBlur()"
+          (input)="onInput($event)"
+          (keydown.enter)="$event.preventDefault()"
+          (keyup.enter)="submitRequest()"
         >
-          <path
-            d="M1 12c6.075 0 11 4.925 11 11 0-6.075 4.925-11 11-11-6.075 0-11-4.925-11-11 0 6.075-4.925 11-11 11Z"
-          />
-        </svg>
-      </button>
-    </div>
+        </textarea>
+        <button
+          class="absolute right-2 bottom-2"
+          eamxButton
+          type="button"
+          [attr.aria-label]="t('suggest')"
+          [disabled]="isSubmitDisabled()"
+          [title]="t('suggest')"
+          (click)="submitRequest()"
+        >
+          <svg
+            aria-hidden="true"
+            fill="currentColor"
+            focusable="false"
+            height="18"
+            viewBox="0 0 24 24"
+            width="18"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M1 12c6.075 0 11 4.925 11 11 0-6.075 4.925-11 11-11-6.075 0-11-4.925-11-11 0 6.075-4.925 11-11 11Z"
+            />
+          </svg>
+        </button>
+      </div>
 
-    @if (status() !== 'idle') {
-      <eamx-notification-box [type]="suggestionType()">
-        @if (status() === 'loading') {
-          Thinking...
-        } @else if (status() === 'ready' && suggestion()) {
-          <div [innerHTML]="suggestion() | markdownToHtml"></div>
-        } @else if (status() === 'error') {
-          {{ error() }}
-        }
+      @if (status() !== 'idle') {
+        <eamx-notification-box [type]="suggestionType()">
+          @if (status() === 'loading') {
+            {{ t('thinking') }}
+          } @else if (status() === 'ready' && suggestion()) {
+            <div [innerHTML]="suggestion() | markdownToHtml"></div>
+          } @else if (status() === 'error') {
+            {{ error() }}
+          }
 
-        @if (status() === 'ready' && suggestion()) {
-          <div class="text-right">
-            <button eamxButton (click)="accept()">Accept</button>
-          </div>
-        }
-      </eamx-notification-box>
-    }
+          @if (status() === 'ready' && suggestion()) {
+            <div class="text-right">
+              <button eamxButton (click)="accept()">{{ t('accept') }}</button>
+            </div>
+          }
+        </eamx-notification-box>
+      }
+    </ng-container>
   `,
 })
 export class AiCommandField implements FormValueControl<string> {

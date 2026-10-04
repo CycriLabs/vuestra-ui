@@ -23,7 +23,7 @@ import {
   injectQuery,
   QueryClient,
 } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
 import { AccountDto, PositionDto, TradeDto } from '@eam-js/finances/api';
 import {
   INVESTMENTS_KEYS,
@@ -122,6 +122,7 @@ export class AccountInvestments {
   private readonly dialogService = inject(Dialog);
   private readonly confirmationService = inject(ConfirmationService);
   private readonly toastService = inject(ToastService);
+  private readonly transloco = inject(TranslocoService);
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(InvestmentsApiService);
   private readonly locale = inject(LOCALE_ID);
@@ -154,7 +155,7 @@ export class AccountInvestments {
     onSuccess: () => this.reload(),
     onError: (error: ApiError) =>
       this.toastService.error({
-        title: 'Could not delete trade',
+        title: this.transloco.translate('finances.errors.delete-trade'),
         message: error.message,
       }),
   }));

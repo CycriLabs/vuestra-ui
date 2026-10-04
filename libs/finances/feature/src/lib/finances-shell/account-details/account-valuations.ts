@@ -22,7 +22,7 @@ import {
   injectQuery,
   QueryClient,
 } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
 import {
   AccountDto,
   AccountTypeTraits,
@@ -101,6 +101,7 @@ export class AccountValuations {
   private readonly dialogService = inject(Dialog);
   private readonly confirmationService = inject(ConfirmationService);
   private readonly toastService = inject(ToastService);
+  private readonly transloco = inject(TranslocoService);
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(ValuationsApiService);
   private readonly locale = inject(LOCALE_ID);
@@ -131,7 +132,7 @@ export class AccountValuations {
     onSuccess: () => this.reload(),
     onError: (error: ApiError) =>
       this.toastService.error({
-        title: 'Could not delete valuation',
+        title: this.transloco.translate('finances.errors.delete-valuation'),
         message: error.message,
       }),
   }));

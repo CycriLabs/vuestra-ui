@@ -14,7 +14,7 @@ import { Dialog } from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
 import { ToastService } from '@eam-js/components/toast';
 import { ApiError, injectQuery, QueryClient } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
 import { AccountDto, TransactionDto } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { lastValueFrom } from 'rxjs';
@@ -120,6 +120,7 @@ export class TransactionAttachments {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly dialogService = inject(Dialog);
   private readonly toastService = inject(ToastService);
+  private readonly transloco = inject(TranslocoService);
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(AttachmentsApiService);
 
@@ -197,7 +198,7 @@ export class TransactionAttachments {
       next: blob => use(URL.createObjectURL(blob)),
       error: (error: ApiError) =>
         this.toastService.error({
-          title: 'Could not load attachment',
+          title: this.transloco.translate('finances.errors.load-attachment'),
           message: error.message,
         }),
     });

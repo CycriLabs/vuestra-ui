@@ -11,6 +11,7 @@ import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { ApiError } from '@eam-js/core/http';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { CategoryDto, DeleteCategoryDto } from '@eam-js/finances/api';
 import { CategoriesApiService } from '@eam-js/finances/data-access';
 import { TransactionCategory } from '@eam-js/finances/ui';
@@ -25,6 +26,7 @@ export interface ReplaceCategoryDialogData {
 @Component({
   selector: 'replace-category-dialog',
   imports: [
+    TranslocoDirective,
     FormField,
     Button,
     DialogImports,
@@ -35,8 +37,10 @@ export interface ReplaceCategoryDialogData {
     TransactionCategory,
   ],
   template: `
-    <form (submit)="onExecute($event)">
-      <div eamx-dialog-title icon="swap_horiz">Replace category</div>
+    <form *transloco="let t; prefix: 'finances'" (submit)="onExecute($event)">
+      <div eamx-dialog-title icon="swap_horiz">
+        {{ t('sec-replace-category.title') }}
+      </div>
 
       <div eamx-dialog-content>
         <div class="flex flex-col gap-2">
@@ -47,9 +51,7 @@ export interface ReplaceCategoryDialogData {
           }
 
           <eamx-notification-box type="warning">
-            Replacing a category will update all transactions that are assigned
-            to it with the new category. In addition, the old category will be
-            deleted.
+            {{ t('sec-replace-category.warning') }}
           </eamx-notification-box>
 
           <transaction-category class="text-center" [category]="data.entity" />
@@ -68,10 +70,11 @@ export interface ReplaceCategoryDialogData {
           variant="outline"
           (click)="onCancel()"
         >
-          Cancel
+          {{ t('dialog.cancel') }}
         </button>
         <button eamx-button type="submit" [loading]="loading()">
-          <eamx-icon>swap_horiz</eamx-icon> Replace
+          <eamx-icon>swap_horiz</eamx-icon>
+          {{ t('sec-replace-category.replace') }}
         </button>
       </div>
     </form>

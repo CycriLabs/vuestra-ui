@@ -14,6 +14,7 @@ import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { ApiError } from '@eam-js/core/http';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { CreateTagDto, TagDto, UpdateTagDto } from '@eam-js/finances/api';
 import { TagsApiService } from '@eam-js/finances/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
@@ -27,6 +28,7 @@ export interface CreateTagDialogData {
 @Component({
   selector: 'create-tag-dialog',
   imports: [
+    TranslocoDirective,
     Avatar,
     Button,
     DialogImports,
@@ -38,9 +40,15 @@ export interface CreateTagDialogData {
     FormField,
   ],
   template: `
-    <form (submit)="onExecute($event)">
+    <form *transloco="let t; prefix: 'finances'" (submit)="onExecute($event)">
       <div eamx-dialog-title icon="sell">
-        {{ mode() === 'CREATE' ? 'Create new tag' : 'Update tag' }}
+        {{
+          t(
+            mode() === 'CREATE'
+              ? 'sec-tag-dialog.create-title'
+              : 'sec-tag-dialog.edit-title'
+          )
+        }}
       </div>
 
       <div eamx-dialog-content>
@@ -60,15 +68,15 @@ export interface CreateTagDialogData {
           />
 
           <eamx-form-field>
-            <label eamxLabel for="name">Name</label>
+            <label eamxLabel for="name">{{ t('dialog.name') }}</label>
             <input eamxInput type="text" [formField]="form.name" />
-            <eamx-hint> Pick a short name for the tag. </eamx-hint>
+            <eamx-hint>{{ t('sec-tag-dialog.name-hint') }}</eamx-hint>
           </eamx-form-field>
 
           <eamx-form-field>
-            <label eamxLabel for="color">Color</label>
+            <label eamxLabel for="color">{{ t('dialog.color') }}</label>
             <input eamxInput type="color" [formField]="form.color" />
-            <eamx-hint> Specify the color of your tag. </eamx-hint>
+            <eamx-hint>{{ t('sec-tag-dialog.color-hint') }}</eamx-hint>
           </eamx-form-field>
         </div>
       </div>
@@ -80,11 +88,11 @@ export interface CreateTagDialogData {
           variant="outline"
           (click)="onCancel()"
         >
-          Cancel
+          {{ t('dialog.cancel') }}
         </button>
         <button eamx-button type="submit" [loading]="loading()">
           <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</eamx-icon>
-          {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
+          {{ t(mode() === 'CREATE' ? 'dialog.create' : 'dialog.update') }}
         </button>
       </div>
     </form>

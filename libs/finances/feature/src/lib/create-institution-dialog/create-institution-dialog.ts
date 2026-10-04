@@ -15,18 +15,18 @@ import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { Select } from '@eam-js/components/select';
 import { ApiError } from '@eam-js/core/http';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import {
   CreateInstitutionDto,
   InstitutionDto,
   type InstitutionType,
   InstitutionTypes,
-  InstitutionTypeNames,
   UpdateInstitutionDto,
 } from '@eam-js/finances/api';
 import { InstitutionsApiService } from '@eam-js/finances/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
-import { getRandomHexColor } from '../utils';
+import { getRandomHexColor, injectTranslatedOptions } from '../utils';
 
 export interface CreateInstitutionDialogData {
   entity: InstitutionDto | null;
@@ -35,6 +35,7 @@ export interface CreateInstitutionDialogData {
 @Component({
   selector: 'create-institution-dialog',
   imports: [
+    TranslocoDirective,
     FormField,
     Avatar,
     Button,
@@ -47,10 +48,14 @@ export interface CreateInstitutionDialogData {
     Select,
   ],
   template: `
-    <form (submit)="onExecute($event)">
+    <form *transloco="let t; prefix: 'finances'" (submit)="onExecute($event)">
       <div eamx-dialog-title icon="apartment">
         {{
-          mode() === 'CREATE' ? 'Create new institution' : 'Update institution'
+          t(
+            mode() === 'CREATE'
+              ? 'sec-institution-dialog.create-title'
+              : 'sec-institution-dialog.edit-title'
+          )
         }}
       </div>
 
@@ -71,33 +76,35 @@ export interface CreateInstitutionDialogData {
           />
 
           <eamx-form-field>
-            <label eamxLabel for="name">Name</label>
+            <label eamxLabel for="name">{{ t('dialog.name') }}</label>
             <input eamxInput type="text" [formField]="form.name" />
-            <eamx-hint> Pick a short name for the institution. </eamx-hint>
+            <eamx-hint>{{ t('sec-institution-dialog.name-hint') }}</eamx-hint>
           </eamx-form-field>
 
           <eamx-form-field>
-            <label eamxLabel for="color">Color</label>
+            <label eamxLabel for="color">{{ t('dialog.color') }}</label>
             <input eamxInput type="color" [formField]="form.color" />
-            <eamx-hint> Specify the color of your institution. </eamx-hint>
+            <eamx-hint>{{ t('sec-institution-dialog.color-hint') }}</eamx-hint>
           </eamx-form-field>
 
           <eamx-form-field>
-            <label eamxLabel for="type">Institution Type</label>
+            <label eamxLabel for="type">
+              {{ t('sec-institution-dialog.type') }}
+            </label>
             <eamx-select
               bindValue="value"
               id="type"
-              placeholder="Institution Type"
               [formField]="form.type"
-              [items]="typeOptions"
+              [items]="typeOptions()"
+              [placeholder]="t('sec-institution-dialog.type')"
             />
           </eamx-form-field>
 
           <eamx-form-field>
-            <label eamxLabel for="iconUrl">Icon URL</label>
+            <label eamxLabel for="iconUrl">{{ t('dialog.icon-url') }}</label>
             <input eamxInput type="text" [formField]="form.iconUrl" />
             <eamx-hint>
-              Specify the URL to an icon of the institution.
+              {{ t('sec-institution-dialog.icon-url-hint') }}
             </eamx-hint>
           </eamx-form-field>
         </div>
@@ -110,11 +117,11 @@ export interface CreateInstitutionDialogData {
           variant="outline"
           (click)="onCancel()"
         >
-          Cancel
+          {{ t('dialog.cancel') }}
         </button>
         <button eamx-button type="submit" [loading]="loading()">
           <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </eamx-icon>
-          {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
+          {{ t(mode() === 'CREATE' ? 'dialog.create' : 'dialog.update') }}
         </button>
       </div>
     </form>
@@ -125,10 +132,10 @@ export class CreateInstitutionDialog {
   private readonly dialogRef = inject(DialogRef);
   private readonly data = inject<CreateInstitutionDialogData>(DIALOG_DATA);
 
-  readonly typeOptions = InstitutionTypes.map(type => ({
-    value: type,
-    label: InstitutionTypeNames[type],
-  }));
+  readonly typeOptions = injectTranslatedOptions(
+    InstitutionTypes,
+    'finances.institution-types'
+  );
 
   protected readonly model = signal({
     name: '',

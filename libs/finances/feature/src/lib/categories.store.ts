@@ -7,6 +7,7 @@ import {
   injectQuery,
   QueryClient,
 } from '@eam-js/core/http';
+import { TranslocoService } from '@eam-js/core/i18n';
 import { CategoryDto, DeleteCategoryDto } from '@eam-js/finances/api';
 import {
   CATEGORIES_KEYS,
@@ -17,6 +18,7 @@ import { lastValueFrom } from 'rxjs';
 
 export class CategoriesStore {
   private readonly toastService = inject(ToastService);
+  private readonly transloco = inject(TranslocoService);
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(CategoriesApiService);
 
@@ -42,7 +44,7 @@ export class CategoriesStore {
     onSuccess: () => this.reload(),
     onError: (error: ApiError) => {
       this.toastService.error({
-        title: 'Could not delete categories',
+        title: this.transloco.translate('finances.errors.delete-categories'),
         message: error.message,
       });
     },

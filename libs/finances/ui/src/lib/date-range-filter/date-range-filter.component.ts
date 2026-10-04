@@ -5,6 +5,7 @@ import {
   MatDatepickerModule,
 } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 
 export interface DateRange {
   start: Date;
@@ -13,19 +14,19 @@ export interface DateRange {
 
 @Component({
   selector: 'date-range-filter',
-  imports: [MatDatepickerModule, MatFormFieldModule],
+  imports: [MatDatepickerModule, MatFormFieldModule, TranslocoDirective],
   template: `
-    <mat-form-field>
+    <mat-form-field *transloco="let t; prefix: 'finances.date-range'">
       <mat-date-range-input [rangePicker]="picker">
         <input
           matStartDate
-          placeholder="Start date"
+          [placeholder]="t('start')"
           [value]="start() ?? null"
           (dateChange)="onStartChange($event)"
         />
         <input
           matEndDate
-          placeholder="End date"
+          [placeholder]="t('end')"
           [value]="end() ?? null"
           (dateChange)="onEndChange($event)"
         />

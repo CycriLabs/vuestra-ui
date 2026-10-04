@@ -47,7 +47,7 @@
     "create-title": "Neues Konto anlegen",
     "update-title": "Konto bearbeiten",
     "name": "Name",
-    "name-hint": "Wähle einen kurzen Namen für das Konto.",
+    "name-hint": "Wählen Sie einen kurzen Namen für das Konto.",
     "description": "Beschreibung",
     "description-hint": "Optional eine Beschreibung für das Konto.",
     "currency": "Währung",
@@ -216,7 +216,9 @@
     "move-category-to-root": "Hauptkategorie",
     "move-category-has-children": "Diese Kategorie hat Unterkategorien und kann nur eine Hauptkategorie sein.",
     "cancel": "Abbrechen",
-    "securities": "Wertpapiere"
+    "securities": "Wertpapiere",
+    "delete-all-categories-title": "Alle Kategorien löschen",
+    "delete-all-categories-message": "Möchten Sie wirklich alle Kategorien löschen?"
   },
   "category": {
     "uncategorized": "Unkategorisiert",
@@ -494,5 +496,109 @@
     },
     "toggle": "Unterkategorien von {{name}} ein- oder ausblenden",
     "no-data": "Keine Daten im gewählten Zeitraum."
+  },
+  "dialog": {
+    "cancel": "Abbrechen",
+    "create": "Erstellen",
+    "update": "Speichern",
+    "name": "Name",
+    "color": "Farbe",
+    "icon": "Symbol",
+    "icon-url": "Symbol-URL"
+  },
+  "sec-tag-dialog": {
+    "create-title": "Neuen Tag erstellen",
+    "edit-title": "Tag bearbeiten",
+    "name-hint": "Wählen Sie einen kurzen Namen für den Tag.",
+    "color-hint": "Legen Sie die Farbe des Tags fest."
+  },
+  "sec-merchant-dialog": {
+    "create-title": "Neuen Händler erstellen",
+    "edit-title": "Händler bearbeiten",
+    "name-hint": "Wählen Sie einen kurzen Namen für den Händler.",
+    "color-hint": "Legen Sie die Farbe des Händlers fest.",
+    "icon-url-hint": "Geben Sie die URL zu einem Symbol des Händlers an."
+  },
+  "sec-institution-dialog": {
+    "create-title": "Neue Institution erstellen",
+    "edit-title": "Institution bearbeiten",
+    "name-hint": "Wählen Sie einen kurzen Namen für die Institution.",
+    "color-hint": "Legen Sie die Farbe der Institution fest.",
+    "type": "Art der Institution",
+    "icon-url-hint": "Geben Sie die URL zu einem Symbol der Institution an."
+  },
+  "institution-types": {
+    "DEPOSITORY": "Bank",
+    "CONTRACTUAL": "Versicherung oder Vorsorgeeinrichtung",
+    "INVESTMENT": "Broker oder Vermögensverwalter"
+  },
+  "sec-category-dialog": {
+    "create-title": "Neue Kategorie erstellen",
+    "edit-title": "Kategorie bearbeiten",
+    "subcategory-of": "Unterkategorie von {{name}}",
+    "classification": "Art",
+    "classification-hint": "Einnahmen- oder Ausgabenkategorie.",
+    "name-hint": "Wählen Sie einen kurzen Namen für die Kategorie.",
+    "color-hint": "Legen Sie die Farbe der Kategorie fest."
+  },
+  "sec-replace-category": {
+    "title": "Kategorie ersetzen",
+    "warning": "Alle Transaktionen dieser Kategorie erhalten die neue Kategorie. Anschließend wird die alte Kategorie gelöscht.",
+    "replace": "Ersetzen"
+  },
+  "sec-attach-receipt": {
+    "title": "Beleg anhängen",
+    "attach": "Anhängen"
+  },
+  "sec-receipt-transaction": {
+    "title": "Transaktion aus Beleg erstellen",
+    "account": "Konto"
+  },
+  "sec-transaction-dialog": {
+    "create-title": "Transaktion hinzufügen",
+    "account": "Konto",
+    "kind": "Transaktionstyp",
+    "category": "Kategorie",
+    "description": "Beschreibung",
+    "description-hint": "Optional, z. B. der Name des Geschäfts.",
+    "direction": "Richtung",
+    "expense": "Ausgabe",
+    "income": "Einnahme",
+    "amount": "Betrag",
+    "amount-hint": "Geben Sie den Betrag ohne Vorzeichen ein; Ausgaben werden als Abfluss gebucht.",
+    "issue-date": "Datum",
+    "create-more": "Weitere Transaktionen erstellen"
+  },
+  "transaction-kinds": {
+    "STANDARD": "Standard",
+    "FUNDS_MOVEMENT": "Umbuchung",
+    "CC_PAYMENT": "Kreditkartenzahlung",
+    "LOAN_PAYMENT": "Kreditrate",
+    "ONE_TIME": "Einmalig",
+    "FEE": "Gebühr",
+    "INTEREST": "Zinsen"
+  },
+  "sec-transaction-stats": {
+    "count": "Transaktionen",
+    "debit": "Soll",
+    "credit": "Haben"
+  },
+  "date-range": {
+    "start": "Startdatum",
+    "end": "Enddatum"
+  },
+  "ai": {
+    "suggest": "KI-Vorschlag abrufen",
+    "thinking": "Denke nach …",
+    "accept": "Übernehmen"
+  },
+  "errors": {
+    "delete-categories": "Kategorien konnten nicht gelöscht werden",
+    "delete-trade": "Trade konnte nicht gelöscht werden",
+    "update-tags": "Tags konnten nicht geändert werden",
+    "update-rule": "Regel konnte nicht geändert werden",
+    "load-attachment": "Anhang konnte nicht geladen werden",
+    "delete-valuation": "Bewertung konnte nicht gelöscht werden",
+    "transaction-not-applied": "Transaktion wurde nicht übernommen"
   }
 }

@@ -12,6 +12,7 @@ import {
   DataLoader,
 } from '@eam-js/components/collection-select';
 import { SelectLabelDef, SelectOptionDef } from '@eam-js/components/select';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { CategoryDto } from '@eam-js/finances/api';
 import { CategoriesApiService } from '@eam-js/finances/data-access';
 import { TransactionCategory } from '@eam-js/finances/ui';
@@ -19,7 +20,8 @@ import { map } from 'rxjs';
 
 const UNCATEGORIZED_CATEGORY: CategoryDto = {
   id: 'UNCATEGORIZED',
-  name: 'Uncategorized',
+  // translation key of the category names
+  name: 'uncategorized',
   color: '#737373',
   icon: 'category',
   classification: 'EXPENSE',
@@ -35,15 +37,17 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
     SelectOptionDef,
     SelectLabelDef,
     TransactionCategory,
+    TranslocoDirective,
   ],
   template: `
     <eamx-collection-select
+      *transloco="let t; prefix: 'finances'"
       bindLabel="name"
       filterProperty="name"
       orderByProperty="name"
-      placeholder="Category"
       [dataLoader]="categoryLoader"
       [multiple]="multiple()"
+      [placeholder]="t('sec-transaction-dialog.category')"
       (selectedItems)="onSelectedItems($event)"
     >
       <ng-template eamxSelectLabel let-item>

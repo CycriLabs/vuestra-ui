@@ -1,3 +1,4 @@
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { Component, inject, signal } from '@angular/core';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
@@ -17,27 +18,36 @@ export interface AttachReceiptDialogData {
 
 @Component({
   selector: 'attach-receipt-dialog',
-  imports: [Button, DialogImports, FileUpload],
+  imports: [Button, DialogImports, FileUpload, TranslocoDirective],
   template: `
-    <div eamx-dialog-title icon="attach_file">Attach a receipt</div>
-
-    <div eamx-dialog-content>
-      <div class="py-2"></div>
-
-      <eamx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
-
-      <div eamx-dialog-actions>
-        <button
-          eamx-button
-          type="button"
-          variant="outline"
-          (click)="onCancel()"
-        >
-          Cancel
-        </button>
-        <button eamx-button type="submit" (click)="onAttach()">Attach</button>
+    <ng-container *transloco="let t; prefix: 'finances'">
+      <div eamx-dialog-title icon="attach_file">
+        {{ t('sec-attach-receipt.title') }}
       </div>
-    </div>
+
+      <div eamx-dialog-content>
+        <div class="py-2"></div>
+
+        <eamx-file-upload
+          accept="image/*"
+          (filesChanged)="onFileInput($event)"
+        />
+
+        <div eamx-dialog-actions>
+          <button
+            eamx-button
+            type="button"
+            variant="outline"
+            (click)="onCancel()"
+          >
+            {{ t('dialog.cancel') }}
+          </button>
+          <button eamx-button type="submit" (click)="onAttach()">
+            {{ t('sec-attach-receipt.attach') }}
+          </button>
+        </div>
+      </div>
+    </ng-container>
   `,
 })
 export class AttachReceiptDialog {

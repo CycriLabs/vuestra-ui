@@ -20,12 +20,11 @@ import { Select, SelectLabelDef } from '@eam-js/components/select';
 import { TabImports } from '@eam-js/components/tabs';
 import { ToastService } from '@eam-js/components/toast';
 import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
 import {
   AccountDto,
   TransactionDto,
   TransactionKinds,
-  TransactionKindNames,
 } from '@eam-js/finances/api';
 import { AccountTransactionsApiService } from '@eam-js/finances/data-access';
 import {
@@ -35,6 +34,7 @@ import {
 } from '@eam-js/finances/ui';
 import { EntityNotes } from '@eam-js/notes/shared';
 import { CategoriesStore } from '../categories.store';
+import { injectTranslatedOptions } from '../utils';
 import { TransactionAttachments } from './transaction-attachments';
 import { TransactionTags } from './transaction-tags';
 
@@ -126,7 +126,7 @@ import { TransactionTags } from './transaction-tags';
                   bindValue="value"
                   disabled
                   id="kind"
-                  [items]="kindOptions"
+                  [items]="kindOptions()"
                   [placeholder]="t('sec-transactions.type')"
                   [value]="transaction().kind"
                 />
@@ -294,6 +294,7 @@ export class TransactionDetailsComponent {
   readonly closePanel = output<void>();
 
   private readonly toastService = inject(ToastService);
+  private readonly transloco = inject(TranslocoService);
   private readonly categoriesStore = inject(CategoriesStore);
   private readonly service = inject(AccountTransactionsApiService);
 
@@ -304,10 +305,10 @@ export class TransactionDetailsComponent {
   protected readonly transactionItems = computed(
     () => this.transaction().items || []
   );
-  protected readonly kindOptions = TransactionKinds.map(kind => ({
-    value: kind,
-    label: TransactionKindNames[kind],
-  }));
+  protected readonly kindOptions = injectTranslatedOptions(
+    TransactionKinds,
+    'finances.transaction-kinds'
+  );
   protected readonly selectedTab = signal('details');
 
   apply() {
@@ -324,7 +325,9 @@ export class TransactionDetailsComponent {
           },
           error: (error: ApiError) =>
             this.toastService.error({
-              title: 'Transaction not applied',
+              title: this.transloco.translate(
+                'finances.errors.transaction-not-applied'
+              ),
               message: error.message,
             }),
         });

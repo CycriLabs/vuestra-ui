@@ -15,10 +15,9 @@ import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { Select } from '@eam-js/components/select';
 import { ApiError } from '@eam-js/core/http';
-import { translateObjectSignal } from '@eam-js/core/i18n';
+import { translateObjectSignal, TranslocoDirective } from '@eam-js/core/i18n';
 import {
   CategoryClassification,
-  CategoryClassificationNames,
   CategoryClassifications,
   CategoryDto,
   CreateCategoryDto,
@@ -28,6 +27,7 @@ import { CategoriesApiService } from '@eam-js/finances/data-access';
 import { CategoryIconSelector } from '@eam-js/finances/ui';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
+import { injectTranslatedOptions } from '../utils';
 
 export interface CreateCategoryDialogData {
   entity: CategoryDto | null;
@@ -38,6 +38,7 @@ export interface CreateCategoryDialogData {
 @Component({
   selector: 'create-category-dialog',
   imports: [
+    TranslocoDirective,
     FormField,
     Badge,
     Button,
@@ -51,9 +52,15 @@ export interface CreateCategoryDialogData {
     CategoryIconSelector,
   ],
   template: `
-    <form (submit)="onExecute($event)">
+    <form *transloco="let t; prefix: 'finances'" (submit)="onExecute($event)">
       <div eamx-dialog-title icon="category">
-        {{ mode() === 'CREATE' ? 'Create new category' : 'Update category' }}
+        {{
+          t(
+            mode() === 'CREATE'
+              ? 'sec-category-dialog.create-title'
+              : 'sec-category-dialog.edit-title'
+          )
+        }}
       </div>
 
       <div eamx-dialog-content>
@@ -67,41 +74,49 @@ export interface CreateCategoryDialogData {
           <eamx-badge
             class="text-center"
             [color]="model().color"
-            [label]="model().name"
+            [label]="translations()[model().name] || model().name"
             [prependIcon]="model().icon"
           />
 
           @if (parent) {
             <span class="eamx-text-muted-xs">
-              Subcategory of {{ translations()[parent.name] || parent.name }}
+              {{
+                t('sec-category-dialog.subcategory-of', {
+                  name: translations()[parent.name] || parent.name,
+                })
+              }}
             </span>
           } @else if (mode() === 'CREATE') {
             <eamx-form-field>
-              <label eamxLabel for="classification">Classification</label>
+              <label eamxLabel for="classification">
+                {{ t('sec-category-dialog.classification') }}
+              </label>
               <eamx-select
                 bindValue="value"
                 id="classification"
                 [formField]="form.classification"
-                [items]="classificationOptions"
+                [items]="classificationOptions()"
               />
-              <eamx-hint>Income or expense category.</eamx-hint>
+              <eamx-hint>
+                {{ t('sec-category-dialog.classification-hint') }}
+              </eamx-hint>
             </eamx-form-field>
           }
 
           <eamx-form-field>
-            <label eamxLabel for="name">Name</label>
+            <label eamxLabel for="name">{{ t('dialog.name') }}</label>
             <input eamxInput type="text" [formField]="form.name" />
-            <eamx-hint> Pick a short name for the category. </eamx-hint>
+            <eamx-hint>{{ t('sec-category-dialog.name-hint') }}</eamx-hint>
           </eamx-form-field>
 
           <eamx-form-field>
-            <label eamxLabel for="color">Color</label>
+            <label eamxLabel for="color">{{ t('dialog.color') }}</label>
             <input eamxInput type="color" [formField]="form.color" />
-            <eamx-hint> Specify the color of your category. </eamx-hint>
+            <eamx-hint>{{ t('sec-category-dialog.color-hint') }}</eamx-hint>
           </eamx-form-field>
 
           <div>
-            <label eamxLabel for="icon">Icon</label>
+            <label eamxLabel for="icon">{{ t('dialog.icon') }}</label>
             <category-icon-selector (iconSelected)="onIconSelected($event)" />
           </div>
         </div>
@@ -114,11 +129,11 @@ export interface CreateCategoryDialogData {
           variant="outline"
           (click)="onCancel()"
         >
-          Cancel
+          {{ t('dialog.cancel') }}
         </button>
         <button eamx-button type="submit" [loading]="loading()">
           <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</eamx-icon>
-          {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
+          {{ t(mode() === 'CREATE' ? 'dialog.create' : 'dialog.update') }}
         </button>
       </div>
     </form>
@@ -131,15 +146,13 @@ export class CreateCategoryDialog {
   protected readonly parent = this.data?.parent ?? null;
   protected readonly translations = translateObjectSignal('category');
 
-  protected readonly classificationOptions = CategoryClassifications.map(
-    classification => ({
-      value: classification,
-      label: CategoryClassificationNames[classification],
-    })
+  protected readonly classificationOptions = injectTranslatedOptions(
+    CategoryClassifications,
+    'finances.category-classifications'
   );
 
   protected readonly model = signal({
-    name: 'Uncategorized',
+    name: '',
     color: this.parent?.color ?? '#737373',
     icon: 'category',
     classification: 'EXPENSE' as CategoryClassification,

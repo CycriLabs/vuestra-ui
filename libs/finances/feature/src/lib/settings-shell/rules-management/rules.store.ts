@@ -7,6 +7,7 @@ import {
   injectQuery,
   QueryClient,
 } from '@eam-js/core/http';
+import { TranslocoService } from '@eam-js/core/i18n';
 import { RuleDto } from '@eam-js/finances/api';
 import { RULES_KEYS, RulesApiService } from '@eam-js/finances/data-access';
 import { lastValueFrom } from 'rxjs';
@@ -14,6 +15,7 @@ import { toSaveRuleFromDto } from '../../rule-dialog';
 
 export class RulesStore {
   private readonly toastService = inject(ToastService);
+  private readonly transloco = inject(TranslocoService);
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(RulesApiService);
 
@@ -53,7 +55,7 @@ export class RulesStore {
 
   private showError(error: ApiError) {
     this.toastService.error({
-      title: 'Could not update rule',
+      title: this.transloco.translate('finances.errors.update-rule'),
       message: error.message,
     });
   }

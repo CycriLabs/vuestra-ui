@@ -292,8 +292,8 @@ export class CategoriesManagement {
   onDeleteAll() {
     this.confirmationService
       .open({
-        title: 'Delete all Categories',
-        message: `Do you want to delete all categories?`,
+        title: 'finances.sec-settings.delete-all-categories-title',
+        message: 'finances.sec-settings.delete-all-categories-message',
       })
       .pipe(truthy())
       .subscribe(() =>
