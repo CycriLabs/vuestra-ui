@@ -14,7 +14,7 @@ export interface ConfirmationDialogData {
   imports: [DialogImports, TranslocoDirective, Button],
   template: `
     <ng-container *transloco="let t">
-      <h1 eamx-dialog-title>{{ t(title, params) }}</h1>
+      <h1 eamx-dialog-title icon="help">{{ t(title, params) }}</h1>
 
       <div eamx-dialog-content>
         <p>{{ t(message, params) }}</p>

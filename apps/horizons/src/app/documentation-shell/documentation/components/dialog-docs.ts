@@ -16,9 +16,7 @@ import { DemoComponents } from '../../../../components/demo-components';
   selector: 'cdk-dialog-overview-example-dialog',
   imports: [FormsModule, Button, DialogImports, Input],
   template: `
-    <div eamx-dialog-title>
-      <h1>Hi {{ data.name }}</h1>
-    </div>
+    <h1 eamx-dialog-title icon="pets">Hi {{ data.name }}</h1>
 
     <div eamx-dialog-content>
       <label for="favorite-animal">What's your favorite animal?</label>
@@ -30,9 +28,11 @@ import { DemoComponents } from '../../../../components/demo-components';
       />
     </div>
 
-    <div eamx-dialog-actions>
+    <div align="end" eamx-dialog-actions>
+      <button eamxButton variant="outline" (click)="dialogRef.close()">
+        Cancel
+      </button>
       <button eamxButton (click)="dialogRef.close(data.animal)">OK</button>
-      <button eamxButton (click)="dialogRef.close()">Cancel</button>
     </div>
   `,
 })
@@ -48,7 +48,9 @@ export class CdkDialogOverviewExampleDialog {
       <demo-title>Dialog Component</demo-title>
       <demo-description>
         The <code>eamx-dialog</code> component allows you to display modal
-        dialogs to the user.
+        dialogs to the user. Dialogs consist of a title (with an optional
+        <code>icon</code>), a scrollable content and an actions section; title
+        and actions stay visible while the content scrolls.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
@@ -79,7 +81,7 @@ export class DialogDocs {
 
   openDialog(): void {
     const dialogRef = this.dialog.open<string>(CdkDialogOverviewExampleDialog, {
-      width: '250px',
+      width: '400px',
       data: { name: this.name, animal: this.animal },
       container: DialogContainer,
     });

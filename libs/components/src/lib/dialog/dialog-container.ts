@@ -13,6 +13,6 @@ import { Component, signal } from '@angular/core';
 })
 export class DialogContainer extends CdkDialogContainer {
   readonly hostClasses = signal(
-    'bg-background block w-full rounded-lg border p-4 shadow-lg'
+    'bg-background block max-h-[calc(100dvh-2rem)] w-full overflow-y-auto rounded-xl border shadow-xl'
   );
 }
