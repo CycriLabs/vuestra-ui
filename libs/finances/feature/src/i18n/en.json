@@ -21,7 +21,9 @@
     "year-built": "Year built",
     "area": "Area",
     "vehicle": "Vehicle",
-    "mileage": "Mileage"
+    "mileage": "Mileage",
+    "type": "Account type",
+    "type-immutable": "The type of an account cannot be changed."
   },
   "sec-transactions": {
     "import": "Import",

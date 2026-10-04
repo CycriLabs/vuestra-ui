@@ -6,7 +6,11 @@ export {
 } from './lib/account-card';
 export { type AccountGroup, groupAccounts } from './lib/account-group';
 export { AccountStatus, AccountStatusPipe } from './lib/account-status';
-export { AccountAvatar, AccountTypeIcons } from './lib/account-type';
+export {
+  AccountAvatar,
+  AccountTypeIcons,
+  AccountTypePicker,
+} from './lib/account-type';
 export { CategoryIconSelector } from './lib/category-icon-selector/category-icon-selector';
 export {
   type DateRange,

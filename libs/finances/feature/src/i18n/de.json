@@ -21,7 +21,9 @@
     "year-built": "Baujahr",
     "area": "Fläche",
     "vehicle": "Fahrzeug",
-    "mileage": "Kilometerstand"
+    "mileage": "Kilometerstand",
+    "type": "Kontotyp",
+    "type-immutable": "Der Typ eines Kontos kann nicht geändert werden."
   },
   "sec-transactions": {
     "import": "Importieren",
