@@ -1,4 +1,4 @@
-import { DecimalPipe } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
 import {
   Component,
   computed,
@@ -16,7 +16,7 @@ import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
-import { Select } from '@eam-js/components/select';
+import { Select, SelectLabelDef } from '@eam-js/components/select';
 import { TabImports } from '@eam-js/components/tabs';
 import { ToastService } from '@eam-js/components/toast';
 import { ApiError } from '@eam-js/core/http';
@@ -30,6 +30,7 @@ import {
 import { AccountTransactionsApiService } from '@eam-js/finances/data-access';
 import {
   TransactionAmountComponent,
+  TransactionCategory,
   TransactionStatusPipe,
 } from '@eam-js/finances/ui';
 import { EntityNotes } from '@eam-js/notes/shared';
@@ -40,7 +41,7 @@ import { TransactionTags } from './transaction-tags';
 @Component({
   selector: 'transaction-details',
   imports: [
-    DecimalPipe,
+    CurrencyPipe,
     TranslocoDirective,
     MatDatepickerModule,
     Badge,
@@ -50,9 +51,11 @@ import { TransactionTags } from './transaction-tags';
     Input,
     Icon,
     Select,
+    SelectLabelDef,
     TabImports,
     EntityNotes,
     TransactionAmountComponent,
+    TransactionCategory,
     TransactionStatusPipe,
     TransactionAttachments,
     TransactionTags,
@@ -140,7 +143,11 @@ import { TransactionTags } from './transaction-tags';
                   [items]="categories()"
                   [placeholder]="t('sec-transactions.category')"
                   [value]="transaction().category"
-                />
+                >
+                  <ng-template eamxSelectLabel let-category>
+                    <transaction-category [category]="category" />
+                  </ng-template>
+                </eamx-select>
               </eamx-form-field>
 
               <eamx-form-field class="w-full">
@@ -164,9 +171,10 @@ import { TransactionTags } from './transaction-tags';
                   disabled
                   eamxInput
                   id="amount"
-                  step=".01"
-                  type="number"
-                  [value]="transaction().amount | number: '1.2-2'"
+                  type="text"
+                  [value]="
+                    transaction().amount | currency: transaction().currency
+                  "
                 />
               </eamx-form-field>
 
@@ -211,7 +219,11 @@ import { TransactionTags } from './transaction-tags';
                     [items]="categories()"
                     [placeholder]="t('sec-transactions.category')"
                     [value]="item.category"
-                  />
+                  >
+                    <ng-template eamxSelectLabel let-category>
+                      <transaction-category [category]="category" />
+                    </ng-template>
+                  </eamx-select>
                 </eamx-form-field>
 
                 <eamx-form-field class="w-full">
@@ -235,9 +247,8 @@ import { TransactionTags } from './transaction-tags';
                     disabled
                     eamxInput
                     id="amount-{{ item.id }}"
-                    step=".01"
-                    type="number"
-                    [value]="item.amount | number: '1.2-2'"
+                    type="text"
+                    [value]="item.amount | currency: transaction().currency"
                   />
                 </eamx-form-field>
               }
