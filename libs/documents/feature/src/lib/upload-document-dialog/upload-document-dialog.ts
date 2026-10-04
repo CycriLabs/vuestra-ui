@@ -11,7 +11,7 @@ import { DocumentsApiService } from '@eam-js/documents/data-access';
   selector: 'upload-document-dialog',
   imports: [Button, DialogImports, Icon, FileUpload],
   template: `
-    <div eamx-dialog-title>Upload document</div>
+    <div eamx-dialog-title icon="upload_file">Upload document</div>
 
     <div eamx-dialog-content>
       <eamx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />

@@ -39,7 +39,7 @@ export interface CreateTagDialogData {
   ],
   template: `
     <form (submit)="onExecute($event)">
-      <div eamx-dialog-title>
+      <div eamx-dialog-title icon="sell">
         {{ mode() === 'CREATE' ? 'Create new tag' : 'Update tag' }}
       </div>
 

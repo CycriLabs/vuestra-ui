@@ -82,7 +82,7 @@ export interface CreateIssueDialogData {
       *transloco="let t; prefix: 'projects.createIssueDialog'"
       [formRoot]="form"
     >
-      <div eamx-dialog-title>
+      <div eamx-dialog-title icon="task">
         @if (parent; as parent) {
           {{ t('dialogTitleChild', { parent: parent.businessId }) }}
         } @else {

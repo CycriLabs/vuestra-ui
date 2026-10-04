@@ -19,7 +19,7 @@ export interface AttachReceiptDialogData {
   selector: 'attach-receipt-dialog',
   imports: [Button, DialogImports, FileUpload],
   template: `
-    <div eamx-dialog-title>Attach a receipt</div>
+    <div eamx-dialog-title icon="attach_file">Attach a receipt</div>
 
     <div eamx-dialog-content>
       <div class="py-2"></div>

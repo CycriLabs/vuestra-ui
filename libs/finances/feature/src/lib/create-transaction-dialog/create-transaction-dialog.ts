@@ -78,7 +78,7 @@ export interface CreateTransactionDialogData {
   ],
   template: `
     <form (submit)="onCreate($event)">
-      <div eamx-dialog-title>Add transaction</div>
+      <div eamx-dialog-title icon="payments">Add transaction</div>
 
       <div eamx-dialog-content>
         <div class="flex flex-col gap-2">

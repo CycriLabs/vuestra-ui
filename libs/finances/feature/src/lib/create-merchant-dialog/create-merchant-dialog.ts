@@ -43,7 +43,7 @@ export interface CreateMerchantDialogData {
   ],
   template: `
     <form (submit)="onExecute($event)">
-      <div eamx-dialog-title>
+      <div eamx-dialog-title icon="point_of_sale">
         {{ mode() === 'CREATE' ? 'Create new merchant' : 'Update merchant' }}
       </div>
 

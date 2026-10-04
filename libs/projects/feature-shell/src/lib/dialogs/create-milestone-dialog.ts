@@ -48,7 +48,7 @@ export interface CreateMilestoneDialogData {
       *transloco="let t; prefix: 'projects.createMilestoneDialog'"
       (submit)="onCreate($event)"
     >
-      <div eamx-dialog-title>{{ t('dialogTitle') }}</div>
+      <div eamx-dialog-title icon="flag">{{ t('dialogTitle') }}</div>
 
       <div eamx-dialog-content>
         <div class="flex flex-col gap-2 pt-2">

@@ -44,7 +44,7 @@ export interface CreateCategoryDialogData {
   ],
   template: `
     <form (submit)="onExecute($event)">
-      <div eamx-dialog-title>
+      <div eamx-dialog-title icon="category">
         {{ mode() === 'CREATE' ? 'Create new category' : 'Update category' }}
       </div>
 

@@ -41,7 +41,7 @@ export interface CreateReceiptTransactionDialogData {
   ],
   template: `
     <form (submit)="onCreate($event)">
-      <div eamx-dialog-title>Add receipt transaction</div>
+      <div eamx-dialog-title icon="receipt_long">Add receipt transaction</div>
 
       <div eamx-dialog-content>
         <div class="flex flex-col gap-2">

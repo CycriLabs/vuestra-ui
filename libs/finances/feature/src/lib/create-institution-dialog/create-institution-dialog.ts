@@ -48,7 +48,7 @@ export interface CreateInstitutionDialogData {
   ],
   template: `
     <form (submit)="onExecute($event)">
-      <div eamx-dialog-title>
+      <div eamx-dialog-title icon="apartment">
         {{
           mode() === 'CREATE' ? 'Create new institution' : 'Update institution'
         }}

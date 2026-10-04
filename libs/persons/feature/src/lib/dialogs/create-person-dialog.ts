@@ -44,7 +44,7 @@ export interface CreatePersonDialogData {
       *transloco="let t; prefix: 'persons.createPersonDialog'"
       (submit)="onCreate($event)"
     >
-      <div eamx-dialog-title>
+      <div eamx-dialog-title icon="person">
         {{ t(mode() === 'CREATE' ? 'createTitle' : 'editTitle') }}
       </div>
 

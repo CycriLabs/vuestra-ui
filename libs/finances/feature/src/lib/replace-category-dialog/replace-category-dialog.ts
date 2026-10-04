@@ -36,7 +36,7 @@ export interface ReplaceCategoryDialogData {
   ],
   template: `
     <form (submit)="onExecute($event)">
-      <div eamx-dialog-title>Replace category</div>
+      <div eamx-dialog-title icon="swap_horiz">Replace category</div>
 
       <div eamx-dialog-content>
         <div class="flex flex-col gap-2">
