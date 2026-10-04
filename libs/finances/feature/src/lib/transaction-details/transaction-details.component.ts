@@ -7,17 +7,12 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { AttachmentsApiService } from '@eam-js/attachments/data-access';
 import { createPayload } from '@eam-js/backend/api';
 import { Badge } from '@eam-js/components/badge';
 import { Button } from '@eam-js/components/button';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { Dialog } from '@eam-js/components/dialog';
-import { EmptyState } from '@eam-js/components/empty-state';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
@@ -38,13 +33,8 @@ import {
   TransactionStatusPipe,
 } from '@eam-js/finances/ui';
 import { EntityNotes } from '@eam-js/notes/shared';
-import { truthy } from '@eam-js/utilities/rxjs';
-import { map } from 'rxjs';
-import {
-  AttachReceiptDialog,
-  AttachReceiptDialogData,
-} from '../attach-receipt-dialog';
 import { CategoriesStore } from '../categories.store';
+import { TransactionAttachments } from './transaction-attachments';
 import { TransactionTags } from './transaction-tags';
 
 @Component({
@@ -56,7 +46,6 @@ import { TransactionTags } from './transaction-tags';
     Badge,
     Button,
     DateTimeDisplayComponent,
-    EmptyState,
     FormFieldImports,
     Input,
     Icon,
@@ -65,6 +54,7 @@ import { TransactionTags } from './transaction-tags';
     EntityNotes,
     TransactionAmountComponent,
     TransactionStatusPipe,
+    TransactionAttachments,
     TransactionTags,
   ],
   template: `
@@ -262,47 +252,10 @@ import { TransactionTags } from './transaction-tags';
                 <div class="divider h-px grow"></div>
               </div>
 
-              @if (
-                !attachments.hasValue() || attachments.value().length === 0
-              ) {
-                <eamx-empty-state
-                  [text]="t('sec-transactions.no-attachments-description')"
-                  [title]="t('sec-transactions.no-attachments')"
-                >
-                  <ng-container slot="actions">
-                    <button eamxButton (click)="attachReceipt()">
-                      <eamx-icon>add</eamx-icon>
-                    </button>
-                  </ng-container>
-                </eamx-empty-state>
-              }
-
-              @if (attachments.hasValue() && attachments.value().length !== 0) {
-                <div class="flex flex-wrap">
-                  @for (
-                    attachment of attachments.value();
-                    track attachment.id
-                  ) {
-                    <div
-                      aria-disabled="true"
-                      class="mr-3 mb-3 flex cursor-pointer flex-col items-center"
-                      (click)="download(attachment.id)"
-                      (keyup.enter)="download(attachment.id)"
-                    >
-                      <eamx-icon>attach_file</eamx-icon>
-                      <span class="eamx-text-xs">{{
-                        attachment.displayName
-                      }}</span>
-                    </div>
-                  }
-                </div>
-              }
-
-              @if (image()) {
-                <div class="flex justify-center">
-                  <img alt="Attachment" class="w-full" [src]="image()" />
-                </div>
-              }
+              <transaction-attachments
+                [account]="selectedAccount()"
+                [transaction]="transaction()"
+              />
             </div>
           </eamx-tab>
 
@@ -329,8 +282,6 @@ export class TransactionDetailsComponent {
 
   readonly closePanel = output<void>();
 
-  private readonly sanitizer = inject(DomSanitizer);
-  private readonly dialogService = inject(Dialog);
   private readonly toastService = inject(ToastService);
   private readonly categoriesStore = inject(CategoriesStore);
   private readonly service = inject(AccountTransactionsApiService);
@@ -346,31 +297,7 @@ export class TransactionDetailsComponent {
     value: kind,
     label: TransactionKindNames[kind],
   }));
-  protected readonly image = signal<SafeUrl | null>(null);
   protected readonly selectedTab = signal('details');
-
-  // TODO: rework this part
-  private readonly attachmentsService = inject(AttachmentsApiService);
-  attachments = rxResource({
-    defaultValue: [],
-    params: () => ({
-      transaction: this.transaction(),
-    }),
-    stream: ({ params }) =>
-      this.attachmentsService
-        .read({
-          businessType: 'ACCOUNT_TRANSACTION',
-          businessIdentifier: params.transaction.id,
-        })
-        .pipe(map(response => response.data)),
-  });
-
-  download(id: string): void {
-    this.attachmentsService.download(id).subscribe(attachment => {
-      const url = window.URL.createObjectURL(attachment);
-      this.image.set(this.sanitizer.bypassSecurityTrustUrl(url));
-    });
-  }
 
   apply() {
     const account = this.selectedAccount();
@@ -382,9 +309,7 @@ export class TransactionDetailsComponent {
         )
         .subscribe({
           next: transaction => {
-            if (this.transactionUpdate()) {
-              this.transactionUpdate()!(transaction);
-            }
+            this.transactionUpdate()?.(transaction);
           },
           error: (error: ApiError) =>
             this.toastService.error({
@@ -404,22 +329,8 @@ export class TransactionDetailsComponent {
           createPayload({ transactionId: this.transaction().id })
         )
         .subscribe(transaction => {
-          if (this.transactionUpdate()) {
-            this.transactionUpdate()!(transaction);
-          }
+          this.transactionUpdate()?.(transaction);
         });
     }
-  }
-
-  attachReceipt() {
-    this.dialogService
-      .open<boolean, AttachReceiptDialogData>(AttachReceiptDialog, {
-        data: {
-          account: this.selectedAccount(),
-          transaction: this.transaction(),
-        },
-      })
-      .closed.pipe(truthy())
-      .subscribe(() => this.attachments.reload());
   }
 }

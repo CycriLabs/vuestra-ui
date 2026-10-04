@@ -172,7 +172,10 @@
     "tags": "Tags",
     "no-tags": "No tags",
     "add-tag": "Add tag",
-    "remove-tag": "Remove tag {{name}}"
+    "remove-tag": "Remove tag {{name}}",
+    "preview-attachment": "Show preview",
+    "download-attachment": "Download",
+    "attach-receipt": "Attach receipt"
   },
   "sec-settings": {
     "back": "Back",
