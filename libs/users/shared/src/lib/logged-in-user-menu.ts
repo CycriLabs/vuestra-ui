@@ -1,13 +1,13 @@
 import { Component, computed, inject, ViewEncapsulation } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatTooltip } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Divider } from '@eam-js/components/divider';
 import { Icon } from '@eam-js/components/icon';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
+import { Tooltip } from '@eam-js/components/tooltip';
 import { AuthService } from '@eam-js/core/auth';
 import { injectQuery } from '@eam-js/core/http';
 import { PersonAvatar, PersonAvatarModel } from '@eam-js/persons/shared';
@@ -20,7 +20,7 @@ import { truthy } from '@eam-js/utilities/rxjs';
     RouterLink,
     MatIcon,
     MatMenuModule,
-    MatTooltip,
+    Tooltip,
     Button,
     Divider,
     Icon,
@@ -38,7 +38,7 @@ import { truthy } from '@eam-js/utilities/rxjs';
       } @else if (person.isError()) {
         <person-avatar
           class="logged-in-user-warn cursor-pointer"
-          matTooltip="No person profile found for this user"
+          eamxTooltip="No person profile found for this user"
           [matMenuTriggerFor]="menu"
           [person]="placeholder()"
         />
