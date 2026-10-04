@@ -1,5 +1,11 @@
 import { Component, inject, Signal, signal } from '@angular/core';
-import { form, FormField, FormRoot, required } from '@angular/forms/signals';
+import {
+  disabled,
+  form,
+  FormField,
+  FormRoot,
+  required,
+} from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import { Checkbox } from '@eam-js/components/checkbox';
 import {
@@ -24,6 +30,7 @@ import { TextEditorComponent } from '@eam-js/components/text-editor';
 import { injectMutation } from '@eam-js/core/http';
 import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 import {
+  IssueDto,
   IssuePriority,
   IssuePriorityMapping,
   IssueType,
@@ -45,6 +52,11 @@ const initialModel = {
 
 export interface CreateIssueDialogData {
   project?: ProjectDto;
+  /**
+   * If set, the issue is created as a child of this issue. The project is
+   * then fixed to the project of the parent issue.
+   */
+  parent?: IssueDto;
 }
 
 @Component({
@@ -70,7 +82,13 @@ export interface CreateIssueDialogData {
       *transloco="let t; prefix: 'projects.createIssueDialog'"
       [formRoot]="form"
     >
-      <div eamx-dialog-title>{{ t('dialogTitle') }}</div>
+      <div eamx-dialog-title>
+        @if (parent; as parent) {
+          {{ t('dialogTitleChild', { parent: parent.businessId }) }}
+        } @else {
+          {{ t('dialogTitle') }}
+        }
+      </div>
 
       <div eamx-dialog-content>
         <div class="flex flex-col gap-2 pt-2">
@@ -164,12 +182,15 @@ export class CreateIssueDialog {
   private readonly dialogRef = inject(DialogRef);
   private readonly data = inject<CreateIssueDialogData>(DIALOG_DATA);
 
+  protected readonly parent = this.data?.parent;
+
   protected readonly model = signal({ ...initialModel });
 
   protected readonly form = form(
     this.model,
     schemaPath => {
       required(schemaPath.project);
+      disabled(schemaPath.project, () => !!this.parent);
       required(schemaPath.title);
       required(schemaPath.description);
       required(schemaPath.type);
@@ -186,7 +207,7 @@ export class CreateIssueDialog {
           this.mutation.mutate(
             {
               project: formValue.project,
-              request: formValue,
+              request: { ...formValue, parentId: this.parent?.id },
             },
             {
               onSuccess: () => {
@@ -239,7 +260,7 @@ export class CreateIssueDialog {
   private initFormGroup() {
     this.model.set({
       ...initialModel,
-      project: this.data?.project || null,
+      project: this.parent?.project || this.data?.project || null,
     });
   }
 

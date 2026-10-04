@@ -44,6 +44,7 @@
     "create": "Create"
   },
   "createIssueDialog": {
+    "dialogTitleChild": "Create Child Issue of {{parent}}",
     "dialogTitle": "Create New Issue",
     "project": "Project",
     "type": "Issue Type",
@@ -160,6 +161,7 @@
     "selectMilestone": "Select milestone",
     "children": "Child Issues",
     "noChildren": "No child issues available",
+    "addChild": "Add Child Issue",
     "relationships": "Relationships",
     "noRelationships": "No relationships available",
     "relationshipTypes": {
