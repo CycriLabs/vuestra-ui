@@ -99,6 +99,11 @@ interface ActivePan {
   startY: number;
   viewX: number;
   viewY: number;
+  /**
+   * View-only mode: a left press that may still turn out to be a click —
+   * selecting this marker, or clearing the selection when null.
+   */
+  click?: { marker: FloorMarker | null };
 }
 
 interface ActiveTransform {
@@ -155,6 +160,11 @@ export class FloorEditorCanvas {
 
   /** A marker was double-clicked. */
   readonly markerActivate = output<FloorMarker>();
+  /**
+   * View-only mode: a marker was clicked (or activated by keyboard), or a
+   * click on the background cleared the selection (null).
+   */
+  readonly markerSelect = output<FloorMarker | null>();
 
   private readonly svgRef =
     viewChild.required<ElementRef<SVGSVGElement>>('stageSvg');
@@ -178,6 +188,11 @@ export class FloorEditorCanvas {
    * the stage SVG captures the pointer, so the click events target it.
    */
   private lastMarkerPress: { id: string; time: number } | null = null;
+  /**
+   * View-only mode: the marker under the current press. Its pointerdown runs
+   * before the wrapper's, which starts the pan and takes this over.
+   */
+  private pressedMarker: FloorMarker | null = null;
 
   protected readonly plan = this.store.plan;
   protected readonly floor = this.store.activeFloor;
@@ -201,7 +216,9 @@ export class FloorEditorCanvas {
    */
   protected readonly transformTarget = computed<TransformTarget | null>(() => {
     const sel = this.store.selectedOne();
-    if (!sel || this.store.tool() !== 'select') return null;
+    if (!sel || this.store.tool() !== 'select' || this.store.readonly()) {
+      return null;
+    }
     const el = this.store.findElement(sel);
     if (!el) return null;
     switch (sel.kind) {
@@ -383,9 +400,15 @@ export class FloorEditorCanvas {
 
   // ---- pointer handlers -----------------------------------------------------------
 
-  /** Middle button, or left button with the pan tool / Space held. */
+  /**
+   * Middle button, or left button with the pan tool / Space held — or in
+   * view-only mode, where every left press pans (and a click selects).
+   */
   private wantsPan(ev: PointerEvent): boolean {
-    return ev.button === 1 || (ev.button === 0 && this.panReady());
+    return (
+      ev.button === 1 ||
+      (ev.button === 0 && (this.panReady() || this.store.readonly()))
+    );
   }
 
   /**
@@ -393,6 +416,8 @@ export class FloorEditorCanvas {
    * canvas handlers below it ignore pan presses, so they arrive here.
    */
   protected onWrapDown(ev: PointerEvent): void {
+    const marker = this.pressedMarker;
+    this.pressedMarker = null;
     if (this.gesturePointer !== null || !this.wantsPan(ev)) return;
     ev.preventDefault();
     const v = this.store.viewport();
@@ -401,6 +426,7 @@ export class FloorEditorCanvas {
       startY: ev.clientY,
       viewX: v.x,
       viewY: v.y,
+      click: this.store.readonly() && ev.button === 0 ? { marker } : undefined,
     };
     this.panning.set(true);
     this.beginGesture(ev, 'pan');
@@ -438,6 +464,11 @@ export class FloorEditorCanvas {
   }
 
   protected onMarkerDown(ev: PointerEvent, marker: FloorMarker): void {
+    if (this.store.readonly()) {
+      // Let it bubble: the wrapper pans, and selects on a click.
+      this.pressedMarker = marker;
+      return;
+    }
     const last = this.lastMarkerPress;
     if (
       ev.button === 0 &&
@@ -452,10 +483,30 @@ export class FloorEditorCanvas {
     this.onElementDown(ev, { kind: 'marker', id: marker.id });
   }
 
+  /** View-only mode: Enter/Space on a focused marker selects it. */
+  protected onMarkerKey(ev: Event, marker: FloorMarker): void {
+    if (!this.store.readonly()) return;
+    ev.preventDefault();
+    this.selectMarker(marker);
+  }
+
+  /** View-only mode: select a marker, or clear the selection with null. */
+  private selectMarker(marker: FloorMarker | null): void {
+    if (marker) {
+      this.store.selectOne({ kind: 'marker', id: marker.id });
+    } else if (this.store.selection().length) {
+      this.store.clearSelection();
+    } else {
+      return;
+    }
+    this.markerSelect.emit(marker);
+  }
+
   /** Whether a press on an element or handle may start a select-tool gesture. */
   private canGrab(ev: PointerEvent): boolean {
     return (
       this.store.tool() === 'select' &&
+      !this.store.readonly() &&
       this.gesturePointer === null &&
       ev.button === 0 &&
       !this.panReady()
@@ -580,6 +631,15 @@ export class FloorEditorCanvas {
   protected onCanvasUp(ev: PointerEvent): void {
     if (ev.pointerId !== this.gesturePointer) return;
     switch (this.gesture) {
+      case 'pan': {
+        const p = this.pan;
+        const moved =
+          p &&
+          Math.hypot(ev.clientX - p.startX, ev.clientY - p.startY) >
+            DRAG_THRESHOLD;
+        if (p?.click && !moved) this.selectMarker(p.click.marker);
+        break;
+      }
       case 'wall': {
         const d = this.store.draftWall();
         this.store.draftWall.set(null);

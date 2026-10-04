@@ -22,6 +22,24 @@ generic replacement for easy-floorplan's HA entity items: a positioned icon + la
 with an opaque `data` payload, so features can attach their own meaning (assets,
 sensors, rooms) without this library knowing about it.
 
+### Read-only viewer
+
+```html
+<eamx-floor-viewer [plan]="plan" [(selectedMarker)]="markerId" (markerSelect)="book($event.data)" />
+```
+
+`floor-viewer.ts` reuses the store and canvas with `store.readonly` set: no
+toolbar, context bar or side panel, just a floor switcher (shown for 2+ floors)
+above the canvas. Every left-drag pans, the wheel pans and zooms, and the zoom
+buttons stay. Markers are the only interactive elements. A click on a marker
+(< `DRAG_THRESHOLD` px of movement, so a drag that starts on a marker still
+pans), or Enter/Space on a focused marker, selects it and emits
+`markerSelect`. A background click or Escape clears the selection.
+`selectedMarker` (marker id) is the source of truth for the selection. Setting it
+from outside switches to that marker's floor; switching floors clears it.
+Plan updates keep the view and selection, so a host can recolor a booked marker.
+The view re-fits only when the plan's width/height changes.
+
 ## Data model (`model/`)
 
 All coordinates live in a **virtual canvas space** (`plan.width` × `plan.height`,
@@ -47,6 +65,8 @@ FloorMarker { id, x, y, icon?, label?, size?, color?, angle?, data?: unknown }
 ```
 floor-editor.ts            <eamx-floor-editor> shell: provides the store, syncs the
                            [(plan)] model, hosts keyboard shortcuts, composes the UI
+floor-viewer.ts            <eamx-floor-viewer> read-only shell: store in readonly
+                           mode + canvas + floor switcher, marker selection model
 ├─ state/
 │  ├─ floor-editor-store   All editor state as signals (plan, activeFloorId, tool,
 │  │                       selection, zoom, drafts, marquee) + every mutation
@@ -166,6 +186,4 @@ geometry specs are ported from upstream. Run them with
 ## Deliberately out of scope
 
 Home Assistant integration (entities, live state, animated-by-sensor openings,
-trackers, tap actions), the live/read-only card renderer, and whole-plan display
-rotation. A read-only `<eamx-floor-plan>` viewer would be a natural follow-up and
-can reuse `canvas/` components as-is.
+trackers, tap actions) and whole-plan display rotation.

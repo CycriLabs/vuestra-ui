@@ -1,9 +1,12 @@
 import { JsonPipe } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
+import { Button } from '@eam-js/components/button';
 import {
   emptyPlan,
   FloorEditor,
+  FloorMarker,
   FloorPlan,
+  FloorViewer,
   makeFloor,
   uid,
 } from '@eam-js/components/floor-editor';
@@ -39,12 +42,61 @@ function demoPlan(): FloorPlan {
     label: 'Sensor A1',
   });
   const plan = emptyPlan();
-  plan.floors = [floor];
+  plan.floors = [floor, officeFloor()];
   return plan;
 }
 
+const FREE_COLOR = '#16a34a';
+const BOOKED_COLOR = '#dc2626';
+
+interface DeskData {
+  booked: boolean;
+}
+
+/** An office with one bookable desk marker per desk. */
+function officeFloor() {
+  const floor = makeFloor('Office', [
+    { id: uid('wall'), x1: 100, y1: 100, x2: 700, y2: 100 },
+    { id: uid('wall'), x1: 700, y1: 100, x2: 700, y2: 480 },
+    { id: uid('wall'), x1: 700, y1: 480, x2: 100, y2: 480 },
+    { id: uid('wall'), x1: 100, y1: 480, x2: 100, y2: 100 },
+  ]);
+  floor.openings.push({
+    id: uid('op'),
+    type: 'door',
+    x: 100,
+    y: 420,
+    length: 70,
+    angle: 90,
+  });
+  [200, 340, 480, 620].forEach((x, i) =>
+    [180, 380].forEach((y, j) => {
+      const booked = (i + j) % 3 === 0;
+      floor.furniture.push({
+        id: uid('furn'),
+        type: 'desk',
+        x,
+        y,
+        w: 100,
+        h: 50,
+      });
+      floor.markers.push({
+        id: uid('marker'),
+        x,
+        y: y + (j ? -50 : 50),
+        icon: 'chair',
+        size: 28,
+        label: `Desk ${i * 2 + j + 1}`,
+        color: booked ? BOOKED_COLOR : FREE_COLOR,
+        data: { booked } satisfies DeskData,
+      });
+    })
+  );
+  return floor;
+}
+
 @Component({
-  imports: [DemoComponents, FloorEditor, JsonPipe],
+  imports: [Button, DemoComponents, FloorEditor, FloorViewer, JsonPipe],
   template: `
     <demo-container>
       <demo-title>Floor Editor Component</demo-title>
@@ -59,6 +111,39 @@ function demoPlan(): FloorPlan {
 
       <demo-section id="editor" title="Editor">
         <eamx-floor-editor [(plan)]="plan" />
+      </demo-section>
+
+      <demo-section id="viewer" title="Viewer">
+        <p class="mb-3 text-sm">
+          <code>eamx-floor-viewer</code> shows the same plan read-only: switch
+          floors, drag or scroll to pan, <code>Ctrl</code> + wheel to zoom.
+          Markers stay selectable — on the <em>Office</em> floor, select a desk
+          and book or release it.
+        </p>
+        <div class="mb-3 flex min-h-9 items-center gap-3 text-sm">
+          @if (selectedDesk(); as desk) {
+            <span>
+              <strong>{{ desk.label }}</strong> —
+              {{ isBooked(desk) ? 'booked' : 'free' }}
+            </span>
+            <button
+              eamxButton
+              size="sm"
+              type="button"
+              variant="outline"
+              (click)="toggleBooking(desk)"
+            >
+              {{ isBooked(desk) ? 'Release' : 'Book' }}
+            </button>
+          } @else {
+            <span class="text-muted-foreground">No marker selected.</span>
+          }
+        </div>
+        <eamx-floor-viewer
+          class="h-112"
+          [plan]="plan()"
+          [(selectedMarker)]="selectedMarker"
+        />
       </demo-section>
 
       <demo-section id="shortcuts" title="Keyboard shortcuts">
@@ -100,4 +185,35 @@ function demoPlan(): FloorPlan {
 })
 export class FloorEditorDocs {
   protected readonly plan = signal<FloorPlan>(demoPlan());
+  protected readonly selectedMarker = signal<string | null>(null);
+
+  protected readonly selectedDesk = computed(() => {
+    const id = this.selectedMarker();
+    for (const floor of this.plan().floors) {
+      const marker = floor.markers.find(m => m.id === id);
+      if (marker) return marker;
+    }
+    return null;
+  });
+
+  protected isBooked(marker: FloorMarker): boolean {
+    return !!(marker.data as DeskData | undefined)?.booked;
+  }
+
+  /** Plans are immutable: replace the marker instead of mutating it. */
+  protected toggleBooking(desk: FloorMarker): void {
+    const booked = !this.isBooked(desk);
+    const color = booked ? BOOKED_COLOR : FREE_COLOR;
+    this.plan.update(plan => ({
+      ...plan,
+      floors: plan.floors.map(f => ({
+        ...f,
+        markers: f.markers.map(m =>
+          m.id === desk.id
+            ? { ...m, color, data: { booked } satisfies DeskData }
+            : m
+        ),
+      })),
+    }));
+  }
 }

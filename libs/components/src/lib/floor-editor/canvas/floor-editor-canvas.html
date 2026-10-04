@@ -3,6 +3,7 @@
   class="canvas-wrap"
   [class.pan-ready]="panReady()"
   [class.panning]="panning()"
+  [class.readonly]="store.readonly()"
   (mousedown)="onWrapMouseDown($event)"
   (pointercancel)="onPointerCancel($event)"
   (pointerdown)="onWrapDown($event)"
@@ -155,9 +156,15 @@
       } @for (m of floor().markers; track m.id) {
       <div
         class="fp-marker"
+        [attr.aria-label]="store.readonly() ? (m.label ?? markerIcon(m)) : null"
+        [attr.aria-pressed]="store.readonly() ? isSelected('marker', m.id) : null"
+        [attr.role]="store.readonly() ? 'button' : null"
+        [attr.tabindex]="store.readonly() ? 0 : null"
         [class.selected]="isSelected('marker', m.id)"
         [style.left.%]="(m.x / plan().width) * 100"
         [style.top.%]="(m.y / plan().height) * 100"
+        (keydown.enter)="onMarkerKey($event, m)"
+        (keydown.space)="onMarkerKey($event, m)"
         (pointerdown)="onMarkerDown($event, m)"
       >
         <div
@@ -179,7 +186,8 @@
   </div>
 </div>
 
-@if (floor().walls.length === 0 && store.tool() === 'select') {
+@if (floor().walls.length === 0 && store.tool() === 'select' &&
+!store.readonly()) {
 <div class="empty-hint">
   Draw walls with the wall tool, or add elements from the toolbar.
 </div>

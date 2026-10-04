@@ -1,4 +1,5 @@
 export { FloorEditor } from './floor-editor';
+export { FloorViewer } from './floor-viewer';
 export * from './model/floor-plan.types';
 export {
   emptyPlan,

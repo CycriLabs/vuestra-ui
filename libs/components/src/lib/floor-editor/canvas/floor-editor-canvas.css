@@ -155,3 +155,33 @@ svg.tool-window {
   border-radius: 0.5rem;
   padding: 0.25rem;
 }
+
+/* View-only: the view drags from anywhere; only markers take presses. */
+.canvas-wrap.readonly:not(.panning) {
+  cursor: grab;
+}
+
+.canvas-wrap.readonly :is(svg, .fp-text) {
+  pointer-events: none;
+}
+
+.canvas-wrap.readonly .fp-marker {
+  cursor: pointer;
+}
+
+.canvas-wrap.readonly .fp-marker .badge {
+  transition: scale 120ms ease-out;
+}
+
+.canvas-wrap.readonly .fp-marker:is(:hover, .selected) .badge {
+  scale: 1.15;
+}
+
+.canvas-wrap.readonly .fp-marker:focus-visible {
+  outline: none;
+}
+
+.canvas-wrap.readonly .fp-marker:focus-visible .badge {
+  outline: 2px solid var(--eamx-ring, var(--eamx-primary, #0369a1));
+  outline-offset: 3px;
+}

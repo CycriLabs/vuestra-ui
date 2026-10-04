@@ -77,6 +77,11 @@ export class FloorEditorStore {
   private readonly planState = signal<FloorPlan>(emptyPlan());
   readonly plan = this.planState.asReadonly();
 
+  /**
+   * View-only mode (`<eamx-floor-viewer>`): the canvas only pans, zooms and
+   * selects markers; no element can be edited.
+   */
+  readonly readonly = signal(false);
   readonly activeFloorId = signal<string>('');
   readonly tool = signal<EditorTool>('select');
   readonly selection = signal<Sel[]>([]);
