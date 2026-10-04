@@ -44,6 +44,7 @@
     "create": "Erstellen"
   },
   "createIssueDialog": {
+    "dialogTitleChild": "Unteraufgabe zu {{parent}} erstellen",
     "dialogTitle": "Neue Aufgabe erstellen",
     "project": "Projekt",
     "type": "Aufgabentyp",
@@ -160,6 +161,7 @@
     "selectMilestone": "Meilenstein auswählen",
     "children": "Unteraufgaben",
     "noChildren": "Keine Unteraufgaben verfügbar",
+    "addChild": "Unteraufgabe hinzufügen",
     "relationships": "Verknüpfungen",
     "noRelationships": "Keine Verknüpfungen verfügbar",
     "relationshipTypes": {
