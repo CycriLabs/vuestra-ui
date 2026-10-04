@@ -16,6 +16,8 @@ export interface ChartConfig {
   enableYAxis?: boolean;
   enableXAxisTicks?: boolean;
   enableYAxisTicks?: boolean;
+  /** Date format of the x-axis ticks, e.g. `MMM d` for daily data. */
+  xAxisFormat?: string;
 }
 
 const DEFAULT_DONUT_CONFIG: Required<ChartConfig> = {
@@ -30,6 +32,7 @@ const DEFAULT_DONUT_CONFIG: Required<ChartConfig> = {
   enableYAxis: false,
   enableXAxisTicks: false,
   enableYAxisTicks: false,
+  xAxisFormat: 'HH:mm',
   padding: {
     top: 20,
     right: 20,
@@ -50,6 +53,7 @@ export const DEFAULT_CONFIG: Required<ChartConfig> = {
   enableYAxis: true,
   enableXAxisTicks: true,
   enableYAxisTicks: true,
+  xAxisFormat: 'HH:mm',
   padding: {
     top: 20,
     right: 20,

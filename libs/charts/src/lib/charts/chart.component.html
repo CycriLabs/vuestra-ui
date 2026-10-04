@@ -56,7 +56,7 @@
           [attr.x]="tick.x"
           [attr.y]="tick.y"
         >
-          {{ tick.text | date: 'HH:mm' }}
+          {{ tick.text | date: config().xAxisFormat }}
         </text>
       }
     }
