@@ -34,6 +34,7 @@ import {
   CreateTransferDialogData,
 } from '../../create-transfer-dialog';
 import { TransactionDetailsComponent } from '../../transaction-details';
+import { AccountValuations } from './account-valuations';
 import { AccountDetailsStore } from './account-details.store';
 
 @Component({
@@ -53,6 +54,7 @@ import { AccountDetailsStore } from './account-details.store';
     TransactionList,
     AccountCardMini,
     AccountCardMiniSkeleton,
+    AccountValuations,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
@@ -104,6 +106,14 @@ import { AccountDetailsStore } from './account-details.store';
           }
         </eamx-card-content>
       </eamx-card>
+
+      @if (entity(); as account) {
+        <account-valuations
+          class="mb-3 block"
+          [account]="account"
+          (changed)="onValuationsChanged()"
+        />
+      }
 
       <eamx-card>
         <eamx-card-content class="flex flex-col">
@@ -221,6 +231,11 @@ export class AccountDetails {
       )
       .closed.pipe(truthy())
       .subscribe(() => this.refresh());
+  }
+
+  onValuationsChanged() {
+    this.accountsStore.reload();
+    this.data.reload();
   }
 
   refresh() {

@@ -27,3 +27,4 @@ export { TransactionAmountComponent } from './lib/transaction-amount/transaction
 export { TransactionCategory } from './lib/transaction-category/transaction-category';
 export { TransactionList } from './lib/transaction-list/transaction-list';
 export { TransactionStatusPipe } from './lib/transaction-status/transaction-status.pipe';
+export { ValuationList } from './lib/valuation';
