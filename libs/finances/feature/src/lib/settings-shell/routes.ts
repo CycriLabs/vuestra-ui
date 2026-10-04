@@ -3,6 +3,7 @@ import { InstitutionsManagement } from './institutions-management';
 import { MerchantsManagement } from './merchants-management';
 import { PortfolioManagement } from './portfolio-management';
 import { RulesManagement } from './rules-management';
+import { SecuritiesManagement } from './securities-management';
 import { SettingsShell } from './settings-shell';
 import { TagsManagement } from './tags-management';
 
@@ -21,6 +22,11 @@ export const routes = [
         path: 'portfolio',
         component: PortfolioManagement,
         title: 'finances.sec-settings.portfolio',
+      },
+      {
+        path: 'securities',
+        component: SecuritiesManagement,
+        title: 'finances.sec-settings.securities',
       },
       {
         path: 'institutions',

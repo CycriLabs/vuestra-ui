@@ -34,6 +34,7 @@ import {
   CreateTransferDialogData,
 } from '../../create-transfer-dialog';
 import { TransactionDetailsComponent } from '../../transaction-details';
+import { AccountInvestments } from './account-investments';
 import { AccountValuations } from './account-valuations';
 import { AccountDetailsStore } from './account-details.store';
 
@@ -54,6 +55,7 @@ import { AccountDetailsStore } from './account-details.store';
     TransactionList,
     AccountCardMini,
     AccountCardMiniSkeleton,
+    AccountInvestments,
     AccountValuations,
   ],
   template: `
@@ -108,6 +110,13 @@ import { AccountDetailsStore } from './account-details.store';
       </eamx-card>
 
       @if (entity(); as account) {
+        @if (account.balanceType === 'INVESTMENT') {
+          <account-investments
+            class="mb-3 block"
+            [account]="account"
+            (changed)="onValuationsChanged()"
+          />
+        }
         <account-valuations
           class="mb-3 block"
           [account]="account"

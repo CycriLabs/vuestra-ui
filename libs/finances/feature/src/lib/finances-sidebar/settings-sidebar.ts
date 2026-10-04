@@ -34,6 +34,13 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           </eamx-list-item>
 
           <eamx-list-item>
+            <eamx-icon>candlestick_chart</eamx-icon>
+            <a [routerLink]="['settings', 'securities']">
+              {{ t('securities') }}
+            </a>
+          </eamx-list-item>
+
+          <eamx-list-item>
             <eamx-icon>apartment</eamx-icon>
             <a [routerLink]="['settings', 'institutions']">
               {{ t('institutions') }}

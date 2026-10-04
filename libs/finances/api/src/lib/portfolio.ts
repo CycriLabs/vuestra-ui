@@ -14,10 +14,12 @@ export interface PositionDto {
   costBasis: number;
   averageCost: number;
   unrealizedGain: number;
-  unrealizedGainPercent: number;
+  /** Null if the cost basis is zero. */
+  unrealizedGainPercent: number | null;
   realizedGain: number;
   dividends: number;
-  allocation: number;
+  /** Share of the holdings value; null if the holdings have no value. */
+  allocation: number | null;
 }
 
 export interface PortfolioDto {
