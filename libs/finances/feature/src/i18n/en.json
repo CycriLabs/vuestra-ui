@@ -168,7 +168,11 @@
     "no-attachments-description": "There are no attachments. Add attachments to display them here.",
     "no-transactions": "No Transactions Found",
     "no-transactions-description": "You have not created any transactions for this account yet.",
-    "add-transfer": "Transfer"
+    "add-transfer": "Transfer",
+    "tags": "Tags",
+    "no-tags": "No tags",
+    "add-tag": "Add tag",
+    "remove-tag": "Remove tag {{name}}"
   },
   "sec-settings": {
     "back": "Back",

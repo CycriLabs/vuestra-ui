@@ -168,7 +168,11 @@
     "no-attachments-description": "Es sind keine Anhänge vorhanden. Fügen Sie Anhänge hinzu, um sie hier anzuzeigen.",
     "no-transactions": "Keine Transaktionen gefunden",
     "no-transactions-description": "Sie haben noch keine Transaktionen für dieses Konto erstellt.",
-    "add-transfer": "Umbuchung"
+    "add-transfer": "Umbuchung",
+    "tags": "Tags",
+    "no-tags": "Keine Tags",
+    "add-tag": "Tag hinzufügen",
+    "remove-tag": "Tag {{name}} entfernen"
   },
   "sec-settings": {
     "back": "Zurück",

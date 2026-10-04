@@ -45,6 +45,7 @@ import {
   AttachReceiptDialogData,
 } from '../attach-receipt-dialog';
 import { CategoriesStore } from '../categories.store';
+import { TransactionTags } from './transaction-tags';
 
 @Component({
   selector: 'transaction-details',
@@ -64,6 +65,7 @@ import { CategoriesStore } from '../categories.store';
     EntityNotes,
     TransactionAmountComponent,
     TransactionStatusPipe,
+    TransactionTags,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
@@ -191,6 +193,11 @@ import { CategoriesStore } from '../categories.store';
                 />
                 <mat-datepicker #datepicker />
               </eamx-form-field>
+
+              <div class="flex flex-col gap-1.5">
+                <span eamxLabel>{{ t('sec-transactions.tags') }}</span>
+                <transaction-tags [entryId]="transaction().id" />
+              </div>
 
               <div class="flex items-center gap-3">
                 <span
