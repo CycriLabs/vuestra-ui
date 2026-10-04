@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
-import { createPayload, ProcessRequestDto } from '@eam-js/backend/api';
+import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import {
   DIALOG_DATA,
@@ -15,8 +15,9 @@ import { NotificationBox } from '@eam-js/components/notification';
 import { ApiError } from '@eam-js/core/http';
 import {
   AccountDto,
-  AccountStatus,
+  type AccountStatus,
   CreateAccountDto,
+  UpdateAccountDto,
 } from '@eam-js/finances/api';
 import { AccountsApiService } from '@eam-js/finances/data-access';
 import { indicate } from '@eam-js/utilities/rxjs';
@@ -110,7 +111,7 @@ export class CreateAccountDialog {
     name: '',
     description: '',
     currency: '',
-    status: AccountStatus.ACTIVE,
+    status: 'ACTIVE' as AccountStatus,
   });
 
   protected readonly form = form(this.model, schemaPath => {
@@ -127,24 +128,26 @@ export class CreateAccountDialog {
 
     submit(this.form, async f => {
       const payload = f().value();
-      const serviceMethod =
+      // TODO: let the user pick the account type
+      const request$: Observable<unknown> =
         this.mode() === 'CREATE'
-          ? (payload: ProcessRequestDto<CreateAccountDto>) =>
-              this.service.create(payload)
-          : (payload: ProcessRequestDto<CreateAccountDto>) =>
-              this.service.update(this.data.entity!.id, payload);
+          ? this.service.create(
+              createPayload<CreateAccountDto>({
+                ...payload,
+                type: 'DEPOSITORY',
+                status: 'ACTIVE',
+              })
+            )
+          : this.service.update(
+              this.data.entity!.id,
+              createPayload<UpdateAccountDto>({
+                ...payload,
+                status: 'ACTIVE',
+              })
+            );
 
       try {
-        await lastValueFrom(
-          (
-            serviceMethod(
-              createPayload({
-                ...payload,
-                status: AccountStatus.ACTIVE,
-              })
-            ) as Observable<unknown>
-          ).pipe(indicate(this.loading.set))
-        );
+        await lastValueFrom(request$.pipe(indicate(this.loading.set)));
         this.dialogRef.close(true);
       } catch (err: unknown) {
         this.error.set((err as ApiError).message);

@@ -11,7 +11,7 @@ import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { Switch } from '@eam-js/components/switch';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { AccountDto, AccountStatus } from '@eam-js/finances/api';
+import { AccountDto } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
 import {
@@ -169,10 +169,7 @@ export class PortfolioManagement {
     this.store.statusMutation.mutate({
       id: entity.id,
       payload: {
-        status:
-          entity.status === 'ACTIVE'
-            ? AccountStatus.INACTIVE
-            : AccountStatus.ACTIVE,
+        status: entity.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE',
       },
     });
   }

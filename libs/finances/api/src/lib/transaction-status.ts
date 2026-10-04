@@ -1,9 +1,9 @@
-export enum TransactionStatus {
-  DRAFT = 'DRAFT',
-  FINAL = 'FINAL',
-}
+export const TransactionStatuses = ['DRAFT', 'FINAL', 'DISCARD'] as const;
 
-export const TransactionStatusNames = {
-  [TransactionStatus.DRAFT]: 'Draft',
-  [TransactionStatus.FINAL]: 'Final',
+export type TransactionStatus = (typeof TransactionStatuses)[number];
+
+export const TransactionStatusNames: Record<TransactionStatus, string> = {
+  DRAFT: 'Draft',
+  FINAL: 'Final',
+  DISCARD: 'Discarded',
 };

@@ -1,6 +1,17 @@
 import { ProcessRequestDto } from '@eam-js/backend/api';
 
+export interface CreateReceiptTransactionDto {
+  mimeType: string;
+  name: string;
+}
+
+export interface AttachReceiptDto {
+  transactionId: string;
+  mimeType: string;
+  name: string;
+}
+
 export interface CreateReceiptTransactionProcessRequestDto {
   attachment: FormData;
-  payload: ProcessRequestDto<unknown>;
+  payload: ProcessRequestDto<CreateReceiptTransactionDto>;
 }

@@ -10,6 +10,8 @@ export class CategoriesApi {
     '{api}/business/command/accounting/categories';
   static readonly COMMAND_CATEGORY =
     '{api}/business/command/accounting/categories/{id}';
+  static readonly COMMAND_MOVE_CATEGORY =
+    '{api}/business/command/accounting/categories/{id}/move';
   static readonly COMMAND_DELETE_CATEGORY =
     '{api}/business/command/accounting/categories/delete';
 }

@@ -22,6 +22,7 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
   name: 'Uncategorized',
   color: '#737373',
   icon: 'category',
+  classification: 'EXPENSE',
   creator: 'system',
   created: new Date().toISOString(),
   updated: new Date().toISOString(),

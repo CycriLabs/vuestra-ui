@@ -29,8 +29,8 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 import {
   AccountDto,
   TransactionDto,
-  TransactionType,
-  TransactionTypeNames,
+  TransactionKinds,
+  TransactionKindNames,
 } from '@eam-js/finances/api';
 import { AccountTransactionsApiService } from '@eam-js/finances/data-access';
 import {
@@ -124,16 +124,16 @@ import { CategoriesStore } from '../categories.store';
               </eamx-form-field>
 
               <eamx-form-field class="w-full">
-                <label eamxLabel for="type">
+                <label eamxLabel for="kind">
                   {{ t('sec-transactions.type') }}
                 </label>
                 <eamx-select
                   bindValue="value"
                   disabled
-                  id="type"
-                  [items]="typeOptions"
+                  id="kind"
+                  [items]="kindOptions"
                   [placeholder]="t('sec-transactions.type')"
-                  [value]="transaction().type"
+                  [value]="transaction().kind"
                 />
               </eamx-form-field>
 
@@ -335,9 +335,9 @@ export class TransactionDetailsComponent {
   protected readonly transactionItems = computed(
     () => this.transaction().items || []
   );
-  protected readonly typeOptions = Object.values(TransactionType).map(type => ({
-    value: type,
-    label: TransactionTypeNames[type],
+  protected readonly kindOptions = TransactionKinds.map(kind => ({
+    value: kind,
+    label: TransactionKindNames[kind],
   }));
   protected readonly image = signal<SafeUrl | null>(null);
   protected readonly selectedTab = signal('details');

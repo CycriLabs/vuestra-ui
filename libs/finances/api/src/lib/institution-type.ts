@@ -1,11 +1,13 @@
-export enum InstitutionType {
-  DEPOSITORY = 'DEPOSITORY',
-  CONTRACTUAL = 'CONTRACTUAL',
-  INVESTMENT = 'INVESTMENT',
-}
+export const InstitutionTypes = [
+  'DEPOSITORY',
+  'CONTRACTUAL',
+  'INVESTMENT',
+] as const;
 
-export const InstitutionTypeNames = {
-  [InstitutionType.DEPOSITORY]: 'Depository',
-  [InstitutionType.CONTRACTUAL]: 'Contractual',
-  [InstitutionType.INVESTMENT]: 'Investment',
+export type InstitutionType = (typeof InstitutionTypes)[number];
+
+export const InstitutionTypeNames: Record<InstitutionType, string> = {
+  DEPOSITORY: 'Depository',
+  CONTRACTUAL: 'Contractual',
+  INVESTMENT: 'Investment',
 };

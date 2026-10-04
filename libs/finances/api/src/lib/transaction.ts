@@ -1,11 +1,12 @@
 import { CategoryDto } from './category';
+import { MerchantDto } from './merchant';
+import { TransactionKind } from './transaction-kind';
 import { TransactionStatus } from './transaction-status';
-import { TransactionType } from './transaction-type';
 
 export interface TransactionItemDto {
   id: string;
   category?: CategoryDto;
-  description: string;
+  description?: string;
   amount: number;
   creator: string;
   created: string;
@@ -15,12 +16,20 @@ export interface TransactionItemDto {
 export interface TransactionDto {
   id: string;
   accountId: string;
-  type: TransactionType;
+  kind: TransactionKind;
   status: TransactionStatus;
   category?: CategoryDto;
+  merchant?: MerchantDto;
   description?: string;
+  /** Negative amounts are outflows, positive amounts inflows. */
   amount: number;
   issueDate: string;
+  currency: string;
+  notes?: string;
+  /** Excluded transactions count in balances, but not in reports and budgets. */
+  excluded: boolean;
+  /** Manually changed attributes that rules never overwrite. */
+  lockedAttributes: string[];
   items: TransactionItemDto[];
   creator: string;
   created: string;

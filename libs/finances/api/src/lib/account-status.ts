@@ -1,11 +1,9 @@
-export enum AccountStatus {
-  ACTIVE = 'ACTIVE',
-  INACTIVE = 'INACTIVE',
-  CLOSED = 'CLOSED',
-}
+export const AccountStatuses = ['ACTIVE', 'INACTIVE', 'CLOSED'] as const;
 
-export const AccountStatusNames = {
-  [AccountStatus.ACTIVE]: 'Active',
-  [AccountStatus.INACTIVE]: 'Inactive',
-  [AccountStatus.CLOSED]: 'Closed',
+export type AccountStatus = (typeof AccountStatuses)[number];
+
+export const AccountStatusNames: Record<AccountStatus, string> = {
+  ACTIVE: 'Active',
+  INACTIVE: 'Inactive',
+  CLOSED: 'Closed',
 };

@@ -18,7 +18,8 @@ import { ApiError } from '@eam-js/core/http';
 import {
   CreateInstitutionDto,
   InstitutionDto,
-  InstitutionType,
+  type InstitutionType,
+  InstitutionTypes,
   InstitutionTypeNames,
   UpdateInstitutionDto,
 } from '@eam-js/finances/api';
@@ -124,7 +125,7 @@ export class CreateInstitutionDialog {
   private readonly dialogRef = inject(DialogRef);
   private readonly data = inject<CreateInstitutionDialogData>(DIALOG_DATA);
 
-  readonly typeOptions = Object.values(InstitutionType).map(type => ({
+  readonly typeOptions = InstitutionTypes.map(type => ({
     value: type,
     label: InstitutionTypeNames[type],
   }));
@@ -132,7 +133,7 @@ export class CreateInstitutionDialog {
   protected readonly model = signal({
     name: '',
     color: getRandomHexColor(),
-    type: InstitutionType.DEPOSITORY,
+    type: 'DEPOSITORY' as InstitutionType,
     iconUrl: '',
   });
 

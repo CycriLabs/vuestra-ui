@@ -1,7 +1,11 @@
 import { inject, Service } from '@angular/core';
 import { CollectionDto } from '@eam-js/backend/api';
 import { RequestBuilder } from '@eam-js/core/http';
-import { AccountBalancesApi, DataPointDto } from '@eam-js/finances/api';
+import {
+  AccountBalancesApi,
+  DataFilterParams,
+  DataPointDto,
+} from '@eam-js/finances/api';
 import { Observable } from 'rxjs';
 
 @Service()
@@ -10,10 +14,7 @@ export class AccountBalancesApiService {
 
   read(
     id: string,
-    queryParams: {
-      startDate: string;
-      endDate: string;
-    }
+    queryParams: DataFilterParams
   ): Observable<CollectionDto<DataPointDto>> {
     return this.rb.get<CollectionDto<DataPointDto>>(
       AccountBalancesApi.QUERY_ACCOUNT_BALANCES,

@@ -1,6 +1,38 @@
 export type { AccountDto } from './lib/account';
+export {
+  type AccountBalanceType,
+  AccountBalanceTypes,
+  AccountBalanceTypeNames,
+} from './lib/account-balance-type';
 export { AccountBalancesApi } from './lib/account-balances-api';
-export { AccountStatus, AccountStatusNames } from './lib/account-status';
+export {
+  type AccountClassification,
+  AccountClassifications,
+  AccountClassificationNames,
+} from './lib/account-classification';
+export {
+  type AreaUnit,
+  AreaUnits,
+  type CreditCardDetailsDto,
+  type LoanDetailsDto,
+  type LoanRateType,
+  LoanRateTypes,
+  type MileageUnit,
+  MileageUnits,
+  type PropertyDetailsDto,
+  type VehicleDetailsDto,
+} from './lib/account-details';
+export {
+  type AccountStatus,
+  AccountStatuses,
+  AccountStatusNames,
+} from './lib/account-status';
+export {
+  type AccountType,
+  AccountTypes,
+  AccountTypeNames,
+  AccountTypeTraits,
+} from './lib/account-type';
 export {
   AccountingAiApi,
   type ChatRequestDto,
@@ -8,36 +40,150 @@ export {
 } from './lib/accounting-ai-api';
 export { AccountsApi } from './lib/accounts-api';
 export type { ApplyDraftTransactionDto } from './lib/apply-draft-transaction';
+export {
+  type AssetClass,
+  AssetClasses,
+  AssetClassNames,
+  type AssetSubClass,
+  AssetSubClasses,
+  AssetSubClassNames,
+} from './lib/asset-class';
+export type {
+  BudgetCategoryDto,
+  BudgetDto,
+  BudgetSubcategoryDto,
+  BudgetSuggestionDto,
+  BudgetSuggestionsDto,
+  UpdateBudgetCategoryDto,
+  UpdateBudgetDto,
+} from './lib/budget';
+export { BudgetsApi } from './lib/budgets-api';
 export { CategoriesApi } from './lib/categories-api';
 export type { CategoryDto } from './lib/category';
+export {
+  type CategoryClassification,
+  CategoryClassifications,
+  CategoryClassificationNames,
+} from './lib/category-classification';
 export type { CreateAccountDto } from './lib/create-account';
 export type { CreateCategoryDto } from './lib/create-category';
 export type { CreateInstitutionDto } from './lib/create-institution';
 export type { CreateMerchantDto } from './lib/create-merchant';
-export type { CreateReceiptTransactionProcessRequestDto } from './lib/create-receipt-transaction-process-request';
+export type {
+  AttachReceiptDto,
+  CreateReceiptTransactionDto,
+  CreateReceiptTransactionProcessRequestDto,
+} from './lib/create-receipt-transaction-process-request';
 export type {
   CreateTransactionDto,
   CreateTransactionItemDto,
 } from './lib/create-transaction';
+export type { DataFilterParams } from './lib/data-filter-params';
 export type { DataPointDto } from './lib/data-point';
 export type { DeleteCategoryDto } from './lib/delete-category';
 export type { DiscardDraftTransactionDto } from './lib/discard-draft-transaction';
+export type {
+  ExchangeRateDto,
+  ExchangeRateQueryParams,
+  SetExchangeRateDto,
+} from './lib/exchange-rate';
+export { ExchangeRatesApi } from './lib/exchange-rates-api';
 export type { InstitutionDto } from './lib/institution';
-export { InstitutionType, InstitutionTypeNames } from './lib/institution-type';
+export {
+  type InstitutionType,
+  InstitutionTypes,
+  InstitutionTypeNames,
+} from './lib/institution-type';
 export { InstitutionsApi } from './lib/institutions-api';
+export { InvestmentsApi } from './lib/investments-api';
 export type { MerchantDto } from './lib/merchant';
 export { MerchantsApi } from './lib/merchants-api';
-export type { CreateTagDto, TagDto, UpdateTagDto } from './lib/tag';
+export type { MoveCategoryDto } from './lib/move-category';
+export type { PortfolioDto, PositionDto } from './lib/portfolio';
+export {
+  type IncomeStatementDto,
+  type NetWorthDto,
+  type NetWorthPointDto,
+  type ReportParams,
+  type ReportInterval,
+  ReportIntervals,
+  type ReportTotalDto,
+} from './lib/report';
+export { ReportsApi } from './lib/reports-api';
+export {
+  type ApplyRuleDto,
+  type RuleActionDto,
+  type RuleActionType,
+  RuleActionTypes,
+  type RuleApplicationResultDto,
+  type RuleConditionDto,
+  type RuleConditionType,
+  RuleConditionTypes,
+  type RuleDto,
+  type RuleOperator,
+  RuleOperators,
+  type RuleResourceType,
+  RuleResourceTypes,
+  type SaveRuleDto,
+} from './lib/rule';
+export { RulesApi } from './lib/rules-api';
+export { SecuritiesApi } from './lib/securities-api';
+export type {
+  CreateSecurityDto,
+  PeriodParams,
+  SecurityDto,
+  SecurityPriceDto,
+  SecurityQueryParams,
+  SetSecurityPriceDto,
+  UpdateSecurityDto,
+} from './lib/security';
+export type { AddTagDto, CreateTagDto, TagDto, UpdateTagDto } from './lib/tag';
 export { TagsApi } from './lib/tags-api';
+export {
+  type CreateTradeDto,
+  type TradeDto,
+  type TradeType,
+  TradeTypes,
+  TradeTypeNames,
+} from './lib/trade';
 export type { TransactionDto, TransactionItemDto } from './lib/transaction';
+export {
+  type TransactionKind,
+  TransactionKinds,
+  TransactionKindNames,
+} from './lib/transaction-kind';
 export type { TransactionQueryParams } from './lib/transaction-query-params';
 export {
-  TransactionStatus,
+  type TransactionStatus,
+  TransactionStatuses,
   TransactionStatusNames,
 } from './lib/transaction-status';
-export { TransactionType, TransactionTypeNames } from './lib/transaction-type';
 export { TransactionsApi } from './lib/transactions-api';
+export {
+  type ConfirmTransferDto,
+  type CreateTransferDto,
+  type LinkTransferDto,
+  type MatchTransfersDto,
+  type TransferDto,
+  type TransferQueryParams,
+  type TransferStatus,
+  TransferStatuses,
+  TransferStatusNames,
+} from './lib/transfer';
+export { TransfersApi } from './lib/transfers-api';
 export type { UpdateAccountDto } from './lib/update-account';
 export type { UpdateCategoryDto } from './lib/update-category';
 export type { UpdateInstitutionDto } from './lib/update-institution';
 export type { UpdateMerchantDto } from './lib/update-merchant';
+export {
+  type CreateValuationDto,
+  type ReconcileAccountDto,
+  type ReconciliationDto,
+  type ReconciliationParams,
+  type UpdateValuationDto,
+  type ValuationDto,
+  type ValuationKind,
+  ValuationKinds,
+  ValuationKindNames,
+} from './lib/valuation';
+export { ValuationsApi } from './lib/valuations-api';

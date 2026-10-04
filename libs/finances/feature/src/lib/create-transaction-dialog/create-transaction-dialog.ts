@@ -29,9 +29,10 @@ import {
   AccountDto,
   CategoryDto,
   TransactionItemDto,
-  TransactionStatus,
-  TransactionType,
-  TransactionTypeNames,
+  type TransactionKind,
+  TransactionKinds,
+  TransactionKindNames,
+  type TransactionStatus,
 } from '@eam-js/finances/api';
 import {
   AccountsApiService,
@@ -43,8 +44,8 @@ import { indicate } from '@eam-js/utilities/rxjs';
 
 const initialModel = {
   account: null as AccountDto | null,
-  type: TransactionType.PURCHASE,
-  status: TransactionStatus.FINAL,
+  kind: 'STANDARD' as TransactionKind,
+  status: 'FINAL' as TransactionStatus,
   category: null as CategoryDto | null,
   description: '',
   amount: 0,
@@ -101,13 +102,13 @@ export interface CreateTransactionDialogData {
           </eamx-form-field>
 
           <eamx-form-field class="w-full">
-            <label eamxLabel for="type">Transaction Type</label>
+            <label eamxLabel for="kind">Transaction Kind</label>
             <eamx-select
               bindValue="value"
-              id="type"
-              placeholder="Transaction Type"
-              [formField]="form.type"
-              [items]="typeOptions"
+              id="kind"
+              placeholder="Transaction Kind"
+              [formField]="form.kind"
+              [items]="kindOptions"
             />
           </eamx-form-field>
 
@@ -203,16 +204,16 @@ export class CreateTransactionDialog {
   protected readonly categoryLoader: DataLoader<CategoryDto> = params =>
     this.categoriesService.read(params);
 
-  protected readonly typeOptions = Object.values(TransactionType).map(type => ({
-    value: type,
-    label: TransactionTypeNames[type],
+  protected readonly kindOptions = TransactionKinds.map(kind => ({
+    value: kind,
+    label: TransactionKindNames[kind],
   }));
 
   protected readonly model = signal({ ...initialModel });
 
   protected readonly form = form(this.model, schemaPath => {
     required(schemaPath.account);
-    required(schemaPath.type);
+    required(schemaPath.kind);
     required(schemaPath.status);
     required(schemaPath.description);
     required(schemaPath.amount);

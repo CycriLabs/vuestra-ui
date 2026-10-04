@@ -22,7 +22,7 @@ describe('CategoriesApiService', () => {
   });
 
   it('should create default categories', async () => {
-    const response = { data: [] };
+    const response = { data: { data: [] } };
 
     const result$ = service.createDefaultCategories({} as any);
     const result = firstValueFrom(result$);
@@ -34,7 +34,7 @@ describe('CategoriesApiService', () => {
       })
       .flush(response);
 
-    expect(await result).toEqual(response.data);
+    expect(await result).toEqual(response.data.data);
   });
 
   it('should create categories', async () => {
@@ -95,6 +95,22 @@ describe('CategoriesApiService', () => {
       .expectOne({
         method: 'POST',
         url: `https://api.cycrilabs.com/api/business/command/accounting/categories/delete`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response);
+  });
+
+  it('should move a category', async () => {
+    const response = {};
+
+    const result$ = service.move('123', {} as any);
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'POST',
+        url: `https://api.cycrilabs.com/api/business/command/accounting/categories/123/move`,
       })
       .flush(response);
 

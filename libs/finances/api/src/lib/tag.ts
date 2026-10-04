@@ -16,3 +16,7 @@ export interface UpdateTagDto {
   name?: string;
   color?: string;
 }
+
+export interface AddTagDto {
+  tagId: string;
+}

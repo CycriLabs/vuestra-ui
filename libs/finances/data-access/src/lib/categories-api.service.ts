@@ -11,6 +11,7 @@ import {
   CategoryDto,
   CreateCategoryDto,
   DeleteCategoryDto,
+  MoveCategoryDto,
   UpdateCategoryDto,
 } from '@eam-js/finances/api';
 import { map, Observable } from 'rxjs';
@@ -28,10 +29,10 @@ export class CategoriesApiService {
   ): Observable<CategoryDto[]> {
     return this.rb
       .post<
-        CollectionDto<CategoryDto>,
+        ProcessResponseDto<CollectionDto<CategoryDto>>,
         ProcessRequestDto<unknown>
       >(CategoriesApi.COMMAND_DEFAULT_CATEGORIES, { value: payload })
-      .pipe(map(response => response.data));
+      .pipe(map(response => response.data.data));
   }
 
   create(
@@ -62,6 +63,17 @@ export class CategoriesApiService {
   ): Observable<void> {
     return this.rb.patch<void, ProcessRequestDto<UpdateCategoryDto>>(
       CategoriesApi.COMMAND_CATEGORY,
+      { value: payload },
+      { path: { id } }
+    );
+  }
+
+  move(
+    id: string,
+    payload: ProcessRequestDto<MoveCategoryDto>
+  ): Observable<void> {
+    return this.rb.post<void, ProcessRequestDto<MoveCategoryDto>>(
+      CategoriesApi.COMMAND_MOVE_CATEGORY,
       { value: payload },
       { path: { id } }
     );
