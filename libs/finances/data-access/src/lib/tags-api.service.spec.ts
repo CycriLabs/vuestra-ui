@@ -68,4 +68,52 @@ describe('TagsApiService', () => {
 
     expect(await result).toEqual(response);
   });
+
+  it('should fetch the tags of an entry', async () => {
+    const response = {};
+
+    const result$ = service.readEntryTags('entry');
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `https://api.cycrilabs.com/api/business/query/accounting/entries/entry/tags`,
+      })
+      .flush(response);
+
+    expect(await result).toBeDefined();
+  });
+
+  it('should add a tag to an entry', async () => {
+    const response = {};
+
+    const result$ = service.addEntryTag('entry', {} as any);
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'POST',
+        url: `https://api.cycrilabs.com/api/business/command/accounting/entries/entry/tags`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response);
+  });
+
+  it('should remove a tag from an entry', async () => {
+    const response = {};
+
+    const result$ = service.removeEntryTag('entry', 'tag', {} as any);
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'POST',
+        url: `https://api.cycrilabs.com/api/business/command/accounting/entries/entry/tags/tag/delete`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response);
+  });
 });
