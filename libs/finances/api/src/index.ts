@@ -13,12 +13,15 @@ export {
 export {
   type AreaUnit,
   AreaUnits,
+  AreaUnitNames,
   type CreditCardDetailsDto,
   type LoanDetailsDto,
   type LoanRateType,
   LoanRateTypes,
+  LoanRateTypeNames,
   type MileageUnit,
   MileageUnits,
+  MileageUnitNames,
   type PropertyDetailsDto,
   type VehicleDetailsDto,
 } from './lib/account-details';
