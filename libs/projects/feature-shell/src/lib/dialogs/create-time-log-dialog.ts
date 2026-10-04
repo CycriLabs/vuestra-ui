@@ -1,5 +1,5 @@
 import { Component, inject, signal, type Signal } from '@angular/core';
-import { FormField, form, required, submit } from '@angular/forms/signals';
+import { form, FormField, FormRoot, required } from '@angular/forms/signals';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatTimepickerModule } from '@angular/material/timepicker';
 import { Button } from '@eam-js/components/button';
@@ -12,7 +12,10 @@ import {
   DialogImports,
   DialogRef,
 } from '@eam-js/components/dialog';
-import { FormFieldImports } from '@eam-js/components/form-field';
+import {
+  focusFirstInvalidField,
+  FormFieldImports,
+} from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
@@ -39,6 +42,7 @@ interface CreateTimeLogFormModel {
   selector: 'create-time-log-dialog',
   imports: [
     FormField,
+    FormRoot,
     MatTimepickerModule,
     TranslocoDirective,
     ApiErrorBox,
@@ -53,70 +57,70 @@ interface CreateTimeLogFormModel {
   template: `
     <form
       *transloco="let t; prefix: 'projects.createTimeLogDialog'"
-      (submit)="onCreate($event)"
+      [formRoot]="form"
     >
       <div eamx-dialog-title icon="timer">{{ t('dialogTitle') }}</div>
 
-      <div eamx-dialog-content>
-        <div class="flex flex-col gap-2 pt-2">
-          @if (error(); as error) {
-            <eamx-api-error-box [mutation]="mutation" />
-          }
+      <div class="flex flex-col gap-2 pt-2" eamx-dialog-content>
+        @if (error(); as error) {
+          <eamx-api-error-box [mutation]="mutation" />
+        }
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="issue">{{ t('issue') }}</label>
-            <eamx-collection-select
-              bindLabel="title"
-              filterProperty="title"
-              id="issue"
-              orderByProperty="title"
-              [dataLoader]="issueLoader"
-              [formField]="form.issue"
-              [placeholder]="t('issue')"
-            />
-          </eamx-form-field>
+        <eamx-form-field>
+          <label eamxLabel for="issue">{{ t('issue') }}</label>
+          <eamx-collection-select
+            bindLabel="title"
+            filterProperty="title"
+            id="issue"
+            orderByProperty="title"
+            [dataLoader]="issueLoader"
+            [formField]="form.issue"
+            [placeholder]="t('issue')"
+          />
+        </eamx-form-field>
 
-          <eamx-form-field class="w-full">
-            <label eamx-label for="description">{{ t('description') }}</label>
-            <input
-              eamxInput
-              id="description"
-              type="text"
-              [formField]="form.description"
-            />
-            <eamx-hint>{{ t('descriptionHint') }}</eamx-hint>
-          </eamx-form-field>
+        <eamx-form-field>
+          <label eamx-label for="description">{{ t('description') }}</label>
+          <input
+            eamxInput
+            id="description"
+            type="text"
+            [formField]="form.description"
+          />
+          <eamx-hint>{{ t('descriptionHint') }}</eamx-hint>
+        </eamx-form-field>
 
-          <eamx-form-field class="w-full">
-            <label eamx-label for="start-time">{{ t('startTime') }}</label>
+        <eamx-form-field>
+          <label eamx-label for="start-time">{{ t('startTime') }}</label>
 
-            <input
-              eamxInput
-              [formField]="form.startTime"
-              [matTimepicker]="startTimePicker"
-            />
-            <mat-timepicker #startTimePicker />
-          </eamx-form-field>
+          <input
+            eamxInput
+            id="start-time"
+            [formField]="form.startTime"
+            [matTimepicker]="startTimePicker"
+          />
+          <mat-timepicker #startTimePicker />
+        </eamx-form-field>
 
-          <eamx-form-field class="w-full">
-            <label eamx-label for="end-time">{{ t('endTime') }}</label>
+        <eamx-form-field>
+          <label eamx-label for="end-time">{{ t('endTime') }}</label>
 
-            <input
-              eamxInput
-              [formField]="form.endTime"
-              [matTimepicker]="endTimePicker"
-            />
-            <mat-timepicker #endTimePicker />
-          </eamx-form-field>
-        </div>
+          <input
+            eamxInput
+            id="end-time"
+            [formField]="form.endTime"
+            [matTimepicker]="endTimePicker"
+          />
+          <mat-timepicker #endTimePicker />
+        </eamx-form-field>
       </div>
 
-      <div eamx-dialog-actions>
+      <div align="end" eamx-dialog-actions>
         <button
           eamx-button
-          tabIndex="-1"
           type="button"
           variant="outline"
+          [disabled]="loading()"
           (click)="onCancel()"
         >
           {{ t('cancel') }}
@@ -146,11 +150,41 @@ export class CreateTimeLogDialog {
     startTime: null,
     endTime: null,
   });
-  protected readonly form = form(this.model, schemaPath => {
-    required(schemaPath.issue);
-    required(schemaPath.startTime);
-    required(schemaPath.endTime);
-  });
+  protected readonly form = form(
+    this.model,
+    schemaPath => {
+      required(schemaPath.issue);
+      required(schemaPath.startTime);
+      required(schemaPath.endTime);
+    },
+
+    {
+      submission: {
+        action: async f => {
+          const formValue = f().value();
+          if (!formValue.issue || !formValue.startTime || !formValue.endTime) {
+            return;
+          }
+
+          const payload: CreateTimeLogDto = {
+            businessIdentifier: formValue.issue.businessId,
+            businessType: 'ISSUE',
+            businessModule: 'PROJECTS',
+            description: formValue.description,
+            startTime: formValue.startTime!.toISOString(),
+            endTime: formValue.endTime!.toISOString(),
+          };
+          await this.mutation.mutateAsync(
+            { payload },
+            {
+              onSuccess: () => this.dialogRef.close(true),
+            }
+          );
+        },
+        onInvalid: focusFirstInvalidField,
+      },
+    }
+  );
 
   protected readonly mutation = injectMutation(() =>
     this.repository.createTimeLog()
@@ -162,33 +196,6 @@ export class CreateTimeLogDialog {
   private readonly issuesApiService = inject(IssuesApiService);
   protected readonly issueLoader: DataLoader<IssueDto> = params =>
     this.issuesApiService.read(params);
-
-  onCreate(event: Event) {
-    event.preventDefault();
-
-    submit(this.form, async f => {
-      const formValue = f().value();
-      if (!formValue.issue || !formValue.startTime || !formValue.endTime) {
-        return;
-      }
-
-      const payload: CreateTimeLogDto = {
-        businessIdentifier: formValue.issue.businessId,
-        businessType: 'ISSUE',
-        businessModule: 'PROJECTS',
-        description: formValue.description,
-        startTime: formValue.startTime!.toISOString(),
-        endTime: formValue.endTime!.toISOString(),
-      };
-      await this.mutation.mutateAsync(
-        { payload },
-        {
-          onSuccess: () => this.dialogRef.close(true),
-        }
-      );
-      return;
-    });
-  }
 
   onCancel() {
     this.dialogRef.close(false);

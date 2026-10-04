@@ -41,61 +41,60 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
   template: `
     <form
       *transloco="let t; prefix: 'projects.createProjectDialog'"
+      eamxDialogForm
       [formRoot]="form"
     >
       <div eamx-dialog-title icon="work">{{ t('dialogTitle') }}</div>
 
-      <div eamx-dialog-content>
-        <div class="flex flex-col gap-2 pt-2">
-          @if (error(); as error) {
-            <eamx-api-error-box [mutation]="mutation" />
-          }
+      <div class="flex flex-col gap-2" eamx-dialog-content>
+        @if (error(); as error) {
+          <eamx-api-error-box [mutation]="mutation" />
+        }
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="title">{{ t('title') }}</label>
-            <input
-              eamxInput
-              id="title"
-              type="text"
-              [formField]="form.project.title"
-            />
-            <eamx-hint>{{ t('titleHint') }}</eamx-hint>
-          </eamx-form-field>
-
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="pattern">{{ t('pattern') }}</label>
-            <input
-              eamxInput
-              id="pattern"
-              type="text"
-              [formField]="form.identifierDefinition.pattern"
-            />
-          </eamx-form-field>
-
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="type">{{ t('type') }}</label>
-            <eamx-select
-              bindValue="value"
-              id="type"
-              [formField]="form.project.type"
-              [items]="typeOptions"
-              [placeholder]="t('type')"
-            />
-          </eamx-form-field>
-
-          <eamx-text-editor
-            [formField]="form.project.description"
-            [placeholder]="t('description')"
+        <eamx-form-field>
+          <label eamxLabel for="title">{{ t('title') }}</label>
+          <input
+            eamxInput
+            id="title"
+            type="text"
+            [formField]="form.project.title"
           />
-        </div>
+          <eamx-hint>{{ t('titleHint') }}</eamx-hint>
+        </eamx-form-field>
+
+        <eamx-form-field>
+          <label eamxLabel for="pattern">{{ t('pattern') }}</label>
+          <input
+            eamxInput
+            id="pattern"
+            type="text"
+            [formField]="form.identifierDefinition.pattern"
+          />
+        </eamx-form-field>
+
+        <eamx-form-field>
+          <label eamxLabel for="type">{{ t('type') }}</label>
+          <eamx-select
+            bindValue="value"
+            id="type"
+            [formField]="form.project.type"
+            [items]="typeOptions"
+            [placeholder]="t('type')"
+          />
+        </eamx-form-field>
+
+        <eamx-text-editor
+          [formField]="form.project.description"
+          [placeholder]="t('description')"
+        />
       </div>
 
       <div align="end" eamx-dialog-actions>
         <button
           eamx-button
-          tabIndex="-1"
           type="button"
           variant="outline"
+          [disabled]="loading()"
           (click)="onCancel()"
         >
           {{ t('cancel') }}

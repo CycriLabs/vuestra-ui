@@ -9,6 +9,7 @@ import {
   DialogContent,
   DialogTitle,
 } from './dialog-content-directives';
+import { DialogFormDirective } from './dialog-form.directive';
 
 export {
   DEFAULT_DIALOG_CONFIG,
@@ -24,6 +25,7 @@ export {
   DialogContent,
   DialogTitle,
 } from './dialog-content-directives';
+export { DialogFormDirective } from './dialog-form.directive';
 
 export const DEFAULT_DIALOG_CONFIG_PROVIDER = {
   provide: DEFAULT_DIALOG_CONFIG,
@@ -38,6 +40,7 @@ export const DEFAULT_DIALOG_CONFIG_PROVIDER = {
 } as const;
 
 export const DialogImports = [
+  DialogFormDirective,
   DialogTitle,
   DialogContent,
   DialogActions,

@@ -80,6 +80,7 @@ export interface CreateIssueDialogData {
   template: `
     <form
       *transloco="let t; prefix: 'projects.createIssueDialog'"
+      eamxDialogForm
       [formRoot]="form"
     >
       <div eamx-dialog-title icon="task">
@@ -90,59 +91,57 @@ export interface CreateIssueDialogData {
         }
       </div>
 
-      <div eamx-dialog-content>
-        <div class="flex flex-col gap-2 pt-2">
-          @if (error(); as error) {
-            <eamx-api-error-box [mutation]="mutation" />
-          }
+      <div class="flex flex-col gap-2" eamx-dialog-content>
+        @if (error(); as error) {
+          <eamx-api-error-box [mutation]="mutation" />
+        }
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="project">{{ t('project') }}</label>
-            <eamx-collection-select
-              bindLabel="title"
-              filterProperty="title"
-              id="project"
-              orderByProperty="title"
-              [dataLoader]="projectLoader"
-              [formField]="form.project"
-              [placeholder]="t('project')"
-            />
-          </eamx-form-field>
-
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="type">{{ t('type') }}</label>
-            <eamx-select
-              bindValue="value"
-              id="type"
-              [formField]="form.type"
-              [items]="typeOptions"
-              [placeholder]="t('type')"
-            />
-          </eamx-form-field>
-
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="priority">{{ t('priority') }}</label>
-
-            <eamx-select
-              bindValue="value"
-              id="priority"
-              [formField]="form.priority"
-              [items]="priorityOptions"
-              [placeholder]="t('priority')"
-            />
-          </eamx-form-field>
-
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="title">{{ t('title') }}</label>
-            <input eamxInput id="title" type="text" [formField]="form.title" />
-            <eamx-hint>{{ t('titleHint') }}</eamx-hint>
-          </eamx-form-field>
-
-          <eamx-text-editor
-            [formField]="form.description"
-            [placeholder]="t('description')"
+        <eamx-form-field>
+          <label eamxLabel for="project">{{ t('project') }}</label>
+          <eamx-collection-select
+            bindLabel="title"
+            filterProperty="title"
+            id="project"
+            orderByProperty="title"
+            [dataLoader]="projectLoader"
+            [formField]="form.project"
+            [placeholder]="t('project')"
           />
-        </div>
+        </eamx-form-field>
+
+        <eamx-form-field>
+          <label eamxLabel for="type">{{ t('type') }}</label>
+          <eamx-select
+            bindValue="value"
+            id="type"
+            [formField]="form.type"
+            [items]="typeOptions"
+            [placeholder]="t('type')"
+          />
+        </eamx-form-field>
+
+        <eamx-form-field>
+          <label eamxLabel for="priority">{{ t('priority') }}</label>
+
+          <eamx-select
+            bindValue="value"
+            id="priority"
+            [formField]="form.priority"
+            [items]="priorityOptions"
+            [placeholder]="t('priority')"
+          />
+        </eamx-form-field>
+
+        <eamx-form-field>
+          <label eamxLabel for="title">{{ t('title') }}</label>
+          <input eamxInput id="title" type="text" [formField]="form.title" />
+          <eamx-hint>{{ t('titleHint') }}</eamx-hint>
+        </eamx-form-field>
+
+        <eamx-text-editor
+          [formField]="form.description"
+          [placeholder]="t('description')"
+        />
       </div>
 
       <div eamx-dialog-actions>
@@ -157,9 +156,9 @@ export interface CreateIssueDialogData {
 
         <button
           eamx-button
-          tabIndex="-1"
           type="button"
           variant="outline"
+          [disabled]="loading()"
           (click)="onCancel()"
         >
           {{ t('cancel') }}
@@ -190,7 +189,7 @@ export class CreateIssueDialog {
     this.model,
     schemaPath => {
       required(schemaPath.project);
-      disabled(schemaPath.project, () => !!this.parent);
+      disabled(schemaPath.project, { when: () => !!this.parent });
       required(schemaPath.title);
       required(schemaPath.description);
       required(schemaPath.type);

@@ -3,8 +3,8 @@ import {
   disabled,
   form,
   FormField,
+  FormRoot,
   required,
-  submit,
 } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import {
@@ -12,7 +12,10 @@ import {
   DialogImports,
   DialogRef,
 } from '@eam-js/components/dialog';
-import { FormFieldImports } from '@eam-js/components/form-field';
+import {
+  focusFirstInvalidField,
+  FormFieldImports,
+} from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
@@ -32,6 +35,7 @@ export interface CreateMilestoneDialogData {
   selector: 'create-milestone-dialog',
   imports: [
     FormField,
+    FormRoot,
     TranslocoDirective,
     ApiErrorBox,
     Button,
@@ -46,60 +50,79 @@ export interface CreateMilestoneDialogData {
   template: `
     <form
       *transloco="let t; prefix: 'projects.createMilestoneDialog'"
-      (submit)="onCreate($event)"
+      eamxDialogForm
+      [formRoot]="form"
     >
       <div eamx-dialog-title icon="flag">{{ t('dialogTitle') }}</div>
 
-      <div eamx-dialog-content>
-        <div class="flex flex-col gap-2 pt-2">
-          @if (error(); as error) {
-            <eamx-api-error-box [mutation]="mutation" />
-          }
+      <div class="flex flex-col gap-2" eamx-dialog-content>
+        @if (error(); as error) {
+          <eamx-api-error-box [mutation]="mutation" />
+        }
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="project">{{ t('project') }}</label>
-            <eamx-select
-              bindLabel="title"
-              id="project"
-              [formField]="form.project"
-              [placeholder]="t('project')"
-            />
-          </eamx-form-field>
-
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="version">{{ t('version') }}</label>
-            <input eamxInput type="text" [formField]="form.version" />
-            <eamx-hint>{{ t('versionHint') }}</eamx-hint>
-          </eamx-form-field>
-
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="startDate">{{ t('startDate') }}</label>
-            <input eamxInput type="date" [formField]="form.startDate" />
-          </eamx-form-field>
-
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="dueDate">{{ t('dueDate') }}</label>
-            <input eamxInput type="date" [formField]="form.dueDate" />
-          </eamx-form-field>
-
-          <eamx-text-editor
-            [formField]="form.description"
-            [placeholder]="t('description')"
+        <eamx-form-field>
+          <label eamxLabel for="project">{{ t('project') }}</label>
+          <eamx-select
+            bindLabel="title"
+            id="project"
+            [formField]="form.project"
+            [placeholder]="t('project')"
           />
-        </div>
+        </eamx-form-field>
+
+        <eamx-form-field>
+          <label eamxLabel for="version">{{ t('version') }}</label>
+          <input
+            eamxInput
+            id="version"
+            type="text"
+            [formField]="form.version"
+          />
+          <eamx-hint>{{ t('versionHint') }}</eamx-hint>
+        </eamx-form-field>
+
+        <eamx-form-field>
+          <label eamxLabel for="startDate">{{ t('startDate') }}</label>
+          <input
+            eamxInput
+            id="startDate"
+            type="date"
+            [formField]="form.startDate"
+          />
+        </eamx-form-field>
+
+        <eamx-form-field>
+          <label eamxLabel for="dueDate">{{ t('dueDate') }}</label>
+          <input
+            eamxInput
+            id="dueDate"
+            type="date"
+            [formField]="form.dueDate"
+          />
+        </eamx-form-field>
+
+        <eamx-text-editor
+          [formField]="form.description"
+          [placeholder]="t('description')"
+        />
       </div>
 
-      <div eamx-dialog-actions>
+      <div align="end" eamx-dialog-actions>
         <button
           eamx-button
-          tabIndex="-1"
           type="button"
           variant="outline"
+          [disabled]="loading()"
           (click)="onCancel()"
         >
           {{ t('cancel') }}
         </button>
-        <button eamx-button type="submit" [loading]="loading()">
+        <button
+          eamx-button
+          type="submit"
+          [disabled]="loading()"
+          [loading]="loading()"
+        >
           <eamx-icon>add</eamx-icon>
           {{ t('create') }}
         </button>
@@ -120,11 +143,43 @@ export class CreateMilestoneDialog {
     description: '',
   });
 
-  protected readonly form = form(this.model, schemaPath => {
-    required(schemaPath.project);
-    required(schemaPath.version);
-    disabled(schemaPath.project);
-  });
+  protected readonly form = form(
+    this.model,
+    schemaPath => {
+      required(schemaPath.project);
+      required(schemaPath.version);
+      disabled(schemaPath.project);
+    },
+    {
+      submission: {
+        action: async f => {
+          const formValue = f().value();
+          if (!this.data.project) {
+            return;
+          }
+
+          this.mutation.mutate(
+            {
+              project: this.data.project,
+              request: {
+                ...formValue,
+                startDate: formValue.startDate
+                  ? formValue.startDate.toISOString()
+                  : null,
+                dueDate: formValue.dueDate
+                  ? formValue.dueDate.toISOString()
+                  : null,
+              },
+            },
+            {
+              onSuccess: () => this.dialogRef.close(true),
+            }
+          );
+        },
+        onInvalid: focusFirstInvalidField,
+      },
+    }
+  );
 
   protected readonly mutation = injectMutation(() =>
     this.store.createMilestone()
@@ -138,36 +193,7 @@ export class CreateMilestoneDialog {
         ...this.model(),
         project: this.data.project,
       });
-      // this.form.project().
-      // this.formGroup.controls.project.disable();
     }
-  }
-
-  onCreate(event: Event) {
-    event.preventDefault();
-
-    submit(this.form, async f => {
-      const formValue = f().value();
-      if (!this.data.project) {
-        return;
-      }
-
-      this.mutation.mutate(
-        {
-          project: this.data.project,
-          request: {
-            ...formValue,
-            startDate: formValue.startDate
-              ? formValue.startDate.toISOString()
-              : null,
-            dueDate: formValue.dueDate ? formValue.dueDate.toISOString() : null,
-          },
-        },
-        {
-          onSuccess: () => this.dialogRef.close(true),
-        }
-      );
-    });
   }
 
   onCancel() {
