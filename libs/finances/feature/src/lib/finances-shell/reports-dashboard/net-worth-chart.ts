@@ -96,8 +96,8 @@ export class NetWorthChart {
       color,
       data: this.netWorth().points.map(point => ({
         x: new Date(point.date).getTime(),
-        // liabilities are shown as the amount owed
-        y: key === 'liabilities' ? Math.abs(point[key]) : point[key],
+        // liabilities are positive when money is owed
+        y: point[key],
       })),
     }))
   );

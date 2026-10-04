@@ -134,7 +134,7 @@
     "reconcile-title": "Reconcile {{name}}",
     "amount": "Value",
     "amount-hint": "Value of the account at the end of the day.",
-    "amount-hint-liability": "Outstanding amount at the end of the day, as a negative number like the balance.",
+    "amount-hint-liability": "Outstanding amount at the end of the day as a positive number, e.g. 1200 for a debt of €1,200.",
     "date": "Date",
     "name": "Name",
     "name-placeholder": "e.g. Appraisal",

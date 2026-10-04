@@ -134,7 +134,7 @@
     "reconcile-title": "{{name}} abgleichen",
     "amount": "Wert",
     "amount-hint": "Wert des Kontos am Ende des Tages.",
-    "amount-hint-liability": "Offener Betrag am Ende des Tages, wie der Saldo als negative Zahl.",
+    "amount-hint-liability": "Offener Betrag am Ende des Tages als positive Zahl, z. B. 1.200 für eine Schuld von 1.200 €.",
     "date": "Datum",
     "name": "Name",
     "name-placeholder": "z. B. Gutachten",

@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { form, FormField, required, submit } from '@angular/forms/signals';
+import { form, FormField, min, required, submit } from '@angular/forms/signals';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { createPayload } from '@eam-js/backend/api';
@@ -19,6 +19,7 @@ import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
+import { RadioButton, RadioGroup } from '@eam-js/components/radio-group';
 import {
   SelectLabelDef,
   SelectOptionDef,
@@ -42,7 +43,11 @@ import {
 import { TransactionCategory } from '@eam-js/finances/ui';
 import { indicate } from '@eam-js/utilities/rxjs';
 
+/** Whether money leaves (expense) or enters (income) the account. */
+type Direction = 'EXPENSE' | 'INCOME';
+
 const initialModel = {
+  direction: 'EXPENSE' as Direction,
   account: null as AccountDto | null,
   kind: 'STANDARD' as TransactionKind,
   status: 'FINAL' as TransactionStatus,
@@ -70,6 +75,8 @@ export interface CreateTransactionDialogData {
     Input,
     NotificationBox,
     LoadingButtonDirective,
+    RadioButton,
+    RadioGroup,
     Select,
     SelectOptionDef,
     SelectLabelDef,
@@ -140,15 +147,28 @@ export interface CreateTransactionDialogData {
             </eamx-hint>
           </eamx-form-field>
 
+          <span class="sr-only" id="direction">Direction</span>
+          <eamx-radio-group
+            ariaLabelledby="direction"
+            orientation="horizontal"
+            [formField]="form.direction"
+          >
+            <eamx-radio-button value="EXPENSE">Expense</eamx-radio-button>
+            <eamx-radio-button value="INCOME">Income</eamx-radio-button>
+          </eamx-radio-group>
+
           <eamx-form-field class="w-full">
             <label eamxLabel for="amount">Amount</label>
             <input
               eamxInput
+              id="amount"
               step=".01"
               type="number"
               [formField]="form.amount"
             />
-            <eamx-hint>Specify the transaction amount.</eamx-hint>
+            <eamx-hint>
+              Enter the amount without sign; expenses are booked as outflow.
+            </eamx-hint>
           </eamx-form-field>
 
           <eamx-form-field class="w-full">
@@ -217,6 +237,7 @@ export class CreateTransactionDialog {
     required(schemaPath.status);
     required(schemaPath.description);
     required(schemaPath.amount);
+    min(schemaPath.amount, 0.01);
     required(schemaPath.issueDate);
   });
 
@@ -248,13 +269,15 @@ export class CreateTransactionDialog {
     event.preventDefault();
 
     submit(this.form, async f => {
-      const payload = f().value();
+      const { direction, ...payload } = f().value();
+      const amount = Math.abs(payload.amount);
 
       this.service
         .create(
           payload.account!.id,
           createPayload({
             ...payload,
+            amount: direction === 'EXPENSE' ? -amount : amount,
             issueDate: payload.issueDate.toISOString(),
             categoryId: payload.category?.id ?? null,
             items: [],
