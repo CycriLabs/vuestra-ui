@@ -9,8 +9,19 @@
   "portfolio": "Portfolio",
   "sec-accounts": {
     "add-account": "Add Account",
-    "balance": "Account Balance",
-    "status": "Status"
+    "balance": "Balance",
+    "status": "Status",
+    "cash": "Cash",
+    "holdings": "Holdings",
+    "available-credit": "Available credit",
+    "apr": "APR",
+    "interest-rate": "Interest rate",
+    "term": "Term",
+    "term-months": "{{months}} months",
+    "year-built": "Year built",
+    "area": "Area",
+    "vehicle": "Vehicle",
+    "mileage": "Mileage"
   },
   "sec-transactions": {
     "import": "Import",
@@ -81,5 +92,28 @@
     "transportation": "Transportation",
     "travel": "Travel",
     "rent_and_utilities": "Rent and Utilities"
+  },
+  "account-classifications": {
+    "ASSET": "Assets",
+    "LIABILITY": "Liabilities"
+  },
+  "account-types": {
+    "DEPOSITORY": "Bank account",
+    "INVESTMENT": "Investment",
+    "CRYPTO": "Crypto",
+    "PROPERTY": "Property",
+    "VEHICLE": "Vehicle",
+    "OTHER_ASSET": "Other asset",
+    "CREDIT_CARD": "Credit card",
+    "LOAN": "Loan",
+    "OTHER_LIABILITY": "Other liability"
+  },
+  "area-units": {
+    "SQUARE_METERS": "m²",
+    "SQUARE_FEET": "sq ft"
+  },
+  "mileage-units": {
+    "KILOMETERS": "km",
+    "MILES": "mi"
   }
 }

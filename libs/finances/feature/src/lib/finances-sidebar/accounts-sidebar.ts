@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
+import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { Dialog } from '@eam-js/components/dialog';
@@ -7,7 +8,11 @@ import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { RepeatPipe } from '@eam-js/components/repeat';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { AccountCardMini, AccountCardMiniSkeleton } from '@eam-js/finances/ui';
+import {
+  AccountCardMini,
+  AccountCardMiniSkeleton,
+  groupAccounts,
+} from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../accounts.store';
 import { CreateAccountDialog } from '../create-account-dialog';
@@ -15,6 +20,7 @@ import { CreateAccountDialog } from '../create-account-dialog';
 @Component({
   selector: 'accounts-sidebar',
   imports: [
+    CurrencyPipe,
     TranslocoDirective,
     ApiErrorBox,
     Button,
@@ -38,16 +44,32 @@ import { CreateAccountDialog } from '../create-account-dialog';
         </button>
       </div>
 
-      <div class="flex flex-col gap-2">
+      <div class="flex flex-col gap-4">
         @if (accountsQuery.isLoading()) {
-          @for (i of 6 | repeat; track i) {
-            <account-card-mini-skeleton />
-          }
+          <div class="flex flex-col gap-1">
+            @for (i of 6 | repeat; track i) {
+              <account-card-mini-skeleton />
+            }
+          </div>
         } @else if (accountsQuery.isError()) {
           <eamx-api-error-box [query]="accountsQuery" />
         } @else {
-          @for (account of accounts(); track account.id) {
-            <account-card-mini [account]="account" />
+          @for (group of groups(); track group.classification) {
+            <section class="flex flex-col gap-1">
+              <header class="flex items-center gap-2 px-2">
+                <span class="eamx-text-muted-xs grow uppercase">
+                  {{ t('account-classifications.' + group.classification) }}
+                </span>
+                @if (group.currency) {
+                  <span class="eamx-text-muted-xs tabular-nums">
+                    {{ group.total | currency: group.currency }}
+                  </span>
+                }
+              </header>
+              @for (account of group.accounts; track account.id) {
+                <account-card-mini [account]="account" />
+              }
+            </section>
           } @empty {
             <eamx-empty-state
               icon="wallet"
@@ -77,7 +99,9 @@ export class AccountsSidebar {
   private readonly store = inject(AccountsStore);
 
   protected readonly accountsQuery = this.store.accountsQuery;
-  protected readonly accounts = this.store.entities;
+  protected readonly groups = computed(() =>
+    groupAccounts(this.store.entities())
+  );
 
   refresh() {
     this.store.reload();

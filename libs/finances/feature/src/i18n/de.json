@@ -10,7 +10,18 @@
   "sec-accounts": {
     "add-account": "Konto hinzufügen",
     "balance": "Kontostand",
-    "status": "Status"
+    "status": "Status",
+    "cash": "Bargeld",
+    "holdings": "Bestände",
+    "available-credit": "Verfügbarer Kredit",
+    "apr": "Effektiver Jahreszins",
+    "interest-rate": "Zinssatz",
+    "term": "Laufzeit",
+    "term-months": "{{months}} Monate",
+    "year-built": "Baujahr",
+    "area": "Fläche",
+    "vehicle": "Fahrzeug",
+    "mileage": "Kilometerstand"
   },
   "sec-transactions": {
     "import": "Importieren",
@@ -81,5 +92,28 @@
     "transportation": "Transport",
     "travel": "Reisen",
     "rent_and_utilities": "Miete und Nebenkosten"
+  },
+  "account-classifications": {
+    "ASSET": "Vermögen",
+    "LIABILITY": "Verbindlichkeiten"
+  },
+  "account-types": {
+    "DEPOSITORY": "Bankkonto",
+    "INVESTMENT": "Depot",
+    "CRYPTO": "Krypto",
+    "PROPERTY": "Immobilie",
+    "VEHICLE": "Fahrzeug",
+    "OTHER_ASSET": "Sonstiges Vermögen",
+    "CREDIT_CARD": "Kreditkarte",
+    "LOAN": "Kredit",
+    "OTHER_LIABILITY": "Sonstige Verbindlichkeit"
+  },
+  "area-units": {
+    "SQUARE_METERS": "m²",
+    "SQUARE_FEET": "sq ft"
+  },
+  "mileage-units": {
+    "KILOMETERS": "km",
+    "MILES": "mi"
   }
 }

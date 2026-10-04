@@ -1,31 +1,57 @@
-import { Component, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { Avatar } from '@eam-js/components/avatar';
+import { CurrencyPipe } from '@angular/common';
+import { Component, computed, input } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountDto } from '@eam-js/finances/api';
 import { AccountStatus } from '../account-status';
+import { AccountAvatar } from '../account-type';
 
 @Component({
   selector: 'account-card-mini',
-  imports: [RouterLink, Avatar, AccountStatus],
+  imports: [
+    CurrencyPipe,
+    RouterLink,
+    RouterLinkActive,
+    TranslocoDirective,
+    AccountAvatar,
+    AccountStatus,
+  ],
   template: `
     <a
-      class="flex items-center gap-2"
+      *transloco="let t; prefix: 'finances'"
+      class="hover:bg-muted text-foreground flex items-center gap-2 rounded-md px-2 py-1.5"
+      routerLinkActive="bg-muted"
+      [class.opacity-60]="inactive()"
       [routerLink]="['/finances/accounts', account().id]"
     >
-      <eamx-avatar shape="circle" shortLabel="true" [label]="account().name" />
+      <account-avatar [account]="account()" />
 
-      <div class="flex grow flex-col">
+      <div class="flex min-w-0 grow flex-col">
         <div class="flex items-center gap-2">
-          <span class="eamx-text-bold grow">{{ account().name }}</span>
-          <account-status [account]="account()" />
+          <span class="eamx-text-bold grow truncate">{{ account().name }}</span>
+          <span class="eamx-text-semibold whitespace-nowrap tabular-nums">
+            {{ account().balance | currency: account().currency }}
+          </span>
         </div>
-        <span class="eamx-text-sm">
-          {{ account().description || '&nbsp;' }}
-        </span>
+        <div class="flex items-center gap-2">
+          <span class="eamx-text-muted-xs grow truncate">
+            {{ t('account-types.' + account().type) }}
+            @if (account().institution; as institution) {
+              · {{ institution.name }}
+            }
+          </span>
+          @if (inactive()) {
+            <account-status [account]="account()" />
+          }
+        </div>
       </div>
     </a>
   `,
 })
 export class AccountCardMini {
   readonly account = input.required<AccountDto>();
+
+  protected readonly inactive = computed(
+    () => this.account().status !== 'ACTIVE'
+  );
 }
