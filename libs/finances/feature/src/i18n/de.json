@@ -204,7 +204,14 @@
     "no-tags": "Keine Tags gefunden",
     "no-tags-description": "Sie haben noch keine Tags für Ihre Transaktionen erstellt.",
     "rules": "Regeln",
-    "add-rule": "Regel hinzufügen"
+    "add-rule": "Regel hinzufügen",
+    "add-subcategory": "Unterkategorie hinzufügen",
+    "move-category": "Verschieben",
+    "move-category-title": "{{name}} verschieben",
+    "move-category-hint": "Wählen Sie die neue Hauptkategorie. Buchungen behalten ihre Kategorie.",
+    "move-category-to-root": "Hauptkategorie",
+    "move-category-has-children": "Diese Kategorie hat Unterkategorien und kann nur eine Hauptkategorie sein.",
+    "cancel": "Abbrechen"
   },
   "category": {
     "uncategorized": "Unkategorisiert",
@@ -226,6 +233,10 @@
   "account-classifications": {
     "ASSET": "Vermögen",
     "LIABILITY": "Verbindlichkeiten"
+  },
+  "category-classifications": {
+    "INCOME": "Einnahmen",
+    "EXPENSE": "Ausgaben"
   },
   "account-types": {
     "DEPOSITORY": "Bankkonto",

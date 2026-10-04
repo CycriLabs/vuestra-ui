@@ -13,8 +13,13 @@ import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
+import { Select } from '@eam-js/components/select';
 import { ApiError } from '@eam-js/core/http';
+import { translateObjectSignal } from '@eam-js/core/i18n';
 import {
+  CategoryClassification,
+  CategoryClassificationNames,
+  CategoryClassifications,
   CategoryDto,
   CreateCategoryDto,
   UpdateCategoryDto,
@@ -26,6 +31,8 @@ import { lastValueFrom, Observable } from 'rxjs';
 
 export interface CreateCategoryDialogData {
   entity: CategoryDto | null;
+  /** Root category of a new subcategory. */
+  parent?: CategoryDto | null;
 }
 
 @Component({
@@ -40,6 +47,7 @@ export interface CreateCategoryDialogData {
     Input,
     LoadingButtonDirective,
     NotificationBox,
+    Select,
     CategoryIconSelector,
   ],
   template: `
@@ -62,6 +70,23 @@ export interface CreateCategoryDialogData {
             [label]="model().name"
             [prependIcon]="model().icon"
           />
+
+          @if (parent) {
+            <span class="eamx-text-muted-xs">
+              Subcategory of {{ translations()[parent.name] || parent.name }}
+            </span>
+          } @else if (mode() === 'CREATE') {
+            <eamx-form-field>
+              <label eamxLabel for="classification">Classification</label>
+              <eamx-select
+                bindValue="value"
+                id="classification"
+                [formField]="form.classification"
+                [items]="classificationOptions"
+              />
+              <eamx-hint>Income or expense category.</eamx-hint>
+            </eamx-form-field>
+          }
 
           <eamx-form-field>
             <label eamxLabel for="name">Name</label>
@@ -103,11 +128,21 @@ export class CreateCategoryDialog {
   private readonly service = inject(CategoriesApiService);
   private readonly dialogRef = inject(DialogRef);
   private readonly data = inject<CreateCategoryDialogData>(DIALOG_DATA);
+  protected readonly parent = this.data?.parent ?? null;
+  protected readonly translations = translateObjectSignal('category');
+
+  protected readonly classificationOptions = CategoryClassifications.map(
+    classification => ({
+      value: classification,
+      label: CategoryClassificationNames[classification],
+    })
+  );
 
   protected readonly model = signal({
     name: 'Uncategorized',
-    color: '#737373',
+    color: this.parent?.color ?? '#737373',
     icon: 'category',
+    classification: 'EXPENSE' as CategoryClassification,
   });
 
   protected readonly form = form(this.model, schemaPath => {
@@ -116,7 +151,7 @@ export class CreateCategoryDialog {
     required(schemaPath.icon);
   });
 
-  readonly mode = computed(() => (this.data ? 'UPDATE' : 'CREATE'));
+  readonly mode = computed(() => (this.data?.entity ? 'UPDATE' : 'CREATE'));
   readonly loading = signal(false);
   readonly error = signal('');
 
@@ -124,7 +159,8 @@ export class CreateCategoryDialog {
     if (!this.data || !this.data.entity) {
       return;
     }
-    this.model.set({ ...this.data.entity });
+    const { name, color, icon, classification } = this.data.entity;
+    this.model.set({ name, color, icon, classification });
   }
 
   onIconSelected(icon: string) {
@@ -138,7 +174,14 @@ export class CreateCategoryDialog {
     event.preventDefault();
 
     submit(this.form, async f => {
-      const payload = f().value();
+      const { classification, ...values } = f().value();
+      // subcategories inherit the classification of their parent
+      const payload =
+        this.mode() === 'CREATE'
+          ? this.parent
+            ? { ...values, parentId: this.parent.id }
+            : { ...values, classification }
+          : values;
 
       const serviceMethod =
         this.mode() === 'CREATE'

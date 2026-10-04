@@ -204,7 +204,14 @@
     "no-tags": "No Tags Found",
     "no-tags-description": "You have not created any tags for your transactions yet.",
     "rules": "Rules",
-    "add-rule": "Add Rule"
+    "add-rule": "Add Rule",
+    "add-subcategory": "Add subcategory",
+    "move-category": "Move",
+    "move-category-title": "Move {{name}}",
+    "move-category-hint": "Choose the new root category. Transactions keep their category.",
+    "move-category-to-root": "Root category",
+    "move-category-has-children": "This category has subcategories and can only be a root category.",
+    "cancel": "Cancel"
   },
   "category": {
     "uncategorized": "Uncategorized",
@@ -226,6 +233,10 @@
   "account-classifications": {
     "ASSET": "Assets",
     "LIABILITY": "Liabilities"
+  },
+  "category-classifications": {
+    "INCOME": "Income",
+    "EXPENSE": "Expenses"
   },
   "account-types": {
     "DEPOSITORY": "Bank account",

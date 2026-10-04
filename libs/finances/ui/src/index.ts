@@ -28,3 +28,8 @@ export { TransactionCategory } from './lib/transaction-category/transaction-cate
 export { TransactionList } from './lib/transaction-list/transaction-list';
 export { TransactionStatusPipe } from './lib/transaction-status/transaction-status.pipe';
 export { ValuationList } from './lib/valuation';
+export {
+  buildCategoryTree,
+  type CategoryGroup,
+  type CategoryNode,
+} from './lib/category-tree';
