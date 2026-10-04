@@ -5,6 +5,7 @@
   "account": "Account",
   "transactions": "Transactions",
   "budgets": "Budgets",
+  "reports": "Reports",
   "settings": "Settings",
   "portfolio": "Portfolio",
   "sec-accounts": {
@@ -456,5 +457,42 @@
       "PRIVATE_EQUITY": "Private equity",
       "STOCK": "Stock"
     }
+  },
+  "sec-reports": {
+    "income": "Income",
+    "expense": "Expenses",
+    "net": "Net",
+    "savings-rate": "Savings rate",
+    "refresh": "Refresh",
+    "presets": {
+      "this-month": "This month",
+      "last-month": "Last month",
+      "this-year": "This year",
+      "last-12-months": "Last 12 months",
+      "last-year": "Last year"
+    },
+    "net-worth": "Net worth",
+    "net-worth-subtitle": "Assets minus liabilities over the period",
+    "netWorth": "Net worth",
+    "assets": "Assets",
+    "liabilities": "Liabilities",
+    "in-period": "in period",
+    "breakdown": "Breakdown",
+    "breakdown-subtitle": "Where the money went and where it came from",
+    "flow": "Income or expenses",
+    "dimensions": {
+      "categories": "Categories",
+      "merchants": "Merchants",
+      "accounts": "Accounts",
+      "tags": "Tags"
+    },
+    "without": {
+      "categories": "Uncategorized",
+      "merchants": "No merchant",
+      "accounts": "No account",
+      "tags": "No tag"
+    },
+    "toggle": "Show or hide subcategories of {{name}}",
+    "no-data": "No data in the selected period."
   }
 }

@@ -2,6 +2,7 @@ import { AccountDetails } from './account-details';
 import { AccountsOverview } from './accounts-overview';
 import { BudgetsDashboard } from './budgets-dashboard';
 import { FinancesDashboard } from './finances-dashboard';
+import { ReportsDashboard } from './reports-dashboard';
 import { TransactionsOverview } from './transactions-overview';
 
 const PATH_PARAM_ACCOUNT_ID = 'accountId';
@@ -31,5 +32,10 @@ export const routes = [
     path: 'budgets',
     component: BudgetsDashboard,
     title: 'finances.budgets',
+  },
+  {
+    path: 'reports',
+    component: ReportsDashboard,
+    title: 'finances.reports',
   },
 ];

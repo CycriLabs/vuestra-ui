@@ -96,6 +96,12 @@ export function createNavigationData(): Observable<NavigationData> {
           hidden: !user,
         },
         {
+          title: 'reports',
+          tooltip: 'sec-nav.tooltip-reports',
+          url: 'finances/reports',
+          hidden: !user,
+        },
+        {
           title: 'document-management',
           icon: 'docs',
           type: 'divider',

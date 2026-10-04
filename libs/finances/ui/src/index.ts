@@ -33,6 +33,11 @@ export {
   type PositionTradeEvent,
   TradeList,
 } from './lib/investment';
+export {
+  type BreakdownRow,
+  ReportBreakdown,
+  ReportSummary,
+} from './lib/report';
 export { ValuationList } from './lib/valuation';
 export {
   buildCategoryTree,

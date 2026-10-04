@@ -5,6 +5,7 @@
   "account": "Konto",
   "transactions": "Transaktionen",
   "budgets": "Budgets",
+  "reports": "Berichte",
   "settings": "Einstellungen",
   "portfolio": "Portfolio",
   "sec-accounts": {
@@ -456,5 +457,42 @@
       "PRIVATE_EQUITY": "Private Equity",
       "STOCK": "Aktie"
     }
+  },
+  "sec-reports": {
+    "income": "Einnahmen",
+    "expense": "Ausgaben",
+    "net": "Ergebnis",
+    "savings-rate": "Sparquote",
+    "refresh": "Aktualisieren",
+    "presets": {
+      "this-month": "Dieser Monat",
+      "last-month": "Letzter Monat",
+      "this-year": "Dieses Jahr",
+      "last-12-months": "Letzte 12 Monate",
+      "last-year": "Letztes Jahr"
+    },
+    "net-worth": "Vermögen",
+    "net-worth-subtitle": "Vermögenswerte abzüglich Verbindlichkeiten im Zeitraum",
+    "netWorth": "Vermögen",
+    "assets": "Vermögenswerte",
+    "liabilities": "Verbindlichkeiten",
+    "in-period": "im Zeitraum",
+    "breakdown": "Aufschlüsselung",
+    "breakdown-subtitle": "Wohin das Geld geflossen ist und woher es kam",
+    "flow": "Einnahmen oder Ausgaben",
+    "dimensions": {
+      "categories": "Kategorien",
+      "merchants": "Händler",
+      "accounts": "Konten",
+      "tags": "Tags"
+    },
+    "without": {
+      "categories": "Unkategorisiert",
+      "merchants": "Ohne Händler",
+      "accounts": "Ohne Konto",
+      "tags": "Ohne Tag"
+    },
+    "toggle": "Unterkategorien von {{name}} ein- oder ausblenden",
+    "no-data": "Keine Daten im gewählten Zeitraum."
   }
 }
