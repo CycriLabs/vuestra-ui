@@ -278,6 +278,17 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'tooltip',
+    loadComponent: () =>
+      import('./documentation/components/tooltip-docs').then(
+        m => m.TooltipDocs
+      ),
+    title: 'Tooltip',
+    data: {
+      description: 'Show a short label when hovering or focusing an element.',
+    },
+  },
+  {
     path: 'typography',
     loadComponent: () =>
       import('./documentation/components/typography-docs').then(
