@@ -9,13 +9,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import type { CollectionDto, CollectionRequestDto } from '@eam-js/backend/api';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { map, Observable, of, Subscription } from 'rxjs';
 import { FormFieldControl } from '../form-field/form-field-control';
 import { Select } from '../select/select';
 import { SelectLabelDef, SelectOptionDef } from '../select/select-templates';
 import { SelectScrollToEndEvent } from '../select/select-utils';
+import type { CollectionDto, CollectionRequestDto } from './collection-models';
 
 const EMPTY_COLLECTION$ = of({
   data: [],
