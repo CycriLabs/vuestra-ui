@@ -10,7 +10,7 @@
     "refetchOnWindowFocus": false
   },
   "auth": {
-    "iamServer": "http://keycloak:8080",
+    "iamServer": "http://localhost:8080",
     "clientId": "eam-js",
     "realm": "eam",
     "forceLogin": false,
