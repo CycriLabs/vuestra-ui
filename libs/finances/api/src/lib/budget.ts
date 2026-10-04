@@ -14,8 +14,13 @@ export interface BudgetCategoryDto {
   subcategories: BudgetSubcategoryDto[];
 }
 
+/**
+ * Monthly budget. Planned amounts and the figures derived from them are
+ * missing as long as nothing was planned for the month.
+ */
 export interface BudgetDto {
-  id: string;
+  /** Missing if nothing was planned for the month yet. */
+  id?: string;
   /** Formatted as `YYYY-MM`. */
   month: string;
   previousMonth?: string;
@@ -24,14 +29,14 @@ export interface BudgetDto {
   startDate: string;
   endDate: string;
   currency: string;
-  budgetedSpending: number;
+  budgetedSpending?: number;
   actualSpending: number;
-  availableToSpend: number;
+  availableToSpend?: number;
   allocatedSpending: number;
-  availableToAllocate: number;
-  expectedIncome: number;
+  availableToAllocate?: number;
+  expectedIncome?: number;
   actualIncome: number;
-  remainingExpectedIncome: number;
+  remainingExpectedIncome?: number;
   categories: BudgetCategoryDto[];
 }
 
@@ -49,12 +54,12 @@ export interface BudgetSuggestionDto {
   name?: string;
   /** Number of complete months with data. */
   months: number;
-  average3Months: number;
-  median3Months: number;
-  average6Months: number;
-  median6Months: number;
-  average12Months: number;
-  median12Months: number;
+  average3Months?: number;
+  median3Months?: number;
+  average6Months?: number;
+  median6Months?: number;
+  average12Months?: number;
+  median12Months?: number;
 }
 
 export interface BudgetSuggestionsDto {

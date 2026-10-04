@@ -1,11 +1,5 @@
 import { DatePipe } from '@angular/common';
-import {
-  Component,
-  computed,
-  input,
-  linkedSignal,
-  output,
-} from '@angular/core';
+import { Component, input, linkedSignal, output } from '@angular/core';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import {
   MatDatepicker,
@@ -15,7 +9,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
-import { addMonths, isBefore, startOfMonth } from '@eam-js/core/time';
+import { addMonths, startOfMonth } from '@eam-js/core/time';
 
 export const FORMATS = {
   parse: {
@@ -40,13 +34,20 @@ export const FORMATS = {
     Icon,
   ],
   template: `
-    <button eamx-button variant="outline" (click)="jumpToPreviousMonth()">
+    <button
+      eamx-button
+      variant="outline"
+      [attr.aria-label]="previousLabel()"
+      [disabled]="!hasPrevious()"
+      (click)="jumpToPreviousMonth()"
+    >
       <eamx-icon>chevron_left</eamx-icon>
     </button>
     <button
       eamx-button
       variant="outline"
-      [disabled]="isMaxDate()"
+      [attr.aria-label]="nextLabel()"
+      [disabled]="!hasNext()"
       (click)="jumpToNextMonth()"
     >
       <eamx-icon>chevron_right</eamx-icon>
@@ -58,6 +59,7 @@ export const FORMATS = {
         matInput
         [matDatepicker]="picker"
         [max]="maxDate"
+        [min]="minDate"
         [value]="currentDate()"
       />
       <mat-datepicker
@@ -71,7 +73,9 @@ export const FORMATS = {
       {{ currentDate() | date: 'MM/yyyy' }}
     </button>
 
-    <button eamx-button variant="outline" (click)="jumpToToday()">Today</button>
+    <button eamx-button variant="outline" (click)="jumpToToday()">
+      {{ todayLabel() }}
+    </button>
   `,
   styles: [
     `
@@ -89,14 +93,18 @@ export const FORMATS = {
 })
 export class BudgetTimeNavigator {
   readonly date = input.required<Date>();
+  readonly hasPrevious = input(true);
+  readonly hasNext = input(true);
+  readonly previousLabel = input('Previous month');
+  readonly nextLabel = input('Next month');
+  readonly todayLabel = input('Today');
 
   readonly dateChanged = output<Date>();
 
-  protected readonly maxDate = startOfMonth(new Date());
+  // budgets are available from two years back up to one year ahead
+  protected readonly minDate = startOfMonth(addMonths(new Date(), -24));
+  protected readonly maxDate = startOfMonth(addMonths(new Date(), 12));
   protected readonly currentDate = linkedSignal(() => this.date());
-  protected readonly isMaxDate = computed<boolean>(
-    () => !isBefore(this.currentDate(), this.maxDate)
-  );
 
   setMonthAndYear(monthAndYear: Date, datepicker: MatDatepicker<Date>) {
     const date = new Date(this.currentDate());
