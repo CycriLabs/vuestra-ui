@@ -1,11 +1,9 @@
 import { Component, computed, inject, ViewEncapsulation } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Divider } from '@eam-js/components/divider';
 import { Icon } from '@eam-js/components/icon';
+import { MenuImports } from '@eam-js/components/menu';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { Tooltip } from '@eam-js/components/tooltip';
 import { AuthService } from '@eam-js/core/auth';
@@ -18,13 +16,11 @@ import { truthy } from '@eam-js/utilities/rxjs';
   selector: 'logged-in-user-menu',
   imports: [
     RouterLink,
-    MatIcon,
-    MatMenuModule,
-    Tooltip,
     Button,
-    Divider,
     Icon,
+    MenuImports,
     SkeletonComponent,
+    Tooltip,
     PersonAvatar,
   ],
   template: `
@@ -32,14 +28,14 @@ import { truthy } from '@eam-js/utilities/rxjs';
       @if (person.isSuccess()) {
         <person-avatar
           class="cursor-pointer"
-          [matMenuTriggerFor]="menu"
+          [eamxMenuTrigger]="menu"
           [person]="person.data()"
         />
       } @else if (person.isError()) {
         <person-avatar
           class="logged-in-user-warn cursor-pointer"
           eamxTooltip="No person profile found for this user"
-          [matMenuTriggerFor]="menu"
+          [eamxMenuTrigger]="menu"
           [person]="placeholder()"
         />
       } @else if (person.isLoading()) {
@@ -51,26 +47,26 @@ import { truthy } from '@eam-js/utilities/rxjs';
       </button>
     }
 
-    <mat-menu #menu="matMenu">
-      <button mat-menu-item routerLink="users/profiles">
-        <mat-icon>account_circle</mat-icon>
-        <span>Profile</span>
+    <eamx-menu #menu="ngMenu">
+      <div eamxMenuItem routerLink="users/profiles" value="profile">
+        <eamx-icon size="s">account_circle</eamx-icon>
+        Profile
+      </div>
+
+      <eamx-menu-separator />
+
+      <div eamxMenuItem routerLink="profile/settings" value="settings">
+        <eamx-icon size="s">settings</eamx-icon>
+        Settings
+      </div>
+
+      <eamx-menu-separator />
+
+      <button eamxMenuItem value="signOut" (click)="onSignOut()">
+        <eamx-icon size="s">exit_to_app</eamx-icon>
+        Sign out
       </button>
-
-      <eamx-divider />
-
-      <button mat-menu-item routerLink="profile/settings">
-        <mat-icon>settings</mat-icon>
-        <span>Settings</span>
-      </button>
-
-      <eamx-divider />
-
-      <button mat-menu-item (click)="onSignOut()">
-        <mat-icon>exit_to_app</mat-icon>
-        <span>Sign out</span>
-      </button>
-    </mat-menu>
+    </eamx-menu>
   `,
   styles: [
     `

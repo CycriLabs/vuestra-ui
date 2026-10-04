@@ -1,5 +1,4 @@
 import { Component, effect, inject } from '@angular/core';
-import { MatMenuModule } from '@angular/material/menu';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
@@ -9,6 +8,7 @@ import { Divider } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
+import { MenuImports } from '@eam-js/components/menu';
 import { NotificationBox } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -28,14 +28,14 @@ import {
 @Component({
   selector: 'categories-management',
   imports: [
-    MatMenuModule,
     TranslocoDirective,
     Button,
     CardImports,
     Divider,
-    Icon,
     EmptyState,
+    Icon,
     HeadingActionsPortalComponent,
+    MenuImports,
     NotificationBox,
     SkeletonComponent,
     TransactionCategory,
@@ -43,18 +43,21 @@ import {
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button eamx-button [matMenuTriggerFor]="generalMenu">
+        <button eamx-button [eamxMenuTrigger]="generalMenu">
           <eamx-icon>more_horiz</eamx-icon>
         </button>
-        <mat-menu #generalMenu="matMenu">
-          <button mat-menu-item (click)="onDeleteAll()">
+
+        <eamx-menu #generalMenu="ngMenu">
+          <button eamxMenuItem value="delete" (click)="onDeleteAll()">
             <eamx-icon>delete</eamx-icon>
             <span>{{ t('sec-settings.delete-all-categories') }}</span>
           </button>
-        </mat-menu>
+        </eamx-menu>
+
         <button eamx-button (click)="onCreate()">
           <eamx-icon>add</eamx-icon> {{ t('sec-settings.add-category') }}
         </button>
+
         <button eamx-button (click)="onRefresh()">
           <eamx-icon>refresh</eamx-icon>
         </button>
@@ -84,33 +87,43 @@ import {
                 </div>
               </eamx-empty-state>
             } @else {
-              <mat-menu #itemMenu="matMenu">
-                <ng-template let-category="category" matMenuContent>
-                  <button mat-menu-item (click)="onSelect(category)">
-                    <eamx-icon>edit</eamx-icon>
-                    <span>{{ t('sec-settings.edit-category') }}</span>
-                  </button>
-                  <button mat-menu-item (click)="onReplace(category)">
-                    <eamx-icon>swap_horiz</eamx-icon>
-                    <span>{{ t('sec-settings.replace-category') }}</span>
-                  </button>
-                  <button mat-menu-item (click)="onDelete(category)">
-                    <eamx-icon>delete</eamx-icon>
-                    <span>{{ t('sec-settings.delete-category') }}</span>
-                  </button>
-                </ng-template>
-              </mat-menu>
               @for (category of entities(); track category.id) {
                 <div class="flex items-center justify-between">
                   <transaction-category [category]="category" />
 
-                  <button
-                    eamx-button
-                    [matMenuTriggerData]="{ category }"
-                    [matMenuTriggerFor]="itemMenu"
-                  >
+                  <button eamx-button [eamxMenuTrigger]="itemMenu">
                     <eamx-icon>more_horiz</eamx-icon>
                   </button>
+
+                  <eamx-menu #itemMenu="ngMenu">
+                    <ng-template ngMenuContent>
+                      <button
+                        eamxMenuItem
+                        value="edit"
+                        (click)="onSelect(category)"
+                      >
+                        <eamx-icon>edit</eamx-icon>
+                        <span>{{ t('sec-settings.edit-category') }}</span>
+                      </button>
+                      <button
+                        eamxMenuItem
+                        value="replace"
+                        (click)="onReplace(category)"
+                      >
+                        <eamx-icon>swap_horiz</eamx-icon>
+                        <span>{{ t('sec-settings.replace-category') }}</span>
+                      </button>
+                      <button
+                        eamxMenuItem
+                        value="delete"
+                        variant="destructive"
+                        (click)="onDelete(category)"
+                      >
+                        <eamx-icon>delete</eamx-icon>
+                        <span>{{ t('sec-settings.delete-category') }}</span>
+                      </button>
+                    </ng-template>
+                  </eamx-menu>
                 </div>
 
                 @if (!$last) {

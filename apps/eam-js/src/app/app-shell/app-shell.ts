@@ -6,7 +6,6 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import { MatIconRegistry } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { RouterModule } from '@angular/router';
 import { Button } from '@eam-js/components/button';
@@ -145,7 +144,6 @@ const sideBySideWidth = 992;
   },
 })
 export class AppShell implements OnInit {
-  private readonly matIconRegistry = inject(MatIconRegistry);
   private readonly window = inject(WINDOW);
 
   protected readonly isSidenavOpen = inject(IS_SIDENAV_OPEN);
@@ -156,7 +154,6 @@ export class AppShell implements OnInit {
 
   ngOnInit() {
     this.resize(this.window.innerWidth);
-    this.matIconRegistry.setDefaultFontSetClass('material-symbols-outlined');
   }
 
   onResize($event: Event) {
