@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { ChatResponseDto } from '@eam-js/finances/api';
 import { AccountingAiApiService } from '@eam-js/finances/data-access';
 import { lastValueFrom } from 'rxjs';
@@ -21,8 +22,13 @@ export class AiNexusCommandService implements AiCommandService {
 
 @Component({
   selector: 'finances-dashboard',
-  imports: [AiCommandField],
-  template: ` <ai-command-field placeholder="Enter your command" /> `,
+  imports: [TranslocoDirective, AiCommandField],
+  template: `
+    <ai-command-field
+      *transloco="let t; prefix: 'finances.ai'"
+      [placeholder]="t('placeholder')"
+    />
+  `,
   providers: [{ provide: AI_COMMAND_SERVICE, useClass: AiNexusCommandService }],
 })
 export class FinancesDashboard {}

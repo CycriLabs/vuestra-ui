@@ -590,7 +590,8 @@
   "ai": {
     "suggest": "KI-Vorschlag abrufen",
     "thinking": "Denke nach …",
-    "accept": "Übernehmen"
+    "accept": "Übernehmen",
+    "placeholder": "Geben Sie Ihren Befehl ein"
   },
   "errors": {
     "delete-categories": "Kategorien konnten nicht gelöscht werden",

@@ -590,7 +590,8 @@
   "ai": {
     "suggest": "Get AI suggestion",
     "thinking": "Thinking …",
-    "accept": "Accept"
+    "accept": "Accept",
+    "placeholder": "Enter your command"
   },
   "errors": {
     "delete-categories": "Could not delete categories",
