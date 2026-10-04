@@ -95,6 +95,25 @@
     "cancel": "Abbrechen",
     "save": "Speichern"
   },
+  "sec-transfers": {
+    "create-title": "Geld umbuchen",
+    "from": "Von",
+    "to": "An",
+    "select-account": "Konto wählen",
+    "swap": "Konten tauschen",
+    "amount": "Betrag",
+    "to-amount": "Erhaltener Betrag ({{currency}})",
+    "to-amount-hint": "Die Konten verwenden unterschiedliche Währungen.",
+    "date": "Datum",
+    "description": "Beschreibung",
+    "description-hint": "Leer lassen, um die Kontonamen zu verwenden.",
+    "notes": "Notizen",
+    "same-account": "Wählen Sie ein anderes Konto als das Quellkonto.",
+    "kind-loan-payment": "Wird auf dem Quellkonto als Kreditrate gebucht.",
+    "kind-cc-payment": "Wird auf dem Quellkonto als Kreditkartenzahlung gebucht.",
+    "cancel": "Abbrechen",
+    "create": "Umbuchen"
+  },
   "sec-transactions": {
     "import": "Importieren",
     "add-transaction": "Transaktion hinzufügen",
@@ -114,7 +133,8 @@
     "no-attachments": "Keine Anhänge",
     "no-attachments-description": "Es sind keine Anhänge vorhanden. Fügen Sie Anhänge hinzu, um sie hier anzuzeigen.",
     "no-transactions": "Keine Transaktionen gefunden",
-    "no-transactions-description": "Sie haben noch keine Transaktionen für dieses Konto erstellt."
+    "no-transactions-description": "Sie haben noch keine Transaktionen für dieses Konto erstellt.",
+    "add-transfer": "Umbuchung"
   },
   "sec-settings": {
     "back": "Zurück",

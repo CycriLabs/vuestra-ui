@@ -20,6 +20,10 @@ import {
   CreateTransactionDialog,
   CreateTransactionDialogData,
 } from '../../create-transaction-dialog';
+import {
+  CreateTransferDialog,
+  CreateTransferDialogData,
+} from '../../create-transfer-dialog';
 import { TransactionDetailsComponent } from '../../transaction-details';
 import { TransactionStats } from './transaction-stats';
 import { TransactionsFilterBar } from './transactions-filter-bar';
@@ -52,6 +56,10 @@ import { TransactionsStore } from './transactions.store';
         </button>
         <button eamx-button (click)="addTransaction()">
           <eamx-icon>add</eamx-icon> {{ t('sec-transactions.add-transaction') }}
+        </button>
+        <button eamx-button (click)="addTransfer()">
+          <eamx-icon>swap_horiz</eamx-icon>
+          {{ t('sec-transactions.add-transfer') }}
         </button>
         <button eamx-button (click)="addReceipt()">
           <eamx-icon>add</eamx-icon> {{ t('sec-transactions.add-receipt') }}
@@ -126,6 +134,17 @@ export class TransactionsOverview {
       .open<boolean, CreateTransactionDialogData>(CreateTransactionDialog)
       .closed.pipe(truthy())
       .subscribe(() => this.store.reload());
+  }
+
+  addTransfer() {
+    this.dialogService
+      .open<boolean, CreateTransferDialogData>(CreateTransferDialog)
+      .closed.pipe(truthy())
+      .subscribe(() => {
+        // both balances change
+        this.accountsStore.reload();
+        this.store.reload();
+      });
   }
 
   addReceipt() {

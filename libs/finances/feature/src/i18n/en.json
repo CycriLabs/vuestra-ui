@@ -95,6 +95,25 @@
     "cancel": "Cancel",
     "save": "Save"
   },
+  "sec-transfers": {
+    "create-title": "Transfer money",
+    "from": "From",
+    "to": "To",
+    "select-account": "Select account",
+    "swap": "Swap accounts",
+    "amount": "Amount",
+    "to-amount": "Amount received ({{currency}})",
+    "to-amount-hint": "The accounts use different currencies.",
+    "date": "Date",
+    "description": "Description",
+    "description-hint": "Leave empty to use the account names.",
+    "notes": "Notes",
+    "same-account": "Choose a different account than the source.",
+    "kind-loan-payment": "Booked as a loan payment on the source account.",
+    "kind-cc-payment": "Booked as a credit card payment on the source account.",
+    "cancel": "Cancel",
+    "create": "Transfer"
+  },
   "sec-transactions": {
     "import": "Import",
     "add-transaction": "Add Transaction",
@@ -114,7 +133,8 @@
     "no-attachments": "No Attachments",
     "no-attachments-description": "There are no attachments. Add attachments to display them here.",
     "no-transactions": "No Transactions Found",
-    "no-transactions-description": "You have not created any transactions for this account yet."
+    "no-transactions-description": "You have not created any transactions for this account yet.",
+    "add-transfer": "Transfer"
   },
   "sec-settings": {
     "back": "Back",
