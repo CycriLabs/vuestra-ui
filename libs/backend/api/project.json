@@ -4,7 +4,7 @@
   "sourceRoot": "libs/backend/api/src",
   "prefix": "",
   "projectType": "library",
-  "tags": ["type:lib", "type:api"],
+  "tags": ["type:api"],
   "targets": {
     "test": {
       "executor": "@nx/vitest:test"

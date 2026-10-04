@@ -4,7 +4,7 @@
   "sourceRoot": "libs/components/src",
   "prefix": "",
   "projectType": "library",
-  "tags": ["type:lib"],
+  "tags": ["type:lib", "scope:components"],
   "targets": {
     "test": {
       "executor": "@nx/vitest:test"

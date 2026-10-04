@@ -27,6 +27,7 @@ export default [
             {
               sourceTag: 'type:api',
               onlyDependOnLibsWithTags: ['type:lib', 'type:api'],
+              notDependOnLibsWithTags: ['scope:components'],
               bannedExternalImports: [
                 '@jsverse/transloco',
                 '@tanstack/angular-query-experimental',
@@ -35,6 +36,7 @@ export default [
             {
               sourceTag: 'type:util',
               onlyDependOnLibsWithTags: ['type:lib', 'type:api', 'type:util'],
+              notDependOnLibsWithTags: ['scope:components'],
               bannedExternalImports: [
                 '@jsverse/transloco',
                 '@tanstack/angular-query-experimental',
@@ -115,6 +117,14 @@ export default [
             {
               sourceTag: 'scope:core',
               onlyDependOnLibsWithTags: ['scope:core'],
+            },
+            {
+              sourceTag: 'scope:components',
+              onlyDependOnLibsWithTags: [
+                'scope:core',
+                'scope:components',
+                'type:lib',
+              ],
             },
             {
               sourceTag: '*',
