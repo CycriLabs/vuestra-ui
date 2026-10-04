@@ -156,6 +156,16 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'menu',
+    loadComponent: () =>
+      import('./documentation/components/menu-docs').then(m => m.MenuDocs),
+    title: 'Menu',
+    data: {
+      description:
+        'Popup list of actions with submenus, built on Angular Aria.',
+    },
+  },
+  {
     path: 'notification',
     loadComponent: () =>
       import('./documentation/components/notification-docs').then(
