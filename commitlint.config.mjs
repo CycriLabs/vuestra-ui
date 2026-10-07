@@ -23,6 +23,7 @@ const Configuration = {
         'dashboard',
         'documents',
         'finances',
+        'notes',
         'projects',
         'settings',
         'styles',
