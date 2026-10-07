@@ -47,6 +47,13 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           </a>
 
           <div class="eamx-text-muted-xs uppercase">
+            {{ t('notes') }}
+          </div>
+          <a eamx-button routerLink="/notes" variant="outline">
+            {{ t('notes-home') }}
+          </a>
+
+          <div class="eamx-text-muted-xs uppercase">
             {{ t('personal') }}
           </div>
           <a eamx-button routerLink="/users/profiles" variant="outline">
