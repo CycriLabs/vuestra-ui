@@ -1,6 +1,15 @@
 export { type CreateNoteDto } from './lib/create-note';
 export type { NoteDto } from './lib/note';
+export type * from './lib/note-asset';
+export { NOTE_BODY_VERSION } from './lib/note-body';
+export type * from './lib/note-body';
 export { type NoteBusinessEntity } from './lib/note-business-entity';
 export { type NoteStatus } from './lib/note-status';
+export type { NoteSummaryDto } from './lib/note-summary';
+export type { NoteTagDto } from './lib/note-tag';
+export { NOTE_TYPES, type NoteType } from './lib/note-type';
+export type * from './lib/note-version';
+export type * from './lib/notebook';
 export { NotesApi } from './lib/notes-api';
+export type { NotesFilterDto } from './lib/notes-filter';
 export { type UpdateNoteDto } from './lib/update-note';
