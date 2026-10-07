@@ -1,1 +1,1 @@
-export { FileUpload } from './file-upload';
+export { FileUpload, humanReadableFileSize } from './file-upload';
