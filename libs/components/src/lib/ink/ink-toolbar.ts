@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { Button } from '../button';
+import { isTypingInForm } from '../hotkeys';
 import { Icon } from '../icon';
 import { PopoverModule } from '../popover';
 import { Tooltip } from '../tooltip';
@@ -52,7 +53,7 @@ const STYLUS_MODES: StylusMode[] = ['auto', 'on', 'off'];
             [class.bg-primary-subtle]="tool() === option"
             [eamxPopoverTriggerData]="option"
             [eamxPopoverTriggerFor]="tool() === option ? penOptions : null"
-            [eamxTooltip]="t(option) + ' (' + shortcut(option) + ')'"
+            [eamxTooltip]="tooltip(t(option), option)"
             [variant]="tool() === option ? 'secondary' : 'none'"
             (click)="select(option)"
           >
@@ -66,7 +67,7 @@ const STYLUS_MODES: StylusMode[] = ['auto', 'on', 'off'];
             size="icon-s"
             [attr.aria-label]="t(option)"
             [attr.aria-pressed]="tool() === option"
-            [eamxTooltip]="t(option) + ' (' + shortcut(option) + ')'"
+            [eamxTooltip]="tooltip(t(option), option)"
             [variant]="tool() === option ? 'secondary' : 'none'"
             (click)="select(option)"
           >
@@ -102,29 +103,36 @@ const STYLUS_MODES: StylusMode[] = ['auto', 'on', 'off'];
       }
 
       <ng-template #penOptions let-pen let-popoverRef="popoverRef">
-        <div class="flex w-56 flex-col gap-3 p-3">
-          <div class="flex flex-wrap gap-2">
+        <div class="flex w-max flex-col gap-3 p-3">
+          <div class="flex flex-wrap gap-1">
             @for (color of colors(pen); track color) {
               <button
-                class="size-7 rounded-full border-2"
+                eamxButton
+                size="icon-s"
                 type="button"
                 [attr.aria-label]="
                   color === 'currentColor' ? t('color-default') : color
                 "
-                [class.border-primary]="isColor(pen, color)"
-                [class.border-transparent]="!isColor(pen, color)"
-                [style.background]="swatch(color)"
+                [attr.aria-pressed]="isColor(pen, color)"
+                [variant]="isColor(pen, color) ? 'secondary' : 'none'"
                 (click)="setColor(pen, color)"
-              ></button>
+              >
+                <span
+                  class="size-6 rounded-full"
+                  [style.background]="swatch(color)"
+                ></span>
+              </button>
             }
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1">
             @for (width of widths(pen); track width) {
               <button
-                class="flex size-8 items-center justify-center rounded-md"
+                eamxButton
+                size="icon-s"
                 type="button"
                 [attr.aria-label]="t('width', { width })"
-                [class.bg-primary-subtle]="isWidth(pen, width)"
+                [attr.aria-pressed]="isWidth(pen, width)"
+                [variant]="isWidth(pen, width) ? 'secondary' : 'none'"
                 (click)="setWidth(pen, width)"
               >
                 <span
@@ -167,6 +175,7 @@ const STYLUS_MODES: StylusMode[] = ['auto', 'on', 'off'];
   host: {
     class: 'flex items-center gap-0.5',
     role: 'toolbar',
+    '(document:keydown)': 'onKeydown($event)',
   },
 })
 export class InkToolbar {
@@ -175,13 +184,19 @@ export class InkToolbar {
   readonly showHistory = input(true);
   readonly canUndo = input(false);
   readonly canRedo = input(false);
+  /**
+   * Number keys select the tools in their order and `Escape` returns to
+   * `select`, unless focus is in a form field. Disable it when several
+   * toolbars share a page. Undo/redo keys stay with the host.
+   */
+  readonly shortcuts = input(true);
 
   readonly undo = output<void>();
   readonly redo = output<void>();
 
   protected readonly preferences = inject(InkPreferences);
   protected readonly stylusModes = STYLUS_MODES;
-  private readonly shortcuts = computed(() =>
+  private readonly shortcutKeys = computed(() =>
     Object.fromEntries(this.tools().map((t, i) => [t, `${i + 1}`]))
   );
 
@@ -189,8 +204,29 @@ export class InkToolbar {
     return TOOL_ICONS[tool];
   }
 
-  protected shortcut(tool: InkTool) {
-    return this.shortcuts()[tool] ?? '';
+  protected tooltip(label: string, tool: InkTool) {
+    const key = this.shortcutKeys()[tool];
+    return this.shortcuts() && key ? `${label} (${key})` : label;
+  }
+
+  protected onKeydown(event: KeyboardEvent) {
+    if (
+      !this.shortcuts() ||
+      isTypingInForm(event) ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    const tool = this.tools()[Number(event.key) - 1];
+    if (tool) {
+      this.tool.set(tool);
+      event.preventDefault();
+    } else if (event.key === 'Escape' && this.tool() !== 'select') {
+      this.tool.set('select');
+      event.preventDefault();
+    }
   }
 
   protected select(tool: InkTool) {
