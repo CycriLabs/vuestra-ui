@@ -55,6 +55,16 @@
     "empty": "Keine Daten",
     "loading": "Wird geladen…"
   },
+  "audio": {
+    "start": "Aufnahme starten",
+    "cancel": "Abbrechen",
+    "error": "Das Mikrofon ist nicht verfügbar.",
+    "mark": "Moment markieren",
+    "pause": "Pause",
+    "resume": "Fortsetzen",
+    "stop": "Beenden & speichern",
+    "markers": "{{count}} Markierungen"
+  },
   "issuePriority": {
     "low": "Niedrig",
     "normal": "Normal",

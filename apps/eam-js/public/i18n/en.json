@@ -55,6 +55,16 @@
     "empty": "No data",
     "loading": "Loading…"
   },
+  "audio": {
+    "start": "Start recording",
+    "cancel": "Cancel",
+    "error": "The microphone is not available.",
+    "mark": "Mark moment",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop & save",
+    "markers": "{{count}} markers"
+  },
   "issuePriority": {
     "low": "Low",
     "normal": "Normal",

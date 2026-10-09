@@ -2,6 +2,15 @@ import { DataRoutes } from '@eam-js/core/common';
 
 export const componentRoutes: DataRoutes = [
   {
+    path: 'audio',
+    loadComponent: () =>
+      import('./documentation/components/audio-docs').then(m => m.AudioDocs),
+    title: 'Audio',
+    data: {
+      description: 'Record audio with markers and play it back.',
+    },
+  },
+  {
     path: 'avatar',
     loadComponent: () =>
       import('./documentation/components/avatar-docs').then(m => m.AvatarDocs),
