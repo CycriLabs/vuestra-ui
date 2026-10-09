@@ -230,6 +230,18 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'pdf-annotator',
+    loadComponent: () =>
+      import('./documentation/components/pdf-annotator-docs').then(
+        m => m.PdfAnnotatorDocs
+      ),
+    title: 'PDF Annotator',
+    data: {
+      description:
+        'View PDFs and annotate them with ink, highlights and notes.',
+    },
+  },
+  {
     path: 'popover',
     loadComponent: () =>
       import('./documentation/components/popover-docs').then(

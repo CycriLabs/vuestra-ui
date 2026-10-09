@@ -1,0 +1,75 @@
+import { Component, input, output } from '@angular/core';
+import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Button } from '../button';
+import { Icon } from '../icon';
+import { HIGHLIGHTER_COLORS } from '../ink/ink-preferences';
+import { PdfHighlight } from './pdf-types';
+
+/**
+ * Edits a highlight: color, comment and removal.
+ */
+@Component({
+  selector: 'pdf-highlight-bar',
+  imports: [TranslocoDirective, Button, Icon],
+  template: `
+    <ng-container *transloco="let t; prefix: 'pdfAnnotator'">
+      <div class="flex items-center gap-1.5">
+        @for (color of colors; track color) {
+          <button
+            class="size-5 rounded-full border-2"
+            type="button"
+            [attr.aria-label]="color"
+            [class.border-foreground]="highlight().color === color"
+            [class.border-transparent]="highlight().color !== color"
+            [style.background]="color"
+            (click)="changed.emit({ color })"
+          ></button>
+        }
+        <span class="grow"></span>
+        <button
+          eamxButton
+          size="icon-xs"
+          variant="none"
+          [attr.aria-label]="t('delete-highlight')"
+          (click)="remove.emit()"
+        >
+          <eamx-icon size="s">delete</eamx-icon>
+        </button>
+        <button
+          eamxButton
+          size="icon-xs"
+          variant="none"
+          [attr.aria-label]="t('close')"
+          (click)="closed.emit()"
+        >
+          <eamx-icon size="s">close</eamx-icon>
+        </button>
+      </div>
+      <textarea
+        #comment
+        class="bg-background mt-2 block w-full resize-y rounded-md border p-2 text-sm"
+        rows="3"
+        [placeholder]="t('comment-placeholder')"
+        [value]="highlight().comment"
+        (blur)="changed.emit({ comment: comment.value })"
+        (keydown.control.enter)="comment.blur()"
+        (keydown.escape)="closed.emit()"
+      ></textarea>
+    </ng-container>
+  `,
+  host: {
+    class:
+      'bg-card text-card-foreground absolute z-30 block w-64 rounded-lg border p-2 shadow-lg',
+    '(pointerdown)': '$event.stopPropagation()',
+    '(click)': '$event.stopPropagation()',
+  },
+})
+export class PdfHighlightBar {
+  readonly highlight = input.required<PdfHighlight>();
+
+  readonly changed = output<Partial<Pick<PdfHighlight, 'color' | 'comment'>>>();
+  readonly remove = output<void>();
+  readonly closed = output<void>();
+
+  protected readonly colors = HIGHLIGHTER_COLORS;
+}
