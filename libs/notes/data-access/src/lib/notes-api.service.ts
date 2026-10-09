@@ -128,7 +128,7 @@ export class NotesApiService {
   readVersions(id: string): Observable<CollectionDto<NoteVersionSummaryDto>> {
     return this.rb.get<CollectionDto<NoteVersionSummaryDto>>(
       NotesApi.QUERY_VERSIONS,
-      { path: { id }, query: { $top: 200 } }
+      { path: { id } }
     );
   }
 

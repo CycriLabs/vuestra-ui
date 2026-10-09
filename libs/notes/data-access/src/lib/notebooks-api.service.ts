@@ -22,9 +22,7 @@ export class NotebooksApiService {
   private readonly rb = inject(RequestBuilder);
 
   read(): Observable<CollectionDto<NotebookDto>> {
-    return this.rb.get<CollectionDto<NotebookDto>>(NotesApi.QUERY_NOTEBOOKS, {
-      query: { $top: 1000 },
-    });
+    return this.rb.get<CollectionDto<NotebookDto>>(NotesApi.QUERY_NOTEBOOKS);
   }
 
   create(
