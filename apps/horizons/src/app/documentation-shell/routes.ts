@@ -157,6 +157,16 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'ink',
+    loadComponent: () =>
+      import('./documentation/components/ink-docs').then(m => m.InkDocs),
+    title: 'Ink',
+    data: {
+      description:
+        'Handwriting layer and toolbar for pens, highlighter and eraser.',
+    },
+  },
+  {
     path: 'input',
     loadComponent: () =>
       import('./documentation/components/input-docs').then(m => m.InputDocs),
