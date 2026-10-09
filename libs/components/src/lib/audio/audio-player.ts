@@ -1,12 +1,14 @@
 import { Component, ElementRef, input, output, viewChild } from '@angular/core';
+import { Button } from '../button';
 import { Icon } from '../icon';
 import { AudioMarker } from './audio-types';
 import { formatDuration } from './format-duration';
+import { FormatDurationPipe } from './format-duration.pipe';
 
 /** Audio with clickable markers that jump to the marked moments. */
 @Component({
   selector: 'audio-player',
-  imports: [Icon],
+  imports: [Button, Icon, FormatDurationPipe],
   template: `
     <audio
       #audio
@@ -15,35 +17,34 @@ import { formatDuration } from './format-duration';
       preload="metadata"
       [src]="src()"
     ></audio>
+
     @if (markers().length) {
       <div class="flex flex-wrap gap-1.5 pt-2">
         @for (marker of markers(); track $index) {
-          <span
-            class="bg-muted flex items-center gap-1 rounded-full py-0.5 pr-1 pl-2 text-xs"
-          >
+          @let time = marker.time | formatDuration;
+          <div class="flex items-center gap-1">
             <button
-              class="flex items-center gap-1"
+              eamxButton
+              size="sm"
               type="button"
+              variant="outline"
               (click)="seek(marker.time)"
             >
               <eamx-icon size="xs">play_arrow</eamx-icon>
-              <span class="font-mono tabular-nums">{{
-                format(marker.time)
-              }}</span>
+              <span class="font-mono tabular-nums">{{ time }}</span>
+              @if (!editable() && marker.label !== time) {
+                <span class="font-normal">{{ marker.label }}</span>
+              }
             </button>
             @if (editable()) {
               <input
-                class="w-28 bg-transparent outline-none"
-                [attr.aria-label]="format(marker.time)"
-                [value]="
-                  marker.label === format(marker.time) ? '' : marker.label
-                "
+                class="bg-background h-8 w-32 rounded-md border px-2 text-sm"
+                [attr.aria-label]="time"
+                [value]="marker.label === time ? '' : marker.label"
                 (change)="rename($index, $any($event.target).value)"
               />
-            } @else if (marker.label !== format(marker.time)) {
-              <span>{{ marker.label }}</span>
             }
-          </span>
+          </div>
         }
       </div>
     }
@@ -58,10 +59,6 @@ export class AudioPlayer {
 
   private readonly audio =
     viewChild.required<ElementRef<HTMLAudioElement>>('audio');
-
-  protected format(time: number) {
-    return formatDuration(time);
-  }
 
   protected seek(time: number) {
     const audio = this.audio().nativeElement;

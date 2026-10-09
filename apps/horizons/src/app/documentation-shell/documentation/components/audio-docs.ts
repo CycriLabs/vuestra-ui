@@ -4,7 +4,7 @@ import {
   AudioMarker,
   AudioPlayer,
   AudioRecorder,
-  formatDuration,
+  FormatDurationPipe,
   Recording,
 } from '@eam-js/components/audio';
 import { Icon } from '@eam-js/components/icon';
@@ -17,7 +17,14 @@ interface DemoRecording {
 }
 
 @Component({
-  imports: [AudioPlayer, AudioRecorder, Button, DemoComponents, Icon],
+  imports: [
+    AudioPlayer,
+    AudioRecorder,
+    Button,
+    DemoComponents,
+    FormatDurationPipe,
+    Icon,
+  ],
   template: `
     <demo-container>
       <demo-title>Audio Components</demo-title>
@@ -60,7 +67,7 @@ interface DemoRecording {
         @for (item of recordings(); track item.url) {
           <div class="mt-4 rounded-lg border p-3">
             <p class="eamx-text-muted-xs mb-2">
-              Recording {{ $index + 1 }} · {{ format(item.duration) }}
+              Recording {{ $index + 1 }} · {{ item.duration | formatDuration }}
             </p>
             <audio-player
               [editable]="true"
@@ -96,8 +103,8 @@ interface DemoRecording {
           <li><code>(markersChange)</code>: AudioMarker[]</li>
         </ul>
         <p>
-          <code>formatDuration(seconds)</code> formats times like
-          <code>1:05</code>.
+          <code>formatDuration(seconds)</code> and the
+          <code>formatDuration</code> pipe format times like <code>1:05</code>.
         </p>
       </api-docs>
     </demo-container>
@@ -111,10 +118,6 @@ export class AudioDocs {
     inject(DestroyRef).onDestroy(() =>
       this.recordings().forEach(item => URL.revokeObjectURL(item.url))
     );
-  }
-
-  protected format(seconds: number) {
-    return formatDuration(seconds);
   }
 
   protected onRecorded({ blob, duration, markers }: Recording) {

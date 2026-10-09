@@ -4,6 +4,7 @@ import { Button } from '../button';
 import { Icon } from '../icon';
 import { AudioMarker } from './audio-types';
 import { formatDuration } from './format-duration';
+import { FormatDurationPipe } from './format-duration.pipe';
 
 export interface Recording {
   blob: Blob;
@@ -27,7 +28,7 @@ function supportedMimeType(): string | undefined {
  */
 @Component({
   selector: 'audio-recorder',
-  imports: [TranslocoDirective, Button, Icon],
+  imports: [TranslocoDirective, Button, Icon, FormatDurationPipe],
   template: `
     <ng-container *transloco="let t; prefix: 'audio'">
       @switch (state()) {
@@ -66,7 +67,9 @@ function supportedMimeType(): string | undefined {
             [class.bg-on-muted]="state() === 'paused'"
           ></span>
 
-          <span class="w-14 font-mono text-sm tabular-nums">{{ time() }}</span>
+          <span class="w-14 font-mono text-sm tabular-nums">{{
+            seconds() | formatDuration
+          }}</span>
 
           <span class="bg-muted h-1.5 w-24 overflow-hidden rounded-full">
             <span
@@ -117,7 +120,7 @@ export class AudioRecorder {
   protected readonly state = signal<'idle' | 'recording' | 'paused' | 'error'>(
     'idle'
   );
-  protected readonly time = signal('0:00');
+  protected readonly seconds = signal(0);
   protected readonly level = signal(0);
   protected readonly markers = signal<AudioMarker[]>([]);
 
@@ -216,7 +219,7 @@ export class AudioRecorder {
         peak = Math.max(peak, Math.abs(value - 128));
       }
       this.level.set(Math.min(100, (peak / 128) * 160));
-      this.time.set(formatDuration(this.currentTime()));
+      this.seconds.set(this.currentTime());
       this.frame = requestAnimationFrame(tick);
     };
     tick();
