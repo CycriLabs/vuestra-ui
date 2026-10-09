@@ -16,6 +16,28 @@
     "stylus-off": "Always",
     "done": "Done"
   },
+  "canvas": {
+    "label": "Canvas",
+    "text-placeholder": "Type something…",
+    "resize": "Resize",
+    "color-none": "No color",
+    "color-yellow": "Yellow",
+    "color-green": "Green",
+    "color-blue": "Blue",
+    "color-pink": "Pink",
+    "color-purple": "Purple",
+    "color-gray": "Gray",
+    "font-smaller": "Smaller text",
+    "font-larger": "Larger text",
+    "bring-to-front": "Bring to front",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "zoom-in": "Zoom in",
+    "zoom-out": "Zoom out",
+    "zoom-reset": "Reset to 100%",
+    "fit": "Fit to content",
+    "untitled-link": "Untitled"
+  },
   "audio": {
     "start": "Start recording",
     "cancel": "Cancel",
