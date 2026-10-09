@@ -25,8 +25,9 @@ export interface NoteDto {
   pinned?: boolean;
   tags?: string[];
   /**
-   * Serialized {@link NoteBody}; `null` for legacy notes that only have
-   * `content`.
+   * Structured content as JSON, owned by the notes feature and opaque to the
+   * backend (except for `"noteLink"` references used for backlinks); `null`
+   * for legacy notes that only have `content`.
    */
   body?: string | null;
   expiresAt?: string | null;

@@ -1,8 +1,6 @@
 export { type CreateNoteDto } from './lib/create-note';
 export type { NoteDto } from './lib/note';
 export type * from './lib/note-asset';
-export { NOTE_BODY_VERSION } from './lib/note-body';
-export type * from './lib/note-body';
 export { type NoteBusinessEntity } from './lib/note-business-entity';
 export { type NoteStatus } from './lib/note-status';
 export type { NoteSummaryDto } from './lib/note-summary';
