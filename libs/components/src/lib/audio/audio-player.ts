@@ -1,6 +1,7 @@
 import { Component, ElementRef, input, output, viewChild } from '@angular/core';
 import { Button } from '../button';
 import { Icon } from '../icon';
+import { Input } from '../input';
 import { AudioMarker } from './audio-types';
 import { formatDuration } from './format-duration';
 import { FormatDurationPipe } from './format-duration.pipe';
@@ -8,7 +9,7 @@ import { FormatDurationPipe } from './format-duration.pipe';
 /** Audio with clickable markers that jump to the marked moments. */
 @Component({
   selector: 'audio-player',
-  imports: [Button, Icon, FormatDurationPipe],
+  imports: [Button, Icon, FormatDurationPipe, Input],
   template: `
     <audio
       #audio
@@ -32,13 +33,15 @@ import { FormatDurationPipe } from './format-duration.pipe';
             >
               <eamx-icon size="xs">play_arrow</eamx-icon>
               <span class="font-mono tabular-nums">{{ time }}</span>
+
               @if (!editable() && marker.label !== time) {
                 <span class="font-normal">{{ marker.label }}</span>
               }
             </button>
+
             @if (editable()) {
               <input
-                class="bg-background h-8 w-32 rounded-md border px-2 text-sm"
+                eamxInput
                 [attr.aria-label]="time"
                 [value]="marker.label === time ? '' : marker.label"
                 (change)="rename($index, $any($event.target).value)"
