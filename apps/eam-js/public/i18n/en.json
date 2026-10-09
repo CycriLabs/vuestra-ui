@@ -55,6 +55,23 @@
     "empty": "No data",
     "loading": "Loading…"
   },
+  "ink": {
+    "select": "Select & type",
+    "hand": "Pan",
+    "text": "Text",
+    "pen": "Pen",
+    "highlighter": "Highlighter",
+    "eraser": "Eraser",
+    "undo": "Undo",
+    "redo": "Redo",
+    "color-default": "Default color",
+    "width": "Width {{width}}",
+    "stylus-mode": "Draw with fingers",
+    "stylus-auto": "Until a stylus is used",
+    "stylus-on": "Never (stylus only)",
+    "stylus-off": "Always",
+    "done": "Done"
+  },
   "audio": {
     "start": "Start recording",
     "cancel": "Cancel",

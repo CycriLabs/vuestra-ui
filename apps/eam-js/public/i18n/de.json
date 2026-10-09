@@ -55,6 +55,23 @@
     "empty": "Keine Daten",
     "loading": "Wird geladen…"
   },
+  "ink": {
+    "select": "Auswählen & tippen",
+    "hand": "Verschieben",
+    "text": "Text",
+    "pen": "Stift",
+    "highlighter": "Textmarker",
+    "eraser": "Radierer",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "color-default": "Standardfarbe",
+    "width": "Breite {{width}}",
+    "stylus-mode": "Mit Fingern zeichnen",
+    "stylus-auto": "Bis ein Stift genutzt wird",
+    "stylus-on": "Nie (nur Stift)",
+    "stylus-off": "Immer",
+    "done": "Fertig"
+  },
   "audio": {
     "start": "Aufnahme starten",
     "cancel": "Abbrechen",
