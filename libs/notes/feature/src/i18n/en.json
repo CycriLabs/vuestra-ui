@@ -59,7 +59,7 @@
     "show-all": "Show all",
     "scratch-empty": "Nothing temporary right now.",
     "welcome": "Welcome to your notes",
-    "welcome-text": "Capture above, press N for a new page, or import PDFs and documents. Ctrl+P jumps to any note."
+    "welcome-text": "Capture above, press N for a new page, or import PDFs and documents. Press / to search all notes."
   },
   "list": {
     "sort": "Sort",
@@ -129,7 +129,7 @@
     "home": "Home",
     "sidebar": "Toggle sidebar",
     "list": "Move through lists",
-    "back": "Previous note",
+    "help": "Show keyboard shortcuts",
     "create": "Create",
     "new-page": "New page",
     "capture": "Quick capture",
@@ -142,6 +142,7 @@
     "tools": "Select, pen, highlighter, eraser…",
     "escape": "Back to selection tool",
     "format": "Bold, italic, underline",
+    "info": "Toggle info panel, outside the text",
     "mac": "On macOS use ⌘ instead of Ctrl and ⌥ instead of Alt."
   },
   "editor": {
