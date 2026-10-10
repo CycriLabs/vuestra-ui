@@ -143,5 +143,84 @@
     "escape": "Back to selection tool",
     "format": "Bold, italic, underline",
     "mac": "On macOS use ⌘ instead of Ctrl and ⌥ instead of Alt."
+  },
+  "editor": {
+    "title": "Title",
+    "placeholder": "Start writing… type [[ to link a note, # for a heading",
+    "tail-hint": "Click to continue writing · draw with a stylus to add handwriting",
+    "save-saved": "Saved",
+    "save-dirty": "Unsaved changes",
+    "save-saving": "Saving…",
+    "save-error": "Not saved — retrying",
+    "save-failed": "A change could not be saved."
+  },
+  "banner": {
+    "trashed": "This note is in the trash.",
+    "archived": "This note is archived.",
+    "restore": "Restore",
+    "expires": "Scratch note — moves to the trash {{time}}.",
+    "extend": "Extend by…",
+    "keep": "Keep",
+    "attached": "Attached to a record ({{module}} · {{type}})."
+  },
+  "tags": {
+    "add": "Add tags…",
+    "remove": "Remove #{{tag}}"
+  },
+  "info": {
+    "toggle": "Links, history and details",
+    "links": "Links",
+    "history": "History",
+    "details": "Details",
+    "close": "Close",
+    "backlinks": "Linked from ({{count}})",
+    "no-backlinks": "No other note links here yet.",
+    "outgoing": "Links to ({{count}})",
+    "no-outgoing": "Type [[ in the text to link another note.",
+    "type": "Type",
+    "created": "Created",
+    "updated": "Last edited",
+    "words": "Words",
+    "expires": "Expires"
+  },
+  "history": {
+    "label": "Version name (optional)",
+    "save": "Save",
+    "save-version": "Save version",
+    "saved": "Version saved",
+    "manual": "Saved version",
+    "auto": "Automatic snapshot",
+    "empty": "(empty)",
+    "none": "No versions yet. Snapshots are taken automatically while you edit.",
+    "restore": "Restore this version",
+    "restore-message": "The current state is kept as a version, so you can go back.",
+    "hint": "Ctrl+S saves a version at any time."
+  },
+  "link": {
+    "search": "Link to note…",
+    "create": "Create \"{{title}}\""
+  },
+  "blocks": {
+    "insert-text": "Text",
+    "insert-ink": "Handwriting",
+    "insert-image": "Image",
+    "insert-audio": "Record audio",
+    "insert-file": "Attach file",
+    "insert-link": "Link a note",
+    "drag": "Drag to move",
+    "actions": "Block actions",
+    "move-up": "Move up",
+    "move-down": "Move down",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "resize": "Drag to resize",
+    "caption": "Add a caption",
+    "annotate": "Annotate",
+    "download": "Download",
+    "recording-title": "Recording title"
+  },
+  "upload": {
+    "too-large": "\"{{name}}\" is larger than 100 MB.",
+    "failed": "\"{{name}}\" could not be uploaded."
   }
 }

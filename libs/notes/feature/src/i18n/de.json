@@ -143,5 +143,84 @@
     "escape": "Zurück zum Auswahlwerkzeug",
     "format": "Fett, kursiv, unterstrichen",
     "mac": "Unter macOS ⌘ statt Strg und ⌥ statt Alt verwenden."
+  },
+  "editor": {
+    "title": "Titel",
+    "placeholder": "Losschreiben… [[ verlinkt eine Notiz, # erzeugt eine Überschrift",
+    "tail-hint": "Klicken zum Weiterschreiben · mit einem Stift zeichnen für Handschrift",
+    "save-saved": "Gespeichert",
+    "save-dirty": "Ungespeicherte Änderungen",
+    "save-saving": "Speichert…",
+    "save-error": "Nicht gespeichert – neuer Versuch",
+    "save-failed": "Eine Änderung konnte nicht gespeichert werden."
+  },
+  "banner": {
+    "trashed": "Diese Notiz liegt im Papierkorb.",
+    "archived": "Diese Notiz ist archiviert.",
+    "restore": "Wiederherstellen",
+    "expires": "Schmierzettel – wandert {{time}} in den Papierkorb.",
+    "extend": "Verlängern um…",
+    "keep": "Behalten",
+    "attached": "An einen Datensatz angehängt ({{module}} · {{type}})."
+  },
+  "tags": {
+    "add": "Schlagwörter hinzufügen…",
+    "remove": "#{{tag}} entfernen"
+  },
+  "info": {
+    "toggle": "Links, Verlauf und Details",
+    "links": "Links",
+    "history": "Verlauf",
+    "details": "Details",
+    "close": "Schließen",
+    "backlinks": "Verlinkt von ({{count}})",
+    "no-backlinks": "Noch keine andere Notiz verlinkt hierher.",
+    "outgoing": "Verlinkt auf ({{count}})",
+    "no-outgoing": "[[ im Text eingeben, um eine Notiz zu verlinken.",
+    "type": "Art",
+    "created": "Erstellt",
+    "updated": "Zuletzt bearbeitet",
+    "words": "Wörter",
+    "expires": "Läuft ab"
+  },
+  "history": {
+    "label": "Versionsname (optional)",
+    "save": "Speichern",
+    "save-version": "Version speichern",
+    "saved": "Version gespeichert",
+    "manual": "Gespeicherte Version",
+    "auto": "Automatischer Stand",
+    "empty": "(leer)",
+    "none": "Noch keine Versionen. Beim Bearbeiten werden automatisch Stände gesichert.",
+    "restore": "Diese Version wiederherstellen",
+    "restore-message": "Der aktuelle Stand wird als Version gesichert, Sie können also zurück.",
+    "hint": "Strg+S speichert jederzeit eine Version."
+  },
+  "link": {
+    "search": "Auf Notiz verlinken…",
+    "create": "„{{title}}“ erstellen"
+  },
+  "blocks": {
+    "insert-text": "Text",
+    "insert-ink": "Handschrift",
+    "insert-image": "Bild",
+    "insert-audio": "Audio aufnehmen",
+    "insert-file": "Datei anhängen",
+    "insert-link": "Notiz verlinken",
+    "drag": "Zum Verschieben ziehen",
+    "actions": "Block-Aktionen",
+    "move-up": "Nach oben",
+    "move-down": "Nach unten",
+    "duplicate": "Duplizieren",
+    "delete": "Löschen",
+    "resize": "Zum Ändern der Größe ziehen",
+    "caption": "Bildunterschrift hinzufügen",
+    "annotate": "Annotieren",
+    "download": "Herunterladen",
+    "recording-title": "Titel der Aufnahme"
+  },
+  "upload": {
+    "too-large": "„{{name}}“ ist größer als 100 MB.",
+    "failed": "„{{name}}“ konnte nicht hochgeladen werden."
   }
 }
