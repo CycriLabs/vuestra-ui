@@ -16,6 +16,42 @@ export const routes = [
         lang => import(`../i18n/${lang}.json`)
       ),
     ],
-    children: [],
+    children: [
+      {
+        path: 'search',
+        loadComponent: () =>
+          import('./search/notes-search').then(m => m.NotesSearch),
+        title: 'notesApp.search.title',
+      },
+      {
+        path: 'notebook/:notebookId',
+        loadComponent: () =>
+          import('./list/notes-list-page').then(m => m.NotesListPage),
+        data: { view: 'notebook' },
+        title: 'notesApp.views.notebook',
+      },
+      {
+        path: 'tag/:tag',
+        loadComponent: () =>
+          import('./list/notes-list-page').then(m => m.NotesListPage),
+        data: { view: 'tag' },
+        title: 'notesApp.views.tag',
+      },
+      ...(
+        ['all', 'inbox', 'pinned', 'scratch', 'archive', 'trash'] as const
+      ).map(view => ({
+        path: view,
+        loadComponent: () =>
+          import('./list/notes-list-page').then(m => m.NotesListPage),
+        data: { view },
+        title: `notesApp.views.${view}`,
+      })),
+      {
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () => import('./home/notes-home').then(m => m.NotesHome),
+        title: 'notesApp.views.home',
+      },
+    ],
   },
 ] as DataRoutes;

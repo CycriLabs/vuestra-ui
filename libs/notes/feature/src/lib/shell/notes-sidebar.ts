@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
+import { KbdComponent } from '@eam-js/components/kbd';
 import { MenuImports } from '@eam-js/components/menu';
 import { Tag } from '@eam-js/components/tag';
 import { Tooltip } from '@eam-js/components/tooltip';
@@ -16,10 +17,11 @@ import { NAV_STYLES } from './nav-styles';
 import { NotebookTree } from './notebook-tree';
 
 const VIEWS = [
-  { view: '', icon: 'home', key: 'views.home', exact: true },
-  { view: 'inbox', icon: 'inbox', key: 'views.inbox', exact: false },
-  { view: 'scratch', icon: 'timer', key: 'views.scratch', exact: false },
-  { view: 'all', icon: 'notes', key: 'views.all', exact: false },
+  { link: '/notes', icon: 'home', key: 'views.home', exact: true },
+  { link: '/notes/search', icon: 'search', key: 'search.title', exact: false },
+  { link: '/notes/inbox', icon: 'inbox', key: 'views.inbox', exact: false },
+  { link: '/notes/scratch', icon: 'timer', key: 'views.scratch', exact: false },
+  { link: '/notes/all', icon: 'notes', key: 'views.all', exact: false },
 ];
 
 const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
@@ -36,6 +38,7 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
     TranslocoDirective,
     Button,
     Icon,
+    KbdComponent,
     MenuImports,
     Tag,
     Tooltip,
@@ -61,6 +64,16 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
         <button class="grow" eamxButton size="sm" [eamxMenuTrigger]="newMenu">
           <eamx-icon size="s">add</eamx-icon>
           {{ t('sidebar.new') }}
+        </button>
+        <button
+          eamxButton
+          size="sm"
+          variant="outline"
+          [eamxTooltip]="t('capture.title') + ' (C)'"
+          (click)="actions.openCapture()"
+        >
+          <eamx-icon size="s">bolt</eamx-icon>
+          {{ t('sidebar.capture') }}
         </button>
         <eamx-menu #newMenu="ngMenu">
           <ng-template ngMenuContent>
@@ -96,11 +109,11 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
 
       <nav class="flex min-h-0 grow flex-col gap-4 overflow-y-auto px-2 pb-4">
         <div class="flex flex-col">
-          @for (item of views; track item.view) {
+          @for (item of views; track item.link) {
             <a
               class="notes-nav-link"
               routerLinkActive="notes-nav-link-active"
-              [routerLink]="['/notes', item.view]"
+              [routerLink]="item.link"
               [routerLinkActiveOptions]="{ exact: item.exact }"
             >
               <eamx-icon size="s">{{ item.icon }}</eamx-icon>
@@ -167,6 +180,15 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
             <eamx-icon size="s">delete</eamx-icon>
             <span class="grow">{{ t('views.trash') }}</span>
           </a>
+          <button
+            class="notes-nav-link"
+            type="button"
+            (click)="actions.openShortcuts()"
+          >
+            <eamx-icon size="s">keyboard</eamx-icon>
+            <span class="grow text-left">{{ t('shortcuts.title') }}</span>
+            <eamx-kbd size="xs">?</eamx-kbd>
+          </button>
         </div>
       </nav>
     </ng-container>

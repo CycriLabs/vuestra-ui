@@ -1,5 +1,6 @@
-import { inject, Service, signal } from '@angular/core';
+import { inject, Injector, Service, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { Dialog } from '@eam-js/components/dialog';
 import { ToastService } from '@eam-js/components/toast';
 import { injectMutation } from '@eam-js/core/http';
 import {
@@ -51,6 +52,8 @@ function initialBody(type: NoteType, content: string): string | null {
 @Service({ autoProvided: false })
 export class NotesActions {
   private readonly router = inject(Router);
+  private readonly dialog = inject(Dialog);
+  private readonly injector = inject(Injector);
   private readonly toast = inject(ToastService);
   private readonly repository = inject(NotesWorkspaceRepository);
 
@@ -147,6 +150,23 @@ export class NotesActions {
     );
   }
 
+  /** Asks for a notebook and moves the note there. */
+  async chooseNotebook(note: NoteRef & { notebookId?: string | null }) {
+    const { NotebookPicker } = await import('../actions/notebook-picker');
+    const ref = this.dialog.open<string | null>(NotebookPicker, {
+      data: { current: note.notebookId ?? null },
+      injector: this.injector,
+      width: '480px',
+      maxWidth: '96vw',
+      disableClose: false,
+    });
+    ref.closed.subscribe(notebookId => {
+      if (notebookId !== undefined && notebookId !== note.notebookId) {
+        this.moveTo(note, notebookId);
+      }
+    });
+  }
+
   /** Turns a scratch note into a regular note. */
   keep(note: NoteRef) {
     return this.update(note, { clearExpiry: true });
@@ -168,5 +188,25 @@ export class NotesActions {
       params: { name: note.name || '…' },
     });
     return ref;
+  }
+
+  async openCapture() {
+    const { QuickCapture } = await import('../capture/quick-capture');
+    this.dialog.open(QuickCapture, {
+      injector: this.injector,
+      width: '600px',
+      maxWidth: '96vw',
+      disableClose: false,
+    });
+  }
+
+  async openShortcuts() {
+    const { ShortcutsHelp } = await import('../shortcuts/shortcuts-help');
+    this.dialog.open(ShortcutsHelp, {
+      injector: this.injector,
+      width: '560px',
+      maxWidth: '96vw',
+      disableClose: false,
+    });
   }
 }
