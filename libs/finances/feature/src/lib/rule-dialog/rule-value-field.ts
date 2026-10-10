@@ -1,9 +1,13 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
 import { Input } from '@eam-js/components/input';
-import { Select, SelectOptionDef } from '@eam-js/components/select';
+import {
+  Select,
+  SelectLabelDef,
+  SelectOptionDef,
+} from '@eam-js/components/select';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { TransactionCategory } from '@eam-js/finances/ui';
+import { AccountOption, TransactionCategory } from '@eam-js/finances/ui';
 import { RULE_KINDS, RuleValueKind } from './rule-model';
 import { RuleOptions } from './rule-options';
 
@@ -18,9 +22,11 @@ import { RuleOptions } from './rule-options';
     FormField,
     Input,
     Select,
+    SelectLabelDef,
     SelectOptionDef,
     TranslocoDirective,
     TransactionCategory,
+    AccountOption,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-rules'">
@@ -43,6 +49,24 @@ import { RuleOptions } from './rule-options';
             [formField]="field()"
             [placeholder]="t('amount-placeholder')"
           />
+        }
+        @case ('account') {
+          <eamx-select
+            bindLabel="name"
+            bindValue="id"
+            [ariaLabel]="ariaLabel()"
+            [clearable]="false"
+            [formField]="field()"
+            [items]="options.accounts()"
+            [placeholder]="t('select-account')"
+          >
+            <ng-template eamxSelectLabel let-item>
+              <account-option [account]="item" />
+            </ng-template>
+            <ng-template eamxSelectOption let-item>
+              <account-option [account]="item" />
+            </ng-template>
+          </eamx-select>
         }
         @case ('category') {
           <eamx-select
@@ -116,8 +140,6 @@ export class RuleValueField {
   /** Options of the remaining kinds as `{ id, name }`. */
   protected readonly items = computed(() => {
     switch (this.kind()) {
-      case 'account':
-        return this.options.accounts();
       case 'merchant':
         return this.options.merchants();
       case 'kind':

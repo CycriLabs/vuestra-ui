@@ -28,6 +28,7 @@ import {
 } from '@eam-js/finances/api';
 import { AccountTransactionsApiService } from '@eam-js/finances/data-access';
 import {
+  AccountOption,
   TransactionAmountComponent,
   TransactionCategory,
   TransactionStatusPipe,
@@ -54,6 +55,7 @@ import { TransactionTags } from './transaction-tags';
     SelectLabelDef,
     TabImports,
     EntityNotes,
+    AccountOption,
     TransactionAmountComponent,
     TransactionCategory,
     TransactionStatusPipe,
@@ -114,7 +116,11 @@ import { TransactionTags } from './transaction-tags';
                   [items]="accounts()"
                   [placeholder]="t('sec-transactions.account')"
                   [value]="selectedAccount()"
-                />
+                >
+                  <ng-template eamxSelectLabel let-account>
+                    <account-option [account]="account" />
+                  </ng-template>
+                </eamx-select>
               </eamx-form-field>
 
               <eamx-form-field class="w-full">
