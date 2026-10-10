@@ -33,16 +33,6 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
-    path: 'badge',
-    loadComponent: () =>
-      import('./documentation/components/badge-docs').then(m => m.BadgeDocs),
-    title: 'Badge',
-    data: {
-      description:
-        'Display a badge with customizable labels, colors, and styles.',
-    },
-  },
-  {
     path: 'button',
     loadComponent: () =>
       import('./documentation/components/button-docs').then(m => m.ButtonDocs),
@@ -327,7 +317,8 @@ export const componentRoutes: DataRoutes = [
       import('./documentation/components/tag-docs').then(m => m.TagDocs),
     title: 'Tag',
     data: {
-      description: 'Display tags as pills that can be clicked or removed.',
+      description:
+        'Display tags, categories and statuses as pills that can be clicked or removed.',
     },
   },
   {
