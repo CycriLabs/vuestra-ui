@@ -1,9 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { Badge } from '@eam-js/components/badge';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { MenuImports } from '@eam-js/components/menu';
+import { Tag } from '@eam-js/components/tag';
 import { Tooltip } from '@eam-js/components/tooltip';
 import { injectQuery } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -34,10 +34,10 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
     RouterLink,
     RouterLinkActive,
     TranslocoDirective,
-    Badge,
     Button,
     Icon,
     MenuImports,
+    Tag,
     Tooltip,
     NotebookTree,
   ],
@@ -138,14 +138,12 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
               @for (tag of tags(); track tag.name) {
                 <a
                   #tagLink="routerLinkActive"
+                  eamx-tag
                   routerLinkActive
                   [routerLink]="['/notes/tag', tag.name]"
+                  [selected]="tagLink.isActive"
                 >
-                  <eamx-badge
-                    pill
-                    [label]="'#' + tag.name"
-                    [type]="tagLink.isActive ? 'primary' : 'secondary'"
-                  />
+                  #{{ tag.name }}
                 </a>
               }
             </div>
