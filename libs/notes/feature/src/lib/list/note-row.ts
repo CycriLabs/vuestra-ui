@@ -1,6 +1,15 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Highlightable } from '@angular/cdk/a11y';
+import {
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '@eam-js/components/icon';
+import { Tag } from '@eam-js/components/tag';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
 import { NotebookDto, NoteSummaryDto } from '@eam-js/notes/api';
 import { displayName } from '../model/display-name';
@@ -14,13 +23,13 @@ import { parseDate, relativeTime, typeIcon } from '../model/note-meta';
  */
 @Component({
   selector: 'note-row',
-  imports: [RouterLink, TranslocoDirective, Icon],
+  imports: [RouterLink, TranslocoDirective, Icon, Tag],
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
       <a
         class="hover:bg-muted focus-visible:bg-muted text-foreground flex items-start gap-3 rounded-lg px-3 py-2.5 outline-none"
         draggable="true"
-        [class.bg-muted]="active()"
+        [class.bg-muted]="highlighted()"
         [routerLink]="['/notes/n', note().id]"
         (dragstart)="onDragStart($event)"
       >
@@ -46,12 +55,9 @@ import { parseDate, relativeTime, typeIcon } from '../model/note-meta';
               <eamx-icon class="text-on-muted" size="xs">keep</eamx-icon>
             }
             @if (expires(); as expires) {
-              <span
-                class="bg-warning-subtle shrink-0 rounded-full px-1.5 text-[11px]"
-              >
-                <eamx-icon size="xs">timer</eamx-icon>
+              <eamx-tag class="shrink-0" prependIcon="timer" variant="warning">
                 {{ expires }}
-              </span>
+              </eamx-tag>
             }
           </span>
           @if (!compact() && excerpt().length) {
@@ -88,16 +94,23 @@ import { parseDate, relativeTime, typeIcon } from '../model/note-meta';
       </a>
     </ng-container>
   `,
-  host: { class: 'block' },
+  host: {
+    class: 'block',
+    '[attr.id]': 'id() || null',
+  },
 })
-export class NoteRow {
+export class NoteRow implements Highlightable {
   readonly note = input.required<NoteSummaryDto>();
   readonly notebooks = input<Map<string, NotebookDto>>(new Map());
   readonly terms = input<string[]>([]);
-  readonly active = input(false);
   readonly compact = input(false);
+  /** For `aria-activedescendant` when used with a key manager. */
+  readonly id = input('');
 
   private readonly transloco = inject(TranslocoService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  protected readonly highlighted = signal(false);
 
   protected readonly icon = computed(() => typeIcon(this.note().type));
   protected readonly tags = computed(() => this.note().tags ?? []);
@@ -119,6 +132,22 @@ export class NoteRow {
     const date = parseDate(this.note().expiresAt);
     return date ? relativeTime(date, this.transloco.getActiveLang()) : null;
   });
+
+  setActiveStyles() {
+    this.highlighted.set(true);
+  }
+
+  setInactiveStyles() {
+    this.highlighted.set(false);
+  }
+
+  getLabel() {
+    return displayName(this.note().name);
+  }
+
+  scrollIntoView() {
+    this.host.nativeElement.scrollIntoView({ block: 'nearest' });
+  }
 
   protected onDragStart(event: DragEvent) {
     event.dataTransfer?.setData(NOTE_DRAG_TYPE, this.note().id);

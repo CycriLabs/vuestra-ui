@@ -1,20 +1,33 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { ActiveDescendantKeyManager } from '@angular/cdk/a11y';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  Injector,
+  signal,
+  untracked,
+  viewChildren,
+} from '@angular/core';
+import {
+  takeUntilDestroyed,
+  toObservable,
+  toSignal,
+} from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AutofocusDirective } from '@eam-js/components/autofocus';
 import { Icon } from '@eam-js/components/icon';
-import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { injectQuery } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NOTE_TYPES, NoteStatus, NoteType } from '@eam-js/notes/api';
+import { NoteStatus, NoteType } from '@eam-js/notes/api';
 import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 import { NoteRow } from '../list/note-row';
 import { searchTerms } from '../model/highlight';
-import { typeIcon, typeKey } from '../model/note-meta';
-import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
+import { injectNotebooks } from '../state/inject-notebooks';
+import { NotesSearchFilters } from './notes-search-filters';
 
 /**
  * Full-text search across titles, text, handwriting labels, research
@@ -29,6 +42,7 @@ import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
     Icon,
     SkeletonDirective,
     NoteRow,
+    NotesSearchFilters,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
@@ -37,79 +51,27 @@ import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
       >
         <eamx-icon class="text-on-muted">search</eamx-icon>
         <input
-          #input
+          aria-controls="notes-search-results"
           class="h-14 grow bg-transparent text-lg outline-none"
           eamxAutofocus
           type="search"
+          [attr.aria-activedescendant]="activeId()"
           [attr.aria-label]="t('search.placeholder')"
           [placeholder]="t('search.placeholder')"
           [value]="query()"
           (input)="setQuery($any($event.target).value)"
-          (keydown.arrowdown)="focusResults($event)"
+          (keydown)="onKeydown($event)"
         />
       </div>
 
-      <div class="flex flex-wrap items-center gap-2 py-4 text-sm">
-        <button
-          class="notes-chip"
-          type="button"
-          [class.notes-chip-active]="!type()"
-          (click)="type.set(null)"
-        >
-          {{ t('search.all-types') }}
-        </button>
-        @for (option of types; track option) {
-          <button
-            class="notes-chip"
-            type="button"
-            [class.notes-chip-active]="type() === option"
-            (click)="type.set(type() === option ? null : option)"
-          >
-            <eamx-icon size="xs">{{ icon(option) }}</eamx-icon>
-            {{ t(typeKey(option)) }}
-          </button>
-        }
-        <select
-          class="bg-background rounded-md border px-2 py-1"
-          [attr.aria-label]="t('search.notebook')"
-          [value]="notebookId() ?? ''"
-          (change)="notebookId.set($any($event.target).value || null)"
-        >
-          <option value="">{{ t('search.any-notebook') }}</option>
-          @for (notebook of notebookOptions(); track notebook.id) {
-            <option [value]="notebook.id">{{ notebook.label }}</option>
-          }
-        </select>
-        <select
-          class="bg-background rounded-md border px-2 py-1"
-          [attr.aria-label]="t('search.tag')"
-          [value]="tag() ?? ''"
-          (change)="tag.set($any($event.target).value || null)"
-        >
-          <option value="">{{ t('search.any-tag') }}</option>
-          @for (option of tags(); track option.name) {
-            <option [value]="option.name">#{{ option.name }}</option>
-          }
-        </select>
-        <label class="flex items-center gap-1.5">
-          <input
-            type="checkbox"
-            [checked]="status() === 'ARCHIVED'"
-            (change)="
-              status.set($any($event.target).checked ? 'ARCHIVED' : 'ACTIVE')
-            "
-          />
-          {{ t('search.archived') }}
-        </label>
-        <label class="flex items-center gap-1.5">
-          <input
-            type="checkbox"
-            [checked]="!standalone()"
-            (change)="standalone.set(!$any($event.target).checked)"
-          />
-          {{ t('search.records') }}
-        </label>
-      </div>
+      <notes-search-filters
+        class="py-4"
+        [(notebookId)]="notebookId"
+        [(standalone)]="standalone"
+        [(status)]="status"
+        [(tag)]="tag"
+        [(type)]="type"
+      />
 
       @if (results.isError()) {
         <eamx-api-error-box [query]="results" />
@@ -124,9 +86,10 @@ import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
           <p class="eamx-text-muted-xs px-3 pb-2">
             {{ t('search.count', { count: notes().length }) }}
           </p>
-          <div class="flex flex-col" data-search-results>
+          <div class="flex flex-col" id="notes-search-results">
             @for (note of notes(); track note.id) {
               <note-row
+                [id]="'notes-search-' + note.id"
                 [note]="note"
                 [notebooks]="notebooks.byId()"
                 [terms]="terms()"
@@ -143,23 +106,8 @@ import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
       }
     </ng-container>
   `,
-  styles: `
-    .notes-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      padding: 0.2rem 0.65rem;
-      border: 1px solid var(--eamx-border);
-      border-radius: 999px;
-    }
-    .notes-chip-active {
-      border-color: var(--eamx-primary);
-      background: var(--eamx-primary-subtle);
-    }
-  `,
   host: {
     class: 'mx-auto block w-full max-w-4xl px-4 py-8 md:px-8',
-    '(keydown)': 'onKeydown($event)',
   },
 })
 export class NotesSearch {
@@ -168,7 +116,6 @@ export class NotesSearch {
   private readonly repository = inject(NotesWorkspaceRepository);
   protected readonly notebooks = injectNotebooks();
 
-  protected readonly types = NOTE_TYPES;
   protected readonly query = signal(
     this.route.snapshot.queryParamMap.get('q') ?? ''
   );
@@ -192,16 +139,6 @@ export class NotesSearch {
       this.status() !== 'ACTIVE'
   );
 
-  private readonly tagsQuery = injectQuery(() => this.repository.tags());
-  protected readonly tags = computed(() => this.tagsQuery.data()?.data ?? []);
-  protected readonly notebookOptions = computed(() => {
-    const byId = this.notebooks.byId();
-    return this.notebooks
-      .list()
-      .map(n => ({ id: n.id, label: notebookPath(n, byId) }))
-      .sort((a, b) => a.label.localeCompare(b.label));
-  });
-
   protected readonly results = injectQuery(() => ({
     ...this.repository.summaries({
       search: this.debounced().trim() || undefined,
@@ -216,12 +153,27 @@ export class NotesSearch {
   }));
   protected readonly notes = computed(() => this.results.data()?.data ?? []);
 
-  protected icon(type: NoteType) {
-    return typeIcon(type);
-  }
+  private readonly rows = viewChildren(NoteRow);
+  private readonly keyManager = new ActiveDescendantKeyManager(
+    this.rows,
+    inject(Injector)
+  );
+  protected readonly activeId = signal<string | null>(null);
 
-  protected typeKey(type: NoteType) {
-    return typeKey(type);
+  constructor() {
+    this.keyManager.change.pipe(takeUntilDestroyed()).subscribe(() => {
+      const row = this.keyManager.activeItem;
+      this.activeId.set(row ? row.id() : null);
+      row?.scrollIntoView();
+    });
+    // new results start without an active row
+    effect(() => {
+      this.notes();
+      untracked(() => {
+        this.keyManager.setActiveItem(-1);
+        this.activeId.set(null);
+      });
+    });
   }
 
   protected setQuery(value: string) {
@@ -232,36 +184,16 @@ export class NotesSearch {
     });
   }
 
-  protected focusResults(event: Event) {
-    event.preventDefault();
-    document.querySelector<HTMLElement>('[data-search-results] a')?.focus();
-  }
-
-  /** Arrow keys move between results; `/` returns to the search field. */
+  /** Arrow keys move through the results, Enter opens the active one. */
   protected onKeydown(event: KeyboardEvent) {
-    const target = event.target as HTMLElement;
-    if (!target.closest('[data-search-results]')) {
-      return;
-    }
-    const links = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-search-results] a')
-    );
-    const index = links.indexOf(target.closest('a') as HTMLElement);
-    if (event.key === 'ArrowDown') {
-      links[Math.min(links.length - 1, index + 1)]?.focus();
-    } else if (event.key === 'ArrowUp') {
-      if (index <= 0) {
-        document
-          .querySelector<HTMLInputElement>('input[type="search"]')
-          ?.focus();
-      } else {
-        links[index - 1]?.focus();
+    if (event.key === 'Enter') {
+      const note = this.keyManager.activeItem?.note();
+      if (note) {
+        event.preventDefault();
+        this.router.navigate(['/notes/n', note.id]);
       }
-    } else if (event.key === '/' && !isTypingInForm(event)) {
-      document.querySelector<HTMLInputElement>('input[type="search"]')?.focus();
-    } else {
-      return;
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      this.keyManager.onKeydown(event);
     }
-    event.preventDefault();
   }
 }
