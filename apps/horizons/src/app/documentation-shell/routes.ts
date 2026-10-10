@@ -157,6 +157,17 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'infinite-canvas',
+    loadComponent: () =>
+      import('./documentation/components/infinite-canvas-docs').then(
+        m => m.InfiniteCanvasDocs
+      ),
+    title: 'Infinite Canvas',
+    data: {
+      description: 'Whiteboard with cards, images, links and handwriting.',
+    },
+  },
+  {
     path: 'ink',
     loadComponent: () =>
       import('./documentation/components/ink-docs').then(m => m.InkDocs),
