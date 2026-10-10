@@ -40,7 +40,7 @@ import {
   AccountTransactionsApiService,
   CategoriesApiService,
 } from '@eam-js/finances/data-access';
-import { TransactionCategory } from '@eam-js/finances/ui';
+import { AccountOption, TransactionCategory } from '@eam-js/finances/ui';
 import { indicate } from '@eam-js/utilities/rxjs';
 import { injectTranslatedOptions } from '../utils';
 
@@ -83,6 +83,7 @@ export interface CreateTransactionDialogData {
     SelectOptionDef,
     SelectLabelDef,
     TransactionCategory,
+    AccountOption,
     FormField,
   ],
   template: `
@@ -104,14 +105,18 @@ export interface CreateTransactionDialogData {
               {{ t('sec-transaction-dialog.account') }}
             </label>
             <eamx-collection-select
-              bindLabel="name"
-              filterProperty="name"
               id="account"
-              orderByProperty="name"
               [dataLoader]="accountLoader"
               [formField]="form.account"
               [placeholder]="t('sec-transaction-dialog.account')"
-            />
+            >
+              <ng-template eamxSelectLabel let-item>
+                <account-option [account]="item" />
+              </ng-template>
+              <ng-template eamxSelectOption let-item>
+                <account-option [account]="item" />
+              </ng-template>
+            </eamx-collection-select>
           </eamx-form-field>
 
           <eamx-form-field class="w-full">

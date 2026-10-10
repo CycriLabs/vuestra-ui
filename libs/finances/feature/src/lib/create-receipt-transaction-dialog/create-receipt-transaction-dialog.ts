@@ -15,6 +15,7 @@ import { FileUpload } from '@eam-js/components/file-upload';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { NotificationBox } from '@eam-js/components/notification';
+import { SelectLabelDef, SelectOptionDef } from '@eam-js/components/select';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountDto } from '@eam-js/finances/api';
@@ -22,6 +23,7 @@ import {
   AccountsApiService,
   AccountTransactionsApiService,
 } from '@eam-js/finances/data-access';
+import { AccountOption } from '@eam-js/finances/ui';
 import { lastValueFrom } from 'rxjs';
 
 export interface CreateReceiptTransactionDialogData {
@@ -40,6 +42,9 @@ export interface CreateReceiptTransactionDialogData {
     FormFieldImports,
     Icon,
     NotificationBox,
+    SelectLabelDef,
+    SelectOptionDef,
+    AccountOption,
   ],
   template: `
     <form *transloco="let t; prefix: 'finances'" (submit)="onCreate($event)">
@@ -60,14 +65,18 @@ export interface CreateReceiptTransactionDialogData {
               {{ t('sec-receipt-transaction.account') }}
             </label>
             <eamx-collection-select
-              bindLabel="name"
-              filterProperty="name"
               id="account"
-              orderByProperty="name"
               [dataLoader]="accountLoader"
               [formField]="form.account"
               [placeholder]="t('sec-receipt-transaction.account')"
-            />
+            >
+              <ng-template eamxSelectLabel let-item>
+                <account-option [account]="item" />
+              </ng-template>
+              <ng-template eamxSelectOption let-item>
+                <account-option [account]="item" />
+              </ng-template>
+            </eamx-collection-select>
           </eamx-form-field>
 
           <eamx-file-upload
