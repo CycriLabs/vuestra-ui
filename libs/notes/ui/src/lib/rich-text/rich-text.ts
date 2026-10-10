@@ -1,6 +1,6 @@
 import {
-  afterNextRender,
   Component,
+  computed,
   DestroyRef,
   effect,
   ElementRef,
@@ -8,10 +8,12 @@ import {
   input,
   output,
   untracked,
-  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import Quill, { Range } from 'quill';
+import { TextEditorComponent } from '@eam-js/components/text-editor';
+import { QuillModules } from 'ngx-quill';
+import type Quill from 'quill';
+import type { Range } from 'quill';
 import { registerNoteLinks } from './note-link-blot';
 
 export interface LinkTrigger {
@@ -39,12 +41,27 @@ const LINE_SHORTCUTS: Record<string, [string, unknown]> = {
 };
 
 /**
- * A rich text block (Quill, bubble theme: formatting appears on selection).
- * Emits HTML in Quill's own format, which round-trips losslessly.
+ * A rich text block: `eamx-text-editor` with the bubble theme (formatting
+ * appears on selection), note links and block navigation. Emits HTML in
+ * Quill's own format, which round-trips losslessly.
  */
 @Component({
   selector: 'rich-text',
-  template: `<div #editor></div>`,
+  imports: [TextEditorComponent],
+  template: `
+    <eamx-text-editor
+      height="auto"
+      html="editor"
+      theme="bubble"
+      [bounds]="host.nativeElement"
+      [modules]="modules"
+      [placeholder]="placeholder()"
+      [readOnly]="readOnly()"
+      [value]="initialHtml()"
+      (editorCreated)="init($event)"
+      (valueChange)="onValue($event)"
+    />
+  `,
   styleUrl: './rich-text.scss',
   encapsulation: ViewEncapsulation.None,
   host: { class: 'notes-rich-text' },
@@ -68,25 +85,27 @@ export class RichText {
   readonly removeEmpty = output<void>();
   readonly focused = output<boolean>();
 
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly container =
-    viewChild.required<ElementRef<HTMLElement>>('editor');
+  protected readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly destroyRef = inject(DestroyRef);
+  /** Later changes are applied by {@link apply}, see there. */
+  protected readonly initialHtml = computed(() => untracked(this.html));
+  protected readonly modules: QuillModules = {
+    toolbar: TOOLBAR,
+    uploader: {
+      handler: (_range: Range, files: File[]) => this.files.emit(files),
+    },
+    keyboard: { bindings: this.bindings() },
+  };
+
   private quill: Quill | null = null;
   private lastHtml = '';
   private linkRange: Range | null = null;
 
   constructor() {
     registerNoteLinks();
-    afterNextRender(() => this.create());
-    inject(DestroyRef).onDestroy(() => (this.quill = null));
-
     effect(() => {
       const html = this.html();
       untracked(() => this.apply(html));
-    });
-    effect(() => {
-      const readOnly = this.readOnly();
-      this.quill?.enable(!readOnly);
     });
   }
 
@@ -124,41 +143,28 @@ export class RichText {
     this.quill?.focus();
   }
 
-  private create() {
-    const element = this.container().nativeElement;
-    const quill = new Quill(element, {
-      theme: 'bubble',
-      placeholder: this.placeholder(),
-      readOnly: this.readOnly(),
-      bounds: this.host.nativeElement,
-      modules: {
-        toolbar: TOOLBAR,
-        uploader: {
-          handler: (_range: Range, files: File[]) => this.files.emit(files),
-        },
-        keyboard: { bindings: this.bindings() },
-      },
-    });
-    this.quill = quill;
-    this.lastHtml = '';
-    this.apply(this.html());
+  protected onValue(value: string | null) {
+    const html = value ?? '';
+    if (html === this.lastHtml) {
+      return;
+    }
+    this.lastHtml = html;
+    this.htmlChange.emit(html);
+    this.detectLinkTrigger();
+  }
 
-    quill.on('text-change', (_delta, _old, source) => {
-      const html = this.read();
-      if (html === this.lastHtml) {
-        return;
-      }
-      this.lastHtml = html;
-      this.htmlChange.emit(html);
-      if (source === 'user') {
-        this.detectLinkTrigger();
-      }
-    });
-    quill.on('selection-change', (range, old) => {
+  protected init(quill: Quill) {
+    this.quill = quill;
+    this.lastHtml = this.initialHtml();
+    this.apply(this.html());
+    const onSelection = (range: Range | null, old: Range | null) => {
       if (!range !== !old) {
         this.focused.emit(!!range);
       }
-    });
+    };
+    quill.on('selection-change', onSelection);
+    // Quill reports the blur when the block is removed
+    this.destroyRef.onDestroy(() => quill.off('selection-change', onSelection));
     quill.root.addEventListener('click', event => {
       const link = (event.target as HTMLElement).closest<HTMLElement>(
         'a[data-note-link]'
@@ -170,21 +176,19 @@ export class RichText {
     });
   }
 
-  private read(): string {
-    const html = this.quill?.root.innerHTML ?? '';
-    return html === EMPTY_HTML ? '' : html;
-  }
-
-  /** Applies external HTML (initial value, undo) without echoing it back. */
+  /**
+   * Applies external HTML, e.g. on undo, without echoing it and keeps the
+   * caret. A `value` binding would move the caret, and it would miss an undo
+   * back to the last bound value that happens before change detection runs.
+   */
   private apply(html: string) {
     const quill = this.quill;
-    if (!quill || html === this.lastHtml || html === this.read()) {
-      this.lastHtml = html;
+    if (!quill || html === this.lastHtml) {
       return;
     }
+    this.lastHtml = html;
     const selection = quill.hasFocus() ? quill.getSelection() : null;
     quill.setContents(quill.clipboard.convert({ html }), 'silent');
-    this.lastHtml = this.read();
     if (selection) {
       quill.setSelection(
         Math.min(selection.index, quill.getLength() - 1),
@@ -262,7 +266,7 @@ export class RichText {
         key: 'Backspace',
         collapsed: true,
         handler: (range: Range) => {
-          if (range.index === 0 && this.read() === '') {
+          if (range.index === 0 && this.quill?.root.innerHTML === EMPTY_HTML) {
             this.removeEmpty.emit();
             return false;
           }
