@@ -16,10 +16,12 @@ jobs:
       actions: write
     steps:
       # PR caches are scoped to refs/pull/<number>/merge and can never be
-      # restored by another branch once the PR is closed
-      - name: Delete caches of ${{ github.ref }}
+      # restored by another branch once the PR is closed. Do not use
+      # github.ref, for a merged PR it is the base branch (e.g. develop) and
+      # would wipe the caches every later run restores from.
+      - name: Delete caches of PR #${{ github.event.pull_request.number }}
         run: gh cache delete --all --ref "$REF" --succeed-on-no-caches
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          REF: ${{ github.ref }}
+          REF: refs/pull/${{ github.event.pull_request.number }}/merge
