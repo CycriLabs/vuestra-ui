@@ -1,13 +1,15 @@
 import { Component, computed, input } from '@angular/core';
-import { Badge } from '@eam-js/components/badge';
+import { Tag } from '@eam-js/components/tag';
 import { AccountDto } from '@eam-js/finances/api';
 import { AccountStatusPipe } from './account-status.pipe';
 
 @Component({
   selector: 'account-status',
-  imports: [Badge, AccountStatusPipe],
+  imports: [Tag, AccountStatusPipe],
   template: `
-    <eamx-badge [label]="account().status | accountStatus" [type]="type()" />
+    <eamx-tag [variant]="type()">{{
+      account().status | accountStatus
+    }}</eamx-tag>
   `,
 })
 export class AccountStatus {

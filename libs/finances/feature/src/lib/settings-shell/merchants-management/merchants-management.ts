@@ -93,7 +93,7 @@ import { MerchantsStore } from './merchants.store';
           <eamx-card-content>
             @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
               <div class="flex items-center justify-between">
-                <eamx-skeleton height="26px" type="eamx-badge" width="200px" />
+                <eamx-skeleton height="26px" type="eamx-tag" width="200px" />
                 <eamx-skeleton size="40px" type="circle" />
               </div>
 

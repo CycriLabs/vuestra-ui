@@ -1,9 +1,9 @@
 import { Component, computed, input } from '@angular/core';
-import { Badge, BadgeType } from '@eam-js/components/badge';
+import { Tag, TagVariant } from '@eam-js/components/tag';
 import { translate } from '@eam-js/core/i18n';
 import { ProjectState, ProjectStateMapping } from '@eam-js/projects/api';
 
-const COLOR_MAPPING: Record<ProjectState, BadgeType> = {
+const COLOR_MAPPING: Record<ProjectState, TagVariant> = {
   ACTIVE: 'success',
   INACTIVE: 'warning',
   ARCHIVED: 'secondary',
@@ -12,8 +12,8 @@ const COLOR_MAPPING: Record<ProjectState, BadgeType> = {
 
 @Component({
   selector: 'project-status-tag',
-  imports: [Badge],
-  template: `<eamx-badge [label]="label()" [type]="type()" />`,
+  imports: [Tag],
+  template: `<eamx-tag [variant]="type()">{{ label() }}</eamx-tag>`,
 })
 export class ProjectStatusTag {
   readonly state = input.required<ProjectState>();

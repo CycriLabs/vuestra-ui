@@ -1,5 +1,5 @@
 import { Component, computed, input, output, signal } from '@angular/core';
-import { Badge } from '@eam-js/components/badge';
+import { Tag } from '@eam-js/components/tag';
 import { ClickOutside } from '@eam-js/components/click-outside';
 import {
   WorkflowDto,
@@ -15,7 +15,7 @@ export interface IssueStateTransitionOption {
 
 @Component({
   selector: 'issue-state-picker',
-  imports: [ClickOutside, Badge],
+  imports: [ClickOutside, Tag],
   template: `
     <div class="relative inline-block">
       <button
@@ -30,7 +30,7 @@ export interface IssueStateTransitionOption {
         (keydown.enter)="onSelectMode()"
         (keydown.space)="onSelectMode(); $event.preventDefault()"
       >
-        <eamx-badge [color]="state()?.color" [label]="state()?.name ?? '-'" />
+        <eamx-tag [color]="state()?.color">{{ state()?.name ?? '-' }}</eamx-tag>
       </button>
 
       @if (selectMode()) {
@@ -61,10 +61,9 @@ export interface IssueStateTransitionOption {
                   <span class="text-sm">{{ option.transition.name }}</span>
                 }
                 @if (option.toState) {
-                  <eamx-badge
-                    [color]="option.toState.color"
-                    [label]="option.toState.name"
-                  />
+                  <eamx-tag [color]="option.toState.color">{{
+                    option.toState.name
+                  }}</eamx-tag>
                 }
               </button>
             }

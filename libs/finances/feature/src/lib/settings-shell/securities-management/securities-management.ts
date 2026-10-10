@@ -1,5 +1,5 @@
 import { Component, computed, inject, Injector } from '@angular/core';
-import { Badge } from '@eam-js/components/badge';
+import { Tag } from '@eam-js/components/tag';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { Dialog } from '@eam-js/components/dialog';
@@ -31,7 +31,7 @@ import {
   selector: 'securities-management',
   imports: [
     TranslocoDirective,
-    Badge,
+    Tag,
     Button,
     CardImports,
     Divider,
@@ -78,13 +78,13 @@ import {
                   </span>
                 </div>
                 @if (security.assetSubClass) {
-                  <eamx-badge
-                    [label]="t('asset-sub-classes.' + security.assetSubClass)"
-                  />
+                  <eamx-tag>{{
+                    t('asset-sub-classes.' + security.assetSubClass)
+                  }}</eamx-tag>
                 } @else if (security.assetClass) {
-                  <eamx-badge
-                    [label]="t('asset-classes.' + security.assetClass)"
-                  />
+                  <eamx-tag>{{
+                    t('asset-classes.' + security.assetClass)
+                  }}</eamx-tag>
                 }
 
                 <button

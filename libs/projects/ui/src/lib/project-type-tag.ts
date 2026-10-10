@@ -1,12 +1,12 @@
 import { Component, computed, input } from '@angular/core';
-import { Badge } from '@eam-js/components/badge';
+import { Tag } from '@eam-js/components/tag';
 import { translate } from '@eam-js/core/i18n';
 import { ProjectType, ProjectTypeMapping } from '@eam-js/projects/api';
 
 @Component({
   selector: 'project-type-tag',
-  imports: [Badge],
-  template: `<eamx-badge type="primary" [label]="label()" />`,
+  imports: [Tag],
+  template: `<eamx-tag variant="primary">{{ label() }}</eamx-tag>`,
 })
 export class ProjectTypeTag {
   readonly type = input.required<ProjectType>();

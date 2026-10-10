@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { createPayload, ProcessRequestDto } from '@eam-js/backend/api';
-import { Badge } from '@eam-js/components/badge';
+import { Tag } from '@eam-js/components/tag';
 import { Button } from '@eam-js/components/button';
 import {
   DIALOG_DATA,
@@ -40,7 +40,7 @@ export interface CreateCategoryDialogData {
   imports: [
     TranslocoDirective,
     FormField,
-    Badge,
+    Tag,
     Button,
     DialogImports,
     FormFieldImports,
@@ -71,12 +71,12 @@ export interface CreateCategoryDialogData {
             </eamx-notification-box>
           }
 
-          <eamx-badge
+          <eamx-tag
             class="text-center"
             [color]="model().color"
-            [label]="translations()[model().name] || model().name"
             [prependIcon]="model().icon"
-          />
+            >{{ translations()[model().name] || model().name }}</eamx-tag
+          >
 
           @if (parent) {
             <span class="eamx-text-muted-xs">
