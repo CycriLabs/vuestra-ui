@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, Injector } from '@angular/core';
-import { Badge } from '@eam-js/components/badge';
+import { Tag } from '@eam-js/components/tag';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
@@ -32,7 +32,7 @@ import { RulesStore } from './rules.store';
   imports: [
     DatePipe,
     TranslocoDirective,
-    Badge,
+    Tag,
     Button,
     CardImports,
     Divider,
@@ -79,13 +79,11 @@ import { RulesStore } from './rules.store';
                   <span class="flex items-center gap-2">
                     <span class="font-medium">{{ entry.rule.name }}</span>
                     @if (entry.rule.effectiveDate) {
-                      <eamx-badge
-                        [label]="
-                          t('sec-rules.effective-from', {
-                            date: entry.rule.effectiveDate | date: 'mediumDate',
-                          })
-                        "
-                      />
+                      <eamx-tag>{{
+                        t('sec-rules.effective-from', {
+                          date: entry.rule.effectiveDate | date: 'mediumDate',
+                        })
+                      }}</eamx-tag>
                     }
                   </span>
                   <span class="eamx-text-sm">

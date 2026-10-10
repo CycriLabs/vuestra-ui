@@ -10,7 +10,7 @@ import {
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { createPayload } from '@eam-js/backend/api';
-import { Badge } from '@eam-js/components/badge';
+import { Tag } from '@eam-js/components/tag';
 import { Button } from '@eam-js/components/button';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { FormFieldImports } from '@eam-js/components/form-field';
@@ -44,7 +44,7 @@ import { TransactionTags } from './transaction-tags';
     CurrencyPipe,
     TranslocoDirective,
     MatDatepickerModule,
-    Badge,
+    Tag,
     Button,
     DateTimeDisplayComponent,
     FormFieldImports,
@@ -95,10 +95,9 @@ import { TransactionTags } from './transaction-tags';
             </button>
           }
 
-          <eamx-badge
-            [color]="transaction().status | transactionStatus: true"
-            [label]="transaction().status | transactionStatus"
-          />
+          <eamx-tag [color]="transaction().status | transactionStatus: true">{{
+            transaction().status | transactionStatus
+          }}</eamx-tag>
         </div>
 
         <eamx-tab-group stretchTabs="true" [(selectedTab)]="selectedTab">

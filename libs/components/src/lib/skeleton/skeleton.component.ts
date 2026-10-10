@@ -7,7 +7,7 @@ export type SkeletonTypes =
   | 'circle'
   | 'icon'
   | 'eamx-btn'
-  | 'eamx-badge'
+  | 'eamx-tag'
   | 'eamx-chip'
   | 'eamx-toolbar'
   | 'eamx-checkbox'

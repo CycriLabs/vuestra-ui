@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
-import { Badge } from '@eam-js/components/badge';
+import { Tag } from '@eam-js/components/tag';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -18,7 +18,7 @@ const KIND_ICONS: Record<ValuationKind, string> = {
  */
 @Component({
   selector: 'valuation-list',
-  imports: [CurrencyPipe, DatePipe, Badge, Button, Icon, TranslocoDirective],
+  imports: [CurrencyPipe, DatePipe, Tag, Button, Icon, TranslocoDirective],
   template: `
     <ul *transloco="let t; prefix: 'finances.sec-valuations'" class="divide-y">
       @for (entry of entries(); track entry.valuation.id) {
@@ -30,7 +30,7 @@ const KIND_ICONS: Record<ValuationKind, string> = {
               <span class="font-medium">
                 {{ entry.valuation.date | date: 'mediumDate' }}
               </span>
-              <eamx-badge [label]="t('kinds.' + entry.valuation.kind)" />
+              <eamx-tag>{{ t('kinds.' + entry.valuation.kind) }}</eamx-tag>
             </span>
             @if (entry.valuation.name || entry.valuation.notes) {
               <span class="eamx-text-muted-xs truncate">

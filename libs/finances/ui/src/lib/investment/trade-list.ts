@@ -1,6 +1,6 @@
 import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
-import { Badge } from '@eam-js/components/badge';
+import { Tag } from '@eam-js/components/tag';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -19,7 +19,7 @@ const TYPE_ICONS: Record<TradeType, string> = {
     CurrencyPipe,
     DatePipe,
     DecimalPipe,
-    Badge,
+    Tag,
     Button,
     Icon,
     TranslocoDirective,
@@ -33,7 +33,7 @@ const TYPE_ICONS: Record<TradeType, string> = {
           <div class="flex min-w-0 grow flex-col">
             <span class="eamx-text-sm flex items-center gap-2">
               <span class="font-medium">{{ entry.trade.ticker }}</span>
-              <eamx-badge [label]="t('types.' + entry.trade.type)" />
+              <eamx-tag>{{ t('types.' + entry.trade.type) }}</eamx-tag>
             </span>
             <span class="eamx-text-muted-xs truncate">
               {{ entry.trade.date | date: 'mediumDate' }} ·

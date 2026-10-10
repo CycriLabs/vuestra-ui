@@ -63,4 +63,26 @@ describe('Tag', () => {
     expect(link.classList).toContain('cursor-pointer');
     expect(tag().classList).not.toContain('cursor-pointer');
   });
+
+  it('should apply a variant, outline and icons', async () => {
+    const fixture = TestBed.createComponent(Tag);
+    fixture.componentRef.setInput('variant', 'success');
+    fixture.componentRef.setInput('outline', true);
+    fixture.componentRef.setInput('prependIcon', 'check');
+    await fixture.whenStable();
+    const el: HTMLElement = fixture.nativeElement;
+
+    expect(el.classList).toContain('bg-success-container');
+    expect(el.classList).toContain('border');
+    expect(el.textContent?.trim()).toBe('check');
+  });
+
+  it('should prefer a custom color over the variant', async () => {
+    const fixture = TestBed.createComponent(Tag);
+    fixture.componentRef.setInput('color', 'rgb(255, 0, 0)');
+    await fixture.whenStable();
+    const el: HTMLElement = fixture.nativeElement;
+
+    expect(el.style.color).toBe('rgb(255, 0, 0)');
+  });
 });

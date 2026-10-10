@@ -1,17 +1,15 @@
 import { Component, computed, input } from '@angular/core';
-import { Badge } from '@eam-js/components/badge';
+import { Tag } from '@eam-js/components/tag';
 import { translateObjectSignal } from '@eam-js/core/i18n';
 import { CategoryDto } from '@eam-js/finances/api';
 
 @Component({
   selector: 'transaction-category',
-  imports: [Badge],
+  imports: [Tag],
   template: `
-    <eamx-badge
-      [color]="color()"
-      [label]="translatedLabel()"
-      [prependIcon]="icon()"
-    />
+    <eamx-tag [color]="color()" [prependIcon]="icon()">{{
+      translatedLabel()
+    }}</eamx-tag>
   `,
 })
 export class TransactionCategory {

@@ -1,10 +1,10 @@
 import { Component, computed, input, output, signal } from '@angular/core';
-import { Badge, BadgeType } from '@eam-js/components/badge';
+import { Tag, TagVariant } from '@eam-js/components/tag';
 import { ClickOutside } from '@eam-js/components/click-outside';
 import { translate } from '@eam-js/core/i18n';
 import { IssuePriority, IssuePriorityMapping } from '@eam-js/projects/api';
 
-const BADGE_TYPE_MAP: Record<IssuePriority, BadgeType> = {
+const TAG_VARIANT_MAP: Record<IssuePriority, TagVariant> = {
   URGENT: 'error',
   HIGH: 'warning',
   NORMAL: 'primary',
@@ -13,11 +13,11 @@ const BADGE_TYPE_MAP: Record<IssuePriority, BadgeType> = {
 
 const PRIORITY_OPTIONS: IssuePriority[] = ['URGENT', 'HIGH', 'NORMAL', 'LOW'];
 
-const DEFAULT_BADGE_TYPE: BadgeType = 'default';
+const DEFAULT_TAG_VARIANT: TagVariant = 'default';
 
 @Component({
   selector: 'issue-priority-picker',
-  imports: [ClickOutside, Badge],
+  imports: [ClickOutside, Tag],
   template: `
     <div class="relative inline-block">
       <button
@@ -31,7 +31,7 @@ const DEFAULT_BADGE_TYPE: BadgeType = 'default';
         (keydown.enter)="onSelectMode()"
         (keydown.space)="onSelectMode(); $event.preventDefault()"
       >
-        <eamx-badge [label]="label()" [type]="type()" />
+        <eamx-tag [variant]="type()">{{ label() }}</eamx-tag>
       </button>
 
       @if (selectMode()) {
@@ -57,11 +57,11 @@ const DEFAULT_BADGE_TYPE: BadgeType = 'default';
                   onSelect(priorityOption); $event.preventDefault()
                 "
               >
-                <eamx-badge
-                  class="block w-full"
-                  [label]="getPriorityLabel(priorityOption)"
-                  [type]="getPriorityType(priorityOption)"
-                />
+                <eamx-tag
+                  class="w-full"
+                  [variant]="getPriorityType(priorityOption)"
+                  >{{ getPriorityLabel(priorityOption) }}</eamx-tag
+                >
               </button>
             }
           </div>
@@ -83,7 +83,7 @@ export class IssuePriorityPicker {
   );
 
   protected readonly type = computed(
-    () => BADGE_TYPE_MAP[this.priority()] || DEFAULT_BADGE_TYPE
+    () => TAG_VARIANT_MAP[this.priority()] || DEFAULT_TAG_VARIANT
   );
 
   onSelectMode() {
@@ -99,7 +99,7 @@ export class IssuePriorityPicker {
     return translate(IssuePriorityMapping[priority]);
   }
 
-  protected getPriorityType(priority: IssuePriority): BadgeType {
-    return BADGE_TYPE_MAP[priority] || DEFAULT_BADGE_TYPE;
+  protected getPriorityType(priority: IssuePriority): TagVariant {
+    return TAG_VARIANT_MAP[priority] || DEFAULT_TAG_VARIANT;
   }
 }
