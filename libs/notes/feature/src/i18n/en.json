@@ -13,7 +13,6 @@
     "tag": "Tag"
   },
   "sidebar": {
-    "search": "Search or jump to…",
     "collapse": "Hide sidebar",
     "expand": "Show sidebar",
     "new": "New",
@@ -123,19 +122,9 @@
     "none": "No notes match.",
     "hint": "Type to search everything, or pick a filter."
   },
-  "switcher": {
-    "placeholder": "Jump to a note or create one…",
-    "recent": "Recent",
-    "title": "Titles",
-    "content": "Content",
-    "create": "Create \"{{title}}\"",
-    "all-results": "Search everything for \"{{query}}\"",
-    "empty": "No notes yet."
-  },
   "shortcuts": {
     "title": "Keyboard shortcuts",
     "navigate": "Navigate",
-    "switcher": "Jump to note",
     "search": "Search",
     "home": "Home",
     "sidebar": "Toggle sidebar",

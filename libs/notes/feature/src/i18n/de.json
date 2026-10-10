@@ -13,7 +13,6 @@
     "tag": "Schlagwort"
   },
   "sidebar": {
-    "search": "Suchen oder springen…",
     "collapse": "Seitenleiste ausblenden",
     "expand": "Seitenleiste einblenden",
     "new": "Neu",
@@ -123,19 +122,9 @@
     "none": "Keine passenden Notizen.",
     "hint": "Tippen Sie, um alles zu durchsuchen, oder wählen Sie einen Filter."
   },
-  "switcher": {
-    "placeholder": "Zu einer Notiz springen oder eine erstellen…",
-    "recent": "Zuletzt",
-    "title": "Titel",
-    "content": "Inhalt",
-    "create": "„{{title}}“ erstellen",
-    "all-results": "Alles nach „{{query}}“ durchsuchen",
-    "empty": "Noch keine Notizen."
-  },
   "shortcuts": {
     "title": "Tastenkürzel",
     "navigate": "Navigieren",
-    "switcher": "Zu Notiz springen",
     "search": "Suchen",
     "home": "Start",
     "sidebar": "Seitenleiste umschalten",

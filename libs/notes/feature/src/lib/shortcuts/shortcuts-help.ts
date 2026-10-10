@@ -12,7 +12,6 @@ const GROUPS: { key: string; shortcuts: Shortcut[] }[] = [
   {
     key: 'shortcuts.navigate',
     shortcuts: [
-      { keys: ['Ctrl', 'P'], key: 'shortcuts.switcher' },
       { keys: ['/'], key: 'shortcuts.search' },
       { keys: ['Ctrl', 'Shift', 'F'], key: 'shortcuts.search' },
       { keys: ['G'], key: 'shortcuts.home' },

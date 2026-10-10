@@ -49,11 +49,6 @@ export class NotesShell {
     const key = event.key.toLowerCase();
 
     // shortcuts that also work while typing
-    if (mod && !event.shiftKey && (key === 'p' || key === 'o')) {
-      event.preventDefault();
-      this.actions.openSwitcher();
-      return;
-    }
     if (mod && event.shiftKey && key === 'f') {
       event.preventDefault();
       this.router.navigate(['/notes/search']);

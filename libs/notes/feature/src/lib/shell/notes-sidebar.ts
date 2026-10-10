@@ -17,10 +17,11 @@ import { NAV_STYLES } from './nav-styles';
 import { NotebookTree } from './notebook-tree';
 
 const VIEWS = [
-  { view: '', icon: 'home', key: 'views.home', exact: true },
-  { view: 'inbox', icon: 'inbox', key: 'views.inbox', exact: false },
-  { view: 'scratch', icon: 'timer', key: 'views.scratch', exact: false },
-  { view: 'all', icon: 'notes', key: 'views.all', exact: false },
+  { link: '/notes', icon: 'home', key: 'views.home', exact: true },
+  { link: '/notes/search', icon: 'search', key: 'search.title', exact: false },
+  { link: '/notes/inbox', icon: 'inbox', key: 'views.inbox', exact: false },
+  { link: '/notes/scratch', icon: 'timer', key: 'views.scratch', exact: false },
+  { link: '/notes/all', icon: 'notes', key: 'views.all', exact: false },
 ];
 
 const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
@@ -46,17 +47,7 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
       <div class="flex items-center gap-1 px-3 pt-3 pb-2">
-        <button
-          class="hover:bg-muted text-on-muted flex h-9 min-w-0 grow items-center gap-2 rounded-md border px-2 text-left text-sm"
-          type="button"
-          (click)="actions.openSwitcher()"
-        >
-          <eamx-icon size="s">search</eamx-icon>
-          <span class="grow truncate">{{ t('sidebar.search') }}</span>
-          <eamx-kbd class="shrink-0 whitespace-nowrap" size="xs"
-            >Ctrl P</eamx-kbd
-          >
-        </button>
+        <span class="grow"></span>
         <button
           eamxButton
           size="icon"
@@ -118,11 +109,11 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
 
       <nav class="flex min-h-0 grow flex-col gap-4 overflow-y-auto px-2 pb-4">
         <div class="flex flex-col">
-          @for (item of views; track item.view) {
+          @for (item of views; track item.link) {
             <a
               class="notes-nav-link"
               routerLinkActive="notes-nav-link-active"
-              [routerLink]="['/notes', item.view]"
+              [routerLink]="item.link"
               [routerLinkActiveOptions]="{ exact: item.exact }"
             >
               <eamx-icon size="s">{{ item.icon }}</eamx-icon>

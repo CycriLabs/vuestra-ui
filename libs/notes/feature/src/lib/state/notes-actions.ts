@@ -190,18 +190,6 @@ export class NotesActions {
     return ref;
   }
 
-  async openSwitcher(initialQuery = '') {
-    const { NoteSwitcher } = await import('../switcher/note-switcher');
-    this.dialog.open(NoteSwitcher, {
-      data: { query: initialQuery },
-      injector: this.injector,
-      width: '640px',
-      maxWidth: '96vw',
-      disableClose: false,
-      autoFocus: 'first-tabbable',
-    });
-  }
-
   async openCapture() {
     const { QuickCapture } = await import('../capture/quick-capture');
     this.dialog.open(QuickCapture, {
