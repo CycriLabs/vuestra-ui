@@ -1,0 +1,66 @@
+import { Component, signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { Tag } from './tag';
+
+@Component({
+  imports: [Tag],
+  template: `
+    <eamx-tag
+      [removable]="removable()"
+      [selected]="selected()"
+      (removed)="removed = removed + 1"
+      >#idea</eamx-tag
+    >
+    <a eamx-tag href="#">#link</a>
+  `,
+})
+class Host {
+  readonly removable = signal(false);
+  readonly selected = signal(false);
+  removed = 0;
+}
+
+describe('Tag', () => {
+  async function create() {
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const tag = (): HTMLElement =>
+      fixture.nativeElement.querySelector('eamx-tag');
+    return { fixture, host: fixture.componentInstance, tag };
+  }
+
+  it('should show the content without a remove button', async () => {
+    const { tag } = await create();
+
+    expect(tag().textContent?.trim()).toBe('#idea');
+    expect(tag().querySelector('button')).toBeNull();
+  });
+
+  it('should emit removed from the remove button', async () => {
+    const { fixture, host, tag } = await create();
+    host.removable.set(true);
+    await fixture.whenStable();
+
+    tag().querySelector('button')?.click();
+
+    expect(host.removed).toBe(1);
+  });
+
+  it('should highlight a selected tag', async () => {
+    const { fixture, host, tag } = await create();
+    expect(tag().classList).toContain('bg-muted');
+
+    host.selected.set(true);
+    await fixture.whenStable();
+
+    expect(tag().classList).toContain('bg-primary-subtle');
+  });
+
+  it('should be interactive on links only', async () => {
+    const { fixture, tag } = await create();
+    const link: HTMLElement = fixture.nativeElement.querySelector('a');
+
+    expect(link.classList).toContain('cursor-pointer');
+    expect(tag().classList).not.toContain('cursor-pointer');
+  });
+});
