@@ -10,6 +10,10 @@ jobs:
   cleanup:
     name: Cleanup
     runs-on: ubuntu-latest
+    permissions:
+      # required to delete caches
+      actions: write
+      contents: read
     steps:
       - name: Check out code
         uses: actions/checkout@v6

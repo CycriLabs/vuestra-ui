@@ -13,6 +13,8 @@ jobs:
   lint-and-test:
     name: Lint & Test affected
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout [${{ github.head_ref || github.ref_name }}]
         uses: actions/checkout@v6
