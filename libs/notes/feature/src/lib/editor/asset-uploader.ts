@@ -52,7 +52,7 @@ export class AssetUploader {
 
   /** Object URL of an asset (cached for the session). */
   url(assetId: string): Promise<string> {
-    return this.queryClient.fetchQuery(this.repository.assetUrl(assetId));
+    return this.queryClient.query(this.repository.assetUrl(assetId));
   }
 
   bytes(assetId: string): Promise<Uint8Array> {
