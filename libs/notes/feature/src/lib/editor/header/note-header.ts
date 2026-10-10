@@ -4,6 +4,7 @@ import { Icon } from '@eam-js/components/icon';
 import { Tooltip } from '@eam-js/components/tooltip';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { NoteActionsMenu } from '../../actions/note-actions-menu';
+import { NoteExportMenu } from '../../export/note-export-menu';
 import { typeIcon } from '../../model/note-meta';
 import { injectNotebooks, notebookPath } from '../../state/inject-notebooks';
 import { NotesActions } from '../../state/notes-actions';
@@ -21,6 +22,7 @@ import { SaveStatus } from './save-status';
     Icon,
     Tooltip,
     NoteActionsMenu,
+    NoteExportMenu,
     NoteTitle,
     SaveStatus,
   ],
@@ -78,6 +80,7 @@ import { SaveStatus } from './save-status';
           >keep</eamx-icon
         >
       </button>
+      <note-export-menu />
       <button
         eamxButton
         size="icon-s"

@@ -103,6 +103,16 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
                 }}</span>
               </span>
             </button>
+            <eamx-menu-separator />
+            <button eamxMenuItem value="import" (click)="actions.openImport()">
+              <eamx-icon size="s">upload_file</eamx-icon>
+              <span class="flex flex-col">
+                <span>{{ t('type.import') }}</span>
+                <span class="eamx-text-muted-xs">{{
+                  t('type.import-hint')
+                }}</span>
+              </span>
+            </button>
           </ng-template>
         </eamx-menu>
       </div>

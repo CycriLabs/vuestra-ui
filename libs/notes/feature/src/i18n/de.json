@@ -262,6 +262,29 @@
     "missing": "Die PDF-Datei dieser Notiz fehlt. Wählen Sie sie erneut aus.",
     "page": "Seite"
   },
+  "export": {
+    "title": "Exportieren",
+    "md": "Markdown (.md)",
+    "html": "Webseite (.html)",
+    "print": "Drucken / als PDF speichern",
+    "txt": "Text (.txt)",
+    "json": "Notizdatei mit Anhängen (.json)",
+    "svg": "Vektorgrafik (.svg)",
+    "png": "Bild (.png)",
+    "pdf-annotated": "PDF mit Annotationen",
+    "pdf-original": "Original-PDF",
+    "failed": "Der Export ist fehlgeschlagen."
+  },
+  "import": {
+    "title": "Importieren",
+    "hint": "PDFs werden zu annotierbaren PDF-Notizen, Markdown, Text und HTML zu Seiten, hier exportierte JSON-Dateien werden wiederhergestellt.",
+    "done": "{{count}} Notizen importiert.",
+    "failed": "Nicht importiert: {{files}}",
+    "backup-hint": "Alle Notizen und Notizbücher als JSON-Datei herunterladen (ohne Anhänge).",
+    "backup": "Sicherung herunterladen",
+    "close": "Schließen",
+    "import": "{{count}} Dateien importieren"
+  },
   "upload": {
     "too-large": "„{{name}}“ ist größer als 100 MB.",
     "failed": "„{{name}}“ konnte nicht hochgeladen werden."

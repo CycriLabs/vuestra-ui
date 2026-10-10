@@ -70,6 +70,15 @@ const CREATE: { type: NoteType; key: string; shortcut: string }[] = [
             }
           </button>
         }
+        <button
+          eamxButton
+          size="sm"
+          variant="outline"
+          (click)="actions.openImport()"
+        >
+          <eamx-icon size="s">upload_file</eamx-icon>
+          {{ t('type.import') }}
+        </button>
       </div>
 
       @if (recentQuery.isPending()) {

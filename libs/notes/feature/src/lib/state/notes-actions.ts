@@ -209,4 +209,14 @@ export class NotesActions {
       disableClose: false,
     });
   }
+
+  async openImport() {
+    const { ImportDialog } = await import('../import/import-dialog');
+    this.dialog.open(ImportDialog, {
+      injector: this.injector,
+      width: '560px',
+      maxWidth: '96vw',
+      disableClose: false,
+    });
+  }
 }

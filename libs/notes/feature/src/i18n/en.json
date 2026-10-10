@@ -262,6 +262,29 @@
     "missing": "The PDF file of this note is missing. Choose it again to continue.",
     "page": "Page"
   },
+  "export": {
+    "title": "Export",
+    "md": "Markdown (.md)",
+    "html": "Web page (.html)",
+    "print": "Print / save as PDF",
+    "txt": "Plain text (.txt)",
+    "json": "Note file with attachments (.json)",
+    "svg": "Vector image (.svg)",
+    "png": "Image (.png)",
+    "pdf-annotated": "PDF with annotations",
+    "pdf-original": "Original PDF",
+    "failed": "The export failed."
+  },
+  "import": {
+    "title": "Import",
+    "hint": "PDFs become annotatable PDF notes; Markdown, text and HTML become pages; JSON files exported from here are restored.",
+    "done": "{{count}} notes imported.",
+    "failed": "Could not import: {{files}}",
+    "backup-hint": "Download all notes and notebooks as one JSON file (without attached files).",
+    "backup": "Download backup",
+    "close": "Close",
+    "import": "Import {{count}} files"
+  },
   "upload": {
     "too-large": "\"{{name}}\" is larger than 100 MB.",
     "failed": "\"{{name}}\" could not be uploaded."
