@@ -54,7 +54,7 @@ import { PdfTextNote } from './pdf-types';
   `,
   host: {
     class:
-      'absolute block rounded-sm shadow-md ring-1 ring-black/10 focus-within:ring-2 focus-within:ring-amber-500',
+      'absolute block rounded-sm text-neutral-900 shadow-md ring-1 ring-black/10 focus-within:ring-2 focus-within:ring-amber-500',
     '[style.left.px]': 'left()',
     '[style.top.px]': 'top()',
     '[style.width.px]': 'note().w * scale()',

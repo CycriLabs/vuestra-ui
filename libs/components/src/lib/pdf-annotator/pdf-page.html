@@ -20,7 +20,7 @@
   @for (highlight of page().highlights; track highlight.id) { @if
   (highlight.comment) {
   <span
-    class="bg-card pointer-events-none absolute z-10 flex size-4 items-center justify-center rounded-full shadow ring-1 ring-black/10"
+    class="pointer-events-none absolute z-10 flex size-4 items-center justify-center rounded-full bg-white shadow ring-1 ring-black/10"
     [style]="commentMarker(highlight)"
     [title]="highlight.comment"
   >
