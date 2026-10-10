@@ -1,4 +1,19 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { ActiveDescendantKeyManager, Highlightable } from '@angular/cdk/a11y';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  Directive,
+  effect,
+  ElementRef,
+  inject,
+  Injector,
+  input,
+  signal,
+  untracked,
+  viewChildren,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AutofocusDirective } from '@eam-js/components/autofocus';
 import {
   DIALOG_DATA,
@@ -24,30 +39,77 @@ interface Option {
   color: string | null;
 }
 
+/** An option of the picker, highlighted by the key manager. */
+@Directive({
+  selector: '[notebookOption]',
+  host: {
+    '[attr.id]': "'notebook-option-' + (option().id ?? 'inbox')",
+    '[class.bg-muted]': 'active()',
+  },
+  exportAs: 'notebookOption',
+})
+export class NotebookOption implements Highlightable {
+  readonly option = input.required<Option>({ alias: 'notebookOption' });
+
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  readonly active = signal(false);
+
+  setActiveStyles() {
+    this.active.set(true);
+  }
+
+  setInactiveStyles() {
+    this.active.set(false);
+  }
+
+  getLabel() {
+    return this.option().label;
+  }
+
+  scrollIntoView() {
+    this.host.nativeElement.scrollIntoView({ block: 'nearest' });
+  }
+}
+
 @Component({
   selector: 'notebook-picker',
-  imports: [TranslocoDirective, AutofocusDirective, DialogImports, Icon, Input],
+  imports: [
+    TranslocoDirective,
+    AutofocusDirective,
+    DialogImports,
+    Icon,
+    Input,
+    NotebookOption,
+  ],
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
       <h2 eamx-dialog-title icon="drive_file_move">{{ t('move.title') }}</h2>
       <div class="flex flex-col gap-2" eamx-dialog-content>
         <input
+          aria-controls="notebook-options"
           eamxAutofocus
           eamxInput
+          [attr.aria-activedescendant]="activeId()"
           [attr.aria-label]="t('move.filter')"
           [placeholder]="t('move.filter')"
           [value]="query()"
           (input)="onInput($any($event.target).value)"
           (keydown)="onKeydown($event)"
         />
-        <div class="flex max-h-80 flex-col overflow-y-auto" role="listbox">
+        <div
+          class="flex max-h-80 flex-col overflow-y-auto"
+          id="notebook-options"
+          role="listbox"
+        >
           @for (option of options(); track option.id) {
             <button
+              #item="notebookOption"
               class="hover:bg-muted flex items-center gap-2 rounded-md px-2 py-2 text-left text-sm"
               role="option"
+              tabindex="-1"
               type="button"
-              [attr.aria-selected]="$index === active()"
-              [class.bg-muted]="$index === active()"
+              [attr.aria-selected]="item.active()"
+              [notebookOption]="option"
               (click)="choose(option)"
             >
               @if (option.id) {
@@ -77,8 +139,10 @@ export class NotebookPicker {
     inject<DialogRef<NotebookPickerResult>>(DialogRef);
   private readonly notebooks = injectNotebooks();
 
+  private readonly injector = inject(Injector);
+
   protected readonly query = signal('');
-  protected readonly active = signal(0);
+  protected readonly activeId = signal<string | null>(null);
 
   protected readonly options = computed<Option[]>(() => {
     const byId = this.notebooks.byId();
@@ -102,19 +166,42 @@ export class NotebookPicker {
       .map(({ o }) => o);
   });
 
+  private readonly items = viewChildren(NotebookOption);
+  private readonly keyManager = new ActiveDescendantKeyManager(
+    this.items,
+    this.injector
+  ).withWrap();
+
+  constructor() {
+    this.keyManager.change.pipe(takeUntilDestroyed()).subscribe(() => {
+      const item = this.keyManager.activeItem;
+      this.activeId.set(
+        item ? `notebook-option-${item.option().id ?? 'inbox'}` : null
+      );
+      item?.scrollIntoView();
+    });
+    // the first match is active, so Enter picks it right away
+    effect(() => {
+      this.items();
+      untracked(() =>
+        afterNextRender(() => this.keyManager.setFirstItemActive(), {
+          injector: this.injector,
+        })
+      );
+    });
+  }
+
   protected onInput(value: string) {
     this.query.set(value);
-    this.active.set(0);
   }
 
   protected onKeydown(event: KeyboardEvent) {
-    const count = this.options().length;
-    if (event.key === 'ArrowDown') {
-      this.active.update(i => (i + 1) % Math.max(count, 1));
-    } else if (event.key === 'ArrowUp') {
-      this.active.update(i => (i - 1 + count) % Math.max(count, 1));
-    } else if (event.key === 'Enter') {
-      const option = this.options()[this.active()];
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      this.keyManager.onKeydown(event);
+      return;
+    }
+    if (event.key === 'Enter') {
+      const option = this.keyManager.activeItem?.option();
       if (option) {
         this.choose(option);
       }
