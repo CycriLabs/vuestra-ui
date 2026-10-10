@@ -45,7 +45,8 @@
     "tooltip-issue-management": "Aufgabenverwaltung",
     "tooltip-ticket-management": "Ticketverwaltung",
     "tooltip-customer-management": "Kundenverwaltung",
-    "tooltip-list-customers": "Liste aller Kunden"
+    "tooltip-list-customers": "Liste aller Kunden",
+    "tooltip-notes": "Ihre Notizen, Notizbücher, PDFs und Recherchen"
   },
   "confirmationService": {
     "confirm": "Bestätigen",
@@ -168,5 +169,7 @@
     "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
     "parse": "Bitte geben Sie einen gültigen Wert ein.",
     "invalid": "Bitte geben Sie einen gültigen Wert ein."
-  }
+  },
+  "notes": "Notizen",
+  "notes-home": "Meine Notizen"
 }
