@@ -1,4 +1,3 @@
-import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@eam-js/components/dialog';
 import { DataRoutes } from '@eam-js/core/common';
 import { provideI18nFeatureScope } from '@eam-js/core/i18n';
 import { NotesShell } from './shell/notes-shell';
@@ -10,7 +9,6 @@ export const routes = [
     path: '',
     component: NotesShell,
     providers: [
-      DEFAULT_DIALOG_CONFIG_PROVIDER,
       NotesActions,
       CaptureService,
       provideI18nFeatureScope(
