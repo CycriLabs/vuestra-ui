@@ -42,12 +42,12 @@ jobs:
       - name: Install Dependencies
         run: npm i --prefer-offline --no-audit --force
 
-      # affected base defaults to origin/develop (see nx.json defaultBase)
+      # compare against the PR's target branch instead of nx.json's defaultBase (origin/develop)
       - name: Lint
-        run: npm run affected:lint
+        run: npm run affected:lint -- --base=origin/${{ github.base_ref }}
 
       - name: Test
-        run: npm run affected:test
+        run: npm run affected:test -- --base=origin/${{ github.base_ref }}
 
       - name: Build
-        run: npm run affected:build
+        run: npm run affected:build -- --base=origin/${{ github.base_ref }}
