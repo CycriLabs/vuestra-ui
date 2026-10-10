@@ -47,7 +47,6 @@ import {
   updateBlock,
 } from './page-blocks';
 import { PageEditorController } from './page-editor-controller';
-import { PAGE_EDITOR_TEMPLATE } from './page-editor.template';
 
 type InsertType = 'text' | 'ink' | 'image' | 'audio' | 'file' | 'link';
 
@@ -89,7 +88,7 @@ const TOOLS: InkTool[] = ['select', 'pen', 'highlighter', 'eraser'];
     ImageBlockView,
     NoteRefBlockView,
   ],
-  template: PAGE_EDITOR_TEMPLATE,
+  templateUrl: './page-editor.html',
   providers: [PageEditorController],
   host: {
     class: 'block',
