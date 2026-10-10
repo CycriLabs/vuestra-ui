@@ -1,6 +1,9 @@
 name: Frontend - Lint & Test Affected on Pull Request
 
-on: pull_request
+on:
+  pull_request:
+    # the defaults plus ready_for_review, so a draft is checked once it is marked ready
+    types: [opened, synchronize, reopened, ready_for_review]
 
 concurrency:
   group: lint-test-${{ github.head_ref || github.ref_name }}
@@ -9,6 +12,8 @@ concurrency:
 jobs:
   lint-and-test:
     name: Lint & Test affected
+    # drafts are work in progress, skip them to save runner minutes
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
