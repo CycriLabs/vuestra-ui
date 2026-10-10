@@ -42,7 +42,8 @@ export class NotesShell {
   }
 
   protected onKeydown(event: KeyboardEvent) {
-    if (event.defaultPrevented) {
+    // picking a datalist suggestion fires a keydown without a key
+    if (event.defaultPrevented || !event.key) {
       return;
     }
     const mod = event.ctrlKey || event.metaKey;

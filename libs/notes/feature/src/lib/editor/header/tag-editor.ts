@@ -31,7 +31,7 @@ import { NoteEditorStore } from '../note-editor-store';
         [placeholder]="store.tags().length ? '' : t('add')"
         [value]="draft()"
         (blur)="commit()"
-        (input)="onInput($any($event.target).value)"
+        (input)="onInput($event)"
         (keydown)="onKeydown($event)"
       />
       <datalist id="notes-tag-suggestions">
@@ -56,8 +56,19 @@ export class TagEditor {
       .filter(name => !current.has(name));
   });
 
-  protected onInput(value: string) {
-    if (/[,\s]$/.test(value)) {
+  protected onInput(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const value = input.value;
+    // a picked suggestion replaces the text; add it right away
+    if (
+      !(event instanceof InputEvent) ||
+      event.inputType === 'insertReplacementText'
+    ) {
+      this.draft.set(value);
+      this.commit();
+      // the draft may not change from Angular's view, so clear the field here
+      input.value = '';
+    } else if (/[,\s]$/.test(value)) {
       this.draft.set(value.slice(0, -1));
       this.commit();
     } else {
