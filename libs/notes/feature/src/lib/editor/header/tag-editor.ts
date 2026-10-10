@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Icon } from '@eam-js/components/icon';
+import { Tag } from '@eam-js/components/tag';
 import { injectQuery } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
@@ -10,25 +10,19 @@ import { NoteEditorStore } from '../note-editor-store';
 /** Inline tag chips; type and press Enter, comma or space to add. */
 @Component({
   selector: 'tag-editor',
-  imports: [RouterLink, TranslocoDirective, Icon],
+  imports: [RouterLink, TranslocoDirective, Tag],
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp.tags'">
       @for (tag of store.tags(); track tag) {
-        <span
-          class="bg-primary-subtle flex items-center gap-0.5 rounded-full py-0.5 pr-1 pl-2 text-xs"
+        <eamx-tag
+          removable
+          [removeLabel]="t('remove', { tag })"
+          (removed)="remove(tag)"
         >
           <a class="hover:underline" [routerLink]="['/notes/tag', tag]"
             >#{{ tag }}</a
           >
-          <button
-            class="hover:bg-background/60 flex rounded-full"
-            type="button"
-            [attr.aria-label]="t('remove', { tag })"
-            (click)="remove(tag)"
-          >
-            <eamx-icon size="xs">close</eamx-icon>
-          </button>
-        </span>
+        </eamx-tag>
       }
       <input
         class="placeholder:text-on-muted min-w-24 grow bg-transparent py-0.5 text-xs outline-none"
