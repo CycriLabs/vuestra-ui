@@ -43,8 +43,11 @@ jobs:
         env:
           NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GIT_AUTHOR_NAME: Marc Scheib
-          GIT_AUTHOR_EMAIL: marc.scheib@cycrilabs.com
+          # the account that owns GITHUB_TOKEN, so release commits are not attributed to a person
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: npm run release
 
       # semantic-release tags the release commit and leaves it checked out.
