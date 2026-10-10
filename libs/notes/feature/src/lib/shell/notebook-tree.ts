@@ -1,52 +1,35 @@
-import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { AutofocusDirective } from '@eam-js/components/autofocus';
 import { Button } from '@eam-js/components/button';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
 import { Tooltip } from '@eam-js/components/tooltip';
 import { injectMutation, injectQuery } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NotebookDto } from '@eam-js/notes/api';
 import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
-import { truthy } from '@eam-js/utilities/rxjs';
 import { NOTE_DRAG_TYPE } from '../model/drag';
+import {
+  NOTEBOOK_COLORS,
+  notebookTree,
+  visibleNodes,
+} from '../model/notebook-tree';
 import { NotesActions } from '../state/notes-actions';
 import { NAV_STYLES } from './nav-styles';
-
-export const NOTEBOOK_COLORS = [
-  '#64748b',
-  '#2563eb',
-  '#16a34a',
-  '#ca8a04',
-  '#ea580c',
-  '#dc2626',
-  '#db2777',
-  '#9333ea',
-];
-
-interface TreeNode {
-  notebook: NotebookDto;
-  depth: number;
-  hasChildren: boolean;
-}
+import { NotebookMenu } from './notebook-menu';
+import { NotebookNameInput } from './notebook-name-input';
 
 const EXPANDED_KEY = 'eam-notes.expanded-notebooks';
 
 @Component({
   selector: 'notebook-tree',
   imports: [
-    NgTemplateOutlet,
     RouterLink,
     RouterLinkActive,
     TranslocoDirective,
-    AutofocusDirective,
     Button,
     Icon,
-    MenuImports,
     Tooltip,
+    NotebookMenu,
+    NotebookNameInput,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
@@ -67,11 +50,11 @@ const EXPANDED_KEY = 'eam-notes.expanded-notebooks';
       @for (node of visible(); track node.notebook.id) {
         @let notebook = node.notebook;
         @if (renaming() === notebook.id) {
-          <ng-container
-            *ngTemplateOutlet="
-              nameInput;
-              context: { $implicit: notebook.name, depth: node.depth }
-            "
+          <notebook-name-input
+            [depth]="node.depth"
+            [value]="notebook.name"
+            (cancelled)="cancelName()"
+            (committed)="commitName($event)"
           />
         } @else {
           <a
@@ -104,81 +87,27 @@ const EXPANDED_KEY = 'eam-notes.expanded-notebooks';
             <span class="eamx-text-muted-xs group-hover:hidden">{{
               notebook.noteCount || ''
             }}</span>
-            <button
+            <notebook-menu
               class="hidden group-hover:flex"
-              eamxButton
-              size="icon-xs"
-              variant="none"
-              [attr.aria-label]="t('notebook.actions')"
-              [eamxMenuTrigger]="notebookMenu"
-              (click)="$event.preventDefault(); $event.stopPropagation()"
-            >
-              <eamx-icon size="s">more_horiz</eamx-icon>
-            </button>
+              [notebook]="notebook"
+              (createSub)="startCreate(notebook.id)"
+              (rename)="startRename(notebook.id)"
+            />
           </a>
-          <eamx-menu #notebookMenu="ngMenu">
-            <ng-template ngMenuContent>
-              <button
-                eamxMenuItem
-                value="new"
-                (click)="actions.create('PAGE', { notebookId: notebook.id })"
-              >
-                <eamx-icon size="s">note_add</eamx-icon>
-                {{ t('notebook.new-note') }}
-              </button>
-              <button
-                eamxMenuItem
-                value="sub"
-                (click)="startCreate(notebook.id)"
-              >
-                <eamx-icon size="s">create_new_folder</eamx-icon>
-                {{ t('notebook.create-sub') }}
-              </button>
-              <button
-                eamxMenuItem
-                value="rename"
-                (click)="startRename(notebook.id)"
-              >
-                <eamx-icon size="s">edit</eamx-icon>
-                {{ t('notebook.rename') }}
-              </button>
-              <div class="flex gap-1 px-2 py-1.5">
-                @for (color of colors; track color) {
-                  <button
-                    class="size-5 rounded-full"
-                    type="button"
-                    [attr.aria-label]="color"
-                    [style.background]="color"
-                    (click)="setColor(notebook, color)"
-                  ></button>
-                }
-              </div>
-              <eamx-menu-separator />
-              <button
-                eamxMenuItem
-                value="delete"
-                variant="destructive"
-                (click)="remove(notebook)"
-              >
-                <eamx-icon size="s">delete</eamx-icon>
-                {{ t('notebook.delete') }}
-              </button>
-            </ng-template>
-          </eamx-menu>
         }
         @if (creatingIn() === notebook.id && isExpanded(notebook.id)) {
-          <ng-container
-            *ngTemplateOutlet="
-              nameInput;
-              context: { $implicit: '', depth: node.depth + 1 }
-            "
+          <notebook-name-input
+            [depth]="node.depth + 1"
+            (cancelled)="cancelName()"
+            (committed)="commitName($event)"
           />
         }
       }
 
       @if (creatingIn() === root) {
-        <ng-container
-          *ngTemplateOutlet="nameInput; context: { $implicit: '', depth: 0 }"
+        <notebook-name-input
+          (cancelled)="cancelName()"
+          (committed)="commitName($event)"
         />
       } @else if (nodes().length === 0) {
         <button
@@ -190,29 +119,14 @@ const EXPANDED_KEY = 'eam-notes.expanded-notebooks';
           {{ t('notebook.first') }}
         </button>
       }
-
-      <ng-template #nameInput let-depth="depth" let-value>
-        <input
-          class="bg-background border-primary my-0.5 h-8 rounded-md border px-2 text-sm outline-none"
-          eamxAutofocus
-          [attr.aria-label]="t('notebook.name')"
-          [placeholder]="t('notebook.name')"
-          [style.margin-left.rem]="0.5 + depth * 0.9"
-          [value]="value"
-          (blur)="commitName($any($event.target).value)"
-          (keydown.enter)="$any($event.target).blur()"
-          (keydown.escape)="cancelName()"
-        />
-      </ng-template>
     </ng-container>
   `,
   styles: NAV_STYLES,
   host: { class: 'flex flex-col' },
 })
 export class NotebookTree {
-  protected readonly actions = inject(NotesActions);
+  private readonly actions = inject(NotesActions);
   private readonly repository = inject(NotesWorkspaceRepository);
-  private readonly confirmation = inject(ConfirmationService);
 
   protected readonly colors = NOTEBOOK_COLORS;
   protected readonly root = '__root__';
@@ -226,9 +140,6 @@ export class NotebookTree {
   private readonly updateMutation = injectMutation(() =>
     this.repository.updateNotebook()
   );
-  private readonly deleteMutation = injectMutation(() =>
-    this.repository.deleteNotebook()
-  );
 
   private readonly expanded = signal<Set<string>>(loadExpanded());
   /** Parent notebook ID (or {@link root}) while creating a notebook. */
@@ -236,50 +147,12 @@ export class NotebookTree {
   protected readonly renaming = signal<string | null>(null);
   protected readonly dropTarget = signal<string | null>(null);
 
-  protected readonly nodes = computed<TreeNode[]>(() => {
-    const notebooks = this.notebooksQuery.data()?.data ?? [];
-    const ids = new Set(notebooks.map(n => n.id));
-    const children = new Map<string | null, NotebookDto[]>();
-    for (const notebook of notebooks) {
-      // notebooks with a missing parent are shown at the top level
-      const parent =
-        notebook.parentId && ids.has(notebook.parentId)
-          ? notebook.parentId
-          : null;
-      children.set(parent, [...(children.get(parent) ?? []), notebook]);
-    }
-    const result: TreeNode[] = [];
-    const walk = (parent: string | null, depth: number) => {
-      const list = (children.get(parent) ?? []).sort(
-        (a, b) => a.orderIndex - b.orderIndex || a.name.localeCompare(b.name)
-      );
-      for (const notebook of list) {
-        result.push({
-          notebook,
-          depth,
-          hasChildren: children.has(notebook.id),
-        });
-        walk(notebook.id, depth + 1);
-      }
-    };
-    walk(null, 0);
-    return result;
-  });
-
-  protected readonly visible = computed(() => {
-    const expanded = this.expanded();
-    const byId = new Map(this.nodes().map(n => [n.notebook.id, n.notebook]));
-    return this.nodes().filter(({ notebook }) => {
-      let parent = notebook.parentId ? byId.get(notebook.parentId) : undefined;
-      while (parent) {
-        if (!expanded.has(parent.id)) {
-          return false;
-        }
-        parent = parent.parentId ? byId.get(parent.parentId) : undefined;
-      }
-      return true;
-    });
-  });
+  protected readonly nodes = computed(() =>
+    notebookTree(this.notebooksQuery.data()?.data ?? [])
+  );
+  protected readonly visible = computed(() =>
+    visibleNodes(this.nodes(), this.expanded())
+  );
 
   protected isExpanded(id: string) {
     return this.expanded().has(id);
@@ -327,21 +200,6 @@ export class NotebookTree {
     } else if (renaming) {
       this.updateMutation.mutate({ id: renaming, payload: { name } });
     }
-  }
-
-  protected setColor(notebook: NotebookDto, color: string) {
-    this.updateMutation.mutate({ id: notebook.id, payload: { color } });
-  }
-
-  protected remove(notebook: NotebookDto) {
-    this.confirmation
-      .open({
-        title: 'notesApp.notebook.delete',
-        message: 'notesApp.notebook.delete-message',
-        params: { name: notebook.name },
-      })
-      .pipe(truthy())
-      .subscribe(() => this.deleteMutation.mutate(notebook.id));
   }
 
   protected onDragOver(event: DragEvent, id: string) {
