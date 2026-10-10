@@ -47,7 +47,8 @@ export interface CanvasImageItem extends CanvasItemBase {
 /**
  * A card referencing something outside the canvas, e.g. another document. The
  * canvas shows the title resolved by its host and emits `openLink` on
- * activation.
+ * activation. Hosts add link cards with `InfiniteCanvas.insert`, e.g.
+ * after the user picked the target in a dialog.
  */
 export interface CanvasLinkItem extends CanvasItemBase {
   type: 'link';
@@ -55,3 +56,13 @@ export interface CanvasLinkItem extends CanvasItemBase {
 }
 
 export type CanvasItem = CanvasTextItem | CanvasImageItem | CanvasLinkItem;
+
+type WithoutPlacement<T> = T extends CanvasItem
+  ? Omit<T, 'id' | 'x' | 'y'>
+  : never;
+
+/**
+ * An item for `InfiniteCanvas.insert`: the canvas assigns the id and places it
+ * at the visible center.
+ */
+export type CanvasNewItem = WithoutPlacement<CanvasItem>;

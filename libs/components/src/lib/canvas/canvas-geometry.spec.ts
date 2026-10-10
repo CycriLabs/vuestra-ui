@@ -16,8 +16,10 @@ import {
 import {
   bringToFront,
   duplicateIds,
+  insertItems,
   moveSelection,
   removeIds,
+  sendToBack,
 } from './canvas-operations';
 
 function text(id: string, x: number, y: number, value = id): CanvasTextItem {
@@ -140,6 +142,31 @@ describe('canvas operations', () => {
       'b',
       'a',
     ]);
+    expect(sendToBack(body(), new Set(['b'])).items.map(i => i.id)).toEqual([
+      'b',
+      'a',
+    ]);
+    expect(sendToBack(body(), new Set(['s1'])).strokes.map(s => s.id)).toEqual(
+      body().strokes.map(s => s.id)
+    );
+  });
+});
+
+describe('insertItems', () => {
+  it('centers new items on the given point and cascades them', () => {
+    const result = insertItems(
+      { viewport: { x: 0, y: 0, zoom: 1 }, items: [], strokes: [] },
+      [
+        { type: 'link', ref: 'a', w: 200, h: 40 },
+        { type: 'link', ref: 'b', w: 200, h: 40 },
+      ],
+      { x: 500, y: 300 }
+    );
+
+    expect(result.ids).toHaveLength(2);
+    expect(result.body.items.map(i => i.id)).toEqual(result.ids);
+    expect(result.body.items[0]).toMatchObject({ ref: 'a', x: 400, y: 280 });
+    expect(result.body.items[1]).toMatchObject({ ref: 'b', x: 424, y: 304 });
   });
 });
 

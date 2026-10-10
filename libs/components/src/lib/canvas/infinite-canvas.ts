@@ -21,6 +21,7 @@ import {
   CanvasDocument,
   CanvasItem,
   CanvasItemColor,
+  CanvasNewItem,
   CanvasViewport,
 } from './canvas-types';
 import {
@@ -29,7 +30,8 @@ import {
   pastedImages,
   viewportState,
 } from './canvas-assets';
-import { CanvasContextBar, CanvasZoomControls } from './canvas-controls';
+import { CanvasContextBar } from './canvas-context-bar';
+import { CanvasZoomControls } from './canvas-zoom-controls';
 import {
   contentBounds,
   fitViewport,
@@ -41,12 +43,13 @@ import {
   zoomAround,
 } from './canvas-geometry';
 import { CanvasItemView, CanvasTextEdit } from './canvas-item-view';
-import { INFINITE_CANVAS_TEMPLATE } from './infinite-canvas.template';
 import { CanvasKeyboard } from './canvas-keyboard';
 import {
   addItem,
   bringToFront,
+  sendToBack,
   duplicateIds,
+  insertItems,
   removeIds,
   updateItem,
   updateItems,
@@ -87,7 +90,7 @@ const VIEWPORT_DEBOUNCE = 300;
     CanvasContextBar,
     CanvasZoomControls,
   ],
-  template: INFINITE_CANVAS_TEMPLATE,
+  templateUrl: './infinite-canvas.html',
   host: {
     class:
       'bg-background relative block h-full w-full overflow-hidden outline-none',
@@ -296,8 +299,30 @@ export class InfiniteCanvas implements CanvasPointerHost {
     this.select(result.ids);
   }
 
+  /** World coordinates of the visible center. */
+  center(): Point {
+    const { width, height } = this.element().getBoundingClientRect();
+    return screenToWorld(this.viewport(), width / 2, height / 2);
+  }
+
+  /**
+   * Adds items centered in the visible area (cascading when several are added)
+   * and selects them, e.g. a link card after the user picked its target.
+   * Returns the ids of the new items.
+   */
+  insert(items: CanvasNewItem[]): string[] {
+    const result = insertItems(this.draft(), items, this.center());
+    this.commit(result.body);
+    this.select(result.ids);
+    return result.ids;
+  }
+
   bringSelectionToFront() {
     this.commit(bringToFront(this.draft(), this.selection()));
+  }
+
+  sendSelectionToBack() {
+    this.commit(sendToBack(this.draft(), this.selection()));
   }
 
   activate(item: CanvasItem) {
@@ -406,11 +431,7 @@ export class InfiniteCanvas implements CanvasPointerHost {
     const files = pastedImages(event);
     if (files.length) {
       event.preventDefault();
-      const { width, height } = this.element().getBoundingClientRect();
-      this.pasteImage.emit({
-        files,
-        ...screenToWorld(this.viewport(), width / 2, height / 2),
-      });
+      this.pasteImage.emit({ files, ...this.center() });
     }
   }
 

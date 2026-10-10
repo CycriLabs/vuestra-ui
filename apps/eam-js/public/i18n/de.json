@@ -86,6 +86,7 @@
     "font-smaller": "Kleinere Schrift",
     "font-larger": "Größere Schrift",
     "bring-to-front": "In den Vordergrund",
+    "send-to-back": "In den Hintergrund",
     "duplicate": "Duplizieren",
     "delete": "Löschen",
     "zoom-in": "Vergrößern",

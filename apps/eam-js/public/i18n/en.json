@@ -86,6 +86,7 @@
     "font-smaller": "Smaller text",
     "font-larger": "Larger text",
     "bring-to-front": "Bring to front",
+    "send-to-back": "Send to back",
     "duplicate": "Duplicate",
     "delete": "Delete",
     "zoom-in": "Zoom in",

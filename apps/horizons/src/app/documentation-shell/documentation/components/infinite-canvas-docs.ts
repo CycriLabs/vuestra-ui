@@ -3,118 +3,75 @@ import { Button } from '@eam-js/components/button';
 import {
   CanvasChange,
   CanvasDocument,
+  CanvasEditor,
   CanvasFileDrop,
   canvasToSvg,
   CanvasViewport,
-  InfiniteCanvas,
 } from '@eam-js/components/canvas';
 import { History } from '@eam-js/components/history';
-import { createId, InkTool, InkToolbar } from '@eam-js/components/ink';
+import { Icon } from '@eam-js/components/icon';
+import { createId } from '@eam-js/components/ink';
+import { MenuImports } from '@eam-js/components/menu';
+import { Tooltip } from '@eam-js/components/tooltip';
 import { DemoComponents } from '../../../../components/demo-components';
-
-const TOOLS: InkTool[] = [
-  'select',
-  'hand',
-  'text',
-  'pen',
-  'highlighter',
-  'eraser',
-];
-
-const LINKS: Record<string, string> = {
-  'docs:ink': 'Ink components',
-  'docs:pdf-annotator': 'PDF Annotator',
-};
-
-function demoDocument(): CanvasDocument {
-  return {
-    viewport: { x: 40, y: 40, zoom: 1 },
-    items: [
-      {
-        id: createId(),
-        type: 'text',
-        x: 0,
-        y: 0,
-        w: 220,
-        h: 90,
-        text: 'Double-click empty space to add a card.',
-        color: 'yellow',
-        fontSize: 16,
-      },
-      {
-        id: createId(),
-        type: 'text',
-        x: 260,
-        y: 30,
-        w: 200,
-        h: 70,
-        text: 'Drag, resize, color and group cards.',
-        color: 'blue',
-        fontSize: 16,
-      },
-      {
-        id: createId(),
-        type: 'link',
-        x: 0,
-        y: 140,
-        w: 220,
-        h: 56,
-        ref: 'docs:ink',
-      },
-      {
-        id: createId(),
-        type: 'link',
-        x: 260,
-        y: 140,
-        w: 220,
-        h: 56,
-        ref: 'docs:pdf-annotator',
-      },
-    ],
-    strokes: [],
-  };
-}
+import { demoDocument, imageSize, LINKS } from './infinite-canvas-demo-data';
 
 @Component({
-  imports: [Button, DemoComponents, InfiniteCanvas, InkToolbar],
+  imports: [Button, CanvasEditor, DemoComponents, Icon, MenuImports, Tooltip],
   template: `
     <demo-container>
       <demo-title>Infinite Canvas Component</demo-title>
       <demo-description>
         <code>infinite-canvas</code> is a pannable, zoomable whiteboard with
-        text cards, images, link cards and handwriting. The parent owns the
-        document: every edit is emitted via <code>canvasChange</code>, so undo,
-        persistence and asset storage stay with the consuming feature.
+        text cards, images, link cards and handwriting.
+        <code>canvas-editor</code> combines it with the ink toolbar; projected
+        content is added to the toolbar. The parent owns the document: every
+        edit is emitted via <code>canvasChange</code>, so undo, persistence and
+        asset storage stay with the consuming feature.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage" [width]="960">
         @defer (on idle) {
-          <div class="relative h-120 overflow-hidden rounded-lg border">
-            <infinite-canvas
-              class="absolute inset-0"
-              [body]="document()"
-              [linkTitle]="linkTitle"
-              [resolveAsset]="resolveAsset"
-              [(tool)]="tool"
-              (canvasChange)="onChange($event)"
-              (dropFiles)="addImages($event)"
-              (openLink)="openedLink.set($event)"
-              (pasteImage)="addImages($event)"
-              (viewportChange)="onViewport($event)"
-            />
-            <div
-              class="bg-background/95 absolute top-3 left-1/2 z-10 flex -translate-x-1/2 items-center rounded-full border px-2 py-1 shadow-sm"
+          <canvas-editor
+            #editor
+            class="h-120 rounded-lg border"
+            [body]="document()"
+            [canRedo]="history.canRedo()"
+            [canUndo]="history.canUndo()"
+            [linkTitle]="linkTitle"
+            [resolveAsset]="resolveAsset"
+            [toolbar]="toolbar()"
+            (canvasChange)="onChange($event)"
+            (dropFiles)="addImages($event)"
+            (openLink)="openedLink.set($event)"
+            (pasteImage)="addImages($event)"
+            (redo)="redo()"
+            (undo)="undo()"
+            (viewportChange)="onViewport($event)"
+          >
+            <span class="bg-border mx-1 h-5 w-px"></span>
+            <button
+              aria-label="Add link"
+              eamxButton
+              eamxTooltip="Add link"
+              size="icon-s"
+              variant="none"
+              [eamxMenuTrigger]="linkMenu"
             >
-              <ink-toolbar
-                [canRedo]="history.canRedo()"
-                [canUndo]="history.canUndo()"
-                [tools]="tools"
-                [(tool)]="tool"
-                (redo)="redo()"
-                (undo)="undo()"
-              />
-            </div>
-          </div>
+              <eamx-icon size="s">add_link</eamx-icon>
+            </button>
+            <eamx-menu
+              #linkMenu="ngMenu"
+              (itemSelected)="addLink(editor, $event)"
+            >
+              @for (link of links; track link.ref) {
+                <div eamxMenuItem [value]="link.ref">
+                  <eamx-icon size="s">link</eamx-icon>
+                  {{ link.title }}
+                </div>
+              }
+            </eamx-menu>
+          </canvas-editor>
         } @placeholder {
           <div class="h-120 rounded-lg border"></div>
         }
@@ -134,12 +91,26 @@ function demoDocument(): CanvasDocument {
             size="sm"
             type="button"
             variant="outline"
+            (click)="toolbar.set(!toolbar())"
+          >
+            {{ toolbar() ? 'Hide' : 'Show' }} toolbar
+          </button>
+          <button
+            eamxButton
+            size="sm"
+            type="button"
+            variant="outline"
             (click)="exportSvg()"
           >
             Export SVG
           </button>
         </div>
         <ul class="text-on-muted mt-3 list-inside list-disc space-y-1 text-sm">
+          <li>
+            Add link cards from the toolbar: the host offers the targets and
+            calls <code>insert()</code>, which places them at the visible
+            center.
+          </li>
           <li>
             Drop or paste images onto the canvas (kept in memory on this page).
           </li>
@@ -172,6 +143,26 @@ function demoDocument(): CanvasDocument {
       }
 
       <api-docs>
+        <h4>canvas-editor</h4>
+        <ul>
+          <li>
+            All inputs and outputs of <code>infinite-canvas</code> below, plus:
+          </li>
+          <li>
+            <code>toolbar</code>: boolean - Shows the toolbar (default true)
+          </li>
+          <li>
+            <code>tools</code>: InkTool[] - Offered tools (default all);
+            <code>shortcuts</code>: boolean - Number key shortcuts
+          </li>
+          <li>
+            <code>history</code>, <code>canUndo</code>, <code>canRedo</code>:
+            boolean - Undo/redo buttons; <code>(undo)</code>,
+            <code>(redo)</code>
+          </li>
+          <li>Projected content is appended to the toolbar.</li>
+        </ul>
+        <h4>infinite-canvas</h4>
         <ul>
           <li>
             <code>body</code>: CanvasDocument - Viewport, items and strokes
@@ -203,6 +194,12 @@ function demoDocument(): CanvasDocument {
             - Files with their world position
           </li>
           <li>
+            Methods: <code>insert(items)</code> adds items without id and
+            position at the visible center and selects them;
+            <code>center()</code> returns the visible center in world
+            coordinates
+          </li>
+          <li>
             Also exported: <code>canvasToSvg</code>, <code>canvasText</code>,
             <code>contentBounds</code> and the <code>Canvas*</code> types
           </li>
@@ -212,8 +209,11 @@ function demoDocument(): CanvasDocument {
   `,
 })
 export class InfiniteCanvasDocs {
-  protected readonly tools = TOOLS;
-  protected readonly tool = signal<InkTool>('select');
+  protected readonly links = Object.entries(LINKS).map(([ref, title]) => ({
+    ref,
+    title,
+  }));
+  protected readonly toolbar = signal(true);
   protected readonly document = signal<CanvasDocument>(demoDocument());
   protected readonly openedLink = signal<string | null>(null);
   protected readonly history = new History<CanvasDocument>();
@@ -234,6 +234,10 @@ export class InfiniteCanvasDocs {
   protected onChange({ body, group }: CanvasChange) {
     this.history.record(this.document(), group);
     this.document.set(body);
+  }
+
+  protected addLink(editor: CanvasEditor, ref: string) {
+    editor.insert([{ type: 'link', ref, w: 220, h: 56 }]);
   }
 
   protected onViewport(viewport: CanvasViewport) {
@@ -290,14 +294,4 @@ export class InfiniteCanvasDocs {
       })
     );
   }
-}
-
-function imageSize(url: string): Promise<{ width: number; height: number }> {
-  return new Promise(resolve => {
-    const image = new Image();
-    image.onload = () =>
-      resolve({ width: image.naturalWidth, height: image.naturalHeight });
-    image.onerror = () => resolve({ width: 240, height: 160 });
-    image.src = url;
-  });
 }

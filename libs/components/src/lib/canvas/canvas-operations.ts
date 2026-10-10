@@ -1,5 +1,5 @@
 import { createId, round, translateStroke } from '../ink/ink-geometry';
-import { CanvasDocument, CanvasItem } from './canvas-types';
+import { CanvasDocument, CanvasItem, CanvasNewItem } from './canvas-types';
 
 /** Moves the items and strokes with the given ids. */
 export function moveSelection(
@@ -81,6 +81,24 @@ export function bringToFront(
   };
 }
 
+/** Moves the selected items (and strokes) to the start, i.e. to the bottom. */
+export function sendToBack(
+  body: CanvasDocument,
+  ids: ReadonlySet<string>
+): CanvasDocument {
+  return {
+    ...body,
+    items: [
+      ...body.items.filter(item => ids.has(item.id)),
+      ...body.items.filter(item => !ids.has(item.id)),
+    ],
+    strokes: [
+      ...body.strokes.filter(stroke => ids.has(stroke.id)),
+      ...body.strokes.filter(stroke => !ids.has(stroke.id)),
+    ],
+  };
+}
+
 export function updateItem(
   body: CanvasDocument,
   id: string,
@@ -110,4 +128,29 @@ export function addItem(
   item: CanvasItem
 ): CanvasDocument {
   return { ...body, items: [...body.items, item] };
+}
+
+/**
+ * Adds new items centered on `at`, each further one offset by `offset` so they
+ * don't cover each other; returns the ids of the added items.
+ */
+export function insertItems(
+  body: CanvasDocument,
+  items: CanvasNewItem[],
+  at: { x: number; y: number },
+  offset = 24
+): { body: CanvasDocument; ids: string[] } {
+  const added = items.map(
+    (item, i) =>
+      ({
+        ...item,
+        id: createId(),
+        x: Math.round(at.x - item.w / 2 + i * offset),
+        y: Math.round(at.y - item.h / 2 + i * offset),
+      }) as CanvasItem
+  );
+  return {
+    body: { ...body, items: [...body.items, ...added] },
+    ids: added.map(item => item.id),
+  };
 }
