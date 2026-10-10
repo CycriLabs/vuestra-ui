@@ -1,6 +1,11 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
+import {
+  Select,
+  SelectLabelDef,
+  SelectOptionDef,
+} from '@eam-js/components/select';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
 import {
   EXPIRY_OPTIONS,
@@ -14,7 +19,14 @@ import { injectCurrentNote } from '../shared/inject-current-note';
 /** Explains special states of a note: expiring, archived, trashed, attached. */
 @Component({
   selector: 'note-banner',
-  imports: [TranslocoDirective, Button, Icon],
+  imports: [
+    TranslocoDirective,
+    Button,
+    Icon,
+    Select,
+    SelectLabelDef,
+    SelectOptionDef,
+  ],
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
       @if (note(); as note) {
@@ -45,16 +57,24 @@ import { injectCurrentNote } from '../shared/inject-current-note';
             <span class="grow">{{
               t('banner.expires', { time: expires })
             }}</span>
-            <select
-              class="bg-background rounded-md border px-2 py-1 text-xs"
-              [attr.aria-label]="t('banner.extend')"
-              (change)="extend($any($event.target).value)"
+            <eamx-select
+              bindValue="hours"
+              class="w-40"
+              [ariaLabel]="t('banner.extend')"
+              [clearable]="false"
+              [items]="expiryOptions"
+              [placeholder]="t('banner.extend')"
+              [searchable]="false"
+              [value]="extendBy()"
+              (valueChange)="extend($event)"
             >
-              <option value="">{{ t('banner.extend') }}</option>
-              @for (option of expiryOptions; track option.hours) {
-                <option [value]="option.hours">{{ t(option.key) }}</option>
-              }
-            </select>
+              <ng-template eamxSelectLabel let-option>
+                {{ t(option.key) }}
+              </ng-template>
+              <ng-template eamxSelectOption let-option>
+                {{ t(option.key) }}
+              </ng-template>
+            </eamx-select>
             <button eamxButton size="sm" (click)="actions.keep(note)">
               <eamx-icon size="s">timer_off</eamx-icon>
               {{ t('banner.keep') }}
@@ -87,10 +107,16 @@ export class NoteBanner {
     return date ? relativeTime(date, this.transloco.getActiveLang()) : null;
   });
 
-  protected extend(hours: string) {
+  /** The picked extension, shown until the select resets to its placeholder. */
+  protected readonly extendBy = signal<number | null>(null);
+
+  protected extend(hours: number | null) {
     const note = this.note();
     if (note && hours) {
-      this.actions.update(note, { expiresAt: expiresIn(Number(hours)) });
+      this.actions.update(note, { expiresAt: expiresIn(hours) });
     }
+    // the select is an action: reset it, so the same option can be picked again
+    this.extendBy.set(hours);
+    setTimeout(() => this.extendBy.set(null));
   }
 }

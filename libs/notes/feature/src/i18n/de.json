@@ -152,7 +152,8 @@
     "save-dirty": "Ungespeicherte Änderungen",
     "save-saving": "Speichert…",
     "save-error": "Nicht gespeichert – neuer Versuch",
-    "save-failed": "Eine Änderung konnte nicht gespeichert werden."
+    "save-failed": "Eine Änderung konnte nicht gespeichert werden.",
+    "unsupported": "Dieser Notiztyp kann noch nicht bearbeitet werden."
   },
   "banner": {
     "trashed": "Diese Notiz liegt im Papierkorb.",

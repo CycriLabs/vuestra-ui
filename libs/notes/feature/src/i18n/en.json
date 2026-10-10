@@ -152,7 +152,8 @@
     "save-dirty": "Unsaved changes",
     "save-saving": "Saving…",
     "save-error": "Not saved — retrying",
-    "save-failed": "A change could not be saved."
+    "save-failed": "A change could not be saved.",
+    "unsupported": "This note type can't be edited yet."
   },
   "banner": {
     "trashed": "This note is in the trash.",

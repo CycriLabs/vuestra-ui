@@ -1,7 +1,6 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
 import { Tooltip } from '@eam-js/components/tooltip';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { NoteActionsMenu } from '../../actions/note-actions-menu';
@@ -20,7 +19,6 @@ import { SaveStatus } from './save-status';
     TranslocoDirective,
     Button,
     Icon,
-    MenuImports,
     Tooltip,
     NoteActionsMenu,
     NoteTitle,
@@ -92,19 +90,17 @@ import { SaveStatus } from './save-status';
         <eamx-icon size="s">info</eamx-icon>
       </button>
       @if (note(); as note) {
-        <note-actions-menu [note]="note" (trashed)="onTrashed()">
-          <button eamxMenuItem value="version" (click)="store.saveVersion()">
-            <eamx-icon size="s">bookmark</eamx-icon>
-            {{ t('history.save-version') }}
-          </button>
-          <eamx-menu-separator />
-        </note-actions-menu>
+        <note-actions-menu
+          versions
+          [note]="note"
+          (saveVersion)="store.saveVersion()"
+          (trashed)="onTrashed()"
+        />
       }
     </ng-container>
   `,
   host: {
-    class:
-      'bg-background/95 relative z-10 flex h-12 shrink-0 items-center gap-1 border-b px-3 backdrop-blur',
+    class: 'relative z-10 flex h-12 shrink-0 items-center gap-1 border-b px-3',
   },
 })
 export class NoteHeader {

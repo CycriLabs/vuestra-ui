@@ -59,10 +59,16 @@ import { PageEditor } from './page/page-editor';
         <note-banner />
         <div class="flex min-h-0 grow">
           <div
-            class="relative min-w-0 grow"
+            class="bg-background relative min-w-0 grow"
             [class.overflow-y-auto]="!fullBleed()"
           >
-            <page-editor />
+            @if (type() === 'PAGE') {
+              <page-editor />
+            } @else {
+              <p class="eamx-text-muted-sm p-10 text-center">
+                {{ t('editor.unsupported') }}
+              </p>
+            }
           </div>
           @if (infoOpen()) {
             <note-info-panel
@@ -76,7 +82,7 @@ import { PageEditor } from './page/page-editor';
   `,
   providers: [NoteEditorStore, AssetUploader],
   host: {
-    class: 'bg-background absolute inset-0 flex flex-col',
+    class: 'absolute inset-0 flex flex-col',
     '(document:keydown)': 'onKeydown($event)',
   },
 })
@@ -134,6 +140,10 @@ export class NotePage {
   }
 
   protected onKeydown(event: KeyboardEvent) {
+    // picking a datalist suggestion fires a keydown without a key
+    if (!event.key) {
+      return;
+    }
     const mod = event.ctrlKey || event.metaKey;
     const key = event.key.toLowerCase();
     if (mod && key === 's') {
