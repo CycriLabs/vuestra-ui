@@ -32,6 +32,8 @@ describe('CaptureBox', () => {
     textarea.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Enter', cancelable: true, ...init })
     );
+    // let the async save finish before the component is destroyed
+    await new Promise(resolve => setTimeout(resolve));
     await fixture.whenStable();
   }
 
