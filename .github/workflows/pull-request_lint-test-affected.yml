@@ -6,9 +6,6 @@ concurrency:
   group: lint-test-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
-env:
-  NODE_JS_VERSION: 24.x
-
 jobs:
   lint-and-test:
     name: Lint & Test affected
@@ -22,15 +19,8 @@ jobs:
           # We need the full history to properly compare changes
           fetch-depth: 0
 
-      - name: Setup Node.js [${{ env.NODE_JS_VERSION }}]
-        uses: actions/setup-node@v6
-        with:
-          node-version: ${{ env.NODE_JS_VERSION }}
-          # caches ~/.npm keyed by package-lock.json
-          cache: npm
-
-      - name: Install Dependencies
-        run: npm ci --prefer-offline --no-audit --force
+      - name: Setup dependencies
+        uses: ./.github/actions/setup-dependencies
 
       # compare against the PR's target branch instead of nx.json's defaultBase (origin/develop)
       - name: Lint

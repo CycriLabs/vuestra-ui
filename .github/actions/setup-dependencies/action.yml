@@ -1,0 +1,22 @@
+name: Setup dependencies
+description: Set up Node.js with npm caching and install dependencies from package-lock.json
+
+inputs:
+  node-version:
+    description: Node.js version to install
+    required: false
+    default: 24.x
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node.js [${{ inputs.node-version }}]
+      uses: actions/setup-node@v6
+      with:
+        node-version: ${{ inputs.node-version }}
+        # caches ~/.npm keyed by package-lock.json
+        cache: npm
+
+    - name: Install Dependencies
+      shell: bash
+      run: npm ci --prefer-offline --no-audit --force
