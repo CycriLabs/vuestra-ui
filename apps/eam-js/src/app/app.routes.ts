@@ -1,4 +1,6 @@
-import { AuthGuard } from '@eam-js/core/auth';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthGuard, AuthService } from '@eam-js/core/auth';
 import { DataRoutes } from '@eam-js/core/common';
 
 export const appRoutes: DataRoutes = [
@@ -11,6 +13,19 @@ export const appRoutes: DataRoutes = [
     path: 'dashboard',
     loadChildren: () => import('@eam-js/dashboard/feature-shell'),
     title: 'dashboard',
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'home',
+    loadComponent: () => import('./landing-view/landing-view'),
+    title: 'home',
+    // The landing page is only meant for anonymous users, authenticated users
+    // start with their dashboard instead.
+    canActivate: [
+      () =>
+        !inject(AuthService).isAuthenticated() ||
+        inject(Router).createUrlTree(['/dashboard']),
+    ],
   },
   {
     path: 'documents',
@@ -61,7 +76,7 @@ export const appRoutes: DataRoutes = [
   },
   {
     path: '',
-    redirectTo: 'dashboard',
+    redirectTo: 'home',
     pathMatch: 'full',
   },
   {
