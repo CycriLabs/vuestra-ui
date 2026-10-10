@@ -10,6 +10,7 @@ jobs:
   cleanup:
     name: Cleanup
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       # required to delete caches
       actions: write
