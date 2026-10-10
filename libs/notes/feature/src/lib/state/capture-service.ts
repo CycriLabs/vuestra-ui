@@ -25,6 +25,15 @@ export class CaptureService {
     this.repository.changeNote()
   );
 
+  /**
+   * Saves captured text. For a new note, a short first line becomes the
+   * title and `#hashtags` become tags; scratch notes expire after
+   * `target.hours` or the default lifetime. Appending adds the text as a timestamped block to the
+   * end of a page note and merges its hashtags into the note's tags.
+   *
+   * @param open whether to open a new note; appending never navigates
+   * @returns the created or changed note, or `null` for blank text
+   */
   async capture(text: string, target: CaptureTarget, open = false) {
     if (!text.trim()) {
       return null;
@@ -47,9 +56,7 @@ export class CaptureService {
   }
 
   private async append(text: string, noteId: string) {
-    const note = await this.queryClient.fetchQuery(
-      this.repository.note(noteId)
-    );
+    const note = await this.queryClient.query(this.repository.note(noteId));
     if ((note.type ?? 'PAGE') !== 'PAGE') {
       throw new Error('Text can only be appended to page notes');
     }
