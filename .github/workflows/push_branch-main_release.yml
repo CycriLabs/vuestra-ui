@@ -14,6 +14,9 @@ jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    outputs:
+      released: ${{ steps.release-tag.outputs.released }}
+      version: ${{ steps.release-tag.outputs.version }}
     steps:
       - name: Checkout [${{ github.head_ref || github.ref_name }}]
         uses: actions/checkout@v6
@@ -49,25 +52,42 @@ jobs:
           GIT_AUTHOR_EMAIL: marc.scheib@cycrilabs.com
         run: npm run release
 
+      # semantic-release tags the release commit and leaves it checked out.
+      # Without a tag on HEAD no new version was published.
+      - name: Detect published release
+        id: release-tag
+        run: |
+          VERSION=$(git tag --points-at HEAD | head -n 1)
+          if [ -n "$VERSION" ]; then
+            echo "Published release $VERSION"
+            echo "released=true" >> $GITHUB_OUTPUT
+            echo "version=$VERSION" >> $GITHUB_OUTPUT
+          else
+            echo "No release published, skipping image push"
+            echo "released=false" >> $GITHUB_OUTPUT
+          fi
+
   push:
     name: Push Image
     needs: release
+    if: needs.release.outputs.released == 'true'
     runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.release.outputs.version }}
     steps:
-      - name: Checkout [${{ github.head_ref || github.ref_name }}]
+      - name: Checkout [${{ needs.release.outputs.version }}]
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.ref }}
-          # required to get all history for git describe
-          fetch-depth: 0
+          # build exactly the published release, not whatever main points to now
+          ref: refs/tags/${{ needs.release.outputs.version }}
 
       - name: Set tag variables
         run: |
-          BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
+          BRANCH_NAME=${{ github.ref_name }}
 
-          TAG_MAJOR=$(git describe --abbrev=0 --tags | cut -d. -f1)
-          TAG_MINOR=$(git describe --abbrev=0 --tags | cut -d. -f1,2)
-          TAG_PATCH=$(git describe --abbrev=0 --tags)
+          TAG_MAJOR=$(echo "$VERSION" | cut -d. -f1)
+          TAG_MINOR=$(echo "$VERSION" | cut -d. -f1,2)
+          TAG_PATCH=$VERSION
 
           # Check if branch name contains support/ and modify TAG_MAJOR if it does
           case "$BRANCH_NAME" in
@@ -94,4 +114,6 @@ jobs:
       - name: Build and push
         uses: docker/bake-action@v6
         with:
+          # use the checked out tag instead of the default Git context of the triggering commit
+          source: .
           push: true
