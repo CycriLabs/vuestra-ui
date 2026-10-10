@@ -61,7 +61,7 @@
           "includePaths": ["libs/"]
         },
         "scripts": [],
-        "allowedCommonJsDependencies": ["quill", "quill-delta", "flat"]
+        "allowedCommonJsDependencies": ["quill", "quill-delta", "flat", "pako"]
       },
       "configurations": {
         "production": {
