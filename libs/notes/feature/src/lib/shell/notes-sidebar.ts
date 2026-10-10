@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Badge } from '@eam-js/components/badge';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { MenuImports } from '@eam-js/components/menu';
@@ -33,6 +34,7 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
     RouterLink,
     RouterLinkActive,
     TranslocoDirective,
+    Badge,
     Button,
     Icon,
     MenuImports,
@@ -135,11 +137,15 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
             <div class="flex flex-wrap gap-1 px-2">
               @for (tag of tags(); track tag.name) {
                 <a
-                  class="bg-muted hover:bg-primary-subtle rounded-full px-2 py-0.5 text-xs"
-                  routerLinkActive="notes-nav-link-active"
+                  #tagLink="routerLinkActive"
+                  routerLinkActive
                   [routerLink]="['/notes/tag', tag.name]"
                 >
-                  #{{ tag.name }}
+                  <eamx-badge
+                    pill
+                    [label]="'#' + tag.name"
+                    [type]="tagLink.isActive ? 'primary' : 'secondary'"
+                  />
                 </a>
               }
             </div>
