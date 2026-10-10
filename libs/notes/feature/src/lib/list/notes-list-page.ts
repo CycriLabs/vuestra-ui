@@ -1,75 +1,45 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { ActiveDescendantKeyManager } from '@angular/cdk/a11y';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  Injector,
+  signal,
+  untracked,
+  viewChildren,
+} from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
+import {
+  Select,
+  SelectLabelDef,
+  SelectOptionDef,
+} from '@eam-js/components/select';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { injectQuery } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NotesFilterDto, NoteType } from '@eam-js/notes/api';
+import { NoteType } from '@eam-js/notes/api';
 import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
 import { NoteActionsMenu } from '../actions/note-actions-menu';
 import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
 import { NotesActions } from '../state/notes-actions';
+import {
+  filterFor,
+  ListView,
+  loadSort,
+  saveSort,
+  SORT_OPTIONS,
+  SortKey,
+  SORTS,
+  VIEW_ICONS,
+} from './list-views';
 import { NoteRow } from './note-row';
-
-export type ListView =
-  | 'all'
-  | 'inbox'
-  | 'pinned'
-  | 'scratch'
-  | 'archive'
-  | 'trash'
-  | 'notebook'
-  | 'tag';
-
-type SortKey = 'updated' | 'created' | 'name';
-
-const SORTS: Record<SortKey, NotesFilterDto['$sort']> = {
-  updated: ['updated,desc'],
-  created: ['created,desc'],
-  name: ['name,asc'],
-};
-const SORT_KEY = 'eam-notes.sort';
-
-const VIEW_ICONS: Record<ListView, string> = {
-  all: 'notes',
-  inbox: 'inbox',
-  pinned: 'keep',
-  scratch: 'timer',
-  archive: 'archive',
-  trash: 'delete',
-  notebook: 'book_2',
-  tag: 'tag',
-};
-
-function filterFor(
-  view: ListView,
-  notebookId: string,
-  tag: string
-): NotesFilterDto {
-  switch (view) {
-    case 'inbox':
-      return { inbox: true, scratch: false };
-    case 'pinned':
-      return { pinned: true };
-    case 'scratch':
-      return { scratch: true };
-    case 'archive':
-      return { status: 'ARCHIVED' };
-    case 'trash':
-      return { status: 'DELETED' };
-    case 'notebook':
-      return { notebookId };
-    case 'tag':
-      return { tag };
-    default:
-      return {};
-  }
-}
 
 @Component({
   selector: 'notes-list-page',
@@ -79,6 +49,9 @@ function filterFor(
     Button,
     EmptyState,
     Icon,
+    Select,
+    SelectLabelDef,
+    SelectOptionDef,
     SkeletonDirective,
     NoteActionsMenu,
     NoteRow,
@@ -122,18 +95,23 @@ function filterFor(
 
         <span class="grow"></span>
 
-        <label class="eamx-text-muted-sm flex items-center gap-1">
-          {{ t('list.sort') }}
-          <select
-            class="bg-background rounded-md border px-2 py-1 text-sm"
-            [value]="sort()"
-            (change)="setSort($any($event.target).value)"
-          >
-            <option value="updated">{{ t('list.sort-updated') }}</option>
-            <option value="created">{{ t('list.sort-created') }}</option>
-            <option value="name">{{ t('list.sort-name') }}</option>
-          </select>
-        </label>
+        <eamx-select
+          bindValue="value"
+          class="w-48"
+          [ariaLabel]="t('list.sort')"
+          [clearable]="false"
+          [items]="sortOptions"
+          [searchable]="false"
+          [value]="sort()"
+          (valueChange)="setSort($event ?? 'updated')"
+        >
+          <ng-template eamxSelectLabel let-option>
+            {{ t('list.sort') }}: {{ t(option.key) }}
+          </ng-template>
+          <ng-template eamxSelectOption let-option>
+            {{ t(option.key) }}
+          </ng-template>
+        </eamx-select>
         @if (canCreate()) {
           <button eamxButton size="sm" (click)="create('PAGE')">
             <eamx-icon size="s">add</eamx-icon>
@@ -157,16 +135,13 @@ function filterFor(
 
       <div class="flex flex-col" role="list">
         @for (note of notes(); track note.id) {
-          <div class="group relative" role="listitem">
+          <div class="flex items-start" role="listitem">
             <note-row
-              [active]="$index === active()"
+              class="min-w-0 grow"
               [note]="note"
               [notebooks]="notebooks.byId()"
             />
-            <note-actions-menu
-              class="absolute top-2 right-12 hidden group-focus-within:block group-hover:block"
-              [note]="note"
-            />
+            <note-actions-menu class="shrink-0 pt-1.5" [note]="note" />
           </div>
         } @empty {
           @if (query.isSuccess()) {
@@ -217,7 +192,7 @@ export class NotesListPage {
   protected readonly icon = computed(() => VIEW_ICONS[this.view()]);
 
   protected readonly sort = signal<SortKey>(loadSort());
-  protected readonly active = signal(-1);
+  protected readonly sortOptions = SORT_OPTIONS;
 
   protected readonly query = injectQuery(() =>
     this.repository.summaries({
@@ -226,6 +201,12 @@ export class NotesListPage {
     })
   );
   protected readonly notes = computed(() => this.query.data()?.data ?? []);
+
+  private readonly rows = viewChildren(NoteRow);
+  private readonly keyManager = new ActiveDescendantKeyManager(
+    this.rows,
+    inject(Injector)
+  );
 
   protected readonly canCreate = computed(
     () => !['archive', 'trash'].includes(this.view())
@@ -255,19 +236,19 @@ export class NotesListPage {
       );
       onCleanup(() => this.actions.currentNotebookId.set(null));
     });
+    this.keyManager.change
+      .pipe(takeUntilDestroyed())
+      .subscribe(() => this.keyManager.activeItem?.scrollIntoView());
+    // new results start without an active row
     effect(() => {
       this.notes();
-      this.active.set(-1);
+      untracked(() => this.keyManager.setActiveItem(-1));
     });
   }
 
   protected setSort(sort: SortKey) {
     this.sort.set(sort);
-    try {
-      localStorage.setItem(SORT_KEY, sort);
-    } catch {
-      // optional
-    }
+    saveSort(sort);
   }
 
   protected create(type: NoteType) {
@@ -290,26 +271,19 @@ export class NotesListPage {
     ) {
       return;
     }
-    const count = this.notes().length;
-    if (event.key === 'ArrowDown' || event.key === 'j') {
-      this.active.update(i => Math.min(count - 1, i + 1));
-    } else if (event.key === 'ArrowUp' || event.key === 'k') {
-      this.active.update(i => Math.max(0, i - 1));
-    } else if (event.key === 'Enter' && this.active() >= 0) {
-      const note = this.notes()[this.active()];
+    const note = this.keyManager.activeItem?.note();
+    if (event.key === 'j') {
+      this.keyManager.setNextItemActive();
+    } else if (event.key === 'k') {
+      this.keyManager.setPreviousItemActive();
+    } else if (event.key === 'Enter' && note) {
       this.router.navigate(['/notes/n', note.id]);
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      this.keyManager.onKeydown(event);
+      return;
     } else {
       return;
     }
     event.preventDefault();
-  }
-}
-
-function loadSort(): SortKey {
-  try {
-    const value = localStorage.getItem(SORT_KEY);
-    return value === 'created' || value === 'name' ? value : 'updated';
-  } catch {
-    return 'updated';
   }
 }
