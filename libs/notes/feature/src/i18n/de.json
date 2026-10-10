@@ -1,5 +1,6 @@
 {
   "untitled": "Ohne Titel",
+  "note": "Notiz",
   "views": {
     "home": "Start",
     "inbox": "Eingang",
@@ -7,11 +8,16 @@
     "all": "Alle Notizen",
     "pinned": "Angeheftet",
     "archive": "Archiv",
-    "trash": "Papierkorb"
+    "trash": "Papierkorb",
+    "notebook": "Notizbuch",
+    "tag": "Schlagwort"
   },
   "sidebar": {
+    "search": "Suchen oder springen…",
     "collapse": "Seitenleiste ausblenden",
+    "expand": "Seitenleiste einblenden",
     "new": "Neu",
+    "capture": "Festhalten",
     "notebooks": "Notizbücher",
     "tags": "Schlagwörter"
   },
@@ -34,9 +40,62 @@
     "week": "1 Woche",
     "month": "1 Monat"
   },
+  "capture": {
+    "title": "Schnell festhalten",
+    "placeholder": "Gedanken, Aufgabe oder Link festhalten… #Schlagwörter möglich",
+    "to-inbox": "Eingang",
+    "to-scratch": "Schmierzettel",
+    "to-append": "An Notiz anhängen",
+    "expires": "Läuft ab",
+    "expires-in": "Läuft ab in {{time}}",
+    "append-to": "Seite wählen…",
+    "saved": "Gespeichert – öffnen",
+    "save-hint": "zum Speichern, Umschalt+Enter für neue Zeile",
+    "save": "Speichern",
+    "dialog-hint": "Strg+Enter speichert und öffnet die Notiz."
+  },
+  "home": {
+    "continue": "Weitermachen",
+    "edited": "Zuletzt bearbeitet",
+    "show-all": "Alle anzeigen",
+    "scratch-empty": "Gerade nichts Vorübergehendes.",
+    "welcome": "Willkommen bei Ihren Notizen",
+    "welcome-text": "Oben festhalten, N für eine neue Seite drücken oder PDFs und Dokumente importieren. Strg+P springt zu jeder Notiz."
+  },
+  "list": {
+    "sort": "Sortieren",
+    "sort-updated": "Zuletzt bearbeitet",
+    "sort-created": "Erstellt",
+    "sort-name": "Name",
+    "new": "Neue Notiz",
+    "empty": "Noch nichts hier",
+    "empty-default": "Hier hinzugefügte Notizen erscheinen in dieser Liste.",
+    "empty-inbox": "Ihr Eingang ist leer. Festgehaltene Notizen ohne Notizbuch landen hier.",
+    "empty-pinned": "Heften Sie oft benötigte Notizen an, um sie sofort zu finden.",
+    "empty-scratch": "Schmierzettel sind für Dinge, die Sie nur eine Weile brauchen.",
+    "empty-archive": "Archivierte Notizen sind aus dem Weg, bleiben aber durchsuchbar.",
+    "empty-trash": "Der Papierkorb ist leer.",
+    "hint-scratch": "Schmierzettel wandern nach Ablauf in den Papierkorb. Behalten Sie eine Notiz, um sie dauerhaft zu machen.",
+    "hint-trash": "Notizen im Papierkorb können jederzeit wiederhergestellt werden.",
+    "hint-inbox": "Notizen ohne Notizbuch. Ziehen Sie sie auf ein Notizbuch in der Seitenleiste."
+  },
+  "actions": {
+    "more": "Weitere Aktionen",
+    "pin": "Anheften",
+    "unpin": "Lösen",
+    "move": "In Notizbuch verschieben…",
+    "keep": "Dauerhaft behalten",
+    "archive": "Archivieren",
+    "trash": "In den Papierkorb",
+    "restore": "Wiederherstellen"
+  },
   "toast": {
     "trashed-title": "In den Papierkorb verschoben",
     "trashed-message": "„{{name}}“ kann aus dem Papierkorb wiederhergestellt werden."
+  },
+  "move": {
+    "title": "In Notizbuch verschieben",
+    "filter": "Notizbuch suchen…"
   },
   "notebook": {
     "create": "Neues Notizbuch",
@@ -49,5 +108,51 @@
     "delete-message": "„{{ name }}“ löschen? Die Notizen bleiben erhalten und kommen in den Eingang.",
     "first": "Erstes Notizbuch anlegen",
     "name": "Name des Notizbuchs"
+  },
+  "search": {
+    "title": "Suche",
+    "placeholder": "Titel, Text, Quellen und PDFs durchsuchen…",
+    "all-types": "Alle",
+    "notebook": "Notizbuch",
+    "any-notebook": "Alle Notizbücher",
+    "tag": "Schlagwort",
+    "any-tag": "Alle Schlagwörter",
+    "archived": "Archiviert",
+    "records": "Notizen an Datensätzen einbeziehen",
+    "count": "{{count}} Ergebnisse",
+    "none": "Keine passenden Notizen.",
+    "hint": "Tippen Sie, um alles zu durchsuchen, oder wählen Sie einen Filter."
+  },
+  "switcher": {
+    "placeholder": "Zu einer Notiz springen oder eine erstellen…",
+    "recent": "Zuletzt",
+    "title": "Titel",
+    "content": "Inhalt",
+    "create": "„{{title}}“ erstellen",
+    "all-results": "Alles nach „{{query}}“ durchsuchen",
+    "empty": "Noch keine Notizen."
+  },
+  "shortcuts": {
+    "title": "Tastenkürzel",
+    "navigate": "Navigieren",
+    "switcher": "Zu Notiz springen",
+    "search": "Suchen",
+    "home": "Start",
+    "sidebar": "Seitenleiste umschalten",
+    "list": "Durch Listen bewegen",
+    "back": "Vorherige Notiz",
+    "create": "Erstellen",
+    "new-page": "Neue Seite",
+    "capture": "Schnell festhalten",
+    "new-scratch": "Neuer Schmierzettel",
+    "link": "Beim Tippen auf Notiz verlinken",
+    "edit": "Bearbeiten",
+    "save-version": "Version speichern",
+    "undo": "Zeichnen und Blöcke rückgängig",
+    "redo": "Wiederholen",
+    "tools": "Auswahl, Stift, Marker, Radierer…",
+    "escape": "Zurück zum Auswahlwerkzeug",
+    "format": "Fett, kursiv, unterstrichen",
+    "mac": "Unter macOS ⌘ statt Strg und ⌥ statt Alt verwenden."
   }
 }

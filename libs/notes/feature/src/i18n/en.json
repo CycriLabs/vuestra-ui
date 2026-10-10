@@ -1,5 +1,6 @@
 {
   "untitled": "Untitled",
+  "note": "Note",
   "views": {
     "home": "Home",
     "inbox": "Inbox",
@@ -7,11 +8,16 @@
     "all": "All notes",
     "pinned": "Pinned",
     "archive": "Archive",
-    "trash": "Trash"
+    "trash": "Trash",
+    "notebook": "Notebook",
+    "tag": "Tag"
   },
   "sidebar": {
+    "search": "Search or jump to…",
     "collapse": "Hide sidebar",
+    "expand": "Show sidebar",
     "new": "New",
+    "capture": "Capture",
     "notebooks": "Notebooks",
     "tags": "Tags"
   },
@@ -34,9 +40,62 @@
     "week": "1 week",
     "month": "1 month"
   },
+  "capture": {
+    "title": "Quick capture",
+    "placeholder": "Capture a thought, a to-do or a link… use #tags",
+    "to-inbox": "Inbox",
+    "to-scratch": "Scratch",
+    "to-append": "Append to note",
+    "expires": "Expires",
+    "expires-in": "Expires in {{time}}",
+    "append-to": "Choose a page…",
+    "saved": "Saved — open",
+    "save-hint": "to save, Shift+Enter for a new line",
+    "save": "Save",
+    "dialog-hint": "Ctrl+Enter saves and opens the note."
+  },
+  "home": {
+    "continue": "Jump back in",
+    "edited": "Recently edited",
+    "show-all": "Show all",
+    "scratch-empty": "Nothing temporary right now.",
+    "welcome": "Welcome to your notes",
+    "welcome-text": "Capture above, press N for a new page, or import PDFs and documents. Ctrl+P jumps to any note."
+  },
+  "list": {
+    "sort": "Sort",
+    "sort-updated": "Last edited",
+    "sort-created": "Created",
+    "sort-name": "Name",
+    "new": "New note",
+    "empty": "Nothing here yet",
+    "empty-default": "Notes you add here will show up in this list.",
+    "empty-inbox": "Your inbox is empty. Captured notes without a notebook land here.",
+    "empty-pinned": "Pin notes you need often to find them instantly.",
+    "empty-scratch": "Scratch notes are for things you only need for a while.",
+    "empty-archive": "Archived notes are kept out of the way, but stay searchable.",
+    "empty-trash": "The trash is empty.",
+    "hint-scratch": "Scratch notes move to the trash when they expire. Keep a note to make it permanent.",
+    "hint-trash": "Notes in the trash can be restored at any time.",
+    "hint-inbox": "Notes without a notebook. Drag them onto a notebook in the sidebar to file them."
+  },
+  "actions": {
+    "more": "More actions",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "move": "Move to notebook…",
+    "keep": "Keep permanently",
+    "archive": "Archive",
+    "trash": "Move to trash",
+    "restore": "Restore"
+  },
   "toast": {
     "trashed-title": "Moved to trash",
     "trashed-message": "\"{{name}}\" can be restored from the trash."
+  },
+  "move": {
+    "title": "Move to notebook",
+    "filter": "Find notebook…"
   },
   "notebook": {
     "create": "New notebook",
@@ -49,5 +108,51 @@
     "delete-message": "Delete \"{{ name }}\"? Its notes are kept and moved to the inbox.",
     "first": "Create your first notebook",
     "name": "Notebook name"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search titles, text, handwriting labels, sources and PDFs…",
+    "all-types": "All",
+    "notebook": "Notebook",
+    "any-notebook": "Any notebook",
+    "tag": "Tag",
+    "any-tag": "Any tag",
+    "archived": "Archived",
+    "records": "Include notes on records",
+    "count": "{{count}} results",
+    "none": "No notes match.",
+    "hint": "Type to search everything, or pick a filter."
+  },
+  "switcher": {
+    "placeholder": "Jump to a note or create one…",
+    "recent": "Recent",
+    "title": "Titles",
+    "content": "Content",
+    "create": "Create \"{{title}}\"",
+    "all-results": "Search everything for \"{{query}}\"",
+    "empty": "No notes yet."
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "navigate": "Navigate",
+    "switcher": "Jump to note",
+    "search": "Search",
+    "home": "Home",
+    "sidebar": "Toggle sidebar",
+    "list": "Move through lists",
+    "back": "Previous note",
+    "create": "Create",
+    "new-page": "New page",
+    "capture": "Quick capture",
+    "new-scratch": "New scratch note",
+    "link": "Link to a note while typing",
+    "edit": "Edit",
+    "save-version": "Save a version",
+    "undo": "Undo drawing and blocks",
+    "redo": "Redo",
+    "tools": "Select, pen, highlighter, eraser…",
+    "escape": "Back to selection tool",
+    "format": "Bold, italic, underline",
+    "mac": "On macOS use ⌘ instead of Ctrl and ⌥ instead of Alt."
   }
 }

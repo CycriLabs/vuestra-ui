@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
+import { KbdComponent } from '@eam-js/components/kbd';
 import { MenuImports } from '@eam-js/components/menu';
 import { Tag } from '@eam-js/components/tag';
 import { Tooltip } from '@eam-js/components/tooltip';
@@ -36,6 +37,7 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
     TranslocoDirective,
     Button,
     Icon,
+    KbdComponent,
     MenuImports,
     Tag,
     Tooltip,
@@ -44,7 +46,17 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
       <div class="flex items-center gap-1 px-3 pt-3 pb-2">
-        <span class="grow"></span>
+        <button
+          class="hover:bg-muted text-on-muted flex h-9 min-w-0 grow items-center gap-2 rounded-md border px-2 text-left text-sm"
+          type="button"
+          (click)="actions.openSwitcher()"
+        >
+          <eamx-icon size="s">search</eamx-icon>
+          <span class="grow truncate">{{ t('sidebar.search') }}</span>
+          <eamx-kbd class="shrink-0 whitespace-nowrap" size="xs"
+            >Ctrl P</eamx-kbd
+          >
+        </button>
         <button
           eamxButton
           size="icon"
@@ -61,6 +73,16 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
         <button class="grow" eamxButton size="sm" [eamxMenuTrigger]="newMenu">
           <eamx-icon size="s">add</eamx-icon>
           {{ t('sidebar.new') }}
+        </button>
+        <button
+          eamxButton
+          size="sm"
+          variant="outline"
+          [eamxTooltip]="t('capture.title') + ' (C)'"
+          (click)="actions.openCapture()"
+        >
+          <eamx-icon size="s">bolt</eamx-icon>
+          {{ t('sidebar.capture') }}
         </button>
         <eamx-menu #newMenu="ngMenu">
           <ng-template ngMenuContent>
@@ -167,6 +189,15 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
             <eamx-icon size="s">delete</eamx-icon>
             <span class="grow">{{ t('views.trash') }}</span>
           </a>
+          <button
+            class="notes-nav-link"
+            type="button"
+            (click)="actions.openShortcuts()"
+          >
+            <eamx-icon size="s">keyboard</eamx-icon>
+            <span class="grow text-left">{{ t('shortcuts.title') }}</span>
+            <eamx-kbd size="xs">?</eamx-kbd>
+          </button>
         </div>
       </nav>
     </ng-container>
