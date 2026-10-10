@@ -23,15 +23,8 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-dependencies
 
-      # Every run saves a new entry, restores pick the most recent one of the
-      # current branch, falling back to the base branch.
-      - name: Cache Nx
-        uses: actions/cache@v5
-        with:
-          path: .nx/cache
-          key: nx-${{ runner.os }}-${{ github.sha }}
-          restore-keys: |
-            nx-${{ runner.os }}-
+      - name: Setup Nx cache
+        uses: ./.github/actions/setup-nx-cache
 
       # compare against the PR's target branch instead of nx.json's defaultBase (origin/develop)
       - name: Lint

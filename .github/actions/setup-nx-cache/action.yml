@@ -1,0 +1,45 @@
+name: Setup Nx cache
+description: Restore the local Nx cache and save it again at the end of the job
+
+inputs:
+  max-cache-size:
+    description: Size Nx trims its local cache to after each run, keeps the saved Actions cache small
+    required: false
+    default: 500MB
+
+runs:
+  using: composite
+  steps:
+    # Nx only replays artifacts it has metadata for. That metadata lives in a
+    # SQLite DB named after the machine ID, which differs on every hosted
+    # runner, so a restored DB would never be opened without a fixed ID.
+    - name: Pin machine ID
+      shell: bash
+      run: |
+        echo "0e8b1c5a4f2d4e6b9a7c3d1f5b8e2a64" | sudo tee /etc/machine-id > /dev/null
+        if [ -e /var/lib/dbus/machine-id ]; then
+          sudo ln -sf /etc/machine-id /var/lib/dbus/machine-id
+        fi
+
+    # Nx defaults to a per-user directory under ~/.nx, move the cache and its
+    # DB into the workspace so actions/cache can pick them up.
+    - name: Configure Nx cache location
+      shell: bash
+      run: |
+        {
+          echo "NX_CACHE_DIRECTORY=${{ github.workspace }}/.nx/cache"
+          echo "NX_WORKSPACE_DATA_DIRECTORY=${{ github.workspace }}/.nx/workspace-data"
+          echo "NX_MAX_CACHE_SIZE=${{ inputs.max-cache-size }}"
+        } >> "$GITHUB_ENV"
+
+    # Every run saves a new entry, restores pick the most recent one of the
+    # current branch, falling back to the base branch.
+    - name: Cache Nx
+      uses: actions/cache@v5
+      with:
+        path: |
+          .nx/cache
+          .nx/workspace-data/*.db
+        key: nx-${{ runner.os }}-${{ github.sha }}
+        restore-keys: |
+          nx-${{ runner.os }}-
