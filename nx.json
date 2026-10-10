@@ -94,6 +94,7 @@
         "libs/finances/ui/**/*",
         "libs/notes/api/**/*",
         "libs/notes/data-access/**/*",
+        "libs/notes/feature/**/*",
         "libs/notes/shared/**/*",
         "libs/notes/ui/**/*",
         "libs/persons/api/**/*",

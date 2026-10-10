@@ -102,6 +102,18 @@ export function createNavigationData(): Observable<NavigationData> {
           hidden: !user,
         },
         {
+          title: 'notes',
+          icon: 'edit_note',
+          type: 'divider',
+          hidden: !user,
+        },
+        {
+          title: 'notes-home',
+          tooltip: 'sec-nav.tooltip-notes',
+          url: 'notes',
+          hidden: !user,
+        },
+        {
           title: 'document-management',
           icon: 'docs',
           type: 'divider',

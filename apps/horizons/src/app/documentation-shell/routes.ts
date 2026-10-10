@@ -322,6 +322,15 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'tag',
+    loadComponent: () =>
+      import('./documentation/components/tag-docs').then(m => m.TagDocs),
+    title: 'Tag',
+    data: {
+      description: 'Display tags as pills that can be clicked or removed.',
+    },
+  },
+  {
     path: 'textarea',
     loadComponent: () =>
       import('./documentation/components/textarea-docs').then(

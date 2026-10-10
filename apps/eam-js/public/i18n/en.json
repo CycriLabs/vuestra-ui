@@ -45,7 +45,8 @@
     "tooltip-issue-management": "Issue Management",
     "tooltip-ticket-management": "Ticket Management",
     "tooltip-customer-management": "Customer Management",
-    "tooltip-list-customers": "List of all customers"
+    "tooltip-list-customers": "List of all customers",
+    "tooltip-notes": "Your notes, notebooks, PDFs and research"
   },
   "confirmationService": {
     "confirm": "Confirm",
@@ -168,5 +169,7 @@
     "email": "Please enter a valid email address.",
     "parse": "Please enter a valid value.",
     "invalid": "Please enter a valid value."
-  }
+  },
+  "notes": "Notes",
+  "notes-home": "My notes"
 }

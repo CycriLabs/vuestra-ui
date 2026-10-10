@@ -1,0 +1,53 @@
+{
+  "untitled": "Ohne Titel",
+  "views": {
+    "home": "Start",
+    "inbox": "Eingang",
+    "scratch": "Schmierzettel",
+    "all": "Alle Notizen",
+    "pinned": "Angeheftet",
+    "archive": "Archiv",
+    "trash": "Papierkorb"
+  },
+  "sidebar": {
+    "collapse": "Seitenleiste ausblenden",
+    "new": "Neu",
+    "notebooks": "Notizbücher",
+    "tags": "Schlagwörter"
+  },
+  "type": {
+    "page": "Seite",
+    "page-hint": "Text, Handschrift, Bilder, Audio",
+    "canvas": "Leinwand",
+    "canvas-hint": "Unendlicher Raum für Skizzen und Ideen",
+    "research": "Recherche",
+    "research-hint": "Links, Zitate, Screenshots, PDFs sammeln",
+    "pdf": "PDF",
+    "scratch": "Schmierzettel",
+    "scratch-hint": "Läuft nach einem Tag automatisch ab",
+    "import": "Dateien importieren",
+    "import-hint": "PDF, Markdown, Text, HTML, JSON"
+  },
+  "expiry": {
+    "hour": "1 Stunde",
+    "day": "1 Tag",
+    "week": "1 Woche",
+    "month": "1 Monat"
+  },
+  "toast": {
+    "trashed-title": "In den Papierkorb verschoben",
+    "trashed-message": "„{{name}}“ kann aus dem Papierkorb wiederhergestellt werden."
+  },
+  "notebook": {
+    "create": "Neues Notizbuch",
+    "create-sub": "Neues Notizbuch darin",
+    "toggle": "Auf- oder zuklappen",
+    "actions": "Notizbuch-Aktionen",
+    "new-note": "Neue Notiz hier",
+    "rename": "Umbenennen",
+    "delete": "Notizbuch löschen",
+    "delete-message": "„{{ name }}“ löschen? Die Notizen bleiben erhalten und kommen in den Eingang.",
+    "first": "Erstes Notizbuch anlegen",
+    "name": "Name des Notizbuchs"
+  }
+}
