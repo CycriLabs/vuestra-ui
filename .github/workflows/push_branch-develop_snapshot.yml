@@ -31,6 +31,16 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-dependencies
 
+      # Every run saves a new entry, restores pick the most recent one of the
+      # current branch, falling back to the base branch.
+      - name: Cache Nx
+        uses: actions/cache@v5
+        with:
+          path: .nx/cache
+          key: nx-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            nx-${{ runner.os }}-
+
       - name: Lint
         run: npm run affected:lint -- --base=origin/${{ env.BASE_BRANCH }}
 
