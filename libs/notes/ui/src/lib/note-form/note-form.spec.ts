@@ -65,7 +65,9 @@ describe('NoteForm', () => {
     const cancelled = vi.fn();
     fixture.componentInstance.cancelled.subscribe(cancelled);
 
-    fixture.nativeElement.querySelector('button[type="button"]').click();
+    fixture.nativeElement
+      .querySelector('button[eamx-button][type="button"]')
+      .click();
 
     expect(cancelled).toHaveBeenCalledTimes(1);
   });
