@@ -1,0 +1,53 @@
+{
+  "untitled": "Untitled",
+  "views": {
+    "home": "Home",
+    "inbox": "Inbox",
+    "scratch": "Scratch",
+    "all": "All notes",
+    "pinned": "Pinned",
+    "archive": "Archive",
+    "trash": "Trash"
+  },
+  "sidebar": {
+    "collapse": "Hide sidebar",
+    "new": "New",
+    "notebooks": "Notebooks",
+    "tags": "Tags"
+  },
+  "type": {
+    "page": "Page",
+    "page-hint": "Text, handwriting, images, audio",
+    "canvas": "Canvas",
+    "canvas-hint": "Infinite space for sketches and ideas",
+    "research": "Research",
+    "research-hint": "Collect links, quotes, screenshots, PDFs",
+    "pdf": "PDF",
+    "scratch": "Scratch note",
+    "scratch-hint": "Expires automatically after a day",
+    "import": "Import files",
+    "import-hint": "PDF, Markdown, text, HTML, JSON"
+  },
+  "expiry": {
+    "hour": "1 hour",
+    "day": "1 day",
+    "week": "1 week",
+    "month": "1 month"
+  },
+  "toast": {
+    "trashed-title": "Moved to trash",
+    "trashed-message": "\"{{name}}\" can be restored from the trash."
+  },
+  "notebook": {
+    "create": "New notebook",
+    "create-sub": "New notebook inside",
+    "toggle": "Expand or collapse",
+    "actions": "Notebook actions",
+    "new-note": "New note here",
+    "rename": "Rename",
+    "delete": "Delete notebook",
+    "delete-message": "Delete \"{{ name }}\"? Its notes are kept and moved to the inbox.",
+    "first": "Create your first notebook",
+    "name": "Notebook name"
+  }
+}

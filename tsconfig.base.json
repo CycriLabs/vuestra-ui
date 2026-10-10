@@ -82,6 +82,7 @@
       "@eam-js/projects/ui": ["./libs/projects/ui/src/index.ts"],
       "@eam-js/notes/api": ["./libs/notes/api/src/index.ts"],
       "@eam-js/notes/data-access": ["./libs/notes/data-access/src/index.ts"],
+      "@eam-js/notes/feature": ["./libs/notes/feature/src/index.ts"],
       "@eam-js/notes/shared": ["./libs/notes/shared/src/index.ts"],
       "@eam-js/notes/ui": ["./libs/notes/ui/src/index.ts"],
       "@eam-js/persons/api": ["./libs/persons/api/src/index.ts"],
