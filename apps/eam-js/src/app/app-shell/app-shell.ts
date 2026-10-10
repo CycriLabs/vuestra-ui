@@ -18,6 +18,7 @@ import {
 import { Icon } from '@eam-js/components/icon';
 import { NavMenu, provideNavigation } from '@eam-js/components/navigation';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
+import { AuthService } from '@eam-js/core/auth';
 import { WINDOW } from '@eam-js/core/common';
 import { LoggedInUserMenu } from '@eam-js/users/shared';
 import { AppCommandBarLinks } from './app-command-bar-links';
@@ -47,9 +48,11 @@ const sideBySideWidth = 992;
   ],
   template: `
     <nav class="app-toolbar gap-2">
-      <button class="h-full w-12 cursor-pointer" (click)="onToggleSidenav()">
-        <eamx-icon size="s">menu</eamx-icon>
-      </button>
+      @if (isAuthenticated()) {
+        <button class="h-full w-12 cursor-pointer" (click)="onToggleSidenav()">
+          <eamx-icon size="s">menu</eamx-icon>
+        </button>
+      }
 
       @if (isSideBySide()) {
         <a eamx-button routerLink="/" variant="none">
@@ -86,7 +89,7 @@ const sideBySideWidth = 992;
       <mat-sidenav
         class="app-sidenav"
         [mode]="mode()"
-        [opened]="isSidenavOpen()"
+        [opened]="isAuthenticated() && isSidenavOpen()"
       >
         <eamx-nav-menu class="overflow-hidden" />
       </mat-sidenav>
@@ -146,6 +149,7 @@ const sideBySideWidth = 992;
 export class AppShell implements OnInit {
   private readonly window = inject(WINDOW);
 
+  protected readonly isAuthenticated = inject(AuthService).isAuthenticated;
   protected readonly isSidenavOpen = inject(IS_SIDENAV_OPEN);
   protected readonly isSideBySide = signal(true);
   protected readonly mode = computed(() =>
