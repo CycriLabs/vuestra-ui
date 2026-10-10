@@ -22,7 +22,6 @@ import { escapeHtml } from '../../model/capture';
 import { emptyPdf } from '../../model/note-body';
 import { AssetUploader } from '../asset-uploader';
 import { NoteEditorStore } from '../note-editor-store';
-import { PDF_NOTE_EDITOR_TEMPLATE } from './pdf-note-editor.template';
 
 const TOOLS: InkTool[] = ['select', 'pen', 'highlighter', 'eraser', 'text'];
 type PanelTab = 'notes' | 'annotations' | 'bookmarks' | 'find';
@@ -51,7 +50,7 @@ interface AnnotationEntry {
     PdfAnnotator,
     RichText,
   ],
-  template: PDF_NOTE_EDITOR_TEMPLATE,
+  templateUrl: './pdf-note-editor.html',
   host: {
     class: 'flex overflow-hidden',
   },
