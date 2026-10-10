@@ -41,7 +41,6 @@ jobs:
 
       - name: Release
         env:
-          NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # the account that owns GITHUB_TOKEN, so release commits are not attributed to a person
           GIT_AUTHOR_NAME: github-actions[bot]
