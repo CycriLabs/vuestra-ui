@@ -16,11 +16,14 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
 import { bodyOf, noteType } from '../model/note-body';
 import { AssetUploader } from './asset-uploader';
+import { CanvasNoteEditor } from './canvas/canvas-note-editor';
 import { NoteBanner } from './header/note-banner';
 import { NoteHeader } from './header/note-header';
 import { NoteInfoPanel } from './info/note-info-panel';
 import { NoteEditorStore } from './note-editor-store';
 import { PageEditor } from './page/page-editor';
+import { PdfNoteEditor } from './pdf/pdf-note-editor';
+import { ResearchEditor } from './research/research-editor';
 
 /**
  * Hosts the editor of the note in the URL. The editor itself depends on the
@@ -36,6 +39,9 @@ import { PageEditor } from './page/page-editor';
     NoteHeader,
     NoteInfoPanel,
     PageEditor,
+    ResearchEditor,
+    CanvasNoteEditor,
+    PdfNoteEditor,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
@@ -62,12 +68,27 @@ import { PageEditor } from './page/page-editor';
             class="bg-background relative min-w-0 grow"
             [class.overflow-y-auto]="!fullBleed()"
           >
-            @if (type() === 'PAGE') {
-              <page-editor />
-            } @else {
-              <p class="eamx-text-muted-sm p-10 text-center">
-                {{ t('editor.unsupported') }}
-              </p>
+            @switch (type()) {
+              @case ('CANVAS') {
+                @defer {
+                  <canvas-note-editor class="absolute inset-0" />
+                } @placeholder {
+                  <div class="bg-muted absolute inset-0"></div>
+                }
+              }
+              @case ('PDF') {
+                @defer {
+                  <pdf-note-editor class="absolute inset-0" />
+                } @placeholder {
+                  <div class="bg-muted absolute inset-0"></div>
+                }
+              }
+              @case ('RESEARCH') {
+                <research-editor />
+              }
+              @default {
+                <page-editor />
+              }
             }
           </div>
           @if (infoOpen()) {
