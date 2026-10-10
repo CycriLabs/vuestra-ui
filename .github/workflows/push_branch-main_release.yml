@@ -14,6 +14,12 @@ jobs:
   release:
     name: Release
     runs-on: ubuntu-latest
+    permissions:
+      # push the release commit and tag, create the GitHub release
+      contents: write
+      # used by @semantic-release/github to label and comment on released issues and PRs
+      issues: write
+      pull-requests: write
     outputs:
       released: ${{ steps.release-tag.outputs.released }}
       version: ${{ steps.release-tag.outputs.version }}
@@ -72,6 +78,10 @@ jobs:
     needs: release
     if: needs.release.outputs.released == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # required to push images to ghcr.io
+      packages: write
     env:
       VERSION: ${{ needs.release.outputs.version }}
     steps:

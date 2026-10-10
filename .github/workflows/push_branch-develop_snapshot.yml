@@ -20,6 +20,8 @@ jobs:
   lint-and-test:
     name: Lint & Test
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout [${{ github.head_ref || github.ref_name }}]
         uses: actions/checkout@v6
@@ -57,6 +59,10 @@ jobs:
     name: Push Snapshot
     needs: lint-and-test
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # required to push images to ghcr.io
+      packages: write
     steps:
       - name: Checkout [${{ github.head_ref || github.ref_name }}]
         uses: actions/checkout@v6
