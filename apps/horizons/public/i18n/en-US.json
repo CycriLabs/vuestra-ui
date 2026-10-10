@@ -39,6 +39,26 @@
     "fit": "Fit to content",
     "untitled-link": "Untitled"
   },
+  "pdfAnnotator": {
+    "page": "Page",
+    "page-of": "Page {{page}} of {{count}}",
+    "loading": "Loading PDF…",
+    "error-title": "The PDF could not be opened",
+    "error-text": "The file may be damaged or password protected.",
+    "selection-actions": "Selection actions",
+    "highlight": "Highlight",
+    "quote": "Quote",
+    "copy": "Copy",
+    "zoom-in": "Zoom in",
+    "zoom-out": "Zoom out",
+    "zoom-reset": "Reset zoom",
+    "fit-width": "Fit width",
+    "delete-highlight": "Delete highlight",
+    "close": "Close",
+    "comment-placeholder": "Add a comment…",
+    "text-note": "Text note",
+    "delete-note": "Delete note"
+  },
   "audio": {
     "start": "Start recording",
     "cancel": "Cancel",

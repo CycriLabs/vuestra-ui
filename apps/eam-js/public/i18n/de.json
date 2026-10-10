@@ -95,6 +95,26 @@
     "fit": "An Inhalt anpassen",
     "untitled-link": "Ohne Titel"
   },
+  "pdfAnnotator": {
+    "page": "Seite",
+    "page-of": "Seite {{page}} von {{count}}",
+    "loading": "PDF wird geladen…",
+    "error-title": "Das PDF konnte nicht geöffnet werden",
+    "error-text": "Die Datei ist möglicherweise beschädigt oder passwortgeschützt.",
+    "selection-actions": "Aktionen für die Auswahl",
+    "highlight": "Markieren",
+    "quote": "Zitieren",
+    "copy": "Kopieren",
+    "zoom-in": "Vergrößern",
+    "zoom-out": "Verkleinern",
+    "zoom-reset": "Zoom zurücksetzen",
+    "fit-width": "An Breite anpassen",
+    "delete-highlight": "Markierung löschen",
+    "close": "Schließen",
+    "comment-placeholder": "Kommentar hinzufügen…",
+    "text-note": "Textnotiz",
+    "delete-note": "Notiz löschen"
+  },
   "audio": {
     "start": "Aufnahme starten",
     "cancel": "Abbrechen",

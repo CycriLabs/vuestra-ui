@@ -1,0 +1,157 @@
+<ng-container *transloco="let t; prefix: 'pdfAnnotator'">
+  @if (showThumbnails() && doc(); as doc) {
+  <pdf-thumbnails
+    class="bg-background w-36 shrink-0 border-r"
+    [annotated]="annotated()"
+    [current]="page()"
+    [doc]="doc"
+    [pageLabel]="t('page')"
+    [sizes]="sizes()"
+    (selected)="goToPage($event)"
+  />
+  }
+
+  <div class="relative flex min-w-0 grow flex-col">
+    <div
+      #scroller
+      class="bg-muted min-h-0 grow touch-pan-x touch-pan-y overflow-auto outline-none"
+      tabindex="-1"
+      (gesturechange)="onGesture($event)"
+      (gesturestart)="onGesture($event)"
+      (keydown.escape)="clearSelection()"
+      (pointercancel)="onPointerUp($event)"
+      (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
+      (pointerup)="onPointerUp($event)"
+      (scroll)="onScroll()"
+      (wheel)="onWheel($event)"
+    >
+      @switch (state()) { @case ('loading') {
+      <div
+        class="eamx-text-muted-sm flex h-full items-center justify-center gap-2"
+      >
+        <eamx-icon class="animate-spin" size="s">progress_activity</eamx-icon>
+        {{ t('loading') }}
+      </div>
+      } @case ('error') {
+      <div
+        class="flex h-full flex-col items-center justify-center gap-2 p-6 text-center"
+      >
+        <eamx-icon class="text-error" size="l">error</eamx-icon>
+        <span class="eamx-text-medium">{{ t('error-title') }}</span>
+        <span class="eamx-text-muted-sm max-w-sm">{{ t('error-text') }}</span>
+      </div>
+      } } @if (doc(); as doc) {
+      <div
+        #content
+        class="relative flex w-max min-w-full flex-col items-center gap-4 p-6"
+      >
+        @for (size of sizes(); track $index) {
+        <pdf-page
+          [annotations]="annotations()[$index + 1]"
+          [doc]="doc"
+          [height]="size[1]"
+          [pageNumber]="$index + 1"
+          [root]="scroller"
+          [scale]="scale()"
+          [tool]="tool()"
+          [width]="size[0]"
+          (annotationsChange)="onPageChange($index + 1, $event)"
+        />
+        } @if (selection(); as selection) {
+        <div
+          class="bg-card text-card-foreground absolute z-40 flex -translate-x-1/2 items-center gap-0.5 rounded-lg border p-1 shadow-lg"
+          role="toolbar"
+          [attr.aria-label]="t('selection-actions')"
+          [style.left.px]="selection.anchor.x"
+          [style.top.px]="selection.anchor.y + 8"
+          (pointerdown)="$event.stopPropagation()"
+          (pointerup)="$event.stopPropagation()"
+        >
+          <button
+            eamxButton
+            size="sm"
+            variant="none"
+            (click)="highlightSelection()"
+          >
+            <eamx-icon size="s" [color]="highlightColor()"
+              >ink_highlighter</eamx-icon
+            >
+            {{ t('highlight') }}
+          </button>
+          <button
+            eamxButton
+            size="sm"
+            variant="none"
+            (click)="quoteSelection()"
+          >
+            <eamx-icon size="s">format_quote</eamx-icon>
+            {{ t('quote') }}
+          </button>
+          <button
+            eamxButton
+            size="icon-s"
+            variant="none"
+            [attr.aria-label]="t('copy')"
+            [eamxTooltip]="t('copy')"
+            (click)="copySelection()"
+          >
+            <eamx-icon size="s">content_copy</eamx-icon>
+          </button>
+        </div>
+        }
+      </div>
+      }
+    </div>
+
+    @if (state() === 'ready') {
+    <div
+      class="bg-card text-card-foreground absolute right-4 bottom-4 z-40 flex items-center gap-0.5 rounded-lg border p-1 shadow-md"
+    >
+      <span class="eamx-text-muted-xs px-2 tabular-nums">
+        {{ t('page-of', { page: page(), count: sizes().length }) }}
+      </span>
+      <span class="bg-border h-4 w-px"></span>
+      <button
+        eamxButton
+        size="icon-xs"
+        variant="none"
+        [attr.aria-label]="t('zoom-out')"
+        [eamxTooltip]="t('zoom-out')"
+        (click)="zoomer.zoomOut()"
+      >
+        <eamx-icon size="s">remove</eamx-icon>
+      </button>
+      <button
+        class="eamx-text-xs hover:bg-muted w-12 rounded-md py-0.5 tabular-nums"
+        type="button"
+        [attr.aria-label]="t('zoom-reset')"
+        [eamxTooltip]="t('zoom-reset')"
+        (click)="setZoom(1)"
+      >
+        {{ zoomPercent() }}%
+      </button>
+      <button
+        eamxButton
+        size="icon-xs"
+        variant="none"
+        [attr.aria-label]="t('zoom-in')"
+        [eamxTooltip]="t('zoom-in')"
+        (click)="zoomer.zoomIn()"
+      >
+        <eamx-icon size="s">add</eamx-icon>
+      </button>
+      <button
+        eamxButton
+        size="icon-xs"
+        variant="none"
+        [attr.aria-label]="t('fit-width')"
+        [eamxTooltip]="t('fit-width')"
+        (click)="fitWidth()"
+      >
+        <eamx-icon size="s">fit_page_width</eamx-icon>
+      </button>
+    </div>
+    }
+  </div>
+</ng-container>
