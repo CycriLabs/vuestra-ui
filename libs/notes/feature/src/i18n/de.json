@@ -59,7 +59,7 @@
     "show-all": "Alle anzeigen",
     "scratch-empty": "Gerade nichts Vorübergehendes.",
     "welcome": "Willkommen bei Ihren Notizen",
-    "welcome-text": "Oben festhalten, N für eine neue Seite drücken oder PDFs und Dokumente importieren. Strg+P springt zu jeder Notiz."
+    "welcome-text": "Oben festhalten, N für eine neue Seite drücken oder PDFs und Dokumente importieren. Mit / durchsuchen Sie alle Notizen."
   },
   "list": {
     "sort": "Sortieren",
@@ -129,7 +129,7 @@
     "home": "Start",
     "sidebar": "Seitenleiste umschalten",
     "list": "Durch Listen bewegen",
-    "back": "Vorherige Notiz",
+    "help": "Tastenkürzel anzeigen",
     "create": "Erstellen",
     "new-page": "Neue Seite",
     "capture": "Schnell festhalten",
@@ -142,6 +142,7 @@
     "tools": "Auswahl, Stift, Marker, Radierer…",
     "escape": "Zurück zum Auswahlwerkzeug",
     "format": "Fett, kursiv, unterstrichen",
+    "info": "Infobereich umschalten, außerhalb des Textes",
     "mac": "Unter macOS ⌘ statt Strg und ⌥ statt Alt verwenden."
   },
   "editor": {
