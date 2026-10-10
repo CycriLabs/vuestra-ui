@@ -1,26 +1,29 @@
 import { Component, input, output } from '@angular/core';
 import { AutofocusDirective } from '@eam-js/components/autofocus';
+import { Input } from '@eam-js/components/input';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
 /** Inline input for the name of a new or renamed notebook. */
 @Component({
   selector: 'notebook-name-input',
-  imports: [TranslocoDirective, AutofocusDirective],
+  imports: [TranslocoDirective, AutofocusDirective, Input],
   template: `
     <input
       *transloco="let t; prefix: 'notesApp'"
-      class="bg-background border-primary my-0.5 h-8 rounded-md border px-2 text-sm outline-none"
       eamxAutofocus
+      eamxInput
       [attr.aria-label]="t('notebook.name')"
       [placeholder]="t('notebook.name')"
-      [style.margin-left.rem]="0.5 + depth() * 0.9"
       [value]="value()"
       (blur)="commit($any($event.target).value)"
       (keydown.enter)="$any($event.target).blur()"
       (keydown.escape)="cancel()"
     />
   `,
-  host: { class: 'flex flex-col' },
+  host: {
+    class: 'flex flex-col py-0.5',
+    '[style.padding-left.rem]': '0.5 + depth() * 0.9',
+  },
 })
 export class NotebookNameInput {
   readonly value = input('');
