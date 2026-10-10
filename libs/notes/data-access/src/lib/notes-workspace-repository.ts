@@ -117,7 +117,7 @@ export class NotesWorkspaceRepository {
 
   /** Raw bytes of an asset, e.g. for PDF rendering and export. */
   async assetBytes(assetId: string): Promise<Uint8Array> {
-    const url = await this.queryClient.fetchQuery(this.assetUrl(assetId));
+    const url = await this.queryClient.query(this.assetUrl(assetId));
     return new Uint8Array(await (await fetch(url)).arrayBuffer());
   }
 

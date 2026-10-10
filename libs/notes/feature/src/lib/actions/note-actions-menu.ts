@@ -1,4 +1,11 @@
-import { Component, computed, inject, input, output } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+} from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { MenuImports } from '@eam-js/components/menu';
@@ -9,8 +16,7 @@ import { NotesActions } from '../state/notes-actions';
 type Note = NoteDto | NoteSummaryDto;
 
 /**
- * "More" menu with the organizing actions of a note. Editors add their own
- * entries (export, history…) through the projected content.
+ * "More" menu with the organizing actions of a note.
  */
 @Component({
   selector: 'note-actions-menu',
@@ -29,7 +35,13 @@ type Note = NoteDto | NoteSummaryDto;
       </button>
       <eamx-menu #menu="ngMenu">
         <ng-template ngMenuContent>
-          <ng-content />
+          @if (versions()) {
+            <button eamxMenuItem value="version" (click)="saveVersion.emit()">
+              <eamx-icon size="s">bookmark</eamx-icon>
+              {{ t('history.save-version') }}
+            </button>
+            <eamx-menu-separator />
+          }
           @if (status() === 'ACTIVE') {
             <button
               eamxMenuItem
@@ -90,7 +102,11 @@ type Note = NoteDto | NoteSummaryDto;
 })
 export class NoteActionsMenu {
   readonly note = input.required<Note>();
+  /** Offers "Save version", which emits {@link saveVersion}. */
+  readonly versions = input(false, { transform: booleanAttribute });
+
   readonly trashed = output<void>();
+  readonly saveVersion = output<void>();
 
   protected readonly actions = inject(NotesActions);
   protected readonly status = computed(() => this.note().status);
