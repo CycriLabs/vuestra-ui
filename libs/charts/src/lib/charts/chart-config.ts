@@ -1,3 +1,5 @@
+import { DateFormatOptions } from '@eam-js/core/l10n';
+
 export interface ChartConfig {
   type: 'line' | 'donut';
   padding?: {
@@ -16,8 +18,8 @@ export interface ChartConfig {
   enableYAxis?: boolean;
   enableXAxisTicks?: boolean;
   enableYAxisTicks?: boolean;
-  /** Date format of the x-axis ticks, e.g. `MMM d` for daily data. */
-  xAxisFormat?: string;
+  /** Date format of the x-axis ticks, e.g. `{ month: 'short', day: 'numeric' }` for daily data. */
+  xAxisFormat?: DateFormatOptions;
 }
 
 const DEFAULT_DONUT_CONFIG: Required<ChartConfig> = {
@@ -32,7 +34,7 @@ const DEFAULT_DONUT_CONFIG: Required<ChartConfig> = {
   enableYAxis: false,
   enableXAxisTicks: false,
   enableYAxisTicks: false,
-  xAxisFormat: 'HH:mm',
+  xAxisFormat: { hour: '2-digit', minute: '2-digit' },
   padding: {
     top: 20,
     right: 20,
@@ -53,7 +55,7 @@ export const DEFAULT_CONFIG: Required<ChartConfig> = {
   enableYAxis: true,
   enableXAxisTicks: true,
   enableYAxisTicks: true,
-  xAxisFormat: 'HH:mm',
+  xAxisFormat: { hour: '2-digit', minute: '2-digit' },
   padding: {
     top: 20,
     right: 20,

@@ -1,10 +1,10 @@
-import { CurrencyPipe } from '@angular/common';
 import { Component, computed, input, output, signal } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { Progress } from '@eam-js/components/progress';
 import { translateObjectSignal, TranslocoDirective } from '@eam-js/core/i18n';
 import { BudgetCategoryDto } from '@eam-js/finances/api';
+import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
 
 /**
  * Single category of a budget: actual versus budgeted spending, what is left
@@ -12,7 +12,7 @@ import { BudgetCategoryDto } from '@eam-js/finances/api';
  */
 @Component({
   selector: 'budget-category-row',
-  imports: [CurrencyPipe, Button, Icon, Progress, TranslocoDirective],
+  imports: [TranslocoCurrencyPipe, Button, Icon, Progress, TranslocoDirective],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-budgets'">
       <div class="flex items-center gap-3 py-3">
@@ -27,10 +27,17 @@ import { BudgetCategoryDto } from '@eam-js/finances/api';
           <div class="flex items-baseline justify-between gap-2">
             <span class="eamx-text-sm truncate font-medium">{{ label() }}</span>
             <span class="eamx-text-sm shrink-0 tabular-nums">
-              {{ category().actualSpending | currency: currency() }}
+              {{
+                category().actualSpending
+                  | translocoCurrency: 'symbol' : {} : currency()
+              }}
               @if (budgeted()) {
                 <span class="text-on-muted">
-                  / {{ category().budgetedSpending | currency: currency() }}
+                  /
+                  {{
+                    category().budgetedSpending
+                      | translocoCurrency: 'symbol' : {} : currency()
+                  }}
                 </span>
               }
             </span>
@@ -60,7 +67,9 @@ import { BudgetCategoryDto } from '@eam-js/finances/api';
               <span [class.text-error]="overspent()">
                 {{
                   t(overspent() ? 'overspent' : 'left', {
-                    amount: absoluteAvailable() | currency: currency(),
+                    amount:
+                      absoluteAvailable()
+                      | translocoCurrency: 'symbol' : {} : currency(),
                   })
                 }}
               </span>
@@ -89,7 +98,10 @@ import { BudgetCategoryDto } from '@eam-js/finances/api';
                 {{ translations()[subcategory.name] || subcategory.name }}
               </span>
               <span class="tabular-nums">
-                {{ subcategory.actualSpending | currency: currency() }}
+                {{
+                  subcategory.actualSpending
+                    | translocoCurrency: 'symbol' : {} : currency()
+                }}
               </span>
             </li>
           }

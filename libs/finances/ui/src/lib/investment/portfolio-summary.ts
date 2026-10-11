@@ -1,12 +1,12 @@
-import { CurrencyPipe, PercentPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PortfolioDto } from '@eam-js/finances/api';
+import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
 
 /** Key figures of a portfolio: value, cash and the gains. */
 @Component({
   selector: 'portfolio-summary',
-  imports: [CurrencyPipe, PercentPipe, TranslocoDirective],
+  imports: [TranslocoCurrencyPipe, TranslocoPercentPipe, TranslocoDirective],
   template: `
     <dl
       *transloco="let t; prefix: 'finances.sec-investments'"
@@ -15,19 +15,28 @@ import { PortfolioDto } from '@eam-js/finances/api';
       <div class="flex flex-col">
         <dt class="eamx-text-muted-xs">{{ t('total-value') }}</dt>
         <dd class="text-xl font-semibold tabular-nums">
-          {{ portfolio().totalValue | currency: portfolio().currency }}
+          {{
+            portfolio().totalValue
+              | translocoCurrency: 'symbol' : {} : portfolio().currency
+          }}
         </dd>
       </div>
       <div class="flex flex-col">
         <dt class="eamx-text-muted-xs">{{ t('holdings-value') }}</dt>
         <dd class="text-lg tabular-nums">
-          {{ portfolio().holdingsValue | currency: portfolio().currency }}
+          {{
+            portfolio().holdingsValue
+              | translocoCurrency: 'symbol' : {} : portfolio().currency
+          }}
         </dd>
       </div>
       <div class="flex flex-col">
         <dt class="eamx-text-muted-xs">{{ t('cash-balance') }}</dt>
         <dd class="text-lg tabular-nums">
-          {{ portfolio().cashBalance | currency: portfolio().currency }}
+          {{
+            portfolio().cashBalance
+              | translocoCurrency: 'symbol' : {} : portfolio().currency
+          }}
         </dd>
       </div>
       <div class="flex flex-col">
@@ -37,10 +46,17 @@ import { PortfolioDto } from '@eam-js/finances/api';
           [class.text-error]="portfolio().unrealizedGain < 0"
           [class.text-success]="portfolio().unrealizedGain > 0"
         >
-          {{ portfolio().unrealizedGain | currency: portfolio().currency }}
+          {{
+            portfolio().unrealizedGain
+              | translocoCurrency: 'symbol' : {} : portfolio().currency
+          }}
           @if (unrealizedPercent() !== null) {
             <span class="text-xs">
-              ({{ unrealizedPercent() | percent: '1.1-1' }})
+              ({{
+                unrealizedPercent()
+                  | translocoPercent
+                    : { minimumFractionDigits: 1, maximumFractionDigits: 1 }
+              }})
             </span>
           }
         </dd>
@@ -52,13 +68,19 @@ import { PortfolioDto } from '@eam-js/finances/api';
           [class.text-error]="portfolio().realizedGain < 0"
           [class.text-success]="portfolio().realizedGain > 0"
         >
-          {{ portfolio().realizedGain | currency: portfolio().currency }}
+          {{
+            portfolio().realizedGain
+              | translocoCurrency: 'symbol' : {} : portfolio().currency
+          }}
         </dd>
       </div>
       <div class="flex flex-col">
         <dt class="eamx-text-muted-xs">{{ t('dividend-income') }}</dt>
         <dd class="text-lg tabular-nums">
-          {{ portfolio().dividendIncome | currency: portfolio().currency }}
+          {{
+            portfolio().dividendIncome
+              | translocoCurrency: 'symbol' : {} : portfolio().currency
+          }}
         </dd>
       </div>
     </dl>

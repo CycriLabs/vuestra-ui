@@ -1,4 +1,3 @@
-import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Dialog } from '@eam-js/components/dialog';
@@ -14,13 +13,14 @@ import {
   groupAccounts,
 } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
+import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
 import { AccountsStore } from '../../accounts.store';
 import { CreateAccountDialog } from '../../create-account-dialog';
 
 @Component({
   selector: 'accounts-overview',
   imports: [
-    CurrencyPipe,
+    TranslocoCurrencyPipe,
     TranslocoDirective,
     ApiErrorBox,
     Button,
@@ -64,7 +64,10 @@ import { CreateAccountDialog } from '../../create-account-dialog';
                 </h2>
                 @if (group.currency) {
                   <span class="eamx-text-semibold tabular-nums">
-                    {{ group.total | currency: group.currency }}
+                    {{
+                      group.total
+                        | translocoCurrency: 'symbol' : {} : group.currency
+                    }}
                   </span>
                 }
               </header>

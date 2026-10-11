@@ -1,11 +1,11 @@
-import { DatePipe } from '@angular/common';
 import { Component, effect, inject, signal } from '@angular/core';
+import { TranslocoDatePipe } from '@eam-js/core/l10n';
 import { ScaledDataPoint } from './chart-data';
 import { ChartService } from './chart.service';
 
 @Component({
   selector: 'g[eamcChartDataPointHighlight]',
-  imports: [DatePipe],
+  imports: [TranslocoDatePipe],
   template: ` <!-- Tooltip -->
     @if (highlightedPoint(); as highlightedPoint) {
       <svg:circle
@@ -38,7 +38,11 @@ import { ChartService } from './chart.service';
           y="0"
         />
         <svg:text font-size="12" font-weight="bold" x="10" y="20">
-          X: {{ highlightedPoint.origin.x | date }}
+          X:
+          {{
+            highlightedPoint.origin.x
+              | translocoDate: { dateStyle: 'medium', timeStyle: 'short' }
+          }}
         </svg:text>
         <svg:text font-size="12" x="10" y="40">
           Y: {{ highlightedPoint.origin.y }}

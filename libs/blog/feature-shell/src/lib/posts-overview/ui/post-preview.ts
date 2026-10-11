@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PostDto } from '@eam-js/blog/api';
@@ -6,11 +5,12 @@ import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { TruncatePipe } from '@eam-js/components/truncate';
 import { PersonAvatarLazy } from '@eam-js/persons/shared';
+import { TranslocoDatePipe } from '@eam-js/core/l10n';
 
 @Component({
   selector: 'post-preview',
   imports: [
-    DatePipe,
+    TranslocoDatePipe,
     RouterLink,
     Button,
     CardImports,
@@ -26,7 +26,10 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
         <eamx-card-title>
           <a [routerLink]="[post().slug]"> {{ post().title }}</a>
         </eamx-card-title>
-        <eamx-card-subtitle>{{ post().created | date }}</eamx-card-subtitle>
+        <eamx-card-subtitle>{{
+          post().created
+            | translocoDate: { dateStyle: 'medium', timeStyle: 'short' }
+        }}</eamx-card-subtitle>
       </eamx-card-header>
 
       <eamx-card-content>

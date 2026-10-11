@@ -1,4 +1,3 @@
-import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
@@ -30,6 +29,7 @@ import {
 } from '@eam-js/finances/api';
 import { InvestmentsApiService } from '@eam-js/finances/data-access';
 import { lastValueFrom } from 'rxjs';
+import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
 import {
   SecurityRef,
   toCreateTrade,
@@ -54,7 +54,7 @@ export interface TradeDialogData {
 @Component({
   selector: 'trade-dialog',
   imports: [
-    CurrencyPipe,
+    TranslocoCurrencyPipe,
     MatDatepickerModule,
     FormField,
     FormRoot,
@@ -183,7 +183,10 @@ export interface TradeDialogData {
                 [class.text-error]="cash < 0"
                 [class.text-success]="cash > 0"
               >
-                {{ cash | currency: data.account.currency }}
+                {{
+                  cash
+                    | translocoCurrency: 'symbol' : {} : data.account.currency
+                }}
               </span>
             </div>
           } @else if (currency()) {

@@ -1,12 +1,4 @@
-import { formatDate } from '@angular/common';
-import {
-  Component,
-  computed,
-  inject,
-  input,
-  LOCALE_ID,
-  output,
-} from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
@@ -23,6 +15,7 @@ import {
   QueryClient,
 } from '@eam-js/core/http';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
+import { TranslocoLocaleService } from '@eam-js/core/l10n';
 import {
   AccountDto,
   AccountTypeTraits,
@@ -104,7 +97,7 @@ export class AccountValuations {
   private readonly transloco = inject(TranslocoService);
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(ValuationsApiService);
-  private readonly locale = inject(LOCALE_ID);
+  private readonly localeService = inject(TranslocoLocaleService);
 
   readonly account = input.required<AccountDto>();
   /** Emits after a valuation changed, as the balances change with it. */
@@ -161,7 +154,9 @@ export class AccountValuations {
         title: 'finances.sec-valuations.delete-title',
         message: 'finances.sec-valuations.delete-message',
         params: {
-          date: formatDate(valuation.date, 'mediumDate', this.locale),
+          date: this.localeService.localizeDate(valuation.date, undefined, {
+            dateStyle: 'medium',
+          }),
         },
       })
       .pipe(filter(Boolean))

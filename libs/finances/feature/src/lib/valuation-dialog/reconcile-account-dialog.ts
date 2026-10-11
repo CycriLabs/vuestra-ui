@@ -1,4 +1,3 @@
-import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
@@ -26,6 +25,7 @@ import { format } from '@eam-js/core/time';
 import { AccountDto } from '@eam-js/finances/api';
 import { ValuationsApiService } from '@eam-js/finances/data-access';
 import { lastValueFrom, switchMap, timer } from 'rxjs';
+import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
 
 export interface ReconcileAccountDialogData {
   account: AccountDto;
@@ -42,7 +42,7 @@ const PREVIEW_DELAY_MS = 400;
 @Component({
   selector: 'reconcile-account-dialog',
   imports: [
-    CurrencyPipe,
+    TranslocoCurrencyPipe,
     MatDatepickerModule,
     FormField,
     FormRoot,
@@ -109,12 +109,15 @@ const PREVIEW_DELAY_MS = 400;
             <dd class="text-right tabular-nums">
               {{
                 preview.value()?.calculatedBalance ?? null
-                  | currency: data.account.currency
+                  | translocoCurrency: 'symbol' : {} : data.account.currency
               }}
             </dd>
             <dt class="text-on-muted">{{ t('actual-balance') }}</dt>
             <dd class="text-right tabular-nums">
-              {{ model().balance | currency: data.account.currency }}
+              {{
+                model().balance
+                  | translocoCurrency: 'symbol' : {} : data.account.currency
+              }}
             </dd>
             <dt class="border-t pt-1 font-medium">{{ t('difference') }}</dt>
             <dd
@@ -122,7 +125,10 @@ const PREVIEW_DELAY_MS = 400;
               [class.text-error]="difference() !== 0"
               [class.text-success]="difference() === 0"
             >
-              {{ difference() | currency: data.account.currency }}
+              {{
+                difference()
+                  | translocoCurrency: 'symbol' : {} : data.account.currency
+              }}
             </dd>
           </dl>
           @if (difference() === 0 && preview.hasValue()) {

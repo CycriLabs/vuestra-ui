@@ -1,4 +1,3 @@
-import { CurrencyPipe } from '@angular/common';
 import {
   Component,
   computed,
@@ -34,6 +33,7 @@ import {
   TransactionStatusPipe,
 } from '@eam-js/finances/ui';
 import { EntityNotes } from '@eam-js/notes/shared';
+import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
 import { CategoriesStore } from '../categories.store';
 import { injectTranslatedOptions } from '../utils';
 import { TransactionAttachments } from './transaction-attachments';
@@ -42,7 +42,7 @@ import { TransactionTags } from './transaction-tags';
 @Component({
   selector: 'transaction-details',
   imports: [
-    CurrencyPipe,
+    TranslocoCurrencyPipe,
     TranslocoDirective,
     MatDatepickerModule,
     Tag,
@@ -192,7 +192,11 @@ import { TransactionTags } from './transaction-tags';
                   id="amount"
                   type="text"
                   [value]="
-                    transaction().amount | currency: transaction().currency
+                    transaction().amount
+                      | translocoCurrency
+                        : 'symbol'
+                        : {}
+                        : transaction().currency
                   "
                 />
               </eamx-form-field>
@@ -267,7 +271,13 @@ import { TransactionTags } from './transaction-tags';
                     eamxInput
                     id="amount-{{ item.id }}"
                     type="text"
-                    [value]="item.amount | currency: transaction().currency"
+                    [value]="
+                      item.amount
+                        | translocoCurrency
+                          : 'symbol'
+                          : {}
+                          : transaction().currency
+                    "
                   />
                 </eamx-form-field>
               }

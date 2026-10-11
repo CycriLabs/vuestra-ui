@@ -1,10 +1,14 @@
-import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { Tag } from '@eam-js/components/tag';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TradeDto, TradeType } from '@eam-js/finances/api';
+import {
+  TranslocoCurrencyPipe,
+  TranslocoDatePipe,
+  TranslocoDecimalPipe,
+} from '@eam-js/core/l10n';
 
 const TYPE_ICONS: Record<TradeType, string> = {
   BUY: 'add_shopping_cart',
@@ -16,9 +20,9 @@ const TYPE_ICONS: Record<TradeType, string> = {
 @Component({
   selector: 'trade-list',
   imports: [
-    CurrencyPipe,
-    DatePipe,
-    DecimalPipe,
+    TranslocoCurrencyPipe,
+    TranslocoDatePipe,
+    TranslocoDecimalPipe,
     Tag,
     Button,
     Icon,
@@ -36,21 +40,40 @@ const TYPE_ICONS: Record<TradeType, string> = {
               <eamx-tag>{{ t('types.' + entry.trade.type) }}</eamx-tag>
             </span>
             <span class="eamx-text-muted-xs truncate">
-              {{ entry.trade.date | date: 'mediumDate' }} ·
+              {{ entry.trade.date | translocoDate: { dateStyle: 'medium' } }} ·
               @if (entry.trade.type === 'DIVIDEND') {
                 {{
                   t('dividend-line', {
-                    qty: entry.trade.qty | number: '1.0-6',
-                    price: entry.trade.price | number: '1.2-6',
+                    qty:
+                      entry.trade.qty
+                      | translocoDecimal: { maximumFractionDigits: 6 },
+                    price:
+                      entry.trade.price
+                      | translocoDecimal
+                        : {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 6,
+                          },
                   })
                 }}
               } @else {
-                {{ entry.trade.qty | number: '1.0-6' }} ×
-                {{ entry.trade.price | number: '1.2-6' }}
+                {{
+                  entry.trade.qty
+                    | translocoDecimal: { maximumFractionDigits: 6 }
+                }}
+                ×
+                {{
+                  entry.trade.price
+                    | translocoDecimal
+                      : { minimumFractionDigits: 2, maximumFractionDigits: 6 }
+                }}
               }
               @if (entry.trade.fee) {
                 · {{ t('fee') }}
-                {{ entry.trade.fee | currency: entry.trade.currency }}
+                {{
+                  entry.trade.fee
+                    | translocoCurrency: 'symbol' : {} : entry.trade.currency
+                }}
               }
               @if (entry.trade.notes) {
                 · {{ entry.trade.notes }}
@@ -63,7 +86,10 @@ const TYPE_ICONS: Record<TradeType, string> = {
             [class.text-error]="entry.trade.amount < 0"
             [class.text-success]="entry.trade.amount > 0"
           >
-            {{ entry.trade.amount | currency: entry.trade.currency }}
+            {{
+              entry.trade.amount
+                | translocoCurrency: 'symbol' : {} : entry.trade.currency
+            }}
           </span>
 
           <button

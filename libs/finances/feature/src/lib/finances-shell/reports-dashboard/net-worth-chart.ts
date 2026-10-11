@@ -1,9 +1,9 @@
-import { CurrencyPipe } from '@angular/common';
 import { Component, computed, input, signal } from '@angular/core';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { NetWorthDto } from '@eam-js/finances/api';
+import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
 
 const SERIES = [
   { key: 'netWorth', color: '#2196F3' },
@@ -15,7 +15,7 @@ const SERIES = [
 @Component({
   selector: 'net-worth-chart',
   imports: [
-    CurrencyPipe,
+    TranslocoCurrencyPipe,
     ChartComponent,
     ResizeObserverDirective,
     TranslocoDirective,
@@ -29,7 +29,10 @@ const SERIES = [
         <div class="flex flex-col">
           <span class="eamx-text-muted-xs">{{ t('net-worth') }}</span>
           <span class="text-2xl font-semibold tabular-nums">
-            {{ latest()?.netWorth ?? 0 | currency: netWorth().currency }}
+            {{
+              latest()?.netWorth ?? 0
+                | translocoCurrency: 'symbol' : {} : netWorth().currency
+            }}
           </span>
           @if (change(); as change) {
             <span
@@ -38,7 +41,9 @@ const SERIES = [
               [class.text-success]="change > 0"
             >
               {{ change > 0 ? '+' : ''
-              }}{{ change | currency: netWorth().currency }}
+              }}{{
+                change | translocoCurrency: 'symbol' : {} : netWorth().currency
+              }}
               {{ t('in-period') }}
             </span>
           }
@@ -78,7 +83,7 @@ export class NetWorthChart {
   protected readonly series = SERIES;
   protected readonly config: ChartConfig = {
     type: 'line',
-    xAxisFormat: 'MMM d',
+    xAxisFormat: { month: 'short', day: 'numeric' },
     padding: { top: 20, right: 20, bottom: 20, left: 80 },
   };
   protected readonly width = signal(800);

@@ -1,10 +1,10 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { Tag } from '@eam-js/components/tag';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { ValuationDto, ValuationKind } from '@eam-js/finances/api';
+import { TranslocoCurrencyPipe, TranslocoDatePipe } from '@eam-js/core/l10n';
 
 const KIND_ICONS: Record<ValuationKind, string> = {
   OPENING_ANCHOR: 'flag',
@@ -18,7 +18,14 @@ const KIND_ICONS: Record<ValuationKind, string> = {
  */
 @Component({
   selector: 'valuation-list',
-  imports: [CurrencyPipe, DatePipe, Tag, Button, Icon, TranslocoDirective],
+  imports: [
+    TranslocoCurrencyPipe,
+    TranslocoDatePipe,
+    Tag,
+    Button,
+    Icon,
+    TranslocoDirective,
+  ],
   template: `
     <ul *transloco="let t; prefix: 'finances.sec-valuations'" class="divide-y">
       @for (entry of entries(); track entry.valuation.id) {
@@ -28,7 +35,9 @@ const KIND_ICONS: Record<ValuationKind, string> = {
           <div class="flex min-w-0 grow flex-col">
             <span class="eamx-text-sm flex items-center gap-2">
               <span class="font-medium">
-                {{ entry.valuation.date | date: 'mediumDate' }}
+                {{
+                  entry.valuation.date | translocoDate: { dateStyle: 'medium' }
+                }}
               </span>
               <eamx-tag>{{ t('kinds.' + entry.valuation.kind) }}</eamx-tag>
             </span>
@@ -45,7 +54,10 @@ const KIND_ICONS: Record<ValuationKind, string> = {
 
           <div class="flex shrink-0 flex-col items-end">
             <span class="eamx-text-sm font-medium tabular-nums">
-              {{ entry.valuation.amount | currency: entry.valuation.currency }}
+              {{
+                entry.valuation.amount
+                  | translocoCurrency: 'symbol' : {} : entry.valuation.currency
+              }}
             </span>
             @if (entry.change) {
               <span
@@ -54,7 +66,13 @@ const KIND_ICONS: Record<ValuationKind, string> = {
                 [class.text-success]="entry.change > 0"
               >
                 {{ entry.change > 0 ? '+' : ''
-                }}{{ entry.change | currency: entry.valuation.currency }}
+                }}{{
+                  entry.change
+                    | translocoCurrency
+                      : 'symbol'
+                      : {}
+                      : entry.valuation.currency
+                }}
               </span>
             }
           </div>

@@ -1,10 +1,14 @@
-import { CurrencyPipe, DecimalPipe, PercentPipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { MenuImports } from '@eam-js/components/menu';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PositionDto, TradeType } from '@eam-js/finances/api';
+import {
+  TranslocoCurrencyPipe,
+  TranslocoDecimalPipe,
+  TranslocoPercentPipe,
+} from '@eam-js/core/l10n';
 
 export interface PositionTradeEvent {
   position: PositionDto;
@@ -18,9 +22,9 @@ export interface PositionTradeEvent {
 @Component({
   selector: 'position-list',
   imports: [
-    CurrencyPipe,
-    DecimalPipe,
-    PercentPipe,
+    TranslocoCurrencyPipe,
+    TranslocoDecimalPipe,
+    TranslocoPercentPipe,
     Button,
     Icon,
     MenuImports,
@@ -61,23 +65,36 @@ export interface PositionTradeEvent {
             </span>
           </span>
           <span class="eamx-text-sm text-right tabular-nums" role="cell">
-            {{ position.qty | number: '1.0-6' }}
+            {{ position.qty | translocoDecimal: { maximumFractionDigits: 6 } }}
           </span>
           <span class="flex flex-col items-end" role="cell">
             <span class="eamx-text-sm tabular-nums">
-              {{ position.price | currency: position.priceCurrency }}
+              {{
+                position.price
+                  | translocoCurrency: 'symbol' : {} : position.priceCurrency
+              }}
             </span>
             <span class="eamx-text-muted-xs tabular-nums">
-              Ø {{ position.averageCost | currency: currency() }}
+              Ø
+              {{
+                position.averageCost
+                  | translocoCurrency: 'symbol' : {} : currency()
+              }}
             </span>
           </span>
           <span class="flex flex-col items-end" role="cell">
             <span class="eamx-text-sm font-medium tabular-nums">
-              {{ position.marketValue | currency: currency() }}
+              {{
+                position.marketValue
+                  | translocoCurrency: 'symbol' : {} : currency()
+              }}
             </span>
             @if (position.allocation !== null) {
               <span class="eamx-text-muted-xs tabular-nums">
-                {{ position.allocation | percent: '1.0-1' }}
+                {{
+                  position.allocation
+                    | translocoPercent: { maximumFractionDigits: 1 }
+                }}
               </span>
             }
           </span>
@@ -88,11 +105,18 @@ export interface PositionTradeEvent {
             [class.text-success]="position.unrealizedGain > 0"
           >
             <span class="eamx-text-sm">
-              {{ position.unrealizedGain | currency: currency() }}
+              {{
+                position.unrealizedGain
+                  | translocoCurrency: 'symbol' : {} : currency()
+              }}
             </span>
             @if (position.unrealizedGainPercent !== null) {
               <span class="text-xs">
-                {{ position.unrealizedGainPercent | percent: '1.1-1' }}
+                {{
+                  position.unrealizedGainPercent
+                    | translocoPercent
+                      : { minimumFractionDigits: 1, maximumFractionDigits: 1 }
+                }}
               </span>
             }
           </span>

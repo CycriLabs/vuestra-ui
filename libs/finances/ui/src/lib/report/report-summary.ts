@@ -1,12 +1,12 @@
-import { CurrencyPipe, PercentPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { IncomeStatementDto } from '@eam-js/finances/api';
+import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
 
 /** Income, expenses, net result and savings rate of a period. */
 @Component({
   selector: 'report-summary',
-  imports: [CurrencyPipe, PercentPipe, TranslocoDirective],
+  imports: [TranslocoCurrencyPipe, TranslocoPercentPipe, TranslocoDirective],
   template: `
     <dl
       *transloco="let t; prefix: 'finances.sec-reports'"
@@ -15,13 +15,19 @@ import { IncomeStatementDto } from '@eam-js/finances/api';
       <div class="flex flex-col rounded-lg border px-4 py-3">
         <dt class="eamx-text-muted-xs">{{ t('income') }}</dt>
         <dd class="text-success text-2xl font-semibold tabular-nums">
-          {{ statement().income | currency: statement().currency }}
+          {{
+            statement().income
+              | translocoCurrency: 'symbol' : {} : statement().currency
+          }}
         </dd>
       </div>
       <div class="flex flex-col rounded-lg border px-4 py-3">
         <dt class="eamx-text-muted-xs">{{ t('expense') }}</dt>
         <dd class="text-error text-2xl font-semibold tabular-nums">
-          {{ statement().expense | currency: statement().currency }}
+          {{
+            statement().expense
+              | translocoCurrency: 'symbol' : {} : statement().currency
+          }}
         </dd>
       </div>
       <div class="flex flex-col rounded-lg border px-4 py-3">
@@ -30,7 +36,10 @@ import { IncomeStatementDto } from '@eam-js/finances/api';
           class="text-2xl font-semibold tabular-nums"
           [class.text-error]="statement().net < 0"
         >
-          {{ statement().net | currency: statement().currency }}
+          {{
+            statement().net
+              | translocoCurrency: 'symbol' : {} : statement().currency
+          }}
         </dd>
       </div>
       <div class="flex flex-col rounded-lg border px-4 py-3">
@@ -40,7 +49,10 @@ import { IncomeStatementDto } from '@eam-js/finances/api';
           [class.text-error]="(statement().savingsRate ?? 0) < 0"
         >
           @if (statement().savingsRate !== null) {
-            {{ statement().savingsRate | percent: '1.0-1' }}
+            {{
+              statement().savingsRate
+                | translocoPercent: { maximumFractionDigits: 1 }
+            }}
           } @else {
             –
           }
