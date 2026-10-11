@@ -92,7 +92,9 @@ export class CanvasPointerController {
 
   down(event: PointerEvent) {
     const target = event.target as Element;
-    if (target.closest('textarea, canvas-context-bar, canvas-zoom-controls')) {
+    if (
+      target.closest('textarea, vx-canvas-context-bar, vx-canvas-zoom-controls')
+    ) {
       return;
     }
     const local = this.local(event);

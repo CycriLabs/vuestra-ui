@@ -14,26 +14,26 @@ import { focusFirstInvalidField } from './focus-first-invalid-field';
 import { FormFieldImports } from './public_api';
 
 @Component({
-  selector: 'test-host-component',
+  selector: 'vx-test-host',
   imports: [FormField, FormRoot, FormFieldImports, Input, Select],
   template: `
     <form [formRoot]="form">
-      <eamx-form-field id="type-field">
-        <label eamxLabel for="type">Type</label>
-        <eamx-select id="type" [formField]="form.type" [items]="types" />
-      </eamx-form-field>
+      <vx-form-field id="type-field">
+        <label for="type" vxLabel>Type</label>
+        <vx-select id="type" [formField]="form.type" [items]="types" />
+      </vx-form-field>
 
-      <eamx-form-field id="title-field">
-        <label eamxLabel for="title">Title</label>
-        <input eamxInput id="title" [formField]="form.title" />
-        <eamx-hint>Hint</eamx-hint>
-        <eamx-error>Error</eamx-error>
-      </eamx-form-field>
+      <vx-form-field id="title-field">
+        <label for="title" vxLabel>Title</label>
+        <input id="title" vxInput [formField]="form.title" />
+        <vx-hint>Hint</vx-hint>
+        <vx-error>Error</vx-error>
+      </vx-form-field>
 
-      <eamx-form-field id="code-field">
-        <label eamxLabel for="code">Code</label>
-        <input eamxInput id="code" [formField]="form.code" />
-      </eamx-form-field>
+      <vx-form-field id="code-field">
+        <label for="code" vxLabel>Code</label>
+        <input id="code" vxInput [formField]="form.code" />
+      </vx-form-field>
 
       <button type="submit">Submit</button>
     </form>
@@ -102,8 +102,8 @@ describe('UIFormField with signal forms', () => {
   it('does not show errors for untouched fields', () => {
     expect(query('#title-field').hasAttribute('data-invalid')).toBe(false);
     expect(query('#title').hasAttribute('aria-invalid')).toBe(false);
-    expect(query('eamx-hint')).not.toBeNull();
-    expect(query('eamx-error')).toBeNull();
+    expect(query('vx-hint')).not.toBeNull();
+    expect(query('vx-error')).toBeNull();
   });
 
   it('marks a field invalid once it was touched', async () => {
@@ -112,8 +112,8 @@ describe('UIFormField with signal forms', () => {
 
     expect(query('#title-field').hasAttribute('data-invalid')).toBe(true);
     expect(query('#title').getAttribute('aria-invalid')).toBe('true');
-    expect(query('eamx-error')).not.toBeNull();
-    expect(query('eamx-hint')).toBeNull();
+    expect(query('vx-error')).not.toBeNull();
+    expect(query('vx-hint')).toBeNull();
     expect(query('#type-field').hasAttribute('data-invalid')).toBe(false);
   });
 
@@ -139,27 +139,25 @@ describe('UIFormField with signal forms', () => {
     expect(query('#title').hasAttribute('aria-invalid')).toBe(false);
   });
 
-  it('shows a projected eamx-error instead of the generic message', async () => {
+  it('shows a projected vx-error instead of the generic message', async () => {
     query('#title').dispatchEvent(new Event('blur'));
     await fixture.whenStable();
 
-    expect(query('#title-field eamx-error').textContent?.trim()).toBe('Error');
+    expect(query('#title-field vx-error').textContent?.trim()).toBe('Error');
   });
 
-  it('shows a generic translated message without a projected eamx-error', async () => {
+  it('shows a generic translated message without a projected vx-error', async () => {
     query<HTMLButtonElement>('button[type="submit"]').click();
     await fixture.whenStable();
 
-    expect(query('#type-field eamx-error').textContent?.trim()).toBe(
-      'Required'
-    );
+    expect(query('#type-field vx-error').textContent?.trim()).toBe('Required');
   });
 
   it('prefers the message of the validation error', async () => {
     query('#code').dispatchEvent(new Event('blur'));
     await fixture.whenStable();
 
-    expect(query('#code-field eamx-error').textContent?.trim()).toBe(
+    expect(query('#code-field vx-error').textContent?.trim()).toBe(
       'Code is missing'
     );
   });
@@ -169,7 +167,7 @@ describe('UIFormField with signal forms', () => {
     query('#code').dispatchEvent(new Event('blur'));
     await fixture.whenStable();
 
-    expect(query('#code-field eamx-error').textContent?.trim()).toBe(
+    expect(query('#code-field vx-error').textContent?.trim()).toBe(
       'At least 3 characters'
     );
   });

@@ -23,7 +23,7 @@ import { currencyOptions } from './currency-options';
   selector: 'currency-select',
   imports: [Select, SelectOptionDef],
   template: `
-    <eamx-select
+    <vx-select
       bindLabel="label"
       bindValue="code"
       [clearable]="false"
@@ -37,13 +37,13 @@ import { currencyOptions } from './currency-options';
       (touch)="touch.emit()"
       (valueChange)="value.set($event ?? '')"
     >
-      <ng-template eamxSelectOption let-item>
+      <ng-template let-item vxSelectOption>
         <span class="flex min-w-0 items-center gap-2">
           <span class="w-9 shrink-0 font-medium">{{ item.code }}</span>
           <span class="text-on-muted truncate">{{ item.name }}</span>
         </span>
       </ng-template>
-    </eamx-select>
+    </vx-select>
   `,
   providers: [{ provide: FormFieldControl, useExisting: CurrencySelect }],
   host: { class: 'block', '[attr.id]': 'null' },

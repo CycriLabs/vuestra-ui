@@ -32,18 +32,18 @@ import { injectCurrentNote } from '../shared/inject-current-note';
       @if (note(); as note) {
         @if (note.status === 'DELETED' || note.status === 'ARCHIVED') {
           <div class="bg-muted flex items-center gap-3 px-4 py-2 text-sm">
-            <eamx-icon size="s">{{
+            <vx-icon size="s">{{
               note.status === 'DELETED' ? 'delete' : 'archive'
-            }}</eamx-icon>
+            }}</vx-icon>
             <span class="grow">{{
               t(
                 note.status === 'DELETED' ? 'banner.trashed' : 'banner.archived'
               )
             }}</span>
             <button
-              eamxButton
               size="sm"
               variant="outline"
+              vxButton
               (click)="actions.restore(note)"
             >
               {{ t('banner.restore') }}
@@ -53,11 +53,11 @@ import { injectCurrentNote } from '../shared/inject-current-note';
           <div
             class="bg-warning-subtle flex flex-wrap items-center gap-3 px-4 py-2 text-sm"
           >
-            <eamx-icon size="s">timer</eamx-icon>
+            <vx-icon size="s">timer</vx-icon>
             <span class="grow">{{
               t('banner.expires', { time: expires })
             }}</span>
-            <eamx-select
+            <vx-select
               bindValue="hours"
               class="w-40"
               [ariaLabel]="t('banner.extend')"
@@ -68,22 +68,22 @@ import { injectCurrentNote } from '../shared/inject-current-note';
               [value]="extendBy()"
               (valueChange)="extend($event)"
             >
-              <ng-template eamxSelectLabel let-option>
+              <ng-template let-option vxSelectLabel>
                 {{ t(option.key) }}
               </ng-template>
-              <ng-template eamxSelectOption let-option>
+              <ng-template let-option vxSelectOption>
                 {{ t(option.key) }}
               </ng-template>
-            </eamx-select>
-            <button eamxButton size="sm" (click)="actions.keep(note)">
-              <eamx-icon size="s">timer_off</eamx-icon>
+            </vx-select>
+            <button size="sm" vxButton (click)="actions.keep(note)">
+              <vx-icon size="s">timer_off</vx-icon>
               {{ t('banner.keep') }}
             </button>
           </div>
         }
         @if (note.businessModule) {
           <div class="bg-info-subtle flex items-center gap-3 px-4 py-2 text-sm">
-            <eamx-icon size="s">link</eamx-icon>
+            <vx-icon size="s">link</vx-icon>
             <span>{{
               t('banner.attached', {
                 module: note.businessModule,

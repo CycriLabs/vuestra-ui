@@ -7,21 +7,21 @@ import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
   selector: 'transaction-stats',
   imports: [TranslocoCurrencyPipe, Stats, Stat, TranslocoDirective],
   template: `
-    <eamx-stats
+    <vx-stats
       *transloco="let t; prefix: 'finances.sec-transaction-stats'"
       class="w-full"
       direction="horizontal"
     >
-      <eamx-stat [title]="t('count')" [value]="totalCount()" />
-      <eamx-stat
+      <vx-stat [title]="t('count')" [value]="totalCount()" />
+      <vx-stat
         [title]="t('debit')"
         [value]="debit() | translocoCurrency: 'symbol' : {} : 'EUR'"
       />
-      <eamx-stat
+      <vx-stat
         [title]="t('credit')"
         [value]="credit() | translocoCurrency: 'symbol' : {} : 'EUR'"
       />
-    </eamx-stats>
+    </vx-stats>
   `,
 })
 export class TransactionStats {

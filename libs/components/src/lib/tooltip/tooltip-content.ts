@@ -36,10 +36,10 @@ const SLIDE_FROM: Record<TooltipSide, string> = {
 let nextId = 0;
 
 /**
- * Floating panel rendered by the `eamxTooltip` directive. Not meant to be used directly.
+ * Floating panel rendered by the `vxTooltip` directive. Not meant to be used directly.
  */
 @Component({
-  selector: 'eamx-tooltip-content',
+  selector: 'vx-tooltip-content',
   imports: [NgTemplateOutlet],
   template: `
     @if (template(); as template) {
@@ -52,29 +52,29 @@ let nextId = 0;
     }
     <span
       aria-hidden="true"
-      class="eamx-tooltip-arrow absolute size-2.5 rounded-[2px] bg-inherit"
+      class="vx-tooltip-arrow absolute size-2.5 rounded-[2px] bg-inherit"
       [style]="arrowStyle()"
     ></span>
   `,
   styles: `
     :host {
-      transform-origin: var(--eamx-tooltip-origin);
-      animation: eamx-tooltip-enter 150ms ease-out;
+      transform-origin: var(--vx-tooltip-origin);
+      animation: vx-tooltip-enter 150ms ease-out;
     }
 
     :host([data-state='closed']) {
-      animation: eamx-tooltip-leave ${HIDE_ANIMATION_MS}ms ease-in forwards;
+      animation: vx-tooltip-leave ${HIDE_ANIMATION_MS}ms ease-in forwards;
     }
 
-    @keyframes eamx-tooltip-enter {
+    @keyframes vx-tooltip-enter {
       from {
         opacity: 0;
         scale: 0.95;
-        translate: var(--eamx-tooltip-slide);
+        translate: var(--vx-tooltip-slide);
       }
     }
 
-    @keyframes eamx-tooltip-leave {
+    @keyframes vx-tooltip-leave {
       to {
         opacity: 0;
         scale: 0.95;
@@ -95,13 +95,13 @@ let nextId = 0;
     '[attr.data-side]': 'side()',
     '[attr.data-align]': 'align()',
     '[attr.data-state]': 'state()',
-    '[style.--eamx-tooltip-origin]': 'transformOrigin()',
-    '[style.--eamx-tooltip-slide]': 'slideFrom()',
+    '[style.--vx-tooltip-origin]': 'transformOrigin()',
+    '[style.--vx-tooltip-slide]': 'slideFrom()',
     '(animationend)': 'handleAnimationEnd()',
   },
 })
 export class TooltipContent implements OnDestroy {
-  readonly id = `eamx-tooltip-${nextId++}`;
+  readonly id = `vx-tooltip-${nextId++}`;
 
   readonly message = input<TooltipMessage>('');
   readonly context = input<unknown>();
@@ -126,7 +126,7 @@ export class TooltipContent implements OnDestroy {
 
   protected readonly computedClass = computed(() =>
     clsx(
-      'eamx-tooltip relative block w-fit max-w-xs rounded-md bg-foreground px-3 py-1.5 text-xs text-balance wrap-break-word text-background shadow-sm',
+      'vx-tooltip relative block w-fit max-w-xs rounded-md bg-foreground px-3 py-1.5 text-xs text-balance wrap-break-word text-background shadow-sm',
       this.panelClass()
     )
   );

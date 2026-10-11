@@ -31,8 +31,8 @@ import { TransactionsStore } from './transactions.store';
     <ng-container *transloco="let t; prefix: 'finances'">
       <div class="flex gap-2">
         <input
-          eamxInput
           type="search"
+          vxInput
           [attr.aria-activedescendant]="activeDescendant()"
           [attr.aria-controls]="controls()"
           [attr.aria-label]="t('sec-transactions.search-placeholder')"
@@ -42,11 +42,11 @@ import { TransactionsStore } from './transactions.store';
         />
 
         <button
-          eamxButton
+          vxButton
           [attr.aria-label]="t('sec-transactions.filter')"
           (click)="toggleFilterDialog($event)"
         >
-          <eamx-icon>filter_list</eamx-icon>
+          <vx-icon>filter_list</vx-icon>
         </button>
       </div>
     </ng-container>

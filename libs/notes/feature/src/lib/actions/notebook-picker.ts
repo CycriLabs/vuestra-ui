@@ -83,12 +83,12 @@ export class NotebookOption implements Highlightable {
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
-      <h2 eamx-dialog-title icon="drive_file_move">{{ t('move.title') }}</h2>
-      <div class="flex flex-col gap-2" eamx-dialog-content>
+      <h2 icon="drive_file_move" vx-dialog-title>{{ t('move.title') }}</h2>
+      <div class="flex flex-col gap-2" vx-dialog-content>
         <input
           aria-controls="notebook-options"
-          eamxAutofocus
-          eamxInput
+          vxAutofocus
+          vxInput
           [attr.aria-activedescendant]="activeId()"
           [attr.aria-label]="t('move.filter')"
           [placeholder]="t('move.filter')"
@@ -118,13 +118,13 @@ export class NotebookOption implements Highlightable {
                   [style.background]="option.color"
                 ></span>
               } @else {
-                <eamx-icon size="s">inbox</eamx-icon>
+                <vx-icon size="s">inbox</vx-icon>
               }
               <span class="grow truncate">{{
                 option.id ? option.label : t('views.inbox')
               }}</span>
               @if (option.id === data.current) {
-                <eamx-icon size="s">check</eamx-icon>
+                <vx-icon size="s">check</vx-icon>
               }
             </button>
           }

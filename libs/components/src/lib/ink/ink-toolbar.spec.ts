@@ -7,7 +7,7 @@ import { InkToolbar } from './ink-toolbar';
 @Component({
   imports: [InkToolbar],
   template: `
-    <ink-toolbar [shortcuts]="shortcuts()" [tools]="tools" [(tool)]="tool" />
+    <vx-ink-toolbar [shortcuts]="shortcuts()" [tools]="tools" [(tool)]="tool" />
     <input />
   `,
 })

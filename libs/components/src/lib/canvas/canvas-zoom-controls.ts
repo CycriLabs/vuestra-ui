@@ -6,51 +6,51 @@ import { Tooltip } from '../tooltip';
 
 /** Zoom buttons in the bottom right corner. */
 @Component({
-  selector: 'canvas-zoom-controls',
+  selector: 'vx-canvas-zoom-controls',
   imports: [TranslocoDirective, Button, Icon, Tooltip],
   template: `
     <ng-container *transloco="let t; prefix: 'canvas'">
       <button
-        eamxButton
         size="icon-s"
         variant="none"
+        vxButton
         [attr.aria-label]="t('zoom-out')"
-        [eamxTooltip]="t('zoom-out')"
+        [vxTooltip]="t('zoom-out')"
         (click)="zoomOut.emit()"
       >
-        <eamx-icon size="s">remove</eamx-icon>
+        <vx-icon size="s">remove</vx-icon>
       </button>
       <button
         class="min-w-14 tabular-nums"
-        eamxButton
         size="sm"
         variant="none"
+        vxButton
         [attr.aria-label]="t('zoom-reset')"
-        [eamxTooltip]="t('zoom-reset')"
+        [vxTooltip]="t('zoom-reset')"
         (click)="resetZoom.emit()"
       >
         {{ percent() }}%
       </button>
       <button
-        eamxButton
         size="icon-s"
         variant="none"
+        vxButton
         [attr.aria-label]="t('zoom-in')"
-        [eamxTooltip]="t('zoom-in')"
+        [vxTooltip]="t('zoom-in')"
         (click)="zoomIn.emit()"
       >
-        <eamx-icon size="s">add</eamx-icon>
+        <vx-icon size="s">add</vx-icon>
       </button>
       <span class="bg-border mx-1 h-5 w-px"></span>
       <button
-        eamxButton
         size="icon-s"
         variant="none"
+        vxButton
         [attr.aria-label]="t('fit')"
-        [eamxTooltip]="t('fit') + ' (Shift+1)'"
+        [vxTooltip]="t('fit') + ' (Shift+1)'"
         (click)="fit.emit()"
       >
-        <eamx-icon size="s">fit_screen</eamx-icon>
+        <vx-icon size="s">fit_screen</vx-icon>
       </button>
     </ng-container>
   `,

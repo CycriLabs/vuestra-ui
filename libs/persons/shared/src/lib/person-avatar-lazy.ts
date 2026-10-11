@@ -19,27 +19,27 @@ import { PersonCard } from './person-card';
   template: `
     @if (personQuery.isLoading()) {
       <div class="flex items-center gap-2">
-        <eamx-skeleton size="2rem" type="circle" />
+        <vx-skeleton size="2rem" type="circle" />
 
         @if (showInfo()) {
           <div class="flex flex-col gap-1">
-            <eamx-skeleton height="20px" type="rect" width="120px" />
-            <eamx-skeleton height="16px" type="rect" width="80px" />
+            <vx-skeleton height="20px" type="rect" width="120px" />
+            <vx-skeleton height="16px" type="rect" width="80px" />
           </div>
         }
       </div>
     } @else if (personQuery.isError()) {
-      <eamx-api-error-avatar [query]="personQuery" />
+      <vx-api-error-avatar [query]="personQuery" />
     } @else if (personQuery.isSuccess()) {
       <person-avatar
         class="cursor-pointer"
         size="m"
-        [eamxPopoverHideDelay]="1000"
-        [eamxPopoverShowDelay]="1000"
-        [eamxPopoverTriggerFor]="personPopover"
-        [eamxPopoverTriggerMode]="cardTrigger()"
         [person]="personQuery.data()"
         [showInfo]="showInfo()"
+        [vxPopoverHideDelay]="1000"
+        [vxPopoverShowDelay]="1000"
+        [vxPopoverTriggerFor]="personPopover"
+        [vxPopoverTriggerMode]="cardTrigger()"
       />
 
       <ng-template #personPopover>

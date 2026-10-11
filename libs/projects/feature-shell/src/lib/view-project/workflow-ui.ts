@@ -36,16 +36,16 @@ export class WorkflowStartNode implements NgDiagramNodeTemplate {
   selector: 'workflow-state-node',
   imports: [CardImports, Input, NgDiagramPortComponent],
   template: `
-    <eamx-card class="w-62.5">
-      <eamx-card-content>
+    <vx-card class="w-62.5">
+      <vx-card-content>
         <input
-          eamxInput
           type="text"
+          vxInput
           [value]="node().data.label"
           (input)="onLabelChange($event)"
         />
-      </eamx-card-content>
-    </eamx-card>
+      </vx-card-content>
+    </vx-card>
 
     <ng-diagram-port id="port-left" side="left" type="target" />
     <ng-diagram-port id="port-right" side="right" type="source" />
@@ -69,9 +69,9 @@ export class WorkflowStateNode implements NgDiagramNodeTemplate<WorkflowStateNod
   selector: 'workflow-state-view-node',
   imports: [CardImports, NgDiagramPortComponent],
   template: `
-    <eamx-card class="w-62.5">
-      <eamx-card-content>{{ node().data.label }}</eamx-card-content>
-    </eamx-card>
+    <vx-card class="w-62.5">
+      <vx-card-content>{{ node().data.label }}</vx-card-content>
+    </vx-card>
 
     <ng-diagram-port id="port-left" side="left" type="target" />
     <ng-diagram-port id="port-right" side="right" type="source" />

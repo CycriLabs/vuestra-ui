@@ -34,47 +34,47 @@ import { ProjectsOverviewStore } from './projects-overview-store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secOverview'">
-      <eamx-heading-actions-portal id="projects-shell-title__portal">
+      <vx-heading-actions-portal id="projects-shell-title__portal">
         <h1>{{ t('projects') }}</h1>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
-      <eamx-heading-actions-portal id="projects-shell-actions__portal">
-        <button eamx-button (click)="onCreateProject($event)">
-          <eamx-icon>create</eamx-icon> {{ t('create') }}
+      <vx-heading-actions-portal id="projects-shell-actions__portal">
+        <button vx-button (click)="onCreateProject($event)">
+          <vx-icon>create</vx-icon> {{ t('create') }}
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
-      <eamx-card>
-        <eamx-card-content>
+      <vx-card>
+        <vx-card-content>
           <input
             class="mb-4"
-            eamxAutofocus
-            eamxInput
             placeholder="Search for projects..."
             type="text"
+            vxAutofocus
+            vxInput
             [(ngModel)]="searchValue"
           />
 
           @if (projectsQuery.isLoading()) {
             <div
-              *eamxSkeleton="true; repeat: 4; className: 'mb-2'; height: '36px'"
+              *vxSkeleton="true; repeat: 4; className: 'mb-2'; height: '36px'"
             ></div>
           } @else if (projectsQuery.isError()) {
-            <eamx-api-error-box [query]="projectsQuery" />
+            <vx-api-error-box [query]="projectsQuery" />
           } @else if (projectsQuery.isSuccess()) {
             @if (projectsQuery.data().meta.totalCount === 0) {
-              <eamx-empty-state
+              <vx-empty-state
                 icon="work"
                 [text]="t('noProjectsDescription')"
                 [title]="t('noProjectsTitle')"
               >
                 <div class="flex gap-2" slot="actions">
-                  <button eamx-button (click)="onCreateProject($event)">
-                    <eamx-icon>add</eamx-icon>
+                  <button vx-button (click)="onCreateProject($event)">
+                    <vx-icon>add</vx-icon>
                     {{ t('create') }}
                   </button>
                 </div>
-              </eamx-empty-state>
+              </vx-empty-state>
             } @else {
               <project-list
                 [pageIndex]="pageIndex()"
@@ -86,8 +86,8 @@ import { ProjectsOverviewStore } from './projects-overview-store';
               />
             }
           }
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
     </ng-container>
   `,
   providers: [ProjectsOverviewStore],

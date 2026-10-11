@@ -19,37 +19,37 @@ import { NoteDto } from '@eam-js/notes/api';
     <ng-container *transloco="let t; prefix: 'notes'">
       <div class="flex items-start gap-2">
         <div class="flex min-w-0 grow flex-col">
-          <span class="eamx-text-bold truncate">{{ note().name }}</span>
-          <eamx-date-time
-            class="eamx-text-muted-xs"
+          <span class="vx-text-bold truncate">{{ note().name }}</span>
+          <vx-date-time
+            class="vx-text-muted-xs"
             [date]="note().updated || note().created"
           />
         </div>
 
         <button
-          eamxButton
           size="icon-s"
           variant="none"
+          vxButton
           [attr.aria-label]="t('edit')"
           [disabled]="disabled()"
           (click)="edit.emit()"
         >
-          <eamx-icon>edit</eamx-icon>
+          <vx-icon>edit</vx-icon>
         </button>
         <button
-          eamxButton
           size="icon-s"
           variant="none"
+          vxButton
           [attr.aria-label]="t('delete')"
           [disabled]="disabled()"
           (click)="delete.emit()"
         >
-          <eamx-icon>delete</eamx-icon>
+          <vx-icon>delete</vx-icon>
         </button>
       </div>
 
       @if (note().content; as content) {
-        <eamx-editor-view class="mt-2 block" [content]="content" />
+        <vx-editor-view class="mt-2 block" [content]="content" />
       }
     </ng-container>
   `,

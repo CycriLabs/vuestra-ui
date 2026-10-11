@@ -60,31 +60,31 @@ export interface EditBudgetCategoryDialogData {
   ],
   template: `
     <form *transloco="let t; prefix: 'finances.sec-budgets'" [formRoot]="form">
-      <div eamx-dialog-title icon="category">
+      <div icon="category" vx-dialog-title>
         {{ t('edit-category-title', { name: data.label }) }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-4">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <eamx-form-field>
-            <label eamxLabel for="category-budgeted-spending">
+          <vx-form-field>
+            <label for="category-budgeted-spending" vxLabel>
               {{ t('budgeted-spending') }}
             </label>
             <input
-              eamxInput
               id="category-budgeted-spending"
               step=".01"
               type="number"
+              vxInput
               [formField]="form.budgetedSpending"
             />
-            <eamx-hint>{{ t('category-budgeted-spending-hint') }}</eamx-hint>
-          </eamx-form-field>
+            <vx-hint>{{ t('category-budgeted-spending-hint') }}</vx-hint>
+          </vx-form-field>
 
           <budget-suggestions
             [currency]="data.budget.currency"
@@ -94,23 +94,23 @@ export interface EditBudgetCategoryDialogData {
         </div>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="form().submitting()"
           (click)="dialogRef.close(false)"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="form().submitting()"
           [loading]="form().submitting()"
         >
-          <eamx-icon>check</eamx-icon>
+          <vx-icon>check</vx-icon>
           {{ t('save') }}
         </button>
       </div>

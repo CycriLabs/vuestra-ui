@@ -39,7 +39,7 @@ const PREVIEW_LENGTH = 1200;
           [value]="label()"
           (input)="label.set($any($event.target).value)"
         />
-        <button eamxButton size="sm" type="submit" [loading]="saving()">
+        <button size="sm" type="submit" vxButton [loading]="saving()">
           {{ t('save') }}
         </button>
       </form>
@@ -54,9 +54,9 @@ const PREVIEW_LENGTH = 1200;
           (keydown.enter)="toggle(version)"
         >
           <span class="flex items-center gap-2 text-sm">
-            <eamx-icon class="text-on-muted" size="s">{{
+            <vx-icon class="text-on-muted" size="s">{{
               version.kind === 'MANUAL' ? 'bookmark' : 'history'
-            }}</eamx-icon>
+            }}</vx-icon>
             <span class="grow truncate font-medium">
               {{
                 version.label ||
@@ -64,8 +64,8 @@ const PREVIEW_LENGTH = 1200;
               }}
             </span>
           </span>
-          <eamx-date-time
-            class="eamx-text-muted-xs pl-7"
+          <vx-date-time
+            class="vx-text-muted-xs pl-7"
             [date]="version.created"
           />
         </div>
@@ -80,23 +80,23 @@ const PREVIEW_LENGTH = 1200;
                 {{ previewText() || t('empty') }}
               </p>
               <button
-                eamxButton
                 size="sm"
                 variant="outline"
+                vxButton
                 (click)="restore(version)"
               >
-                <eamx-icon size="s">restore</eamx-icon>
+                <vx-icon size="s">restore</vx-icon>
                 {{ t('restore') }}
               </button>
             } @else {
-              <span class="eamx-text-muted-sm">…</span>
+              <span class="vx-text-muted-sm">…</span>
             }
           </div>
         }
       } @empty {
-        <p class="eamx-text-muted-sm px-3 py-2">{{ t('none') }}</p>
+        <p class="vx-text-muted-sm px-3 py-2">{{ t('none') }}</p>
       }
-      <p class="eamx-text-muted-xs px-3 pt-3">{{ t('hint') }}</p>
+      <p class="vx-text-muted-xs px-3 pt-3">{{ t('hint') }}</p>
     </ng-container>
   `,
 })

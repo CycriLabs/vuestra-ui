@@ -46,17 +46,17 @@ import {
 
         <input
           class="w-64"
-          eamxInput
           type="text"
+          vxInput
           [formField]="detailsForm.name"
           [placeholder]="t('workflow-name')"
         />
 
-        <button eamxButton variant="outline" (click)="onAddState()">
+        <button variant="outline" vxButton (click)="onAddState()">
           {{ t('add-state') }}
         </button>
         <button
-          eamxButton
+          vxButton
           [disabled]="
             pending() || detailsForm().invalid() || !stateNamesValid()
           "
@@ -67,9 +67,9 @@ import {
       </div>
 
       @if (!stateNamesValid()) {
-        <eamx-notification-box class="mb-2" type="error">
+        <vx-notification-box class="mb-2" type="error">
           {{ t('state-names-invalid') }}
-        </eamx-notification-box>
+        </vx-notification-box>
       }
 
       <ng-diagram

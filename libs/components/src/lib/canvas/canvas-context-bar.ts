@@ -8,7 +8,7 @@ import { CANVAS_COLORS, swatchColor } from './canvas-colors';
 
 /** Actions for the current selection, floating above it. */
 @Component({
-  selector: 'canvas-context-bar',
+  selector: 'vx-canvas-context-bar',
   imports: [TranslocoDirective, Button, Icon, Tooltip],
   template: `
     <ng-container *transloco="let t; prefix: 'canvas'">
@@ -21,77 +21,77 @@ import { CANVAS_COLORS, swatchColor } from './canvas-colors';
             [attr.aria-pressed]="color === activeColor()"
             [class.ring-2]="color === activeColor()"
             [class.ring-primary]="color === activeColor()"
-            [eamxTooltip]="t('color-' + color)"
             [style.background]="swatch(color)"
+            [vxTooltip]="t('color-' + color)"
             (click)="colorChange.emit(color)"
           >
             @if (color === 'none') {
-              <eamx-icon size="xs">format_color_reset</eamx-icon>
+              <vx-icon size="xs">format_color_reset</vx-icon>
             }
           </button>
         }
         <span class="bg-border mx-1 h-5 w-px"></span>
         <button
-          eamxButton
           size="icon-s"
           variant="none"
+          vxButton
           [attr.aria-label]="t('font-smaller')"
-          [eamxTooltip]="t('font-smaller')"
+          [vxTooltip]="t('font-smaller')"
           (click)="fontSize.emit(-2)"
         >
-          <eamx-icon size="s">text_decrease</eamx-icon>
+          <vx-icon size="s">text_decrease</vx-icon>
         </button>
         <button
-          eamxButton
           size="icon-s"
           variant="none"
+          vxButton
           [attr.aria-label]="t('font-larger')"
-          [eamxTooltip]="t('font-larger')"
+          [vxTooltip]="t('font-larger')"
           (click)="fontSize.emit(2)"
         >
-          <eamx-icon size="s">text_increase</eamx-icon>
+          <vx-icon size="s">text_increase</vx-icon>
         </button>
         <span class="bg-border mx-1 h-5 w-px"></span>
       }
       <button
-        eamxButton
         size="icon-s"
         variant="none"
+        vxButton
         [attr.aria-label]="t('bring-to-front')"
-        [eamxTooltip]="t('bring-to-front')"
+        [vxTooltip]="t('bring-to-front')"
         (click)="front.emit()"
       >
-        <eamx-icon size="s">flip_to_front</eamx-icon>
+        <vx-icon size="s">flip_to_front</vx-icon>
       </button>
       <button
-        eamxButton
         size="icon-s"
         variant="none"
+        vxButton
         [attr.aria-label]="t('send-to-back')"
-        [eamxTooltip]="t('send-to-back')"
+        [vxTooltip]="t('send-to-back')"
         (click)="back.emit()"
       >
-        <eamx-icon size="s">flip_to_back</eamx-icon>
+        <vx-icon size="s">flip_to_back</vx-icon>
       </button>
       <button
-        eamxButton
         size="icon-s"
         variant="none"
+        vxButton
         [attr.aria-label]="t('duplicate')"
-        [eamxTooltip]="t('duplicate') + ' (Ctrl+D)'"
+        [vxTooltip]="t('duplicate') + ' (Ctrl+D)'"
         (click)="duplicate.emit()"
       >
-        <eamx-icon size="s">content_copy</eamx-icon>
+        <vx-icon size="s">content_copy</vx-icon>
       </button>
       <button
-        eamxButton
         size="icon-s"
         variant="none"
+        vxButton
         [attr.aria-label]="t('delete')"
-        [eamxTooltip]="t('delete') + ' (Del)'"
+        [vxTooltip]="t('delete') + ' (Del)'"
         (click)="deleteSelection.emit()"
       >
-        <eamx-icon size="s">delete</eamx-icon>
+        <vx-icon size="s">delete</vx-icon>
       </button>
     </ng-container>
   `,

@@ -18,7 +18,7 @@ const THUMB_WIDTH = 96;
  * A lazily rendered, low resolution thumbnail of one page.
  */
 @Component({
-  selector: 'pdf-thumbnail',
+  selector: 'vx-pdf-thumbnail',
   template: `<canvas #canvas class="block size-full"></canvas>`,
   host: { class: 'block bg-white' },
 })
@@ -80,7 +80,7 @@ export class PdfThumbnail {
  * annotations.
  */
 @Component({
-  selector: 'pdf-thumbnails',
+  selector: 'vx-pdf-thumbnails',
   imports: [PdfThumbnail],
   template: `
     <div class="flex flex-col items-center gap-3 p-3">
@@ -93,7 +93,7 @@ export class PdfThumbnail {
           [attr.data-thumb]="$index + 1"
           (click)="selected.emit($index + 1)"
         >
-          <pdf-thumbnail
+          <vx-pdf-thumbnail
             class="ring-offset-muted rounded-sm shadow-sm ring-2 ring-offset-2 transition-shadow"
             [class.ring-primary]="current() === $index + 1"
             [class.ring-transparent]="current() !== $index + 1"
@@ -103,7 +103,7 @@ export class PdfThumbnail {
             [style.height.px]="thumbHeight(size)"
             [style.width.px]="thumbWidth"
           />
-          <span class="eamx-text-muted-xs flex items-center gap-1">
+          <span class="vx-text-muted-xs flex items-center gap-1">
             {{ $index + 1 }}
             @if (annotated().has($index + 1)) {
               <span class="bg-primary size-1.5 rounded-full"></span>

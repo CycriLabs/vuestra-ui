@@ -1,96 +1,96 @@
 /** Headings **/
-.eamx-h1 {
+.vx-h1 {
   @apply text-7xl;
 }
 
-.eamx-h2 {
+.vx-h2 {
   @apply text-6xl;
 }
 
-.eamx-h3 {
+.vx-h3 {
   @apply text-5xl;
 }
 
-.eamx-h4 {
+.vx-h4 {
   @apply text-4xl;
 }
 
-.eamx-h5 {
+.vx-h5 {
   @apply text-3xl;
 }
 
-.eamx-h6 {
+.vx-h6 {
   @apply text-2xl;
 }
 
 /** Sizing **/
-.eamx-text-xs {
+.vx-text-xs {
   @apply text-xs;
 }
 
-.eamx-text-sm {
+.vx-text-sm {
   @apply text-sm;
 }
 
-.eamx-text-base {
+.vx-text-base {
   @apply text-base;
 }
 
-.eamx-text-lg {
+.vx-text-lg {
   @apply text-lg;
 }
 
 /** Weights **/
-.eamx-text-normal {
+.vx-text-normal {
   @apply font-normal;
 }
 
-.eamx-text-medium {
+.vx-text-medium {
   @apply font-medium;
 }
 
-.eamx-text-semibold {
+.vx-text-semibold {
   @apply font-semibold;
 }
 
-.eamx-text-bold {
+.vx-text-bold {
   @apply font-bold;
 }
 
 /** Colors **/
-.eamx-text-primary {
-  color: var(--eamx-primary);
+.vx-text-primary {
+  color: var(--vx-primary);
 }
 
-.eamx-text-secondary {
-  color: var(--eamx-secondary);
+.vx-text-secondary {
+  color: var(--vx-secondary);
 }
 
-.eamx-text-accent {
-  color: var(--eamx-accent);
+.vx-text-accent {
+  color: var(--vx-accent);
 }
 
-.eamx-text-error {
-  color: var(--eamx-error);
+.vx-text-error {
+  color: var(--vx-error);
 }
 
 /** Text muted **/
-.eamx-text-muted-xs {
-  color: var(--eamx-on-muted);
+.vx-text-muted-xs {
+  color: var(--vx-on-muted);
   @apply text-xs;
 }
 
-.eamx-text-muted-sm {
-  color: var(--eamx-on-muted);
+.vx-text-muted-sm {
+  color: var(--vx-on-muted);
   @apply text-sm;
 }
 
-.eamx-text-muted {
-  color: var(--eamx-on-muted);
+.vx-text-muted {
+  color: var(--vx-on-muted);
   @apply text-base;
 }
 
-.eamx-text-muted-lg {
-  color: var(--eamx-on-muted);
+.vx-text-muted-lg {
+  color: var(--vx-on-muted);
   @apply text-lg;
 }

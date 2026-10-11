@@ -10,7 +10,7 @@ Home-Assistant-specific features (entity binding, live card, trackers) were drop
 ## Usage
 
 ```html
-<eamx-floor-editor [(plan)]="plan" (markerActivate)="open($event.data)" />
+<vx-floor-editor [(plan)]="plan" (markerActivate)="open($event.data)" />
 ```
 
 `plan` is a `model<FloorPlan>` — a plain, JSON-serializable value. The editor never
@@ -25,7 +25,7 @@ sensors, rooms) without this library knowing about it.
 ### Read-only viewer
 
 ```html
-<eamx-floor-viewer [plan]="plan" [(selectedMarker)]="markerId" (markerSelect)="book($event.data)" />
+<vx-floor-viewer [plan]="plan" [(selectedMarker)]="markerId" (markerSelect)="book($event.data)" />
 ```
 
 `floor-viewer.ts` reuses the store and canvas with `store.readonly` set: no
@@ -63,9 +63,9 @@ FloorMarker { id, x, y, icon?, label?, size?, color?, angle?, data?: unknown }
 ## Layers
 
 ```
-floor-editor.ts            <eamx-floor-editor> shell: provides the store, syncs the
+floor-editor.ts            <vx-floor-editor> shell: provides the store, syncs the
                            [(plan)] model, hosts keyboard shortcuts, composes the UI
-floor-viewer.ts            <eamx-floor-viewer> read-only shell: store in readonly
+floor-viewer.ts            <vx-floor-viewer> read-only shell: store in readonly
                            mode + canvas + floor switcher, marker selection model
 ├─ state/
 │  ├─ floor-editor-store   All editor state as signals (plan, activeFloorId, tool,
@@ -80,10 +80,10 @@ floor-viewer.ts            <eamx-floor-viewer> read-only shell: store in readonl
 ├─ canvas/
 │  ├─ floor-editor-canvas  The SVG stage + HTML overlay + all pointer gestures
 │  │                       (incl. the single-pointer gesture state machine)
-│  ├─ wall                 g[eamxFloorWall]: hit line, masked stroke, endpoint handles
-│  ├─ opening              g[eamxFloorOpening]: swing/slide door & window symbols
-│  ├─ furniture            g[eamxFloorFurniture]: renders furnitureGlyph() primitives
-│  ├─ transform-handles    g[eamxFloorTransformHandles]: handles for the single
+│  ├─ wall                 g[vxFloorWall]: hit line, masked stroke, endpoint handles
+│  ├─ opening              g[vxFloorOpening]: swing/slide door & window symbols
+│  ├─ furniture            g[vxFloorFurniture]: renders furnitureGlyph() primitives
+│  ├─ transform-handles    g[vxFloorTransformHandles]: handles for the single
 │  │                       selected element — furniture: 8 resize + rotate;
 │  │                       opening: 2 ends (length); text/marker: rotate
 │  └─ furniture-glyph.ts   Pure glyph geometry per FurnitureType
@@ -93,7 +93,7 @@ floor-viewer.ts            <eamx-floor-viewer> read-only shell: store in readonl
    └─ floor-editor-side-panel  Property form for the selection + project settings
 ```
 
-The store is provided **at the `<eamx-floor-editor>` component level**, so multiple
+The store is provided **at the `<vx-floor-editor>` component level**, so multiple
 editors on one page are fully isolated.
 
 ## Key mechanics (the “feel” — change with care)
@@ -141,7 +141,7 @@ editors on one page are fully isolated.
   coincident endpoints of other walls (ε = 0.75) so rooms stretch instead of
   tearing; Alt detaches.
 - **Texts and markers are HTML overlay divs** positioned by percentage over the
-  SVG (crisp text, `eamx-icon` reuse); walls/openings/furniture are SVG.
+  SVG (crisp text, `vx-icon` reuse); walls/openings/furniture are SVG.
 
 ### Constants cheat-sheet (from upstream)
 

@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { debounceTime, Subject, Subscription } from 'rxjs';
 
-@Directive({ selector: '[eamxDebounceClick]' })
+@Directive({ selector: '[vxDebounceClick]' })
 export class DebounceClickDirective implements OnInit, OnDestroy {
   readonly debounceTime = input(500);
 

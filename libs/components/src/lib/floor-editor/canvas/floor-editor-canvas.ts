@@ -141,7 +141,7 @@ interface ActiveDrag {
  * it stays the one and only screen→model transform.
  */
 @Component({
-  selector: 'eamx-floor-editor-canvas',
+  selector: 'vx-floor-editor-canvas',
   imports: [
     Button,
     Icon,
@@ -171,7 +171,7 @@ export class FloorEditorCanvas {
   private readonly wrapRef =
     viewChild.required<ElementRef<HTMLDivElement>>('wrap');
 
-  protected readonly maskId = `eamx-floor-mask-${nextMaskId++}`;
+  protected readonly maskId = `vx-floor-mask-${nextMaskId++}`;
   protected readonly maskRef = `url(#${this.maskId})`;
   protected readonly defaultTextSize = DEFAULT_TEXT_SIZE;
 

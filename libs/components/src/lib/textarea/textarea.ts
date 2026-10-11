@@ -7,7 +7,7 @@ export const textareaVariants = cva(
 );
 
 @Directive({
-  selector: '[eamxTextarea], [eamx-textarea]',
+  selector: '[vxTextarea], [vx-textarea]',
   providers: [{ provide: FormFieldControl, useExisting: Textarea }],
   host: {
     '[class]': 'computedClass()',

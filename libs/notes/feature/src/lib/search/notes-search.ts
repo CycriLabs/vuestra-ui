@@ -49,12 +49,12 @@ import { NotesSearchFilters } from './notes-search-filters';
       <div
         class="bg-card focus-within:border-primary flex items-center gap-3 rounded-xl border px-4 shadow-sm"
       >
-        <eamx-icon class="text-on-muted">search</eamx-icon>
+        <vx-icon class="text-on-muted">search</vx-icon>
         <input
           aria-controls="notes-search-results"
           class="h-14 grow bg-transparent text-lg outline-none"
-          eamxAutofocus
           type="search"
+          vxAutofocus
           [attr.aria-activedescendant]="activeId()"
           [attr.aria-label]="t('search.placeholder')"
           [placeholder]="t('search.placeholder')"
@@ -74,16 +74,16 @@ import { NotesSearchFilters } from './notes-search-filters';
       />
 
       @if (results.isError()) {
-        <eamx-api-error-box [query]="results" />
+        <vx-api-error-box [query]="results" />
       }
 
       @if (active()) {
         @if (results.isPending()) {
           <div
-            *eamxSkeleton="true; repeat: 5; height: '64px'; className: 'mb-2'"
+            *vxSkeleton="true; repeat: 5; height: '64px'; className: 'mb-2'"
           ></div>
         } @else {
-          <p class="eamx-text-muted-xs px-3 pb-2">
+          <p class="vx-text-muted-xs px-3 pb-2">
             {{ t('search.count', { count: notes().length }) }}
           </p>
           <div class="flex flex-col" id="notes-search-results">
@@ -95,14 +95,14 @@ import { NotesSearchFilters } from './notes-search-filters';
                 [terms]="terms()"
               />
             } @empty {
-              <p class="eamx-text-muted-sm p-6 text-center">
+              <p class="vx-text-muted-sm p-6 text-center">
                 {{ t('search.none') }}
               </p>
             }
           </div>
         }
       } @else {
-        <p class="eamx-text-muted-sm p-6 text-center">{{ t('search.hint') }}</p>
+        <p class="vx-text-muted-sm p-6 text-center">{{ t('search.hint') }}</p>
       }
     </ng-container>
   `,

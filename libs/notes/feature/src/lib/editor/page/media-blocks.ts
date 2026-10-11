@@ -74,21 +74,21 @@ export class ImageBlockView {
       *transloco="let t; prefix: 'notesApp.blocks'"
       class="bg-card flex items-center gap-3 rounded-xl border px-4 py-3"
     >
-      <eamx-icon class="text-on-muted">{{
+      <vx-icon class="text-on-muted">{{
         isPdf() ? 'picture_as_pdf' : 'draft'
-      }}</eamx-icon>
+      }}</vx-icon>
       <span class="flex min-w-0 grow flex-col">
         <span class="truncate font-medium">{{ block().fileName }}</span>
-        <span class="eamx-text-muted-xs">{{ size() }}</span>
+        <span class="vx-text-muted-xs">{{ size() }}</span>
       </span>
       @if (isPdf()) {
-        <button eamxButton size="sm" variant="outline" (click)="openAsPdf()">
-          <eamx-icon size="s">edit_document</eamx-icon>
+        <button size="sm" variant="outline" vxButton (click)="openAsPdf()">
+          <vx-icon size="s">edit_document</vx-icon>
           {{ t('annotate') }}
         </button>
       }
-      <button eamxButton size="sm" variant="none" (click)="download()">
-        <eamx-icon size="s">download</eamx-icon>
+      <button size="sm" variant="none" vxButton (click)="download()">
+        <vx-icon size="s">download</vx-icon>
         {{ t('download') }}
       </button>
     </div>
@@ -134,7 +134,7 @@ export class FileBlockView {
       class="bg-card flex flex-col gap-2 rounded-xl border px-4 py-3"
     >
       <div class="flex items-center gap-2">
-        <eamx-icon class="text-on-muted" size="s">graphic_eq</eamx-icon>
+        <vx-icon class="text-on-muted" size="s">graphic_eq</vx-icon>
         <input
           class="grow bg-transparent text-sm font-medium outline-none"
           [attr.aria-label]="t('recording-title')"
@@ -143,7 +143,7 @@ export class FileBlockView {
           (change)="changed.emit({ title: $any($event.target).value })"
         />
       </div>
-      <audio-player
+      <vx-audio-player
         [editable]="true"
         [markers]="block().markers"
         [src]="url()"
@@ -177,12 +177,12 @@ export class AudioBlockView {
       [attr.data-note-link]="block().noteLink"
       [routerLink]="['/notes/n', block().noteLink]"
     >
-      <eamx-icon class="text-on-muted" size="s">{{ icon() }}</eamx-icon>
+      <vx-icon class="text-on-muted" size="s">{{ icon() }}</vx-icon>
       <span class="flex min-w-0 grow flex-col">
         <span class="truncate font-medium">{{ title() || t('untitled') }}</span>
-        <span class="eamx-text-muted-xs line-clamp-1">{{ excerpt() }}</span>
+        <span class="vx-text-muted-xs line-clamp-1">{{ excerpt() }}</span>
       </span>
-      <eamx-icon class="text-on-muted" size="s">arrow_forward</eamx-icon>
+      <vx-icon class="text-on-muted" size="s">arrow_forward</vx-icon>
     </a>
   `,
 })

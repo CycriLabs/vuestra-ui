@@ -30,7 +30,7 @@
         [attr.aria-label]="'Remove ' + labelOf(item)"
         (click)="removeItem(item, $event)"
       >
-        <eamx-icon size="xs">close</eamx-icon>
+        <vx-icon size="xs">close</vx-icon>
       </button>
       }
     </span>
@@ -54,17 +54,17 @@
     type="button"
     (click)="clear($event)"
   >
-    <eamx-icon size="s">close</eamx-icon>
+    <vx-icon size="s">close</vx-icon>
   </button>
   }
-  <eamx-icon
+  <vx-icon
     aria-hidden="true"
     class="text-on-muted shrink-0 transition-transform"
     size="s"
     [class.rotate-180]="expanded()"
   >
     expand_more
-  </eamx-icon>
+  </vx-icon>
 </div>
 
 <ng-template
@@ -90,9 +90,9 @@
       [class]="popupClass"
     >
       <div class="flex items-center gap-2 border-b px-3">
-        <eamx-icon aria-hidden="true" class="text-on-muted" size="s">
+        <vx-icon aria-hidden="true" class="text-on-muted" size="s">
           search
-        </eamx-icon>
+        </vx-icon>
         <input
           #searchCombobox="ngCombobox"
           #searchInput
@@ -204,14 +204,14 @@
       [ngTemplateOutletContext]="optionContext(item, index)"
     />
   </span>
-  <eamx-icon
+  <vx-icon
     aria-hidden="true"
     class="text-primary shrink-0"
     size="s"
     [class.invisible]="!selected"
   >
     check
-  </eamx-icon>
+  </vx-icon>
 </ng-template>
 
 <ng-template #status>

@@ -14,7 +14,7 @@ import { NoteEditorStore } from '../note-editor-store';
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp.tags'">
       @for (tag of store.tags(); track tag) {
-        <eamx-tag
+        <vx-tag
           removable
           [removeLabel]="t('remove', { tag })"
           (removed)="remove(tag)"
@@ -22,7 +22,7 @@ import { NoteEditorStore } from '../note-editor-store';
           <a class="hover:underline" [routerLink]="['/notes/tag', tag]"
             >#{{ tag }}</a
           >
-        </eamx-tag>
+        </vx-tag>
       }
       <input
         class="placeholder:text-on-muted min-w-24 grow bg-transparent py-0.5 text-xs outline-none"

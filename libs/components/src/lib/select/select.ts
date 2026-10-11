@@ -48,7 +48,7 @@ import {
 } from './select-utils';
 
 @Component({
-  selector: 'eamx-select',
+  selector: 'vx-select',
   imports: [
     Combobox,
     ComboboxPopup,
@@ -102,7 +102,7 @@ export class Select<T>
   readonly readonly = input(false, { transform: booleanAttribute });
   /**
    * Shows the error state regardless of the bound field. Used by wrapping
-   * controls (e.g. `eamx-collection-select`) that own the `[formField]`.
+   * controls (e.g. `vx-collection-select`) that own the `[formField]`.
    */
   readonly forceInvalid = input(false, { transform: booleanAttribute });
   readonly id = input<string>();

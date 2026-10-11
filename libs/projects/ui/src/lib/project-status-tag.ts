@@ -13,7 +13,7 @@ const COLOR_MAPPING: Record<ProjectState, TagVariant> = {
 @Component({
   selector: 'project-status-tag',
   imports: [Tag],
-  template: `<eamx-tag [variant]="type()">{{ label() }}</eamx-tag>`,
+  template: `<vx-tag [variant]="type()">{{ label() }}</vx-tag>`,
 })
 export class ProjectStatusTag {
   readonly state = input.required<ProjectState>();

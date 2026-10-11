@@ -12,7 +12,7 @@ import { AvatarUploadDialog } from './avatar-upload-dialog';
   imports: [TranslocoDirective, Button, Icon, UserAvatar],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
-      <div class="eamx-text-muted-xs mb-2">
+      <div class="vx-text-muted-xs mb-2">
         {{ t('profilePicture') }}
       </div>
 
@@ -21,10 +21,10 @@ import { AvatarUploadDialog } from './avatar-upload-dialog';
 
         <button
           class="absolute bottom-0 left-0 mb-2 ml-2"
-          eamx-button
+          vx-button
           (click)="openAvatarUploadDialog()"
         >
-          <eamx-icon>edit</eamx-icon> {{ t('edit') }}
+          <vx-icon>edit</vx-icon> {{ t('edit') }}
         </button>
       </div>
     </ng-container>

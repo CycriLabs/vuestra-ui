@@ -16,64 +16,64 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           class="flex cursor-pointer items-center gap-2"
           [routerLink]="['/finances']"
         >
-          <eamx-icon>chevron_left</eamx-icon>
-          <span class="eamx-text-base eamx-text-bold">{{ t('back') }}</span>
+          <vx-icon>chevron_left</vx-icon>
+          <span class="vx-text-base vx-text-bold">{{ t('back') }}</span>
         </div>
-        <eamx-kbd size="sm">ESC</eamx-kbd>
+        <vx-kbd size="sm">ESC</vx-kbd>
       </div>
 
       <section>
-        <eamx-list>
-          <eamx-list-subheader [label]="t('accounts')" />
+        <vx-list>
+          <vx-list-subheader [label]="t('accounts')" />
 
-          <eamx-list-item>
-            <eamx-icon>wallet</eamx-icon>
+          <vx-list-item>
+            <vx-icon>wallet</vx-icon>
             <a [routerLink]="['settings', 'portfolio']">
               {{ t('portfolio') }}
             </a>
-          </eamx-list-item>
+          </vx-list-item>
 
-          <eamx-list-item>
-            <eamx-icon>candlestick_chart</eamx-icon>
+          <vx-list-item>
+            <vx-icon>candlestick_chart</vx-icon>
             <a [routerLink]="['settings', 'securities']">
               {{ t('securities') }}
             </a>
-          </eamx-list-item>
+          </vx-list-item>
 
-          <eamx-list-item>
-            <eamx-icon>apartment</eamx-icon>
+          <vx-list-item>
+            <vx-icon>apartment</vx-icon>
             <a [routerLink]="['settings', 'institutions']">
               {{ t('institutions') }}
             </a>
-          </eamx-list-item>
+          </vx-list-item>
 
-          <eamx-list-subheader [label]="t('transactions')" />
+          <vx-list-subheader [label]="t('transactions')" />
 
-          <eamx-list-item>
-            <eamx-icon>category</eamx-icon>
+          <vx-list-item>
+            <vx-icon>category</vx-icon>
             <a [routerLink]="['settings', 'categories']">
               {{ t('categories') }}
             </a>
-          </eamx-list-item>
-          <eamx-list-item>
-            <eamx-icon>point_of_sale</eamx-icon>
+          </vx-list-item>
+          <vx-list-item>
+            <vx-icon>point_of_sale</vx-icon>
             <a [routerLink]="['settings', 'merchants']">
               {{ t('merchants') }}
             </a>
-          </eamx-list-item>
-          <eamx-list-item>
-            <eamx-icon>sell</eamx-icon>
+          </vx-list-item>
+          <vx-list-item>
+            <vx-icon>sell</vx-icon>
             <a [routerLink]="['settings', 'tags']">
               {{ t('tags') }}
             </a>
-          </eamx-list-item>
-          <eamx-list-item>
-            <eamx-icon>rule_settings</eamx-icon>
+          </vx-list-item>
+          <vx-list-item>
+            <vx-icon>rule_settings</vx-icon>
             <a [routerLink]="['settings', 'rules']">
               {{ t('rules') }}
             </a>
-          </eamx-list-item>
-        </eamx-list>
+          </vx-list-item>
+        </vx-list>
       </section>
     </ng-container>
   `,

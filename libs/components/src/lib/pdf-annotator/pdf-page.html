@@ -24,11 +24,11 @@
     [style]="commentMarker(highlight)"
     [title]="highlight.comment"
   >
-    <eamx-icon class="text-neutral-700" size="xs">chat</eamx-icon>
+    <vx-icon class="text-neutral-700" size="xs">chat</vx-icon>
   </span>
   } }
 
-  <ink-surface
+  <vx-ink-surface
     class="z-10"
     [scale]="scale()"
     [strokes]="page().strokes"
@@ -38,7 +38,7 @@
 
   <div class="pointer-events-none absolute inset-0 z-20">
     @for (note of page().texts; track note.id) {
-    <pdf-text-note
+    <vx-pdf-text-note
       [autofocus]="newNote() === note.id"
       [class.pointer-events-auto]="notesInteractive()"
       [deleteLabel]="t('delete-note')"
@@ -52,7 +52,7 @@
   </div>
 
   @if (editedHighlight(); as highlight) {
-  <pdf-highlight-bar
+  <vx-pdf-highlight-bar
     [highlight]="highlight"
     [style]="barPosition(highlight)"
     (changed)="updateHighlight(highlight, $event)"

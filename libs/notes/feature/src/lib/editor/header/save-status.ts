@@ -20,13 +20,11 @@ const ICONS = {
       class="text-on-muted flex items-center gap-1 text-xs"
       role="status"
       [class.text-error]="store.saveState() === 'error'"
-      [eamxTooltip]="t('save-' + store.saveState())"
+      [vxTooltip]="t('save-' + store.saveState())"
     >
-      <eamx-icon
-        size="s"
-        [class.animate-spin]="store.saveState() === 'saving'"
-        >{{ icon() }}</eamx-icon
-      >
+      <vx-icon size="s" [class.animate-spin]="store.saveState() === 'saving'">{{
+        icon()
+      }}</vx-icon>
       <span class="hidden md:inline">{{ t('save-' + store.saveState()) }}</span>
     </span>
   `,

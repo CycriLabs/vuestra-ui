@@ -9,16 +9,16 @@ import { Tooltip } from './tooltip';
   imports: [Tooltip],
   template: `
     <button
-      #tooltip="eamxTooltip"
-      [eamxTooltip]="message()"
-      [eamxTooltipDisabled]="disabled()"
+      #tooltip="vxTooltip"
+      [vxTooltip]="message()"
+      [vxTooltipDisabled]="disabled()"
     >
       Trigger
     </button>
     <button
       class="template-trigger"
-      eamxTooltipContext="World"
-      [eamxTooltip]="richTooltip"
+      vxTooltipContext="World"
+      [vxTooltip]="richTooltip"
     >
       Template trigger
     </button>

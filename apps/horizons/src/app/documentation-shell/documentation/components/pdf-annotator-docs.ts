@@ -55,7 +55,7 @@ async function samplePdf(): Promise<Uint8Array> {
     <demo-container>
       <demo-title>PDF Annotator Component</demo-title>
       <demo-description>
-        <code>pdf-annotator</code> shows a PDF with continuous scrolling,
+        <code>vx-pdf-annotator</code> shows a PDF with continuous scrolling,
         thumbnails and zoom, and lets the user annotate it with handwriting,
         highlights (freehand or from text selections) and sticky text notes. The
         PDF itself is never modified; annotations are emitted as data and can be
@@ -64,22 +64,26 @@ async function samplePdf(): Promise<Uint8Array> {
 
       <demo-section id="basic-usage" title="Basic Usage" [width]="960">
         <div class="mb-3 flex flex-wrap items-center gap-2">
-          <ink-toolbar [showHistory]="false" [tools]="tools" [(tool)]="tool" />
+          <vx-ink-toolbar
+            [showHistory]="false"
+            [tools]="tools"
+            [(tool)]="tool"
+          />
           <span class="grow"></span>
           <button
-            eamxButton
             size="sm"
             type="button"
             variant="outline"
+            vxButton
             (click)="fileInput.click()"
           >
             Open PDF…
           </button>
           <button
-            eamxButton
             size="sm"
             type="button"
             variant="outline"
+            vxButton
             [disabled]="!source()"
             (click)="download()"
           >
@@ -95,7 +99,7 @@ async function samplePdf(): Promise<Uint8Array> {
         </div>
         @defer (on idle) {
           <div class="relative h-140 overflow-hidden rounded-lg border">
-            <pdf-annotator
+            <vx-pdf-annotator
               class="absolute inset-0"
               [annotations]="annotations()"
               [source]="source()"

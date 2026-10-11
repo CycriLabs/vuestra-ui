@@ -12,7 +12,7 @@
 }
 
 .hint {
-  color: var(--eamx-on-muted, #6b7280);
+  color: var(--vx-on-muted, #6b7280);
 }
 
 .spacer {
@@ -23,7 +23,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  color: var(--eamx-on-muted, #6b7280);
+  color: var(--vx-on-muted, #6b7280);
 }
 
 .field input {
@@ -38,12 +38,12 @@
 }
 
 .snap-label {
-  color: var(--eamx-on-muted, #6b7280);
+  color: var(--vx-on-muted, #6b7280);
 }
 
 .snap-modes {
   display: flex;
-  border: 1px solid var(--eamx-border, #e5e7eb);
+  border: 1px solid var(--vx-border, #e5e7eb);
   border-radius: 0.375rem;
   overflow: hidden;
 }

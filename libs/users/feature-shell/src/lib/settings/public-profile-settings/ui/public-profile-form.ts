@@ -20,20 +20,20 @@ import { UserDto } from '@eam-js/users/api';
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
       <form class="flex flex-col gap-2" (submit)="onSubmit($event)">
-        <eamx-form-field>
-          <label eamxLabel for="fullName">{{ t('name') }}</label>
-          <input eamxInput id="fullName" [formField]="form.fullName" />
-        </eamx-form-field>
+        <vx-form-field>
+          <label for="fullName" vxLabel>{{ t('name') }}</label>
+          <input id="fullName" vxInput [formField]="form.fullName" />
+        </vx-form-field>
 
-        <eamx-form-field>
-          <label eamxLabel for="location">{{ t('location') }}</label>
-          <input eamxInput id="location" [formField]="form.location" />
-        </eamx-form-field>
+        <vx-form-field>
+          <label for="location" vxLabel>{{ t('location') }}</label>
+          <input id="location" vxInput [formField]="form.location" />
+        </vx-form-field>
 
         <div class="text-end">
           <button
-            eamx-button
             type="submit"
+            vx-button
             [disabled]="form().invalid() || form().submitting()"
             [loading]="form().valid() && form().submitting()"
           >

@@ -1,5 +1,5 @@
-.eamx-skeleton {
-  --eamx-skeleton-speed: 1500ms;
+.vx-skeleton {
+  --vx-skeleton-speed: 1500ms;
   border-radius: 4px;
 
   /*
@@ -22,8 +22,7 @@
       rgba(255, 255, 255, 0.3),
       rgba(255, 255, 255, 0)
     );
-    animation: eamx-skeleton--wave var(--eamx-skeleton-speed) linear 0.5s
-      infinite;
+    animation: vx-skeleton--wave var(--vx-skeleton-speed) linear 0.5s infinite;
   }
 
   &--anim {
@@ -46,52 +45,52 @@
     }
 
     &-circle,
-    &-eamx-avatar {
+    &-vx-avatar {
       height: 48px;
       width: 48px;
       border-radius: 50%;
     }
 
-    &-eamx-btn {
+    &-vx-btn {
       width: 90px;
       height: 36px;
     }
 
-    &-eamx-tag {
+    &-vx-tag {
       width: 70px;
       height: 20px;
       border-radius: 9999px;
     }
 
-    &-eamx-chip {
+    &-vx-chip {
       width: 90px;
       height: 28px;
       border-radius: 16px;
     }
 
-    &-eamx-toolbar {
+    &-vx-toolbar {
       height: 50px;
     }
 
-    &-eamx-checkbox,
-    &-eamx-radio {
+    &-vx-checkbox,
+    &-vx-radio {
       width: 40px;
       height: 40px;
       border-radius: 50%;
     }
 
-    &-eamx-toggle {
+    &-vx-toggle {
       width: 56px;
       height: 40px;
       border-radius: 7px;
     }
 
-    &-eamx-slider,
-    &-eamx-range {
+    &-vx-slider,
+    &-vx-range {
       height: 40px;
     }
 
-    &-eamx-input {
+    &-vx-input {
       height: 56px;
     }
   }
@@ -117,12 +116,11 @@
   }
 
   &--anim-wave:after {
-    animation: eamx-skeleton--wave var(--eamx-skeleton-speed) linear 0.5s
-      infinite;
+    animation: vx-skeleton--wave var(--vx-skeleton-speed) linear 0.5s infinite;
   }
 }
 
-@keyframes eamx-skeleton--wave {
+@keyframes vx-skeleton--wave {
   0% {
     transform: translateX(-100%);
   }

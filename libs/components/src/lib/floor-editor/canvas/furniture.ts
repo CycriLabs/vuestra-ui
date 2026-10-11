@@ -8,7 +8,8 @@ import { furnitureGlyph, GlyphPrimitive } from './furniture-glyph';
  * transparent hit rect and — when selected — a dashed outline.
  */
 @Component({
-  selector: 'g[eamxFloorFurniture]',
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'g[vxFloorFurniture]',
   template: `
     <svg:rect
       class="furn-hit"
@@ -105,7 +106,7 @@ import { furnitureGlyph, GlyphPrimitive } from './furniture-glyph';
     }
     .furn-outline {
       fill: none;
-      stroke: var(--eamx-primary, #0369a1);
+      stroke: var(--vx-primary, #0369a1);
       stroke-width: 1.5;
       stroke-dasharray: 6 4;
       pointer-events: none;

@@ -51,9 +51,9 @@ const ICONS = [
   template: `
     <div class="flex flex-wrap gap-3">
       @for (icon of icons; track icon) {
-        <eamx-icon class="cursor-pointer" (click)="iconSelected.emit(icon)">
+        <vx-icon class="cursor-pointer" (click)="iconSelected.emit(icon)">
           {{ icon }}
-        </eamx-icon>
+        </vx-icon>
       }
     </div>
   `,

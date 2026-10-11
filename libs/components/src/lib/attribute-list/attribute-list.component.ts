@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'eamx-attribute-list',
+  selector: 'vx-attribute-list',
   template: `<ng-content />`,
   host: { class: 'block' },
 })

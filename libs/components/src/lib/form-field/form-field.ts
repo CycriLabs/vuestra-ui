@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@eam-js/core/i18n';
 import { cva } from '../core';
-import { EamxError } from './error';
+import { VxError } from './error';
 import { errorTranslation } from './error-message';
 import { FormFieldControl } from './form-field-control';
 
@@ -21,28 +21,28 @@ export const formFieldVariants = cva(
 );
 
 export function getMatFormFieldMissingControlError(): Error {
-  return Error('eamx-form-field must contain a FormFieldControl.');
+  return Error('vx-form-field must contain a FormFieldControl.');
 }
 
 @Component({
-  selector: 'eamx-form-field',
-  imports: [EamxError, TranslocoPipe],
+  selector: 'vx-form-field',
+  imports: [VxError, TranslocoPipe],
   template: `
     <ng-content />
 
     @switch (_hasDisplayedMessage()) {
       @case ('error') {
-        <ng-content select="eamx-error" />
+        <ng-content select="vx-error" />
       }
       @case ('generic-error') {
         @if (firstError()?.message; as message) {
-          <eamx-error>{{ message }}</eamx-error>
+          <vx-error>{{ message }}</vx-error>
         } @else if (errorMessage(); as message) {
-          <eamx-error>{{ message.key | transloco: message.params }}</eamx-error>
+          <vx-error>{{ message.key | transloco: message.params }}</vx-error>
         }
       }
       @default {
-        <ng-content select="eamx-hint" />
+        <ng-content select="vx-hint" />
       }
     }
   `,
@@ -53,11 +53,11 @@ export function getMatFormFieldMissingControlError(): Error {
 })
 export class UIFormField implements AfterContentInit, AfterContentChecked {
   public readonly control = contentChild(FormFieldControl);
-  public readonly errorChildren = contentChildren(EamxError);
+  public readonly errorChildren = contentChildren(VxError);
 
   /**
    * The first validation error of the control. Shown with its own `message`,
-   * or with a generic translated message, unless an `eamx-error` is projected.
+   * or with a generic translated message, unless an `vx-error` is projected.
    */
   protected readonly firstError = computed(
     () => this.control()?.formField?.state().errors()[0]

@@ -53,11 +53,11 @@ const GROUPS: { key: string; shortcuts: Shortcut[] }[] = [
   imports: [TranslocoDirective, DialogImports, KbdComponent],
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
-      <h2 eamx-dialog-title icon="keyboard">{{ t('shortcuts.title') }}</h2>
-      <div class="flex flex-col gap-5" eamx-dialog-content>
+      <h2 icon="keyboard" vx-dialog-title>{{ t('shortcuts.title') }}</h2>
+      <div class="flex flex-col gap-5" vx-dialog-content>
         @for (group of groups; track group.key) {
           <section class="flex flex-col gap-1.5">
-            <h3 class="eamx-text-muted-xs font-medium uppercase">
+            <h3 class="vx-text-muted-xs font-medium uppercase">
               {{ t(group.key) }}
             </h3>
             @for (shortcut of group.shortcuts; track $index) {
@@ -65,14 +65,14 @@ const GROUPS: { key: string; shortcuts: Shortcut[] }[] = [
                 <span class="grow">{{ t(shortcut.key) }}</span>
                 <span class="flex gap-1">
                   @for (key of shortcut.keys; track $index) {
-                    <eamx-kbd size="sm">{{ key }}</eamx-kbd>
+                    <vx-kbd size="sm">{{ key }}</vx-kbd>
                   }
                 </span>
               </div>
             }
           </section>
         }
-        <p class="eamx-text-muted-xs">{{ t('shortcuts.mac') }}</p>
+        <p class="vx-text-muted-xs">{{ t('shortcuts.mac') }}</p>
       </div>
     </ng-container>
   `,

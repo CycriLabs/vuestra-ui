@@ -63,24 +63,24 @@ const MODULES: PlatformModule[] = [
         </p>
 
         <div class="flex flex-wrap justify-center gap-3">
-          <button eamxButton (click)="onSignIn()">
-            <eamx-icon>lock</eamx-icon> Sign in
+          <button vxButton (click)="onSignIn()">
+            <vx-icon>lock</vx-icon> Sign in
           </button>
-          <a eamxButton routerLink="/blog" variant="outline">Read the Blog</a>
+          <a routerLink="/blog" variant="outline" vxButton>Read the Blog</a>
         </div>
       </header>
 
       <section class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         @for (module of modules; track module.title) {
-          <eamx-card>
-            <eamx-card-header>
-              <eamx-icon class="text-primary">{{ module.icon }}</eamx-icon>
-              <eamx-card-title>{{ module.title }}</eamx-card-title>
-            </eamx-card-header>
-            <eamx-card-content>
+          <vx-card>
+            <vx-card-header>
+              <vx-icon class="text-primary">{{ module.icon }}</vx-icon>
+              <vx-card-title>{{ module.title }}</vx-card-title>
+            </vx-card-header>
+            <vx-card-content>
               <p>{{ module.description }}</p>
-            </eamx-card-content>
-          </eamx-card>
+            </vx-card-content>
+          </vx-card>
         }
       </section>
     </div>

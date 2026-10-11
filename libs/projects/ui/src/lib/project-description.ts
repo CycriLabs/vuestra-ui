@@ -5,7 +5,7 @@ import { InteractiveEditor } from '@eam-js/components/text-editor';
   selector: 'project-description',
   imports: [InteractiveEditor],
   template: `
-    <eamx-interactive-editor
+    <vx-interactive-editor
       [content]="description()"
       (edited)="onUpdate($event)"
     />

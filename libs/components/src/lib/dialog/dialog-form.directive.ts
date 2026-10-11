@@ -1,7 +1,7 @@
 import { Directive } from '@angular/core';
 
 @Directive({
-  selector: 'form[eamxDialogForm]',
+  selector: 'form[vxDialogForm]',
   host: { '(keydown.enter)': '$event.stopPropagation()' },
 })
 export class DialogFormDirective {}

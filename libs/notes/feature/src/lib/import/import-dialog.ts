@@ -22,17 +22,17 @@ import { ImportResult, NoteImporter } from './note-importer';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp.import'">
-      <h2 eamx-dialog-title icon="upload_file">{{ t('title') }}</h2>
-      <div class="flex flex-col gap-4" eamx-dialog-content>
-        <p class="eamx-text-muted-sm">{{ t('hint') }}</p>
-        <eamx-file-upload
+      <h2 icon="upload_file" vx-dialog-title>{{ t('title') }}</h2>
+      <div class="flex flex-col gap-4" vx-dialog-content>
+        <p class="vx-text-muted-sm">{{ t('hint') }}</p>
+        <vx-file-upload
           accept=".md,.markdown,.txt,.html,.htm,.pdf,.json,text/*,application/pdf"
           [multiple]="true"
           (filesChanged)="files.set($event)"
         />
         @if (result(); as result) {
           <p class="text-sm">
-            <eamx-icon class="text-success" size="s">check_circle</eamx-icon>
+            <vx-icon class="text-success" size="s">check_circle</vx-icon>
             {{ t('done', { count: result.created }) }}
             @if (result.failed.length) {
               <span class="text-error">{{
@@ -42,25 +42,25 @@ import { ImportResult, NoteImporter } from './note-importer';
           </p>
         }
         <div class="flex items-center gap-3 border-t pt-4">
-          <span class="eamx-text-muted-sm grow">{{ t('backup-hint') }}</span>
+          <span class="vx-text-muted-sm grow">{{ t('backup-hint') }}</span>
           <button
-            eamxButton
             size="sm"
             variant="outline"
+            vxButton
             [loading]="exporting()"
             (click)="backup()"
           >
-            <eamx-icon size="s">download</eamx-icon>
+            <vx-icon size="s">download</vx-icon>
             {{ t('backup') }}
           </button>
         </div>
       </div>
-      <div align="end" eamx-dialog-actions>
-        <button eamxButton variant="outline" (click)="dialogRef.close()">
+      <div align="end" vx-dialog-actions>
+        <button variant="outline" vxButton (click)="dialogRef.close()">
           {{ t('close') }}
         </button>
         <button
-          eamxButton
+          vxButton
           [disabled]="!files().length || importing()"
           [loading]="importing()"
           (click)="run()"

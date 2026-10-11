@@ -61,48 +61,48 @@ const PREVIEW_DELAY_MS = 400;
       *transloco="let t; prefix: 'finances.sec-valuations'"
       [formRoot]="form"
     >
-      <div eamx-dialog-title icon="fact_check">
+      <div icon="fact_check" vx-dialog-title>
         {{ t('reconcile-title', { name: data.account.name }) }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-3">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
           <div class="grid grid-cols-2 gap-x-3 gap-y-2">
-            <eamx-form-field>
-              <label eamxLabel for="reconcile-balance">
+            <vx-form-field>
+              <label for="reconcile-balance" vxLabel>
                 {{ t('actual-balance') }} ({{ data.account.currency }})
               </label>
               <input
-                eamxInput
                 id="reconcile-balance"
                 step=".01"
                 type="number"
+                vxInput
                 [formField]="form.balance"
               />
-              <eamx-hint>{{ t('actual-balance-hint') }}</eamx-hint>
-            </eamx-form-field>
+              <vx-hint>{{ t('actual-balance-hint') }}</vx-hint>
+            </vx-form-field>
 
-            <eamx-form-field>
-              <label eamxLabel for="reconcile-date">{{ t('date') }}</label>
+            <vx-form-field>
+              <label for="reconcile-date" vxLabel>{{ t('date') }}</label>
               <input
-                eamxInput
                 id="reconcile-date"
+                vxInput
                 [formField]="form.date"
                 [matDatepicker]="datepicker"
               />
               <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
               <mat-datepicker #datepicker />
-            </eamx-form-field>
+            </vx-form-field>
           </div>
 
           <dl
-            class="eamx-text-sm grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 rounded-md border px-4 py-3"
+            class="vx-text-sm grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 rounded-md border px-4 py-3"
             [class.opacity-50]="preview.isLoading()"
           >
             <dt class="text-on-muted">{{ t('calculated-balance') }}</dt>
@@ -132,38 +132,38 @@ const PREVIEW_DELAY_MS = 400;
             </dd>
           </dl>
           @if (difference() === 0 && preview.hasValue()) {
-            <span class="eamx-text-muted-xs">{{ t('in-sync') }}</span>
+            <span class="vx-text-muted-xs">{{ t('in-sync') }}</span>
           }
 
-          <eamx-form-field>
-            <label eamxLabel for="reconcile-notes">{{ t('notes') }}</label>
+          <vx-form-field>
+            <label for="reconcile-notes" vxLabel>{{ t('notes') }}</label>
             <textarea
-              eamxTextarea
               id="reconcile-notes"
               rows="2"
+              vxTextarea
               [formField]="form.notes"
             ></textarea>
-          </eamx-form-field>
+          </vx-form-field>
         </div>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="form().submitting()"
           (click)="dialogRef.close(false)"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="form().submitting()"
           [loading]="form().submitting()"
         >
-          <eamx-icon>fact_check</eamx-icon>
+          <vx-icon>fact_check</vx-icon>
           {{ t('reconcile') }}
         </button>
       </div>

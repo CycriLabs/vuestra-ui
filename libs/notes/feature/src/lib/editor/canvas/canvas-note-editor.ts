@@ -34,7 +34,7 @@ const MAX_IMAGE_SIZE = 480;
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
-      <canvas-editor
+      <vx-canvas-editor
         class="absolute inset-0"
         linkIcon="description"
         [body]="document()"
@@ -52,31 +52,31 @@ const MAX_IMAGE_SIZE = 480;
       >
         <span class="bg-border mx-1 h-5 w-px"></span>
         <button
-          eamxButton
           size="icon-s"
           variant="none"
+          vxButton
           [attr.aria-label]="t('blocks.insert-image')"
-          [eamxTooltip]="t('blocks.insert-image')"
+          [vxTooltip]="t('blocks.insert-image')"
           (click)="fileInput.click()"
         >
-          <eamx-icon size="s">image</eamx-icon>
+          <vx-icon size="s">image</vx-icon>
         </button>
         <button
-          eamxButton
           size="icon-s"
           variant="none"
+          vxButton
           [attr.aria-label]="t('blocks.insert-link')"
-          [eamxTooltip]="t('blocks.insert-link')"
+          [vxTooltip]="t('blocks.insert-link')"
           (click)="picking.set(true)"
         >
-          <eamx-icon size="s">link</eamx-icon>
+          <vx-icon size="s">link</vx-icon>
         </button>
         @if (uploader.pending()) {
-          <eamx-icon class="text-on-muted animate-spin" size="s"
-            >progress_activity</eamx-icon
+          <vx-icon class="text-on-muted animate-spin" size="s"
+            >progress_activity</vx-icon
           >
         }
-      </canvas-editor>
+      </vx-canvas-editor>
       @if (picking()) {
         <note-link-picker
           class="absolute top-16 left-1/2 z-20 -translate-x-1/2"

@@ -47,21 +47,21 @@ const NEW_NOTE = 'new';
     <ng-container *transloco="let t; prefix: 'notes'">
       <div class="flex flex-col gap-3">
         @if (notesQuery.isError()) {
-          <eamx-api-error-box [query]="notesQuery" />
+          <vx-api-error-box [query]="notesQuery" />
         }
         @if (createMutation.isError()) {
-          <eamx-api-error-box [mutation]="createMutation" />
+          <vx-api-error-box [mutation]="createMutation" />
         }
         @if (updateMutation.isError()) {
-          <eamx-api-error-box [mutation]="updateMutation" />
+          <vx-api-error-box [mutation]="updateMutation" />
         }
         @if (deleteMutation.isError()) {
-          <eamx-api-error-box [mutation]="deleteMutation" />
+          <vx-api-error-box [mutation]="deleteMutation" />
         }
 
         @if (notesQuery.isPending()) {
           <div
-            *eamxSkeleton="true; repeat: 3; className: 'mb-2'; height: '60px'"
+            *vxSkeleton="true; repeat: 3; className: 'mb-2'; height: '60px'"
           ></div>
         }
 
@@ -75,12 +75,12 @@ const NEW_NOTE = 'new';
           } @else if (notes().length !== 0) {
             <div class="flex justify-end">
               <button
-                eamxButton
                 size="sm"
                 variant="outline"
+                vxButton
                 (click)="startEditing(newNote)"
               >
-                <eamx-icon>add</eamx-icon>
+                <vx-icon>add</vx-icon>
                 {{ t('add') }}
               </button>
             </div>
@@ -104,20 +104,20 @@ const NEW_NOTE = 'new';
             }
           } @empty {
             @if (editing() !== newNote) {
-              <eamx-empty-state
+              <vx-empty-state
                 [text]="t('no-notes-description')"
                 [title]="t('no-notes')"
               >
                 <ng-container slot="actions">
                   <button
-                    eamxButton
+                    vxButton
                     [attr.aria-label]="t('add')"
                     (click)="startEditing(newNote)"
                   >
-                    <eamx-icon>add</eamx-icon>
+                    <vx-icon>add</vx-icon>
                   </button>
                 </ng-container>
-              </eamx-empty-state>
+              </vx-empty-state>
             }
           }
         }

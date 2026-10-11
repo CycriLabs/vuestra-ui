@@ -10,8 +10,8 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   template: `
     <input
       *transloco="let t; prefix: 'notesApp'"
-      eamxAutofocus
-      eamxInput
+      vxAutofocus
+      vxInput
       [attr.aria-label]="t('notebook.name')"
       [placeholder]="t('notebook.name')"
       [value]="value()"

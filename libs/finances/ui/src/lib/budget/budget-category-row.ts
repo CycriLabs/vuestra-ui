@@ -20,13 +20,13 @@ import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
           class="flex size-9 shrink-0 items-center justify-center rounded-md text-white"
           [style.background-color]="category().color"
         >
-          <eamx-icon>{{ icon() }}</eamx-icon>
+          <vx-icon>{{ icon() }}</vx-icon>
         </span>
 
         <div class="flex min-w-0 grow flex-col gap-1.5">
           <div class="flex items-baseline justify-between gap-2">
-            <span class="eamx-text-sm truncate font-medium">{{ label() }}</span>
-            <span class="eamx-text-sm shrink-0 tabular-nums">
+            <span class="vx-text-sm truncate font-medium">{{ label() }}</span>
+            <span class="vx-text-sm shrink-0 tabular-nums">
               {{
                 category().actualSpending
                   | translocoCurrency: 'symbol' : {} : currency()
@@ -42,12 +42,12 @@ import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
               }
             </span>
           </div>
-          <eamx-progress
+          <vx-progress
             size="s"
             [percentage]="percentage()"
             [type]="overspent() ? 'error' : 'primary'"
           />
-          <div class="eamx-text-muted-xs flex justify-between gap-2">
+          <div class="vx-text-muted-xs flex justify-between gap-2">
             @if (subcategories().length) {
               <button
                 class="hover:text-foreground flex items-center gap-0.5"
@@ -55,9 +55,9 @@ import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
                 [attr.aria-expanded]="expanded()"
                 (click)="expanded.set(!expanded())"
               >
-                <eamx-icon class="text-base!">
+                <vx-icon class="text-base!">
                   {{ expanded() ? 'expand_less' : 'expand_more' }}
-                </eamx-icon>
+                </vx-icon>
                 {{ t('subcategories', { count: subcategories().length }) }}
               </button>
             } @else {
@@ -80,20 +80,20 @@ import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
         </div>
 
         <button
-          eamx-button
           size="icon-s"
           variant="none"
+          vx-button
           [attr.aria-label]="t('edit-category', { name: label() })"
           (click)="edit.emit(category())"
         >
-          <eamx-icon>edit</eamx-icon>
+          <vx-icon>edit</vx-icon>
         </button>
       </div>
 
       @if (expanded()) {
         <ul class="mb-3 ml-12 flex flex-col gap-1 border-l pl-3">
           @for (subcategory of subcategories(); track subcategory.categoryId) {
-            <li class="eamx-text-sm flex justify-between gap-2">
+            <li class="vx-text-sm flex justify-between gap-2">
               <span class="truncate">
                 {{ translations()[subcategory.name] || subcategory.name }}
               </span>

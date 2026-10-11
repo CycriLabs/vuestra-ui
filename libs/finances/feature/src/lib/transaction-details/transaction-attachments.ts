@@ -56,44 +56,44 @@ function fileSize(bytes: number): string {
     >
       @for (entry of entries(); track entry.attachment.id) {
         <div class="flex items-center gap-2">
-          <eamx-icon class="text-on-muted">{{ entry.icon }}</eamx-icon>
+          <vx-icon class="text-on-muted">{{ entry.icon }}</vx-icon>
           <div class="flex min-w-0 grow flex-col">
-            <span class="eamx-text-sm truncate">
+            <span class="vx-text-sm truncate">
               {{ entry.attachment.displayName }}
             </span>
-            <span class="eamx-text-muted-xs">{{ entry.size }}</span>
+            <span class="vx-text-muted-xs">{{ entry.size }}</span>
           </div>
           @if (entry.image) {
             <button
-              eamx-button
               size="icon-s"
               variant="none"
+              vx-button
               [attr.aria-label]="t('preview-attachment')"
               [attr.aria-pressed]="previewId() === entry.attachment.id"
               (click)="togglePreview(entry.attachment)"
             >
-              <eamx-icon>
+              <vx-icon>
                 {{
                   previewId() === entry.attachment.id
                     ? 'visibility_off'
                     : 'visibility'
                 }}
-              </eamx-icon>
+              </vx-icon>
             </button>
           }
           <button
-            eamx-button
             size="icon-s"
             variant="none"
+            vx-button
             [attr.aria-label]="t('download-attachment')"
             (click)="download(entry.attachment)"
           >
-            <eamx-icon>download</eamx-icon>
+            <vx-icon>download</vx-icon>
           </button>
         </div>
       } @empty {
         @if (!query.isLoading()) {
-          <span class="eamx-text-muted-xs">
+          <span class="vx-text-muted-xs">
             {{ t('no-attachments-description') }}
           </span>
         }
@@ -105,12 +105,12 @@ function fileSize(bytes: number): string {
 
       <button
         class="self-start"
-        eamx-button
         size="sm"
         variant="outline"
+        vx-button
         (click)="attachReceipt()"
       >
-        <eamx-icon>attach_file</eamx-icon>
+        <vx-icon>attach_file</vx-icon>
         {{ t('attach-receipt') }}
       </button>
     </div>

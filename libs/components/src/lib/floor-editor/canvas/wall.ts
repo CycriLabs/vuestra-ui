@@ -12,7 +12,8 @@ export interface WallHandleGrab {
  * two endpoint handles for stretching.
  */
 @Component({
-  selector: 'g[eamxFloorWall]',
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'g[vxFloorWall]',
   template: `
     <svg:line
       class="wall-hit"
@@ -56,17 +57,17 @@ export interface WallHandleGrab {
       cursor: move;
     }
     .wall-stroke {
-      stroke: var(--eamx-foreground, #1f2937);
+      stroke: var(--vx-foreground, #1f2937);
       stroke-width: 8;
       stroke-linecap: round;
       pointer-events: none;
     }
     :host(.selected) .wall-stroke {
-      stroke: var(--eamx-primary, #0369a1);
+      stroke: var(--vx-primary, #0369a1);
     }
     .wall-handle {
-      fill: var(--eamx-background, #fff);
-      stroke: var(--eamx-primary, #0369a1);
+      fill: var(--vx-background, #fff);
+      stroke: var(--vx-primary, #0369a1);
       pointer-events: none;
     }
     .wall-handle-hit {

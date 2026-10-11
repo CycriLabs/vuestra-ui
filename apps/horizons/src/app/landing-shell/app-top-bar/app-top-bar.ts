@@ -11,11 +11,11 @@ import { ConfigService } from '@eam-js/core/common';
   imports: [RouterLink, Button, Icon, PopoverModule, RadioGroupImports],
   template: `
     <div class="layout-top-bar">
-      <a eamx-button routerLink="/" variant="link">Home</a>
-      <a eamx-button routerLink="/documentation/components" variant="link">
+      <a routerLink="/" variant="link" vx-button>Home</a>
+      <a routerLink="/documentation/components" variant="link" vx-button>
         Components
       </a>
-      <a eamx-button routerLink="/documentation/charts" variant="link">
+      <a routerLink="/documentation/charts" variant="link" vx-button>
         Charts
       </a>
 
@@ -24,36 +24,36 @@ import { ConfigService } from '@eam-js/core/common';
       <button
         aria-label="darkMode"
         class="mr-2"
-        eamx-button
         size="icon-s"
         variant="outline"
+        vx-button
         (click)="toggleDarkMode()"
       >
-        <eamx-icon size="s">{{ darkModeIcon() }}</eamx-icon>
+        <vx-icon size="s">{{ darkModeIcon() }}</vx-icon>
       </button>
 
       <button
         aria-label="theme"
-        eamx-button
         size="icon-s"
         variant="outline"
-        [eamxPopoverTriggerFor]="themePopover"
+        vx-button
+        [vxPopoverTriggerFor]="themePopover"
       >
-        <eamx-icon size="s">palette</eamx-icon>
+        <vx-icon size="s">palette</vx-icon>
       </button>
     </div>
 
     <ng-template #themePopover>
-      <eamx-radio-group
+      <vx-radio-group
         [value]="selectedTheme()"
         (valueChange)="selectTheme($event)"
       >
         @for (theme of themes; track theme.name) {
-          <eamx-radio-button [value]="theme.name">
+          <vx-radio-button [value]="theme.name">
             {{ theme.displayName }}
-          </eamx-radio-button>
+          </vx-radio-button>
         }
-      </eamx-radio-group>
+      </vx-radio-group>
     </ng-template>
   `,
 })

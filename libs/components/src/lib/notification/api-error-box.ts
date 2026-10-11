@@ -3,11 +3,11 @@ import { ApiErrorBase } from './api-error-base';
 import { NotificationBox } from './notification-box';
 
 @Component({
-  selector: 'eamx-api-error-box',
+  selector: 'vx-api-error-box',
   imports: [NotificationBox],
   template: `
     @if (error(); as error) {
-      <eamx-notification-box type="error">
+      <vx-notification-box type="error">
         <div>{{ error.message }}</div>
         @if (error.details.length > 0) {
           <div class="mt-2">
@@ -24,7 +24,7 @@ import { NotificationBox } from './notification-box';
             </ul>
           </div>
         }
-      </eamx-notification-box>
+      </vx-notification-box>
     }
   `,
   host: { class: 'block' },

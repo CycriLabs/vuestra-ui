@@ -27,35 +27,25 @@ function supportedMimeType(): string | undefined {
  * find important moments later.
  */
 @Component({
-  selector: 'audio-recorder',
+  selector: 'vx-audio-recorder',
   imports: [TranslocoDirective, Button, Icon, FormatDurationPipe],
   template: `
     <ng-container *transloco="let t; prefix: 'audio'">
       @switch (state()) {
         @case ('idle') {
-          <button eamxButton size="sm" (click)="start()">
-            <eamx-icon size="s">mic</eamx-icon>
+          <button size="sm" vxButton (click)="start()">
+            <vx-icon size="s">mic</vx-icon>
             {{ t('start') }}
           </button>
 
-          <button
-            eamxButton
-            size="sm"
-            variant="none"
-            (click)="cancelled.emit()"
-          >
+          <button size="sm" variant="none" vxButton (click)="cancelled.emit()">
             {{ t('cancel') }}
           </button>
         }
         @case ('error') {
-          <eamx-icon class="text-error" size="s">mic_off</eamx-icon>
+          <vx-icon class="text-error" size="s">mic_off</vx-icon>
           <span class="text-sm">{{ t('error') }}</span>
-          <button
-            eamxButton
-            size="sm"
-            variant="none"
-            (click)="cancelled.emit()"
-          >
+          <button size="sm" variant="none" vxButton (click)="cancelled.emit()">
             {{ t('cancel') }}
           </button>
         }
@@ -78,30 +68,30 @@ function supportedMimeType(): string | undefined {
             ></span>
           </span>
 
-          <button eamxButton size="sm" variant="outline" (click)="mark()">
-            <eamx-icon size="s">bookmark_add</eamx-icon>
+          <button size="sm" variant="outline" vxButton (click)="mark()">
+            <vx-icon size="s">bookmark_add</vx-icon>
             {{ t('mark') }}
           </button>
 
           <button
-            eamxButton
             size="icon-s"
             variant="none"
+            vxButton
             [attr.aria-label]="t(state() === 'paused' ? 'resume' : 'pause')"
             (click)="togglePause()"
           >
-            <eamx-icon size="s">
+            <vx-icon size="s">
               {{ state() === 'paused' ? 'play_arrow' : 'pause' }}
-            </eamx-icon>
+            </vx-icon>
           </button>
 
-          <button eamxButton size="sm" (click)="stop()">
-            <eamx-icon size="s">stop_circle</eamx-icon>
+          <button size="sm" vxButton (click)="stop()">
+            <vx-icon size="s">stop_circle</vx-icon>
             {{ t('stop') }}
           </button>
 
           @if (markers().length) {
-            <span class="eamx-text-muted-xs">
+            <span class="vx-text-muted-xs">
               {{ t('markers', { count: markers().length }) }}
             </span>
           }

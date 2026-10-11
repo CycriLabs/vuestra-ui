@@ -4,9 +4,9 @@ import { Directive, input } from '@angular/core';
  * Hint text to be shown underneath the form field control.
  */
 @Directive({
-  selector: 'eamx-hint, [eamx-hint], [eamxHint]',
+  selector: 'vx-hint, [vx-hint], [vxHint]',
   host: {
-    class: 'eamx-text-muted-xs block',
+    class: 'vx-text-muted-xs block',
     '[class.align-end]': 'align() === "end"',
     '[id]': 'id',
     // Remove align attribute to prevent it from interfering with layout.

@@ -22,17 +22,17 @@ import { demoDocument, imageSize, LINKS } from './infinite-canvas-demo-data';
     <demo-container>
       <demo-title>Infinite Canvas Component</demo-title>
       <demo-description>
-        <code>infinite-canvas</code> is a pannable, zoomable whiteboard with
+        <code>vx-infinite-canvas</code> is a pannable, zoomable whiteboard with
         text cards, images, link cards and handwriting.
-        <code>canvas-editor</code> combines it with the ink toolbar; projected
-        content is added to the toolbar. The parent owns the document: every
-        edit is emitted via <code>canvasChange</code>, so undo, persistence and
-        asset storage stay with the consuming feature.
+        <code>vx-canvas-editor</code> combines it with the ink toolbar;
+        projected content is added to the toolbar. The parent owns the document:
+        every edit is emitted via <code>canvasChange</code>, so undo,
+        persistence and asset storage stay with the consuming feature.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage" [width]="960">
         @defer (on idle) {
-          <canvas-editor
+          <vx-canvas-editor
             #editor
             class="h-120 rounded-lg border"
             [body]="document()"
@@ -52,26 +52,26 @@ import { demoDocument, imageSize, LINKS } from './infinite-canvas-demo-data';
             <span class="bg-border mx-1 h-5 w-px"></span>
             <button
               aria-label="Add link"
-              eamxButton
-              eamxTooltip="Add link"
               size="icon-s"
               variant="none"
-              [eamxMenuTrigger]="linkMenu"
+              vxButton
+              vxTooltip="Add link"
+              [vxMenuTrigger]="linkMenu"
             >
-              <eamx-icon size="s">add_link</eamx-icon>
+              <vx-icon size="s">add_link</vx-icon>
             </button>
-            <eamx-menu
+            <vx-menu
               #linkMenu="ngMenu"
               (itemSelected)="addLink(editor, $event)"
             >
               @for (link of links; track link.ref) {
-                <div eamxMenuItem [value]="link.ref">
-                  <eamx-icon size="s">link</eamx-icon>
+                <div vxMenuItem [value]="link.ref">
+                  <vx-icon size="s">link</vx-icon>
                   {{ link.title }}
                 </div>
               }
-            </eamx-menu>
-          </canvas-editor>
+            </vx-menu>
+          </vx-canvas-editor>
         } @placeholder {
           <div class="h-120 rounded-lg border"></div>
         }
@@ -87,19 +87,19 @@ import { demoDocument, imageSize, LINKS } from './infinite-canvas-demo-data';
           }
           <span class="grow"></span>
           <button
-            eamxButton
             size="sm"
             type="button"
             variant="outline"
+            vxButton
             (click)="toolbar.set(!toolbar())"
           >
             {{ toolbar() ? 'Hide' : 'Show' }} toolbar
           </button>
           <button
-            eamxButton
             size="sm"
             type="button"
             variant="outline"
+            vxButton
             (click)="exportSvg()"
           >
             Export SVG
@@ -143,10 +143,11 @@ import { demoDocument, imageSize, LINKS } from './infinite-canvas-demo-data';
       }
 
       <api-docs>
-        <h4>canvas-editor</h4>
+        <h4>vx-canvas-editor</h4>
         <ul>
           <li>
-            All inputs and outputs of <code>infinite-canvas</code> below, plus:
+            All inputs and outputs of <code>vx-infinite-canvas</code> below,
+            plus:
           </li>
           <li>
             <code>toolbar</code>: boolean - Shows the toolbar (default true)
@@ -162,7 +163,7 @@ import { demoDocument, imageSize, LINKS } from './infinite-canvas-demo-data';
           </li>
           <li>Projected content is appended to the toolbar.</li>
         </ul>
-        <h4>infinite-canvas</h4>
+        <h4>vx-infinite-canvas</h4>
         <ul>
           <li>
             <code>body</code>: CanvasDocument - Viewport, items and strokes

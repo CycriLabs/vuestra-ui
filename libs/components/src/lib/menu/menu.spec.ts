@@ -5,18 +5,18 @@ import { MenuImports } from './public_api';
 @Component({
   imports: [MenuImports],
   template: `
-    <button [eamxMenuTrigger]="actions">Actions</button>
-    <eamx-menu #actions="ngMenu" (itemSelected)="selected.set($event)">
-      <eamx-menu-label>File</eamx-menu-label>
-      <div eamxMenuItem value="edit">Edit</div>
-      <div eamxMenuItem value="share" [submenu]="share">Share</div>
-      <eamx-menu-separator />
-      <div eamxMenuItem value="delete" variant="destructive">Delete</div>
-    </eamx-menu>
-    <eamx-menu #share="ngMenu">
-      <div eamxMenuItem value="mail">Mail</div>
-      <div eamxMenuItem value="link">Link</div>
-    </eamx-menu>
+    <button [vxMenuTrigger]="actions">Actions</button>
+    <vx-menu #actions="ngMenu" (itemSelected)="selected.set($event)">
+      <vx-menu-label>File</vx-menu-label>
+      <div value="edit" vxMenuItem>Edit</div>
+      <div value="share" vxMenuItem [submenu]="share">Share</div>
+      <vx-menu-separator />
+      <div value="delete" variant="destructive" vxMenuItem>Delete</div>
+    </vx-menu>
+    <vx-menu #share="ngMenu">
+      <div value="mail" vxMenuItem>Mail</div>
+      <div value="link" vxMenuItem>Link</div>
+    </vx-menu>
   `,
 })
 class MenuHost {
@@ -54,9 +54,7 @@ describe('UIMenu', () => {
   });
 
   function menus(): HTMLElement[] {
-    return Array.from(
-      document.querySelectorAll('.cdk-overlay-pane > eamx-menu')
-    );
+    return Array.from(document.querySelectorAll('.cdk-overlay-pane > vx-menu'));
   }
 
   function item(label: string): HTMLElement {
@@ -77,7 +75,7 @@ describe('UIMenu', () => {
   }
 
   it('wires the trigger to the menu', () => {
-    const menu = fixture.nativeElement.querySelector('eamx-menu');
+    const menu = fixture.nativeElement.querySelector('vx-menu');
     expect(menu.getAttribute('role')).toBe('menu');
     expect(trigger.getAttribute('aria-haspopup')).toBe('true');
     expect(trigger.getAttribute('aria-controls')).toBe(menu.id);
@@ -85,7 +83,7 @@ describe('UIMenu', () => {
   });
 
   it('keeps the menu hidden until opened', () => {
-    const menu = fixture.nativeElement.querySelector('eamx-menu');
+    const menu = fixture.nativeElement.querySelector('vx-menu');
     expect(menu.classList).toContain('hidden');
     expect(menus()).toHaveLength(0);
   });
@@ -141,7 +139,7 @@ describe('UIMenu', () => {
     const share = item('Share');
     expect(document.activeElement).toBe(share);
     expect(share.getAttribute('aria-haspopup')).toBe('true');
-    expect(share.querySelector('eamx-icon')).toBeTruthy();
+    expect(share.querySelector('vx-icon')).toBeTruthy();
 
     keydown(share, 'ArrowRight');
     await fixture.whenStable();

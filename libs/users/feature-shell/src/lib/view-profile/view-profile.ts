@@ -22,26 +22,26 @@ import { UsersRepository } from '@eam-js/users/data-access';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.profile'">
-      <eamx-heading>
-        <eamx-heading-title>{{ t('viewProfile') }}</eamx-heading-title>
-        <eamx-breadcrumb />
-      </eamx-heading>
+      <vx-heading>
+        <vx-heading-title>{{ t('viewProfile') }}</vx-heading-title>
+        <vx-breadcrumb />
+      </vx-heading>
 
       <div class="flex p-3">
         @if (user.isError()) {
-          <eamx-notification-box type="error">
+          <vx-notification-box type="error">
             <div class="flex flex-col gap-3">
               <span>{{ t('userError') }}</span>
 
               <button
-                eamx-button
                 variant="destructive"
+                vx-button
                 (click)="onCreatePerson()"
               >
                 {{ t('createPerson') }}
               </button>
             </div>
-          </eamx-notification-box>
+          </vx-notification-box>
         } @else if (user.isSuccess()) {
           <person-avatar showInfo [person]="user.data()" />
         }

@@ -47,14 +47,12 @@ import { ResearchEditor } from './research/research-editor';
     <ng-container *transloco="let t; prefix: 'notesApp'">
       @if (noteQuery.isError()) {
         <div class="p-8">
-          <eamx-api-error-box [query]="noteQuery" />
+          <vx-api-error-box [query]="noteQuery" />
         </div>
       } @else if (!ready()) {
         <div class="mx-auto w-full max-w-3xl p-10">
-          <div *eamxSkeleton="true; height: '44px'; className: 'mb-6'"></div>
-          <div
-            *eamxSkeleton="true; repeat: 6; type: 'text'; width: 'rand'"
-          ></div>
+          <div *vxSkeleton="true; height: '44px'; className: 'mb-6'"></div>
+          <div *vxSkeleton="true; repeat: 6; type: 'text'; width: 'rand'"></div>
         </div>
       } @else {
         <note-header

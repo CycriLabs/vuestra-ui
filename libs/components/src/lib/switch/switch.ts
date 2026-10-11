@@ -47,14 +47,14 @@ export const switchThumbVariants = cva(
  *
  * @example
  * ```html
- * <eamx-switch
+ * <vx-switch
  *   [checked]="isEnabled()"
  *   (checkedChange)="isEnabled.set($event)"
  * />
  * ```
  */
 @Component({
-  selector: 'eamx-switch',
+  selector: 'vx-switch',
   template: `
     <button
       role="switch"

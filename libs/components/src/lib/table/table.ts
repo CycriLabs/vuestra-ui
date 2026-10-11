@@ -1,7 +1,7 @@
 /*
  * The directives in this file deliberately reuse the CDK's own kebab-case
  * selectors so that consumers write plain CDK markup instead of repeating an
- * `eamx*` attribute on every row and cell.
+ * `vx*` attribute on every row and cell.
  */
 /* eslint-disable @angular-eslint/directive-selector */
 import { CdkTableModule } from '@angular/cdk/table';
@@ -10,9 +10,9 @@ import { Directive } from '@angular/core';
 /**
  * Styling layer on top of `@angular/cdk/table`.
  *
- * The directives below do not add behaviour, they only attach the eamx look to
+ * The directives below do not add behaviour, they only attach the vx look to
  * the elements the CDK already knows. Consumers write plain CDK markup and
- * import {@link EAMX_TABLE}:
+ * import {@link VX_TABLE}:
  *
  * ```html
  * <table cdk-table [dataSource]="rows()">
@@ -80,9 +80,9 @@ export class FooterCell {}
 
 /**
  * Everything needed to build a table by hand: the CDK table directives plus the
- * eamx styling directives.
+ * vx styling directives.
  */
-export const EAMX_TABLE = [
+export const VX_TABLE = [
   CdkTableModule,
   Table,
   HeaderRow,

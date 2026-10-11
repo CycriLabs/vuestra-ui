@@ -1,6 +1,6 @@
 <ng-container *transloco="let t; prefix: 'pdfAnnotator'">
   @if (showThumbnails() && doc(); as doc) {
-  <pdf-thumbnails
+  <vx-pdf-thumbnails
     class="bg-background w-36 shrink-0 border-r"
     [annotated]="annotated()"
     [current]="page()"
@@ -28,18 +28,18 @@
     >
       @switch (state()) { @case ('loading') {
       <div
-        class="eamx-text-muted-sm flex h-full items-center justify-center gap-2"
+        class="vx-text-muted-sm flex h-full items-center justify-center gap-2"
       >
-        <eamx-icon class="animate-spin" size="s">progress_activity</eamx-icon>
+        <vx-icon class="animate-spin" size="s">progress_activity</vx-icon>
         {{ t('loading') }}
       </div>
       } @case ('error') {
       <div
         class="flex h-full flex-col items-center justify-center gap-2 p-6 text-center"
       >
-        <eamx-icon class="text-error" size="l">error</eamx-icon>
-        <span class="eamx-text-medium">{{ t('error-title') }}</span>
-        <span class="eamx-text-muted-sm max-w-sm">{{ t('error-text') }}</span>
+        <vx-icon class="text-error" size="l">error</vx-icon>
+        <span class="vx-text-medium">{{ t('error-title') }}</span>
+        <span class="vx-text-muted-sm max-w-sm">{{ t('error-text') }}</span>
       </div>
       } } @if (doc(); as doc) {
       <div
@@ -47,7 +47,7 @@
         class="relative flex w-max min-w-full flex-col items-center gap-4 p-6"
       >
         @for (size of sizes(); track $index) {
-        <pdf-page
+        <vx-pdf-page
           [annotations]="annotations()[$index + 1]"
           [doc]="doc"
           [height]="size[1]"
@@ -69,34 +69,29 @@
           (pointerup)="$event.stopPropagation()"
         >
           <button
-            eamxButton
             size="sm"
             variant="none"
+            vxButton
             (click)="highlightSelection()"
           >
-            <eamx-icon size="s" [color]="highlightColor()"
-              >ink_highlighter</eamx-icon
+            <vx-icon size="s" [color]="highlightColor()"
+              >ink_highlighter</vx-icon
             >
             {{ t('highlight') }}
           </button>
-          <button
-            eamxButton
-            size="sm"
-            variant="none"
-            (click)="quoteSelection()"
-          >
-            <eamx-icon size="s">format_quote</eamx-icon>
+          <button size="sm" variant="none" vxButton (click)="quoteSelection()">
+            <vx-icon size="s">format_quote</vx-icon>
             {{ t('quote') }}
           </button>
           <button
-            eamxButton
             size="icon-s"
             variant="none"
+            vxButton
             [attr.aria-label]="t('copy')"
-            [eamxTooltip]="t('copy')"
+            [vxTooltip]="t('copy')"
             (click)="copySelection()"
           >
-            <eamx-icon size="s">content_copy</eamx-icon>
+            <vx-icon size="s">content_copy</vx-icon>
           </button>
         </div>
         }
@@ -108,48 +103,48 @@
     <div
       class="bg-card text-card-foreground absolute right-4 bottom-4 z-40 flex items-center gap-0.5 rounded-lg border p-1 shadow-md"
     >
-      <span class="eamx-text-muted-xs px-2 tabular-nums">
+      <span class="vx-text-muted-xs px-2 tabular-nums">
         {{ t('page-of', { page: page(), count: sizes().length }) }}
       </span>
       <span class="bg-border h-4 w-px"></span>
       <button
-        eamxButton
         size="icon-xs"
         variant="none"
+        vxButton
         [attr.aria-label]="t('zoom-out')"
-        [eamxTooltip]="t('zoom-out')"
+        [vxTooltip]="t('zoom-out')"
         (click)="zoomer.zoomOut()"
       >
-        <eamx-icon size="s">remove</eamx-icon>
+        <vx-icon size="s">remove</vx-icon>
       </button>
       <button
-        class="eamx-text-xs hover:bg-muted w-12 rounded-md py-0.5 tabular-nums"
+        class="vx-text-xs hover:bg-muted w-12 rounded-md py-0.5 tabular-nums"
         type="button"
         [attr.aria-label]="t('zoom-reset')"
-        [eamxTooltip]="t('zoom-reset')"
+        [vxTooltip]="t('zoom-reset')"
         (click)="setZoom(1)"
       >
         {{ zoomPercent() }}%
       </button>
       <button
-        eamxButton
         size="icon-xs"
         variant="none"
+        vxButton
         [attr.aria-label]="t('zoom-in')"
-        [eamxTooltip]="t('zoom-in')"
+        [vxTooltip]="t('zoom-in')"
         (click)="zoomer.zoomIn()"
       >
-        <eamx-icon size="s">add</eamx-icon>
+        <vx-icon size="s">add</vx-icon>
       </button>
       <button
-        eamxButton
         size="icon-xs"
         variant="none"
+        vxButton
         [attr.aria-label]="t('fit-width')"
-        [eamxTooltip]="t('fit-width')"
+        [vxTooltip]="t('fit-width')"
         (click)="fitWidth()"
       >
-        <eamx-icon size="s">fit_page_width</eamx-icon>
+        <vx-icon size="s">fit_page_width</vx-icon>
       </button>
     </div>
     }

@@ -11,14 +11,14 @@ import { DemoComponents } from '../../../../components/demo-components';
     <demo-container>
       <demo-title>Checkbox Component</demo-title>
       <demo-description>
-        The <code>eamx-checkbox</code> component is used to create a checkbox
-        with various options to fit the needs of your application.
+        The <code>vx-checkbox</code> component is used to create a checkbox with
+        various options to fit the needs of your application.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
         <div class="flex items-center gap-2">
-          <eamx-checkbox id="checkbox" (checkedChange)="onChange($event)" />
-          <label eamxLabel for="checkbox"> Airplane mode </label>
+          <vx-checkbox id="checkbox" (checkedChange)="onChange($event)" />
+          <label for="checkbox" vxLabel> Airplane mode </label>
         </div>
 
         <pre>Checked: {{ basicToggle() }}</pre>
@@ -26,44 +26,44 @@ import { DemoComponents } from '../../../../components/demo-components';
 
       <demo-section id="indeterminate-usage" title="Indeterminate State">
         <div class="flex items-center gap-2">
-          <eamx-checkbox
+          <vx-checkbox
             id="checkbox-indeterminate"
             [checked]="allSelected()"
             [indeterminate]="someSelected()"
             (checkedChange)="toggleAll($event)"
           />
-          <label eamxLabel for="checkbox-indeterminate">Select all</label>
+          <label for="checkbox-indeterminate" vxLabel>Select all</label>
         </div>
 
         @for (item of items(); track item.id) {
-          <eamx-checkbox
+          <vx-checkbox
             [checked]="item.selected"
             [id]="'id-' + item.id"
             (checkedChange)="toggleItem(item.id, $event)"
           />
-          <label eamxLabel [for]="'id-' + item.id"> {{ item.name }} </label>
+          <label vxLabel [for]="'id-' + item.id"> {{ item.name }} </label>
         }
       </demo-section>
 
       <demo-section id="disabled-usage" title="Disabled Usage">
         <div class="flex items-center gap-2">
-          <eamx-checkbox disabled id="checkbox-disabled" />
-          <label eamxLabel for="checkbox-disabled"> Airplane mode </label>
+          <vx-checkbox disabled id="checkbox-disabled" />
+          <label for="checkbox-disabled" vxLabel> Airplane mode </label>
         </div>
       </demo-section>
 
       <demo-section id="required-usage" title="Required Usage">
         <div class="flex items-center gap-2">
-          <eamx-checkbox id="checkbox-required" required />
-          <label eamxLabel for="checkbox-required"> Airplane mode </label>
+          <vx-checkbox id="checkbox-required" required />
+          <label for="checkbox-required" vxLabel> Airplane mode </label>
         </div>
       </demo-section>
 
       <demo-section id="form-usage" title="Form Usage">
         <form>
           <div class="flex items-center gap-2">
-            <eamx-checkbox id="checkbox-form" [formField]="options.enabled" />
-            <label eamxLabel for="checkbox-form"> Airplane mode </label>
+            <vx-checkbox id="checkbox-form" [formField]="options.enabled" />
+            <label for="checkbox-form" vxLabel> Airplane mode </label>
           </div>
 
           <pre>{{ optionsModel() | json }}</pre>
@@ -72,13 +72,13 @@ import { DemoComponents } from '../../../../components/demo-components';
 
       <demo-section id="custom-aria" title="Custom ARIA Attributes">
         <div class="flex items-center gap-2">
-          <eamx-checkbox
+          <vx-checkbox
             ariaDescribedby="privacy-description"
             ariaLabel="Accept privacy policy"
             id="privacy-description"
           />
 
-          <label eamxLabel for="privacy-description">
+          <label for="privacy-description" vxLabel>
             By checking this box, you agree to our privacy policy.
           </label>
         </div>

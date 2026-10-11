@@ -33,8 +33,8 @@ import { RuleOptions } from './rule-options';
       @switch (kind()) {
         @case ('text') {
           <input
-            eamxInput
             type="text"
+            vxInput
             [attr.aria-label]="ariaLabel()"
             [formField]="field()"
             [placeholder]="t('text-placeholder')"
@@ -42,16 +42,16 @@ import { RuleOptions } from './rule-options';
         }
         @case ('amount') {
           <input
-            eamxInput
             inputmode="decimal"
             type="text"
+            vxInput
             [attr.aria-label]="ariaLabel()"
             [formField]="field()"
             [placeholder]="t('amount-placeholder')"
           />
         }
         @case ('account') {
-          <eamx-select
+          <vx-select
             bindLabel="name"
             bindValue="id"
             [ariaLabel]="ariaLabel()"
@@ -60,16 +60,16 @@ import { RuleOptions } from './rule-options';
             [items]="options.accounts()"
             [placeholder]="t('select-account')"
           >
-            <ng-template eamxSelectLabel let-item>
+            <ng-template let-item vxSelectLabel>
               <account-option [account]="item" />
             </ng-template>
-            <ng-template eamxSelectOption let-item>
+            <ng-template let-item vxSelectOption>
               <account-option [account]="item" />
             </ng-template>
-          </eamx-select>
+          </vx-select>
         }
         @case ('category') {
-          <eamx-select
+          <vx-select
             bindLabel="name"
             bindValue="id"
             [ariaLabel]="ariaLabel()"
@@ -78,13 +78,13 @@ import { RuleOptions } from './rule-options';
             [items]="categories()"
             [placeholder]="t('select-category')"
           >
-            <ng-template eamxSelectOption let-item>
+            <ng-template let-item vxSelectOption>
               <transaction-category [category]="item.category" />
             </ng-template>
-          </eamx-select>
+          </vx-select>
         }
         @case ('tag') {
-          <eamx-select
+          <vx-select
             bindLabel="name"
             bindValue="id"
             [ariaLabel]="ariaLabel()"
@@ -93,7 +93,7 @@ import { RuleOptions } from './rule-options';
             [items]="options.tags()"
             [placeholder]="t('select-tag')"
           >
-            <ng-template eamxSelectOption let-item>
+            <ng-template let-item vxSelectOption>
               <span class="flex items-center gap-2">
                 <span
                   class="size-2.5 shrink-0 rounded-full"
@@ -102,10 +102,10 @@ import { RuleOptions } from './rule-options';
                 {{ item.name }}
               </span>
             </ng-template>
-          </eamx-select>
+          </vx-select>
         }
         @default {
-          <eamx-select
+          <vx-select
             bindLabel="name"
             bindValue="id"
             [ariaLabel]="ariaLabel()"

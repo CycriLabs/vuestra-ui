@@ -74,7 +74,7 @@ const KIND_META: Record<SelKind, { label: string; icon: string }> = {
  * undo step per field (bursts).
  */
 @Component({
-  selector: 'eamx-floor-editor-side-panel',
+  selector: 'vx-floor-editor-side-panel',
   imports: [Button, Checkbox, FormFieldImports, Icon, Input, Select, Tooltip],
   templateUrl: './floor-editor-side-panel.html',
   styleUrl: './floor-editor-side-panel.css',
@@ -83,7 +83,7 @@ export class FloorEditorSidePanel {
   protected readonly store = inject(FloorEditorStore);
 
   /** Prefix for field ids, unique per editor so labels target their own input. */
-  private readonly idPrefix = `eamx-floor-panel-${nextPanelId++}`;
+  private readonly idPrefix = `vx-floor-panel-${nextPanelId++}`;
 
   protected readonly openingTypes = OPENING_TYPES;
   protected readonly openingMotions = OPENING_MOTIONS;
@@ -145,7 +145,7 @@ export class FloorEditorSidePanel {
     this.store.updateElement(sel.kind, sel.id, { [field]: v } as never, true);
   }
 
-  /** Patch from a value-emitting control (`eamx-select`, `eamx-checkbox`). */
+  /** Patch from a value-emitting control (`vx-select`, `vx-checkbox`). */
   protected patchValue(
     sel: Sel,
     field: string,

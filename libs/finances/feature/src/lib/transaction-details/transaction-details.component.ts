@@ -66,22 +66,22 @@ import { TransactionTags } from './transaction-tags';
     <ng-container *transloco="let t; prefix: 'finances'">
       <div class="flex flex-col gap-3 p-3">
         <div class="flex items-center gap-3">
-          <span class="text-primary eamx-text-sm eamx-text-bold uppercase">
+          <span class="text-primary vx-text-sm vx-text-bold uppercase">
             {{ t('sec-transactions.details') }}
           </span>
 
           <div class="divider h-px grow"></div>
 
-          <button eamxButton variant="none" (click)="closePanel.emit()">
-            <eamx-icon>close</eamx-icon>
+          <button variant="none" vxButton (click)="closePanel.emit()">
+            <vx-icon>close</vx-icon>
           </button>
         </div>
 
         <div class="flex items-center gap-3">
           <div>
             <transaction-amount [transaction]="transaction()" />
-            <eamx-date-time
-              class="eamx-text-muted-sm"
+            <vx-date-time
+              class="vx-text-muted-sm"
               [date]="transaction().issueDate"
             />
           </div>
@@ -89,27 +89,27 @@ import { TransactionTags } from './transaction-tags';
           <div class="grow"></div>
 
           @if (transaction().status === 'DRAFT') {
-            <button eamxButton variant="none" (click)="discard()">
-              <eamx-icon>delete</eamx-icon>
+            <button variant="none" vxButton (click)="discard()">
+              <vx-icon>delete</vx-icon>
             </button>
-            <button eamxButton variant="none" (click)="apply()">
-              <eamx-icon>check</eamx-icon>
+            <button variant="none" vxButton (click)="apply()">
+              <vx-icon>check</vx-icon>
             </button>
           }
 
-          <eamx-tag [color]="transaction().status | transactionStatus: true">{{
+          <vx-tag [color]="transaction().status | transactionStatus: true">{{
             transaction().status | transactionStatus
-          }}</eamx-tag>
+          }}</vx-tag>
         </div>
 
-        <eamx-tab-group stretchTabs="true" [(selectedTab)]="selectedTab">
-          <eamx-tab value="details" [label]="t('sec-transactions.tab-details')">
+        <vx-tab-group stretchTabs="true" [(selectedTab)]="selectedTab">
+          <vx-tab value="details" [label]="t('sec-transactions.tab-details')">
             <div class="flex flex-col gap-3 pt-3">
-              <eamx-form-field class="w-full">
-                <label eamxLabel for="account">
+              <vx-form-field class="w-full">
+                <label for="account" vxLabel>
                   {{ t('sec-transactions.account') }}
                 </label>
-                <eamx-select
+                <vx-select
                   bindLabel="name"
                   disabled
                   id="account"
@@ -117,17 +117,17 @@ import { TransactionTags } from './transaction-tags';
                   [placeholder]="t('sec-transactions.account')"
                   [value]="selectedAccount()"
                 >
-                  <ng-template eamxSelectLabel let-account>
+                  <ng-template let-account vxSelectLabel>
                     <account-option [account]="account" />
                   </ng-template>
-                </eamx-select>
-              </eamx-form-field>
+                </vx-select>
+              </vx-form-field>
 
-              <eamx-form-field class="w-full">
-                <label eamxLabel for="kind">
+              <vx-form-field class="w-full">
+                <label for="kind" vxLabel>
                   {{ t('sec-transactions.type') }}
                 </label>
-                <eamx-select
+                <vx-select
                   bindValue="value"
                   disabled
                   id="kind"
@@ -135,13 +135,13 @@ import { TransactionTags } from './transaction-tags';
                   [placeholder]="t('sec-transactions.type')"
                   [value]="transaction().kind"
                 />
-              </eamx-form-field>
+              </vx-form-field>
 
-              <eamx-form-field class="w-full">
-                <label eamxLabel for="category">
+              <vx-form-field class="w-full">
+                <label for="category" vxLabel>
                   {{ t('sec-transactions.category') }}
                 </label>
-                <eamx-select
+                <vx-select
                   bindLabel="name"
                   disabled
                   id="category"
@@ -149,48 +149,48 @@ import { TransactionTags } from './transaction-tags';
                   [placeholder]="t('sec-transactions.category')"
                   [value]="transaction().category"
                 >
-                  <ng-template eamxSelectLabel let-category>
+                  <ng-template let-category vxSelectLabel>
                     <transaction-category [category]="category" />
                   </ng-template>
-                </eamx-select>
-              </eamx-form-field>
+                </vx-select>
+              </vx-form-field>
 
-              <eamx-form-field class="w-full">
-                <label eamxLabel for="merchant">
+              <vx-form-field class="w-full">
+                <label for="merchant" vxLabel>
                   {{ t('sec-transactions.merchant') }}
                 </label>
                 <input
                   disabled
-                  eamxInput
                   id="merchant"
                   type="text"
+                  vxInput
                   [placeholder]="t('sec-transactions.no-merchant')"
                   [value]="transaction().merchant?.name ?? ''"
                 />
-              </eamx-form-field>
+              </vx-form-field>
 
-              <eamx-form-field class="w-full">
-                <label eamxLabel for="description">
+              <vx-form-field class="w-full">
+                <label for="description" vxLabel>
                   {{ t('sec-transactions.description') }}
                 </label>
                 <input
                   disabled
-                  eamxInput
                   id="description"
                   type="text"
+                  vxInput
                   [value]="transaction().description"
                 />
-              </eamx-form-field>
+              </vx-form-field>
 
-              <eamx-form-field class="w-full">
-                <label eamxLabel for="amount">
+              <vx-form-field class="w-full">
+                <label for="amount" vxLabel>
                   {{ t('sec-transactions.amount') }}
                 </label>
                 <input
                   disabled
-                  eamxInput
                   id="amount"
                   type="text"
+                  vxInput
                   [value]="
                     transaction().amount
                       | translocoCurrency
@@ -199,31 +199,29 @@ import { TransactionTags } from './transaction-tags';
                         : transaction().currency
                   "
                 />
-              </eamx-form-field>
+              </vx-form-field>
 
-              <eamx-form-field class="w-full">
-                <label eamxLabel for="issue-date">
+              <vx-form-field class="w-full">
+                <label for="issue-date" vxLabel>
                   {{ t('sec-transactions.issue-date') }}
                 </label>
                 <input
                   disabled
-                  eamxInput
                   id="issue-date"
+                  vxInput
                   [matDatepicker]="datepicker"
                   [value]="transaction().issueDate"
                 />
                 <mat-datepicker #datepicker />
-              </eamx-form-field>
+              </vx-form-field>
 
               <div class="flex flex-col gap-1.5">
-                <span eamxLabel>{{ t('sec-transactions.tags') }}</span>
+                <span vxLabel>{{ t('sec-transactions.tags') }}</span>
                 <transaction-tags [entryId]="transaction().id" />
               </div>
 
               <div class="flex items-center gap-3">
-                <span
-                  class="text-primary eamx-text-sm eamx-text-bold uppercase"
-                >
+                <span class="text-primary vx-text-sm vx-text-bold uppercase">
                   {{ t('sec-transactions.items') }}
                 </span>
 
@@ -231,11 +229,11 @@ import { TransactionTags } from './transaction-tags';
               </div>
 
               @for (item of transactionItems(); track item.id) {
-                <eamx-form-field class="w-full">
-                  <label eamxLabel for="category-{{ item.id }}">
+                <vx-form-field class="w-full">
+                  <label for="category-{{ item.id }}" vxLabel>
                     {{ t('sec-transactions.category') }}
                   </label>
-                  <eamx-select
+                  <vx-select
                     bindLabel="name"
                     disabled
                     id="category-{{ item.id }}"
@@ -243,34 +241,34 @@ import { TransactionTags } from './transaction-tags';
                     [placeholder]="t('sec-transactions.category')"
                     [value]="item.category"
                   >
-                    <ng-template eamxSelectLabel let-category>
+                    <ng-template let-category vxSelectLabel>
                       <transaction-category [category]="category" />
                     </ng-template>
-                  </eamx-select>
-                </eamx-form-field>
+                  </vx-select>
+                </vx-form-field>
 
-                <eamx-form-field class="w-full">
-                  <label eamxLabel for="description-{{ item.id }}">
+                <vx-form-field class="w-full">
+                  <label for="description-{{ item.id }}" vxLabel>
                     {{ t('sec-transactions.description') }}
                   </label>
                   <input
                     disabled
-                    eamxInput
                     id="description-{{ item.id }}"
                     type="text"
+                    vxInput
                     [value]="item.description || ''"
                   />
-                </eamx-form-field>
+                </vx-form-field>
 
-                <eamx-form-field class="w-full">
-                  <label eamxLabel for="amount-{{ item.id }}">
+                <vx-form-field class="w-full">
+                  <label for="amount-{{ item.id }}" vxLabel>
                     {{ t('sec-transactions.amount') }}
                   </label>
                   <input
                     disabled
-                    eamxInput
                     id="amount-{{ item.id }}"
                     type="text"
+                    vxInput
                     [value]="
                       item.amount
                         | translocoCurrency
@@ -279,13 +277,11 @@ import { TransactionTags } from './transaction-tags';
                           : transaction().currency
                     "
                   />
-                </eamx-form-field>
+                </vx-form-field>
               }
 
               <div class="flex items-center gap-3">
-                <span
-                  class="text-primary eamx-text-sm eamx-text-bold uppercase"
-                >
+                <span class="text-primary vx-text-sm vx-text-bold uppercase">
                   {{ t('sec-transactions.attachments') }}
                 </span>
 
@@ -297,9 +293,9 @@ import { TransactionTags } from './transaction-tags';
                 [transaction]="transaction()"
               />
             </div>
-          </eamx-tab>
+          </vx-tab>
 
-          <eamx-tab value="notes" [label]="t('sec-transactions.tab-notes')">
+          <vx-tab value="notes" [label]="t('sec-transactions.tab-notes')">
             <ng-template ngTabContent>
               <entity-notes
                 businessModule="ACCOUNTING"
@@ -308,8 +304,8 @@ import { TransactionTags } from './transaction-tags';
                 [businessIdentifier]="transaction().id"
               />
             </ng-template>
-          </eamx-tab>
-        </eamx-tab-group>
+          </vx-tab>
+        </vx-tab-group>
       </div>
     </ng-container>
   `,

@@ -9,17 +9,17 @@ import { Icon } from '@eam-js/components/icon';
   selector: 'empty-avatar-group-demo',
   imports: [AvatarGroup, Avatar, Button, EmptyState, Icon],
   template: `
-    <eamx-empty-state
+    <vx-empty-state
       class="rounded-lg border border-dashed"
       justify="center"
       size="large"
     >
       <div slot="media">
-        <eamx-avatar-group>
-          <eamx-avatar color="#3b82f6" label="John Doe" shape="circle" />
-          <eamx-avatar color="#ef4444" label="Jane Smith" shape="circle" />
-          <eamx-avatar color="#10b981" label="Bob Wilson" shape="circle" />
-        </eamx-avatar-group>
+        <vx-avatar-group>
+          <vx-avatar color="#3b82f6" label="John Doe" shape="circle" />
+          <vx-avatar color="#ef4444" label="Jane Smith" shape="circle" />
+          <vx-avatar color="#10b981" label="Bob Wilson" shape="circle" />
+        </vx-avatar-group>
       </div>
 
       <div slot="headline">
@@ -27,18 +27,18 @@ import { Icon } from '@eam-js/components/icon';
       </div>
 
       <div slot="text">
-        <p class="eamx-text-muted-sm">
+        <p class="vx-text-muted-sm">
           Invite your team to collaborate on this project.
         </p>
       </div>
 
       <div slot="actions">
-        <button eamx-button size="sm">
-          <eamx-icon>add</eamx-icon>
+        <button size="sm" vx-button>
+          <vx-icon>add</vx-icon>
           Invite Members
         </button>
       </div>
-    </eamx-empty-state>
+    </vx-empty-state>
   `,
 })
 export class EmptyAvatarGroupDemo {}

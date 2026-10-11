@@ -17,29 +17,29 @@ import { PostStore } from './view-post-store';
     CreateComment,
   ],
   template: `
-    <eamx-card>
-      <eamx-card-content>
+    <vx-card>
+      <vx-card-content>
         <div class="flex flex-col gap-3">
           @if (postQuery.isSuccess()) {
             <create-comment businessType="post" [mutation]="mutation" />
           }
 
-          <eamx-divider />
+          <vx-divider />
 
           @if (comments.isLoading()) {
             <div
-              *eamxSkeleton="true; repeat: 4; className: 'mb-2'; height: '72px'"
+              *vxSkeleton="true; repeat: 4; className: 'mb-2'; height: '72px'"
             ></div>
           } @else if (comments.isError()) {
-            <eamx-api-error-box [query]="comments" />
+            <vx-api-error-box [query]="comments" />
           }
 
           @if (comments.isSuccess()) {
             <comment-item-list [comments]="comments.data().data" />
           }
         </div>
-      </eamx-card-content>
-    </eamx-card>
+      </vx-card-content>
+    </vx-card>
   `,
 })
 export class PostComments {

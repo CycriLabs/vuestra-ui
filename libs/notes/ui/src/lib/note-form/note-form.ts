@@ -39,37 +39,37 @@ export interface NoteFormValue {
       (keydown.control.enter)="onSave()"
       (keydown.escape)="cancelled.emit()"
     >
-      <eamx-form-field class="w-full">
-        <label eamxLabel for="note-name">{{ t('name') }}</label>
+      <vx-form-field class="w-full">
+        <label for="note-name" vxLabel>{{ t('name') }}</label>
         <input
-          eamxInput
           id="note-name"
           type="text"
+          vxInput
           [formField]="form.name"
           [placeholder]="t('name')"
         />
-      </eamx-form-field>
+      </vx-form-field>
 
-      <eamx-text-editor
+      <vx-text-editor
         height="150px"
         [formField]="form.content"
         [placeholder]="t('content')"
       />
-      <span class="eamx-text-muted-xs">{{ t('save-hint') }}</span>
+      <span class="vx-text-muted-xs">{{ t('save-hint') }}</span>
 
       <div class="flex justify-end gap-3">
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="pending()"
           (click)="cancelled.emit()"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="pending()"
           [loading]="pending()"
         >

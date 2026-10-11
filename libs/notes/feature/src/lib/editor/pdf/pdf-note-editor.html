@@ -1,7 +1,7 @@
 <ng-container *transloco="let t; prefix: 'notesApp'">
   @if (body(); as body) {
   <div class="relative min-w-0 grow">
-    <pdf-annotator
+    <vx-pdf-annotator
       #annotator
       class="absolute inset-0"
       [annotations]="body.pages"
@@ -19,17 +19,17 @@
       class="bg-background/95 absolute top-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 rounded-lg border p-1 shadow-sm backdrop-blur"
     >
       <button
-        eamxButton
         size="icon-s"
+        vxButton
         [attr.aria-label]="t('pdf-note.thumbnails')"
-        [eamxTooltip]="t('pdf-note.thumbnails')"
         [variant]="showThumbnails() ? 'secondary' : 'none'"
+        [vxTooltip]="t('pdf-note.thumbnails')"
         (click)="showThumbnails.set(!showThumbnails())"
       >
-        <eamx-icon size="s">view_sidebar</eamx-icon>
+        <vx-icon size="s">view_sidebar</vx-icon>
       </button>
       <span class="bg-border mx-1 h-5 w-px"></span>
-      <ink-toolbar
+      <vx-ink-toolbar
         [canRedo]="store.canRedo()"
         [canUndo]="store.canUndo()"
         [tools]="tools"
@@ -39,26 +39,26 @@
       />
       <span class="bg-border mx-1 h-5 w-px"></span>
       <button
-        eamxButton
         size="icon-s"
         variant="none"
+        vxButton
         [attr.aria-label]="t('pdf-note.bookmark')"
-        [eamxTooltip]="t('pdf-note.bookmark')"
+        [vxTooltip]="t('pdf-note.bookmark')"
         (click)="toggleBookmark()"
       >
-        <eamx-icon size="s" [class.text-primary]="bookmarked()"
-          >{{ bookmarked() ? 'bookmark_added' : 'bookmark_add' }}</eamx-icon
+        <vx-icon size="s" [class.text-primary]="bookmarked()"
+          >{{ bookmarked() ? 'bookmark_added' : 'bookmark_add' }}</vx-icon
         >
       </button>
       <button
-        eamxButton
         size="icon-s"
+        vxButton
         [attr.aria-label]="t('pdf-note.side-panel')"
-        [eamxTooltip]="t('pdf-note.side-panel')"
         [variant]="panelOpen() ? 'secondary' : 'none'"
+        [vxTooltip]="t('pdf-note.side-panel')"
         (click)="panelOpen.set(!panelOpen())"
       >
-        <eamx-icon size="s">right_panel_open</eamx-icon>
+        <vx-icon size="s">right_panel_open</vx-icon>
       </button>
     </div>
   </div>
@@ -95,7 +95,7 @@
         type="button"
         (click)="goTo(entry.page)"
       >
-        <span class="eamx-text-muted-xs flex items-center gap-1.5">
+        <span class="vx-text-muted-xs flex items-center gap-1.5">
           <span
             class="size-2.5 rounded-full"
             [style.background]="entry.color"
@@ -109,7 +109,7 @@
         }
       </button>
       } @empty {
-      <p class="eamx-text-muted-sm">{{ t('pdf-note.no-annotations') }}</p>
+      <p class="vx-text-muted-sm">{{ t('pdf-note.no-annotations') }}</p>
       } } @case ('bookmarks') { @for (bookmark of body.bookmarks; track
       bookmark.page) {
       <div class="hover:bg-muted flex items-center gap-2 rounded-lg px-2 py-1">
@@ -118,7 +118,7 @@
           type="button"
           (click)="goTo(bookmark.page)"
         >
-          <eamx-icon class="text-primary" size="s">bookmark</eamx-icon>
+          <vx-icon class="text-primary" size="s">bookmark</vx-icon>
           <input
             class="grow bg-transparent outline-none"
             [attr.aria-label]="t('pdf-note.bookmark-label')"
@@ -126,11 +126,11 @@
             (change)="renameBookmark(bookmark.page, $any($event.target).value)"
             (click)="$event.stopPropagation()"
           />
-          <span class="eamx-text-muted-xs">{{ bookmark.page }}</span>
+          <span class="vx-text-muted-xs">{{ bookmark.page }}</span>
         </button>
       </div>
       } @empty {
-      <p class="eamx-text-muted-sm">{{ t('pdf-note.no-bookmarks') }}</p>
+      <p class="vx-text-muted-sm">{{ t('pdf-note.no-bookmarks') }}</p>
       } } @case ('find') {
       <input
         class="bg-background mb-3 w-full rounded-md border px-2 py-1.5 text-sm"
@@ -146,7 +146,7 @@
         (click)="goTo(match.page)"
       >
         <span>{{ t('pdf-note.page') }} {{ match.page }}</span>
-        <span class="eamx-text-muted-xs"
+        <span class="vx-text-muted-xs"
           >{{ t('pdf-note.matches', { count: match.count }) }}</span
         >
       </button>
@@ -155,12 +155,9 @@
   </aside>
   } } @else {
   <div class="flex grow flex-col items-center justify-center gap-4 p-8">
-    <eamx-icon class="text-on-muted" size="xl">picture_as_pdf</eamx-icon>
+    <vx-icon class="text-on-muted" size="xl">picture_as_pdf</vx-icon>
     <p class="text-on-muted">{{ t('pdf-note.missing') }}</p>
-    <eamx-file-upload
-      accept="application/pdf"
-      (filesChanged)="attach($event)"
-    />
+    <vx-file-upload accept="application/pdf" (filesChanged)="attach($event)" />
   </div>
   }
 </ng-container>

@@ -30,7 +30,7 @@ export interface TableColumn<T> {
   /** Renders the cell as a router link pointing at the returned target. */
   readonly link?: (row: T) => string | unknown[];
   /**
-   * Id of an `<ng-template eamxCellDef="...">` that renders this cell. Takes
+   * Id of an `<ng-template vxCellDef="...">` that renders this cell. Takes
    * precedence over `link` and `format`.
    */
   readonly template?: string;
@@ -138,7 +138,7 @@ export function linkColumn<T, K extends keyof T & string>(
 }
 
 /**
- * A column rendered by `<ng-template eamxCellDef="<id>" let-row>`. The template
+ * A column rendered by `<ng-template vxCellDef="<id>" let-row>`. The template
  * id defaults to the column id.
  */
 export function templateColumn<T>(

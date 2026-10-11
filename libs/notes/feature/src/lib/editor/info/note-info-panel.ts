@@ -44,20 +44,20 @@ type Tab = 'links' | 'history' | 'details';
         }
         <span class="grow"></span>
         <button
-          eamxButton
           size="icon-s"
           variant="none"
+          vxButton
           [attr.aria-label]="t('info.close')"
           (click)="closed.emit()"
         >
-          <eamx-icon size="s">close</eamx-icon>
+          <vx-icon size="s">close</vx-icon>
         </button>
       </div>
 
       <div class="min-h-0 grow overflow-y-auto p-2">
         @switch (tab()) {
           @case ('links') {
-            <h3 class="eamx-text-muted-xs px-3 pt-2 pb-1 font-medium uppercase">
+            <h3 class="vx-text-muted-xs px-3 pt-2 pb-1 font-medium uppercase">
               {{ t('info.backlinks', { count: backlinks().length }) }}
             </h3>
             @for (note of backlinks(); track note.id) {
@@ -67,11 +67,11 @@ type Tab = 'links' | 'history' | 'details';
                 [notebooks]="notebooks.byId()"
               />
             } @empty {
-              <p class="eamx-text-muted-sm px-3 py-2">
+              <p class="vx-text-muted-sm px-3 py-2">
                 {{ t('info.no-backlinks') }}
               </p>
             }
-            <h3 class="eamx-text-muted-xs px-3 pt-4 pb-1 font-medium uppercase">
+            <h3 class="vx-text-muted-xs px-3 pt-4 pb-1 font-medium uppercase">
               {{ t('info.outgoing', { count: outgoing().length }) }}
             </h3>
             @for (note of outgoing(); track note.id) {
@@ -81,7 +81,7 @@ type Tab = 'links' | 'history' | 'details';
                 [notebooks]="notebooks.byId()"
               />
             } @empty {
-              <p class="eamx-text-muted-sm px-3 py-2">
+              <p class="vx-text-muted-sm px-3 py-2">
                 {{ t('info.no-outgoing') }}
               </p>
             }
@@ -97,14 +97,14 @@ type Tab = 'links' | 'history' | 'details';
                 <dt class="text-on-muted">{{ t('info.type') }}</dt>
                 <dd>{{ t(typeKey()) }}</dd>
                 <dt class="text-on-muted">{{ t('info.created') }}</dt>
-                <dd><eamx-date-time [date]="note.created" /></dd>
+                <dd><vx-date-time [date]="note.created" /></dd>
                 <dt class="text-on-muted">{{ t('info.updated') }}</dt>
-                <dd><eamx-date-time [date]="note.updated" /></dd>
+                <dd><vx-date-time [date]="note.updated" /></dd>
                 <dt class="text-on-muted">{{ t('info.words') }}</dt>
                 <dd>{{ words() }}</dd>
                 @if (note.expiresAt) {
                   <dt class="text-on-muted">{{ t('info.expires') }}</dt>
-                  <dd><eamx-date-time [date]="note.expiresAt" /></dd>
+                  <dd><vx-date-time [date]="note.expiresAt" /></dd>
                 }
               </dl>
             }

@@ -18,45 +18,45 @@ interface NotificationOptions {
     <demo-container>
       <demo-title>Notification Box Component</demo-title>
       <demo-description>
-        The <code>eamx-notification-box</code> component is used to display
+        The <code>vx-notification-box</code> component is used to display
         inline, contextual messages (info, success, warning, error) with a
         matching icon and background.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
         <div class="flex flex-col gap-3">
-          <eamx-notification-box>
+          <vx-notification-box>
             This is an informational notification (default).
-          </eamx-notification-box>
+          </vx-notification-box>
 
-          <eamx-notification-box type="error">
+          <vx-notification-box type="error">
             Something went wrong while saving.
-          </eamx-notification-box>
+          </vx-notification-box>
         </div>
       </demo-section>
 
       <demo-section id="types" title="Types">
         <div class="flex flex-col gap-3">
-          <eamx-notification-box type="info">
+          <vx-notification-box type="info">
             Info notifications are used for helpful context.
-          </eamx-notification-box>
+          </vx-notification-box>
 
-          <eamx-notification-box type="success">
+          <vx-notification-box type="success">
             Success notifications confirm an action completed.
-          </eamx-notification-box>
+          </vx-notification-box>
 
-          <eamx-notification-box type="warning">
+          <vx-notification-box type="warning">
             Warning notifications indicate potential issues.
-          </eamx-notification-box>
+          </vx-notification-box>
 
-          <eamx-notification-box type="error">
+          <vx-notification-box type="error">
             Error notifications indicate something failed.
-          </eamx-notification-box>
+          </vx-notification-box>
         </div>
       </demo-section>
 
       <demo-section id="rich-content" title="Rich Content">
-        <eamx-notification-box type="warning">
+        <vx-notification-box type="warning">
           <div class="flex flex-col gap-3">
             <div>
               Your changes are not saved yet. Please review the following:
@@ -67,21 +67,17 @@ interface NotificationOptions {
             </ul>
 
             <div class="flex gap-2">
-              <button eamxButton type="button" variant="secondary">
-                Review
-              </button>
-              <button eamxButton type="button" variant="outline">
-                Dismiss
-              </button>
+              <button type="button" variant="secondary" vxButton>Review</button>
+              <button type="button" variant="outline" vxButton>Dismiss</button>
             </div>
           </div>
-        </eamx-notification-box>
+        </vx-notification-box>
       </demo-section>
 
       <demo-section id="playground" title="Playground">
-        <eamx-notification-box [type]="optionsModel().type">
+        <vx-notification-box [type]="optionsModel().type">
           {{ optionsModel().message }}
-        </eamx-notification-box>
+        </vx-notification-box>
 
         <ng-template demo-controls>
           <form class="flex flex-col gap-3">

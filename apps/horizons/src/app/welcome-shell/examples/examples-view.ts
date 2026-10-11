@@ -29,7 +29,7 @@ import { ItemDemo } from './demos/item-demo';
       <div class="flex flex-col gap-6 *:[div]:w-full *:[div]:max-w-full">
         <input-group-button-demo />
         <item-demo />
-        <eamx-divider class="my-4"> Appearance Settings </eamx-divider>
+        <vx-divider class="my-4"> Appearance Settings </vx-divider>
         <appearance-settings-demo />
       </div>
     </div>

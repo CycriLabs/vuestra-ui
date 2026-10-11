@@ -1,23 +1,23 @@
 <div class="context-bar">
   @let tool = store.tool(); @if (tool === 'wall') {
   <button
-    eamxButton
-    eamxTooltip="Snap new walls to horizontal/vertical"
     size="sm"
     type="button"
+    vxButton
+    vxTooltip="Snap new walls to horizontal/vertical"
     [variant]="store.freeWalls() ? 'outline' : 'secondary'"
     (click)="toggleStraighten()"
   >
-    <eamx-icon size="s">straighten</eamx-icon>
+    <vx-icon size="s">straighten</vx-icon>
     Straighten
   </button>
   } @else if (tool === 'door' || tool === 'window') {
   <label class="field">
     Length
     <input
-      eamxInput
       min="4"
       type="number"
+      vxInput
       [value]="store.defaultOpeningLength()"
       (change)="setOpeningLength($event)"
     />
@@ -31,27 +31,27 @@
     <span class="snap-label">Snap</span>
     <div aria-label="Snap mode" class="snap-modes" role="group">
       <button
-        eamxButton
         size="sm"
         type="button"
+        vxButton
         [variant]="snapMode() === 'grid' ? 'secondary' : 'none'"
         (click)="setSnapMode('grid')"
       >
         Grid
       </button>
       <button
-        eamxButton
         size="sm"
         type="button"
+        vxButton
         [variant]="snapMode() === 'off' ? 'secondary' : 'none'"
         (click)="setSnapMode('off')"
       >
         Off
       </button>
       <button
-        eamxButton
         size="sm"
         type="button"
+        vxButton
         [variant]="snapMode() === 'custom' ? 'secondary' : 'none'"
         (click)="setSnapMode('custom')"
       >
@@ -61,10 +61,10 @@
     @if (snapMode() === 'custom') {
     <label class="field">
       <input
-        eamxInput
         max="400"
         min="1"
         type="number"
+        vxInput
         [value]="snapPercent()"
         (change)="setSnapPercent($event)"
       />

@@ -20,12 +20,12 @@ import { SimpleIssueList } from './simple-issue-list';
         <h3 class="text-xl font-bold">{{ t('children') }}</h3>
 
         <button
-          eamx-button
           variant="none"
+          vx-button
           [attr.aria-label]="t('addChild')"
           (click)="onAddChild()"
         >
-          <eamx-icon>add</eamx-icon>
+          <vx-icon>add</vx-icon>
         </button>
       </div>
 
@@ -33,7 +33,7 @@ import { SimpleIssueList } from './simple-issue-list';
         @if (childrenQuery.data().data.length > 0) {
           <simple-issue-list [issues]="childrenQuery.data().data" />
         } @else {
-          <button eamx-button variant="none" (click)="onAddChild()">
+          <button variant="none" vx-button (click)="onAddChild()">
             {{ t('noChildren') }}
           </button>
         }

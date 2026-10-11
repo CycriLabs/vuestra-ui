@@ -11,7 +11,7 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
       <person-avatar-lazy [personId]="comment().creator" />
 
       <div class="flex flex-col gap-1">
-        <eamx-date-time class="eamx-text-muted-xs" [date]="comment().created" />
+        <vx-date-time class="vx-text-muted-xs" [date]="comment().created" />
 
         {{ comment().content }}
       </div>

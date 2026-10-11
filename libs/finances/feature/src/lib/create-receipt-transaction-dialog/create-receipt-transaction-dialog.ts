@@ -48,55 +48,50 @@ export interface CreateReceiptTransactionDialogData {
   ],
   template: `
     <form *transloco="let t; prefix: 'finances'" (submit)="onCreate($event)">
-      <div eamx-dialog-title icon="receipt_long">
+      <div icon="receipt_long" vx-dialog-title>
         {{ t('sec-receipt-transaction.title') }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="account">
+          <vx-form-field class="w-full">
+            <label for="account" vxLabel>
               {{ t('sec-receipt-transaction.account') }}
             </label>
-            <eamx-collection-select
+            <vx-collection-select
               id="account"
               [dataLoader]="accountLoader"
               [formField]="form.account"
               [placeholder]="t('sec-receipt-transaction.account')"
             >
-              <ng-template eamxSelectLabel let-item>
+              <ng-template let-item vxSelectLabel>
                 <account-option [account]="item" />
               </ng-template>
-              <ng-template eamxSelectOption let-item>
+              <ng-template let-item vxSelectOption>
                 <account-option [account]="item" />
               </ng-template>
-            </eamx-collection-select>
-          </eamx-form-field>
+            </vx-collection-select>
+          </vx-form-field>
 
-          <eamx-file-upload
+          <vx-file-upload
             accept="image/*"
             (filesChanged)="onFileInput($event)"
           />
         </div>
       </div>
 
-      <div eamx-dialog-actions>
-        <button
-          eamx-button
-          type="button"
-          variant="outline"
-          (click)="onCancel()"
-        >
+      <div vx-dialog-actions>
+        <button type="button" variant="outline" vx-button (click)="onCancel()">
           {{ t('dialog.cancel') }}
         </button>
-        <button eamx-button type="submit">
-          <eamx-icon>add</eamx-icon>
+        <button type="submit" vx-button>
+          <vx-icon>add</vx-icon>
           {{ t('dialog.create') }}
         </button>
       </div>

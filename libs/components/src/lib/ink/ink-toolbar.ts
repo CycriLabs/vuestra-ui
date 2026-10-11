@@ -39,39 +39,39 @@ const STYLUS_MODES: StylusMode[] = ['auto', 'on', 'off'];
  * color and width options.
  */
 @Component({
-  selector: 'ink-toolbar',
+  selector: 'vx-ink-toolbar',
   imports: [TranslocoDirective, Button, Icon, PopoverModule, Tooltip],
   template: `
     <ng-container *transloco="let t; prefix: 'ink'">
       @for (option of tools(); track option) {
         @if (option === 'pen' || option === 'highlighter') {
           <button
-            eamxButton
             size="icon-s"
+            vxButton
             [attr.aria-label]="t(option)"
             [attr.aria-pressed]="tool() === option"
             [class.bg-primary-subtle]="tool() === option"
-            [eamxPopoverTriggerData]="option"
-            [eamxPopoverTriggerFor]="tool() === option ? penOptions : null"
-            [eamxTooltip]="tooltip(t(option), option)"
             [variant]="tool() === option ? 'secondary' : 'none'"
+            [vxPopoverTriggerData]="option"
+            [vxPopoverTriggerFor]="tool() === option ? penOptions : null"
+            [vxTooltip]="tooltip(t(option), option)"
             (click)="select(option)"
           >
-            <eamx-icon size="s" [color]="penColor(option)">{{
+            <vx-icon size="s" [color]="penColor(option)">{{
               icon(option)
-            }}</eamx-icon>
+            }}</vx-icon>
           </button>
         } @else {
           <button
-            eamxButton
             size="icon-s"
+            vxButton
             [attr.aria-label]="t(option)"
             [attr.aria-pressed]="tool() === option"
-            [eamxTooltip]="tooltip(t(option), option)"
             [variant]="tool() === option ? 'secondary' : 'none'"
+            [vxTooltip]="tooltip(t(option), option)"
             (click)="select(option)"
           >
-            <eamx-icon size="s">{{ icon(option) }}</eamx-icon>
+            <vx-icon size="s">{{ icon(option) }}</vx-icon>
           </button>
         }
       }
@@ -79,26 +79,26 @@ const STYLUS_MODES: StylusMode[] = ['auto', 'on', 'off'];
       @if (showHistory()) {
         <span class="bg-border mx-1 h-5 w-px"></span>
         <button
-          eamxButton
           size="icon-s"
           variant="none"
+          vxButton
           [attr.aria-label]="t('undo')"
           [disabled]="!canUndo()"
-          [eamxTooltip]="t('undo') + ' (Ctrl+Z)'"
+          [vxTooltip]="t('undo') + ' (Ctrl+Z)'"
           (click)="undo.emit()"
         >
-          <eamx-icon size="s">undo</eamx-icon>
+          <vx-icon size="s">undo</vx-icon>
         </button>
         <button
-          eamxButton
           size="icon-s"
           variant="none"
+          vxButton
           [attr.aria-label]="t('redo')"
           [disabled]="!canRedo()"
-          [eamxTooltip]="t('redo') + ' (Ctrl+Shift+Z)'"
+          [vxTooltip]="t('redo') + ' (Ctrl+Shift+Z)'"
           (click)="redo.emit()"
         >
-          <eamx-icon size="s">redo</eamx-icon>
+          <vx-icon size="s">redo</vx-icon>
         </button>
       }
 
@@ -107,9 +107,9 @@ const STYLUS_MODES: StylusMode[] = ['auto', 'on', 'off'];
           <div class="flex flex-wrap gap-1">
             @for (color of colors(pen); track color) {
               <button
-                eamxButton
                 size="icon-s"
                 type="button"
+                vxButton
                 [attr.aria-label]="
                   color === 'currentColor' ? t('color-default') : color
                 "
@@ -127,9 +127,9 @@ const STYLUS_MODES: StylusMode[] = ['auto', 'on', 'off'];
           <div class="flex items-center gap-1">
             @for (width of widths(pen); track width) {
               <button
-                eamxButton
                 size="icon-s"
                 type="button"
+                vxButton
                 [attr.aria-label]="t('width', { width })"
                 [attr.aria-pressed]="isWidth(pen, width)"
                 [variant]="isWidth(pen, width) ? 'secondary' : 'none'"
@@ -144,12 +144,12 @@ const STYLUS_MODES: StylusMode[] = ['auto', 'on', 'off'];
             }
           </div>
           <div class="flex flex-col gap-1">
-            <span class="eamx-text-muted-xs">{{ t('stylus-mode') }}</span>
+            <span class="vx-text-muted-xs">{{ t('stylus-mode') }}</span>
             <div class="flex gap-1">
               @for (mode of stylusModes; track mode) {
                 <button
-                  eamxButton
                   size="sm"
+                  vxButton
                   [variant]="
                     preferences.stylusMode() === mode ? 'secondary' : 'outline'
                   "
@@ -161,9 +161,9 @@ const STYLUS_MODES: StylusMode[] = ['auto', 'on', 'off'];
             </div>
           </div>
           <button
-            eamxButton
             size="sm"
             variant="none"
+            vxButton
             (click)="popoverRef.close()"
           >
             {{ t('done') }}
@@ -263,7 +263,7 @@ export class InkToolbar {
   }
 
   protected swatch(color: string) {
-    return color === 'currentColor' ? 'var(--eamx-foreground)' : color;
+    return color === 'currentColor' ? 'var(--vx-foreground)' : color;
   }
 
   protected dotSize(pen: InkPen, width: number) {

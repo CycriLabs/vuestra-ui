@@ -55,21 +55,21 @@ const DIMENSIONS: Dimension[] = ['categories', 'merchants', 'accounts', 'tags'];
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-reports'">
-      <eamx-heading-actions-portal id="finances-shell-actions__portal">
+      <vx-heading-actions-portal id="finances-shell-actions__portal">
         <button
-          eamx-button
+          vx-button
           [attr.aria-label]="t('refresh')"
           (click)="store.reload()"
         >
-          <eamx-icon>refresh</eamx-icon>
+          <vx-icon>refresh</vx-icon>
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       <div class="mb-3 flex flex-wrap items-center gap-2">
         @for (preset of presets; track preset) {
           <button
-            eamx-button
             size="sm"
+            vx-button
             [attr.aria-pressed]="store.preset() === preset"
             [variant]="store.preset() === preset ? 'default' : 'outline'"
             (click)="store.selectPreset(preset)"
@@ -86,9 +86,9 @@ const DIMENSIONS: Dimension[] = ['categories', 'merchants', 'accounts', 'tags'];
       </div>
 
       @if (statementQuery.error(); as error) {
-        <eamx-notification-box class="mb-3" type="error">
+        <vx-notification-box class="mb-3" type="error">
           {{ error.message }}
-        </eamx-notification-box>
+        </vx-notification-box>
       } @else if (statementQuery.data(); as statement) {
         <report-summary
           class="mb-3 block"
@@ -98,55 +98,55 @@ const DIMENSIONS: Dimension[] = ['categories', 'merchants', 'accounts', 'tags'];
       } @else {
         <div class="mb-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
           @for (i of [1, 2, 3, 4]; track i) {
-            <eamx-skeleton height="5rem" width="100%" />
+            <vx-skeleton height="5rem" width="100%" />
           }
         </div>
       }
 
-      <eamx-card class="mb-3">
-        <eamx-card-header>
-          <eamx-card-title>{{ t('net-worth') }}</eamx-card-title>
-          <eamx-card-subtitle>{{ t('net-worth-subtitle') }}</eamx-card-subtitle>
-        </eamx-card-header>
-        <eamx-card-content>
+      <vx-card class="mb-3">
+        <vx-card-header>
+          <vx-card-title>{{ t('net-worth') }}</vx-card-title>
+          <vx-card-subtitle>{{ t('net-worth-subtitle') }}</vx-card-subtitle>
+        </vx-card-header>
+        <vx-card-content>
           @if (netWorthQuery.error(); as error) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error.message }}
-            </eamx-notification-box>
+            </vx-notification-box>
           } @else if (netWorthQuery.data(); as netWorth) {
             <net-worth-chart
               [class.opacity-60]="netWorthQuery.isPlaceholderData()"
               [netWorth]="netWorth"
             />
           } @else {
-            <eamx-skeleton height="300px" width="100%" />
+            <vx-skeleton height="300px" width="100%" />
           }
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
 
-      <eamx-card>
-        <eamx-card-header>
-          <eamx-card-title>{{ t('breakdown') }}</eamx-card-title>
-          <eamx-card-subtitle>{{ t('breakdown-subtitle') }}</eamx-card-subtitle>
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>{{ t('breakdown') }}</vx-card-title>
+          <vx-card-subtitle>{{ t('breakdown-subtitle') }}</vx-card-subtitle>
           <span class="sr-only" id="report-flow">{{ t('flow') }}</span>
-          <eamx-radio-group
+          <vx-radio-group
             ariaLabelledby="report-flow"
             orientation="horizontal"
             [(value)]="flow"
           >
-            <eamx-radio-button value="expense">
+            <vx-radio-button value="expense">
               {{ t('expense') }}
-            </eamx-radio-button>
-            <eamx-radio-button value="income">
+            </vx-radio-button>
+            <vx-radio-button value="income">
               {{ t('income') }}
-            </eamx-radio-button>
-          </eamx-radio-group>
-        </eamx-card-header>
-        <eamx-card-content>
+            </vx-radio-button>
+          </vx-radio-group>
+        </vx-card-header>
+        <vx-card-content>
           @if (statementQuery.data(); as statement) {
-            <eamx-tab-group [(selectedTab)]="dimension">
+            <vx-tab-group [(selectedTab)]="dimension">
               @for (dimension of dimensions; track dimension) {
-                <eamx-tab
+                <vx-tab
                   [label]="t('dimensions.' + dimension)"
                   [value]="dimension"
                 >
@@ -158,14 +158,14 @@ const DIMENSIONS: Dimension[] = ['categories', 'merchants', 'accounts', 'tags'];
                       [rows]="rows()"
                     />
                   </ng-template>
-                </eamx-tab>
+                </vx-tab>
               }
-            </eamx-tab-group>
+            </vx-tab-group>
           } @else if (!statementQuery.error()) {
-            <eamx-skeleton height="200px" width="100%" />
+            <vx-skeleton height="200px" width="100%" />
           }
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
     </ng-container>
   `,
   providers: [ReportsStore],

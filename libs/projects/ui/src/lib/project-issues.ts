@@ -26,25 +26,21 @@ import { ProjectIssue } from './project-issue';
         <project-issue [issue]="issue" />
 
         @if (!$last) {
-          <eamx-divider />
+          <vx-divider />
         }
       } @empty {
-        <eamx-empty-state
+        <vx-empty-state
           icon="work"
           [text]="t('noIssuesDescription')"
           [title]="t('noIssuesTitle')"
         >
           <div class="flex gap-2" slot="actions">
-            <button
-              eamx-button
-              variant="outline"
-              (click)="onCreateIssue($event)"
-            >
-              <eamx-icon>add</eamx-icon>
+            <button variant="outline" vx-button (click)="onCreateIssue($event)">
+              <vx-icon>add</vx-icon>
               {{ t('create') }}
             </button>
           </div>
-        </eamx-empty-state>
+        </vx-empty-state>
       }
     </ng-container>
   `,

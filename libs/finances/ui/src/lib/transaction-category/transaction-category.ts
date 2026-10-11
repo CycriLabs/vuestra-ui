@@ -7,9 +7,9 @@ import { CategoryDto } from '@eam-js/finances/api';
   selector: 'transaction-category',
   imports: [Tag],
   template: `
-    <eamx-tag [color]="color()" [prependIcon]="icon()">{{
+    <vx-tag [color]="color()" [prependIcon]="icon()">{{
       translatedLabel()
-    }}</eamx-tag>
+    }}</vx-tag>
   `,
 })
 export class TransactionCategory {

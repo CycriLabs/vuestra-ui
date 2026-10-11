@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { DateFormatOptions, TranslocoDatePipe } from '@eam-js/core/l10n';
 
 @Component({
-  selector: 'eamx-date-time',
+  selector: 'vx-date-time',
   imports: [TranslocoDatePipe],
   template: `
     @let value = date();

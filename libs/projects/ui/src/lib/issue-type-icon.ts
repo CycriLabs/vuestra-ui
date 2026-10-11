@@ -18,9 +18,9 @@ function deriveIcon(type: IssueType): string {
   selector: 'issue-type-icon',
   imports: [Icon],
   template: `
-    <eamx-icon [attr.aria-label]="label()" [attr.title]="label()">
+    <vx-icon [attr.aria-label]="label()" [attr.title]="label()">
       {{ icon() }}
-    </eamx-icon>
+    </vx-icon>
   `,
   host: {
     class: 'flex',

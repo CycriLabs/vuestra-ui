@@ -29,8 +29,8 @@ import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
       <button
-        eamx-tag
         type="button"
+        vx-tag
         [selected]="!type()"
         (click)="type.set(null)"
       >
@@ -38,8 +38,8 @@ import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
       </button>
       @for (option of types; track option) {
         <button
-          eamx-tag
           type="button"
+          vx-tag
           [prependIcon]="icon(option)"
           [selected]="type() === option"
           (click)="type.set(type() === option ? null : option)"
@@ -47,7 +47,7 @@ import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
           {{ t(typeKey(option)) }}
         </button>
       }
-      <eamx-select
+      <vx-select
         bindLabel="label"
         bindValue="id"
         class="w-56"
@@ -56,7 +56,7 @@ import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
         [placeholder]="t('search.any-notebook')"
         [(value)]="notebookId"
       />
-      <eamx-select
+      <vx-select
         bindLabel="name"
         bindValue="name"
         class="w-48"
@@ -65,28 +65,26 @@ import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
         [placeholder]="t('search.any-tag')"
         [(value)]="tag"
       >
-        <ng-template eamxSelectLabel let-option>#{{ option.name }}</ng-template>
-        <ng-template eamxSelectOption let-option
-          >#{{ option.name }}</ng-template
-        >
-      </eamx-select>
+        <ng-template let-option vxSelectLabel>#{{ option.name }}</ng-template>
+        <ng-template let-option vxSelectOption>#{{ option.name }}</ng-template>
+      </vx-select>
       <span class="flex items-center gap-1.5">
-        <eamx-checkbox
+        <vx-checkbox
           id="notes-search-archived"
           [checked]="status() === 'ARCHIVED'"
           (checkedChange)="status.set($event ? 'ARCHIVED' : 'ACTIVE')"
         />
-        <label eamxLabel for="notes-search-archived">
+        <label for="notes-search-archived" vxLabel>
           {{ t('search.archived') }}
         </label>
       </span>
       <span class="flex items-center gap-1.5">
-        <eamx-checkbox
+        <vx-checkbox
           id="notes-search-records"
           [checked]="!standalone()"
           (checkedChange)="standalone.set(!$event)"
         />
-        <label eamxLabel for="notes-search-records">
+        <label for="notes-search-records" vxLabel>
           {{ t('search.records') }}
         </label>
       </span>

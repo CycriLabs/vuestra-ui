@@ -29,7 +29,7 @@ import { lastValueFrom } from 'rxjs';
     >
       @for (tag of tags(); track tag.id) {
         <span
-          class="eamx-text-xs inline-flex items-center gap-1 rounded-full py-0.5 pr-1 pl-2.5 font-medium text-white"
+          class="vx-text-xs inline-flex items-center gap-1 rounded-full py-0.5 pr-1 pl-2.5 font-medium text-white"
           [style.background-color]="tag.color"
         >
           {{ tag.name }}
@@ -40,31 +40,31 @@ import { lastValueFrom } from 'rxjs';
             [disabled]="busy()"
             (click)="removeMutation.mutate(tag)"
           >
-            <eamx-icon class="text-sm!">close</eamx-icon>
+            <vx-icon class="text-sm!">close</vx-icon>
           </button>
         </span>
       } @empty {
         @if (!entryTags.isLoading()) {
-          <span class="eamx-text-muted-xs">{{ t('no-tags') }}</span>
+          <span class="vx-text-muted-xs">{{ t('no-tags') }}</span>
         }
       }
 
       @if (available().length) {
         <button
-          eamx-button
           size="icon-xs"
           variant="outline"
+          vx-button
           [attr.aria-label]="t('add-tag')"
           [disabled]="busy()"
-          [eamxMenuTrigger]="tagMenu"
+          [vxMenuTrigger]="tagMenu"
         >
-          <eamx-icon class="text-base!">add</eamx-icon>
+          <vx-icon class="text-base!">add</vx-icon>
         </button>
-        <eamx-menu #tagMenu="ngMenu">
+        <vx-menu #tagMenu="ngMenu">
           <ng-template ngMenuContent>
             @for (tag of available(); track tag.id) {
               <button
-                eamxMenuItem
+                vxMenuItem
                 [value]="tag.id"
                 (click)="addMutation.mutate(tag)"
               >
@@ -76,7 +76,7 @@ import { lastValueFrom } from 'rxjs';
               </button>
             }
           </ng-template>
-        </eamx-menu>
+        </vx-menu>
       }
     </div>
   `,

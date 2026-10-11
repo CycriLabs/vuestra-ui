@@ -42,7 +42,7 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
         (click)="onSelectMode()"
       />
     } @else if (selectMode()) {
-      <eamx-collection-select
+      <vx-collection-select
         bindLabel="email"
         filterProperty="email"
         orderByProperty="email"

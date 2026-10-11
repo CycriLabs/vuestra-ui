@@ -14,16 +14,16 @@ import { IS_SEARCH_DIALOG_OPEN } from './providers';
 import { SearchDialog } from './search-dialog';
 
 @Component({
-  selector: 'eamx-command-bar',
+  selector: 'vx-command-bar',
   imports: [NgTemplateOutlet, SearchDialog],
   template: `
     @defer (when displaySearchDialog(); prefetch on idle) {
       @if (displaySearchDialog()) {
-        <eamx-search-dialog (closeDialog)="closeSearchDialog()">
+        <vx-search-dialog (closeDialog)="closeSearchDialog()">
           @if (quickLinksTemplate()) {
             <ng-container [ngTemplateOutlet]="quickLinksTemplate()!" />
           }
-        </eamx-search-dialog>
+        </vx-search-dialog>
       }
     }
   `,

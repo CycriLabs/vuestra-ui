@@ -16,7 +16,7 @@ import { RuleValueField } from './rule-value-field';
     <ng-container *transloco="let t; prefix: 'finances.sec-rules'">
       @for (action of actions(); track action) {
         <div class="grid grid-cols-[12rem_1fr_auto] items-start gap-2">
-          <eamx-select
+          <vx-select
             bindLabel="name"
             bindValue="id"
             [ariaLabel]="t('action-type')"
@@ -32,29 +32,29 @@ import { RuleValueField } from './rule-value-field';
             [kind]="valueKinds[action.type().value()]"
           />
           <button
-            eamx-button
             size="icon"
             type="button"
             variant="none"
+            vx-button
             [attr.aria-label]="t('remove-action')"
             [disabled]="actions()().value().length === 1"
             (click)="remove($index)"
           >
-            <eamx-icon>close</eamx-icon>
+            <vx-icon>close</vx-icon>
           </button>
         </div>
       }
-      <span class="eamx-text-muted-xs">{{ t('actions-hint') }}</span>
+      <span class="vx-text-muted-xs">{{ t('actions-hint') }}</span>
 
       <button
         class="self-start"
-        eamx-button
         size="sm"
         type="button"
         variant="outline"
+        vx-button
         (click)="add()"
       >
-        <eamx-icon>add</eamx-icon>
+        <vx-icon>add</vx-icon>
         {{ t('add-action') }}
       </button>
     </ng-container>

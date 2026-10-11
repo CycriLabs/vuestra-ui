@@ -28,7 +28,7 @@ export interface PageEvent {
 }
 
 @Component({
-  selector: 'eamx-paginator',
+  selector: 'vx-paginator',
   imports: [Button, Icon],
   template: `
     <nav aria-label="Pagination" role="navigation" [class]="containerClasses()">
@@ -63,14 +63,14 @@ export interface PageEvent {
       @if (!simpleMode() && showFirstLastButtons()) {
         <button
           aria-label="First page"
-          eamxButton
           type="button"
           variant="outline"
+          vxButton
           [disabled]="isFirstPage()"
           [size]="buttonSize()"
           (click)="goToFirstPage()"
         >
-          <eamx-icon>first_page</eamx-icon>
+          <vx-icon>first_page</vx-icon>
         </button>
       }
 
@@ -78,14 +78,14 @@ export interface PageEvent {
       @if (!simpleMode()) {
         <button
           aria-label="Previous page"
-          eamxButton
           type="button"
           variant="outline"
+          vxButton
           [disabled]="isFirstPage()"
           [size]="buttonSize()"
           (click)="goToPreviousPage()"
         >
-          <eamx-icon>chevron_left</eamx-icon>
+          <vx-icon>chevron_left</vx-icon>
         </button>
       }
 
@@ -97,8 +97,8 @@ export interface PageEvent {
           } @else {
             <button
               aria-label="Page {{ page }}"
-              eamxButton
               type="button"
+              vxButton
               [attr.aria-current]="isCurrentPage(page) ? 'page' : null"
               [disabled]="disabled()"
               [size]="buttonSize()"
@@ -124,14 +124,14 @@ export interface PageEvent {
       @if (!simpleMode()) {
         <button
           aria-label="Next page"
-          eamxButton
           type="button"
           variant="outline"
+          vxButton
           [disabled]="isLastPage()"
           [size]="buttonSize()"
           (click)="goToNextPage()"
         >
-          <eamx-icon>chevron_right</eamx-icon>
+          <vx-icon>chevron_right</vx-icon>
         </button>
       }
 
@@ -139,14 +139,14 @@ export interface PageEvent {
       @if (!simpleMode() && showFirstLastButtons()) {
         <button
           aria-label="Last page"
-          eamxButton
           type="button"
           variant="outline"
+          vxButton
           [disabled]="isLastPage()"
           [size]="buttonSize()"
           (click)="goToLastPage()"
         >
-          <eamx-icon>last_page</eamx-icon>
+          <vx-icon>last_page</vx-icon>
         </button>
       }
     </nav>

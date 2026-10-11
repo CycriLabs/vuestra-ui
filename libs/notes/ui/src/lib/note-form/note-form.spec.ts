@@ -66,7 +66,7 @@ describe('NoteForm', () => {
     fixture.componentInstance.cancelled.subscribe(cancelled);
 
     fixture.nativeElement
-      .querySelector('button[eamx-button][type="button"]')
+      .querySelector('button[vx-button][type="button"]')
       .click();
 
     expect(cancelled).toHaveBeenCalledTimes(1);

@@ -50,12 +50,12 @@ const sideBySideWidth = 992;
     <nav class="app-toolbar gap-2">
       @if (isAuthenticated()) {
         <button class="h-full w-12 cursor-pointer" (click)="onToggleSidenav()">
-          <eamx-icon size="s">menu</eamx-icon>
+          <vx-icon size="s">menu</vx-icon>
         </button>
       }
 
       @if (isSideBySide()) {
-        <a eamx-button routerLink="/" variant="none">
+        <a routerLink="/" variant="none" vx-button>
           Enterprise Administration & Management
         </a>
       }
@@ -63,22 +63,22 @@ const sideBySideWidth = 992;
       <div class="grow"></div>
 
       @defer (on immediate) {
-        <eamx-command-bar>
+        <vx-command-bar>
           <ng-template #quickLinks>
             <app-command-bar-links />
           </ng-template>
-        </eamx-command-bar>
-        <eamx-command-bar-button />
+        </vx-command-bar>
+        <vx-command-bar-button />
       } @placeholder (minimum 1s) {
-        <eamx-skeleton width="250px" />
+        <vx-skeleton width="250px" />
       }
 
-      <a eamx-button routerLink="blog" variant="none">Blog</a>
+      <a routerLink="blog" variant="none" vx-button>Blog</a>
 
       @defer (on immediate) {
         <logged-in-user-menu />
       } @placeholder (minimum 1s) {
-        <eamx-skeleton size="28px" type="circle" />
+        <vx-skeleton size="28px" type="circle" />
       }
     </nav>
 
@@ -91,7 +91,7 @@ const sideBySideWidth = 992;
         [mode]="mode()"
         [opened]="isAuthenticated() && isSidenavOpen()"
       >
-        <eamx-nav-menu class="overflow-hidden" />
+        <vx-nav-menu class="overflow-hidden" />
       </mat-sidenav>
 
       <mat-sidenav-content>
@@ -105,8 +105,8 @@ const sideBySideWidth = 992;
         display: flex;
         align-items: center;
         height: 64px;
-        color: var(--eamx-primary);
-        background: var(--eamx-secondary);
+        color: var(--vx-primary);
+        background: var(--vx-secondary);
         box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.3);
         position: fixed;
         top: 0;

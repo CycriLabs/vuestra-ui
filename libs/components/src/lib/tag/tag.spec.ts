@@ -5,13 +5,13 @@ import { Tag } from './tag';
 @Component({
   imports: [Tag],
   template: `
-    <eamx-tag
+    <vx-tag
       [removable]="removable()"
       [selected]="selected()"
       (removed)="removed = removed + 1"
-      >#idea</eamx-tag
+      >#idea</vx-tag
     >
-    <a eamx-tag href="#">#link</a>
+    <a href="#" vx-tag>#link</a>
   `,
 })
 class Host {
@@ -25,7 +25,7 @@ describe('Tag', () => {
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
     const tag = (): HTMLElement =>
-      fixture.nativeElement.querySelector('eamx-tag');
+      fixture.nativeElement.querySelector('vx-tag');
     return { fixture, host: fixture.componentInstance, tag };
   }
 

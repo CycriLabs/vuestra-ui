@@ -80,10 +80,10 @@ export interface CreateIssueDialogData {
   template: `
     <form
       *transloco="let t; prefix: 'projects.createIssueDialog'"
-      eamxDialogForm
+      vxDialogForm
       [formRoot]="form"
     >
-      <div eamx-dialog-title icon="task">
+      <div icon="task" vx-dialog-title>
         @if (parent; as parent) {
           {{ t('dialogTitleChild', { parent: parent.businessId }) }}
         } @else {
@@ -91,14 +91,14 @@ export interface CreateIssueDialogData {
         }
       </div>
 
-      <div class="flex flex-col gap-2" eamx-dialog-content>
+      <div class="flex flex-col gap-2" vx-dialog-content>
         @if (error(); as error) {
-          <eamx-api-error-box [mutation]="mutation" />
+          <vx-api-error-box [mutation]="mutation" />
         }
 
-        <eamx-form-field>
-          <label eamxLabel for="project">{{ t('project') }}</label>
-          <eamx-collection-select
+        <vx-form-field>
+          <label for="project" vxLabel>{{ t('project') }}</label>
+          <vx-collection-select
             bindLabel="title"
             filterProperty="title"
             id="project"
@@ -107,47 +107,47 @@ export interface CreateIssueDialogData {
             [formField]="form.project"
             [placeholder]="t('project')"
           />
-        </eamx-form-field>
+        </vx-form-field>
 
-        <eamx-form-field>
-          <label eamxLabel for="type">{{ t('type') }}</label>
-          <eamx-select
+        <vx-form-field>
+          <label for="type" vxLabel>{{ t('type') }}</label>
+          <vx-select
             bindValue="value"
             id="type"
             [formField]="form.type"
             [items]="typeOptions"
             [placeholder]="t('type')"
           />
-        </eamx-form-field>
+        </vx-form-field>
 
-        <eamx-form-field>
-          <label eamxLabel for="priority">{{ t('priority') }}</label>
+        <vx-form-field>
+          <label for="priority" vxLabel>{{ t('priority') }}</label>
 
-          <eamx-select
+          <vx-select
             bindValue="value"
             id="priority"
             [formField]="form.priority"
             [items]="priorityOptions"
             [placeholder]="t('priority')"
           />
-        </eamx-form-field>
+        </vx-form-field>
 
-        <eamx-form-field>
-          <label eamxLabel for="title">{{ t('title') }}</label>
-          <input eamxInput id="title" type="text" [formField]="form.title" />
-          <eamx-hint>{{ t('titleHint') }}</eamx-hint>
-        </eamx-form-field>
+        <vx-form-field>
+          <label for="title" vxLabel>{{ t('title') }}</label>
+          <input id="title" type="text" vxInput [formField]="form.title" />
+          <vx-hint>{{ t('titleHint') }}</vx-hint>
+        </vx-form-field>
 
-        <eamx-text-editor
+        <vx-text-editor
           [formField]="form.description"
           [placeholder]="t('description')"
         />
       </div>
 
-      <div eamx-dialog-actions>
+      <div vx-dialog-actions>
         <div class="flex items-center gap-2">
-          <eamx-checkbox id="more" [(checked)]="checked" />
-          <label eamxLabel for="more">
+          <vx-checkbox id="more" [(checked)]="checked" />
+          <label for="more" vxLabel>
             {{ t('createMoreIssues') }}
           </label>
         </div>
@@ -155,21 +155,21 @@ export interface CreateIssueDialogData {
         <div class="grow"></div>
 
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="loading()"
           (click)="onCancel()"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="loading()"
           [loading]="loading()"
         >
-          <eamx-icon>add</eamx-icon>
+          <vx-icon>add</vx-icon>
           {{ t('create') }}
         </button>
       </div>

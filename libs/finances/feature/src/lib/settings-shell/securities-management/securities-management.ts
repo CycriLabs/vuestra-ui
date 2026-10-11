@@ -44,22 +44,22 @@ import {
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-investments'">
-      <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button eamx-button (click)="onCreate()">
-          <eamx-icon>add</eamx-icon> {{ t('add-security') }}
+      <vx-heading-actions-portal id="finances-shell-actions__portal">
+        <button vx-button (click)="onCreate()">
+          <vx-icon>add</vx-icon> {{ t('add-security') }}
         </button>
-        <button eamx-button (click)="reload()">
-          <eamx-icon>refresh</eamx-icon>
+        <button vx-button (click)="reload()">
+          <vx-icon>refresh</vx-icon>
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       @if (query.error(); as error) {
-        <eamx-notification-box type="error">
+        <vx-notification-box type="error">
           {{ error.message }}
-        </eamx-notification-box>
+        </vx-notification-box>
       } @else if (query.isSuccess()) {
-        <eamx-card>
-          <eamx-card-content>
+        <vx-card>
+          <vx-card-content>
             @for (security of securities(); track security.id) {
               <div class="flex items-center gap-3">
                 <div class="flex min-w-0 grow flex-col">
@@ -67,7 +67,7 @@ import {
                     <span class="font-medium">{{ security.ticker }}</span>
                     <span class="truncate">{{ security.name }}</span>
                   </span>
-                  <span class="eamx-text-muted-xs">
+                  <span class="vx-text-muted-xs">
                     {{ security.currency }}
                     @if (security.isin) {
                       · {{ security.isin }}
@@ -78,74 +78,70 @@ import {
                   </span>
                 </div>
                 @if (security.assetSubClass) {
-                  <eamx-tag>{{
+                  <vx-tag>{{
                     t('asset-sub-classes.' + security.assetSubClass)
-                  }}</eamx-tag>
+                  }}</vx-tag>
                 } @else if (security.assetClass) {
-                  <eamx-tag>{{
+                  <vx-tag>{{
                     t('asset-classes.' + security.assetClass)
-                  }}</eamx-tag>
+                  }}</vx-tag>
                 }
 
                 <button
-                  eamx-button
                   variant="none"
+                  vx-button
                   [attr.aria-label]="
                     t('security-actions', { ticker: security.ticker })
                   "
-                  [eamxMenuTrigger]="securityMenu"
+                  [vxMenuTrigger]="securityMenu"
                 >
-                  <eamx-icon>more_horiz</eamx-icon>
+                  <vx-icon>more_horiz</vx-icon>
                 </button>
-                <eamx-menu #securityMenu="ngMenu">
+                <vx-menu #securityMenu="ngMenu">
                   <ng-template ngMenuContent>
-                    <button
-                      eamxMenuItem
-                      value="edit"
-                      (click)="onEdit(security)"
-                    >
-                      <eamx-icon>edit</eamx-icon>
+                    <button value="edit" vxMenuItem (click)="onEdit(security)">
+                      <vx-icon>edit</vx-icon>
                       <span>{{ t('edit-security') }}</span>
                     </button>
                     <button
-                      eamxMenuItem
                       value="price"
+                      vxMenuItem
                       (click)="onUpdatePrice(security)"
                     >
-                      <eamx-icon>price_change</eamx-icon>
+                      <vx-icon>price_change</vx-icon>
                       <span>{{ t('update-price') }}</span>
                     </button>
                   </ng-template>
-                </eamx-menu>
+                </vx-menu>
               </div>
 
               @if (!$last) {
-                <eamx-divider />
+                <vx-divider />
               }
             } @empty {
-              <eamx-empty-state
+              <vx-empty-state
                 icon="candlestick_chart"
                 [text]="t('no-securities-description')"
                 [title]="t('no-securities')"
               >
                 <div class="flex gap-2" slot="actions">
-                  <button eamx-button (click)="onCreate()">
-                    <eamx-icon>add</eamx-icon>
+                  <button vx-button (click)="onCreate()">
+                    <vx-icon>add</vx-icon>
                     {{ t('add-security') }}
                   </button>
                 </div>
-              </eamx-empty-state>
+              </vx-empty-state>
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       } @else {
-        <eamx-card>
-          <eamx-card-content class="flex flex-col gap-3">
+        <vx-card>
+          <vx-card-content class="flex flex-col gap-3">
             @for (i of [1, 2, 3]; track i) {
-              <eamx-skeleton height="2.5rem" width="100%" />
+              <vx-skeleton height="2.5rem" width="100%" />
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       }
     </ng-container>
   `,

@@ -9,9 +9,9 @@ import { provideLoggerTesting } from '@eam-js/core/logging/testing';
 import { ErrorView } from './error-view';
 
 @Component({
-  selector: 'test-host-component',
+  selector: 'vx-test-host',
   imports: [ErrorView],
-  template: `<eamx-error-view />
+  template: `<vx-error-view />
 
     <button id="throw-error" (click)="addError()">Add Error</button> `,
 })

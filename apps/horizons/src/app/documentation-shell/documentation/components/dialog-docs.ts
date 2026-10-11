@@ -16,23 +16,23 @@ import { DemoComponents } from '../../../../components/demo-components';
   selector: 'cdk-dialog-overview-example-dialog',
   imports: [FormsModule, Button, DialogImports, Input],
   template: `
-    <h1 eamx-dialog-title icon="pets">Hi {{ data.name }}</h1>
+    <h1 icon="pets" vx-dialog-title>Hi {{ data.name }}</h1>
 
-    <div eamx-dialog-content>
+    <div vx-dialog-content>
       <label for="favorite-animal">What's your favorite animal?</label>
       <input
-        eamxInput
         id="favorite-animal"
         placeholder="Enter your name"
+        vxInput
         [(ngModel)]="data.animal"
       />
     </div>
 
-    <div align="end" eamx-dialog-actions>
-      <button eamxButton variant="outline" (click)="dialogRef.close()">
+    <div align="end" vx-dialog-actions>
+      <button variant="outline" vxButton (click)="dialogRef.close()">
         Cancel
       </button>
-      <button eamxButton (click)="dialogRef.close(data.animal)">OK</button>
+      <button vxButton (click)="dialogRef.close(data.animal)">OK</button>
     </div>
   `,
 })
@@ -47,8 +47,8 @@ export class CdkDialogOverviewExampleDialog {
     <demo-container>
       <demo-title>Dialog Component</demo-title>
       <demo-description>
-        The <code>eamx-dialog</code> component allows you to display modal
-        dialogs to the user. Dialogs consist of a title (with an optional
+        The <code>vx-dialog</code> component allows you to display modal dialogs
+        to the user. Dialogs consist of a title (with an optional
         <code>icon</code>), a scrollable content and an actions section; title
         and actions stay visible while the content scrolls.
       </demo-description>
@@ -57,10 +57,10 @@ export class CdkDialogOverviewExampleDialog {
         <ol>
           <li>
             <label for="dialog-user-name">What's your name?</label>
-            <input eamxInput id="dialog-user-name" [(ngModel)]="name" />
+            <input id="dialog-user-name" vxInput [(ngModel)]="name" />
           </li>
           <li>
-            <button eamxButton (click)="openDialog()">Pick one</button>
+            <button vxButton (click)="openDialog()">Pick one</button>
           </li>
           @if (animal) {
             <li>

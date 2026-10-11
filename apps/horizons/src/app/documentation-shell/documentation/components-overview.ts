@@ -25,23 +25,23 @@ import { componentRoutes } from '../routes';
     <div class="mx-auto max-w-6xl p-8">
       <div class="mb-8">
         <h1 class="mb-2 text-4xl font-bold">Components</h1>
-        <p class="eamx-text-muted-lg">
+        <p class="vx-text-muted-lg">
           Beautifully designed components built with Angular. Copy, paste, and
           customize to your needs.
         </p>
       </div>
 
       <div class="mb-4">
-        <eamx-form-field>
-          <label eamx-label for="component-search">Search components</label>
+        <vx-form-field>
+          <label for="component-search" vx-label>Search components</label>
           <input
-            eamx-input
             id="component-search"
             placeholder="Search components..."
             type="text"
+            vx-input
             [(ngModel)]="searchTerm"
           />
-        </eamx-form-field>
+        </vx-form-field>
       </div>
 
       <div class="mb-12">
@@ -49,9 +49,9 @@ import { componentRoutes } from '../routes';
           @for (component of components(); track component.path) {
             <component-card [component]="component" />
           } @empty {
-            <eamx-notification-box type="info">
+            <vx-notification-box type="info">
               No components found.
-            </eamx-notification-box>
+            </vx-notification-box>
           }
         </div>
       </div>

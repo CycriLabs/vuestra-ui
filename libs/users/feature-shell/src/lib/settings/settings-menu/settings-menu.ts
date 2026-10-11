@@ -9,39 +9,39 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   imports: [RouterLink, TranslocoDirective, Icon, ListImports],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.menu'">
-      <eamx-list>
-        <eamx-list-subheader [label]="t('general')" />
+      <vx-list>
+        <vx-list-subheader [label]="t('general')" />
 
-        <eamx-list-item>
-          <eamx-icon>person</eamx-icon>
+        <vx-list-item>
+          <vx-icon>person</vx-icon>
           <a [routerLink]="['public-profile']">
             {{ t('publicProfile') }}
           </a>
-        </eamx-list-item>
-        <eamx-list-item>
-          <eamx-icon>language</eamx-icon>
+        </vx-list-item>
+        <vx-list-item>
+          <vx-icon>language</vx-icon>
           <a [routerLink]="['preferences']">
             {{ t('preferences') }}
           </a>
-        </eamx-list-item>
-        <eamx-list-item>
-          <eamx-icon>style</eamx-icon>
+        </vx-list-item>
+        <vx-list-item>
+          <vx-icon>style</vx-icon>
           <a [routerLink]="['appearance']">
             {{ t('appearance') }}
           </a>
-        </eamx-list-item>
+        </vx-list-item>
 
-        <eamx-list-subheader [label]="t('access')" />
+        <vx-list-subheader [label]="t('access')" />
 
-        <eamx-list-item>
-          <eamx-icon>location_city</eamx-icon>
+        <vx-list-item>
+          <vx-icon>location_city</vx-icon>
           <a>{{ t('organizations') }}</a>
-        </eamx-list-item>
-        <eamx-list-item>
-          <eamx-icon>password</eamx-icon>
+        </vx-list-item>
+        <vx-list-item>
+          <vx-icon>password</vx-icon>
           <a>{{ t('password') }}</a>
-        </eamx-list-item>
-      </eamx-list>
+        </vx-list-item>
+      </vx-list>
     </ng-container>
   `,
 })

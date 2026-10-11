@@ -25,23 +25,23 @@ import { chartRoutes } from '../routes';
     <div class="mx-auto max-w-6xl p-8">
       <div class="mb-8">
         <h1 class="mb-2 text-4xl font-bold">Charts</h1>
-        <p class="eamx-text-muted-lg">
+        <p class="vx-text-muted-lg">
           Data visualization components built with Angular. Copy, paste, and
           customize to your needs.
         </p>
       </div>
 
       <div class="mb-4">
-        <eamx-form-field>
-          <label eamx-label for="chart-search">Search charts</label>
+        <vx-form-field>
+          <label for="chart-search" vx-label>Search charts</label>
           <input
-            eamx-input
             id="chart-search"
             placeholder="Search charts..."
             type="text"
+            vx-input
             [(ngModel)]="searchTerm"
           />
-        </eamx-form-field>
+        </vx-form-field>
       </div>
 
       <div>
@@ -50,9 +50,9 @@ import { chartRoutes } from '../routes';
           @for (chart of charts(); track chart.path) {
             <component-card [component]="chart" />
           } @empty {
-            <eamx-notification-box type="info">
+            <vx-notification-box type="info">
               No charts found.
-            </eamx-notification-box>
+            </vx-notification-box>
           }
         </div>
       </div>

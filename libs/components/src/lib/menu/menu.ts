@@ -28,14 +28,14 @@ import { MENU_CLASSES, MENU_POSITIONS, SUBMENU_POSITIONS } from './menu-utils';
  * Reference the menu with `#ref="ngMenu"` to connect it to a trigger.
  *
  * @example
- * <button eamx-button [eamxMenuTrigger]="actions">Actions</button>
- * <eamx-menu #actions="ngMenu" (itemSelected)="run($event)">
- *   <div eamxMenuItem value="edit">Edit</div>
- *   <div eamxMenuItem value="delete" variant="destructive">Delete</div>
- * </eamx-menu>
+ * <button vx-button [vxMenuTrigger]="actions">Actions</button>
+ * <vx-menu #actions="ngMenu" (itemSelected)="run($event)">
+ *   <div vxMenuItem value="edit">Edit</div>
+ *   <div vxMenuItem value="delete" variant="destructive">Delete</div>
+ * </vx-menu>
  */
 @Component({
-  selector: 'eamx-menu',
+  selector: 'vx-menu',
   template: '<ng-content />',
   hostDirectives: [
     {
@@ -108,7 +108,7 @@ export class UIMenu {
     // submenus are rendered as inline popovers inside their parent menu.
     const isSubmenu = this.menu.parent() instanceof MenuItem;
     this.overlayRef = this.overlay.create({
-      panelClass: 'eamx-menu-panel',
+      panelClass: 'vx-menu-panel',
       scrollStrategy: this.overlay.scrollStrategies.reposition(),
       usePopover: isSubmenu || undefined,
       positionStrategy: this.overlay
@@ -130,11 +130,11 @@ export class UIMenu {
 }
 
 /**
- * Opens an `eamx-menu` on click, Enter, Space or the arrow keys. Combine it
- * with `eamx-button` or any other focusable element.
+ * Opens an `vx-menu` on click, Enter, Space or the arrow keys. Combine it
+ * with `vx-button` or any other focusable element.
  */
 @Directive({
-  selector: '[eamxMenuTrigger]',
+  selector: '[vxMenuTrigger]',
   host: {
     // Disabled triggers stay focusable, so they only get `aria-disabled`.
     class: 'aria-disabled:pointer-events-none aria-disabled:opacity-50',
@@ -142,26 +142,26 @@ export class UIMenu {
   hostDirectives: [
     {
       directive: MenuTrigger,
-      inputs: ['menu: eamxMenuTrigger', 'disabled: eamxMenuTriggerDisabled'],
+      inputs: ['menu: vxMenuTrigger', 'disabled: vxMenuTriggerDisabled'],
     },
   ],
 })
 export class UIMenuTrigger {}
 
 /**
- * An entry of an `eamx-menu`. Set `submenu` to a nested `eamx-menu` to make
+ * An entry of an `vx-menu`. Set `submenu` to a nested `vx-menu` to make
  * it open that menu instead of being selectable.
  */
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
-  selector: '[eamxMenuItem]',
+  selector: '[vxMenuItem]',
   imports: [Icon],
   template: `
     <ng-content />
     @if (item.hasPopup()) {
-      <eamx-icon aria-hidden="true" class="text-on-muted ml-auto" size="s">
+      <vx-icon aria-hidden="true" class="text-on-muted ml-auto" size="s">
         chevron_right
-      </eamx-icon>
+      </vx-icon>
     }
   `,
   hostDirectives: [
@@ -208,7 +208,7 @@ function labelOf(element: HTMLElement): string {
   let label = '';
   while (walker.nextNode()) {
     const node = walker.currentNode;
-    if (!node.parentElement?.closest('eamx-icon')) {
+    if (!node.parentElement?.closest('vx-icon')) {
       label += node.textContent;
     }
   }
@@ -217,7 +217,7 @@ function labelOf(element: HTMLElement): string {
 
 /** A horizontal line between groups of menu items. */
 @Component({
-  selector: 'eamx-menu-separator',
+  selector: 'vx-menu-separator',
   template: '',
   host: {
     class: MENU_CLASSES.separator,
@@ -228,7 +228,7 @@ export class UIMenuSeparator {}
 
 /** A non-interactive heading above a group of menu items. */
 @Component({
-  selector: 'eamx-menu-label',
+  selector: 'vx-menu-label',
   template: '<ng-content />',
   host: {
     class: MENU_CLASSES.label,

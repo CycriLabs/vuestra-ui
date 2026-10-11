@@ -6,7 +6,7 @@ export type AvatarShape = 'square' | 'circle';
 export type AvatarSize = 's' | 'm' | 'l' | 'xl';
 
 @Component({
-  selector: 'eamx-avatar',
+  selector: 'vx-avatar',
   imports: [NgClass, NgStyle, Icon],
   template: `
     <div [ngClass]="containerClasses()" [ngStyle]="style()" [style]="styles()">
@@ -15,7 +15,7 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
           {{ displayLabel() }}
         </span>
       } @else if (icon()) {
-        <eamx-icon>{{ icon() }}</eamx-icon>
+        <vx-icon>{{ icon() }}</vx-icon>
       } @else if (image()) {
         <img [attr.alt]="ariaLabel()" [src]="image()" />
       }
@@ -69,7 +69,7 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
       }
     `,
   ],
-  host: { class: 'inline-block eamx-avatar' },
+  host: { class: 'inline-block vx-avatar' },
 })
 export class Avatar {
   readonly label = input<string | undefined>();

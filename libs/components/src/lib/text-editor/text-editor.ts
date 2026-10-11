@@ -22,7 +22,7 @@ export type TextEditorHtml = 'semantic' | 'editor';
 const EMPTY_HTML = ['<p></p>', '<p><br></p>', '<div></div>', '<div><br></div>'];
 
 @Component({
-  selector: 'eamx-text-editor',
+  selector: 'vx-text-editor',
   imports: [FormsModule, QuillEditorComponent],
   template: `
     <quill-editor
@@ -43,8 +43,8 @@ const EMPTY_HTML = ['<p></p>', '<p><br></p>', '<div></div>', '<div><br></div>'];
   encapsulation: ViewEncapsulation.None,
   providers: [{ provide: FormFieldControl, useExisting: TextEditor }],
   host: {
-    class: 'eamx-text-editor',
-    '[class.eamx-text-editor-invalid]': 'errorState()',
+    class: 'vx-text-editor',
+    '[class.vx-text-editor-invalid]': 'errorState()',
   },
 })
 export class TextEditor

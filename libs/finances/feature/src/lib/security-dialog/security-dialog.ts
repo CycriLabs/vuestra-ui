@@ -67,78 +67,78 @@ import {
       *transloco="let t; prefix: 'finances.sec-investments'"
       [formRoot]="form"
     >
-      <div eamx-dialog-title icon="candlestick_chart">
+      <div icon="candlestick_chart" vx-dialog-title>
         {{ t(entity ? 'edit-security' : 'create-security') }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
           <div class="grid grid-cols-[10rem_1fr] gap-x-3 gap-y-2">
-            <eamx-form-field>
-              <label eamxLabel for="security-ticker">{{ t('ticker') }}</label>
+            <vx-form-field>
+              <label for="security-ticker" vxLabel>{{ t('ticker') }}</label>
               <input
-                eamxInput
                 id="security-ticker"
                 type="text"
+                vxInput
                 [formField]="form.ticker"
               />
-            </eamx-form-field>
-            <eamx-form-field>
-              <label eamxLabel for="security-name">{{ t('name') }}</label>
+            </vx-form-field>
+            <vx-form-field>
+              <label for="security-name" vxLabel>{{ t('name') }}</label>
               <input
-                eamxInput
                 id="security-name"
                 type="text"
+                vxInput
                 [formField]="form.name"
               />
-            </eamx-form-field>
+            </vx-form-field>
           </div>
 
           <div class="grid grid-cols-3 gap-x-3 gap-y-2">
-            <eamx-form-field>
-              <label eamxLabel for="security-currency">
+            <vx-form-field>
+              <label for="security-currency" vxLabel>
                 {{ t('currency') }}
               </label>
               <currency-select
                 id="security-currency"
                 [formField]="form.currency"
               />
-            </eamx-form-field>
-            <eamx-form-field>
-              <label eamxLabel for="security-isin">ISIN</label>
+            </vx-form-field>
+            <vx-form-field>
+              <label for="security-isin" vxLabel>ISIN</label>
               <input
-                eamxInput
                 id="security-isin"
                 type="text"
+                vxInput
                 [formField]="form.isin"
               />
-            </eamx-form-field>
-            <eamx-form-field>
-              <label eamxLabel for="security-country">
+            </vx-form-field>
+            <vx-form-field>
+              <label for="security-country" vxLabel>
                 {{ t('country') }}
               </label>
               <input
-                eamxInput
                 id="security-country"
                 placeholder="DE"
                 type="text"
+                vxInput
                 [formField]="form.countryCode"
               />
-            </eamx-form-field>
+            </vx-form-field>
           </div>
 
           <div class="grid grid-cols-3 gap-x-3 gap-y-2">
-            <eamx-form-field>
-              <label eamxLabel for="security-asset-class">
+            <vx-form-field>
+              <label for="security-asset-class" vxLabel>
                 {{ t('asset-class') }}
               </label>
-              <eamx-select
+              <vx-select
                 bindLabel="name"
                 bindValue="id"
                 id="security-asset-class"
@@ -146,12 +146,12 @@ import {
                 [items]="assetClasses()"
                 [searchable]="false"
               />
-            </eamx-form-field>
-            <eamx-form-field>
-              <label eamxLabel for="security-asset-sub-class">
+            </vx-form-field>
+            <vx-form-field>
+              <label for="security-asset-sub-class" vxLabel>
                 {{ t('asset-sub-class') }}
               </label>
-              <eamx-select
+              <vx-select
                 bindLabel="name"
                 bindValue="id"
                 id="security-asset-sub-class"
@@ -159,41 +159,41 @@ import {
                 [items]="assetSubClasses()"
                 [searchable]="false"
               />
-            </eamx-form-field>
-            <eamx-form-field>
-              <label eamxLabel for="security-mic">{{ t('exchange') }}</label>
+            </vx-form-field>
+            <vx-form-field>
+              <label for="security-mic" vxLabel>{{ t('exchange') }}</label>
               <input
-                eamxInput
                 id="security-mic"
                 placeholder="XETR"
                 type="text"
+                vxInput
                 [formField]="form.exchangeOperatingMic"
               />
-            </eamx-form-field>
+            </vx-form-field>
           </div>
           @if (entity) {
-            <span class="eamx-text-muted-xs">{{ t('identity-hint') }}</span>
+            <span class="vx-text-muted-xs">{{ t('identity-hint') }}</span>
           }
         </div>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="form().submitting()"
           (click)="dialogRef.close(null)"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="form().submitting()"
           [loading]="form().submitting()"
         >
-          <eamx-icon>save</eamx-icon>
+          <vx-icon>save</vx-icon>
           {{ t('save') }}
         </button>
       </div>

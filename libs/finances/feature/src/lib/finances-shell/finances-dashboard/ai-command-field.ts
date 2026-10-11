@@ -40,8 +40,8 @@ type Status = 'idle' | 'loading' | 'ready' | 'error';
       <div class="relative inline-block w-full">
         <textarea
           class="resize-none pr-14 pb-14"
-          eamxTextarea
           rows="5"
+          vxTextarea
           [placeholder]="placeholder()"
           [value]="value()"
           (blur)="onBlur()"
@@ -52,8 +52,8 @@ type Status = 'idle' | 'loading' | 'ready' | 'error';
         </textarea>
         <button
           class="absolute right-2 bottom-2"
-          eamxButton
           type="button"
+          vxButton
           [attr.aria-label]="t('suggest')"
           [disabled]="isSubmitDisabled()"
           [title]="t('suggest')"
@@ -76,7 +76,7 @@ type Status = 'idle' | 'loading' | 'ready' | 'error';
       </div>
 
       @if (status() !== 'idle') {
-        <eamx-notification-box [type]="suggestionType()">
+        <vx-notification-box [type]="suggestionType()">
           @if (status() === 'loading') {
             {{ t('thinking') }}
           } @else if (status() === 'ready' && suggestion()) {
@@ -87,10 +87,10 @@ type Status = 'idle' | 'loading' | 'ready' | 'error';
 
           @if (status() === 'ready' && suggestion()) {
             <div class="text-right">
-              <button eamxButton (click)="accept()">{{ t('accept') }}</button>
+              <button vxButton (click)="accept()">{{ t('accept') }}</button>
             </div>
           }
-        </eamx-notification-box>
+        </vx-notification-box>
       }
     </ng-container>
   `,

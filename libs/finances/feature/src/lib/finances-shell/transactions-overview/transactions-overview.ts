@@ -47,27 +47,27 @@ import { TransactionsStore } from './transactions.store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button disabled eamx-button variant="outline">
-          <eamx-icon>more_horiz</eamx-icon>
+      <vx-heading-actions-portal id="finances-shell-actions__portal">
+        <button disabled variant="outline" vx-button>
+          <vx-icon>more_horiz</vx-icon>
         </button>
-        <button disabled eamx-button variant="outline">
-          <eamx-icon>add</eamx-icon> {{ t('sec-transactions.import') }}
+        <button disabled variant="outline" vx-button>
+          <vx-icon>add</vx-icon> {{ t('sec-transactions.import') }}
         </button>
-        <button eamx-button (click)="addTransaction()">
-          <eamx-icon>add</eamx-icon> {{ t('sec-transactions.add-transaction') }}
+        <button vx-button (click)="addTransaction()">
+          <vx-icon>add</vx-icon> {{ t('sec-transactions.add-transaction') }}
         </button>
-        <button eamx-button (click)="addTransfer()">
-          <eamx-icon>swap_horiz</eamx-icon>
+        <button vx-button (click)="addTransfer()">
+          <vx-icon>swap_horiz</vx-icon>
           {{ t('sec-transactions.add-transfer') }}
         </button>
-        <button eamx-button (click)="addReceipt()">
-          <eamx-icon>add</eamx-icon> {{ t('sec-transactions.add-receipt') }}
+        <button vx-button (click)="addReceipt()">
+          <vx-icon>add</vx-icon> {{ t('sec-transactions.add-receipt') }}
         </button>
-        <button eamx-button (click)="refresh()">
-          <eamx-icon>refresh</eamx-icon>
+        <button vx-button (click)="refresh()">
+          <vx-icon>refresh</vx-icon>
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       <transaction-stats
         class="mb-4 block"
@@ -76,12 +76,12 @@ import { TransactionsStore } from './transactions.store';
         [totalCount]="totalCount()"
       />
 
-      <eamx-card>
-        <eamx-card-content class="flex flex-col gap-4">
+      <vx-card>
+        <vx-card-content class="flex flex-col gap-4">
           @if (transactionsError()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ transactionsError() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           } @else {
             <transactions-filter-bar
               [activeDescendant]="list.activeId()"
@@ -102,12 +102,12 @@ import { TransactionsStore } from './transactions.store';
               (selectTransaction)="selectTransaction($event)"
             />
           }
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
 
       @defer (on immediate) {
-        <eamx-side-panel position="right" [opened]="selectedTransaction()">
-          <ng-template headless>
+        <vx-side-panel position="right" [opened]="selectedTransaction()">
+          <ng-template vxHeadless>
             <transaction-details
               class="block"
               [accounts]="accounts()"
@@ -115,7 +115,7 @@ import { TransactionsStore } from './transactions.store';
               (closePanel)="deselectTransaction()"
             />
           </ng-template>
-        </eamx-side-panel>
+        </vx-side-panel>
       }
     </ng-container>
   `,

@@ -11,18 +11,18 @@ import { Button } from '../button';
 import { Icon } from '../icon';
 
 @Component({
-  selector: 'eamx-error-container',
+  selector: 'vx-error-container',
   imports: [TranslocoDatePipe, Button, Icon],
   template: `
     @if (errors().length) {
       <div class="flex items-center gap-3">
         <button
           data-testid="previous-error-button"
-          eamx-button
+          vx-button
           [disabled]="index() === 0"
           (click)="previous()"
         >
-          <eamx-icon>navigate_before</eamx-icon>
+          <vx-icon>navigate_before</vx-icon>
         </button>
 
         <span data-testid="error-count-display">
@@ -31,11 +31,11 @@ import { Icon } from '../icon';
 
         <button
           data-testid="next-error-button"
-          eamx-button
+          vx-button
           [disabled]="index() === errors().length - 1"
           (click)="next()"
         >
-          <eamx-icon>navigate_next</eamx-icon>
+          <vx-icon>navigate_next</vx-icon>
         </button>
 
         <span>
@@ -47,12 +47,12 @@ import { Icon } from '../icon';
         </span>
       </div>
 
-      <p class="eamx-text-bold">{{ error().message }}</p>
+      <p class="vx-text-bold">{{ error().message }}</p>
 
       <!-- prettier-ignore -->
       <pre class="bg-black text-white text-surface-200 p-4 rounded-md overflow-x-auto text-sm">{{ error().error.stack }}</pre>
 
-      <button class="self-start" eamx-button (click)="onClearAll()">
+      <button class="self-start" vx-button (click)="onClearAll()">
         Clear All
       </button>
     } @else {

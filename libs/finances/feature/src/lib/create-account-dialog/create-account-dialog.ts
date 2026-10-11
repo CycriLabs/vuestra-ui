@@ -73,7 +73,7 @@ export interface CreateAccountDialogData {
   ],
   template: `
     <form *transloco="let t; prefix: 'finances'" [formRoot]="form">
-      <div eamx-dialog-title [icon]="mode() === 'CREATE' ? 'add_card' : 'edit'">
+      <div vx-dialog-title [icon]="mode() === 'CREATE' ? 'add_card' : 'edit'">
         {{
           t(
             mode() === 'CREATE'
@@ -83,16 +83,16 @@ export interface CreateAccountDialogData {
         }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
           <div class="flex flex-col gap-1.5">
-            <span eamxLabel id="account-type-label">
+            <span id="account-type-label" vxLabel>
               {{ t('sec-accounts.type') }}
             </span>
             <account-type-picker
@@ -100,63 +100,61 @@ export interface CreateAccountDialogData {
               [formField]="form.type"
             />
             @if (mode() === 'UPDATE') {
-              <span class="eamx-text-muted-xs">{{
+              <span class="vx-text-muted-xs">{{
                 t('sec-accounts.type-immutable')
               }}</span>
             }
           </div>
 
-          <eamx-form-field>
-            <label eamxLabel for="name">{{ t('sec-accounts.name') }}</label>
-            <input eamxInput id="name" type="text" [formField]="form.name" />
-            <eamx-hint>{{ t('sec-accounts.name-hint') }}</eamx-hint>
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="name" vxLabel>{{ t('sec-accounts.name') }}</label>
+            <input id="name" type="text" vxInput [formField]="form.name" />
+            <vx-hint>{{ t('sec-accounts.name-hint') }}</vx-hint>
+          </vx-form-field>
 
-          <eamx-form-field>
-            <label eamxLabel for="description">
+          <vx-form-field>
+            <label for="description" vxLabel>
               {{ t('sec-accounts.description') }}
             </label>
             <input
-              eamxInput
               id="description"
               type="text"
+              vxInput
               [formField]="form.description"
             />
-            <eamx-hint>{{ t('sec-accounts.description-hint') }}</eamx-hint>
-          </eamx-form-field>
+            <vx-hint>{{ t('sec-accounts.description-hint') }}</vx-hint>
+          </vx-form-field>
 
           <div class="grid grid-cols-2 gap-x-3 gap-y-2">
-            <eamx-form-field>
-              <label eamxLabel for="currency">
+            <vx-form-field>
+              <label for="currency" vxLabel>
                 {{ t('sec-accounts.currency') }}
               </label>
               <currency-select id="currency" [formField]="form.currency" />
-              <eamx-hint>{{ t('sec-accounts.currency-hint') }}</eamx-hint>
-            </eamx-form-field>
+              <vx-hint>{{ t('sec-accounts.currency-hint') }}</vx-hint>
+            </vx-form-field>
 
             @if (mode() === 'CREATE') {
-              <eamx-form-field>
-                <label eamxLabel for="initial-balance">
+              <vx-form-field>
+                <label for="initial-balance" vxLabel>
                   {{ t('sec-accounts.opening-balance') }}
                 </label>
                 <input
-                  eamxInput
                   id="initial-balance"
                   step=".01"
                   type="number"
+                  vxInput
                   [formField]="form.initialBalance"
                 />
-                <eamx-hint>{{
-                  t('sec-accounts.opening-balance-hint')
-                }}</eamx-hint>
-              </eamx-form-field>
+                <vx-hint>{{ t('sec-accounts.opening-balance-hint') }}</vx-hint>
+              </vx-form-field>
             }
 
-            <eamx-form-field>
-              <label eamxLabel for="institution">
+            <vx-form-field>
+              <label for="institution" vxLabel>
                 {{ t('sec-accounts.institution') }}
               </label>
-              <eamx-collection-select
+              <vx-collection-select
                 bindLabel="name"
                 filterProperty="name"
                 id="institution"
@@ -165,43 +163,43 @@ export interface CreateAccountDialogData {
                 [formField]="form.institution"
                 [placeholder]="t('sec-accounts.institution')"
               />
-            </eamx-form-field>
+            </vx-form-field>
 
-            <eamx-form-field>
-              <label eamxLabel for="subtype">
+            <vx-form-field>
+              <label for="subtype" vxLabel>
                 {{ t('sec-accounts.subtype') }}
               </label>
               <input
-                eamxInput
                 id="subtype"
                 type="text"
+                vxInput
                 [formField]="form.subtype"
               />
-              <eamx-hint>{{ t('sec-accounts.subtype-hint') }}</eamx-hint>
-            </eamx-form-field>
+              <vx-hint>{{ t('sec-accounts.subtype-hint') }}</vx-hint>
+            </vx-form-field>
           </div>
 
           <account-details-fields [form]="form" />
         </div>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="loading()"
           (click)="onCancel()"
         >
           {{ t('sec-accounts.cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="loading()"
           [loading]="loading()"
         >
-          <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </eamx-icon>
+          <vx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </vx-icon>
           {{
             t(
               mode() === 'CREATE'

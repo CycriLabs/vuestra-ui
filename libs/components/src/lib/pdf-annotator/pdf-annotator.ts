@@ -47,7 +47,7 @@ export type PdfAnnotatorState = 'empty' | 'loading' | 'ready' | 'error';
  * notes. Annotations are stored per page in PDF points.
  */
 @Component({
-  selector: 'pdf-annotator',
+  selector: 'vx-pdf-annotator',
   imports: [TranslocoDirective, Button, Icon, Tooltip, PdfPage, PdfThumbnails],
   templateUrl: './pdf-annotator.html',
   host: {
@@ -258,7 +258,7 @@ export class PdfAnnotator {
     }
     const target = event.target as Element | null;
     const pageNumber = Number(
-      target?.closest<HTMLElement>('pdf-page')?.dataset['page'] ?? 0
+      target?.closest<HTMLElement>('vx-pdf-page')?.dataset['page'] ?? 0
     );
     for (const page of this.pages()) {
       if (page.pageNumber() === pageNumber) {

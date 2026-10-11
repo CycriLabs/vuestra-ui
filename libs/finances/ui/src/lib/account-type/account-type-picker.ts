@@ -32,7 +32,7 @@ const GROUPS = AccountClassifications.map(classification => ({
     >
       @for (group of groups; track group.classification) {
         <div class="flex flex-col gap-1.5">
-          <span class="eamx-text-muted-xs uppercase">
+          <span class="vx-text-muted-xs uppercase">
             {{ t('account-classifications.' + group.classification) }}
           </span>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -45,12 +45,10 @@ const GROUPS = AccountClassifications.map(classification => ({
                 [disabled]="disabled() && value() !== option.type"
                 (click)="select(option.type)"
               >
-                <eamx-icon
-                  class="text-on-muted group-aria-checked:text-primary"
-                >
+                <vx-icon class="text-on-muted group-aria-checked:text-primary">
                   {{ option.icon }}
-                </eamx-icon>
-                <span class="eamx-text-sm truncate">
+                </vx-icon>
+                <span class="vx-text-sm truncate">
                   {{ t('account-types.' + option.type) }}
                 </span>
               </button>

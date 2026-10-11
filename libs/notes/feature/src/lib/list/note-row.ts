@@ -33,9 +33,9 @@ import { parseDate, relativeTime, typeIcon } from '../model/note-meta';
         [routerLink]="['/notes/n', note().id]"
         (dragstart)="onDragStart($event)"
       >
-        <eamx-icon class="text-on-muted mt-0.5 shrink-0" size="s">{{
+        <vx-icon class="text-on-muted mt-0.5 shrink-0" size="s">{{
           icon()
-        }}</eamx-icon>
+        }}</vx-icon>
         <span class="flex min-w-0 grow flex-col gap-0.5">
           <span class="flex items-center gap-2">
             <span class="truncate font-medium">
@@ -52,12 +52,12 @@ import { parseDate, relativeTime, typeIcon } from '../model/note-meta';
               }
             </span>
             @if (note().pinned) {
-              <eamx-icon class="text-on-muted" size="xs">keep</eamx-icon>
+              <vx-icon class="text-on-muted" size="xs">keep</vx-icon>
             }
             @if (expires(); as expires) {
-              <eamx-tag class="shrink-0" prependIcon="timer" variant="warning">
+              <vx-tag class="shrink-0" prependIcon="timer" variant="warning">
                 {{ expires }}
-              </eamx-tag>
+              </vx-tag>
             }
           </span>
           @if (!compact() && excerpt().length) {
@@ -90,7 +90,7 @@ import { parseDate, relativeTime, typeIcon } from '../model/note-meta';
             </span>
           }
         </span>
-        <span class="eamx-text-muted-xs shrink-0 pt-0.5">{{ updated() }}</span>
+        <span class="vx-text-muted-xs shrink-0 pt-0.5">{{ updated() }}</span>
       </a>
     </ng-container>
   `,

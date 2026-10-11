@@ -35,7 +35,7 @@ interface ActiveStroke {
  * eraser) is active; otherwise events pass through to the content below.
  */
 @Component({
-  selector: 'ink-surface',
+  selector: 'vx-ink-surface',
   template: `
     <canvas #base class="pointer-events-none absolute inset-0"></canvas>
     <canvas #live class="pointer-events-none absolute inset-0"></canvas>

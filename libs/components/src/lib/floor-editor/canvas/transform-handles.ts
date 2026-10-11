@@ -30,7 +30,8 @@ interface HandleVm {
  * Gestures are run by the canvas.
  */
 @Component({
-  selector: 'g[eamxFloorTransformHandles]',
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'g[vxFloorTransformHandles]',
   template: `
     @if (rotatable()) {
       <svg:line
@@ -77,12 +78,12 @@ interface HandleVm {
   `,
   styles: `
     .stem {
-      stroke: var(--eamx-primary, #0369a1);
+      stroke: var(--vx-primary, #0369a1);
       pointer-events: none;
     }
     .handle {
-      fill: var(--eamx-background, #fff);
-      stroke: var(--eamx-primary, #0369a1);
+      fill: var(--vx-background, #fff);
+      stroke: var(--vx-primary, #0369a1);
       pointer-events: none;
     }
     .hit {

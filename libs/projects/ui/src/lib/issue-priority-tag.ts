@@ -13,7 +13,7 @@ const TAG_VARIANT_MAP: Record<IssuePriority, TagVariant> = {
 @Component({
   selector: 'issue-priority-tag',
   imports: [Tag],
-  template: ` <eamx-tag [variant]="type()">{{ label() }}</eamx-tag>`,
+  template: ` <vx-tag [variant]="type()">{{ label() }}</vx-tag>`,
 })
 export class IssuePriorityTag {
   readonly priority = input.required<IssuePriority>();

@@ -4,7 +4,7 @@ import { FeatureShellContainer } from '@eam-js/components/feature-shell-containe
 @Component({
   selector: 'persons-shell',
   imports: [FeatureShellContainer],
-  template: ` <eamx-feature-shell-container
+  template: ` <vx-feature-shell-container
     actionsId="persons-shell-actions__portal"
     fallbackTitle="persons.label"
     [hasSidebar]="false"

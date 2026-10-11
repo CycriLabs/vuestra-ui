@@ -11,7 +11,7 @@ import { AccountTypeIcons } from './account-type-icons';
   selector: 'account-avatar',
   imports: [Avatar],
   template: `
-    <eamx-avatar
+    <vx-avatar
       shape="circle"
       [ariaLabel]="account().institution?.name"
       [color]="color()"

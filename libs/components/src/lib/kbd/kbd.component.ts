@@ -2,7 +2,7 @@ import { NgClass } from '@angular/common';
 import { Component, input } from '@angular/core';
 
 @Component({
-  selector: 'eamx-kbd',
+  selector: 'vx-kbd',
   imports: [NgClass],
   template: '<kbd [ngClass]="size()"><ng-content/></kbd>',
   styles: [

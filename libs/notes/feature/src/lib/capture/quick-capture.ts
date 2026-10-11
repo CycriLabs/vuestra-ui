@@ -9,13 +9,13 @@ import { CaptureBox } from './capture-box';
   imports: [TranslocoDirective, DialogImports, CaptureBox],
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp.capture'">
-      <h2 eamx-dialog-title icon="bolt">{{ t('title') }}</h2>
-      <div eamx-dialog-content>
+      <h2 icon="bolt" vx-dialog-title>{{ t('title') }}</h2>
+      <div vx-dialog-content>
         <capture-box
           (cancelled)="dialogRef.close()"
           (captured)="dialogRef.close()"
         />
-        <p class="eamx-text-muted-xs pt-2">{{ t('dialog-hint') }}</p>
+        <p class="vx-text-muted-xs pt-2">{{ t('dialog-hint') }}</p>
       </div>
     </ng-container>
   `,

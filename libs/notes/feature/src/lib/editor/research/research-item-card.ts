@@ -24,7 +24,7 @@ export const RESEARCH_ICONS: Record<ResearchItemKind, string> = {
         <span
           class="bg-muted text-on-muted flex size-8 shrink-0 items-center justify-center rounded-lg"
         >
-          <eamx-icon size="s">{{ icon() }}</eamx-icon>
+          <vx-icon size="s">{{ icon() }}</vx-icon>
         </span>
         <div class="flex min-w-0 grow flex-col gap-1.5">
           <input
@@ -52,7 +52,7 @@ export const RESEARCH_ICONS: Record<ResearchItemKind, string> = {
                   [attr.aria-label]="t('open-link')"
                   [href]="item().url"
                 >
-                  <eamx-icon size="s">open_in_new</eamx-icon>
+                  <vx-icon size="s">open_in_new</vx-icon>
                 </a>
               }
             </div>
@@ -77,14 +77,14 @@ export const RESEARCH_ICONS: Record<ResearchItemKind, string> = {
           @if (item().noteLink) {
             <a
               class="self-start"
-              eamxButton
               size="sm"
               variant="outline"
+              vxButton
               [routerLink]="['/notes/n', item().noteLink]"
             >
-              <eamx-icon size="s">{{
+              <vx-icon size="s">{{
                 item().kind === 'file' ? 'edit_document' : 'arrow_forward'
-              }}</eamx-icon>
+              }}</vx-icon>
               {{ t(item().kind === 'file' ? 'open-pdf' : 'open-note') }}
             </a>
           }
@@ -117,40 +117,40 @@ export const RESEARCH_ICONS: Record<ResearchItemKind, string> = {
           class="flex shrink-0 flex-col opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100"
         >
           <button
-            eamxButton
             size="icon-xs"
             variant="none"
+            vxButton
             [attr.aria-label]="t('move-up')"
             (click)="move.emit(-1)"
           >
-            <eamx-icon size="s">arrow_upward</eamx-icon>
+            <vx-icon size="s">arrow_upward</vx-icon>
           </button>
           <button
-            eamxButton
             size="icon-xs"
             variant="none"
+            vxButton
             [attr.aria-label]="t('move-down')"
             (click)="move.emit(1)"
           >
-            <eamx-icon size="s">arrow_downward</eamx-icon>
+            <vx-icon size="s">arrow_downward</vx-icon>
           </button>
           <button
-            eamxButton
             size="icon-xs"
             variant="none"
+            vxButton
             [attr.aria-label]="t('copy-citation')"
             (click)="copyCitation()"
           >
-            <eamx-icon size="s">content_copy</eamx-icon>
+            <vx-icon size="s">content_copy</vx-icon>
           </button>
           <button
-            eamxButton
             size="icon-xs"
             variant="none"
+            vxButton
             [attr.aria-label]="t('delete')"
             (click)="removed.emit()"
           >
-            <eamx-icon size="s">delete</eamx-icon>
+            <vx-icon size="s">delete</vx-icon>
           </button>
         </div>
       </div>

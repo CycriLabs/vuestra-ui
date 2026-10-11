@@ -2,52 +2,52 @@
   <div aria-label="Tools" class="tool-group" role="group">
     @for (t of tools; track t.id) {
     <button
-      eamxButton
       size="icon-s"
       type="button"
+      vxButton
       [attr.aria-label]="t.label"
       [attr.aria-pressed]="store.tool() === t.id"
-      [eamxTooltip]="t.label"
       [variant]="store.tool() === t.id ? 'default' : 'outline'"
+      [vxTooltip]="t.label"
       (click)="setTool(t.id)"
     >
-      <eamx-icon size="s">{{ t.icon }}</eamx-icon>
+      <vx-icon size="s">{{ t.icon }}</vx-icon>
     </button>
     }
   </div>
 
   <div class="add-wrap" (clickOutside)="closeAddMenu()">
     <button
-      eamxButton
       size="sm"
       type="button"
       variant="outline"
+      vxButton
       (click)="toggleAddMenu()"
     >
-      <eamx-icon size="s">add</eamx-icon>
+      <vx-icon size="s">add</vx-icon>
       Add
     </button>
     @if (addMenuOpen()) {
     <div class="add-menu">
       <div class="add-actions">
         <button
-          eamxButton
           size="sm"
           type="button"
           variant="none"
+          vxButton
           (click)="addMarker()"
         >
-          <eamx-icon size="s">place</eamx-icon>
+          <vx-icon size="s">place</vx-icon>
           Marker
         </button>
         <button
-          eamxButton
           size="sm"
           type="button"
           variant="none"
+          vxButton
           (click)="addText()"
         >
-          <eamx-icon size="s">text_fields</eamx-icon>
+          <vx-icon size="s">text_fields</vx-icon>
           Text
         </button>
       </div>
@@ -57,11 +57,11 @@
           class="furn-btn"
           type="button"
           [attr.aria-label]="p.label"
-          [eamxTooltip]="p.label"
+          [vxTooltip]="p.label"
           (click)="addFurniture(p.type)"
         >
           <svg preserveAspectRatio="xMidYMid meet" [attr.viewBox]="p.viewBox">
-            <svg:g eamxFloorFurniture [furniture]="p.furniture" />
+            <svg:g vxFloorFurniture [furniture]="p.furniture" />
           </svg>
         </button>
         }
@@ -75,33 +75,33 @@
   <div aria-label="History" class="tool-group" role="group">
     <button
       aria-label="Undo"
-      eamxButton
-      eamxTooltip="Undo (Ctrl+Z)"
       size="icon-s"
       type="button"
       variant="outline"
+      vxButton
+      vxTooltip="Undo (Ctrl+Z)"
       [disabled]="!store.canUndo()"
       (click)="store.undo()"
     >
-      <eamx-icon size="s">undo</eamx-icon>
+      <vx-icon size="s">undo</vx-icon>
     </button>
     <button
       aria-label="Redo"
-      eamxButton
-      eamxTooltip="Redo (Ctrl+Shift+Z)"
       size="icon-s"
       type="button"
       variant="outline"
+      vxButton
+      vxTooltip="Redo (Ctrl+Shift+Z)"
       [disabled]="!store.canRedo()"
       (click)="store.redo()"
     >
-      <eamx-icon size="s">redo</eamx-icon>
+      <vx-icon size="s">redo</vx-icon>
     </button>
   </div>
 
   <div class="floor-group">
-    <eamx-icon size="s">stacks</eamx-icon>
-    <eamx-select
+    <vx-icon size="s">stacks</vx-icon>
+    <vx-select
       ariaLabel="Floor"
       bindLabel="name"
       bindValue="id"
@@ -114,14 +114,14 @@
     />
     <button
       aria-label="Add floor"
-      eamxButton
-      eamxTooltip="Add floor"
       size="icon-s"
       type="button"
       variant="outline"
+      vxButton
+      vxTooltip="Add floor"
       (click)="store.addFloor()"
     >
-      <eamx-icon size="s">add</eamx-icon>
+      <vx-icon size="s">add</vx-icon>
     </button>
   </div>
 </div>
