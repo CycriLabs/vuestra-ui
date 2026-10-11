@@ -156,6 +156,20 @@ import { TransactionTags } from './transaction-tags';
               </eamx-form-field>
 
               <eamx-form-field class="w-full">
+                <label eamxLabel for="merchant">
+                  {{ t('sec-transactions.merchant') }}
+                </label>
+                <input
+                  disabled
+                  eamxInput
+                  id="merchant"
+                  type="text"
+                  [placeholder]="t('sec-transactions.no-merchant')"
+                  [value]="transaction().merchant?.name ?? ''"
+                />
+              </eamx-form-field>
+
+              <eamx-form-field class="w-full">
                 <label eamxLabel for="description">
                   {{ t('sec-transactions.description') }}
                 </label>
