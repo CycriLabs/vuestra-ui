@@ -8,6 +8,16 @@
   "reports": "Berichte",
   "settings": "Einstellungen",
   "portfolio": "Portfolio",
+  "sec-dashboard": {
+    "refresh": "Aktualisieren",
+    "this-month": "Dieser Monat",
+    "view-report": "Zum Bericht",
+    "view-budget": "Zum Budget",
+    "no-budget": "Noch keine Ausgaben",
+    "no-budget-description": "Planen Sie ein Budget, um Ihre Ausgaben damit zu vergleichen.",
+    "recent-transactions": "Letzte Transaktionen",
+    "view-transactions": "Alle Transaktionen"
+  },
   "sec-accounts": {
     "add-account": "Konto hinzufügen",
     "balance": "Kontostand",

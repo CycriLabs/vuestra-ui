@@ -83,18 +83,20 @@ import { TransactionListSkeleton } from './transaction-list-skeleton';
         }
       }
 
-      <vx-paginator
-        align="end"
-        class="mt-2"
-        [currentPage]="pageIndex()"
-        [pageSize]="pageSize()"
-        [showFirstLastButtons]="true"
-        [showPageInfo]="true"
-        [showPageNumbers]="true"
-        [showPageSizeSelector]="true"
-        [totalItems]="total()"
-        (page)="onPage($event)"
-      />
+      @if (paginated()) {
+        <vx-paginator
+          align="end"
+          class="mt-2"
+          [currentPage]="pageIndex()"
+          [pageSize]="pageSize()"
+          [showFirstLastButtons]="true"
+          [showPageInfo]="true"
+          [showPageNumbers]="true"
+          [showPageSizeSelector]="true"
+          [totalItems]="total()"
+          (page)="onPage($event)"
+        />
+      }
     </ng-container>
   `,
   host: {
@@ -107,6 +109,8 @@ export class TransactionList {
   readonly pageSize = input.required<number>();
   readonly pageIndex = input.required<number>();
   readonly loading = input(false, { transform: booleanAttribute });
+  /** Without pagination, e.g. for a preview of the latest transactions. */
+  readonly paginated = input(true, { transform: booleanAttribute });
   readonly selectedId = input<string | null | undefined>();
   /** Categories to pick from; without them the categories are read-only. */
   readonly categories = input<CategoryDto[]>();

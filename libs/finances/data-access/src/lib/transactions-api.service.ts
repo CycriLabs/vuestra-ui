@@ -26,6 +26,8 @@ export const TRANSACTIONS_KEYS = {
     pageSize,
     pageIndex,
   ],
+  /** The latest transactions, regardless of their date. */
+  recent: (top: number) => [...TRANSACTIONS_KEYS.all(), 'recent', top],
 };
 
 @Service()
