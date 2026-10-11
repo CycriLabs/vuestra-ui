@@ -130,6 +130,7 @@ import { AccountDetailsStore } from './account-details.store';
             [loading]="transactionsLoading()"
             [pageIndex]="pageIndex()"
             [pageSize]="pageSize()"
+            [selectedId]="selectedTransaction()?.id"
             [total]="totalCount()"
             [transactions]="transactions()"
             (addTransaction)="addTransaction()"

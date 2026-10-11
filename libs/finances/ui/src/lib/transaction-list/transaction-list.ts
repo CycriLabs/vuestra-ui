@@ -1,4 +1,17 @@
-import { booleanAttribute, Component, input, output } from '@angular/core';
+import { _IdGenerator, ActiveDescendantKeyManager } from '@angular/cdk/a11y';
+import {
+  booleanAttribute,
+  Component,
+  effect,
+  inject,
+  Injector,
+  input,
+  output,
+  signal,
+  untracked,
+  viewChildren,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { Icon } from '@eam-js/components/icon';
@@ -8,6 +21,10 @@ import { TransactionDto } from '@eam-js/finances/api';
 import { TransactionListItem } from './transaction-list-item';
 import { TransactionListSkeleton } from './transaction-list-skeleton';
 
+/**
+ * Transactions as a listbox: Tab focuses the list, arrow keys, Home/End and
+ * typing move the highlight, Enter/Space select the highlighted row.
+ */
 @Component({
   selector: 'transaction-list',
   imports: [
@@ -24,12 +41,27 @@ import { TransactionListSkeleton } from './transaction-list-skeleton';
       @if (loading()) {
         <transaction-list-skeleton />
       } @else {
-        @for (transaction of transactions(); track transaction.id) {
-          <transaction-list-item
-            [transaction]="transaction"
-            (selectTransaction)="onSelectTransaction($event)"
-          />
-        } @empty {
+        @if (transactions().length) {
+          <div
+            class="focus-visible:outline-ring flex flex-col gap-0.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
+            role="listbox"
+            tabindex="0"
+            [attr.aria-activedescendant]="activeId()"
+            [attr.aria-label]="t('sec-transactions.list-label')"
+            [id]="listboxId"
+            (blur)="onBlur()"
+            (focus)="onFocus()"
+            (keydown)="handleKeydown($event)"
+          >
+            @for (transaction of transactions(); track transaction.id) {
+              <transaction-list-item
+                [selected]="transaction.id === selectedId()"
+                [transaction]="transaction"
+                (selectTransaction)="onSelectTransaction($event)"
+              />
+            }
+          </div>
+        } @else {
           <eamx-empty-state
             icon="wallet"
             [text]="t('sec-transactions.no-transactions-description')"
@@ -47,6 +79,7 @@ import { TransactionListSkeleton } from './transaction-list-skeleton';
 
       <eamx-paginator
         align="end"
+        class="mt-2"
         [currentPage]="pageIndex()"
         [pageSize]="pageSize()"
         [showFirstLastButtons]="true"
@@ -58,6 +91,9 @@ import { TransactionListSkeleton } from './transaction-list-skeleton';
       />
     </ng-container>
   `,
+  host: {
+    class: 'block',
+  },
 })
 export class TransactionList {
   readonly transactions = input.required<TransactionDto[]>();
@@ -65,16 +101,76 @@ export class TransactionList {
   readonly pageSize = input.required<number>();
   readonly pageIndex = input.required<number>();
   readonly loading = input(false, { transform: booleanAttribute });
+  readonly selectedId = input<string | null | undefined>();
 
   readonly addTransaction = output<void>();
   readonly selectTransaction = output<TransactionDto>();
   readonly page = output<PageEvent>();
+
+  /** For `aria-controls` of a search field driving the list. */
+  readonly listboxId = inject(_IdGenerator).getId('transaction-list-');
+
+  private readonly rows = viewChildren(TransactionListItem);
+  private readonly keyManager = new ActiveDescendantKeyManager(
+    this.rows,
+    inject(Injector)
+  )
+    .withVerticalOrientation()
+    .withHomeAndEnd()
+    .withTypeAhead();
+
+  /** The highlighted row, for `aria-activedescendant`. */
+  readonly activeId = signal<string | null>(null);
+
+  constructor() {
+    this.keyManager.change.pipe(takeUntilDestroyed()).subscribe(() => {
+      const row = this.keyManager.activeItem;
+      this.activeId.set(row ? row.id : null);
+      row?.scrollIntoView();
+    });
+    // a new page starts without a highlighted row
+    effect(() => {
+      this.transactions();
+      untracked(() => this.clearActive());
+    });
+  }
+
+  /**
+   * Arrow keys, Home/End and typing move the highlight, Enter/Space select
+   * the highlighted row. Public so a search field can keep the focus while
+   * driving the list.
+   */
+  handleKeydown(event: KeyboardEvent) {
+    const row = this.keyManager.activeItem;
+    if ((event.key === 'Enter' || event.key === ' ') && row) {
+      event.preventDefault();
+      row.onSelectTransaction();
+    } else {
+      this.keyManager.onKeydown(event);
+    }
+  }
+
+  protected onFocus() {
+    if (!this.keyManager.activeItem) {
+      this.keyManager.setFirstItemActive();
+    }
+  }
+
+  protected onBlur() {
+    this.clearActive();
+  }
+
+  private clearActive() {
+    this.keyManager.setActiveItem(-1);
+    this.activeId.set(null);
+  }
 
   onAddTransaction() {
     this.addTransaction.emit();
   }
 
   onSelectTransaction(transaction: TransactionDto) {
+    this.keyManager.setActiveItem(this.transactions().indexOf(transaction));
     this.selectTransaction.emit(transaction);
   }
 
