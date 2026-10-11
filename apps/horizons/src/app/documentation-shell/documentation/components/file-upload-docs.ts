@@ -29,7 +29,7 @@ import { DemoComponents } from '../../../../components/demo-components';
 
       <demo-section id="accept" title="Accept">
         <vx-file-upload
-          [accept]="'.jpg,.png'"
+          accept=".jpg,.png"
           [multiple]="true"
           (filesChanged)="onFilesChanged($event)"
         />

@@ -40,8 +40,8 @@ import { lastValueFrom } from 'rxjs';
             class="text-primary cursor-pointer"
             shape="circle"
             shortLabel="true"
+            size="m"
             [label]="member.firstName"
-            [size]="'m'"
             [vxPopoverTriggerData]="{ member }"
             [vxPopoverTriggerFor]="personPopover"
           />

@@ -1,36 +1,28 @@
-import {
-  Directive,
-  HostListener,
-  input,
-  OnDestroy,
-  OnInit,
-  output,
-} from '@angular/core';
-import { debounceTime, Subject, Subscription } from 'rxjs';
+import { Directive, input, output } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { debounceTime, Subject } from 'rxjs';
 
-@Directive({ selector: '[vxDebounceClick]' })
-export class DebounceClickDirective implements OnInit, OnDestroy {
+@Directive({
+  selector: '[vxDebounceClick]',
+  host: {
+    '(click)': 'onClick($event)',
+  },
+})
+export class DebounceClickDirective {
   readonly debounceTime = input(500);
-
   readonly debounceClick = output<MouseEvent>();
 
-  private readonly _clicks$ = new Subject<MouseEvent>();
-  private subscription = Subscription.EMPTY;
+  private readonly clicks$ = new Subject<MouseEvent>();
 
-  ngOnInit() {
-    this.subscription = this._clicks$
-      .pipe(debounceTime(this.debounceTime()))
-      .subscribe(e => this.debounceClick.emit(e));
+  constructor() {
+    this.clicks$
+      .pipe(debounceTime(this.debounceTime()), takeUntilDestroyed())
+      .subscribe(event => this.debounceClick.emit(event));
   }
 
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
-
-  @HostListener('click', ['$event'])
-  clickEvent(event: MouseEvent) {
+  protected onClick(event: MouseEvent): void {
     event.preventDefault();
     event.stopPropagation();
-    this._clicks$.next(event);
+    this.clicks$.next(event);
   }
 }

@@ -205,7 +205,7 @@ export default [
         },
       ],
       '@angular-eslint/template/prefer-control-flow': ['error'],
-      '@angular-eslint/template/prefer-static-string-properties': 'warn',
+      '@angular-eslint/template/prefer-static-string-properties': ['error'],
     },
   },
   {
@@ -228,7 +228,7 @@ export default [
       '@angular-eslint/no-duplicates-in-metadata-arrays': ['error'],
       '@angular-eslint/no-uncalled-signals': ['error'],
       '@angular-eslint/prefer-on-push-component-change-detection': [
-        'warn',
+        'error',
         {
           allowExplicitOnPush: false,
         },
@@ -253,9 +253,9 @@ export default [
       '@angular-eslint/sort-lifecycle-methods': ['error'],
       '@angular-eslint/prefer-output-emitter-ref': ['error'],
       '@angular-eslint/prefer-output-readonly': ['error'],
-      '@angular-eslint/prefer-host-metadata-property': 'warn',
+      '@angular-eslint/prefer-host-metadata-property': ['error'],
       '@angular-eslint/prefer-service-decorator': ['error'],
-      '@angular-eslint/prefer-standalone': 'warn',
+      '@angular-eslint/prefer-standalone': ['error'],
       '@angular-eslint/use-component-view-encapsulation': 'warn',
     },
   },

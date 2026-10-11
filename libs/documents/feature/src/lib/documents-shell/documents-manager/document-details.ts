@@ -23,15 +23,15 @@ import { DocumentViewer } from './document-viewer';
       </div>
 
       <vx-tab-group stretchTabs="true">
-        <vx-tab value="details" [label]="'Details'"> Details </vx-tab>
-        <vx-tab value="content" [label]="'Content'">
+        <vx-tab label="Details" value="details"> Details </vx-tab>
+        <vx-tab label="Content" value="content">
           <ng-template ngTabContent>
             <document-viewer [document]="document()" />
           </ng-template>
         </vx-tab>
-        <vx-tab value="metadata" [label]="'Metadata'"> Metadata </vx-tab>
-        <vx-tab value="notes" [label]="'Notes'"> Notes </vx-tab>
-        <vx-tab value="history" [label]="'History'"> History </vx-tab>
+        <vx-tab label="Metadata" value="metadata"> Metadata </vx-tab>
+        <vx-tab label="Notes" value="notes"> Notes </vx-tab>
+        <vx-tab label="History" value="history"> History </vx-tab>
       </vx-tab-group>
     </ng-container>
   `,

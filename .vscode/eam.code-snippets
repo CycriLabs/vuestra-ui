@@ -8,7 +8,6 @@
       "  selector: '${1/^([A-Z])|([A-Z])/${1:/downcase}${2:+-}${2:/downcase}/g}',",
       "  imports: [],",
       "  template: `$0`,",
-      "  changeDetection: ChangeDetectionStrategy.OnPush,",
       "})",
       "export class ${1:Name} {}",
     ],
