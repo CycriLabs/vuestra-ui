@@ -215,10 +215,11 @@ export class Select<T>
       }
     });
 
-    // Bring the selected option into view when the popup opens.
+    // Keep the active option in view: on open and during keyboard navigation.
     afterRenderEffect(() => {
       const listbox = this.listbox();
       if (this.expanded() && listbox) {
+        listbox.activeDescendant();
         untracked(() => listbox.scrollActiveItemIntoView({ block: 'nearest' }));
       }
     });

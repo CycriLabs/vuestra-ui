@@ -329,6 +329,26 @@ describe('Select', () => {
       expect(host.expanded()).toBe(false);
     });
 
+    it('scrolls the active option into view while navigating', async () => {
+      const scrolled: string[] = [];
+      Element.prototype.scrollIntoView = vi.fn(function (this: Element) {
+        scrolled.push(this.textContent?.trim() ?? '');
+      });
+      try {
+        await press('ArrowDown');
+        await press('ArrowDown');
+        await press('ArrowDown');
+
+        expect(scrolled).toEqual([
+          expect.stringContaining('Apple'),
+          expect.stringContaining('Banana'),
+          expect.stringContaining('Cherry'),
+        ]);
+      } finally {
+        delete (Element.prototype as Partial<Element>).scrollIntoView;
+      }
+    });
+
     it('closes on Escape', async () => {
       await open();
       await press('Escape');
