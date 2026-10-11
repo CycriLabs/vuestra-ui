@@ -11,6 +11,7 @@ import {
   PropertyDetailsDto,
   VehicleDetailsDto,
 } from '@eam-js/finances/api';
+import { DEFAULT_CURRENCY } from '@eam-js/finances/ui';
 
 export interface CreditCardModel {
   availableCredit: number | null;
@@ -63,7 +64,7 @@ export function toAccountModel(account: AccountDto | null): AccountModel {
     type: account?.type ?? null,
     name: account?.name ?? '',
     description: account?.description ?? '',
-    currency: account?.currency ?? '',
+    currency: account?.currency ?? DEFAULT_CURRENCY,
     subtype: account?.subtype ?? '',
     institution: account?.institution ?? null,
     initialBalance: null,

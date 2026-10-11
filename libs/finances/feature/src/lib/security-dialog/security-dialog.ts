@@ -32,6 +32,7 @@ import {
   SecurityDto,
 } from '@eam-js/finances/api';
 import { SecuritiesApiService } from '@eam-js/finances/data-access';
+import { CurrencySelect } from '@eam-js/finances/ui';
 import { lastValueFrom } from 'rxjs';
 import {
   orNull,
@@ -51,6 +52,7 @@ import {
     FormField,
     FormRoot,
     Button,
+    CurrencySelect,
     DialogImports,
     FormFieldImports,
     Icon,
@@ -103,10 +105,8 @@ import {
               <label eamxLabel for="security-currency">
                 {{ t('currency') }}
               </label>
-              <input
-                eamxInput
+              <currency-select
                 id="security-currency"
-                type="text"
                 [formField]="form.currency"
               />
             </eamx-form-field>
@@ -220,9 +220,7 @@ export class SecurityDialog {
       required(schemaPath.ticker);
       required(schemaPath.name);
       required(schemaPath.currency);
-      pattern(schemaPath.currency, /^[A-Za-z]{3}$/);
       pattern(schemaPath.countryCode, /^([A-Za-z]{2})?$/);
-      maxLength(schemaPath.currency, 3);
       maxLength(schemaPath.countryCode, 2);
       if (this.entity) {
         readonly(schemaPath.ticker);
@@ -284,7 +282,7 @@ export class SecurityDialog {
         createPayload({
           ...details,
           ticker: model.ticker.trim().toUpperCase(),
-          currency: model.currency.trim().toUpperCase(),
+          currency: model.currency,
           exchangeOperatingMic: orNull(
             model.exchangeOperatingMic.toUpperCase()
           ),

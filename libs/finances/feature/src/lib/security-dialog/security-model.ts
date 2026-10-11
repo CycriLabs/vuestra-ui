@@ -1,4 +1,5 @@
 import { SecurityDto } from '@eam-js/finances/api';
+import { DEFAULT_CURRENCY } from '@eam-js/finances/ui';
 
 export interface SecurityDialogData {
   entity?: SecurityDto | null;
@@ -24,7 +25,7 @@ export function toSecurityModel(
   return {
     ticker: entity?.ticker ?? '',
     name: entity?.name ?? '',
-    currency: entity?.currency ?? data?.currency ?? 'EUR',
+    currency: entity?.currency ?? data?.currency ?? DEFAULT_CURRENCY,
     isin: entity?.isin ?? '',
     exchangeOperatingMic: entity?.exchangeOperatingMic ?? '',
     countryCode: entity?.countryCode ?? '',

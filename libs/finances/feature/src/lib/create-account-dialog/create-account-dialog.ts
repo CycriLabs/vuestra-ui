@@ -39,7 +39,7 @@ import {
   AccountsApiService,
   InstitutionsApiService,
 } from '@eam-js/finances/data-access';
-import { AccountTypePicker } from '@eam-js/finances/ui';
+import { AccountTypePicker, CurrencySelect } from '@eam-js/finances/ui';
 import { lastValueFrom, Observable } from 'rxjs';
 import {
   accountDetailsSchema,
@@ -60,6 +60,7 @@ export interface CreateAccountDialogData {
     FormRoot,
     Button,
     CollectionSelectComponent,
+    CurrencySelect,
     DialogImports,
     FormFieldImports,
     Icon,
@@ -129,12 +130,7 @@ export interface CreateAccountDialogData {
               <label eamxLabel for="currency">
                 {{ t('sec-accounts.currency') }}
               </label>
-              <input
-                eamxInput
-                id="currency"
-                type="text"
-                [formField]="form.currency"
-              />
+              <currency-select id="currency" [formField]="form.currency" />
               <eamx-hint>{{ t('sec-accounts.currency-hint') }}</eamx-hint>
             </eamx-form-field>
 
