@@ -1,4 +1,3 @@
-import { CurrencyPipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
@@ -6,6 +5,7 @@ import { Progress } from '@eam-js/components/progress';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { BudgetDto } from '@eam-js/finances/api';
 import { BudgetDonut, BudgetDonutSegment } from '@eam-js/finances/ui';
+import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
 
 function percentage(actual: number, planned: number | undefined): number {
   if (!planned) {
@@ -21,7 +21,7 @@ function percentage(actual: number, planned: number | undefined): number {
 @Component({
   selector: 'budget-summary',
   imports: [
-    CurrencyPipe,
+    TranslocoCurrencyPipe,
     Button,
     Icon,
     Progress,
@@ -42,12 +42,18 @@ function percentage(actual: number, planned: number | undefined): number {
             class="text-xl font-semibold tabular-nums"
             [class.text-error]="overspent()"
           >
-            {{ absoluteAvailable() | currency: budget().currency }}
+            {{
+              absoluteAvailable()
+                | translocoCurrency: 'symbol' : {} : budget().currency
+            }}
           </span>
         } @else {
           <span class="eamx-text-muted-xs">{{ t('spent') }}</span>
           <span class="text-xl font-semibold tabular-nums">
-            {{ budget().actualSpending | currency: budget().currency }}
+            {{
+              budget().actualSpending
+                | translocoCurrency: 'symbol' : {} : budget().currency
+            }}
           </span>
         }
       </budget-donut>
@@ -56,10 +62,17 @@ function percentage(actual: number, planned: number | undefined): number {
         <div class="flex items-baseline justify-between gap-2">
           <span class="eamx-text-sm font-medium">{{ t('spending') }}</span>
           <span class="eamx-text-sm tabular-nums">
-            {{ budget().actualSpending | currency: budget().currency }}
+            {{
+              budget().actualSpending
+                | translocoCurrency: 'symbol' : {} : budget().currency
+            }}
             @if (planned()) {
               <span class="text-on-muted">
-                / {{ budget().budgetedSpending | currency: budget().currency }}
+                /
+                {{
+                  budget().budgetedSpending
+                    | translocoCurrency: 'symbol' : {} : budget().currency
+                }}
               </span>
             }
           </span>
@@ -75,10 +88,17 @@ function percentage(actual: number, planned: number | undefined): number {
         <div class="flex items-baseline justify-between gap-2">
           <span class="eamx-text-sm font-medium">{{ t('income') }}</span>
           <span class="eamx-text-sm tabular-nums">
-            {{ budget().actualIncome | currency: budget().currency }}
+            {{
+              budget().actualIncome
+                | translocoCurrency: 'symbol' : {} : budget().currency
+            }}
             @if (budget().expectedIncome) {
               <span class="text-on-muted">
-                / {{ budget().expectedIncome | currency: budget().currency }}
+                /
+                {{
+                  budget().expectedIncome
+                    | translocoCurrency: 'symbol' : {} : budget().currency
+                }}
               </span>
             }
           </span>
@@ -102,7 +122,10 @@ function percentage(actual: number, planned: number | undefined): number {
             class="font-medium tabular-nums"
             [class.text-error]="overAllocated()"
           >
-            {{ absoluteToAllocate() | currency: budget().currency }}
+            {{
+              absoluteToAllocate()
+                | translocoCurrency: 'symbol' : {} : budget().currency
+            }}
           </span>
         </div>
       }

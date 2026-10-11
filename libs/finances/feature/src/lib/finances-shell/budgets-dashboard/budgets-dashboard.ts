@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
@@ -12,6 +11,7 @@ import { translateObjectSignal, TranslocoDirective } from '@eam-js/core/i18n';
 import { BudgetCategoryDto } from '@eam-js/finances/api';
 import { BudgetCategoryRow } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
+import { TranslocoDatePipe } from '@eam-js/core/l10n';
 import { CategoriesStore } from '../../categories.store';
 import { CreateCategoryDialog } from '../../create-category-dialog';
 import { BudgetStore } from './budget-store';
@@ -26,7 +26,7 @@ import { EditBudgetDialog, EditBudgetDialogData } from './edit-budget-dialog';
 @Component({
   selector: 'budgets-dashboard',
   imports: [
-    DatePipe,
+    TranslocoDatePipe,
     Button,
     CardImports,
     EmptyState,
@@ -64,7 +64,9 @@ import { EditBudgetDialog, EditBudgetDialogData } from './edit-budget-dialog';
           <eamx-card-header>
             <eamx-card-title>{{ t('overview') }}</eamx-card-title>
             <eamx-card-subtitle>
-              {{ budgetDate() | date: 'MMMM yyyy' }}
+              {{
+                budgetDate() | translocoDate: { month: 'long', year: 'numeric' }
+              }}
             </eamx-card-subtitle>
           </eamx-card-header>
           <eamx-card-content>

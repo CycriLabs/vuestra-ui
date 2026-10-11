@@ -1,17 +1,17 @@
-import { CurrencyPipe, DecimalPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CardImports } from '@eam-js/components/card';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountDto } from '@eam-js/finances/api';
+import { TranslocoCurrencyPipe, TranslocoDecimalPipe } from '@eam-js/core/l10n';
 import { AccountStatus } from '../account-status';
 import { AccountAvatar } from '../account-type';
 
 @Component({
   selector: 'account-card',
   imports: [
-    CurrencyPipe,
-    DecimalPipe,
+    TranslocoCurrencyPipe,
+    TranslocoDecimalPipe,
     RouterLink,
     CardImports,
     TranslocoDirective,
@@ -50,7 +50,10 @@ import { AccountAvatar } from '../account-type';
               {{ t('sec-accounts.balance') }}
             </span>
             <span class="text-2xl font-semibold tabular-nums">
-              {{ account().balance | currency: account().currency }}
+              {{
+                account().balance
+                  | translocoCurrency: 'symbol' : {} : account().currency
+              }}
             </span>
           </div>
 
@@ -61,13 +64,23 @@ import { AccountAvatar } from '../account-type';
                 <dd class="truncate text-right tabular-nums">
                   @switch (fact.format) {
                     @case ('currency') {
-                      {{ fact.value | currency: account().currency }}
+                      {{
+                        fact.value
+                          | translocoCurrency
+                            : 'symbol'
+                            : {}
+                            : account().currency
+                      }}
                     }
                     @case ('percent') {
-                      {{ fact.value | number: '1.0-2' }} %
+                      {{
+                        fact.value
+                          | translocoDecimal: { maximumFractionDigits: 2 }
+                      }}
+                      %
                     }
                     @case ('number') {
-                      {{ fact.value | number }}
+                      {{ fact.value | translocoDecimal }}
                       @if (fact.unit) {
                         {{ t(fact.unit) }}
                       }

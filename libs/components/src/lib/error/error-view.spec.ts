@@ -4,6 +4,7 @@ import { By } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { provideCore } from '@eam-js/core/common';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { provideL10n } from '@eam-js/core/l10n';
 import { provideLoggerTesting } from '@eam-js/core/logging/testing';
 import { ErrorView } from './error-view';
 
@@ -29,7 +30,12 @@ describe('ErrorView', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [TranslocoTestingModule.forRoot({})],
-      providers: [provideLoggerTesting(), provideCore(), provideRouter([])],
+      providers: [
+        provideLoggerTesting(),
+        provideCore(),
+        provideRouter([]),
+        provideL10n(),
+      ],
       // Here we do not want to rethrow errors to have correct counter
       // otherwise, Angular testing module will rethrow them and fail the tests
       // with two errors: original and rethrown

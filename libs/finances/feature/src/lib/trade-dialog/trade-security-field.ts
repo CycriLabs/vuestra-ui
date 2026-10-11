@@ -1,4 +1,3 @@
-import { DecimalPipe } from '@angular/common';
 import { Component, inject, Injector, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
@@ -15,6 +14,7 @@ import { SecurityDto } from '@eam-js/finances/api';
 import { SecuritiesApiService } from '@eam-js/finances/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { of } from 'rxjs';
+import { TranslocoDecimalPipe } from '@eam-js/core/l10n';
 import { SecurityDialog, SecurityDialogData } from '../security-dialog';
 import { SecurityRef } from './trade-model';
 
@@ -27,7 +27,7 @@ const EMPTY_COLLECTION = {
 @Component({
   selector: 'trade-security-field',
   imports: [
-    DecimalPipe,
+    TranslocoDecimalPipe,
     FormField,
     Button,
     CollectionSelectComponent,
@@ -64,7 +64,11 @@ const EMPTY_COLLECTION = {
         </eamx-collection-select>
         @if (held() !== undefined) {
           <eamx-hint>
-            {{ t('held', { qty: held() | number: '1.0-6' }) }}
+            {{
+              t('held', {
+                qty: held() | translocoDecimal: { maximumFractionDigits: 6 },
+              })
+            }}
           </eamx-hint>
         }
       </eamx-form-field>

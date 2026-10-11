@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, input, linkedSignal, output } from '@angular/core';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import {
@@ -10,6 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { addMonths, startOfMonth } from '@eam-js/core/time';
+import { TranslocoDatePipe } from '@eam-js/core/l10n';
 
 export const FORMATS = {
   parse: {
@@ -26,7 +26,7 @@ export const FORMATS = {
 @Component({
   selector: 'budget-time-navigator',
   imports: [
-    DatePipe,
+    TranslocoDatePipe,
     MatDatepickerModule,
     MatFormFieldModule,
     MatInputModule,
@@ -70,7 +70,7 @@ export const FORMATS = {
       />
     </mat-form-field>
     <button eamx-button (click)="picker.open()">
-      {{ currentDate() | date: 'MM/yyyy' }}
+      {{ currentDate() | translocoDate: { month: '2-digit', year: 'numeric' } }}
     </button>
 
     <button eamx-button variant="outline" (click)="jumpToToday()">

@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   Component,
   computed,
@@ -7,12 +6,13 @@ import {
   output,
 } from '@angular/core';
 import { ApplicationError } from '@eam-js/core/common';
+import { TranslocoDatePipe } from '@eam-js/core/l10n';
 import { Button } from '../button';
 import { Icon } from '../icon';
 
 @Component({
   selector: 'eamx-error-container',
-  imports: [DatePipe, Button, Icon],
+  imports: [TranslocoDatePipe, Button, Icon],
   template: `
     @if (errors().length) {
       <div class="flex items-center gap-3">
@@ -40,7 +40,10 @@ import { Icon } from '../icon';
 
         <span>
           Occurred on
-          {{ error().timestamp | date }}
+          {{
+            error().timestamp
+              | translocoDate: { dateStyle: 'medium', timeStyle: 'medium' }
+          }}
         </span>
       </div>
 

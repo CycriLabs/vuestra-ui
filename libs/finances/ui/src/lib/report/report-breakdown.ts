@@ -1,8 +1,9 @@
-import { CurrencyPipe, NgTemplateOutlet, PercentPipe } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, signal } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
 
 /** A total of the breakdown with a readable name. */
 export interface BreakdownRow {
@@ -21,9 +22,9 @@ export interface BreakdownRow {
 @Component({
   selector: 'report-breakdown',
   imports: [
-    CurrencyPipe,
+    TranslocoCurrencyPipe,
     NgTemplateOutlet,
-    PercentPipe,
+    TranslocoPercentPipe,
     Button,
     Icon,
     TranslocoDirective,
@@ -95,10 +96,12 @@ export interface BreakdownRow {
           </span>
           <span class="flex items-baseline gap-2 tabular-nums">
             <span class="eamx-text-sm font-medium">
-              {{ entry.row.amount | currency: currency() }}
+              {{
+                entry.row.amount | translocoCurrency: 'symbol' : {} : currency()
+              }}
             </span>
             <span class="eamx-text-muted-xs w-12 text-right">
-              {{ entry.share | percent: '1.0-0' }}
+              {{ entry.share | translocoPercent: { maximumFractionDigits: 0 } }}
             </span>
           </span>
         </div>

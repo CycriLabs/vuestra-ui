@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, inject, Injector } from '@angular/core';
 import { Tag } from '@eam-js/components/tag';
 import { Button } from '@eam-js/components/button';
@@ -16,6 +15,7 @@ import { Switch } from '@eam-js/components/switch';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { RuleDto } from '@eam-js/finances/api';
 import { truthy } from '@eam-js/utilities/rxjs';
+import { TranslocoDatePipe } from '@eam-js/core/l10n';
 import {
   ApplyRuleDialog,
   ApplyRuleDialogData,
@@ -30,7 +30,7 @@ import { RulesStore } from './rules.store';
 @Component({
   selector: 'rules-management',
   imports: [
-    DatePipe,
+    TranslocoDatePipe,
     TranslocoDirective,
     Tag,
     Button,
@@ -81,7 +81,9 @@ import { RulesStore } from './rules.store';
                     @if (entry.rule.effectiveDate) {
                       <eamx-tag>{{
                         t('sec-rules.effective-from', {
-                          date: entry.rule.effectiveDate | date: 'mediumDate',
+                          date:
+                            entry.rule.effectiveDate
+                            | translocoDate: { dateStyle: 'medium' },
                         })
                       }}</eamx-tag>
                     }

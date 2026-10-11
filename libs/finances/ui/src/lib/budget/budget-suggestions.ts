@@ -1,7 +1,7 @@
-import { CurrencyPipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { BudgetSuggestionDto } from '@eam-js/finances/api';
+import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
 
 const PERIODS = [3, 6, 12] as const;
 
@@ -11,7 +11,7 @@ const PERIODS = [3, 6, 12] as const;
  */
 @Component({
   selector: 'budget-suggestions',
-  imports: [CurrencyPipe, TranslocoDirective],
+  imports: [TranslocoCurrencyPipe, TranslocoDirective],
   template: `
     <div
       *transloco="let t; prefix: 'finances.sec-budgets'"
@@ -43,7 +43,11 @@ const PERIODS = [3, 6, 12] as const;
                 [disabled]="value === null"
                 (click)="pick(value)"
               >
-                {{ value === null ? '–' : (value | currency: currency()) }}
+                {{
+                  value === null
+                    ? '–'
+                    : (value | translocoCurrency: 'symbol' : {} : currency())
+                }}
               </button>
             }
           }

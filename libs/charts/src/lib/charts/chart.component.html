@@ -56,7 +56,7 @@
           [attr.x]="tick.x"
           [attr.y]="tick.y"
         >
-          {{ tick.text | date: config().xAxisFormat }}
+          {{ tick.text | translocoDate: config().xAxisFormat }}
         </text>
       }
     }

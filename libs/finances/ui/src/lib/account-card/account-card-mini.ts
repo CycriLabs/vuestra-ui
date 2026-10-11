@@ -1,15 +1,15 @@
-import { CurrencyPipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountDto } from '@eam-js/finances/api';
+import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
 import { AccountStatus } from '../account-status';
 import { AccountAvatar } from '../account-type';
 
 @Component({
   selector: 'account-card-mini',
   imports: [
-    CurrencyPipe,
+    TranslocoCurrencyPipe,
     RouterLink,
     RouterLinkActive,
     TranslocoDirective,
@@ -30,7 +30,10 @@ import { AccountAvatar } from '../account-type';
         <div class="flex items-center gap-2">
           <span class="eamx-text-bold grow truncate">{{ account().name }}</span>
           <span class="eamx-text-semibold whitespace-nowrap tabular-nums">
-            {{ account().balance | currency: account().currency }}
+            {{
+              account().balance
+                | translocoCurrency: 'symbol' : {} : account().currency
+            }}
           </span>
         </div>
         <div class="flex items-center gap-2">

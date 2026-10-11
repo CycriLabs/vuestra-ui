@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   Component,
   ElementRef,
@@ -7,6 +6,7 @@ import {
   OnInit,
   viewChild,
 } from '@angular/core';
+import { TranslocoDatePipe } from '@eam-js/core/l10n';
 import { DEFAULT_CONFIG, mergeWithDefault } from './chart-config';
 import { ChartCrosshairComponent } from './chart-crosshair.component';
 import { ChartData } from './chart-data';
@@ -18,7 +18,7 @@ import { ChartService } from './chart.service';
 @Component({
   selector: 'eamc-chart',
   imports: [
-    DatePipe,
+    TranslocoDatePipe,
     ChartCrosshairComponent,
     ChartDataPointHighlightComponent,
     ChartGridComponent,

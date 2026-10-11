@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import {
   form,
@@ -28,6 +27,7 @@ import { BudgetDto, BudgetSuggestionsDto } from '@eam-js/finances/api';
 import { BudgetsApiService } from '@eam-js/finances/data-access';
 import { BudgetSuggestions } from '@eam-js/finances/ui';
 import { lastValueFrom } from 'rxjs';
+import { TranslocoDatePipe } from '@eam-js/core/l10n';
 
 export interface EditBudgetDialogData {
   budget: BudgetDto;
@@ -40,7 +40,7 @@ export interface EditBudgetDialogData {
 @Component({
   selector: 'edit-budget-dialog',
   imports: [
-    DatePipe,
+    TranslocoDatePipe,
     FormField,
     FormRoot,
     Button,
@@ -58,7 +58,9 @@ export interface EditBudgetDialogData {
       <div eamx-dialog-title icon="savings">
         {{
           t('edit-title', {
-            month: data.budget.startDate | date: 'MMMM yyyy',
+            month:
+              data.budget.startDate
+              | translocoDate: { month: 'long', year: 'numeric' },
           })
         }}
       </div>

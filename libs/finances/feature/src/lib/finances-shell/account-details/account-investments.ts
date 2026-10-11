@@ -1,11 +1,9 @@
-import { formatDate } from '@angular/common';
 import {
   Component,
   computed,
   inject,
   Injector,
   input,
-  LOCALE_ID,
   output,
 } from '@angular/core';
 import { createPayload } from '@eam-js/backend/api';
@@ -24,6 +22,7 @@ import {
   QueryClient,
 } from '@eam-js/core/http';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
+import { TranslocoLocaleService } from '@eam-js/core/l10n';
 import { AccountDto, PositionDto, TradeDto } from '@eam-js/finances/api';
 import {
   INVESTMENTS_KEYS,
@@ -125,7 +124,7 @@ export class AccountInvestments {
   private readonly transloco = inject(TranslocoService);
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(InvestmentsApiService);
-  private readonly locale = inject(LOCALE_ID);
+  private readonly localeService = inject(TranslocoLocaleService);
 
   readonly account = input.required<AccountDto>();
   /** Emits after trades or prices changed, as the balances change with them. */
@@ -211,7 +210,9 @@ export class AccountInvestments {
         message: 'finances.sec-investments.delete-trade-message',
         params: {
           name: trade.name ?? trade.ticker,
-          date: formatDate(trade.date, 'mediumDate', this.locale),
+          date: this.localeService.localizeDate(trade.date, undefined, {
+            dateStyle: 'medium',
+          }),
         },
       })
       .pipe(truthy())
