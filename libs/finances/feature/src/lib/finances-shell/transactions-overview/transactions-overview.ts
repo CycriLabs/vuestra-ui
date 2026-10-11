@@ -83,12 +83,14 @@ import { TransactionsStore } from './transactions.store';
               {{ transactionsError() }}
             </eamx-notification-box>
           } @else {
-            <transactions-filter-bar />
+            <transactions-filter-bar (navigateToResults)="list.focus()" />
 
             <transaction-list
+              #list
               [loading]="transactionsLoading()"
               [pageIndex]="pageIndex()"
               [pageSize]="pageSize()"
+              [selectedId]="selectedTransaction()?.id"
               [total]="totalCount()"
               [transactions]="transactions()"
               (addTransaction)="addTransaction()"

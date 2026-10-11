@@ -169,6 +169,8 @@
     "attachments": "Anhänge",
     "no-attachments": "Keine Anhänge",
     "no-attachments-description": "Es sind keine Anhänge vorhanden. Fügen Sie Anhänge hinzu, um sie hier anzuzeigen.",
+    "filter": "Transaktionen filtern",
+    "list-label": "Transaktionen",
     "no-transactions": "Keine Transaktionen gefunden",
     "no-transactions-description": "Sie haben noch keine Transaktionen für dieses Konto erstellt.",
     "add-transfer": "Umbuchung",
