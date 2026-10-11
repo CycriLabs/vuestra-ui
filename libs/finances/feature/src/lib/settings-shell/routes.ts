@@ -4,6 +4,7 @@ import { MerchantsManagement } from './merchants-management';
 import { PortfolioManagement } from './portfolio-management';
 import { RulesManagement } from './rules-management';
 import { SecuritiesManagement } from './securities-management';
+import { SettingsOverview } from './settings-overview';
 import { SettingsShell } from './settings-shell';
 import { TagsManagement } from './tags-management';
 
@@ -13,6 +14,10 @@ export const routes = [
     component: SettingsShell,
     title: 'finances.settings',
     children: [
+      {
+        path: '',
+        component: SettingsOverview,
+      },
       {
         path: 'categories',
         component: CategoriesManagement,
