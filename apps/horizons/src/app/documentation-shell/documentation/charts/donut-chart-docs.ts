@@ -20,7 +20,7 @@ interface DonutChartOptions {
     <demo-container>
       <demo-title>Donut Chart</demo-title>
       <demo-description>
-        The <code>eamx-chart</code> allows to display a donut chart.
+        The <code>vx-chart</code> allows to display a donut chart.
       </demo-description>
 
       <demo-section

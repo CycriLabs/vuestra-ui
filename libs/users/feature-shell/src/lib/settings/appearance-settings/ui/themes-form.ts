@@ -18,15 +18,15 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   imports: [TranslocoDirective, Divider, Icon, Label, SelectComponent, Switch],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secAppearance'">
-      <h2 class="eamx-h5">
+      <h2 class="vx-h5">
         {{ t('themes') }}
       </h2>
 
-      <eamx-divider />
+      <vx-divider />
 
       <div class="flex items-center gap-3 p-3">
-        <eamx-icon>color_lens</eamx-icon>
-        <eamx-select
+        <vx-icon>color_lens</vx-icon>
+        <vx-select
           bindLabel="displayName"
           bindValue="name"
           class="grow"
@@ -38,10 +38,10 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
       </div>
 
       <div class="flex items-center gap-3 p-3">
-        <eamx-icon>wb_incandescent</eamx-icon>
+        <vx-icon>wb_incandescent</vx-icon>
 
-        <label class="flex items-center" eamxLabel for="rtl-switch">
-          <eamx-switch
+        <label class="flex items-center" for="rtl-switch" vxLabel>
+          <vx-switch
             class="mr-2"
             id="rtl-switch"
             [checked]="autoNightMode()"
@@ -52,8 +52,8 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
       </div>
 
       <div class="flex items-center gap-3 p-3">
-        <eamx-icon>color_lens</eamx-icon>
-        <eamx-select
+        <vx-icon>color_lens</vx-icon>
+        <vx-select
           bindLabel="displayName"
           bindValue="name"
           class="grow"

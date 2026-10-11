@@ -10,63 +10,63 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
     <ng-container *transloco="let t">
       <div class="grid grid-cols-1 gap-2 p-2 lg:grid-cols-2">
         <div class="flex flex-col gap-1">
-          <div class="eamx-text-muted-xs uppercase">
+          <div class="vx-text-muted-xs uppercase">
             {{ t('organizations') }}
           </div>
 
-          <a eamx-button routerLink="/organizations" variant="outline">
+          <a routerLink="/organizations" variant="outline" vx-button>
             {{ t('organization-administration') }}
           </a>
-          <a eamx-button routerLink="/organizations/persons" variant="outline">
+          <a routerLink="/organizations/persons" variant="outline" vx-button>
             {{ t('employees') }}
           </a>
 
-          <div class="eamx-text-muted-xs uppercase">
+          <div class="vx-text-muted-xs uppercase">
             {{ t('finances') }}
           </div>
-          <a eamx-button routerLink="/finances/dashboard" variant="outline">
+          <a routerLink="/finances/dashboard" variant="outline" vx-button>
             {{ t('dashboard') }}
           </a>
-          <a eamx-button routerLink="/finances/accounts" variant="outline">
+          <a routerLink="/finances/accounts" variant="outline" vx-button>
             {{ t('accounts') }}
           </a>
-          <a eamx-button routerLink="/finances/transactions" variant="outline">
+          <a routerLink="/finances/transactions" variant="outline" vx-button>
             {{ t('transactions') }}
           </a>
         </div>
 
         <div class="flex flex-col gap-1">
-          <div class="eamx-text-muted-xs uppercase">
+          <div class="vx-text-muted-xs uppercase">
             {{ t('projects') }}
           </div>
-          <a eamx-button routerLink="/projects" variant="outline">
+          <a routerLink="/projects" variant="outline" vx-button>
             {{ t('overview') }}
           </a>
-          <a eamx-button routerLink="/issues" variant="outline">
+          <a routerLink="/issues" variant="outline" vx-button>
             {{ t('issues') }}
           </a>
 
-          <div class="eamx-text-muted-xs uppercase">
+          <div class="vx-text-muted-xs uppercase">
             {{ t('personal') }}
           </div>
-          <a eamx-button routerLink="/users/profiles" variant="outline">
+          <a routerLink="/users/profiles" variant="outline" vx-button>
             {{ t('profile') }}
           </a>
-          <a eamx-button routerLink="/profile/settings" variant="outline">
+          <a routerLink="/profile/settings" variant="outline" vx-button>
             {{ t('settings') }}
           </a>
           <a
-            eamx-button
             routerLink="/profile/settings/appearance"
             variant="outline"
+            vx-button
           >
             {{ t('appearance') }}
           </a>
 
-          <div class="eamx-text-muted-xs uppercase">
+          <div class="vx-text-muted-xs uppercase">
             {{ t('about') }}
           </div>
-          <a eamx-button routerLink="/blog" variant="outline">
+          <a routerLink="/blog" variant="outline" vx-button>
             {{ t('blog') }}
           </a>
         </div>

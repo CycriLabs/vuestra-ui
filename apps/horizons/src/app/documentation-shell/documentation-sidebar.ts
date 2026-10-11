@@ -26,7 +26,7 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
       </li>
       @for (route of generalRoutes; track route.path) {
         <li class="menu-item block py-1 pl-6 text-sm">
-          <a routerLinkActive="eamx-text-primary" [routerLink]="route.path">
+          <a routerLinkActive="vx-text-primary" [routerLink]="route.path">
             {{ route.title }}
           </a>
         </li>
@@ -53,7 +53,7 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
       </li>
       @for (route of componentRoutes; track route.path) {
         <li class="menu-item block py-1 pl-6 text-sm">
-          <a routerLinkActive="eamx-text-primary" [routerLink]="route.path">
+          <a routerLinkActive="vx-text-primary" [routerLink]="route.path">
             {{ route.title }}
           </a>
         </li>
@@ -80,7 +80,7 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
       </li>
       @for (route of chartRoutes; track route.path) {
         <li class="menu-item block py-1 pl-6 text-sm">
-          <a routerLinkActive="eamx-text-primary" [routerLink]="route.path">
+          <a routerLinkActive="vx-text-primary" [routerLink]="route.path">
             {{ route.title }}
           </a>
         </li>
@@ -103,7 +103,7 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
         width: 1px;
         background-image: linear-gradient(
           to bottom,
-          var(--eamx-on-muted) 50%,
+          var(--vx-on-muted) 50%,
           transparent 50%
         );
         background-size: 1px 3px;
@@ -119,7 +119,7 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
         height: 1px;
         background-image: linear-gradient(
           to right,
-          var(--eamx-on-muted) 50%,
+          var(--vx-on-muted) 50%,
           transparent 50%
         );
         background-size: 2px 1px;

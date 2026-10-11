@@ -27,36 +27,36 @@ import { ViewProjectStore } from './view-project-store';
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewMilestones'">
       @if (projectQuery.isError()) {
-        <eamx-api-error-box [query]="projectQuery" />
+        <vx-api-error-box [query]="projectQuery" />
       } @else if (projectQuery.isLoading()) {
-        <div *eamxSkeleton="true; height: '200px'"></div>
+        <div *vxSkeleton="true; height: '200px'"></div>
       } @else if (projectQuery.isSuccess()) {
         <div class="mb-3 text-end">
-          <button eamx-button (click)="onAddMilestone($event)">
+          <button vx-button (click)="onAddMilestone($event)">
             {{ t('addMilestone') }}
           </button>
         </div>
 
-        <eamx-card>
-          <eamx-card-content>
+        <vx-card>
+          <vx-card-content>
             @if (milestonesQuery.isLoading()) {
-              <div *eamxSkeleton="true; height: '150px'"></div>
+              <div *vxSkeleton="true; height: '150px'"></div>
             } @else if (milestonesQuery.isError()) {
-              <eamx-api-error-box [query]="milestonesQuery" />
+              <vx-api-error-box [query]="milestonesQuery" />
             } @else if (milestonesQuery.isSuccess()) {
               @if (milestonesQuery.data().meta.count === 0) {
-                <eamx-empty-state
+                <vx-empty-state
                   icon="point_of_sale"
                   [text]="t('noMilestonesDescription')"
                   [title]="t('noMilestones')"
                 >
                   <div class="flex gap-2" slot="actions">
-                    <button eamx-button (click)="onAddMilestone($event)">
-                      <eamx-icon>add</eamx-icon>
+                    <button vx-button (click)="onAddMilestone($event)">
+                      <vx-icon>add</vx-icon>
                       {{ t('addMilestone') }}
                     </button>
                   </div>
-                </eamx-empty-state>
+                </vx-empty-state>
               } @else {
                 <div>
                   <div>Metadata</div>
@@ -70,21 +70,21 @@ import { ViewProjectStore } from './view-project-store';
                           {{ milestone.version }}
                         </div>
 
-                        <button eamx-button variant="outline">
-                          <eamx-icon>more_horiz</eamx-icon>
+                        <button variant="outline" vx-button>
+                          <vx-icon>more_horiz</vx-icon>
                         </button>
                       </div>
 
                       @if (!$last) {
-                        <eamx-divider />
+                        <vx-divider />
                       }
                     }
                   </ul>
                 </div>
               }
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       }
     </ng-container>
   `,

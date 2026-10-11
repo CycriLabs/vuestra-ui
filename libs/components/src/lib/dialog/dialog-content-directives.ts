@@ -16,22 +16,22 @@ export abstract class DialogLayoutSection {
  * Title of a dialog element. Stays fixed to the top of the dialog when scrolling.
  */
 @Directive({
-  selector: '[eamx-dialog-title], [eamxDialogTitle]',
+  selector: '[vx-dialog-title], [vxDialogTitle]',
   host: {
-    class: 'eamx-dialog-title',
+    class: 'vx-dialog-title',
     '[id]': 'id()',
   },
 })
 export class DialogTitle extends DialogLayoutSection {
-  readonly id = input<string>(inject(_IdGenerator).getId('eamx-dialog-title-'));
+  readonly id = input<string>(inject(_IdGenerator).getId('vx-dialog-title-'));
 }
 
 /**
  * Scrollable content container of a dialog.
  */
 @Directive({
-  selector: `[eamx-dialog-content], eamx-dialog-content, [eamxDialogContent]`,
-  host: { class: 'eamx-dialog-content' },
+  selector: `[vx-dialog-content], vx-dialog-content, [vxDialogContent]`,
+  host: { class: 'vx-dialog-content' },
   hostDirectives: [CdkScrollable],
 })
 export class DialogContent {}
@@ -41,9 +41,9 @@ export class DialogContent {}
  * Stays fixed to the bottom when scrolling.
  */
 @Directive({
-  selector: `[eamx-dialog-actions], eamx-dialog-actions, [eamxDialogActions]`,
+  selector: `[vx-dialog-actions], vx-dialog-actions, [vxDialogActions]`,
   host: {
-    class: 'eamx-dialog-actions flex items-center gap-2',
+    class: 'vx-dialog-actions flex items-center gap-2',
     '[class.justify-start]': 'align() === "start"',
     '[class.justify-center]': 'align() === "center"',
     '[class.justify-end]': 'align() === "end"',

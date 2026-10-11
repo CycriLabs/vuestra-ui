@@ -16,29 +16,29 @@ interface BadgeOptions {
     <demo-container>
       <demo-title>Badge Component</demo-title>
       <demo-description>
-        The <code>eamx-badge</code> component allows you to display a badge with
-        a customizable label, color, and size.
+        The <code>vx-badge</code> component allows you to display a badge with a
+        customizable label, color, and size.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
-        <eamx-badge />
-        <eamx-badge label="Basic Label" />
+        <vx-badge />
+        <vx-badge label="Basic Label" />
       </demo-section>
 
       <demo-section id="types" title="Types">
         <div class="flex flex-wrap gap-2">
-          <eamx-badge label="Default Label" type="default" />
-          <eamx-badge label="Primary Label" type="primary" />
-          <eamx-badge label="Secondary Label" type="secondary" />
-          <eamx-badge label="Success Label" type="success" />
-          <eamx-badge label="Warning Label" type="warning" />
-          <eamx-badge label="Error Label" type="error" />
-          <eamx-badge label="Info Label" type="info" />
+          <vx-badge label="Default Label" type="default" />
+          <vx-badge label="Primary Label" type="primary" />
+          <vx-badge label="Secondary Label" type="secondary" />
+          <vx-badge label="Success Label" type="success" />
+          <vx-badge label="Warning Label" type="warning" />
+          <vx-badge label="Error Label" type="error" />
+          <vx-badge label="Info Label" type="info" />
         </div>
       </demo-section>
 
       <demo-section id="type" title="Type">
-        <eamx-badge [type]="optionsModel().type" />
+        <vx-badge [type]="optionsModel().type" />
 
         <ng-template demo-controls>
           <form>
@@ -59,21 +59,21 @@ interface BadgeOptions {
 
       <demo-section id="colors" title="Colors">
         <div class="flex flex-wrap gap-2">
-          <eamx-badge color="#ff6347" label="Custom Color" />
-          <eamx-badge color="#4caf50" label="Custom Color" />
-          <eamx-badge color="#2196f3" label="Custom Color" />
+          <vx-badge color="#ff6347" label="Custom Color" />
+          <vx-badge color="#4caf50" label="Custom Color" />
+          <vx-badge color="#2196f3" label="Custom Color" />
         </div>
       </demo-section>
 
       <demo-section id="icons" title="Icons">
         <div class="flex flex-wrap gap-2">
-          <eamx-badge label="Icon Label" prependIcon="health_and_safety" />
-          <eamx-badge appendIcon="forest" color="#4caf50" label="Icon Label" />
+          <vx-badge label="Icon Label" prependIcon="health_and_safety" />
+          <vx-badge appendIcon="forest" color="#4caf50" label="Icon Label" />
         </div>
       </demo-section>
 
       <demo-section id="sink" title="Sink">
-        <eamx-badge
+        <vx-badge
           [label]="optionsModel().label"
           [outline]="optionsModel().outline"
           [pill]="optionsModel().pill"

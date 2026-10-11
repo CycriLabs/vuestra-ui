@@ -6,14 +6,14 @@ import { FinancesSidebar } from '../finances-sidebar/finances-sidebar';
   selector: 'finances-shell',
   imports: [FeatureShellContainer, FinancesSidebar],
   template: `
-    <eamx-feature-shell-container
+    <vx-feature-shell-container
       actionsId="finances-shell-actions__portal"
       fallbackTitle="finances.label"
     >
       <ng-container slot="sidebar">
         <finances-sidebar />
       </ng-container>
-    </eamx-feature-shell-container>
+    </vx-feature-shell-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

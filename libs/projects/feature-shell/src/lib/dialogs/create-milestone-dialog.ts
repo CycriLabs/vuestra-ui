@@ -53,56 +53,56 @@ export interface CreateMilestoneDialogData {
       *transloco="let t; prefix: 'projects.createMilestoneDialog'"
       (submit)="onCreate($event)"
     >
-      <div eamx-dialog-title>{{ t('dialogTitle') }}</div>
+      <div vx-dialog-title>{{ t('dialogTitle') }}</div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2 pt-2">
           @if (error(); as error) {
-            <eamx-api-error-box [mutation]="mutation" />
+            <vx-api-error-box [mutation]="mutation" />
           }
 
-          <eamx-select
+          <vx-select
             bindLabel="title"
             filterProperty="title"
             [formField]="form.project"
             [placeholder]="t('project')"
           />
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="version">{{ t('version') }}</label>
-            <input eamxInput type="text" [formField]="form.version" />
-            <eamx-hint>{{ t('versionHint') }}</eamx-hint>
-          </eamx-form-field>
+          <vx-form-field class="w-full">
+            <label for="version" vxLabel>{{ t('version') }}</label>
+            <input type="text" vxInput [formField]="form.version" />
+            <vx-hint>{{ t('versionHint') }}</vx-hint>
+          </vx-form-field>
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="startDate">{{ t('startDate') }}</label>
-            <input eamxInput type="date" [formField]="form.startDate" />
-          </eamx-form-field>
+          <vx-form-field class="w-full">
+            <label for="startDate" vxLabel>{{ t('startDate') }}</label>
+            <input type="date" vxInput [formField]="form.startDate" />
+          </vx-form-field>
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="dueDate">{{ t('dueDate') }}</label>
-            <input eamxInput type="date" [formField]="form.dueDate" />
-          </eamx-form-field>
+          <vx-form-field class="w-full">
+            <label for="dueDate" vxLabel>{{ t('dueDate') }}</label>
+            <input type="date" vxInput [formField]="form.dueDate" />
+          </vx-form-field>
 
-          <eamx-text-editor
+          <vx-text-editor
             [formField]="form.description"
             [placeholder]="t('description')"
           />
         </div>
       </div>
 
-      <div eamx-dialog-actions>
+      <div vx-dialog-actions>
         <button
-          eamx-button
           tabIndex="-1"
           type="button"
           variant="outline"
+          vx-button
           (click)="onCancel()"
         >
           {{ t('cancel') }}
         </button>
-        <button eamx-button type="submit" [loading]="loading()">
-          <eamx-icon>add</eamx-icon>
+        <button type="submit" vx-button [loading]="loading()">
+          <vx-icon>add</vx-icon>
           {{ t('create') }}
         </button>
       </div>

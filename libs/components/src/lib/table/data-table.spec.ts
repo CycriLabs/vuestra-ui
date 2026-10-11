@@ -20,10 +20,10 @@ const ROWS: Row[] = [
 ];
 
 @Component({
-  selector: 'test-host-component',
+  selector: 'vx-test-host',
   imports: [DataTable, CellDef],
   template: `
-    <eamx-data-table
+    <vx-data-table
       [columns]="columns"
       [data]="data()"
       [pageSize]="pageSize()"
@@ -34,10 +34,10 @@ const ROWS: Row[] = [
       (selectedChange)="selected.set($event)"
       (stateChange)="state.set($event)"
     >
-      <ng-template eamxCellDef="amount" let-row>
+      <ng-template let-row vxCellDef="amount">
         <span class="custom-cell">#{{ row.amount }}</span>
       </ng-template>
-    </eamx-data-table>
+    </vx-data-table>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

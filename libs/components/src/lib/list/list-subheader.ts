@@ -6,9 +6,9 @@ import {
 } from '@angular/core';
 
 @Component({
-  selector: 'eamx-list-subheader',
+  selector: 'vx-list-subheader',
   template: `
-    <span class="eamx-text-xs eamx-text-semibold uppercase">
+    <span class="vx-text-xs vx-text-semibold uppercase">
       {{ label() }}
     </span>
 
@@ -17,7 +17,7 @@ import {
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'eamx-list-subheader flex items-center gap-2',
+    class: 'vx-list-subheader flex items-center gap-2',
   },
 })
 export class ListSubheader {

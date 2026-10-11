@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 
 @Component({
-  selector: 'eamx-heading-actions-portal',
+  selector: 'vx-heading-actions-portal',
   imports: [CdkPortal],
   template: `
     <ng-template cdkPortal>

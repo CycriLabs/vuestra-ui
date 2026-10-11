@@ -9,13 +9,13 @@ import { DemoComponents } from '../../../../components/demo-components';
     <demo-container>
       <demo-title>Paginator Component</demo-title>
       <demo-description>
-        The <code>eamx-paginator</code> component is used to navigate between
+        The <code>vx-paginator</code> component is used to navigate between
         pages of content with support for page numbers, rows per page selector,
         and multiple display modes.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
-        <eamx-paginator
+        <vx-paginator
           [currentPage]="basicPage()"
           [totalItems]="100"
           (page)="basicPage.set($event.pageIndex)"
@@ -26,7 +26,7 @@ import { DemoComponents } from '../../../../components/demo-components';
         id="with-first-last-buttons"
         title="With First/Last Buttons"
       >
-        <eamx-paginator
+        <vx-paginator
           [currentPage]="firstLastPage()"
           [showFirstLastButtons]="true"
           [totalItems]="100"
@@ -35,7 +35,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="with-page-numbers" title="With Page Numbers">
-        <eamx-paginator
+        <vx-paginator
           [currentPage]="pageNumbersPage()"
           [showPageNumbers]="true"
           [totalItems]="100"
@@ -47,7 +47,7 @@ import { DemoComponents } from '../../../../components/demo-components';
         id="with-page-numbers-many"
         title="Page Numbers with Many Pages"
       >
-        <eamx-paginator
+        <vx-paginator
           [currentPage]="manyPagesPage()"
           [showFirstLastButtons]="true"
           [showPageNumbers]="true"
@@ -57,7 +57,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="simple-mode" title="Simple Mode (Page Numbers Only)">
-        <eamx-paginator
+        <vx-paginator
           [currentPage]="simplePage()"
           [simpleMode]="true"
           [totalItems]="100"
@@ -71,7 +71,7 @@ import { DemoComponents } from '../../../../components/demo-components';
             Current page size: <strong>{{ currentPageSize() }}</strong> rows per
             page
           </div>
-          <eamx-paginator
+          <vx-paginator
             [currentPage]="pageSizePage()"
             [pageSize]="currentPageSize()"
             [pageSizeOptions]="[10, 25, 50, 100]"
@@ -94,7 +94,7 @@ import { DemoComponents } from '../../../../components/demo-components';
             >, Calculated pages:
             <strong>{{ Math.ceil(250 / itemsPageSize()) }}</strong>
           </div>
-          <eamx-paginator
+          <vx-paginator
             [currentPage]="itemsPage()"
             [pageSize]="itemsPageSize()"
             [pageSizeOptions]="[10, 25, 50, 100]"
@@ -111,7 +111,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="full-featured" title="Full Featured">
-        <eamx-paginator
+        <vx-paginator
           size="md"
           [currentPage]="fullFeaturedPage()"
           [pageSize]="fullPageSize()"
@@ -131,7 +131,7 @@ import { DemoComponents } from '../../../../components/demo-components';
         <div class="flex flex-col gap-4">
           <div class="flex flex-col gap-2">
             <span class="text-sm font-medium">Small</span>
-            <eamx-paginator
+            <vx-paginator
               size="sm"
               [currentPage]="smallPage()"
               [showPageNumbers]="true"
@@ -141,7 +141,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           </div>
           <div class="flex flex-col gap-2">
             <span class="text-sm font-medium">Medium (default)</span>
-            <eamx-paginator
+            <vx-paginator
               size="md"
               [currentPage]="mediumPage()"
               [showPageNumbers]="true"
@@ -151,7 +151,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           </div>
           <div class="flex flex-col gap-2">
             <span class="text-sm font-medium">Large</span>
-            <eamx-paginator
+            <vx-paginator
               size="lg"
               [currentPage]="largePage()"
               [showPageNumbers]="true"
@@ -166,7 +166,7 @@ import { DemoComponents } from '../../../../components/demo-components';
         <div class="flex flex-col gap-4">
           <div class="flex flex-col gap-2">
             <span class="text-sm font-medium">Start</span>
-            <eamx-paginator
+            <vx-paginator
               align="start"
               [currentPage]="smallPage()"
               [showPageNumbers]="true"
@@ -176,7 +176,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           </div>
           <div class="flex flex-col gap-2">
             <span class="text-sm font-medium">Center</span>
-            <eamx-paginator
+            <vx-paginator
               align="center"
               [currentPage]="mediumPage()"
               [showPageNumbers]="true"
@@ -186,7 +186,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           </div>
           <div class="flex flex-col gap-2">
             <span class="text-sm font-medium">End</span>
-            <eamx-paginator
+            <vx-paginator
               align="end"
               [currentPage]="largePage()"
               [showPageNumbers]="true"
@@ -198,7 +198,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="disabled" title="Disabled State">
-        <eamx-paginator
+        <vx-paginator
           [currentPage]="5"
           [disabled]="true"
           [showFirstLastButtons]="true"

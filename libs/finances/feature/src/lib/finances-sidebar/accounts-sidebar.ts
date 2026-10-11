@@ -27,14 +27,14 @@ import { CreateAccountDialog } from '../create-account-dialog';
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <div class="flex items-center justify-end gap-2">
-        <button eamx-button variant="outline" (click)="settings()">
-          <eamx-icon>settings</eamx-icon>
+        <button variant="outline" vx-button (click)="settings()">
+          <vx-icon>settings</vx-icon>
         </button>
-        <button eamx-button (click)="refresh()">
-          <eamx-icon>refresh</eamx-icon>
+        <button vx-button (click)="refresh()">
+          <vx-icon>refresh</vx-icon>
         </button>
-        <button eamx-button (click)="addAccount()">
-          <eamx-icon>add</eamx-icon>
+        <button vx-button (click)="addAccount()">
+          <vx-icon>add</vx-icon>
         </button>
       </div>
 
@@ -44,24 +44,24 @@ import { CreateAccountDialog } from '../create-account-dialog';
             <account-card-mini-skeleton />
           }
         } @else if (accountsQuery.isError()) {
-          <eamx-api-error-box [query]="accountsQuery" />
+          <vx-api-error-box [query]="accountsQuery" />
         } @else {
           @for (account of accounts(); track account.id) {
             <account-card-mini [account]="account" />
           } @empty {
-            <eamx-empty-state
+            <vx-empty-state
               icon="wallet"
               size="small"
               [text]="t('sec-settings.no-accounts-description')"
               [title]="t('sec-settings.no-accounts')"
             >
               <div slot="actions">
-                <button eamx-button (click)="addAccount()">
-                  <eamx-icon>add</eamx-icon>
+                <button vx-button (click)="addAccount()">
+                  <vx-icon>add</vx-icon>
                   {{ t('sec-settings.add-account') }}
                 </button>
               </div>
-            </eamx-empty-state>
+            </vx-empty-state>
           }
         }
       </div>

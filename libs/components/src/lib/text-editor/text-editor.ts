@@ -10,7 +10,7 @@ import { FormValueControl } from '@angular/forms/signals';
 import { QuillEditorComponent } from 'ngx-quill';
 
 @Component({
-  selector: 'eamx-text-editor',
+  selector: 'vx-text-editor',
   imports: [FormsModule, QuillEditorComponent],
   template: `
     <quill-editor
@@ -23,7 +23,7 @@ import { QuillEditorComponent } from 'ngx-quill';
   styleUrls: ['./text-editor.scss'],
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'eamx-text-editor' },
+  host: { class: 'vx-text-editor' },
 })
 export class TextEditor implements FormValueControl<string> {
   readonly height = input<string>('200px');

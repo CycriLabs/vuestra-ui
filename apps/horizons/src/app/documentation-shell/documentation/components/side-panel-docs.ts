@@ -38,8 +38,8 @@ export class DummySidePanelContent {
     <demo-container>
       <demo-title>Side Panel Component</demo-title>
       <demo-description>
-        The <code>eamx-side-panel</code> component is used to display a side
-        panel that slides in from the side of the screen.
+        The <code>vx-side-panel</code> component is used to display a side panel
+        that slides in from the side of the screen.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
@@ -88,21 +88,21 @@ export class DummySidePanelContent {
       </demo-section>
     </demo-container>
 
-    <eamx-side-panel
+    <vx-side-panel
       [opened]="optionsModel().open"
       [position]="optionsModel().position"
     >
       <dummy-side-panel-content />
-    </eamx-side-panel>
+    </vx-side-panel>
 
-    <eamx-side-panel
+    <vx-side-panel
       [opened]="lazyModel().open"
       [position]="lazyModel().position"
     >
-      <ng-template headless>
+      <ng-template vxHeadless>
         <dummy-side-panel-content />
       </ng-template>
-    </eamx-side-panel>
+    </vx-side-panel>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

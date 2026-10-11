@@ -50,63 +50,63 @@ export interface CreatePersonDialogData {
       *transloco="let t; prefix: 'persons.createPersonDialog'"
       (submit)="onCreate($event)"
     >
-      <div eamx-dialog-title>
+      <div vx-dialog-title>
         {{ t(mode() === 'CREATE' ? 'createTitle' : 'editTitle') }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2 pt-2">
           @if (error(); as error) {
-            <eamx-api-error-box [mutation]="mutation" />
+            <vx-api-error-box [mutation]="mutation" />
           }
 
-          <eamx-select
+          <vx-select
             bindValue="value"
             [formField]="form.personType"
             [items]="personTypeOptions"
             [placeholder]="t('personType')"
           />
 
-          <eamx-form-field>
-            <label eamxLabel for="first-name">{{ t('firstName') }}</label>
-            <input eamxInput type="text" [formField]="form.firstName" />
+          <vx-form-field>
+            <label for="first-name" vxLabel>{{ t('firstName') }}</label>
+            <input type="text" vxInput [formField]="form.firstName" />
             @if (form.firstName().invalid()) {
-              <eamx-error>{{ t('firstNameError') }}</eamx-error>
+              <vx-error>{{ t('firstNameError') }}</vx-error>
             } @else {
-              <eamx-hint> {{ t('firstNameHint') }} </eamx-hint>
+              <vx-hint> {{ t('firstNameHint') }} </vx-hint>
             }
-          </eamx-form-field>
+          </vx-form-field>
 
-          <eamx-form-field>
-            <label eamxLabel for="last-name">{{ t('lastName') }}</label>
-            <input eamxInput type="text" [formField]="form.lastName" />
-            <eamx-hint> {{ t('lastNameHint') }} </eamx-hint>
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="last-name" vxLabel>{{ t('lastName') }}</label>
+            <input type="text" vxInput [formField]="form.lastName" />
+            <vx-hint> {{ t('lastNameHint') }} </vx-hint>
+          </vx-form-field>
 
-          <eamx-form-field>
-            <label eamxLabel for="email">{{ t('email') }}</label>
-            <input eamxInput type="email" [formField]="form.email" />
+          <vx-form-field>
+            <label for="email" vxLabel>{{ t('email') }}</label>
+            <input type="email" vxInput [formField]="form.email" />
             @if (form.email().invalid()) {
-              <eamx-error>{{ t('emailError') }}</eamx-error>
+              <vx-error>{{ t('emailError') }}</vx-error>
             } @else {
-              <eamx-hint> {{ t('emailHint') }} </eamx-hint>
+              <vx-hint> {{ t('emailHint') }} </vx-hint>
             }
-          </eamx-form-field>
+          </vx-form-field>
         </div>
       </div>
 
-      <div eamx-dialog-actions>
+      <div vx-dialog-actions>
         <button
-          eamxButton
           tabindex="-1"
           type="button"
           variant="outline"
+          vxButton
           (click)="onCancel()"
         >
           {{ t('cancel') }}
         </button>
-        <button eamx-button type="submit" [loading]="loading()">
-          <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</eamx-icon>
+        <button type="submit" vx-button [loading]="loading()">
+          <vx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</vx-icon>
           {{ t(mode() === 'CREATE' ? 'create' : 'update') }}
         </button>
       </div>

@@ -16,23 +16,23 @@ import { DemoComponents } from '../../../../components/demo-components';
   selector: 'cdk-dialog-overview-example-dialog',
   imports: [FormsModule, Button, DialogImports, Input],
   template: `
-    <div eamx-dialog-title>
+    <div vx-dialog-title>
       <h1>Hi {{ data.name }}</h1>
     </div>
 
-    <div eamx-dialog-content>
+    <div vx-dialog-content>
       <label for="favorite-animal">What's your favorite animal?</label>
       <input
-        eamxInput
         id="favorite-animal"
         placeholder="Enter your name"
+        vxInput
         [(ngModel)]="data.animal"
       />
     </div>
 
-    <div eamx-dialog-actions>
-      <button eamxButton (click)="dialogRef.close(data.animal)">OK</button>
-      <button eamxButton (click)="dialogRef.close()">Cancel</button>
+    <div vx-dialog-actions>
+      <button vxButton (click)="dialogRef.close(data.animal)">OK</button>
+      <button vxButton (click)="dialogRef.close()">Cancel</button>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -48,18 +48,18 @@ export class CdkDialogOverviewExampleDialog {
     <demo-container>
       <demo-title>Dialog Component</demo-title>
       <demo-description>
-        The <code>eamx-dialog</code> component allows you to display modal
-        dialogs to the user.
+        The <code>vx-dialog</code> component allows you to display modal dialogs
+        to the user.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
         <ol>
           <li>
             <label for="dialog-user-name">What's your name?</label>
-            <input eamxInput id="dialog-user-name" [(ngModel)]="name" />
+            <input id="dialog-user-name" vxInput [(ngModel)]="name" />
           </li>
           <li>
-            <button eamxButton (click)="openDialog()">Pick one</button>
+            <button vxButton (click)="openDialog()">Pick one</button>
           </li>
           @if (animal) {
             <li>

@@ -8,12 +8,12 @@ import { DemoComponents } from '../../../../components/demo-components';
     <demo-container>
       <demo-title>Empty states</demo-title>
       <demo-description>
-        The <code>eamx-empty-state</code> component is used to indicate that a
+        The <code>vx-empty-state</code> component is used to indicate that a
         list is empty or that no search results were found.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
-        <eamx-empty-state
+        <vx-empty-state
           headline="Whoops, 404"
           image="images/404.svg"
           text="The page you were looking for does not exist"
@@ -22,7 +22,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="text-content" title="Text Content">
-        <eamx-empty-state
+        <vx-empty-state
           headline="No Messages Yet"
           text="You haven't received any messages yet. When you do, they'll appear here."
           title="Check back later."
@@ -30,7 +30,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="media" title="Media">
-        <eamx-empty-state
+        <vx-empty-state
           icon="search"
           text="Try adjusting your search terms or filters. Sometimes less specific terms or broader queries can help you find what you're looking for."
           title="We couldn't find a match."
@@ -38,7 +38,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="actions" title="Actions">
-        <eamx-empty-state
+        <vx-empty-state
           actionText="Retry Request"
           image="images/error.svg"
           text="There might be a problem with your connection or our servers. Please check your internet connection or try again later. We appreciate your patience."
@@ -48,7 +48,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="slots" title="Slots">
-        <eamx-empty-state bgColor="#f8f9fa" justify="center" size="large">
+        <vx-empty-state bgColor="#f8f9fa" justify="center" size="large">
           <div slot="media">
             <img
               alt="Custom illustration"
@@ -77,7 +77,7 @@ import { DemoComponents } from '../../../../components/demo-components';
             <button>Primary Action</button>
             <button>Secondary Action</button>
           </div>
-        </eamx-empty-state>
+        </vx-empty-state>
       </demo-section>
 
       <api-docs>

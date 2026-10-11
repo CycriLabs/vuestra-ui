@@ -29,29 +29,29 @@ import { lastValueFrom } from 'rxjs';
   ],
   template: `
     @if (teamQuery.isLoading()) {
-      <eamx-avatar-group>
-        <eamx-skeleton class="eamx-avatar border-0" size="28px" type="circle" />
-        <eamx-skeleton class="eamx-avatar border-0" size="28px" type="circle" />
-        <eamx-skeleton class="eamx-avatar border-0" size="28px" type="circle" />
-        <eamx-skeleton class="eamx-avatar border-0" size="28px" type="circle" />
-        <eamx-skeleton class="eamx-avatar border-0" size="28px" type="circle" />
-      </eamx-avatar-group>
+      <vx-avatar-group>
+        <vx-skeleton class="vx-avatar border-0" size="28px" type="circle" />
+        <vx-skeleton class="vx-avatar border-0" size="28px" type="circle" />
+        <vx-skeleton class="vx-avatar border-0" size="28px" type="circle" />
+        <vx-skeleton class="vx-avatar border-0" size="28px" type="circle" />
+        <vx-skeleton class="vx-avatar border-0" size="28px" type="circle" />
+      </vx-avatar-group>
     } @else if (teamQuery.isError()) {
-      <eamx-api-error-avatar [query]="teamQuery" />
+      <vx-api-error-avatar [query]="teamQuery" />
     } @else if (teamQuery.isSuccess()) {
-      <eamx-avatar-group>
+      <vx-avatar-group>
         @for (member of teamQuery.data().data; track member.id) {
-          <eamx-avatar
+          <vx-avatar
             class="text-primary cursor-pointer"
             shape="circle"
             shortLabel="true"
-            [eamxPopoverTriggerData]="{ member }"
-            [eamxPopoverTriggerFor]="personPopover"
             [label]="member.firstName"
             [size]="'m'"
+            [vxPopoverTriggerData]="{ member }"
+            [vxPopoverTriggerFor]="personPopover"
           />
         }
-      </eamx-avatar-group>
+      </vx-avatar-group>
 
       <ng-template #personPopover let-data>
         <person-card [person]="data.member" />

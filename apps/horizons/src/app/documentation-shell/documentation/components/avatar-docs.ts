@@ -17,16 +17,16 @@ interface AvatarOptions {
     <demo-container>
       <demo-title>Avatar Component</demo-title>
       <demo-description>
-        The <code>eamx-avatar</code> component allows you to display a single
+        The <code>vx-avatar</code> component allows you to display a single
         avatar with a customizable label, color, shape, and size.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
-        <eamx-avatar color="#3b82f6" label="John Doe" shape="circle" size="m" />
+        <vx-avatar color="#3b82f6" label="John Doe" shape="circle" size="m" />
       </demo-section>
 
       <demo-section id="label" title="Label">
-        <eamx-avatar
+        <vx-avatar
           color="#3b82f6"
           shape="circle"
           size="m"
@@ -49,7 +49,7 @@ interface AvatarOptions {
       </demo-section>
 
       <demo-section id="sizes" title="Sizes">
-        <eamx-avatar
+        <vx-avatar
           color="#3b82f6"
           label="A"
           shape="circle"
@@ -72,7 +72,7 @@ interface AvatarOptions {
       </demo-section>
 
       <demo-section id="shape" title="Shape">
-        <eamx-avatar
+        <vx-avatar
           color="#ff0000"
           label="A"
           size="m"
@@ -93,7 +93,7 @@ interface AvatarOptions {
       </demo-section>
 
       <demo-section id="color" title="Color">
-        <eamx-avatar
+        <vx-avatar
           label="Colored"
           shape="circle"
           size="m"
@@ -111,14 +111,14 @@ interface AvatarOptions {
       </demo-section>
 
       <demo-section id="icon-image" title="Icon & Image">
-        <eamx-avatar
+        <vx-avatar
           class="mr-3"
           color="#3b82f6"
           icon="person"
           shape="circle"
           size="m"
         />
-        <eamx-avatar
+        <vx-avatar
           color="#3b82f6"
           image="https://api.dicebear.com/9.x/bottts/svg"
           shape="circle"
@@ -127,7 +127,7 @@ interface AvatarOptions {
       </demo-section>
 
       <demo-section id="custom-styles" title="Custom Styles">
-        <eamx-avatar
+        <vx-avatar
           color="#f97316"
           label="Styled"
           shape="circle"
@@ -137,7 +137,7 @@ interface AvatarOptions {
       </demo-section>
 
       <demo-section id="sink" title="Sink">
-        <eamx-avatar
+        <vx-avatar
           [color]="optionsModel().color"
           [label]="optionsModel().label"
           [shape]="optionsModel().shape"

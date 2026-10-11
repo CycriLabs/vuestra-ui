@@ -24,22 +24,22 @@ import { CreateMutationResult } from '@eam-js/core/http';
   ],
   template: `
     @if (mutation().isError()) {
-      <eamx-api-error-box class="mb-3" [mutation]="mutation()" />
+      <vx-api-error-box class="mb-3" [mutation]="mutation()" />
     }
 
-    <eamx-form-field class="w-full">
+    <vx-form-field class="w-full">
       <textarea
         #content
-        eamxTextarea
+        vxTextarea
         [disabled]="mutation().isPending()"
         (keydown.control.enter)="onCreateComment(content.value)"
       ></textarea>
-      <eamx-hint>Use Ctrl + Enter for confirmation.</eamx-hint>
-    </eamx-form-field>
+      <vx-hint>Use Ctrl + Enter for confirmation.</vx-hint>
+    </vx-form-field>
 
     <div class="text-end">
       <button
-        eamx-button
+        vx-button
         [disabled]="mutation().isPending()"
         [loading]="mutation().isPending()"
         (click)="onCreateComment(content.value)"

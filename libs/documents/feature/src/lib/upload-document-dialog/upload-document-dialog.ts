@@ -16,18 +16,18 @@ import { DocumentsApiService } from '@eam-js/documents/data-access';
   selector: 'upload-document-dialog',
   imports: [Button, DialogImports, Icon, FileUpload],
   template: `
-    <div eamx-dialog-title>Upload document</div>
+    <div vx-dialog-title>Upload document</div>
 
-    <div eamx-dialog-content>
-      <eamx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
+    <div vx-dialog-content>
+      <vx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
     </div>
 
-    <div eamx-dialog-actions>
-      <button eamx-button type="button" variant="outline" (click)="onCancel()">
+    <div vx-dialog-actions>
+      <button type="button" variant="outline" vx-button (click)="onCancel()">
         Cancel
       </button>
-      <button eamx-button type="submit" (click)="onCreate()">
-        <eamx-icon>add</eamx-icon>
+      <button type="submit" vx-button (click)="onCreate()">
+        <vx-icon>add</vx-icon>
         Upload
       </button>
     </div>

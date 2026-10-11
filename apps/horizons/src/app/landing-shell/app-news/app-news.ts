@@ -30,7 +30,7 @@ const STORAGE_KEY = 'horizons';
             class="inline-flex cursor-pointer"
             (click)="hideNews()"
           >
-            <eamx-icon>close</eamx-icon>
+            <vx-icon>close</vx-icon>
           </a>
         </div>
       </div>

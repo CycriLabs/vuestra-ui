@@ -66,22 +66,22 @@ import { CategoriesStore } from '../categories.store';
     <ng-container *transloco="let t; prefix: 'finances'">
       <div class="flex flex-col gap-3 p-3">
         <div class="flex items-center gap-3">
-          <span class="text-primary eamx-text-sm eamx-text-bold uppercase">
+          <span class="text-primary vx-text-sm vx-text-bold uppercase">
             {{ t('sec-transactions.details') }}
           </span>
 
           <div class="divider h-px grow"></div>
 
-          <button eamxButton variant="none" (click)="closePanel.emit()">
-            <eamx-icon>close</eamx-icon>
+          <button variant="none" vxButton (click)="closePanel.emit()">
+            <vx-icon>close</vx-icon>
           </button>
         </div>
 
         <div class="flex items-center gap-3">
           <div>
             <transaction-amount [transaction]="transaction()" />
-            <eamx-date-time
-              class="eamx-text-muted-sm"
+            <vx-date-time
+              class="vx-text-muted-sm"
               [date]="transaction().issueDate"
             />
           </div>
@@ -89,21 +89,21 @@ import { CategoriesStore } from '../categories.store';
           <div class="grow"></div>
 
           @if (transaction().status === 'DRAFT') {
-            <button eamxButton variant="none" (click)="discard()">
-              <eamx-icon>delete</eamx-icon>
+            <button variant="none" vxButton (click)="discard()">
+              <vx-icon>delete</vx-icon>
             </button>
-            <button eamxButton variant="none" (click)="apply()">
-              <eamx-icon>check</eamx-icon>
+            <button variant="none" vxButton (click)="apply()">
+              <vx-icon>check</vx-icon>
             </button>
           }
 
-          <eamx-badge
+          <vx-badge
             [color]="transaction().status | transactionStatus: true"
             [label]="transaction().status | transactionStatus"
           />
         </div>
 
-        <eamx-select
+        <vx-select
           bindLabel="name"
           disabled
           [items]="accounts()"
@@ -111,7 +111,7 @@ import { CategoriesStore } from '../categories.store';
           [value]="selectedAccount()"
         />
 
-        <eamx-select
+        <vx-select
           bindValue="value"
           disabled
           [items]="typeOptions"
@@ -119,7 +119,7 @@ import { CategoriesStore } from '../categories.store';
           [value]="transaction().type"
         />
 
-        <eamx-select
+        <vx-select
           bindLabel="name"
           disabled
           [items]="categories()"
@@ -127,49 +127,49 @@ import { CategoriesStore } from '../categories.store';
           [value]="transaction().category"
         />
 
-        <eamx-form-field class="w-full">
-          <label eamxLabel for="description">
+        <vx-form-field class="w-full">
+          <label for="description" vxLabel>
             {{ t('sec-transactions.description') }}
           </label>
           <input
             disabled
-            eamxInput
             id="description"
             type="text"
+            vxInput
             [value]="transaction().description"
           />
-        </eamx-form-field>
+        </vx-form-field>
 
-        <eamx-form-field class="w-full">
-          <label eamxLabel for="amount">
+        <vx-form-field class="w-full">
+          <label for="amount" vxLabel>
             {{ t('sec-transactions.amount') }}
           </label>
           <input
             disabled
-            eamxInput
             id="amount"
             step=".01"
             type="number"
+            vxInput
             [value]="transaction().amount | number: '1.2-2'"
           />
-        </eamx-form-field>
+        </vx-form-field>
 
-        <eamx-form-field class="w-full">
-          <label eamxLabel for="issue-date">
+        <vx-form-field class="w-full">
+          <label for="issue-date" vxLabel>
             {{ t('sec-transactions.issue-date') }}
           </label>
           <input
             disabled
-            eamxInput
             id="issue-date"
+            vxInput
             [matDatepicker]="datepicker"
             [value]="transaction().issueDate"
           />
           <mat-datepicker #datepicker />
-        </eamx-form-field>
+        </vx-form-field>
 
         <div class="flex items-center gap-3">
-          <span class="text-primary eamx-text-sm eamx-text-bold uppercase">
+          <span class="text-primary vx-text-sm vx-text-bold uppercase">
             {{ t('sec-transactions.items') }}
           </span>
 
@@ -177,7 +177,7 @@ import { CategoriesStore } from '../categories.store';
         </div>
 
         @for (item of transactionItems(); track item.id) {
-          <eamx-select
+          <vx-select
             bindLabel="name"
             disabled
             [items]="categories()"
@@ -185,36 +185,36 @@ import { CategoriesStore } from '../categories.store';
             [value]="item.category"
           />
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="description-{{ item.id }}">
+          <vx-form-field class="w-full">
+            <label for="description-{{ item.id }}" vxLabel>
               {{ t('sec-transactions.description') }}
             </label>
             <input
               disabled
-              eamxInput
               id="description-{{ item.id }}"
               type="text"
+              vxInput
               [value]="item.description || ''"
             />
-          </eamx-form-field>
+          </vx-form-field>
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="amount-{{ item.id }}">
+          <vx-form-field class="w-full">
+            <label for="amount-{{ item.id }}" vxLabel>
               {{ t('sec-transactions.amount') }}
             </label>
             <input
               disabled
-              eamxInput
               id="amount-{{ item.id }}"
               step=".01"
               type="number"
+              vxInput
               [value]="item.amount | number: '1.2-2'"
             />
-          </eamx-form-field>
+          </vx-form-field>
         }
 
         <div class="flex items-center gap-3">
-          <span class="text-primary eamx-text-sm eamx-text-bold uppercase">
+          <span class="text-primary vx-text-sm vx-text-bold uppercase">
             {{ t('sec-transactions.attachments') }}
           </span>
 
@@ -222,16 +222,16 @@ import { CategoriesStore } from '../categories.store';
         </div>
 
         @if (!attachments.hasValue() || attachments.value().length === 0) {
-          <eamx-empty-state
+          <vx-empty-state
             [text]="t('sec-transactions.no-attachments-description')"
             [title]="t('sec-transactions.no-attachments')"
           >
             <ng-container slot="actions">
-              <button eamxButton (click)="attachReceipt()">
-                <eamx-icon>add</eamx-icon>
+              <button vxButton (click)="attachReceipt()">
+                <vx-icon>add</vx-icon>
               </button>
             </ng-container>
-          </eamx-empty-state>
+          </vx-empty-state>
         }
 
         @if (attachments.hasValue() && attachments.value().length !== 0) {
@@ -243,8 +243,8 @@ import { CategoriesStore } from '../categories.store';
                 (click)="download(attachment.id)"
                 (keyup.enter)="download(attachment.id)"
               >
-                <eamx-icon>attach_file</eamx-icon>
-                <span class="eamx-text-xs">{{ attachment.displayName }}</span>
+                <vx-icon>attach_file</vx-icon>
+                <span class="vx-text-xs">{{ attachment.displayName }}</span>
               </div>
             }
           </div>

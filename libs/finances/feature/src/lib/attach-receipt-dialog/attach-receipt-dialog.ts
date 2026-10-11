@@ -24,23 +24,18 @@ export interface AttachReceiptDialogData {
   selector: 'attach-receipt-dialog',
   imports: [Button, DialogImports, FileUpload],
   template: `
-    <div eamx-dialog-title>Attach a receipt</div>
+    <div vx-dialog-title>Attach a receipt</div>
 
-    <div eamx-dialog-content>
+    <div vx-dialog-content>
       <div class="py-2"></div>
 
-      <eamx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
+      <vx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
 
-      <div eamx-dialog-actions>
-        <button
-          eamx-button
-          type="button"
-          variant="outline"
-          (click)="onCancel()"
-        >
+      <div vx-dialog-actions>
+        <button type="button" variant="outline" vx-button (click)="onCancel()">
           Cancel
         </button>
-        <button eamx-button type="submit" (click)="onAttach()">Attach</button>
+        <button type="submit" vx-button (click)="onAttach()">Attach</button>
       </div>
     </div>
   `,

@@ -33,11 +33,11 @@ export const notificationVariants = cva(
 );
 
 @Component({
-  selector: 'eamx-notification-box',
+  selector: 'vx-notification-box',
   imports: [Icon],
   template: `
     <div class="flex p-0.5">
-      <eamx-icon size="s">{{ icon() }}</eamx-icon>
+      <vx-icon size="s">{{ icon() }}</vx-icon>
     </div>
 
     <div class="grow">

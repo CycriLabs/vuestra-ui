@@ -24,7 +24,7 @@ export interface ScrollToEndEvent {
 }
 
 @Component({
-  selector: 'eamx-select',
+  selector: 'vx-select',
   imports: [FormsModule, NgTemplateOutlet, NgSelectModule],
   template: `
     <ng-select

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 @Component({
-  selector: 'eamx-attribute',
+  selector: 'vx-attribute',
   template: `
     <div class="w-1/4 p-1 text-end">
       <strong>{{ key() }}</strong>

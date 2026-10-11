@@ -45,11 +45,11 @@ export const toastVariants = cva(
  * while hovered and closes on click.
  */
 @Component({
-  selector: 'eamx-toast',
+  selector: 'vx-toast',
   imports: [Icon],
   template: `
     <div class="flex p-0.5">
-      <eamx-icon size="s">{{ icon() }}</eamx-icon>
+      <vx-icon size="s">{{ icon() }}</vx-icon>
     </div>
 
     <div class="grow">

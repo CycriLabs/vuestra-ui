@@ -44,7 +44,7 @@ function issueLink(issue: IssueDto): string {
     PersonAvatarLazy,
   ],
   template: `
-    <eamx-data-table
+    <vx-data-table
       class="h-full"
       selectable
       [columns]="columns"
@@ -57,15 +57,15 @@ function issueLink(issue: IssueDto): string {
       (selectedChange)="onSelectionChange($event)"
       (stateChange)="onStateChange($event)"
     >
-      <ng-template eamxCellDef="type" let-issue>
+      <ng-template let-issue vxCellDef="type">
         <issue-type-icon [type]="issue.type" />
       </ng-template>
 
-      <ng-template eamxCellDef="priority" let-issue>
+      <ng-template let-issue vxCellDef="priority">
         <issue-priority-tag [priority]="issue.priority" />
       </ng-template>
 
-      <ng-template eamxCellDef="creator" let-issue>
+      <ng-template let-issue vxCellDef="creator">
         @if (issue.creator) {
           <person-avatar-lazy
             class="cursor-pointer"
@@ -74,7 +74,7 @@ function issueLink(issue: IssueDto): string {
         }
       </ng-template>
 
-      <ng-template eamxCellDef="assignee" let-issue>
+      <ng-template let-issue vxCellDef="assignee">
         @if (issue.assignee) {
           <person-avatar-lazy
             class="cursor-pointer"
@@ -82,7 +82,7 @@ function issueLink(issue: IssueDto): string {
           />
         }
       </ng-template>
-    </eamx-data-table>
+    </vx-data-table>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col h-full min-h-0' },

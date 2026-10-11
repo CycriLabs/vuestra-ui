@@ -5,12 +5,12 @@ import {
 } from '@angular/core';
 
 @Component({
-  selector: 'eamx-list',
+  selector: 'vx-list',
   template: `<ng-content />`,
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'eamx-list block',
+    class: 'vx-list block',
   },
 })
 export class List {}

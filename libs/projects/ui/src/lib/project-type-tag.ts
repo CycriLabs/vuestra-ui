@@ -11,7 +11,7 @@ import { ProjectType, ProjectTypeMapping } from '@eam-js/projects/api';
 @Component({
   selector: 'project-type-tag',
   imports: [Badge],
-  template: `<eamx-badge type="primary" [label]="label()" />`,
+  template: `<vx-badge type="primary" [label]="label()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectTypeTag {

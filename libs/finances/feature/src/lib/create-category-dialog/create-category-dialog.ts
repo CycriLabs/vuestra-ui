@@ -50,55 +50,50 @@ export interface CreateCategoryDialogData {
   ],
   template: `
     <form (submit)="onExecute($event)">
-      <div eamx-dialog-title>
+      <div vx-dialog-title>
         {{ mode() === 'CREATE' ? 'Create new category' : 'Update category' }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <eamx-badge
+          <vx-badge
             class="text-center"
             [color]="model().color"
             [label]="model().name"
             [prependIcon]="model().icon"
           />
 
-          <eamx-form-field>
-            <label eamxLabel for="name">Name</label>
-            <input eamxInput type="text" [formField]="form.name" />
-            <eamx-hint> Pick a short name for the category. </eamx-hint>
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="name" vxLabel>Name</label>
+            <input type="text" vxInput [formField]="form.name" />
+            <vx-hint> Pick a short name for the category. </vx-hint>
+          </vx-form-field>
 
-          <eamx-form-field>
-            <label eamxLabel for="color">Color</label>
-            <input eamxInput type="color" [formField]="form.color" />
-            <eamx-hint> Specify the color of your category. </eamx-hint>
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="color" vxLabel>Color</label>
+            <input type="color" vxInput [formField]="form.color" />
+            <vx-hint> Specify the color of your category. </vx-hint>
+          </vx-form-field>
 
           <div>
-            <label eamxLabel for="icon">Icon</label>
+            <label for="icon" vxLabel>Icon</label>
             <category-icon-selector (iconSelected)="onIconSelected($event)" />
           </div>
         </div>
       </div>
 
-      <div eamx-dialog-actions>
-        <button
-          eamx-button
-          type="button"
-          variant="outline"
-          (click)="onCancel()"
-        >
+      <div vx-dialog-actions>
+        <button type="button" variant="outline" vx-button (click)="onCancel()">
           Cancel
         </button>
-        <button eamx-button type="submit" [loading]="loading()">
-          <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</eamx-icon>
+        <button type="submit" vx-button [loading]="loading()">
+          <vx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</vx-icon>
           {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
         </button>
       </div>

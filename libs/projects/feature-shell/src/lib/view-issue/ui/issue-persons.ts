@@ -26,29 +26,29 @@ import { IssueDto } from '@eam-js/projects/api';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <eamx-card>
-        <eamx-card-header>
-          <eamx-card-title>{{ t('people') }}</eamx-card-title>
-        </eamx-card-header>
-        <eamx-card-content>
-          <eamx-attribute-list>
-            <eamx-attribute [key]="t('assignee')">
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>{{ t('people') }}</vx-card-title>
+        </vx-card-header>
+        <vx-card-content>
+          <vx-attribute-list>
+            <vx-attribute [key]="t('assignee')">
               <person-picker
                 showInfo="true"
                 [personId]="issue().assignee"
                 (selected)="onUpdateAssignee($event)"
               />
-            </eamx-attribute>
-            <eamx-attribute [key]="t('creator')">
+            </vx-attribute>
+            <vx-attribute [key]="t('creator')">
               <person-avatar-lazy
                 cardTrigger="hover"
                 showInfo="true"
                 [personId]="issue().creator"
               />
-            </eamx-attribute>
-          </eamx-attribute-list>
-        </eamx-card-content>
-      </eamx-card>
+            </vx-attribute>
+          </vx-attribute-list>
+        </vx-card-content>
+      </vx-card>
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

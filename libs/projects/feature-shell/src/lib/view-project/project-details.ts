@@ -37,49 +37,49 @@ import { ViewProjectStore } from './view-project-store';
   ],
   template: `
     @if (projectQuery.isError()) {
-      <eamx-api-error-box [query]="projectQuery" />
+      <vx-api-error-box [query]="projectQuery" />
     } @else if (projectQuery.isLoading()) {
-      <div *eamxSkeleton="true; height: '200px'"></div>
+      <div *vxSkeleton="true; height: '200px'"></div>
     } @else if (projectQuery.isSuccess()) {
       @let project = projectQuery.data();
-      <eamx-card *transloco="let t; prefix: 'projects.secViewProject'">
-        <eamx-card-header>
-          <eamx-card-title>{{ t('details') }}</eamx-card-title>
-        </eamx-card-header>
+      <vx-card *transloco="let t; prefix: 'projects.secViewProject'">
+        <vx-card-header>
+          <vx-card-title>{{ t('details') }}</vx-card-title>
+        </vx-card-header>
 
-        <eamx-card-content>
+        <vx-card-content>
           <div class="flex">
-            <eamx-attribute-list class="w-1/2">
-              <eamx-attribute [key]="t('manager')">
+            <vx-attribute-list class="w-1/2">
+              <vx-attribute [key]="t('manager')">
                 <person-picker
                   showInfo="true"
                   [personId]="project.manager"
                   (selected)="onManagerSelected(project.slug, $event)"
                 />
-              </eamx-attribute>
-              <eamx-attribute [key]="t('type')">
+              </vx-attribute>
+              <vx-attribute [key]="t('type')">
                 <project-type-tag [type]="project.type" />
-              </eamx-attribute>
-              <eamx-attribute [key]="t('status')">
+              </vx-attribute>
+              <vx-attribute [key]="t('status')">
                 <project-status-tag [state]="project.state" />
-              </eamx-attribute>
-            </eamx-attribute-list>
+              </vx-attribute>
+            </vx-attribute-list>
 
-            <eamx-attribute-list class="w-1/2">
-              <eamx-attribute [key]="t('creator')">
+            <vx-attribute-list class="w-1/2">
+              <vx-attribute [key]="t('creator')">
                 <person-avatar-lazy
                   cardTrigger="hover"
                   showInfo="true"
                   [personId]="project.creator"
                 />
-              </eamx-attribute>
-              <eamx-attribute [key]="t('created')">
-                <eamx-date-time [date]="project.created" />
-              </eamx-attribute>
-              <eamx-attribute [key]="t('updated')">
-                <eamx-date-time [date]="project.updated" />
-              </eamx-attribute>
-            </eamx-attribute-list>
+              </vx-attribute>
+              <vx-attribute [key]="t('created')">
+                <vx-date-time [date]="project.created" />
+              </vx-attribute>
+              <vx-attribute [key]="t('updated')">
+                <vx-date-time [date]="project.updated" />
+              </vx-attribute>
+            </vx-attribute-list>
           </div>
 
           <project-description
@@ -87,8 +87,8 @@ import { ViewProjectStore } from './view-project-store';
             [description]="project.description || t('noProjectDescription')"
             (update)="onDescriptionUpdate(project.slug, $event)"
           />
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

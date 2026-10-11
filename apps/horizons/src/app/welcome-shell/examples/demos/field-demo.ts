@@ -13,47 +13,47 @@ import { Textarea } from '@eam-js/components/textarea';
         <legend>Payment Method</legend>
         <p>All transactions are secure and encrypted</p>
 
-        <eamx-form-field>
-          <label eamx-label for="field-preview-name-on-card">
+        <vx-form-field>
+          <label for="field-preview-name-on-card" vx-label>
             Name on card
           </label>
           <input
-            eamx-input
             id="field-preview-name-on-card"
             placeholder="John Doe"
+            vx-input
           />
-        </eamx-form-field>
+        </vx-form-field>
 
         <div class="grid grid-cols-3 gap-4">
-          <eamx-form-field class="col-span-2">
-            <label eamx-label for="field-preview-card-number">
+          <vx-form-field class="col-span-2">
+            <label for="field-preview-card-number" vx-label>
               Card number
             </label>
             <input
-              eamx-input
               id="field-preview-card-number"
               placeholder="1234 1234 1234 1234"
+              vx-input
             />
-            <p eamx-hint>Enter your 16-digit card number.</p>
-          </eamx-form-field>
+            <p vx-hint>Enter your 16-digit card number.</p>
+          </vx-form-field>
 
-          <eamx-form-field>
-            <label eamx-label for="field-preview-cvv">CVV</label>
-            <input eamx-input id="field-preview-cvv" placeholder="123" />
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="field-preview-cvv" vx-label>CVV</label>
+            <input id="field-preview-cvv" placeholder="123" vx-input />
+          </vx-form-field>
         </div>
       </fieldset>
 
       <fieldset>
-        <eamx-form-field>
-          <label eamx-label for="field-preview-comments">Comments</label>
-          <textarea eamx-textarea id="field-preview-comments"></textarea>
-        </eamx-form-field>
+        <vx-form-field>
+          <label for="field-preview-comments" vx-label>Comments</label>
+          <textarea id="field-preview-comments" vx-textarea></textarea>
+        </vx-form-field>
       </fieldset>
 
       <div class="flex gap-2">
-        <button eamx-button type="reset">Submit</button>
-        <button eamx-butotn variant="outline">Cancel</button>
+        <button type="reset" vx-button>Submit</button>
+        <button variant="outline" vx-butotn>Cancel</button>
       </div>
     </form>
   `,

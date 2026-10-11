@@ -21,15 +21,15 @@ interface Breadcrumb {
 }
 
 @Component({
-  selector: 'eamx-breadcrumb',
+  selector: 'vx-breadcrumb',
   imports: [RouterLink, TranslocoDirective],
   template: `
     <ng-container *transloco="let t">
-      <ol class="eamx-breadcrumb eamx-text-xs">
+      <ol class="vx-breadcrumb vx-text-xs">
         @for (breadcrumb of breadcrumbs(); track $index) {
           <li
-            class="eamx-breadcrumb-item"
-            [class]="{ 'eamx-breadcrumb-active': $last }"
+            class="vx-breadcrumb-item"
+            [class]="{ 'vx-breadcrumb-active': $last }"
           >
             <a [routerLink]="breadcrumb.url">{{ t(breadcrumb.label) }}</a>
           </li>
@@ -39,7 +39,7 @@ interface Breadcrumb {
   `,
   styles: [
     `
-      .eamx-breadcrumb {
+      .vx-breadcrumb {
         display: flex;
         flex-wrap: wrap;
         list-style: none;
@@ -50,17 +50,17 @@ interface Breadcrumb {
           color: inherit;
         }
 
-        .eamx-breadcrumb-item + .eamx-breadcrumb-item {
+        .vx-breadcrumb-item + .vx-breadcrumb-item {
           padding-left: 0.5rem;
         }
 
-        .eamx-breadcrumb-item + .eamx-breadcrumb-item::before {
+        .vx-breadcrumb-item + .vx-breadcrumb-item::before {
           display: inline-block;
           padding-right: 0.5rem;
           content: '/';
         }
 
-        .eamx-breadcrumb-active > a {
+        .vx-breadcrumb-active > a {
           font-weight: 600;
         }
       }

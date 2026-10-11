@@ -15,13 +15,13 @@ export class PopoverExample {}
     <demo-container>
       <demo-title>Popover Component</demo-title>
       <demo-description>
-        The <code>eamx-popover</code> component provides a way to display
+        The <code>vx-popover</code> component provides a way to display
         contextual information or actions in a floating container that appears
         when a user interacts with a target element.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
-        <button [eamxPopoverTriggerFor]="basicPopover">Click Me</button>
+        <button [vxPopoverTriggerFor]="basicPopover">Click Me</button>
 
         <ng-template #basicPopover>
           This is a basic popover triggered by click
@@ -30,10 +30,10 @@ export class PopoverExample {}
 
       <demo-section id="hover-mode" title="Hover Mode">
         <button
-          eamxPopoverTriggerMode="hover"
-          [eamxPopoverHideDelay]="1000"
-          [eamxPopoverShowDelay]="1000"
-          [eamxPopoverTriggerFor]="hoverPopover"
+          vxPopoverTriggerMode="hover"
+          [vxPopoverHideDelay]="1000"
+          [vxPopoverShowDelay]="1000"
+          [vxPopoverTriggerFor]="hoverPopover"
         >
           Hover Over Me
         </button>

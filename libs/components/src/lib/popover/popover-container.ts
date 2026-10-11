@@ -14,13 +14,13 @@ import {
 import { PopoverRef } from './popover-ref';
 
 @Component({
-  selector: 'eamx-popover-container',
+  selector: 'vx-popover-container',
   imports: [CdkPortalOutlet],
   template: ` <ng-template cdkPortalOutlet /> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class:
-      'eamx-popover-container block p-4 rounded shadow-sm w-full h-full bg-card text-card-foreground',
+      'vx-popover-container block p-4 rounded shadow-sm w-full h-full bg-card text-card-foreground',
     '(mouseover)': 'handleMouseOver()',
     '(mouseleave)': 'handleMouseLeave()',
   },

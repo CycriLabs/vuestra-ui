@@ -27,8 +27,8 @@ import { ViewIssueStore } from '../view-issue-store';
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
       <h3 class="text-xl font-bold">{{ t('activity') }}</h3>
 
-      <eamx-tab-group stretchTabs="false" [(selectedTab)]="selectedTab">
-        <eamx-tab value="comments" [label]="t('comments')">
+      <vx-tab-group stretchTabs="false" [(selectedTab)]="selectedTab">
+        <vx-tab value="comments" [label]="t('comments')">
           @if (issueQuery.isSuccess()) {
             <create-comment class="block p-3" [mutation]="mutation" />
           }
@@ -36,9 +36,9 @@ import { ViewIssueStore } from '../view-issue-store';
           @if (commentsQuery.isSuccess()) {
             <comment-item-list [comments]="commentsQuery.data().data" />
           }
-        </eamx-tab>
-        <eamx-tab value="history" [label]="t('history')">
-          <eamx-view-container
+        </vx-tab>
+        <vx-tab value="history" [label]="t('history')">
+          <vx-view-container
             [emptyTmp]="emptyTmp"
             [errorTmp]="errorTmp"
             [loadingTmp]="loadingTmp"
@@ -53,8 +53,8 @@ import { ViewIssueStore } from '../view-issue-store';
                       [personId]="revision.revisionInfo.modifier"
                     />
                     <div class="flex flex-col gap-1">
-                      <eamx-date-time
-                        class="eamx-text-muted"
+                      <vx-date-time
+                        class="vx-text-muted"
                         [date]="revision.revisionInfo.timestamp"
                       />
                       <span>{{ revision.revisionType }}</span>
@@ -65,30 +65,25 @@ import { ViewIssueStore } from '../view-issue-store';
             </ng-template>
 
             <ng-template #emptyTmp>
-              <eamx-notification-box type="info">
+              <vx-notification-box type="info">
                 {{ t('noActivity') }}
-              </eamx-notification-box>
+              </vx-notification-box>
             </ng-template>
 
             <ng-template #loadingTmp>
               <div
-                *eamxSkeleton="
-                  true;
-                  repeat: 4;
-                  className: 'mb-2';
-                  height: '36px'
-                "
+                *vxSkeleton="true; repeat: 4; className: 'mb-2'; height: '36px'"
               ></div>
             </ng-template>
 
             <ng-template #errorTmp let-v="view">
-              <eamx-notification-box type="error">
+              <vx-notification-box type="error">
                 {{ v.error }}
-              </eamx-notification-box>
+              </vx-notification-box>
             </ng-template>
-          </eamx-view-container>
-        </eamx-tab>
-        <eamx-tab value="timeLogs" [label]="t('timeLogs')">
+          </vx-view-container>
+        </vx-tab>
+        <vx-tab value="timeLogs" [label]="t('timeLogs')">
           <div class="flex flex-col">
             @for (
               timeLog of timeLogsQuery.data()?.data || [];
@@ -98,13 +93,13 @@ import { ViewIssueStore } from '../view-issue-store';
                 <person-avatar-lazy [personId]="timeLog.userId" />
                 <div class="flex flex-col gap-1">
                   <div class="flex">
-                    <eamx-date-time
-                      class="eamx-text-muted"
+                    <vx-date-time
+                      class="vx-text-muted"
                       [date]="timeLog.startTime"
                     />
                     -
-                    <eamx-date-time
-                      class="eamx-text-muted"
+                    <vx-date-time
+                      class="vx-text-muted"
                       [date]="timeLog.endTime"
                     />
                   </div>
@@ -114,8 +109,8 @@ import { ViewIssueStore } from '../view-issue-store';
               </div>
             }
           </div>
-        </eamx-tab>
-      </eamx-tab-group>
+        </vx-tab>
+      </vx-tab-group>
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

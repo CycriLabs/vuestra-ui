@@ -47,60 +47,60 @@ import {
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button eamx-button [matMenuTriggerFor]="generalMenu">
-          <eamx-icon>more_horiz</eamx-icon>
+      <vx-heading-actions-portal id="finances-shell-actions__portal">
+        <button vx-button [matMenuTriggerFor]="generalMenu">
+          <vx-icon>more_horiz</vx-icon>
         </button>
         <mat-menu #generalMenu="matMenu">
           <button mat-menu-item (click)="onDeleteAll()">
-            <eamx-icon>delete</eamx-icon>
+            <vx-icon>delete</vx-icon>
             <span>{{ t('sec-settings.delete-all-categories') }}</span>
           </button>
         </mat-menu>
-        <button eamx-button (click)="onCreate()">
-          <eamx-icon>add</eamx-icon> {{ t('sec-settings.add-category') }}
+        <button vx-button (click)="onCreate()">
+          <vx-icon>add</vx-icon> {{ t('sec-settings.add-category') }}
         </button>
-        <button eamx-button (click)="onRefresh()">
-          <eamx-icon>refresh</eamx-icon>
+        <button vx-button (click)="onRefresh()">
+          <vx-icon>refresh</vx-icon>
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       @if (query.isError()) {
-        <eamx-notification-box type="error">
+        <vx-notification-box type="error">
           {{ error() }}
-        </eamx-notification-box>
+        </vx-notification-box>
       } @else if (query.isSuccess()) {
-        <eamx-card>
-          <eamx-card-content>
+        <vx-card>
+          <vx-card-content>
             @if (entities().length === 0) {
-              <eamx-empty-state
+              <vx-empty-state
                 icon="category"
                 [text]="t('sec-settings.no-categories-description')"
                 [title]="t('sec-settings.no-categories')"
               >
                 <div class="flex gap-2" slot="actions">
-                  <button eamx-button (click)="onInitializeDefaultCategories()">
+                  <button vx-button (click)="onInitializeDefaultCategories()">
                     {{ t('sec-settings.use-default-categories') }}
                   </button>
-                  <button eamx-button (click)="onCreate()">
-                    <eamx-icon>add</eamx-icon>
+                  <button vx-button (click)="onCreate()">
+                    <vx-icon>add</vx-icon>
                     {{ t('sec-settings.add-category') }}
                   </button>
                 </div>
-              </eamx-empty-state>
+              </vx-empty-state>
             } @else {
               <mat-menu #itemMenu="matMenu">
                 <ng-template let-category="category" matMenuContent>
                   <button mat-menu-item (click)="onSelect(category)">
-                    <eamx-icon>edit</eamx-icon>
+                    <vx-icon>edit</vx-icon>
                     <span>{{ t('sec-settings.edit-category') }}</span>
                   </button>
                   <button mat-menu-item (click)="onReplace(category)">
-                    <eamx-icon>swap_horiz</eamx-icon>
+                    <vx-icon>swap_horiz</vx-icon>
                     <span>{{ t('sec-settings.replace-category') }}</span>
                   </button>
                   <button mat-menu-item (click)="onDelete(category)">
-                    <eamx-icon>delete</eamx-icon>
+                    <vx-icon>delete</vx-icon>
                     <span>{{ t('sec-settings.delete-category') }}</span>
                   </button>
                 </ng-template>
@@ -110,36 +110,36 @@ import {
                   <transaction-category [category]="category" />
 
                   <button
-                    eamx-button
+                    vx-button
                     [matMenuTriggerData]="{ category }"
                     [matMenuTriggerFor]="itemMenu"
                   >
-                    <eamx-icon>more_horiz</eamx-icon>
+                    <vx-icon>more_horiz</vx-icon>
                   </button>
                 </div>
 
                 @if (!$last) {
-                  <eamx-divider />
+                  <vx-divider />
                 }
               }
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       } @else if (query.isLoading()) {
-        <eamx-card>
-          <eamx-card-content>
+        <vx-card>
+          <vx-card-content>
             @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
               <div class="flex items-center justify-between">
-                <eamx-skeleton height="26px" type="eamx-badge" width="200px" />
-                <eamx-skeleton size="40px" type="circle" />
+                <vx-skeleton height="26px" type="vx-badge" width="200px" />
+                <vx-skeleton size="40px" type="circle" />
               </div>
 
               @if (!$last) {
-                <eamx-divider />
+                <vx-divider />
               }
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       }
     </ng-container>
   `,

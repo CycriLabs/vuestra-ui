@@ -1,4 +1,4 @@
-.eamx-nav-item {
+.vx-nav-item {
   display: block;
 
   .nav-menu-item {
@@ -14,7 +14,7 @@
     border: none;
     background-color: transparent;
 
-    &.heading .eamx-icon {
+    &.heading .vx-icon {
       position: absolute;
       top: 0;
       right: 0;
@@ -87,15 +87,15 @@
     padding-left: 34px;
   }
 
-  .level-1.expanded .eamx-icon,
-  .level-2.expanded .eamx-icon {
+  .level-1.expanded .vx-icon,
+  .level-2.expanded .vx-icon {
     transform: rotate(90deg);
     transition: transform 150ms;
     transition-timing-function: ease-in-out;
   }
 
-  .level-1:not(.expanded) .eamx-icon,
-  .level-2:not(.expanded) .eamx-icon {
+  .level-1:not(.expanded) .vx-icon,
+  .level-2:not(.expanded) .vx-icon {
     transform: rotate(0deg);
     transition: transform 150ms;
     transition-timing-function: ease-in-out;

@@ -15,17 +15,17 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
   imports: [TranslocoDirective, Divider, Label, Icon, Switch],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secAppearance'">
-      <h2 class="eamx-h5">
+      <h2 class="vx-h5">
         {{ t('layout') }}
       </h2>
 
-      <eamx-divider />
+      <vx-divider />
 
       <div class="flex items-center gap-3 p-3">
-        <eamx-icon>format_textdirection_r_to_l</eamx-icon>
+        <vx-icon>format_textdirection_r_to_l</vx-icon>
 
-        <label class="flex items-center" eamxLabel for="rtl-switch">
-          <eamx-switch
+        <label class="flex items-center" for="rtl-switch" vxLabel>
+          <vx-switch
             class="mr-2"
             id="rtl-switch"
             [checked]="rtl()"

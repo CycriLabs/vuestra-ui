@@ -41,38 +41,38 @@ import {
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button eamx-button (click)="onCreate()">
-          <eamx-icon>add</eamx-icon> {{ t('sec-settings.add-account') }}
+      <vx-heading-actions-portal id="finances-shell-actions__portal">
+        <button vx-button (click)="onCreate()">
+          <vx-icon>add</vx-icon> {{ t('sec-settings.add-account') }}
         </button>
-        <button eamx-button (click)="onRefresh()">
-          <eamx-icon>refresh</eamx-icon>
+        <button vx-button (click)="onRefresh()">
+          <vx-icon>refresh</vx-icon>
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       @if (query.isError()) {
-        <eamx-api-error-box [query]="query" />
+        <vx-api-error-box [query]="query" />
       } @else if (query.isSuccess()) {
-        <eamx-card>
-          <eamx-card-content>
+        <vx-card>
+          <vx-card-content>
             @if (entities().length === 0) {
-              <eamx-empty-state
+              <vx-empty-state
                 icon="wallet"
                 [text]="t('sec-settings.no-accounts-description')"
                 [title]="t('sec-settings.no-accounts')"
               >
                 <div class="flex gap-2" slot="actions">
-                  <button eamx-button (click)="onCreate()">
-                    <eamx-icon>add</eamx-icon>
+                  <button vx-button (click)="onCreate()">
+                    <vx-icon>add</vx-icon>
                     {{ t('sec-settings.add-account') }}
                   </button>
                 </div>
-              </eamx-empty-state>
+              </vx-empty-state>
             } @else {
               @for (entity of entities(); track entity.id) {
                 <div class="flex items-center">
                   <div class="mr-2">
-                    <eamx-avatar
+                    <vx-avatar
                       shape="circle"
                       [label]="entity.name"
                       [shortLabel]="true"
@@ -80,48 +80,48 @@ import {
                   </div>
 
                   <div class="flex grow flex-col">
-                    <span class="eamx-text-base eamx-text-bold">{{
+                    <span class="vx-text-base vx-text-bold">{{
                       entity.name
                     }}</span>
                     <span>{{ entity.description || '&nbsp;' }}</span>
                   </div>
 
-                  <eamx-switch
+                  <vx-switch
                     [checked]="entity.status === 'ACTIVE'"
                     (checkedChange)="onStatusChange(entity)"
                   />
 
                   <button
-                    eamx-button
                     variant="outline"
+                    vx-button
                     (click)="onSelect(entity)"
                   >
-                    <eamx-icon>more_horiz</eamx-icon>
+                    <vx-icon>more_horiz</vx-icon>
                   </button>
                 </div>
 
                 @if (!$last) {
-                  <eamx-divider />
+                  <vx-divider />
                 }
               }
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       } @else if (query.isLoading()) {
-        <eamx-card appearance="outlined">
-          <eamx-card-content>
+        <vx-card appearance="outlined">
+          <vx-card-content>
             @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
               <div class="flex items-center justify-between">
-                <eamx-skeleton height="26px" type="eamx-badge" width="200px" />
-                <eamx-skeleton size="40px" type="circle" />
+                <vx-skeleton height="26px" type="vx-badge" width="200px" />
+                <vx-skeleton size="40px" type="circle" />
               </div>
 
               @if (!$last) {
-                <eamx-divider />
+                <vx-divider />
               }
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       }
     </ng-container>
   `,

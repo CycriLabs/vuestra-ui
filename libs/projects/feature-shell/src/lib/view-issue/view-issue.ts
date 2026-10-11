@@ -46,10 +46,10 @@ import { ViewIssueStore } from './view-issue-store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <eamx-heading-actions-portal id="projects-shell-title__portal">
+      <vx-heading-actions-portal id="projects-shell-title__portal">
         <h1 class="flex gap-2">
           <a
-            *eamxSkeleton="issueQuery.isLoading(); width: '200px'"
+            *vxSkeleton="issueQuery.isLoading(); width: '200px'"
             [routerLink]="['/projects', issueQuery.data()?.project?.slug]"
           >
             {{ issueQuery.data()?.project?.title }}
@@ -57,7 +57,7 @@ import { ViewIssueStore } from './view-issue-store';
           @if (issueQuery.data()?.parentId) {
             <span>/</span>
             <a
-              *eamxSkeleton="issueParentQuery.isLoading(); width: '200px'"
+              *vxSkeleton="issueParentQuery.isLoading(); width: '200px'"
               [routerLink]="[
                 '/projects',
                 issueParentQuery.data()?.project?.slug,
@@ -69,25 +69,25 @@ import { ViewIssueStore } from './view-issue-store';
             </a>
           }
           <span>/</span>
-          <span *eamxSkeleton="issueQuery.isLoading(); width: '200px'">
+          <span *vxSkeleton="issueQuery.isLoading(); width: '200px'">
             {{ issueQuery.data()?.businessId }}: {{ issueQuery.data()?.title }}
           </span>
         </h1>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
-      <eamx-heading-actions-portal id="projects-shell-actions__portal">
+      <vx-heading-actions-portal id="projects-shell-actions__portal">
         <button
-          *eamxSkeleton="issueQuery.isLoading(); type: 'eamx-btn'"
-          eamx-button
+          *vxSkeleton="issueQuery.isLoading(); type: 'vx-btn'"
           variant="outline"
+          vx-button
           (click)="onDeleteIssue($event)"
         >
-          <eamx-icon>delete</eamx-icon> {{ t('deleteIssue') }}
+          <vx-icon>delete</vx-icon> {{ t('deleteIssue') }}
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       @if (issueQuery.isError()) {
-        <eamx-api-error-box [query]="issueQuery" />
+        <vx-api-error-box [query]="issueQuery" />
       } @else if (issueQuery.isLoading()) {
         <view-issue-skeleton />
       } @else if (issueQuery.isSuccess()) {

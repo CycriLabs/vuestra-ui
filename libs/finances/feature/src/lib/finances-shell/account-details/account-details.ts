@@ -57,17 +57,17 @@ import { AccountDetailsStore } from './account-details.store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button eamx-button (click)="addTransaction()">
-          <eamx-icon>add</eamx-icon> {{ t('sec-transactions.add-transaction') }}
+      <vx-heading-actions-portal id="finances-shell-actions__portal">
+        <button vx-button (click)="addTransaction()">
+          <vx-icon>add</vx-icon> {{ t('sec-transactions.add-transaction') }}
         </button>
-        <button eamx-button (click)="addReceipt()">
-          <eamx-icon>add</eamx-icon> {{ t('sec-transactions.add-receipt') }}
+        <button vx-button (click)="addReceipt()">
+          <vx-icon>add</vx-icon> {{ t('sec-transactions.add-receipt') }}
         </button>
-        <button eamx-button (click)="refresh()">
-          <eamx-icon>refresh</eamx-icon>
+        <button vx-button (click)="refresh()">
+          <vx-icon>refresh</vx-icon>
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       <div class="mb-3 flex gap-2">
         <div [style.width.px]="300">
@@ -87,21 +87,21 @@ import { AccountDetailsStore } from './account-details.store';
         />
       </div>
 
-      <eamx-card class="mb-3">
-        <eamx-card-content class="flex flex-col">
+      <vx-card class="mb-3">
+        <vx-card-content class="flex flex-col">
           <eamc-chart
-            eamxResizeObserver
+            vxResizeObserver
             [config]="chartConfig()"
             [data]="chartData()"
             [height]="chartHeight()"
             [width]="chartWidth()"
             (widthChanged)="chartWidth.set($event)"
           />
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
 
-      <eamx-card>
-        <eamx-card-content class="flex flex-col">
+      <vx-card>
+        <vx-card-content class="flex flex-col">
           <transaction-list
             [loading]="transactionsLoading()"
             [pageIndex]="pageIndex()"
@@ -112,12 +112,12 @@ import { AccountDetailsStore } from './account-details.store';
             (page)="onPage($event)"
             (selectTransaction)="selectTransaction($event)"
           />
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
 
       @defer (on immediate) {
-        <eamx-side-panel position="right" [opened]="selectedTransaction()">
-          <ng-template headless>
+        <vx-side-panel position="right" [opened]="selectedTransaction()">
+          <ng-template vxHeadless>
             <transaction-details
               class="block"
               [accounts]="accounts()"
@@ -126,7 +126,7 @@ import { AccountDetailsStore } from './account-details.store';
               (closePanel)="deselectTransaction()"
             />
           </ng-template>
-        </eamx-side-panel>
+        </vx-side-panel>
       }
     </ng-container>
   `,

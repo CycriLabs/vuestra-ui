@@ -14,7 +14,7 @@ import { SimpleIssueList } from './simple-issue-list';
         @if (childrenQuery.data().data.length > 0) {
           <simple-issue-list [issues]="childrenQuery.data().data" />
         } @else {
-          <p class="eamx-text-muted">{{ t('noChildren') }}</p>
+          <p class="vx-text-muted">{{ t('noChildren') }}</p>
         }
       }
     </ng-container>

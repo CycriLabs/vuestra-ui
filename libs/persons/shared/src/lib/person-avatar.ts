@@ -17,7 +17,7 @@ export type PersonAvatarModel = Pick<
   imports: [Avatar],
   template: `
     <div class="flex items-center gap-2">
-      <eamx-avatar
+      <vx-avatar
         class="text-primary"
         shape="circle"
         shortLabel="true"
@@ -27,10 +27,10 @@ export type PersonAvatarModel = Pick<
 
       @if (showInfo()) {
         <div class="flex flex-col">
-          <span class="eamx-text-sm eamx-text-bold">
+          <span class="vx-text-sm vx-text-bold">
             {{ person().firstName }} {{ person().lastName }}
           </span>
-          <span class="eamx-text-muted-xs">
+          <span class="vx-text-muted-xs">
             {{ person().email }}
           </span>
         </div>

@@ -51,23 +51,23 @@ import {
     @switch (definition().type) {
       @case ('text') {
         <input
-          eamxInput
           type="text"
+          vxInput
           [formField]="stringField()"
           [placeholder]="definition().placeholder ?? ''"
         />
       }
       @case ('textarea') {
         <textarea
-          eamxTextarea
+          vxTextarea
           [formField]="stringField()"
           [placeholder]="definition().placeholder ?? ''"
         ></textarea>
       }
       @case ('number') {
         <input
-          eamxInput
           type="number"
+          vxInput
           [attr.step]="numericDef().step"
           [formField]="numberField()"
           [placeholder]="definition().placeholder ?? ''"
@@ -96,17 +96,17 @@ import {
         />
       }
       @case ('date') {
-        <eamx-interactive-datepicker
+        <vx-interactive-datepicker
           [date]="dateValue()"
           [placeholder]="definition().placeholder ?? 'Select date'"
           (dateChange)="onDateChange($event)"
         />
       }
       @case ('checkbox') {
-        <eamx-checkbox [formField]="boolField()" />
+        <vx-checkbox [formField]="boolField()" />
       }
       @case ('select') {
-        <eamx-select
+        <vx-select
           bindLabel="label"
           bindValue="value"
           [formField]="selectField()"
@@ -115,7 +115,7 @@ import {
         />
       }
       @case ('multi-select') {
-        <eamx-select
+        <vx-select
           bindLabel="label"
           bindValue="value"
           [formField]="multiSelectField()"

@@ -12,7 +12,7 @@ import { AccountStatusPipe } from './account-status.pipe';
   selector: 'account-status',
   imports: [Badge, AccountStatusPipe],
   template: `
-    <eamx-badge [label]="account().status | accountStatus" [type]="type()" />
+    <vx-badge [label]="account().status | accountStatus" [type]="type()" />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

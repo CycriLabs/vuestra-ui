@@ -41,11 +41,11 @@ export class WorkflowStartNode implements NgDiagramNodeTemplate {
   selector: 'workflow-state-node',
   imports: [CardImports, Input, NgDiagramPortComponent],
   template: `
-    <eamx-card class="w-[250px]">
-      <eamx-card-content>
-        <input eamxInput type="text" [(value)]="state" />
-      </eamx-card-content>
-    </eamx-card>
+    <vx-card class="w-[250px]">
+      <vx-card-content>
+        <input type="text" vxInput [(value)]="state" />
+      </vx-card-content>
+    </vx-card>
 
     <ng-diagram-port id="port-left" side="left" type="target" />
     <ng-diagram-port id="port-right" side="right" type="source" />

@@ -18,7 +18,7 @@ import {
 import { DateTimeDisplayComponent } from '../date-time-display';
 
 @Component({
-  selector: 'eamx-interactive-datepicker',
+  selector: 'vx-interactive-datepicker',
   imports: [ReactiveFormsModule, MatDatepickerModule, DateTimeDisplayComponent],
   template: `
     <div class="flex items-center">
@@ -28,9 +28,9 @@ import { DateTimeDisplayComponent } from '../date-time-display';
         (click)="openPicker()"
       >
         @if (date()) {
-          <eamx-date-time [date]="date()" [format]="format()" />
+          <vx-date-time [date]="date()" [format]="format()" />
         } @else {
-          <span class="eamx-text-muted">{{ placeholder() }}</span>
+          <span class="vx-text-muted">{{ placeholder() }}</span>
         }
       </button>
 

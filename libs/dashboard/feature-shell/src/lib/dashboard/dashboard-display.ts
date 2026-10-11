@@ -38,48 +38,48 @@ import { DashboardStore } from './dashboard.store';
   ],
   template: `
     <ng-container *transloco="let t">
-      <eamx-heading>
-        <eamx-heading-title>{{ t('dashboard') }}</eamx-heading-title>
-        <eamx-breadcrumb />
+      <vx-heading>
+        <vx-heading-title>{{ t('dashboard') }}</vx-heading-title>
+        <vx-breadcrumb />
 
-        <eamx-heading-actions>
+        <vx-heading-actions>
           @if (editMode()) {
             <button
-              eamxButton
               variant="outline"
+              vxButton
               [disabled]="!dirty()"
               (click)="onSave()"
             >
               Save
             </button>
             <button
-              eamxButton
               variant="outline"
+              vxButton
               [disabled]="!dirty()"
               (click)="onDiscard()"
             >
               Discard
             </button>
-            <button eamxButton variant="outline" (click)="onAddWidget()">
+            <button variant="outline" vxButton (click)="onAddWidget()">
               Add Widget
             </button>
           } @else {
-            <button eamxButton variant="outline" (click)="onCreateDashboard()">
+            <button variant="outline" vxButton (click)="onCreateDashboard()">
               Create
             </button>
           }
 
-          <label class="flex items-center" eamxLabel for="edit-mode">
-            <eamx-switch class="mr-2" id="edit-mode" [(checked)]="editMode" />
+          <label class="flex items-center" for="edit-mode" vxLabel>
+            <vx-switch class="mr-2" id="edit-mode" [(checked)]="editMode" />
             Edit mode
           </label>
 
           @if (dashboardsQuery.isLoading()) {
             Loading ...
           } @else if (dashboardsQuery.isError()) {
-            <eamx-api-error-box [query]="dashboardsQuery" />
+            <vx-api-error-box [query]="dashboardsQuery" />
           } @else if (dashboardsQuery.isSuccess()) {
-            <eamx-select
+            <vx-select
               bindLabel="name"
               placeholder="Select Dashboard"
               [items]="dashboardsQuery.data().data"
@@ -88,8 +88,8 @@ import { DashboardStore } from './dashboard.store';
               (selectedItems)="onSelect($event)"
             />
           }
-        </eamx-heading-actions>
-      </eamx-heading>
+        </vx-heading-actions>
+      </vx-heading>
 
       @if (dashboardQuery.isEnabled()) {
         <div class="p-3">
@@ -97,7 +97,7 @@ import { DashboardStore } from './dashboard.store';
             @if (dashboardQuery.isLoading()) {
               Loading....
             } @else if (dashboardQuery.isError()) {
-              <eamx-api-error-box [query]="dashboardQuery" />
+              <vx-api-error-box [query]="dashboardQuery" />
             }
 
             <gridstack
@@ -109,17 +109,17 @@ import { DashboardStore } from './dashboard.store';
           </div>
         </div>
       } @else {
-        <eamx-empty-state
+        <vx-empty-state
           icon="dashboard"
           [text]="'You do not have a dashboard yet.'"
           [title]="'No Dashboard'"
         >
           <ng-container slot="actions">
-            <button eamxButton (click)="onCreateDashboard()">
-              <eamx-icon>add</eamx-icon>
+            <button vxButton (click)="onCreateDashboard()">
+              <vx-icon>add</vx-icon>
             </button>
           </ng-container>
-        </eamx-empty-state>
+        </vx-empty-state>
       }
     </ng-container>
   `,

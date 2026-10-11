@@ -46,61 +46,54 @@ export interface CreateAccountDialogData {
   ],
   template: `
     <form (submit)="onExecute($event)">
-      <div eamx-dialog-title>
+      <div vx-dialog-title>
         {{ mode() === 'CREATE' ? 'Create new account' : 'Update account' }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <eamx-form-field>
-            <label eamxLabel for="name">Name</label>
-            <input eamxInput id="name" type="text" [formField]="form.name" />
-            <eamx-hint>Pick a short name for the account.</eamx-hint>
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="name" vxLabel>Name</label>
+            <input id="name" type="text" vxInput [formField]="form.name" />
+            <vx-hint>Pick a short name for the account.</vx-hint>
+          </vx-form-field>
 
-          <eamx-form-field>
-            <label eamxLabel for="description">Description</label>
+          <vx-form-field>
+            <label for="description" vxLabel>Description</label>
             <input
-              eamxInput
               id="description"
               type="text"
+              vxInput
               [formField]="form.description"
             />
-            <eamx-hint>
-              Optionally add a description for your account.
-            </eamx-hint>
-          </eamx-form-field>
+            <vx-hint> Optionally add a description for your account. </vx-hint>
+          </vx-form-field>
 
-          <eamx-form-field>
-            <label eamxLabel for="currency">Currency</label>
+          <vx-form-field>
+            <label for="currency" vxLabel>Currency</label>
             <input
-              eamxInput
               id="currency"
               type="text"
+              vxInput
               [formField]="form.currency"
             />
-            <eamx-hint>Specify the main currency of your account.</eamx-hint>
-          </eamx-form-field>
+            <vx-hint>Specify the main currency of your account.</vx-hint>
+          </vx-form-field>
         </div>
       </div>
 
-      <div eamx-dialog-actions>
-        <button
-          eamx-button
-          type="button"
-          variant="outline"
-          (click)="onCancel()"
-        >
+      <div vx-dialog-actions>
+        <button type="button" variant="outline" vx-button (click)="onCancel()">
           Cancel
         </button>
-        <button eamx-button type="submit" [loading]="loading()">
-          <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </eamx-icon>
+        <button type="submit" vx-button [loading]="loading()">
+          <vx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </vx-icon>
           {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
         </button>
       </div>

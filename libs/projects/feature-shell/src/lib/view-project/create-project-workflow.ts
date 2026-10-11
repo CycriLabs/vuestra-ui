@@ -30,10 +30,10 @@ import {
   template: `
     <ng-container *transloco="let t">
       <div class="mb-2 flex justify-end gap-2">
-        <button eamxButton (click)="onSave()">
+        <button vxButton (click)="onSave()">
           {{ t('save') }}
         </button>
-        <button eamxButton (click)="onAddState()">
+        <button vxButton (click)="onAddState()">
           {{ t('add-state') }}
         </button>
       </div>
@@ -134,12 +134,12 @@ export class CreateProjectWorkflow {
           id: node.id,
         })),
       transitions: edges
-      .filter(edge => edge.type)
-      .map(edge => ({
-        name: 'some edge',
-        fromStateName: edge.source,
-        toStateName: edge.target,
-      })),
+        .filter(edge => edge.type)
+        .map(edge => ({
+          name: 'some edge',
+          fromStateName: edge.source,
+          toStateName: edge.target,
+        })),
     };
     this.create.emit(workflow);
   }

@@ -36,22 +36,22 @@ import { TransactionListSkeleton } from './transaction-list-skeleton';
             (selectTransaction)="onSelectTransaction($event)"
           />
         } @empty {
-          <eamx-empty-state
+          <vx-empty-state
             icon="wallet"
             [text]="t('sec-transactions.no-transactions-description')"
             [title]="t('sec-transactions.no-transactions')"
           >
             <div class="flex gap-2" slot="actions">
-              <button eamx-button (click)="onAddTransaction()">
-                <eamx-icon>add</eamx-icon>
+              <button vx-button (click)="onAddTransaction()">
+                <vx-icon>add</vx-icon>
                 {{ t('sec-transactions.add-transaction') }}
               </button>
             </div>
-          </eamx-empty-state>
+          </vx-empty-state>
         }
       }
 
-      <eamx-paginator
+      <vx-paginator
         align="end"
         [currentPage]="pageIndex()"
         [pageSize]="pageSize()"

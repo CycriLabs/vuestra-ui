@@ -44,63 +44,63 @@ import { ViewProjectStore } from './view-project-store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewProject'">
-      <eamx-heading-actions-portal id="projects-shell-title__portal">
-        <h1 *eamxSkeleton="projectQuery.isLoading(); width: '200px'">
+      <vx-heading-actions-portal id="projects-shell-title__portal">
+        <h1 *vxSkeleton="projectQuery.isLoading(); width: '200px'">
           {{ projectQuery.data()?.title }}
         </h1>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
-      <eamx-heading-actions-portal id="projects-shell-actions__portal">
+      <vx-heading-actions-portal id="projects-shell-actions__portal">
         @let loading = projectQuery.isLoading();
         <button
-          *eamxSkeleton="loading; type: 'eamx-btn'"
+          *vxSkeleton="loading; type: 'vx-btn'"
           disabled
-          eamx-button
           variant="outline"
+          vx-button
           [routerLink]="['edit']"
         >
-          <eamx-icon>edit</eamx-icon> {{ t('edit') }}
+          <vx-icon>edit</vx-icon> {{ t('edit') }}
         </button>
         <button
-          *eamxSkeleton="loading; type: 'eamx-btn'"
-          eamx-button
+          *vxSkeleton="loading; type: 'vx-btn'"
           variant="outline"
+          vx-button
           [disabled]="projectQuery.isError()"
           (click)="onDeleteProject($event)"
         >
-          <eamx-icon>delete</eamx-icon> {{ t('delete') }}
+          <vx-icon>delete</vx-icon> {{ t('delete') }}
         </button>
         <button
-          *eamxSkeleton="loading; type: 'eamx-btn'"
-          eamx-button
+          *vxSkeleton="loading; type: 'vx-btn'"
           variant="outline"
+          vx-button
           [disabled]="projectQuery.isError()"
           (click)="onCreateIssue($event)"
         >
-          <eamx-icon>add</eamx-icon> {{ t('issue') }}
+          <vx-icon>add</vx-icon> {{ t('issue') }}
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       <div class="grid h-full grid-cols-12 gap-4">
         <div class="col-span-9">
           @if (projectQuery.isSuccess() && !projectQuery.data().workflowId) {
-            <eamx-notification-box class="mb-4" type="info">
+            <vx-notification-box class="mb-4" type="info">
               {{ t('no-workflow-assigned') }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <eamx-tab-group
+          <vx-tab-group
             class="block h-full"
             stretchTabs="true"
             [(selectedTab)]="selectedTab"
           >
-            <eamx-tab value="details" [label]="t('details')">
+            <vx-tab value="details" [label]="t('details')">
               <project-details class="block" />
-            </eamx-tab>
-            <eamx-tab value="milestones" [label]="t('milestones')">
+            </vx-tab>
+            <vx-tab value="milestones" [label]="t('milestones')">
               <project-milestones class="block" />
-            </eamx-tab>
-            <eamx-tab value="workflow" [label]="t('workflow')">
+            </vx-tab>
+            <vx-tab value="workflow" [label]="t('workflow')">
               @if (workflowQuery.isSuccess()) {
                 <project-workflow
                   class="block"
@@ -113,23 +113,23 @@ import { ViewProjectStore } from './view-project-store';
                 />
                 />
               }
-            </eamx-tab>
-            <eamx-tab value="issues" [label]="t('issues')">
+            </vx-tab>
+            <vx-tab value="issues" [label]="t('issues')">
               <ng-template ngTabContent>
                 @if (projectQuery.isSuccess()) {
                   <issue-table [filter]="issueFilter()" />
                 }
               </ng-template>
-            </eamx-tab>
-          </eamx-tab-group>
+            </vx-tab>
+          </vx-tab-group>
         </div>
 
         <div class="col-span-3">
           @if (issuesQuery.isError()) {
-            <eamx-api-error-box [query]="issuesQuery" />
+            <vx-api-error-box [query]="issuesQuery" />
           } @else if (issuesQuery.isLoading()) {
             <div
-              *eamxSkeleton="true; repeat: 4; className: 'mb-2'; height: '36px'"
+              *vxSkeleton="true; repeat: 4; className: 'mb-2'; height: '36px'"
             ></div>
           } @else if (issuesQuery.isSuccess()) {
             <project-issues

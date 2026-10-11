@@ -5,14 +5,14 @@ import {
 } from '@angular/core';
 
 @Component({
-  selector: 'eamx-list-item, a[eamx-list-item], button[eamx-list-item]',
+  selector: 'vx-list-item, a[vx-list-item], button[vx-list-item]',
   imports: [],
   template: ` <ng-content /> `,
   styles: [
     `
       @reference "tailwindcss";
 
-      .eamx-list-item .eamx-icon {
+      .vx-list-item .vx-icon {
         @apply ms-2 me-3;
       }
     `,
@@ -20,7 +20,7 @@ import {
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'eamx-list-item flex items-center py-3 pe-3',
+    class: 'vx-list-item flex items-center py-3 pe-3',
   },
 })
 export class ListItem {}

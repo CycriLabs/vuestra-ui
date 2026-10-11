@@ -12,22 +12,22 @@ export type SkeletonTypes =
   | 'rect'
   | 'circle'
   | 'icon'
-  | 'eamx-btn'
-  | 'eamx-badge'
-  | 'eamx-chip'
-  | 'eamx-toolbar'
-  | 'eamx-checkbox'
-  | 'eamx-radio'
-  | 'eamx-toggle'
-  | 'eamx-slider'
-  | 'eamx-range'
-  | 'eamx-input'
-  | 'eamx-avatar';
+  | 'vx-btn'
+  | 'vx-badge'
+  | 'vx-chip'
+  | 'vx-toolbar'
+  | 'vx-checkbox'
+  | 'vx-radio'
+  | 'vx-toggle'
+  | 'vx-slider'
+  | 'vx-range'
+  | 'vx-input'
+  | 'vx-avatar';
 
 export type SkeletonAnimations = 'wave' | 'none';
 
 @Component({
-  selector: 'eamx-skeleton',
+  selector: 'vx-skeleton',
   imports: [NgClass],
   template: `<div [ngClass]="classes()" [style]="style()"></div>`,
   styleUrls: [`./skeleton.component.scss`],
@@ -56,12 +56,12 @@ export class SkeletonComponent {
 
   readonly classes = computed(() => {
     return {
-      ['eamx-skeleton']: true,
-      [`eamx-skeleton--type-${this.type()}`]: true,
-      [`eamx-skeleton--anim`]: this.animation() !== 'none',
-      [`eamx-skeleton--anim-${this.animation()}`]: this.animation() !== 'none',
-      ['eamx-skeleton--square']: this.square() === true,
-      ['eamx-skeleton--bordered']: this.bordered() === true,
+      ['vx-skeleton']: true,
+      [`vx-skeleton--type-${this.type()}`]: true,
+      [`vx-skeleton--anim`]: this.animation() !== 'none',
+      [`vx-skeleton--anim-${this.animation()}`]: this.animation() !== 'none',
+      ['vx-skeleton--square']: this.square() === true,
+      ['vx-skeleton--bordered']: this.bordered() === true,
       [`${this.className()}`]: !!this.className(),
     };
   });

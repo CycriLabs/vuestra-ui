@@ -26,24 +26,24 @@ import { SearchResult } from './models';
 import { Search } from './search.service';
 
 @Component({
-  selector: 'search-item',
+  selector: 'vx-search-item',
   imports: [Icon, TranslocoDirective],
   template: `
     <a *transloco="let t" class="flex items-center justify-between gap-2">
-      <eamx-icon>{{ result().type }}</eamx-icon>
+      <vx-icon>{{ result().type }}</vx-icon>
 
       <div class="flex flex-col">
-        <span class="eamx-text-base eamx-text-bold text-primary">
+        <span class="vx-text-base vx-text-bold text-primary">
           {{ t(result().title) }}
         </span>
-        <span class="eamx-text-muted-xs">
+        <span class="vx-text-muted-xs">
           {{ t(result().description) }}
         </span>
       </div>
 
       <div class="grow"></div>
 
-      <eamx-icon>chevron_right</eamx-icon>
+      <vx-icon>chevron_right</vx-icon>
     </a>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,7 +53,7 @@ export class SearchItem {
 }
 
 @Component({
-  selector: 'eamx-search-dialog',
+  selector: 'vx-search-dialog',
   imports: [
     ClickOutside,
     Icon,
@@ -75,7 +75,7 @@ export class SearchItem {
               for="search-input"
               id="search-label"
             >
-              <eamx-icon>search</eamx-icon>
+              <vx-icon>search</vx-icon>
             </label>
             <input
               #searchInput
@@ -96,12 +96,12 @@ export class SearchItem {
               [class.hidden]="!searchQuery()"
               (click)="clearInput()"
             >
-              <eamx-icon>close_small</eamx-icon>
+              <vx-icon>close_small</vx-icon>
             </button>
 
-            <eamx-kbd class="flex" size="xs" (click)="onCloseDialog()">
+            <vx-kbd class="flex" size="xs" (click)="onCloseDialog()">
               ESC
-            </eamx-kbd>
+            </vx-kbd>
           </div>
 
           <div class="flex grow overflow-hidden">
@@ -109,8 +109,8 @@ export class SearchItem {
               <div class="w-1/2 overflow-y-auto">
                 <ul class="search-results">
                   @for (result of searchResults(); track result.id) {
-                    <li class="p-2" commandSearchItem [item]="result">
-                      <search-item [result]="result" />
+                    <li class="p-2" vxCommandSearchItem [item]="result">
+                      <vx-search-item [result]="result" />
                     </li>
                   }
                 </ul>
@@ -124,7 +124,7 @@ export class SearchItem {
               } @else if (searchResults()?.length === 0) {
                 <div class="flex grow flex-col justify-center p-3 text-center">
                   <svg
-                    class="eamx-text-muted mb-3"
+                    class="vx-text-muted mb-3"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 20 20"
@@ -134,7 +134,7 @@ export class SearchItem {
                       d="M15.5 4.8c2 3 1.7 7-1 9.7h0l4.3 4.3-4.3-4.3a7.8 7.8 0 01-9.8 1m-2.2-2.2A7.8 7.8 0 0113.2 2.4M2 18L18 2"
                     />
                   </svg>
-                  <h2 class="eamx-h5 text-on-muted">
+                  <h2 class="vx-h5 text-on-muted">
                     No results for <strong>“{{ searchQuery() }}“</strong>.
                   </h2>
                 </div>
@@ -144,20 +144,20 @@ export class SearchItem {
 
           <footer class="search-footer flex items-center gap-3 p-3">
             <div class="flex items-center gap-1">
-              <eamx-kbd size="sm">↵</eamx-kbd>
+              <vx-kbd size="sm">↵</vx-kbd>
               <span>to select</span>
             </div>
 
             <div class="flex items-center gap-1">
               <div class="flex">
-                <eamx-kbd class="mr-1" size="sm">↓</eamx-kbd>
-                <eamx-kbd size="sm">↑</eamx-kbd>
+                <vx-kbd class="mr-1" size="sm">↓</vx-kbd>
+                <vx-kbd size="sm">↑</vx-kbd>
               </div>
               <span>to navigate</span>
             </div>
 
             <div class="flex items-center gap-1">
-              <eamx-kbd size="sm">ESC</eamx-kbd>
+              <vx-kbd size="sm">ESC</vx-kbd>
               <span>to close</span>
             </div>
           </footer>

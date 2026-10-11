@@ -11,19 +11,19 @@ import { SkeletonComponent, type SkeletonTypes } from './skeleton.component';
 const random = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min)) + min;
 
-@Directive({ selector: '[eamxSkeleton]' })
+@Directive({ selector: '[vxSkeleton]' })
 export class SkeletonDirective {
-  readonly loading = input<boolean | null>(false, { alias: 'eamxSkeleton' });
-  readonly repeat = input(1, { alias: 'eamxSkeletonRepeat' });
-  readonly type = input<SkeletonTypes>('rect', { alias: 'eamxSkeletonType' });
+  readonly loading = input<boolean | null>(false, { alias: 'vxSkeleton' });
+  readonly repeat = input(1, { alias: 'vxSkeletonRepeat' });
+  readonly type = input<SkeletonTypes>('rect', { alias: 'vxSkeletonType' });
   readonly width = input<string | undefined>(undefined, {
-    alias: 'eamxSkeletonWidth',
+    alias: 'vxSkeletonWidth',
   });
   readonly height = input<string | undefined>(undefined, {
-    alias: 'eamxSkeletonHeight',
+    alias: 'vxSkeletonHeight',
   });
   readonly className = input<string | undefined>(undefined, {
-    alias: 'eamxSkeletonClassName',
+    alias: 'vxSkeletonClassName',
   });
 
   tpl = inject(TemplateRef);

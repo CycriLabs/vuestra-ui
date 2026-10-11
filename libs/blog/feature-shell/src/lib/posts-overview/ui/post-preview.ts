@@ -18,30 +18,30 @@ import { PersonAvatarLazy } from '@eam-js/persons/shared';
     PersonAvatarLazy,
   ],
   template: `
-    <eamx-card>
-      <eamx-card-header>
+    <vx-card>
+      <vx-card-header>
         <!-- TODO: Card Avatar support missing -->
         <person-avatar-lazy [personId]="post().creator" />
 
-        <eamx-card-title>
+        <vx-card-title>
           <a [routerLink]="[post().slug]"> {{ post().title }}</a>
-        </eamx-card-title>
-        <eamx-card-subtitle>{{ post().created | date }}</eamx-card-subtitle>
-      </eamx-card-header>
+        </vx-card-title>
+        <vx-card-subtitle>{{ post().created | date }}</vx-card-subtitle>
+      </vx-card-header>
 
-      <eamx-card-content>
+      <vx-card-content>
         @if (post().image) {
           <img [alt]="post().title" [src]="post().image" />
         }
 
         <p>{{ post().content || '' | truncate: 160 }}</p>
-      </eamx-card-content>
+      </vx-card-content>
 
-      <eamx-card-footer align="end">
-        <button disabled eamxButton>LIKE</button>
-        <button disabled eamxButton>SHARE</button>
-      </eamx-card-footer>
-    </eamx-card>
+      <vx-card-footer align="end">
+        <button disabled vxButton>LIKE</button>
+        <button disabled vxButton>SHARE</button>
+      </vx-card-footer>
+    </vx-card>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

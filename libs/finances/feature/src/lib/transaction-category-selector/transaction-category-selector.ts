@@ -39,7 +39,7 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
     NgLabelTemplateDirective,
     TransactionCategory,
   ],
-  template: `<eamx-collection-select
+  template: `<vx-collection-select
     bindLabel="name"
     filterProperty="name"
     orderByProperty="name"
@@ -54,7 +54,7 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
     <ng-template let-item="item" ng-option-tmp>
       <transaction-category [category]="item" />
     </ng-template>
-  </eamx-collection-select>`,
+  </vx-collection-select>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TransactionCategorySelector implements FormValueControl<

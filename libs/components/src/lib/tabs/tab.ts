@@ -14,9 +14,9 @@ import {
 } from '@angular/core';
 
 @Component({
-  selector: 'eamx-tab',
+  selector: 'vx-tab',
   template: `
-    <!-- Create a template for the content of the <eamx-tab> so that we can 
+    <!-- Create a template for the content of the <vx-tab> so that we can 
         grab a reference to this TemplateRef and use it in a Portal to render
         the tab content in the appropriate place in the tab-group. -->
     <ng-template>

@@ -18,7 +18,7 @@ const COLOR_MAPPING: Record<ProjectState, BadgeType> = {
 @Component({
   selector: 'project-status-tag',
   imports: [Badge],
-  template: `<eamx-badge [label]="label()" [type]="type()" />`,
+  template: `<vx-badge [label]="label()" [type]="type()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectStatusTag {

@@ -56,15 +56,15 @@ export type BadgeType =
   | 'info';
 
 @Component({
-  selector: 'eamx-badge',
+  selector: 'vx-badge',
   imports: [Icon],
   template: `
     @if (prependIcon()) {
-      <eamx-icon size="s">{{ prependIcon() }}</eamx-icon>
+      <vx-icon size="s">{{ prependIcon() }}</vx-icon>
     }
     {{ label() }}
     @if (appendIcon()) {
-      <eamx-icon size="s">{{ appendIcon() }}</eamx-icon>
+      <vx-icon size="s">{{ appendIcon() }}</vx-icon>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

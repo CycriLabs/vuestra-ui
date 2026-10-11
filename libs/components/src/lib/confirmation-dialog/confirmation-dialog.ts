@@ -10,21 +10,21 @@ export interface ConfirmationDialogData {
 }
 
 @Component({
-  selector: 'eamx-confirmation-dialog',
+  selector: 'vx-confirmation-dialog',
   imports: [DialogImports, TranslocoDirective, Button],
   template: `
     <ng-container *transloco="let t">
-      <h1 eamx-dialog-title>{{ t(title, params) }}</h1>
+      <h1 vx-dialog-title>{{ t(title, params) }}</h1>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <p>{{ t(message, params) }}</p>
       </div>
 
-      <div eamx-dialog-actions>
-        <button eamx-button tabindex="-1" variant="outline" (click)="cancel()">
+      <div vx-dialog-actions>
+        <button tabindex="-1" variant="outline" vx-button (click)="cancel()">
           {{ t('confirmationService.cancel') }}
         </button>
-        <button eamx-button (click)="confirm()">
+        <button vx-button (click)="confirm()">
           {{ t('confirmationService.confirm') }}
         </button>
       </div>

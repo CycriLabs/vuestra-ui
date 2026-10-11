@@ -28,7 +28,7 @@ import {
   TableState,
 } from './column';
 import { SelectionModel } from './selection-model';
-import { EAMX_TABLE } from './table';
+import { VX_TABLE } from './table';
 
 /** Id of the implicit selection checkbox column. */
 const SELECT_COLUMN = '__select';
@@ -41,9 +41,9 @@ const SELECT_COLUMN = '__select';
  * reports every sort/page change through `stateChange`.
  */
 @Component({
-  selector: 'eamx-data-table',
+  selector: 'vx-data-table',
   imports: [
-    EAMX_TABLE,
+    VX_TABLE,
     NgTemplateOutlet,
     RouterLink,
     TranslocoPipe,
@@ -62,7 +62,7 @@ const SELECT_COLUMN = '__select';
           <ng-container [cdkColumnDef]="selectColumn">
             <th *cdkHeaderCellDef cdk-header-cell class="w-10">
               @if (showSelectAll()) {
-                <eamx-checkbox
+                <vx-checkbox
                   ariaLabel="Select all rows"
                   [checked]="allSelected()"
                   [indeterminate]="someSelected()"
@@ -71,7 +71,7 @@ const SELECT_COLUMN = '__select';
               }
             </th>
             <td *cdkCellDef="let row" cdk-cell class="w-10">
-              <eamx-checkbox
+              <vx-checkbox
                 ariaLabel="Select row"
                 [checked]="isSelected(row)"
                 (checkedChange)="onToggleRow(row, $event)"
@@ -101,13 +101,13 @@ const SELECT_COLUMN = '__select';
                   (click)="onToggleSort(column)"
                 >
                   {{ column.header | transloco }}
-                  <eamx-icon
+                  <vx-icon
                     size="s"
                     [class.group-hover:visible]="!isSorted(column)"
                     [class.invisible]="!isSorted(column)"
                   >
                     {{ sortIcon(column) }}
-                  </eamx-icon>
+                  </vx-icon>
                 </button>
               } @else {
                 {{ column.header | transloco }}
@@ -161,7 +161,7 @@ const SELECT_COLUMN = '__select';
     </div>
 
     @if (showPaginator()) {
-      <eamx-paginator
+      <vx-paginator
         align="end"
         class="border-t px-3 py-2"
         showPageSizeSelector
@@ -191,7 +191,7 @@ export class DataTable<T> {
 
   readonly loading = input(false, { transform: booleanAttribute });
   readonly paginate = input(true, { transform: booleanAttribute });
-  /** 1-based, like `eamx-paginator`. */
+  /** 1-based, like `vx-paginator`. */
   readonly pageIndex = input(1, { transform: numberAttribute });
   readonly pageSize = input(25, { transform: numberAttribute });
   readonly pageSizeOptions = input<number[]>([10, 25, 50, 100]);

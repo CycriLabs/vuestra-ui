@@ -16,7 +16,7 @@ export const cardVariants = cva(
 export type CardVariants = VariantProps<typeof cardVariants>;
 
 @Component({
-  selector: 'eamx-card',
+  selector: 'vx-card',
   imports: [],
   template: ` <ng-content /> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -28,25 +28,25 @@ export type CardVariants = VariantProps<typeof cardVariants>;
 export class Card {}
 
 @Directive({
-  selector: `eamx-card-title, [eamx-card-title], [eamxCardTitle]`,
+  selector: `vx-card-title, [vx-card-title], [vxCardTitle]`,
   host: { class: 'block leading-none font-semibold' },
 })
 export class CardTitle {}
 
 @Directive({
-  selector: `eamx-card-subtitle, [eamx-card-subtitle], [eamxCardSubtitle]`,
+  selector: `vx-card-subtitle, [vx-card-subtitle], [vxCardSubtitle]`,
   host: { class: 'block text-on-muted text-sm' },
 })
 export class CardSubtitle {}
 
 @Component({
-  selector: `eamx-card-header`,
+  selector: `vx-card-header`,
   template: `
     <div class="grow">
       <ng-content
-        select="eamx-card-title, eamx-card-subtitle,
-      [eamx-card-title], [eamx-card-subtitle],
-      [eamxCardTitle], [eamxCardSubtitle]"
+        select="vx-card-title, vx-card-subtitle,
+      [vx-card-title], [vx-card-subtitle],
+      [vxCardTitle], [vxCardSubtitle]"
       />
     </div>
     <ng-content />
@@ -57,13 +57,13 @@ export class CardSubtitle {}
 export class CardHeader {}
 
 @Directive({
-  selector: 'eamx-card-content, [eamx-card-content], [eamxCardContent]',
+  selector: 'vx-card-content, [vx-card-content], [vxCardContent]',
   host: { class: 'px-6' },
 })
 export class CardContent {}
 
 @Directive({
-  selector: 'eamx-card-footer, [eamx-card-footer], [eamxCardFooter]',
+  selector: 'vx-card-footer, [vx-card-footer], [vxCardFooter]',
   host: {
     class: 'flex items-center px-6 [.border-t]:pt-6 gap-1.5',
     '[class.justify-start]': 'align() === "start"',

@@ -33,8 +33,8 @@ type Status = 'idle' | 'loading' | 'ready' | 'error';
     <div class="relative inline-block w-full">
       <textarea
         class="resize-none pr-14 pb-14"
-        eamxTextarea
         rows="5"
+        vxTextarea
         [placeholder]="placeholder()"
         [value]="value()"
         (blur)="onBlur()"
@@ -45,9 +45,9 @@ type Status = 'idle' | 'loading' | 'ready' | 'error';
       </textarea>
       <button
         class="absolute right-2 bottom-2"
-        eamxButton
         title="Get AI suggestion"
         type="button"
+        vxButton
         [disabled]="isSubmitDisabled()"
         (click)="submitRequest()"
       >
@@ -68,7 +68,7 @@ type Status = 'idle' | 'loading' | 'ready' | 'error';
     </div>
 
     @if (status() !== 'idle') {
-      <eamx-notification-box [type]="suggestionType()">
+      <vx-notification-box [type]="suggestionType()">
         @if (status() === 'loading') {
           Thinking...
         } @else if (status() === 'ready' && suggestion()) {
@@ -79,10 +79,10 @@ type Status = 'idle' | 'loading' | 'ready' | 'error';
 
         @if (status() === 'ready' && suggestion()) {
           <div class="text-right">
-            <button eamxButton (click)="accept()">Accept</button>
+            <button vxButton (click)="accept()">Accept</button>
           </div>
         }
-      </eamx-notification-box>
+      </vx-notification-box>
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

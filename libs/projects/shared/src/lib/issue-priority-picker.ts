@@ -38,7 +38,7 @@ const DEFAULT_BADGE_TYPE: BadgeType = 'default';
         (keydown.enter)="onSelectMode()"
         (keydown.space)="onSelectMode(); $event.preventDefault()"
       >
-        <eamx-badge [label]="label()" [type]="type()" />
+        <vx-badge [label]="label()" [type]="type()" />
       </button>
 
       @if (selectMode()) {
@@ -64,7 +64,7 @@ const DEFAULT_BADGE_TYPE: BadgeType = 'default';
                   onSelect(priorityOption); $event.preventDefault()
                 "
               >
-                <eamx-badge
+                <vx-badge
                   class="block w-full"
                   [label]="getPriorityLabel(priorityOption)"
                   [type]="getPriorityType(priorityOption)"

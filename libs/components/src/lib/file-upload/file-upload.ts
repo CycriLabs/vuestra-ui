@@ -31,26 +31,21 @@ export function humanReadableFileSize(
 }
 
 @Component({
-  selector: 'file-list-item',
+  selector: 'vx-file-list-item',
   imports: [Avatar, Button, Icon],
   template: `
-    <eamx-avatar
-      shape="circle"
-      size="l"
-      [icon]="icon()"
-      [image]="previewUrl()"
-    />
+    <vx-avatar shape="circle" size="l" [icon]="icon()" [image]="previewUrl()" />
     <div class="flex flex-col">
-      <span class="eamx-text-sm eamx-text-bold"
+      <span class="vx-text-sm vx-text-bold"
         >{{ file().name }} ({{ fileSize() }})</span
       >
-      <span class="eamx-text-muted-xs">{{ file().type }}</span>
+      <span class="vx-text-muted-xs">{{ file().type }}</span>
     </div>
 
     <div class="grow"></div>
 
-    <button eamx-button (click)="remove.emit()">
-      <eamx-icon>delete</eamx-icon>
+    <button vx-button (click)="remove.emit()">
+      <vx-icon>delete</vx-icon>
     </button>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -84,12 +79,12 @@ export class FileListItemComponent {
 }
 
 @Component({
-  selector: 'file-list',
+  selector: 'vx-file-list',
   imports: [FileListItemComponent],
   template: `
     @if (files().length > 0) {
       @for (file of files(); track file.name + '-' + $index) {
-        <file-list-item [file]="file" (remove)="onRemoveFile(file)" />
+        <vx-file-list-item [file]="file" (remove)="onRemoveFile(file)" />
       }
     }
   `,
@@ -106,7 +101,7 @@ export class FileListComponent {
 }
 
 @Component({
-  selector: 'eamx-file-upload',
+  selector: 'vx-file-upload',
   imports: [Button, FileListComponent],
   template: `
     <div
@@ -130,12 +125,12 @@ export class FileListComponent {
         (change)="onFileChange($event)"
       />
       <span class="drop-text">Drag & Drop your files or</span>
-      <button eamx-button [disabled]="disabled()" (click)="choose()">
+      <button vx-button [disabled]="disabled()" (click)="choose()">
         Browse
       </button>
     </div>
 
-    <file-list
+    <vx-file-list
       class="my-2 flex flex-col gap-2"
       [files]="files()"
       (remove)="onRemoveFile($event)"

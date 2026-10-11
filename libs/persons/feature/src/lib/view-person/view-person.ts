@@ -7,9 +7,9 @@ import { ViewPersonStore } from './view-person-store';
   imports: [NotificationBox],
   template: `
     @if (personQuery.isError()) {
-      <eamx-notification-box class="p-3" type="error">
+      <vx-notification-box class="p-3" type="error">
         {{ personQuery.error().message }}
-      </eamx-notification-box>
+      </vx-notification-box>
     } @else if (personQuery.isSuccess()) {
       {{ personQuery.data().firstName }} {{ personQuery.data().lastName }}
     }

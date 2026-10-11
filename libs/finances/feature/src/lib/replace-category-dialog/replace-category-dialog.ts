@@ -45,21 +45,21 @@ export interface ReplaceCategoryDialogData {
   ],
   template: `
     <form [formGroup]="formGroup" (ngSubmit)="onExecute()">
-      <div eamx-dialog-title>Replace category</div>
+      <div vx-dialog-title>Replace category</div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <eamx-notification-box type="warning">
+          <vx-notification-box type="warning">
             Replacing a category will update all transactions that are assigned
             to it with the new category. In addition, the old category will be
             deleted.
-          </eamx-notification-box>
+          </vx-notification-box>
 
           <transaction-category class="text-center" [category]="data.entity" />
 
@@ -70,17 +70,12 @@ export interface ReplaceCategoryDialogData {
         </div>
       </div>
 
-      <div eamx-dialog-actions>
-        <button
-          eamx-button
-          type="button"
-          variant="outline"
-          (click)="onCancel()"
-        >
+      <div vx-dialog-actions>
+        <button type="button" variant="outline" vx-button (click)="onCancel()">
           Cancel
         </button>
-        <button eamx-button type="submit" [loading]="loading()">
-          <eamx-icon>swap_horiz</eamx-icon> Replace
+        <button type="submit" vx-button [loading]="loading()">
+          <vx-icon>swap_horiz</vx-icon> Replace
         </button>
       </div>
     </form>

@@ -8,11 +8,11 @@ import {
 export type IconSize = 'xs' | 's' | 'm' | 'l' | 'xl';
 
 @Component({
-  selector: 'eamx-icon',
+  selector: 'vx-icon',
   template: ` <ng-content /> `,
   styles: [
     `
-      .eamx-material-icons {
+      .vx-material-icons {
         font-family: 'Material Symbols Outlined';
         font-weight: normal;
         font-style: normal;
@@ -28,7 +28,7 @@ export type IconSize = 'xs' | 's' | 'm' | 'l' | 'xl';
         -webkit-font-smoothing: antialiased;
       }
 
-      .eamx-icon {
+      .vx-icon {
         user-select: none;
         background-repeat: no-repeat;
         display: inline-block;
@@ -38,31 +38,31 @@ export type IconSize = 'xs' | 's' | 'm' | 'l' | 'xl';
         overflow: hidden;
       }
 
-      .eamx-size-xs {
+      .vx-size-xs {
         font-size: 12px;
         height: 12px;
         width: 12px;
       }
 
-      .eamx-size-s {
+      .vx-size-s {
         font-size: 16px;
         height: 16px;
         width: 16px;
       }
 
-      .eamx-size-m {
+      .vx-size-m {
         font-size: 24px;
         height: 24px;
         width: 24px;
       }
 
-      .eamx-size-l {
+      .vx-size-l {
         font-size: 32px;
         height: 32px;
         width: 32px;
       }
 
-      .eamx-size-xl {
+      .vx-size-xl {
         font-size: 48px;
         height: 48px;
         width: 48px;
@@ -81,9 +81,9 @@ export class Icon {
   readonly color = input<string | undefined>();
 
   protected readonly classes = () => ({
-    'eamx-material-icons': true,
-    'eamx-icon': true,
-    [`eamx-size-${this.size()}`]: !!this.size(),
+    'vx-material-icons': true,
+    'vx-icon': true,
+    [`vx-size-${this.size()}`]: !!this.size(),
   });
 
   protected readonly styles = () => ({

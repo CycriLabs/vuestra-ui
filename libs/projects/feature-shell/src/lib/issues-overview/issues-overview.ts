@@ -22,24 +22,24 @@ import { IssuesOverviewStore } from './issues-overview-store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secIssuesOverview'">
-      <eamx-heading-actions-portal id="projects-shell-title__portal">
+      <vx-heading-actions-portal id="projects-shell-title__portal">
         <h1>{{ t('issues') }}</h1>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
-      <eamx-heading-actions-portal id="projects-shell-actions__portal">
-        <button eamx-button variant="outline" (click)="onCreateIssue($event)">
-          <eamx-icon>create</eamx-icon> {{ t('createIssue') }}
+      <vx-heading-actions-portal id="projects-shell-actions__portal">
+        <button variant="outline" vx-button (click)="onCreateIssue($event)">
+          <vx-icon>create</vx-icon> {{ t('createIssue') }}
         </button>
         <button
-          eamx-button
           variant="outline"
+          vx-button
           [disabled]="!selectionCount"
           (click)="onDeleteIssue($event)"
         >
-          <eamx-icon>delete</eamx-icon> {{ t('deleteIssue') }}
+          <vx-icon>delete</vx-icon> {{ t('deleteIssue') }}
           {{ selectionCount > 0 ? '(' + selectionCount + ')' : '' }}
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       <issue-table (selectionChange)="onSelectionChanged($event)" />
     </ng-container>

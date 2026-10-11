@@ -39,40 +39,40 @@ import { MerchantsStore } from './merchants.store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button eamx-button (click)="onCreate()">
-          <eamx-icon>add</eamx-icon> {{ t('sec-settings.add-merchant') }}
+      <vx-heading-actions-portal id="finances-shell-actions__portal">
+        <button vx-button (click)="onCreate()">
+          <vx-icon>add</vx-icon> {{ t('sec-settings.add-merchant') }}
         </button>
-        <button eamx-button (click)="onRefresh()">
-          <eamx-icon>refresh</eamx-icon>
+        <button vx-button (click)="onRefresh()">
+          <vx-icon>refresh</vx-icon>
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       @if (query.isError()) {
-        <eamx-notification-box type="error">
+        <vx-notification-box type="error">
           {{ error() }}
-        </eamx-notification-box>
+        </vx-notification-box>
       } @else if (query.isSuccess()) {
-        <eamx-card>
-          <eamx-card-content>
+        <vx-card>
+          <vx-card-content>
             @if (entities().length === 0) {
-              <eamx-empty-state
+              <vx-empty-state
                 icon="point_of_sale"
                 [text]="t('sec-settings.no-merchants-description')"
                 [title]="t('sec-settings.no-merchants')"
               >
                 <div class="flex gap-2" slot="actions">
-                  <button eamx-button (click)="onCreate()">
-                    <eamx-icon>add</eamx-icon>
+                  <button vx-button (click)="onCreate()">
+                    <vx-icon>add</vx-icon>
                     {{ t('sec-settings.add-merchant') }}
                   </button>
                 </div>
-              </eamx-empty-state>
+              </vx-empty-state>
             } @else {
               @for (merchant of entities(); track merchant.id) {
                 <div class="flex items-center justify-between">
                   <div>
-                    <eamx-avatar
+                    <vx-avatar
                       shape="circle"
                       shortLabel="true"
                       [color]="merchant.color"
@@ -81,33 +81,33 @@ import { MerchantsStore } from './merchants.store';
                     {{ merchant.name }}
                   </div>
 
-                  <button eamx-button (click)="onSelect(merchant)">
-                    <eamx-icon>more_horiz</eamx-icon>
+                  <button vx-button (click)="onSelect(merchant)">
+                    <vx-icon>more_horiz</vx-icon>
                   </button>
                 </div>
 
                 @if (!$last) {
-                  <eamx-divider />
+                  <vx-divider />
                 }
               }
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       } @else if (query.isLoading()) {
-        <eamx-card>
-          <eamx-card-content>
+        <vx-card>
+          <vx-card-content>
             @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
               <div class="flex items-center justify-between">
-                <eamx-skeleton height="26px" type="eamx-badge" width="200px" />
-                <eamx-skeleton size="40px" type="circle" />
+                <vx-skeleton height="26px" type="vx-badge" width="200px" />
+                <vx-skeleton size="40px" type="circle" />
               </div>
 
               @if (!$last) {
-                <eamx-divider />
+                <vx-divider />
               }
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       }
     </ng-container>
   `,

@@ -18,30 +18,26 @@ import { Icon } from '@eam-js/components/icon';
         </p>
 
         <div class="flex justify-center gap-3">
-          <a eamxButton routerLink="/documentation">Get Started</a>
-          <a
-            eamxButton
-            routerLink="/documentation/components"
-            variant="outline"
-          >
+          <a routerLink="/documentation" vxButton>Get Started</a>
+          <a routerLink="/documentation/components" variant="outline" vxButton>
             View Components
           </a>
           <a
-            eamxButton
             href="https://github.com/cycrilabs/eam-js"
             target="_blank"
             variant="outline"
+            vxButton
           >
-            <eamx-icon>star</eamx-icon> Star on GitHub
+            <vx-icon>star</vx-icon> Star on GitHub
           </a>
         </div>
       </header>
 
       <main class="flex flex-col">
         <section class="mb-1.5 flex items-center">
-          <a eamxButton routerLink="/info" variant="link"> Info </a>
-          <a eamxButton routerLink="/examples" variant="link"> Examples </a>
-          <a eamxButton routerLink="/examples/dashboard" variant="link">
+          <a routerLink="/info" variant="link" vxButton> Info </a>
+          <a routerLink="/examples" variant="link" vxButton> Examples </a>
+          <a routerLink="/examples/dashboard" variant="link" vxButton>
             Dashboard
           </a>
         </section>

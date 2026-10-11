@@ -18,7 +18,7 @@ const BADGE_TYPE_MAP: Record<IssuePriority, BadgeType> = {
 @Component({
   selector: 'issue-priority-tag',
   imports: [Badge],
-  template: ` <eamx-badge [label]="label()" [type]="type()" />`,
+  template: ` <vx-badge [label]="label()" [type]="type()" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IssuePriorityTag {

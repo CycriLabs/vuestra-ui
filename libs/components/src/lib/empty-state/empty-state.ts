@@ -6,7 +6,7 @@
  * @example
  * Basic usage:
  * ```html
- * <eamx-empty-state
+ * <vx-empty-state
  *   title="No items found"
  *   text="Try adjusting your search criteria"
  *   icon="search"
@@ -18,16 +18,16 @@
  * @example
  * With custom content:
  * ```html
- * <eamx-empty-state title="Welcome to our app">
+ * <vx-empty-state title="Welcome to our app">
  *   <div>Your custom content goes here</div>
  *   <button slot="actions" mat-raised-button>Get Started</button>
- * </eamx-empty-state>
+ * </vx-empty-state>
  * ```
  *
  * @example
  * With image and custom styling:
  * ```html
- * <eamx-empty-state
+ * <vx-empty-state
  *   headline="404"
  *   title="Page not found"
  *   text="The page you're looking for doesn't exist"
@@ -54,7 +54,7 @@ export type EmptyStateJustification = 'start' | 'center' | 'end';
 export type EmptyStateSize = 'small' | 'medium' | 'large';
 
 @Component({
-  selector: 'eamx-empty-state',
+  selector: 'vx-empty-state',
   imports: [NgClass, Button, Icon],
   template: `
     <div [ngClass]="containerClasses()" [style]="containerStyle()">
@@ -69,13 +69,13 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
               [style.width]="'auto'"
             />
           } @else if (icon()) {
-            <eamx-icon
+            <vx-icon
               [style.font-size.px]="mediaSize()"
               [style.height.px]="mediaSize()"
               [style.width.px]="mediaSize()"
             >
               {{ icon() }}
-            </eamx-icon>
+            </vx-icon>
           }
         </div>
       }
@@ -117,7 +117,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         <div class="empty-state__actions">
           @if (actionText()) {
             <button
-              eamx-button
+              vx-button
               [disabled]="disabled()"
               [style.color]="actionColor()"
               (click)="onActionClick($event)"
@@ -171,7 +171,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
       }
 
       .empty-state__media mat-icon {
-        color: var(--eamx-foreground);
+        color: var(--vx-foreground);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -182,7 +182,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         font-weight: 400;
         line-height: 1.334;
         margin-bottom: 8px;
-        color: var(--eamx-foreground);
+        color: var(--vx-foreground);
         max-width: 100%;
       }
 
@@ -191,7 +191,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         font-weight: 500;
         line-height: 1.6;
         margin-bottom: 4px;
-        color: var(--eamx-foreground);
+        color: var(--vx-foreground);
         max-width: 100%;
       }
 
@@ -199,7 +199,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         font-size: 0.875rem;
         font-weight: 400;
         line-height: 1.43;
-        color: var(--eamx-foreground);
+        color: var(--vx-foreground);
         margin-bottom: 16px;
         margin-left: auto;
         margin-right: auto;
@@ -314,7 +314,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    class: 'eamx-empty-state block w-full',
+    class: 'vx-empty-state block w-full',
     role: 'region',
     '[attr.aria-label]': 'title() || headline() || "Empty state"',
   },

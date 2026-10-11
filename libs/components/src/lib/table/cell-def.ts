@@ -6,10 +6,10 @@ export interface CellContext<T> {
 }
 
 /**
- * Registers a custom cell renderer for a column of `eamx-data-table`:
+ * Registers a custom cell renderer for a column of `vx-data-table`:
  *
  * ```html
- * <ng-template eamxCellDef="priority" let-issue>
+ * <ng-template vxCellDef="priority" let-issue>
  *   <issue-priority-tag [priority]="issue.priority" />
  * </ng-template>
  * ```
@@ -18,11 +18,11 @@ export interface CellContext<T> {
  * the same trade-off the CDK makes for `cdkCellDef`. Annotate the generic
  * explicitly when a template is reused outside of a table.
  */
-@Directive({ selector: 'ng-template[eamxCellDef]' })
+@Directive({ selector: 'ng-template[vxCellDef]' })
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export class CellDef<T = any> {
   /** Id of the column this template renders. */
-  readonly columnId = input.required<string>({ alias: 'eamxCellDef' });
+  readonly columnId = input.required<string>({ alias: 'vxCellDef' });
 
   readonly templateRef: TemplateRef<CellContext<T>> = inject(TemplateRef);
 

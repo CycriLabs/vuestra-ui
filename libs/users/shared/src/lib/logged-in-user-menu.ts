@@ -49,11 +49,11 @@ import { truthy } from '@eam-js/utilities/rxjs';
           [person]="placeholder()"
         />
       } @else if (person.isLoading()) {
-        <eamx-skeleton size="28px" type="circle" />
+        <vx-skeleton size="28px" type="circle" />
       }
     } @else {
-      <button eamxButton variant="none" (click)="onSignIn()">
-        <eamx-icon>lock</eamx-icon>
+      <button variant="none" vxButton (click)="onSignIn()">
+        <vx-icon>lock</vx-icon>
       </button>
     }
 
@@ -63,14 +63,14 @@ import { truthy } from '@eam-js/utilities/rxjs';
         <span>Profile</span>
       </button>
 
-      <eamx-divider />
+      <vx-divider />
 
       <button mat-menu-item routerLink="profile/settings">
         <mat-icon>settings</mat-icon>
         <span>Settings</span>
       </button>
 
-      <eamx-divider />
+      <vx-divider />
 
       <button mat-menu-item (click)="onSignOut()">
         <mat-icon>exit_to_app</mat-icon>
@@ -80,13 +80,13 @@ import { truthy } from '@eam-js/utilities/rxjs';
   `,
   styles: [
     `
-      .logged-in-user-warn .eamx-avatar .avatar {
+      .logged-in-user-warn .vx-avatar .avatar {
         background-color: color-mix(
           in srgb,
-          var(--eamx-error-container) 60%,
+          var(--vx-error-container) 60%,
           transparent
         ) !important;
-        color: var(--eamx-on-error-container) !important;
+        color: var(--vx-on-error-container) !important;
       }
     `,
   ],

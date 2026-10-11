@@ -13,7 +13,7 @@ import { TransactionDto } from '@eam-js/finances/api';
   imports: [CurrencyPipe, Icon],
   template: ` <span class="inline-flex items-center" [class]="trendClass()">
     <span>{{ transaction().amount | currency: currency() }}</span>
-    <eamx-icon>{{ trendIcon() }}</eamx-icon>
+    <vx-icon>{{ trendIcon() }}</vx-icon>
   </span>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

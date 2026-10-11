@@ -6,7 +6,7 @@ import { Button } from '../button';
 import { ErrorContainer } from './error-container';
 
 @Component({
-  selector: 'eamx-error-view',
+  selector: 'vx-error-view',
   imports: [RouterLink, Button, ErrorContainer],
   template: `
     <h2 class="text-primary text-xl">An Error Occurred</h2>
@@ -16,11 +16,11 @@ import { ErrorContainer } from './error-container';
       listed below to our support team.
     </p>
 
-    <eamx-error-container [errors]="errors()" (clearAll)="onClearAll()" />
+    <vx-error-container [errors]="errors()" (clearAll)="onClearAll()" />
 
     <div class="flex gap-3">
-      <a eamxButton routerLink="/">Take Me Home</a>
-      <button eamxButton variant="outline" (click)="onGoBack()">
+      <a routerLink="/" vxButton>Take Me Home</a>
+      <button variant="outline" vxButton (click)="onGoBack()">
         Take Me Back
       </button>
     </div>

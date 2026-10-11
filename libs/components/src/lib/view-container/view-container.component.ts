@@ -14,7 +14,7 @@ class AppViewContext<T> {
 }
 
 @Directive({
-  selector: 'eamx-view-container, [eamx-view-container], [eamxViewContainer]',
+  selector: 'vx-view-container, [vx-view-container], [vxViewContainer]',
 })
 export class ViewContainerComponent<T> {
   readonly view = input.required<ViewState<T> | null>();

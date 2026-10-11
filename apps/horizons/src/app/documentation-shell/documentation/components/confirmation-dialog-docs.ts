@@ -11,14 +11,12 @@ import { DemoComponents } from '../../../../components/demo-components';
     <demo-container>
       <demo-title>Confirmation Dialog</demo-title>
       <demo-description>
-        The <code>eamx-confirmation-dialog</code> allows you to display modal
+        The <code>vx-confirmation-dialog</code> allows you to display modal
         dialogs to the user for confirmation purposes.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
-        <button eamxButton (click)="onConfirm()">
-          Open Confirmation Dialog
-        </button>
+        <button vxButton (click)="onConfirm()">Open Confirmation Dialog</button>
         <p>
           Click the button above to open a confirmation dialog. The dialog will
           prompt you to confirm or cancel the action.

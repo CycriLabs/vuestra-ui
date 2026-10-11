@@ -53,21 +53,21 @@ export interface CreateInstitutionDialogData {
   ],
   template: `
     <form (submit)="onExecute($event)">
-      <div eamx-dialog-title>
+      <div vx-dialog-title>
         {{
           mode() === 'CREATE' ? 'Create new institution' : 'Update institution'
         }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <eamx-avatar
+          <vx-avatar
             class="text-center"
             shape="circle"
             shortLabel="true"
@@ -75,46 +75,39 @@ export interface CreateInstitutionDialogData {
             [label]="model().name"
           />
 
-          <eamx-form-field>
-            <label eamxLabel for="name">Name</label>
-            <input eamxInput type="text" [formField]="form.name" />
-            <eamx-hint> Pick a short name for the institution. </eamx-hint>
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="name" vxLabel>Name</label>
+            <input type="text" vxInput [formField]="form.name" />
+            <vx-hint> Pick a short name for the institution. </vx-hint>
+          </vx-form-field>
 
-          <eamx-form-field>
-            <label eamxLabel for="color">Color</label>
-            <input eamxInput type="color" [formField]="form.color" />
-            <eamx-hint> Specify the color of your institution. </eamx-hint>
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="color" vxLabel>Color</label>
+            <input type="color" vxInput [formField]="form.color" />
+            <vx-hint> Specify the color of your institution. </vx-hint>
+          </vx-form-field>
 
-          <eamx-select
+          <vx-select
             bindValue="value"
             placeholder="Institution Type"
             [formField]="form.type"
             [items]="typeOptions"
           />
 
-          <eamx-form-field>
-            <label eamxLabel for="iconUrl">Icon URL</label>
-            <input eamxInput type="text" [formField]="form.iconUrl" />
-            <eamx-hint>
-              Specify the URL to an icon of the institution.
-            </eamx-hint>
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="iconUrl" vxLabel>Icon URL</label>
+            <input type="text" vxInput [formField]="form.iconUrl" />
+            <vx-hint> Specify the URL to an icon of the institution. </vx-hint>
+          </vx-form-field>
         </div>
       </div>
 
-      <div eamx-dialog-actions>
-        <button
-          eamx-button
-          type="button"
-          variant="outline"
-          (click)="onCancel()"
-        >
+      <div vx-dialog-actions>
+        <button type="button" variant="outline" vx-button (click)="onCancel()">
           Cancel
         </button>
-        <button eamx-button type="submit" [loading]="loading()">
-          <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </eamx-icon>
+        <button type="submit" vx-button [loading]="loading()">
+          <vx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }} </vx-icon>
           {{ mode() === 'CREATE' ? 'Create' : 'Update' }}
         </button>
       </div>

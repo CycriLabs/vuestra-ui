@@ -36,67 +36,67 @@ import { BudgetTimeNavigator } from './budget-time-navigator';
     BudgetTimeNavigator,
   ],
   template: `
-    <eamx-heading-actions-portal id="finances-shell-actions__portal">
+    <vx-heading-actions-portal id="finances-shell-actions__portal">
       <budget-time-navigator
         [date]="budgetDate()"
         (dateChanged)="onDateChanged($event)"
       />
-    </eamx-heading-actions-portal>
+    </vx-heading-actions-portal>
 
     <div class="flex gap-2">
       <div class="flex flex-col gap-2" [style.width.px]="300">
-        <eamx-card>
-          <eamx-card-content class="flex flex-col">
+        <vx-card>
+          <vx-card-content class="flex flex-col">
             <eamc-chart
-              eamxResizeObserver
+              vxResizeObserver
               [config]="chartConfig()"
               [data]="chartData()"
               [height]="chartWidth()"
               [width]="chartWidth()"
               (widthChanged)="chartWidth.set($event)"
             />
-            <button eamx-button (click)="onAddCategory()">
-              <eamx-icon>add</eamx-icon>
+            <button vx-button (click)="onAddCategory()">
+              <vx-icon>add</vx-icon>
               New Budget
             </button>
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
 
-        <eamx-stats direction="vertical">
-          <eamx-stat title="Income" value="0.00 €" />
-          <eamx-stat title="Expense" value="0.00 €" />
-        </eamx-stats>
+        <vx-stats direction="vertical">
+          <vx-stat title="Income" value="0.00 €" />
+          <vx-stat title="Expense" value="0.00 €" />
+        </vx-stats>
       </div>
 
       <div class="grow">
-        <eamx-card>
-          <eamx-card-header>
-            <eamx-card-title>Categories</eamx-card-title>
-            <eamx-card-subtitle>
+        <vx-card>
+          <vx-card-header>
+            <vx-card-title>Categories</vx-card-title>
+            <vx-card-subtitle>
               Budget for {{ budgetDate() | date: 'MMMM yyyy' }}
-            </eamx-card-subtitle>
-          </eamx-card-header>
-          <eamx-card-content>
-            <eamx-empty-state
+            </vx-card-subtitle>
+          </vx-card-header>
+          <vx-card-content>
+            <vx-empty-state
               text="You have not created or assigned any expense categories to your transactions yet."
               title="No categories found"
             >
               <div class="flex gap-2" slot="actions">
                 <button
-                  eamx-button
                   variant="secondary"
+                  vx-button
                   (click)="onInitializeDefaultCategories()"
                 >
                   Use default categories
                 </button>
-                <button eamx-button (click)="onAddCategory()">
-                  <eamx-icon>add</eamx-icon>
+                <button vx-button (click)="onAddCategory()">
+                  <vx-icon>add</vx-icon>
                   New Category
                 </button>
               </div>
-            </eamx-empty-state>
-          </eamx-card-content>
-        </eamx-card>
+            </vx-empty-state>
+          </vx-card-content>
+        </vx-card>
       </div>
     </div>
   `,

@@ -16,8 +16,8 @@ import { Button } from '@eam-js/components/button';
         view.
       </p>
 
-      <button eamxButton routerLink="/">Take Me Home</button>
-      <button eamxButton variant="outline" (click)="goBack()">
+      <button routerLink="/" vxButton>Take Me Home</button>
+      <button variant="outline" vxButton (click)="goBack()">
         Take Me Back
       </button>
     </div>

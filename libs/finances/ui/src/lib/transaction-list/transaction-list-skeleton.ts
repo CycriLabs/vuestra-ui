@@ -11,25 +11,21 @@ import { SkeletonComponent } from '@eam-js/components/skeleton';
         <div class="grid grid-cols-12">
           <div class="col-span-6">
             <div class="flex items-center gap-3">
-              <eamx-skeleton size="28px" type="circle" />
+              <vx-skeleton size="28px" type="circle" />
 
               <div>
-                <eamx-skeleton className="mb-1" height="19px" width="40px" />
-                <eamx-skeleton height="16px" width="110px" />
+                <vx-skeleton className="mb-1" height="19px" width="40px" />
+                <vx-skeleton height="16px" width="110px" />
               </div>
             </div>
           </div>
 
           <div class="col-span-2">
-            <eamx-skeleton height="26px" type="eamx-chip" width="120px" />
+            <vx-skeleton height="26px" type="vx-chip" width="120px" />
           </div>
 
           <div class="col-span-4 text-end">
-            <eamx-skeleton
-              className="inline-block"
-              height="28px"
-              width="90px"
-            />
+            <vx-skeleton className="inline-block" height="28px" width="90px" />
           </div>
         </div>
       }

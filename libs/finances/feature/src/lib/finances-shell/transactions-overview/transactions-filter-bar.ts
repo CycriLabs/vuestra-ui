@@ -30,14 +30,14 @@ import { TransactionsStore } from './transactions.store';
     <ng-container *transloco="let t; prefix: 'finances'">
       <div class="flex gap-2">
         <input
-          eamxInput
           type="search"
+          vxInput
           [placeholder]="t('sec-transactions.search-placeholder')"
           [(ngModel)]="searchValue"
         />
 
-        <button eamxButton (click)="toggleFilterDialog($event)">
-          <eamx-icon>filter_list</eamx-icon>
+        <button vxButton (click)="toggleFilterDialog($event)">
+          <vx-icon>filter_list</vx-icon>
         </button>
       </div>
     </ng-container>

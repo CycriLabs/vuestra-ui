@@ -54,22 +54,22 @@ export const RIGHT_ARROW = 39;
             class="grid min-w-300 grid-cols-[110px_minmax(320px,1fr)_110px_300px_300px_300px] items-center gap-x-4 border-b p-2"
             role="row"
           >
-            <div class="eamx-text-muted-xs text-center" role="columnheader">
+            <div class="vx-text-muted-xs text-center" role="columnheader">
               {{ t('status') }}
             </div>
-            <div class="eamx-text-muted-xs" role="columnheader">
+            <div class="vx-text-muted-xs" role="columnheader">
               {{ t('title') }}
             </div>
-            <div class="eamx-text-muted-xs text-center" role="columnheader">
+            <div class="vx-text-muted-xs text-center" role="columnheader">
               {{ t('type') }}
             </div>
-            <div class="eamx-text-muted-xs" role="columnheader">
+            <div class="vx-text-muted-xs" role="columnheader">
               {{ t('manager') }}
             </div>
-            <div class="eamx-text-muted-xs" role="columnheader">
+            <div class="vx-text-muted-xs" role="columnheader">
               {{ t('team') }}
             </div>
-            <div class="eamx-text-muted-xs text-right" role="columnheader">
+            <div class="vx-text-muted-xs text-right" role="columnheader">
               {{ t('actions') }}
             </div>
           </div>
@@ -87,15 +87,12 @@ export const RIGHT_ARROW = 39;
               </div>
 
               <div role="cell">
-                <a
-                  class="eamx-text-sm eamx-text-bold"
-                  [routerLink]="project.slug"
-                >
+                <a class="vx-text-sm vx-text-bold" [routerLink]="project.slug">
                   {{ project.title }}
                 </a>
-                <small class="eamx-text-muted-xs flex gap-1">
+                <small class="vx-text-muted-xs flex gap-1">
                   {{ t('createdOn') }}
-                  <eamx-date-time [date]="project.created" />
+                  <vx-date-time [date]="project.created" />
                 </small>
               </div>
 
@@ -118,12 +115,12 @@ export const RIGHT_ARROW = 39;
 
               <div role="cell">
                 <div class="flex justify-end gap-2">
-                  <a eamx-button variant="outline" [routerLink]="project.slug">
-                    <eamx-icon>pageview</eamx-icon>
+                  <a variant="outline" vx-button [routerLink]="project.slug">
+                    <vx-icon>pageview</vx-icon>
                     {{ t('view') }}
                   </a>
-                  <button eamx-button (click)="onDeleteProject(project)">
-                    <eamx-icon>delete</eamx-icon>
+                  <button vx-button (click)="onDeleteProject(project)">
+                    <vx-icon>delete</vx-icon>
                     {{ t('delete') }}
                   </button>
                 </div>
@@ -133,7 +130,7 @@ export const RIGHT_ARROW = 39;
         </div>
       </div>
 
-      <eamx-paginator
+      <vx-paginator
         #paginator
         align="end"
         [currentPage]="pageIndex()"

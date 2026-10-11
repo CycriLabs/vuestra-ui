@@ -33,8 +33,8 @@ import { SimpleIssueList } from './simple-issue-list';
       <div class="flex items-center justify-between">
         <h3 class="text-xl font-bold">{{ t('relationships') }}</h3>
 
-        <button eamx-button variant="none" (click)="onAddRelationship()">
-          <eamx-icon>add</eamx-icon>
+        <button variant="none" vx-button (click)="onAddRelationship()">
+          <vx-icon>add</vx-icon>
         </button>
       </div>
 
@@ -47,18 +47,18 @@ import { SimpleIssueList } from './simple-issue-list';
           <simple-issue-list [issues]="group.value">
             <ng-template #actions let-issue>
               <button
-                eamx-button
                 size="icon-xs"
                 variant="none"
+                vx-button
                 (click)="onRemoveRelationship(issue, $event)"
               >
-                <eamx-icon size="s">delete</eamx-icon>
+                <vx-icon size="s">delete</vx-icon>
               </button>
             </ng-template>
           </simple-issue-list>
         } @empty {
           @if (showAddRelationship() === false) {
-            <button eamx-button variant="none" (click)="onAddRelationship()">
+            <button variant="none" vx-button (click)="onAddRelationship()">
               {{ t('noRelationships') }}
             </button>
           }

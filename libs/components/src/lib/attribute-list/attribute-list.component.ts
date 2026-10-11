@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-  selector: 'eamx-attribute-list',
+  selector: 'vx-attribute-list',
   template: `<ng-content />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },

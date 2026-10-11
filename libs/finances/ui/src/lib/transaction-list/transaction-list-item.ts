@@ -30,7 +30,7 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
         (click)="onSelectTransaction()"
       >
         <div class="flex items-center gap-3">
-          <eamx-avatar
+          <vx-avatar
             shape="circle"
             [color]="transaction().category?.color || undefined"
             [label]="transaction().description"
@@ -39,14 +39,14 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
           <div>
             {{ transaction().description }}
             <br />
-            <eamx-date-time
-              class="eamx-text-muted-xs"
+            <vx-date-time
+              class="vx-text-muted-xs"
               [date]="transaction().issueDate"
             />
           </div>
 
           @if (transaction().status === 'DRAFT') {
-            <eamx-badge
+            <vx-badge
               [color]="transaction().status | transactionStatus: true"
               [label]="transaction().status | transactionStatus"
             />

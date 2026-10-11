@@ -49,8 +49,7 @@ export const buttonVariants = cva(
 export type ButtonVariants = VariantProps<typeof buttonVariants>;
 
 @Directive({
-  selector:
-    'button[eamxButton], a[eamxButton], button[eamx-button], a[eamx-button]',
+  selector: 'button[vxButton], a[vxButton], button[vx-button], a[vx-button]',
   host: {
     '[class]': 'computedClass()',
     '[attr.tabindex]': 'disabled() ? -1 : undefined',

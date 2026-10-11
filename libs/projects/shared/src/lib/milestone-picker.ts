@@ -31,7 +31,7 @@ import { ProjectMilestonesApiService } from '@eam-js/projects/data-access';
       </span>
     } @else if (!selectMode()) {
       <span
-        class="eamx-text-muted block w-full cursor-pointer"
+        class="vx-text-muted block w-full cursor-pointer"
         role="button"
         tabindex="0"
         (click)="onSelectMode()"
@@ -41,7 +41,7 @@ import { ProjectMilestonesApiService } from '@eam-js/projects/data-access';
         {{ emptyLabel() }}
       </span>
     } @else if (selectMode()) {
-      <eamx-collection-select
+      <vx-collection-select
         bindLabel="version"
         filterProperty="version"
         orderByProperty="version"

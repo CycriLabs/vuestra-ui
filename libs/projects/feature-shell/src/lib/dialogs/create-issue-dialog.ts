@@ -73,15 +73,15 @@ export interface CreateIssueDialogData {
       *transloco="let t; prefix: 'projects.createIssueDialog'"
       [formRoot]="form"
     >
-      <div eamx-dialog-title>{{ t('dialogTitle') }}</div>
+      <div vx-dialog-title>{{ t('dialogTitle') }}</div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2 pt-2">
           @if (error(); as error) {
-            <eamx-api-error-box [mutation]="mutation" />
+            <vx-api-error-box [mutation]="mutation" />
           }
 
-          <eamx-collection-select
+          <vx-collection-select
             bindLabel="title"
             filterProperty="title"
             orderByProperty="title"
@@ -90,37 +90,37 @@ export interface CreateIssueDialogData {
             [placeholder]="t('project')"
           />
 
-          <eamx-select
+          <vx-select
             bindValue="value"
             [formField]="form.type"
             [items]="typeOptions"
             [placeholder]="t('type')"
           />
 
-          <eamx-select
+          <vx-select
             bindValue="value"
             [formField]="form.priority"
             [items]="priorityOptions"
             [placeholder]="t('priority')"
           />
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="title">{{ t('title') }}</label>
-            <input eamxInput type="text" [formField]="form.title" />
-            <eamx-hint>{{ t('titleHint') }}</eamx-hint>
-          </eamx-form-field>
+          <vx-form-field class="w-full">
+            <label for="title" vxLabel>{{ t('title') }}</label>
+            <input type="text" vxInput [formField]="form.title" />
+            <vx-hint>{{ t('titleHint') }}</vx-hint>
+          </vx-form-field>
 
-          <eamx-text-editor
+          <vx-text-editor
             [formField]="form.description"
             [placeholder]="t('description')"
           />
         </div>
       </div>
 
-      <div eamx-dialog-actions>
+      <div vx-dialog-actions>
         <div class="flex items-center gap-2">
-          <eamx-checkbox id="more" [(checked)]="checked" />
-          <label eamxLabel for="more">
+          <vx-checkbox id="more" [(checked)]="checked" />
+          <label for="more" vxLabel>
             {{ t('createMoreIssues') }}
           </label>
         </div>
@@ -128,21 +128,21 @@ export interface CreateIssueDialogData {
         <div class="grow"></div>
 
         <button
-          eamx-button
           tabIndex="-1"
           type="button"
           variant="outline"
+          vx-button
           (click)="onCancel()"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="loading()"
           [loading]="loading()"
         >
-          <eamx-icon>add</eamx-icon>
+          <vx-icon>add</vx-icon>
           {{ t('create') }}
         </button>
       </div>

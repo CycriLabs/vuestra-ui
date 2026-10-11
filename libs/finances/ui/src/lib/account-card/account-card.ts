@@ -10,17 +10,17 @@ import { AccountStatus } from '../account-status';
   imports: [RouterLink, CardImports, TranslocoDirective, AccountStatus],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <eamx-card
+      <vx-card
         appearance="outlined"
         class="w-full cursor-pointer"
         [routerLink]="['/finances', 'accounts', account().id]"
       >
-        <eamx-card-header>
-          <eamx-card-title>{{ account().name }}</eamx-card-title>
-          <eamx-card-subtitle>{{ account().description }}</eamx-card-subtitle>
-        </eamx-card-header>
+        <vx-card-header>
+          <vx-card-title>{{ account().name }}</vx-card-title>
+          <vx-card-subtitle>{{ account().description }}</vx-card-subtitle>
+        </vx-card-header>
 
-        <eamx-card-content class="flex flex-col">
+        <vx-card-content class="flex flex-col">
           <div class="flex justify-between">
             <span>{{ t('sec-accounts.balance') }}</span>
           </div>
@@ -28,8 +28,8 @@ import { AccountStatus } from '../account-status';
             <span>{{ t('sec-accounts.status') }}</span>
             <account-status [account]="account()" />
           </div>
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

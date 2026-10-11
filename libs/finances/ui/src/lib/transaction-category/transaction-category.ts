@@ -12,7 +12,7 @@ import { CategoryDto } from '@eam-js/finances/api';
   selector: 'transaction-category',
   imports: [Badge],
   template: `
-    <eamx-badge
+    <vx-badge
       [color]="color()"
       [label]="translatedLabel()"
       [prependIcon]="icon()"

@@ -34,7 +34,7 @@ export class ImageViewer {
 @Component({
   selector: 'pdf-viewer',
   imports: [PDFEditor],
-  template: ` <pdf-editor class="block text-center" [src]="pdf()" /> `,
+  template: ` <vx-pdf-editor class="block text-center" [src]="pdf()" /> `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PdfViewer {

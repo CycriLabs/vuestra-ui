@@ -39,16 +39,16 @@ import { DocumentsStore } from './documents.store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'documents.sec-manager'">
-      <eamx-heading-actions-portal id="documents-shell-actions__portal">
-        <button eamx-button (click)="uploadDocument()">
-          <eamx-icon>add</eamx-icon> {{ t('upload-document') }}
+      <vx-heading-actions-portal id="documents-shell-actions__portal">
+        <button vx-button (click)="uploadDocument()">
+          <vx-icon>add</vx-icon> {{ t('upload-document') }}
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       @if (documentsError()) {
-        <eamx-api-error-box [query]="documentsQuery" />
+        <vx-api-error-box [query]="documentsQuery" />
       } @else {
-        <eamx-paginator
+        <vx-paginator
           align="end"
           class="mb-2 block"
           [currentPage]="pageIndex()"
@@ -66,42 +66,42 @@ import { DocumentsStore } from './documents.store';
             document of documentsQuery.data()?.data || [];
             track document.id
           ) {
-            <eamx-card [style.width.px]="'200'">
-              <eamx-card-content>
+            <vx-card [style.width.px]="'200'">
+              <vx-card-content>
                 <div>{{ document.displayName }}</div>
-              </eamx-card-content>
+              </vx-card-content>
 
-              <eamx-card-footer>
-                <button eamxButton (click)="onOpen(document)">
+              <vx-card-footer>
+                <button vxButton (click)="onOpen(document)">
                   {{ t('open-document') }}
                 </button>
                 <button
-                  eamxButton
-                  [eamxPopoverTriggerData]="{ document }"
-                  [eamxPopoverTriggerFor]="documentPopover"
-                  (eamxPopoverClosed)="image.set(null)"
-                  (eamxPopoverOpened)="onPreview(document)"
+                  vxButton
+                  [vxPopoverTriggerData]="{ document }"
+                  [vxPopoverTriggerFor]="documentPopover"
+                  (vxPopoverClosed)="image.set(null)"
+                  (vxPopoverOpened)="onPreview(document)"
                 >
                   {{ t('preview-document') }}
                 </button>
-              </eamx-card-footer>
-            </eamx-card>
+              </vx-card-footer>
+            </vx-card>
           }
         </div>
       }
 
-      <eamx-side-panel
+      <vx-side-panel
         position="right"
         [opened]="selectedDocument()"
         [width]="1024"
       >
-        <ng-template headless>
+        <ng-template vxHeadless>
           <document-details
             [document]="selectedDocument()!"
             (closePanel)="deselectEntity()"
           />
         </ng-template>
-      </eamx-side-panel>
+      </vx-side-panel>
 
       <ng-template #documentPopover let-document>
         @if (image()) {

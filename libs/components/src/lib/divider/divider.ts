@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 
 @Component({
-  selector: 'eamx-divider',
+  selector: 'vx-divider',
   template: `
     <hr
       [attr.aria-orientation]="ariaOrientation()"
@@ -17,19 +17,19 @@ import {
     />
   `,
   styles: `
-    .eamx-divider {
+    .vx-divider {
       display: block;
       flex: 1 1 100%;
       height: 0px;
       max-height: 0px;
-      opacity: var(--eamx-border-opacity, 0.12);
+      opacity: var(--vx-border-opacity, 0.12);
       transition: inherit;
       border-style: solid;
       border-width: thin 0 0 0;
       margin: 0;
     }
 
-    .eamx-divider--vertical {
+    .vx-divider--vertical {
       align-self: stretch;
       border-width: 0 thin 0 0;
       display: inline-flex;
@@ -41,29 +41,29 @@ import {
       width: 0px;
     }
 
-    .eamx-divider--inset:not(.eamx-divider--vertical) {
+    .vx-divider--inset:not(.vx-divider--vertical) {
       max-width: calc(100% - 72px);
       margin-inline-start: 72px;
     }
 
-    .eamx-divider--inset.eamx-divider--vertical {
+    .vx-divider--inset.vx-divider--vertical {
       margin-bottom: 8px;
       margin-top: 8px;
       max-height: calc(100% - 16px);
     }
 
-    .eamx-divider__wrapper {
+    .vx-divider__wrapper {
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .eamx-divider__wrapper--vertical {
+    .vx-divider__wrapper--vertical {
       flex-direction: column;
       height: 100%;
     }
 
-    .eamx-divider__wrapper--vertical .eamx-divider {
+    .vx-divider__wrapper--vertical .vx-divider {
       margin: 0 auto;
     }
   `,
@@ -80,28 +80,28 @@ export class Divider {
 
   // Computed properties for styling and classes
   readonly dividerClasses = computed(() => {
-    const classes = ['eamx-divider'];
+    const classes = ['vx-divider'];
 
     if (this.vertical()) {
-      classes.push('eamx-divider--vertical');
+      classes.push('vx-divider--vertical');
     }
 
     if (this.inset()) {
-      classes.push('eamx-divider--inset');
+      classes.push('vx-divider--inset');
     }
 
     return classes.join(' ');
   });
 
   readonly wrapperClasses = computed(() => {
-    const classes = ['eamx-divider__wrapper'];
+    const classes = ['vx-divider__wrapper'];
 
     if (this.vertical()) {
-      classes.push('eamx-divider__wrapper--vertical');
+      classes.push('vx-divider__wrapper--vertical');
     }
 
     if (this.inset()) {
-      classes.push('eamx-divider__wrapper--inset');
+      classes.push('vx-divider__wrapper--inset');
     }
 
     return classes.join(' ');
@@ -131,7 +131,7 @@ export class Divider {
 
     const opacity = this.opacity();
     if (opacity) {
-      styles['--eamx-border-opacity'] = opacity.toString();
+      styles['--vx-border-opacity'] = opacity.toString();
     }
 
     return styles;

@@ -34,42 +34,42 @@ import { IssuePriorityPicker, IssueTypePicker } from '@eam-js/projects/shared';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <eamx-card>
-        <eamx-card-header>
-          <eamx-card-title>{{ t('details') }}</eamx-card-title>
-        </eamx-card-header>
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>{{ t('details') }}</vx-card-title>
+        </vx-card-header>
 
-        <eamx-card-content>
-          <eamx-attribute-list class="w-1/2">
-            <eamx-attribute [key]="t('priority')">
+        <vx-card-content>
+          <vx-attribute-list class="w-1/2">
+            <vx-attribute [key]="t('priority')">
               <issue-priority-picker
                 [priority]="issue().priority"
                 (selected)="onPriorityUpdate($event)"
               />
-            </eamx-attribute>
+            </vx-attribute>
 
-            <eamx-attribute [key]="t('type')">
+            <vx-attribute [key]="t('type')">
               <issue-type-picker
                 [type]="issue().type"
                 (selected)="onTypeUpdate($event)"
               />
-            </eamx-attribute>
+            </vx-attribute>
 
-            <eamx-attribute [key]="t('state')">
+            <vx-attribute [key]="t('state')">
               <span>{{ issue().workflowState?.name }}</span>
-            </eamx-attribute>
+            </vx-attribute>
 
-            <eamx-attribute [key]="t('title')">
+            <vx-attribute [key]="t('title')">
               <span>{{ issue().title }}</span>
-            </eamx-attribute>
-          </eamx-attribute-list>
+            </vx-attribute>
+          </vx-attribute-list>
 
-          <eamx-interactive-editor
+          <vx-interactive-editor
             [content]="issue().description || ''"
             (edited)="onDescriptionUpdate($event)"
           />
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

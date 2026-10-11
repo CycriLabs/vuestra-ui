@@ -12,7 +12,7 @@ import { SafeUrl } from '@angular/platform-browser';
 import { getDocument, GlobalWorkerOptions, PDFDocumentProxy } from 'pdfjs-dist';
 
 @Component({
-  selector: 'pdf-editor',
+  selector: 'vx-pdf-editor',
   template: ` <div>
       <button (click)="previous()">Previous</button>
       <button (click)="next()">Next</button>

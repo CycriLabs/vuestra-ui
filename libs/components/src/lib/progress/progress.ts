@@ -50,7 +50,7 @@ export const progressVariants = cva('rounded-full', {
 });
 
 @Component({
-  selector: 'eamx-progress',
+  selector: 'vx-progress',
   template: `
     @if (label() || valueLabel()) {
       <div class="mb-1 flex justify-between">

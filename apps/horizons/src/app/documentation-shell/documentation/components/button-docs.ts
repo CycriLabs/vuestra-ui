@@ -18,79 +18,79 @@ interface ButtonOptions {
     <demo-container>
       <demo-title>Button Component</demo-title>
       <demo-description>
-        The <code>eamxButton</code> directive is used to style native button
+        The <code>vxButton</code> directive is used to style native button
         elements with various variants and sizes to fit the needs of your
         application.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
-        <button eamxButton>Click me</button>
+        <button vxButton>Click me</button>
       </demo-section>
 
       <demo-section id="size" title="Size">
         <div class="flex flex-col gap-4">
-          <button eamxButton size="sm">Small</button>
-          <button eamxButton size="default">Default</button>
-          <button eamxButton size="lg">Large</button>
+          <button size="sm" vxButton>Small</button>
+          <button size="default" vxButton>Default</button>
+          <button size="lg" vxButton>Large</button>
         </div>
       </demo-section>
 
       <demo-section id="variant" title="Variant">
         <div class="flex flex-col gap-4">
-          <button eamxButton variant="default">Default</button>
-          <button eamxButton variant="secondary">Secondary</button>
-          <button eamxButton variant="destructive">Destructive</button>
-          <button eamxButton variant="outline">Outline</button>
-          <button eamxButton variant="link">Link</button>
+          <button variant="default" vxButton>Default</button>
+          <button variant="secondary" vxButton>Secondary</button>
+          <button variant="destructive" vxButton>Destructive</button>
+          <button variant="outline" vxButton>Outline</button>
+          <button variant="link" vxButton>Link</button>
         </div>
       </demo-section>
 
       <demo-section id="icons" title="Icons">
         <div class="flex flex-col gap-4">
           <div class="flex gap-4">
-            <button eamxButton size="sm">
-              <eamx-icon>thumb_up</eamx-icon>
+            <button size="sm" vxButton>
+              <vx-icon>thumb_up</vx-icon>
             </button>
 
-            <button eamxButton size="default">
-              <eamx-icon>thumb_up</eamx-icon>
+            <button size="default" vxButton>
+              <vx-icon>thumb_up</vx-icon>
             </button>
 
-            <button eamxButton size="lg">
-              <eamx-icon>thumb_up</eamx-icon>
-            </button>
-          </div>
-
-          <div class="flex gap-4">
-            <button eamxButton size="sm">
-              Like
-              <eamx-icon>thumb_up</eamx-icon>
-            </button>
-
-            <button eamxButton size="default">
-              Like
-              <eamx-icon>thumb_up</eamx-icon>
-            </button>
-
-            <button eamxButton size="lg">
-              Like
-              <eamx-icon>thumb_up</eamx-icon>
+            <button size="lg" vxButton>
+              <vx-icon>thumb_up</vx-icon>
             </button>
           </div>
 
           <div class="flex gap-4">
-            <button eamxButton size="sm">
-              <eamx-icon>thumb_up</eamx-icon>
+            <button size="sm" vxButton>
+              Like
+              <vx-icon>thumb_up</vx-icon>
+            </button>
+
+            <button size="default" vxButton>
+              Like
+              <vx-icon>thumb_up</vx-icon>
+            </button>
+
+            <button size="lg" vxButton>
+              Like
+              <vx-icon>thumb_up</vx-icon>
+            </button>
+          </div>
+
+          <div class="flex gap-4">
+            <button size="sm" vxButton>
+              <vx-icon>thumb_up</vx-icon>
               Like
             </button>
 
-            <button eamxButton size="default">
-              <eamx-icon>thumb_up</eamx-icon>
+            <button size="default" vxButton>
+              <vx-icon>thumb_up</vx-icon>
               Like
             </button>
 
-            <button eamxButton size="lg">
-              <eamx-icon>thumb_up</eamx-icon>
+            <button size="lg" vxButton>
+              <vx-icon>thumb_up</vx-icon>
               Like
             </button>
           </div>
@@ -98,12 +98,12 @@ interface ButtonOptions {
       </demo-section>
 
       <demo-section id="loading-state" title="Loading State">
-        <button eamxButton [loading]="true">Submit</button>
+        <button vxButton [loading]="true">Submit</button>
       </demo-section>
 
       <demo-section id="kitchen-sink" title="Kitchen Sink">
         <button
-          eamxButton
+          vxButton
           [disabled]="optionsModel().disabled"
           [loading]="optionsModel().loading"
           [size]="optionsModel().size"

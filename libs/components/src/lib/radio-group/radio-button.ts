@@ -41,7 +41,7 @@ export const radioGroupOptionInputVariants = cva(
 );
 
 @Component({
-  selector: 'eamx-radio-button',
+  selector: 'vx-radio-button',
   template: `
     <label [class]="computedClass()">
       <input

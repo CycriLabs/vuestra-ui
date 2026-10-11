@@ -9,14 +9,14 @@ import { DemoComponents } from '../../../../components/demo-components';
     <demo-container>
       <demo-title>Interactive Datepicker Component</demo-title>
       <demo-description>
-        The <code>eamx-interactive-datepicker</code> component displays a
+        The <code>vx-interactive-datepicker</code> component displays a
         formatted date that opens a datepicker when clicked. This is useful for
         inline date editing in forms, tables, or detail views.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
         <p class="mb-2">Click on the date to open the datepicker:</p>
-        <eamx-interactive-datepicker
+        <vx-interactive-datepicker
           [date]="basicDate()"
           (dateChange)="onBasicDateChange($event)"
         />
@@ -29,7 +29,7 @@ import { DemoComponents } from '../../../../components/demo-components';
         <p class="mb-2">
           Customize the date format using the <code>format</code> input:
         </p>
-        <eamx-interactive-datepicker
+        <vx-interactive-datepicker
           [date]="customDate()"
           [format]="optionsModel().format"
           (dateChange)="onCustomDateChange($event)"
@@ -57,7 +57,7 @@ import { DemoComponents } from '../../../../components/demo-components';
 
       <demo-section id="placeholder" title="Placeholder">
         <p class="mb-2">Show a placeholder when no date is selected:</p>
-        <eamx-interactive-datepicker
+        <vx-interactive-datepicker
           [date]="nullDate()"
           [placeholder]="'Click to select a date'"
           (dateChange)="onNullDateChange($event)"
@@ -71,7 +71,7 @@ import { DemoComponents } from '../../../../components/demo-components';
         <p class="mb-2">
           The component also accepts string or number date values:
         </p>
-        <eamx-interactive-datepicker [date]="stringDate" [format]="'medium'" />
+        <vx-interactive-datepicker [date]="stringDate" [format]="'medium'" />
       </demo-section>
 
       <api-docs>

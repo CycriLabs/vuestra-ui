@@ -6,65 +6,65 @@ import { CardImports } from '@eam-js/components/card';
   imports: [CardImports],
   template: `
     <section class="grid grid-cols-3 gap-4">
-      <eamx-card>
-        <eamx-card-header>
-          <eamx-card-title>Modern Components</eamx-card-title>
-        </eamx-card-header>
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>Modern Components</vx-card-title>
+        </vx-card-header>
 
-        <eamx-card-content>
+        <vx-card-content>
           <p>Built with Angular standalone components and signals</p>
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
 
-      <eamx-card>
-        <eamx-card-header>
-          <eamx-card-title>TypeScript First</eamx-card-title>
-        </eamx-card-header>
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>TypeScript First</vx-card-title>
+        </vx-card-header>
 
-        <eamx-card-content>
+        <vx-card-content>
           <p>Fully typed components with excellent IntelliSense support</p>
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
 
-      <eamx-card>
-        <eamx-card-header>
-          <eamx-card-title>Accessible</eamx-card-title>
-        </eamx-card-header>
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>Accessible</vx-card-title>
+        </vx-card-header>
 
-        <eamx-card-content>
+        <vx-card-content>
           <p>Following WCAG guidelines for inclusive web experiences</p>
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
 
-      <eamx-card>
-        <eamx-card-header>
-          <eamx-card-title>Performant</eamx-card-title>
-        </eamx-card-header>
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>Performant</vx-card-title>
+        </vx-card-header>
 
-        <eamx-card-content>
+        <vx-card-content>
           <p>Optimized for speed with OnPush change detection</p>
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
 
-      <eamx-card>
-        <eamx-card-header>
-          <eamx-card-title>Customizable</eamx-card-title>
-        </eamx-card-header>
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>Customizable</vx-card-title>
+        </vx-card-header>
 
-        <eamx-card-content>
+        <vx-card-content>
           <p>Easily styled and themed to fit your application's design</p>
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
 
-      <eamx-card>
-        <eamx-card-header>
-          <eamx-card-title>Comprehensive Docs</eamx-card-title>
-        </eamx-card-header>
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>Comprehensive Docs</vx-card-title>
+        </vx-card-header>
 
-        <eamx-card-content>
+        <vx-card-content>
           <p>Detailed documentation and examples for every component</p>
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
     </section>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

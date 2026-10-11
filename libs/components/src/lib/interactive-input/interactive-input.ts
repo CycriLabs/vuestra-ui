@@ -9,12 +9,12 @@ import { ClickOutside } from '../click-outside';
 import { Input } from '../input';
 
 @Component({
-  selector: 'eamx-interactive-input',
+  selector: 'vx-interactive-input',
   imports: [ClickOutside, Input],
   template: `
     @if (selectMode()) {
       <input
-        eamxInput
+        vxInput
         [type]="type()"
         [value]="value()"
         (clickOutside)="resetSelectMode()"

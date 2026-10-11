@@ -6,11 +6,11 @@ import { Stat, Stats } from '@eam-js/components/stat';
   selector: 'transaction-stats',
   imports: [CurrencyPipe, Stats, Stat],
   template: `
-    <eamx-stats class="w-full" direction="horizontal">
-      <eamx-stat title="Transactions" [value]="totalCount()" />
-      <eamx-stat title="Debit" [value]="debit() | currency: '€'" />
-      <eamx-stat title="Credit" [value]="credit() | currency: '€'" />
-    </eamx-stats>
+    <vx-stats class="w-full" direction="horizontal">
+      <vx-stat title="Transactions" [value]="totalCount()" />
+      <vx-stat title="Debit" [value]="debit() | currency: '€'" />
+      <vx-stat title="Credit" [value]="credit() | currency: '€'" />
+    </vx-stats>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

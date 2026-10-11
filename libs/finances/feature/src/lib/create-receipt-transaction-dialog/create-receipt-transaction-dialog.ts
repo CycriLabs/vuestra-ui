@@ -44,17 +44,17 @@ export interface CreateReceiptTransactionDialogData {
   ],
   template: `
     <form (submit)="onCreate($event)">
-      <div eamx-dialog-title>Add receipt transaction</div>
+      <div vx-dialog-title>Add receipt transaction</div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <eamx-collection-select
+          <vx-collection-select
             bindLabel="name"
             filterProperty="name"
             orderByProperty="name"
@@ -63,24 +63,19 @@ export interface CreateReceiptTransactionDialogData {
             [formField]="form.account"
           />
 
-          <eamx-file-upload
+          <vx-file-upload
             accept="image/*"
             (filesChanged)="onFileInput($event)"
           />
         </div>
       </div>
 
-      <div eamx-dialog-actions>
-        <button
-          eamx-button
-          type="button"
-          variant="outline"
-          (click)="onCancel()"
-        >
+      <div vx-dialog-actions>
+        <button type="button" variant="outline" vx-button (click)="onCancel()">
           Cancel
         </button>
-        <button eamx-button type="submit">
-          <eamx-icon>add</eamx-icon>
+        <button type="submit" vx-button>
+          <vx-icon>add</vx-icon>
           Create
         </button>
       </div>

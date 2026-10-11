@@ -16,9 +16,9 @@ import { SettingsMenu } from './settings-menu/settings-menu';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'settings'">
-      <eamx-feature-shell-container fallbackTitle="settings.label">
+      <vx-feature-shell-container fallbackTitle="settings.label">
         <ng-container slot="actions">
-          <a eamx-button routerLink="/users/profiles" variant="outline">
+          <a routerLink="/users/profiles" variant="outline" vx-button>
             {{ t('goToYourPersonalProfile') }}
           </a>
         </ng-container>
@@ -26,7 +26,7 @@ import { SettingsMenu } from './settings-menu/settings-menu';
         <ng-container slot="sidebar">
           <settings-menu />
         </ng-container>
-      </eamx-feature-shell-container>
+      </vx-feature-shell-container>
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

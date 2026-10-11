@@ -46,65 +46,65 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
       *transloco="let t; prefix: 'projects.createProjectDialog'"
       [formRoot]="form"
     >
-      <div eamx-dialog-title>{{ t('dialogTitle') }}</div>
+      <div vx-dialog-title>{{ t('dialogTitle') }}</div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2 pt-2">
           @if (error(); as error) {
-            <eamx-api-error-box [mutation]="mutation" />
+            <vx-api-error-box [mutation]="mutation" />
           }
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="title">{{ t('title') }}</label>
-            <input eamxInput type="text" [formField]="form.project.title" />
+          <vx-form-field class="w-full">
+            <label for="title" vxLabel>{{ t('title') }}</label>
+            <input type="text" vxInput [formField]="form.project.title" />
             @if (form.project.title().invalid()) {
-              <eamx-error>{{ t('titleError') }}</eamx-error>
+              <vx-error>{{ t('titleError') }}</vx-error>
             } @else {
-              <eamx-hint> {{ t('titleHint') }} </eamx-hint>
+              <vx-hint> {{ t('titleHint') }} </vx-hint>
             }
-          </eamx-form-field>
+          </vx-form-field>
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="pattern">{{ t('pattern') }}</label>
+          <vx-form-field class="w-full">
+            <label for="pattern" vxLabel>{{ t('pattern') }}</label>
             <input
-              eamxInput
               type="text"
+              vxInput
               [formField]="form.identifierDefinition.pattern"
             />
-          </eamx-form-field>
+          </vx-form-field>
 
-          <eamx-select
+          <vx-select
             bindValue="value"
             [formField]="form.project.type"
             [items]="typeOptions"
             [placeholder]="t('type')"
           />
 
-          <eamx-text-editor
+          <vx-text-editor
             formControlName="description"
             [placeholder]="t('description')"
           />
         </div>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           tabIndex="-1"
           type="button"
           variant="outline"
+          vx-button
           (click)="onCancel()"
         >
           {{ t('cancel') }}
         </button>
 
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="loading()"
           [loading]="loading()"
         >
-          <eamx-icon>add</eamx-icon>
+          <vx-icon>add</vx-icon>
           {{ t('create') }}
         </button>
       </div>

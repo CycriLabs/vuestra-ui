@@ -10,15 +10,15 @@ import { translate, TranslocoDirective } from '@eam-js/core/i18n';
   imports: [TranslocoDirective, Divider, Icon, SelectComponent],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secPreferences'">
-      <h2 class="eamx-h5">
+      <h2 class="vx-h5">
         {{ t('languageAndRegion') }}
       </h2>
 
-      <eamx-divider />
+      <vx-divider />
 
       <div class="flex items-center gap-3 p-3">
-        <eamx-icon>translate</eamx-icon>
-        <eamx-select
+        <vx-icon>translate</vx-icon>
+        <vx-select
           bindLabel="displayName"
           bindValue="name"
           class="grow"

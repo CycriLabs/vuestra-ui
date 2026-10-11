@@ -49,12 +49,12 @@ const DIVIDER_PROPERTIES: PropertyDefinition[] = [
     <demo-container>
       <demo-title>Divider Component</demo-title>
       <demo-description>
-        The <code>eamx-divider</code> component is used to separate sections of
+        The <code>vx-divider</code> component is used to separate sections of
         lists or layouts.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
-        <eamx-divider
+        <vx-divider
           length="100px"
           [color]="options().color"
           [inset]="options().inset"

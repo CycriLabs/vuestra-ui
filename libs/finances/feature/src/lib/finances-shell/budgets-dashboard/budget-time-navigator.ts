@@ -43,16 +43,16 @@ export const FORMATS = {
     Icon,
   ],
   template: `
-    <button eamx-button variant="outline" (click)="jumpToPreviousMonth()">
-      <eamx-icon>chevron_left</eamx-icon>
+    <button variant="outline" vx-button (click)="jumpToPreviousMonth()">
+      <vx-icon>chevron_left</vx-icon>
     </button>
     <button
-      eamx-button
       variant="outline"
+      vx-button
       [disabled]="isMaxDate()"
       (click)="jumpToNextMonth()"
     >
-      <eamx-icon>chevron_right</eamx-icon>
+      <vx-icon>chevron_right</vx-icon>
     </button>
 
     <mat-form-field class="date-display" (click)="picker.open()">
@@ -69,11 +69,11 @@ export const FORMATS = {
         (monthSelected)="setMonthAndYear($event, picker)"
       />
     </mat-form-field>
-    <button eamx-button (click)="picker.open()">
+    <button vx-button (click)="picker.open()">
       {{ currentDate() | date: 'MM/yyyy' }}
     </button>
 
-    <button eamx-button variant="outline" (click)="jumpToToday()">Today</button>
+    <button variant="outline" vx-button (click)="jumpToToday()">Today</button>
   `,
   styles: [
     `

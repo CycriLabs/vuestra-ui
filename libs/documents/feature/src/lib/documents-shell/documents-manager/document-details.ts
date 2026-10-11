@@ -22,22 +22,22 @@ import { DocumentViewer } from './document-viewer';
         </div>
 
         <div class="divider h-px grow"></div>
-        <button eamxButton variant="none" (click)="closePanel.emit()">
-          <eamx-icon>close</eamx-icon>
+        <button variant="none" vxButton (click)="closePanel.emit()">
+          <vx-icon>close</vx-icon>
         </button>
       </div>
 
-      <eamx-tab-group stretchTabs="true">
-        <eamx-tab value="details" [label]="'Details'"> Details </eamx-tab>
-        <eamx-tab value="content" [label]="'Content'">
+      <vx-tab-group stretchTabs="true">
+        <vx-tab value="details" [label]="'Details'"> Details </vx-tab>
+        <vx-tab value="content" [label]="'Content'">
           <ng-template ngTabContent>
             <document-viewer [document]="document()" />
           </ng-template>
-        </eamx-tab>
-        <eamx-tab value="metadata" [label]="'Metadata'"> Metadata </eamx-tab>
-        <eamx-tab value="notes" [label]="'Notes'"> Notes </eamx-tab>
-        <eamx-tab value="history" [label]="'History'"> History </eamx-tab>
-      </eamx-tab-group>
+        </vx-tab>
+        <vx-tab value="metadata" [label]="'Metadata'"> Metadata </vx-tab>
+        <vx-tab value="notes" [label]="'Notes'"> Notes </vx-tab>
+        <vx-tab value="history" [label]="'History'"> History </vx-tab>
+      </vx-tab-group>
     </ng-container>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

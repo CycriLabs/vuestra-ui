@@ -82,17 +82,17 @@ export interface CreateTransactionDialogData {
   ],
   template: `
     <form (submit)="onCreate($event)">
-      <div eamx-dialog-title>Add transaction</div>
+      <div vx-dialog-title>Add transaction</div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <eamx-collection-select
+          <vx-collection-select
             bindLabel="name"
             filterProperty="name"
             orderByProperty="name"
@@ -101,14 +101,14 @@ export interface CreateTransactionDialogData {
             [formField]="form.account"
           />
 
-          <eamx-select
+          <vx-select
             bindValue="value"
             placeholder="Transaction Type"
             [formField]="form.type"
             [items]="typeOptions"
           />
 
-          <eamx-collection-select
+          <vx-collection-select
             bindLabel="name"
             filterProperty="name"
             orderByProperty="name"
@@ -122,60 +122,48 @@ export interface CreateTransactionDialogData {
             <ng-template let-item="item" ng-option-tmp>
               <transaction-category [category]="item" />
             </ng-template>
-          </eamx-collection-select>
+          </vx-collection-select>
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="description">Description</label>
-            <input eamxInput type="text" [formField]="form.description" />
-            <eamx-hint>
-              Optionally add a description for your account.
-            </eamx-hint>
-          </eamx-form-field>
+          <vx-form-field class="w-full">
+            <label for="description" vxLabel>Description</label>
+            <input type="text" vxInput [formField]="form.description" />
+            <vx-hint> Optionally add a description for your account. </vx-hint>
+          </vx-form-field>
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="amount">Amount</label>
+          <vx-form-field class="w-full">
+            <label for="amount" vxLabel>Amount</label>
+            <input step=".01" type="number" vxInput [formField]="form.amount" />
+            <vx-hint>Specify the transaction amount.</vx-hint>
+          </vx-form-field>
+
+          <vx-form-field class="w-full">
+            <label for="issueDate" vxLabel>Issue Date</label>
             <input
-              eamxInput
-              step=".01"
-              type="number"
-              [formField]="form.amount"
-            />
-            <eamx-hint>Specify the transaction amount.</eamx-hint>
-          </eamx-form-field>
-
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="issueDate">Issue Date</label>
-            <input
-              eamxInput
+              vxInput
               [formField]="form.issueDate"
               [matDatepicker]="datepicker"
             />
             <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
             <mat-datepicker #datepicker />
-          </eamx-form-field>
+          </vx-form-field>
         </div>
       </div>
 
-      <div eamx-dialog-actions>
+      <div vx-dialog-actions>
         <div class="flex items-center gap-2">
-          <eamx-checkbox id="more" [(checked)]="checked" />
-          <label eamxLabel for="more"> Create more transactions </label>
+          <vx-checkbox id="more" [(checked)]="checked" />
+          <label for="more" vxLabel> Create more transactions </label>
         </div>
-        <button
-          eamx-button
-          type="button"
-          variant="outline"
-          (click)="onCancel()"
-        >
+        <button type="button" variant="outline" vx-button (click)="onCancel()">
           Cancel
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="loading()"
           [loading]="loading()"
         >
-          <eamx-icon>add</eamx-icon>
+          <vx-icon>add</vx-icon>
           Create
         </button>
       </div>

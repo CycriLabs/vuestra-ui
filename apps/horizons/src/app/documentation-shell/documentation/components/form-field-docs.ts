@@ -11,7 +11,7 @@ import {
 import { NG_STATUS_CLASSES } from '@angular/forms/signals/compat';
 import { Button } from '@eam-js/components/button';
 import {
-  EamxError,
+  VxError,
   Hint,
   Label,
   UIFormField,
@@ -26,7 +26,7 @@ import { DemoComponents } from '../../../../components/demo-components';
     FormRoot,
     DemoComponents,
     Button,
-    EamxError,
+    VxError,
     Hint,
     Input,
     Label,
@@ -36,37 +36,37 @@ import { DemoComponents } from '../../../../components/demo-components';
     <demo-container>
       <demo-title>Form Field Component</demo-title>
       <demo-description>
-        The <code>eamx-form-field</code> component is used to handle errors and
+        The <code>vx-form-field</code> component is used to handle errors and
         hints within a form.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
         <form>
-          <eamx-form-field>
-            <label eamxLabel for="email">Email</label>
-            <input eamx-input id="email" placeholder="Email" type="email" />
-            <eamx-hint>We'll never share your email.</eamx-hint>
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="email" vxLabel>Email</label>
+            <input id="email" placeholder="Email" type="email" vx-input />
+            <vx-hint>We'll never share your email.</vx-hint>
+          </vx-form-field>
         </form>
       </demo-section>
 
       <demo-section id="validation" title="Validation">
         <form [formRoot]="form">
-          <eamx-form-field>
-            <label eamxLabel for="email">Email</label>
+          <vx-form-field>
+            <label for="email" vxLabel>Email</label>
             <input
-              eamx-input
               id="email"
               placeholder="Email"
               type="email"
+              vx-input
               [formField]="form.email"
             />
-            <eamx-hint>We'll never share your email.</eamx-hint>
+            <vx-hint>We'll never share your email.</vx-hint>
 
-            <eamx-error>{{ form.email().errors()[0]?.message }}</eamx-error>
-          </eamx-form-field>
+            <vx-error>{{ form.email().errors()[0]?.message }}</vx-error>
+          </vx-form-field>
 
-          <button eamxButton type="submit" [disabled]="form().invalid()">
+          <button type="submit" vxButton [disabled]="form().invalid()">
             Submit
           </button>
 

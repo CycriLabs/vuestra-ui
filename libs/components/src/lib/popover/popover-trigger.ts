@@ -14,9 +14,9 @@ import { PopoverRef } from './popover-ref';
 import { PopoverService } from './popover.service';
 
 @Directive({
-  selector: '[eamxPopoverTriggerFor]',
+  selector: '[vxPopoverTriggerFor]',
   host: {
-    class: 'eamx-popover-trigger',
+    class: 'vx-popover-trigger',
     'aria-haspopup': 'true',
     '[attr.aria-expanded]': 'popoverOpen',
     '(click)': 'handleClick()',
@@ -32,25 +32,25 @@ export class PopoverTrigger implements OnDestroy {
   /**
    * Defines the trigger event type for the popover. Can be 'click' or 'hover'.
    */
-  readonly eamxPopoverTriggerMode = input<'click' | 'hover'>('click');
-  readonly eamxPopoverTriggerFor = input<TemplateRef<unknown> | null>();
-  readonly eamxPopoverWidth = input('');
-  readonly eamxPopoverPosition = input<ConnectionPositionPair[]>();
-  readonly eamxPopoverShowDelay = input<number>(0);
-  readonly eamxPopoverHideDelay = input<number>(2000);
+  readonly vxPopoverTriggerMode = input<'click' | 'hover'>('click');
+  readonly vxPopoverTriggerFor = input<TemplateRef<unknown> | null>();
+  readonly vxPopoverWidth = input('');
+  readonly vxPopoverPosition = input<ConnectionPositionPair[]>();
+  readonly vxPopoverShowDelay = input<number>(0);
+  readonly vxPopoverHideDelay = input<number>(2000);
   /**
    * Data to be passed along to any lazily-rendered content.
    */
-  readonly eamxPopoverTriggerData = input<unknown>();
+  readonly vxPopoverTriggerData = input<unknown>();
 
   /**
    * Emitted when the popover has been opened.
    */
-  readonly eamxPopoverOpened = output<void>();
+  readonly vxPopoverOpened = output<void>();
   /**
    * Emitted when the popover has been closed.
    */
-  readonly eamxPopoverClosed = output<void>();
+  readonly vxPopoverClosed = output<void>();
 
   protected popoverOpen = false;
   private popoverRef: PopoverRef<unknown> | undefined;
@@ -61,7 +61,7 @@ export class PopoverTrigger implements OnDestroy {
   }
 
   handleClick(): void {
-    if (this.eamxPopoverTriggerMode() !== 'click') {
+    if (this.vxPopoverTriggerMode() !== 'click') {
       return;
     }
 
@@ -72,20 +72,20 @@ export class PopoverTrigger implements OnDestroy {
    * Handles mouse enter on the trigger for hover popovers.
    */
   handleMouseEnter(): void {
-    if (this.eamxPopoverTriggerMode() !== 'hover') {
+    if (this.vxPopoverTriggerMode() !== 'hover') {
       return;
     }
 
     this.mouseoverTimer = setTimeout(() => {
       this.openPopover();
-    }, this.eamxPopoverShowDelay());
+    }, this.vxPopoverShowDelay());
   }
 
   /**
    * Handles mouse leave on the trigger for hover popovers.
    */
   handleMouseLeave(): void {
-    if (this.eamxPopoverTriggerMode() !== 'hover') {
+    if (this.vxPopoverTriggerMode() !== 'hover') {
       return;
     }
 
@@ -100,18 +100,18 @@ export class PopoverTrigger implements OnDestroy {
           this.popoverRef.close();
           this.closePopover();
         }
-      }, this.eamxPopoverHideDelay());
+      }, this.vxPopoverHideDelay());
     }
   }
 
   private handleEvent(): void {
-    if (this.eamxPopoverTriggerFor()) {
+    if (this.vxPopoverTriggerFor()) {
       this.openPopover();
     }
   }
 
   private openPopover(): void {
-    const popoverRef = this.eamxPopoverTriggerFor();
+    const popoverRef = this.vxPopoverTriggerFor();
     if (!popoverRef) {
       return;
     }
@@ -120,12 +120,12 @@ export class PopoverTrigger implements OnDestroy {
       popoverRef,
       this.elementRef.nativeElement,
       {
-        hasBackdrop: this.eamxPopoverTriggerMode() === 'hover' ? false : true,
-        width: this.eamxPopoverWidth(),
-        position: this.eamxPopoverPosition(),
-        data: this.eamxPopoverTriggerData(),
-        triggerMode: this.eamxPopoverTriggerMode(),
-        hideDelay: this.eamxPopoverHideDelay(),
+        hasBackdrop: this.vxPopoverTriggerMode() === 'hover' ? false : true,
+        width: this.vxPopoverWidth(),
+        position: this.vxPopoverPosition(),
+        data: this.vxPopoverTriggerData(),
+        triggerMode: this.vxPopoverTriggerMode(),
+        hideDelay: this.vxPopoverHideDelay(),
       }
     );
     this.popoverRef.afterClosed$
@@ -156,9 +156,9 @@ export class PopoverTrigger implements OnDestroy {
     if (isOpen !== this.popoverOpen) {
       this.popoverOpen = isOpen;
       if (this.popoverOpen) {
-        this.eamxPopoverOpened.emit();
+        this.vxPopoverOpened.emit();
       } else {
-        this.eamxPopoverClosed.emit();
+        this.vxPopoverClosed.emit();
       }
     }
   }
