@@ -178,6 +178,7 @@ export type { UpdateAccountDto } from './lib/update-account';
 export type { UpdateCategoryDto } from './lib/update-category';
 export type { UpdateInstitutionDto } from './lib/update-institution';
 export type { UpdateMerchantDto } from './lib/update-merchant';
+export type { UpdateTransactionDto } from './lib/update-transaction';
 export {
   type CreateValuationDto,
   type ReconcileAccountDto,

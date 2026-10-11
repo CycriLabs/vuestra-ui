@@ -17,8 +17,11 @@ import { EmptyState } from '@eam-js/components/empty-state';
 import { Icon } from '@eam-js/components/icon';
 import { PageEvent, Paginator } from '@eam-js/components/paginator';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TransactionDto } from '@eam-js/finances/api';
-import { TransactionListItem } from './transaction-list-item';
+import { CategoryDto, TransactionDto } from '@eam-js/finances/api';
+import {
+  TransactionCategoryChange,
+  TransactionListItem,
+} from './transaction-list-item';
 import { TransactionListSkeleton } from './transaction-list-skeleton';
 
 /**
@@ -55,8 +58,11 @@ import { TransactionListSkeleton } from './transaction-list-skeleton';
           >
             @for (transaction of transactions(); track transaction.id) {
               <transaction-list-item
+                [categories]="categories()"
                 [selected]="transaction.id === selectedId()"
                 [transaction]="transaction"
+                [updating]="transaction.id === updatingId()"
+                (changeCategory)="onChangeCategory($event)"
                 (selectTransaction)="onSelectTransaction($event)"
               />
             }
@@ -102,10 +108,15 @@ export class TransactionList {
   readonly pageIndex = input.required<number>();
   readonly loading = input(false, { transform: booleanAttribute });
   readonly selectedId = input<string | null | undefined>();
+  /** Categories to pick from; without them the categories are read-only. */
+  readonly categories = input<CategoryDto[]>();
+  /** ID of the transaction whose change is being saved. */
+  readonly updatingId = input<string | null | undefined>();
 
   readonly addTransaction = output<void>();
   readonly selectTransaction = output<TransactionDto>();
   readonly page = output<PageEvent>();
+  readonly changeCategory = output<TransactionCategoryChange>();
 
   /** For `aria-controls` of a search field driving the list. */
   readonly listboxId = inject(_IdGenerator).getId('transaction-list-');
@@ -172,6 +183,10 @@ export class TransactionList {
   onSelectTransaction(transaction: TransactionDto) {
     this.keyManager.setActiveItem(this.transactions().indexOf(transaction));
     this.selectTransaction.emit(transaction);
+  }
+
+  onChangeCategory($event: TransactionCategoryChange) {
+    this.changeCategory.emit($event);
   }
 
   onPage($event: PageEvent) {

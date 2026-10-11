@@ -34,6 +34,7 @@ import {
   CreateTransferDialogData,
 } from '../../create-transfer-dialog';
 import { TransactionDetailsComponent } from '../../transaction-details';
+import { injectTransactionCategoryUpdate } from '../../transaction-category-update';
 import { AccountInvestments } from './account-investments';
 import { AccountValuations } from './account-valuations';
 import { AccountDetailsStore } from './account-details.store';
@@ -127,13 +128,16 @@ import { AccountDetailsStore } from './account-details.store';
       <vx-card>
         <vx-card-content class="flex flex-col">
           <transaction-list
+            [categories]="categoryUpdate.categories()"
             [loading]="transactionsLoading()"
             [pageIndex]="pageIndex()"
             [pageSize]="pageSize()"
             [selectedId]="selectedTransaction()?.id"
             [total]="totalCount()"
             [transactions]="transactions()"
+            [updatingId]="categoryUpdate.updatingId()"
             (addTransaction)="addTransaction()"
+            (changeCategory)="categoryUpdate.update($event)"
             (page)="onPage($event)"
             (selectTransaction)="selectTransaction($event)"
           />
@@ -178,6 +182,7 @@ export class AccountDetails {
   protected readonly transactionsLoading = this.store.loading;
   protected readonly selectedTransaction = this.store.selectedEntity;
   protected readonly transactionUpdater = () => this.store.reload();
+  protected readonly categoryUpdate = injectTransactionCategoryUpdate();
 
   protected readonly data = rxResource({
     params: () =>

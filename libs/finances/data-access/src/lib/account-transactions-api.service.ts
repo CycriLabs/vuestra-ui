@@ -14,6 +14,7 @@ import {
   DataPointDto,
   DiscardDraftTransactionDto,
   TransactionDto,
+  UpdateTransactionDto,
 } from '@eam-js/finances/api';
 import { map, Observable } from 'rxjs';
 
@@ -60,6 +61,19 @@ export class AccountTransactionsApiService {
       AccountsApi.QUERY_ACCOUNT_TRANSACTIONS,
       { path: { id: accountId }, query: { ...collectionParams, ...params } }
     );
+  }
+
+  update(
+    accountId: string,
+    transactionId: string,
+    payload: ProcessRequestDto<UpdateTransactionDto>
+  ): Observable<TransactionDto> {
+    return this.rb
+      .patch<
+        ProcessResponseDto<TransactionDto>,
+        ProcessRequestDto<UpdateTransactionDto>
+      >(AccountsApi.COMMAND_ACCOUNT_TRANSACTION, { value: payload }, { path: { id: accountId, transactionId } })
+      .pipe(map(response => response.data));
   }
 
   discardDraftTransaction(
