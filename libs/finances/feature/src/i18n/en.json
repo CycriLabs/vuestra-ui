@@ -180,7 +180,9 @@
     "remove-tag": "Remove tag {{name}}",
     "preview-attachment": "Show preview",
     "download-attachment": "Download",
-    "attach-receipt": "Attach receipt"
+    "attach-receipt": "Attach receipt",
+    "change-category": "Change category",
+    "remove-category": "Remove category"
   },
   "sec-settings": {
     "back": "Back",
@@ -606,6 +608,7 @@
     "update-rule": "Could not update rule",
     "load-attachment": "Could not load attachment",
     "delete-valuation": "Could not delete valuation",
-    "transaction-not-applied": "Transaction not applied"
+    "transaction-not-applied": "Transaction not applied",
+    "update-transaction": "Could not update transaction"
   }
 }

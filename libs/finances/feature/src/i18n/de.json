@@ -180,7 +180,9 @@
     "remove-tag": "Tag {{name}} entfernen",
     "preview-attachment": "Vorschau anzeigen",
     "download-attachment": "Herunterladen",
-    "attach-receipt": "Beleg anhängen"
+    "attach-receipt": "Beleg anhängen",
+    "change-category": "Kategorie ändern",
+    "remove-category": "Kategorie entfernen"
   },
   "sec-settings": {
     "back": "Zurück",
@@ -606,6 +608,7 @@
     "update-rule": "Regel konnte nicht geändert werden",
     "load-attachment": "Anhang konnte nicht geladen werden",
     "delete-valuation": "Bewertung konnte nicht gelöscht werden",
-    "transaction-not-applied": "Transaktion wurde nicht übernommen"
+    "transaction-not-applied": "Transaktion wurde nicht übernommen",
+    "update-transaction": "Transaktion konnte nicht geändert werden"
   }
 }

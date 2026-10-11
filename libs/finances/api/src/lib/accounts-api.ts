@@ -13,6 +13,8 @@ export class AccountsApi {
     '{api}/business/command/accounting/accounts/{id}';
   static readonly COMMAND_ACCOUNT_TRANSACTIONS =
     '{api}/business/command/accounting/accounts/{id}/transactions';
+  static readonly COMMAND_ACCOUNT_TRANSACTION =
+    '{api}/business/command/accounting/accounts/{id}/transactions/{transactionId}';
   static readonly COMMAND_ACCOUNT_DISCARD_DRAFT_TRANSACTION =
     '{api}/business/command/accounting/accounts/{id}/transactions/discard-draft-transaction';
   static readonly COMMAND_ACCOUNT_APPLY_DRAFT_TRANSACTION =

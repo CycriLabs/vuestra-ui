@@ -24,6 +24,7 @@ import {
   CreateTransferDialog,
   CreateTransferDialogData,
 } from '../../create-transfer-dialog';
+import { injectTransactionCategoryUpdate } from '../../transaction-category-update';
 import { TransactionDetailsComponent } from '../../transaction-details';
 import { TransactionStats } from './transaction-stats';
 import { TransactionsFilterBar } from './transactions-filter-bar';
@@ -91,13 +92,16 @@ import { TransactionsStore } from './transactions.store';
 
             <transaction-list
               #list
+              [categories]="categoryUpdate.categories()"
               [loading]="transactionsLoading()"
               [pageIndex]="pageIndex()"
               [pageSize]="pageSize()"
               [selectedId]="selectedTransaction()?.id"
               [total]="totalCount()"
               [transactions]="transactions()"
+              [updatingId]="categoryUpdate.updatingId()"
               (addTransaction)="addTransaction()"
+              (changeCategory)="categoryUpdate.update($event)"
               (page)="onPage($event)"
               (selectTransaction)="selectTransaction($event)"
             />
@@ -134,6 +138,7 @@ export class TransactionsOverview {
   protected readonly transactionsLoading = this.store.loading;
   protected readonly transactionsError = this.store.error;
   protected readonly selectedTransaction = this.store.selectedEntity;
+  protected readonly categoryUpdate = injectTransactionCategoryUpdate();
 
   addTransaction() {
     this.dialogService

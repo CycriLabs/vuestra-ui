@@ -57,6 +57,22 @@ describe('AccountTransactionsApiService', () => {
     expect(await result).toBeDefined();
   });
 
+  it('should update a transaction', async () => {
+    const response = { data: {} };
+
+    const result$ = service.update('123', '456', {} as any);
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'POST',
+        url: `https://api.cycrilabs.com/api/business/command/accounting/accounts/123/transactions/456`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response.data);
+  });
+
   it('should discard a draft transaction', async () => {
     const response = { data: {} };
 

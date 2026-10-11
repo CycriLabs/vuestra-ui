@@ -11,10 +11,17 @@ import {
 import { Avatar } from '@eam-js/components/avatar';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { Tag } from '@eam-js/components/tag';
-import { TransactionDto } from '@eam-js/finances/api';
+import { CategoryDto, TransactionDto } from '@eam-js/finances/api';
 import { TransactionAmountComponent } from '../transaction-amount/transaction-amount.component';
 import { TransactionCategory } from '../transaction-category/transaction-category';
+import { TransactionCategoryPicker } from '../transaction-category/transaction-category-picker';
 import { TransactionStatusPipe } from '../transaction-status/transaction-status.pipe';
+
+/** A category picked for a transaction, `null` to remove its category. */
+export interface TransactionCategoryChange {
+  transaction: TransactionDto;
+  category: CategoryDto | null;
+}
 
 /**
  * A transaction in a list. Keyboard focus stays on the list (or a search
@@ -28,6 +35,7 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
     Tag,
     TransactionAmountComponent,
     TransactionCategory,
+    TransactionCategoryPicker,
     TransactionStatusPipe,
   ],
   template: `
@@ -60,10 +68,20 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
       </span>
     </span>
 
-    <transaction-category
-      class="hidden min-w-0 md:block"
-      [category]="transaction().category"
-    />
+    @if (categories(); as categories) {
+      <transaction-category-picker
+        class="hidden min-w-0 md:block"
+        [categories]="categories"
+        [category]="transaction().category"
+        [disabled]="updating()"
+        (categoryChange)="onChangeCategory($event)"
+      />
+    } @else {
+      <transaction-category
+        class="hidden min-w-0 md:block"
+        [category]="transaction().category"
+      />
+    }
 
     <transaction-amount
       class="justify-self-end whitespace-nowrap"
@@ -83,8 +101,13 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
 export class TransactionListItem implements Highlightable {
   readonly transaction = input.required<TransactionDto>();
   readonly selected = input(false, { transform: booleanAttribute });
+  /** Categories to pick from; without them the category is read-only. */
+  readonly categories = input<CategoryDto[]>();
+  /** Disables the category picker while a change is saved. */
+  readonly updating = input(false, { transform: booleanAttribute });
 
   readonly selectTransaction = output<TransactionDto>();
+  readonly changeCategory = output<TransactionCategoryChange>();
 
   readonly id = inject(_IdGenerator).getId('transaction-list-item-');
 
@@ -110,5 +133,9 @@ export class TransactionListItem implements Highlightable {
 
   onSelectTransaction() {
     this.selectTransaction.emit(this.transaction());
+  }
+
+  onChangeCategory(category: CategoryDto | null) {
+    this.changeCategory.emit({ transaction: this.transaction(), category });
   }
 }

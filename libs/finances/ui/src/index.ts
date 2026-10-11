@@ -32,7 +32,9 @@ export {
 } from './lib/date-range-filter/date-range-filter.component';
 export { TransactionAmountComponent } from './lib/transaction-amount/transaction-amount.component';
 export { TransactionCategory } from './lib/transaction-category/transaction-category';
+export { TransactionCategoryPicker } from './lib/transaction-category/transaction-category-picker';
 export { TransactionList } from './lib/transaction-list/transaction-list';
+export { type TransactionCategoryChange } from './lib/transaction-list/transaction-list-item';
 export { TransactionStatusPipe } from './lib/transaction-status/transaction-status.pipe';
 export {
   PortfolioSummary,
