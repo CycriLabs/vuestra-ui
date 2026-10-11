@@ -1,4 +1,11 @@
-import { Component, inject, Injector, model, output } from '@angular/core';
+import {
+  Component,
+  inject,
+  Injector,
+  input,
+  model,
+  output,
+} from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { Button } from '@eam-js/components/button';
@@ -26,10 +33,12 @@ import { TransactionsStore } from './transactions.store';
         <input
           eamxInput
           type="search"
+          [attr.aria-activedescendant]="activeDescendant()"
+          [attr.aria-controls]="controls()"
           [attr.aria-label]="t('sec-transactions.search-placeholder')"
           [placeholder]="t('sec-transactions.search-placeholder')"
           [(ngModel)]="searchValue"
-          (keydown.arrowdown)="onArrowDown($event)"
+          (keydown)="onKeydown($event)"
         />
 
         <button
@@ -50,8 +59,13 @@ export class TransactionsFilterBar {
 
   protected readonly searchValue = model<string>('');
 
-  /** Arrow down in the search field moves on to the results. */
-  readonly navigateToResults = output<void>();
+  /** Id of the results list the search field drives. */
+  readonly controls = input<string>();
+  /** Id of the highlighted result. */
+  readonly activeDescendant = input<string | null>();
+
+  /** Arrow keys and Enter, forwarded to the results; focus stays here. */
+  readonly navigate = output<KeyboardEvent>();
 
   constructor() {
     toObservable(this.searchValue)
@@ -61,9 +75,10 @@ export class TransactionsFilterBar {
       });
   }
 
-  protected onArrowDown(event: Event) {
-    event.preventDefault();
-    this.navigateToResults.emit();
+  protected onKeydown(event: KeyboardEvent) {
+    if (['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) {
+      this.navigate.emit(event);
+    }
   }
 
   toggleFilterDialog($event: PointerEvent) {

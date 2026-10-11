@@ -83,7 +83,11 @@ import { TransactionsStore } from './transactions.store';
               {{ transactionsError() }}
             </eamx-notification-box>
           } @else {
-            <transactions-filter-bar (navigateToResults)="list.focus()" />
+            <transactions-filter-bar
+              [activeDescendant]="list.activeId()"
+              [controls]="list.listboxId"
+              (navigate)="list.handleKeydown($event)"
+            />
 
             <transaction-list
               #list

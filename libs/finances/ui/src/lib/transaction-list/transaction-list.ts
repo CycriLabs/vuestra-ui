@@ -1,4 +1,4 @@
-import { FocusKeyManager } from '@angular/cdk/a11y';
+import { _IdGenerator, ActiveDescendantKeyManager } from '@angular/cdk/a11y';
 import {
   booleanAttribute,
   Component,
@@ -22,8 +22,8 @@ import { TransactionListItem } from './transaction-list-item';
 import { TransactionListSkeleton } from './transaction-list-skeleton';
 
 /**
- * Transactions with roving focus: Tab enters the list once, arrow keys,
- * Home/End and typing move between rows, Enter/Space select a row.
+ * Transactions as a listbox: Tab focuses the list, arrow keys, Home/End and
+ * typing move the highlight, Enter/Space select the highlighted row.
  */
 @Component({
   selector: 'transaction-list',
@@ -43,17 +43,20 @@ import { TransactionListSkeleton } from './transaction-list-skeleton';
       } @else {
         @if (transactions().length) {
           <div
-            class="flex flex-col gap-0.5"
-            role="list"
+            class="focus-visible:outline-ring flex flex-col gap-0.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
+            role="listbox"
+            tabindex="0"
+            [attr.aria-activedescendant]="activeId()"
             [attr.aria-label]="t('sec-transactions.list-label')"
-            (keydown)="onKeydown($event)"
+            [id]="listboxId"
+            (blur)="onBlur()"
+            (focus)="onFocus()"
+            (keydown)="handleKeydown($event)"
           >
             @for (transaction of transactions(); track transaction.id) {
               <transaction-list-item
                 [selected]="transaction.id === selectedId()"
-                [tabbable]="$index === activeIndex()"
                 [transaction]="transaction"
-                (focusin)="onFocus($index)"
                 (selectTransaction)="onSelectTransaction($event)"
               />
             }
@@ -104,41 +107,62 @@ export class TransactionList {
   readonly selectTransaction = output<TransactionDto>();
   readonly page = output<PageEvent>();
 
+  /** For `aria-controls` of a search field driving the list. */
+  readonly listboxId = inject(_IdGenerator).getId('transaction-list-');
+
   private readonly rows = viewChildren(TransactionListItem);
-  private readonly keyManager = new FocusKeyManager(this.rows, inject(Injector))
+  private readonly keyManager = new ActiveDescendantKeyManager(
+    this.rows,
+    inject(Injector)
+  )
     .withVerticalOrientation()
     .withHomeAndEnd()
     .withTypeAhead();
 
-  /** The row that is in the tab order. */
-  protected readonly activeIndex = signal(0);
+  /** The highlighted row, for `aria-activedescendant`. */
+  readonly activeId = signal<string | null>(null);
 
   constructor() {
-    this.keyManager.change
-      .pipe(takeUntilDestroyed())
-      .subscribe(index => this.activeIndex.set(index));
-    // a new page starts at its first row
+    this.keyManager.change.pipe(takeUntilDestroyed()).subscribe(() => {
+      const row = this.keyManager.activeItem;
+      this.activeId.set(row ? row.id : null);
+      row?.scrollIntoView();
+    });
+    // a new page starts without a highlighted row
     effect(() => {
       this.transactions();
-      untracked(() => {
-        this.keyManager.updateActiveItem(-1);
-        this.activeIndex.set(0);
-      });
+      untracked(() => this.clearActive());
     });
   }
 
-  /** Moves focus to the first row, e.g. when leaving a search field. */
-  focus() {
-    this.keyManager.setFirstItemActive();
+  /**
+   * Arrow keys, Home/End and typing move the highlight, Enter/Space select
+   * the highlighted row. Public so a search field can keep the focus while
+   * driving the list.
+   */
+  handleKeydown(event: KeyboardEvent) {
+    const row = this.keyManager.activeItem;
+    if ((event.key === 'Enter' || event.key === ' ') && row) {
+      event.preventDefault();
+      row.onSelectTransaction();
+    } else {
+      this.keyManager.onKeydown(event);
+    }
   }
 
-  protected onKeydown(event: KeyboardEvent) {
-    this.keyManager.onKeydown(event);
+  protected onFocus() {
+    if (!this.keyManager.activeItem) {
+      this.keyManager.setFirstItemActive();
+    }
   }
 
-  protected onFocus(index: number) {
-    this.keyManager.updateActiveItem(index);
-    this.activeIndex.set(index);
+  protected onBlur() {
+    this.clearActive();
+  }
+
+  private clearActive() {
+    this.keyManager.setActiveItem(-1);
+    this.activeId.set(null);
   }
 
   onAddTransaction() {
@@ -146,6 +170,7 @@ export class TransactionList {
   }
 
   onSelectTransaction(transaction: TransactionDto) {
+    this.keyManager.setActiveItem(this.transactions().indexOf(transaction));
     this.selectTransaction.emit(transaction);
   }
 
