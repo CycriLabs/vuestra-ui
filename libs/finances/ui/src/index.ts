@@ -18,6 +18,13 @@ export {
   AccountTypeIcons,
   AccountTypePicker,
 } from './lib/account-type';
+export {
+  COMMON_CURRENCIES,
+  currencyOptions,
+  type CurrencyOption,
+  CurrencySelect,
+  DEFAULT_CURRENCY,
+} from './lib/currency-select';
 export { CategoryIconSelector } from './lib/category-icon-selector/category-icon-selector';
 export {
   type DateRange,

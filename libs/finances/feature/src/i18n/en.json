@@ -51,7 +51,7 @@
     "description": "Description",
     "description-hint": "Optionally add a description for your account.",
     "currency": "Currency",
-    "currency-hint": "ISO 4217 code, e.g. EUR. Cannot be changed later.",
+    "currency-hint": "Cannot be changed later.",
     "cancel": "Cancel",
     "create": "Create",
     "update": "Update"

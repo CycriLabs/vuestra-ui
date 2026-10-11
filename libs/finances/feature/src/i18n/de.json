@@ -51,7 +51,7 @@
     "description": "Beschreibung",
     "description-hint": "Optional eine Beschreibung für das Konto.",
     "currency": "Währung",
-    "currency-hint": "ISO-4217-Code, z. B. EUR. Kann später nicht geändert werden.",
+    "currency-hint": "Kann später nicht geändert werden.",
     "cancel": "Abbrechen",
     "create": "Anlegen",
     "update": "Speichern"
