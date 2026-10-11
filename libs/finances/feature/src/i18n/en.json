@@ -8,6 +8,16 @@
   "reports": "Reports",
   "settings": "Settings",
   "portfolio": "Portfolio",
+  "sec-dashboard": {
+    "refresh": "Refresh",
+    "this-month": "This month",
+    "view-report": "View report",
+    "view-budget": "View budget",
+    "no-budget": "No spending yet",
+    "no-budget-description": "Plan a budget to see how your spending compares to it.",
+    "recent-transactions": "Recent transactions",
+    "view-transactions": "All transactions"
+  },
   "sec-accounts": {
     "add-account": "Add Account",
     "balance": "Balance",
