@@ -12,52 +12,52 @@ import { VehicleModel } from './account-details-model';
   imports: [FormField, FormFieldImports, Input, Select, TranslocoDirective],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-accounts'">
-      <eamx-form-field>
-        <label eamxLabel for="vehicle-make">{{ t('make') }}</label>
+      <vx-form-field>
+        <label for="vehicle-make" vxLabel>{{ t('make') }}</label>
         <input
-          eamxInput
           id="vehicle-make"
           type="text"
+          vxInput
           [formField]="fields().make"
         />
-      </eamx-form-field>
+      </vx-form-field>
 
-      <eamx-form-field>
-        <label eamxLabel for="vehicle-model">{{ t('model') }}</label>
+      <vx-form-field>
+        <label for="vehicle-model" vxLabel>{{ t('model') }}</label>
         <input
-          eamxInput
           id="vehicle-model"
           type="text"
+          vxInput
           [formField]="fields().model"
         />
-      </eamx-form-field>
+      </vx-form-field>
 
-      <eamx-form-field>
-        <label eamxLabel for="vehicle-year">{{ t('year') }}</label>
+      <vx-form-field>
+        <label for="vehicle-year" vxLabel>{{ t('year') }}</label>
         <input
-          eamxInput
           id="vehicle-year"
           step="1"
           type="number"
+          vxInput
           [formField]="fields().year"
         />
-      </eamx-form-field>
+      </vx-form-field>
 
       <div class="grid grid-cols-[1fr_auto] gap-x-2">
-        <eamx-form-field>
-          <label eamxLabel for="vehicle-mileage">{{ t('mileage') }}</label>
+        <vx-form-field>
+          <label for="vehicle-mileage" vxLabel>{{ t('mileage') }}</label>
           <input
-            eamxInput
             id="vehicle-mileage"
             step="1"
             type="number"
+            vxInput
             [formField]="fields().mileageValue"
           />
-        </eamx-form-field>
+        </vx-form-field>
 
-        <eamx-form-field class="w-28">
-          <label eamxLabel for="vehicle-mileage-unit">{{ t('unit') }}</label>
-          <eamx-select
+        <vx-form-field class="w-28">
+          <label for="vehicle-mileage-unit" vxLabel>{{ t('unit') }}</label>
+          <vx-select
             bindValue="value"
             id="vehicle-mileage-unit"
             [clearable]="false"
@@ -65,7 +65,7 @@ import { VehicleModel } from './account-details-model';
             [items]="mileageUnits"
             [searchable]="false"
           />
-        </eamx-form-field>
+        </vx-form-field>
       </div>
     </ng-container>
   `,

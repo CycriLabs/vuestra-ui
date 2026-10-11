@@ -63,8 +63,8 @@ const KINDS: ResearchItemKind[] = ['link', 'quote', 'image', 'file', 'note'];
             <div
               class="bg-card focus-within:border-primary flex items-start gap-2 rounded-xl border border-dashed p-2"
             >
-              <eamx-icon class="text-on-muted mt-1.5 ml-1" size="s"
-                >add_link</eamx-icon
+              <vx-icon class="text-on-muted mt-1.5 ml-1" size="s"
+                >add_link</vx-icon
               >
               <textarea
                 class="placeholder:text-on-muted/70 min-h-9 grow resize-none bg-transparent py-1.5 text-sm outline-none"
@@ -76,9 +76,9 @@ const KINDS: ResearchItemKind[] = ['link', 'quote', 'image', 'file', 'note'];
                 (keydown.enter)="onAddEnter($any($event))"
               ></textarea>
               <button
-                eamxButton
                 size="sm"
                 variant="none"
+                vxButton
                 [disabled]="!draft().trim()"
                 (click)="addDraft()"
               >
@@ -87,21 +87,21 @@ const KINDS: ResearchItemKind[] = ['link', 'quote', 'image', 'file', 'note'];
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
               <button
-                eamxButton
                 size="sm"
                 variant="outline"
+                vxButton
                 (click)="fileInput.click()"
               >
-                <eamx-icon size="s">upload_file</eamx-icon>
+                <vx-icon size="s">upload_file</vx-icon>
                 {{ t('research.add-files') }}
               </button>
               <button
-                eamxButton
                 size="sm"
                 variant="outline"
+                vxButton
                 (click)="picking.set(true)"
               >
-                <eamx-icon size="s">sticky_note_2</eamx-icon>
+                <vx-icon size="s">sticky_note_2</vx-icon>
                 {{ t('research.add-note') }}
               </button>
               <span class="grow"></span>
@@ -112,7 +112,7 @@ const KINDS: ResearchItemKind[] = ['link', 'quote', 'image', 'file', 'note'];
                   [class.bg-primary-subtle]="filter() === kind"
                   (click)="filter.set(filter() === kind ? null : kind)"
                 >
-                  <eamx-icon size="xs">{{ icons[kind] }}</eamx-icon>
+                  <vx-icon size="xs">{{ icons[kind] }}</vx-icon>
                   {{ counts()[kind] || 0 }}
                 </button>
               }
@@ -140,7 +140,7 @@ const KINDS: ResearchItemKind[] = ['link', 'quote', 'image', 'file', 'note'];
               />
             } @empty {
               <p
-                class="eamx-text-muted-sm rounded-xl border border-dashed p-6 text-center"
+                class="vx-text-muted-sm rounded-xl border border-dashed p-6 text-center"
               >
                 {{
                   t(
@@ -153,7 +153,7 @@ const KINDS: ResearchItemKind[] = ['link', 'quote', 'image', 'file', 'note'];
 
           <section class="min-w-0">
             <h2
-              class="eamx-text-muted-xs pb-2 font-medium tracking-wide uppercase"
+              class="vx-text-muted-xs pb-2 font-medium tracking-wide uppercase"
             >
               {{ t('research.synthesis') }}
             </h2>

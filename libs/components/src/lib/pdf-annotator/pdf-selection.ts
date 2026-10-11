@@ -29,7 +29,7 @@ export function readTextSelection(
     selection.anchorNode instanceof Element
       ? selection.anchorNode
       : selection.anchorNode?.parentElement;
-  const pageElement = anchor?.closest<HTMLElement>('pdf-page');
+  const pageElement = anchor?.closest<HTMLElement>('vx-pdf-page');
   if (!pageElement || !anchor?.closest('.textLayer')) {
     return null;
   }

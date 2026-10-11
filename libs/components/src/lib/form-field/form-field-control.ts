@@ -2,7 +2,7 @@ import { computed, Directive, inject } from '@angular/core';
 import { FORM_FIELD } from '@angular/forms/signals';
 
 /**
- * Base class for controls that can be placed inside an `eamx-form-field`.
+ * Base class for controls that can be placed inside an `vx-form-field`.
  *
  * Reads the field state from the signal forms `[formField]` directive bound
  * to the same element.

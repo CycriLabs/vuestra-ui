@@ -10,72 +10,67 @@ import { DemoComponents } from '../../../../components/demo-components';
     <demo-container>
       <demo-title>Menu Component</demo-title>
       <demo-description>
-        <code>eamx-menu</code> shows a list of actions in a popup. It is built
-        on the <code>&#64;angular/aria</code> menu primitives and supports
-        keyboard navigation (arrow keys, Home/End, type-ahead, Escape), submenus
-        and disabled items. Connect it to a trigger with
+        <code>vx-menu</code> shows a list of actions in a popup. It is built on
+        the <code>&#64;angular/aria</code> menu primitives and supports keyboard
+        navigation (arrow keys, Home/End, type-ahead, Escape), submenus and
+        disabled items. Connect it to a trigger with
         <code>#ref="ngMenu"</code> and handle the chosen value via
         <code>(itemSelected)</code>.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
         <div class="flex items-center gap-4">
-          <button eamx-button variant="outline" [eamxMenuTrigger]="basic">
+          <button variant="outline" vx-button [vxMenuTrigger]="basic">
             Options
-            <eamx-icon size="s">expand_more</eamx-icon>
+            <vx-icon size="s">expand_more</vx-icon>
           </button>
           <p class="text-on-muted text-sm">Selected: {{ selected() ?? '–' }}</p>
         </div>
 
-        <eamx-menu #basic="ngMenu" (itemSelected)="selected.set($event)">
-          <div eamxMenuItem value="mark-read">
-            <eamx-icon size="s">mark_email_read</eamx-icon>
+        <vx-menu #basic="ngMenu" (itemSelected)="selected.set($event)">
+          <div value="mark-read" vxMenuItem>
+            <vx-icon size="s">mark_email_read</vx-icon>
             Mark as read
           </div>
-          <div eamxMenuItem value="snooze">
-            <eamx-icon size="s">snooze</eamx-icon>
+          <div value="snooze" vxMenuItem>
+            <vx-icon size="s">snooze</vx-icon>
             Snooze
           </div>
-          <div eamxMenuItem value="archive" [disabled]="true">
-            <eamx-icon size="s">archive</eamx-icon>
+          <div value="archive" vxMenuItem [disabled]="true">
+            <vx-icon size="s">archive</vx-icon>
             Archive
           </div>
-          <eamx-menu-separator />
-          <div eamxMenuItem value="delete" variant="destructive">
-            <eamx-icon size="s">delete</eamx-icon>
+          <vx-menu-separator />
+          <div value="delete" variant="destructive" vxMenuItem>
+            <vx-icon size="s">delete</vx-icon>
             Delete
           </div>
-        </eamx-menu>
+        </vx-menu>
       </demo-section>
 
       <demo-section id="submenu-usage" title="Submenus and Labels">
-        <button
-          eamx-button
-          size="icon"
-          variant="outline"
-          [eamxMenuTrigger]="file"
-        >
-          <eamx-icon size="s">more_vert</eamx-icon>
+        <button size="icon" variant="outline" vx-button [vxMenuTrigger]="file">
+          <vx-icon size="s">more_vert</vx-icon>
         </button>
 
-        <eamx-menu #file="ngMenu" (itemSelected)="selected.set($event)">
-          <eamx-menu-label>Document</eamx-menu-label>
-          <div eamxMenuItem value="rename">Rename</div>
-          <div eamxMenuItem value="duplicate">Duplicate</div>
-          <div eamxMenuItem value="share" [submenu]="share">Share</div>
-          <div eamxMenuItem value="export" [submenu]="exportMenu">Export</div>
-        </eamx-menu>
+        <vx-menu #file="ngMenu" (itemSelected)="selected.set($event)">
+          <vx-menu-label>Document</vx-menu-label>
+          <div value="rename" vxMenuItem>Rename</div>
+          <div value="duplicate" vxMenuItem>Duplicate</div>
+          <div value="share" vxMenuItem [submenu]="share">Share</div>
+          <div value="export" vxMenuItem [submenu]="exportMenu">Export</div>
+        </vx-menu>
 
-        <eamx-menu #share="ngMenu">
-          <div eamxMenuItem value="share-mail">Send by mail</div>
-          <div eamxMenuItem value="share-link">Copy link</div>
-        </eamx-menu>
+        <vx-menu #share="ngMenu">
+          <div value="share-mail" vxMenuItem>Send by mail</div>
+          <div value="share-link" vxMenuItem>Copy link</div>
+        </vx-menu>
 
-        <eamx-menu #exportMenu="ngMenu">
-          <div eamxMenuItem value="export-pdf">PDF</div>
-          <div eamxMenuItem value="export-csv">CSV</div>
-          <div eamxMenuItem value="export-xlsx">Excel</div>
-        </eamx-menu>
+        <vx-menu #exportMenu="ngMenu">
+          <div value="export-pdf" vxMenuItem>PDF</div>
+          <div value="export-csv" vxMenuItem>CSV</div>
+          <div value="export-xlsx" vxMenuItem>Excel</div>
+        </vx-menu>
       </demo-section>
 
       <demo-section id="lazy-usage" title="Lazy Content">
@@ -83,32 +78,32 @@ import { DemoComponents } from '../../../../components/demo-components';
           Wrap items in <code>&lt;ng-template ngMenuContent&gt;</code> to render
           them only once the menu is opened for the first time.
         </p>
-        <button eamx-button variant="outline" [eamxMenuTrigger]="lazy">
+        <button variant="outline" vx-button [vxMenuTrigger]="lazy">
           Lazy menu
         </button>
 
-        <eamx-menu #lazy="ngMenu" (itemSelected)="selected.set($event)">
+        <vx-menu #lazy="ngMenu" (itemSelected)="selected.set($event)">
           <ng-template ngMenuContent>
             @for (entry of entries; track entry) {
-              <div eamxMenuItem [value]="entry">{{ entry }}</div>
+              <div vxMenuItem [value]="entry">{{ entry }}</div>
             }
           </ng-template>
-        </eamx-menu>
+        </vx-menu>
       </demo-section>
 
       <demo-section id="disabled-usage" title="Disabled Trigger">
         <button
-          eamx-button
-          eamxMenuTriggerDisabled
           variant="outline"
-          [eamxMenuTrigger]="disabledMenu"
+          vx-button
+          vxMenuTriggerDisabled
+          [vxMenuTrigger]="disabledMenu"
         >
           Disabled
         </button>
 
-        <eamx-menu #disabledMenu="ngMenu">
-          <div eamxMenuItem value="never">Never shown</div>
-        </eamx-menu>
+        <vx-menu #disabledMenu="ngMenu">
+          <div value="never" vxMenuItem>Never shown</div>
+        </vx-menu>
       </demo-section>
     </demo-container>
   `,

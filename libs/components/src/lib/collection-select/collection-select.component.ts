@@ -31,10 +31,10 @@ export type DataLoader<T> = (
 ) => Observable<CollectionDto<T>>;
 
 @Component({
-  selector: 'eamx-collection-select',
+  selector: 'vx-collection-select',
   imports: [Select],
   template: `
-    <eamx-select
+    <vx-select
       class="w-full"
       [bindLabel]="bindLabel()"
       [clearable]="showClear()"

@@ -43,13 +43,13 @@ const CREATE: { type: NoteType; key: string; shortcut: string }[] = [
       @if (!actions.sidebarOpen()) {
         <button
           class="mb-4"
-          eamxButton
           size="icon"
           variant="none"
+          vxButton
           [attr.aria-label]="t('sidebar.expand')"
           (click)="actions.sidebarOpen.set(true)"
         >
-          <eamx-icon size="s">left_panel_open</eamx-icon>
+          <vx-icon size="s">left_panel_open</vx-icon>
         </button>
       }
 
@@ -58,32 +58,32 @@ const CREATE: { type: NoteType; key: string; shortcut: string }[] = [
       <div class="flex flex-wrap gap-2 pt-4">
         @for (option of create; track option.type) {
           <button
-            eamxButton
             size="sm"
             variant="outline"
+            vxButton
             (click)="actions.create(option.type)"
           >
-            <eamx-icon size="s">{{ icon(option.type) }}</eamx-icon>
+            <vx-icon size="s">{{ icon(option.type) }}</vx-icon>
             {{ t(option.key) }}
             @if (option.shortcut) {
-              <eamx-kbd size="xs">{{ option.shortcut }}</eamx-kbd>
+              <vx-kbd size="xs">{{ option.shortcut }}</vx-kbd>
             }
           </button>
         }
         <button
-          eamxButton
           size="sm"
           variant="outline"
+          vxButton
           (click)="actions.openImport()"
         >
-          <eamx-icon size="s">upload_file</eamx-icon>
+          <vx-icon size="s">upload_file</vx-icon>
           {{ t('type.import') }}
         </button>
       </div>
 
       @if (recentQuery.isPending()) {
         <div class="grid grid-cols-2 gap-3 pt-10 md:grid-cols-4">
-          <div *eamxSkeleton="true; repeat: 4; height: '120px'"></div>
+          <div *vxSkeleton="true; repeat: 4; height: '120px'"></div>
         </div>
       }
 
@@ -138,11 +138,11 @@ const CREATE: { type: NoteType; key: string; shortcut: string }[] = [
                 <span>{{ t('home.welcome-text') }}</span>
                 <button
                   class="mt-2"
-                  eamxButton
                   size="sm"
+                  vxButton
                   (click)="actions.openShortcuts()"
                 >
-                  <eamx-icon size="s">keyboard</eamx-icon>
+                  <vx-icon size="s">keyboard</vx-icon>
                   {{ t('shortcuts.title') }}
                 </button>
               </div>
@@ -152,7 +152,7 @@ const CREATE: { type: NoteType; key: string; shortcut: string }[] = [
 
         <section>
           <h2 class="notes-home-heading">
-            <eamx-icon size="xs">timer</eamx-icon>
+            <vx-icon size="xs">timer</vx-icon>
             {{ t('views.scratch') }}
             <a
               class="text-primary text-xs normal-case"
@@ -164,7 +164,7 @@ const CREATE: { type: NoteType; key: string; shortcut: string }[] = [
           @for (note of scratch(); track note.id) {
             <note-row [compact]="true" [note]="note" />
           } @empty {
-            <p class="eamx-text-muted-sm px-3">{{ t('home.scratch-empty') }}</p>
+            <p class="vx-text-muted-sm px-3">{{ t('home.scratch-empty') }}</p>
           }
         </section>
       </div>
@@ -176,7 +176,7 @@ const CREATE: { type: NoteType; key: string; shortcut: string }[] = [
       align-items: center;
       gap: 0.5rem;
       padding-bottom: 0.75rem;
-      color: var(--eamx-on-muted);
+      color: var(--vx-on-muted);
       font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.05em;

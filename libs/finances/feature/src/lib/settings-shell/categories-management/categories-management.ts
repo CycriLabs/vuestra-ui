@@ -48,54 +48,54 @@ import {
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button eamx-button [eamxMenuTrigger]="generalMenu">
-          <eamx-icon>more_horiz</eamx-icon>
+      <vx-heading-actions-portal id="finances-shell-actions__portal">
+        <button vx-button [vxMenuTrigger]="generalMenu">
+          <vx-icon>more_horiz</vx-icon>
         </button>
 
-        <eamx-menu #generalMenu="ngMenu">
-          <button eamxMenuItem value="delete" (click)="onDeleteAll()">
-            <eamx-icon>delete</eamx-icon>
+        <vx-menu #generalMenu="ngMenu">
+          <button value="delete" vxMenuItem (click)="onDeleteAll()">
+            <vx-icon>delete</vx-icon>
             <span>{{ t('sec-settings.delete-all-categories') }}</span>
           </button>
-        </eamx-menu>
+        </vx-menu>
 
-        <button eamx-button (click)="onCreate(null)">
-          <eamx-icon>add</eamx-icon> {{ t('sec-settings.add-category') }}
+        <button vx-button (click)="onCreate(null)">
+          <vx-icon>add</vx-icon> {{ t('sec-settings.add-category') }}
         </button>
 
-        <button eamx-button (click)="onRefresh()">
-          <eamx-icon>refresh</eamx-icon>
+        <button vx-button (click)="onRefresh()">
+          <vx-icon>refresh</vx-icon>
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       @if (query.isError()) {
-        <eamx-notification-box type="error">
+        <vx-notification-box type="error">
           {{ error() }}
-        </eamx-notification-box>
+        </vx-notification-box>
       } @else if (query.isSuccess()) {
-        <eamx-card>
-          <eamx-card-content>
+        <vx-card>
+          <vx-card-content>
             @if (entities().length === 0) {
-              <eamx-empty-state
+              <vx-empty-state
                 icon="category"
                 [text]="t('sec-settings.no-categories-description')"
                 [title]="t('sec-settings.no-categories')"
               >
                 <div class="flex gap-2" slot="actions">
-                  <button eamx-button (click)="onInitializeDefaultCategories()">
+                  <button vx-button (click)="onInitializeDefaultCategories()">
                     {{ t('sec-settings.use-default-categories') }}
                   </button>
-                  <button eamx-button (click)="onCreate(null)">
-                    <eamx-icon>add</eamx-icon>
+                  <button vx-button (click)="onCreate(null)">
+                    <vx-icon>add</vx-icon>
                     {{ t('sec-settings.add-category') }}
                   </button>
                 </div>
-              </eamx-empty-state>
+              </vx-empty-state>
             } @else {
               @for (group of groups(); track group.classification) {
                 <span
-                  class="eamx-text-muted-xs mb-1 block uppercase"
+                  class="vx-text-muted-xs mb-1 block uppercase"
                   [class.mt-4]="!$first"
                 >
                   {{ t('category-classifications.' + group.classification) }}
@@ -120,7 +120,7 @@ import {
                     </div>
                   }
                   @if (!$last) {
-                    <eamx-divider />
+                    <vx-divider />
                   }
                 }
               }
@@ -130,76 +130,72 @@ import {
               <div class="flex items-center justify-between py-1">
                 <transaction-category [category]="category" />
 
-                <button eamx-button variant="none" [eamxMenuTrigger]="itemMenu">
-                  <eamx-icon>more_horiz</eamx-icon>
+                <button variant="none" vx-button [vxMenuTrigger]="itemMenu">
+                  <vx-icon>more_horiz</vx-icon>
                 </button>
 
-                <eamx-menu #itemMenu="ngMenu">
+                <vx-menu #itemMenu="ngMenu">
                   <ng-template ngMenuContent>
                     <button
-                      eamxMenuItem
                       value="edit"
+                      vxMenuItem
                       (click)="onSelect(category)"
                     >
-                      <eamx-icon>edit</eamx-icon>
+                      <vx-icon>edit</vx-icon>
                       <span>{{ t('sec-settings.edit-category') }}</span>
                     </button>
                     @if (root) {
                       <button
-                        eamxMenuItem
                         value="add-subcategory"
+                        vxMenuItem
                         (click)="onCreate(category)"
                       >
-                        <eamx-icon>add</eamx-icon>
+                        <vx-icon>add</vx-icon>
                         <span>{{ t('sec-settings.add-subcategory') }}</span>
                       </button>
                     }
-                    <button
-                      eamxMenuItem
-                      value="move"
-                      (click)="onMove(category)"
-                    >
-                      <eamx-icon>drive_file_move</eamx-icon>
+                    <button value="move" vxMenuItem (click)="onMove(category)">
+                      <vx-icon>drive_file_move</vx-icon>
                       <span>{{ t('sec-settings.move-category') }}</span>
                     </button>
                     <button
-                      eamxMenuItem
                       value="replace"
+                      vxMenuItem
                       (click)="onReplace(category)"
                     >
-                      <eamx-icon>swap_horiz</eamx-icon>
+                      <vx-icon>swap_horiz</vx-icon>
                       <span>{{ t('sec-settings.replace-category') }}</span>
                     </button>
                     <button
-                      eamxMenuItem
                       value="delete"
                       variant="destructive"
+                      vxMenuItem
                       (click)="onDelete(category)"
                     >
-                      <eamx-icon>delete</eamx-icon>
+                      <vx-icon>delete</vx-icon>
                       <span>{{ t('sec-settings.delete-category') }}</span>
                     </button>
                   </ng-template>
-                </eamx-menu>
+                </vx-menu>
               </div>
             </ng-template>
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       } @else if (query.isLoading()) {
-        <eamx-card>
-          <eamx-card-content>
+        <vx-card>
+          <vx-card-content>
             @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
               <div class="flex items-center justify-between">
-                <eamx-skeleton height="26px" type="eamx-tag" width="200px" />
-                <eamx-skeleton size="40px" type="circle" />
+                <vx-skeleton height="26px" type="vx-tag" width="200px" />
+                <vx-skeleton size="40px" type="circle" />
               </div>
 
               @if (!$last) {
-                <eamx-divider />
+                <vx-divider />
               }
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       }
     </ng-container>
   `,

@@ -7,9 +7,7 @@ import { AccountStatusPipe } from './account-status.pipe';
   selector: 'account-status',
   imports: [Tag, AccountStatusPipe],
   template: `
-    <eamx-tag [variant]="type()">{{
-      account().status | accountStatus
-    }}</eamx-tag>
+    <vx-tag [variant]="type()">{{ account().status | accountStatus }}</vx-tag>
   `,
 })
 export class AccountStatus {

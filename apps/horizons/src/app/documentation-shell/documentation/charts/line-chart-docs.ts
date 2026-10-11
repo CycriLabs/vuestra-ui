@@ -22,7 +22,7 @@ interface LineChartOptions {
     <demo-container>
       <demo-title>Line Chart</demo-title>
       <demo-description>
-        The <code>eamx-chart</code> allows to display a line chart.
+        The <code>vx-chart</code> allows to display a line chart.
       </demo-description>
 
       <demo-section

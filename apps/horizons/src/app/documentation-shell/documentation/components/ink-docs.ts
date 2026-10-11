@@ -25,16 +25,16 @@ function demoStroke(): InkStroke {
     <demo-container>
       <demo-title>Ink Components</demo-title>
       <demo-description>
-        <code>ink-surface</code> is a transparent handwriting layer with
+        <code>vx-ink-surface</code> is a transparent handwriting layer with
         pressure-sensitive pens, a highlighter and a stroke eraser. Place it
         over any content; it only captures input while a drawing tool is active.
-        <code>ink-toolbar</code> switches tools and holds the pen settings,
+        <code>vx-ink-toolbar</code> switches tools and holds the pen settings,
         which are shared by all surfaces and remembered across sessions.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
         <div class="mb-3 flex items-center gap-2">
-          <ink-toolbar
+          <vx-ink-toolbar
             [canRedo]="history.canRedo()"
             [canUndo]="history.canUndo()"
             [(tool)]="tool"
@@ -43,10 +43,10 @@ function demoStroke(): InkStroke {
           />
           <span class="grow"></span>
           <button
-            eamxButton
             size="sm"
             type="button"
             variant="outline"
+            vxButton
             [disabled]="strokes().length === 0"
             (click)="clear()"
           >
@@ -59,7 +59,7 @@ function demoStroke(): InkStroke {
               Pick the pen or highlighter and write here. Select the active pen
               again for colors and widths.
             </p>
-            <ink-surface
+            <vx-ink-surface
               [strokes]="strokes()"
               [tool]="tool()"
               (strokesChange)="onStrokes($event)"
@@ -68,7 +68,7 @@ function demoStroke(): InkStroke {
         } @placeholder {
           <div class="h-64 rounded-lg border"></div>
         }
-        <p class="eamx-text-muted-xs mt-2">
+        <p class="vx-text-muted-xs mt-2">
           {{ strokes().length }} stroke(s), tool: {{ tool() }}
         </p>
       </demo-section>
@@ -82,7 +82,7 @@ function demoStroke(): InkStroke {
         </p>
         @defer (on idle) {
           <div class="relative h-32 rounded-lg border">
-            <ink-surface [scale]="0.5" [strokes]="strokes()" />
+            <vx-ink-surface [scale]="0.5" [strokes]="strokes()" />
           </div>
         } @placeholder {
           <div class="h-32 rounded-lg border"></div>
@@ -101,7 +101,7 @@ function demoStroke(): InkStroke {
       </demo-section>
 
       <api-docs>
-        <h4>ink-surface</h4>
+        <h4>vx-ink-surface</h4>
         <ul>
           <li>
             <code>strokes</code>: InkStroke[] - Strokes to show (required)
@@ -128,7 +128,7 @@ function demoStroke(): InkStroke {
             when <code>touchPanMode</code> is 'emit'
           </li>
         </ul>
-        <h4>ink-toolbar</h4>
+        <h4>vx-ink-toolbar</h4>
         <ul>
           <li>
             <code>tools</code>: InkTool[] - Offered tools (default select, pen,

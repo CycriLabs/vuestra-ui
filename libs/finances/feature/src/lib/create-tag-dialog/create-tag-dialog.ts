@@ -41,7 +41,7 @@ export interface CreateTagDialogData {
   ],
   template: `
     <form *transloco="let t; prefix: 'finances'" (submit)="onExecute($event)">
-      <div eamx-dialog-title icon="sell">
+      <div icon="sell" vx-dialog-title>
         {{
           t(
             mode() === 'CREATE'
@@ -51,15 +51,15 @@ export interface CreateTagDialogData {
         }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <eamx-avatar
+          <vx-avatar
             class="text-center"
             shape="circle"
             shortLabel="true"
@@ -67,31 +67,26 @@ export interface CreateTagDialogData {
             [label]="model().name"
           />
 
-          <eamx-form-field>
-            <label eamxLabel for="name">{{ t('dialog.name') }}</label>
-            <input eamxInput type="text" [formField]="form.name" />
-            <eamx-hint>{{ t('sec-tag-dialog.name-hint') }}</eamx-hint>
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="name" vxLabel>{{ t('dialog.name') }}</label>
+            <input type="text" vxInput [formField]="form.name" />
+            <vx-hint>{{ t('sec-tag-dialog.name-hint') }}</vx-hint>
+          </vx-form-field>
 
-          <eamx-form-field>
-            <label eamxLabel for="color">{{ t('dialog.color') }}</label>
-            <input eamxInput type="color" [formField]="form.color" />
-            <eamx-hint>{{ t('sec-tag-dialog.color-hint') }}</eamx-hint>
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="color" vxLabel>{{ t('dialog.color') }}</label>
+            <input type="color" vxInput [formField]="form.color" />
+            <vx-hint>{{ t('sec-tag-dialog.color-hint') }}</vx-hint>
+          </vx-form-field>
         </div>
       </div>
 
-      <div eamx-dialog-actions>
-        <button
-          eamx-button
-          type="button"
-          variant="outline"
-          (click)="onCancel()"
-        >
+      <div vx-dialog-actions>
+        <button type="button" variant="outline" vx-button (click)="onCancel()">
           {{ t('dialog.cancel') }}
         </button>
-        <button eamx-button type="submit" [loading]="loading()">
-          <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</eamx-icon>
+        <button type="submit" vx-button [loading]="loading()">
+          <vx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</vx-icon>
           {{ t(mode() === 'CREATE' ? 'dialog.create' : 'dialog.update') }}
         </button>
       </div>

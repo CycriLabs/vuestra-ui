@@ -16,13 +16,13 @@ export interface SelectOptionContext<T = unknown> {
  * Custom template for rendering a selected item inside the trigger.
  *
  * ```html
- * <ng-template eamxSelectLabel let-item>{{ item.name }}</ng-template>
+ * <ng-template vxSelectLabel let-item>{{ item.name }}</ng-template>
  * ```
  *
  * The item type cannot be inferred from the template, so it defaults to `any`
  * (same trade-off as `CellDef`).
  */
-@Directive({ selector: 'ng-template[eamxSelectLabel]' })
+@Directive({ selector: 'ng-template[vxSelectLabel]' })
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export class SelectLabelDef<T = any> {
   readonly template = inject<TemplateRef<SelectLabelContext<T>>>(TemplateRef);
@@ -39,10 +39,10 @@ export class SelectLabelDef<T = any> {
  * Custom template for rendering an option inside the dropdown.
  *
  * ```html
- * <ng-template eamxSelectOption let-item let-search="search">{{ item.name }}</ng-template>
+ * <ng-template vxSelectOption let-item let-search="search">{{ item.name }}</ng-template>
  * ```
  */
-@Directive({ selector: 'ng-template[eamxSelectOption]' })
+@Directive({ selector: 'ng-template[vxSelectOption]' })
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export class SelectOptionDef<T = any> {
   readonly template = inject<TemplateRef<SelectOptionContext<T>>>(TemplateRef);

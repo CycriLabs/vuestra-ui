@@ -45,63 +45,63 @@ const ROOT = 'ROOT';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-settings'">
-      <div eamx-dialog-title icon="drive_file_move">
+      <div icon="drive_file_move" vx-dialog-title>
         {{ t('move-category-title', { name: label() }) }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-3">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
           @if (hasChildren()) {
-            <eamx-notification-box type="info">
+            <vx-notification-box type="info">
               {{ t('move-category-has-children') }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <span class="eamx-text-muted-xs" id="move-category-target">
+          <span class="vx-text-muted-xs" id="move-category-target">
             {{ t('move-category-hint') }}
           </span>
-          <eamx-radio-group
+          <vx-radio-group
             ariaLabelledby="move-category-target"
             [(value)]="target"
           >
-            <eamx-radio-button [value]="root">
+            <vx-radio-button [value]="root">
               {{ t('move-category-to-root') }}
-            </eamx-radio-button>
+            </vx-radio-button>
             @if (!hasChildren()) {
               @for (category of targets(); track category.id) {
-                <eamx-radio-button [value]="category.id">
+                <vx-radio-button [value]="category.id">
                   <transaction-category [category]="category" />
-                </eamx-radio-button>
+                </vx-radio-button>
               }
             }
-          </eamx-radio-group>
+          </vx-radio-group>
         </div>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="loading()"
           (click)="dialogRef.close(false)"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="button"
+          vx-button
           [disabled]="loading() || unchanged()"
           [loading]="loading()"
           (click)="move()"
         >
-          <eamx-icon>drive_file_move</eamx-icon>
+          <vx-icon>drive_file_move</vx-icon>
           {{ t('move-category') }}
         </button>
       </div>

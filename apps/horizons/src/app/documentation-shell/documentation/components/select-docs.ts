@@ -35,7 +35,7 @@ const FRAMEWORKS: Framework[] = [
     <demo-container>
       <demo-title>Select Component</demo-title>
       <demo-description>
-        <code>eamx-select</code> is a searchable select built on
+        <code>vx-select</code> is a searchable select built on
         <code>&#64;angular/aria</code> combobox and listbox primitives. It
         supports single and multiple selection, custom templates and incremental
         loading, and works with signal forms via <code>[formField]</code>.
@@ -43,8 +43,8 @@ const FRAMEWORKS: Framework[] = [
 
       <demo-section id="basic-usage" title="Basic Usage">
         <div class="grid w-80 gap-3">
-          <label eamxLabel for="framework">Framework</label>
-          <eamx-select
+          <label for="framework" vxLabel>Framework</label>
+          <vx-select
             bindLabel="name"
             bindValue="id"
             id="framework"
@@ -59,7 +59,7 @@ const FRAMEWORKS: Framework[] = [
 
       <demo-section id="multiple-usage" title="Multiple Selection">
         <div class="grid w-80 gap-3">
-          <eamx-select
+          <vx-select
             bindLabel="name"
             bindValue="id"
             multiple
@@ -73,14 +73,14 @@ const FRAMEWORKS: Framework[] = [
 
       <demo-section id="non-searchable-usage" title="Without Search">
         <div class="grid w-80 gap-3">
-          <eamx-select
+          <vx-select
             bindLabel="name"
             bindValue="id"
             placeholder="Select a framework"
             [items]="frameworks"
             [searchable]="false"
           />
-          <eamx-select
+          <vx-select
             bindLabel="name"
             bindValue="id"
             multiple
@@ -96,28 +96,28 @@ const FRAMEWORKS: Framework[] = [
 
       <demo-section id="template-usage" title="Custom Templates">
         <div class="w-80">
-          <eamx-select
+          <vx-select
             bindLabel="name"
             placeholder="Select a framework"
             [items]="frameworks"
           >
-            <ng-template eamxSelectLabel let-item>
+            <ng-template let-item vxSelectLabel>
               {{ item.name }}
               <span class="text-on-muted">({{ item.language }})</span>
             </ng-template>
-            <ng-template eamxSelectOption let-item>
+            <ng-template let-item vxSelectOption>
               <div class="flex flex-col">
                 <span>{{ item.name }}</span>
                 <span class="text-on-muted text-xs">{{ item.language }}</span>
               </div>
             </ng-template>
-          </eamx-select>
+          </vx-select>
         </div>
       </demo-section>
 
       <demo-section id="lazy-usage" title="Incremental Loading">
         <div class="w-80">
-          <eamx-select
+          <vx-select
             bindLabel="name"
             placeholder="Scroll to load more"
             [items]="lazyItems()"
@@ -129,7 +129,7 @@ const FRAMEWORKS: Framework[] = [
 
       <demo-section id="disabled-usage" title="Disabled">
         <div class="w-80">
-          <eamx-select
+          <vx-select
             bindLabel="name"
             disabled
             placeholder="Select a framework"

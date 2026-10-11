@@ -36,14 +36,14 @@ const EXPANDED_KEY = 'eam-notes.expanded-notebooks';
       <div class="notes-nav-heading">
         <span class="grow">{{ t('sidebar.notebooks') }}</span>
         <button
-          eamxButton
           size="icon-xs"
           variant="none"
+          vxButton
           [attr.aria-label]="t('notebook.create')"
-          [eamxTooltip]="t('notebook.create')"
+          [vxTooltip]="t('notebook.create')"
           (click)="startCreate(null)"
         >
-          <eamx-icon size="s">add</eamx-icon>
+          <vx-icon size="s">add</vx-icon>
         </button>
       </div>
 
@@ -75,16 +75,16 @@ const EXPANDED_KEY = 'eam-notes.expanded-notebooks';
               [class.invisible]="!node.hasChildren"
               (click)="toggle($event, notebook.id)"
             >
-              <eamx-icon size="xs">{{
+              <vx-icon size="xs">{{
                 isExpanded(notebook.id) ? 'expand_more' : 'chevron_right'
-              }}</eamx-icon>
+              }}</vx-icon>
             </button>
             <span
               class="size-2.5 shrink-0 rounded-full"
               [style.background]="notebook.color || colors[0]"
             ></span>
             <span class="grow truncate">{{ notebook.name }}</span>
-            <span class="eamx-text-muted-xs group-hover:hidden">{{
+            <span class="vx-text-muted-xs group-hover:hidden">{{
               notebook.noteCount || ''
             }}</span>
             <notebook-menu
@@ -115,7 +115,7 @@ const EXPANDED_KEY = 'eam-notes.expanded-notebooks';
           type="button"
           (click)="startCreate(null)"
         >
-          <eamx-icon size="s">create_new_folder</eamx-icon>
+          <vx-icon size="s">create_new_folder</vx-icon>
           {{ t('notebook.first') }}
         </button>
       }

@@ -41,59 +41,59 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
   template: `
     <form
       *transloco="let t; prefix: 'projects.createProjectDialog'"
-      eamxDialogForm
+      vxDialogForm
       [formRoot]="form"
     >
-      <div eamx-dialog-title icon="work">{{ t('dialogTitle') }}</div>
+      <div icon="work" vx-dialog-title>{{ t('dialogTitle') }}</div>
 
-      <div class="flex flex-col gap-2" eamx-dialog-content>
+      <div class="flex flex-col gap-2" vx-dialog-content>
         @if (error(); as error) {
-          <eamx-api-error-box [mutation]="mutation" />
+          <vx-api-error-box [mutation]="mutation" />
         }
 
-        <eamx-form-field>
-          <label eamxLabel for="title">{{ t('title') }}</label>
+        <vx-form-field>
+          <label for="title" vxLabel>{{ t('title') }}</label>
           <input
-            eamxInput
             id="title"
             type="text"
+            vxInput
             [formField]="form.project.title"
           />
-          <eamx-hint>{{ t('titleHint') }}</eamx-hint>
-        </eamx-form-field>
+          <vx-hint>{{ t('titleHint') }}</vx-hint>
+        </vx-form-field>
 
-        <eamx-form-field>
-          <label eamxLabel for="pattern">{{ t('pattern') }}</label>
+        <vx-form-field>
+          <label for="pattern" vxLabel>{{ t('pattern') }}</label>
           <input
-            eamxInput
             id="pattern"
             type="text"
+            vxInput
             [formField]="form.identifierDefinition.pattern"
           />
-        </eamx-form-field>
+        </vx-form-field>
 
-        <eamx-form-field>
-          <label eamxLabel for="type">{{ t('type') }}</label>
-          <eamx-select
+        <vx-form-field>
+          <label for="type" vxLabel>{{ t('type') }}</label>
+          <vx-select
             bindValue="value"
             id="type"
             [formField]="form.project.type"
             [items]="typeOptions"
             [placeholder]="t('type')"
           />
-        </eamx-form-field>
+        </vx-form-field>
 
-        <eamx-text-editor
+        <vx-text-editor
           [formField]="form.project.description"
           [placeholder]="t('description')"
         />
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="loading()"
           (click)="onCancel()"
         >
@@ -101,12 +101,12 @@ import { ProjectsRepository } from '@eam-js/projects/data-access';
         </button>
 
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="loading()"
           [loading]="loading()"
         >
-          <eamx-icon>add</eamx-icon>
+          <vx-icon>add</vx-icon>
           {{ t('create') }}
         </button>
       </div>

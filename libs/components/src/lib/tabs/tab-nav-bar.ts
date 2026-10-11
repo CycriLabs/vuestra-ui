@@ -16,14 +16,15 @@ import { RouterLinkActive } from '@angular/router';
  * panels and not for navigating between URLs.
  *
  * @example
- * <nav eamx-tab-nav-bar aria-label="Project">
- *   <a eamxTabLink routerLink="details">Details</a>
- *   <a eamxTabLink routerLink="issues">Issues</a>
+ * <nav vx-tab-nav-bar aria-label="Project">
+ *   <a vxTabLink routerLink="details">Details</a>
+ *   <a vxTabLink routerLink="issues">Issues</a>
  * </nav>
  * <router-outlet />
  */
 @Component({
-  selector: 'nav[eamx-tab-nav-bar]',
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'nav[vx-tab-nav-bar]',
   template: `<ng-content />`,
   host: {
     class:
@@ -40,10 +41,10 @@ export class UITabNavBar {
 }
 
 /**
- * A link inside an `eamx-tab-nav-bar`. Must be combined with `routerLink`.
+ * A link inside an `vx-tab-nav-bar`. Must be combined with `routerLink`.
  */
 @Directive({
-  selector: 'a[eamxTabLink]',
+  selector: 'a[vxTabLink]',
   host: {
     class:
       'text-foreground/60 hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:border-input aria-[current=page]:bg-background focus-visible:outline-ring flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap focus-visible:rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-4 aria-disabled:pointer-events-none aria-disabled:opacity-50',

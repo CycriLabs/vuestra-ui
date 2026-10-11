@@ -17,7 +17,7 @@ import { FloorEditorSidePanel } from './ui/floor-editor-side-panel';
 import { FloorEditorToolbar } from './ui/floor-editor-toolbar';
 
 /**
- * Elements that take keyboard input themselves. Includes `eamx-select`'s
+ * Elements that take keyboard input themselves. Includes `vx-select`'s
  * trigger (`role="combobox"`) and its inline popup list (`role="listbox"`),
  * whose Backspace/arrow keys must not reach the Delete/nudge shortcuts.
  */
@@ -28,7 +28,7 @@ const TEXT_ENTRY =
  * Interactive floor-plan editor. See ARCHITECTURE.md in this folder.
  *
  * ```html
- * <eamx-floor-editor [(plan)]="plan" />
+ * <vx-floor-editor [(plan)]="plan" />
  * ```
  *
  * The plan is plain JSON data — the editor owns no persistence. Keyboard:
@@ -38,7 +38,7 @@ const TEXT_ENTRY =
  * drag or the pan tool move the view; wheel pans, Ctrl+wheel zooms.
  */
 @Component({
-  selector: 'eamx-floor-editor',
+  selector: 'vx-floor-editor',
   imports: [
     FloorEditorCanvas,
     FloorEditorContextBar,
@@ -46,13 +46,11 @@ const TEXT_ENTRY =
     FloorEditorToolbar,
   ],
   template: `
-    <eamx-floor-editor-toolbar />
-    <eamx-floor-editor-context-bar />
+    <vx-floor-editor-toolbar />
+    <vx-floor-editor-context-bar />
     <div class="workspace">
-      <eamx-floor-editor-canvas
-        (markerActivate)="markerActivate.emit($event)"
-      />
-      <eamx-floor-editor-side-panel />
+      <vx-floor-editor-canvas (markerActivate)="markerActivate.emit($event)" />
+      <vx-floor-editor-side-panel />
     </div>
   `,
   providers: [FloorEditorStore],
@@ -78,7 +76,7 @@ const TEXT_ENTRY =
       flex: 1;
       min-height: 0;
     }
-    eamx-floor-editor-canvas {
+    vx-floor-editor-canvas {
       min-height: 24rem;
     }
     @media (max-width: 56rem) {
@@ -134,12 +132,12 @@ export class FloorEditor {
    * call `preventDefault()` (no text selection while dragging), which also
    * cancels the browser's focus move. Limited to the canvas — elsewhere the
    * native focus behavior is right, and forcing focus would close popups
-   * rendered inline in the editor (e.g. `eamx-select`'s option list) before
+   * rendered inline in the editor (e.g. `vx-select`'s option list) before
    * their click lands.
    */
   protected onHostPointerDown(ev: PointerEvent): void {
     const target = ev.target as HTMLElement;
-    if (!target.closest('eamx-floor-editor-canvas')) return;
+    if (!target.closest('vx-floor-editor-canvas')) return;
     if (target.closest(`${TEXT_ENTRY}, button`)) return;
     this.host.nativeElement.focus();
   }

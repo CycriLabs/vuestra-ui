@@ -75,157 +75,157 @@ export interface CreateTransferDialogData {
       *transloco="let t; prefix: 'finances.sec-transfers'"
       [formRoot]="form"
     >
-      <div eamx-dialog-title icon="swap_horiz">{{ t('create-title') }}</div>
+      <div icon="swap_horiz" vx-dialog-title>{{ t('create-title') }}</div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
           <div class="grid grid-cols-[1fr_auto_1fr] items-start gap-x-2">
-            <eamx-form-field>
-              <label eamxLabel for="transfer-from">{{ t('from') }}</label>
-              <eamx-collection-select
+            <vx-form-field>
+              <label for="transfer-from" vxLabel>{{ t('from') }}</label>
+              <vx-collection-select
                 id="transfer-from"
                 [dataLoader]="accountLoader"
                 [formField]="form.from"
                 [placeholder]="t('select-account')"
               >
-                <ng-template eamxSelectLabel let-item>
+                <ng-template let-item vxSelectLabel>
                   <account-option [account]="item" />
                 </ng-template>
-                <ng-template eamxSelectOption let-item>
+                <ng-template let-item vxSelectOption>
                   <account-option [account]="item" />
                 </ng-template>
-              </eamx-collection-select>
-            </eamx-form-field>
+              </vx-collection-select>
+            </vx-form-field>
 
             <button
               class="mt-6"
-              eamx-button
               size="icon"
               type="button"
               variant="outline"
+              vx-button
               [attr.aria-label]="t('swap')"
               (click)="swap()"
             >
-              <eamx-icon>swap_horiz</eamx-icon>
+              <vx-icon>swap_horiz</vx-icon>
             </button>
 
-            <eamx-form-field>
-              <label eamxLabel for="transfer-to">{{ t('to') }}</label>
-              <eamx-collection-select
+            <vx-form-field>
+              <label for="transfer-to" vxLabel>{{ t('to') }}</label>
+              <vx-collection-select
                 id="transfer-to"
                 [dataLoader]="accountLoader"
                 [formField]="form.to"
                 [placeholder]="t('select-account')"
               >
-                <ng-template eamxSelectLabel let-item>
+                <ng-template let-item vxSelectLabel>
                   <account-option [account]="item" />
                 </ng-template>
-                <ng-template eamxSelectOption let-item>
+                <ng-template let-item vxSelectOption>
                   <account-option [account]="item" />
                 </ng-template>
-              </eamx-collection-select>
-            </eamx-form-field>
+              </vx-collection-select>
+            </vx-form-field>
           </div>
 
           @if (kindHint(); as hint) {
-            <span class="eamx-text-muted-xs">{{ t(hint) }}</span>
+            <span class="vx-text-muted-xs">{{ t(hint) }}</span>
           }
 
           <div class="grid grid-cols-2 gap-x-3 gap-y-2">
-            <eamx-form-field>
-              <label eamxLabel for="transfer-amount">
+            <vx-form-field>
+              <label for="transfer-amount" vxLabel>
                 {{ t('amount') }}
                 @if (model().from; as from) {
                   ({{ from.currency }})
                 }
               </label>
               <input
-                eamxInput
                 id="transfer-amount"
                 step=".01"
                 type="number"
+                vxInput
                 [formField]="form.amount"
               />
-            </eamx-form-field>
+            </vx-form-field>
 
             @if (!form.toAmount().hidden()) {
-              <eamx-form-field>
-                <label eamxLabel for="transfer-to-amount">
+              <vx-form-field>
+                <label for="transfer-to-amount" vxLabel>
                   {{ t('to-amount', { currency: model().to?.currency }) }}
                 </label>
                 <input
-                  eamxInput
                   id="transfer-to-amount"
                   step=".01"
                   type="number"
+                  vxInput
                   [formField]="form.toAmount"
                 />
-                <eamx-hint>{{ t('to-amount-hint') }}</eamx-hint>
-              </eamx-form-field>
+                <vx-hint>{{ t('to-amount-hint') }}</vx-hint>
+              </vx-form-field>
             }
 
-            <eamx-form-field>
-              <label eamxLabel for="transfer-date">{{ t('date') }}</label>
+            <vx-form-field>
+              <label for="transfer-date" vxLabel>{{ t('date') }}</label>
               <input
-                eamxInput
                 id="transfer-date"
+                vxInput
                 [formField]="form.issueDate"
                 [matDatepicker]="datepicker"
               />
               <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
               <mat-datepicker #datepicker />
-            </eamx-form-field>
+            </vx-form-field>
           </div>
 
-          <eamx-form-field>
-            <label eamxLabel for="transfer-description">
+          <vx-form-field>
+            <label for="transfer-description" vxLabel>
               {{ t('description') }}
             </label>
             <input
-              eamxInput
               id="transfer-description"
               type="text"
+              vxInput
               [formField]="form.description"
               [placeholder]="defaultDescription()"
             />
-            <eamx-hint>{{ t('description-hint') }}</eamx-hint>
-          </eamx-form-field>
+            <vx-hint>{{ t('description-hint') }}</vx-hint>
+          </vx-form-field>
 
-          <eamx-form-field>
-            <label eamxLabel for="transfer-notes">{{ t('notes') }}</label>
+          <vx-form-field>
+            <label for="transfer-notes" vxLabel>{{ t('notes') }}</label>
             <textarea
-              eamxTextarea
               id="transfer-notes"
               rows="2"
+              vxTextarea
               [formField]="form.notes"
             ></textarea>
-          </eamx-form-field>
+          </vx-form-field>
         </div>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="form().submitting()"
           (click)="dialogRef.close(false)"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="form().submitting()"
           [loading]="form().submitting()"
         >
-          <eamx-icon>swap_horiz</eamx-icon>
+          <vx-icon>swap_horiz</vx-icon>
           {{ t('create') }}
         </button>
       </div>

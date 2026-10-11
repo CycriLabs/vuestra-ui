@@ -11,7 +11,7 @@ import {
 import { Button } from '../button';
 
 @Directive({
-  selector: `button[eamx-button][loading], button[eamxButton][loading]`,
+  selector: `button[vx-button][loading], button[vxButton][loading]`,
 })
 export class LoadingButtonDirective {
   readonly loading = input(false, { transform: booleanAttribute });

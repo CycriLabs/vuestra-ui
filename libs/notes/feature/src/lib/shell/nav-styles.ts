@@ -8,15 +8,15 @@ export const NAV_STYLES = `
     padding: 0 0.5rem;
     border-radius: 0.375rem;
     font-size: 0.875rem;
-    color: var(--eamx-foreground);
+    color: var(--vx-foreground);
     cursor: pointer;
   }
   .notes-nav-link:hover,
   .notes-nav-link.notes-drop-target {
-    background: var(--eamx-muted);
+    background: var(--vx-muted);
   }
   .notes-nav-link-active {
-    background: var(--eamx-primary-subtle);
+    background: var(--vx-primary-subtle);
     font-weight: 500;
   }
   .notes-nav-heading {
@@ -24,7 +24,7 @@ export const NAV_STYLES = `
     align-items: center;
     gap: 0.25rem;
     padding: 0 0.5rem 0.25rem;
-    color: var(--eamx-on-muted);
+    color: var(--vx-on-muted);
     font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.05em;

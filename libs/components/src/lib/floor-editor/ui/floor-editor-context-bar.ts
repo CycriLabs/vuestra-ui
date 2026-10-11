@@ -18,7 +18,7 @@ type SnapMode = 'grid' | 'off' | 'custom';
  * (straighten for walls, default length for openings) and the snap control.
  */
 @Component({
-  selector: 'eamx-floor-editor-context-bar',
+  selector: 'vx-floor-editor-context-bar',
   imports: [Button, Icon, Input, Tooltip],
   templateUrl: './floor-editor-context-bar.html',
   styleUrl: './floor-editor-context-bar.css',

@@ -55,7 +55,7 @@ export interface EditBudgetDialogData {
   ],
   template: `
     <form *transloco="let t; prefix: 'finances.sec-budgets'" [formRoot]="form">
-      <div eamx-dialog-title icon="savings">
+      <div icon="savings" vx-dialog-title>
         {{
           t('edit-title', {
             month:
@@ -65,28 +65,28 @@ export interface EditBudgetDialogData {
         }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-4">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
           <div class="flex flex-col gap-2">
-            <eamx-form-field>
-              <label eamxLabel for="budgeted-spending">
+            <vx-form-field>
+              <label for="budgeted-spending" vxLabel>
                 {{ t('budgeted-spending') }}
               </label>
               <input
-                eamxInput
                 id="budgeted-spending"
                 step=".01"
                 type="number"
+                vxInput
                 [formField]="form.budgetedSpending"
               />
-              <eamx-hint>{{ t('budgeted-spending-hint') }}</eamx-hint>
-            </eamx-form-field>
+              <vx-hint>{{ t('budgeted-spending-hint') }}</vx-hint>
+            </vx-form-field>
             <budget-suggestions
               [currency]="data.budget.currency"
               [suggestion]="data.suggestions?.spending ?? null"
@@ -95,19 +95,19 @@ export interface EditBudgetDialogData {
           </div>
 
           <div class="flex flex-col gap-2">
-            <eamx-form-field>
-              <label eamxLabel for="expected-income">
+            <vx-form-field>
+              <label for="expected-income" vxLabel>
                 {{ t('expected-income') }}
               </label>
               <input
-                eamxInput
                 id="expected-income"
                 step=".01"
                 type="number"
+                vxInput
                 [formField]="form.expectedIncome"
               />
-              <eamx-hint>{{ t('expected-income-hint') }}</eamx-hint>
-            </eamx-form-field>
+              <vx-hint>{{ t('expected-income-hint') }}</vx-hint>
+            </vx-form-field>
             <budget-suggestions
               [currency]="data.budget.currency"
               [suggestion]="data.suggestions?.income ?? null"
@@ -117,23 +117,23 @@ export interface EditBudgetDialogData {
         </div>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="form().submitting()"
           (click)="dialogRef.close(false)"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="form().submitting()"
           [loading]="form().submitting()"
         >
-          <eamx-icon>check</eamx-icon>
+          <vx-icon>check</vx-icon>
           {{ t('save') }}
         </button>
       </div>

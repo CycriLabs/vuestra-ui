@@ -12,7 +12,7 @@ export const isApple =
     window.navigator.userAgent.includes('Mac'));
 
 @Component({
-  selector: 'eamx-command-bar-button',
+  selector: 'vx-command-bar-button',
   imports: [Icon, KbdComponent],
   template: `
     <button
@@ -21,21 +21,21 @@ export const isApple =
       type="button"
       (click)="toggleDialog($event)"
     >
-      <eamx-icon>search</eamx-icon>
+      <vx-icon>search</vx-icon>
       <span class="grow text-start">Search...</span>
       <span [attr.aria-label]="'Open search dialog with ' + searchTitle">
-        <eamx-kbd class="mr-1" size="xs">{{ searchLabel }}</eamx-kbd>
-        <eamx-kbd size="xs">{{ searchKey }}</eamx-kbd>
+        <vx-kbd class="mr-1" size="xs">{{ searchLabel }}</vx-kbd>
+        <vx-kbd size="xs">{{ searchKey }}</vx-kbd>
       </span>
     </button>
   `,
   styles: [
     `
       button {
-        color: var(--eamx-foreground);
+        color: var(--vx-foreground);
         cursor: pointer;
         font-size: 14px;
-        background-color: var(--eamx-secondary);
+        background-color: var(--vx-secondary);
         box-shadow: var(--mat-sys-level2);
         min-width: 250px;
       }

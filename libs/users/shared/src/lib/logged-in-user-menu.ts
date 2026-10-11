@@ -28,55 +28,55 @@ import { truthy } from '@eam-js/utilities/rxjs';
       @if (person.isSuccess()) {
         <person-avatar
           class="cursor-pointer"
-          [eamxMenuTrigger]="menu"
           [person]="person.data()"
+          [vxMenuTrigger]="menu"
         />
       } @else if (person.isError()) {
         <person-avatar
           class="logged-in-user-warn cursor-pointer"
-          eamxTooltip="No person profile found for this user"
-          [eamxMenuTrigger]="menu"
+          vxTooltip="No person profile found for this user"
           [person]="placeholder()"
+          [vxMenuTrigger]="menu"
         />
       } @else if (person.isLoading()) {
-        <eamx-skeleton size="28px" type="circle" />
+        <vx-skeleton size="28px" type="circle" />
       }
     } @else {
-      <button eamxButton variant="none" (click)="onSignIn()">
-        <eamx-icon>lock</eamx-icon>
+      <button variant="none" vxButton (click)="onSignIn()">
+        <vx-icon>lock</vx-icon>
       </button>
     }
 
-    <eamx-menu #menu="ngMenu">
-      <div eamxMenuItem routerLink="users/profiles" value="profile">
-        <eamx-icon size="s">account_circle</eamx-icon>
+    <vx-menu #menu="ngMenu">
+      <div routerLink="users/profiles" value="profile" vxMenuItem>
+        <vx-icon size="s">account_circle</vx-icon>
         Profile
       </div>
 
-      <eamx-menu-separator />
+      <vx-menu-separator />
 
-      <div eamxMenuItem routerLink="profile/settings" value="settings">
-        <eamx-icon size="s">settings</eamx-icon>
+      <div routerLink="profile/settings" value="settings" vxMenuItem>
+        <vx-icon size="s">settings</vx-icon>
         Settings
       </div>
 
-      <eamx-menu-separator />
+      <vx-menu-separator />
 
-      <button eamxMenuItem value="signOut" (click)="onSignOut()">
-        <eamx-icon size="s">exit_to_app</eamx-icon>
+      <button value="signOut" vxMenuItem (click)="onSignOut()">
+        <vx-icon size="s">exit_to_app</vx-icon>
         Sign out
       </button>
-    </eamx-menu>
+    </vx-menu>
   `,
   styles: [
     `
-      .logged-in-user-warn .eamx-avatar .avatar {
+      .logged-in-user-warn .vx-avatar .avatar {
         background-color: color-mix(
           in srgb,
-          var(--eamx-error-container) 60%,
+          var(--vx-error-container) 60%,
           transparent
         ) !important;
-        color: var(--eamx-on-error-container) !important;
+        color: var(--vx-on-error-container) !important;
       }
     `,
   ],

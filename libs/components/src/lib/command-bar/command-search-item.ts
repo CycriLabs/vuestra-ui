@@ -3,7 +3,7 @@ import { Directive, ElementRef, inject, input, signal } from '@angular/core';
 import type { SearchResult } from './models';
 
 @Directive({
-  selector: '[commandSearchItem]',
+  selector: '[vxCommandSearchItem]',
   host: {
     '[class.active]': 'isActive()',
   },

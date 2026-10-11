@@ -20,17 +20,15 @@ import { AccountAvatar } from '../account-type';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <eamx-card
+      <vx-card
         class="hover:bg-muted/40 h-full w-full cursor-pointer gap-4 py-4"
         [class.opacity-60]="inactive()"
         [routerLink]="['/finances', 'accounts', account().id]"
       >
-        <eamx-card-header class="gap-3 px-4">
+        <vx-card-header class="gap-3 px-4">
           <account-avatar class="order-first" [account]="account()" />
-          <eamx-card-title class="truncate">{{
-            account().name
-          }}</eamx-card-title>
-          <eamx-card-subtitle class="truncate">
+          <vx-card-title class="truncate">{{ account().name }}</vx-card-title>
+          <vx-card-subtitle class="truncate">
             {{ t('account-types.' + account().type) }}
             @if (account().subtype) {
               · {{ account().subtype }}
@@ -38,15 +36,15 @@ import { AccountAvatar } from '../account-type';
             @if (account().institution; as institution) {
               · {{ institution.name }}
             }
-          </eamx-card-subtitle>
+          </vx-card-subtitle>
           @if (inactive()) {
             <account-status [account]="account()" />
           }
-        </eamx-card-header>
+        </vx-card-header>
 
-        <eamx-card-content class="flex flex-col gap-3 px-4">
+        <vx-card-content class="flex flex-col gap-3 px-4">
           <div class="flex flex-col">
-            <span class="eamx-text-muted-xs">
+            <span class="vx-text-muted-xs">
               {{ t('sec-accounts.balance') }}
             </span>
             <span class="text-2xl font-semibold tabular-nums">
@@ -58,7 +56,7 @@ import { AccountAvatar } from '../account-type';
           </div>
 
           @if (facts().length) {
-            <dl class="eamx-text-sm grid grid-cols-2 gap-x-4 gap-y-1">
+            <dl class="vx-text-sm grid grid-cols-2 gap-x-4 gap-y-1">
               @for (fact of facts(); track fact.label) {
                 <dt class="text-on-muted">{{ t(fact.label) }}</dt>
                 <dd class="truncate text-right tabular-nums">
@@ -100,12 +98,12 @@ import { AccountAvatar } from '../account-type';
           }
 
           @if (account().description) {
-            <p class="eamx-text-muted-xs line-clamp-2">
+            <p class="vx-text-muted-xs line-clamp-2">
               {{ account().description }}
             </p>
           }
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
     </ng-container>
   `,
   host: { class: 'block' },

@@ -39,8 +39,8 @@ import { ViewProjectStore } from './view-project-store';
             @if (workflows().length > 0) {
               <button
                 class="me-auto"
-                eamx-button
                 variant="outline"
+                vx-button
                 (click)="creating.set(false)"
               >
                 {{ t('select-existing-workflow') }}
@@ -50,9 +50,9 @@ import { ViewProjectStore } from './view-project-store';
         } @else {
           <div class="mb-2 flex items-center justify-end gap-2">
             @if (workflowsQuery.isError()) {
-              <eamx-api-error-box [query]="workflowsQuery" />
+              <vx-api-error-box [query]="workflowsQuery" />
             } @else {
-              <eamx-select
+              <vx-select
                 bindLabel="name"
                 bindValue="id"
                 class="w-64"
@@ -62,21 +62,21 @@ import { ViewProjectStore } from './view-project-store';
               />
             }
             <button
-              eamx-button
+              vx-button
               [disabled]="!canAttach()"
               (click)="onAttach(project)"
             >
               {{ t('attach') }}
             </button>
-            <button eamx-button variant="outline" (click)="creating.set(true)">
-              <eamx-icon>add</eamx-icon> {{ t('new-workflow') }}
+            <button variant="outline" vx-button (click)="creating.set(true)">
+              <vx-icon>add</vx-icon> {{ t('new-workflow') }}
             </button>
           </div>
 
           @if (workflowQuery.isError()) {
-            <eamx-api-error-box [query]="workflowQuery" />
+            <vx-api-error-box [query]="workflowQuery" />
           } @else if (workflowQuery.isLoading()) {
-            <div *eamxSkeleton="true; height: '300px'"></div>
+            <div *vxSkeleton="true; height: '300px'"></div>
           } @else if (workflowQuery.isSuccess()) {
             <!-- re-create the diagram per workflow, its model is initialized once -->
             @for (workflow of [workflowQuery.data()]; track workflow.id) {

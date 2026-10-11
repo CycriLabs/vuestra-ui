@@ -57,7 +57,7 @@ export interface BreakdownRow {
           }
         </li>
       } @empty {
-        <li class="eamx-text-muted-xs py-6 text-center">{{ t('no-data') }}</li>
+        <li class="vx-text-muted-xs py-6 text-center">{{ t('no-data') }}</li>
       }
 
       <ng-template #rowTemplate let-entry let-nested="nested">
@@ -66,25 +66,25 @@ export interface BreakdownRow {
         >
           @if (entry.children.length) {
             <button
-              eamx-button
               size="icon-xs"
               variant="none"
+              vx-button
               [attr.aria-expanded]="expanded().has(entry.row.key)"
               [attr.aria-label]="t('toggle', { name: entry.row.name })"
               (click)="toggle(entry.row.key)"
             >
-              <eamx-icon class="text-base!">
+              <vx-icon class="text-base!">
                 {{
                   expanded().has(entry.row.key)
                     ? 'expand_more'
                     : 'chevron_right'
                 }}
-              </eamx-icon>
+              </vx-icon>
             </button>
           } @else {
             <span></span>
           }
-          <span class="eamx-text-sm truncate" [class.text-on-muted]="nested">
+          <span class="vx-text-sm truncate" [class.text-on-muted]="nested">
             {{ entry.row.name }}
           </span>
           <span class="bg-muted h-2 overflow-hidden rounded-full">
@@ -95,12 +95,12 @@ export interface BreakdownRow {
             ></span>
           </span>
           <span class="flex items-baseline gap-2 tabular-nums">
-            <span class="eamx-text-sm font-medium">
+            <span class="vx-text-sm font-medium">
               {{
                 entry.row.amount | translocoCurrency: 'symbol' : {} : currency()
               }}
             </span>
-            <span class="eamx-text-muted-xs w-12 text-right">
+            <span class="vx-text-muted-xs w-12 text-right">
               {{ entry.share | translocoPercent: { maximumFractionDigits: 0 } }}
             </span>
           </span>

@@ -77,7 +77,7 @@
 
       @for (w of floor().walls; track w.id) {
       <svg:g
-        eamxFloorWall
+        vxFloorWall
         [maskRef]="maskRef"
         [minHit]="minHit()"
         [selected]="isSelected('wall', w.id)"
@@ -91,7 +91,7 @@
            press over the wall's wide hit line. -->
       @for (f of floor().furniture; track f.id) {
       <svg:g
-        eamxFloorFurniture
+        vxFloorFurniture
         [furniture]="f"
         [minHit]="minHit()"
         [selected]="isSelected('furniture', f.id)"
@@ -99,7 +99,7 @@
       />
       } @for (o of floor().openings; track o.id) {
       <svg:g
-        eamxFloorOpening
+        vxFloorOpening
         [minHit]="minHit()"
         [opening]="o"
         [selected]="isSelected('opening', o.id)"
@@ -107,7 +107,7 @@
       />
       } @if (transformTarget(); as tf) {
       <svg:g
-        eamxFloorTransformHandles
+        vxFloorTransformHandles
         [box]="tf.box"
         [handles]="tf.handles"
         [minHit]="minHit()"
@@ -175,7 +175,7 @@
           [style.transform]="'rotate(' + (m.angle ?? 0) + 'deg)'"
           [style.width.px]="markerSize(m)"
         >
-          <eamx-icon [size]="markerIconSize(m)">{{ markerIcon(m) }}</eamx-icon>
+          <vx-icon [size]="markerIconSize(m)">{{ markerIcon(m) }}</vx-icon>
         </div>
         @if (m.label) {
         <div class="mlabel">{{ m.label }}</div>
@@ -196,45 +196,45 @@
 <div class="zoom-overlay">
   <button
     aria-label="Zoom out"
-    eamxButton
-    eamxTooltip="Zoom out"
     size="icon-s"
     type="button"
     variant="outline"
+    vxButton
+    vxTooltip="Zoom out"
     (click)="zoomOut()"
   >
-    <eamx-icon size="s">zoom_out</eamx-icon>
+    <vx-icon size="s">zoom_out</vx-icon>
   </button>
   <button
-    eamxButton
-    eamxTooltip="Reset zoom"
     size="sm"
     type="button"
     variant="outline"
+    vxButton
+    vxTooltip="Reset zoom"
     (click)="resetZoom()"
   >
     {{ zoomPercent() }}%
   </button>
   <button
     aria-label="Zoom in"
-    eamxButton
-    eamxTooltip="Zoom in"
     size="icon-s"
     type="button"
     variant="outline"
+    vxButton
+    vxTooltip="Zoom in"
     (click)="zoomIn()"
   >
-    <eamx-icon size="s">zoom_in</eamx-icon>
+    <vx-icon size="s">zoom_in</vx-icon>
   </button>
   <button
     aria-label="Fit view"
-    eamxButton
-    eamxTooltip="Fit view"
     size="icon-s"
     type="button"
     variant="outline"
+    vxButton
+    vxTooltip="Fit view"
     (click)="fitView()"
   >
-    <eamx-icon size="s">fit_screen</eamx-icon>
+    <vx-icon size="s">fit_screen</vx-icon>
   </button>
 </div>

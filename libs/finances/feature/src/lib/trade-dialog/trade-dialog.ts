@@ -76,30 +76,30 @@ export interface TradeDialogData {
       *transloco="let t; prefix: 'finances.sec-investments'"
       [formRoot]="form"
     >
-      <div eamx-dialog-title icon="candlestick_chart">
+      <div icon="candlestick_chart" vx-dialog-title>
         {{ t('trade-title', { name: data.account.name }) }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-3">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
           <span class="sr-only" id="trade-type">{{ t('type') }}</span>
-          <eamx-radio-group
+          <vx-radio-group
             ariaLabelledby="trade-type"
             orientation="horizontal"
             [formField]="form.type"
           >
             @for (type of types; track type) {
-              <eamx-radio-button [value]="type">
+              <vx-radio-button [value]="type">
                 {{ t('types.' + type) }}
-              </eamx-radio-button>
+              </vx-radio-button>
             }
-          </eamx-radio-group>
+          </vx-radio-group>
 
           <trade-security-field
             [currency]="data.account.currency"
@@ -108,74 +108,74 @@ export interface TradeDialogData {
           />
 
           <div class="grid grid-cols-3 gap-x-3 gap-y-2">
-            <eamx-form-field>
-              <label eamxLabel for="trade-qty">
+            <vx-form-field>
+              <label for="trade-qty" vxLabel>
                 {{ t(isDividend() ? 'held-quantity' : 'quantity') }}
               </label>
               <input
-                eamxInput
                 id="trade-qty"
                 step="any"
                 type="number"
+                vxInput
                 [formField]="form.qty"
               />
-            </eamx-form-field>
-            <eamx-form-field>
-              <label eamxLabel for="trade-price">
+            </vx-form-field>
+            <vx-form-field>
+              <label for="trade-price" vxLabel>
                 {{ t(isDividend() ? 'dividend-per-unit' : 'price') }}
                 @if (currency(); as currency) {
                   ({{ currency }})
                 }
               </label>
               <input
-                eamxInput
                 id="trade-price"
                 step="any"
                 type="number"
+                vxInput
                 [formField]="form.price"
               />
-            </eamx-form-field>
-            <eamx-form-field>
-              <label eamxLabel for="trade-date">{{ t('date') }}</label>
+            </vx-form-field>
+            <vx-form-field>
+              <label for="trade-date" vxLabel>{{ t('date') }}</label>
               <input
-                eamxInput
                 id="trade-date"
+                vxInput
                 [formField]="form.date"
                 [matDatepicker]="datepicker"
               />
               <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
               <mat-datepicker #datepicker />
-            </eamx-form-field>
+            </vx-form-field>
           </div>
 
           <div class="grid grid-cols-3 gap-x-3 gap-y-2">
-            <eamx-form-field>
-              <label eamxLabel for="trade-fee">
+            <vx-form-field>
+              <label for="trade-fee" vxLabel>
                 {{ t('fee') }} ({{ data.account.currency }})
               </label>
               <input
-                eamxInput
                 id="trade-fee"
                 step=".01"
                 type="number"
+                vxInput
                 [formField]="form.fee"
               />
-            </eamx-form-field>
-            <eamx-form-field class="col-span-2">
-              <label eamxLabel for="trade-notes">{{ t('notes') }}</label>
+            </vx-form-field>
+            <vx-form-field class="col-span-2">
+              <label for="trade-notes" vxLabel>{{ t('notes') }}</label>
               <textarea
-                eamxTextarea
                 id="trade-notes"
                 rows="1"
+                vxTextarea
                 [formField]="form.notes"
               ></textarea>
-            </eamx-form-field>
+            </vx-form-field>
           </div>
 
           @let cash = amount();
           @if (cash !== null) {
             <div
-              class="eamx-text-sm flex items-center justify-between rounded-md border px-4 py-3"
+              class="vx-text-sm flex items-center justify-between rounded-md border px-4 py-3"
             >
               <span class="text-on-muted">{{ t('cash-effect') }}</span>
               <span
@@ -190,7 +190,7 @@ export interface TradeDialogData {
               </span>
             </div>
           } @else if (currency()) {
-            <span class="eamx-text-muted-xs">
+            <span class="vx-text-muted-xs">
               {{
                 t('converted-hint', {
                   from: currency(),
@@ -202,23 +202,23 @@ export interface TradeDialogData {
         </div>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="form().submitting()"
           (click)="dialogRef.close(false)"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="form().submitting()"
           [loading]="form().submitting()"
         >
-          <eamx-icon>save</eamx-icon>
+          <vx-icon>save</vx-icon>
           {{ t('save-trade') }}
         </button>
       </div>

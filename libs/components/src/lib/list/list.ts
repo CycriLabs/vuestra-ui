@@ -1,11 +1,11 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 
 @Component({
-  selector: 'eamx-list',
+  selector: 'vx-list',
   template: `<ng-content />`,
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'eamx-list block',
+    class: 'vx-list block',
   },
 })
 export class List {}

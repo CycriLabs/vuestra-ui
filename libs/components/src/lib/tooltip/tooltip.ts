@@ -36,20 +36,20 @@ const POINTER_LEAVE_GRACE_MS = 100;
  * Shows a small floating label when the host element is hovered or focused via keyboard.
  *
  * @example
- * <button eamxTooltip="Delete entry">…</button>
- * <button [eamxTooltip]="richTooltip" eamxTooltipSide="right">…</button>
+ * <button vxTooltip="Delete entry">…</button>
+ * <button [vxTooltip]="richTooltip" vxTooltipSide="right">…</button>
  */
 @Directive({
-  selector: '[eamxTooltip]',
+  selector: '[vxTooltip]',
   host: {
-    class: 'eamx-tooltip-trigger',
+    class: 'vx-tooltip-trigger',
     '[attr.data-state]': 'isOpen() ? "open" : "closed"',
     '(pointerenter)': 'handlePointerEnter($event)',
     '(pointerleave)': 'handlePointerLeave($event)',
     '(pointerdown)': 'hide(0)',
     '(keydown)': 'handleKeydown($event)',
   },
-  exportAs: 'eamxTooltip',
+  exportAs: 'vxTooltip',
 })
 export class Tooltip implements OnDestroy {
   private readonly config = injectTooltipConfig();
@@ -62,56 +62,56 @@ export class Tooltip implements OnDestroy {
 
   /**
    * Content of the tooltip. Either a plain string or a template. Templates receive
-   * `eamxTooltipContext` as `$implicit` context.
+   * `vxTooltipContext` as `$implicit` context.
    */
   readonly message = input<TooltipMessage | null | undefined>(undefined, {
-    alias: 'eamxTooltip',
+    alias: 'vxTooltip',
   });
   /**
    * Preferred side of the trigger. Flips to the opposite side if there is not enough space.
    */
   readonly side = input<TooltipSide>(this.config.side, {
-    alias: 'eamxTooltipSide',
+    alias: 'vxTooltipSide',
   });
   /**
    * Delay in ms before the tooltip is shown on hover.
    */
   readonly showDelay = input(this.config.showDelay, {
-    alias: 'eamxTooltipShowDelay',
+    alias: 'vxTooltipShowDelay',
     transform: numberAttribute,
   });
   /**
    * Delay in ms before the tooltip is hidden after the pointer left the trigger.
    */
   readonly hideDelay = input(this.config.hideDelay, {
-    alias: 'eamxTooltipHideDelay',
+    alias: 'vxTooltipHideDelay',
     transform: numberAttribute,
   });
   /**
    * Distance in px between trigger and tooltip.
    */
   readonly offset = input(this.config.offset, {
-    alias: 'eamxTooltipOffset',
+    alias: 'vxTooltipOffset',
     transform: numberAttribute,
   });
   /**
    * Disables the tooltip. An open tooltip is hidden immediately.
    */
   readonly disabled = input(false, {
-    alias: 'eamxTooltipDisabled',
+    alias: 'vxTooltipDisabled',
     transform: booleanAttribute,
   });
   /**
    * Additional classes applied to the tooltip panel.
    */
   readonly panelClass = input<ClassValue>(undefined, {
-    alias: 'eamxTooltipPanelClass',
+    alias: 'vxTooltipPanelClass',
   });
   /**
    * Context passed to a template message as `$implicit`.
    */
   readonly context = input<unknown>(undefined, {
-    alias: 'eamxTooltipContext',
+    alias: 'vxTooltipContext',
   });
 
   private readonly _isOpen = signal(false);
@@ -288,7 +288,7 @@ export class Tooltip implements OnDestroy {
       scrollStrategy: this.overlay.scrollStrategies.reposition({
         scrollThrottle: 20,
       }),
-      panelClass: 'eamx-tooltip-panel',
+      panelClass: 'vx-tooltip-panel',
     });
 
     this.overlayRef

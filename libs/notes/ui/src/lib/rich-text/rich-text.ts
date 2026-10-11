@@ -41,7 +41,7 @@ const LINE_SHORTCUTS: Record<string, [string, unknown]> = {
 };
 
 /**
- * A rich text block: `eamx-text-editor` with the bubble theme (formatting
+ * A rich text block: `vx-text-editor` with the bubble theme (formatting
  * appears on selection), note links and block navigation. Emits HTML in
  * Quill's own format, which round-trips losslessly.
  */
@@ -49,7 +49,7 @@ const LINE_SHORTCUTS: Record<string, [string, unknown]> = {
   selector: 'rich-text',
   imports: [TextEditorComponent],
   template: `
-    <eamx-text-editor
+    <vx-text-editor
       height="auto"
       html="editor"
       theme="bubble"

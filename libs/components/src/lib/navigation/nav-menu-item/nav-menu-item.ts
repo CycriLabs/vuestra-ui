@@ -12,16 +12,16 @@ import { Icon } from '../../icon';
 import { NavigationNode } from '../models';
 
 @Component({
-  selector: 'eamx-nav-menu-item',
+  selector: 'vx-nav-menu-item',
   imports: [RouterLink, TranslocoDirective, Icon, NavMenuItem],
   template: `
     <ng-container *transloco="let t">
       @if (node().type === 'divider') {
         <div class="nav-menu-item text-primary flex! items-center gap-2 pr-2">
           @if (node().icon) {
-            <eamx-icon>{{ node().icon }}</eamx-icon>
+            <vx-icon>{{ node().icon }}</vx-icon>
           }
-          <span class="eamx-text-xs eamx-text-semibold uppercase">
+          <span class="vx-text-xs vx-text-semibold uppercase">
             {{ t(node().title!) }}
           </span>
           <div class="divider h-px grow"></div>
@@ -48,9 +48,7 @@ import { NavigationNode } from '../models';
                 (click)="headerClicked()"
               >
                 {{ t(node().title!) }}
-                <eamx-icon class="rotating-icon">
-                  keyboard_arrow_right
-                </eamx-icon>
+                <vx-icon class="rotating-icon"> keyboard_arrow_right </vx-icon>
               </a>
             }
             @if (node().url === null) {
@@ -63,15 +61,13 @@ import { NavigationNode } from '../models';
                 (click)="headerClicked()"
               >
                 {{ t(node().title!) }}
-                <eamx-icon class="rotating-icon"
-                  >keyboard_arrow_right</eamx-icon
-                >
+                <vx-icon class="rotating-icon">keyboard_arrow_right</vx-icon>
               </button>
             }
 
             <div class="heading-children" [class]="childrenContainerClasses()">
               @for (node of nodeChildren(); track node.id) {
-                <eamx-nav-menu-item
+                <vx-nav-menu-item
                   class="nav-item"
                   [isParentExpanded]="isExpanded()"
                   [level]="level() + 1"
@@ -87,7 +83,7 @@ import { NavigationNode } from '../models';
   `,
   styleUrls: ['nav-menu-item.scss'],
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'eamx-nav-item', '[class.expanded]': 'isLevel1Expanded()' },
+  host: { class: 'vx-nav-item', '[class.expanded]': 'isLevel1Expanded()' },
 })
 export class NavMenuItem {
   readonly node = input.required<NavigationNode>();

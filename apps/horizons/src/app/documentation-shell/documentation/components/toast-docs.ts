@@ -26,16 +26,16 @@ interface ToastOptions {
 
       <demo-section id="basic-usage" title="Basic Usage">
         <div class="flex flex-wrap gap-2">
-          <button eamxButton variant="secondary" (click)="showInfo()">
+          <button variant="secondary" vxButton (click)="showInfo()">
             Info
           </button>
-          <button eamxButton variant="secondary" (click)="showSuccess()">
+          <button variant="secondary" vxButton (click)="showSuccess()">
             Success
           </button>
-          <button eamxButton variant="secondary" (click)="showWarning()">
+          <button variant="secondary" vxButton (click)="showWarning()">
             Warning
           </button>
-          <button eamxButton variant="secondary" (click)="showError()">
+          <button variant="secondary" vxButton (click)="showError()">
             Error
           </button>
         </div>
@@ -47,20 +47,20 @@ interface ToastOptions {
       </demo-section>
 
       <demo-section id="title" title="With Title">
-        <button eamxButton variant="secondary" (click)="showWithTitle()">
+        <button variant="secondary" vxButton (click)="showWithTitle()">
           Show toast with title
         </button>
       </demo-section>
 
       <demo-section id="duration" title="Duration & Programmatic Dismissal">
         <div class="flex flex-wrap gap-2">
-          <button eamxButton variant="secondary" (click)="showShort()">
+          <button variant="secondary" vxButton (click)="showShort()">
             Short-lived (1s)
           </button>
-          <button eamxButton variant="secondary" (click)="showSticky()">
+          <button variant="secondary" vxButton (click)="showSticky()">
             Sticky (duration 0)
           </button>
-          <button eamxButton variant="outline" (click)="dismissSticky()">
+          <button variant="outline" vxButton (click)="dismissSticky()">
             Dismiss sticky toast
           </button>
         </div>
@@ -72,7 +72,7 @@ interface ToastOptions {
       </demo-section>
 
       <demo-section id="playground" title="Playground">
-        <button eamxButton (click)="showFromPlayground()">Show toast</button>
+        <button vxButton (click)="showFromPlayground()">Show toast</button>
 
         <ng-template demo-controls>
           <form class="flex flex-col gap-3">

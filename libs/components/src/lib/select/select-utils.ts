@@ -36,7 +36,7 @@ export const selectTriggerVariants = cva(
 /**
  * Default equality used to match values against items. Objects that carry an
  * `id` are compared by id, which keeps selections stable when items are
- * re-fetched (e.g. by `eamx-collection-select`).
+ * re-fetched (e.g. by `vx-collection-select`).
  */
 export const defaultSelectCompare: SelectCompareFn = (a, b) => {
   if (a === b) {

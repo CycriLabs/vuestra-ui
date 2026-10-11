@@ -88,55 +88,55 @@ export interface CreateTransactionDialogData {
   ],
   template: `
     <form *transloco="let t; prefix: 'finances'" (submit)="onCreate($event)">
-      <div eamx-dialog-title icon="payments">
+      <div icon="payments" vx-dialog-title>
         {{ t('sec-transaction-dialog.create-title') }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="account">
+          <vx-form-field class="w-full">
+            <label for="account" vxLabel>
               {{ t('sec-transaction-dialog.account') }}
             </label>
-            <eamx-collection-select
+            <vx-collection-select
               id="account"
               [dataLoader]="accountLoader"
               [formField]="form.account"
               [placeholder]="t('sec-transaction-dialog.account')"
             >
-              <ng-template eamxSelectLabel let-item>
+              <ng-template let-item vxSelectLabel>
                 <account-option [account]="item" />
               </ng-template>
-              <ng-template eamxSelectOption let-item>
+              <ng-template let-item vxSelectOption>
                 <account-option [account]="item" />
               </ng-template>
-            </eamx-collection-select>
-          </eamx-form-field>
+            </vx-collection-select>
+          </vx-form-field>
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="kind">
+          <vx-form-field class="w-full">
+            <label for="kind" vxLabel>
               {{ t('sec-transaction-dialog.kind') }}
             </label>
-            <eamx-select
+            <vx-select
               bindValue="value"
               id="kind"
               [formField]="form.kind"
               [items]="kindOptions()"
               [placeholder]="t('sec-transaction-dialog.kind')"
             />
-          </eamx-form-field>
+          </vx-form-field>
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="category">
+          <vx-form-field class="w-full">
+            <label for="category" vxLabel>
               {{ t('sec-transaction-dialog.category') }}
             </label>
-            <eamx-collection-select
+            <vx-collection-select
               bindLabel="name"
               filterProperty="name"
               id="category"
@@ -145,94 +145,89 @@ export interface CreateTransactionDialogData {
               [formField]="form.category"
               [placeholder]="t('sec-transaction-dialog.category')"
             >
-              <ng-template eamxSelectLabel let-item>
+              <ng-template let-item vxSelectLabel>
                 <transaction-category [category]="item" />
               </ng-template>
-              <ng-template eamxSelectOption let-item>
+              <ng-template let-item vxSelectOption>
                 <transaction-category [category]="item" />
               </ng-template>
-            </eamx-collection-select>
-          </eamx-form-field>
+            </vx-collection-select>
+          </vx-form-field>
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="description">
+          <vx-form-field class="w-full">
+            <label for="description" vxLabel>
               {{ t('sec-transaction-dialog.description') }}
             </label>
-            <input eamxInput type="text" [formField]="form.description" />
-            <eamx-hint>
+            <input type="text" vxInput [formField]="form.description" />
+            <vx-hint>
               {{ t('sec-transaction-dialog.description-hint') }}
-            </eamx-hint>
-          </eamx-form-field>
+            </vx-hint>
+          </vx-form-field>
 
           <span class="sr-only" id="direction">
             {{ t('sec-transaction-dialog.direction') }}
           </span>
-          <eamx-radio-group
+          <vx-radio-group
             ariaLabelledby="direction"
             orientation="horizontal"
             [formField]="form.direction"
           >
-            <eamx-radio-button value="EXPENSE">
+            <vx-radio-button value="EXPENSE">
               {{ t('sec-transaction-dialog.expense') }}
-            </eamx-radio-button>
-            <eamx-radio-button value="INCOME">
+            </vx-radio-button>
+            <vx-radio-button value="INCOME">
               {{ t('sec-transaction-dialog.income') }}
-            </eamx-radio-button>
-          </eamx-radio-group>
+            </vx-radio-button>
+          </vx-radio-group>
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="amount">
+          <vx-form-field class="w-full">
+            <label for="amount" vxLabel>
               {{ t('sec-transaction-dialog.amount') }}
             </label>
             <input
-              eamxInput
               id="amount"
               step=".01"
               type="number"
+              vxInput
               [formField]="form.amount"
             />
-            <eamx-hint>
+            <vx-hint>
               {{ t('sec-transaction-dialog.amount-hint') }}
-            </eamx-hint>
-          </eamx-form-field>
+            </vx-hint>
+          </vx-form-field>
 
-          <eamx-form-field class="w-full">
-            <label eamxLabel for="issueDate">
+          <vx-form-field class="w-full">
+            <label for="issueDate" vxLabel>
               {{ t('sec-transaction-dialog.issue-date') }}
             </label>
             <input
-              eamxInput
+              vxInput
               [formField]="form.issueDate"
               [matDatepicker]="datepicker"
             />
             <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
             <mat-datepicker #datepicker />
-          </eamx-form-field>
+          </vx-form-field>
         </div>
       </div>
 
-      <div eamx-dialog-actions>
+      <div vx-dialog-actions>
         <div class="flex items-center gap-2">
-          <eamx-checkbox id="more" [(checked)]="checked" />
-          <label eamxLabel for="more">
+          <vx-checkbox id="more" [(checked)]="checked" />
+          <label for="more" vxLabel>
             {{ t('sec-transaction-dialog.create-more') }}
           </label>
         </div>
-        <button
-          eamx-button
-          type="button"
-          variant="outline"
-          (click)="onCancel()"
-        >
+        <button type="button" variant="outline" vx-button (click)="onCancel()">
           {{ t('dialog.cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="loading()"
           [loading]="loading()"
         >
-          <eamx-icon>add</eamx-icon>
+          <vx-icon>add</vx-icon>
           {{ t('dialog.create') }}
         </button>
       </div>

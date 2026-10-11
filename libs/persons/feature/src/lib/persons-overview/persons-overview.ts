@@ -19,11 +19,11 @@ import { PersonsOverviewStore } from './persons-overview-store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'persons'">
-      <eamx-heading-actions-portal id="persons-shell-actions__portal">
-        <button eamxButton (click)="onCreatePerson($event)">
-          <eamx-icon>add</eamx-icon> {{ t('sec-persons.add-person') }}
+      <vx-heading-actions-portal id="persons-shell-actions__portal">
+        <button vxButton (click)="onCreatePerson($event)">
+          <vx-icon>add</vx-icon> {{ t('sec-persons.add-person') }}
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       @if (personsQuery.isSuccess()) {
         @for (person of personsQuery.data().data; track person.id) {
@@ -32,7 +32,7 @@ import { PersonsOverviewStore } from './persons-overview-store';
           </a>
         }
 
-        <eamx-paginator
+        <vx-paginator
           align="end"
           [currentPage]="pageIndex()"
           [pageSize]="pageSize()"

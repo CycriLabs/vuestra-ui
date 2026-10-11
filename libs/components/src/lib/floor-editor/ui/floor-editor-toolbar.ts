@@ -56,7 +56,7 @@ const FURNITURE_PREVIEWS: FurniturePreview[] = (
  * undo/redo, and the floor switcher.
  */
 @Component({
-  selector: 'eamx-floor-editor-toolbar',
+  selector: 'vx-floor-editor-toolbar',
   imports: [Button, ClickOutside, FloorFurniture, Icon, Select, Tooltip],
   templateUrl: './floor-editor-toolbar.html',
   styleUrl: './floor-editor-toolbar.css',

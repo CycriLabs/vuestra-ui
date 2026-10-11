@@ -30,7 +30,7 @@ export interface IssueStateTransitionOption {
         (keydown.enter)="onSelectMode()"
         (keydown.space)="onSelectMode(); $event.preventDefault()"
       >
-        <eamx-tag [color]="state()?.color">{{ state()?.name ?? '-' }}</eamx-tag>
+        <vx-tag [color]="state()?.color">{{ state()?.name ?? '-' }}</vx-tag>
       </button>
 
       @if (selectMode()) {
@@ -61,9 +61,9 @@ export interface IssueStateTransitionOption {
                   <span class="text-sm">{{ option.transition.name }}</span>
                 }
                 @if (option.toState) {
-                  <eamx-tag [color]="option.toState.color">{{
+                  <vx-tag [color]="option.toState.color">{{
                     option.toState.name
-                  }}</eamx-tag>
+                  }}</vx-tag>
                 }
               </button>
             }

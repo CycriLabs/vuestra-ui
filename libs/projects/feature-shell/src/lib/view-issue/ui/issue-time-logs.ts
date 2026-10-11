@@ -11,40 +11,40 @@ import { TimeLogSummaryDto } from '@eam-js/time-logs/api';
   imports: [TranslocoDirective, Button, CardImports, Icon, Progress],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <eamx-card>
-        <eamx-card-header>
-          <eamx-card-title>{{ t('timeLogs') }}</eamx-card-title>
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>{{ t('timeLogs') }}</vx-card-title>
           <button
-            eamxButton
             size="icon-s"
             variant="none"
+            vxButton
             (click)="onAddTimeLog()"
           >
-            <eamx-icon size="s">add</eamx-icon>
+            <vx-icon size="s">add</vx-icon>
           </button>
-        </eamx-card-header>
-        <eamx-card-content>
+        </vx-card-header>
+        <vx-card-content>
           <div class="flex flex-col gap-2">
-            <eamx-progress
+            <vx-progress
               [label]="t('estimated')"
               [percentage]="estimatedPercentage()"
               [valueLabel]="estimatedHours() + 'h'"
             />
-            <eamx-progress
+            <vx-progress
               [label]="t('logged')"
               [percentage]="loggedPercentage()"
               [type]="estimatedType()"
               [valueLabel]="loggedHours() + 'h'"
             />
-            <eamx-progress
+            <vx-progress
               inverted
               [label]="t('remaining')"
               [percentage]="remainingPercentage()"
               [valueLabel]="remainingHours() + 'h'"
             />
           </div>
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
     </ng-container>
   `,
 })

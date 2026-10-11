@@ -8,7 +8,7 @@ import { FormatDurationPipe } from './format-duration.pipe';
 
 /** Audio with clickable markers that jump to the marked moments. */
 @Component({
-  selector: 'audio-player',
+  selector: 'vx-audio-player',
   imports: [Button, Icon, FormatDurationPipe, Input],
   template: `
     <audio
@@ -25,13 +25,13 @@ import { FormatDurationPipe } from './format-duration.pipe';
           @let time = marker.time | formatDuration;
           <div class="flex items-center gap-1">
             <button
-              eamxButton
               size="sm"
               type="button"
               variant="outline"
+              vxButton
               (click)="seek(marker.time)"
             >
-              <eamx-icon size="xs">play_arrow</eamx-icon>
+              <vx-icon size="xs">play_arrow</vx-icon>
               <span class="font-mono tabular-nums">{{ time }}</span>
 
               @if (!editable() && marker.label !== time) {
@@ -41,7 +41,7 @@ import { FormatDurationPipe } from './format-duration.pipe';
 
             @if (editable()) {
               <input
-                eamxInput
+                vxInput
                 [attr.aria-label]="time"
                 [value]="marker.label === time ? '' : marker.label"
                 (change)="rename($index, $any($event.target).value)"

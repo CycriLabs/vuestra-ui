@@ -63,65 +63,65 @@ const DATE_FORMAT = 'yyyy-MM-dd';
       *transloco="let t; prefix: 'finances.sec-investments'"
       [formRoot]="form"
     >
-      <div eamx-dialog-title icon="price_change">
+      <div icon="price_change" vx-dialog-title>
         {{ t('price-title', { ticker: data.ticker }) }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
           <div class="grid grid-cols-2 gap-x-3 gap-y-2">
-            <eamx-form-field>
-              <label eamxLabel for="security-price">
+            <vx-form-field>
+              <label for="security-price" vxLabel>
                 {{ t('price') }} ({{ data.currency }})
               </label>
               <input
-                eamxInput
                 id="security-price"
                 step="any"
                 type="number"
+                vxInput
                 [formField]="form.price"
               />
-            </eamx-form-field>
-            <eamx-form-field>
-              <label eamxLabel for="security-price-date">
+            </vx-form-field>
+            <vx-form-field>
+              <label for="security-price-date" vxLabel>
                 {{ t('date') }}
               </label>
               <input
-                eamxInput
                 id="security-price-date"
+                vxInput
                 [formField]="form.date"
                 [matDatepicker]="datepicker"
               />
               <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
               <mat-datepicker #datepicker />
-            </eamx-form-field>
+            </vx-form-field>
           </div>
-          <span class="eamx-text-muted-xs">{{ t('price-hint') }}</span>
+          <span class="vx-text-muted-xs">{{ t('price-hint') }}</span>
         </div>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="form().submitting()"
           (click)="dialogRef.close(false)"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="form().submitting()"
           [loading]="form().submitting()"
         >
-          <eamx-icon>save</eamx-icon>
+          <vx-icon>save</vx-icon>
           {{ t('save') }}
         </button>
       </div>

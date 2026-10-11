@@ -66,7 +66,7 @@ interface ClipboardData {
 
 /**
  * All editor state and every mutation, as signals. Provided per
- * `<eamx-floor-editor>` instance so multiple editors stay isolated.
+ * `<vx-floor-editor>` instance so multiple editors stay isolated.
  *
  * Mutations funnel through two paths: `commit*` (history snapshot + set —
  * discrete edits) and `emit*` (set only — live drag/slider ticks, whose
@@ -78,7 +78,7 @@ export class FloorEditorStore {
   readonly plan = this.planState.asReadonly();
 
   /**
-   * View-only mode (`<eamx-floor-viewer>`): the canvas only pans, zooms and
+   * View-only mode (`<vx-floor-viewer>`): the canvas only pans, zooms and
    * selects markers; no element can be edited.
    */
   readonly readonly = signal(false);

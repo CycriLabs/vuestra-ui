@@ -20,13 +20,13 @@ const defaultWidth = 400;
 
 export type SidePanelPosition = 'left' | 'right' | 'top' | 'bottom';
 
-@Directive({ selector: 'ng-template[headless]' })
+@Directive({ selector: 'ng-template[vxHeadless]' })
 export class SidePanelHeadless {
   readonly templateRef = inject(TemplateRef);
 }
 
 @Component({
-  selector: 'eamx-side-panel',
+  selector: 'vx-side-panel',
   imports: [DragDropModule, NgTemplateOutlet],
   template: `
     @if (opened()) {
@@ -58,8 +58,8 @@ export class SidePanelHeadless {
   styles: [
     `
       .side-panel-container {
-        background-color: var(--eamx-background);
-        color: var(--eamx-foreground);
+        background-color: var(--vx-background);
+        color: var(--vx-foreground);
         display: flex;
         overflow: auto;
         position: absolute;

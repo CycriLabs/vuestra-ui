@@ -19,7 +19,7 @@ export abstract class DialogLayoutSection {
 @Component({
   // attribute selector, so that it can be applied to headings like `h1`
   // eslint-disable-next-line @angular-eslint/component-selector
-  selector: '[eamx-dialog-title], [eamxDialogTitle]',
+  selector: '[vx-dialog-title], [vxDialogTitle]',
   imports: [Icon],
   template: `
     @if (icon()) {
@@ -27,7 +27,7 @@ export abstract class DialogLayoutSection {
         aria-hidden="true"
         class="bg-primary/10 text-primary inline-flex size-9 shrink-0 items-center justify-center rounded-lg"
       >
-        <eamx-icon>{{ icon() }}</eamx-icon>
+        <vx-icon>{{ icon() }}</vx-icon>
       </span>
     }
     <span class="min-w-0 grow">
@@ -36,12 +36,12 @@ export abstract class DialogLayoutSection {
   `,
   host: {
     class:
-      'eamx-dialog-title bg-background sticky top-0 z-10 flex items-center gap-3 border-b px-6 py-4 text-lg leading-tight font-semibold',
+      'vx-dialog-title bg-background sticky top-0 z-10 flex items-center gap-3 border-b px-6 py-4 text-lg leading-tight font-semibold',
     '[id]': 'id()',
   },
 })
 export class DialogTitle extends DialogLayoutSection {
-  readonly id = input<string>(inject(_IdGenerator).getId('eamx-dialog-title-'));
+  readonly id = input<string>(inject(_IdGenerator).getId('vx-dialog-title-'));
   /**
    * Optional icon shown in front of the title.
    */
@@ -52,8 +52,8 @@ export class DialogTitle extends DialogLayoutSection {
  * Scrollable content container of a dialog.
  */
 @Directive({
-  selector: `[eamx-dialog-content], eamx-dialog-content, [eamxDialogContent]`,
-  host: { class: 'eamx-dialog-content block px-6 py-5' },
+  selector: `[vx-dialog-content], vx-dialog-content, [vxDialogContent]`,
+  host: { class: 'vx-dialog-content block px-6 py-5' },
   hostDirectives: [CdkScrollable],
 })
 export class DialogContent {}
@@ -63,10 +63,10 @@ export class DialogContent {}
  * Stays fixed to the bottom when scrolling.
  */
 @Directive({
-  selector: `[eamx-dialog-actions], eamx-dialog-actions, [eamxDialogActions]`,
+  selector: `[vx-dialog-actions], vx-dialog-actions, [vxDialogActions]`,
   host: {
     class:
-      'eamx-dialog-actions bg-muted sticky bottom-0 z-10 flex items-center gap-2 border-t px-6 py-3',
+      'vx-dialog-actions bg-muted sticky bottom-0 z-10 flex items-center gap-2 border-t px-6 py-3',
     '[class.justify-start]': 'align() === "start"',
     '[class.justify-center]': 'align() === "center"',
     '[class.justify-end]': 'align() === "end"',

@@ -24,7 +24,7 @@ export interface CanvasTextEdit {
  * the `data-item-id` attribute.
  */
 @Component({
-  selector: 'canvas-item-view',
+  selector: 'vx-canvas-item-view',
   imports: [TranslocoDirective, Icon],
   template: `
     <ng-container *transloco="let t; prefix: 'canvas'">
@@ -64,7 +64,7 @@ export interface CanvasTextEdit {
             <div
               class="bg-muted text-on-muted flex h-full w-full items-center justify-center rounded"
             >
-              <eamx-icon>image</eamx-icon>
+              <vx-icon>image</vx-icon>
             </div>
           }
         }
@@ -72,15 +72,15 @@ export interface CanvasTextEdit {
           <div
             class="bg-card text-card-foreground flex h-full w-full items-center gap-2 rounded-lg border px-3 shadow-sm"
           >
-            <eamx-icon class="text-primary shrink-0" size="s">{{
+            <vx-icon class="text-primary shrink-0" size="s">{{
               linkIcon()
-            }}</eamx-icon>
+            }}</vx-icon>
             <span class="truncate font-medium">{{
               title() || t('untitled-link')
             }}</span>
-            <eamx-icon class="text-on-muted ml-auto shrink-0" size="xs">
+            <vx-icon class="text-on-muted ml-auto shrink-0" size="xs">
               open_in_new
-            </eamx-icon>
+            </vx-icon>
           </div>
         }
       }

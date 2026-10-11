@@ -9,7 +9,7 @@ import { PdfHighlight } from './pdf-types';
  * Edits a highlight: color, comment and removal.
  */
 @Component({
-  selector: 'pdf-highlight-bar',
+  selector: 'vx-pdf-highlight-bar',
   imports: [TranslocoDirective, Button, Icon],
   template: `
     <ng-container *transloco="let t; prefix: 'pdfAnnotator'">
@@ -27,22 +27,22 @@ import { PdfHighlight } from './pdf-types';
         }
         <span class="grow"></span>
         <button
-          eamxButton
           size="icon-xs"
           variant="none"
+          vxButton
           [attr.aria-label]="t('delete-highlight')"
           (click)="remove.emit()"
         >
-          <eamx-icon size="s">delete</eamx-icon>
+          <vx-icon size="s">delete</vx-icon>
         </button>
         <button
-          eamxButton
           size="icon-xs"
           variant="none"
+          vxButton
           [attr.aria-label]="t('close')"
           (click)="closed.emit()"
         >
-          <eamx-icon size="s">close</eamx-icon>
+          <vx-icon size="s">close</vx-icon>
         </button>
       </div>
       <textarea

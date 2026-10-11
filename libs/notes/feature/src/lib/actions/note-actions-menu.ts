@@ -24,79 +24,75 @@ type Note = NoteDto | NoteSummaryDto;
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
       <button
-        eamxButton
         size="icon-s"
         variant="none"
+        vxButton
         [attr.aria-label]="t('actions.more')"
-        [eamxMenuTrigger]="menu"
+        [vxMenuTrigger]="menu"
         (click)="$event.preventDefault(); $event.stopPropagation()"
       >
-        <eamx-icon size="s">more_horiz</eamx-icon>
+        <vx-icon size="s">more_horiz</vx-icon>
       </button>
-      <eamx-menu #menu="ngMenu">
+      <vx-menu #menu="ngMenu">
         <ng-template ngMenuContent>
           @if (versions()) {
-            <button eamxMenuItem value="version" (click)="saveVersion.emit()">
-              <eamx-icon size="s">bookmark</eamx-icon>
+            <button value="version" vxMenuItem (click)="saveVersion.emit()">
+              <vx-icon size="s">bookmark</vx-icon>
               {{ t('history.save-version') }}
             </button>
-            <eamx-menu-separator />
+            <vx-menu-separator />
           }
           @if (status() === 'ACTIVE') {
-            <button
-              eamxMenuItem
-              value="pin"
-              (click)="actions.togglePin(note())"
-            >
-              <eamx-icon size="s">{{
+            <button value="pin" vxMenuItem (click)="actions.togglePin(note())">
+              <vx-icon size="s">{{
                 note().pinned ? 'keep_off' : 'keep'
-              }}</eamx-icon>
+              }}</vx-icon>
               {{ t(note().pinned ? 'actions.unpin' : 'actions.pin') }}
             </button>
             <button
-              eamxMenuItem
               value="move"
+              vxMenuItem
               (click)="actions.chooseNotebook(note())"
             >
-              <eamx-icon size="s">drive_file_move</eamx-icon>
+              <vx-icon size="s">drive_file_move</vx-icon>
               {{ t('actions.move') }}
             </button>
             @if (note().expiresAt) {
-              <button eamxMenuItem value="keep" (click)="actions.keep(note())">
-                <eamx-icon size="s">timer_off</eamx-icon>
+              <button value="keep" vxMenuItem (click)="actions.keep(note())">
+                <vx-icon size="s">timer_off</vx-icon>
                 {{ t('actions.keep') }}
               </button>
             }
             <button
-              eamxMenuItem
               value="archive"
+              vxMenuItem
               (click)="actions.archive(note())"
             >
-              <eamx-icon size="s">archive</eamx-icon>
+              <vx-icon size="s">archive</vx-icon>
               {{ t('actions.archive') }}
             </button>
-            <eamx-menu-separator />
+            <vx-menu-separator />
             <button
-              eamxMenuItem
               value="trash"
               variant="destructive"
+              vxMenuItem
               (click)="onTrash()"
             >
-              <eamx-icon size="s">delete</eamx-icon>
+              <vx-icon size="s">delete</vx-icon>
               {{ t('actions.trash') }}
             </button>
           } @else {
             <button
-              eamxMenuItem
               value="restore"
+              vxMenuItem
               (click)="actions.restore(note())"
             >
-              <eamx-icon size="s">restore_from_trash</eamx-icon>
+              <vx-icon size="s">restore_from_trash</vx-icon>
               {{ t('actions.restore') }}
             </button>
           }
         </ng-template>
-      </eamx-menu>
+      </vx-menu>
     </ng-container>
   `,
 })

@@ -10,27 +10,27 @@ import { DemoComponents } from '../../../../components/demo-components';
     <demo-container>
       <demo-title>Radio Group Component</demo-title>
       <demo-description>
-        The <code>eamx-radio-group</code> component is used to create a group of
+        The <code>vx-radio-group</code> component is used to create a group of
         radio buttons, allowing users to select one option from a set. It
         integrates seamlessly with Angular forms and provides accessibility
         features out of the box.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
-        <label eamxLabel for="example-radio-group">
+        <label for="example-radio-group" vxLabel>
           Pick your favorite season
         </label>
-        <eamx-radio-group
+        <vx-radio-group
           aria-labelledby="example-radio-group"
           id="example-radio-group"
           [(value)]="favoriteSeason"
         >
           @for (season of seasons; track season) {
-            <eamx-radio-button [value]="season">
+            <vx-radio-button [value]="season">
               {{ season }}
-            </eamx-radio-button>
+            </vx-radio-button>
           }
-        </eamx-radio-group>
+        </vx-radio-group>
         <div>Your favorite season is: {{ favoriteSeason }}</div>
       </demo-section>
 
@@ -39,13 +39,13 @@ import { DemoComponents } from '../../../../components/demo-components';
           The radio group can be displayed in either a vertical or horizontal
           layout by setting the <code>orientation</code> input.
         </p>
-        <eamx-radio-group orientation="horizontal" [(value)]="favoriteSeason">
+        <vx-radio-group orientation="horizontal" [(value)]="favoriteSeason">
           @for (season of seasons; track season) {
-            <eamx-radio-button [value]="season">
+            <vx-radio-button [value]="season">
               {{ season }}
-            </eamx-radio-button>
+            </vx-radio-button>
           }
-        </eamx-radio-group>
+        </vx-radio-group>
         <div>Your favorite season is: {{ favoriteSeason }}</div>
       </demo-section>
 
@@ -54,13 +54,13 @@ import { DemoComponents } from '../../../../components/demo-components';
           You can disable the entire radio group by setting the
           <code>disabled</code> input to <code>true</code>.
         </p>
-        <eamx-radio-group disabled [(value)]="favoriteSeason">
+        <vx-radio-group disabled [(value)]="favoriteSeason">
           @for (season of seasons; track season) {
-            <eamx-radio-button [value]="season">
+            <vx-radio-button [value]="season">
               {{ season }}
-            </eamx-radio-button>
+            </vx-radio-button>
           }
-        </eamx-radio-group>
+        </vx-radio-group>
         <div>Your favorite season is: {{ favoriteSeason }}</div>
       </demo-section>
 
@@ -70,20 +70,20 @@ import { DemoComponents } from '../../../../components/demo-components';
           signal forms.
         </p>
         <form>
-          <eamx-radio-group [formField]="options.season">
+          <vx-radio-group [formField]="options.season">
             @for (season of seasons; track season) {
-              <eamx-radio-button [value]="season">
+              <vx-radio-button [value]="season">
                 {{ season }}
-              </eamx-radio-button>
+              </vx-radio-button>
             }
-          </eamx-radio-group>
+          </vx-radio-group>
         </form>
         <div>Your favorite season is: {{ optionsModel().season }}</div>
       </demo-section>
 
       <demo-section id="accessibility" title="Accessibility">
         <p>
-          The <code>eamx-radio-group</code> component includes built-in
+          The <code>vx-radio-group</code> component includes built-in
           accessibility features such as ARIA roles and properties to ensure a
           better experience for users with assistive technologies.
         </p>

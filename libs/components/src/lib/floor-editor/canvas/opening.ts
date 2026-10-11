@@ -36,7 +36,8 @@ interface OpeningVm {
  * direction and panel arrangement are visible.
  */
 @Component({
-  selector: 'g[eamxFloorOpening]',
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'g[vxFloorOpening]',
   template: `
     @let v = vm();
     <svg:g [attr.transform]="v.mirror">
@@ -217,10 +218,10 @@ interface OpeningVm {
   `,
   styles: `
     :host {
-      color: var(--eamx-foreground, #1f2937);
+      color: var(--vx-foreground, #1f2937);
     }
     :host(.selected) {
-      color: var(--eamx-primary, #0369a1);
+      color: var(--vx-primary, #0369a1);
     }
     .opening-hit {
       fill: transparent;

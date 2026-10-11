@@ -53,7 +53,7 @@ export interface CreateCategoryDialogData {
   ],
   template: `
     <form *transloco="let t; prefix: 'finances'" (submit)="onExecute($event)">
-      <div eamx-dialog-title icon="category">
+      <div icon="category" vx-dialog-title>
         {{
           t(
             mode() === 'CREATE'
@@ -63,23 +63,23 @@ export interface CreateCategoryDialogData {
         }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <eamx-tag
+          <vx-tag
             class="text-center"
             [color]="model().color"
             [prependIcon]="model().icon"
-            >{{ translations()[model().name] || model().name }}</eamx-tag
+            >{{ translations()[model().name] || model().name }}</vx-tag
           >
 
           @if (parent) {
-            <span class="eamx-text-muted-xs">
+            <span class="vx-text-muted-xs">
               {{
                 t('sec-category-dialog.subcategory-of', {
                   name: translations()[parent.name] || parent.name,
@@ -87,52 +87,47 @@ export interface CreateCategoryDialogData {
               }}
             </span>
           } @else if (mode() === 'CREATE') {
-            <eamx-form-field>
-              <label eamxLabel for="classification">
+            <vx-form-field>
+              <label for="classification" vxLabel>
                 {{ t('sec-category-dialog.classification') }}
               </label>
-              <eamx-select
+              <vx-select
                 bindValue="value"
                 id="classification"
                 [formField]="form.classification"
                 [items]="classificationOptions()"
               />
-              <eamx-hint>
+              <vx-hint>
                 {{ t('sec-category-dialog.classification-hint') }}
-              </eamx-hint>
-            </eamx-form-field>
+              </vx-hint>
+            </vx-form-field>
           }
 
-          <eamx-form-field>
-            <label eamxLabel for="name">{{ t('dialog.name') }}</label>
-            <input eamxInput type="text" [formField]="form.name" />
-            <eamx-hint>{{ t('sec-category-dialog.name-hint') }}</eamx-hint>
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="name" vxLabel>{{ t('dialog.name') }}</label>
+            <input type="text" vxInput [formField]="form.name" />
+            <vx-hint>{{ t('sec-category-dialog.name-hint') }}</vx-hint>
+          </vx-form-field>
 
-          <eamx-form-field>
-            <label eamxLabel for="color">{{ t('dialog.color') }}</label>
-            <input eamxInput type="color" [formField]="form.color" />
-            <eamx-hint>{{ t('sec-category-dialog.color-hint') }}</eamx-hint>
-          </eamx-form-field>
+          <vx-form-field>
+            <label for="color" vxLabel>{{ t('dialog.color') }}</label>
+            <input type="color" vxInput [formField]="form.color" />
+            <vx-hint>{{ t('sec-category-dialog.color-hint') }}</vx-hint>
+          </vx-form-field>
 
           <div>
-            <label eamxLabel for="icon">{{ t('dialog.icon') }}</label>
+            <label for="icon" vxLabel>{{ t('dialog.icon') }}</label>
             <category-icon-selector (iconSelected)="onIconSelected($event)" />
           </div>
         </div>
       </div>
 
-      <div eamx-dialog-actions>
-        <button
-          eamx-button
-          type="button"
-          variant="outline"
-          (click)="onCancel()"
-        >
+      <div vx-dialog-actions>
+        <button type="button" variant="outline" vx-button (click)="onCancel()">
           {{ t('dialog.cancel') }}
         </button>
-        <button eamx-button type="submit" [loading]="loading()">
-          <eamx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</eamx-icon>
+        <button type="submit" vx-button [loading]="loading()">
+          <vx-icon>{{ mode() === 'CREATE' ? 'add' : 'edit' }}</vx-icon>
           {{ t(mode() === 'CREATE' ? 'dialog.create' : 'dialog.update') }}
         </button>
       </div>

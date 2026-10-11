@@ -4,32 +4,32 @@ import { NavMenuItem } from '../nav-menu-item/nav-menu-item';
 import { NavigationFacade } from '../navigation.facade';
 
 @Component({
-  selector: 'eamx-nav-menu',
+  selector: 'vx-nav-menu',
   imports: [SkeletonComponent, NavMenuItem],
   template: `
     @if (loading()) {
       <div class="flex flex-col gap-2">
         @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
           <div class="flex justify-between p-2">
-            <eamx-skeleton height="16px" width="200px" />
-            <eamx-skeleton size="16px" type="circle" />
+            <vx-skeleton height="16px" width="200px" />
+            <vx-skeleton size="16px" type="circle" />
           </div>
         }
       </div>
     } @else {
       @let currentNodes = currentNode().nodes || [];
       @for (node of filteredNodes(); track node.id) {
-        <eamx-nav-menu-item [node]="node" [selectedNodes]="currentNodes" />
+        <vx-nav-menu-item [node]="node" [selectedNodes]="currentNodes" />
       }
     }
   `,
   styles: [
     `
-      .eamx-nav-menu {
+      .vx-nav-menu {
         display: block;
       }
 
-      .eamx-nav-menu > .eamx-nav-item {
+      .vx-nav-menu > .vx-nav-item {
         border-left: 4px solid transparent;
 
         &.expanded {
@@ -41,7 +41,7 @@ import { NavigationFacade } from '../navigation.facade';
     `,
   ],
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'eamx-nav-menu' },
+  host: { class: 'vx-nav-menu' },
 })
 export class NavMenu {
   private readonly navigationFacade = inject(NavigationFacade);

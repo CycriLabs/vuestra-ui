@@ -2,12 +2,12 @@ import { Component, input, ViewEncapsulation } from '@angular/core';
 import { QuillViewComponent } from 'ngx-quill';
 
 @Component({
-  selector: 'eamx-editor-view',
+  selector: 'vx-editor-view',
   imports: [QuillViewComponent],
   template: `<quill-view class="w-full" [content]="content()" /> `,
   styleUrls: ['./text-editor.scss'],
   encapsulation: ViewEncapsulation.None,
-  host: { class: 'eamx-text-editor' },
+  host: { class: 'vx-text-editor' },
 })
 export class EditorView {
   readonly content = input.required<string>();

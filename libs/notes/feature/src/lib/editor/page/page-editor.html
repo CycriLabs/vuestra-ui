@@ -3,7 +3,7 @@
     <div
       class="bg-background/95 pointer-events-auto flex items-center gap-1 rounded-lg border p-1 shadow-sm backdrop-blur"
     >
-      <ink-toolbar
+      <vx-ink-toolbar
         [canRedo]="store.canRedo()"
         [canUndo]="store.canUndo()"
         [tools]="tools"
@@ -14,18 +14,18 @@
       <span class="bg-border mx-1 h-5 w-px"></span>
       @for (option of inserts; track option.type) {
       <button
-        eamxButton
         size="icon-s"
         variant="none"
+        vxButton
         [attr.aria-label]="t('blocks.insert-' + option.type)"
-        [eamxTooltip]="t('blocks.insert-' + option.type)"
+        [vxTooltip]="t('blocks.insert-' + option.type)"
         (click)="insert(option.type)"
       >
-        <eamx-icon size="s">{{ option.icon }}</eamx-icon>
+        <vx-icon size="s">{{ option.icon }}</vx-icon>
       </button>
       } @if (uploader.pending()) {
-      <eamx-icon class="text-on-muted animate-spin" size="s"
-        >progress_activity</eamx-icon
+      <vx-icon class="text-on-muted animate-spin" size="s"
+        >progress_activity</vx-icon
       >
       }
     </div>
@@ -66,67 +66,63 @@
             type="button"
             [attr.aria-label]="t('blocks.drag')"
           >
-            <eamx-icon size="s">drag_indicator</eamx-icon>
+            <vx-icon size="s">drag_indicator</vx-icon>
           </button>
           <button
             class="text-on-muted hover:bg-muted flex size-6 items-center justify-center rounded"
             type="button"
             [attr.aria-label]="t('blocks.actions')"
-            [eamxMenuTrigger]="blockMenu"
+            [vxMenuTrigger]="blockMenu"
           >
-            <eamx-icon size="s">more_vert</eamx-icon>
+            <vx-icon size="s">more_vert</vx-icon>
           </button>
         </div>
-        <eamx-menu #blockMenu="ngMenu">
+        <vx-menu #blockMenu="ngMenu">
           <ng-template ngMenuContent>
             @for (option of inserts; track option.type) {
             <button
-              eamxMenuItem
+              vxMenuItem
               [value]="option.type"
               (click)="insert(option.type, block.id)"
             >
-              <eamx-icon size="s">{{ option.icon }}</eamx-icon>
+              <vx-icon size="s">{{ option.icon }}</vx-icon>
               {{ t('blocks.insert-' + option.type) }}
             </button>
             }
-            <eamx-menu-separator />
+            <vx-menu-separator />
             <button
-              eamxMenuItem
               value="up"
+              vxMenuItem
               [disabled]="i === 0"
               (click)="move(i, i - 1)"
             >
-              <eamx-icon size="s">arrow_upward</eamx-icon>
+              <vx-icon size="s">arrow_upward</vx-icon>
               {{ t('blocks.move-up') }}
             </button>
             <button
-              eamxMenuItem
               value="down"
+              vxMenuItem
               [disabled]="last"
               (click)="move(i, i + 1)"
             >
-              <eamx-icon size="s">arrow_downward</eamx-icon>
+              <vx-icon size="s">arrow_downward</vx-icon>
               {{ t('blocks.move-down') }}
             </button>
-            <button
-              eamxMenuItem
-              value="duplicate"
-              (click)="duplicate(block.id)"
-            >
-              <eamx-icon size="s">content_copy</eamx-icon>
+            <button value="duplicate" vxMenuItem (click)="duplicate(block.id)">
+              <vx-icon size="s">content_copy</vx-icon>
               {{ t('blocks.duplicate') }}
             </button>
             <button
-              eamxMenuItem
               value="delete"
               variant="destructive"
+              vxMenuItem
               (click)="remove(block.id)"
             >
-              <eamx-icon size="s">delete</eamx-icon>
+              <vx-icon size="s">delete</vx-icon>
               {{ t('blocks.delete') }}
             </button>
           </ng-template>
-        </eamx-menu>
+        </vx-menu>
 
         @switch (block.type) { @case ('text') {
         <rich-text
@@ -168,7 +164,7 @@
     </div>
 
     @if (controller.recordingAfter() !== null) {
-    <audio-recorder
+    <vx-audio-recorder
       class="bg-card mt-4 rounded-xl border"
       (cancelled)="controller.recordingAfter.set(null)"
       (recorded)="controller.saveRecording($event)"

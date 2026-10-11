@@ -28,8 +28,8 @@ import { AccountAvatar } from '../account-type';
 
       <div class="flex min-w-0 grow flex-col">
         <div class="flex items-center gap-2">
-          <span class="eamx-text-bold grow truncate">{{ account().name }}</span>
-          <span class="eamx-text-semibold whitespace-nowrap tabular-nums">
+          <span class="vx-text-bold grow truncate">{{ account().name }}</span>
+          <span class="vx-text-semibold whitespace-nowrap tabular-nums">
             {{
               account().balance
                 | translocoCurrency: 'symbol' : {} : account().currency
@@ -37,7 +37,7 @@ import { AccountAvatar } from '../account-type';
           </span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="eamx-text-muted-xs grow truncate">
+          <span class="vx-text-muted-xs grow truncate">
             {{ t('account-types.' + account().type) }}
             @if (account().institution; as institution) {
               · {{ institution.name }}

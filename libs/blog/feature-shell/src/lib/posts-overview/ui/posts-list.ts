@@ -17,7 +17,7 @@ import { PostPreview } from './post-preview';
     PostPreview,
   ],
   template: `
-    <eamx-view-container
+    <vx-view-container
       [emptyTmp]="emptyTmp"
       [errorTmp]="errorTmp"
       [loadingTmp]="loadingTmp"
@@ -33,23 +33,23 @@ import { PostPreview } from './post-preview';
       </ng-template>
 
       <ng-template #emptyTmp>
-        <eamx-notification-box type="info">
+        <vx-notification-box type="info">
           No posts available
-        </eamx-notification-box>
+        </vx-notification-box>
       </ng-template>
 
       <ng-template #loadingTmp>
         <div
-          *eamxSkeleton="true; repeat: 4; className: 'mb-2'; height: '72px'"
+          *vxSkeleton="true; repeat: 4; className: 'mb-2'; height: '72px'"
         ></div>
       </ng-template>
 
       <ng-template #errorTmp let-v="view">
-        <eamx-notification-box type="error">
+        <vx-notification-box type="error">
           {{ v.error }}
-        </eamx-notification-box>
+        </vx-notification-box>
       </ng-template>
-    </eamx-view-container>
+    </vx-view-container>
   `,
   styles: [
     `

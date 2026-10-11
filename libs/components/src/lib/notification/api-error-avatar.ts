@@ -5,19 +5,19 @@ import { ApiErrorBase } from './api-error-base';
 import { NotificationBox } from './notification-box';
 
 @Component({
-  selector: 'eamx-api-error-avatar',
+  selector: 'vx-api-error-avatar',
   imports: [Avatar, NotificationBox, PopoverModule],
   template: `
     @if (error(); as error) {
-      <eamx-avatar
+      <vx-avatar
         color="red"
         label="E"
         shape="circle"
-        [eamxPopoverTriggerFor]="errorPopover"
+        [vxPopoverTriggerFor]="errorPopover"
       />
 
       <ng-template #errorPopover>
-        <eamx-notification-box type="error">
+        <vx-notification-box type="error">
           <div>{{ error.message }}</div>
           @if (error.details.length > 0) {
             <div class="mt-2">
@@ -34,7 +34,7 @@ import { NotificationBox } from './notification-box';
               </ul>
             </div>
           }
-        </eamx-notification-box>
+        </vx-notification-box>
       </ng-template>
     }
   `,

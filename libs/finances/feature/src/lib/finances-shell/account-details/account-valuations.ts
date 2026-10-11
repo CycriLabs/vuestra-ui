@@ -51,33 +51,33 @@ import {
     ValuationList,
   ],
   template: `
-    <eamx-card *transloco="let t; prefix: 'finances.sec-valuations'">
-      <eamx-card-header>
-        <eamx-card-title>{{ t('title') }}</eamx-card-title>
-        <eamx-card-subtitle>
+    <vx-card *transloco="let t; prefix: 'finances.sec-valuations'">
+      <vx-card-header>
+        <vx-card-title>{{ t('title') }}</vx-card-title>
+        <vx-card-subtitle>
           {{ t(cash() ? 'subtitle-cash' : 'subtitle') }}
-        </eamx-card-subtitle>
+        </vx-card-subtitle>
         @if (cash()) {
-          <button eamx-button variant="outline" (click)="reconcile()">
-            <eamx-icon>fact_check</eamx-icon>
+          <button variant="outline" vx-button (click)="reconcile()">
+            <vx-icon>fact_check</vx-icon>
             {{ t('reconcile') }}
           </button>
         } @else {
-          <button eamx-button variant="outline" (click)="openValuation(null)">
-            <eamx-icon>sell</eamx-icon>
+          <button variant="outline" vx-button (click)="openValuation(null)">
+            <vx-icon>sell</vx-icon>
             {{ t('update-value') }}
           </button>
         }
-      </eamx-card-header>
-      <eamx-card-content>
+      </vx-card-header>
+      <vx-card-content>
         @if (query.error(); as error) {
-          <eamx-notification-box type="error">
+          <vx-notification-box type="error">
             {{ error.message }}
-          </eamx-notification-box>
+          </vx-notification-box>
         } @else if (query.isLoading()) {
           <div class="flex flex-col gap-2">
-            <eamx-skeleton height="2.5rem" width="100%" />
-            <eamx-skeleton height="2.5rem" width="100%" />
+            <vx-skeleton height="2.5rem" width="100%" />
+            <vx-skeleton height="2.5rem" width="100%" />
           </div>
         } @else {
           <valuation-list
@@ -86,8 +86,8 @@ import {
             (edit)="openValuation($event)"
           />
         }
-      </eamx-card-content>
-    </eamx-card>
+      </vx-card-content>
+    </vx-card>
   `,
 })
 export class AccountValuations {

@@ -16,12 +16,12 @@ export interface ComponentData {
       class="block h-full no-underline"
       [routerLink]="'/documentation/' + component().path"
     >
-      <eamx-card class="h-full transition-shadow hover:shadow-md">
-        <eamx-card-header>
-          <eamx-card-title>{{ component().title }}</eamx-card-title>
-          <eamx-card-subtitle>{{ component().description }}</eamx-card-subtitle>
-        </eamx-card-header>
-      </eamx-card>
+      <vx-card class="h-full transition-shadow hover:shadow-md">
+        <vx-card-header>
+          <vx-card-title>{{ component().title }}</vx-card-title>
+          <vx-card-subtitle>{{ component().description }}</vx-card-subtitle>
+        </vx-card-header>
+      </vx-card>
     </a>
   `,
   host: {

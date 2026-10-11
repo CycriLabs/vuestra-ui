@@ -12,7 +12,7 @@ import { UITab } from './tab';
 import { UITabBody } from './tab-body';
 
 @Component({
-  selector: 'eamx-tab-group',
+  selector: 'vx-tab-group',
   imports: [Tabs, TabList, Tab, TabPanel, UITabBody],
   template: `
     <!--
@@ -65,7 +65,7 @@ import { UITabBody } from './tab-body';
           [hidden]="selectedTab() !== tab.value() ? true : null"
           [value]="tab.value()"
         >
-          <eamx-tab-body [content]="tab.content!" />
+          <vx-tab-body [content]="tab.content!" />
         </section>
       }
     </div>

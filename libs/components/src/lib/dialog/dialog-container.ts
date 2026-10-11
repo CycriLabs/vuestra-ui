@@ -3,7 +3,7 @@ import { CdkPortalOutlet } from '@angular/cdk/portal';
 import { Component, signal } from '@angular/core';
 
 @Component({
-  selector: 'eamx-dialog-container',
+  selector: 'vx-dialog-container',
   imports: [CdkPortalOutlet],
   template: `<ng-template cdkPortalOutlet />`,
   host: {

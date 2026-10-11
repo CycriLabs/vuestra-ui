@@ -8,38 +8,36 @@ import { DemoComponents } from '../../../../components/demo-components';
     <demo-container>
       <demo-title>Tag Component</demo-title>
       <demo-description>
-        The <code>eamx-tag</code> component displays a label such as a tag,
+        The <code>vx-tag</code> component displays a label such as a tag,
         category or status as a small pill. On a link or button it is clickable,
         e.g. to filter by the tag.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
         <div class="flex flex-wrap gap-1">
-          <eamx-tag>#idea</eamx-tag>
-          <eamx-tag>#thesis</eamx-tag>
+          <vx-tag>#idea</vx-tag>
+          <vx-tag>#thesis</vx-tag>
         </div>
       </demo-section>
 
       <demo-section id="variants" title="Variants">
         <div class="flex flex-wrap gap-1">
           @for (variant of variants; track variant) {
-            <eamx-tag [variant]="variant">{{ variant }}</eamx-tag>
+            <vx-tag [variant]="variant">{{ variant }}</vx-tag>
           }
         </div>
         <div class="mt-2 flex flex-wrap gap-1">
           @for (variant of variants; track variant) {
-            <eamx-tag outline [variant]="variant">{{ variant }}</eamx-tag>
+            <vx-tag outline [variant]="variant">{{ variant }}</vx-tag>
           }
         </div>
       </demo-section>
 
       <demo-section id="colors" title="Colors and Icons">
         <div class="flex flex-wrap gap-1">
-          <eamx-tag color="#ff6347" prependIcon="restaurant">Food</eamx-tag>
-          <eamx-tag color="#4caf50" outline prependIcon="forest">
-            Nature
-          </eamx-tag>
-          <eamx-tag appendIcon="open_in_new" color="#2196f3">Link</eamx-tag>
+          <vx-tag color="#ff6347" prependIcon="restaurant">Food</vx-tag>
+          <vx-tag color="#4caf50" outline prependIcon="forest"> Nature </vx-tag>
+          <vx-tag appendIcon="open_in_new" color="#2196f3">Link</vx-tag>
         </div>
       </demo-section>
 
@@ -47,8 +45,8 @@ import { DemoComponents } from '../../../../components/demo-components';
         <div class="flex flex-wrap gap-1">
           @for (tag of tags(); track tag) {
             <button
-              eamx-tag
               type="button"
+              vx-tag
               [selected]="selected() === tag"
               (click)="selected.set(selected() === tag ? null : tag)"
             >
@@ -61,13 +59,13 @@ import { DemoComponents } from '../../../../components/demo-components';
       <demo-section id="removable" title="Removable">
         <div class="flex flex-wrap gap-1">
           @for (tag of tags(); track tag) {
-            <eamx-tag
+            <vx-tag
               removable
               [removeLabel]="'Remove #' + tag"
               (removed)="remove(tag)"
             >
               #{{ tag }}
-            </eamx-tag>
+            </vx-tag>
           }
         </div>
       </demo-section>

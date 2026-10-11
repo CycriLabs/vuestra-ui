@@ -42,44 +42,44 @@ const EMPTY_COLLECTION = {
       *transloco="let t; prefix: 'finances.sec-investments'"
       class="grid grid-cols-[1fr_auto] items-start gap-x-2"
     >
-      <eamx-form-field>
-        <label eamxLabel for="trade-security">{{ t('security') }}</label>
-        <eamx-collection-select
+      <vx-form-field>
+        <label for="trade-security" vxLabel>{{ t('security') }}</label>
+        <vx-collection-select
           id="trade-security"
           [dataLoader]="loader"
           [formField]="field()"
           [placeholder]="t('select-security')"
         >
-          <ng-template eamxSelectLabel let-item>
+          <ng-template let-item vxSelectLabel>
             {{ item.ticker }} · {{ item.name }}
           </ng-template>
-          <ng-template eamxSelectOption let-item>
+          <ng-template let-item vxSelectOption>
             <span class="flex flex-col">
               <span class="font-medium">{{ item.ticker }}</span>
-              <span class="eamx-text-muted-xs">
+              <span class="vx-text-muted-xs">
                 {{ item.name }} · {{ item.currency }}
               </span>
             </span>
           </ng-template>
-        </eamx-collection-select>
+        </vx-collection-select>
         @if (held() !== undefined) {
-          <eamx-hint>
+          <vx-hint>
             {{
               t('held', {
                 qty: held() | translocoDecimal: { maximumFractionDigits: 6 },
               })
             }}
-          </eamx-hint>
+          </vx-hint>
         }
-      </eamx-form-field>
+      </vx-form-field>
       <button
         class="mt-6"
-        eamx-button
         type="button"
         variant="outline"
+        vx-button
         (click)="create()"
       >
-        <eamx-icon>add</eamx-icon>
+        <vx-icon>add</vx-icon>
         {{ t('new-security') }}
       </button>
     </div>

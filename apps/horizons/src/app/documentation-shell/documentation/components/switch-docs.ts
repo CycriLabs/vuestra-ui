@@ -11,13 +11,13 @@ import { DemoComponents } from '../../../../components/demo-components';
     <demo-container>
       <demo-title>Switch Component</demo-title>
       <demo-description>
-        The <code>eamxSwitch</code> component is used to create a toggle switch
+        The <code>vxSwitch</code> component is used to create a toggle switch
         with various options to fit the needs of your application.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
-        <label class="flex items-center" eamxLabel for="switch">
-          <eamx-switch
+        <label class="flex items-center" for="switch" vxLabel>
+          <vx-switch
             class="mr-2"
             id="switch"
             (checkedChange)="onChange($event)"
@@ -29,20 +29,20 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="disabled-usage" title="Disabled Usage">
-        <label class="flex items-center" eamxLabel for="switch-disabled">
-          <eamx-switch class="mr-2" disabled id="switch-disabled" />
+        <label class="flex items-center" for="switch-disabled" vxLabel>
+          <vx-switch class="mr-2" disabled id="switch-disabled" />
           Airplane mode
         </label>
       </demo-section>
 
       <demo-section id="label-usage" title="Labels">
-        <eamx-switch id="switch-label" offLabel="Off" onLabel="On" showLabels />
+        <vx-switch id="switch-label" offLabel="Off" onLabel="On" showLabels />
       </demo-section>
 
       <demo-section id="form-usage" title="Form Usage">
         <form>
-          <label class="flex items-center" eamxLabel for="switch-form">
-            <eamx-switch
+          <label class="flex items-center" for="switch-form" vxLabel>
+            <vx-switch
               class="mr-2"
               id="switch-form"
               [formField]="options.enabled"

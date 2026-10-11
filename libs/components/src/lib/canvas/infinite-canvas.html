@@ -10,7 +10,7 @@
     [style.transform]="layerTransform()"
   >
     @for (item of draft().items; track item.id) {
-    <canvas-item-view
+    <vx-canvas-item-view
       [editing]="editing() === item.id"
       [imageSrc]="imageSrc(item)"
       [item]="item"
@@ -22,7 +22,7 @@
     />
     }
   </div>
-  <ink-surface
+  <vx-ink-surface
     touchPanMode="emit"
     [offsetX]="viewport().x"
     [offsetY]="viewport().y"
@@ -49,7 +49,7 @@
     [style.width.px]="rect.w"
   ></div>
   } @if (contextBar(); as bar) {
-  <canvas-context-bar
+  <vx-canvas-context-bar
     [activeColor]="bar.color"
     [hasText]="bar.hasText"
     [style.left.px]="bar.x"
@@ -62,7 +62,7 @@
     (front)="bringSelectionToFront()"
   />
   }
-  <canvas-zoom-controls
+  <vx-canvas-zoom-controls
     [zoom]="viewport().zoom"
     (fit)="fit()"
     (resetZoom)="zoomTo(1)"

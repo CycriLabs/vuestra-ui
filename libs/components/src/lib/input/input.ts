@@ -7,7 +7,7 @@ export const inputVariants = cva(
 );
 
 @Directive({
-  selector: '[eamxInput], [eamx-input]',
+  selector: '[vxInput], [vx-input]',
   providers: [{ provide: FormFieldControl, useExisting: Input }],
   host: {
     '[class]': 'computedClass()',

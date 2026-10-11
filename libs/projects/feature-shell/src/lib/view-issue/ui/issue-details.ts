@@ -32,38 +32,38 @@ import {
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <eamx-card>
-        <eamx-card-header>
-          <eamx-card-title>{{ t('details') }}</eamx-card-title>
-        </eamx-card-header>
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>{{ t('details') }}</vx-card-title>
+        </vx-card-header>
 
-        <eamx-card-content>
-          <eamx-attribute-list>
-            <eamx-attribute [key]="t('priority')">
+        <vx-card-content>
+          <vx-attribute-list>
+            <vx-attribute [key]="t('priority')">
               <issue-priority-picker
                 [priority]="issue().priority"
                 (selected)="onPriorityUpdate($event)"
               />
-            </eamx-attribute>
+            </vx-attribute>
 
-            <eamx-attribute [key]="t('type')">
+            <vx-attribute [key]="t('type')">
               <issue-type-picker
                 [type]="issue().type"
                 (selected)="onTypeUpdate($event)"
               />
-            </eamx-attribute>
+            </vx-attribute>
 
-            <eamx-attribute [key]="t('state')">
+            <vx-attribute [key]="t('state')">
               <issue-state-picker
                 [state]="issue().workflowState"
                 [stateId]="issue().workflowStateId"
                 [workflow]="workflow()"
                 (selected)="onStateUpdate($event)"
               />
-            </eamx-attribute>
-          </eamx-attribute-list>
-        </eamx-card-content>
-      </eamx-card>
+            </vx-attribute>
+          </vx-attribute-list>
+        </vx-card-content>
+      </vx-card>
     </ng-container>
   `,
 })

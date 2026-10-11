@@ -12,7 +12,7 @@ import { PostStore } from './view-post-store';
     @if (postQuery.isPending()) {
       <span>Loading...</span>
     } @else if (postQuery.isError()) {
-      <eamx-api-error-box [query]="postQuery" />
+      <vx-api-error-box [query]="postQuery" />
     } @else if (postQuery.isSuccess()) {
       <div class="grid grid-cols-6">
         <div class="col-span-4 col-start-2 flex flex-col gap-4">

@@ -17,7 +17,7 @@ const PERIODS = [3, 6, 12] as const;
       *transloco="let t; prefix: 'finances.sec-budgets'"
       class="flex flex-col gap-1.5"
     >
-      <span class="eamx-text-muted-xs">
+      <span class="vx-text-muted-xs">
         @if (suggestion()?.months) {
           {{ t('suggestions-hint', { months: suggestion()?.months }) }}
         } @else {
@@ -26,16 +26,16 @@ const PERIODS = [3, 6, 12] as const;
       </span>
       @if (suggestion()?.months) {
         <div
-          class="eamx-text-sm grid grid-cols-[auto_repeat(3,1fr)] items-center gap-1"
+          class="vx-text-sm grid grid-cols-[auto_repeat(3,1fr)] items-center gap-1"
         >
           <span></span>
           @for (period of periods; track period) {
-            <span class="eamx-text-muted-xs text-center">
+            <span class="vx-text-muted-xs text-center">
               {{ t('months-short', { months: period }) }}
             </span>
           }
           @for (row of rows(); track row.key) {
-            <span class="eamx-text-muted-xs pr-2">{{ t(row.key) }}</span>
+            <span class="vx-text-muted-xs pr-2">{{ t(row.key) }}</span>
             @for (value of row.values; track $index) {
               <button
                 class="hover:bg-muted rounded-md border px-2 py-1 tabular-nums disabled:opacity-50"

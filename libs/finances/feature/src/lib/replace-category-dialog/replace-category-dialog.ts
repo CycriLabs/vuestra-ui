@@ -38,21 +38,21 @@ export interface ReplaceCategoryDialogData {
   ],
   template: `
     <form *transloco="let t; prefix: 'finances'" (submit)="onExecute($event)">
-      <div eamx-dialog-title icon="swap_horiz">
+      <div icon="swap_horiz" vx-dialog-title>
         {{ t('sec-replace-category.title') }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
-          <eamx-notification-box type="warning">
+          <vx-notification-box type="warning">
             {{ t('sec-replace-category.warning') }}
-          </eamx-notification-box>
+          </vx-notification-box>
 
           <transaction-category class="text-center" [category]="data.entity" />
 
@@ -63,17 +63,12 @@ export interface ReplaceCategoryDialogData {
         </div>
       </div>
 
-      <div eamx-dialog-actions>
-        <button
-          eamx-button
-          type="button"
-          variant="outline"
-          (click)="onCancel()"
-        >
+      <div vx-dialog-actions>
+        <button type="button" variant="outline" vx-button (click)="onCancel()">
           {{ t('dialog.cancel') }}
         </button>
-        <button eamx-button type="submit" [loading]="loading()">
-          <eamx-icon>swap_horiz</eamx-icon>
+        <button type="submit" vx-button [loading]="loading()">
+          <vx-icon>swap_horiz</vx-icon>
           {{ t('sec-replace-category.replace') }}
         </button>
       </div>

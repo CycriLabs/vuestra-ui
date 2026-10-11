@@ -38,7 +38,7 @@ export interface UiBtxRequest<T> {
       <form [formRoot]="relationshipForm">
         <div class="flex flex-col gap-2">
           <div class="flex gap-2">
-            <eamx-select
+            <vx-select
               bindValue="value"
               class="w-48"
               [formField]="relationshipForm.type"
@@ -46,7 +46,7 @@ export interface UiBtxRequest<T> {
               [placeholder]="t('type')"
             />
 
-            <eamx-collection-select
+            <vx-collection-select
               bindLabel="title"
               class="grow"
               filterProperty="title"
@@ -59,17 +59,17 @@ export interface UiBtxRequest<T> {
 
           <div class="flex justify-end gap-2">
             <button
-              eamx-button
               type="reset"
               variant="secondary"
+              vx-button
               (click)="onCancelAdd()"
             >
               {{ t('cancel') }}
             </button>
 
             <button
-              eamx-button
               type="submit"
+              vx-button
               [disabled]="relationshipForm().submitting()"
               [loading]="relationshipForm().submitting()"
             >

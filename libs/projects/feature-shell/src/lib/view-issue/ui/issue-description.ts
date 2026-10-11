@@ -7,18 +7,18 @@ import { IssueDto } from '@eam-js/projects/api';
   selector: 'issue-description',
   imports: [CardImports, InteractiveEditor],
   template: `
-    <eamx-card>
-      <eamx-card-header>
-        <eamx-card-title>{{ issue().title }}</eamx-card-title>
-      </eamx-card-header>
+    <vx-card>
+      <vx-card-header>
+        <vx-card-title>{{ issue().title }}</vx-card-title>
+      </vx-card-header>
 
-      <eamx-card-content>
-        <eamx-interactive-editor
+      <vx-card-content>
+        <vx-interactive-editor
           [content]="issue().description || ''"
           (edited)="updateDescription.emit($event)"
         />
-      </eamx-card-content>
-    </eamx-card>
+      </vx-card-content>
+    </vx-card>
   `,
 })
 export class IssueDescription {

@@ -30,19 +30,19 @@ const KIND_ICONS: Record<ValuationKind, string> = {
     <ul *transloco="let t; prefix: 'finances.sec-valuations'" class="divide-y">
       @for (entry of entries(); track entry.valuation.id) {
         <li class="flex items-center gap-3 py-2.5">
-          <eamx-icon class="text-on-muted">{{ entry.icon }}</eamx-icon>
+          <vx-icon class="text-on-muted">{{ entry.icon }}</vx-icon>
 
           <div class="flex min-w-0 grow flex-col">
-            <span class="eamx-text-sm flex items-center gap-2">
+            <span class="vx-text-sm flex items-center gap-2">
               <span class="font-medium">
                 {{
                   entry.valuation.date | translocoDate: { dateStyle: 'medium' }
                 }}
               </span>
-              <eamx-tag>{{ t('kinds.' + entry.valuation.kind) }}</eamx-tag>
+              <vx-tag>{{ t('kinds.' + entry.valuation.kind) }}</vx-tag>
             </span>
             @if (entry.valuation.name || entry.valuation.notes) {
-              <span class="eamx-text-muted-xs truncate">
+              <span class="vx-text-muted-xs truncate">
                 {{ entry.valuation.name }}
                 @if (entry.valuation.name && entry.valuation.notes) {
                   ·
@@ -53,7 +53,7 @@ const KIND_ICONS: Record<ValuationKind, string> = {
           </div>
 
           <div class="flex shrink-0 flex-col items-end">
-            <span class="eamx-text-sm font-medium tabular-nums">
+            <span class="vx-text-sm font-medium tabular-nums">
               {{
                 entry.valuation.amount
                   | translocoCurrency: 'symbol' : {} : entry.valuation.currency
@@ -79,29 +79,29 @@ const KIND_ICONS: Record<ValuationKind, string> = {
 
           <div class="flex shrink-0">
             <button
-              eamx-button
               size="icon-s"
               variant="none"
+              vx-button
               [attr.aria-label]="t('edit')"
               (click)="edit.emit(entry.valuation)"
             >
-              <eamx-icon>edit</eamx-icon>
+              <vx-icon>edit</vx-icon>
             </button>
             <button
-              eamx-button
               size="icon-s"
               variant="none"
+              vx-button
               [attr.aria-label]="t('delete')"
               [class.invisible]="entry.valuation.kind === 'OPENING_ANCHOR'"
               [disabled]="entry.valuation.kind === 'OPENING_ANCHOR'"
               (click)="delete.emit(entry.valuation)"
             >
-              <eamx-icon>delete</eamx-icon>
+              <vx-icon>delete</vx-icon>
             </button>
           </div>
         </li>
       } @empty {
-        <li class="eamx-text-muted-xs py-4 text-center">{{ t('empty') }}</li>
+        <li class="vx-text-muted-xs py-4 text-center">{{ t('empty') }}</li>
       }
     </ul>
   `,

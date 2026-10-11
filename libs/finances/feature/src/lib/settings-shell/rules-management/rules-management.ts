@@ -46,25 +46,25 @@ import { RulesStore } from './rules.store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button eamx-button (click)="onCreate()">
-          <eamx-icon>add</eamx-icon> {{ t('sec-settings.add-rule') }}
+      <vx-heading-actions-portal id="finances-shell-actions__portal">
+        <button vx-button (click)="onCreate()">
+          <vx-icon>add</vx-icon> {{ t('sec-settings.add-rule') }}
         </button>
-        <button eamx-button (click)="store.reload()">
-          <eamx-icon>refresh</eamx-icon>
+        <button vx-button (click)="store.reload()">
+          <vx-icon>refresh</vx-icon>
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       @if (store.rules.isError()) {
-        <eamx-notification-box type="error">
+        <vx-notification-box type="error">
           {{ store.error() }}
-        </eamx-notification-box>
+        </vx-notification-box>
       } @else if (store.rules.isSuccess()) {
-        <eamx-card>
-          <eamx-card-content>
+        <vx-card>
+          <vx-card-content>
             @for (entry of entries(); track entry.rule.id) {
               <div class="flex items-start gap-3">
-                <eamx-switch
+                <vx-switch
                   class="mt-0.5"
                   [ariaLabel]="t('sec-rules.active')"
                   [checked]="entry.rule.active"
@@ -79,16 +79,16 @@ import { RulesStore } from './rules.store';
                   <span class="flex items-center gap-2">
                     <span class="font-medium">{{ entry.rule.name }}</span>
                     @if (entry.rule.effectiveDate) {
-                      <eamx-tag>{{
+                      <vx-tag>{{
                         t('sec-rules.effective-from', {
                           date:
                             entry.rule.effectiveDate
                             | translocoDate: { dateStyle: 'medium' },
                         })
-                      }}</eamx-tag>
+                      }}</vx-tag>
                     }
                   </span>
-                  <span class="eamx-text-sm">
+                  <span class="vx-text-sm">
                     <span class="text-on-muted">{{ t('sec-rules.if') }}</span>
                     @for (condition of entry.conditions; track $index) {
                       @if (!$first) {
@@ -99,7 +99,7 @@ import { RulesStore } from './rules.store';
                       {{ t('sec-rules.' + condition.key, condition.params) }}
                     }
                   </span>
-                  <span class="eamx-text-sm">
+                  <span class="vx-text-sm">
                     <span class="text-on-muted">{{ t('sec-rules.then') }}</span>
                     @for (action of entry.actions; track $index) {
                       {{ t('sec-rules.' + action.key, action.params)
@@ -108,74 +108,74 @@ import { RulesStore } from './rules.store';
                   </span>
                 </div>
 
-                <button eamx-button variant="none" [eamxMenuTrigger]="ruleMenu">
-                  <eamx-icon>more_horiz</eamx-icon>
+                <button variant="none" vx-button [vxMenuTrigger]="ruleMenu">
+                  <vx-icon>more_horiz</vx-icon>
                 </button>
-                <eamx-menu #ruleMenu="ngMenu">
+                <vx-menu #ruleMenu="ngMenu">
                   <ng-template ngMenuContent>
                     <button
-                      eamxMenuItem
                       value="edit"
+                      vxMenuItem
                       (click)="onEdit(entry.rule)"
                     >
-                      <eamx-icon>edit</eamx-icon>
+                      <vx-icon>edit</vx-icon>
                       <span>{{ t('sec-rules.edit') }}</span>
                     </button>
                     <button
-                      eamxMenuItem
                       value="apply"
+                      vxMenuItem
                       (click)="onApply(entry.rule)"
                     >
-                      <eamx-icon>play_arrow</eamx-icon>
+                      <vx-icon>play_arrow</vx-icon>
                       <span>{{ t('sec-rules.apply-to-existing') }}</span>
                     </button>
                     <button
-                      eamxMenuItem
                       value="delete"
                       variant="destructive"
+                      vxMenuItem
                       (click)="onDelete(entry.rule)"
                     >
-                      <eamx-icon>delete</eamx-icon>
+                      <vx-icon>delete</vx-icon>
                       <span>{{ t('sec-rules.delete') }}</span>
                     </button>
                   </ng-template>
-                </eamx-menu>
+                </vx-menu>
               </div>
 
               @if (!$last) {
-                <eamx-divider />
+                <vx-divider />
               }
             } @empty {
-              <eamx-empty-state
+              <vx-empty-state
                 icon="rule"
                 [text]="t('sec-rules.no-rules-description')"
                 [title]="t('sec-rules.no-rules')"
               >
                 <div class="flex gap-2" slot="actions">
-                  <button eamx-button (click)="onCreate()">
-                    <eamx-icon>add</eamx-icon>
+                  <button vx-button (click)="onCreate()">
+                    <vx-icon>add</vx-icon>
                     {{ t('sec-settings.add-rule') }}
                   </button>
                 </div>
-              </eamx-empty-state>
+              </vx-empty-state>
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       } @else if (store.rules.isLoading()) {
-        <eamx-card>
-          <eamx-card-content>
+        <vx-card>
+          <vx-card-content>
             @for (i of [1, 2, 3]; track i) {
               <div class="flex flex-col gap-2">
-                <eamx-skeleton height="18px" width="160px" />
-                <eamx-skeleton height="14px" width="60%" />
-                <eamx-skeleton height="14px" width="40%" />
+                <vx-skeleton height="18px" width="160px" />
+                <vx-skeleton height="14px" width="60%" />
+                <vx-skeleton height="14px" width="40%" />
               </div>
               @if (!$last) {
-                <eamx-divider />
+                <vx-divider />
               }
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       }
     </ng-container>
   `,

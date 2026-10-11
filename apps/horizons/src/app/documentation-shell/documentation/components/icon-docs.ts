@@ -8,25 +8,25 @@ import { DemoComponents } from '../../../../components/demo-components';
     <demo-container>
       <demo-title>Icon Component</demo-title>
       <demo-description>
-        The <code>eamx-icon</code> component provides a large set of glyphs to
+        The <code>vx-icon</code> component provides a large set of glyphs to
         provide context to various aspects of your application. For a list of
         all available icons, visit the official Material Design Icons page.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
-        <eamx-icon>home</eamx-icon>
+        <vx-icon>home</vx-icon>
       </demo-section>
 
       <demo-section id="color" title="Color">
-        <eamx-icon color="yellow">star</eamx-icon>
+        <vx-icon color="yellow">star</vx-icon>
       </demo-section>
 
       <demo-section id="size" title="Size">
-        <eamx-icon size="xs">star</eamx-icon>
-        <eamx-icon size="s">star</eamx-icon>
-        <eamx-icon size="m">star</eamx-icon>
-        <eamx-icon size="l">star</eamx-icon>
-        <eamx-icon size="xl">star</eamx-icon>
+        <vx-icon size="xs">star</vx-icon>
+        <vx-icon size="s">star</vx-icon>
+        <vx-icon size="m">star</vx-icon>
+        <vx-icon size="l">star</vx-icon>
+        <vx-icon size="xl">star</vx-icon>
       </demo-section>
 
       <api-docs>

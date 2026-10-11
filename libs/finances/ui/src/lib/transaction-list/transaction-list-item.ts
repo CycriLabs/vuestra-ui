@@ -32,7 +32,7 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
   ],
   template: `
     <span class="flex min-w-0 items-center gap-3">
-      <eamx-avatar
+      <vx-avatar
         aria-hidden="true"
         class="shrink-0"
         shape="circle"
@@ -46,15 +46,15 @@ import { TransactionStatusPipe } from '../transaction-status/transaction-status.
             transaction().description
           }}</span>
           @if (transaction().status === 'DRAFT') {
-            <eamx-tag
+            <vx-tag
               class="shrink-0"
               [color]="transaction().status | transactionStatus: true"
-              >{{ transaction().status | transactionStatus }}</eamx-tag
+              >{{ transaction().status | transactionStatus }}</vx-tag
             >
           }
         </span>
-        <eamx-date-time
-          class="eamx-text-muted-xs"
+        <vx-date-time
+          class="vx-text-muted-xs"
           [date]="transaction().issueDate"
         />
       </span>

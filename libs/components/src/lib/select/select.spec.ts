@@ -16,11 +16,11 @@ const FRUITS: Fruit[] = [
 ];
 
 @Component({
-  selector: 'test-host-component',
+  selector: 'vx-test-host',
   imports: [Label, Select, SelectLabelDef],
   template: `
-    <label eamxLabel for="fruit">Fruit</label>
-    <eamx-select
+    <label for="fruit" vxLabel>Fruit</label>
+    <vx-select
       bindLabel="name"
       id="fruit"
       placeholder="Pick a fruit"
@@ -34,11 +34,11 @@ const FRUITS: Fruit[] = [
       (selectedItems)="emitted.set($event)"
     >
       @if (customLabel()) {
-        <ng-template eamxSelectLabel let-item>
+        <ng-template let-item vxSelectLabel>
           <b class="custom-label">{{ item.name }}!</b>
         </ng-template>
       }
-    </eamx-select>
+    </vx-select>
   `,
 })
 class TestHostComponent {

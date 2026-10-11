@@ -5,7 +5,7 @@ import { PostDto } from '@eam-js/blog/api';
   selector: 'post-header',
   template: `
     <section>
-      <h1 class="eamx-h4">
+      <h1 class="vx-h4">
         {{ post().title }}
       </h1>
       <!--<ul>add some labels here</ul>-->

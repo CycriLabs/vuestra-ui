@@ -35,7 +35,7 @@ function percentage(actual: number, planned: number | undefined): number {
     >
       <budget-donut class="mx-auto w-48" [segments]="segments()">
         @if (planned()) {
-          <span class="eamx-text-muted-xs">
+          <span class="vx-text-muted-xs">
             {{ t(overspent() ? 'over-budget' : 'available-to-spend') }}
           </span>
           <span
@@ -48,7 +48,7 @@ function percentage(actual: number, planned: number | undefined): number {
             }}
           </span>
         } @else {
-          <span class="eamx-text-muted-xs">{{ t('spent') }}</span>
+          <span class="vx-text-muted-xs">{{ t('spent') }}</span>
           <span class="text-xl font-semibold tabular-nums">
             {{
               budget().actualSpending
@@ -60,8 +60,8 @@ function percentage(actual: number, planned: number | undefined): number {
 
       <div class="flex flex-col gap-1.5">
         <div class="flex items-baseline justify-between gap-2">
-          <span class="eamx-text-sm font-medium">{{ t('spending') }}</span>
-          <span class="eamx-text-sm tabular-nums">
+          <span class="vx-text-sm font-medium">{{ t('spending') }}</span>
+          <span class="vx-text-sm tabular-nums">
             {{
               budget().actualSpending
                 | translocoCurrency: 'symbol' : {} : budget().currency
@@ -77,7 +77,7 @@ function percentage(actual: number, planned: number | undefined): number {
             }
           </span>
         </div>
-        <eamx-progress
+        <vx-progress
           size="s"
           [percentage]="spendingPercentage()"
           [type]="overspent() ? 'error' : 'primary'"
@@ -86,8 +86,8 @@ function percentage(actual: number, planned: number | undefined): number {
 
       <div class="flex flex-col gap-1.5">
         <div class="flex items-baseline justify-between gap-2">
-          <span class="eamx-text-sm font-medium">{{ t('income') }}</span>
-          <span class="eamx-text-sm tabular-nums">
+          <span class="vx-text-sm font-medium">{{ t('income') }}</span>
+          <span class="vx-text-sm tabular-nums">
             {{
               budget().actualIncome
                 | translocoCurrency: 'symbol' : {} : budget().currency
@@ -103,7 +103,7 @@ function percentage(actual: number, planned: number | undefined): number {
             }
           </span>
         </div>
-        <eamx-progress
+        <vx-progress
           size="s"
           type="success"
           [percentage]="incomePercentage()"
@@ -112,7 +112,7 @@ function percentage(actual: number, planned: number | undefined): number {
 
       @if (planned()) {
         <div
-          class="eamx-text-sm flex items-center justify-between gap-2 rounded-md border px-3 py-2"
+          class="vx-text-sm flex items-center justify-between gap-2 rounded-md border px-3 py-2"
           [class.border-error]="overAllocated()"
         >
           <span>
@@ -130,8 +130,8 @@ function percentage(actual: number, planned: number | undefined): number {
         </div>
       }
 
-      <button eamx-button variant="outline" (click)="edit.emit()">
-        <eamx-icon>{{ planned() ? 'edit' : 'savings' }}</eamx-icon>
+      <button variant="outline" vx-button (click)="edit.emit()">
+        <vx-icon>{{ planned() ? 'edit' : 'savings' }}</vx-icon>
         {{ t(planned() ? 'edit-budget' : 'plan-budget') }}
       </button>
     </div>

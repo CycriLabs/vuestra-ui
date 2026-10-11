@@ -30,19 +30,19 @@ import { SaveStatus } from './save-status';
     <ng-container *transloco="let t; prefix: 'notesApp'">
       @if (!actions.sidebarOpen()) {
         <button
-          eamxButton
           size="icon-s"
           variant="none"
+          vxButton
           [attr.aria-label]="t('sidebar.expand')"
           (click)="actions.sidebarOpen.set(true)"
         >
-          <eamx-icon size="s">left_panel_open</eamx-icon>
+          <vx-icon size="s">left_panel_open</vx-icon>
         </button>
       }
       <button
         class="hover:bg-muted flex min-w-0 items-center gap-1.5 rounded-md px-2 py-1 text-sm"
         type="button"
-        [eamxTooltip]="t('actions.move')"
+        [vxTooltip]="t('actions.move')"
         (click)="move()"
       >
         @if (notebook(); as notebook) {
@@ -52,15 +52,13 @@ import { SaveStatus } from './save-status';
           ></span>
           <span class="text-on-muted truncate">{{ notebookLabel() }}</span>
         } @else {
-          <eamx-icon class="text-on-muted" size="s">inbox</eamx-icon>
+          <vx-icon class="text-on-muted" size="s">inbox</vx-icon>
           <span class="text-on-muted">{{ t('views.inbox') }}</span>
         }
       </button>
 
       @if (fullBleed()) {
-        <eamx-icon class="text-on-muted shrink-0" size="s">{{
-          icon()
-        }}</eamx-icon>
+        <vx-icon class="text-on-muted shrink-0" size="s">{{ icon() }}</vx-icon>
         <note-title class="min-w-0 grow" [compact]="true" />
       } @else {
         <span class="grow"></span>
@@ -68,29 +66,27 @@ import { SaveStatus } from './save-status';
 
       <save-status />
       <button
-        eamxButton
         size="icon-s"
         variant="none"
+        vxButton
         [attr.aria-label]="t(note()?.pinned ? 'actions.unpin' : 'actions.pin')"
         [attr.aria-pressed]="!!note()?.pinned"
-        [eamxTooltip]="t(note()?.pinned ? 'actions.unpin' : 'actions.pin')"
+        [vxTooltip]="t(note()?.pinned ? 'actions.unpin' : 'actions.pin')"
         (click)="togglePin()"
       >
-        <eamx-icon size="s" [class.text-primary]="note()?.pinned"
-          >keep</eamx-icon
-        >
+        <vx-icon size="s" [class.text-primary]="note()?.pinned">keep</vx-icon>
       </button>
       <note-export-menu />
       <button
-        eamxButton
         size="icon-s"
+        vxButton
         [attr.aria-label]="t('info.toggle')"
         [attr.aria-pressed]="infoOpen()"
-        [eamxTooltip]="t('info.toggle') + ' (Ctrl+I)'"
         [variant]="infoOpen() ? 'secondary' : 'none'"
+        [vxTooltip]="t('info.toggle') + ' (Ctrl+I)'"
         (click)="toggleInfo.emit()"
       >
-        <eamx-icon size="s">info</eamx-icon>
+        <vx-icon size="s">info</vx-icon>
       </button>
       @if (note(); as note) {
         <note-actions-menu

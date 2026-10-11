@@ -1,7 +1,7 @@
 <section class="panel-section">
   <header class="section-header">
     @if (kindMeta(); as meta) {
-    <eamx-icon size="s">{{ meta.icon }}</eamx-icon>
+    <vx-icon size="s">{{ meta.icon }}</vx-icon>
     <span class="section-title">{{ meta.label }}</span>
     } @else {
     <span class="section-title">
@@ -12,88 +12,88 @@
     @if (selectionCount() > 0) {
     <button
       aria-label="Duplicate"
-      eamxButton
-      eamxTooltip="Duplicate (Ctrl+D)"
       size="icon-s"
       type="button"
       variant="outline"
+      vxButton
+      vxTooltip="Duplicate (Ctrl+D)"
       (click)="store.duplicate()"
     >
-      <eamx-icon size="s">content_copy</eamx-icon>
+      <vx-icon size="s">content_copy</vx-icon>
     </button>
     <button
       aria-label="Delete"
-      eamxButton
-      eamxTooltip="Delete (Del)"
       size="icon-s"
       type="button"
       variant="outline"
+      vxButton
+      vxTooltip="Delete (Del)"
       (click)="store.deleteSelected()"
     >
-      <eamx-icon size="s">delete</eamx-icon>
+      <vx-icon size="s">delete</vx-icon>
     </button>
     }
   </header>
 
   @if (sel(); as s) { @if (wall(); as w) {
   <div class="form-grid">
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('x1')">X1</label>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('x1')">X1</label>
       <input
-        eamxInput
         type="number"
+        vxInput
         [id]="fid('x1')"
         [value]="w.x1"
         (input)="patchNum(s, 'x1', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('y1')">Y1</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('y1')">Y1</label>
       <input
-        eamxInput
         type="number"
+        vxInput
         [id]="fid('y1')"
         [value]="w.y1"
         (input)="patchNum(s, 'y1', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('x2')">X2</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('x2')">X2</label>
       <input
-        eamxInput
         type="number"
+        vxInput
         [id]="fid('x2')"
         [value]="w.x2"
         (input)="patchNum(s, 'x2', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('y2')">Y2</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('y2')">Y2</label>
       <input
-        eamxInput
         type="number"
+        vxInput
         [id]="fid('y2')"
         [value]="w.y2"
         (input)="patchNum(s, 'y2', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field class="wide">
-      <label eamxLabel [attr.for]="fid('length')">Length</label>
+    </vx-form-field>
+    <vx-form-field class="wide">
+      <label vxLabel [attr.for]="fid('length')">Length</label>
       <input
-        eamxInput
         min="1"
         type="number"
+        vxInput
         [id]="fid('length')"
         [value]="wallLength()"
         (change)="setWallLength(w, $event)"
       />
-    </eamx-form-field>
+    </vx-form-field>
   </div>
   } @if (opening(); as o) {
   <div class="form-grid">
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('type')">Type</label>
-      <eamx-select
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('type')">Type</label>
+      <vx-select
         bindValue="value"
         [clearable]="false"
         [id]="fid('type')"
@@ -102,10 +102,10 @@
         [value]="o.type"
         (valueChange)="patchValue(s, 'type', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('motion')">Motion</label>
-      <eamx-select
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('motion')">Motion</label>
+      <vx-select
         bindValue="value"
         [clearable]="false"
         [id]="fid('motion')"
@@ -114,11 +114,11 @@
         [value]="o.motion ?? 'swing'"
         (valueChange)="patchValue(s, 'motion', $event)"
       />
-    </eamx-form-field>
+    </vx-form-field>
     @if (o.motion === 'slide') {
-    <eamx-form-field class="wide">
-      <label eamxLabel [attr.for]="fid('panels')">Panels</label>
-      <eamx-select
+    <vx-form-field class="wide">
+      <label vxLabel [attr.for]="fid('panels')">Panels</label>
+      <vx-select
         bindValue="value"
         [clearable]="false"
         [id]="fid('panels')"
@@ -127,32 +127,32 @@
         [value]="o.sliderStyle ?? 'single'"
         (valueChange)="patchValue(s, 'sliderStyle', $event)"
       />
-    </eamx-form-field>
+    </vx-form-field>
     }
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('length')">Length</label>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('length')">Length</label>
       <input
-        eamxInput
         min="4"
         type="number"
+        vxInput
         [id]="fid('length')"
         [value]="o.length"
         (input)="patchNum(s, 'length', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('angle')">Angle</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('angle')">Angle</label>
       <input
-        eamxInput
         step="5"
         type="number"
+        vxInput
         [id]="fid('angle')"
         [value]="o.angle"
         (input)="patchNum(s, 'angle', $event)"
       />
-    </eamx-form-field>
+    </vx-form-field>
     <div class="check">
-      <eamx-checkbox
+      <vx-checkbox
         [checked]="o.flipH ?? false"
         [id]="fid('flipH')"
         (checkedChange)="patchValue(s, 'flipH', $event, false)"
@@ -160,7 +160,7 @@
       <label [attr.for]="fid('flipH')">Flip hinge / direction</label>
     </div>
     <div class="check">
-      <eamx-checkbox
+      <vx-checkbox
         [checked]="o.flipV ?? false"
         [id]="fid('flipV')"
         (checkedChange)="patchValue(s, 'flipV', $event, false)"
@@ -170,55 +170,55 @@
   </div>
   } @if (text(); as t) {
   <div class="form-grid">
-    <eamx-form-field class="wide">
-      <label eamxLabel [attr.for]="fid('text')">Text</label>
+    <vx-form-field class="wide">
+      <label vxLabel [attr.for]="fid('text')">Text</label>
       <input
-        eamxInput
         type="text"
+        vxInput
         [id]="fid('text')"
         [value]="t.text"
         (input)="patchStr(s, 'text', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('size')">Size</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('size')">Size</label>
       <input
-        eamxInput
         max="200"
         min="8"
         type="number"
+        vxInput
         [id]="fid('size')"
         [value]="t.size ?? defaultTextSize"
         (input)="patchNum(s, 'size', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('angle')">Angle</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('angle')">Angle</label>
       <input
-        eamxInput
         step="5"
         type="number"
+        vxInput
         [id]="fid('angle')"
         [value]="t.angle ?? 0"
         (input)="patchNum(s, 'angle', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('color')">Color</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('color')">Color</label>
       <input
-        eamxInput
         type="color"
+        vxInput
         [id]="fid('color')"
         [value]="t.color ?? '#1f2937'"
         (input)="patchStr(s, 'color', $event)"
       />
-    </eamx-form-field>
+    </vx-form-field>
   </div>
   } @if (furniture(); as f) {
   <div class="form-grid">
-    <eamx-form-field class="wide">
-      <label eamxLabel [attr.for]="fid('type')">Type</label>
-      <eamx-select
+    <vx-form-field class="wide">
+      <label vxLabel [attr.for]="fid('type')">Type</label>
+      <vx-select
         bindValue="value"
         [clearable]="false"
         [id]="fid('type')"
@@ -226,11 +226,11 @@
         [value]="f.type"
         (valueChange)="setFurnitureType(f, $event)"
       />
-    </eamx-form-field>
+    </vx-form-field>
     @if (f.type === 'sectional') {
-    <eamx-form-field class="wide">
-      <label eamxLabel [attr.for]="fid('hand')">Chaise side</label>
-      <eamx-select
+    <vx-form-field class="wide">
+      <label vxLabel [attr.for]="fid('hand')">Chaise side</label>
+      <vx-select
         bindValue="value"
         [clearable]="false"
         [id]="fid('hand')"
@@ -239,107 +239,107 @@
         [value]="f.hand ?? 'right'"
         (valueChange)="patchValue(s, 'hand', $event)"
       />
-    </eamx-form-field>
+    </vx-form-field>
     }
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('w')">Width</label>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('w')">Width</label>
       <input
-        eamxInput
         min="10"
         type="number"
+        vxInput
         [id]="fid('w')"
         [value]="f.w"
         (input)="patchNum(s, 'w', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('h')">Height</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('h')">Height</label>
       <input
-        eamxInput
         min="10"
         type="number"
+        vxInput
         [id]="fid('h')"
         [value]="f.h"
         (input)="patchNum(s, 'h', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('angle')">Angle</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('angle')">Angle</label>
       <input
-        eamxInput
         step="5"
         type="number"
+        vxInput
         [id]="fid('angle')"
         [value]="f.angle ?? 0"
         (input)="patchNum(s, 'angle', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('color')">Color</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('color')">Color</label>
       <input
-        eamxInput
         type="color"
+        vxInput
         [id]="fid('color')"
         [value]="f.color ?? furnitureColor"
         (input)="patchStr(s, 'color', $event)"
       />
-    </eamx-form-field>
+    </vx-form-field>
   </div>
   } @if (marker(); as m) {
   <div class="form-grid">
-    <eamx-form-field class="wide">
-      <label eamxLabel [attr.for]="fid('icon')">Icon</label>
+    <vx-form-field class="wide">
+      <label vxLabel [attr.for]="fid('icon')">Icon</label>
       <input
-        eamxInput
         type="text"
+        vxInput
         [id]="fid('icon')"
         [value]="m.icon ?? defaultMarkerIcon"
         (change)="patchStr(s, 'icon', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field class="wide">
-      <label eamxLabel [attr.for]="fid('label')">Label</label>
+    </vx-form-field>
+    <vx-form-field class="wide">
+      <label vxLabel [attr.for]="fid('label')">Label</label>
       <input
-        eamxInput
         type="text"
+        vxInput
         [id]="fid('label')"
         [value]="m.label ?? ''"
         (input)="patchStr(s, 'label', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('size')">Size</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('size')">Size</label>
       <input
-        eamxInput
         max="160"
         min="16"
         type="number"
+        vxInput
         [id]="fid('size')"
         [value]="m.size ?? defaultMarkerSize"
         (input)="patchNum(s, 'size', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('angle')">Angle</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('angle')">Angle</label>
       <input
-        eamxInput
         step="5"
         type="number"
+        vxInput
         [id]="fid('angle')"
         [value]="m.angle ?? 0"
         (input)="patchNum(s, 'angle', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('color')">Color</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('color')">Color</label>
       <input
-        eamxInput
         type="color"
+        vxInput
         [id]="fid('color')"
         [value]="m.color ?? '#0369a1'"
         (input)="patchStr(s, 'color', $event)"
       />
-    </eamx-form-field>
+    </vx-form-field>
   </div>
   } } @else if (selectionCount() > 1) {
   <p class="hint-text">
@@ -354,45 +354,45 @@
 
 <section class="panel-section">
   <header class="section-header">
-    <eamx-icon size="s">stacks</eamx-icon>
+    <vx-icon size="s">stacks</vx-icon>
     <span class="section-title">Floor</span>
     <span class="spacer"></span>
     <button
       aria-label="Delete this floor"
-      eamxButton
-      eamxTooltip="Delete this floor"
       size="icon-s"
       type="button"
       variant="outline"
+      vxButton
+      vxTooltip="Delete this floor"
       [disabled]="store.plan().floors.length <= 1"
       (click)="store.deleteFloor()"
     >
-      <eamx-icon size="s">delete</eamx-icon>
+      <vx-icon size="s">delete</vx-icon>
     </button>
   </header>
   <div class="form-grid">
-    <eamx-form-field class="wide">
-      <label eamxLabel [attr.for]="fid('floor-name')">Name</label>
+    <vx-form-field class="wide">
+      <label vxLabel [attr.for]="fid('floor-name')">Name</label>
       <input
-        eamxInput
         type="text"
+        vxInput
         [id]="fid('floor-name')"
         [value]="store.activeFloor().name"
         (change)="renameFloor($event)"
       />
-    </eamx-form-field>
-    <eamx-form-field class="wide">
-      <label eamxLabel [attr.for]="fid('floor-image')">
+    </vx-form-field>
+    <vx-form-field class="wide">
+      <label vxLabel [attr.for]="fid('floor-image')">
         Background image URL
       </label>
       <input
-        eamxInput
         type="text"
+        vxInput
         [id]="fid('floor-image')"
         [value]="store.activeFloor().image ?? ''"
         (change)="setFloorImage($event)"
       />
-    </eamx-form-field>
+    </vx-form-field>
     @if (store.activeFloor().image) {
     <label class="range wide">
       Image opacity
@@ -411,52 +411,52 @@
 
 <section class="panel-section">
   <header class="section-header">
-    <eamx-icon size="s">settings</eamx-icon>
+    <vx-icon size="s">settings</vx-icon>
     <span class="section-title">Plan</span>
   </header>
   <div class="form-grid">
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('plan-width')">Width</label>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('plan-width')">Width</label>
       <input
-        eamxInput
         min="100"
         type="number"
+        vxInput
         [id]="fid('plan-width')"
         [value]="store.plan().width"
         (change)="setPlanNum('width', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('plan-height')">Height</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('plan-height')">Height</label>
       <input
-        eamxInput
         min="100"
         type="number"
+        vxInput
         [id]="fid('plan-height')"
         [value]="store.plan().height"
         (change)="setPlanNum('height', $event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('plan-grid')">Grid</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('plan-grid')">Grid</label>
       <input
-        eamxInput
         min="2"
         type="number"
+        vxInput
         [id]="fid('plan-grid')"
         [value]="store.grid()"
         (change)="setGrid($event)"
       />
-    </eamx-form-field>
-    <eamx-form-field>
-      <label eamxLabel [attr.for]="fid('plan-background')">Background</label>
+    </vx-form-field>
+    <vx-form-field>
+      <label vxLabel [attr.for]="fid('plan-background')">Background</label>
       <input
-        eamxInput
         type="color"
+        vxInput
         [id]="fid('plan-background')"
         [value]="store.plan().background ?? '#ffffff'"
         (input)="setBackground($event)"
       />
-    </eamx-form-field>
+    </vx-form-field>
   </div>
 </section>

@@ -38,7 +38,7 @@ const MAX_RESULTS = 8;
     >
       <input
         class="border-b px-3 py-2 text-sm outline-none"
-        eamxAutofocus
+        vxAutofocus
         [attr.aria-label]="t('link.search')"
         [placeholder]="t('link.search')"
         [value]="query()"
@@ -56,9 +56,7 @@ const MAX_RESULTS = 8;
             (click)="choose($index)"
             (mousemove)="active.set($index)"
           >
-            <eamx-icon class="text-on-muted" size="s">{{
-              option.icon
-            }}</eamx-icon>
+            <vx-icon class="text-on-muted" size="s">{{ option.icon }}</vx-icon>
             <span class="grow truncate">{{
               option.title || t('untitled')
             }}</span>
@@ -73,7 +71,7 @@ const MAX_RESULTS = 8;
             [class.bg-muted]="active() === options().length"
             (click)="choose(options().length)"
           >
-            <eamx-icon size="s">add</eamx-icon>
+            <vx-icon size="s">add</vx-icon>
             <span class="grow truncate">{{
               t('link.create', { title: query().trim() })
             }}</span>

@@ -31,7 +31,7 @@ const TITLES: Partial<Record<AccountType, string>> = {
     @if (title(); as title) {
       <span
         *transloco="let t; prefix: 'finances.sec-accounts'"
-        class="eamx-text-semibold mt-2"
+        class="vx-text-semibold mt-2"
       >
         {{ t(title) }}
       </span>

@@ -9,7 +9,7 @@ import { DemoComponents } from '../../../../components/demo-components';
     <demo-container>
       <demo-title>Textarea Component</demo-title>
       <demo-description>
-        The <code>eamxTextarea</code> directive is used to style native textarea
+        The <code>vxTextarea</code> directive is used to style native textarea
         elements with various variants to fit the needs of your application.
       </demo-description>
 
@@ -17,8 +17,8 @@ import { DemoComponents } from '../../../../components/demo-components';
         <form>
           <textarea
             class="w-80"
-            eamxTextarea
             placeholder="Type your message here."
+            vxTextarea
           ></textarea>
         </form>
       </demo-section>
@@ -28,8 +28,8 @@ import { DemoComponents } from '../../../../components/demo-components';
           <textarea
             class="w-80"
             disabled
-            eamxTextarea
             placeholder="Type your message here."
+            vxTextarea
           ></textarea>
         </form>
       </demo-section>
@@ -37,12 +37,12 @@ import { DemoComponents } from '../../../../components/demo-components';
       <demo-section id="with-label-usage" title="With Label Usage">
         <form>
           <div class="grid w-full max-w-sm items-center gap-3">
-            <label eamxLabel for="message">Your message</label>
+            <label for="message" vxLabel>Your message</label>
             <textarea
               class="w-80"
-              eamxTextarea
               id="message"
               placeholder="Type your message here."
+              vxTextarea
             ></textarea>
           </div>
         </form>

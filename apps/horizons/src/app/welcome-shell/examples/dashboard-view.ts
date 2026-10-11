@@ -5,7 +5,7 @@ import { NotificationBox } from '@eam-js/components/notification';
   selector: 'dashboard-view',
   imports: [NotificationBox],
   template: `
-    <eamx-notification-box type="info"> Coming Soon </eamx-notification-box>
+    <vx-notification-box type="info"> Coming Soon </vx-notification-box>
   `,
 })
 export class DashboardView {}

@@ -55,53 +55,53 @@ export interface RuleDialogData {
   ],
   template: `
     <form *transloco="let t; prefix: 'finances.sec-rules'" [formRoot]="form">
-      <div eamx-dialog-title icon="rule">
+      <div icon="rule" vx-dialog-title>
         {{ t(data?.entity ? 'edit-title' : 'create-title') }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-4">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
           <div class="grid grid-cols-[1fr_12rem] items-start gap-x-3">
-            <eamx-form-field>
-              <label eamxLabel for="rule-name">{{ t('name') }}</label>
+            <vx-form-field>
+              <label for="rule-name" vxLabel>{{ t('name') }}</label>
               <input
-                eamxInput
                 id="rule-name"
                 type="text"
+                vxInput
                 [formField]="form.name"
                 [placeholder]="t('name-placeholder')"
               />
-            </eamx-form-field>
+            </vx-form-field>
 
-            <eamx-form-field>
-              <label eamxLabel for="rule-effective-date">
+            <vx-form-field>
+              <label for="rule-effective-date" vxLabel>
                 {{ t('effective-date') }}
               </label>
               <input
-                eamxInput
                 id="rule-effective-date"
+                vxInput
                 [formField]="form.effectiveDate"
                 [matDatepicker]="datepicker"
                 [placeholder]="t('effective-date-placeholder')"
               />
               <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
               <mat-datepicker #datepicker />
-            </eamx-form-field>
+            </vx-form-field>
           </div>
 
           <section class="flex flex-col gap-2">
-            <h3 class="eamx-text-sm font-medium">{{ t('conditions') }}</h3>
+            <h3 class="vx-text-sm font-medium">{{ t('conditions') }}</h3>
 
             @if (keepConditions) {
-              <eamx-notification-box type="info">
+              <vx-notification-box type="info">
                 {{ t('conditions-not-editable') }}
-              </eamx-notification-box>
+              </vx-notification-box>
             } @else {
               <rule-conditions-editor
                 [conditions]="form.conditions"
@@ -111,23 +111,23 @@ export interface RuleDialogData {
           </section>
 
           <section class="flex flex-col gap-2">
-            <h3 class="eamx-text-sm font-medium">{{ t('actions') }}</h3>
+            <h3 class="vx-text-sm font-medium">{{ t('actions') }}</h3>
 
             <rule-actions-editor [actions]="form.actions" />
           </section>
 
           <div class="flex items-center gap-3">
-            <eamx-switch
+            <vx-switch
               ariaDescribedby="rule-active-hint"
               ariaLabelledby="rule-active"
               [checked]="model().active"
               (checkedChange)="setActive($event)"
             />
             <span class="flex flex-col">
-              <span class="eamx-text-sm" id="rule-active">
+              <span class="vx-text-sm" id="rule-active">
                 {{ t('active') }}
               </span>
-              <span class="eamx-text-muted-xs" id="rule-active-hint">
+              <span class="vx-text-muted-xs" id="rule-active-hint">
                 {{ t('active-hint') }}
               </span>
             </span>
@@ -135,23 +135,23 @@ export interface RuleDialogData {
         </div>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="form().submitting()"
           (click)="dialogRef.close(null)"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="form().submitting()"
           [loading]="form().submitting()"
         >
-          <eamx-icon>save</eamx-icon>
+          <vx-icon>save</vx-icon>
           {{ t('save') }}
         </button>
       </div>

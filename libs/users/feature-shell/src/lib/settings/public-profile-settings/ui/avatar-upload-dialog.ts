@@ -31,12 +31,12 @@ import { first, switchMap } from 'rxjs';
           />
 
           <div class="flex justify-center gap-2">
-            <button eamx-button (click)="fileInput.click()">
-              <eamx-icon>add</eamx-icon> {{ t('browse') }}
+            <button vx-button (click)="fileInput.click()">
+              <vx-icon>add</vx-icon> {{ t('browse') }}
             </button>
 
-            <button eamx-button [disabled]="!file" (click)="onUpload()">
-              <eamx-icon>upload</eamx-icon> {{ t('upload') }}
+            <button vx-button [disabled]="!file" (click)="onUpload()">
+              <vx-icon>upload</vx-icon> {{ t('upload') }}
             </button>
           </div>
 
@@ -53,7 +53,7 @@ import { first, switchMap } from 'rxjs';
       </div>
 
       <div mat-dialog-actions>
-        <button eamx-button variant="outline" (click)="onCancel()">
+        <button variant="outline" vx-button (click)="onCancel()">
           {{ t('cancel') }}
         </button>
       </div>

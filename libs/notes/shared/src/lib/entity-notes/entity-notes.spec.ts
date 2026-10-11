@@ -93,7 +93,7 @@ describe('EntityNotes', () => {
     await flushNotes([]);
 
     expect(query('note-card')).toHaveLength(0);
-    expect(query('eamx-empty-state')).toHaveLength(1);
+    expect(query('vx-empty-state')).toHaveLength(1);
   });
 
   it('should create a note attached to the entity', async () => {

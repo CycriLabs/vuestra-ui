@@ -59,16 +59,16 @@ interface CreateTimeLogFormModel {
       *transloco="let t; prefix: 'projects.createTimeLogDialog'"
       [formRoot]="form"
     >
-      <div eamx-dialog-title icon="timer">{{ t('dialogTitle') }}</div>
+      <div icon="timer" vx-dialog-title>{{ t('dialogTitle') }}</div>
 
-      <div class="flex flex-col gap-2 pt-2" eamx-dialog-content>
+      <div class="flex flex-col gap-2 pt-2" vx-dialog-content>
         @if (error(); as error) {
-          <eamx-api-error-box [mutation]="mutation" />
+          <vx-api-error-box [mutation]="mutation" />
         }
 
-        <eamx-form-field>
-          <label eamxLabel for="issue">{{ t('issue') }}</label>
-          <eamx-collection-select
+        <vx-form-field>
+          <label for="issue" vxLabel>{{ t('issue') }}</label>
+          <vx-collection-select
             bindLabel="title"
             filterProperty="title"
             id="issue"
@@ -77,61 +77,61 @@ interface CreateTimeLogFormModel {
             [formField]="form.issue"
             [placeholder]="t('issue')"
           />
-        </eamx-form-field>
+        </vx-form-field>
 
-        <eamx-form-field>
-          <label eamx-label for="description">{{ t('description') }}</label>
+        <vx-form-field>
+          <label for="description" vx-label>{{ t('description') }}</label>
           <input
-            eamxInput
             id="description"
             type="text"
+            vxInput
             [formField]="form.description"
           />
-          <eamx-hint>{{ t('descriptionHint') }}</eamx-hint>
-        </eamx-form-field>
+          <vx-hint>{{ t('descriptionHint') }}</vx-hint>
+        </vx-form-field>
 
-        <eamx-form-field>
-          <label eamx-label for="start-time">{{ t('startTime') }}</label>
+        <vx-form-field>
+          <label for="start-time" vx-label>{{ t('startTime') }}</label>
 
           <input
-            eamxInput
             id="start-time"
+            vxInput
             [formField]="form.startTime"
             [matTimepicker]="startTimePicker"
           />
           <mat-timepicker #startTimePicker />
-        </eamx-form-field>
+        </vx-form-field>
 
-        <eamx-form-field>
-          <label eamx-label for="end-time">{{ t('endTime') }}</label>
+        <vx-form-field>
+          <label for="end-time" vx-label>{{ t('endTime') }}</label>
 
           <input
-            eamxInput
             id="end-time"
+            vxInput
             [formField]="form.endTime"
             [matTimepicker]="endTimePicker"
           />
           <mat-timepicker #endTimePicker />
-        </eamx-form-field>
+        </vx-form-field>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="loading()"
           (click)="onCancel()"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="loading()"
           [loading]="loading()"
         >
-          <eamx-icon>add</eamx-icon>
+          <vx-icon>add</vx-icon>
           {{ t('create') }}
         </button>
       </div>

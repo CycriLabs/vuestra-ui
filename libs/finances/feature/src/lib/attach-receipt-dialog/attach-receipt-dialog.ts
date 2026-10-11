@@ -21,28 +21,25 @@ export interface AttachReceiptDialogData {
   imports: [Button, DialogImports, FileUpload, TranslocoDirective],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <div eamx-dialog-title icon="attach_file">
+      <div icon="attach_file" vx-dialog-title>
         {{ t('sec-attach-receipt.title') }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="py-2"></div>
 
-        <eamx-file-upload
-          accept="image/*"
-          (filesChanged)="onFileInput($event)"
-        />
+        <vx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
 
-        <div eamx-dialog-actions>
+        <div vx-dialog-actions>
           <button
-            eamx-button
             type="button"
             variant="outline"
+            vx-button
             (click)="onCancel()"
           >
             {{ t('dialog.cancel') }}
           </button>
-          <button eamx-button type="submit" (click)="onAttach()">
+          <button type="submit" vx-button (click)="onAttach()">
             {{ t('sec-attach-receipt.attach') }}
           </button>
         </div>

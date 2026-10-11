@@ -29,7 +29,7 @@ export const checkboxVariants = cva(
 export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
 
 @Component({
-  selector: 'eamx-checkbox',
+  selector: 'vx-checkbox',
   template: `
     <input
       #checkboxInput

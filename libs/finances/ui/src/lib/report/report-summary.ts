@@ -13,7 +13,7 @@ import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
       class="grid grid-cols-2 gap-3 lg:grid-cols-4"
     >
       <div class="flex flex-col rounded-lg border px-4 py-3">
-        <dt class="eamx-text-muted-xs">{{ t('income') }}</dt>
+        <dt class="vx-text-muted-xs">{{ t('income') }}</dt>
         <dd class="text-success text-2xl font-semibold tabular-nums">
           {{
             statement().income
@@ -22,7 +22,7 @@ import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
         </dd>
       </div>
       <div class="flex flex-col rounded-lg border px-4 py-3">
-        <dt class="eamx-text-muted-xs">{{ t('expense') }}</dt>
+        <dt class="vx-text-muted-xs">{{ t('expense') }}</dt>
         <dd class="text-error text-2xl font-semibold tabular-nums">
           {{
             statement().expense
@@ -31,7 +31,7 @@ import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
         </dd>
       </div>
       <div class="flex flex-col rounded-lg border px-4 py-3">
-        <dt class="eamx-text-muted-xs">{{ t('net') }}</dt>
+        <dt class="vx-text-muted-xs">{{ t('net') }}</dt>
         <dd
           class="text-2xl font-semibold tabular-nums"
           [class.text-error]="statement().net < 0"
@@ -43,7 +43,7 @@ import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
         </dd>
       </div>
       <div class="flex flex-col rounded-lg border px-4 py-3">
-        <dt class="eamx-text-muted-xs">{{ t('savings-rate') }}</dt>
+        <dt class="vx-text-muted-xs">{{ t('savings-rate') }}</dt>
         <dd
           class="text-2xl font-semibold tabular-nums"
           [class.text-error]="(statement().savingsRate ?? 0) < 0"

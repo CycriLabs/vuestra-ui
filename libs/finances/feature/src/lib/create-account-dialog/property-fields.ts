@@ -12,34 +12,34 @@ import { PropertyModel } from './account-details-model';
   imports: [FormField, FormFieldImports, Input, Select, TranslocoDirective],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-accounts'">
-      <eamx-form-field>
-        <label eamxLabel for="property-year-built">
+      <vx-form-field>
+        <label for="property-year-built" vxLabel>
           {{ t('year-built') }}
         </label>
         <input
-          eamxInput
           id="property-year-built"
           step="1"
           type="number"
+          vxInput
           [formField]="fields().yearBuilt"
         />
-      </eamx-form-field>
+      </vx-form-field>
 
       <div class="grid grid-cols-[1fr_auto] gap-x-2">
-        <eamx-form-field>
-          <label eamxLabel for="property-area">{{ t('area') }}</label>
+        <vx-form-field>
+          <label for="property-area" vxLabel>{{ t('area') }}</label>
           <input
-            eamxInput
             id="property-area"
             step=".01"
             type="number"
+            vxInput
             [formField]="fields().areaValue"
           />
-        </eamx-form-field>
+        </vx-form-field>
 
-        <eamx-form-field class="w-28">
-          <label eamxLabel for="property-area-unit">{{ t('unit') }}</label>
-          <eamx-select
+        <vx-form-field class="w-28">
+          <label for="property-area-unit" vxLabel>{{ t('unit') }}</label>
+          <vx-select
             bindValue="value"
             id="property-area-unit"
             [clearable]="false"
@@ -47,7 +47,7 @@ import { PropertyModel } from './account-details-model';
             [items]="areaUnits"
             [searchable]="false"
           />
-        </eamx-form-field>
+        </vx-form-field>
       </div>
     </ng-container>
   `,

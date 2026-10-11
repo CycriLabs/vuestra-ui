@@ -1,7 +1,7 @@
 import { CdkPortalOutlet, TemplatePortal } from '@angular/cdk/portal';
 import { Component, Directive, inject, input } from '@angular/core';
 
-@Directive({ selector: '[eamxTabBodyHost]' })
+@Directive({ selector: '[vxTabBodyHost]' })
 export class UITabBodyHost extends CdkPortalOutlet {
   private readonly host = inject(UITabBody);
 
@@ -15,9 +15,9 @@ export class UITabBodyHost extends CdkPortalOutlet {
 }
 
 @Component({
-  selector: 'eamx-tab-body',
+  selector: 'vx-tab-body',
   imports: [UITabBodyHost],
-  template: ` <ng-template eamxTabBodyHost /> `,
+  template: ` <ng-template vxTabBodyHost /> `,
 })
 export class UITabBody {
   readonly content = input.required<TemplatePortal>();

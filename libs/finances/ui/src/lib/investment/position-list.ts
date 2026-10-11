@@ -38,7 +38,7 @@ export interface PositionTradeEvent {
       [attr.aria-label]="t('positions')"
     >
       <div
-        class="eamx-text-muted-xs grid grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))_auto] gap-3 border-b pb-2"
+        class="vx-text-muted-xs grid grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))_auto] gap-3 border-b pb-2"
         role="row"
       >
         <span role="columnheader">{{ t('security') }}</span>
@@ -57,24 +57,24 @@ export interface PositionTradeEvent {
           role="row"
         >
           <span class="flex min-w-0 flex-col" role="cell">
-            <span class="eamx-text-sm truncate font-medium">
+            <span class="vx-text-sm truncate font-medium">
               {{ position.ticker }}
             </span>
-            <span class="eamx-text-muted-xs truncate">
+            <span class="vx-text-muted-xs truncate">
               {{ position.name }}
             </span>
           </span>
-          <span class="eamx-text-sm text-right tabular-nums" role="cell">
+          <span class="vx-text-sm text-right tabular-nums" role="cell">
             {{ position.qty | translocoDecimal: { maximumFractionDigits: 6 } }}
           </span>
           <span class="flex flex-col items-end" role="cell">
-            <span class="eamx-text-sm tabular-nums">
+            <span class="vx-text-sm tabular-nums">
               {{
                 position.price
                   | translocoCurrency: 'symbol' : {} : position.priceCurrency
               }}
             </span>
-            <span class="eamx-text-muted-xs tabular-nums">
+            <span class="vx-text-muted-xs tabular-nums">
               Ø
               {{
                 position.averageCost
@@ -83,14 +83,14 @@ export interface PositionTradeEvent {
             </span>
           </span>
           <span class="flex flex-col items-end" role="cell">
-            <span class="eamx-text-sm font-medium tabular-nums">
+            <span class="vx-text-sm font-medium tabular-nums">
               {{
                 position.marketValue
                   | translocoCurrency: 'symbol' : {} : currency()
               }}
             </span>
             @if (position.allocation !== null) {
-              <span class="eamx-text-muted-xs tabular-nums">
+              <span class="vx-text-muted-xs tabular-nums">
                 {{
                   position.allocation
                     | translocoPercent: { maximumFractionDigits: 1 }
@@ -104,7 +104,7 @@ export interface PositionTradeEvent {
             [class.text-error]="position.unrealizedGain < 0"
             [class.text-success]="position.unrealizedGain > 0"
           >
-            <span class="eamx-text-sm">
+            <span class="vx-text-sm">
               {{
                 position.unrealizedGain
                   | translocoCurrency: 'symbol' : {} : currency()
@@ -122,56 +122,56 @@ export interface PositionTradeEvent {
           </span>
           <span role="cell">
             <button
-              eamx-button
               size="icon-s"
               variant="none"
+              vx-button
               [attr.aria-label]="
                 t('position-actions', { ticker: position.ticker })
               "
-              [eamxMenuTrigger]="positionMenu"
+              [vxMenuTrigger]="positionMenu"
             >
-              <eamx-icon>more_horiz</eamx-icon>
+              <vx-icon>more_horiz</vx-icon>
             </button>
-            <eamx-menu #positionMenu="ngMenu">
+            <vx-menu #positionMenu="ngMenu">
               <ng-template ngMenuContent>
                 <button
-                  eamxMenuItem
                   value="buy"
+                  vxMenuItem
                   (click)="trade.emit({ position, type: 'BUY' })"
                 >
-                  <eamx-icon>add_shopping_cart</eamx-icon>
+                  <vx-icon>add_shopping_cart</vx-icon>
                   <span>{{ t('types.BUY') }}</span>
                 </button>
                 <button
-                  eamxMenuItem
                   value="sell"
+                  vxMenuItem
                   (click)="trade.emit({ position, type: 'SELL' })"
                 >
-                  <eamx-icon>sell</eamx-icon>
+                  <vx-icon>sell</vx-icon>
                   <span>{{ t('types.SELL') }}</span>
                 </button>
                 <button
-                  eamxMenuItem
                   value="dividend"
+                  vxMenuItem
                   (click)="trade.emit({ position, type: 'DIVIDEND' })"
                 >
-                  <eamx-icon>payments</eamx-icon>
+                  <vx-icon>payments</vx-icon>
                   <span>{{ t('types.DIVIDEND') }}</span>
                 </button>
                 <button
-                  eamxMenuItem
                   value="price"
+                  vxMenuItem
                   (click)="updatePrice.emit(position)"
                 >
-                  <eamx-icon>price_change</eamx-icon>
+                  <vx-icon>price_change</vx-icon>
                   <span>{{ t('update-price') }}</span>
                 </button>
               </ng-template>
-            </eamx-menu>
+            </vx-menu>
           </span>
         </div>
       } @empty {
-        <span class="eamx-text-muted-xs py-4 text-center">
+        <span class="vx-text-muted-xs py-4 text-center">
           {{ t('no-positions') }}
         </span>
       }

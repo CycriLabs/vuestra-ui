@@ -16,34 +16,34 @@ html {
 
 :root {
   color-scheme: light;
-  --eamx-background: oklch(100% 0 0);
-  --eamx-foreground: oklch(14.5% 0 0);
-  --eamx-primary: var(--color-sky-700);
-  --eamx-on-primary: var(--color-white);
-  --eamx-secondary: var(--color-blue-200);
-  --eamx-on-secondary: var(--color-blue-700);
-  --eamx-muted: oklch(0.97 0 0);
-  --eamx-on-muted: oklch(0.556 0 0);
-  --eamx-ring: var(--eamx-primary);
-  --eamx-border: oklch(0.922 0 0);
-  --eamx-input: oklch(0.922 0 0);
-  --eamx-card: oklch(1 0 0);
-  --eamx-card-foreground: oklch(0.145 0 0);
+  --vx-background: oklch(100% 0 0);
+  --vx-foreground: oklch(14.5% 0 0);
+  --vx-primary: var(--color-sky-700);
+  --vx-on-primary: var(--color-white);
+  --vx-secondary: var(--color-blue-200);
+  --vx-on-secondary: var(--color-blue-700);
+  --vx-muted: oklch(0.97 0 0);
+  --vx-on-muted: oklch(0.556 0 0);
+  --vx-ring: var(--vx-primary);
+  --vx-border: oklch(0.922 0 0);
+  --vx-input: oklch(0.922 0 0);
+  --vx-card: oklch(1 0 0);
+  --vx-card-foreground: oklch(0.145 0 0);
 }
 
 .dark {
   color-scheme: dark;
-  --eamx-background: oklch(14.5% 0 0);
-  --eamx-foreground: oklch(98.5% 0 0);
-  --eamx-primary: var(--color-sky-700);
-  --eamx-on-primary: var(--color-white);
-  --eamx-secondary: var(--color-blue-200);
-  --eamx-on-secondary: var(--color-blue-700);
-  --eamx-muted: oklch(0.269 0 0);
-  --eamx-on-muted: oklch(0.708 0 0);
-  --eamx-ring: var(--eamx-primary);
-  --eamx-border: oklch(1 0 0 / 10%);
-  --eamx-input: oklch(1 0 0 / 15%);
-  --eamx-card: oklch(0.205 0 0);
-  --eamx-card-foreground: oklch(0.985 0 0);
+  --vx-background: oklch(14.5% 0 0);
+  --vx-foreground: oklch(98.5% 0 0);
+  --vx-primary: var(--color-sky-700);
+  --vx-on-primary: var(--color-white);
+  --vx-secondary: var(--color-blue-200);
+  --vx-on-secondary: var(--color-blue-700);
+  --vx-muted: oklch(0.269 0 0);
+  --vx-on-muted: oklch(0.708 0 0);
+  --vx-ring: var(--vx-primary);
+  --vx-border: oklch(1 0 0 / 10%);
+  --vx-input: oklch(1 0 0 / 15%);
+  --vx-card: oklch(0.205 0 0);
+  --vx-card-foreground: oklch(0.985 0 0);
 }

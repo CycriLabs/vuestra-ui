@@ -36,7 +36,7 @@ const TEXT_NOTE_FONT_SIZE = 11;
  * text layer only exist while the page is near the viewport.
  */
 @Component({
-  selector: 'pdf-page',
+  selector: 'vx-pdf-page',
   imports: [
     TranslocoDirective,
     Icon,

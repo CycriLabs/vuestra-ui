@@ -61,20 +61,20 @@ import { TradeDialog, TradeDialogData } from '../../trade-dialog';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-investments'">
-      <eamx-card class="mb-3">
-        <eamx-card-header>
-          <eamx-card-title>{{ t('portfolio') }}</eamx-card-title>
-          <eamx-card-subtitle>{{ t('portfolio-subtitle') }}</eamx-card-subtitle>
-          <button eamx-button variant="outline" (click)="openTrade()">
-            <eamx-icon>add</eamx-icon>
+      <vx-card class="mb-3">
+        <vx-card-header>
+          <vx-card-title>{{ t('portfolio') }}</vx-card-title>
+          <vx-card-subtitle>{{ t('portfolio-subtitle') }}</vx-card-subtitle>
+          <button variant="outline" vx-button (click)="openTrade()">
+            <vx-icon>add</vx-icon>
             {{ t('add-trade') }}
           </button>
-        </eamx-card-header>
-        <eamx-card-content class="flex flex-col gap-5">
+        </vx-card-header>
+        <vx-card-content class="flex flex-col gap-5">
           @if (portfolioQuery.error(); as error) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error.message }}
-            </eamx-notification-box>
+            </vx-notification-box>
           } @else if (portfolioQuery.data(); as portfolio) {
             <portfolio-summary [portfolio]="portfolio" />
             <position-list
@@ -85,34 +85,34 @@ import { TradeDialog, TradeDialogData } from '../../trade-dialog';
             />
           } @else {
             <div class="flex flex-col gap-2">
-              <eamx-skeleton height="3rem" width="100%" />
-              <eamx-skeleton height="2.5rem" width="100%" />
-              <eamx-skeleton height="2.5rem" width="100%" />
+              <vx-skeleton height="3rem" width="100%" />
+              <vx-skeleton height="2.5rem" width="100%" />
+              <vx-skeleton height="2.5rem" width="100%" />
             </div>
           }
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
 
-      <eamx-card>
-        <eamx-card-header>
-          <eamx-card-title>{{ t('trades') }}</eamx-card-title>
-          <eamx-card-subtitle>{{ t('trades-subtitle') }}</eamx-card-subtitle>
-        </eamx-card-header>
-        <eamx-card-content>
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>{{ t('trades') }}</vx-card-title>
+          <vx-card-subtitle>{{ t('trades-subtitle') }}</vx-card-subtitle>
+        </vx-card-header>
+        <vx-card-content>
           @if (tradesQuery.error(); as error) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error.message }}
-            </eamx-notification-box>
+            </vx-notification-box>
           } @else if (tradesQuery.isLoading()) {
             <div class="flex flex-col gap-2">
-              <eamx-skeleton height="2.5rem" width="100%" />
-              <eamx-skeleton height="2.5rem" width="100%" />
+              <vx-skeleton height="2.5rem" width="100%" />
+              <vx-skeleton height="2.5rem" width="100%" />
             </div>
           } @else {
             <trade-list [trades]="trades()" (delete)="remove($event)" />
           }
-        </eamx-card-content>
-      </eamx-card>
+        </vx-card-content>
+      </vx-card>
     </ng-container>
   `,
 })

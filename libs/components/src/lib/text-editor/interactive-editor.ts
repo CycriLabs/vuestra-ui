@@ -5,7 +5,7 @@ import { EditorView } from './editor-view';
 import { TextEditor } from './text-editor';
 
 @Component({
-  selector: 'eamx-interactive-editor',
+  selector: 'vx-interactive-editor',
   imports: [FormField, Button, EditorView, TextEditor],
   template: `
     @if (isEditing()) {
@@ -14,23 +14,23 @@ import { TextEditor } from './text-editor';
         (keydown.escape)="onCancel()"
         (submit)="onSave($event)"
       >
-        <eamx-text-editor [formField]="form.content" [height]="height()" />
-        <span class="eamx-text-muted-xs">Press Ctrl + Enter for saving</span>
+        <vx-text-editor [formField]="form.content" [height]="height()" />
+        <span class="vx-text-muted-xs">Press Ctrl + Enter for saving</span>
 
         <div class="flex justify-end gap-3">
           <button
-            eamx-button
             type="button"
             variant="outline"
+            vx-button
             (click)="onCancel()"
           >
             Cancel
           </button>
-          <button eamx-button type="submit">Save</button>
+          <button type="submit" vx-button>Save</button>
         </div>
       </form>
     } @else {
-      <eamx-editor-view
+      <vx-editor-view
         class="cursor-pointer"
         [content]="content()"
         [height]="height()"

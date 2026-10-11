@@ -99,20 +99,20 @@ export type TagVariant =
  * nested in a link or button.
  *
  * @example
- * <a eamx-tag routerLink="/notes/tag/idea">#idea</a>
- * <eamx-tag variant="success">Active</eamx-tag>
- * <eamx-tag removable (removed)="remove(tag)">#{{ tag }}</eamx-tag>
+ * <a vx-tag routerLink="/notes/tag/idea">#idea</a>
+ * <vx-tag variant="success">Active</vx-tag>
+ * <vx-tag removable (removed)="remove(tag)">#{{ tag }}</vx-tag>
  */
 @Component({
-  selector: 'eamx-tag, a[eamx-tag], button[eamx-tag]',
+  selector: 'vx-tag, a[vx-tag], button[vx-tag]',
   imports: [Icon],
   template: `
     @if (prependIcon()) {
-      <eamx-icon size="xs">{{ prependIcon() }}</eamx-icon>
+      <vx-icon size="xs">{{ prependIcon() }}</vx-icon>
     }
     <ng-content />
     @if (appendIcon()) {
-      <eamx-icon size="xs">{{ appendIcon() }}</eamx-icon>
+      <vx-icon size="xs">{{ appendIcon() }}</vx-icon>
     }
     @if (removable()) {
       <button
@@ -121,7 +121,7 @@ export type TagVariant =
         [attr.aria-label]="removeLabel()"
         (click)="onRemove($event)"
       >
-        <eamx-icon size="xs">close</eamx-icon>
+        <vx-icon size="xs">close</vx-icon>
       </button>
     }
   `,

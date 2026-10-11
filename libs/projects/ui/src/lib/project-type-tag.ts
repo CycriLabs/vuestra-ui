@@ -6,7 +6,7 @@ import { ProjectType, ProjectTypeMapping } from '@eam-js/projects/api';
 @Component({
   selector: 'project-type-tag',
   imports: [Tag],
-  template: `<eamx-tag variant="primary">{{ label() }}</eamx-tag>`,
+  template: `<vx-tag variant="primary">{{ label() }}</vx-tag>`,
 })
 export class ProjectTypeTag {
   readonly type = input.required<ProjectType>();

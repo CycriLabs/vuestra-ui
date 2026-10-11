@@ -10,14 +10,14 @@ import { DemoComponents } from '../../../../components/demo-components';
     <demo-container>
       <demo-title>Tooltip Directive</demo-title>
       <demo-description>
-        The <code>eamxTooltip</code> directive shows a short label when the host
+        The <code>vxTooltip</code> directive shows a short label when the host
         element is hovered or focused via keyboard. It flips to the opposite
         side if there is not enough space and can be dismissed with
         <kbd>Esc</kbd>.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
-        <button eamxButton eamxTooltip="Add to library" variant="outline">
+        <button variant="outline" vxButton vxTooltip="Add to library">
           Hover me
         </button>
       </demo-section>
@@ -25,34 +25,34 @@ import { DemoComponents } from '../../../../components/demo-components';
       <demo-section id="sides" title="Sides">
         <div class="flex flex-wrap gap-2">
           <button
-            eamxButton
-            eamxTooltip="Tooltip on top"
-            eamxTooltipSide="top"
             variant="outline"
+            vxButton
+            vxTooltip="Tooltip on top"
+            vxTooltipSide="top"
           >
             Top
           </button>
           <button
-            eamxButton
-            eamxTooltip="Tooltip on the right"
-            eamxTooltipSide="right"
             variant="outline"
+            vxButton
+            vxTooltip="Tooltip on the right"
+            vxTooltipSide="right"
           >
             Right
           </button>
           <button
-            eamxButton
-            eamxTooltip="Tooltip on the bottom"
-            eamxTooltipSide="bottom"
             variant="outline"
+            vxButton
+            vxTooltip="Tooltip on the bottom"
+            vxTooltipSide="bottom"
           >
             Bottom
           </button>
           <button
-            eamxButton
-            eamxTooltip="Tooltip on the left"
-            eamxTooltipSide="left"
             variant="outline"
+            vxButton
+            vxTooltip="Tooltip on the left"
+            vxTooltipSide="left"
           >
             Left
           </button>
@@ -62,22 +62,22 @@ import { DemoComponents } from '../../../../components/demo-components';
       <demo-section id="icon-button" title="Icon Button">
         <button
           aria-label="Delete"
-          eamxButton
-          eamxTooltip="Delete"
           size="icon"
           variant="outline"
+          vxButton
+          vxTooltip="Delete"
         >
-          <eamx-icon>delete</eamx-icon>
+          <vx-icon>delete</vx-icon>
         </button>
       </demo-section>
 
       <demo-section id="delays" title="Delays">
         <button
-          eamxButton
-          eamxTooltip="Shown after 1s, hidden after 500ms"
           variant="outline"
-          [eamxTooltipHideDelay]="500"
-          [eamxTooltipShowDelay]="1000"
+          vxButton
+          vxTooltip="Shown after 1s, hidden after 500ms"
+          [vxTooltipHideDelay]="500"
+          [vxTooltipShowDelay]="1000"
         >
           Slow tooltip
         </button>
@@ -85,10 +85,10 @@ import { DemoComponents } from '../../../../components/demo-components';
 
       <demo-section id="template" title="Template Content">
         <button
-          eamxButton
-          eamxTooltipContext="Ctrl + S"
           variant="outline"
-          [eamxTooltip]="shortcutTooltip"
+          vxButton
+          vxTooltipContext="Ctrl + S"
+          [vxTooltip]="shortcutTooltip"
         >
           Save
         </button>
@@ -106,18 +106,18 @@ import { DemoComponents } from '../../../../components/demo-components';
       <demo-section id="disabled" title="Disabled & Programmatic">
         <div class="flex flex-wrap gap-2">
           <button
-            #tooltip="eamxTooltip"
-            eamxButton
-            eamxTooltip="Toggled programmatically"
+            #tooltip="vxTooltip"
             variant="outline"
-            [eamxTooltipDisabled]="disabled()"
+            vxButton
+            vxTooltip="Toggled programmatically"
+            [vxTooltipDisabled]="disabled()"
           >
             Target
           </button>
-          <button eamxButton variant="secondary" (click)="tooltip.toggle()">
+          <button variant="secondary" vxButton (click)="tooltip.toggle()">
             Toggle
           </button>
-          <button eamxButton variant="secondary" (click)="toggleDisabled()">
+          <button variant="secondary" vxButton (click)="toggleDisabled()">
             {{ disabled() ? 'Enable' : 'Disable' }}
           </button>
         </div>
@@ -126,35 +126,34 @@ import { DemoComponents } from '../../../../components/demo-components';
       <api-docs>
         <ul>
           <li>
-            <code>eamxTooltip</code>: string | TemplateRef - Content of the
+            <code>vxTooltip</code>: string | TemplateRef - Content of the
             tooltip. Empty values disable the tooltip.
           </li>
           <li>
-            <code>eamxTooltipSide</code>: 'top' | 'right' | 'bottom' | 'left' -
+            <code>vxTooltipSide</code>: 'top' | 'right' | 'bottom' | 'left' -
             Preferred side (default 'top')
           </li>
           <li>
-            <code>eamxTooltipShowDelay</code> /
-            <code>eamxTooltipHideDelay</code>: number - Delays in ms (default
-            200 / 0)
+            <code>vxTooltipShowDelay</code> / <code>vxTooltipHideDelay</code>:
+            number - Delays in ms (default 200 / 0)
           </li>
           <li>
-            <code>eamxTooltipOffset</code>: number - Distance to the trigger in
-            px (default 8)
+            <code>vxTooltipOffset</code>: number - Distance to the trigger in px
+            (default 8)
           </li>
           <li>
-            <code>eamxTooltipDisabled</code>: boolean - Disables the tooltip
+            <code>vxTooltipDisabled</code>: boolean - Disables the tooltip
           </li>
           <li>
-            <code>eamxTooltipPanelClass</code>: ClassValue - Additional classes
+            <code>vxTooltipPanelClass</code>: ClassValue - Additional classes
             for the tooltip panel
           </li>
           <li>
-            <code>eamxTooltipContext</code>: unknown - Passed as
+            <code>vxTooltipContext</code>: unknown - Passed as
             <code>$implicit</code> to template content
           </li>
           <li>
-            <code>exportAs="eamxTooltip"</code> - <code>show()</code>,
+            <code>exportAs="vxTooltip"</code> - <code>show()</code>,
             <code>hide()</code>, <code>toggle()</code>, <code>isOpen()</code>
           </li>
           <li>

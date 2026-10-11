@@ -24,11 +24,11 @@ const ALL_TOOLS: InkTool[] = [
  * Like {@link InfiniteCanvas}, the host owns the document and its undo history.
  */
 @Component({
-  selector: 'canvas-editor',
+  selector: 'vx-canvas-editor',
   imports: [InfiniteCanvas, InkToolbar],
   template: `
     <div class="relative h-full w-full">
-      <infinite-canvas
+      <vx-infinite-canvas
         class="absolute inset-0"
         [body]="body()"
         [linkIcon]="linkIcon()"
@@ -45,7 +45,7 @@ const ALL_TOOLS: InkTool[] = [
         <div
           class="bg-background/95 absolute top-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 rounded-lg border p-1 shadow-sm backdrop-blur"
         >
-          <ink-toolbar
+          <vx-ink-toolbar
             [canRedo]="canRedo()"
             [canUndo]="canUndo()"
             [shortcuts]="shortcuts()"

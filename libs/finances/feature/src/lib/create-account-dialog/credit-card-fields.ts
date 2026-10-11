@@ -10,65 +10,65 @@ import { CreditCardModel } from './account-details-model';
   imports: [FormField, FormFieldImports, Input, TranslocoDirective],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-accounts'">
-      <eamx-form-field>
-        <label eamxLabel for="cc-available-credit">
+      <vx-form-field>
+        <label for="cc-available-credit" vxLabel>
           {{ t('available-credit') }}
         </label>
         <input
-          eamxInput
           id="cc-available-credit"
           step=".01"
           type="number"
+          vxInput
           [formField]="fields().availableCredit"
         />
-      </eamx-form-field>
+      </vx-form-field>
 
-      <eamx-form-field>
-        <label eamxLabel for="cc-minimum-payment">
+      <vx-form-field>
+        <label for="cc-minimum-payment" vxLabel>
           {{ t('minimum-payment') }}
         </label>
         <input
-          eamxInput
           id="cc-minimum-payment"
           step=".01"
           type="number"
+          vxInput
           [formField]="fields().minimumPayment"
         />
-      </eamx-form-field>
+      </vx-form-field>
 
-      <eamx-form-field>
-        <label eamxLabel for="cc-apr">{{ t('apr') }} (%)</label>
+      <vx-form-field>
+        <label for="cc-apr" vxLabel>{{ t('apr') }} (%)</label>
         <input
-          eamxInput
           id="cc-apr"
           step=".01"
           type="number"
+          vxInput
           [formField]="fields().apr"
         />
-      </eamx-form-field>
+      </vx-form-field>
 
-      <eamx-form-field>
-        <label eamxLabel for="cc-annual-fee">{{ t('annual-fee') }}</label>
+      <vx-form-field>
+        <label for="cc-annual-fee" vxLabel>{{ t('annual-fee') }}</label>
         <input
-          eamxInput
           id="cc-annual-fee"
           step=".01"
           type="number"
+          vxInput
           [formField]="fields().annualFee"
         />
-      </eamx-form-field>
+      </vx-form-field>
 
-      <eamx-form-field>
-        <label eamxLabel for="cc-expiration">
+      <vx-form-field>
+        <label for="cc-expiration" vxLabel>
           {{ t('expiration-date') }}
         </label>
         <input
-          eamxInput
           id="cc-expiration"
           type="month"
+          vxInput
           [formField]="fields().expirationMonth"
         />
-      </eamx-form-field>
+      </vx-form-field>
     </ng-container>
   `,
   host: { class: 'grid grid-cols-2 gap-x-3 gap-y-2' },

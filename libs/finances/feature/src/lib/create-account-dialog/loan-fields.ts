@@ -12,57 +12,57 @@ import { LoanModel } from './account-details-model';
   imports: [FormField, FormFieldImports, Input, Select, TranslocoDirective],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <eamx-form-field>
-        <label eamxLabel for="loan-initial-balance">
+      <vx-form-field>
+        <label for="loan-initial-balance" vxLabel>
           {{ t('sec-accounts.loan-amount') }}
         </label>
         <input
-          eamxInput
           id="loan-initial-balance"
           step=".01"
           type="number"
+          vxInput
           [formField]="fields().initialBalance"
         />
-      </eamx-form-field>
+      </vx-form-field>
 
-      <eamx-form-field>
-        <label eamxLabel for="loan-term">
+      <vx-form-field>
+        <label for="loan-term" vxLabel>
           {{ t('sec-accounts.term-in-months') }}
         </label>
         <input
-          eamxInput
           id="loan-term"
           step="1"
           type="number"
+          vxInput
           [formField]="fields().termMonths"
         />
-      </eamx-form-field>
+      </vx-form-field>
 
-      <eamx-form-field>
-        <label eamxLabel for="loan-interest-rate">
+      <vx-form-field>
+        <label for="loan-interest-rate" vxLabel>
           {{ t('sec-accounts.interest-rate') }} (%)
         </label>
         <input
-          eamxInput
           id="loan-interest-rate"
           step=".01"
           type="number"
+          vxInput
           [formField]="fields().interestRate"
         />
-      </eamx-form-field>
+      </vx-form-field>
 
-      <eamx-form-field>
-        <label eamxLabel for="loan-rate-type">
+      <vx-form-field>
+        <label for="loan-rate-type" vxLabel>
           {{ t('sec-accounts.rate-type') }}
         </label>
-        <eamx-select
+        <vx-select
           bindValue="value"
           id="loan-rate-type"
           [formField]="fields().rateType"
           [items]="rateTypes"
           [searchable]="false"
         />
-      </eamx-form-field>
+      </vx-form-field>
     </ng-container>
   `,
   host: { class: 'grid grid-cols-2 gap-x-3 gap-y-2' },

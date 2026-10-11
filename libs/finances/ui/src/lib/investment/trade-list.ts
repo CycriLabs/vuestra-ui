@@ -32,14 +32,14 @@ const TYPE_ICONS: Record<TradeType, string> = {
     <ul *transloco="let t; prefix: 'finances.sec-investments'" class="divide-y">
       @for (entry of entries(); track entry.trade.id) {
         <li class="flex items-center gap-3 py-2.5">
-          <eamx-icon class="text-on-muted">{{ entry.icon }}</eamx-icon>
+          <vx-icon class="text-on-muted">{{ entry.icon }}</vx-icon>
 
           <div class="flex min-w-0 grow flex-col">
-            <span class="eamx-text-sm flex items-center gap-2">
+            <span class="vx-text-sm flex items-center gap-2">
               <span class="font-medium">{{ entry.trade.ticker }}</span>
-              <eamx-tag>{{ t('types.' + entry.trade.type) }}</eamx-tag>
+              <vx-tag>{{ t('types.' + entry.trade.type) }}</vx-tag>
             </span>
-            <span class="eamx-text-muted-xs truncate">
+            <span class="vx-text-muted-xs truncate">
               {{ entry.trade.date | translocoDate: { dateStyle: 'medium' } }} ·
               @if (entry.trade.type === 'DIVIDEND') {
                 {{
@@ -82,7 +82,7 @@ const TYPE_ICONS: Record<TradeType, string> = {
           </div>
 
           <span
-            class="eamx-text-sm shrink-0 font-medium tabular-nums"
+            class="vx-text-sm shrink-0 font-medium tabular-nums"
             [class.text-error]="entry.trade.amount < 0"
             [class.text-success]="entry.trade.amount > 0"
           >
@@ -93,17 +93,17 @@ const TYPE_ICONS: Record<TradeType, string> = {
           </span>
 
           <button
-            eamx-button
             size="icon-s"
             variant="none"
+            vx-button
             [attr.aria-label]="t('delete-trade')"
             (click)="delete.emit(entry.trade)"
           >
-            <eamx-icon>delete</eamx-icon>
+            <vx-icon>delete</vx-icon>
           </button>
         </li>
       } @empty {
-        <li class="eamx-text-muted-xs py-4 text-center">
+        <li class="vx-text-muted-xs py-4 text-center">
           {{ t('no-trades') }}
         </li>
       }

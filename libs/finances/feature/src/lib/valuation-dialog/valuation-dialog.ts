@@ -62,7 +62,7 @@ const DATE_FORMAT = 'yyyy-MM-dd';
       *transloco="let t; prefix: 'finances.sec-valuations'"
       [formRoot]="form"
     >
-      <div eamx-dialog-title [icon]="entity ? 'edit' : 'sell'">
+      <div vx-dialog-title [icon]="entity ? 'edit' : 'sell'">
         {{
           t(entity ? 'update-title' : 'create-title', {
             name: data.account.name,
@@ -70,84 +70,84 @@ const DATE_FORMAT = 'yyyy-MM-dd';
         }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error() }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
           <div class="grid grid-cols-2 gap-x-3 gap-y-2">
-            <eamx-form-field>
-              <label eamxLabel for="valuation-amount">
+            <vx-form-field>
+              <label for="valuation-amount" vxLabel>
                 {{ t('amount') }} ({{ data.account.currency }})
               </label>
               <input
-                eamxInput
                 id="valuation-amount"
                 step=".01"
                 type="number"
+                vxInput
                 [formField]="form.amount"
               />
-              <eamx-hint>
+              <vx-hint>
                 {{ t(liability() ? 'amount-hint-liability' : 'amount-hint') }}
-              </eamx-hint>
-            </eamx-form-field>
+              </vx-hint>
+            </vx-form-field>
 
-            <eamx-form-field>
-              <label eamxLabel for="valuation-date">{{ t('date') }}</label>
+            <vx-form-field>
+              <label for="valuation-date" vxLabel>{{ t('date') }}</label>
               <input
-                eamxInput
                 id="valuation-date"
+                vxInput
                 [formField]="form.date"
                 [matDatepicker]="datepicker"
               />
               <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
               <mat-datepicker #datepicker />
-            </eamx-form-field>
+            </vx-form-field>
           </div>
 
-          <eamx-form-field>
-            <label eamxLabel for="valuation-name">{{ t('name') }}</label>
+          <vx-form-field>
+            <label for="valuation-name" vxLabel>{{ t('name') }}</label>
             <input
-              eamxInput
               id="valuation-name"
               type="text"
+              vxInput
               [formField]="form.name"
               [placeholder]="t('name-placeholder')"
             />
-          </eamx-form-field>
+          </vx-form-field>
 
-          <eamx-form-field>
-            <label eamxLabel for="valuation-notes">{{ t('notes') }}</label>
+          <vx-form-field>
+            <label for="valuation-notes" vxLabel>{{ t('notes') }}</label>
             <textarea
-              eamxTextarea
               id="valuation-notes"
               rows="2"
+              vxTextarea
               [formField]="form.notes"
             ></textarea>
-          </eamx-form-field>
+          </vx-form-field>
         </div>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
-          eamx-button
           type="button"
           variant="outline"
+          vx-button
           [disabled]="form().submitting()"
           (click)="dialogRef.close(false)"
         >
           {{ t('cancel') }}
         </button>
         <button
-          eamx-button
           type="submit"
+          vx-button
           [disabled]="form().submitting()"
           [loading]="form().submitting()"
         >
-          <eamx-icon>check</eamx-icon>
+          <vx-icon>check</vx-icon>
           {{ t('save') }}
         </button>
       </div>

@@ -6,25 +6,25 @@ import { BreadcrumbComponent } from '../breadcrumb';
 import { HeadingModule } from '../heading';
 
 @Component({
-  selector: 'eamx-feature-shell-container',
+  selector: 'vx-feature-shell-container',
   imports: [RouterOutlet, TranslocoPipe, BreadcrumbComponent, HeadingModule],
   template: `
-    <eamx-heading>
-      <eamx-heading-title [attr.id]="titleId()">
+    <vx-heading>
+      <vx-heading-title [attr.id]="titleId()">
         @if (!titleId()) {
           {{ title() || fallbackTitle() | transloco }}
         }
-      </eamx-heading-title>
-      <eamx-breadcrumb />
+      </vx-heading-title>
+      <vx-breadcrumb />
 
       @if (actionsId()) {
-        <eamx-heading-actions [attr.id]="actionsId()" />
+        <vx-heading-actions [attr.id]="actionsId()" />
       } @else {
-        <eamx-heading-actions>
+        <vx-heading-actions>
           <ng-content select="[slot=actions]" />
-        </eamx-heading-actions>
+        </vx-heading-actions>
       }
-    </eamx-heading>
+    </vx-heading>
 
     <div
       class="layout-wrapper overflow-auto"

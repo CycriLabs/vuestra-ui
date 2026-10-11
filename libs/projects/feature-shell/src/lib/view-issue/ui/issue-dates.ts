@@ -25,39 +25,39 @@ import { MilestonePicker } from '@eam-js/projects/shared';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <eamx-card>
-        <eamx-card-header>
-          <eamx-card-title>{{ t('dates') }}</eamx-card-title>
-        </eamx-card-header>
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>{{ t('dates') }}</vx-card-title>
+        </vx-card-header>
 
-        <eamx-card-content>
-          <eamx-attribute-list>
-            <eamx-attribute [key]="t('created')">
-              <eamx-date-time [date]="issue().created" />
-            </eamx-attribute>
-            <eamx-attribute [key]="t('updated')">
-              <eamx-date-time [date]="issue().updated" />
-            </eamx-attribute>
-            <eamx-attribute [key]="t('startDate')">
-              <eamx-interactive-datepicker
+        <vx-card-content>
+          <vx-attribute-list>
+            <vx-attribute [key]="t('created')">
+              <vx-date-time [date]="issue().created" />
+            </vx-attribute>
+            <vx-attribute [key]="t('updated')">
+              <vx-date-time [date]="issue().updated" />
+            </vx-attribute>
+            <vx-attribute [key]="t('startDate')">
+              <vx-interactive-datepicker
                 [date]="issue().startDate"
                 (dateChange)="onStartDateChange($event)"
               />
-            </eamx-attribute>
-            <eamx-attribute [key]="t('dueDate')">
-              <eamx-interactive-datepicker
+            </vx-attribute>
+            <vx-attribute [key]="t('dueDate')">
+              <vx-interactive-datepicker
                 [date]="issue().dueDate"
                 (dateChange)="onDueDateChange($event)"
               />
-            </eamx-attribute>
-            <eamx-attribute [key]="t('estimation')">
-              <eamx-interactive-input
+            </vx-attribute>
+            <vx-attribute [key]="t('estimation')">
+              <vx-interactive-input
                 type="number"
                 [value]="issue().estimation"
                 (valueChange)="onEstimationUpdate($event)"
               />
-            </eamx-attribute>
-            <eamx-attribute [key]="t('milestone')">
+            </vx-attribute>
+            <vx-attribute [key]="t('milestone')">
               <milestone-picker
                 [emptyLabel]="t('noMilestone')"
                 [milestone]="issue().milestone"
@@ -65,10 +65,10 @@ import { MilestonePicker } from '@eam-js/projects/shared';
                 [projectSlug]="issue().project.slug"
                 (selected)="onMilestoneUpdate($event)"
               />
-            </eamx-attribute>
-          </eamx-attribute-list>
-        </eamx-card-content>
-      </eamx-card>
+            </vx-attribute>
+          </vx-attribute-list>
+        </vx-card-content>
+      </vx-card>
     </ng-container>
   `,
 })

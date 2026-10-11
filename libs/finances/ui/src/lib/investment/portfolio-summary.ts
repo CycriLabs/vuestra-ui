@@ -13,7 +13,7 @@ import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
       class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6"
     >
       <div class="flex flex-col">
-        <dt class="eamx-text-muted-xs">{{ t('total-value') }}</dt>
+        <dt class="vx-text-muted-xs">{{ t('total-value') }}</dt>
         <dd class="text-xl font-semibold tabular-nums">
           {{
             portfolio().totalValue
@@ -22,7 +22,7 @@ import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
         </dd>
       </div>
       <div class="flex flex-col">
-        <dt class="eamx-text-muted-xs">{{ t('holdings-value') }}</dt>
+        <dt class="vx-text-muted-xs">{{ t('holdings-value') }}</dt>
         <dd class="text-lg tabular-nums">
           {{
             portfolio().holdingsValue
@@ -31,7 +31,7 @@ import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
         </dd>
       </div>
       <div class="flex flex-col">
-        <dt class="eamx-text-muted-xs">{{ t('cash-balance') }}</dt>
+        <dt class="vx-text-muted-xs">{{ t('cash-balance') }}</dt>
         <dd class="text-lg tabular-nums">
           {{
             portfolio().cashBalance
@@ -40,7 +40,7 @@ import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
         </dd>
       </div>
       <div class="flex flex-col">
-        <dt class="eamx-text-muted-xs">{{ t('unrealized-gain') }}</dt>
+        <dt class="vx-text-muted-xs">{{ t('unrealized-gain') }}</dt>
         <dd
           class="text-lg tabular-nums"
           [class.text-error]="portfolio().unrealizedGain < 0"
@@ -62,7 +62,7 @@ import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
         </dd>
       </div>
       <div class="flex flex-col">
-        <dt class="eamx-text-muted-xs">{{ t('realized-gain') }}</dt>
+        <dt class="vx-text-muted-xs">{{ t('realized-gain') }}</dt>
         <dd
           class="text-lg tabular-nums"
           [class.text-error]="portfolio().realizedGain < 0"
@@ -75,7 +75,7 @@ import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
         </dd>
       </div>
       <div class="flex flex-col">
-        <dt class="eamx-text-muted-xs">{{ t('dividend-income') }}</dt>
+        <dt class="vx-text-muted-xs">{{ t('dividend-income') }}</dt>
         <dd class="text-lg tabular-nums">
           {{
             portfolio().dividendIncome

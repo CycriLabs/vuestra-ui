@@ -40,7 +40,7 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
     TranslocoDirective,
   ],
   template: `
-    <eamx-collection-select
+    <vx-collection-select
       *transloco="let t; prefix: 'finances'"
       bindLabel="name"
       filterProperty="name"
@@ -50,13 +50,13 @@ const UNCATEGORIZED_CATEGORY: CategoryDto = {
       [placeholder]="t('sec-transaction-dialog.category')"
       (selectedItems)="onSelectedItems($event)"
     >
-      <ng-template eamxSelectLabel let-item>
+      <ng-template let-item vxSelectLabel>
         <transaction-category [category]="item" />
       </ng-template>
-      <ng-template eamxSelectOption let-item>
+      <ng-template let-item vxSelectOption>
         <transaction-category [category]="item" />
       </ng-template>
-    </eamx-collection-select>
+    </vx-collection-select>
   `,
 })
 export class TransactionCategorySelector implements FormValueControl<

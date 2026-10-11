@@ -36,7 +36,7 @@ const MIN_HEIGHT = 80;
       [class.notes-ink-active]="drawing()"
       [style.height.px]="block().height * scale()"
     >
-      <ink-surface
+      <vx-ink-surface
         [scale]="scale()"
         [strokes]="block().strokes"
         [tool]="tool()"
@@ -58,7 +58,7 @@ const MIN_HEIGHT = 80;
     .notes-ink-paper {
       background-image: radial-gradient(
         circle,
-        color-mix(in srgb, var(--eamx-on-muted) 22%, transparent) 1px,
+        color-mix(in srgb, var(--vx-on-muted) 22%, transparent) 1px,
         transparent 1.2px
       );
       background-size: 24px 24px;
@@ -67,7 +67,7 @@ const MIN_HEIGHT = 80;
     }
     :host(:hover) .notes-ink-paper,
     .notes-ink-active {
-      outline-color: var(--eamx-border);
+      outline-color: var(--vx-border);
     }
     .notes-ink-resize {
       position: absolute;
@@ -77,7 +77,7 @@ const MIN_HEIGHT = 80;
       height: 10px;
       transform: translateX(-50%);
       border-radius: 999px;
-      background: var(--eamx-border);
+      background: var(--vx-border);
       cursor: ns-resize;
       opacity: 0;
       touch-action: none;

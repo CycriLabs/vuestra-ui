@@ -24,8 +24,8 @@ describe('Divider', () => {
     const divider = compiled.querySelector('hr');
 
     expect(divider).toBeTruthy();
-    expect(divider?.classList.contains('eamx-divider')).toBe(true);
-    expect(divider?.classList.contains('eamx-divider--vertical')).toBe(false);
+    expect(divider?.classList.contains('vx-divider')).toBe(true);
+    expect(divider?.classList.contains('vx-divider--vertical')).toBe(false);
   });
 
   it('should render vertical divider when vertical prop is true', () => {
@@ -35,7 +35,7 @@ describe('Divider', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const divider = compiled.querySelector('hr');
 
-    expect(divider?.classList.contains('eamx-divider--vertical')).toBe(true);
+    expect(divider?.classList.contains('vx-divider--vertical')).toBe(true);
   });
 
   it('should render inset divider when inset prop is true', () => {
@@ -45,7 +45,7 @@ describe('Divider', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const divider = compiled.querySelector('hr');
 
-    expect(divider?.classList.contains('eamx-divider--inset')).toBe(true);
+    expect(divider?.classList.contains('vx-divider--inset')).toBe(true);
   });
 
   it('should apply color style', () => {
@@ -107,7 +107,7 @@ describe('Divider', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const divider = compiled.querySelector('hr') as HTMLElement;
 
-    expect(divider.style.getPropertyValue('--eamx-border-opacity')).toBe('0.5');
+    expect(divider.style.getPropertyValue('--vx-border-opacity')).toBe('0.5');
   });
 
   it('should set correct aria-orientation for horizontal divider', () => {

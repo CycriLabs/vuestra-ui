@@ -82,7 +82,7 @@ const VIEWPORT_DEBOUNCE = 300;
  * emitted via `change`, pan/zoom via `viewportChange`.
  */
 @Component({
-  selector: 'infinite-canvas',
+  selector: 'vx-infinite-canvas',
   imports: [
     TranslocoDirective,
     InkSurface,
@@ -146,7 +146,7 @@ export class InfiniteCanvas implements CanvasPointerHost {
   private viewportTimer: ReturnType<typeof setTimeout> | undefined;
 
   protected readonly gridImage =
-    'radial-gradient(circle, var(--eamx-border) 1px, transparent 1.5px)';
+    'radial-gradient(circle, var(--vx-border) 1px, transparent 1.5px)';
   protected readonly gridSize = computed(() => {
     let size = GRID * this.viewport().zoom;
     while (size < 12) {

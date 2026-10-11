@@ -41,7 +41,7 @@ import { EditBudgetDialog, EditBudgetDialogData } from './edit-budget-dialog';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-budgets'">
-      <eamx-heading-actions-portal id="finances-shell-actions__portal">
+      <vx-heading-actions-portal id="finances-shell-actions__portal">
         <budget-time-navigator
           [date]="budgetDate()"
           [hasNext]="!!budget()?.nextMonth"
@@ -51,45 +51,45 @@ import { EditBudgetDialog, EditBudgetDialogData } from './edit-budget-dialog';
           [todayLabel]="t('today')"
           (dateChanged)="onDateChanged($event)"
         />
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       @if (error()) {
-        <eamx-notification-box class="mb-4" type="error">
+        <vx-notification-box class="mb-4" type="error">
           {{ error() }}
-        </eamx-notification-box>
+        </vx-notification-box>
       }
 
       <div class="grid items-start gap-4 lg:grid-cols-[20rem_1fr]">
-        <eamx-card>
-          <eamx-card-header>
-            <eamx-card-title>{{ t('overview') }}</eamx-card-title>
-            <eamx-card-subtitle>
+        <vx-card>
+          <vx-card-header>
+            <vx-card-title>{{ t('overview') }}</vx-card-title>
+            <vx-card-subtitle>
               {{
                 budgetDate() | translocoDate: { month: 'long', year: 'numeric' }
               }}
-            </eamx-card-subtitle>
-          </eamx-card-header>
-          <eamx-card-content>
+            </vx-card-subtitle>
+          </vx-card-header>
+          <vx-card-content>
             @if (budget(); as budget) {
               <budget-summary [budget]="budget" (edit)="onEditBudget()" />
             } @else if (loading()) {
               <div class="flex flex-col items-center gap-4">
-                <eamx-skeleton size="12rem" type="circle" />
-                <eamx-skeleton height="2rem" width="100%" />
-                <eamx-skeleton height="2rem" width="100%" />
+                <vx-skeleton size="12rem" type="circle" />
+                <vx-skeleton height="2rem" width="100%" />
+                <vx-skeleton height="2rem" width="100%" />
               </div>
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
 
-        <eamx-card>
-          <eamx-card-header>
-            <eamx-card-title>{{ t('categories') }}</eamx-card-title>
-            <eamx-card-subtitle>
+        <vx-card>
+          <vx-card-header>
+            <vx-card-title>{{ t('categories') }}</vx-card-title>
+            <vx-card-subtitle>
               {{ t('categories-subtitle') }}
-            </eamx-card-subtitle>
-          </eamx-card-header>
-          <eamx-card-content>
+            </vx-card-subtitle>
+          </vx-card-header>
+          <vx-card-content>
             @if (budget(); as budget) {
               @if (budget.categories.length) {
                 <div class="divide-y">
@@ -106,34 +106,34 @@ import { EditBudgetDialog, EditBudgetDialogData } from './edit-budget-dialog';
                   }
                 </div>
               } @else {
-                <eamx-empty-state
+                <vx-empty-state
                   [text]="t('no-categories-text')"
                   [title]="t('no-categories-title')"
                 >
                   <div class="flex gap-2" slot="actions">
                     <button
-                      eamx-button
                       variant="secondary"
+                      vx-button
                       (click)="onInitializeDefaultCategories()"
                     >
                       {{ t('use-default-categories') }}
                     </button>
-                    <button eamx-button (click)="onAddCategory()">
-                      <eamx-icon>add</eamx-icon>
+                    <button vx-button (click)="onAddCategory()">
+                      <vx-icon>add</vx-icon>
                       {{ t('new-category') }}
                     </button>
                   </div>
-                </eamx-empty-state>
+                </vx-empty-state>
               }
             } @else if (loading()) {
               <div class="flex flex-col gap-4">
                 @for (row of [1, 2, 3, 4]; track row) {
-                  <eamx-skeleton height="3rem" width="100%" />
+                  <vx-skeleton height="3rem" width="100%" />
                 }
               </div>
             }
-          </eamx-card-content>
-        </eamx-card>
+          </vx-card-content>
+        </vx-card>
       </div>
     </ng-container>
   `,

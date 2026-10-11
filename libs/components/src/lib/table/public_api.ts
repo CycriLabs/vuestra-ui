@@ -22,7 +22,7 @@ export { DataTable } from './data-table';
 export { SelectionModel, type RowIdFn } from './selection-model';
 export {
   Cell,
-  EAMX_TABLE,
+  VX_TABLE,
   FooterCell,
   FooterRow,
   HeaderCell,

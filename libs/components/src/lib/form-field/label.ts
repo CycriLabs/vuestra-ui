@@ -1,14 +1,14 @@
 import { Directive, ElementRef, inject } from '@angular/core';
 
 /**
- * The label for a `eamx-form-field`.
+ * The label for a `vx-form-field`.
  *
  * Native `<label for>` only activates labelable elements (inputs, buttons, …).
- * For custom controls like `eamx-select`, whose `id` sits on a non-labelable
+ * For custom controls like `vx-select`, whose `id` sits on a non-labelable
  * element, a click on the label is forwarded as focus and click to the control.
  */
 @Directive({
-  selector: '[eamx-label],[eamxLabel]',
+  selector: '[vx-label],[vxLabel]',
   host: {
     class:
       'group-data-invalid/form-field:text-error text-sm leading-none font-medium select-none',

@@ -36,21 +36,19 @@ const CONDITION_TYPES = Object.keys(CONDITION_OPERATORS) as LeafConditionType[];
     <ng-container *transloco="let t; prefix: 'finances.sec-rules'">
       @if (conditions()().value().length > 1) {
         <span class="sr-only" id="rule-match">{{ t('match') }}</span>
-        <eamx-radio-group
+        <vx-radio-group
           ariaLabelledby="rule-match"
           orientation="horizontal"
           [formField]="match()"
         >
-          <eamx-radio-button value="AND">{{
-            t('match-AND')
-          }}</eamx-radio-button>
-          <eamx-radio-button value="OR">{{ t('match-OR') }}</eamx-radio-button>
-        </eamx-radio-group>
+          <vx-radio-button value="AND">{{ t('match-AND') }}</vx-radio-button>
+          <vx-radio-button value="OR">{{ t('match-OR') }}</vx-radio-button>
+        </vx-radio-group>
       }
 
       @for (condition of conditions(); track condition) {
         <div class="grid grid-cols-[9rem_10rem_1fr_auto] items-start gap-2">
-          <eamx-select
+          <vx-select
             bindLabel="name"
             bindValue="id"
             [ariaLabel]="t('condition-type')"
@@ -60,7 +58,7 @@ const CONDITION_TYPES = Object.keys(CONDITION_OPERATORS) as LeafConditionType[];
             [value]="condition.type().value()"
             (valueChange)="setType($index, $event)"
           />
-          <eamx-select
+          <vx-select
             bindLabel="name"
             bindValue="id"
             [ariaLabel]="t('operator')"
@@ -79,31 +77,31 @@ const CONDITION_TYPES = Object.keys(CONDITION_OPERATORS) as LeafConditionType[];
             <span></span>
           }
           <button
-            eamx-button
             size="icon"
             type="button"
             variant="none"
+            vx-button
             [attr.aria-label]="t('remove-condition')"
             [disabled]="conditions()().value().length === 1"
             (click)="remove($index)"
           >
-            <eamx-icon>close</eamx-icon>
+            <vx-icon>close</vx-icon>
           </button>
         </div>
       }
       @if (amountHint()) {
-        <span class="eamx-text-muted-xs">{{ t('amount-hint') }}</span>
+        <span class="vx-text-muted-xs">{{ t('amount-hint') }}</span>
       }
 
       <button
         class="self-start"
-        eamx-button
         size="sm"
         type="button"
         variant="outline"
+        vx-button
         (click)="add()"
       >
-        <eamx-icon>add</eamx-icon>
+        <vx-icon>add</vx-icon>
         {{ t('add-condition') }}
       </button>
     </ng-container>

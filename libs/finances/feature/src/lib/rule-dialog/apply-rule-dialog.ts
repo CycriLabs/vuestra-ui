@@ -38,26 +38,26 @@ export interface ApplyRuleDialogData {
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-rules'">
-      <div eamx-dialog-title icon="play_arrow">
+      <div icon="play_arrow" vx-dialog-title>
         {{ t('apply-title', { name: data.rule.name }) }}
       </div>
 
-      <div eamx-dialog-content>
+      <div vx-dialog-content>
         <div class="flex flex-col gap-3">
           @if (error(); as error) {
-            <eamx-notification-box type="error">
+            <vx-notification-box type="error">
               {{ error }}
-            </eamx-notification-box>
+            </vx-notification-box>
           }
 
           @if (result(); as result) {
-            <eamx-notification-box type="success">
+            <vx-notification-box type="success">
               {{ t('apply-done', { changed: result.changed }) }}
-            </eamx-notification-box>
+            </vx-notification-box>
           } @else if (preview.isLoading()) {
-            <eamx-skeleton height="20px" width="70%" />
+            <vx-skeleton height="20px" width="70%" />
           } @else if (preview.value(); as preview) {
-            <p class="eamx-text-sm">
+            <p class="vx-text-sm">
               {{
                 t('apply-preview', {
                   matched: preview.matched,
@@ -65,34 +65,34 @@ export interface ApplyRuleDialogData {
                 })
               }}
             </p>
-            <span class="eamx-text-muted-xs">{{ t('apply-hint') }}</span>
+            <span class="vx-text-muted-xs">{{ t('apply-hint') }}</span>
           }
         </div>
       </div>
 
-      <div align="end" eamx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         @if (result()) {
-          <button eamx-button type="button" (click)="dialogRef.close(true)">
+          <button type="button" vx-button (click)="dialogRef.close(true)">
             {{ t('close') }}
           </button>
         } @else {
           <button
-            eamx-button
             type="button"
             variant="outline"
+            vx-button
             [disabled]="loading()"
             (click)="dialogRef.close(false)"
           >
             {{ t('cancel') }}
           </button>
           <button
-            eamx-button
             type="button"
+            vx-button
             [disabled]="loading() || !changes()"
             [loading]="loading()"
             (click)="apply()"
           >
-            <eamx-icon>play_arrow</eamx-icon>
+            <vx-icon>play_arrow</vx-icon>
             {{ t('apply') }}
           </button>
         }

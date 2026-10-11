@@ -33,15 +33,15 @@ import { CreateAccountDialog } from '../../create-account-dialog';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <eamx-heading-actions-portal id="finances-shell-actions__portal">
-        <button eamx-button (click)="addAccount()">
-          <eamx-icon>add</eamx-icon> {{ t('sec-accounts.add-account') }}
+      <vx-heading-actions-portal id="finances-shell-actions__portal">
+        <button vx-button (click)="addAccount()">
+          <vx-icon>add</vx-icon> {{ t('sec-accounts.add-account') }}
         </button>
 
-        <button eamx-button (click)="refresh()">
-          <eamx-icon>refresh</eamx-icon>
+        <button vx-button (click)="refresh()">
+          <vx-icon>refresh</vx-icon>
         </button>
-      </eamx-heading-actions-portal>
+      </vx-heading-actions-portal>
 
       @if (accountsQuery.isLoading()) {
         <div class="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3">
@@ -50,20 +50,20 @@ import { CreateAccountDialog } from '../../create-account-dialog';
           }
         </div>
       } @else if (accountsQuery.isError()) {
-        <eamx-api-error-box [query]="accountsQuery" />
+        <vx-api-error-box [query]="accountsQuery" />
       } @else {
         <div class="flex flex-col gap-6">
           @for (group of groups(); track group.classification) {
             <section class="flex flex-col gap-3">
               <header class="flex items-baseline gap-2">
-                <h2 class="eamx-text-semibold grow">
+                <h2 class="vx-text-semibold grow">
                   {{ t('account-classifications.' + group.classification) }}
-                  <span class="eamx-text-muted-xs">
+                  <span class="vx-text-muted-xs">
                     ({{ group.accounts.length }})
                   </span>
                 </h2>
                 @if (group.currency) {
-                  <span class="eamx-text-semibold tabular-nums">
+                  <span class="vx-text-semibold tabular-nums">
                     {{
                       group.total
                         | translocoCurrency: 'symbol' : {} : group.currency
@@ -80,18 +80,18 @@ import { CreateAccountDialog } from '../../create-account-dialog';
               </div>
             </section>
           } @empty {
-            <eamx-empty-state
+            <vx-empty-state
               icon="wallet"
               [text]="t('sec-settings.no-accounts-description')"
               [title]="t('sec-settings.no-accounts')"
             >
               <div class="flex gap-2" slot="actions">
-                <button eamx-button (click)="addAccount()">
-                  <eamx-icon>add</eamx-icon>
+                <button vx-button (click)="addAccount()">
+                  <vx-icon>add</vx-icon>
                   {{ t('sec-settings.add-account') }}
                 </button>
               </div>
-            </eamx-empty-state>
+            </vx-empty-state>
           }
         </div>
       }

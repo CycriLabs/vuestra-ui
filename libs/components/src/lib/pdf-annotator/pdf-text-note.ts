@@ -19,7 +19,7 @@ import { PdfTextNote } from './pdf-types';
  * to screen by `scale`.
  */
 @Component({
-  selector: 'pdf-text-note',
+  selector: 'vx-pdf-text-note',
   imports: [Icon],
   template: `
     <div
@@ -29,7 +29,7 @@ import { PdfTextNote } from './pdf-types';
       (pointermove)="drag($event)"
       (pointerup)="endDrag($event)"
     >
-      <eamx-icon class="opacity-50" size="xs">drag_indicator</eamx-icon>
+      <vx-icon class="opacity-50" size="xs">drag_indicator</vx-icon>
       <button
         class="flex items-center opacity-50 hover:opacity-100"
         type="button"
@@ -37,7 +37,7 @@ import { PdfTextNote } from './pdf-types';
         (click)="remove.emit()"
         (pointerdown)="$event.stopPropagation()"
       >
-        <eamx-icon size="xs">close</eamx-icon>
+        <vx-icon size="xs">close</vx-icon>
       </button>
     </div>
     <textarea

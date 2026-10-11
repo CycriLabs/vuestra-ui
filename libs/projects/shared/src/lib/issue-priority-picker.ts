@@ -31,7 +31,7 @@ const DEFAULT_TAG_VARIANT: TagVariant = 'default';
         (keydown.enter)="onSelectMode()"
         (keydown.space)="onSelectMode(); $event.preventDefault()"
       >
-        <eamx-tag [variant]="type()">{{ label() }}</eamx-tag>
+        <vx-tag [variant]="type()">{{ label() }}</vx-tag>
       </button>
 
       @if (selectMode()) {
@@ -57,10 +57,10 @@ const DEFAULT_TAG_VARIANT: TagVariant = 'default';
                   onSelect(priorityOption); $event.preventDefault()
                 "
               >
-                <eamx-tag
+                <vx-tag
                   class="w-full"
                   [variant]="getPriorityType(priorityOption)"
-                  >{{ getPriorityLabel(priorityOption) }}</eamx-tag
+                  >{{ getPriorityLabel(priorityOption) }}</vx-tag
                 >
               </button>
             }

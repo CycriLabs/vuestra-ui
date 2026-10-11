@@ -26,25 +26,25 @@ const ICONS: Record<ExportFormat, string> = {
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp.export'">
       <button
-        eamxButton
         size="icon-s"
         variant="none"
+        vxButton
         [attr.aria-label]="t('title')"
-        [eamxMenuTrigger]="menu"
-        [eamxTooltip]="t('title')"
+        [vxMenuTrigger]="menu"
+        [vxTooltip]="t('title')"
       >
-        <eamx-icon size="s" [class.animate-pulse]="busy()">ios_share</eamx-icon>
+        <vx-icon size="s" [class.animate-pulse]="busy()">ios_share</vx-icon>
       </button>
-      <eamx-menu #menu="ngMenu">
+      <vx-menu #menu="ngMenu">
         <ng-template ngMenuContent>
           @for (format of formats(); track format) {
-            <button eamxMenuItem [value]="format" (click)="run(format)">
-              <eamx-icon size="s">{{ icons[format] }}</eamx-icon>
+            <button vxMenuItem [value]="format" (click)="run(format)">
+              <vx-icon size="s">{{ icons[format] }}</vx-icon>
               {{ t(format) }}
             </button>
           }
         </ng-template>
-      </eamx-menu>
+      </vx-menu>
     </ng-container>
   `,
 })

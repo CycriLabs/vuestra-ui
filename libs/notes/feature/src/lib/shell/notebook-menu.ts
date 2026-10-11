@@ -18,31 +18,31 @@ import { NotesActions } from '../state/notes-actions';
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
       <button
-        eamxButton
         size="icon-xs"
         variant="none"
+        vxButton
         [attr.aria-label]="t('notebook.actions')"
-        [eamxMenuTrigger]="menu"
+        [vxMenuTrigger]="menu"
         (click)="$event.preventDefault(); $event.stopPropagation()"
       >
-        <eamx-icon size="s">more_horiz</eamx-icon>
+        <vx-icon size="s">more_horiz</vx-icon>
       </button>
-      <eamx-menu #menu="ngMenu">
+      <vx-menu #menu="ngMenu">
         <ng-template ngMenuContent>
           <button
-            eamxMenuItem
             value="new"
+            vxMenuItem
             (click)="actions.create('PAGE', { notebookId: notebook().id })"
           >
-            <eamx-icon size="s">note_add</eamx-icon>
+            <vx-icon size="s">note_add</vx-icon>
             {{ t('notebook.new-note') }}
           </button>
-          <button eamxMenuItem value="sub" (click)="createSub.emit()">
-            <eamx-icon size="s">create_new_folder</eamx-icon>
+          <button value="sub" vxMenuItem (click)="createSub.emit()">
+            <vx-icon size="s">create_new_folder</vx-icon>
             {{ t('notebook.create-sub') }}
           </button>
-          <button eamxMenuItem value="rename" (click)="rename.emit()">
-            <eamx-icon size="s">edit</eamx-icon>
+          <button value="rename" vxMenuItem (click)="rename.emit()">
+            <vx-icon size="s">edit</vx-icon>
             {{ t('notebook.rename') }}
           </button>
           <div class="flex gap-1 px-2 py-1.5">
@@ -56,18 +56,18 @@ import { NotesActions } from '../state/notes-actions';
               ></button>
             }
           </div>
-          <eamx-menu-separator />
+          <vx-menu-separator />
           <button
-            eamxMenuItem
             value="delete"
             variant="destructive"
+            vxMenuItem
             (click)="remove()"
           >
-            <eamx-icon size="s">delete</eamx-icon>
+            <vx-icon size="s">delete</vx-icon>
             {{ t('notebook.delete') }}
           </button>
         </ng-template>
-      </eamx-menu>
+      </vx-menu>
     </ng-container>
   `,
 })

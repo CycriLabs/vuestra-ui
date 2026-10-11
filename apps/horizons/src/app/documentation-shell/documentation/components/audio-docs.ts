@@ -29,9 +29,9 @@ interface DemoRecording {
     <demo-container>
       <demo-title>Audio Components</demo-title>
       <demo-description>
-        <code>audio-recorder</code> records from the microphone with pause, a
+        <code>vx-audio-recorder</code> records from the microphone with pause, a
         level meter and markers for important moments.
-        <code>audio-player</code> plays a recording and shows its markers as
+        <code>vx-audio-player</code> plays a recording and shows its markers as
         chips that jump to the marked time; with <code>editable</code>, markers
         can be renamed.
       </demo-description>
@@ -39,7 +39,7 @@ interface DemoRecording {
       <demo-section id="basic-usage" title="Record & Play">
         @if (recording()) {
           @defer (on idle) {
-            <audio-recorder
+            <vx-audio-recorder
               class="bg-card rounded-xl border"
               (cancelled)="recording.set(false)"
               (recorded)="onRecorded($event)"
@@ -47,29 +47,29 @@ interface DemoRecording {
           } @placeholder {
             <div class="h-12"></div>
           }
-          <p class="eamx-text-muted-xs mt-2">
+          <p class="vx-text-muted-xs mt-2">
             The browser asks for microphone access when recording starts.
             Nothing leaves this page.
           </p>
         } @else {
           <button
-            eamxButton
             size="sm"
             type="button"
             variant="outline"
+            vxButton
             (click)="recording.set(true)"
           >
-            <eamx-icon size="s">mic</eamx-icon>
+            <vx-icon size="s">mic</vx-icon>
             New recording
           </button>
         }
 
         @for (item of recordings(); track item.url) {
           <div class="mt-4 rounded-lg border p-3">
-            <p class="eamx-text-muted-xs mb-2">
+            <p class="vx-text-muted-xs mb-2">
               Recording {{ $index + 1 }} · {{ item.duration | formatDuration }}
             </p>
-            <audio-player
+            <vx-audio-player
               [editable]="true"
               [markers]="item.markers"
               [src]="item.url"
@@ -80,7 +80,7 @@ interface DemoRecording {
       </demo-section>
 
       <api-docs>
-        <h4>audio-recorder</h4>
+        <h4>vx-audio-recorder</h4>
         <ul>
           <li>
             <code>start()</code> - Starts recording right away, e.g. from a
@@ -92,7 +92,7 @@ interface DemoRecording {
           </li>
           <li><code>(cancelled)</code>: void</li>
         </ul>
-        <h4>audio-player</h4>
+        <h4>vx-audio-player</h4>
         <ul>
           <li><code>src</code>: string | null - Audio URL</li>
           <li><code>markers</code>: AudioMarker[] - Time and label</li>

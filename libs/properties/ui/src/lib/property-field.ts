@@ -16,7 +16,7 @@ import {
     <span class="text-muted-foreground text-sm">
       @switch (definition().type) {
         @case ('date') {
-          <eamx-date-time
+          <vx-date-time
             [date]="asString(value()?.value ?? null)"
             [options]="{ dateStyle: 'medium' }"
           />

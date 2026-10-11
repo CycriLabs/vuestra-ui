@@ -9,7 +9,7 @@ import { UserDto } from '@eam-js/users/api';
   selector: 'user-avatar',
   imports: [Avatar],
   template: `
-    <eamx-avatar
+    <vx-avatar
       class="flex"
       shape="circle"
       [image]="imageUrl()"

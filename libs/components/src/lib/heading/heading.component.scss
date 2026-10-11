@@ -1,12 +1,12 @@
-$eamx-heading-padding: 16px !default;
+$vx-heading-padding: 16px !default;
 
-.eamx-heading {
+.vx-heading {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: flex-end;
 
-  padding: $eamx-heading-padding;
+  padding: $vx-heading-padding;
   padding-top: 0;
   position: relative;
 
@@ -18,7 +18,7 @@ $eamx-heading-padding: 16px !default;
 
   z-index: 1000;
 
-  .eamx-heading-actions {
+  .vx-heading-actions {
     align-items: center;
     display: flex;
     gap: 8px;

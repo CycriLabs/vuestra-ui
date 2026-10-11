@@ -4,10 +4,10 @@ import { FeatureShellContainer } from '@eam-js/components/feature-shell-containe
 @Component({
   selector: 'document-shell',
   imports: [FeatureShellContainer],
-  template: `<eamx-feature-shell-container
+  template: `<vx-feature-shell-container
     actionsId="documents-shell-actions__portal"
   >
     <ng-container slot="sidebar"> sidebar </ng-container>
-  </eamx-feature-shell-container>`,
+  </vx-feature-shell-container>`,
 })
 export class DocumentsShell {}

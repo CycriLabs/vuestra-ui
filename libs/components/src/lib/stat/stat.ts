@@ -9,12 +9,12 @@ import {
 } from '@angular/core';
 
 @Component({
-  selector: 'eamx-stats',
+  selector: 'vx-stats',
   template: `<ng-content />`,
   encapsulation: ViewEncapsulation.None,
   styles: [
     `
-      .eamx-stats {
+      .vx-stats {
         --border: 1px;
         --radius-box: 0.5rem;
         --color-base-content: oklch(21% 0.006 285.885);
@@ -26,7 +26,7 @@ import {
         position: relative;
         overflow-x: auto;
 
-        .eamx-stat {
+        .vx-stat {
           border: 0;
         }
 
@@ -34,7 +34,7 @@ import {
           grid-auto-flow: column;
           overflow-x: auto;
 
-          .eamx-stat:not(:last-child) {
+          .vx-stat:not(:last-child) {
             border-inline-end: var(--border) dashed
               color-mix(in oklab, currentColor 10%, #0000);
             border-block-end: none;
@@ -45,7 +45,7 @@ import {
           grid-auto-flow: row;
           overflow-y: auto;
 
-          .eamx-stat:not(:last-child) {
+          .vx-stat:not(:last-child) {
             border-inline-end: none;
             border-block-end: var(--border) dashed
               color-mix(in oklab, currentColor 10%, #0000);
@@ -55,7 +55,7 @@ import {
     `,
   ],
   host: {
-    class: 'eamx-stats',
+    class: 'vx-stats',
     '[class.stats--horizontal]': 'direction() === "horizontal"',
     '[class.stats--vertical]': 'direction() === "vertical"',
   },
@@ -64,11 +64,11 @@ export class Stats {
   readonly direction = input<'horizontal' | 'vertical'>('horizontal');
 }
 
-@Directive({ selector: 'stat-actions, [stat-actions], [statActions]' })
+@Directive({ selector: '[vxStatActions]' })
 export class StatActions {}
 
 @Component({
-  selector: 'eamx-stat',
+  selector: 'vx-stat',
   imports: [NgTemplateOutlet],
   template: `
     <div class="stat-title">{{ title() }}</div>
@@ -84,7 +84,7 @@ export class StatActions {}
   `,
   styles: [
     `
-      .eamx-stat {
+      .vx-stat {
         --border: 1px;
         --radius-box: 0.5rem;
         --color-base-content: oklch(21% 0.006 285.885);
@@ -128,7 +128,7 @@ export class StatActions {}
   ],
   encapsulation: ViewEncapsulation.None,
   host: {
-    class: 'eamx-stat',
+    class: 'vx-stat',
   },
 })
 export class Stat {

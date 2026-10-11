@@ -16,7 +16,7 @@ import { FloorEditorStore } from './state/floor-editor-store';
  * Read-only floor-plan view. See ARCHITECTURE.md in this folder.
  *
  * ```html
- * <eamx-floor-viewer
+ * <vx-floor-viewer
  *   [plan]="plan"
  *   [(selectedMarker)]="markerId"
  *   (markerSelect)="book($event.data)"
@@ -30,16 +30,16 @@ import { FloorEditorStore } from './state/floor-editor-store';
  * the selection.
  */
 @Component({
-  selector: 'eamx-floor-viewer',
+  selector: 'vx-floor-viewer',
   imports: [Button, FloorEditorCanvas],
   template: `
     @if (store.plan().floors.length > 1) {
       <div aria-label="Floors" class="floors" role="group">
         @for (f of store.plan().floors; track f.id) {
           <button
-            eamxButton
             size="sm"
             type="button"
+            vxButton
             [attr.aria-pressed]="f.id === store.activeFloorId()"
             [variant]="f.id === store.activeFloorId() ? 'default' : 'outline'"
             (click)="switchFloor(f.id)"
@@ -49,7 +49,7 @@ import { FloorEditorStore } from './state/floor-editor-store';
         }
       </div>
     }
-    <eamx-floor-editor-canvas (markerSelect)="onMarkerSelect($event)" />
+    <vx-floor-editor-canvas (markerSelect)="onMarkerSelect($event)" />
   `,
   providers: [FloorEditorStore],
   host: {
@@ -67,7 +67,7 @@ import { FloorEditorStore } from './state/floor-editor-store';
       flex-wrap: wrap;
       gap: 0.25rem;
     }
-    eamx-floor-editor-canvas {
+    vx-floor-editor-canvas {
       flex: 1;
       min-height: 24rem;
     }

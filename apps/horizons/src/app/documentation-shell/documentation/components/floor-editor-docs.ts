@@ -101,7 +101,7 @@ function officeFloor() {
     <demo-container>
       <demo-title>Floor Editor Component</demo-title>
       <demo-description>
-        The <code>eamx-floor-editor</code> component is an interactive 2D
+        The <code>vx-floor-editor</code> component is an interactive 2D
         floor-plan editor: draw walls (endpoints snap to corners), drop doors
         and windows onto walls, place furniture, text labels and generic
         markers, organized in multiple floors. The plan is plain JSON via a
@@ -110,12 +110,12 @@ function officeFloor() {
       </demo-description>
 
       <demo-section id="editor" title="Editor">
-        <eamx-floor-editor [(plan)]="plan" />
+        <vx-floor-editor [(plan)]="plan" />
       </demo-section>
 
       <demo-section id="viewer" title="Viewer">
         <p class="mb-3 text-sm">
-          <code>eamx-floor-viewer</code> shows the same plan read-only: switch
+          <code>vx-floor-viewer</code> shows the same plan read-only: switch
           floors, drag or scroll to pan, <code>Ctrl</code> + wheel to zoom.
           Markers stay selectable — on the <em>Office</em> floor, select a desk
           and book or release it.
@@ -127,10 +127,10 @@ function officeFloor() {
               {{ isBooked(desk) ? 'booked' : 'free' }}
             </span>
             <button
-              eamxButton
               size="sm"
               type="button"
               variant="outline"
+              vxButton
               (click)="toggleBooking(desk)"
             >
               {{ isBooked(desk) ? 'Release' : 'Book' }}
@@ -139,7 +139,7 @@ function officeFloor() {
             <span class="text-muted-foreground">No marker selected.</span>
           }
         </div>
-        <eamx-floor-viewer
+        <vx-floor-viewer
           class="h-112"
           [plan]="plan()"
           [(selectedMarker)]="selectedMarker"

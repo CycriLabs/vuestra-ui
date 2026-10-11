@@ -8,11 +8,11 @@ import { ToastStack } from './toast-stack';
  * and attached to the document body by the `ToastService`.
  */
 @Component({
-  selector: 'eamx-toast-container',
+  selector: 'vx-toast-container',
   imports: [Toast],
   template: `
     @for (toast of toasts(); track toast.toastId) {
-      <eamx-toast [toast]="toast" (closed)="dismiss(toast)" />
+      <vx-toast [toast]="toast" (closed)="dismiss(toast)" />
     }
   `,
   host: {

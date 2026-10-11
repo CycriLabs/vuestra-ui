@@ -55,8 +55,8 @@ const DESTINATION_KEY = 'eam-notes.capture-destination';
       <textarea
         #textarea
         class="max-h-80 resize-none"
-        eamxTextarea
         rows="2"
+        vxTextarea
         [attr.aria-label]="t('capture.placeholder')"
         [placeholder]="t('capture.placeholder')"
         [value]="text()"
@@ -83,7 +83,7 @@ const DESTINATION_KEY = 'eam-notes.capture-destination';
         </div>
 
         @if (destination() === 'scratch') {
-          <eamx-select
+          <vx-select
             bindValue="hours"
             class="w-48"
             [ariaLabel]="t('capture.expires')"
@@ -92,16 +92,16 @@ const DESTINATION_KEY = 'eam-notes.capture-destination';
             [searchable]="false"
             [(value)]="hours"
           >
-            <ng-template eamxSelectLabel let-option>
+            <ng-template let-option vxSelectLabel>
               {{ t('capture.expires-in', { time: t(option.key) }) }}
             </ng-template>
-            <ng-template eamxSelectOption let-option>
+            <ng-template let-option vxSelectOption>
               {{ t('capture.expires-in', { time: t(option.key) }) }}
             </ng-template>
-          </eamx-select>
+          </vx-select>
         }
         @if (destination() === 'append') {
-          <eamx-select
+          <vx-select
             bindLabel="label"
             bindValue="id"
             class="w-64"
@@ -119,17 +119,17 @@ const DESTINATION_KEY = 'eam-notes.capture-destination';
             class="text-primary flex items-center gap-1 text-xs"
             [routerLink]="['/notes/n', saved.id]"
           >
-            <eamx-icon size="xs">check</eamx-icon>
+            <vx-icon size="xs">check</vx-icon>
             {{ t('capture.saved') }}
           </a>
         } @else {
-          <span class="eamx-text-muted-xs hidden items-center gap-1 sm:flex">
-            <eamx-kbd size="xs">Enter</eamx-kbd> {{ t('capture.save-hint') }}
+          <span class="vx-text-muted-xs hidden items-center gap-1 sm:flex">
+            <vx-kbd size="xs">Enter</vx-kbd> {{ t('capture.save-hint') }}
           </span>
         }
         <button
-          eamxButton
           size="sm"
+          vxButton
           [disabled]="!canSave()"
           [loading]="saving()"
           (click)="save(false)"

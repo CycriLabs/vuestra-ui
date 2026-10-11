@@ -23,7 +23,7 @@ export const radioGroupVariants = cva('flex flex-col gap-3', {
 });
 
 @Component({
-  selector: 'eamx-radio-group',
+  selector: 'vx-radio-group',
   template: `
     <div
       role="radiogroup"

@@ -61,13 +61,13 @@ import { NoteRow } from './note-row';
       <header class="flex flex-wrap items-center gap-3 pb-4">
         @if (!actions.sidebarOpen()) {
           <button
-            eamxButton
             size="icon"
             variant="none"
+            vxButton
             [attr.aria-label]="t('sidebar.expand')"
             (click)="actions.sidebarOpen.set(true)"
           >
-            <eamx-icon size="s">left_panel_open</eamx-icon>
+            <vx-icon size="s">left_panel_open</vx-icon>
           </button>
         }
         @if (notebook(); as notebook) {
@@ -76,9 +76,9 @@ import { NoteRow } from './note-row';
             [style.background]="notebook.color"
           ></span>
         } @else {
-          <eamx-icon class="text-on-muted">{{ icon() }}</eamx-icon>
+          <vx-icon class="text-on-muted">{{ icon() }}</vx-icon>
         }
-        <h1 class="eamx-text-lg font-semibold">
+        <h1 class="vx-text-lg font-semibold">
           @switch (view()) {
             @case ('notebook') {
               {{ notebookTitle() }}
@@ -91,11 +91,11 @@ import { NoteRow } from './note-row';
             }
           }
         </h1>
-        <span class="eamx-text-muted-sm">{{ notes().length }}</span>
+        <span class="vx-text-muted-sm">{{ notes().length }}</span>
 
         <span class="grow"></span>
 
-        <eamx-select
+        <vx-select
           bindValue="value"
           class="w-48"
           [ariaLabel]="t('list.sort')"
@@ -105,31 +105,31 @@ import { NoteRow } from './note-row';
           [value]="sort()"
           (valueChange)="setSort($event ?? 'updated')"
         >
-          <ng-template eamxSelectLabel let-option>
+          <ng-template let-option vxSelectLabel>
             {{ t('list.sort') }}: {{ t(option.key) }}
           </ng-template>
-          <ng-template eamxSelectOption let-option>
+          <ng-template let-option vxSelectOption>
             {{ t(option.key) }}
           </ng-template>
-        </eamx-select>
+        </vx-select>
         @if (canCreate()) {
-          <button eamxButton size="sm" (click)="create('PAGE')">
-            <eamx-icon size="s">add</eamx-icon>
+          <button size="sm" vxButton (click)="create('PAGE')">
+            <vx-icon size="s">add</vx-icon>
             {{ t('list.new') }}
           </button>
         }
       </header>
 
       @if (hint(); as hint) {
-        <p class="eamx-text-muted-sm pb-3">{{ t(hint) }}</p>
+        <p class="vx-text-muted-sm pb-3">{{ t(hint) }}</p>
       }
 
       @if (query.isError()) {
-        <eamx-api-error-box [query]="query" />
+        <vx-api-error-box [query]="query" />
       }
       @if (query.isPending()) {
         <div
-          *eamxSkeleton="true; repeat: 6; height: '56px'; className: 'mb-2'"
+          *vxSkeleton="true; repeat: 6; height: '56px'; className: 'mb-2'"
         ></div>
       }
 
@@ -145,7 +145,7 @@ import { NoteRow } from './note-row';
           </div>
         } @empty {
           @if (query.isSuccess()) {
-            <eamx-empty-state
+            <vx-empty-state
               size="small"
               [icon]="icon()"
               [text]="t('list.empty-' + emptyKey())"

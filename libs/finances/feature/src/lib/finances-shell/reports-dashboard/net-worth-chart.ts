@@ -27,7 +27,7 @@ const SERIES = [
     >
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="flex flex-col">
-          <span class="eamx-text-muted-xs">{{ t('net-worth') }}</span>
+          <span class="vx-text-muted-xs">{{ t('net-worth') }}</span>
           <span class="text-2xl font-semibold tabular-nums">
             {{
               latest()?.netWorth ?? 0
@@ -48,7 +48,7 @@ const SERIES = [
             </span>
           }
         </div>
-        <ul class="eamx-text-xs flex gap-4">
+        <ul class="vx-text-xs flex gap-4">
           @for (series of series; track series.key) {
             <li class="flex items-center gap-1.5">
               <span
@@ -62,7 +62,7 @@ const SERIES = [
       </div>
       @if (chartData()[0].data.length > 1) {
         <eamc-chart
-          eamxResizeObserver
+          vxResizeObserver
           [config]="config"
           [data]="chartData()"
           [height]="260"
@@ -70,7 +70,7 @@ const SERIES = [
           (widthChanged)="width.set($event)"
         />
       } @else {
-        <span class="eamx-text-muted-xs py-6 text-center">
+        <span class="vx-text-muted-xs py-6 text-center">
           {{ t('no-data') }}
         </span>
       }
