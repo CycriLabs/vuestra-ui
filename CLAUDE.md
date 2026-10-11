@@ -84,7 +84,6 @@ All libraries are imported via `@eam-js/<domain>/<layer>`, never by relative pat
 - Use `inject()` for DI, not constructor injection.
 - Use `@if`, `@for`, `@switch` control flow — not `*ngIf`/`*ngFor`/`*ngSwitch`.
 - Use `class` bindings — not `ngClass`. Use `style` bindings — not `ngStyle`.
-- `ChangeDetectionStrategy.OnPush` on every component.
 - Do NOT write arrow functions in templates.
 - Reactive forms over template-driven.
 - `NgOptimizedImage` for static images (not inline base64).
