@@ -1,4 +1,4 @@
-import { RuleDto } from '@eam-js/finances/api';
+import { RuleConditionDto, RuleDto } from '@eam-js/finances/api';
 import { isEditable, toRuleModel, toSaveRule } from './rule-model';
 
 function rule(overrides: Partial<RuleDto>): RuleDto {
@@ -85,12 +85,16 @@ describe('rule model', () => {
   });
 
   it('only edits plain conditions or a single group of them', () => {
-    const name = { type: 'NAME', operator: 'EQUALS', value: 'x' } as const;
-    const group = {
+    const name: RuleConditionDto = {
+      type: 'NAME',
+      operator: 'EQUALS',
+      value: 'x',
+    };
+    const group: RuleConditionDto = {
       type: 'COMPOUND',
       operator: 'AND',
       conditions: [name],
-    } as const;
+    };
 
     expect(isEditable([name, name])).toBe(true);
     expect(isEditable([group])).toBe(true);
