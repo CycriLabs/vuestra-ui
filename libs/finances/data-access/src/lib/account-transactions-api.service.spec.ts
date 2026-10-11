@@ -65,7 +65,7 @@ describe('AccountTransactionsApiService', () => {
 
     httpController
       .expectOne({
-        method: 'PATCH',
+        method: 'POST',
         url: `https://api.cycrilabs.com/api/business/command/accounting/accounts/123/transactions/456`,
       })
       .flush(response);

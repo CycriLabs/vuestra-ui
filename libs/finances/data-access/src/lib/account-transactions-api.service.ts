@@ -69,7 +69,7 @@ export class AccountTransactionsApiService {
     payload: ProcessRequestDto<UpdateTransactionDto>
   ): Observable<TransactionDto> {
     return this.rb
-      .patch<
+      .post<
         ProcessResponseDto<TransactionDto>,
         ProcessRequestDto<UpdateTransactionDto>
       >(AccountsApi.COMMAND_ACCOUNT_TRANSACTION, { value: payload }, { path: { id: accountId, transactionId } })
