@@ -30,6 +30,10 @@ export class ViewProjectStore {
     this.projectsRepository.issues(this.projectSlug())
   );
 
+  readonly commentsQuery = injectQuery(() =>
+    this.projectsRepository.comments(this.projectSlug())
+  );
+
   readonly milestonesQuery = injectQuery(() =>
     this.projectsRepository.milestones(this.projectSlug())
   );

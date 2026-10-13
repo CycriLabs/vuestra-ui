@@ -12,6 +12,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PersonDto } from '@eam-js/persons/api';
 import { PersonAvatarLazy, PersonPicker } from '@eam-js/persons/shared';
 import { ProjectsRepository } from '@eam-js/projects/data-access';
+import { ProjectComments } from '@eam-js/projects/shared';
 import {
   ProjectDescription,
   ProjectStatusTag,
@@ -34,6 +35,7 @@ import { ViewProjectStore } from './view-project-store';
     ProjectDescription,
     ProjectTypeTag,
     ApiErrorBox,
+    ProjectComments,
   ],
   template: `
     @if (projectQuery.isError()) {
@@ -89,6 +91,30 @@ import { ViewProjectStore } from './view-project-store';
           />
         </vx-card-content>
       </vx-card>
+
+      <vx-card
+        *transloco="let t; prefix: 'projects.secViewProject'"
+        class="mt-4"
+      >
+        <vx-card-header>
+          <vx-card-title>{{ t('recentComments') }}</vx-card-title>
+        </vx-card-header>
+
+        <vx-card-content>
+          @if (commentsQuery.isError()) {
+            <vx-api-error-box [query]="commentsQuery" />
+          } @else if (commentsQuery.isLoading()) {
+            <div
+              *vxSkeleton="true; repeat: 3; className: 'mb-2'; height: '48px'"
+            ></div>
+          } @else if (commentsQuery.isSuccess()) {
+            <project-comments
+              [comments]="commentsQuery.data()"
+              [projectSlug]="project.slug"
+            />
+          }
+        </vx-card-content>
+      </vx-card>
     }
   `,
 })
@@ -97,6 +123,7 @@ export class ProjectDetails {
   private readonly store = inject(ViewProjectStore);
 
   protected readonly projectQuery = this.store.projectQuery;
+  protected readonly commentsQuery = this.store.commentsQuery;
 
   readonly updateProjectMutation = injectMutation(() =>
     this.repository.updateProject()

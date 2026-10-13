@@ -21,6 +21,10 @@ import {
 } from '@eam-js/projects/api';
 import { lastValueFrom } from 'rxjs';
 import {
+  PROJECT_COMMENTS_KEYS,
+  ProjectCommentsApiService,
+} from './project-comments-api.service';
+import {
   PROJECT_ISSUES_KEYS,
   ProjectIssuesApiService,
 } from './project-issues-api.service';
@@ -37,6 +41,9 @@ export class ProjectsRepository {
   private readonly toastService = inject(ToastService);
   private readonly projectsApiService = inject(ProjectsApiService);
   private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
+  private readonly projectCommentsApiService = inject(
+    ProjectCommentsApiService
+  );
   private readonly projectMilestonesApiService = inject(
     ProjectMilestonesApiService
   );
@@ -68,6 +75,19 @@ export class ProjectsRepository {
       queryFn: () =>
         lastValueFrom(
           this.projectIssuesApiService.read(projectSlug, {
+            $top: 5,
+            $sort: ['created,desc'],
+          })
+        ),
+    });
+  }
+
+  comments(projectSlug: string) {
+    return queryOptions({
+      queryKey: PROJECT_COMMENTS_KEYS.comments(projectSlug),
+      queryFn: () =>
+        lastValueFrom(
+          this.projectCommentsApiService.read(projectSlug, {
             $top: 5,
             $sort: ['created,desc'],
           })
