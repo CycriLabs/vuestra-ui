@@ -131,9 +131,12 @@ export class ChartZoomComponent {
     // Ensure we stay within the chart area
     const padding = this.chartService.config().padding;
     const x1 = Math.max(padding.left, x);
-    const y1 = Math.max(padding.bottom, y);
+    const y1 = Math.max(padding.top, y);
     const x2 = Math.min(this.chartService.width() - padding.right, x + width);
-    const y2 = Math.min(this.chartService.height() - padding.top, y + height);
+    const y2 = Math.min(
+      this.chartService.height() - padding.bottom,
+      y + height
+    );
 
     // Convert to data values
     const scale = this.chartService.scale();

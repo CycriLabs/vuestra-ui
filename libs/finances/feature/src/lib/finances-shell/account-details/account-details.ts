@@ -203,6 +203,8 @@ export class AccountDetails {
   readonly chartHeight = signal<number>(300);
   readonly chartConfig = signal<ChartConfig>({
     type: 'line',
+    xAxisFormat: { month: 'short', day: 'numeric' },
+    padding: { top: 20, right: 20, bottom: 20, left: 80 },
   });
 
   readonly chartData = computed<ChartData[]>(() => [
