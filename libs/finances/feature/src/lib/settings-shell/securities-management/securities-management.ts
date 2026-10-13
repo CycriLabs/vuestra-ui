@@ -23,6 +23,8 @@ import { lastValueFrom } from 'rxjs';
 import {
   SecurityDialog,
   SecurityDialogData,
+  SecurityFundamentalsDialog,
+  SecurityFundamentalsDialogData,
   SecurityPriceDialog,
   SecurityPriceDialogData,
 } from '../../security-dialog';
@@ -111,6 +113,14 @@ import {
                       <vx-icon>price_change</vx-icon>
                       <span>{{ t('update-price') }}</span>
                     </button>
+                    <button
+                      value="fundamentals"
+                      vxMenuItem
+                      (click)="onShowFundamentals(security)"
+                    >
+                      <vx-icon>query_stats</vx-icon>
+                      <span>{{ t('fundamentals') }}</span>
+                    </button>
                   </ng-template>
                 </vx-menu>
               </div>
@@ -188,6 +198,13 @@ export class SecuritiesManagement {
           queryKey: INVESTMENTS_KEYS.all(),
         })
       );
+  }
+
+  onShowFundamentals(security: SecurityDto) {
+    this.dialogService.open<void, SecurityFundamentalsDialogData>(
+      SecurityFundamentalsDialog,
+      { data: { security }, width: '640px', injector: this.injector }
+    );
   }
 
   reload() {

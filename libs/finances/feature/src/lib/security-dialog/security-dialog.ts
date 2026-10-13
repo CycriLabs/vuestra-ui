@@ -40,6 +40,7 @@ import {
   SecurityModel,
   toSecurityModel,
 } from './security-model';
+import { SecurityLookup } from './security-lookup';
 
 /**
  * Creates or edits a security, e.g. a stock or an ETF. Ticker, currency and
@@ -59,6 +60,7 @@ import {
     Input,
     LoadingButtonDirective,
     NotificationBox,
+    SecurityLookup,
     Select,
     TranslocoDirective,
   ],
@@ -77,6 +79,10 @@ import {
             <vx-notification-box type="error">
               {{ error() }}
             </vx-notification-box>
+          }
+
+          @if (!entity) {
+            <security-lookup [(security)]="model" />
           }
 
           <div class="grid grid-cols-[10rem_1fr] gap-x-3 gap-y-2">

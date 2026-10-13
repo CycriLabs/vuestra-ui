@@ -23,6 +23,10 @@ export {
   InvestmentsApiService,
 } from './lib/investments-api.service';
 export {
+  MARKET_DATA_KEYS,
+  MarketDataApiService,
+} from './lib/market-data-api.service';
+export {
   MERCHANTS_KEYS,
   MerchantsApiService,
 } from './lib/merchants-api.service';

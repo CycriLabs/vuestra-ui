@@ -5,6 +5,8 @@ export class SecuritiesApi {
     '{api}/business/query/accounting/securities/{id}';
   static readonly QUERY_SECURITY_PRICES =
     '{api}/business/query/accounting/securities/{id}/prices';
+  static readonly QUERY_SECURITY_FUNDAMENTALS =
+    '{api}/business/query/accounting/securities/{id}/fundamentals';
 
   static readonly COMMAND_SECURITIES =
     '{api}/business/command/accounting/securities';
