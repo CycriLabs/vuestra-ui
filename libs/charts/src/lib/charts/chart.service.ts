@@ -86,13 +86,12 @@ export class ChartService {
         this.chartHeight(),
     inverseScaleX: (x: number): number =>
       this.xDomain().min +
-      ((x - this.config().padding.right) /
-        (this.width() - 2 * this.config().padding.right)) *
+      ((x - this.config().padding.left) / this.chartWidth()) *
         (this.xDomain().max - this.xDomain().min),
     inverseScaleY: (y: number): number =>
       this.yDomain().min +
-      ((this.height() - this.config().padding.top - y) /
-        (this.height() - 2 * this.config().padding.top)) *
+      ((this.height() - this.config().padding.bottom - y) /
+        this.chartHeight()) *
         (this.yDomain().max - this.yDomain().min),
   }));
 
