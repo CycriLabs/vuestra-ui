@@ -1,4 +1,10 @@
-import { applyEach, required, schema, validate } from '@angular/forms/signals';
+import {
+  applyEach,
+  required,
+  Schema,
+  schema,
+  validate,
+} from '@angular/forms/signals';
 import { format, parse } from '@eam-js/core/time';
 import {
   RuleActionDto,
@@ -10,7 +16,7 @@ import {
   SaveRuleDto,
 } from '@eam-js/finances/api';
 
-/** Condition types the editor offers; compound conditions come from the match mode. */
+/** Condition types of a single condition; COMPOUND conditions are groups. */
 export type LeafConditionType = Exclude<RuleConditionType, 'COMPOUND'>;
 
 /** How the value of a condition or action is entered. */
@@ -53,10 +59,16 @@ export const ACTION_VALUE_KINDS: Record<RuleActionType, RuleValueKind> = {
 /** Kinds rules can set; the kinds of transfers are only set by transfers. */
 export const RULE_KINDS = ['STANDARD', 'ONE_TIME', 'FEE', 'INTEREST'] as const;
 
+/**
+ * A single condition, or a group (type COMPOUND, operator AND / OR) of
+ * conditions that can be groups again.
+ */
 export interface ConditionModel {
-  type: LeafConditionType;
+  type: RuleConditionType;
   operator: RuleOperator;
   value: string;
+  /** Conditions of a group; empty for a single condition. */
+  conditions: ConditionModel[];
 }
 
 export interface ActionModel {
@@ -76,7 +88,22 @@ export interface RuleModel {
 const DATE_FORMAT = 'yyyy-MM-dd';
 
 export function newCondition(type: LeafConditionType = 'NAME'): ConditionModel {
-  return { type, operator: CONDITION_OPERATORS[type][0], value: '' };
+  return {
+    type,
+    operator: CONDITION_OPERATORS[type][0],
+    value: '',
+    conditions: [],
+  };
+}
+
+/** A group of two new conditions of which all or any have to match. */
+export function newGroup(match: RuleMatch): ConditionModel {
+  return {
+    type: 'COMPOUND',
+    operator: match,
+    value: '',
+    conditions: [newCondition(), newCondition()],
+  };
 }
 
 export function newAction(type: RuleActionType = 'SET_CATEGORY'): ActionModel {
@@ -94,50 +121,55 @@ const AMOUNT_PATTERN = /^\d+([.,]\d{1,2})?$/;
  * @param invalidAmountMessage message shown if an amount is not a number
  */
 export function ruleSchema(invalidAmountMessage: () => string) {
+  // Applied to the conditions of groups again, at any depth.
+  const conditionSchema: Schema<ConditionModel> = schema(condition => {
+    required(condition.value, {
+      when: ({ valueOf }) =>
+        valueOf(condition.type) !== 'COMPOUND' &&
+        needsValue(valueOf(condition.operator)),
+    });
+    validate(condition.value, ({ value, valueOf }) =>
+      valueOf(condition.type) === 'AMOUNT' &&
+      value() &&
+      !AMOUNT_PATTERN.test(value().trim())
+        ? { kind: 'amount', message: invalidAmountMessage() }
+        : undefined
+    );
+    applyEach(condition.conditions, conditionSchema);
+  });
   return schema<RuleModel>(schemaPath => {
     required(schemaPath.name);
-    applyEach(schemaPath.conditions, condition => {
-      required(condition.value, {
-        when: ({ valueOf }) => needsValue(valueOf(condition.operator)),
-      });
-      validate(condition.value, ({ value, valueOf }) =>
-        valueOf(condition.type) === 'AMOUNT' &&
-        value() &&
-        !AMOUNT_PATTERN.test(value().trim())
-          ? { kind: 'amount', message: invalidAmountMessage() }
-          : undefined
-      );
-    });
+    applyEach(schemaPath.conditions, conditionSchema);
     applyEach(schemaPath.actions, action => required(action.value));
   });
 }
 
-function isLeaf(condition: RuleConditionDto): boolean {
-  return condition.type !== 'COMPOUND' && !condition.conditions?.length;
+function isEditableCondition(condition: RuleConditionDto): boolean {
+  if (condition.type !== 'COMPOUND') {
+    return !condition.conditions?.length;
+  }
+  return (
+    (condition.operator === 'AND' || condition.operator === 'OR') &&
+    isEditable(condition.conditions ?? [])
+  );
+}
+
+/**
+ * Whether the editor can show the conditions: single conditions and AND / OR
+ * groups of them, nested at any depth. Only malformed conditions, e.g. a
+ * single condition with nested conditions, can't be shown.
+ */
+export function isEditable(conditions: RuleConditionDto[]): boolean {
+  return conditions.every(isEditableCondition);
 }
 
 function toConditionModel(condition: RuleConditionDto): ConditionModel {
   return {
-    type: condition.type as LeafConditionType,
+    type: condition.type,
     operator: condition.operator,
     value: condition.value ?? '',
+    conditions: (condition.conditions ?? []).map(toConditionModel),
   };
-}
-
-/**
- * Whether the editor can show the conditions: either plain conditions that
- * all have to match, or a single AND / OR group of plain conditions.
- */
-export function isEditable(conditions: RuleConditionDto[]): boolean {
-  if (conditions.every(isLeaf)) {
-    return true;
-  }
-  const [group] = conditions;
-  return (
-    conditions.length === 1 &&
-    group.type === 'COMPOUND' &&
-    (group.conditions ?? []).every(isLeaf)
-  );
 }
 
 export function toRuleModel(rule?: RuleDto | null): RuleModel {
@@ -169,6 +201,13 @@ export function toRuleModel(rule?: RuleDto | null): RuleModel {
 }
 
 function toConditionDto(condition: ConditionModel): RuleConditionDto {
+  if (condition.type === 'COMPOUND') {
+    return {
+      type: 'COMPOUND',
+      operator: condition.operator,
+      conditions: condition.conditions.map(toConditionDto),
+    };
+  }
   const value = condition.value.trim();
   return {
     type: condition.type,
@@ -183,7 +222,8 @@ function toConditionDto(condition: ConditionModel): RuleConditionDto {
 
 /**
  * Builds the payload. Several conditions matching any of them are sent as one
- * OR group; conditions that all have to match are sent as they are.
+ * OR group; conditions that all have to match are sent as they are. Groups
+ * within the conditions are sent as nested COMPOUND conditions.
  *
  * @param keepConditions conditions the editor could not show, kept unchanged
  */
