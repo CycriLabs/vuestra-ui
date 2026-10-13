@@ -20,6 +20,8 @@ export interface InstrumentDto {
   assetSubClass?: AssetSubClass;
   sector?: string;
   industry?: string;
+  /** The current market price in the currency of the instrument; only in the details. */
+  price?: number;
 }
 
 export interface InstrumentQueryParams {

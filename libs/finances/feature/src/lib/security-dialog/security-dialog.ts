@@ -7,8 +7,8 @@ import {
   pattern,
   readonly,
   required,
+  validate,
 } from '@angular/forms/signals';
-import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import {
   DIALOG_DATA,
@@ -24,6 +24,7 @@ import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { Select } from '@eam-js/components/select';
+import { ToastService } from '@eam-js/components/toast';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
 import {
@@ -33,19 +34,15 @@ import {
 } from '@eam-js/finances/api';
 import { SecuritiesApiService } from '@eam-js/finances/data-access';
 import { CurrencySelect } from '@eam-js/finances/ui';
-import { lastValueFrom } from 'rxjs';
-import {
-  orNull,
-  SecurityDialogData,
-  SecurityModel,
-  toSecurityModel,
-} from './security-model';
+import { SecurityDialogData, toSecurityModel } from './security-model';
 import { SecurityLookup } from './security-lookup';
+import { saveSecurity } from './security-save';
 
 /**
  * Creates or edits a security, e.g. a stock or an ETF. Ticker, currency and
- * exchange identify the security and cannot be changed later. Closes with the
- * saved security.
+ * exchange identify the security and cannot be changed later. A new security
+ * can be given its current price, e.g. the one of the looked up instrument.
+ * Closes with the saved security.
  */
 @Component({
   selector: 'security-dialog',
@@ -179,6 +176,22 @@ import { SecurityLookup } from './security-lookup';
           </div>
           @if (entity) {
             <span class="vx-text-muted-xs">{{ t('identity-hint') }}</span>
+          } @else {
+            <div class="grid grid-cols-3 gap-x-3 gap-y-2">
+              <vx-form-field>
+                <label for="security-price" vxLabel>
+                  {{ t('current-price') }} ({{ model().currency }})
+                </label>
+                <input
+                  id="security-price"
+                  step="any"
+                  type="number"
+                  vxInput
+                  [formField]="form.price"
+                />
+              </vx-form-field>
+            </div>
+            <span class="vx-text-muted-xs">{{ t('current-price-hint') }}</span>
           }
         </div>
       </div>
@@ -209,6 +222,7 @@ import { SecurityLookup } from './security-lookup';
 export class SecurityDialog {
   private readonly service = inject(SecuritiesApiService);
   private readonly transloco = inject(TranslocoService);
+  private readonly toast = inject(ToastService);
   protected readonly dialogRef =
     inject<DialogRef<SecurityDto | null>>(DialogRef);
   private readonly data = inject<SecurityDialogData | null>(DIALOG_DATA, {
@@ -228,6 +242,17 @@ export class SecurityDialog {
       required(schemaPath.currency);
       pattern(schemaPath.countryCode, /^([A-Za-z]{2})?$/);
       maxLength(schemaPath.countryCode, 2);
+      // optional, but positive if given
+      validate(schemaPath.price, ({ value }) =>
+        value() !== null && !(Number(value()) > 0)
+          ? {
+              kind: 'positive',
+              message: this.transloco.translate(
+                'finances.sec-investments.positive'
+              ),
+            }
+          : undefined
+      );
       if (this.entity) {
         readonly(schemaPath.ticker);
         readonly(schemaPath.currency);
@@ -238,7 +263,19 @@ export class SecurityDialog {
       submission: {
         action: async f => {
           try {
-            this.dialogRef.close(await this.save(f().value()));
+            const { security, priceError } = await saveSecurity(
+              this.service,
+              f().value(),
+              this.entity
+            );
+            if (priceError) {
+              // the security exists now; saving again would duplicate it
+              this.toast.error({
+                message: 'finances.sec-investments.price-not-saved',
+                params: { error: priceError },
+              });
+            }
+            this.dialogRef.close(security);
           } catch (err: unknown) {
             this.error.set((err as ApiError).message);
           }
@@ -264,36 +301,4 @@ export class SecurityDialog {
       ),
     }))
   );
-
-  private async save(model: SecurityModel): Promise<SecurityDto> {
-    const details = {
-      name: model.name.trim(),
-      isin: orNull(model.isin.toUpperCase()),
-      countryCode: orNull(model.countryCode.toUpperCase()),
-      assetClass: orNull<NonNullable<SecurityDto['assetClass']>>(
-        model.assetClass ?? ''
-      ),
-      assetSubClass: orNull<NonNullable<SecurityDto['assetSubClass']>>(
-        model.assetSubClass ?? ''
-      ),
-    };
-    if (this.entity) {
-      await lastValueFrom(
-        this.service.update(this.entity.id, createPayload(details))
-      );
-      return { ...this.entity, ...details } as SecurityDto;
-    }
-    return lastValueFrom(
-      this.service.create(
-        createPayload({
-          ...details,
-          ticker: model.ticker.trim().toUpperCase(),
-          currency: model.currency,
-          exchangeOperatingMic: orNull(
-            model.exchangeOperatingMic.toUpperCase()
-          ),
-        })
-      )
-    );
-  }
 }

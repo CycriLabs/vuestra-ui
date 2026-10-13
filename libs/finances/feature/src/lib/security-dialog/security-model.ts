@@ -1,6 +1,9 @@
 import { InstrumentDto, SecurityDto } from '@eam-js/finances/api';
 import { DEFAULT_CURRENCY } from '@eam-js/finances/ui';
 
+/** Format of the day of a price, e.g. '2026-10-05'. */
+export const PRICE_DATE_FORMAT = 'yyyy-MM-dd';
+
 export interface SecurityDialogData {
   entity?: SecurityDto | null;
   /** Currency of a new security, e.g. the one of the account. */
@@ -16,6 +19,8 @@ export interface SecurityModel {
   countryCode: string;
   assetClass: string;
   assetSubClass: string;
+  /** The current price of a new security, recorded on creation; optional. */
+  price: number | null;
 }
 
 export function toSecurityModel(
@@ -31,6 +36,7 @@ export function toSecurityModel(
     countryCode: entity?.countryCode ?? '',
     assetClass: entity?.assetClass ?? '',
     assetSubClass: entity?.assetSubClass ?? '',
+    price: null,
   };
 }
 
@@ -55,6 +61,7 @@ export function applyInstrument(
     isin: instrument.isin,
     assetClass: instrument.assetClass,
     assetSubClass: instrument.assetSubClass,
+    price: instrument.price,
   };
   const defined = Object.entries(values).filter(([, value]) => !!value);
   return { ...model, ...Object.fromEntries(defined) };
