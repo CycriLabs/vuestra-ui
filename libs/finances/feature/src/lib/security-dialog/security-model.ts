@@ -1,4 +1,4 @@
-import { SecurityDto } from '@eam-js/finances/api';
+import { InstrumentDto, SecurityDto } from '@eam-js/finances/api';
 import { DEFAULT_CURRENCY } from '@eam-js/finances/ui';
 
 export interface SecurityDialogData {
@@ -36,4 +36,26 @@ export function toSecurityModel(
 
 export function orNull<T extends string>(value: string): T | null {
   return (value.trim() || null) as T | null;
+}
+
+/**
+ * Fills in the model with the values known of the instrument; the others are
+ * kept.
+ */
+export function applyInstrument(
+  model: SecurityModel,
+  instrument: InstrumentDto
+): SecurityModel {
+  const values: Partial<SecurityModel> = {
+    ticker: instrument.ticker,
+    name: instrument.name,
+    currency: instrument.currency,
+    exchangeOperatingMic: instrument.exchangeOperatingMic,
+    countryCode: instrument.countryCode,
+    isin: instrument.isin,
+    assetClass: instrument.assetClass,
+    assetSubClass: instrument.assetSubClass,
+  };
+  const defined = Object.entries(values).filter(([, value]) => !!value);
+  return { ...model, ...Object.fromEntries(defined) };
 }

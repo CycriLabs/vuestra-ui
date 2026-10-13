@@ -99,6 +99,12 @@ export {
 } from './lib/institution-type';
 export { InstitutionsApi } from './lib/institutions-api';
 export { InvestmentsApi } from './lib/investments-api';
+export { MarketDataApi } from './lib/market-data-api';
+export type {
+  InstrumentDto,
+  InstrumentQueryParams,
+  SecurityFundamentalsDto,
+} from './lib/market-data';
 export type { MerchantDto } from './lib/merchant';
 export { MerchantsApi } from './lib/merchants-api';
 export type { MoveCategoryDto } from './lib/move-category';

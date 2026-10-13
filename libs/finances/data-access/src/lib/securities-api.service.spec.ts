@@ -69,6 +69,22 @@ describe('SecuritiesApiService', () => {
     expect(await result).toBeDefined();
   });
 
+  it('should fetch security fundamentals', async () => {
+    const response = {};
+
+    const result$ = service.readFundamentals('123');
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `https://api.cycrilabs.com/api/business/query/accounting/securities/123/fundamentals`,
+      })
+      .flush(response);
+
+    expect(await result).toBeDefined();
+  });
+
   it('should create a security', async () => {
     const response = { data: {} };
 

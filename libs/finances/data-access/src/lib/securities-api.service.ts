@@ -10,6 +10,7 @@ import {
   PeriodParams,
   SecuritiesApi,
   SecurityDto,
+  SecurityFundamentalsDto,
   SecurityPriceDto,
   SecurityQueryParams,
   SetSecurityPriceDto,
@@ -22,6 +23,8 @@ export const SECURITIES_KEYS = {
   search: (search: string) => [...SECURITIES_KEYS.all(), search] as const,
   prices: (id: string, period: PeriodParams) =>
     [...SECURITIES_KEYS.all(), id, 'prices', period] as const,
+  fundamentals: (id: string) =>
+    [...SECURITIES_KEYS.all(), id, 'fundamentals'] as const,
 };
 
 @Service()
@@ -48,6 +51,14 @@ export class SecuritiesApiService {
     return this.rb.get<CollectionDto<SecurityPriceDto>>(
       SecuritiesApi.QUERY_SECURITY_PRICES,
       { path: { id }, query: period }
+    );
+  }
+
+  /** Key figures from the market data provider. */
+  readFundamentals(id: string): Observable<SecurityFundamentalsDto> {
+    return this.rb.get<SecurityFundamentalsDto>(
+      SecuritiesApi.QUERY_SECURITY_FUNDAMENTALS,
+      { path: { id } }
     );
   }
 
