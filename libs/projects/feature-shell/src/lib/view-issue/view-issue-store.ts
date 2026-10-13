@@ -26,6 +26,7 @@ import {
   IssueRevisionsApiService,
   ISSUES_KEYS,
   IssuesApiService,
+  PROJECT_COMMENTS_KEYS,
   PROJECT_ISSUES_KEYS,
   ProjectIssuesApiService,
   ProjectsRepository,
@@ -191,6 +192,9 @@ export class ViewIssueStore {
           this.projectSlug(),
           this.businessId()
         ),
+      });
+      this.queryClient.invalidateQueries({
+        queryKey: PROJECT_COMMENTS_KEYS.comments(this.projectSlug()),
       });
     },
   }));
