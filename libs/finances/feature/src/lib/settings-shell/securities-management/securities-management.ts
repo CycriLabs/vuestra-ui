@@ -12,6 +12,7 @@ import { NotificationBox } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { injectQuery, QueryClient } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoCurrencyPipe, TranslocoDatePipe } from '@eam-js/core/l10n';
 import { SecurityDto } from '@eam-js/finances/api';
 import {
   INVESTMENTS_KEYS,
@@ -43,6 +44,8 @@ import {
     MenuImports,
     NotificationBox,
     SkeletonComponent,
+    TranslocoCurrencyPipe,
+    TranslocoDatePipe,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-investments'">
@@ -78,6 +81,27 @@ import {
                       · {{ security.exchangeOperatingMic }}
                     }
                   </span>
+                </div>
+                <div class="flex shrink-0 flex-col items-end">
+                  @if (security.latestPrice) {
+                    <span class="font-medium">
+                      {{
+                        security.latestPrice
+                          | translocoCurrency: 'symbol' : {} : security.currency
+                      }}
+                    </span>
+                    @if (security.latestPriceDate; as date) {
+                      <span class="vx-text-muted-xs">
+                        {{ date | translocoDate: { dateStyle: 'medium' } }}
+                      </span>
+                    }
+                  } @else {
+                    <span
+                      class="vx-text-muted-xs"
+                      [attr.aria-label]="t('no-price')"
+                      >–</span
+                    >
+                  }
                 </div>
                 @if (security.assetSubClass) {
                   <vx-tag>{{
@@ -187,17 +211,20 @@ export class SecuritiesManagement {
           securityId: security.id,
           ticker: security.ticker,
           currency: security.currency,
+          price: security.latestPrice,
+          priceDate: security.latestPriceDate,
         },
         width: '480px',
         injector: this.injector,
       })
       .closed.pipe(truthy())
-      .subscribe(() =>
+      .subscribe(() => {
+        this.reload();
         // positions are valued with the latest price
         this.queryClient.invalidateQueries({
           queryKey: INVESTMENTS_KEYS.all(),
-        })
-      );
+        });
+      });
   }
 
   onShowFundamentals(security: SecurityDto) {

@@ -10,6 +10,10 @@ export interface SecurityDto {
   isin?: string;
   assetClass?: AssetClass;
   assetSubClass?: AssetSubClass;
+  /** The latest recorded price in the currency of the security. */
+  latestPrice?: number;
+  /** The day of the latest recorded price, e.g. '2026-10-05'. */
+  latestPriceDate?: string;
   creator: string;
   created: string;
   updated: string;

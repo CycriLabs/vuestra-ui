@@ -19,8 +19,9 @@ const EMPTY_COLLECTION = {
 /**
  * Looks up a security at the market data provider to fill in the fields of a
  * new one. The selected instrument is applied right away, then once more with
- * its details, e.g. currency and country, which the search may lack. If they
- * can't be loaded, the search result has to do; the fields stay editable.
+ * its details, e.g. currency, country and current price, which the search may
+ * lack. If they can't be loaded, the search result has to do; the fields stay
+ * editable.
  */
 @Component({
   selector: 'security-lookup',
@@ -100,6 +101,9 @@ export class SecurityLookup {
       this.loading.set(false);
       return;
     }
+    // the price of an earlier selected instrument doesn't apply; the search
+    // has none, the details may
+    this.security.update(security => ({ ...security, price: null }));
     this.apply(instrument);
     this.loading.set(true);
     try {

@@ -14,6 +14,7 @@ describe('security model', () => {
         exchangeOperatingMic: 'XNAS',
         assetClass: 'EQUITY',
         assetSubClass: 'STOCK',
+        price: 187.5,
       })
     ).toEqual({
       ticker: 'AAPL',
@@ -24,6 +25,7 @@ describe('security model', () => {
       countryCode: 'US',
       assetClass: 'EQUITY',
       assetSubClass: 'STOCK',
+      price: 187.5,
     });
   });
 
@@ -37,5 +39,21 @@ describe('security model', () => {
         name: 'Bitcoin USD',
       })
     ).toEqual({ ...model, ticker: 'BTC-USD', name: 'Bitcoin USD' });
+  });
+
+  it('keeps the price if the instrument has none', () => {
+    const model = { ...toSecurityModel({ currency: 'EUR' }), price: 42 };
+    expect(
+      applyInstrument(model, {
+        provider: 'yfinance',
+        symbol: 'SAP.DE',
+        ticker: 'SAP',
+        name: 'SAP SE',
+      }).price
+    ).toBe(42);
+  });
+
+  it('starts without a price', () => {
+    expect(toSecurityModel(null).price).toBeNull();
   });
 });

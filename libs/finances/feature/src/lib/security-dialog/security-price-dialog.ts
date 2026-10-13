@@ -25,9 +25,11 @@ import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
+import { TranslocoCurrencyPipe, TranslocoDatePipe } from '@eam-js/core/l10n';
 import { format } from '@eam-js/core/time';
 import { SecuritiesApiService } from '@eam-js/finances/data-access';
 import { lastValueFrom } from 'rxjs';
+import { PRICE_DATE_FORMAT } from './security-model';
 
 export interface SecurityPriceDialogData {
   securityId: string;
@@ -35,9 +37,9 @@ export interface SecurityPriceDialogData {
   currency: string;
   /** The current price, used as default. */
   price?: number;
+  /** The day of the current price, e.g. '2026-10-05'. */
+  priceDate?: string;
 }
-
-const DATE_FORMAT = 'yyyy-MM-dd';
 
 /**
  * Records the price of a security on a day; the portfolio values its
@@ -56,6 +58,8 @@ const DATE_FORMAT = 'yyyy-MM-dd';
     Input,
     LoadingButtonDirective,
     NotificationBox,
+    TranslocoCurrencyPipe,
+    TranslocoDatePipe,
     TranslocoDirective,
   ],
   template: `
@@ -74,6 +78,28 @@ const DATE_FORMAT = 'yyyy-MM-dd';
               {{ error() }}
             </vx-notification-box>
           }
+          <span class="vx-text-muted-xs">
+            @if (!data.price) {
+              {{ t('no-price') }}
+            } @else if (data.priceDate) {
+              {{
+                t('current-price-on', {
+                  price:
+                    data.price
+                    | translocoCurrency: 'symbol' : {} : data.currency,
+                  date: data.priceDate | translocoDate: { dateStyle: 'medium' },
+                })
+              }}
+            } @else {
+              {{
+                t('current-price-value', {
+                  price:
+                    data.price
+                    | translocoCurrency: 'symbol' : {} : data.currency,
+                })
+              }}
+            }
+          </span>
           <div class="grid grid-cols-2 gap-x-3 gap-y-2">
             <vx-form-field>
               <label for="security-price" vxLabel>
@@ -165,7 +191,7 @@ export class SecurityPriceDialog {
             await lastValueFrom(
               this.service.setPrice(
                 this.data.securityId,
-                createPayload({ date: format(date, DATE_FORMAT), price })
+                createPayload({ date: format(date, PRICE_DATE_FORMAT), price })
               )
             );
             this.dialogRef.close(true);
