@@ -27,6 +27,7 @@ import { AccountDto, PositionDto, TradeDto } from '@eam-js/finances/api';
 import {
   INVESTMENTS_KEYS,
   InvestmentsApiService,
+  SECURITIES_KEYS,
 } from '@eam-js/finances/data-access';
 import {
   PortfolioSummary,
@@ -227,6 +228,8 @@ export class AccountInvestments {
     this.queryClient.invalidateQueries({
       queryKey: INVESTMENTS_KEYS.all(),
     });
+    // prices and securities created with a trade show in the securities overview
+    this.queryClient.invalidateQueries({ queryKey: SECURITIES_KEYS.all() });
     this.changed.emit();
   }
 }
