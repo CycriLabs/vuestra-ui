@@ -14,9 +14,18 @@ export type { IssuesRequestParamDto } from './lib/issue-request-params';
 export type { IssueRevisionDto } from './lib/issue-revision';
 export { IssueTypeMapping, type IssueType } from './lib/issue-type';
 export { IssuesApi } from './lib/issues-api';
+export type {
+  CreateKanbanBoardDto,
+  CreateKanbanBoardSwimlaneDto,
+  KanbanBoardDto,
+  KanbanBoardSwimlaneDto,
+  UpdateKanbanBoardDto,
+  UpdateKanbanBoardSwimlaneDto,
+} from './lib/kanban-board';
 export type { MilestoneDto } from './lib/milestone';
 export { type MilestonesRequestParamDTO } from './lib/milestone-request-param';
 export { ProjectIssuesApi } from './lib/project-issues-api';
+export { ProjectKanbanBoardsApi } from './lib/project-kanban-boards-api';
 export { ProjectMilestonesApi } from './lib/project-milestones-api';
 export {
   ProjectsApi,
