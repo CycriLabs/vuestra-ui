@@ -191,6 +191,15 @@ describe('settingsSchema', () => {
     ]);
   });
 
+  it('rejects a name of only whitespace', () => {
+    const f = createForm({ ...toSettingsModel(STATES, BOARD), name: '   ' });
+
+    expect(f.name().errors()).toEqual([
+      expect.objectContaining({ kind: 'required' }),
+    ]);
+    expect(f().valid()).toBe(false);
+  });
+
   it('requires at least one visible column', () => {
     const model = toSettingsModel(STATES, BOARD);
     model.columns.forEach(column => (column.visible = false));
@@ -246,5 +255,19 @@ describe('settingsSchema', () => {
       expect.objectContaining({ kind: 'required' }),
     ]);
     expect(f.swimlanes[1]().valid()).toBe(true);
+  });
+
+  it('rejects a swimlane name and filter of only whitespace', () => {
+    const model = toSettingsModel(STATES, BOARD);
+    model.swimlanes = [{ id: null, name: ' ', filterString: '\t ' }];
+
+    const f = createForm(model);
+
+    expect(f.swimlanes[0].name().errors()).toEqual([
+      expect.objectContaining({ kind: 'required' }),
+    ]);
+    expect(f.swimlanes[0].filterString().errors()).toEqual([
+      expect.objectContaining({ kind: 'required' }),
+    ]);
   });
 });

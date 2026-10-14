@@ -4,6 +4,7 @@ import {
   min,
   required,
   schema,
+  SchemaPath,
   validate,
 } from '@angular/forms/signals';
 import { WorkflowStateDto } from '@eam-js/projects/api';
@@ -125,6 +126,14 @@ export function toSettings(
   };
 }
 
+/** Requires a text that is not blank, as it is saved trimmed. */
+function requiredText(path: SchemaPath<string>) {
+  required(path);
+  validate(path, ({ value }) =>
+    value() && !value().trim() ? { kind: 'required' } : undefined
+  );
+}
+
 /**
  * @param messages messages of the errors that have no generic message
  */
@@ -133,7 +142,7 @@ export function settingsSchema(messages: {
   wholeNumber: () => string;
 }) {
   return schema<KanbanBoardSettingsModel>(schemaPath => {
-    required(schemaPath.name);
+    requiredText(schemaPath.name);
     validate(schemaPath.columns, ({ value }) =>
       value().some(column => column.visible)
         ? undefined
@@ -149,8 +158,8 @@ export function settingsSchema(messages: {
       );
     });
     applyEach(schemaPath.swimlanes, swimlane => {
-      required(swimlane.name);
-      required(swimlane.filterString);
+      requiredText(swimlane.name);
+      requiredText(swimlane.filterString);
     });
   });
 }
