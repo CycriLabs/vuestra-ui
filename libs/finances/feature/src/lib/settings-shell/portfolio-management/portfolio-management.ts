@@ -1,5 +1,4 @@
 import { Component, effect, inject } from '@angular/core';
-import { Avatar } from '@eam-js/components/avatar';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { Dialog } from '@eam-js/components/dialog';
@@ -12,6 +11,7 @@ import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { Switch } from '@eam-js/components/switch';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountDto } from '@eam-js/finances/api';
+import { AccountAvatar } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
 import {
@@ -24,7 +24,6 @@ import {
   imports: [
     TranslocoDirective,
     ApiErrorBox,
-    Avatar,
     Button,
     CardImports,
     Divider,
@@ -33,6 +32,7 @@ import {
     HeadingActionsPortalComponent,
     SkeletonComponent,
     Switch,
+    AccountAvatar,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
@@ -67,11 +67,7 @@ import {
               @for (entity of entities(); track entity.id) {
                 <div class="flex items-center">
                   <div class="mr-2">
-                    <vx-avatar
-                      shape="circle"
-                      [label]="entity.name"
-                      [shortLabel]="true"
-                    />
+                    <account-avatar class="order-first" [account]="entity" />
                   </div>
 
                   <div class="flex grow flex-col">
