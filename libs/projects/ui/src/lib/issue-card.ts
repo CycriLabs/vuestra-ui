@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Avatar } from '@eam-js/components/avatar';
 import { IssueDto, ProjectDto } from '@eam-js/projects/api';
 import { IssuePriorityTag } from './issue-priority-tag';
 import { IssueTypeIcon } from './issue-type-icon';
@@ -7,7 +8,18 @@ import { IssueTypeIcon } from './issue-type-icon';
 export type IssueCardModel = Pick<
   IssueDto,
   'businessId' | 'title' | 'type' | 'priority' | 'estimation'
-> & { project: Pick<ProjectDto, 'slug'> };
+> & {
+  project: Pick<ProjectDto, 'slug'>;
+  assignee?: IssueCardAssignee;
+};
+
+/**
+ * Already resolved assignee shown as avatar on the card.
+ */
+export interface IssueCardAssignee {
+  name: string;
+  image?: string;
+}
 
 /**
  * Formats an estimation given in minutes as hours and minutes, e.g. `1h 30m`.
@@ -24,12 +36,11 @@ export function formatEstimation(minutes: number): string {
 
 /**
  * Compact issue card for boards and the backlog. Clicking the card opens the
- * issue. The assignee avatar is projected via the `issueCardAssignee`
- * attribute, as resolving the person is up to the consumer.
+ * issue. The assignee has to be resolved by the consumer.
  */
 @Component({
   selector: 'issue-card',
-  imports: [RouterLink, IssuePriorityTag, IssueTypeIcon],
+  imports: [RouterLink, Avatar, IssuePriorityTag, IssueTypeIcon],
   template: `
     <a
       class="bg-card text-card-foreground hover:bg-muted flex flex-col gap-2 rounded-lg border p-3 shadow-sm"
@@ -49,7 +60,17 @@ export function formatEstimation(minutes: number): string {
           <span class="vx-text-muted-xs">{{ estimation }}</span>
         }
         <issue-priority-tag [priority]="issue().priority" />
-        <ng-content select="[issueCardAssignee]" />
+        @if (issue().assignee; as assignee) {
+          <vx-avatar
+            size="s"
+            shape="circle"
+            shortLabel
+            [label]="assignee.image ? undefined : assignee.name"
+            [image]="assignee.image"
+            [ariaLabel]="assignee.name"
+            [attr.title]="assignee.name"
+          />
+        }
       </div>
     </a>
   `,

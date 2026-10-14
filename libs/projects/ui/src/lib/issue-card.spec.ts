@@ -11,15 +11,14 @@ const ISSUE: IssueCardModel = {
   priority: 'HIGH',
   estimation: 90,
   project: { slug: 'eam' },
+  assignee: { name: 'Marc Scheib' },
 };
 
 @Component({
   selector: 'test-host',
   imports: [IssueCard],
   template: `
-    <issue-card [issue]="issue()">
-      <span class="assignee" issueCardAssignee>MS</span>
-    </issue-card>
+    <issue-card [issue]="issue()" />
   `,
 })
 class TestHost {
@@ -65,10 +64,31 @@ describe('IssueCard', () => {
     expect(element.querySelector('issue-priority-tag vx-tag')).not.toBeNull();
   });
 
-  it('projects the assignee avatar', () => {
-    expect(element.querySelector('issue-card .assignee')?.textContent).toBe(
-      'MS'
-    );
+  it('shows the assignee initial as avatar', () => {
+    const avatar = element.querySelector('vx-avatar');
+
+    expect(avatar?.getAttribute('title')).toBe('Marc Scheib');
+    expect(avatar?.textContent?.trim()).toBe('M');
+  });
+
+  it('shows the assignee image as avatar', async () => {
+    fixture.componentInstance.issue.set({
+      ...ISSUE,
+      assignee: { name: 'Marc Scheib', image: 'https://example.com/ms.png' },
+    });
+    await fixture.whenStable();
+
+    const image = element.querySelector('vx-avatar img');
+
+    expect(image?.getAttribute('src')).toBe('https://example.com/ms.png');
+    expect(image?.getAttribute('alt')).toBe('Marc Scheib');
+  });
+
+  it('hides the avatar when the issue is not assigned', async () => {
+    fixture.componentInstance.issue.set({ ...ISSUE, assignee: undefined });
+    await fixture.whenStable();
+
+    expect(element.querySelector('vx-avatar')).toBeNull();
   });
 
   it('hides the estimation when the issue is not estimated', async () => {

@@ -1,6 +1,6 @@
 export {
-  formatEstimation,
   IssueCard,
+  type IssueCardAssignee,
   type IssueCardModel,
 } from './lib/issue-card';
 export { IssuePriorityTag } from './lib/issue-priority-tag';
