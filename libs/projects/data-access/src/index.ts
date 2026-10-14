@@ -20,6 +20,10 @@ export {
   ProjectIssuesApiService,
 } from './lib/project-issues-api.service';
 export {
+  PROJECT_KANBAN_BOARDS_KEYS,
+  ProjectKanbanBoardsApiService,
+} from './lib/project-kanban-boards-api.service';
+export {
   PROJECT_MILESTONES_KEYS,
   ProjectMilestonesApiService,
 } from './lib/project-milestones-api.service';
