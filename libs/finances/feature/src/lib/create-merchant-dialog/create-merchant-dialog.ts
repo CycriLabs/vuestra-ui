@@ -68,6 +68,7 @@ export interface CreateMerchantDialogData {
             shape="circle"
             shortLabel="true"
             [color]="model().color"
+            [image]="model().iconUrl"
             [label]="model().name"
           />
 

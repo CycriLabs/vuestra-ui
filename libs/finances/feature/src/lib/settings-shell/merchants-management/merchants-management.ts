@@ -71,6 +71,7 @@ import { MerchantsStore } from './merchants.store';
                       shape="circle"
                       shortLabel="true"
                       [color]="merchant.color"
+                      [image]="merchant.iconUrl"
                       [label]="merchant.name"
                     />
                     {{ merchant.name }}

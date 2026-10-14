@@ -71,6 +71,7 @@ import { InstitutionsStore } from './institutions.store';
                       shape="circle"
                       shortLabel="true"
                       [color]="entity.color"
+                      [image]="entity.iconUrl"
                       [label]="entity.name"
                     />
                     {{ entity.name }}

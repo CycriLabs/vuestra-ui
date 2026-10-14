@@ -10,14 +10,14 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
   imports: [NgClass, NgStyle, Icon],
   template: `
     <div [ngClass]="containerClasses()" [ngStyle]="style()" [style]="styles()">
-      @if (label()) {
+      @if (image()) {
+        <img [attr.alt]="ariaLabel()" [src]="image()" />
+      } @else if (icon()) {
+        <vx-icon>{{ icon() }}</vx-icon>
+      } @else if (label()) {
         <span class="block overflow-hidden whitespace-nowrap">
           {{ displayLabel() }}
         </span>
-      } @else if (icon()) {
-        <vx-icon>{{ icon() }}</vx-icon>
-      } @else if (image()) {
-        <img [attr.alt]="ariaLabel()" [src]="image()" />
       }
     </div>
   `,
@@ -69,7 +69,10 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
       }
     `,
   ],
-  host: { class: 'inline-block vx-avatar' },
+  host: {
+    class: 'inline-block vx-avatar',
+    '[class.align-middle]': '!!this.image()',
+  },
 })
 export class Avatar {
   readonly label = input<string | undefined>();
@@ -89,7 +92,7 @@ export class Avatar {
   );
   protected readonly containerClasses = computed(() => ({
     avatar: true,
-    'avatar-image': this.image() != null,
+    'avatar-image': !!this.image(),
     'avatar-circle': this.shape() === 'circle',
     'avatar-s': this.size() === 's',
     'avatar-l': this.size() === 'l',

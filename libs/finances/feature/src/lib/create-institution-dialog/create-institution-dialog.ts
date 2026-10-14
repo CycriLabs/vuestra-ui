@@ -72,6 +72,7 @@ export interface CreateInstitutionDialogData {
             shape="circle"
             shortLabel="true"
             [color]="model().color"
+            [image]="model().iconUrl"
             [label]="model().name"
           />
 
