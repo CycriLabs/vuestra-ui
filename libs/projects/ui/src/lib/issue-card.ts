@@ -62,13 +62,13 @@ export function formatEstimation(minutes: number): string {
         <issue-priority-tag [priority]="issue().priority" />
         @if (issue().assignee; as assignee) {
           <vx-avatar
-            size="s"
             shape="circle"
             shortLabel
-            [label]="assignee.image ? undefined : assignee.name"
-            [image]="assignee.image"
+            size="s"
             [ariaLabel]="assignee.name"
             [attr.title]="assignee.name"
+            [image]="assignee.image"
+            [label]="assignee.image ? undefined : assignee.name"
           />
         }
       </div>
