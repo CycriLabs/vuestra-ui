@@ -1,0 +1,250 @@
+import { signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { form } from '@angular/forms/signals';
+import { WorkflowStateDto } from '@eam-js/projects/api';
+import {
+  KanbanBoardSettings,
+  KanbanBoardSettingsModel,
+  settingsSchema,
+  toSettings,
+  toSettingsModel,
+} from './kanban-board-settings-model';
+
+const state = (
+  id: string,
+  position?: number,
+  color?: string
+): WorkflowStateDto => ({
+  id,
+  name: id.toUpperCase(),
+  position,
+  color,
+  creator: 'alice',
+  created: '2026-10-01T00:00:00',
+  updated: '2026-10-01T00:00:00',
+});
+
+const STATES = [
+  state('done', 2),
+  state('todo', 0, '#ff0000'),
+  state('doing', 1),
+];
+
+const BOARD: KanbanBoardSettings = {
+  name: 'Team board',
+  description: 'Daily work',
+  visibleStateIds: ['todo', 'done'],
+  swimlanes: [
+    { id: 'lane-2', name: 'Bugs', filterString: 'type:BUG', position: 1 },
+    {
+      id: 'lane-1',
+      name: 'Urgent',
+      filterString: 'priority:HIGH',
+      position: 0,
+    },
+  ],
+  wipLimits: { todo: 5 },
+};
+
+describe('toSettingsModel', () => {
+  it('shows all states in workflow order for a new board', () => {
+    const model = toSettingsModel(STATES);
+
+    expect(model).toEqual({
+      name: '',
+      description: '',
+      columns: [
+        {
+          stateId: 'todo',
+          name: 'TODO',
+          color: '#ff0000',
+          visible: true,
+          wipLimit: null,
+        },
+        {
+          stateId: 'doing',
+          name: 'DOING',
+          color: '',
+          visible: true,
+          wipLimit: null,
+        },
+        {
+          stateId: 'done',
+          name: 'DONE',
+          color: '',
+          visible: true,
+          wipLimit: null,
+        },
+      ],
+      swimlanes: [],
+    });
+  });
+
+  it('puts states without a position last', () => {
+    const model = toSettingsModel([state('later'), ...STATES]);
+
+    expect(model.columns.map(column => column.stateId)).toEqual([
+      'todo',
+      'doing',
+      'done',
+      'later',
+    ]);
+  });
+
+  it('takes the visible states, WIP limits and ordered swimlanes of a board', () => {
+    const model = toSettingsModel(STATES, BOARD);
+
+    expect(model.name).toBe('Team board');
+    expect(model.description).toBe('Daily work');
+    expect(
+      model.columns.map(({ stateId, visible, wipLimit }) => ({
+        stateId,
+        visible,
+        wipLimit,
+      }))
+    ).toEqual([
+      { stateId: 'todo', visible: true, wipLimit: 5 },
+      { stateId: 'doing', visible: false, wipLimit: null },
+      { stateId: 'done', visible: true, wipLimit: null },
+    ]);
+    expect(model.swimlanes).toEqual([
+      { id: 'lane-1', name: 'Urgent', filterString: 'priority:HIGH' },
+      { id: 'lane-2', name: 'Bugs', filterString: 'type:BUG' },
+    ]);
+  });
+
+  it('shows all states of a board without visible states', () => {
+    const model = toSettingsModel(STATES, { ...BOARD, visibleStateIds: [] });
+
+    expect(model.columns.every(column => column.visible)).toBe(true);
+  });
+});
+
+describe('toSettings', () => {
+  it('returns the settings of the board it was created from', () => {
+    expect(toSettings(toSettingsModel(STATES, BOARD))).toEqual({
+      ...BOARD,
+      swimlanes: [BOARD.swimlanes[1], BOARD.swimlanes[0]],
+    });
+  });
+
+  it('sends no visible states if all states are visible', () => {
+    const settings = toSettings(toSettingsModel(STATES));
+
+    expect(settings.visibleStateIds).toEqual([]);
+  });
+
+  it('keeps WIP limits of visible columns only', () => {
+    const model = toSettingsModel(STATES, BOARD);
+    model.columns[1].wipLimit = 3;
+    model.columns[2].wipLimit = 2;
+
+    expect(toSettings(model).wipLimits).toEqual({ todo: 5, done: 2 });
+  });
+
+  it('trims values and positions new swimlanes in their order', () => {
+    const model: KanbanBoardSettingsModel = {
+      ...toSettingsModel(STATES, BOARD),
+      name: '  Board ',
+      swimlanes: [
+        { id: null, name: ' New ', filterString: ' assignee:bob ' },
+        { id: 'lane-1', name: 'Urgent', filterString: 'priority:HIGH' },
+      ],
+    };
+
+    const settings = toSettings(model);
+
+    expect(settings.name).toBe('Board');
+    expect(settings.swimlanes).toEqual([
+      { name: 'New', filterString: 'assignee:bob', position: 0 },
+      {
+        id: 'lane-1',
+        name: 'Urgent',
+        filterString: 'priority:HIGH',
+        position: 1,
+      },
+    ]);
+  });
+});
+
+describe('settingsSchema', () => {
+  const createForm = (model: KanbanBoardSettingsModel) =>
+    TestBed.runInInjectionContext(() =>
+      form(
+        signal(model),
+        settingsSchema({
+          noVisibleColumn: () => 'no visible column',
+          wholeNumber: () => 'whole number',
+        })
+      )
+    );
+
+  it('accepts a valid board', () => {
+    expect(createForm(toSettingsModel(STATES, BOARD))().valid()).toBe(true);
+  });
+
+  it('requires a name', () => {
+    const f = createForm(toSettingsModel(STATES));
+
+    expect(f.name().errors()).toEqual([
+      expect.objectContaining({ kind: 'required' }),
+    ]);
+  });
+
+  it('requires at least one visible column', () => {
+    const model = toSettingsModel(STATES, BOARD);
+    model.columns.forEach(column => (column.visible = false));
+
+    const f = createForm(model);
+
+    expect(f.columns().errors()).toEqual([
+      expect.objectContaining({
+        kind: 'noVisibleColumn',
+        message: 'no visible column',
+      }),
+    ]);
+  });
+
+  it('requires WIP limits to be positive whole numbers', () => {
+    const model = toSettingsModel(STATES, BOARD);
+    model.columns[0].wipLimit = 0;
+    model.columns[2].wipLimit = 1.5;
+
+    const f = createForm(model);
+
+    expect(f.columns[0].wipLimit().errors()).toEqual([
+      expect.objectContaining({ kind: 'min' }),
+    ]);
+    expect(f.columns[2].wipLimit().errors()).toEqual([
+      expect.objectContaining({ kind: 'wholeNumber', message: 'whole number' }),
+    ]);
+  });
+
+  it('disables the WIP limit of hidden columns', () => {
+    const model = toSettingsModel(STATES, BOARD);
+    model.columns[1].wipLimit = -1;
+
+    const f = createForm(model);
+
+    expect(f.columns[1].wipLimit().disabled()).toBe(true);
+    expect(f().valid()).toBe(true);
+  });
+
+  it('requires a name and a filter for swimlanes but not a filter syntax', () => {
+    const model = toSettingsModel(STATES, BOARD);
+    model.swimlanes = [
+      { id: null, name: '', filterString: '' },
+      { id: null, name: 'Any', filterString: '?? not a known syntax ((' },
+    ];
+
+    const f = createForm(model);
+
+    expect(f.swimlanes[0].name().errors()).toEqual([
+      expect.objectContaining({ kind: 'required' }),
+    ]);
+    expect(f.swimlanes[0].filterString().errors()).toEqual([
+      expect.objectContaining({ kind: 'required' }),
+    ]);
+    expect(f.swimlanes[1]().valid()).toBe(true);
+  });
+});
