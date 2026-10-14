@@ -133,8 +133,9 @@ const TASKS: Task[] = [
             <code>item</code>, the <code>from</code> and <code>to</code> cells
             (<code>columnId</code>, <code>swimlaneId</code>) and its new
             <code>index</code> in the target cell. The board shows the move
-            right away; set <code>items</code> to a new array to persist or
-            revert it.
+            right away; set <code>items</code> to a new array to persist it, or
+            call <code>revert()</code> of the event to move the card back, e.g.
+            when saving the move fails.
           </li>
           <li>
             <code>ng-template[vxBoardCard]</code> - Template of a card; the item

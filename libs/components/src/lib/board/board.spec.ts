@@ -149,6 +149,7 @@ describe('Board', () => {
         to: { columnId: 'doing', swimlaneId: null },
         index: 1,
         previousIndex: 0,
+        revert: expect.any(Function),
       },
     ]);
   });
@@ -181,6 +182,32 @@ describe('Board', () => {
     await fixture.whenStable();
 
     expect(cellElements().map(cards)).toEqual([['t1', 't2'], ['t3'], []]);
+  });
+
+  it('should revert a rejected move without new items', async () => {
+    const [todo, doing] = dropLists();
+    drop(todo, doing, 0, 1);
+    await fixture.whenStable();
+
+    host.items.set(host.items());
+    host.moves[0].revert();
+    await fixture.whenStable();
+
+    expect(cellElements().map(cards)).toEqual([['t1', 't2'], ['t3'], []]);
+    expect(text(headers()[1])).toBe('Doing 1 / 1');
+  });
+
+  it('should only revert its own move', async () => {
+    const [todo, doing, done] = dropLists();
+    drop(todo, doing, 0, 0);
+    await fixture.whenStable();
+    drop(doing, done, 1, 0);
+    await fixture.whenStable();
+
+    host.moves[0].revert();
+    await fixture.whenStable();
+
+    expect(cellElements().map(cards)).toEqual([['t1', 't2'], [], ['t3']]);
   });
 
   it('should only accept drops allowed by canDrop', async () => {

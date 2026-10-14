@@ -26,6 +26,8 @@ export interface BoardMove<T> {
   /** Index of the item in the target cell. */
   readonly index: number;
   readonly previousIndex: number;
+  /** Moves the card back to where it was, e.g. when saving the move fails. */
+  readonly revert: () => void;
 }
 
 export type BoardDropPredicate<T> = (

@@ -43,7 +43,8 @@ let nextId = 0;
  * Each item is placed into the column returned by `columnOf` and, with
  * `swimlanes`, into the lane returned by `swimlaneOf`; items matching no column
  * or lane aren't shown. A drop moves the card right away and emits `moved`;
- * set `items` to a new array to persist or revert the move.
+ * set `items` to a new array to persist the move, or call its `revert` to undo
+ * it, e.g. when saving it fails.
  *
  * @example
  * <vx-board
@@ -315,12 +316,30 @@ export class Board<T> {
         currentIndex
       )
     );
+    const item = event.item.data;
+    const key = this.trackItem(item);
     this.moved.emit({
-      item: event.item.data,
+      item,
       from: previousContainer.data,
       to: container.data,
       index: currentIndex,
       previousIndex,
+      revert: () =>
+        this.cells.update(cells => {
+          const index =
+            cells
+              .get(container.id)
+              ?.findIndex(other => this.trackItem(other) === key) ?? -1;
+          return index < 0
+            ? cells
+            : moveItem(
+                cells,
+                container.id,
+                previousContainer.id,
+                index,
+                previousIndex
+              );
+        }),
     });
   }
 
