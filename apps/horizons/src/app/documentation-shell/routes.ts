@@ -33,6 +33,16 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'board',
+    loadComponent: () =>
+      import('./documentation/components/board-docs').then(m => m.BoardDocs),
+    title: 'Board',
+    data: {
+      description:
+        'Move cards between columns and swimlanes by drag & drop, e.g. on a Kanban board.',
+    },
+  },
+  {
     path: 'button',
     loadComponent: () =>
       import('./documentation/components/button-docs').then(m => m.ButtonDocs),
