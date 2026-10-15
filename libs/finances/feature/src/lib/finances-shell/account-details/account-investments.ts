@@ -38,6 +38,8 @@ import {
 import { truthy } from '@eam-js/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
 import {
+  SecurityFundamentalsDialog,
+  SecurityFundamentalsDialogData,
   SecurityPriceDialog,
   SecurityPriceDialogData,
 } from '../../security-dialog';
@@ -81,6 +83,7 @@ import { TradeDialog, TradeDialogData } from '../../trade-dialog';
             <position-list
               [currency]="portfolio.currency"
               [positions]="portfolio.positions"
+              (showFundamentals)="showFundamentals($event)"
               (trade)="onPositionTrade($event)"
               (updatePrice)="updatePrice($event)"
             />
@@ -201,6 +204,23 @@ export class AccountInvestments {
           injector: this.injector,
         }
       ).closed
+    );
+  }
+
+  showFundamentals(position: PositionDto) {
+    this.dialogService.open<void, SecurityFundamentalsDialogData>(
+      SecurityFundamentalsDialog,
+      {
+        data: {
+          security: {
+            id: position.securityId,
+            ticker: position.ticker,
+            name: position.name,
+          },
+        },
+        width: '640px',
+        injector: this.injector,
+      }
     );
   }
 
