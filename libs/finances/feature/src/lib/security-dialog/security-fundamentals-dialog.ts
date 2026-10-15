@@ -24,7 +24,7 @@ import {
 import { lastValueFrom } from 'rxjs';
 
 export interface SecurityFundamentalsDialogData {
-  security: SecurityDto;
+  security: Pick<SecurityDto, 'id' | 'ticker' | 'name'>;
 }
 
 type FigureFormat = 'currency' | 'compact' | 'percent' | 'ratio';

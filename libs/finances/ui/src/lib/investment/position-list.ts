@@ -166,6 +166,14 @@ export interface PositionTradeEvent {
                   <vx-icon>price_change</vx-icon>
                   <span>{{ t('update-price') }}</span>
                 </button>
+                <button
+                  value="fundamentals"
+                  vxMenuItem
+                  (click)="showFundamentals.emit(position)"
+                >
+                  <vx-icon>query_stats</vx-icon>
+                  <span>{{ t('fundamentals') }}</span>
+                </button>
               </ng-template>
             </vx-menu>
           </span>
@@ -185,4 +193,5 @@ export class PositionList {
 
   readonly trade = output<PositionTradeEvent>();
   readonly updatePrice = output<PositionDto>();
+  readonly showFundamentals = output<PositionDto>();
 }
