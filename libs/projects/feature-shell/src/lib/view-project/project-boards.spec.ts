@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { I18N_SCOPE, TranslocoTestingModule } from '@eam-js/core/i18n';
 import { MOCK_KANBAN_BOARDS, MOCK_KANBAN_ISSUES } from './kanban-board-mock';
 import { ProjectBoards } from './project-boards';
 import { ViewProjectStore } from './view-project-store';
@@ -38,15 +38,19 @@ describe('ProjectBoards', () => {
         ProjectBoards,
         TranslocoTestingModule.forRoot({
           langs: {
-            en: {
-              'projects.secViewBoards.defaultSwimlane': 'Other issues',
+            en: {},
+            'projects/en': {
+              secViewBoards: { defaultSwimlane: 'Other issues' },
             },
           },
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+          preloadLangs: true,
         }),
       ],
       providers: [
         provideRouter([]),
+        // The project routes provide the `projects` scope.
+        { provide: I18N_SCOPE, useValue: 'projects', multi: true },
         {
           provide: ViewProjectStore,
           useValue: { projectQuery } as unknown as ViewProjectStore,

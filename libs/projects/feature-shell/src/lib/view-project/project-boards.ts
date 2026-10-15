@@ -109,8 +109,9 @@ export class ProjectBoards {
     return board ? kanbanColumns(board, MOCK_KANBAN_WORKFLOW) : [];
   });
 
+  // Resolved within the `projects` scope of the routes.
   private readonly defaultSwimlaneTitle = translateSignal(
-    'projects.secViewBoards.defaultSwimlane'
+    'secViewBoards.defaultSwimlane'
   );
 
   protected readonly swimlanes = computed(() => {
