@@ -83,6 +83,7 @@ import { ViewProjectStore } from './view-project-store';
             <a routerLink="milestones" vxTabLink>{{ t('milestones') }}</a>
             <a routerLink="workflow" vxTabLink>{{ t('workflow') }}</a>
             <a routerLink="issues" vxTabLink>{{ t('issues') }}</a>
+            <a routerLink="boards" vxTabLink>{{ t('boards') }}</a>
           </nav>
 
           <router-outlet />

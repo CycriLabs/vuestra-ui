@@ -126,6 +126,7 @@
     "milestones": "Meilensteine",
     "workflow": "Aufgaben-Ablauf",
     "issues": "Aufgaben",
+    "boards": "Boards",
     "manager": "Manager",
     "type": "Projektart",
     "status": "Status",
@@ -148,6 +149,12 @@
     "add-state": "Status hinzufügen",
     "workflow-name": "Name des Aufgaben-Ablaufs",
     "state-names-invalid": "Jeder Status benötigt einen eindeutigen, nicht leeren Namen."
+  },
+  "secViewBoards": {
+    "board": "Board",
+    "selectBoard": "Board auswählen",
+    "defaultSwimlane": "Weitere Aufgaben",
+    "sampleData": "Die Boards zeigen Beispieldaten, bis sie an die API angebunden sind."
   },
   "secViewMilestones": {
     "addMilestone": "Meilenstein hinzufügen",
