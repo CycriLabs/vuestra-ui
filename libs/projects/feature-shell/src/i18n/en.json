@@ -126,6 +126,7 @@
     "milestones": "Milestones",
     "workflow": "Workflow",
     "issues": "Issues",
+    "boards": "Boards",
     "manager": "Manager",
     "type": "Type",
     "status": "Status",
@@ -148,6 +149,12 @@
     "add-state": "Add State",
     "workflow-name": "Workflow name",
     "state-names-invalid": "Every state needs a unique, non-empty name."
+  },
+  "secViewBoards": {
+    "board": "Board",
+    "selectBoard": "Select board",
+    "defaultSwimlane": "Other issues",
+    "sampleData": "The boards show sample data until they are connected to the API."
   },
   "secViewMilestones": {
     "addMilestone": "Add Milestone",

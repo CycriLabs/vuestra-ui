@@ -67,6 +67,13 @@ export const routes = [
                 m => m.ProjectIssueTable
               ),
           },
+          {
+            path: 'boards',
+            loadComponent: () =>
+              import('./view-project/project-boards').then(
+                m => m.ProjectBoards
+              ),
+          },
           { path: '', pathMatch: 'full', redirectTo: 'details' },
         ],
       },
