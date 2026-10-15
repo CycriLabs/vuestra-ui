@@ -4,7 +4,6 @@ import {
   kanbanColumns,
   kanbanSwimlaneOf,
   kanbanSwimlanes,
-  matchesFilter,
 } from './kanban-board-layout';
 
 const base = { creator: 'me', created: '', updated: '' };
@@ -77,55 +76,22 @@ describe('kanbanSwimlanes', () => {
 
 describe('kanbanSwimlaneOf', () => {
   const board = {
-    swimlanes: [
-      swimlane('bugs', 'type:BUG', 1),
-      swimlane('urgent', 'priority:URGENT', 0),
-    ],
+    swimlanes: [swimlane('bugs', 'type:BUG', 1), swimlane('urgent', '', 0)],
   };
 
   it('is null for a board without swimlanes', () => {
-    expect(
-      kanbanSwimlaneOf({ swimlanes: [] }, { type: 'BUG', priority: 'HIGH' })
-    ).toBeNull();
+    expect(kanbanSwimlaneOf({ swimlanes: [] }, 'bugs')).toBeNull();
+    expect(kanbanSwimlaneOf({ swimlanes: null }, undefined)).toBeNull();
   });
 
-  it('picks the first matching swimlane in order', () => {
-    expect(kanbanSwimlaneOf(board, { type: 'BUG', priority: 'URGENT' })).toBe(
-      'urgent'
-    );
-    expect(kanbanSwimlaneOf(board, { type: 'BUG', priority: 'LOW' })).toBe(
-      'bugs'
-    );
+  it('keeps issues in a swimlane of the board', () => {
+    expect(kanbanSwimlaneOf(board, 'urgent')).toBe('urgent');
+    expect(kanbanSwimlaneOf(board, 'bugs')).toBe('bugs');
   });
 
-  it('puts unmatched issues into the default lane', () => {
-    expect(kanbanSwimlaneOf(board, { type: 'STORY', priority: 'LOW' })).toBe(
-      DEFAULT_SWIMLANE_ID
-    );
-  });
-});
-
-describe('matchesFilter', () => {
-  const issue = { type: 'BUG', priority: 'HIGH', assignee: 'anna' } as const;
-
-  it.each([
-    ['type:BUG', true],
-    ['priority:high', true],
-    ['Assignee:Anna', true],
-    ['  type:BUG   priority:HIGH ', true],
-    ['type:BUG priority:LOW', false],
-    ['assignee:ben', false],
-    ['milestone:1.0', false],
-    ['constructor:x', false],
-    ['BUG', false],
-    [':BUG', false],
-  ])('%s matches: %s', (filter, expected) => {
-    expect(matchesFilter(issue, filter)).toBe(expected);
-  });
-
-  it('does not match an assignee filter on unassigned issues', () => {
-    expect(
-      matchesFilter({ type: 'BUG', priority: 'HIGH' }, 'assignee:anna')
-    ).toBe(false);
+  it('puts issues without a swimlane of the board into the default lane', () => {
+    expect(kanbanSwimlaneOf(board, undefined)).toBe(DEFAULT_SWIMLANE_ID);
+    expect(kanbanSwimlaneOf(board, null)).toBe(DEFAULT_SWIMLANE_ID);
+    expect(kanbanSwimlaneOf(board, 'other')).toBe(DEFAULT_SWIMLANE_ID);
   });
 });

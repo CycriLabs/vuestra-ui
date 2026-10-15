@@ -10,7 +10,7 @@ export type KanbanIssue = Pick<
   | 'priority'
   | 'estimation'
   | 'assignee'
-> & { workflowStateId: string };
+> & { workflowStateId: string; swimlaneId?: string };
 
 const base = {
   creator: 'mock',
@@ -112,6 +112,7 @@ export const MOCK_KANBAN_ISSUES: KanbanIssue[] = [
     estimation: 120,
     assignee: 'anna',
     workflowStateId: 'in-progress',
+    swimlaneId: 'mock-urgent',
   },
   {
     id: 'mock-4',
@@ -131,6 +132,7 @@ export const MOCK_KANBAN_ISSUES: KanbanIssue[] = [
     priority: 'NORMAL',
     estimation: 60,
     workflowStateId: 'todo',
+    swimlaneId: 'mock-bugs',
   },
   {
     id: 'mock-6',
@@ -160,6 +162,7 @@ export const MOCK_KANBAN_ISSUES: KanbanIssue[] = [
     priority: 'URGENT',
     assignee: 'clara',
     workflowStateId: 'review',
+    swimlaneId: 'mock-urgent',
   },
   {
     id: 'mock-9',
@@ -180,6 +183,7 @@ export const MOCK_KANBAN_ISSUES: KanbanIssue[] = [
     estimation: 45,
     assignee: 'anna',
     workflowStateId: 'done',
+    swimlaneId: 'mock-bugs',
   },
   {
     id: 'mock-11',

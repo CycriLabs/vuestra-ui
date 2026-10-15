@@ -1,28 +1,8 @@
 import { BoardColumn, BoardSwimlane } from '@eam-js/components/board';
-import {
-  IssueDto,
-  KanbanBoardDto,
-  KanbanBoardSwimlaneDto,
-  WorkflowDto,
-} from '@eam-js/projects/api';
+import { KanbanBoardDto, WorkflowDto } from '@eam-js/projects/api';
 
-/** Lane of the issues that match no swimlane filter. */
+/** Lane of the issues that belong to no swimlane of the board. */
 export const DEFAULT_SWIMLANE_ID = 'default';
-
-/** Issue fields a swimlane filter can match. */
-export type KanbanFilterableIssue = Pick<
-  IssueDto,
-  'assignee' | 'priority' | 'type'
->;
-
-const FILTERABLE_FIELDS = new Map<
-  string,
-  (issue: KanbanFilterableIssue) => string | undefined
->([
-  ['assignee', issue => issue.assignee],
-  ['priority', issue => issue.priority],
-  ['type', issue => issue.type],
-]);
 
 /**
  * Columns of a board: the visible workflow states in workflow order. Without
@@ -61,49 +41,21 @@ export function kanbanSwimlanes(
 }
 
 /**
- * Id of the first swimlane whose filter matches the issue, the default lane
- * if none does, or `null` for a board without swimlanes.
+ * Row of an issue in the given swimlane: that swimlane if the board has it, the
+ * default lane otherwise, or `null` for a board without swimlanes.
  */
 export function kanbanSwimlaneOf(
   board: Pick<KanbanBoardDto, 'swimlanes'>,
-  issue: KanbanFilterableIssue
+  swimlaneId: string | null | undefined
 ): string | null {
-  const swimlanes = sortByPosition(board.swimlanes ?? []);
+  const swimlanes = board.swimlanes ?? [];
   if (swimlanes.length === 0) {
     return null;
   }
 
-  return (
-    swimlanes.find(swimlane => matchesFilter(issue, swimlane.filterString))
-      ?.id ?? DEFAULT_SWIMLANE_ID
-  );
-}
-
-/**
- * Whether the issue matches all `field:value` terms of a filter string, e.g.
- * `type:BUG priority:HIGH`. Values are compared case-insensitively; terms on
- * unknown fields never match.
- */
-export function matchesFilter(
-  issue: KanbanFilterableIssue,
-  filterString: KanbanBoardSwimlaneDto['filterString']
-): boolean {
-  return filterString
-    .trim()
-    .split(/\s+/)
-    .filter(term => term.length > 0)
-    .every(term => {
-      const separator = term.indexOf(':');
-      const field = FILTERABLE_FIELDS.get(
-        term.slice(0, separator).toLowerCase()
-      );
-      const value = field?.(issue);
-      return (
-        separator > 0 &&
-        value !== undefined &&
-        value.toLowerCase() === term.slice(separator + 1).toLowerCase()
-      );
-    });
+  return swimlaneId && swimlanes.some(swimlane => swimlane.id === swimlaneId)
+    ? swimlaneId
+    : DEFAULT_SWIMLANE_ID;
 }
 
 function sortByPosition<T extends { position?: number | null }>(

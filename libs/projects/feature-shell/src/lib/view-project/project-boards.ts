@@ -128,7 +128,7 @@ export class ProjectBoards {
     return MOCK_KANBAN_ISSUES.map(issue => ({
       id: issue.id,
       stateId: issue.workflowStateId,
-      swimlaneId: kanbanSwimlaneOf(board, issue),
+      swimlaneId: kanbanSwimlaneOf(board, issue.swimlaneId),
       issue: {
         businessId: issue.businessId,
         title: issue.title,
