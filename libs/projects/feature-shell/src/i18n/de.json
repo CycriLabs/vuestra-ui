@@ -31,6 +31,9 @@
       "title": "Meilenstein erstellt",
       "message": "Der Meilenstein '{{milestone.version}}' wurde erfolgreich erstellt.",
       "errorTitle": "Meilenstein nicht erstellt"
+    },
+    "issueMoved": {
+      "errorTitle": "Aufgabe nicht verschoben"
     }
   },
   "createProjectDialog": {
@@ -154,7 +157,10 @@
     "board": "Board",
     "selectBoard": "Board auswählen",
     "defaultSwimlane": "Weitere Aufgaben",
-    "sampleData": "Die Boards zeigen Beispieldaten, bis sie an die API angebunden sind."
+    "createBoard": "Board erstellen",
+    "editBoard": "Board bearbeiten",
+    "noBoards": "Das Projekt hat noch keine Boards.",
+    "noWorkflow": "Weise dem Projekt einen Workflow zu, um Boards zu verwenden."
   },
   "secViewMilestones": {
     "addMilestone": "Meilenstein hinzufügen",

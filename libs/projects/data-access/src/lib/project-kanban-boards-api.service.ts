@@ -10,6 +10,7 @@ import { RequestBuilder } from '@eam-js/core/http';
 import {
   CreateKanbanBoardDto,
   KanbanBoardDto,
+  KanbanBoardIssuesDto,
   ProjectKanbanBoardsApi,
   UpdateKanbanBoardDto,
 } from '@eam-js/projects/api';
@@ -21,6 +22,11 @@ export const PROJECT_KANBAN_BOARDS_KEYS = {
     [...PROJECT_KANBAN_BOARDS_KEYS.all(), projectSlug] as const,
   board: (projectSlug: string, boardId: string) =>
     [...PROJECT_KANBAN_BOARDS_KEYS.all(), projectSlug, boardId] as const,
+  issues: (projectSlug: string, boardId: string) =>
+    [
+      ...PROJECT_KANBAN_BOARDS_KEYS.board(projectSlug, boardId),
+      'issues',
+    ] as const,
 };
 
 @Service()
@@ -68,6 +74,21 @@ export class ProjectKanbanBoardsApiService {
       {
         path: { projectSlug, id: boardId },
         context: options?.context,
+      }
+    );
+  }
+
+  /**
+   * Issues shown on the board, grouped by swimlane and workflow state.
+   */
+  readIssues(
+    projectSlug: string,
+    boardId: string
+  ): Observable<KanbanBoardIssuesDto> {
+    return this.rb.get<KanbanBoardIssuesDto>(
+      ProjectKanbanBoardsApi.QUERY_KANBAN_BOARD_ISSUES,
+      {
+        path: { projectSlug, id: boardId },
       }
     );
   }

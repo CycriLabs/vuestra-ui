@@ -1,25 +1,168 @@
+import {
+  HttpTestingController,
+  TestRequest,
+} from '@angular/common/http/testing';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { BoardCell, BoardMove } from '@eam-js/components/board';
+import { Dialog } from '@eam-js/components/dialog';
+import { ToastService } from '@eam-js/components/toast';
+import { QueryClient } from '@eam-js/core/http';
+import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { I18N_SCOPE, TranslocoTestingModule } from '@eam-js/core/i18n';
-import { MOCK_KANBAN_BOARDS, MOCK_KANBAN_ISSUES } from './kanban-board-mock';
+import {
+  IssueDto,
+  KanbanBoardDto,
+  KanbanBoardIssuesDto,
+  WorkflowDto,
+} from '@eam-js/projects/api';
+import { KanbanBoardSettingsDialogData } from '../dialogs/kanban-board-settings/kanban-board-settings-dialog';
+import { KanbanBoardSettings } from '../dialogs/kanban-board-settings/kanban-board-settings-model';
 import { ProjectBoards } from './project-boards';
 import { ViewProjectStore } from './view-project-store';
+
+const API = 'https://api.cycrilabs.com/api/business';
+const BOARDS_URL = `${API}/query/projects/eam/kanban-boards`;
+const BOARDS_COMMAND_URL = `${API}/command/projects/eam/kanban-boards`;
+const WORKFLOW_URL = `${API}/query/projects/workflows/wf-1`;
+const ASSIGNEES_URL = `${API}/query/projects/eam/assignees`;
+const issuesUrl = (boardId: string) => `${BOARDS_URL}/${boardId}/issues`;
+
+const base = {
+  creator: 'alice',
+  created: '2026-10-01T08:00:00Z',
+  updated: '2026-10-01T08:00:00Z',
+};
+
+const state = (id: string, name: string, position: number) => ({
+  ...base,
+  id,
+  name,
+  position,
+});
+
+const WORKFLOW: WorkflowDto = {
+  ...base,
+  id: 'wf-1',
+  name: 'Development',
+  standard: false,
+  states: [
+    state('done', 'Done', 3),
+    state('backlog', 'Backlog', 0),
+    state('todo', 'To Do', 1),
+    state('doing', 'In Progress', 2),
+  ],
+  transitions: [
+    { ...base, name: 'Start', fromStateId: 'todo', toStateId: 'doing' },
+    { ...base, name: 'Stop', fromStateId: 'doing', toStateId: 'todo' },
+    { ...base, name: 'Finish', fromStateId: 'doing', toStateId: 'done' },
+  ],
+};
+
+const TEAM_BOARD: KanbanBoardDto = {
+  ...base,
+  id: 'board-1',
+  name: 'Team Board',
+  workflowId: 'wf-1',
+  projectId: 'project-1',
+  visibleStateIds: ['todo', 'doing', 'done'],
+  columnSettings: [{ stateId: 'doing', wipLimit: 2 }],
+  swimlanes: [
+    { ...base, id: 'lane-bugs', name: 'Bugs', filterString: 'type:BUG' },
+  ],
+};
+
+const ALL_BOARD: KanbanBoardDto = {
+  ...base,
+  id: 'board-2',
+  name: 'Whole Workflow',
+  workflowId: 'wf-1',
+  projectId: 'project-1',
+};
+
+const issue = (businessId: string, extra: Partial<IssueDto> = {}) =>
+  ({
+    ...base,
+    id: businessId.toLowerCase(),
+    businessId,
+    title: `Issue ${businessId}`,
+    type: 'FEATURE',
+    priority: 'NORMAL',
+    ...extra,
+  }) as IssueDto;
+
+const TEAM_ISSUES: KanbanBoardIssuesDto = {
+  swimlanes: [
+    {
+      swimlaneId: 'lane-bugs',
+      name: 'Bugs',
+      states: [
+        {
+          workflowStateId: 'todo',
+          issues: [issue('EAM-2', { type: 'BUG' })],
+        },
+        { workflowStateId: 'doing', issues: [] },
+        { workflowStateId: 'done', issues: [] },
+      ],
+    },
+    {
+      swimlaneId: null,
+      name: null,
+      states: [
+        {
+          workflowStateId: 'todo',
+          issues: [issue('EAM-1', { assignee: 'p-1' })],
+        },
+        {
+          workflowStateId: 'doing',
+          issues: [issue('EAM-3'), issue('EAM-4'), issue('EAM-5')],
+        },
+        { workflowStateId: 'done', issues: [] },
+      ],
+    },
+  ],
+};
 
 describe('ProjectBoards', () => {
   let fixture: ComponentFixture<ProjectBoards>;
   let element: HTMLElement;
+  let httpController: HttpTestingController;
+  let toastError: ReturnType<typeof vi.fn>;
+  let openDialog: ReturnType<typeof vi.fn>;
 
+  const project = signal<{ slug: string; workflowId?: string }>({
+    slug: 'eam',
+    workflowId: 'wf-1',
+  });
   const projectQuery = {
     isError: signal(false),
     isLoading: signal(false),
     isSuccess: signal(true),
-    data: signal({ slug: 'eam' }),
+    data: project,
   };
+
+  const component = () =>
+    fixture.componentInstance as unknown as {
+      canDrop: (card: Card, to: BoardCell) => boolean;
+      onMoved: (move: BoardMove<Card>) => void;
+      cards: () => Card[];
+      selectedBoardId: { (): string | null; set(id: string): void };
+    };
+  interface Card {
+    id: string;
+    stateId: string;
+    swimlaneId: string | null;
+    issue: { businessId: string };
+  }
+  const card = (businessId: string) =>
+    component()
+      .cards()
+      .find(c => c.issue.businessId === businessId) as Card;
 
   const columnTitles = () =>
     Array.from(element.querySelectorAll('[role="columnheader"]')).map(header =>
-      header.querySelector('.truncate')?.textContent?.trim()
+      header.textContent?.replace(/\s+/g, ' ').trim()
     );
   const laneTitles = () =>
     Array.from(element.querySelectorAll('vx-board button')).map(button =>
@@ -29,10 +172,71 @@ describe('ProjectBoards', () => {
     Array.from(cell.querySelectorAll('issue-card a')).map(link =>
       link.getAttribute('href')?.split('/').pop()
     );
-  const cell = (label: string) =>
-    element.querySelector(`vx-board [role="list"][aria-label="${label}"]`);
+  const button = (label: string) =>
+    Array.from(element.querySelectorAll('button')).find(b =>
+      b.textContent?.trim().endsWith(label)
+    ) as HTMLButtonElement;
+
+  /** Waits for TanStack Query to process all responses and re-renders. */
+  async function settle() {
+    const queryClient = TestBed.inject(QueryClient);
+    await vi.waitFor(() => {
+      expect(queryClient.isFetching() + queryClient.isMutating()).toBe(0);
+    });
+    await fixture.whenStable();
+  }
+
+  async function flush(
+    method: string,
+    url: string,
+    body: Parameters<TestRequest['flush']>[0]
+  ) {
+    const request = await vi.waitFor(() =>
+      httpController.expectOne({ method, url })
+    );
+    request.flush(body);
+    return request;
+  }
+
+  async function flushBoards(
+    boards: KanbanBoardDto[] = [TEAM_BOARD, ALL_BOARD]
+  ) {
+    await flush('GET', BOARDS_URL, { data: boards, meta: {} });
+  }
+
+  async function load() {
+    await create();
+    await flushBoards();
+    await flush('GET', WORKFLOW_URL, WORKFLOW);
+    await flush('GET', ASSIGNEES_URL, {
+      data: [{ id: 'p-1', firstName: 'Anna', lastName: 'Schmidt' }],
+      meta: {},
+    });
+    await flush('GET', issuesUrl('board-1'), TEAM_ISSUES);
+    await settle();
+  }
+
+  const move = (
+    businessId: string,
+    to: string,
+    revert = vi.fn()
+  ): BoardMove<Card> => {
+    const item = card(businessId);
+    return {
+      item,
+      from: { columnId: item.stateId, swimlaneId: item.swimlaneId },
+      to: { columnId: to, swimlaneId: item.swimlaneId },
+      index: 0,
+      previousIndex: 0,
+      revert,
+    };
+  };
 
   beforeEach(async () => {
+    project.set({ slug: 'eam', workflowId: 'wf-1' });
+    toastError = vi.fn();
+    openDialog = vi.fn();
+
     await TestBed.configureTestingModule({
       imports: [
         ProjectBoards,
@@ -40,7 +244,13 @@ describe('ProjectBoards', () => {
           langs: {
             en: {},
             'projects/en': {
-              secViewBoards: { defaultSwimlane: 'Other issues' },
+              secViewBoards: {
+                defaultSwimlane: 'Other issues',
+                createBoard: 'Create board',
+                editBoard: 'Edit board',
+                noBoards: 'No boards',
+                noWorkflow: 'No workflow',
+              },
             },
           },
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
@@ -48,6 +258,7 @@ describe('ProjectBoards', () => {
         }),
       ],
       providers: [
+        provideHttpTesting(),
         provideRouter([]),
         // The project routes provide the `projects` scope.
         { provide: I18N_SCOPE, useValue: 'projects', multi: true },
@@ -55,88 +266,313 @@ describe('ProjectBoards', () => {
           provide: ViewProjectStore,
           useValue: { projectQuery } as unknown as ViewProjectStore,
         },
+        {
+          provide: ToastService,
+          useValue: { error: toastError, success: vi.fn() },
+        },
+        { provide: Dialog, useValue: { open: openDialog, openDialogs: [] } },
       ],
     }).compileComponents();
 
+    httpController = TestBed.inject(HttpTestingController);
+  });
+
+  async function create() {
     fixture = TestBed.createComponent(ProjectBoards);
     element = fixture.nativeElement;
     await fixture.whenStable();
+  }
+
+  afterEach(() => httpController.verify());
+
+  describe('with boards', () => {
+    beforeEach(load);
+
+    it('selects the first board', () => {
+      expect(element.querySelector('vx-select')?.textContent).toContain(
+        'Team Board'
+      );
+    });
+
+    it('shows the visible workflow states in order with their WIP limits', () => {
+      expect(columnTitles()).toEqual([
+        'To Do 2',
+        'In Progress 3 / 2',
+        'Done 0',
+      ]);
+    });
+
+    it('shows the swimlanes in order followed by the default lane', () => {
+      expect(laneTitles()).toEqual([
+        'expand_more Bugs 1',
+        'expand_more Other issues 4',
+      ]);
+    });
+
+    it('places the issues by swimlane and workflow state', () => {
+      const lists = Array.from(
+        element.querySelectorAll('vx-board [role="list"]')
+      );
+
+      expect(lists.map(cardIds)).toEqual([
+        ['EAM-2'],
+        [],
+        [],
+        ['EAM-1'],
+        ['EAM-3', 'EAM-4', 'EAM-5'],
+        [],
+      ]);
+    });
+
+    it('links the cards to the issues and shows their assignees', () => {
+      expect(element.querySelector('issue-card a')?.getAttribute('href')).toBe(
+        '/projects/eam/issues/EAM-2'
+      );
+      expect(
+        element.querySelector('issue-card [title="Anna Schmidt"]')
+      ).not.toBeNull();
+    });
+
+    it('allows dropping only along the transitions of the workflow', () => {
+      const todo = card('EAM-1');
+      const doing = card('EAM-3');
+      const lane = { swimlaneId: todo.swimlaneId };
+
+      expect(component().canDrop(todo, { ...lane, columnId: 'doing' })).toBe(
+        true
+      );
+      expect(component().canDrop(todo, { ...lane, columnId: 'done' })).toBe(
+        false
+      );
+      expect(component().canDrop(doing, { ...lane, columnId: 'done' })).toBe(
+        true
+      );
+      expect(component().canDrop(doing, { ...lane, columnId: 'todo' })).toBe(
+        true
+      );
+    });
+
+    it('saves the workflow state of a moved issue and reloads the board', async () => {
+      const revert = vi.fn();
+      component().onMoved(move('EAM-1', 'doing', revert));
+
+      const request = await flush(
+        'POST',
+        `${API}/command/projects/eam/issues/EAM-1`,
+        { data: 'EAM-1' }
+      );
+      expect(request.request.body).toEqual({
+        data: { workflowStateId: 'doing' },
+        metadata: {},
+      });
+
+      await flushBoards();
+      await flush('GET', issuesUrl('board-1'), TEAM_ISSUES);
+      await settle();
+
+      expect(revert).not.toHaveBeenCalled();
+      expect(toastError).not.toHaveBeenCalled();
+    });
+
+    it('reverts a move and shows the error if saving it fails', async () => {
+      const revert = vi.fn();
+      component().onMoved(move('EAM-1', 'doing', revert));
+
+      const request = await vi.waitFor(() =>
+        httpController.expectOne({
+          method: 'POST',
+          url: `${API}/command/projects/eam/issues/EAM-1`,
+        })
+      );
+      request.flush(
+        { message: 'Invalid state transition' },
+        { status: 400, statusText: 'Bad Request' }
+      );
+      // the board is reloaded to show the actual state of the issue
+      await flushBoards();
+      await flush('GET', issuesUrl('board-1'), TEAM_ISSUES);
+      await settle();
+
+      expect(revert).toHaveBeenCalled();
+      expect(toastError).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: 'projects.notifications.issueMoved.errorTitle',
+        })
+      );
+    });
+
+    it('does not save moves within a column', async () => {
+      component().onMoved(move('EAM-3', 'doing'));
+      await settle();
+
+      httpController.expectNone({ method: 'POST' });
+    });
+
+    it('renders the selected board', async () => {
+      component().selectedBoardId.set('board-2');
+      await flush('GET', issuesUrl('board-2'), {
+        swimlanes: [
+          {
+            swimlaneId: null,
+            name: null,
+            states: [
+              { workflowStateId: 'backlog', issues: [issue('EAM-9')] },
+              { workflowStateId: 'todo', issues: [] },
+              { workflowStateId: 'doing', issues: [] },
+              { workflowStateId: 'done', issues: [] },
+            ],
+          },
+        ],
+      });
+      await settle();
+
+      expect(columnTitles()).toEqual([
+        'Backlog 1',
+        'To Do 0',
+        'In Progress 0',
+        'Done 0',
+      ]);
+      expect(laneTitles()).toEqual([]);
+    });
+
+    it('creates a board in the workflow of the project and selects it', async () => {
+      button('Create board').click();
+      const data: KanbanBoardSettingsDialogData =
+        openDialog.mock.calls[0][1].data;
+      expect(data.board).toBeNull();
+      expect(data.states).toBe(WORKFLOW.states);
+
+      const saved = data.save({
+        name: 'Bugs',
+        description: '',
+        visibleStateIds: [],
+        swimlanes: [],
+        wipLimits: { doing: 3 },
+      });
+      const request = await flush('POST', BOARDS_COMMAND_URL, {
+        data: { ...ALL_BOARD, id: 'board-3', name: 'Bugs' },
+      });
+      expect(request.request.body.data).toEqual({
+        name: 'Bugs',
+        description: '',
+        workflowId: 'wf-1',
+        visibleStateIds: [],
+        columnSettings: [{ stateId: 'doing', wipLimit: 3 }],
+        swimlanes: [],
+      });
+
+      await flushBoards([
+        TEAM_BOARD,
+        ALL_BOARD,
+        { ...ALL_BOARD, id: 'board-3', name: 'Bugs' },
+      ]);
+      await flush('GET', issuesUrl('board-1'), TEAM_ISSUES);
+      await saved;
+      await flush('GET', issuesUrl('board-3'), { swimlanes: [] });
+      await settle();
+
+      expect(component().selectedBoardId()).toBe('board-3');
+    });
+
+    it('saves the settings of the selected board', async () => {
+      button('Edit board').click();
+      const data: KanbanBoardSettingsDialogData =
+        openDialog.mock.calls[0][1].data;
+      expect(data.board).toEqual(
+        expect.objectContaining({
+          name: 'Team Board',
+          wipLimits: { doing: 2 },
+        })
+      );
+
+      const saved = data.save({
+        ...(data.board as KanbanBoardSettings),
+        wipLimits: {},
+      });
+      const request = await flush(
+        'POST',
+        `${BOARDS_COMMAND_URL}/board-1`,
+        null
+      );
+      expect(request.request.body.data).toEqual(
+        expect.objectContaining({
+          name: 'Team Board',
+          columnSettings: [],
+          swimlanes: [
+            {
+              id: 'lane-bugs',
+              name: 'Bugs',
+              filterString: 'type:BUG',
+              position: 0,
+            },
+          ],
+        })
+      );
+
+      await flushBoards();
+      await flush('GET', issuesUrl('board-1'), TEAM_ISSUES);
+      await saved;
+      await settle();
+    });
+
+    it('rejects saving settings the API refuses', async () => {
+      button('Edit board').click();
+      const data: KanbanBoardSettingsDialogData =
+        openDialog.mock.calls[0][1].data;
+
+      const saved = data.save(data.board as KanbanBoardSettings);
+      const result = expect(saved).rejects.toMatchObject({ status: 400 });
+      const request = await vi.waitFor(() =>
+        httpController.expectOne({
+          method: 'POST',
+          url: `${BOARDS_COMMAND_URL}/board-1`,
+        })
+      );
+      request.flush(
+        { message: 'Invalid swimlane filter' },
+        { status: 400, statusText: 'Bad Request' }
+      );
+
+      await result;
+    });
   });
 
-  it('selects the first board', () => {
-    expect(element.querySelector('vx-select')?.textContent).toContain(
-      MOCK_KANBAN_BOARDS[0].name
+  it('asks for a workflow if the project has none', async () => {
+    project.set({ slug: 'eam' });
+    await create();
+    await settle();
+
+    expect(element.textContent).toContain('No workflow');
+    expect(element.querySelector('vx-board')).toBeNull();
+  });
+
+  it('offers to create a board if the project has none', async () => {
+    await create();
+    await flushBoards([]);
+    await flush('GET', WORKFLOW_URL, WORKFLOW);
+    await flush('GET', ASSIGNEES_URL, { data: [], meta: {} });
+    await settle();
+
+    expect(element.textContent).toContain('No boards');
+    expect(button('Create board')).toBeDefined();
+    expect(element.querySelector('vx-select')).toBeNull();
+  });
+
+  it('shows the error if the issues of a board cannot be loaded', async () => {
+    await create();
+    await flushBoards();
+    await flush('GET', WORKFLOW_URL, WORKFLOW);
+    await flush('GET', ASSIGNEES_URL, { data: [], meta: {} });
+    const request = await vi.waitFor(() =>
+      httpController.expectOne(issuesUrl('board-1'))
     );
-  });
-
-  it('shows the visible workflow states in order as columns', () => {
-    expect(columnTitles()).toEqual(['To Do', 'In Progress', 'Review', 'Done']);
-  });
-
-  it('shows the swimlanes in order followed by the default lane', () => {
-    expect(laneTitles()).toEqual([
-      'expand_more Urgent 2',
-      'expand_more Bugs 2',
-      'expand_more Other issues 5',
-    ]);
-  });
-
-  it('places the issue cards by workflow state and swimlane', () => {
-    const lists = Array.from(
-      element.querySelectorAll('vx-board [role="list"]')
+    request.flush(
+      { message: 'Invalid swimlane filter' },
+      { status: 400, statusText: 'Bad Request' }
     );
-    const placed = lists.flatMap(list => cardIds(list));
+    await settle();
 
-    expect(placed).toHaveLength(
-      MOCK_KANBAN_ISSUES.filter(issue => issue.workflowStateId !== 'backlog')
-        .length
-    );
-    expect(lists.map(cardIds)).toEqual([
-      // Urgent
-      [],
-      ['MOCK-3'],
-      ['MOCK-8'],
-      [],
-      // Bugs
-      ['MOCK-5'],
-      [],
-      [],
-      ['MOCK-10'],
-      // Other issues
-      ['MOCK-4'],
-      ['MOCK-6', 'MOCK-11'],
-      ['MOCK-7'],
-      ['MOCK-9'],
-    ]);
-  });
-
-  it('links the cards to the issues of the project', () => {
-    const link = element.querySelector('issue-card a');
-
-    expect(link?.getAttribute('href')).toMatch(
-      /^\/projects\/eam\/issues\/MOCK-/
-    );
-  });
-
-  it('renders a read-only board', () => {
-    expect(element.querySelector('.cursor-grab')).toBeNull();
-  });
-
-  it('renders the selected board', async () => {
-    fixture.componentInstance['selectedBoardId'].set(MOCK_KANBAN_BOARDS[1].id);
-    await fixture.whenStable();
-
-    expect(columnTitles()).toEqual([
-      'Backlog',
-      'To Do',
-      'In Progress',
-      'Review',
-      'Done',
-    ]);
-    expect(laneTitles()).toEqual([]);
-    expect(element.querySelectorAll('issue-card')).toHaveLength(
-      MOCK_KANBAN_ISSUES.length
-    );
-    expect(cardIds(cell('Backlog') ?? element)).toEqual(['MOCK-1', 'MOCK-2']);
+    expect(element.querySelector('vx-api-error-box')).not.toBeNull();
+    expect(element.querySelector('vx-board')).toBeNull();
   });
 });

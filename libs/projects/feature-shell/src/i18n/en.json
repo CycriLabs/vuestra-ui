@@ -31,6 +31,9 @@
       "title": "Milestone Created",
       "message": "The milestone '{{milestone.version}}' was created successfully.",
       "errorTitle": "Milestone Not Created"
+    },
+    "issueMoved": {
+      "errorTitle": "Issue Not Moved"
     }
   },
   "createProjectDialog": {
@@ -154,7 +157,10 @@
     "board": "Board",
     "selectBoard": "Select board",
     "defaultSwimlane": "Other issues",
-    "sampleData": "The boards show sample data until they are connected to the API."
+    "createBoard": "Create board",
+    "editBoard": "Edit board",
+    "noBoards": "The project has no boards yet.",
+    "noWorkflow": "Assign a workflow to the project to use boards."
   },
   "secViewMilestones": {
     "addMilestone": "Add Milestone",

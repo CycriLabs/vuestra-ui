@@ -20,7 +20,10 @@ import {
 } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
+import { LoadingButtonDirective } from '@eam-js/components/loading-button';
+import { NotificationBox } from '@eam-js/components/notification';
 import { Textarea } from '@eam-js/components/textarea';
+import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
 import { WorkflowStateDto } from '@eam-js/projects/api';
 import {
@@ -36,12 +39,15 @@ export interface KanbanBoardSettingsDialogData {
   states: WorkflowStateDto[];
   /** Board to edit; without one, a new board is created. */
   board?: KanbanBoardSettings | null;
+  /** Saves the edited settings; the dialog shows the error if it fails. */
+  save: (settings: KanbanBoardSettings) => Promise<unknown>;
 }
 
 /**
  * Creates or edits the settings of a Kanban board: its visible columns with
- * their WIP limits and its swimlanes. Closes with the edited settings, or with
- * `null` if cancelled; saving them is up to the caller.
+ * their WIP limits and its swimlanes. Saves them with the given `save` and
+ * closes with the saved settings, or with `null` if cancelled. Stays open and
+ * shows the error, e.g. an invalid filter string, if saving fails.
  */
 @Component({
   selector: 'kanban-board-settings-dialog',
@@ -57,6 +63,8 @@ export interface KanbanBoardSettingsDialogData {
     FormFieldImports,
     Icon,
     Input,
+    LoadingButtonDirective,
+    NotificationBox,
     Textarea,
     TranslocoDirective,
   ],
@@ -71,6 +79,10 @@ export interface KanbanBoardSettingsDialogData {
       </div>
 
       <div class="flex flex-col gap-4" vx-dialog-content>
+        @if (error()) {
+          <vx-notification-box type="error">{{ error() }}</vx-notification-box>
+        }
+
         <vx-form-field>
           <label for="board-name" vxLabel>{{ t('name') }}</label>
           <input id="board-name" type="text" vxInput [formField]="form.name" />
@@ -208,11 +220,17 @@ export interface KanbanBoardSettingsDialogData {
           type="button"
           variant="outline"
           vx-button
+          [disabled]="form().submitting()"
           (click)="dialogRef.close(null)"
         >
           {{ t('cancel') }}
         </button>
-        <button type="submit" vx-button>
+        <button
+          type="submit"
+          vx-button
+          [disabled]="form().submitting()"
+          [loading]="form().submitting()"
+        >
           <vx-icon>{{ data.board ? 'save' : 'add' }}</vx-icon>
           {{ t(data.board ? 'save' : 'create') }}
         </button>
@@ -225,6 +243,8 @@ export class KanbanBoardSettingsDialog {
   protected readonly dialogRef =
     inject<DialogRef<KanbanBoardSettings | null>>(DialogRef);
   protected readonly data = inject<KanbanBoardSettingsDialogData>(DIALOG_DATA);
+
+  protected readonly error = signal('');
 
   protected readonly model = signal(
     toSettingsModel(this.data.states, this.data.board)
@@ -244,7 +264,16 @@ export class KanbanBoardSettingsDialog {
     }),
     {
       submission: {
-        action: async f => this.dialogRef.close(toSettings(f().value())),
+        action: async f => {
+          const settings = toSettings(f().value());
+          this.error.set('');
+          try {
+            await this.data.save(settings);
+            this.dialogRef.close(settings);
+          } catch (err: unknown) {
+            this.error.set((err as ApiError).message);
+          }
+        },
         onInvalid: focusFirstInvalidField,
       },
     }

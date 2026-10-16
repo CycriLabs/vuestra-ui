@@ -77,10 +77,35 @@ describe('ProjectKanbanBoardsApiService', () => {
     expect(await result).toEqual(response);
   });
 
+  it('should fetch the issues of a kanban board', async () => {
+    const response = {
+      swimlanes: [
+        {
+          swimlaneId: null,
+          name: null,
+          states: [{ workflowStateId: 'state-1', issues: [] }],
+        },
+      ],
+    };
+
+    const result$ = service.readIssues('my-project', 'board-1');
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `https://api.cycrilabs.com/api/business/query/projects/my-project/kanban-boards/board-1/issues`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response);
+  });
+
   it('should update a kanban board', async () => {
     const payload = {
       data: {
         name: 'Renamed board',
+        columnSettings: [{ stateId: 'state-1', wipLimit: 3 }],
         swimlanes: [
           { id: 'lane-1', name: 'Bugs', filterString: 'type:BUG' },
           { name: 'High', filterString: 'priority:HIGH' },
