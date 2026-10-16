@@ -1,13 +1,16 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { form } from '@angular/forms/signals';
-import { WorkflowStateDto } from '@eam-js/projects/api';
+import { KanbanBoardDto, WorkflowStateDto } from '@eam-js/projects/api';
 import {
   KanbanBoardSettings,
   KanbanBoardSettingsModel,
   settingsSchema,
+  toBoardSettings,
+  toCreateBoard,
   toSettings,
   toSettingsModel,
+  toUpdateBoard,
 } from './kanban-board-settings-model';
 
 const state = (
@@ -269,5 +272,93 @@ describe('settingsSchema', () => {
     expect(f.swimlanes[0].filterString().errors()).toEqual([
       expect.objectContaining({ kind: 'required' }),
     ]);
+  });
+});
+
+describe('board mapping', () => {
+  const base = {
+    creator: 'alice',
+    created: '2026-10-01T00:00:00',
+    updated: '2026-10-01T00:00:00',
+  };
+  const DTO: KanbanBoardDto = {
+    ...base,
+    id: 'board-1',
+    name: 'Team board',
+    description: null,
+    workflowId: 'workflow-1',
+    projectId: 'project-1',
+    visibleStateIds: null,
+    columnSettings: [
+      { stateId: 'todo', wipLimit: 3 },
+      { stateId: 'doing', wipLimit: null },
+    ],
+    swimlanes: [
+      {
+        ...base,
+        id: 'lane-2',
+        name: 'Bugs',
+        filterString: 'type:BUG',
+        position: 5,
+      },
+      {
+        ...base,
+        id: 'lane-1',
+        name: 'Urgent',
+        filterString: 'priority:URGENT',
+        position: 2,
+      },
+    ],
+  };
+
+  it('reads the settings of a board', () => {
+    expect(toBoardSettings(DTO)).toEqual({
+      name: 'Team board',
+      description: '',
+      visibleStateIds: [],
+      swimlanes: [
+        {
+          id: 'lane-1',
+          name: 'Urgent',
+          filterString: 'priority:URGENT',
+          position: 0,
+        },
+        { id: 'lane-2', name: 'Bugs', filterString: 'type:BUG', position: 1 },
+      ],
+      wipLimits: { todo: 3 },
+    });
+  });
+
+  it('creates a board in the workflow of the project', () => {
+    expect(toCreateBoard(BOARD, 'workflow-1')).toEqual({
+      name: 'Team board',
+      description: 'Daily work',
+      workflowId: 'workflow-1',
+      visibleStateIds: ['todo', 'done'],
+      columnSettings: [{ stateId: 'todo', wipLimit: 5 }],
+      swimlanes: [
+        { name: 'Bugs', filterString: 'type:BUG', position: 1 },
+        { name: 'Urgent', filterString: 'priority:HIGH', position: 0 },
+      ],
+    });
+  });
+
+  it('replaces all settings of a board on update', () => {
+    expect(
+      toUpdateBoard({
+        ...BOARD,
+        visibleStateIds: [],
+        swimlanes: [{ name: 'New', filterString: 'type:TASK', position: 0 }],
+        wipLimits: {},
+      })
+    ).toEqual({
+      name: 'Team board',
+      description: 'Daily work',
+      visibleStateIds: [],
+      columnSettings: [],
+      swimlanes: [
+        { id: null, name: 'New', filterString: 'type:TASK', position: 0 },
+      ],
+    });
   });
 });

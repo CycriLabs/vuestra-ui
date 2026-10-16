@@ -7,7 +7,13 @@ import {
   SchemaPath,
   validate,
 } from '@angular/forms/signals';
-import { WorkflowStateDto } from '@eam-js/projects/api';
+import {
+  CreateKanbanBoardDto,
+  KanbanBoardColumnSettingDto,
+  KanbanBoardDto,
+  UpdateKanbanBoardDto,
+  WorkflowStateDto,
+} from '@eam-js/projects/api';
 
 export interface KanbanBoardSwimlaneSettings {
   /** ID of an existing swimlane; new swimlanes have none. */
@@ -124,6 +130,81 @@ export function toSettings(
         .map(column => [column.stateId, column.wipLimit as number])
     ),
   };
+}
+
+/** Settings of a saved board, to be edited by the settings dialog. */
+export function toBoardSettings(board: KanbanBoardDto): KanbanBoardSettings {
+  return {
+    name: board.name,
+    description: board.description ?? '',
+    visibleStateIds: board.visibleStateIds ?? [],
+    swimlanes: [...(board.swimlanes ?? [])]
+      .sort(
+        (a, b) =>
+          (a.position ?? Number.MAX_SAFE_INTEGER) -
+          (b.position ?? Number.MAX_SAFE_INTEGER)
+      )
+      .map((swimlane, position) => ({
+        id: swimlane.id,
+        name: swimlane.name,
+        filterString: swimlane.filterString,
+        position,
+      })),
+    wipLimits: Object.fromEntries(
+      (board.columnSettings ?? [])
+        .filter(setting => setting.wipLimit != null)
+        .map(setting => [setting.stateId, setting.wipLimit as number])
+    ),
+  };
+}
+
+/** Board to create from the settings, using the workflow of the project. */
+export function toCreateBoard(
+  settings: KanbanBoardSettings,
+  workflowId: string
+): CreateKanbanBoardDto {
+  return {
+    name: settings.name,
+    description: settings.description,
+    workflowId,
+    visibleStateIds: settings.visibleStateIds,
+    columnSettings: toColumnSettings(settings),
+    swimlanes: settings.swimlanes.map(({ name, filterString, position }) => ({
+      name,
+      filterString,
+      position,
+    })),
+  };
+}
+
+/**
+ * Update replacing all settings of a board: swimlanes and column settings
+ * missing from the settings are removed.
+ */
+export function toUpdateBoard(
+  settings: KanbanBoardSettings
+): UpdateKanbanBoardDto {
+  return {
+    name: settings.name,
+    description: settings.description,
+    visibleStateIds: settings.visibleStateIds,
+    columnSettings: toColumnSettings(settings),
+    swimlanes: settings.swimlanes.map(swimlane => ({
+      id: swimlane.id ?? null,
+      name: swimlane.name,
+      filterString: swimlane.filterString,
+      position: swimlane.position,
+    })),
+  };
+}
+
+function toColumnSettings(
+  settings: KanbanBoardSettings
+): KanbanBoardColumnSettingDto[] {
+  return Object.entries(settings.wipLimits).map(([stateId, wipLimit]) => ({
+    stateId,
+    wipLimit,
+  }));
 }
 
 /** Requires a text that is not blank, as it is saved trimmed. */

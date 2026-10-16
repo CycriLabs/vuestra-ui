@@ -5,20 +5,47 @@ import { KanbanBoardDto, WorkflowDto } from '@eam-js/projects/api';
 export const DEFAULT_SWIMLANE_ID = 'default';
 
 /**
- * Columns of a board: the visible workflow states in workflow order. Without
- * visible states, all states are shown.
+ * Columns of a board: the visible workflow states in workflow order with their
+ * WIP limits. Without visible states, all states are shown.
  */
 export function kanbanColumns(
-  board: Pick<KanbanBoardDto, 'visibleStateIds'>,
+  board: Pick<KanbanBoardDto, 'visibleStateIds' | 'columnSettings'>,
   workflow: Pick<WorkflowDto, 'states'>
 ): BoardColumn[] {
   const visible = board.visibleStateIds?.length
     ? new Set(board.visibleStateIds)
     : null;
+  const wipLimits = new Map(
+    (board.columnSettings ?? []).map(setting => [
+      setting.stateId,
+      setting.wipLimit,
+    ])
+  );
 
   return sortByPosition(workflow.states)
     .filter(state => !visible || visible.has(state.id))
-    .map(state => ({ id: state.id, title: state.name, color: state.color }));
+    .map(state => ({
+      id: state.id,
+      title: state.name,
+      color: state.color,
+      wipLimit: wipLimits.get(state.id) ?? null,
+    }));
+}
+
+/**
+ * Whether the workflow allows moving an issue from one state to another, i.e.
+ * it has a transition between them.
+ */
+export function isKanbanTransition(
+  workflow: Pick<WorkflowDto, 'transitions'>,
+  fromStateId: string,
+  toStateId: string
+): boolean {
+  return workflow.transitions.some(
+    transition =>
+      transition.fromStateId === fromStateId &&
+      transition.toStateId === toStateId
+  );
 }
 
 /**

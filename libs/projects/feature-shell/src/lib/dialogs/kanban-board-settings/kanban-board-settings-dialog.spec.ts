@@ -1,6 +1,7 @@
 import { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
+import { ApiError } from '@eam-js/core/http';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { WorkflowStateDto } from '@eam-js/projects/api';
 import {
@@ -40,6 +41,7 @@ describe('KanbanBoardSettingsDialog', () => {
   let fixture: ComponentFixture<KanbanBoardSettingsDialog>;
   let element: HTMLElement;
   let close: ReturnType<typeof vi.fn>;
+  let save: ReturnType<typeof vi.fn>;
 
   const query = <T extends Element>(selector: string) =>
     element.querySelector<T>(selector);
@@ -65,8 +67,12 @@ describe('KanbanBoardSettingsDialog', () => {
   const swimlaneInputs = () =>
     queryAll<HTMLInputElement>('input[aria-label="Swimlane name"]');
 
-  const setup = async (data: KanbanBoardSettingsDialogData) => {
+  const setup = async (
+    data: Omit<KanbanBoardSettingsDialogData, 'save'>,
+    saved: () => Promise<unknown> = () => Promise.resolve()
+  ) => {
     close = vi.fn();
+    save = vi.fn(saved);
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
@@ -95,7 +101,7 @@ describe('KanbanBoardSettingsDialog', () => {
       ],
       providers: [
         { provide: DialogRef, useValue: { close } },
-        { provide: DIALOG_DATA, useValue: data },
+        { provide: DIALOG_DATA, useValue: { ...data, save } },
       ],
     });
     fixture = TestBed.createComponent(KanbanBoardSettingsDialog);
@@ -117,13 +123,29 @@ describe('KanbanBoardSettingsDialog', () => {
     );
     await submit();
 
-    expect(close).toHaveBeenCalledWith({
+    const settings = {
       name: 'New board',
       description: '',
       visibleStateIds: [],
       swimlanes: [],
       wipLimits: { done: 4 },
-    });
+    };
+    expect(save).toHaveBeenCalledWith(settings);
+    expect(close).toHaveBeenCalledWith(settings);
+  });
+
+  it('stays open and shows the error if saving fails', async () => {
+    await setup({ states: STATES, board: BOARD }, () =>
+      Promise.reject(new ApiError('Invalid swimlane filter', 400))
+    );
+
+    await submit();
+
+    expect(save).toHaveBeenCalled();
+    expect(close).not.toHaveBeenCalled();
+    expect(query('vx-notification-box')?.textContent).toContain(
+      'Invalid swimlane filter'
+    );
   });
 
   it('does not close without a name', async () => {
@@ -131,6 +153,7 @@ describe('KanbanBoardSettingsDialog', () => {
 
     await submit();
 
+    expect(save).not.toHaveBeenCalled();
     expect(close).not.toHaveBeenCalled();
   });
 

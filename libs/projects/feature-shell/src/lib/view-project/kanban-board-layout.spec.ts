@@ -1,6 +1,7 @@
 import { KanbanBoardSwimlaneDto, WorkflowDto } from '@eam-js/projects/api';
 import {
   DEFAULT_SWIMLANE_ID,
+  isKanbanTransition,
   kanbanColumns,
   kanbanSwimlaneOf,
   kanbanSwimlanes,
@@ -28,10 +29,10 @@ function swimlane(
 describe('kanbanColumns', () => {
   it('shows all states in workflow order without visible states', () => {
     expect(kanbanColumns({ visibleStateIds: null }, WORKFLOW)).toEqual([
-      { id: 'todo', title: 'To Do', color: '#3b82f6' },
-      { id: 'doing', title: 'Doing', color: undefined },
-      { id: 'done', title: 'Done', color: undefined },
-      { id: 'later', title: 'Later', color: undefined },
+      { id: 'todo', title: 'To Do', color: '#3b82f6', wipLimit: null },
+      { id: 'doing', title: 'Doing', color: undefined, wipLimit: null },
+      { id: 'done', title: 'Done', color: undefined, wipLimit: null },
+      { id: 'later', title: 'Later', color: undefined, wipLimit: null },
     ]);
     expect(
       kanbanColumns({ visibleStateIds: [] }, WORKFLOW).map(column => column.id)
@@ -44,6 +45,40 @@ describe('kanbanColumns', () => {
         column => column.id
       )
     ).toEqual(['todo', 'done']);
+  });
+
+  it('shows the WIP limits of the columns', () => {
+    expect(
+      kanbanColumns(
+        {
+          visibleStateIds: null,
+          columnSettings: [
+            { stateId: 'doing', wipLimit: 3 },
+            { stateId: 'done', wipLimit: null },
+          ],
+        },
+        WORKFLOW
+      ).map(column => column.wipLimit)
+    ).toEqual([null, 3, null, null]);
+  });
+});
+
+describe('isKanbanTransition', () => {
+  const workflow: Pick<WorkflowDto, 'transitions'> = {
+    transitions: [
+      { ...base, name: 'Start', fromStateId: 'todo', toStateId: 'doing' },
+      { ...base, name: 'Finish', fromStateId: 'doing', toStateId: 'done' },
+    ],
+  };
+
+  it('allows the transitions of the workflow', () => {
+    expect(isKanbanTransition(workflow, 'todo', 'doing')).toBe(true);
+    expect(isKanbanTransition(workflow, 'doing', 'done')).toBe(true);
+  });
+
+  it('rejects moves without a transition', () => {
+    expect(isKanbanTransition(workflow, 'todo', 'done')).toBe(false);
+    expect(isKanbanTransition(workflow, 'doing', 'todo')).toBe(false);
   });
 });
 

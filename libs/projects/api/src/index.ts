@@ -17,8 +17,12 @@ export { IssuesApi } from './lib/issues-api';
 export type {
   CreateKanbanBoardDto,
   CreateKanbanBoardSwimlaneDto,
+  KanbanBoardColumnSettingDto,
   KanbanBoardDto,
+  KanbanBoardIssuesDto,
+  KanbanBoardStateIssuesDto,
   KanbanBoardSwimlaneDto,
+  KanbanBoardSwimlaneIssuesDto,
   UpdateKanbanBoardDto,
   UpdateKanbanBoardSwimlaneDto,
 } from './lib/kanban-board';
