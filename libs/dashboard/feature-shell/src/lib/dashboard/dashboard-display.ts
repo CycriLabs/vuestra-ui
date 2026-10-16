@@ -144,7 +144,11 @@ export class DashboardDisplay {
       const gridComponent = this.gridComponent();
       if (dashboard && gridComponent) {
         gridComponent.grid?.removeAll();
-        gridComponent.grid?.load(dashboard.widgets);
+        // gridstack attaches its elements to the given nodes, so hand it
+        // copies to keep the cached dashboard serializable
+        gridComponent.grid?.load(
+          dashboard.widgets.map(widget => ({ ...widget }))
+        );
       }
     });
   }
