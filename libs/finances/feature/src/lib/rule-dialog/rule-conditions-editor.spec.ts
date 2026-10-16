@@ -90,6 +90,7 @@ describe('RuleConditionsEditor', () => {
         TranslocoTestingModule.forRoot({
           langs: {
             en: {
+              formErrors: { required: 'This field is required' },
               finances: {
                 'sec-rules': {
                   'add-condition': 'Add condition',
@@ -176,5 +177,25 @@ describe('RuleConditionsEditor', () => {
     ]);
     expect(editors()).toHaveLength(2);
     expect(element.textContent).not.toContain('Amount hint');
+  });
+
+  it('explains why a value is invalid', async () => {
+    const form = fixture.componentInstance.form;
+    const name = form.conditions[0].value;
+    const amount = form.conditions[1].conditions[1].conditions[0].value;
+    const errors = () =>
+      Array.from(element.querySelectorAll('vx-error')).map(error =>
+        error.textContent?.trim()
+      );
+
+    name().value.set('');
+    amount().value.set('abc');
+    await fixture.whenStable();
+    expect(errors()).toEqual([]);
+
+    name().markAsTouched();
+    amount().markAsTouched();
+    await fixture.whenStable();
+    expect(errors()).toEqual(['This field is required', 'invalid amount']);
   });
 });
