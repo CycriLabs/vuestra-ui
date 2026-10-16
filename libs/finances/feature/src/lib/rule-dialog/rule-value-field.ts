@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
+import { UIFormField } from '@eam-js/components/form-field';
 import { Input } from '@eam-js/components/input';
 import {
   Select,
@@ -14,12 +15,14 @@ import { RuleOptions } from './rule-options';
 /**
  * Value of a rule condition or action. Depending on the kind it is entered as
  * text or amount, or picked from accounts, categories, merchants, tags or the
- * transaction kinds.
+ * transaction kinds. Wrapped in a form field, so validation errors are shown
+ * below the value.
  */
 @Component({
   selector: 'rule-value-field',
   imports: [
     FormField,
+    UIFormField,
     Input,
     Select,
     SelectLabelDef,
@@ -30,92 +33,94 @@ import { RuleOptions } from './rule-options';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-rules'">
-      @switch (kind()) {
-        @case ('text') {
-          <input
-            type="text"
-            vxInput
-            [attr.aria-label]="ariaLabel()"
-            [formField]="field()"
-            [placeholder]="t('text-placeholder')"
-          />
+      <vx-form-field>
+        @switch (kind()) {
+          @case ('text') {
+            <input
+              type="text"
+              vxInput
+              [attr.aria-label]="ariaLabel()"
+              [formField]="field()"
+              [placeholder]="t('text-placeholder')"
+            />
+          }
+          @case ('amount') {
+            <input
+              inputmode="decimal"
+              type="text"
+              vxInput
+              [attr.aria-label]="ariaLabel()"
+              [formField]="field()"
+              [placeholder]="t('amount-placeholder')"
+            />
+          }
+          @case ('account') {
+            <vx-select
+              bindLabel="name"
+              bindValue="id"
+              [ariaLabel]="ariaLabel()"
+              [clearable]="false"
+              [formField]="field()"
+              [items]="options.accounts()"
+              [placeholder]="t('select-account')"
+            >
+              <ng-template let-item vxSelectLabel>
+                <account-option [account]="item" />
+              </ng-template>
+              <ng-template let-item vxSelectOption>
+                <account-option [account]="item" />
+              </ng-template>
+            </vx-select>
+          }
+          @case ('category') {
+            <vx-select
+              bindLabel="name"
+              bindValue="id"
+              [ariaLabel]="ariaLabel()"
+              [clearable]="false"
+              [formField]="field()"
+              [items]="categories()"
+              [placeholder]="t('select-category')"
+            >
+              <ng-template let-item vxSelectOption>
+                <transaction-category [category]="item.category" />
+              </ng-template>
+            </vx-select>
+          }
+          @case ('tag') {
+            <vx-select
+              bindLabel="name"
+              bindValue="id"
+              [ariaLabel]="ariaLabel()"
+              [clearable]="false"
+              [formField]="field()"
+              [items]="options.tags()"
+              [placeholder]="t('select-tag')"
+            >
+              <ng-template let-item vxSelectOption>
+                <span class="flex items-center gap-2">
+                  <span
+                    class="size-2.5 shrink-0 rounded-full"
+                    [style.background-color]="item.color"
+                  ></span>
+                  {{ item.name }}
+                </span>
+              </ng-template>
+            </vx-select>
+          }
+          @default {
+            <vx-select
+              bindLabel="name"
+              bindValue="id"
+              [ariaLabel]="ariaLabel()"
+              [clearable]="false"
+              [formField]="field()"
+              [items]="items()"
+              [placeholder]="t('select-' + kind())"
+            />
+          }
         }
-        @case ('amount') {
-          <input
-            inputmode="decimal"
-            type="text"
-            vxInput
-            [attr.aria-label]="ariaLabel()"
-            [formField]="field()"
-            [placeholder]="t('amount-placeholder')"
-          />
-        }
-        @case ('account') {
-          <vx-select
-            bindLabel="name"
-            bindValue="id"
-            [ariaLabel]="ariaLabel()"
-            [clearable]="false"
-            [formField]="field()"
-            [items]="options.accounts()"
-            [placeholder]="t('select-account')"
-          >
-            <ng-template let-item vxSelectLabel>
-              <account-option [account]="item" />
-            </ng-template>
-            <ng-template let-item vxSelectOption>
-              <account-option [account]="item" />
-            </ng-template>
-          </vx-select>
-        }
-        @case ('category') {
-          <vx-select
-            bindLabel="name"
-            bindValue="id"
-            [ariaLabel]="ariaLabel()"
-            [clearable]="false"
-            [formField]="field()"
-            [items]="categories()"
-            [placeholder]="t('select-category')"
-          >
-            <ng-template let-item vxSelectOption>
-              <transaction-category [category]="item.category" />
-            </ng-template>
-          </vx-select>
-        }
-        @case ('tag') {
-          <vx-select
-            bindLabel="name"
-            bindValue="id"
-            [ariaLabel]="ariaLabel()"
-            [clearable]="false"
-            [formField]="field()"
-            [items]="options.tags()"
-            [placeholder]="t('select-tag')"
-          >
-            <ng-template let-item vxSelectOption>
-              <span class="flex items-center gap-2">
-                <span
-                  class="size-2.5 shrink-0 rounded-full"
-                  [style.background-color]="item.color"
-                ></span>
-                {{ item.name }}
-              </span>
-            </ng-template>
-          </vx-select>
-        }
-        @default {
-          <vx-select
-            bindLabel="name"
-            bindValue="id"
-            [ariaLabel]="ariaLabel()"
-            [clearable]="false"
-            [formField]="field()"
-            [items]="items()"
-            [placeholder]="t('select-' + kind())"
-          />
-        }
-      }
+      </vx-form-field>
     </ng-container>
   `,
   host: { class: 'block min-w-0' },
