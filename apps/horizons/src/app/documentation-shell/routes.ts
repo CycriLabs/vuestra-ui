@@ -61,6 +61,16 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'chat',
+    loadComponent: () =>
+      import('./documentation/components/chat-docs').then(m => m.ChatDocs),
+    title: 'Chat',
+    data: {
+      description:
+        'Display a conversation of two or more participants, e.g. with an assistant.',
+    },
+  },
+  {
     path: 'checkbox',
     loadComponent: () =>
       import('./documentation/components/checkbox-docs').then(
