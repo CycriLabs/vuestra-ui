@@ -30,10 +30,13 @@ import { ExchangeRateFilter } from './exchange-rates.store';
     Select,
     TranslocoDirective,
   ],
+  // the columns follow the width of the content area, not the viewport, as
+  // the page sits between the navigation and the settings menu
+  host: { class: '@container block' },
   template: `
     <form
       *transloco="let t; prefix: 'finances.sec-exchange-rates'"
-      class="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(5,minmax(0,1fr))_auto]"
+      class="grid grid-cols-1 items-start gap-3 @lg:grid-cols-2 @3xl:grid-cols-3 @6xl:grid-cols-[repeat(5,minmax(0,1fr))_auto]"
       role="search"
       [attr.aria-label]="t('filters')"
       (submit)="$event.preventDefault()"
@@ -104,7 +107,7 @@ import { ExchangeRateFilter } from './exchange-rates.store';
         />
       </vx-form-field>
       <button
-        class="lg:mt-7"
+        class="@lg:mt-7"
         type="button"
         variant="outline"
         vx-button
