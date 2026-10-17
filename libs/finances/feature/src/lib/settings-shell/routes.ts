@@ -1,4 +1,5 @@
 import { CategoriesManagement } from './categories-management';
+import { ExchangeRatesManagement } from './exchange-rates-management';
 import { InstitutionsManagement } from './institutions-management';
 import { MerchantsManagement } from './merchants-management';
 import { PortfolioManagement } from './portfolio-management';
@@ -32,6 +33,11 @@ export const routes = [
         path: 'securities',
         component: SecuritiesManagement,
         title: 'finances.sec-settings.securities',
+      },
+      {
+        path: 'exchange-rates',
+        component: ExchangeRatesManagement,
+        title: 'finances.sec-settings.exchange-rates',
       },
       {
         path: 'institutions',

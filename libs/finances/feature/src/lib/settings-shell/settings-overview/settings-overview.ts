@@ -21,6 +21,11 @@ const GROUPS: SettingsGroup[] = [
     sections: [
       { path: 'portfolio', icon: 'wallet', key: 'portfolio' },
       { path: 'securities', icon: 'candlestick_chart', key: 'securities' },
+      {
+        path: 'exchange-rates',
+        icon: 'currency_exchange',
+        key: 'exchange-rates',
+      },
       { path: 'institutions', icon: 'apartment', key: 'institutions' },
     ],
   },

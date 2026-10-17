@@ -240,6 +240,8 @@
     "cancel": "Abbrechen",
     "securities": "Wertpapiere",
     "securities-description": "Aktien, Fonds und andere Wertpapiere in Ihren Konten verwalten.",
+    "exchange-rates": "Wechselkurse",
+    "exchange-rates-description": "Wechselkurse pflegen und mit dem zentralen Wechselkursserver synchronisieren.",
     "delete-all-categories-title": "Alle Kategorien löschen",
     "delete-all-categories-message": "Möchten Sie wirklich alle Kategorien löschen?"
   },
@@ -516,6 +518,95 @@
       "PRECIOUS_METAL": "Edelmetall",
       "PRIVATE_EQUITY": "Private Equity",
       "STOCK": "Aktie"
+    }
+  },
+  "sec-exchange-rates": {
+    "rates": "Wechselkurse",
+    "add-rate": "Kurs hinzufügen",
+    "edit-rate": "Kurs bearbeiten",
+    "delete-rate": "Kurs löschen",
+    "refresh": "Aktualisieren",
+    "retry": "Erneut versuchen",
+    "loading": "Wechselkurse werden geladen…",
+    "no-rates": "Noch keine Wechselkurse. Fügen Sie einen Kurs hinzu oder synchronisieren Sie die Kurse mit dem zentralen Wechselkursserver.",
+    "no-matches": "Keine Wechselkurse entsprechen den Filtern.",
+    "filters": "Wechselkurse filtern",
+    "from-currency": "Ausgangswährung",
+    "to-currency": "Zielwährung",
+    "effective-date": "Gültig ab",
+    "rate": "Kurs",
+    "source": "Quelle",
+    "actions": "Aktionen",
+    "any-currency": "Alle Währungen",
+    "any-source": "Alle Quellen",
+    "filter-start-date": "Ab Datum",
+    "filter-end-date": "Bis Datum",
+    "filter-range": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+    "reset-filters": "Filter zurücksetzen",
+    "sources": {
+      "MANUAL": "Manuell",
+      "SYNCHRONIZED": "Synchronisiert"
+    },
+    "rate-preview": "1 {{from}} = {{rate}} {{to}}",
+    "rate-actions": "Aktionen für {{rate}} am {{date}}",
+    "direction-hint": "Der Kurs ist der Betrag in der Zielwährung für eine Einheit der Ausgangswährung und gilt ab dem Datum bis zum nächsten Kurs des Paares.",
+    "identity-hint": "Währungen und Datum kennzeichnen den Kurs; um sie zu ändern, löschen Sie den Kurs und fügen einen neuen hinzu.",
+    "replace-hint": "Ein vorhandener Kurs mit denselben Währungen und demselben Datum wird ersetzt. Korrekturen synchronisierter Kurse werden ausgehend von der Basiswährung der Synchronisierung erfasst, z. B. EUR nach USD.",
+    "edit-synchronized-hint": "Dieser Kurs wurde synchronisiert. Nach dem Speichern ist er ein manueller Kurs, den die Synchronisierung nicht mehr überschreibt.",
+    "same-currency": "Wählen Sie zwei verschiedene Währungen.",
+    "rate-errors": {
+      "format": "Geben Sie eine Dezimalzahl ein, z. B. 1,0850.",
+      "positive": "Der Kurs muss größer als null sein.",
+      "scale": "Geben Sie höchstens 10 Nachkommastellen ein.",
+      "precision": "Geben Sie höchstens 9 Stellen vor dem Komma ein."
+    },
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "deleted": "Der Wechselkurs wurde gelöscht.",
+    "delete-title": "Wechselkurs löschen",
+    "delete-message": "Möchten Sie den Kurs {{rate}} vom {{date}} löschen?",
+    "delete-synchronized-message": "Möchten Sie den Kurs {{rate}} vom {{date}} löschen? Er wurde synchronisiert und wird bei der nächsten Synchronisierung dieses Datums neu angelegt.",
+    "errors": {
+      "load": "Die Wechselkurse konnten nicht geladen werden: {{error}}",
+      "delete": "Der Wechselkurs konnte nicht gelöscht werden",
+      "sync-status": "Der Status der Synchronisierung konnte nicht geladen werden: {{error}}",
+      "unreachable": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+    },
+    "sync": "Synchronisierung",
+    "sync-description": "Die Synchronisierung ruft die Wechselkurse vom konfigurierten zentralen Wechselkursserver ab. Sie läuft an Werktagen automatisch; manuelle Kurse werden nie überschrieben.",
+    "sync-action": "Wechselkurse synchronisieren",
+    "sync-none": "Seit dem Start des Servers wurde keine Synchronisierung ausgeführt.",
+    "sync-run": "{{trigger}} Synchronisierung vom {{start}} – {{end}}",
+    "sync-scope": "Kurse für 1 {{base}} in {{currencies}} von {{provider}}",
+    "sync-scope-none": "Keine Währungen außer {{base}} zu synchronisieren; synchronisiert werden die Währungen der Konten und Wertpapiere.",
+    "sync-started-at": "gestartet {{time}}",
+    "sync-finished-at": "beendet {{time}}",
+    "sync-statuses": {
+      "RUNNING": "Läuft",
+      "SUCCEEDED": "Synchronisierung erfolgreich",
+      "COMPLETED_WITH_ERRORS": "Synchronisierung mit Fehlern abgeschlossen",
+      "FAILED": "Synchronisierung fehlgeschlagen"
+    },
+    "sync-triggers": {
+      "SCHEDULED": "Geplante",
+      "MANUAL": "Manuelle"
+    },
+    "sync-counts": {
+      "retrieved": "Abgerufen",
+      "created": "Angelegt",
+      "updated": "Aktualisiert",
+      "skipped": "Übersprungen",
+      "failed": "Fehlgeschlagen"
+    },
+    "sync-result": "{{created}} angelegt, {{updated}} aktualisiert, {{skipped}} übersprungen, {{failed}} fehlgeschlagen.",
+    "sync-title": "Wechselkurse synchronisieren",
+    "sync-start-date": "Erster Tag",
+    "sync-end-date": "Letzter Tag",
+    "sync-range-hint": "Ohne Datum werden die für die geplante Synchronisierung konfigurierten Tage bis heute synchronisiert. Der Server führt die Synchronisierung im Hintergrund aus; der Fortschritt wird auf dieser Seite angezeigt.",
+    "sync-start": "Synchronisierung starten",
+    "sync-errors": {
+      "future": "Der letzte Tag darf nicht in der Zukunft liegen.",
+      "range": "Der erste Tag darf nicht nach dem letzten Tag liegen."
     }
   },
   "sec-reports": {

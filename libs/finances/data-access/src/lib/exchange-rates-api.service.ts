@@ -4,19 +4,22 @@ import {
   ProcessRequestDto,
   ProcessResponseDto,
 } from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+import { ApiError, RequestBuilder } from '@eam-js/core/http';
 import {
   ExchangeRateDto,
   ExchangeRateQueryParams,
   ExchangeRatesApi,
+  ExchangeRateSyncDto,
   SetExchangeRateDto,
+  SyncExchangeRatesDto,
 } from '@eam-js/finances/api';
-import { map, Observable } from 'rxjs';
+import { catchError, map, Observable, of, throwError } from 'rxjs';
 
 export const EXCHANGE_RATES_KEYS = {
   all: () => ['exchangeRates'] as const,
   criteria: (params: ExchangeRateQueryParams) =>
     [...EXCHANGE_RATES_KEYS.all(), params] as const,
+  sync: () => ['exchangeRateSync'] as const,
 };
 
 @Service()
@@ -47,6 +50,37 @@ export class ExchangeRatesApiService {
         ProcessResponseDto<ExchangeRateDto>,
         ProcessRequestDto<SetExchangeRateDto>
       >(ExchangeRatesApi.COMMAND_EXCHANGE_RATES, { value: payload })
+      .pipe(map(response => response.data));
+  }
+
+  /**
+   * Reads the running or else the last finished synchronization; `null` if
+   * none was started since the backend started.
+   */
+  readSync(): Observable<ExchangeRateSyncDto | null> {
+    return this.rb
+      .get<ExchangeRateSyncDto>(ExchangeRatesApi.QUERY_EXCHANGE_RATES_SYNC)
+      .pipe(
+        catchError((error: unknown) =>
+          error instanceof ApiError && error.status === 404
+            ? of(null)
+            : throwError(() => error)
+        )
+      );
+  }
+
+  /**
+   * Starts a synchronization in the background and returns the started run;
+   * its progress is read with {@link readSync}.
+   */
+  synchronize(
+    payload: ProcessRequestDto<SyncExchangeRatesDto>
+  ): Observable<ExchangeRateSyncDto> {
+    return this.rb
+      .post<
+        ProcessResponseDto<ExchangeRateSyncDto>,
+        ProcessRequestDto<SyncExchangeRatesDto>
+      >(ExchangeRatesApi.COMMAND_SYNC_EXCHANGE_RATES, { value: payload })
       .pipe(map(response => response.data));
   }
 
