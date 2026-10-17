@@ -30,6 +30,11 @@ export interface KanbanBoardSettings {
   name: string;
   description: string;
   /**
+   * Limits the issues shown on the board, which the swimlanes then group; empty
+   * if all issues are shown. Its syntax is not checked here.
+   */
+  filterString: string;
+  /**
    * IDs of the workflow states shown as columns, in workflow order. Empty if
    * all states are shown, so states added to the workflow later show up too.
    */
@@ -57,6 +62,7 @@ export interface SwimlaneModel {
 export interface KanbanBoardSettingsModel {
   name: string;
   description: string;
+  filterString: string;
   columns: ColumnModel[];
   swimlanes: SwimlaneModel[];
 }
@@ -86,6 +92,7 @@ export function toSettingsModel(
   return {
     name: board?.name ?? '',
     description: board?.description ?? '',
+    filterString: board?.filterString ?? '',
     columns: sortStates(states).map(state => ({
       stateId: state.id,
       name: state.name,
@@ -114,6 +121,7 @@ export function toSettings(
   return {
     name: model.name.trim(),
     description: model.description.trim(),
+    filterString: model.filterString.trim(),
     visibleStateIds:
       visible.length === model.columns.length
         ? []
@@ -137,6 +145,7 @@ export function toBoardSettings(board: KanbanBoardDto): KanbanBoardSettings {
   return {
     name: board.name,
     description: board.description ?? '',
+    filterString: board.filterString ?? '',
     visibleStateIds: board.visibleStateIds ?? [],
     swimlanes: [...(board.swimlanes ?? [])]
       .sort(
@@ -167,6 +176,7 @@ export function toCreateBoard(
     name: settings.name,
     description: settings.description,
     workflowId,
+    filterString: settings.filterString,
     visibleStateIds: settings.visibleStateIds,
     columnSettings: toColumnSettings(settings),
     swimlanes: settings.swimlanes.map(({ name, filterString, position }) => ({
@@ -179,7 +189,8 @@ export function toCreateBoard(
 
 /**
  * Update replacing all settings of a board: swimlanes and column settings
- * missing from the settings are removed.
+ * missing from the settings are removed, and an empty filter string removes
+ * the filter of the board.
  */
 export function toUpdateBoard(
   settings: KanbanBoardSettings
@@ -187,6 +198,7 @@ export function toUpdateBoard(
   return {
     name: settings.name,
     description: settings.description,
+    filterString: settings.filterString,
     visibleStateIds: settings.visibleStateIds,
     columnSettings: toColumnSettings(settings),
     swimlanes: settings.swimlanes.map(swimlane => ({

@@ -66,6 +66,7 @@ const TEAM_BOARD: KanbanBoardDto = {
   name: 'Team Board',
   workflowId: 'wf-1',
   projectId: 'project-1',
+  filterString: 'assignee:alice',
   visibleStateIds: ['todo', 'doing', 'done'],
   columnSettings: [{ stateId: 'doing', wipLimit: 2 }],
   swimlanes: [
@@ -445,6 +446,7 @@ describe('ProjectBoards', () => {
       const saved = data.save({
         name: 'Bugs',
         description: '',
+        filterString: 'type:BUG',
         visibleStateIds: [],
         swimlanes: [],
         wipLimits: { doing: 3 },
@@ -456,6 +458,7 @@ describe('ProjectBoards', () => {
         name: 'Bugs',
         description: '',
         workflowId: 'wf-1',
+        filterString: 'type:BUG',
         visibleStateIds: [],
         columnSettings: [{ stateId: 'doing', wipLimit: 3 }],
         swimlanes: [],
@@ -474,19 +477,21 @@ describe('ProjectBoards', () => {
       expect(component().selectedBoardId()).toBe('board-3');
     });
 
-    it('saves the settings of the selected board', async () => {
+    it('saves the settings of the selected board and reloads its issues', async () => {
       button('Edit board').click();
       const data: KanbanBoardSettingsDialogData =
         openDialog.mock.calls[0][1].data;
       expect(data.board).toEqual(
         expect.objectContaining({
           name: 'Team Board',
+          filterString: 'assignee:alice',
           wipLimits: { doing: 2 },
         })
       );
 
       const saved = data.save({
         ...(data.board as KanbanBoardSettings),
+        filterString: '',
         wipLimits: {},
       });
       const request = await flush(
@@ -497,6 +502,7 @@ describe('ProjectBoards', () => {
       expect(request.request.body.data).toEqual(
         expect.objectContaining({
           name: 'Team Board',
+          filterString: '',
           columnSettings: [],
           swimlanes: [
             {

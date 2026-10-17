@@ -44,8 +44,8 @@ export interface KanbanBoardSettingsDialogData {
 }
 
 /**
- * Creates or edits the settings of a Kanban board: its visible columns with
- * their WIP limits and its swimlanes. Saves them with the given `save` and
+ * Creates or edits the settings of a Kanban board: its filter, its visible
+ * columns with their WIP limits and its swimlanes. Saves them with the given `save` and
  * closes with the saved settings, or with `null` if cancelled. Stays open and
  * shows the error, e.g. an invalid filter string, if saving fails.
  */
@@ -98,6 +98,18 @@ export interface KanbanBoardSettingsDialogData {
             vxTextarea
             [formField]="form.description"
           ></textarea>
+        </vx-form-field>
+
+        <vx-form-field>
+          <label for="board-filter" vxLabel>{{ t('boardFilter') }}</label>
+          <input
+            id="board-filter"
+            type="text"
+            vxInput
+            [formField]="form.filterString"
+            [placeholder]="t('filterStringPlaceholder')"
+          />
+          <vx-hint>{{ t('boardFilterHint') }}</vx-hint>
         </vx-form-field>
 
         <section class="flex flex-col gap-2">

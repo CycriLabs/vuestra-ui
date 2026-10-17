@@ -34,6 +34,12 @@ export interface KanbanBoardDto extends BaseDto {
   workflowId: string;
   projectId: string;
   /**
+   * Filter string limiting which of the project's issues appear on the board at
+   * all, using the syntax of swimlane filter strings. Swimlanes then group the
+   * remaining issues. If null, all issues of the project appear on the board.
+   */
+  filterString?: string | null;
+  /**
    * Workflow state IDs shown as columns. If null or empty, all states are shown.
    */
   visibleStateIds?: string[] | null;
@@ -55,6 +61,11 @@ export interface CreateKanbanBoardDto {
   name: string;
   description?: string | null;
   workflowId: string;
+  /**
+   * Filter string limiting which issues appear on the board; if null or blank,
+   * all issues of the project appear.
+   */
+  filterString?: string | null;
   visibleStateIds?: string[] | null;
   columnSettings?: KanbanBoardColumnSettingDto[] | null;
   swimlanes?: CreateKanbanBoardSwimlaneDto[] | null;
@@ -73,6 +84,11 @@ export interface UpdateKanbanBoardSwimlaneDto {
 export interface UpdateKanbanBoardDto {
   name?: string | null;
   description?: string | null;
+  /**
+   * Filter string limiting which issues appear on the board. If null, the
+   * filter is kept; if blank, it is removed and all issues of the project appear.
+   */
+  filterString?: string | null;
   visibleStateIds?: string[] | null;
   /**
    * Replaces the existing column settings; if null, they are kept.

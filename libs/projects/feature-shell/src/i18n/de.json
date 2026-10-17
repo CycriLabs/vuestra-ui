@@ -85,6 +85,8 @@
     "editTitle": "Kanban-Board bearbeiten",
     "name": "Name",
     "description": "Beschreibung",
+    "boardFilter": "Board-Filter",
+    "boardFilterHint": "Nur Aufgaben, die zum Filter passen, erscheinen auf dem Board; die Swimlanes gruppieren sie dann. Lassen Sie ihn leer, um alle Aufgaben anzuzeigen.",
     "columns": "Spalten",
     "columnsHint": "Spalten sind die Workflow-Zustände in Workflow-Reihenfolge. Wählen Sie aus, welche angezeigt werden, und begrenzen Sie optional die Aufgaben je Spalte.",
     "wipLimitOf": "WIP-Limit von {{column}}",

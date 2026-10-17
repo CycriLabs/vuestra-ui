@@ -24,6 +24,7 @@ const STATES = [state('todo', 0), state('doing', 1), state('done', 2)];
 const BOARD: KanbanBoardSettings = {
   name: 'Team board',
   description: '',
+  filterString: 'assignee:alice',
   visibleStateIds: ['todo', 'doing'],
   swimlanes: [
     {
@@ -64,6 +65,8 @@ describe('KanbanBoardSettingsDialog', () => {
     );
     await fixture.whenStable();
   };
+  const boardFilter = () =>
+    query<HTMLInputElement>('#board-filter') as HTMLInputElement;
   const swimlaneInputs = () =>
     queryAll<HTMLInputElement>('input[aria-label="Swimlane name"]');
 
@@ -82,6 +85,7 @@ describe('KanbanBoardSettingsDialog', () => {
                 kanbanBoardSettingsDialog: {
                   createTitle: 'Create board',
                   editTitle: 'Edit board',
+                  boardFilter: 'Board filter',
                   wipLimitOf: 'WIP limit of {{column}}',
                   noVisibleColumn: 'Show a column',
                   swimlaneName: 'Swimlane name',
@@ -117,6 +121,7 @@ describe('KanbanBoardSettingsDialog', () => {
 
     expect(element.textContent).toContain('Create board');
     await type(queryAll<HTMLInputElement>('#board-name')[0], 'New board');
+    await type(boardFilter(), ' type:BUG ');
     await type(
       queryAll<HTMLInputElement>('input[aria-label="WIP limit of DONE"]')[0],
       '4'
@@ -126,6 +131,7 @@ describe('KanbanBoardSettingsDialog', () => {
     const settings = {
       name: 'New board',
       description: '',
+      filterString: 'type:BUG',
       visibleStateIds: [],
       swimlanes: [],
       wipLimits: { done: 4 },
@@ -146,6 +152,33 @@ describe('KanbanBoardSettingsDialog', () => {
     expect(query('vx-notification-box')?.textContent).toContain(
       'Invalid swimlane filter'
     );
+  });
+
+  it('shows the error of an invalid board filter', async () => {
+    await setup({ states: STATES, board: BOARD }, () =>
+      Promise.reject(new ApiError('Invalid filter', 400))
+    );
+
+    await type(boardFilter(), 'unknown:x');
+    await submit();
+
+    expect(save).toHaveBeenCalledWith(
+      expect.objectContaining({ filterString: 'unknown:x' })
+    );
+    expect(close).not.toHaveBeenCalled();
+    expect(query('vx-notification-box')?.textContent).toContain(
+      'Invalid filter'
+    );
+  });
+
+  it('removes the board filter if it is cleared', async () => {
+    await setup({ states: STATES, board: BOARD });
+
+    expect(boardFilter().value).toBe('assignee:alice');
+    await type(boardFilter(), '');
+    await submit();
+
+    expect(close).toHaveBeenCalledWith({ ...BOARD, filterString: '' });
   });
 
   it('does not close without a name', async () => {
