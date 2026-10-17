@@ -37,11 +37,6 @@ const I18N = 'finances.sec-exchange-rates';
 
 /** Interval to read the status of a running synchronization. */
 export const SYNC_RUNNING_INTERVAL = 2_000;
-/**
- * Interval to read the status while no synchronization is running, so that a
- * run started elsewhere, e.g. by the schedule, is noticed.
- */
-export const SYNC_IDLE_INTERVAL = 30_000;
 
 export interface ExchangeRateFilter {
   fromCurrency: string;
@@ -82,11 +77,6 @@ export function toQueryParams(
       ? [`${sort.columnId},${sort.direction}` as SortParameter]
       : undefined,
   };
-}
-
-/** Identifies a run; the backend keeps only the running or the last one. */
-function runKey(run: ExchangeRateSyncDto | null | undefined) {
-  return run ? `${run.trigger}|${Date.parse(run.startedAt)}` : null;
 }
 
 export class ExchangeRatesStore {
@@ -150,16 +140,17 @@ export class ExchangeRatesStore {
   readonly entities = computed(() => this.rates.data()?.data ?? []);
   readonly totalItems = computed(() => this.rates.data()?.meta.totalCount ?? 0);
 
-  /** The running or last synchronization; `null` before the first one. */
+  /**
+   * The running or last synchronization; `null` before the first one. Read
+   * once and on refresh; read again only while a run is running.
+   */
   readonly sync = injectQuery(() => ({
     queryKey: EXCHANGE_RATES_KEYS.sync(),
     queryFn: () => lastValueFrom(this.service.readSync()),
     refetchInterval: (query: {
       state: { data?: ExchangeRateSyncDto | null };
     }) =>
-      query.state.data?.status === 'RUNNING'
-        ? SYNC_RUNNING_INTERVAL
-        : SYNC_IDLE_INTERVAL,
+      query.state.data?.status === 'RUNNING' ? SYNC_RUNNING_INTERVAL : false,
   }));
 
   readonly syncRunning = computed(() => this.sync.data()?.status === 'RUNNING');
@@ -178,24 +169,23 @@ export class ExchangeRatesStore {
       }),
   }));
 
+  /** Start of the run that was started here or seen running. */
+  private followed: number | null = null;
+
   constructor() {
-    // reload the rates once a run finished, whether it was started here or
-    // elsewhere; the first status read only tells what happened before
-    let previous: ExchangeRateSyncDto | null | undefined;
+    // reload the rates once the followed run finished
     effect(() => {
       if (!this.sync.isSuccess()) {
         return;
       }
       const run = this.sync.data();
       untracked(() => {
-        const finished =
-          previous !== undefined &&
-          run?.status !== 'RUNNING' &&
-          (previous?.status === 'RUNNING' || runKey(previous) !== runKey(run));
-        if (finished && run) {
+        if (run?.status === 'RUNNING') {
+          this.follow(run);
+        } else if (run && Date.parse(run.startedAt) === this.followed) {
+          this.followed = null;
           this.syncFinished(run);
         }
-        previous = run;
       });
     });
   }
@@ -210,6 +200,7 @@ export class ExchangeRatesStore {
 
   /** Shows a just started run until the status is read again. */
   syncStarted(run: ExchangeRateSyncDto) {
+    this.follow(run);
     this.queryClient.setQueryData(EXCHANGE_RATES_KEYS.sync(), run);
   }
 
@@ -242,6 +233,10 @@ export class ExchangeRatesStore {
       error,
       this.transloco.translate(`${I18N}.errors.unreachable`)
     );
+  }
+
+  private follow(run: ExchangeRateSyncDto) {
+    this.followed = Date.parse(run.startedAt);
   }
 
   private syncFinished(run: ExchangeRateSyncDto) {

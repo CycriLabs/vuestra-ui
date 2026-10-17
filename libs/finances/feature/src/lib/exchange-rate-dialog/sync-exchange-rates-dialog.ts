@@ -1,7 +1,4 @@
 import { Component, inject, signal } from '@angular/core';
-import { form, FormField, FormRoot, validate } from '@angular/forms/signals';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import {
@@ -9,12 +6,7 @@ import {
   DialogImports,
   DialogRef,
 } from '@eam-js/components/dialog';
-import {
-  focusFirstInvalidField,
-  FormFieldImports,
-} from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { ApiError } from '@eam-js/core/http';
@@ -25,11 +17,7 @@ import {
 } from '@eam-js/finances/api';
 import { ExchangeRatesApiService } from '@eam-js/finances/data-access';
 import { lastValueFrom } from 'rxjs';
-import {
-  formatRateDate,
-  syncScope,
-  toServerErrors,
-} from './exchange-rate-model';
+import { syncScope, toServerErrors } from './exchange-rate-model';
 
 const I18N = 'finances.sec-exchange-rates';
 
@@ -38,49 +26,23 @@ export interface SyncExchangeRatesDialogData {
   sync?: ExchangeRateSyncDto | null;
 }
 
-interface SyncModel {
-  startDate: Date | null;
-  endDate: Date | null;
-}
-
-export function toSyncExchangeRates(model: SyncModel): SyncExchangeRatesDto {
-  return {
-    startDate: model.startDate ? formatRateDate(model.startDate) : undefined,
-    endDate: model.endDate ? formatRateDate(model.endDate) : undefined,
-  };
-}
-
-function endOfToday(): Date {
-  const today = new Date();
-  today.setHours(23, 59, 59, 999);
-  return today;
-}
-
 /**
- * Starts a synchronization of the rates with the central exchange-rate
- * server. The backend runs it in the background; the dialog closes with the
- * started run.
+ * Confirms and starts a synchronization of the rates with the central
+ * exchange-rate server. The backend runs it in the background over its
+ * configured days; the dialog closes with the started run.
  */
 @Component({
   selector: 'sync-exchange-rates-dialog',
   imports: [
-    MatDatepickerModule,
-    FormField,
-    FormRoot,
     Button,
     DialogImports,
-    FormFieldImports,
     Icon,
-    Input,
     LoadingButtonDirective,
     NotificationBox,
     TranslocoDirective,
   ],
   template: `
-    <form
-      *transloco="let t; prefix: 'finances.sec-exchange-rates'"
-      [formRoot]="form"
-    >
+    <ng-container *transloco="let t; prefix: 'finances.sec-exchange-rates'">
       <div icon="sync" vx-dialog-title>{{ t('sync-title') }}</div>
 
       <div vx-dialog-content>
@@ -94,36 +56,7 @@ function endOfToday(): Date {
           @if (scope; as scope) {
             <p class="vx-text-muted-xs">{{ t(scope.key, scope.params) }}</p>
           }
-
-          <div class="grid gap-x-3 gap-y-2 sm:grid-cols-2">
-            <vx-form-field>
-              <label for="sync-start-date" vxLabel>
-                {{ t('sync-start-date') }}
-              </label>
-              <input
-                id="sync-start-date"
-                vxInput
-                [formField]="form.startDate"
-                [matDatepicker]="startPicker"
-              />
-              <mat-datepicker-toggle matIconSuffix [for]="startPicker" />
-              <mat-datepicker #startPicker />
-            </vx-form-field>
-            <vx-form-field>
-              <label for="sync-end-date" vxLabel>
-                {{ t('sync-end-date') }}
-              </label>
-              <input
-                id="sync-end-date"
-                vxInput
-                [formField]="form.endDate"
-                [matDatepicker]="endPicker"
-              />
-              <mat-datepicker-toggle matIconSuffix [for]="endPicker" />
-              <mat-datepicker #endPicker />
-            </vx-form-field>
-          </div>
-          <span class="vx-text-muted-xs">{{ t('sync-range-hint') }}</span>
+          <span class="vx-text-muted-xs">{{ t('sync-hint') }}</span>
         </div>
       </div>
 
@@ -132,24 +65,24 @@ function endOfToday(): Date {
           type="button"
           variant="outline"
           vx-button
-          [disabled]="form().submitting()"
+          [disabled]="starting()"
           (click)="dialogRef.close(null)"
         >
           {{ t('cancel') }}
         </button>
         <button
-          type="submit"
+          type="button"
           vx-button
-          [disabled]="form().submitting()"
-          [loading]="form().submitting()"
+          [disabled]="starting()"
+          [loading]="starting()"
+          (click)="start()"
         >
           <vx-icon>sync</vx-icon>
           {{ t('sync-start') }}
         </button>
       </div>
-    </form>
+    </ng-container>
   `,
-  providers: [provideDateFnsAdapter()],
 })
 export class SyncExchangeRatesDialog {
   private readonly service = inject(ExchangeRatesApiService);
@@ -164,57 +97,30 @@ export class SyncExchangeRatesDialog {
   protected readonly scope = this.data?.sync ? syncScope(this.data.sync) : null;
 
   readonly error = signal('');
+  protected readonly starting = signal(false);
 
-  protected readonly model = signal<SyncModel>({
-    startDate: null,
-    endDate: null,
-  });
-
-  protected readonly form = form(
-    this.model,
-    schemaPath => {
-      validate(schemaPath.endDate, ({ value }) => {
-        const endDate = value();
-        return endDate && endDate > endOfToday()
-          ? { kind: 'future', message: this.message('sync-errors.future') }
-          : undefined;
-      });
-      validate(schemaPath.startDate, ({ value, valueOf }) => {
-        const startDate = value();
-        const endDate = valueOf(schemaPath.endDate) ?? endOfToday();
-        return startDate && startDate > endDate
-          ? { kind: 'range', message: this.message('sync-errors.range') }
-          : undefined;
-      });
-    },
-    {
-      submission: {
-        action: async f => {
-          this.error.set('');
-          try {
-            const run = await lastValueFrom(
-              this.service.synchronize(
-                createPayload(toSyncExchangeRates(f().value()))
-              )
-            );
-            this.dialogRef.close(run);
-          } catch (err: unknown) {
-            this.error.set(
-              toServerErrors(
-                err as ApiError,
-                this.message('errors.unreachable')
-              )
-                .map(error => error.message)
-                .join(' ')
-            );
-          }
-        },
-        onInvalid: focusFirstInvalidField,
-      },
+  protected async start() {
+    if (this.starting()) {
+      return;
     }
-  );
-
-  private message(key: string): string {
-    return this.transloco.translate(`${I18N}.${key}`);
+    this.starting.set(true);
+    this.error.set('');
+    try {
+      const run = await lastValueFrom(
+        this.service.synchronize(createPayload<SyncExchangeRatesDto>({}))
+      );
+      this.dialogRef.close(run);
+    } catch (err: unknown) {
+      this.error.set(
+        toServerErrors(
+          err as ApiError,
+          this.transloco.translate(`${I18N}.errors.unreachable`)
+        )
+          .map(error => error.message)
+          .join(' ')
+      );
+    } finally {
+      this.starting.set(false);
+    }
   }
 }

@@ -600,14 +600,8 @@
     },
     "sync-result": "{{created}} angelegt, {{updated}} aktualisiert, {{skipped}} übersprungen, {{failed}} fehlgeschlagen.",
     "sync-title": "Wechselkurse synchronisieren",
-    "sync-start-date": "Erster Tag",
-    "sync-end-date": "Letzter Tag",
-    "sync-range-hint": "Ohne Datum werden die für die geplante Synchronisierung konfigurierten Tage bis heute synchronisiert. Der Server führt die Synchronisierung im Hintergrund aus; der Fortschritt wird auf dieser Seite angezeigt.",
-    "sync-start": "Synchronisierung starten",
-    "sync-errors": {
-      "future": "Der letzte Tag darf nicht in der Zukunft liegen.",
-      "range": "Der erste Tag darf nicht nach dem letzten Tag liegen."
-    }
+    "sync-hint": "Der Server synchronisiert die für die geplante Synchronisierung konfigurierten Tage im Hintergrund; der Fortschritt wird auf dieser Seite angezeigt.",
+    "sync-start": "Synchronisierung starten"
   },
   "sec-reports": {
     "income": "Einnahmen",

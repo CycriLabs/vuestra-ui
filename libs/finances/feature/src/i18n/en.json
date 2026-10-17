@@ -600,14 +600,8 @@
     },
     "sync-result": "{{created}} created, {{updated}} updated, {{skipped}} skipped, {{failed}} failed.",
     "sync-title": "Synchronize exchange rates",
-    "sync-start-date": "First day",
-    "sync-end-date": "Last day",
-    "sync-range-hint": "Without dates, the days configured for the scheduled synchronization up to today are synchronized. The server runs the synchronization in the background; its progress is shown on this page.",
-    "sync-start": "Start synchronization",
-    "sync-errors": {
-      "future": "The last day must not be in the future.",
-      "range": "The first day must not be after the last day."
-    }
+    "sync-hint": "The server synchronizes the days configured for the scheduled synchronization in the background; its progress is shown on this page.",
+    "sync-start": "Start synchronization"
   },
   "sec-reports": {
     "income": "Income",

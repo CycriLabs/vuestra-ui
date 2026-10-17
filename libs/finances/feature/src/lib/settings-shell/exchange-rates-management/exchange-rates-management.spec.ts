@@ -68,6 +68,7 @@ describe('ExchangeRatesManagement', () => {
     error: ReturnType<typeof vi.fn>;
   };
   let confirm: ReturnType<typeof vi.fn>;
+  let openDialog: ReturnType<typeof vi.fn>;
   let portal: HTMLElement;
 
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
@@ -109,6 +110,7 @@ describe('ExchangeRatesManagement', () => {
   beforeEach(async () => {
     toast = { success: vi.fn(), error: vi.fn() };
     confirm = vi.fn(() => of(true));
+    openDialog = vi.fn();
     portal = document.createElement('div');
     portal.id = 'finances-shell-actions__portal';
     document.body.appendChild(portal);
@@ -127,7 +129,7 @@ describe('ExchangeRatesManagement', () => {
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: ToastService, useValue: toast },
         { provide: ConfirmationService, useValue: { open: confirm } },
-        { provide: Dialog, useValue: { open: vi.fn(), openDialogs: [] } },
+        { provide: Dialog, useValue: { open: openDialog, openDialogs: [] } },
       ],
     }).compileComponents();
 
@@ -223,6 +225,56 @@ describe('ExchangeRatesManagement', () => {
     );
     // a run that finished before the page was opened is no news
     expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  it('follows a started synchronization and reloads the rates once it finished', async () => {
+    await flushRates();
+    await flush(SYNC_URL, null, { status: 404, statusText: 'Not Found' });
+    await settle();
+
+    openDialog.mockReturnValue({ closed: of(run({ status: 'RUNNING' })) });
+    button('Synchronize exchange rates').click();
+    await flush(
+      SYNC_URL,
+      run({
+        status: 'SUCCEEDED',
+        finishedAt: '2026-10-17T16:31:02',
+        created: 42,
+      })
+    );
+    await flushRates();
+    await settle();
+
+    expect(toast.success).toHaveBeenCalledWith(
+      expect.objectContaining({
+        params: { created: 42, updated: 0, skipped: 0, failed: 0 },
+      })
+    );
+  });
+
+  it('reports no run that finished without being seen running', async () => {
+    await flushRates();
+    await flush(
+      SYNC_URL,
+      run({ status: 'SUCCEEDED', finishedAt: '2026-10-17T16:31:02' })
+    );
+    await settle();
+
+    button('Refresh').click();
+    await flushRates();
+    await flush(
+      SYNC_URL,
+      run({
+        trigger: 'SCHEDULED',
+        status: 'SUCCEEDED',
+        startedAt: '2026-10-18T06:00:00',
+        finishedAt: '2026-10-18T06:00:02',
+      })
+    );
+    await settle();
+
+    expect(text()).toContain('Scheduled');
+    expect(toast.success).not.toHaveBeenCalled();
   });
 
   it('deletes a rate after confirmation and reloads the rates', async () => {
