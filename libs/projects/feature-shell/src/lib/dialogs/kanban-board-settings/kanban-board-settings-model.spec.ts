@@ -36,6 +36,7 @@ const STATES = [
 const BOARD: KanbanBoardSettings = {
   name: 'Team board',
   description: 'Daily work',
+  filterString: 'assignee:alice',
   visibleStateIds: ['todo', 'done'],
   swimlanes: [
     { id: 'lane-2', name: 'Bugs', filterString: 'type:BUG', position: 1 },
@@ -56,6 +57,7 @@ describe('toSettingsModel', () => {
     expect(model).toEqual({
       name: '',
       description: '',
+      filterString: '',
       columns: [
         {
           stateId: 'todo',
@@ -94,11 +96,12 @@ describe('toSettingsModel', () => {
     ]);
   });
 
-  it('takes the visible states, WIP limits and ordered swimlanes of a board', () => {
+  it('takes the filter, visible states, WIP limits and ordered swimlanes of a board', () => {
     const model = toSettingsModel(STATES, BOARD);
 
     expect(model.name).toBe('Team board');
     expect(model.description).toBe('Daily work');
+    expect(model.filterString).toBe('assignee:alice');
     expect(
       model.columns.map(({ stateId, visible, wipLimit }) => ({
         stateId,
@@ -149,6 +152,7 @@ describe('toSettings', () => {
     const model: KanbanBoardSettingsModel = {
       ...toSettingsModel(STATES, BOARD),
       name: '  Board ',
+      filterString: ' type:BUG ',
       swimlanes: [
         { id: null, name: ' New ', filterString: ' assignee:bob ' },
         { id: 'lane-1', name: 'Urgent', filterString: 'priority:HIGH' },
@@ -158,6 +162,7 @@ describe('toSettings', () => {
     const settings = toSettings(model);
 
     expect(settings.name).toBe('Board');
+    expect(settings.filterString).toBe('type:BUG');
     expect(settings.swimlanes).toEqual([
       { name: 'New', filterString: 'assignee:bob', position: 0 },
       {
@@ -242,6 +247,21 @@ describe('settingsSchema', () => {
     expect(f().valid()).toBe(true);
   });
 
+  it('accepts a board without a filter and does not check the filter syntax', () => {
+    expect(
+      createForm({
+        ...toSettingsModel(STATES, BOARD),
+        filterString: '',
+      })().valid()
+    ).toBe(true);
+    expect(
+      createForm({
+        ...toSettingsModel(STATES, BOARD),
+        filterString: '?? not a known syntax ((',
+      })().valid()
+    ).toBe(true);
+  });
+
   it('requires a name and a filter for swimlanes but not a filter syntax', () => {
     const model = toSettingsModel(STATES, BOARD);
     model.swimlanes = [
@@ -288,6 +308,7 @@ describe('board mapping', () => {
     description: null,
     workflowId: 'workflow-1',
     projectId: 'project-1',
+    filterString: 'type:BUG,TASK',
     visibleStateIds: null,
     columnSettings: [
       { stateId: 'todo', wipLimit: 3 },
@@ -315,6 +336,7 @@ describe('board mapping', () => {
     expect(toBoardSettings(DTO)).toEqual({
       name: 'Team board',
       description: '',
+      filterString: 'type:BUG,TASK',
       visibleStateIds: [],
       swimlanes: [
         {
@@ -329,11 +351,18 @@ describe('board mapping', () => {
     });
   });
 
+  it('reads a board without a filter as showing all issues', () => {
+    expect(toBoardSettings({ ...DTO, filterString: null }).filterString).toBe(
+      ''
+    );
+  });
+
   it('creates a board in the workflow of the project', () => {
     expect(toCreateBoard(BOARD, 'workflow-1')).toEqual({
       name: 'Team board',
       description: 'Daily work',
       workflowId: 'workflow-1',
+      filterString: 'assignee:alice',
       visibleStateIds: ['todo', 'done'],
       columnSettings: [{ stateId: 'todo', wipLimit: 5 }],
       swimlanes: [
@@ -347,6 +376,7 @@ describe('board mapping', () => {
     expect(
       toUpdateBoard({
         ...BOARD,
+        filterString: 'priority:HIGH',
         visibleStateIds: [],
         swimlanes: [{ name: 'New', filterString: 'type:TASK', position: 0 }],
         wipLimits: {},
@@ -354,11 +384,16 @@ describe('board mapping', () => {
     ).toEqual({
       name: 'Team board',
       description: 'Daily work',
+      filterString: 'priority:HIGH',
       visibleStateIds: [],
       columnSettings: [],
       swimlanes: [
         { id: null, name: 'New', filterString: 'type:TASK', position: 0 },
       ],
     });
+  });
+
+  it('removes the filter of a board on update if it is cleared', () => {
+    expect(toUpdateBoard({ ...BOARD, filterString: '' }).filterString).toBe('');
   });
 });

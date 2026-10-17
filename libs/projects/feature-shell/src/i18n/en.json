@@ -85,6 +85,8 @@
     "editTitle": "Edit Kanban Board",
     "name": "Name",
     "description": "Description",
+    "boardFilter": "Board filter",
+    "boardFilterHint": "Only issues matching the filter appear on the board; swimlanes then group them. Leave empty to show all issues.",
     "columns": "Columns",
     "columnsHint": "Columns are the workflow states in workflow order. Choose which are shown and optionally limit the issues per column.",
     "wipLimitOf": "WIP limit of {{column}}",
