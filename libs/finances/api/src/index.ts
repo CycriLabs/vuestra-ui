@@ -85,10 +85,16 @@ export type { DataFilterParams } from './lib/data-filter-params';
 export type { DataPointDto } from './lib/data-point';
 export type { DeleteCategoryDto } from './lib/delete-category';
 export type { DiscardDraftTransactionDto } from './lib/discard-draft-transaction';
-export type {
-  ExchangeRateDto,
-  ExchangeRateQueryParams,
-  SetExchangeRateDto,
+export {
+  type ExchangeRateDto,
+  type ExchangeRateQueryParams,
+  type ExchangeRateSource,
+  ExchangeRateSources,
+  type ExchangeRateSyncDto,
+  type ExchangeRateSyncStatus,
+  type ExchangeRateSyncTrigger,
+  type SetExchangeRateDto,
+  type SyncExchangeRatesDto,
 } from './lib/exchange-rate';
 export { ExchangeRatesApi } from './lib/exchange-rates-api';
 export type { InstitutionDto } from './lib/institution';

@@ -26,7 +26,8 @@ import { currencyOptions } from './currency-options';
     <vx-select
       bindLabel="label"
       bindValue="code"
-      [clearable]="false"
+      [ariaLabel]="ariaLabel()"
+      [clearable]="clearable()"
       [disabled]="disabled()"
       [forceInvalid]="errorState()"
       [id]="id()"
@@ -60,8 +61,12 @@ export class CurrencySelect
   readonly value = model('');
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
+  /** Allows to clear the value, e.g. of an optional filter. */
+  readonly clearable = input(false, { transform: booleanAttribute });
   readonly placeholder = input('');
   readonly id = input<string>();
+  /** Names the select for assistive technology, e.g. as its label does. */
+  readonly ariaLabel = input<string>();
   readonly touch = output<void>();
 
   private readonly select = viewChild.required(Select);

@@ -240,6 +240,8 @@
     "cancel": "Cancel",
     "securities": "Securities",
     "securities-description": "Manage the stocks, funds and other securities held in your accounts.",
+    "exchange-rates": "Exchange Rates",
+    "exchange-rates-description": "Maintain exchange rates and synchronize them with the central exchange-rate server.",
     "delete-all-categories-title": "Delete all categories",
     "delete-all-categories-message": "Do you want to delete all categories?"
   },
@@ -517,6 +519,89 @@
       "PRIVATE_EQUITY": "Private equity",
       "STOCK": "Stock"
     }
+  },
+  "sec-exchange-rates": {
+    "rates": "Exchange rates",
+    "add-rate": "Add Rate",
+    "edit-rate": "Edit Rate",
+    "delete-rate": "Delete Rate",
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "loading": "Loading exchange rates…",
+    "no-rates": "No exchange rates yet. Add a rate or synchronize the rates with the central exchange-rate server.",
+    "no-matches": "No exchange rates match the filters.",
+    "filters": "Filter exchange rates",
+    "from-currency": "From currency",
+    "to-currency": "To currency",
+    "effective-date": "Effective date",
+    "rate": "Rate",
+    "source": "Source",
+    "actions": "Actions",
+    "any-currency": "Any currency",
+    "any-source": "Any source",
+    "filter-start-date": "From date",
+    "filter-end-date": "Until date",
+    "filter-range": "The end date must not be before the start date.",
+    "reset-filters": "Reset filters",
+    "sources": {
+      "MANUAL": "Manual",
+      "SYNCHRONIZED": "Synchronized"
+    },
+    "rate-preview": "1 {{from}} = {{rate}} {{to}}",
+    "rate-actions": "Actions for {{rate}} on {{date}}",
+    "direction-hint": "The rate is the amount of the target currency for one unit of the source currency and applies from the effective date until the next rate of the pair.",
+    "identity-hint": "The currencies and the date identify the rate; to change them, delete the rate and add a new one.",
+    "replace-hint": "An existing rate of the same currencies and date is replaced. Corrections of synchronized rates are entered from the base currency of the synchronization, e.g. EUR to USD.",
+    "edit-synchronized-hint": "This rate was synchronized. Once saved, it becomes a manual rate that the synchronization no longer overwrites.",
+    "same-currency": "Choose two different currencies.",
+    "rate-errors": {
+      "format": "Enter a decimal number, e.g. 1.0850.",
+      "positive": "The rate must be greater than zero.",
+      "scale": "Enter at most 10 decimal places.",
+      "precision": "Enter at most 9 digits before the decimal point."
+    },
+    "cancel": "Cancel",
+    "save": "Save",
+    "deleted": "The exchange rate was deleted.",
+    "delete-title": "Delete exchange rate",
+    "delete-message": "Do you want to delete the rate {{rate}} of {{date}}?",
+    "delete-synchronized-message": "Do you want to delete the rate {{rate}} of {{date}}? It was synchronized, so the next synchronization of this date creates it again.",
+    "errors": {
+      "load": "The exchange rates could not be loaded: {{error}}",
+      "delete": "The exchange rate could not be deleted",
+      "sync-status": "The status of the synchronization could not be loaded: {{error}}",
+      "unreachable": "The server cannot be reached. Check your connection and try again."
+    },
+    "sync": "Synchronization",
+    "sync-description": "Synchronization retrieves the exchange rates from the configured central exchange-rate server. It runs automatically on working days; manual rates are never overwritten.",
+    "sync-action": "Synchronize exchange rates",
+    "sync-none": "No synchronization has run since the server was started.",
+    "sync-run": "{{trigger}} synchronization of {{start}} – {{end}}",
+    "sync-scope": "Rates of 1 {{base}} in {{currencies}} from {{provider}}",
+    "sync-scope-none": "No currencies besides {{base}} to synchronize; the currencies of the accounts and securities are synchronized.",
+    "sync-started-at": "started {{time}}",
+    "sync-finished-at": "finished {{time}}",
+    "sync-statuses": {
+      "RUNNING": "Running",
+      "SUCCEEDED": "Synchronization succeeded",
+      "COMPLETED_WITH_ERRORS": "Synchronization completed with errors",
+      "FAILED": "Synchronization failed"
+    },
+    "sync-triggers": {
+      "SCHEDULED": "Scheduled",
+      "MANUAL": "Manual"
+    },
+    "sync-counts": {
+      "retrieved": "Retrieved",
+      "created": "Created",
+      "updated": "Updated",
+      "skipped": "Skipped",
+      "failed": "Failed"
+    },
+    "sync-result": "{{created}} created, {{updated}} updated, {{skipped}} skipped, {{failed}} failed.",
+    "sync-title": "Synchronize exchange rates",
+    "sync-hint": "The server synchronizes the days configured for the scheduled synchronization in the background; its progress is shown on this page.",
+    "sync-start": "Start synchronization"
   },
   "sec-reports": {
     "income": "Income",

@@ -41,6 +41,13 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           </vx-list-item>
 
           <vx-list-item>
+            <vx-icon>currency_exchange</vx-icon>
+            <a [routerLink]="['settings', 'exchange-rates']">
+              {{ t('exchange-rates') }}
+            </a>
+          </vx-list-item>
+
+          <vx-list-item>
             <vx-icon>apartment</vx-icon>
             <a [routerLink]="['settings', 'institutions']">
               {{ t('institutions') }}
