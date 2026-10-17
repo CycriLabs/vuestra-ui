@@ -30,9 +30,6 @@ import { ExchangeRateFilter } from './exchange-rates.store';
     Select,
     TranslocoDirective,
   ],
-  // the columns follow the width of the content area, not the viewport, as
-  // the page sits between the navigation and the settings menu
-  host: { class: '@container block' },
   template: `
     <form
       *transloco="let t; prefix: 'finances.sec-exchange-rates'"
@@ -120,6 +117,9 @@ import { ExchangeRateFilter } from './exchange-rates.store';
     </form>
   `,
   providers: [provideDateFnsAdapter()],
+  // the columns follow the width of the content area, not the viewport, as
+  // the page sits between the navigation and the settings menu
+  host: { class: '@container block' },
 })
 export class ExchangeRateFilterBar {
   private readonly transloco = inject(TranslocoService);
