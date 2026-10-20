@@ -1,3 +1,4 @@
+import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { Dialog } from '@eam-js/components/dialog';
@@ -7,8 +8,9 @@ import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
 import { enUS } from '@eam-js/core/time';
-import { WatchlistDto } from '@eam-js/finances/api';
-import { Observable, of, Subject, throwError } from 'rxjs';
+import { SecurityDto, WatchlistDto } from '@eam-js/finances/api';
+import { SECURITIES_KEYS } from '@eam-js/finances/data-access';
+import { lastValueFrom, Observable, of, Subject, throwError } from 'rxjs';
 import en from '../../../i18n/en.json';
 import { AddToWatchlistDialog } from '../../add-to-watchlist-dialog';
 import { MOCK_WATCHLIST_ENTRIES, WatchlistMockService } from './watchlist-mock';
@@ -29,6 +31,61 @@ describe('priceState', () => {
     expect(priceState(sap)).toBe('current');
     expect(priceState(allianz)).toBe('stale');
     expect(priceState(nestle)).toBe('unavailable');
+  });
+});
+
+describe('WatchlistMockService', () => {
+  let service: WatchlistMockService;
+
+  const added = async (securityId: string) => {
+    await lastValueFrom(service.add(securityId));
+    const { data } = await lastValueFrom(service.read());
+    return data.find(entry => entry.securityId === securityId);
+  };
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideHttpTesting()] });
+    service = TestBed.inject(WatchlistMockService);
+  });
+
+  afterEach(() => TestBed.inject(HttpTestingController).verify());
+
+  it('adds a security searched in the dialog without a price', async () => {
+    const security: SecurityDto = {
+      id: 'sec-1',
+      ticker: 'MSFT',
+      name: 'Microsoft',
+      currency: 'USD',
+      isin: 'US5949181045',
+      creator: 'alice',
+      created: '2026-10-16T17:00:00',
+      updated: '2026-10-16T17:00:00',
+    };
+    TestBed.inject(QueryClient).setQueryData(SECURITIES_KEYS.search(''), {
+      data: [security],
+      meta: { count: 1, filterCount: 1, totalCount: 1 },
+    });
+
+    const entry = await added('sec-1');
+
+    expect(entry?.security).toEqual({
+      name: 'Microsoft',
+      ticker: 'MSFT',
+      isin: 'US5949181045',
+      exchangeOperatingMic: undefined,
+      currency: 'USD',
+    });
+    expect(entry?.price).toBeNull();
+  });
+
+  it('adds a placeholder for a security that was not searched', async () => {
+    const entry = await added('sec-unknown');
+
+    expect(entry?.security).toEqual({
+      name: 'sec-unknown',
+      ticker: 'sec-unknown',
+      currency: 'EUR',
+    });
   });
 });
 

@@ -1,6 +1,13 @@
 import { inject, Service } from '@angular/core';
-import { WatchlistDto, WatchlistEntryDto } from '@eam-js/finances/api';
-import { SecuritiesApiService } from '@eam-js/finances/data-access';
+import { CollectionDto } from '@eam-js/backend/api';
+import { QueryClient } from '@eam-js/core/http';
+import {
+  SecurityDto,
+  WatchlistDto,
+  WatchlistEntryDto,
+  WatchlistSecurityDto,
+} from '@eam-js/finances/api';
+import { SECURITIES_KEYS } from '@eam-js/finances/data-access';
 import { delay, map, Observable, of, tap } from 'rxjs';
 
 /** Simulated latency of the mock requests. */
@@ -115,7 +122,7 @@ export const MOCK_WATCHLIST_ENTRIES: WatchlistEntryDto[] = [
  */
 @Service()
 export class WatchlistMockService {
-  private readonly securities = inject(SecuritiesApiService);
+  private readonly queryClient = inject(QueryClient);
   private entries = [...MOCK_WATCHLIST_ENTRIES];
   private lastSuccessfulSyncAt: string | null = '2026-10-17T05:00:00Z';
 
@@ -130,24 +137,44 @@ export class WatchlistMockService {
     );
   }
 
-  /** Adds the security without a price, as it is not synchronized yet. */
+  /**
+   * Adds the security without a price, as it is not synchronized yet. The
+   * security is taken from the securities searched in the add-to-watchlist
+   * dialog, as the mock can't look it up.
+   */
   add(securityId: string): Observable<void> {
-    return this.securities.readOne(securityId).pipe(
+    return of(undefined).pipe(
       delay(LATENCY),
-      map(({ name, ticker, isin, exchangeOperatingMic, currency }) => {
+      tap(() => {
         this.entries = [
           ...this.entries,
           {
             id: `mock-entry-${securityId}`,
             securityId,
             createdAt: new Date().toISOString(),
-            security: { name, ticker, isin, exchangeOperatingMic, currency },
+            security: this.cachedSecurity(securityId),
             price: null,
             lastSyncError: null,
           },
         ];
       })
     );
+  }
+
+  private cachedSecurity(securityId: string): WatchlistSecurityDto {
+    const security = this.queryClient
+      .getQueriesData<CollectionDto<SecurityDto>>({
+        queryKey: SECURITIES_KEYS.all(),
+        predicate: query =>
+          query.queryKey.length === SECURITIES_KEYS.search('').length,
+      })
+      .flatMap(([, collection]) => collection?.data ?? [])
+      .find(candidate => candidate.id === securityId);
+    if (!security) {
+      return { name: securityId, ticker: securityId, currency: 'EUR' };
+    }
+    const { name, ticker, isin, exchangeOperatingMic, currency } = security;
+    return { name, ticker, isin, exchangeOperatingMic, currency };
   }
 
   remove(securityId: string): Observable<void> {
