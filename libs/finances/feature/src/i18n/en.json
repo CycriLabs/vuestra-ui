@@ -427,6 +427,8 @@
     "market-value": "Market value",
     "gain": "Gain",
     "position-actions": "Actions for {{ticker}}",
+    "watch": "Add {{ticker}} to watchlist",
+    "unwatch": "Remove {{ticker}} from watchlist",
     "no-positions": "No open positions. Add a buy to get started.",
     "types": {
       "BUY": "Buy",
@@ -792,6 +794,7 @@
   "errors": {
     "delete-categories": "Could not delete categories",
     "delete-trade": "Could not delete trade",
+    "update-watchlist": "Could not update watchlist",
     "update-tags": "Could not update tags",
     "update-rule": "Could not update rule",
     "load-attachment": "Could not load attachment",

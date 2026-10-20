@@ -44,6 +44,7 @@ import {
   SecurityPriceDialogData,
 } from '../../security-dialog';
 import { TradeDialog, TradeDialogData } from '../../trade-dialog';
+import { WatchlistStore } from '../../watchlist.store';
 
 /**
  * Portfolio and trades of an investment account: positions with their value
@@ -83,7 +84,9 @@ import { TradeDialog, TradeDialogData } from '../../trade-dialog';
             <position-list
               [currency]="portfolio.currency"
               [positions]="portfolio.positions"
+              [watchedIds]="watchlist.watchedIds()"
               (showFundamentals)="showFundamentals($event)"
+              (toggleWatch)="watchlist.toggle($event.securityId)"
               (trade)="onPositionTrade($event)"
               (updatePrice)="updatePrice($event)"
             />
@@ -119,6 +122,7 @@ import { TradeDialog, TradeDialogData } from '../../trade-dialog';
       </vx-card>
     </ng-container>
   `,
+  providers: [WatchlistStore],
 })
 export class AccountInvestments {
   private readonly injector = inject(Injector);
@@ -129,6 +133,7 @@ export class AccountInvestments {
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(InvestmentsApiService);
   private readonly localeService = inject(TranslocoLocaleService);
+  protected readonly watchlist = inject(WatchlistStore);
 
   readonly account = input.required<AccountDto>();
   /** Emits after trades or prices changed, as the balances change with them. */
