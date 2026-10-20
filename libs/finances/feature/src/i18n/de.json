@@ -405,6 +405,7 @@
     "apply-done": "{{changed}} Buchungen wurden geändert."
   },
   "sec-investments": {
+    "not-available": "k. A.",
     "portfolio": "Portfolio",
     "portfolio-subtitle": "Bestand, Wert und Gewinne der Wertpapiere",
     "trades": "Trades",
@@ -499,7 +500,8 @@
       "dividendYield": "Dividendenrendite",
       "profitMargin": "Gewinnmarge",
       "returnOnEquity": "Eigenkapitalrendite",
-      "beta": "Beta"
+      "beta": "Beta",
+      "retrievedAt": "Abgerufen"
     },
     "asset-classes": {
       "COMMODITY": "Rohstoff",

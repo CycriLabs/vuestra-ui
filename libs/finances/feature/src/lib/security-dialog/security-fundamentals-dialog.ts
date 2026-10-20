@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import {
   DIALOG_DATA,
@@ -9,61 +9,49 @@ import { NotificationBox } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { injectQuery } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import {
-  type NumberFormatOptions,
-  TranslocoCurrencyPipe,
-  TranslocoDatePipe,
-  TranslocoDecimalPipe,
-  TranslocoPercentPipe,
-} from '@eam-js/core/l10n';
-import { SecurityDto, SecurityFundamentalsDto } from '@eam-js/finances/api';
+import { TranslocoDatePipe } from '@eam-js/core/l10n';
+import { SecurityDto } from '@eam-js/finances/api';
 import {
   SECURITIES_KEYS,
   SecuritiesApiService,
 } from '@eam-js/finances/data-access';
+import { SecurityKeyFigure, SecurityKeyFigures } from '@eam-js/finances/ui';
 import { lastValueFrom } from 'rxjs';
 
 export interface SecurityFundamentalsDialogData {
   security: Pick<SecurityDto, 'id' | 'ticker' | 'name'>;
 }
 
-type FigureFormat = 'currency' | 'compact' | 'percent' | 'ratio';
-
-interface Figure {
-  key: keyof SecurityFundamentalsDto;
-  format: FigureFormat;
-  value?: number;
-}
-
 /** The figures in display order; fractions are shown as percent. */
-const FIGURES: Omit<Figure, 'value'>[] = [
-  { key: 'price', format: 'currency' },
-  { key: 'marketCap', format: 'compact' },
-  { key: 'fiftyTwoWeekLow', format: 'currency' },
-  { key: 'fiftyTwoWeekHigh', format: 'currency' },
-  { key: 'trailingPe', format: 'ratio' },
-  { key: 'forwardPe', format: 'ratio' },
-  { key: 'priceToSales', format: 'ratio' },
-  { key: 'priceToBook', format: 'ratio' },
-  { key: 'pegRatio', format: 'ratio' },
-  { key: 'enterpriseToEbitda', format: 'ratio' },
-  { key: 'trailingEps', format: 'currency' },
-  { key: 'dividendYield', format: 'percent' },
-  { key: 'profitMargin', format: 'percent' },
-  { key: 'returnOnEquity', format: 'percent' },
-  { key: 'beta', format: 'ratio' },
+const FIGURES: SecurityKeyFigure[] = [
+  { key: 'price', label: 'figures.price', format: 'currency' },
+  { key: 'marketCap', label: 'figures.marketCap', format: 'compact' },
+  {
+    key: 'fiftyTwoWeekLow',
+    label: 'figures.fiftyTwoWeekLow',
+    format: 'currency',
+  },
+  {
+    key: 'fiftyTwoWeekHigh',
+    label: 'figures.fiftyTwoWeekHigh',
+    format: 'currency',
+  },
+  { key: 'trailingPe', label: 'figures.trailingPe', format: 'ratio' },
+  { key: 'forwardPe', label: 'figures.forwardPe', format: 'ratio' },
+  { key: 'priceToSales', label: 'figures.priceToSales', format: 'ratio' },
+  { key: 'priceToBook', label: 'figures.priceToBook', format: 'ratio' },
+  { key: 'pegRatio', label: 'figures.pegRatio', format: 'ratio' },
+  {
+    key: 'enterpriseToEbitda',
+    label: 'figures.enterpriseToEbitda',
+    format: 'ratio',
+  },
+  { key: 'trailingEps', label: 'figures.trailingEps', format: 'currency' },
+  { key: 'dividendYield', label: 'figures.dividendYield', format: 'percent' },
+  { key: 'profitMargin', label: 'figures.profitMargin', format: 'percent' },
+  { key: 'returnOnEquity', label: 'figures.returnOnEquity', format: 'percent' },
+  { key: 'beta', label: 'figures.beta', format: 'ratio' },
 ];
-
-const TWO_DIGITS: NumberFormatOptions = {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-};
-// transloco-locale passes the options on to Intl.NumberFormat, but its type
-// lacks the notation
-const COMPACT: Intl.NumberFormatOptions = {
-  notation: 'compact',
-  maximumFractionDigits: 2,
-};
 
 /**
  * Shows the key figures of a security, e.g. its valuation ratios, as
@@ -75,12 +63,10 @@ const COMPACT: Intl.NumberFormatOptions = {
     Button,
     DialogImports,
     NotificationBox,
+    SecurityKeyFigures,
     SkeletonComponent,
-    TranslocoCurrencyPipe,
     TranslocoDatePipe,
-    TranslocoDecimalPipe,
     TranslocoDirective,
-    TranslocoPercentPipe,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-investments'">
@@ -119,51 +105,10 @@ const COMPACT: Intl.NumberFormatOptions = {
               }
             }
           } @else if (query.data(); as fundamentals) {
-            <dl class="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
-              @for (figure of figures(); track figure.key) {
-                <div class="flex flex-col">
-                  <dt class="vx-text-muted-xs">
-                    {{ t('figures.' + figure.key) }}
-                  </dt>
-                  <dd class="font-medium tabular-nums">
-                    @if (figure.value === undefined) {
-                      –
-                    } @else {
-                      @switch (figure.format) {
-                        @case ('currency') {
-                          {{
-                            figure.value
-                              | translocoCurrency
-                                : 'symbol'
-                                : {}
-                                : fundamentals.currency
-                          }}
-                        }
-                        @case ('compact') {
-                          @if (fundamentals.currency) {
-                            {{
-                              figure.value
-                                | translocoCurrency
-                                  : 'symbol'
-                                  : compact
-                                  : fundamentals.currency
-                            }}
-                          } @else {
-                            {{ figure.value | translocoDecimal: compact }}
-                          }
-                        }
-                        @case ('percent') {
-                          {{ figure.value | translocoPercent: twoDigits }}
-                        }
-                        @default {
-                          {{ figure.value | translocoDecimal: twoDigits }}
-                        }
-                      }
-                    }
-                  </dd>
-                </div>
-              }
-            </dl>
+            <security-key-figures
+              [figures]="figures"
+              [fundamentals]="fundamentals"
+            />
             <span class="vx-text-muted-xs">
               {{
                 t('fundamentals-source', {
@@ -199,8 +144,7 @@ export class SecurityFundamentalsDialog {
   protected readonly dialogRef = inject<DialogRef<void>>(DialogRef);
   protected readonly data = inject<SecurityFundamentalsDialogData>(DIALOG_DATA);
 
-  protected readonly twoDigits = TWO_DIGITS;
-  protected readonly compact = COMPACT as NumberFormatOptions;
+  protected readonly figures = FIGURES;
 
   protected readonly query = injectQuery(() => ({
     queryKey: SECURITIES_KEYS.fundamentals(this.data.security.id),
@@ -209,20 +153,4 @@ export class SecurityFundamentalsDialog {
     // 404 and 503 won't resolve by retrying right away
     retry: false,
   }));
-
-  protected readonly figures = computed<Figure[]>(() => {
-    const fundamentals = this.query.data();
-    return FIGURES.map(figure => {
-      const value = fundamentals?.[figure.key];
-      return {
-        ...figure,
-        // without a currency, amounts are shown as plain numbers
-        format:
-          !fundamentals?.currency && figure.format === 'currency'
-            ? 'ratio'
-            : figure.format,
-        value: typeof value === 'number' ? value : undefined,
-      };
-    });
-  });
 }

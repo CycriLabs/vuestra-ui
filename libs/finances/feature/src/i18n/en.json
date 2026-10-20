@@ -405,6 +405,7 @@
     "apply-done": "{{changed}} transactions were changed."
   },
   "sec-investments": {
+    "not-available": "n/a",
     "portfolio": "Portfolio",
     "portfolio-subtitle": "Holdings, value and gains of the securities",
     "trades": "Trades",
@@ -499,7 +500,8 @@
       "dividendYield": "Dividend yield",
       "profitMargin": "Profit margin",
       "returnOnEquity": "Return on equity",
-      "beta": "Beta"
+      "beta": "Beta",
+      "retrievedAt": "Retrieved"
     },
     "asset-classes": {
       "COMMODITY": "Commodity",
