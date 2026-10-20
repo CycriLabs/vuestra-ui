@@ -6,6 +6,7 @@
   "transactions": "Transactions",
   "budgets": "Budgets",
   "reports": "Reports",
+  "watchlist": "Watchlist",
   "settings": "Settings",
   "portfolio": "Portfolio",
   "sec-dashboard": {
@@ -652,6 +653,43 @@
     },
     "toggle": "Show or hide subcategories of {{name}}",
     "no-data": "No data in the selected period."
+  },
+  "sec-watchlist": {
+    "title": "Watchlist",
+    "add-security": "Add security",
+    "sync-action": "Synchronize prices",
+    "sync-statuses": {
+      "running": "Synchronizing prices…",
+      "succeeded": "Prices synchronized",
+      "failed": "Synchronization failed"
+    },
+    "last-sync": "Last successful synchronization: {{time}}",
+    "last-sync-none": "The prices have not been synchronized yet.",
+    "loading": "Loading the watchlist…",
+    "empty": "No securities on the watchlist",
+    "empty-description": "Add securities to follow their latest prices.",
+    "retry": "Retry",
+    "name": "Name",
+    "ticker": "Ticker",
+    "isin": "ISIN",
+    "price": "Latest price",
+    "price-date": "Price date",
+    "status": "Status",
+    "actions": "Actions",
+    "no-price": "No price",
+    "price-states": {
+      "stale": "Outdated",
+      "unavailable": "No price available"
+    },
+    "remove": "Remove {{ticker}} from the watchlist",
+    "added": "The security was added to the watchlist.",
+    "removed": "The security was removed from the watchlist.",
+    "errors": {
+      "load": "The watchlist could not be loaded: {{error}}",
+      "sync": "The prices could not be synchronized: {{error}}",
+      "add": "The security could not be added to the watchlist",
+      "remove": "The security could not be removed from the watchlist"
+    }
   },
   "dialog": {
     "cancel": "Cancel",

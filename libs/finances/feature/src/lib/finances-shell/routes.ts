@@ -4,6 +4,7 @@ import { BudgetsDashboard } from './budgets-dashboard';
 import { FinancesDashboard } from './finances-dashboard';
 import { ReportsDashboard } from './reports-dashboard';
 import { TransactionsOverview } from './transactions-overview';
+import { WatchlistOverview } from './watchlist-overview';
 
 const PATH_PARAM_ACCOUNT_ID = 'accountId';
 
@@ -37,5 +38,10 @@ export const routes = [
     path: 'reports',
     component: ReportsDashboard,
     title: 'finances.reports',
+  },
+  {
+    path: 'watchlist',
+    component: WatchlistOverview,
+    title: 'finances.watchlist',
   },
 ];
