@@ -128,12 +128,13 @@ describe('WatchlistStore', () => {
   it('ignores toggles until the watchlist is loaded', async () => {
     const reset = TestBed.inject(QueryClient).resetQueries();
     const request = await vi.waitFor(() => httpController.expectOne(QUERY_URL));
+    await vi.waitFor(() => expect(store.query.isPending()).toBe(true));
 
     await store.toggle('sec-1');
 
     httpController.expectNone(`${COMMAND_URL}/sec-1`);
     request.flush(watchlist('sec-1'));
     await reset;
-    expect([...store.watchedIds()]).toEqual(['sec-1']);
+    await vi.waitFor(() => expect([...store.watchedIds()]).toEqual(['sec-1']));
   });
 });
