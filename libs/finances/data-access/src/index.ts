@@ -49,3 +49,7 @@ export {
   VALUATIONS_KEYS,
   ValuationsApiService,
 } from './lib/valuations-api.service';
+export {
+  WATCHLIST_KEYS,
+  WatchlistApiService,
+} from './lib/watchlist-api.service';
