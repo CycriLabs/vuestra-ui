@@ -29,6 +29,7 @@ import {
   SecurityPriceDialog,
   SecurityPriceDialogData,
 } from '../../security-dialog';
+import { WatchlistStore } from '../../watchlist.store';
 
 @Component({
   selector: 'securities-management',
@@ -47,6 +48,7 @@ import {
     TranslocoCurrencyPipe,
     TranslocoDatePipe,
   ],
+  providers: [WatchlistStore],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-investments'">
       <vx-heading-actions-portal id="finances-shell-actions__portal">
@@ -113,6 +115,20 @@ import {
                   }}</vx-tag>
                 }
 
+                @let watched = watchlist.watchedIds().has(security.id);
+                <button
+                  variant="none"
+                  vx-button
+                  [attr.aria-label]="
+                    t(watched ? 'unwatch' : 'watch', {
+                      ticker: security.ticker,
+                    })
+                  "
+                  [attr.aria-pressed]="watched"
+                  (click)="watchlist.toggle(security.id)"
+                >
+                  <vx-icon [class.text-primary]="watched">star</vx-icon>
+                </button>
                 <button
                   variant="none"
                   vx-button
@@ -185,6 +201,7 @@ export class SecuritiesManagement {
   private readonly dialogService = inject(Dialog);
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(SecuritiesApiService);
+  protected readonly watchlist = inject(WatchlistStore);
 
   protected readonly query = injectQuery(() => ({
     queryKey: SECURITIES_KEYS.all(),

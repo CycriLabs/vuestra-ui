@@ -48,7 +48,7 @@ export interface PositionTradeEvent {
           {{ t('market-value') }}
         </span>
         <span class="text-right" role="columnheader">{{ t('gain') }}</span>
-        <span class="w-9" role="columnheader"></span>
+        <span class="w-16" role="columnheader"></span>
       </div>
 
       @for (position of positions(); track position.securityId) {
@@ -120,7 +120,20 @@ export interface PositionTradeEvent {
               </span>
             }
           </span>
-          <span role="cell">
+          <span class="flex items-center" role="cell">
+            @let watched = watchedIds().has(position.securityId);
+            <button
+              size="icon-s"
+              variant="none"
+              vx-button
+              [attr.aria-label]="
+                t(watched ? 'unwatch' : 'watch', { ticker: position.ticker })
+              "
+              [attr.aria-pressed]="watched"
+              (click)="toggleWatch.emit(position)"
+            >
+              <vx-icon [class.text-primary]="watched">star</vx-icon>
+            </button>
             <button
               size="icon-s"
               variant="none"
@@ -190,8 +203,11 @@ export class PositionList {
   readonly positions = input.required<PositionDto[]>();
   /** Currency of the account, i.e. of values and gains. */
   readonly currency = input.required<string>();
+  /** Ids of the securities on the watchlist. */
+  readonly watchedIds = input<ReadonlySet<string>>(new Set());
 
   readonly trade = output<PositionTradeEvent>();
   readonly updatePrice = output<PositionDto>();
   readonly showFundamentals = output<PositionDto>();
+  readonly toggleWatch = output<PositionDto>();
 }

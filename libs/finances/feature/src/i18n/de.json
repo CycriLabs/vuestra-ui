@@ -426,6 +426,8 @@
     "market-value": "Marktwert",
     "gain": "Gewinn",
     "position-actions": "Aktionen für {{ticker}}",
+    "watch": "{{ticker}} zur Watchlist hinzufügen",
+    "unwatch": "{{ticker}} von der Watchlist entfernen",
     "no-positions": "Keine offenen Positionen. Erfassen Sie einen Kauf, um zu beginnen.",
     "types": {
       "BUY": "Kauf",
@@ -754,6 +756,7 @@
   "errors": {
     "delete-categories": "Kategorien konnten nicht gelöscht werden",
     "delete-trade": "Trade konnte nicht gelöscht werden",
+    "update-watchlist": "Watchlist konnte nicht geändert werden",
     "update-tags": "Tags konnten nicht geändert werden",
     "update-rule": "Regel konnte nicht geändert werden",
     "load-attachment": "Anhang konnte nicht geladen werden",

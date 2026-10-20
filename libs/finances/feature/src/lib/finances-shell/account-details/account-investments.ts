@@ -44,6 +44,7 @@ import {
   SecurityPriceDialogData,
 } from '../../security-dialog';
 import { TradeDialog, TradeDialogData } from '../../trade-dialog';
+import { WatchlistStore } from '../../watchlist.store';
 
 /**
  * Portfolio and trades of an investment account: positions with their value
@@ -62,6 +63,7 @@ import { TradeDialog, TradeDialogData } from '../../trade-dialog';
     PositionList,
     TradeList,
   ],
+  providers: [WatchlistStore],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-investments'">
       <vx-card class="mb-3">
@@ -83,7 +85,9 @@ import { TradeDialog, TradeDialogData } from '../../trade-dialog';
             <position-list
               [currency]="portfolio.currency"
               [positions]="portfolio.positions"
+              [watchedIds]="watchlist.watchedIds()"
               (showFundamentals)="showFundamentals($event)"
+              (toggleWatch)="watchlist.toggle($event.securityId)"
               (trade)="onPositionTrade($event)"
               (updatePrice)="updatePrice($event)"
             />
@@ -129,6 +133,7 @@ export class AccountInvestments {
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(InvestmentsApiService);
   private readonly localeService = inject(TranslocoLocaleService);
+  protected readonly watchlist = inject(WatchlistStore);
 
   readonly account = input.required<AccountDto>();
   /** Emits after trades or prices changed, as the balances change with them. */
