@@ -522,6 +522,17 @@
       "STOCK": "Aktie"
     }
   },
+  "sec-add-to-watchlist": {
+    "title": "Zur Watchlist hinzufügen",
+    "search": "Nach Ticker, ISIN oder Name suchen",
+    "securities": "Wertpapiere",
+    "create-security": "Wertpapier anlegen",
+    "watched": "Auf der Watchlist",
+    "no-securities": "Keine Wertpapiere gefunden",
+    "no-securities-description": "Legen Sie das Wertpapier an, um es zur Watchlist hinzuzufügen.",
+    "cancel": "Abbrechen",
+    "add": "Hinzufügen"
+  },
   "sec-exchange-rates": {
     "rates": "Wechselkurse",
     "add-rate": "Kurs hinzufügen",
