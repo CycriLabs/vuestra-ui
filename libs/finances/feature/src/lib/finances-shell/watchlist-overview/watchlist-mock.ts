@@ -117,8 +117,8 @@ export const MOCK_WATCHLIST_ENTRIES: WatchlistEntryDto[] = [
 ];
 
 /**
- * Serves the watchlist from sample data in memory, with the operations the
- * watchlist API will offer (CycriLabs/eam-js#456).
+ * Serves the watchlist from sample data in memory, with the operations of
+ * the watchlist API (`WatchlistApiService`).
  */
 @Service()
 export class WatchlistMockService {
