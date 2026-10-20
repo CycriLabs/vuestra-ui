@@ -56,7 +56,8 @@
   },
   "table": {
     "empty": "Keine Daten",
-    "loading": "Wird geladen…"
+    "loading": "Wird geladen…",
+    "expand": "Details anzeigen"
   },
   "ink": {
     "select": "Auswählen & tippen",

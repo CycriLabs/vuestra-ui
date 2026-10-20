@@ -679,6 +679,8 @@
     "status": "Status",
     "actions": "Actions",
     "no-price": "No price",
+    "no-key-figures": "No key figures available yet",
+    "last-sync-error": "The last synchronization failed: {{error}}",
     "price-states": {
       "stale": "Outdated",
       "unavailable": "No price available"

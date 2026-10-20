@@ -176,6 +176,44 @@ describe('WatchlistOverview', () => {
     expect(text()).toContain('No price available');
   });
 
+  it('expands a row to the key figures of the security', async () => {
+    await render(() => of(page()));
+    const toggles = element.querySelectorAll<HTMLButtonElement>(
+      'button[aria-expanded]'
+    );
+    expect(text()).not.toContain('Market cap');
+
+    toggles[0].click();
+    await fixture.whenStable();
+
+    expect(toggles[0].getAttribute('aria-expanded')).toBe('true');
+    const details = element.querySelector('security-key-figures');
+    expect(details?.textContent).toContain('€281.6B');
+    expect(details?.textContent).toContain('41.27');
+    expect(details?.textContent).toContain('0.97%');
+    expect(text()).not.toContain('The last synchronization failed');
+  });
+
+  it('shows the last sync error in the details of a row', async () => {
+    await render(() => of(page()));
+    const toggles = element.querySelectorAll<HTMLButtonElement>(
+      'button[aria-expanded]'
+    );
+
+    toggles[3].click();
+    toggles[4].click();
+    await fixture.whenStable();
+
+    expect(element.querySelectorAll('security-key-figures')).toHaveLength(1);
+    expect(text()).toContain(
+      'The last synchronization failed: No price received for ALV since 2026-10-02.'
+    );
+    expect(text()).toContain('No key figures available yet');
+    expect(text()).toContain(
+      'The last synchronization failed: The market data provider does not know NESN.'
+    );
+  });
+
   it('shows the last successful synchronization apart from the price dates', async () => {
     await render(() => of(page()));
 

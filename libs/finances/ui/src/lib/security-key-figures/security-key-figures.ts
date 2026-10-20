@@ -7,7 +7,10 @@ import {
   TranslocoDecimalPipe,
   TranslocoPercentPipe,
 } from '@eam-js/core/l10n';
-import { SecurityFundamentalsDto } from '@eam-js/finances/api';
+import {
+  SecurityFundamentalsDto,
+  WatchlistKeyFiguresDto,
+} from '@eam-js/finances/api';
 
 /**
  * How a figure is shown: amounts in the security's currency, amounts in
@@ -19,6 +22,14 @@ export type SecurityKeyFigureFormat =
   | 'percent'
   | 'ratio'
   | 'datetime';
+
+/**
+ * The figures of a security, e.g. its fundamentals or the key figures of a
+ * watched security.
+ */
+export type SecurityKeyFigureValues =
+  | SecurityFundamentalsDto
+  | WatchlistKeyFiguresDto;
 
 export interface SecurityKeyFigure {
   key: keyof SecurityFundamentalsDto;
@@ -80,21 +91,14 @@ const COMPACT: Intl.NumberFormatOptions = {
               @switch (figure.format) {
                 @case ('currency') {
                   {{
-                    figure.value
-                      | translocoCurrency
-                        : 'symbol'
-                        : {}
-                        : fundamentals().currency
+                    figure.value | translocoCurrency: 'symbol' : {} : currency()
                   }}
                 }
                 @case ('compact') {
-                  @if (fundamentals().currency) {
+                  @if (currency()) {
                     {{
                       figure.value
-                        | translocoCurrency
-                          : 'symbol'
-                          : compact
-                          : fundamentals().currency
+                        | translocoCurrency: 'symbol' : compact : currency()
                     }}
                   } @else {
                     {{ figure.value | translocoDecimal: compact }}
@@ -122,11 +126,15 @@ const COMPACT: Intl.NumberFormatOptions = {
   `,
 })
 export class SecurityKeyFigures {
-  readonly fundamentals = input.required<SecurityFundamentalsDto>();
+  readonly fundamentals = input.required<SecurityKeyFigureValues>();
   readonly figures = input<SecurityKeyFigure[]>(SECURITY_KEY_FIGURES);
 
   protected readonly twoDigits = TWO_DIGITS;
   protected readonly compact = COMPACT as NumberFormatOptions;
+
+  protected readonly currency = computed(
+    () => this.fundamentals().currency ?? undefined
+  );
 
   protected readonly values = computed<FigureValue[]>(() => {
     const fundamentals = this.fundamentals();

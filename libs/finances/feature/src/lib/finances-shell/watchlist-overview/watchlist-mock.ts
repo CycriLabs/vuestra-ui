@@ -35,6 +35,15 @@ export const MOCK_WATCHLIST_ENTRIES: WatchlistEntryDto[] = [
       source: 'yfinance',
       stale: false,
     },
+    keyFigures: {
+      marketCap: 281_600_000_000,
+      trailingPe: 41.27,
+      priceToBook: 6.92,
+      dividendYield: 0.0097,
+      trailingEps: 5.85,
+      currency: 'EUR',
+      retrievedAt: '2026-10-17T05:00:00Z',
+    },
     lastSyncError: null,
   },
   {
@@ -55,6 +64,15 @@ export const MOCK_WATCHLIST_ENTRIES: WatchlistEntryDto[] = [
       time: '2026-10-16T20:00:00Z',
       source: 'yfinance',
       stale: false,
+    },
+    keyFigures: {
+      marketCap: 3_745_000_000_000,
+      trailingPe: 38.33,
+      priceToBook: 56.41,
+      dividendYield: 0.0041,
+      trailingEps: 6.58,
+      currency: 'USD',
+      retrievedAt: '2026-10-17T05:00:00Z',
     },
     lastSyncError: null,
   },
@@ -77,6 +95,16 @@ export const MOCK_WATCHLIST_ENTRIES: WatchlistEntryDto[] = [
       source: 'manual',
       stale: false,
     },
+    // funds have no earnings or book value
+    keyFigures: {
+      marketCap: null,
+      trailingPe: null,
+      priceToBook: null,
+      dividendYield: 0.0158,
+      trailingEps: null,
+      currency: 'EUR',
+      retrievedAt: '2026-10-17T05:00:00Z',
+    },
     lastSyncError: null,
   },
   {
@@ -98,6 +126,15 @@ export const MOCK_WATCHLIST_ENTRIES: WatchlistEntryDto[] = [
       source: 'yfinance',
       stale: true,
     },
+    keyFigures: {
+      marketCap: 135_900_000_000,
+      trailingPe: 13.48,
+      priceToBook: 2.27,
+      dividendYield: 0.0435,
+      trailingEps: 26.14,
+      currency: 'EUR',
+      retrievedAt: '2026-10-02T05:00:00Z',
+    },
     lastSyncError: 'No price received for ALV since 2026-10-02.',
   },
   {
@@ -112,6 +149,7 @@ export const MOCK_WATCHLIST_ENTRIES: WatchlistEntryDto[] = [
       currency: 'CHF',
     },
     price: null,
+    keyFigures: null,
     lastSyncError: 'The market data provider does not know NESN.',
   },
 ];
@@ -154,6 +192,7 @@ export class WatchlistMockService {
             createdAt: new Date().toISOString(),
             security: this.cachedSecurity(securityId),
             price: null,
+            keyFigures: null,
             lastSyncError: null,
           },
         ];

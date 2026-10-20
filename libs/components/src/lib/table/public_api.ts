@@ -19,6 +19,7 @@ export {
   type TableState,
 } from './column';
 export { DataTable } from './data-table';
+export { RowDetailDef } from './row-detail-def';
 export { SelectionModel, type RowIdFn } from './selection-model';
 export {
   Cell,

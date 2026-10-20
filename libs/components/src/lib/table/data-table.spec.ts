@@ -6,6 +6,7 @@ import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { CellDef } from './cell-def';
 import { TableColumn, TableState } from './column';
 import { DataTable } from './data-table';
+import { RowDetailDef } from './row-detail-def';
 
 interface Row {
   id: string;
@@ -52,6 +53,27 @@ class TestHostComponent {
   readonly selected = signal<readonly Row[]>([]);
   readonly totalItems = signal<number | undefined>(undefined);
   readonly state = signal<TableState | null>(null);
+
+  readonly rowId = (row: Row) => row.id;
+}
+
+@Component({
+  selector: 'vx-expandable-host',
+  imports: [DataTable, RowDetailDef],
+  template: `
+    <vx-data-table [columns]="columns" [data]="data()" [rowId]="rowId">
+      <ng-template let-row vxRowDetailDef>
+        <span class="detail">Details of {{ row.name }}</span>
+      </ng-template>
+    </vx-data-table>
+  `,
+})
+class ExpandableHostComponent {
+  readonly columns: TableColumn<Row>[] = [
+    { id: 'name', header: 'Name', sortable: true },
+  ];
+
+  readonly data = signal<Row[]>(ROWS);
 
   readonly rowId = (row: Row) => row.id;
 }
@@ -175,5 +197,73 @@ describe('DataTable', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('table.empty');
+  });
+});
+
+describe('DataTable with row details', () => {
+  let fixture: ComponentFixture<ExpandableHostComponent>;
+
+  const toggles = () =>
+    fixture.debugElement
+      .queryAll(By.css('button[aria-expanded]'))
+      .map(toggle => toggle.nativeElement as HTMLButtonElement);
+  const details = () =>
+    fixture.debugElement
+      .queryAll(By.css('.detail'))
+      .map(detail => detail.nativeElement.textContent.trim());
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { en: {} },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        }),
+      ],
+    });
+
+    fixture = TestBed.createComponent(ExpandableHostComponent);
+    fixture.detectChanges();
+  });
+
+  it('renders the rows collapsed with a toggle each', () => {
+    expect(toggles().map(toggle => toggle.ariaExpanded)).toEqual([
+      'false',
+      'false',
+      'false',
+    ]);
+    expect(details()).toEqual([]);
+  });
+
+  it('expands and collapses a row', () => {
+    const toggle = toggles()[1];
+
+    toggle.click();
+    fixture.detectChanges();
+
+    expect(toggle.ariaExpanded).toBe('true');
+    expect(details()).toEqual(['Details of Alice']);
+    const detail = fixture.nativeElement.querySelector(
+      `#${toggle.getAttribute('aria-controls')}`
+    );
+    expect(detail.textContent).toContain('Details of Alice');
+    expect(detail.closest('tr').hidden).toBe(false);
+
+    toggle.click();
+    fixture.detectChanges();
+
+    expect(toggle.ariaExpanded).toBe('false');
+    expect(details()).toEqual([]);
+    expect(detail.closest('tr').hidden).toBe(true);
+  });
+
+  it('keeps a row expanded by id when the data is refetched', () => {
+    toggles()[0].click();
+    fixture.detectChanges();
+
+    fixture.componentInstance.data.set(ROWS.map(row => ({ ...row })));
+    fixture.detectChanges();
+
+    expect(details()).toEqual(['Details of Charlie']);
   });
 });
