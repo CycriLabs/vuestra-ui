@@ -148,8 +148,13 @@ export type {
   PeriodParams,
   SecurityDto,
   SecurityPriceDto,
+  SecurityPriceSyncDto,
+  SecurityPriceSyncFailureDto,
+  SecurityPriceSyncStatus,
+  SecurityPriceSyncTrigger,
   SecurityQueryParams,
   SetSecurityPriceDto,
+  SyncSecurityPricesDto,
   UpdateSecurityDto,
 } from './lib/security';
 export type { AddTagDto, CreateTagDto, TagDto, UpdateTagDto } from './lib/tag';
