@@ -59,3 +59,41 @@ export interface PeriodParams {
   startDate?: string;
   endDate?: string;
 }
+
+export type SecurityPriceSyncStatus =
+  | 'RUNNING'
+  | 'SUCCEEDED'
+  | 'COMPLETED_WITH_ERRORS'
+  | 'FAILED';
+
+export type SecurityPriceSyncTrigger = 'SCHEDULED' | 'MANUAL';
+
+/** A security whose prices could not be synchronized. */
+export interface SecurityPriceSyncFailureDto {
+  securityId: string;
+  ticker: string;
+  message: string;
+}
+
+/** Status and result of a run of the security price synchronization. */
+export interface SecurityPriceSyncDto {
+  status: SecurityPriceSyncStatus;
+  trigger: SecurityPriceSyncTrigger;
+  startedAt: string;
+  finishedAt?: string;
+  /** Number of securities whose prices were synchronized. */
+  synchronized: number;
+  /** Number of securities whose prices could not be synchronized. */
+  failed: number;
+  /** End of the last run that succeeded. */
+  lastSuccessAt?: string;
+  failures: SecurityPriceSyncFailureDto[];
+}
+
+/**
+ * Starts a synchronization of the prices of the given securities; without
+ * ids, the securities on the watchlist are synchronized.
+ */
+export interface SyncSecurityPricesDto {
+  securityIds?: string[];
+}

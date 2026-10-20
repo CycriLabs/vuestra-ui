@@ -1,10 +1,11 @@
 import { inject, Service } from '@angular/core';
 import {
   CollectionDto,
+  createPayload,
   ProcessRequestDto,
   ProcessResponseDto,
 } from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+import { ApiError, RequestBuilder } from '@eam-js/core/http';
 import {
   CreateSecurityDto,
   PeriodParams,
@@ -12,11 +13,13 @@ import {
   SecurityDto,
   SecurityFundamentalsDto,
   SecurityPriceDto,
+  SecurityPriceSyncDto,
   SecurityQueryParams,
   SetSecurityPriceDto,
+  SyncSecurityPricesDto,
   UpdateSecurityDto,
 } from '@eam-js/finances/api';
-import { map, Observable } from 'rxjs';
+import { catchError, map, Observable, of, throwError } from 'rxjs';
 
 export const SECURITIES_KEYS = {
   all: () => ['securities'] as const,
@@ -25,6 +28,7 @@ export const SECURITIES_KEYS = {
     [...SECURITIES_KEYS.all(), id, 'prices', period] as const,
   fundamentals: (id: string) =>
     [...SECURITIES_KEYS.all(), id, 'fundamentals'] as const,
+  priceSync: () => ['securityPriceSync'] as const,
 };
 
 @Service()
@@ -93,6 +97,38 @@ export class SecuritiesApiService {
         ProcessResponseDto<SecurityPriceDto>,
         ProcessRequestDto<SetSecurityPriceDto>
       >(SecuritiesApi.COMMAND_SECURITY_PRICES, { value: payload }, { path: { id } })
+      .pipe(map(response => response.data));
+  }
+
+  /**
+   * Reads the running or else the last finished price synchronization; `null`
+   * if none was started yet.
+   */
+  priceSyncStatus(): Observable<SecurityPriceSyncDto | null> {
+    return this.rb
+      .get<SecurityPriceSyncDto>(SecuritiesApi.QUERY_SECURITY_PRICES_SYNC)
+      .pipe(
+        catchError((error: unknown) =>
+          error instanceof ApiError && error.status === 404
+            ? of(null)
+            : throwError(() => error)
+        )
+      );
+  }
+
+  /**
+   * Starts a price synchronization of the given securities in the background
+   * and returns the started run; without ids, the watchlist is synchronized.
+   * Its progress is read with {@link priceSyncStatus}.
+   */
+  syncPrices(securityIds?: string[]): Observable<SecurityPriceSyncDto> {
+    return this.rb
+      .post<
+        ProcessResponseDto<SecurityPriceSyncDto>,
+        ProcessRequestDto<SyncSecurityPricesDto>
+      >(SecuritiesApi.COMMAND_SYNC_SECURITY_PRICES, {
+        value: createPayload(securityIds ? { securityIds } : {}),
+      })
       .pipe(map(response => response.data));
   }
 }

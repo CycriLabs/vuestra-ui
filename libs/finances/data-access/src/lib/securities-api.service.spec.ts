@@ -132,4 +132,76 @@ describe('SecuritiesApiService', () => {
 
     expect(await result).toEqual(response.data);
   });
+
+  it('should fetch the price synchronization', async () => {
+    const response = { status: 'RUNNING' };
+
+    const result = firstValueFrom(service.priceSyncStatus());
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `https://api.cycrilabs.com/api/business/query/accounting/securities/prices/sync`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response);
+  });
+
+  it('should report no price synchronization before the first run', async () => {
+    const result = firstValueFrom(service.priceSyncStatus());
+
+    httpController
+      .expectOne(
+        `https://api.cycrilabs.com/api/business/query/accounting/securities/prices/sync`
+      )
+      .flush(null, { status: 404, statusText: 'Not Found' });
+
+    expect(await result).toBeNull();
+  });
+
+  it('should fail reading the price synchronization on other errors', async () => {
+    const result = firstValueFrom(service.priceSyncStatus());
+
+    httpController
+      .expectOne(
+        `https://api.cycrilabs.com/api/business/query/accounting/securities/prices/sync`
+      )
+      .flush(null, { status: 500, statusText: 'Server Error' });
+
+    await expect(result).rejects.toMatchObject({ status: 500 });
+  });
+
+  it('should start a price synchronization of the watchlist', async () => {
+    const response = { data: { status: 'RUNNING' } };
+
+    const result = firstValueFrom(service.syncPrices());
+
+    const request = httpController.expectOne({
+      method: 'POST',
+      url: `https://api.cycrilabs.com/api/business/command/accounting/securities/prices/sync`,
+    });
+    expect(request.request.body).toEqual({ data: {}, metadata: {} });
+    request.flush(response);
+
+    expect(await result).toEqual(response.data);
+  });
+
+  it('should start a price synchronization of the given securities', async () => {
+    const response = { data: { status: 'RUNNING' } };
+
+    const result = firstValueFrom(service.syncPrices(['123', '456']));
+
+    const request = httpController.expectOne({
+      method: 'POST',
+      url: `https://api.cycrilabs.com/api/business/command/accounting/securities/prices/sync`,
+    });
+    expect(request.request.body).toEqual({
+      data: { securityIds: ['123', '456'] },
+      metadata: {},
+    });
+    request.flush(response);
+
+    expect(await result).toEqual(response.data);
+  });
 });

@@ -7,6 +7,8 @@ export class SecuritiesApi {
     '{api}/business/query/accounting/securities/{id}/prices';
   static readonly QUERY_SECURITY_FUNDAMENTALS =
     '{api}/business/query/accounting/securities/{id}/fundamentals';
+  static readonly QUERY_SECURITY_PRICES_SYNC =
+    '{api}/business/query/accounting/securities/prices/sync';
 
   static readonly COMMAND_SECURITIES =
     '{api}/business/command/accounting/securities';
@@ -14,4 +16,6 @@ export class SecuritiesApi {
     '{api}/business/command/accounting/securities/{id}';
   static readonly COMMAND_SECURITY_PRICES =
     '{api}/business/command/accounting/securities/{id}/prices';
+  static readonly COMMAND_SYNC_SECURITY_PRICES =
+    '{api}/business/command/accounting/securities/prices/sync';
 }
