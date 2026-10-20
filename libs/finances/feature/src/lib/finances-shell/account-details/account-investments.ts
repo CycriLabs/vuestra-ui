@@ -63,7 +63,6 @@ import { WatchlistStore } from '../../watchlist.store';
     PositionList,
     TradeList,
   ],
-  providers: [WatchlistStore],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-investments'">
       <vx-card class="mb-3">
@@ -123,6 +122,7 @@ import { WatchlistStore } from '../../watchlist.store';
       </vx-card>
     </ng-container>
   `,
+  providers: [WatchlistStore],
 })
 export class AccountInvestments {
   private readonly injector = inject(Injector);

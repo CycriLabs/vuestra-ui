@@ -48,7 +48,6 @@ import { WatchlistStore } from '../../watchlist.store';
     TranslocoCurrencyPipe,
     TranslocoDatePipe,
   ],
-  providers: [WatchlistStore],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-investments'">
       <vx-heading-actions-portal id="finances-shell-actions__portal">
@@ -195,6 +194,7 @@ import { WatchlistStore } from '../../watchlist.store';
       }
     </ng-container>
   `,
+  providers: [WatchlistStore],
 })
 export class SecuritiesManagement {
   private readonly injector = inject(Injector);
