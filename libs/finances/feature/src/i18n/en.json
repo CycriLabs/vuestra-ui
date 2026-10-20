@@ -328,7 +328,6 @@
     "cancel": "Cancel",
     "save": "Save",
     "close": "Close",
-    "not-available": "n/a",
     "condition-types": {
       "NAME": "Description",
       "MERCHANT": "Merchant",
@@ -406,6 +405,7 @@
     "apply-done": "{{changed}} transactions were changed."
   },
   "sec-investments": {
+    "not-available": "n/a",
     "portfolio": "Portfolio",
     "portfolio-subtitle": "Holdings, value and gains of the securities",
     "trades": "Trades",

@@ -328,7 +328,6 @@
     "cancel": "Abbrechen",
     "save": "Speichern",
     "close": "Schließen",
-    "not-available": "k. A.",
     "condition-types": {
       "NAME": "Beschreibung",
       "MERCHANT": "Händler",
@@ -406,6 +405,7 @@
     "apply-done": "{{changed}} Buchungen wurden geändert."
   },
   "sec-investments": {
+    "not-available": "k. A.",
     "portfolio": "Portfolio",
     "portfolio-subtitle": "Bestand, Wert und Gewinne der Wertpapiere",
     "trades": "Trades",
