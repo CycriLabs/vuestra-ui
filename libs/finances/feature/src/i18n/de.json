@@ -6,6 +6,7 @@
   "transactions": "Transaktionen",
   "budgets": "Budgets",
   "reports": "Berichte",
+  "watchlist": "Watchlist",
   "settings": "Einstellungen",
   "portfolio": "Portfolio",
   "sec-dashboard": {
@@ -652,6 +653,42 @@
     },
     "toggle": "Unterkategorien von {{name}} ein- oder ausblenden",
     "no-data": "Keine Daten im gewählten Zeitraum."
+  },
+  "sec-watchlist": {
+    "title": "Watchlist",
+    "add-security": "Wertpapier hinzufügen",
+    "add-unavailable": "Das Hinzufügen von Wertpapieren zur Watchlist ist noch nicht verfügbar.",
+    "sync-action": "Kurse synchronisieren",
+    "sync-statuses": {
+      "running": "Kurse werden synchronisiert…",
+      "succeeded": "Kurse synchronisiert",
+      "failed": "Synchronisierung fehlgeschlagen"
+    },
+    "last-sync": "Letzte erfolgreiche Synchronisierung: {{time}}",
+    "last-sync-none": "Die Kurse wurden noch nicht synchronisiert.",
+    "loading": "Watchlist wird geladen…",
+    "empty": "Keine Wertpapiere auf der Watchlist",
+    "empty-description": "Fügen Sie Wertpapiere hinzu, um ihre aktuellen Kurse zu verfolgen.",
+    "retry": "Erneut versuchen",
+    "name": "Name",
+    "ticker": "Ticker",
+    "isin": "ISIN",
+    "price": "Letzter Kurs",
+    "price-date": "Kursdatum",
+    "status": "Status",
+    "actions": "Aktionen",
+    "no-price": "Kein Kurs",
+    "price-states": {
+      "stale": "Veraltet",
+      "unavailable": "Kein Kurs verfügbar"
+    },
+    "remove": "{{ticker}} von der Watchlist entfernen",
+    "removed": "Das Wertpapier wurde von der Watchlist entfernt.",
+    "errors": {
+      "load": "Die Watchlist konnte nicht geladen werden: {{error}}",
+      "sync": "Die Kurse konnten nicht synchronisiert werden: {{error}}",
+      "remove": "Das Wertpapier konnte nicht von der Watchlist entfernt werden"
+    }
   },
   "dialog": {
     "cancel": "Abbrechen",
