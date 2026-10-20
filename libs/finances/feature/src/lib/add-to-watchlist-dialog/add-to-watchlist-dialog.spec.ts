@@ -1,0 +1,173 @@
+import { HttpTestingController } from '@angular/common/http/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Dialog, DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
+import { QueryClient } from '@eam-js/core/http';
+import { provideHttpTesting } from '@eam-js/core/http/testing';
+import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { SecurityDto } from '@eam-js/finances/api';
+import { of } from 'rxjs';
+import en from '../../i18n/en.json';
+import { SecurityDialog } from '../security-dialog';
+import {
+  AddToWatchlistDialog,
+  AddToWatchlistDialogData,
+} from './add-to-watchlist-dialog';
+
+const SECURITIES_URL =
+  'https://api.cycrilabs.com/api/business/query/accounting/securities';
+
+const security = (extra: Partial<SecurityDto>): SecurityDto => ({
+  id: 'sec-1',
+  ticker: 'AAPL',
+  name: 'Apple Inc.',
+  currency: 'USD',
+  isin: 'US0378331005',
+  creator: 'alice',
+  created: '2026-10-16T17:00:00',
+  updated: '2026-10-16T17:00:00',
+  ...extra,
+});
+
+const SECURITIES = [
+  security({ id: 'sec-2', ticker: 'MSFT', name: 'Microsoft', isin: undefined }),
+  security({ id: 'sec-1' }),
+];
+
+describe('AddToWatchlistDialog', () => {
+  let fixture: ComponentFixture<AddToWatchlistDialog>;
+  let element: HTMLElement;
+  let httpController: HttpTestingController;
+  let close: ReturnType<typeof vi.fn>;
+  let openDialog: ReturnType<typeof vi.fn>;
+
+  const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
+  const button = (label: string) =>
+    Array.from(element.querySelectorAll('button')).find(candidate =>
+      candidate.textContent?.trim().endsWith(label)
+    ) as HTMLButtonElement;
+  const radio = (ticker: string) =>
+    Array.from(element.querySelectorAll('label'))
+      .find(label => label.textContent?.includes(ticker))
+      ?.querySelector('input[type=radio]') as HTMLInputElement;
+
+  async function settle() {
+    const queryClient = TestBed.inject(QueryClient);
+    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
+    await fixture.whenStable();
+  }
+
+  async function flushSecurities(url: string, securities: SecurityDto[]) {
+    const request = await vi.waitFor(() => httpController.expectOne(url));
+    request.flush({
+      data: securities,
+      meta: {
+        count: securities.length,
+        filterCount: securities.length,
+        totalCount: securities.length,
+      },
+    });
+    await settle();
+  }
+
+  beforeEach(async () => {
+    close = vi.fn();
+    openDialog = vi.fn();
+    await TestBed.configureTestingModule({
+      imports: [
+        AddToWatchlistDialog,
+        TranslocoTestingModule.forRoot({
+          langs: { en: { finances: en } },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        }),
+      ],
+      providers: [
+        provideHttpTesting(),
+        { provide: DialogRef, useValue: { close } },
+        { provide: Dialog, useValue: { open: openDialog } },
+        {
+          provide: DIALOG_DATA,
+          useValue: {
+            watchedIds: ['sec-2'],
+          } satisfies AddToWatchlistDialogData,
+        },
+      ],
+    }).compileComponents();
+
+    httpController = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(AddToWatchlistDialog);
+    element = fixture.nativeElement;
+    fixture.detectChanges();
+  });
+
+  afterEach(() => httpController.verify());
+
+  it('lists the securities with the watched ones disabled', async () => {
+    await flushSecurities(SECURITIES_URL, SECURITIES);
+
+    expect(text()).toContain('Apple Inc. USD · US0378331005');
+    expect(text()).toContain('Microsoft USD On watchlist');
+    expect(radio('AAPL').disabled).toBe(false);
+    expect(radio('MSFT').disabled).toBe(true);
+    expect(button('Add').disabled).toBe(true);
+  });
+
+  it('closes with the id of the selected security', async () => {
+    await flushSecurities(SECURITIES_URL, SECURITIES);
+
+    radio('AAPL').click();
+    await fixture.whenStable();
+    button('Add').click();
+
+    expect(close).toHaveBeenCalledWith('sec-1');
+  });
+
+  it('searches the securities by the entered term', async () => {
+    await flushSecurities(SECURITIES_URL, SECURITIES);
+
+    const input = element.querySelector(
+      'input[type=search]'
+    ) as HTMLInputElement;
+    input.value = ' US0378 ';
+    input.dispatchEvent(new Event('input'));
+    await flushSecurities(`${SECURITIES_URL}?search=US0378`, [
+      security({ id: 'sec-1' }),
+    ]);
+
+    expect(text()).toContain('AAPL');
+    expect(text()).not.toContain('MSFT');
+  });
+
+  it('offers to create a security if none is found', async () => {
+    await flushSecurities(SECURITIES_URL, []);
+
+    expect(text()).toContain('No securities found');
+    expect(text()).toContain('Create the security to add it to the watchlist.');
+  });
+
+  it('selects a created security', async () => {
+    await flushSecurities(SECURITIES_URL, []);
+    const created = security({ id: 'sec-3', ticker: 'SAP', name: 'SAP SE' });
+    openDialog.mockReturnValue({ closed: of(created) });
+
+    button('Create security').click();
+    expect(openDialog).toHaveBeenCalledWith(
+      SecurityDialog,
+      expect.objectContaining({ data: {} })
+    );
+    // the securities are reloaded to include the created one
+    await flushSecurities(SECURITIES_URL, [created]);
+
+    expect(text()).toContain('SAP SE');
+    expect(radio('SAP').checked).toBe(true);
+    button('Add').click();
+    expect(close).toHaveBeenCalledWith('sec-3');
+  });
+
+  it('closes without a security when cancelled', async () => {
+    await flushSecurities(SECURITIES_URL, SECURITIES);
+
+    button('Cancel').click();
+
+    expect(close).toHaveBeenCalledWith(null);
+  });
+});

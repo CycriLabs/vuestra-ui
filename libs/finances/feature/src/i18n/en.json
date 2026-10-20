@@ -520,6 +520,17 @@
       "STOCK": "Stock"
     }
   },
+  "sec-add-to-watchlist": {
+    "title": "Add to watchlist",
+    "search": "Search by ticker, ISIN or name",
+    "securities": "Securities",
+    "create-security": "Create security",
+    "watched": "On watchlist",
+    "no-securities": "No securities found",
+    "no-securities-description": "Create the security to add it to the watchlist.",
+    "cancel": "Cancel",
+    "add": "Add"
+  },
   "sec-exchange-rates": {
     "rates": "Exchange rates",
     "add-rate": "Add Rate",
