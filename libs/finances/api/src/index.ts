@@ -203,3 +203,12 @@ export {
   ValuationKindNames,
 } from './lib/valuation';
 export { ValuationsApi } from './lib/valuations-api';
+export type {
+  AddWatchlistEntryDto,
+  WatchlistDto,
+  WatchlistEntryDto,
+  WatchlistKeyFiguresDto,
+  WatchlistPriceDto,
+  WatchlistSecurityDto,
+} from './lib/watchlist';
+export { WatchlistApi } from './lib/watchlist-api';
