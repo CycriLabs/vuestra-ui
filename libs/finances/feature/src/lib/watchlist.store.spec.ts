@@ -112,4 +112,28 @@ describe('WatchlistStore', () => {
       })
     );
   });
+
+  it('ignores toggles of a security while its toggle is in flight', async () => {
+    const toggled = store.toggle('sec-2');
+    await store.toggle('sec-2');
+
+    expect(store.watchedIds().has('sec-2')).toBe(true);
+    httpController.expectOne(COMMAND_URL).flush(null);
+    await flushWatchlist(watchlist('sec-1', 'sec-2'));
+    await toggled;
+
+    expect([...store.watchedIds()]).toEqual(['sec-1', 'sec-2']);
+  });
+
+  it('ignores toggles until the watchlist is loaded', async () => {
+    await TestBed.inject(QueryClient).resetQueries();
+    const request = await vi.waitFor(() => httpController.expectOne(QUERY_URL));
+
+    await store.toggle('sec-1');
+
+    httpController.expectNone(`${COMMAND_URL}/sec-1`);
+    request.flush(watchlist('sec-1'));
+    await settle();
+    expect([...store.watchedIds()]).toEqual(['sec-1']);
+  });
 });

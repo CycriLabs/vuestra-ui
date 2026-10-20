@@ -13,7 +13,8 @@ import { lastValueFrom } from 'rxjs';
 /**
  * Which securities are on the watchlist, for lists that show a watch toggle.
  * Toggling shows the new state right away and reverts it with an error toast
- * if the watchlist could not be updated.
+ * if the watchlist could not be updated. Toggles are ignored until the
+ * watchlist is loaded and while a toggle of the same security is in flight.
  */
 export class WatchlistStore {
   private readonly queryClient = inject(QueryClient);
@@ -44,6 +45,9 @@ export class WatchlistStore {
   });
 
   async toggle(securityId: string) {
+    if (!this.query.isSuccess() || this.pending().has(securityId)) {
+      return;
+    }
     const watch = !this.watchedIds().has(securityId);
     this.setPending(securityId, watch);
     try {
