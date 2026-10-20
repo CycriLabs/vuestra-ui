@@ -53,3 +53,9 @@ export {
   type CategoryGroup,
   type CategoryNode,
 } from './lib/category-tree';
+export {
+  SECURITY_KEY_FIGURES,
+  type SecurityKeyFigure,
+  type SecurityKeyFigureFormat,
+  SecurityKeyFigures,
+} from './lib/security-key-figures';

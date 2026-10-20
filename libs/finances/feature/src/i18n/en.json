@@ -328,6 +328,7 @@
     "cancel": "Cancel",
     "save": "Save",
     "close": "Close",
+    "not-available": "n/a",
     "condition-types": {
       "NAME": "Description",
       "MERCHANT": "Merchant",
@@ -499,7 +500,8 @@
       "dividendYield": "Dividend yield",
       "profitMargin": "Profit margin",
       "returnOnEquity": "Return on equity",
-      "beta": "Beta"
+      "beta": "Beta",
+      "retrievedAt": "Retrieved"
     },
     "asset-classes": {
       "COMMODITY": "Commodity",

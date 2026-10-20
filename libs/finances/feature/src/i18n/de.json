@@ -328,6 +328,7 @@
     "cancel": "Abbrechen",
     "save": "Speichern",
     "close": "Schließen",
+    "not-available": "k. A.",
     "condition-types": {
       "NAME": "Beschreibung",
       "MERCHANT": "Händler",
@@ -499,7 +500,8 @@
       "dividendYield": "Dividendenrendite",
       "profitMargin": "Gewinnmarge",
       "returnOnEquity": "Eigenkapitalrendite",
-      "beta": "Beta"
+      "beta": "Beta",
+      "retrievedAt": "Abgerufen"
     },
     "asset-classes": {
       "COMMODITY": "Rohstoff",
