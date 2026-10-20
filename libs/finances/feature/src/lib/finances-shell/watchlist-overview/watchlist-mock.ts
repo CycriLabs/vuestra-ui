@@ -1,13 +1,14 @@
-import { Service } from '@angular/core';
+import { inject, Service } from '@angular/core';
+import { WatchlistDto, WatchlistEntryDto } from '@eam-js/finances/api';
+import { SecuritiesApiService } from '@eam-js/finances/data-access';
 import { delay, map, Observable, of, tap } from 'rxjs';
-import { WatchlistEntry, WatchlistPage } from './watchlist-model';
 
 /** Simulated latency of the mock requests. */
 const LATENCY = 400;
 
 // Sample data until the watchlist is attached to the API (CycriLabs/eam-js#468).
 
-export const MOCK_WATCHLIST_ENTRIES: WatchlistEntry[] = [
+export const MOCK_WATCHLIST_ENTRIES: WatchlistEntryDto[] = [
   {
     id: 'mock-entry-sap',
     securityId: 'mock-security-sap',
@@ -114,10 +115,11 @@ export const MOCK_WATCHLIST_ENTRIES: WatchlistEntry[] = [
  */
 @Service()
 export class WatchlistMockService {
+  private readonly securities = inject(SecuritiesApiService);
   private entries = [...MOCK_WATCHLIST_ENTRIES];
   private lastSuccessfulSyncAt: string | null = '2026-10-17T05:00:00Z';
 
-  read(): Observable<WatchlistPage> {
+  read(): Observable<WatchlistDto> {
     return of(undefined).pipe(
       delay(LATENCY),
       map(() => ({
@@ -125,6 +127,26 @@ export class WatchlistMockService {
         count: this.entries.length,
         lastSuccessfulSyncAt: this.lastSuccessfulSyncAt,
       }))
+    );
+  }
+
+  /** Adds the security without a price, as it is not synchronized yet. */
+  add(securityId: string): Observable<void> {
+    return this.securities.readOne(securityId).pipe(
+      delay(LATENCY),
+      map(({ name, ticker, isin, exchangeOperatingMic, currency }) => {
+        this.entries = [
+          ...this.entries,
+          {
+            id: `mock-entry-${securityId}`,
+            securityId,
+            createdAt: new Date().toISOString(),
+            security: { name, ticker, isin, exchangeOperatingMic, currency },
+            price: null,
+            lastSyncError: null,
+          },
+        ];
+      })
     );
   }
 

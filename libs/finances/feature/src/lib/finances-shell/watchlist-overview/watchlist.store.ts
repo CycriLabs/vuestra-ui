@@ -6,9 +6,9 @@ import {
   injectQuery,
   QueryClient,
 } from '@eam-js/core/http';
+import { WatchlistEntryDto } from '@eam-js/finances/api';
 import { lastValueFrom } from 'rxjs';
 import { WatchlistMockService } from './watchlist-mock';
-import { WatchlistEntry } from './watchlist-model';
 
 const I18N = 'finances.sec-watchlist';
 
@@ -31,8 +31,22 @@ export class WatchlistStore {
     () => this.watchlist.data()?.lastSuccessfulSyncAt ?? null
   );
 
+  readonly addMutation = injectMutation(() => ({
+    mutationFn: (securityId: string) =>
+      lastValueFrom(this.service.add(securityId)),
+    onSuccess: () => {
+      this.toastService.success({ message: `${I18N}.added` });
+      this.reload();
+    },
+    onError: (error: ApiError) =>
+      this.toastService.error({
+        title: `${I18N}.errors.add`,
+        message: error.message,
+      }),
+  }));
+
   readonly removeMutation = injectMutation(() => ({
-    mutationFn: (entry: WatchlistEntry) =>
+    mutationFn: (entry: WatchlistEntryDto) =>
       lastValueFrom(this.service.remove(entry.securityId)),
     onSuccess: () => {
       this.toastService.success({ message: `${I18N}.removed` });

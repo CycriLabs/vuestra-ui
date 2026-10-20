@@ -657,7 +657,6 @@
   "sec-watchlist": {
     "title": "Watchlist",
     "add-security": "Wertpapier hinzufügen",
-    "add-unavailable": "Das Hinzufügen von Wertpapieren zur Watchlist ist noch nicht verfügbar.",
     "sync-action": "Kurse synchronisieren",
     "sync-statuses": {
       "running": "Kurse werden synchronisiert…",
@@ -683,10 +682,12 @@
       "unavailable": "Kein Kurs verfügbar"
     },
     "remove": "{{ticker}} von der Watchlist entfernen",
+    "added": "Das Wertpapier wurde zur Watchlist hinzugefügt.",
     "removed": "Das Wertpapier wurde von der Watchlist entfernt.",
     "errors": {
       "load": "Die Watchlist konnte nicht geladen werden: {{error}}",
       "sync": "Die Kurse konnten nicht synchronisiert werden: {{error}}",
+      "add": "Das Wertpapier konnte nicht zur Watchlist hinzugefügt werden",
       "remove": "Das Wertpapier konnte nicht von der Watchlist entfernt werden"
     }
   },

@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
+import { Dialog } from '@eam-js/components/dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
@@ -8,11 +9,16 @@ import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { CellDef, DataTable, TableColumn } from '@eam-js/components/table';
 import { Tag } from '@eam-js/components/tag';
-import { ToastService } from '@eam-js/components/toast';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TranslocoCurrencyPipe, TranslocoDatePipe } from '@eam-js/core/l10n';
+import { WatchlistEntryDto } from '@eam-js/finances/api';
+import { truthy } from '@eam-js/utilities/rxjs';
+import {
+  AddToWatchlistDialog,
+  AddToWatchlistDialogData,
+} from '../../add-to-watchlist-dialog';
 import { parseRateDate } from '../../exchange-rate-dialog';
-import { priceState, WatchlistEntry } from './watchlist-model';
+import { priceState } from './watchlist-model';
 import { WatchlistStore } from './watchlist.store';
 
 const I18N = 'finances.sec-watchlist';
@@ -218,14 +224,14 @@ const I18N = 'finances.sec-watchlist';
   providers: [WatchlistStore],
 })
 export class WatchlistOverview {
-  private readonly toastService = inject(ToastService);
+  private readonly dialogService = inject(Dialog);
   protected readonly store = inject(WatchlistStore);
 
   protected readonly I18N = I18N;
   protected readonly priceState = priceState;
   protected readonly parseDate = parseRateDate;
 
-  protected readonly columns: TableColumn<WatchlistEntry>[] = [
+  protected readonly columns: TableColumn<WatchlistEntryDto>[] = [
     {
       id: 'name',
       header: `${I18N}.name`,
@@ -278,9 +284,9 @@ export class WatchlistOverview {
       this.store.entries().length > 0
   );
 
-  protected readonly rowId = (entry: WatchlistEntry) => entry.id;
+  protected readonly rowId = (entry: WatchlistEntryDto) => entry.id;
 
-  protected removing(entry: WatchlistEntry): boolean {
+  protected removing(entry: WatchlistEntryDto): boolean {
     return (
       this.store.removeMutation.isPending() &&
       this.store.removeMutation.variables()?.id === entry.id
@@ -288,8 +294,15 @@ export class WatchlistOverview {
   }
 
   onAdd() {
-    // placeholder until the add-to-watchlist dialog exists (CycriLabs/eam-js#466)
-    this.toastService.info({ message: `${I18N}.add-unavailable` });
+    this.dialogService
+      .open<string | null, AddToWatchlistDialogData>(AddToWatchlistDialog, {
+        data: {
+          watchedIds: this.store.entries().map(entry => entry.securityId),
+        },
+        width: '640px',
+      })
+      .closed.pipe(truthy())
+      .subscribe(securityId => this.store.addMutation.mutate(securityId));
   }
 
   onSynchronize() {
@@ -298,7 +311,7 @@ export class WatchlistOverview {
     }
   }
 
-  onRemove(entry: WatchlistEntry) {
+  onRemove(entry: WatchlistEntryDto) {
     this.store.removeMutation.mutate(entry);
   }
 }

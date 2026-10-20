@@ -657,7 +657,6 @@
   "sec-watchlist": {
     "title": "Watchlist",
     "add-security": "Add security",
-    "add-unavailable": "Adding securities to the watchlist is not available yet.",
     "sync-action": "Synchronize prices",
     "sync-statuses": {
       "running": "Synchronizing prices…",
@@ -683,10 +682,12 @@
       "unavailable": "No price available"
     },
     "remove": "Remove {{ticker}} from the watchlist",
+    "added": "The security was added to the watchlist.",
     "removed": "The security was removed from the watchlist.",
     "errors": {
       "load": "The watchlist could not be loaded: {{error}}",
       "sync": "The prices could not be synchronized: {{error}}",
+      "add": "The security could not be added to the watchlist",
       "remove": "The security could not be removed from the watchlist"
     }
   },

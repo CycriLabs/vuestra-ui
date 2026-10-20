@@ -1,18 +1,21 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
+import { Dialog } from '@eam-js/components/dialog';
 import { ToastService } from '@eam-js/components/toast';
 import { ApiError, QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
 import { enUS } from '@eam-js/core/time';
+import { WatchlistDto } from '@eam-js/finances/api';
 import { Observable, of, Subject, throwError } from 'rxjs';
 import en from '../../../i18n/en.json';
+import { AddToWatchlistDialog } from '../../add-to-watchlist-dialog';
 import { MOCK_WATCHLIST_ENTRIES, WatchlistMockService } from './watchlist-mock';
-import { priceState, WatchlistPage } from './watchlist-model';
+import { priceState } from './watchlist-model';
 import { WatchlistOverview } from './watchlist-overview';
 
-const page = (extra: Partial<WatchlistPage> = {}): WatchlistPage => ({
+const page = (extra: Partial<WatchlistDto> = {}): WatchlistDto => ({
   data: MOCK_WATCHLIST_ENTRIES,
   count: MOCK_WATCHLIST_ENTRIES.length,
   lastSuccessfulSyncAt: '2026-10-17T05:00:00Z',
@@ -33,12 +36,13 @@ describe('WatchlistOverview', () => {
   let fixture: ComponentFixture<WatchlistOverview>;
   let element: HTMLElement;
   let service: {
-    read: ReturnType<typeof vi.fn<() => Observable<WatchlistPage>>>;
+    read: ReturnType<typeof vi.fn<() => Observable<WatchlistDto>>>;
+    add: ReturnType<typeof vi.fn<(id: string) => Observable<void>>>;
     remove: ReturnType<typeof vi.fn<(id: string) => Observable<void>>>;
     synchronize: ReturnType<typeof vi.fn<() => Observable<void>>>;
   };
+  let openDialog: ReturnType<typeof vi.fn>;
   let toast: {
-    info: ReturnType<typeof vi.fn>;
     success: ReturnType<typeof vi.fn>;
     error: ReturnType<typeof vi.fn>;
   };
@@ -61,7 +65,7 @@ describe('WatchlistOverview', () => {
     await fixture.whenStable();
   }
 
-  async function render(read: () => Observable<WatchlistPage>) {
+  async function render(read: () => Observable<WatchlistDto>) {
     service.read.mockImplementation(read);
     fixture = TestBed.createComponent(WatchlistOverview);
     element = fixture.nativeElement;
@@ -72,10 +76,12 @@ describe('WatchlistOverview', () => {
   beforeEach(async () => {
     service = {
       read: vi.fn(() => of(page())),
+      add: vi.fn(() => of(undefined)),
       remove: vi.fn(() => of(undefined)),
       synchronize: vi.fn(() => of(undefined)),
     };
-    toast = { info: vi.fn(), success: vi.fn(), error: vi.fn() };
+    openDialog = vi.fn();
+    toast = { success: vi.fn(), error: vi.fn() };
     portal = document.createElement('div');
     portal.id = 'finances-shell-actions__portal';
     document.body.appendChild(portal);
@@ -93,6 +99,7 @@ describe('WatchlistOverview', () => {
         { provide: MAT_DATE_LOCALE, useValue: enUS },
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: ToastService, useValue: toast },
+        { provide: Dialog, useValue: { open: openDialog } },
         { provide: WatchlistMockService, useValue: service },
       ],
     }).compileComponents();
@@ -129,7 +136,7 @@ describe('WatchlistOverview', () => {
   });
 
   it('shows the loading state', async () => {
-    const pending = new Subject<WatchlistPage>();
+    const pending = new Subject<WatchlistDto>();
     service.read.mockReturnValue(pending);
     fixture = TestBed.createComponent(WatchlistOverview);
     element = fixture.nativeElement;
@@ -224,13 +231,38 @@ describe('WatchlistOverview', () => {
     expect(text()).not.toContain('SAP SE');
   });
 
-  it('handles adding a security until the dialog exists', async () => {
-    await render(() => of(page()));
+  it('adds the security selected in the dialog to the watchlist', async () => {
+    await render(() =>
+      of(page({ data: MOCK_WATCHLIST_ENTRIES.slice(1), count: 4 }))
+    );
+    openDialog.mockReturnValue({ closed: of('mock-security-sap') });
+    service.read.mockImplementation(() => of(page()));
 
     button('Add security').click();
+    await settle();
 
-    expect(toast.info).toHaveBeenCalledWith({
-      message: 'finances.sec-watchlist.add-unavailable',
-    });
+    expect(openDialog).toHaveBeenCalledWith(
+      AddToWatchlistDialog,
+      expect.objectContaining({
+        data: {
+          watchedIds: MOCK_WATCHLIST_ENTRIES.slice(1).map(
+            entry => entry.securityId
+          ),
+        },
+      })
+    );
+    expect(service.add).toHaveBeenCalledWith('mock-security-sap');
+    expect(toast.success).toHaveBeenCalled();
+    expect(text()).toContain('SAP SE');
+  });
+
+  it('adds nothing when the dialog is cancelled', async () => {
+    await render(() => of(page()));
+    openDialog.mockReturnValue({ closed: of(null) });
+
+    button('Add security').click();
+    await settle();
+
+    expect(service.add).not.toHaveBeenCalled();
   });
 });
