@@ -245,6 +245,8 @@ export class CategoriesManagement {
     this.dialogService
       .open<boolean, CreateCategoryDialogData>(CreateCategoryDialog, {
         data: { entity },
+        // keeps the translation scope of the page for the category names
+        injector: this.injector,
       })
       .closed.subscribe(result => {
         this.store.deselectEntity();
@@ -270,6 +272,8 @@ export class CategoriesManagement {
     this.dialogService
       .open<boolean, ReplaceCategoryDialogData>(ReplaceCategoryDialog, {
         data: { entity },
+        // keeps the translation scope of the page for the category names
+        injector: this.injector,
       })
       .closed.subscribe(result => {
         this.store.deselectEntity();
