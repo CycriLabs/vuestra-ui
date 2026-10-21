@@ -1,4 +1,4 @@
-import { NgClass, NgStyle } from '@angular/common';
+import { NgClass, NgOptimizedImage, NgStyle } from '@angular/common';
 import { booleanAttribute, Component, computed, input } from '@angular/core';
 import { Icon } from '../icon';
 
@@ -7,11 +7,20 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
 
 @Component({
   selector: 'vx-avatar',
-  imports: [NgClass, NgStyle, Icon],
+  imports: [NgClass, NgStyle, NgOptimizedImage, Icon],
   template: `
     <div [ngClass]="containerClasses()" [ngStyle]="style()" [style]="styles()">
-      @if (image()) {
-        <img [attr.alt]="ariaLabel()" [src]="image()" />
+      @if (image(); as imageUrl) {
+        @if (imageUrl.startsWith('blob:')) {
+          <img [alt]="ariaLabel() ?? ''" [src]="imageUrl" />
+        } @else {
+          <img
+            disableOptimizedSrcset
+            fill
+            [alt]="ariaLabel() ?? ''"
+            [ngSrc]="imageUrl"
+          />
+        }
       } @else if (icon()) {
         <vx-icon>{{ icon() }}</vx-icon>
       } @else if (label()) {
@@ -31,6 +40,12 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
         justify-content: center;
         width: 28px;
         height: 28px;
+        position: relative;
+        overflow: hidden;
+
+        img {
+          object-fit: contain;
+        }
 
         &.avatar-image {
           background-color: transparent;
