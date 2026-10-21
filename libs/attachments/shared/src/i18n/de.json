@@ -4,5 +4,12 @@
   "download": "\"{{ name }}\" herunterladen",
   "remove": "\"{{ name }}\" entfernen",
   "no-attachments": "Keine Anhänge",
-  "no-attachments-description": "Es sind noch keine Anhänge vorhanden. Fügen Sie eine Datei hinzu, um sie zusammen mit diesem Eintrag abzulegen."
+  "no-attachments-description": "Es sind noch keine Anhänge vorhanden. Fügen Sie eine Datei hinzu, um sie zusammen mit diesem Eintrag abzulegen.",
+  "upload-dialog": {
+    "title": "Anhänge hochladen",
+    "display-name": "Anzeigename",
+    "display-name-hint": "Standardmäßig der Dateiname.",
+    "cancel": "Abbrechen",
+    "upload": "Hochladen"
+  }
 }
