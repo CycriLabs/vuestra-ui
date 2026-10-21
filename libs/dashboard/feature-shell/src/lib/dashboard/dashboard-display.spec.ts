@@ -3,7 +3,11 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { QueryClient } from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
+import {
+  expectRequest,
+  provideHttpTesting,
+  settleQueries,
+} from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { DashboardDto } from '@eam-js/dashboard/api';
 import { DASHBOARDS_KEYS } from '@eam-js/dashboard/data-access';
@@ -64,18 +68,13 @@ describe('DashboardDisplay', () => {
   });
 
   async function respond(url: string, body: object) {
-    const request = await vi.waitFor(() =>
-      httpController.expectOne(req => req.url === url)
-    );
+    const request = await expectRequest(req => req.url === url);
     request.flush(body);
   }
 
   /** Waits for TanStack Query to process all responses and re-renders. */
   async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => {
-      expect(queryClient.isFetching() + queryClient.isMutating()).toBe(0);
-    });
+    await settleQueries();
     await harness.fixture.whenStable();
   }
 
@@ -133,12 +132,10 @@ describe('DashboardDisplay', () => {
     expect(button('Save')?.disabled).toBe(false);
     button('Save')?.click();
 
-    const request = await vi.waitFor(() =>
-      httpController.expectOne({
-        method: 'PUT',
-        url: `${COMMAND_URL}/d1/widgets`,
-      })
-    );
+    const request = await expectRequest({
+      method: 'PUT',
+      url: `${COMMAND_URL}/d1/widgets`,
+    });
     expect(request.request.body.data).toEqual([
       { id: 'w1', type: 'projects', x: 6, y: 0, w: 6, h: 4, config: {} },
     ]);

@@ -3,7 +3,11 @@ import { Injector, runInInjectionContext } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ToastService } from '@eam-js/components/toast';
 import { QueryClient } from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
+import {
+  expectRequest,
+  provideHttpTesting,
+  settleQueries,
+} from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { WatchlistDto } from '@eam-js/finances/api';
 import en from '../i18n/en.json';
@@ -34,12 +38,11 @@ describe('WatchlistStore', () => {
   let toastError: ReturnType<typeof vi.fn>;
 
   async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
+    await settleQueries();
   }
 
   async function flushWatchlist(dto: WatchlistDto) {
-    const request = await vi.waitFor(() => httpController.expectOne(QUERY_URL));
+    const request = await expectRequest(QUERY_URL);
     request.flush(dto);
     await settle();
   }
@@ -131,7 +134,7 @@ describe('WatchlistStore', () => {
 
   it('ignores toggles until the watchlist is loaded', async () => {
     const reset = TestBed.inject(QueryClient).resetQueries();
-    const request = await vi.waitFor(() => httpController.expectOne(QUERY_URL));
+    const request = await expectRequest(QUERY_URL);
     await vi.waitFor(() => expect(store.query.isPending()).toBe(true));
 
     await store.toggle('sec-1');
