@@ -48,6 +48,7 @@
   },
   "attachmentErrors": {
     "projectNotFound": "Das Projekt existiert nicht mehr.",
+    "issueNotFound": "Die Aufgabe existiert nicht mehr.",
     "attachmentNotFound": "Der Anhang existiert nicht mehr.",
     "tooLarge": "Die Datei ist größer als die maximale Upload-Größe."
   },

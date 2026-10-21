@@ -13,7 +13,7 @@ import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UpdateIssueDto } from '@eam-js/projects/api';
 import { truthy } from '@eam-js/utilities/rxjs';
-import { mockAttachmentsAdapter } from '../attachments/mock-attachments-adapter';
+import { ProjectAttachmentsAdapters } from '../attachments/project-attachments-adapters';
 import {
   CreateTimeLogDialog,
   CreateTimeLogDialogData,
@@ -163,20 +163,17 @@ export class ViewIssue {
   private readonly store = inject(ViewIssueStore);
   private readonly confirmationSvc = inject(ConfirmationService);
   private readonly dialogService = inject(Dialog);
+  private readonly attachmentsAdapters = inject(ProjectAttachmentsAdapters);
 
   protected readonly issueQuery = this.store.issueQuery;
   protected readonly issueParentQuery = this.store.issueParentQuery;
   protected readonly timeLogsSummaryQuery = this.store.timeLogsSummaryQuery;
   protected readonly workflowQuery = this.store.workflowQuery;
 
-  // TODO: back by the API, until then the attachments are only kept in memory
   protected readonly attachmentsAdapter = computed(() => {
     const issue = this.issueQuery.data();
     return issue
-      ? mockAttachmentsAdapter(
-          ['attachments', 'ISSUE', issue.id],
-          issue.creator
-        )
+      ? this.attachmentsAdapters.issue(issue.project.slug, issue.businessId)
       : null;
   });
 

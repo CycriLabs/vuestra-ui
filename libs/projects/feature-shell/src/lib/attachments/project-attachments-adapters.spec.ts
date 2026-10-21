@@ -34,6 +34,7 @@ describe('ProjectAttachmentsAdapters', () => {
           langs: {
             en: {
               'projects.attachmentErrors.projectNotFound': 'Project gone',
+              'projects.attachmentErrors.issueNotFound': 'Issue gone',
               'projects.attachmentErrors.attachmentNotFound': 'Attachment gone',
               'projects.attachmentErrors.tooLarge': 'Too large',
             },
@@ -157,6 +158,71 @@ describe('ProjectAttachmentsAdapters', () => {
 
       await expect(result).rejects.toEqual(
         expect.objectContaining({ status: 500 })
+      );
+    });
+  });
+
+  describe('issue', () => {
+    const adapter = () => adapters.issue('my-project', 'MP-1');
+    const issueQueryUrl =
+      'https://api.cycrilabs.com/api/business/query/projects/my-project/issues/MP-1/attachments';
+    const issueCommandUrl =
+      'https://api.cycrilabs.com/api/business/command/projects/my-project/issues/MP-1/attachments';
+
+    it('should use the query key of the issue attachments', () => {
+      expect(adapter().queryKey).toEqual(
+        PROJECT_ATTACHMENTS_KEYS.issue('my-project', 'MP-1')
+      );
+    });
+
+    it('should list the attachments', async () => {
+      const result = firstValueFrom(adapter().list());
+
+      httpController
+        .expectOne({ method: 'GET', url: issueQueryUrl })
+        .flush({ data: [attachment], meta: {} });
+
+      expect(await result).toEqual([attachment]);
+    });
+
+    it('should explain a missing issue', async () => {
+      const result = firstValueFrom(adapter().upload(file));
+
+      fail(issueCommandUrl, 404, 'POST');
+
+      await expect(result).rejects.toEqual(
+        expect.objectContaining({ message: 'Issue gone', status: 404 })
+      );
+    });
+
+    it('should explain a file that is too large', async () => {
+      const result = firstValueFrom(adapter().upload(file));
+
+      fail(issueCommandUrl, 413, 'POST');
+
+      await expect(result).rejects.toEqual(
+        expect.objectContaining({ message: 'Too large', status: 413 })
+      );
+    });
+
+    it('should download an attachment', async () => {
+      const content = new Blob(['test']);
+      const result = firstValueFrom(adapter().download(attachment));
+
+      httpController
+        .expectOne({ method: 'GET', url: `${issueQueryUrl}/a1/download` })
+        .flush(content);
+
+      expect(await result).toEqual(content);
+    });
+
+    it('should explain a missing attachment', async () => {
+      const result = firstValueFrom(adapter().remove(attachment));
+
+      fail(`${issueCommandUrl}/a1`, 404, 'DELETE');
+
+      await expect(result).rejects.toEqual(
+        expect.objectContaining({ message: 'Attachment gone' })
       );
     });
   });
