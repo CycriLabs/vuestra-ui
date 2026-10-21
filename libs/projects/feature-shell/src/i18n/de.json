@@ -34,6 +34,16 @@
     },
     "issueMoved": {
       "errorTitle": "Aufgabe nicht verschoben"
+    },
+    "attachmentUploaded": {
+      "title": "Anhang hochgeladen",
+      "message": "Der Anhang '{{attachment.displayName}}' wurde erfolgreich hochgeladen.",
+      "errorTitle": "Anhang nicht hochgeladen"
+    },
+    "attachmentDeleted": {
+      "title": "Anhang gelöscht",
+      "message": "Der Anhang '{{attachment.displayName}}' wurde erfolgreich gelöscht.",
+      "errorTitle": "Anhang nicht gelöscht"
     }
   },
   "createProjectDialog": {

@@ -34,6 +34,16 @@
     },
     "issueMoved": {
       "errorTitle": "Issue Not Moved"
+    },
+    "attachmentUploaded": {
+      "title": "Attachment Uploaded",
+      "message": "The attachment '{{attachment.displayName}}' was uploaded successfully.",
+      "errorTitle": "Attachment Not Uploaded"
+    },
+    "attachmentDeleted": {
+      "title": "Attachment Deleted",
+      "message": "The attachment '{{attachment.displayName}}' was deleted successfully.",
+      "errorTitle": "Attachment Not Deleted"
     }
   },
   "createProjectDialog": {

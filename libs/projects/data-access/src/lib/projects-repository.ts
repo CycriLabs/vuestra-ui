@@ -15,11 +15,16 @@ import {
   CreateMilestoneDto,
   CreateProjectPayloadDto,
   CreateWorkflowPayloadDto,
+  ProjectAttachmentDto,
   ProjectDto,
   ProjectRequestParamDto,
   UpdateProjectDto,
 } from '@eam-js/projects/api';
 import { lastValueFrom } from 'rxjs';
+import {
+  PROJECT_ATTACHMENTS_KEYS,
+  ProjectAttachmentsApiService,
+} from './project-attachments-api.service';
 import {
   PROJECT_COMMENTS_KEYS,
   ProjectCommentsApiService,
@@ -46,6 +51,9 @@ export class ProjectsRepository {
   );
   private readonly projectMilestonesApiService = inject(
     ProjectMilestonesApiService
+  );
+  private readonly projectAttachmentsApiService = inject(
+    ProjectAttachmentsApiService
   );
   private readonly workflowsApiService = inject(WorkflowsApiService);
 
@@ -104,6 +112,27 @@ export class ProjectsRepository {
             $top: 5,
             $sort: ['created,desc'],
           })
+        ),
+    });
+  }
+
+  attachments(projectSlug: string) {
+    return queryOptions({
+      queryKey: PROJECT_ATTACHMENTS_KEYS.project(projectSlug),
+      queryFn: () =>
+        lastValueFrom(this.projectAttachmentsApiService.list(projectSlug)),
+    });
+  }
+
+  issueAttachments(projectSlug: string, businessId: string) {
+    return queryOptions({
+      queryKey: PROJECT_ATTACHMENTS_KEYS.issue(projectSlug, businessId),
+      queryFn: () =>
+        lastValueFrom(
+          this.projectAttachmentsApiService.listForIssue(
+            projectSlug,
+            businessId
+          )
         ),
     });
   }
@@ -277,5 +306,111 @@ export class ProjectsRepository {
         });
       },
     });
+  }
+
+  /**
+   * Uploads an attachment to the project or, if `businessId` is given, to the
+   * issue of the project.
+   */
+  uploadAttachment() {
+    return mutationOptions({
+      mutationFn: ({
+        projectSlug,
+        businessId,
+        file,
+        displayName,
+      }: {
+        projectSlug: string;
+        businessId?: string;
+        file: File;
+        displayName?: string;
+      }) =>
+        lastValueFrom(
+          businessId
+            ? this.projectAttachmentsApiService.uploadForIssue(
+                projectSlug,
+                businessId,
+                file,
+                displayName
+              )
+            : this.projectAttachmentsApiService.upload(
+                projectSlug,
+                file,
+                displayName
+              )
+        ),
+      onSuccess: (attachment, { projectSlug, businessId }) => {
+        this.toastService.success({
+          title: 'projects.notifications.attachmentUploaded.title',
+          message: 'projects.notifications.attachmentUploaded.message',
+          params: {
+            attachment,
+          },
+        });
+        this.queryClient.invalidateQueries({
+          queryKey: this.attachmentsKey(projectSlug, businessId),
+        });
+      },
+      onError: (error: ApiError) => {
+        this.toastService.error({
+          title: 'projects.notifications.attachmentUploaded.errorTitle',
+          message: error.message,
+        });
+      },
+    });
+  }
+
+  /**
+   * Deletes an attachment of the project or, if `businessId` is given, of the
+   * issue of the project.
+   */
+  deleteAttachment() {
+    return mutationOptions({
+      mutationFn: ({
+        projectSlug,
+        businessId,
+        attachment,
+      }: {
+        projectSlug: string;
+        businessId?: string;
+        attachment: ProjectAttachmentDto;
+      }) =>
+        lastValueFrom(
+          businessId
+            ? this.projectAttachmentsApiService.removeForIssue(
+                projectSlug,
+                businessId,
+                attachment.id
+              )
+            : this.projectAttachmentsApiService.remove(
+                projectSlug,
+                attachment.id
+              )
+        ),
+      onSuccess: (_, { projectSlug, businessId, attachment }) => {
+        this.toastService.success({
+          title: 'projects.notifications.attachmentDeleted.title',
+          message: 'projects.notifications.attachmentDeleted.message',
+          params: {
+            attachment,
+          },
+        });
+        this.queryClient.invalidateQueries({
+          queryKey: this.attachmentsKey(projectSlug, businessId),
+        });
+      },
+      onError: (error: ApiError) => {
+        this.toastService.error({
+          title: 'projects.notifications.attachmentDeleted.errorTitle',
+          message: error.message,
+        });
+      },
+    });
+  }
+
+  private attachmentsKey(projectSlug: string, businessId?: string) {
+    return businessId
+      ? PROJECT_ATTACHMENTS_KEYS.issue(projectSlug, businessId)
+      : PROJECT_ATTACHMENTS_KEYS.project(projectSlug);
   }
 }

@@ -2,6 +2,7 @@ export { type BulkDeleteIssuesDto } from './lib/bulk-delete-issues';
 export type { CreateIssueDto } from './lib/create-issue';
 export { type CreateIssueRelationshipDto } from './lib/create-issue-relationship';
 export type { CreateMilestoneDto } from './lib/create-milestone';
+export type { CreateProjectAttachmentDto } from './lib/create-project-attachment';
 export type { DeleteIssueRelationshipDto } from './lib/delete-issue-relationship';
 export type { IssueDto } from './lib/issue';
 export { IssuePriorityMapping, type IssuePriority } from './lib/issue-priority';
@@ -28,6 +29,8 @@ export type {
 } from './lib/kanban-board';
 export type { MilestoneDto } from './lib/milestone';
 export { type MilestonesRequestParamDTO } from './lib/milestone-request-param';
+export type { ProjectAttachmentDto } from './lib/project-attachment';
+export { ProjectAttachmentsApi } from './lib/project-attachments-api';
 export { ProjectIssuesApi } from './lib/project-issues-api';
 export { ProjectKanbanBoardsApi } from './lib/project-kanban-boards-api';
 export { ProjectMilestonesApi } from './lib/project-milestones-api';
