@@ -661,10 +661,13 @@
     "add-security": "Wertpapier hinzufügen",
     "sync-action": "Kurse synchronisieren",
     "sync-statuses": {
-      "running": "Kurse werden synchronisiert…",
-      "succeeded": "Kurse synchronisiert",
-      "failed": "Synchronisierung fehlgeschlagen"
+      "RUNNING": "Kurse werden synchronisiert…",
+      "SUCCEEDED": "Kurse synchronisiert",
+      "COMPLETED_WITH_ERRORS": "Kurse teilweise synchronisiert",
+      "FAILED": "Synchronisierung fehlgeschlagen"
     },
+    "sync-result": "Synchronisiert: {{synchronized}}, fehlgeschlagen: {{failed}}",
+    "sync-failures": "Die Kurse von {{failed}} Wertpapieren konnten nicht synchronisiert werden: {{failures}}",
     "last-sync": "Letzte erfolgreiche Synchronisierung: {{time}}",
     "last-sync-none": "Die Kurse wurden noch nicht synchronisiert.",
     "loading": "Watchlist wird geladen…",
@@ -686,11 +689,13 @@
       "unavailable": "Kein Kurs verfügbar"
     },
     "remove": "{{ticker}} von der Watchlist entfernen",
+    "remove-title": "Wertpapier entfernen",
+    "remove-message": "Möchten Sie {{name}} ({{ticker}}) wirklich von der Watchlist entfernen?",
     "added": "Das Wertpapier wurde zur Watchlist hinzugefügt.",
     "removed": "Das Wertpapier wurde von der Watchlist entfernt.",
     "errors": {
       "load": "Die Watchlist konnte nicht geladen werden: {{error}}",
-      "sync": "Die Kurse konnten nicht synchronisiert werden: {{error}}",
+      "sync-start": "Die Synchronisierung der Kurse konnte nicht gestartet werden",
       "add": "Das Wertpapier konnte nicht zur Watchlist hinzugefügt werden",
       "remove": "Das Wertpapier konnte nicht von der Watchlist entfernt werden"
     }

@@ -1,3 +1,5 @@
+import { CollectionDto } from '@eam-js/backend/api';
+
 /** The watched security, as embedded in a watchlist entry. */
 export interface WatchlistSecurityDto {
   name: string;
@@ -51,9 +53,7 @@ export interface WatchlistEntryDto {
   lastSyncError?: string | null;
 }
 
-export interface WatchlistDto {
-  data: WatchlistEntryDto[];
-  count: number;
+export interface WatchlistDto extends CollectionDto<WatchlistEntryDto> {
   /** ISO instant of the last successful market data sync, if any. */
   lastSuccessfulSyncAt?: string | null;
 }

@@ -1,6 +1,6 @@
-import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
+import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import { ToastService } from '@eam-js/components/toast';
 import { ApiError, QueryClient } from '@eam-js/core/http';
@@ -8,25 +8,188 @@ import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
 import { enUS } from '@eam-js/core/time';
-import { SecurityDto, WatchlistDto } from '@eam-js/finances/api';
-import { SECURITIES_KEYS } from '@eam-js/finances/data-access';
-import { lastValueFrom, Observable, of, Subject, throwError } from 'rxjs';
+import {
+  SecurityPriceSyncDto,
+  WatchlistDto,
+  WatchlistEntryDto,
+} from '@eam-js/finances/api';
+import {
+  SecuritiesApiService,
+  WatchlistApiService,
+} from '@eam-js/finances/data-access';
+import { Observable, of, Subject, throwError } from 'rxjs';
 import en from '../../../i18n/en.json';
 import { AddToWatchlistDialog } from '../../add-to-watchlist-dialog';
-import { MOCK_WATCHLIST_ENTRIES, WatchlistMockService } from './watchlist-mock';
 import { priceState } from './watchlist-model';
 import { WatchlistOverview } from './watchlist-overview';
+import { PRICE_SYNC_RUNNING_INTERVAL } from './watchlist.store';
 
-const page = (extra: Partial<WatchlistDto> = {}): WatchlistDto => ({
-  data: MOCK_WATCHLIST_ENTRIES,
-  count: MOCK_WATCHLIST_ENTRIES.length,
+const ENTRIES: WatchlistEntryDto[] = [
+  {
+    id: 'entry-sap',
+    securityId: 'security-sap',
+    createdAt: '2026-10-01T08:00:00Z',
+    security: {
+      name: 'SAP SE',
+      ticker: 'SAP',
+      isin: 'DE0007164600',
+      exchangeOperatingMic: 'XETR',
+      currency: 'EUR',
+    },
+    price: {
+      value: 241.35,
+      currency: 'EUR',
+      date: '2026-10-16',
+      time: '2026-10-16T15:35:00Z',
+      source: 'yfinance',
+      stale: false,
+    },
+    keyFigures: {
+      marketCap: 281_600_000_000,
+      trailingPe: 41.27,
+      priceToBook: 6.92,
+      dividendYield: 0.0097,
+      trailingEps: 5.85,
+      currency: 'EUR',
+      retrievedAt: '2026-10-17T05:00:00Z',
+    },
+    lastSyncError: null,
+  },
+  {
+    id: 'entry-aapl',
+    securityId: 'security-aapl',
+    createdAt: '2026-10-02T08:00:00Z',
+    security: {
+      name: 'Apple Inc.',
+      ticker: 'AAPL',
+      isin: 'US0378331005',
+      exchangeOperatingMic: 'XNAS',
+      currency: 'USD',
+    },
+    price: {
+      value: 252.29,
+      currency: 'USD',
+      date: '2026-10-16',
+      time: '2026-10-16T20:00:00Z',
+      source: 'yfinance',
+      stale: false,
+    },
+    keyFigures: {
+      marketCap: 3_745_000_000_000,
+      trailingPe: 38.33,
+      priceToBook: 56.41,
+      dividendYield: 0.0041,
+      trailingEps: 6.58,
+      currency: 'USD',
+      retrievedAt: '2026-10-17T05:00:00Z',
+    },
+    lastSyncError: null,
+  },
+  {
+    id: 'entry-vwrl',
+    securityId: 'security-vwrl',
+    createdAt: '2026-10-03T08:00:00Z',
+    security: {
+      name: 'Vanguard FTSE All-World UCITS ETF',
+      ticker: 'VWRL',
+      isin: 'IE00B3RBWM25',
+      exchangeOperatingMic: 'XAMS',
+      currency: 'EUR',
+    },
+    price: {
+      value: 138.12,
+      currency: 'EUR',
+      date: '2026-10-15',
+      time: null,
+      source: 'manual',
+      stale: false,
+    },
+    // funds have no earnings or book value
+    keyFigures: {
+      marketCap: null,
+      trailingPe: null,
+      priceToBook: null,
+      dividendYield: 0.0158,
+      trailingEps: null,
+      currency: 'EUR',
+      retrievedAt: '2026-10-17T05:00:00Z',
+    },
+    lastSyncError: null,
+  },
+  {
+    id: 'entry-alv',
+    securityId: 'security-alv',
+    createdAt: '2026-10-04T08:00:00Z',
+    security: {
+      name: 'Allianz SE',
+      ticker: 'ALV',
+      isin: 'DE0008404005',
+      exchangeOperatingMic: 'XETR',
+      currency: 'EUR',
+    },
+    price: {
+      value: 352.4,
+      currency: 'EUR',
+      date: '2026-10-02',
+      time: '2026-10-02T15:35:00Z',
+      source: 'yfinance',
+      stale: true,
+    },
+    keyFigures: {
+      marketCap: 135_900_000_000,
+      trailingPe: 13.48,
+      priceToBook: 2.27,
+      dividendYield: 0.0435,
+      trailingEps: 26.14,
+      currency: 'EUR',
+      retrievedAt: '2026-10-02T05:00:00Z',
+    },
+    lastSyncError: 'No price received for ALV since 2026-10-02.',
+  },
+  {
+    id: 'entry-nestle',
+    securityId: 'security-nestle',
+    createdAt: '2026-10-05T08:00:00Z',
+    security: {
+      name: 'Nestlé S.A.',
+      ticker: 'NESN',
+      isin: 'CH0038863350',
+      exchangeOperatingMic: 'XSWX',
+      currency: 'CHF',
+    },
+    price: null,
+    keyFigures: null,
+    lastSyncError: 'The market data provider does not know NESN.',
+  },
+];
+
+const page = (
+  data: WatchlistEntryDto[] = ENTRIES,
+  extra: Partial<WatchlistDto> = {}
+): WatchlistDto => ({
+  data,
+  meta: {
+    count: data.length,
+    filterCount: data.length,
+    totalCount: data.length,
+  },
   lastSuccessfulSyncAt: '2026-10-17T05:00:00Z',
+  ...extra,
+});
+
+const run = (extra: Partial<SecurityPriceSyncDto>): SecurityPriceSyncDto => ({
+  status: 'RUNNING',
+  trigger: 'MANUAL',
+  startedAt: '2026-10-20T08:00:00Z',
+  synchronized: 0,
+  failed: 0,
+  failures: [],
   ...extra,
 });
 
 describe('priceState', () => {
   it('tells current, stale and unavailable prices apart', () => {
-    const [sap, , , allianz, nestle] = MOCK_WATCHLIST_ENTRIES;
+    const [sap, , , allianz, nestle] = ENTRIES;
 
     expect(priceState(sap)).toBe('current');
     expect(priceState(allianz)).toBe('stale');
@@ -34,71 +197,24 @@ describe('priceState', () => {
   });
 });
 
-describe('WatchlistMockService', () => {
-  let service: WatchlistMockService;
-
-  const added = async (securityId: string) => {
-    await lastValueFrom(service.add(securityId));
-    const { data } = await lastValueFrom(service.read());
-    return data.find(entry => entry.securityId === securityId);
-  };
-
-  beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideHttpTesting()] });
-    service = TestBed.inject(WatchlistMockService);
-  });
-
-  afterEach(() => TestBed.inject(HttpTestingController).verify());
-
-  it('adds a security searched in the dialog without a price', async () => {
-    const security: SecurityDto = {
-      id: 'sec-1',
-      ticker: 'MSFT',
-      name: 'Microsoft',
-      currency: 'USD',
-      isin: 'US5949181045',
-      creator: 'alice',
-      created: '2026-10-16T17:00:00',
-      updated: '2026-10-16T17:00:00',
-    };
-    TestBed.inject(QueryClient).setQueryData(SECURITIES_KEYS.search(''), {
-      data: [security],
-      meta: { count: 1, filterCount: 1, totalCount: 1 },
-    });
-
-    const entry = await added('sec-1');
-
-    expect(entry?.security).toEqual({
-      name: 'Microsoft',
-      ticker: 'MSFT',
-      isin: 'US5949181045',
-      exchangeOperatingMic: undefined,
-      currency: 'USD',
-    });
-    expect(entry?.price).toBeNull();
-  });
-
-  it('adds a placeholder for a security that was not searched', async () => {
-    const entry = await added('sec-unknown');
-
-    expect(entry?.security).toEqual({
-      name: 'sec-unknown',
-      ticker: 'sec-unknown',
-      currency: 'EUR',
-    });
-  });
-});
-
 describe('WatchlistOverview', () => {
   let fixture: ComponentFixture<WatchlistOverview>;
   let element: HTMLElement;
-  let service: {
+  let watchlistService: {
     read: ReturnType<typeof vi.fn<() => Observable<WatchlistDto>>>;
-    add: ReturnType<typeof vi.fn<(id: string) => Observable<void>>>;
+    add: ReturnType<typeof vi.fn<(payload: unknown) => Observable<void>>>;
     remove: ReturnType<typeof vi.fn<(id: string) => Observable<void>>>;
-    synchronize: ReturnType<typeof vi.fn<() => Observable<void>>>;
+  };
+  let securitiesService: {
+    priceSyncStatus: ReturnType<
+      typeof vi.fn<() => Observable<SecurityPriceSyncDto | null>>
+    >;
+    syncPrices: ReturnType<
+      typeof vi.fn<() => Observable<SecurityPriceSyncDto>>
+    >;
   };
   let openDialog: ReturnType<typeof vi.fn>;
+  let confirm: ReturnType<typeof vi.fn>;
   let toast: {
     success: ReturnType<typeof vi.fn>;
     error: ReturnType<typeof vi.fn>;
@@ -123,7 +239,7 @@ describe('WatchlistOverview', () => {
   }
 
   async function render(read: () => Observable<WatchlistDto>) {
-    service.read.mockImplementation(read);
+    watchlistService.read.mockImplementation(read);
     fixture = TestBed.createComponent(WatchlistOverview);
     element = fixture.nativeElement;
     fixture.detectChanges();
@@ -131,13 +247,17 @@ describe('WatchlistOverview', () => {
   }
 
   beforeEach(async () => {
-    service = {
+    watchlistService = {
       read: vi.fn(() => of(page())),
       add: vi.fn(() => of(undefined)),
       remove: vi.fn(() => of(undefined)),
-      synchronize: vi.fn(() => of(undefined)),
+    };
+    securitiesService = {
+      priceSyncStatus: vi.fn(() => of(null)),
+      syncPrices: vi.fn(() => of(run({}))),
     };
     openDialog = vi.fn();
+    confirm = vi.fn(() => of(true));
     toast = { success: vi.fn(), error: vi.fn() };
     portal = document.createElement('div');
     portal.id = 'finances-shell-actions__portal';
@@ -157,7 +277,9 @@ describe('WatchlistOverview', () => {
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: ToastService, useValue: toast },
         { provide: Dialog, useValue: { open: openDialog } },
-        { provide: WatchlistMockService, useValue: service },
+        { provide: ConfirmationService, useValue: { open: confirm } },
+        { provide: WatchlistApiService, useValue: watchlistService },
+        { provide: SecuritiesApiService, useValue: securitiesService },
       ],
     }).compileComponents();
   });
@@ -225,14 +347,14 @@ describe('WatchlistOverview', () => {
   });
 
   it('tells when the prices were never synchronized', async () => {
-    await render(() => of(page({ lastSuccessfulSyncAt: null })));
+    await render(() => of(page(ENTRIES, { lastSuccessfulSyncAt: null })));
 
     expect(text()).toContain('The prices have not been synchronized yet.');
   });
 
   it('shows the loading state', async () => {
     const pending = new Subject<WatchlistDto>();
-    service.read.mockReturnValue(pending);
+    watchlistService.read.mockReturnValue(pending);
     fixture = TestBed.createComponent(WatchlistOverview);
     element = fixture.nativeElement;
     fixture.detectChanges();
@@ -249,7 +371,7 @@ describe('WatchlistOverview', () => {
   });
 
   it('shows the empty state', async () => {
-    await render(() => of(page({ data: [], count: 0 })));
+    await render(() => of(page([])));
 
     expect(text()).toContain('No securities on the watchlist');
     expect(button('Synchronize prices').disabled).toBe(true);
@@ -264,74 +386,175 @@ describe('WatchlistOverview', () => {
       'The watchlist could not be loaded: Internal Server Error'
     );
 
-    service.read.mockImplementation(() => of(page()));
+    watchlistService.read.mockImplementation(() => of(page()));
     button('Retry').click();
     await settle();
 
     expect(text()).toContain('SAP SE');
   });
 
-  it('synchronizes the prices and reloads the watchlist', async () => {
+  it('follows a started synchronization and reloads the entries once it finished', async () => {
     await render(() => of(page()));
-    const done = new Subject<void>();
-    service.synchronize.mockReturnValue(done);
+    securitiesService.priceSyncStatus.mockReturnValue(of(run({})));
 
     button('Synchronize prices').click();
-    // the running synchronization keeps the fixture from becoming stable
-    await vi.waitFor(() => {
-      fixture.detectChanges();
-      expect(text()).toContain('Synchronizing prices…');
-    });
-    expect(button('Synchronize prices').disabled).toBe(true);
-
-    service.read.mockImplementation(() =>
-      of(page({ lastSuccessfulSyncAt: '2026-10-20T08:00:00Z' }))
-    );
-    done.next();
-    done.complete();
     await settle();
 
+    expect(securitiesService.syncPrices).toHaveBeenCalledWith();
+    expect(text()).toContain('Synchronizing prices…');
+    expect(button('Synchronize prices').disabled).toBe(true);
+
+    watchlistService.read.mockImplementation(() =>
+      of(page(ENTRIES, { lastSuccessfulSyncAt: '2026-10-20T08:00:05Z' }))
+    );
+    securitiesService.priceSyncStatus.mockReturnValue(
+      of(
+        run({
+          status: 'SUCCEEDED',
+          finishedAt: '2026-10-20T08:00:05Z',
+          synchronized: 5,
+        })
+      )
+    );
+    // the status is read again while the run is running
+    await vi.waitFor(() => expect(toast.success).toHaveBeenCalled(), {
+      timeout: PRICE_SYNC_RUNNING_INTERVAL * 2,
+    });
+    await settle();
+
+    expect(toast.success).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: 'finances.sec-watchlist.sync-statuses.SUCCEEDED',
+        params: { synchronized: 5, failed: 0 },
+      })
+    );
     expect(text()).toContain('Prices synchronized');
     expect(text()).toContain('Last successful synchronization: Oct 20, 2026');
+    expect(button('Synchronize prices').disabled).toBe(false);
   });
 
-  it('shows a failed synchronization', async () => {
+  it('blocks a new synchronization while one runs', async () => {
+    securitiesService.priceSyncStatus.mockReturnValue(of(run({})));
     await render(() => of(page()));
-    service.synchronize.mockReturnValue(
+
+    expect(text()).toContain('Synchronizing prices…');
+    expect(button('Synchronize prices').disabled).toBe(true);
+  });
+
+  it('shows the failures of a synchronization as a toast and keeps the shown data', async () => {
+    await render(() => of(page()));
+    securitiesService.priceSyncStatus.mockReturnValue(
+      of(
+        run({
+          status: 'COMPLETED_WITH_ERRORS',
+          finishedAt: '2026-10-20T08:00:05Z',
+          synchronized: 4,
+          failed: 1,
+          failures: [
+            {
+              securityId: 'security-nestle',
+              ticker: 'NESN',
+              message: 'The market data provider does not know NESN.',
+            },
+          ],
+        })
+      )
+    );
+
+    button('Synchronize prices').click();
+    await settle();
+
+    expect(toast.error).toHaveBeenCalledWith({
+      title: 'finances.sec-watchlist.sync-statuses.COMPLETED_WITH_ERRORS',
+      message: 'finances.sec-watchlist.sync-failures',
+      params: {
+        synchronized: 4,
+        failed: 1,
+        failures: 'NESN: The market data provider does not know NESN.',
+      },
+    });
+    expect(text()).toContain('Prices partly synchronized');
+    expect(text()).toContain('SAP SE');
+    expect(text()).toContain('Last successful synchronization: Oct 17, 2026');
+  });
+
+  it('shows a synchronization that could not be started as a toast', async () => {
+    await render(() => of(page()));
+    securitiesService.syncPrices.mockReturnValue(
       throwError(() => new ApiError('Provider unavailable', 503))
     );
 
     button('Synchronize prices').click();
     await settle();
 
-    expect(text()).toContain('Synchronization failed');
-    expect(text()).toContain(
-      'The prices could not be synchronized: Provider unavailable'
-    );
+    expect(toast.error).toHaveBeenCalledWith({
+      title: 'finances.sec-watchlist.errors.sync-start',
+      message: 'Provider unavailable',
+    });
     // the shown data is kept
+    expect(text()).toContain('SAP SE');
     expect(text()).toContain('Last successful synchronization: Oct 17, 2026');
+    expect(button('Synchronize prices').disabled).toBe(false);
   });
 
-  it('removes a security from the watchlist', async () => {
+  it('reports no run that finished before the page was opened', async () => {
+    securitiesService.priceSyncStatus.mockReturnValue(
+      of(run({ status: 'FAILED', finishedAt: '2026-10-20T08:00:05Z' }))
+    );
     await render(() => of(page()));
-    service.read.mockImplementation(() =>
-      of(page({ data: MOCK_WATCHLIST_ENTRIES.slice(1), count: 4 }))
+
+    expect(text()).toContain('Synchronization failed');
+    expect(toast.error).not.toHaveBeenCalled();
+  });
+
+  it('removes a security from the watchlist after confirmation', async () => {
+    await render(() => of(page()));
+    watchlistService.read.mockImplementation(() => of(page(ENTRIES.slice(1))));
+
+    button('Remove SAP from the watchlist').click();
+    await settle();
+
+    expect(confirm).toHaveBeenCalledWith({
+      title: 'finances.sec-watchlist.remove-title',
+      message: 'finances.sec-watchlist.remove-message',
+      params: { name: 'SAP SE', ticker: 'SAP' },
+    });
+    expect(watchlistService.remove).toHaveBeenCalledWith('security-sap');
+    expect(toast.success).toHaveBeenCalled();
+    expect(text()).not.toContain('SAP SE');
+  });
+
+  it('keeps a security when the removal is not confirmed', async () => {
+    await render(() => of(page()));
+    confirm.mockReturnValue(of(false));
+
+    button('Remove SAP from the watchlist').click();
+    await settle();
+
+    expect(watchlistService.remove).not.toHaveBeenCalled();
+    expect(text()).toContain('SAP SE');
+  });
+
+  it('shows a removal that failed as a toast', async () => {
+    await render(() => of(page()));
+    watchlistService.remove.mockReturnValue(
+      throwError(() => new ApiError('Not Found', 404))
     );
 
     button('Remove SAP from the watchlist').click();
     await settle();
 
-    expect(service.remove).toHaveBeenCalledWith('mock-security-sap');
-    expect(toast.success).toHaveBeenCalled();
-    expect(text()).not.toContain('SAP SE');
+    expect(toast.error).toHaveBeenCalledWith({
+      title: 'finances.sec-watchlist.errors.remove',
+      message: 'Not Found',
+    });
+    expect(text()).toContain('SAP SE');
   });
 
   it('adds the security selected in the dialog to the watchlist', async () => {
-    await render(() =>
-      of(page({ data: MOCK_WATCHLIST_ENTRIES.slice(1), count: 4 }))
-    );
-    openDialog.mockReturnValue({ closed: of('mock-security-sap') });
-    service.read.mockImplementation(() => of(page()));
+    await render(() => of(page(ENTRIES.slice(1))));
+    openDialog.mockReturnValue({ closed: of('security-sap') });
+    watchlistService.read.mockImplementation(() => of(page()));
 
     button('Add security').click();
     await settle();
@@ -340,13 +563,13 @@ describe('WatchlistOverview', () => {
       AddToWatchlistDialog,
       expect.objectContaining({
         data: {
-          watchedIds: MOCK_WATCHLIST_ENTRIES.slice(1).map(
-            entry => entry.securityId
-          ),
+          watchedIds: ENTRIES.slice(1).map(entry => entry.securityId),
         },
       })
     );
-    expect(service.add).toHaveBeenCalledWith('mock-security-sap');
+    expect(watchlistService.add).toHaveBeenCalledWith(
+      expect.objectContaining({ data: { securityId: 'security-sap' } })
+    );
     expect(toast.success).toHaveBeenCalled();
     expect(text()).toContain('SAP SE');
   });
@@ -358,6 +581,6 @@ describe('WatchlistOverview', () => {
     button('Add security').click();
     await settle();
 
-    expect(service.add).not.toHaveBeenCalled();
+    expect(watchlistService.add).not.toHaveBeenCalled();
   });
 });

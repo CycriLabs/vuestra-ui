@@ -661,10 +661,13 @@
     "add-security": "Add security",
     "sync-action": "Synchronize prices",
     "sync-statuses": {
-      "running": "Synchronizing prices…",
-      "succeeded": "Prices synchronized",
-      "failed": "Synchronization failed"
+      "RUNNING": "Synchronizing prices…",
+      "SUCCEEDED": "Prices synchronized",
+      "COMPLETED_WITH_ERRORS": "Prices partly synchronized",
+      "FAILED": "Synchronization failed"
     },
+    "sync-result": "Synchronized: {{synchronized}}, failed: {{failed}}",
+    "sync-failures": "The prices of {{failed}} securities could not be synchronized: {{failures}}",
     "last-sync": "Last successful synchronization: {{time}}",
     "last-sync-none": "The prices have not been synchronized yet.",
     "loading": "Loading the watchlist…",
@@ -686,11 +689,13 @@
       "unavailable": "No price available"
     },
     "remove": "Remove {{ticker}} from the watchlist",
+    "remove-title": "Remove security",
+    "remove-message": "Do you really want to remove {{name}} ({{ticker}}) from the watchlist?",
     "added": "The security was added to the watchlist.",
     "removed": "The security was removed from the watchlist.",
     "errors": {
       "load": "The watchlist could not be loaded: {{error}}",
-      "sync": "The prices could not be synchronized: {{error}}",
+      "sync-start": "The synchronization of the prices could not be started",
       "add": "The security could not be added to the watchlist",
       "remove": "The security could not be removed from the watchlist"
     }
