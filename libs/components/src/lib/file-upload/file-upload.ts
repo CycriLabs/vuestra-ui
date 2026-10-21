@@ -43,7 +43,7 @@ export function humanReadableFileSize(
 
     <div class="grow"></div>
 
-    <button vx-button (click)="remove.emit()">
+    <button type="button" vx-button (click)="remove.emit()">
       <vx-icon>delete</vx-icon>
     </button>
   `,
@@ -122,7 +122,12 @@ export class FileListComponent {
         (change)="onFileChange($event)"
       />
       <span class="drop-text">Drag & Drop your files or</span>
-      <button vx-button [disabled]="disabled()" (click)="choose()">
+      <button
+        type="button"
+        vx-button
+        [disabled]="disabled()"
+        (click)="choose()"
+      >
         Browse
       </button>
     </div>
@@ -285,15 +290,15 @@ export class FileUpload {
       return;
     }
 
+    // dropped entries provide their file asynchronously
     (fileEntry.fileSystemEntry as FileSystemFileEntry).file(file => {
       if (this.multiple()) {
         this.files.update(cur => [...cur, file]);
       } else {
         this.files.set([file]);
       }
+      this.filesChanged.emit(this.files());
     });
-
-    this.filesChanged.emit(this.files());
   }
 
   onRemoveFile($event: File): void {

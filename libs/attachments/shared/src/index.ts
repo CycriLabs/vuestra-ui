@@ -3,3 +3,7 @@ export {
   AttachmentList,
   type AttachmentListItem,
 } from './lib/attachment-list/attachment-list';
+export {
+  UploadAttachmentsDialog,
+  type UploadAttachmentsResult,
+} from './lib/upload-attachments-dialog/upload-attachments-dialog';

@@ -4,5 +4,12 @@
   "download": "Download \"{{ name }}\"",
   "remove": "Remove \"{{ name }}\"",
   "no-attachments": "No Attachments",
-  "no-attachments-description": "There are no attachments yet. Add a file to keep it together with this entry."
+  "no-attachments-description": "There are no attachments yet. Add a file to keep it together with this entry.",
+  "upload-dialog": {
+    "title": "Upload Attachments",
+    "display-name": "Display Name",
+    "display-name-hint": "Defaults to the file name.",
+    "cancel": "Cancel",
+    "upload": "Upload"
+  }
 }
