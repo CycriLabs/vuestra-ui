@@ -12,6 +12,10 @@ export {
 } from './lib/issue-revisions-api.service';
 export { ISSUES_KEYS, IssuesApiService } from './lib/issues-api.service';
 export {
+  PROJECT_ATTACHMENTS_KEYS,
+  ProjectAttachmentsApiService,
+} from './lib/project-attachments-api.service';
+export {
   PROJECT_COMMENTS_KEYS,
   ProjectCommentsApiService,
 } from './lib/project-comments-api.service';
