@@ -1,9 +1,9 @@
 import { Component, computed, input, signal } from '@angular/core';
 import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NetWorthDto } from '@eam-js/finances/api';
+import { translateSignal, TranslocoDirective } from '@eam-js/core/i18n';
 import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
+import { NetWorthDto } from '@eam-js/finances/api';
 
 const SERIES = [
   { key: 'netWorth', color: '#2196F3' },
@@ -15,10 +15,10 @@ const SERIES = [
 @Component({
   selector: 'net-worth-chart',
   imports: [
+    TranslocoDirective,
     TranslocoCurrencyPipe,
     ChartComponent,
     ResizeObserverDirective,
-    TranslocoDirective,
   ],
   template: `
     <div
@@ -61,7 +61,7 @@ const SERIES = [
         </ul>
       </div>
       @if (chartData()[0].data.length > 1) {
-        <eamc-chart
+        <vc-chart
           vxResizeObserver
           [config]="config"
           [data]="chartData()"
@@ -84,6 +84,7 @@ export class NetWorthChart {
   protected readonly config: ChartConfig = {
     type: 'line',
     xAxisFormat: { month: 'short', day: 'numeric' },
+    tooltipFormat: { dateStyle: 'medium' },
     padding: { top: 20, right: 20, bottom: 20, left: 80 },
   };
   protected readonly width = signal(800);
@@ -96,9 +97,14 @@ export class NetWorthChart {
       : 0;
   });
 
+  private readonly labels = translateSignal(
+    SERIES.map(({ key }) => `sec-reports.${key}`)
+  );
+
   protected readonly chartData = computed<ChartData[]>(() =>
-    SERIES.map(({ key, color }) => ({
+    SERIES.map(({ key, color }, index) => ({
       color,
+      label: this.labels()[index],
       data: this.netWorth().points.map(point => ({
         x: new Date(point.date).getTime(),
         // liabilities are positive when money is owed

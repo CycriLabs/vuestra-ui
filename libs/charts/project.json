@@ -2,7 +2,7 @@
   "name": "charts",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/charts/src",
-  "prefix": "",
+  "prefix": "vc",
   "projectType": "library",
   "tags": ["type:lib"],
   "targets": {

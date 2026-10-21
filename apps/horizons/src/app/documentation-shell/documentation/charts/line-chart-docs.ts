@@ -22,7 +22,7 @@ interface LineChartOptions {
     <demo-container>
       <demo-title>Line Chart</demo-title>
       <demo-description>
-        The <code>vx-chart</code> allows to display a line chart.
+        The <code>vc-chart</code> displays one line per data set.
       </demo-description>
 
       <demo-section
@@ -30,7 +30,7 @@ interface LineChartOptions {
         title="Basic Usage"
         (widthChanged)="chartWidth.set($event - 42)"
       >
-        <eamc-chart
+        <vc-chart
           [config]="chartConfig()"
           [data]="chartData()"
           [height]="chartHeight()"
@@ -117,8 +117,16 @@ export class LineChartDocs {
   }));
   protected readonly chartData = computed<ChartData[]>(() => [
     {
+      label: 'Measured',
       data: Array.from({ length: 100 }, (_, i) => ({
         y: Math.random() + (Math.sin(i / 100) * (100 - i)) / 1.5 + 20,
+        x: new Date(2006, 0, 2, 15, 4, 3).getTime() + i * 60_000,
+      })),
+    },
+    {
+      label: 'Expected',
+      data: Array.from({ length: 100 }, (_, i) => ({
+        y: (Math.sin(i / 100) * (100 - i)) / 1.5 + 10,
         x: new Date(2006, 0, 2, 15, 4, 3).getTime() + i * 60_000,
       })),
     },

@@ -10,7 +10,7 @@ const OFFSET = 12;
  * as HTML on top of the SVG, so that it can size itself to its content.
  */
 @Component({
-  selector: 'eamc-chart-tooltip',
+  selector: 'vc-chart-tooltip',
   imports: [TranslocoDatePipe, TranslocoDecimalPipe],
   template: `
     @if (hovered(); as hovered) {

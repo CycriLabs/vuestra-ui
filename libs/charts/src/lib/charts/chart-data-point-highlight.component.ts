@@ -3,7 +3,8 @@ import { ChartService } from './chart.service';
 
 /** Marks the data points the tooltip is shown for. */
 @Component({
-  selector: 'g[eamcChartDataPointHighlight]',
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'g[vcChartDataPointHighlight]',
   template: `
     @if (hovered(); as hovered) {
       @for (point of hovered.points; track $index) {

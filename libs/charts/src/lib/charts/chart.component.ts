@@ -11,7 +11,7 @@ import { ChartZoomComponent } from './chart-zoom.component';
 import { ChartService, Point } from './chart.service';
 
 @Component({
-  selector: 'eamc-chart',
+  selector: 'vc-chart',
   imports: [
     TranslocoDatePipe,
     TranslocoDecimalPipe,
