@@ -14,7 +14,7 @@ import { DocumentsApiService } from '@eam-js/documents/data-access';
     <div icon="upload_file" vx-dialog-title>Upload document</div>
 
     <div vx-dialog-content>
-      <vx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
+      <vx-file-upload (filesChanged)="onFileInput($event)" />
     </div>
 
     <div vx-dialog-actions>
@@ -53,7 +53,7 @@ export class UploadDocumentDialog {
       JSON.stringify(
         createPayload<CreateAttachmentDto>({
           displayName: document.name,
-          mimeType: document.type,
+          mimeType: document.type || 'application/octet-stream',
           originalName: document.name,
         })
       )
