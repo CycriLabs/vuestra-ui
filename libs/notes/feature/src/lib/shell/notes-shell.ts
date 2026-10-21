@@ -21,9 +21,9 @@ const NARROW_SCREEN = '(max-width: 900px)';
           class="max-[900px]:bg-background z-20 h-full w-64 shrink-0 border-r max-[900px]:absolute max-[900px]:shadow-xl"
         />
       }
-      <main class="relative h-full min-w-0 flex-1 overflow-y-auto">
+      <div class="relative h-full min-w-0 flex-1 overflow-y-auto">
         <router-outlet />
-      </main>
+      </div>
     </div>
   `,
   host: {
