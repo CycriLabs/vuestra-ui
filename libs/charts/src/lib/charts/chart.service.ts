@@ -1,17 +1,18 @@
+import { computed, linkedSignal, signal } from '@angular/core';
+import { DataPoint, HoveredPoints, ScaledSeries } from './chart-data';
+import { donutSegments } from './chart-donut';
+import { ChartHost } from './chart-host';
 import {
-  computed,
-  DestroyRef,
-  ElementRef,
-  inject,
-  Injectable,
-  linkedSignal,
-  signal,
-  Signal,
-} from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { fromEvent } from 'rxjs';
-import { ChartConfig } from './chart-config';
-import { ChartData, ScaledDataPoint } from './chart-data';
+  DEGENERATE_TIME_PADDING,
+  Domain,
+  extent,
+  includeZero,
+  linearScale,
+  linearTicks,
+  niceDomain,
+  padDegenerate,
+  timeTicks,
+} from './chart-scale';
 
 const colors = [
   '#2196F3',
@@ -29,287 +30,270 @@ function getDefaultColor(index: number): string {
   return colors[index % colors.length];
 }
 
-@Injectable()
+/** Approximate distance between x-axis ticks in pixels. */
+const X_TICK_SPACING = 100;
+/** Approximate distance between y-axis ticks in pixels. */
+const Y_TICK_SPACING = 50;
+/** Minimum width and height of a selection to trigger a zoom. */
+const MIN_SELECTION_SIZE = 10;
+
+export interface Point {
+  x: number;
+  y: number;
+}
+
+export interface Selection {
+  start: Point;
+  end: Point;
+}
+
+interface Zoom {
+  x: Domain;
+  y: Domain;
+}
+
+let nextId = 0;
+
+/**
+ * State shared by the chart component and its parts. Created by the chart
+ * component from its inputs and provided to its children.
+ */
 export class ChartService {
-  private readonly destroyRef = inject(DestroyRef);
+  readonly config: ChartHost['config'];
+  readonly data: ChartHost['data'];
+  readonly width: ChartHost['width'];
+  readonly height: ChartHost['height'];
 
-  // eslint-disable-next-line @angular-eslint/prefer-signals
-  svgChart!: Signal<ElementRef<SVGElement>>;
-  // eslint-disable-next-line @angular-eslint/prefer-signals
-  data!: Signal<ChartData[]>;
-  // eslint-disable-next-line @angular-eslint/prefer-signals
-  config!: Signal<Required<ChartConfig>>;
-  // eslint-disable-next-line @angular-eslint/prefer-signals
-  width!: Signal<number>;
-  // eslint-disable-next-line @angular-eslint/prefer-signals
-  height!: Signal<number>;
+  constructor(host: ChartHost) {
+    this.config = host.config;
+    this.data = host.data;
+    this.width = host.width;
+    this.height = host.height;
+  }
 
-  readonly chartWidth = computed(
-    () =>
-      this.width() - this.config().padding.left - this.config().padding.right
-  );
-  readonly chartHeight = computed(
-    () =>
-      this.height() - this.config().padding.top - this.config().padding.bottom
-  );
+  /** Unique id of the clip path, as multiple charts can share a page. */
+  readonly clipPathId = `eamc-chart-clip-${nextId++}`;
 
-  readonly chartData = computed(() => (this.data() || [{ data: [] }])[0].data);
-
-  readonly xValues = computed(() => this.chartData().map(d => d.x));
-  readonly yValues = computed(() => this.chartData().map(d => d.y));
-
-  // TODO: better default values needed
-  readonly xDomain = linkedSignal({
-    source: this.xValues,
-    computation: () => ({
-      min: Math.min(...this.xValues()),
-      max: Math.max(...this.xValues()),
-    }),
-  });
-  readonly yDomain = linkedSignal({
-    source: this.yValues,
-    computation: () => ({
-      min: Math.min(...this.yValues(), 0),
-      max: Math.max(...this.yValues(), 100),
-    }),
+  /** Pixel bounds of the area the data is plotted in. */
+  readonly plot = computed(() => {
+    const { padding } = this.config();
+    const left = padding.left;
+    const top = padding.top;
+    const right = Math.max(left, this.width() - padding.right);
+    const bottom = Math.max(top, this.height() - padding.bottom);
+    return {
+      left,
+      top,
+      right,
+      bottom,
+      width: right - left,
+      height: bottom - top,
+    };
   });
 
-  readonly scale = computed(() => ({
-    xScale: (x: number): number =>
-      this.config().padding.left +
-      ((x - this.xDomain().min) / (this.xDomain().max - this.xDomain().min)) *
-        this.chartWidth(),
-    yScale: (y: number): number =>
-      this.height() -
-      this.config().padding.bottom -
-      ((y - this.yDomain().min) / (this.yDomain().max - this.yDomain().min)) *
-        this.chartHeight(),
-    inverseScaleX: (x: number): number =>
-      this.xDomain().min +
-      ((x - this.config().padding.left) / this.chartWidth()) *
-        (this.xDomain().max - this.xDomain().min),
-    inverseScaleY: (y: number): number =>
-      this.yDomain().min +
-      ((this.height() - this.config().padding.bottom - y) /
-        this.chartHeight()) *
-        (this.yDomain().max - this.yDomain().min),
-  }));
+  private readonly points = computed(() =>
+    this.data().flatMap(series => series.data)
+  );
+  readonly hasPoints = computed(() => this.points().length > 0);
+
+  private readonly dataDomain = computed<Zoom>(() => {
+    const x = extent(this.points().map(point => point.x));
+    const y = extent(this.points().map(point => point.y));
+    return {
+      x: x ? padDegenerate(x, DEGENERATE_TIME_PADDING) : { min: 0, max: 1 },
+      y: niceDomain(
+        padDegenerate(includeZero(y ?? { min: 0, max: 1 }), 1),
+        this.yTickCount()
+      ),
+    };
+  });
+
+  /** Domains selected by zooming, reset whenever the data changes. */
+  readonly zoom = linkedSignal<unknown, Zoom | null>({
+    source: () => this.data(),
+    computation: () => null,
+  });
+  readonly isZoomed = computed(() => this.zoom() !== null);
+
+  readonly xDomain = computed(() => this.zoom()?.x ?? this.dataDomain().x);
+  readonly yDomain = computed(() => this.zoom()?.y ?? this.dataDomain().y);
+
+  readonly xScale = computed(() =>
+    linearScale(this.xDomain(), [this.plot().left, this.plot().right])
+  );
+  readonly yScale = computed(() =>
+    linearScale(this.yDomain(), [this.plot().bottom, this.plot().top])
+  );
+
+  private readonly xTickCount = computed(() =>
+    Math.max(2, Math.floor(this.plot().width / X_TICK_SPACING))
+  );
+  private readonly yTickCount = computed(() =>
+    Math.max(2, Math.floor(this.plot().height / Y_TICK_SPACING))
+  );
 
   readonly xAxisTicks = computed(() => {
-    const xAxisTicks = [];
-    const xRange = this.xDomain().max - this.xDomain().min;
-    const xStep = Math.ceil(xRange / 10);
-    for (
-      let i = Math.ceil(this.xDomain().min);
-      i <= this.xDomain().max;
-      i += xStep
-    ) {
-      xAxisTicks.push({
-        text: i,
-        x: this.scale().xScale(i),
-        y: this.height() - this.config().padding.bottom + 20,
-        id: i,
-      });
+    if (!this.hasPoints()) {
+      return [];
     }
-    return xAxisTicks;
+    const { scale } = this.xScale();
+    return timeTicks(this.xDomain(), this.xTickCount()).map(value => ({
+      value,
+      x: scale(value),
+      y: this.plot().bottom + 20,
+    }));
   });
   readonly yAxisTicks = computed(() => {
-    const yAxisTicks = [];
-    const yRange = this.yDomain().max - this.yDomain().min;
-    const yStep = Math.ceil(yRange / 10);
-    for (
-      let i = Math.ceil(this.yDomain().min);
-      i <= this.yDomain().max;
-      i += yStep
-    ) {
-      yAxisTicks.push({
-        text: i,
-        x: this.config().padding.left - 5,
-        y: this.scale().yScale(i),
-        id: i,
-      });
-    }
-    return yAxisTicks;
+    const { scale } = this.yScale();
+    return linearTicks(this.yDomain(), this.yTickCount()).map(value => ({
+      value,
+      x: this.plot().left - 5,
+      y: scale(value),
+    }));
   });
-  readonly scaledPoints = computed<ScaledDataPoint[]>(() =>
-    this.chartData().map(point => ({
-      x: this.scale().xScale(point.x),
-      y: this.scale().yScale(point.y),
-      origin: point,
-    }))
-  );
-  readonly pathData = computed(() =>
-    this.scaledPoints()
-      .map((point, i) => `${i === 0 ? 'M' : 'L'} ${point.x} ${point.y}`)
-      .join(' ')
-  );
 
-  // Donut chart computed properties
-  readonly donutData = computed(() => {
-    if (this.config().type !== 'donut') {
-      return [];
-    }
-
-    const data = this.data();
-    if (!data.length) {
-      return [];
-    }
-
-    // For donut charts, we simply use the first segment of provided data-sets.
-    // We'll use the sum of y values from the first data point of each dataset.
-    const values = data[0].data;
-    const total = values.reduce((sum, value) => sum + value.y, 0);
-    if (total === 0) {
-      return [];
-    }
-
-    let currentAngle = 0;
-    const centerX = this.width() / 2;
-    const centerY = this.height() / 2;
-    const outerRadius = Math.min(this.width(), this.height()) / 2 - 40;
-    const innerRadius = outerRadius * 0.8; // Creates the donut hole
-
-    return values.map((value, index) => {
-      const percentage = value.y / total;
-      const startAngle = currentAngle;
-      const endAngle = currentAngle + percentage * 2 * Math.PI;
-      currentAngle = endAngle;
-
-      // Handle full or near-full circle (single segment case)
-      const angleSpan = endAngle - startAngle;
-      if (angleSpan >= 2 * Math.PI - 0.001) {
-        // For a full circle, create two semicircle arcs to avoid SVG arc limitations
-        const pathData = [
-          `M ${centerX} ${centerY - outerRadius}`, // Move to top of outer circle
-          `A ${outerRadius} ${outerRadius} 0 0 1 ${centerX} ${centerY + outerRadius}`, // First semicircle
-          `A ${outerRadius} ${outerRadius} 0 0 1 ${centerX} ${centerY - outerRadius}`, // Second semicircle
-          `M ${centerX} ${centerY - innerRadius}`, // Move to top of inner circle
-          `A ${innerRadius} ${innerRadius} 0 0 0 ${centerX} ${centerY + innerRadius}`, // First inner semicircle (reverse)
-          `A ${innerRadius} ${innerRadius} 0 0 0 ${centerX} ${centerY - innerRadius}`, // Second inner semicircle (reverse)
-          'Z', // Close path
-        ].join(' ');
-
-        return {
-          pathData,
-          color: data[index]?.color || getDefaultColor(index),
-        };
-      }
-
-      // Calculate arc path for partial segments
-      const startAngleRadians = startAngle - Math.PI / 2; // Start from top
-      const endAngleRadians = endAngle - Math.PI / 2;
-
-      const x1 = centerX + outerRadius * Math.cos(startAngleRadians);
-      const y1 = centerY + outerRadius * Math.sin(startAngleRadians);
-      const x2 = centerX + outerRadius * Math.cos(endAngleRadians);
-      const y2 = centerY + outerRadius * Math.sin(endAngleRadians);
-
-      const x3 = centerX + innerRadius * Math.cos(endAngleRadians);
-      const y3 = centerY + innerRadius * Math.sin(endAngleRadians);
-      const x4 = centerX + innerRadius * Math.cos(startAngleRadians);
-      const y4 = centerY + innerRadius * Math.sin(startAngleRadians);
-
-      const largeArcFlag = endAngle - startAngle > Math.PI ? 1 : 0;
-
-      const pathData = [
-        `M ${x1} ${y1}`, // Move to start of outer arc
-        `A ${outerRadius} ${outerRadius} 0 ${largeArcFlag} 1 ${x2} ${y2}`, // Outer arc
-        `L ${x3} ${y3}`, // Line to start of inner arc
-        `A ${innerRadius} ${innerRadius} 0 ${largeArcFlag} 0 ${x4} ${y4}`, // Inner arc (reverse direction)
-        'Z', // Close path
-      ].join(' ');
-
+  readonly series = computed<ScaledSeries[]>(() => {
+    const { scale: xScale } = this.xScale();
+    const { scale: yScale } = this.yScale();
+    return this.data().map((series, index) => {
+      const points = series.data.map(point => ({
+        x: xScale(point.x),
+        y: yScale(point.y),
+        origin: point,
+      }));
       return {
-        pathData,
-        color: data[index]?.color || getDefaultColor(index),
-        value,
-        percentage: percentage * 100,
-        startAngle,
-        endAngle,
+        color: series.color || getDefaultColor(index),
+        label: series.label,
+        points,
+        path: points
+          .map((point, i) => `${i === 0 ? 'M' : 'L'} ${point.x} ${point.y}`)
+          .join(' '),
       };
     });
   });
 
-  readonly mouseEnter = signal<MouseEvent | null>(null);
-  readonly mouseDown = signal<MouseEvent | null>(null);
-  readonly mouseMove = signal<MouseEvent | null>(null);
-  readonly mouseUp = signal<MouseEvent | null>(null);
-  readonly mouseLeave = signal<MouseEvent | null>(null);
-
-  readonly mousePosition = computed(() =>
-    this.calculateMouseSvgCoordinates(this.mouseMove())
+  readonly donutSegments = computed(() =>
+    this.config().type === 'donut'
+      ? donutSegments(this.donutValues(), this.plot(), getDefaultColor)
+      : []
   );
-  readonly isMouseOverChart = computed(() => {
-    const { x, y } = this.mousePosition();
-    const padding = this.config().padding;
-    if (
-      x < padding.left ||
-      x > this.width() - padding.right ||
-      y < padding.top ||
-      y > this.height() - padding.bottom
-    ) {
-      return false;
-    }
-    return true;
+  /** Donut charts render the positive data points of the first data set. */
+  private readonly donutValues = computed(() =>
+    (this.data()[0]?.data ?? []).filter(point => point.y > 0)
+  );
+  readonly donutTotal = computed(() =>
+    this.donutValues().reduce((sum, point) => sum + point.y, 0)
+  );
+
+  /** Mouse position relative to the SVG element, `null` if outside of it. */
+  readonly pointer = signal<Point | null>(null);
+  /** Rectangle currently being dragged to zoom. */
+  readonly selection = signal<Selection | null>(null);
+
+  readonly isPointerOverPlot = computed(() => {
+    const pointer = this.pointer();
+    return pointer !== null && this.isOverPlot(pointer);
   });
 
-  initialize(
-    svgChart: Signal<ElementRef<SVGElement>>,
-    config: Signal<ChartConfig>,
-    width: Signal<number>,
-    height: Signal<number>,
-    data: Signal<ChartData[]>
-  ) {
-    this.svgChart = svgChart;
-    this.config = config as Signal<Required<ChartConfig>>;
-    this.width = width;
-    this.height = height;
-    this.data = data;
+  /** Data points at the x value closest to the pointer, for line charts. */
+  readonly hovered = computed<HoveredPoints | null>(() => {
+    const pointer = this.pointer();
+    if (
+      this.config().type !== 'line' ||
+      !pointer ||
+      !this.isOverPlot(pointer)
+    ) {
+      return null;
+    }
 
-    this.setupEventListeners();
+    const { min, max } = this.xDomain();
+    let closest: DataPoint | null = null;
+    let minDistance = Infinity;
+    const { scale } = this.xScale();
+    for (const point of this.points()) {
+      const distance = Math.abs(scale(point.x) - pointer.x);
+      if (point.x >= min && point.x <= max && distance < minDistance) {
+        minDistance = distance;
+        closest = point;
+      }
+    }
+    if (!closest) {
+      return null;
+    }
+
+    const x = closest.x;
+    return {
+      x,
+      points: this.series().flatMap(({ color, label, points }) =>
+        points
+          .filter(point => point.origin.x === x)
+          .map(point => ({ ...point, color, label }))
+      ),
+    };
+  });
+
+  pointerMove(point: Point) {
+    this.pointer.set(point);
+    const selection = this.selection();
+    if (selection) {
+      this.selection.set({ ...selection, end: point });
+    }
   }
 
-  private setupEventListeners() {
-    const element = this.svgChart().nativeElement;
-    if (!element) {
+  pointerLeave() {
+    this.pointer.set(null);
+    this.selection.set(null);
+  }
+
+  pointerDown(point: Point) {
+    if (this.config().enableZoom && this.isOverPlot(point)) {
+      this.selection.set({ start: point, end: point });
+    }
+  }
+
+  pointerUp(point: Point) {
+    const selection = this.selection();
+    if (!selection) {
+      return;
+    }
+    this.selection.set(null);
+
+    // Dragging towards the top left resets the zoom
+    const { start } = selection;
+    if (point.x < start.x || point.y < start.y) {
+      this.zoom.set(null);
       return;
     }
 
-    fromEvent<MouseEvent>(element, 'mouseenter')
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(event => this.mouseEnter.set(event));
-    fromEvent<MouseEvent>(element, 'mousedown')
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(event => this.mouseDown.set(event));
-    fromEvent<MouseEvent>(element, 'mousemove')
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(event => this.mouseMove.set(event));
-    fromEvent<MouseEvent>(element, 'mouseup')
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(event => this.mouseUp.set(event));
-    fromEvent<MouseEvent>(element, 'mouseleave')
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(event => this.mouseLeave.set(event));
+    if (
+      point.x - start.x > MIN_SELECTION_SIZE &&
+      point.y - start.y > MIN_SELECTION_SIZE
+    ) {
+      this.zoomTo(start, point);
+    }
   }
 
-  /**
-   * Calculate x & y coordinates of the mouse pointer relative to the SVG element.
-   *
-   * @param event mouse event
-   * @returns x & y coordinates of the mouse pointer relative to the SVG element
-   */
-  private calculateMouseSvgCoordinates(event: MouseEvent | null): {
-    x: number;
-    y: number;
-  } {
-    if (!event) {
-      return { x: 0, y: 0 };
-    }
+  private zoomTo(start: Point, end: Point) {
+    // Stay within the plot area
+    const plot = this.plot();
+    const x1 = Math.max(plot.left, start.x);
+    const x2 = Math.min(plot.right, end.x);
+    const y1 = Math.max(plot.top, start.y);
+    const y2 = Math.min(plot.bottom, end.y);
 
-    const svgRect = this.svgChart().nativeElement.getBoundingClientRect();
-    return {
-      x: event.clientX - svgRect.left,
-      y: event.clientY - svgRect.top,
-    };
+    const { invert: invertX } = this.xScale();
+    const { invert: invertY } = this.yScale();
+    this.zoom.set({
+      x: { min: invertX(x1), max: invertX(x2) },
+      // the y scale is inverted, the bottom pixel is the minimum
+      y: { min: invertY(y2), max: invertY(y1) },
+    });
+  }
+
+  private isOverPlot({ x, y }: Point): boolean {
+    const plot = this.plot();
+    return (
+      x >= plot.left && x <= plot.right && y >= plot.top && y <= plot.bottom
+    );
   }
 }

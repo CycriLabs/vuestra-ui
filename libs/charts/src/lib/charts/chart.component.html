@@ -1,4 +1,24 @@
-<svg #chart [attr.height]="height()" [attr.width]="width()">
+<svg
+  role="img"
+  [attr.aria-label]="label()"
+  [attr.height]="height()"
+  [attr.width]="width()"
+  (mousedown)="onMouseDown($event)"
+  (mouseleave)="onMouseLeave()"
+  (mousemove)="onMouseMove($event)"
+  (mouseup)="onMouseUp($event)"
+>
+  <defs>
+    <clipPath [attr.id]="clipPathId">
+      <rect
+        [attr.height]="plot().height"
+        [attr.width]="plot().width"
+        [attr.x]="plot().left"
+        [attr.y]="plot().top"
+      />
+    </clipPath>
+  </defs>
+
   @if (config().enableBackground) {
     <rect
       [attr.fill]="config().backgroundColor || 'transparent'"
@@ -7,71 +27,66 @@
     />
   }
 
-  @if (config().enableCrosshair) {
-    <g eamcChartCrosshair />
-  }
-
-  <!-- Selection Rectangle Zoom -->
-  @if (config().enableZoom) {
-    <g eamcChartZoom />
-  }
-
   <!-- Grid lines -->
   @if (config().enableXGrid || config().enableYGrid) {
     <g eamcChartGrid />
   }
 
+  @if (config().enableCrosshair) {
+    <g eamcChartCrosshair />
+  }
+
   <!-- Axes -->
-  <g>
+  <g fill="currentColor" stroke="currentColor">
     <!-- x-axis -->
     @if (config().enableXAxis) {
       <line
-        stroke="#000000"
         stroke-width="1"
-        [attr.x1]="config().padding.left"
-        [attr.x2]="width() - config().padding.right"
-        [attr.y1]="height() - config().padding.bottom"
-        [attr.y2]="height() - config().padding.bottom"
+        [attr.x1]="plot().left"
+        [attr.x2]="plot().right"
+        [attr.y1]="plot().bottom"
+        [attr.y2]="plot().bottom"
       />
     }
 
     <!-- y-axis -->
     @if (config().enableYAxis) {
       <line
-        stroke="#000000"
         stroke-width="1"
-        [attr.x1]="config().padding.left"
-        [attr.x2]="config().padding.left"
-        [attr.y1]="config().padding.top"
-        [attr.y2]="height() - config().padding.bottom"
+        [attr.x1]="plot().left"
+        [attr.x2]="plot().left"
+        [attr.y1]="plot().top"
+        [attr.y2]="plot().bottom"
       />
     }
 
     <!-- X axis labels -->
     @if (config().enableXAxisTicks) {
-      @for (tick of xAxisTicks(); track tick.id) {
+      @for (tick of xAxisTicks(); track tick.value) {
         <text
           font-size="12"
+          stroke="none"
           text-anchor="middle"
           [attr.x]="tick.x"
           [attr.y]="tick.y"
         >
-          {{ tick.text | translocoDate: config().xAxisFormat }}
+          {{ tick.value | translocoDate: config().xAxisFormat }}
         </text>
       }
     }
 
     <!-- Y axis labels -->
     @if (config().enableYAxisTicks) {
-      @for (tick of yAxisTicks(); track tick.id) {
+      @for (tick of yAxisTicks(); track tick.value) {
         <text
-          alignment-baseline="middle"
+          dominant-baseline="middle"
           font-size="12"
+          stroke="none"
           text-anchor="end"
           [attr.x]="tick.x"
           [attr.y]="tick.y"
         >
-          {{ tick.text }}
+          {{ tick.value | translocoDecimal: config().yAxisFormat }}
         </text>
       }
     }
@@ -79,45 +94,74 @@
 
   <!-- Line Chart -->
   @if (config().type === 'line') {
-    <!-- Data line -->
-    <path fill="none" stroke="#2196F3" stroke-width="2" [attr.d]="pathData()" />
+    <g [attr.clip-path]="'url(#' + clipPathId + ')'">
+      @for (line of series(); track $index) {
+        <!-- Data line -->
+        <path
+          fill="none"
+          stroke-width="2"
+          [attr.d]="line.path"
+          [attr.stroke]="line.color"
+        />
 
-    <!-- Data points -->
-    @for (point of scaledPoints(); track point.x) {
-      <circle
-        r="3"
-        [attr.cx]="point.x"
-        [attr.cy]="point.y"
-        [attr.fill]="data()[0].color || '#2196F3'"
-      />
-    }
+        <!-- Data points -->
+        @for (point of line.points; track $index) {
+          <circle
+            r="3"
+            [attr.cx]="point.x"
+            [attr.cy]="point.y"
+            [attr.fill]="line.color"
+          />
+        }
+      }
+
+      <!-- Highlighted Points -->
+      <g eamcChartDataPointHighlight />
+    </g>
   }
 
   <!-- Donut Chart -->
   @if (config().type === 'donut') {
-    @for (segment of donutData(); track segment.pathData) {
+    @for (segment of donutSegments(); track $index) {
       <path
+        class="donut-segment"
+        stroke-width="2"
         [attr.d]="segment.pathData"
         [attr.fill]="segment.color"
-        [attr.stroke]="'white'"
-        [attr.stroke-width]="2"
       />
     }
 
-    <!-- Center text showing total or selection -->
+    <!-- Center text showing the total -->
     <text
-      alignment-baseline="middle"
-      fill="#333"
-      font-size="16"
-      font-weight="bold"
+      dominant-baseline="middle"
+      fill="currentColor"
       text-anchor="middle"
-      [attr.x]="width() / 2"
-      [attr.y]="height() / 2"
+      [attr.x]="plot().left + plot().width / 2"
+      [attr.y]="plot().top + plot().height / 2"
     >
-      Total
+      <tspan
+        font-size="16"
+        font-weight="bold"
+        [attr.dy]="config().centerLabel ? '-0.5em' : null"
+      >
+        {{ donutTotal() | translocoDecimal: config().yAxisFormat }}
+      </tspan>
+      @if (config().centerLabel) {
+        <tspan
+          dy="1.4em"
+          font-size="12"
+          [attr.x]="plot().left + plot().width / 2"
+        >
+          {{ config().centerLabel }}
+        </tspan>
+      }
     </text>
   }
 
-  <!-- Highlighted Point -->
-  <g eamcChartDataPointHighlight />
+  <!-- Selection Rectangle Zoom -->
+  @if (config().enableZoom) {
+    <g eamcChartZoom />
+  }
 </svg>
+
+<eamc-chart-tooltip />
