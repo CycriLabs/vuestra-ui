@@ -16,5 +16,16 @@
     "no-preview": "There is no preview for this file type.",
     "download": "Download",
     "close": "Close"
+  },
+  "remove-dialog": {
+    "title": "Remove Attachment",
+    "message": "Do you really want to remove the attachment \"{{ name }}\"?"
+  },
+  "notify": {
+    "uploaded": "The attachments have been uploaded.",
+    "upload-failed": "Uploading the attachments failed",
+    "removed": "The attachment has been removed.",
+    "remove-failed": "Removing the attachment failed",
+    "download-failed": "Downloading the attachment failed"
   }
 }

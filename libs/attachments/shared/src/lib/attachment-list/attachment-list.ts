@@ -24,6 +24,8 @@ export interface AttachmentListItem {
   size: number;
   creator: string;
   created: string;
+  /** Used as file name when downloading, falls back to the display name. */
+  originalName?: string;
 }
 
 /**

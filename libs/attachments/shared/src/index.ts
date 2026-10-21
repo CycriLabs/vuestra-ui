@@ -16,3 +16,7 @@ export {
   AttachmentViewerDialog,
   type AttachmentViewerDialogData,
 } from './lib/attachment-viewer/attachment-viewer-dialog';
+export {
+  EntityAttachments,
+  type AttachmentsAdapter,
+} from './lib/entity-attachments/entity-attachments';
