@@ -1,4 +1,4 @@
-import { DataPoint } from './chart-data';
+import { ValuedDataPoint } from './chart-data';
 
 interface Bounds {
   left: number;
@@ -9,7 +9,7 @@ interface Bounds {
 
 /** One donut segment per value, centered in the given bounds. */
 export function donutSegments(
-  values: DataPoint[],
+  values: ValuedDataPoint[],
   bounds: Bounds,
   defaultColor: (index: number) => string
 ) {

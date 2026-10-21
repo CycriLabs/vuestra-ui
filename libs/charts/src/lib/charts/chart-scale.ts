@@ -29,11 +29,11 @@ const MAX_TICKS = 1000;
  * Returns the smallest and largest finite value, or `null` if there is none.
  * Avoids `Math.min(...values)`, which overflows the stack on large arrays.
  */
-export function extent(values: Iterable<number>): Domain | null {
+export function extent(values: Iterable<number | null>): Domain | null {
   let min = Infinity;
   let max = -Infinity;
   for (const value of values) {
-    if (Number.isFinite(value)) {
+    if (value !== null && Number.isFinite(value)) {
       min = Math.min(min, value);
       max = Math.max(max, value);
     }

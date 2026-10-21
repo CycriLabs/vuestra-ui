@@ -1,6 +1,6 @@
 import { Signal } from '@angular/core';
 import { ChartConfig } from './chart-config';
-import { ChartData } from './chart-data';
+import { ChartCategory, ChartData, ChartValueFormatter } from './chart-data';
 
 /**
  * Inputs of the chart component the `ChartService` derives its state from.
@@ -11,4 +11,6 @@ export interface ChartHost {
   readonly data: Signal<ChartData[]>;
   readonly width: Signal<number>;
   readonly height: Signal<number>;
+  readonly categories: Signal<ChartCategory[]>;
+  readonly tooltipFormatter: Signal<ChartValueFormatter | undefined>;
 }

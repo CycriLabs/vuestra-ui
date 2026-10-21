@@ -5,7 +5,16 @@ import { ChartService } from './chart.service';
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'g[vcChartCrosshair]',
   template: `
-    @if (pointer(); as pointer) {
+    @if (band(); as band) {
+      <!-- Hovered category of bar charts -->
+      <svg:rect
+        class="band"
+        [attr.height]="plot().height"
+        [attr.width]="band.width"
+        [attr.x]="band.x"
+        [attr.y]="plot().top"
+      />
+    } @else if (pointer(); as pointer) {
       <!-- Horizontal line -->
       <svg:line
         class="crosshair"
@@ -32,6 +41,10 @@ import { ChartService } from './chart.service';
     .crosshair {
       stroke: var(--vx-on-muted, rgba(80, 80, 80, 0.6));
     }
+    .band {
+      fill: var(--vx-on-muted, rgb(80, 80, 80));
+      fill-opacity: 0.1;
+    }
   `,
 })
 export class ChartCrosshairComponent {
@@ -41,4 +54,12 @@ export class ChartCrosshairComponent {
   protected readonly pointer = computed(() =>
     this.chartService.isPointerOverPlot() ? this.chartService.pointer() : null
   );
+  protected readonly band = computed(() => {
+    const index = this.chartService.hoveredCategory();
+    if (index === null) {
+      return null;
+    }
+    const { scale } = this.chartService.xScale();
+    return { x: scale(index), width: scale(index + 1) - scale(index) };
+  });
 }

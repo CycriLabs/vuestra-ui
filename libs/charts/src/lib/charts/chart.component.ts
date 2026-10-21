@@ -1,8 +1,13 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { TranslocoDatePipe, TranslocoDecimalPipe } from '@eam-js/core/l10n';
 import { DEFAULT_CONFIG, mergeWithDefault } from './chart-config';
 import { ChartCrosshairComponent } from './chart-crosshair.component';
-import { ChartData } from './chart-data';
+import {
+  ChartCategory,
+  ChartCategoryClick,
+  ChartData,
+  ChartValueFormatter,
+} from './chart-data';
 import { ChartDataPointHighlightComponent } from './chart-data-point-highlight.component';
 import { ChartGridComponent } from './chart-grid.component';
 import { ChartHost } from './chart-host';
@@ -30,9 +35,20 @@ import { ChartService, Point } from './chart.service';
     }
     svg {
       display: block;
+      outline: none;
+    }
+    svg:focus-visible {
+      border-radius: 0.25rem;
+      box-shadow: 0 0 0 2px var(--vx-ring, #2196f3);
     }
     .donut-segment {
       stroke: var(--vx-card, white);
+    }
+    .unavailable {
+      fill: var(--vx-muted, #f4f4f5);
+    }
+    .unavailable-label {
+      fill: var(--vx-on-muted, #71717a);
     }
   `,
   providers: [
@@ -47,8 +63,15 @@ export class ChartComponent implements ChartHost {
   readonly data = input<ChartData[]>([]);
   readonly width = input(800);
   readonly height = input(500);
+  /** Categories of the x axis of bar charts, see `DataPoint.x`. */
+  readonly categories = input<ChartCategory[]>([]);
+  /** Formats the values in the tooltip, defaults to the `yAxisFormat`. */
+  readonly tooltipFormatter = input<ChartValueFormatter>();
   /** Accessible name of the chart, e.g. its title. */
   readonly label = input<string>();
+
+  /** Emitted when a category of a bar chart is clicked. */
+  readonly categoryClick = output<ChartCategoryClick>();
 
   /** Shared with the chart parts, see `providers`. */
   readonly chartService = new ChartService(this);
@@ -58,6 +81,9 @@ export class ChartComponent implements ChartHost {
   protected readonly xAxisTicks = this.chartService.xAxisTicks;
   protected readonly yAxisTicks = this.chartService.yAxisTicks;
   protected readonly series = this.chartService.series;
+  protected readonly seriesStyles = this.chartService.seriesStyles;
+  protected readonly bars = this.chartService.bars;
+  protected readonly unavailableBands = this.chartService.unavailableBands;
   protected readonly donutSegments = this.chartService.donutSegments;
   protected readonly donutTotal = this.chartService.donutTotal;
 
@@ -71,6 +97,49 @@ export class ChartComponent implements ChartHost {
 
   protected onMouseUp(event: MouseEvent) {
     this.chartService.pointerUp(this.toSvgPoint(event));
+  }
+
+  protected onClick(event: MouseEvent) {
+    const index = this.chartService.categoryAt(this.toSvgPoint(event));
+    if (index !== null) {
+      this.emitCategoryClick(index);
+    }
+  }
+
+  private emitCategoryClick(index: number) {
+    this.categoryClick.emit({ index, category: this.categories()[index] });
+  }
+
+  /** Arrow keys move through the categories of bar charts, Enter / Space click them. */
+  protected onKeyDown(event: KeyboardEvent) {
+    const focused = this.chartService.focusedCategory();
+    switch (event.key) {
+      case 'ArrowRight':
+        this.chartService.moveFocus(1);
+        break;
+      case 'ArrowLeft':
+        this.chartService.moveFocus(-1);
+        break;
+      case 'Home':
+        this.chartService.focusCategory(0);
+        break;
+      case 'End':
+        this.chartService.focusCategory(this.categories().length - 1);
+        break;
+      case 'Enter':
+      case ' ':
+        if (focused !== null) {
+          this.emitCategoryClick(focused);
+        }
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+  }
+
+  protected onBlur() {
+    this.chartService.focusedCategory.set(null);
   }
 
   protected onMouseLeave() {

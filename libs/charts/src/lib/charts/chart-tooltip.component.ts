@@ -6,8 +6,9 @@ import { ChartService } from './chart.service';
 const OFFSET = 12;
 
 /**
- * Tooltip listing the values of all series at the hovered x value. Rendered
- * as HTML on top of the SVG, so that it can size itself to its content.
+ * Tooltip listing the values of all series at the hovered x value or
+ * category. Rendered as HTML on top of the SVG, so that it can size itself to
+ * its content.
  */
 @Component({
   selector: 'vc-chart-tooltip',
@@ -22,16 +23,31 @@ const OFFSET = 12;
         [style.transform]="position()?.transform"
       >
         <div class="title">
-          {{ hovered.x | translocoDate: config().tooltipFormat }}
+          @if (hovered.category; as category) {
+            {{ category.label }}
+          } @else {
+            {{ hovered.x | translocoDate: config().tooltipFormat }}
+          }
         </div>
+        @if (hovered.category?.unavailable && config().unavailableLabel) {
+          <div class="unavailable">{{ config().unavailableLabel }}</div>
+        }
         @for (point of hovered.points; track $index) {
           <div class="row">
-            <span class="swatch" [style.background-color]="point.color"></span>
+            <span
+              class="swatch"
+              [class.hatched]="point.series.fill === 'hatched'"
+              [style.--swatch]="point.color"
+            ></span>
             @if (point.label) {
               <span>{{ point.label }}</span>
             }
             <span class="value">
-              {{ point.origin.y | translocoDecimal: config().yAxisFormat }}
+              @if (formatter(); as formatter) {
+                {{ formatter(point.origin.y, point.series) }}
+              } @else {
+                {{ point.origin.y | translocoDecimal: config().yAxisFormat }}
+              }
             </span>
           </div>
         }
@@ -57,6 +73,9 @@ const OFFSET = 12;
     .title {
       font-weight: 600;
     }
+    .unavailable {
+      color: var(--vx-on-muted, #71717a);
+    }
     .row {
       display: flex;
       align-items: center;
@@ -66,6 +85,15 @@ const OFFSET = 12;
       width: 0.5rem;
       height: 0.5rem;
       border-radius: 9999px;
+      background: var(--swatch);
+    }
+    .swatch.hatched {
+      background: repeating-linear-gradient(
+        45deg,
+        var(--swatch) 0 2px,
+        transparent 2px 4px
+      );
+      box-shadow: inset 0 0 0 1px var(--swatch);
     }
     .value {
       margin-left: auto;
@@ -79,11 +107,13 @@ export class ChartTooltipComponent {
 
   protected readonly config = this.chartService.config;
   protected readonly hovered = this.chartService.hovered;
+  protected readonly formatter = this.chartService.tooltipFormatter;
 
   // The tooltip flips to the other side of the pointer in the right / bottom
   // half of the chart, so that it never overflows the chart.
   protected readonly position = computed(() => {
-    const pointer = this.chartService.pointer();
+    const pointer =
+      this.chartService.pointer() ?? this.chartService.focusAnchor();
     if (!pointer) {
       return null;
     }

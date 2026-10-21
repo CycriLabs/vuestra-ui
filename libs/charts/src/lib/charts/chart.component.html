@@ -2,7 +2,11 @@
   role="img"
   [attr.aria-label]="label()"
   [attr.height]="height()"
+  [attr.tabindex]="config().type === 'bar' ? 0 : null"
   [attr.width]="width()"
+  (blur)="onBlur()"
+  (click)="onClick($event)"
+  (keydown)="onKeyDown($event)"
   (mousedown)="onMouseDown($event)"
   (mouseleave)="onMouseLeave()"
   (mousemove)="onMouseMove($event)"
@@ -17,6 +21,34 @@
         [attr.y]="plot().top"
       />
     </clipPath>
+
+    <!-- Hatch patterns of the series with a hatched fill -->
+    @for (style of seriesStyles(); track $index) {
+      @if (style.patternId) {
+        <pattern
+          height="6"
+          patternTransform="rotate(45)"
+          patternUnits="userSpaceOnUse"
+          width="6"
+          [attr.id]="style.patternId"
+        >
+          <rect
+            fill-opacity="0.25"
+            height="6"
+            width="6"
+            [attr.fill]="style.color"
+          />
+          <line
+            stroke-width="2"
+            x1="1"
+            x2="1"
+            y1="0"
+            y2="6"
+            [attr.stroke]="style.color"
+          />
+        </pattern>
+      }
+    }
   </defs>
 
   @if (config().enableBackground) {
@@ -70,7 +102,11 @@
           [attr.x]="tick.x"
           [attr.y]="tick.y"
         >
-          {{ tick.value | translocoDate: config().xAxisFormat }}
+          @if (tick.label === undefined) {
+            {{ tick.value | translocoDate: config().xAxisFormat }}
+          } @else {
+            {{ tick.label }}
+          }
         </text>
       }
     }
@@ -117,6 +153,57 @@
 
       <!-- Highlighted Points -->
       <g vcChartDataPointHighlight />
+    </g>
+  }
+
+  <!-- Bar Chart -->
+  @if (config().type === 'bar') {
+    @for (band of unavailableBands(); track band.x) {
+      <rect
+        class="unavailable"
+        [attr.height]="plot().height"
+        [attr.width]="band.width"
+        [attr.x]="band.x"
+        [attr.y]="plot().top"
+      />
+      @if (config().unavailableLabel) {
+        <text
+          class="unavailable-label"
+          dominant-baseline="middle"
+          font-size="12"
+          text-anchor="middle"
+          [attr.transform]="
+            band.rotate
+              ? 'rotate(-90 ' +
+                band.center +
+                ' ' +
+                (plot().top + plot().height / 2) +
+                ')'
+              : null
+          "
+          [attr.x]="band.center"
+          [attr.y]="plot().top + plot().height / 2"
+        >
+          {{ config().unavailableLabel }}
+        </text>
+      }
+    }
+
+    <g [attr.clip-path]="'url(#' + clipPathId + ')'">
+      @for (bar of bars(); track $index) {
+        <rect
+          [attr.fill]="seriesStyles()[bar.series].fill"
+          [attr.height]="bar.height"
+          [attr.stroke]="
+            seriesStyles()[bar.series].patternId
+              ? seriesStyles()[bar.series].color
+              : null
+          "
+          [attr.width]="bar.width"
+          [attr.x]="bar.x"
+          [attr.y]="bar.y"
+        />
+      }
     </g>
   }
 

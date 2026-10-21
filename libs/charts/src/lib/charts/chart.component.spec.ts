@@ -3,23 +3,34 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideL10n } from '@eam-js/core/l10n';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { ChartConfig, mergeWithDefault } from './chart-config';
-import { ChartData } from './chart-data';
+import {
+  ChartCategory,
+  ChartCategoryClick,
+  ChartData,
+  ChartValueFormatter,
+} from './chart-data';
 import { ChartComponent } from './chart.component';
 
 @Component({
   imports: [ChartComponent],
   template: `
     <vc-chart
+      [categories]="categories()"
       [config]="config()"
       [data]="data()"
       [height]="200"
+      [tooltipFormatter]="formatter()"
       [width]="400"
+      (categoryClick)="clicked.push($event)"
     />
   `,
 })
 class TestHost {
   readonly config = signal<ChartConfig>({ type: 'line' });
   readonly data = signal<ChartData[]>([]);
+  readonly categories = signal<ChartCategory[]>([]);
+  readonly formatter = signal<ChartValueFormatter | undefined>(undefined);
+  readonly clicked: ChartCategoryClick[] = [];
 }
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -116,6 +127,23 @@ describe('ChartComponent', () => {
     expect(tooltip?.textContent).toMatch(/B\s*4/);
   });
 
+  it('interrupts lines at null values', async () => {
+    const element = await render([
+      {
+        data: [
+          { x: START, y: 1 },
+          { x: START + DAY, y: null },
+          { x: START + 2 * DAY, y: 2 },
+          { x: START + 3 * DAY, y: 3 },
+        ],
+      },
+    ]);
+    expect(element.querySelectorAll('circle')).toHaveLength(3);
+    expect(element.querySelector('path')?.getAttribute('d')).toMatch(
+      /^M [\d.]+ [\d.]+ M [\d.]+ [\d.]+ L [\d.]+ [\d.]+$/
+    );
+  });
+
   it('does not show a tooltip for donut charts', async () => {
     await render(
       [
@@ -161,6 +189,150 @@ describe('ChartComponent', () => {
     mouse('mouseup', 100, 50);
     await fixture.whenStable();
     expect(ticks()).toEqual(initial);
+  });
+});
+
+describe('ChartComponent with bars', () => {
+  let fixture: ComponentFixture<TestHost>;
+
+  // Four categories of 90px each between the default padding of 20px
+  const categories: ChartCategory[] = [
+    { label: 'Jan' },
+    { label: 'Feb' },
+    { label: 'Mar', unavailable: true },
+    { label: 'Apr' },
+  ];
+  const data: ChartData[] = [
+    {
+      label: 'Actual',
+      color: '#111111',
+      data: [
+        { x: 0, y: 10 },
+        { x: 1, y: 20 },
+        { x: 3, y: null },
+      ],
+    },
+    {
+      label: 'Forecast',
+      color: '#222222',
+      fill: 'hatched',
+      data: [
+        { x: 1, y: 5 },
+        { x: 3, y: 30 },
+      ],
+    },
+  ];
+
+  beforeEach(async () => {
+    TestBed.configureTestingModule({
+      imports: [TranslocoTestingModule.forRoot({ langs: {} })],
+      providers: [provideL10n({ langToLocaleMapping: { en: 'en-US' } })],
+    });
+    fixture = TestBed.createComponent(TestHost);
+    fixture.componentInstance.categories.set(categories);
+    fixture.componentInstance.data.set(data);
+    fixture.componentInstance.config.set({
+      type: 'bar',
+      unavailableLabel: 'No data',
+    });
+    await fixture.whenStable();
+  });
+
+  const element = () => fixture.nativeElement as HTMLElement;
+  const bars = () =>
+    [...element().querySelectorAll('g[clip-path] rect')].map(rect =>
+      rect.getAttribute('fill')
+    );
+  const mouse = async (type: string, x: number, y = 100) => {
+    const svg = element().querySelector('svg') as SVGElement;
+    svg.getBoundingClientRect = () => new DOMRect(0, 0, 400, 200);
+    svg.dispatchEvent(
+      new MouseEvent(type, { clientX: x, clientY: y, bubbles: true })
+    );
+    await fixture.whenStable();
+  };
+  const tooltip = () => element().querySelector('[role="tooltip"]');
+
+  it('stacks the series and skips null values', () => {
+    const hatch = element().querySelector('pattern')?.id;
+    expect(bars()).toEqual([
+      '#111111',
+      '#111111',
+      `url(#${hatch})`,
+      `url(#${hatch})`,
+    ]);
+  });
+
+  it('labels the categories on the x axis', () => {
+    const labels = [...element().querySelectorAll('text')].map(text =>
+      text.textContent?.trim()
+    );
+    expect(labels).toEqual(expect.arrayContaining(['Jan', 'Feb', 'Apr']));
+  });
+
+  it('shows unavailable categories with a label instead of a bar', () => {
+    expect(element().querySelectorAll('rect.unavailable')).toHaveLength(1);
+    expect(element().querySelector('.unavailable-label')?.textContent).toBe(
+      ' No data '
+    );
+  });
+
+  it('shows the values of all series in the hovered category', async () => {
+    await mouse('mousemove', 150);
+    expect(tooltip()?.textContent).toMatch(/Feb/);
+    expect(tooltip()?.textContent).toMatch(/Actual\s*20/);
+    expect(tooltip()?.textContent).toMatch(/Forecast\s*5/);
+  });
+
+  it('shows the unavailable label in the tooltip', async () => {
+    await mouse('mousemove', 240);
+    expect(tooltip()?.textContent).toMatch(/Mar\s*No data/);
+  });
+
+  it('formats the tooltip values with the formatter', async () => {
+    fixture.componentInstance.formatter.set(
+      (value, series) => `${series.label}: ${value} €`
+    );
+    await mouse('mousemove', 330);
+    expect(tooltip()?.textContent).toMatch(/Forecast: 30 €/);
+    expect(tooltip()?.textContent).not.toMatch(/Actual/);
+  });
+
+  it('emits the clicked category', async () => {
+    await mouse('click', 60);
+    await mouse('click', 240);
+    await mouse('click', 390);
+    expect(fixture.componentInstance.clicked).toEqual([
+      { index: 0, category: categories[0] },
+      { index: 2, category: categories[2] },
+    ]);
+  });
+
+  it('moves through the categories with the keyboard', async () => {
+    const svg = element().querySelector('svg') as SVGElement;
+    const key = async (key: string) => {
+      svg.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+      await fixture.whenStable();
+    };
+    expect(svg.getAttribute('tabindex')).toBe('0');
+
+    await key('ArrowRight');
+    expect(tooltip()?.textContent).toMatch(/Jan/);
+    await key('ArrowRight');
+    await key('Enter');
+    expect(tooltip()?.textContent).toMatch(/Feb/);
+    await key('End');
+    await key('ArrowRight');
+    await key(' ');
+    expect(tooltip()?.textContent).toMatch(/Apr/);
+    expect(fixture.componentInstance.clicked).toEqual([
+      { index: 1, category: categories[1] },
+      { index: 3, category: categories[3] },
+    ]);
+
+    svg.dispatchEvent(new FocusEvent('blur'));
+    await fixture.whenStable();
+    expect(tooltip()).toBeNull();
   });
 });
 
