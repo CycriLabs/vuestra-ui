@@ -1,52 +1,43 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ChartService } from './chart.service';
 
 @Component({
   selector: 'g[eamcChartCrosshair]',
   template: `
-    @if (showCrosshair()) {
+    @if (pointer(); as pointer) {
       <!-- Horizontal line -->
       <svg:line
-        stroke="rgba(80, 80, 80, 0.6)"
+        class="crosshair"
         stroke-dasharray="5,5"
         stroke-width="1"
-        [attr.x1]="0"
-        [attr.x2]="width()"
-        [attr.y1]="mousePosition().y"
-        [attr.y2]="mousePosition().y"
+        [attr.x1]="plot().left"
+        [attr.x2]="plot().right"
+        [attr.y1]="pointer.y"
+        [attr.y2]="pointer.y"
       />
       <!-- Vertical line -->
       <svg:line
-        stroke="rgba(80, 80, 80, 0.6)"
+        class="crosshair"
         stroke-dasharray="5,5"
         stroke-width="1"
-        [attr.x1]="mousePosition().x"
-        [attr.x2]="mousePosition().x"
-        [attr.y1]="0"
-        [attr.y2]="height()"
+        [attr.x1]="pointer.x"
+        [attr.x2]="pointer.x"
+        [attr.y1]="plot().top"
+        [attr.y2]="plot().bottom"
       />
+    }
+  `,
+  styles: `
+    .crosshair {
+      stroke: var(--vx-on-muted, rgba(80, 80, 80, 0.6));
     }
   `,
 })
 export class ChartCrosshairComponent {
   private readonly chartService = inject(ChartService);
 
-  width = this.chartService.width;
-  height = this.chartService.height;
-  mousePosition = this.chartService.mousePosition;
-
-  readonly showCrosshair = signal(false);
-
-  constructor() {
-    effect(() => {
-      if (this.chartService.mouseEnter()) {
-        this.showCrosshair.set(true);
-      }
-    });
-    effect(() => {
-      if (this.chartService.mouseLeave()) {
-        this.showCrosshair.set(false);
-      }
-    });
-  }
+  protected readonly plot = this.chartService.plot;
+  protected readonly pointer = computed(() =>
+    this.chartService.isPointerOverPlot() ? this.chartService.pointer() : null
+  );
 }

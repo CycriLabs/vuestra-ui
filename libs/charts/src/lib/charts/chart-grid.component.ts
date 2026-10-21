@@ -4,31 +4,25 @@ import { ChartService } from './chart.service';
 @Component({
   selector: 'g[eamcChartGrid]',
   template: `
-    <svg:g>
+    <svg:g class="grid" stroke-dasharray="3,3" stroke-width="1">
       <!-- Vertical grid lines -->
       @if (config().enableXGrid) {
-        @for (tick of xAxisTicks(); track tick.id) {
+        @for (tick of xAxisTicks(); track tick.value) {
           <svg:line
-            stroke="#e0e0e0"
-            stroke-dasharray="3,3"
-            stroke-width="1"
             [attr.x1]="tick.x"
             [attr.x2]="tick.x"
-            [attr.y1]="config().padding.top"
-            [attr.y2]="height() - config().padding.bottom"
+            [attr.y1]="plot().top"
+            [attr.y2]="plot().bottom"
           />
         }
       }
 
       <!-- Horizontal grid lines -->
       @if (config().enableYGrid) {
-        @for (tick of yAxisTicks(); track tick.id) {
+        @for (tick of yAxisTicks(); track tick.value) {
           <svg:line
-            stroke="#e0e0e0"
-            stroke-dasharray="3,3"
-            stroke-width="1"
-            [attr.x1]="config().padding.left"
-            [attr.x2]="width() - config().padding.right"
+            [attr.x1]="plot().left"
+            [attr.x2]="plot().right"
             [attr.y1]="tick.y"
             [attr.y2]="tick.y"
           />
@@ -36,13 +30,17 @@ import { ChartService } from './chart.service';
       }
     </svg:g>
   `,
+  styles: `
+    .grid {
+      stroke: var(--vx-border, #e0e0e0);
+    }
+  `,
 })
 export class ChartGridComponent {
   private readonly chartService = inject(ChartService);
 
   protected readonly config = this.chartService.config;
-  protected readonly width = this.chartService.width;
-  protected readonly height = this.chartService.height;
+  protected readonly plot = this.chartService.plot;
   protected readonly xAxisTicks = this.chartService.xAxisTicks;
   protected readonly yAxisTicks = this.chartService.yAxisTicks;
 }
