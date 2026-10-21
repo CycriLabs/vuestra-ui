@@ -11,8 +11,13 @@ export class ApiErrorBase {
   readonly query = input<CreateQueryResult<any>>();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   readonly mutation = input<CreateMutationResult<any, ApiError, any>>();
+  /** An error to show directly, e.g. in presentational components. */
+  readonly apiError = input<ApiError | null>();
 
   protected readonly hasError = computed(() => {
+    if (this.apiError()) {
+      return true;
+    }
     const query = this.query();
     if (query) {
       return query.isError();
@@ -26,6 +31,10 @@ export class ApiErrorBase {
   protected readonly error = computed<ApiError | null>(() => {
     const hasError = this.hasError();
     if (hasError) {
+      const apiError = this.apiError();
+      if (apiError) {
+        return apiError;
+      }
       const query = this.query();
       if (query) {
         return query.error();

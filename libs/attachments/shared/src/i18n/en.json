@@ -1,0 +1,8 @@
+{
+  "add": "Add Attachment",
+  "open": "Open \"{{ name }}\"",
+  "download": "Download \"{{ name }}\"",
+  "remove": "Remove \"{{ name }}\"",
+  "no-attachments": "No Attachments",
+  "no-attachments-description": "There are no attachments yet. Add a file to keep it together with this entry."
+}
