@@ -19,7 +19,7 @@ import {
   ProjectStatusTag,
   ProjectTypeTag,
 } from '@eam-js/projects/ui';
-import { mockAttachmentsAdapter } from '../attachments/mock-attachments-adapter';
+import { ProjectAttachmentsAdapters } from '../attachments/project-attachments-adapters';
 import { ViewProjectStore } from './view-project-store';
 
 @Component({
@@ -139,19 +139,14 @@ import { ViewProjectStore } from './view-project-store';
 export class ProjectDetails {
   private readonly repository = inject(ProjectsRepository);
   private readonly store = inject(ViewProjectStore);
+  private readonly attachmentsAdapters = inject(ProjectAttachmentsAdapters);
 
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly commentsQuery = this.store.commentsQuery;
 
-  // TODO: back by the API (#476), until then the attachments are only kept in memory
   protected readonly attachmentsAdapter = computed(() => {
-    const project = this.projectQuery.data();
-    return project
-      ? mockAttachmentsAdapter(
-          ['attachments', 'PROJECT', project.id],
-          project.creator
-        )
-      : null;
+    const slug = this.projectQuery.data()?.slug;
+    return slug ? this.attachmentsAdapters.project(slug) : null;
   });
 
   readonly updateProjectMutation = injectMutation(() =>
