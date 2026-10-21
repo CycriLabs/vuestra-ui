@@ -305,6 +305,17 @@ export const componentRoutes: DataRoutes = [
     },
   },
   {
+    path: 'skip-links',
+    loadComponent: () =>
+      import('./documentation/components/skip-links-docs').then(
+        m => m.SkipLinksDocs
+      ),
+    title: 'Skip Links',
+    data: {
+      description: 'Keyboard links to bypass repeated page regions.',
+    },
+  },
+  {
     path: 'stat',
     loadComponent: () =>
       import('./documentation/components/stat-docs').then(m => m.StatDocs),
