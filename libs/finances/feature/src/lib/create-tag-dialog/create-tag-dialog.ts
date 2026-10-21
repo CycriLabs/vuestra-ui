@@ -81,7 +81,7 @@ export interface CreateTagDialogData {
         </div>
       </div>
 
-      <div vx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button type="button" variant="outline" vx-button (click)="onCancel()">
           {{ t('dialog.cancel') }}
         </button>

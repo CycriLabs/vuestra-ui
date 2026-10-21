@@ -21,9 +21,9 @@ import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { RadioButton, RadioGroup } from '@eam-js/components/radio-group';
 import {
+  Select,
   SelectLabelDef,
   SelectOptionDef,
-  Select,
 } from '@eam-js/components/select';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -218,6 +218,9 @@ export interface CreateTransactionDialogData {
             {{ t('sec-transaction-dialog.create-more') }}
           </label>
         </div>
+
+        <div class="grow"></div>
+
         <button type="button" variant="outline" vx-button (click)="onCancel()">
           {{ t('dialog.cancel') }}
         </button>

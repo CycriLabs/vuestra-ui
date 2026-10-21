@@ -1,7 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { createPayload, ProcessRequestDto } from '@eam-js/backend/api';
-import { Tag } from '@eam-js/components/tag';
 import { Button } from '@eam-js/components/button';
 import {
   DIALOG_DATA,
@@ -14,6 +13,7 @@ import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
 import { Select } from '@eam-js/components/select';
+import { Tag } from '@eam-js/components/tag';
 import { ApiError } from '@eam-js/core/http';
 import { translateObjectSignal, TranslocoDirective } from '@eam-js/core/i18n';
 import {
@@ -122,7 +122,7 @@ export interface CreateCategoryDialogData {
         </div>
       </div>
 
-      <div vx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button type="button" variant="outline" vx-button (click)="onCancel()">
           {{ t('dialog.cancel') }}
         </button>

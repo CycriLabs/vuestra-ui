@@ -20,7 +20,7 @@ export interface ConfirmationDialogData {
         <p>{{ t(message, params) }}</p>
       </div>
 
-      <div vx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button tabindex="-1" variant="outline" vx-button (click)="cancel()">
           {{ t('confirmationService.cancel') }}
         </button>

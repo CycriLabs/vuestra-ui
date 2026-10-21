@@ -1,4 +1,3 @@
-import { TranslocoDirective } from '@eam-js/core/i18n';
 import { Component, inject, signal } from '@angular/core';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
@@ -8,6 +7,7 @@ import {
   DialogRef,
 } from '@eam-js/components/dialog';
 import { FileUpload } from '@eam-js/components/file-upload';
+import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AccountDto, TransactionDto } from '@eam-js/finances/api';
 import { AccountTransactionsApiService } from '@eam-js/finances/data-access';
 
@@ -26,23 +26,16 @@ export interface AttachReceiptDialogData {
       </div>
 
       <div vx-dialog-content>
-        <div class="py-2"></div>
-
         <vx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
+      </div>
 
-        <div vx-dialog-actions>
-          <button
-            type="button"
-            variant="outline"
-            vx-button
-            (click)="onCancel()"
-          >
-            {{ t('dialog.cancel') }}
-          </button>
-          <button type="submit" vx-button (click)="onAttach()">
-            {{ t('sec-attach-receipt.attach') }}
-          </button>
-        </div>
+      <div align="end" vx-dialog-actions>
+        <button type="button" variant="outline" vx-button (click)="onCancel()">
+          {{ t('dialog.cancel') }}
+        </button>
+        <button type="submit" vx-button (click)="onAttach()">
+          {{ t('sec-attach-receipt.attach') }}
+        </button>
       </div>
     </ng-container>
   `,

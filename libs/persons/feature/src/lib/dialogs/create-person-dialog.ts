@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, Signal, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import {
@@ -93,7 +93,7 @@ export interface CreatePersonDialogData {
         </div>
       </div>
 
-      <div vx-dialog-actions>
+      <div align="end" vx-dialog-actions>
         <button
           tabindex="-1"
           type="button"
@@ -136,7 +136,8 @@ export class CreatePersonDialog {
   protected readonly mode = computed(() => (this.data ? 'UPDATE' : 'CREATE'));
   protected readonly mutation = this.store.createPersonMutation;
   protected readonly error = this.store.createPersonMutation.error;
-  protected readonly loading = this.store.createPersonMutation.isPending;
+  protected readonly loading: Signal<boolean> =
+    this.store.createPersonMutation.isPending;
 
   constructor() {
     if (!this.data || !this.data.entity) {
