@@ -18,6 +18,7 @@ import {
 import { Icon } from '@eam-js/components/icon';
 import { NavMenu, provideNavigation } from '@eam-js/components/navigation';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
+import { SkipLink, SkipLinks } from '@eam-js/components/skip-links';
 import { AuthService } from '@eam-js/core/auth';
 import { WINDOW } from '@eam-js/core/common';
 import { LoggedInUserMenu } from '@eam-js/users/shared';
@@ -44,10 +45,13 @@ const sideBySideWidth = 992;
     LoggedInUserMenu,
     NavMenu,
     SkeletonComponent,
+    SkipLinks,
     AppCommandBarLinks,
   ],
   template: `
-    <nav class="app-toolbar gap-2">
+    <vx-skip-links [links]="skipLinks()" />
+
+    <header class="app-toolbar gap-2" id="app-header" tabindex="-1">
       @if (isAuthenticated()) {
         <button class="h-full w-12 cursor-pointer" (click)="onToggleSidenav()">
           <vx-icon size="s">menu</vx-icon>
@@ -80,7 +84,7 @@ const sideBySideWidth = 992;
       } @placeholder (minimum 1s) {
         <vx-skeleton size="28px" type="circle" />
       }
-    </nav>
+    </header>
 
     <mat-sidenav-container
       class="app-sidenav-container grow"
@@ -91,11 +95,15 @@ const sideBySideWidth = 992;
         [mode]="mode()"
         [opened]="isAuthenticated() && isSidenavOpen()"
       >
-        <vx-nav-menu class="overflow-hidden" />
+        <nav aria-label="Primary" id="app-navigation" tabindex="-1">
+          <vx-nav-menu class="overflow-hidden" />
+        </nav>
       </mat-sidenav>
 
       <mat-sidenav-content>
-        <router-outlet class="root-router-outlet" />
+        <main class="block h-full" id="main-content" tabindex="-1">
+          <router-outlet class="root-router-outlet" />
+        </main>
       </mat-sidenav-content>
     </mat-sidenav-container>
   `,
@@ -114,6 +122,11 @@ const sideBySideWidth = 992;
         left: 0;
         padding: 0 16px 0 0;
         z-index: 10;
+      }
+
+      /* landmarks only receive focus programmatically via the skip links */
+      [tabindex='-1']:focus {
+        outline: none;
       }
 
       .app-sidenav-container mat-sidenav {
@@ -155,6 +168,13 @@ export class AppShell implements OnInit {
   protected readonly mode = computed(() =>
     this.isSideBySide() ? 'side' : 'over'
   );
+  protected readonly skipLinks = computed<SkipLink[]>(() => [
+    { target: 'main-content', label: 'Skip to main content' },
+    ...(this.isAuthenticated() && this.isSidenavOpen()
+      ? [{ target: 'app-navigation', label: 'Skip to navigation' }]
+      : []),
+    { target: 'app-header', label: 'Skip to header' },
+  ]);
 
   ngOnInit() {
     this.resize(this.window.innerWidth);
