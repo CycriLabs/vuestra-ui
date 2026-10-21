@@ -7,7 +7,6 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { SafeUrl } from '@angular/platform-browser';
 import { getDocument, GlobalWorkerOptions, PDFDocumentProxy } from 'pdfjs-dist';
 
 @Component({
@@ -23,7 +22,8 @@ import { getDocument, GlobalWorkerOptions, PDFDocumentProxy } from 'pdfjs-dist';
     <canvas #pdf></canvas>`,
 })
 export class PDFEditor {
-  readonly src = input.required<SafeUrl>();
+  /** URL of the PDF, e.g. an object URL. */
+  readonly src = input.required<string>();
 
   private readonly pdfCanvas =
     viewChild.required<ElementRef<HTMLCanvasElement>>('pdf');
@@ -43,7 +43,8 @@ export class PDFEditor {
   }
 
   private async render() {
-    const loadingTask = getDocument(this.src());
+    // pdf.js expects the URL as parameter object, a plain string is rejected
+    const loadingTask = getDocument({ url: this.src() });
 
     this.pdf = await loadingTask.promise;
 
