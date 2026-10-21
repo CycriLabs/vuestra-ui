@@ -1,6 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { EntityAttachments } from '@eam-js/attachments/shared';
 import { Button } from '@eam-js/components/button';
+import { CardImports } from '@eam-js/components/card';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
@@ -11,6 +13,7 @@ import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UpdateIssueDto } from '@eam-js/projects/api';
 import { truthy } from '@eam-js/utilities/rxjs';
+import { mockAttachmentsAdapter } from '../attachments/mock-attachments-adapter';
 import {
   CreateTimeLogDialog,
   CreateTimeLogDialogData,
@@ -33,6 +36,8 @@ import { ViewIssueStore } from './view-issue-store';
     TranslocoDirective,
     ApiErrorBox,
     Button,
+    CardImports,
+    EntityAttachments,
     HeadingActionsPortalComponent,
     Icon,
     SkeletonDirective,
@@ -133,6 +138,17 @@ import { ViewIssueStore } from './view-issue-store';
               [logged]="timeLogsSummaryQuery.data()?.data ?? []"
               (addTimeLog)="onAddTimeLog()"
             />
+
+            @if (attachmentsAdapter(); as adapter) {
+              <vx-card>
+                <vx-card-header>
+                  <vx-card-title>{{ t('attachments') }}</vx-card-title>
+                </vx-card-header>
+                <vx-card-content>
+                  <entity-attachments [adapter]="adapter" />
+                </vx-card-content>
+              </vx-card>
+            }
           </div>
         </div>
       }
@@ -152,6 +168,17 @@ export class ViewIssue {
   protected readonly issueParentQuery = this.store.issueParentQuery;
   protected readonly timeLogsSummaryQuery = this.store.timeLogsSummaryQuery;
   protected readonly workflowQuery = this.store.workflowQuery;
+
+  // TODO: back by the API, until then the attachments are only kept in memory
+  protected readonly attachmentsAdapter = computed(() => {
+    const issue = this.issueQuery.data();
+    return issue
+      ? mockAttachmentsAdapter(
+          ['attachments', 'ISSUE', issue.id],
+          issue.creator
+        )
+      : null;
+  });
 
   onUpdateAssignee(id: string) {
     this.store.updateIssueMutation.mutate({ payload: { assignee: id } });

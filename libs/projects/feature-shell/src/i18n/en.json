@@ -232,6 +232,7 @@
     "type": "Type",
     "state": "State",
     "title": "Title",
+    "attachments": "Attachments",
     "timeLogs": "Time Logs",
     "estimated": "Estimated",
     "logged": "Logged",
