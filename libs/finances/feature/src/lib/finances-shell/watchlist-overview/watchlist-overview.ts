@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
+import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
@@ -13,10 +14,13 @@ import {
   RowDetailDef,
   TableColumn,
 } from '@eam-js/components/table';
-import { Tag } from '@eam-js/components/tag';
+import { Tag, TagVariant } from '@eam-js/components/tag';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TranslocoCurrencyPipe, TranslocoDatePipe } from '@eam-js/core/l10n';
-import { WatchlistEntryDto } from '@eam-js/finances/api';
+import {
+  SecurityPriceSyncStatus,
+  WatchlistEntryDto,
+} from '@eam-js/finances/api';
 import { SecurityKeyFigures } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import {
@@ -29,10 +33,18 @@ import { WatchlistStore } from './watchlist.store';
 
 const I18N = 'finances.sec-watchlist';
 
+const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
+  RUNNING: 'info',
+  SUCCEEDED: 'success',
+  COMPLETED_WITH_ERRORS: 'warning',
+  FAILED: 'error',
+};
+
 /**
  * Securities the user watches with their latest prices; a row expands to the
- * key figures and the last sync error of the security. Shows mock data until
- * the watchlist is attached to the API (CycriLabs/eam-js#468).
+ * key figures and the last sync error of the security. A started price
+ * synchronization is followed until it finished; its result is shown as a
+ * toast and the entries are reloaded.
  */
 @Component({
   selector: 'watchlist-overview',
@@ -62,7 +74,7 @@ const I18N = 'finances.sec-watchlist';
         <button
           vx-button
           [disabled]="!canSynchronize()"
-          [loading]="store.syncMutation.isPending()"
+          [loading]="synchronizing()"
           (click)="onSynchronize()"
         >
           <vx-icon>sync</vx-icon> {{ t('sync-action') }}
@@ -76,19 +88,17 @@ const I18N = 'finances.sec-watchlist';
             class="flex grow flex-wrap items-center gap-2"
             id="watchlist-sync-state"
           >
-            @if (store.syncMutation.isPending()) {
-              <vx-tag variant="info">
-                <vx-icon class="animate-spin" size="s"
-                  >progress_activity</vx-icon
-                >
-                {{ t('sync-statuses.running') }}
-              </vx-tag>
-            } @else if (store.syncMutation.isError()) {
-              <vx-tag variant="error">{{ t('sync-statuses.failed') }}</vx-tag>
-            } @else if (store.syncMutation.isSuccess()) {
-              <vx-tag variant="success">
-                {{ t('sync-statuses.succeeded') }}
-              </vx-tag>
+            @if (store.sync.data(); as run) {
+              @if (run.status !== 'RUNNING' || store.syncRunning()) {
+                <vx-tag [variant]="syncStatusVariants[run.status]">
+                  @if (run.status === 'RUNNING') {
+                    <vx-icon class="animate-spin" size="s"
+                      >progress_activity</vx-icon
+                    >
+                  }
+                  {{ t('sync-statuses.' + run.status) }}
+                </vx-tag>
+              }
             }
             <span class="vx-text-muted-xs">
               @if (store.lastSuccessfulSyncAt(); as syncedAt) {
@@ -106,14 +116,6 @@ const I18N = 'finances.sec-watchlist';
             </span>
           </div>
         </vx-card-header>
-
-        @if (store.syncMutation.error(); as error) {
-          <vx-card-content>
-            <vx-notification-box type="error">
-              {{ t('errors.sync', { error: error.message }) }}
-            </vx-notification-box>
-          </vx-card-content>
-        }
 
         @if (store.watchlist.error(); as error) {
           <vx-card-content>
@@ -251,11 +253,13 @@ const I18N = 'finances.sec-watchlist';
 })
 export class WatchlistOverview {
   private readonly dialogService = inject(Dialog);
+  private readonly confirmationService = inject(ConfirmationService);
   protected readonly store = inject(WatchlistStore);
 
   protected readonly I18N = I18N;
   protected readonly priceState = priceState;
   protected readonly parseDate = parseRateDate;
+  protected readonly syncStatusVariants = SYNC_STATUS_VARIANTS;
 
   protected readonly columns: TableColumn<WatchlistEntryDto>[] = [
     {
@@ -303,9 +307,13 @@ export class WatchlistOverview {
     },
   ];
 
+  protected readonly synchronizing = computed(
+    () => this.store.syncMutation.isPending() || this.store.syncRunning()
+  );
+
   protected readonly canSynchronize = computed(
     () =>
-      !this.store.syncMutation.isPending() &&
+      !this.synchronizing() &&
       this.store.watchlist.isSuccess() &&
       this.store.entries().length > 0
   );
@@ -338,6 +346,13 @@ export class WatchlistOverview {
   }
 
   onRemove(entry: WatchlistEntryDto) {
-    this.store.removeMutation.mutate(entry);
+    this.confirmationService
+      .open({
+        title: `${I18N}.remove-title`,
+        message: `${I18N}.remove-message`,
+        params: { name: entry.security.name, ticker: entry.security.ticker },
+      })
+      .pipe(truthy())
+      .subscribe(() => this.store.removeMutation.mutate(entry));
   }
 }

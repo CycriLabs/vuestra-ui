@@ -34,7 +34,7 @@ describe('WatchlistApiService', () => {
           lastSyncError: null,
         },
       ],
-      count: 1,
+      meta: { count: 1, filterCount: 1, totalCount: 1 },
       lastSuccessfulSyncAt: '2026-10-17T05:00:00Z',
     };
 
