@@ -30,6 +30,7 @@
       "@eam-js/attachments/data-access": [
         "./libs/attachments/data-access/src/index.ts"
       ],
+      "@eam-js/attachments/shared": ["./libs/attachments/shared/src/index.ts"],
       "@eam-js/backend/api": ["./libs/backend/api/src/index.ts"],
       "@eam-js/blog/api": ["./libs/blog/api/src/index.ts"],
       "@eam-js/blog/data-access": ["./libs/blog/data-access/src/index.ts"],

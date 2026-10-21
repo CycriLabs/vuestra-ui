@@ -1,0 +1,8 @@
+{
+  "add": "Anhang hinzufügen",
+  "open": "\"{{ name }}\" öffnen",
+  "download": "\"{{ name }}\" herunterladen",
+  "remove": "\"{{ name }}\" entfernen",
+  "no-attachments": "Keine Anhänge",
+  "no-attachments-description": "Es sind noch keine Anhänge vorhanden. Fügen Sie eine Datei hinzu, um sie zusammen mit diesem Eintrag abzulegen."
+}

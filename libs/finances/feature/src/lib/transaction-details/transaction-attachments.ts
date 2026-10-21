@@ -9,6 +9,7 @@ import {
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { AttachmentDto } from '@eam-js/attachments/api';
 import { AttachmentsApiService } from '@eam-js/attachments/data-access';
+import { fileIcon, fileSize } from '@eam-js/attachments/shared';
 import { Button } from '@eam-js/components/button';
 import { Dialog } from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
@@ -24,23 +25,6 @@ import {
 } from '../attach-receipt-dialog';
 
 const BUSINESS_TYPE = 'ACCOUNT_TRANSACTION';
-
-function fileIcon(fileType: string): string {
-  if (fileType.startsWith('image/')) {
-    return 'image';
-  }
-  return fileType === 'application/pdf' ? 'picture_as_pdf' : 'attach_file';
-}
-
-function fileSize(bytes: number): string {
-  if (bytes < 1024) {
-    return `${bytes} B`;
-  }
-  const kilobytes = bytes / 1024;
-  return kilobytes < 1024
-    ? `${Math.round(kilobytes)} KB`
-    : `${(kilobytes / 1024).toFixed(1)} MB`;
-}
 
 /**
  * Attachments of a transaction, e.g. receipts. Images are previewed inline,
