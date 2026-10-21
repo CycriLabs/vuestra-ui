@@ -679,6 +679,8 @@
     "status": "Status",
     "actions": "Aktionen",
     "no-price": "Kein Kurs",
+    "no-key-figures": "Noch keine Kennzahlen verfügbar",
+    "last-sync-error": "Die letzte Synchronisierung ist fehlgeschlagen: {{error}}",
     "price-states": {
       "stale": "Veraltet",
       "unavailable": "Kein Kurs verfügbar"

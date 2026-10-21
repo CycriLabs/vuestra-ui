@@ -7,11 +7,17 @@ import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
-import { CellDef, DataTable, TableColumn } from '@eam-js/components/table';
+import {
+  CellDef,
+  DataTable,
+  RowDetailDef,
+  TableColumn,
+} from '@eam-js/components/table';
 import { Tag } from '@eam-js/components/tag';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TranslocoCurrencyPipe, TranslocoDatePipe } from '@eam-js/core/l10n';
 import { WatchlistEntryDto } from '@eam-js/finances/api';
+import { SecurityKeyFigures } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import {
   AddToWatchlistDialog,
@@ -24,7 +30,8 @@ import { WatchlistStore } from './watchlist.store';
 const I18N = 'finances.sec-watchlist';
 
 /**
- * Securities the user watches with their latest prices. Shows mock data until
+ * Securities the user watches with their latest prices; a row expands to the
+ * key figures and the last sync error of the security. Shows mock data until
  * the watchlist is attached to the API (CycriLabs/eam-js#468).
  */
 @Component({
@@ -39,6 +46,8 @@ const I18N = 'finances.sec-watchlist';
     Icon,
     LoadingButtonDirective,
     NotificationBox,
+    RowDetailDef,
+    SecurityKeyFigures,
     Tag,
     TranslocoCurrencyPipe,
     TranslocoDatePipe,
@@ -215,6 +224,23 @@ const I18N = 'finances.sec-watchlist';
               >
                 <vx-icon>delete</vx-icon>
               </button>
+            </ng-template>
+
+            <ng-template let-entry vxRowDetailDef>
+              <div class="flex flex-col gap-3 py-2">
+                @if (entry.keyFigures; as keyFigures) {
+                  <security-key-figures [fundamentals]="keyFigures" />
+                } @else {
+                  <span class="vx-text-muted-xs">
+                    {{ t('no-key-figures') }}
+                  </span>
+                }
+                @if (entry.lastSyncError; as error) {
+                  <vx-notification-box type="error">
+                    {{ t('last-sync-error', { error }) }}
+                  </vx-notification-box>
+                }
+              </div>
             </ng-template>
           </vx-data-table>
         }

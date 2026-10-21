@@ -56,7 +56,8 @@
   },
   "table": {
     "empty": "No data",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "expand": "Show details"
   },
   "ink": {
     "select": "Select & type",

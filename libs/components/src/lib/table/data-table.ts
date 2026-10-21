@@ -3,12 +3,14 @@ import {
   booleanAttribute,
   Component,
   computed,
+  contentChild,
   contentChildren,
   input,
   linkedSignal,
   model,
   numberAttribute,
   output,
+  signal,
   TemplateRef,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -26,11 +28,18 @@ import {
   TableSort,
   TableState,
 } from './column';
+import { RowDetailDef } from './row-detail-def';
 import { SelectionModel } from './selection-model';
 import { VX_TABLE } from './table';
 
 /** Id of the implicit selection checkbox column. */
 const SELECT_COLUMN = '__select';
+/** Id of the implicit expand toggle column. */
+const EXPAND_COLUMN = '__expand';
+/** Id of the column spanning the details of an expanded row. */
+const DETAIL_COLUMN = '__detail';
+
+let nextId = 0;
 
 /**
  * Column-driven table on top of `@angular/cdk/table`.
@@ -38,6 +47,9 @@ const SELECT_COLUMN = '__select';
  * Client-side by default: it sorts and pages `data` itself. Pass `totalItems`
  * to switch to server-side mode — the table then renders `data` untouched and
  * reports every sort/page change through `stateChange`.
+ *
+ * Rows become expandable when a `<ng-template vxRowDetailDef>` is given; it
+ * renders the details below an expanded row.
  */
 @Component({
   selector: 'vx-data-table',
@@ -56,7 +68,51 @@ const SELECT_COLUMN = '__select';
       [class.opacity-60]="loading()"
       [class.pointer-events-none]="loading()"
     >
-      <table cdk-table [dataSource]="rows()" [trackBy]="trackRow">
+      <table
+        cdk-table
+        [dataSource]="rows()"
+        [multiTemplateDataRows]="expandable()"
+        [trackBy]="trackRow"
+      >
+        @if (expandable()) {
+          <ng-container [cdkColumnDef]="expandColumn">
+            <th *cdkHeaderCellDef cdk-header-cell class="w-10"></th>
+            <td *cdkCellDef="let row" cdk-cell class="w-10">
+              <button
+                class="text-on-muted hover:text-on-surface -mx-1 inline-flex cursor-pointer items-center rounded p-1"
+                type="button"
+                [attr.aria-controls]="detailId(row)"
+                [attr.aria-expanded]="isExpanded(row)"
+                [attr.aria-label]="'table.expand' | transloco"
+                (click)="onToggleExpanded(row); $event.stopPropagation()"
+              >
+                <vx-icon size="s">
+                  {{ isExpanded(row) ? 'expand_more' : 'chevron_right' }}
+                </vx-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <ng-container [cdkColumnDef]="detailColumn">
+            <td
+              *cdkCellDef="let row"
+              cdk-cell
+              class="bg-muted/30"
+              [attr.colspan]="displayedColumns().length"
+              [attr.id]="detailId(row)"
+            >
+              @if (isExpanded(row)) {
+                <ng-container
+                  *ngTemplateOutlet="
+                    rowDetail()!.templateRef;
+                    context: { $implicit: row, row: row }
+                  "
+                />
+              }
+            </td>
+          </ng-container>
+        }
+
         @if (selectable()) {
           <ng-container [cdkColumnDef]="selectColumn">
             <th *cdkHeaderCellDef cdk-header-cell class="w-10">
@@ -147,6 +203,15 @@ const SELECT_COLUMN = '__select';
           [attr.data-selected]="isSelected(row)"
           (click)="rowClick.emit(row)"
         ></tr>
+        @if (expandable()) {
+          <!-- rendered for every row, so toggling needs no re-render of the table -->
+          <tr
+            *cdkRowDef="let row; columns: detailColumns"
+            cdk-row
+            class="hover:bg-transparent"
+            [hidden]="!isExpanded(row)"
+          ></tr>
+        }
 
         <tr *cdkNoDataRow>
           <td
@@ -209,8 +274,19 @@ export class DataTable<T> {
   readonly rowClick = output<T>();
 
   protected readonly selectColumn = SELECT_COLUMN;
+  protected readonly expandColumn = EXPAND_COLUMN;
+  protected readonly detailColumn = DETAIL_COLUMN;
+  protected readonly detailColumns = [DETAIL_COLUMN];
+  private readonly detailIdPrefix = `vx-data-table-${nextId++}-detail`;
 
   private readonly cellDefs = contentChildren(CellDef, { descendants: true });
+  protected readonly rowDetail = contentChild(RowDetailDef, {
+    descendants: true,
+  });
+
+  protected readonly expandable = computed(() => !!this.rowDetail());
+  /** Ids (see {@link rowId}) of the expanded rows. */
+  private readonly expanded = signal<ReadonlySet<unknown>>(new Set());
 
   private readonly serverSide = computed(() => this.totalItems() !== undefined);
 
@@ -244,7 +320,11 @@ export class DataTable<T> {
   protected readonly displayedColumns = computed(() => {
     const ids = this.columns().map(column => column.id);
 
-    return this.selectable() ? [SELECT_COLUMN, ...ids] : ids;
+    return [
+      ...(this.selectable() ? [SELECT_COLUMN] : []),
+      ...(this.expandable() ? [EXPAND_COLUMN] : []),
+      ...ids,
+    ];
   });
 
   protected readonly showPaginator = computed(
@@ -314,6 +394,28 @@ export class DataTable<T> {
     return this.currentSort()?.direction === 'desc'
       ? 'descending'
       : 'ascending';
+  }
+
+  protected isExpanded(row: T): boolean {
+    return this.expanded().has(this.selection().idOf(row));
+  }
+
+  protected detailId(row: T): string {
+    return `${this.detailIdPrefix}-${this.rows().indexOf(row)}`;
+  }
+
+  protected onToggleExpanded(row: T): void {
+    const id = this.selection().idOf(row);
+
+    this.expanded.update(ids => {
+      const next = new Set(ids);
+
+      if (!next.delete(id)) {
+        next.add(id);
+      }
+
+      return next;
+    });
   }
 
   protected isSelected(row: T): boolean {
