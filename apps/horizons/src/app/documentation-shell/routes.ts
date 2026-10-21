@@ -388,6 +388,15 @@ export const componentRoutes: DataRoutes = [
 
 export const chartRoutes: DataRoutes = [
   {
+    path: 'bar-chart',
+    loadComponent: () =>
+      import('./documentation/charts/bar-chart-docs').then(m => m.BarChartDocs),
+    title: 'Bar Chart',
+    data: {
+      description: 'Compare stacked values per category in a bar chart.',
+    },
+  },
+  {
     path: 'donut-chart',
     loadComponent: () =>
       import('./documentation/charts/donut-chart-docs').then(
