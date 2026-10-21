@@ -16,5 +16,16 @@
     "no-preview": "Für diesen Dateityp gibt es keine Vorschau.",
     "download": "Herunterladen",
     "close": "Schließen"
+  },
+  "remove-dialog": {
+    "title": "Anhang entfernen",
+    "message": "Möchten Sie den Anhang \"{{ name }}\" wirklich entfernen?"
+  },
+  "notify": {
+    "uploaded": "Die Anhänge wurden hochgeladen.",
+    "upload-failed": "Das Hochladen der Anhänge ist fehlgeschlagen",
+    "removed": "Der Anhang wurde entfernt.",
+    "remove-failed": "Das Entfernen des Anhangs ist fehlgeschlagen",
+    "download-failed": "Das Herunterladen des Anhangs ist fehlgeschlagen"
   }
 }

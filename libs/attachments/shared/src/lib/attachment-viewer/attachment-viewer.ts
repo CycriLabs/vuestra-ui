@@ -5,9 +5,9 @@ import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { PDFEditor } from '@eam-js/components/pdf-editor';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { ApiError } from '@eam-js/core/http';
 import { provideI18nFeatureScope, TranslocoDirective } from '@eam-js/core/i18n';
 import { map, Observable } from 'rxjs';
+import { toApiError } from '../api-error';
 import { fileIcon } from '../attachment-file';
 
 /** An attachment as shown by {@link AttachmentViewer}. */
@@ -98,13 +98,7 @@ export class AttachmentViewer {
         .pipe(map(blob => URL.createObjectURL(blob))),
   });
 
-  protected readonly error = computed(() => {
-    const error = this.url.error();
-    if (!error || error instanceof ApiError) {
-      return error ?? null;
-    }
-    return new ApiError(error.message, 0);
-  });
+  protected readonly error = computed(() => toApiError(this.url.error()));
 
   protected readonly kind = computed(() => {
     const mimeType = this.attachment().mimeType;
