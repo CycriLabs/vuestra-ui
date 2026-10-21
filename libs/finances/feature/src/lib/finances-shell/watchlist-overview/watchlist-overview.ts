@@ -89,14 +89,16 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
             id="watchlist-sync-state"
           >
             @if (store.sync.data(); as run) {
-              <vx-tag [variant]="syncStatusVariants[run.status]">
-                @if (store.syncRunning()) {
-                  <vx-icon class="animate-spin" size="s"
-                    >progress_activity</vx-icon
-                  >
-                }
-                {{ t('sync-statuses.' + run.status) }}
-              </vx-tag>
+              @if (run.status !== 'RUNNING' || store.syncRunning()) {
+                <vx-tag [variant]="syncStatusVariants[run.status]">
+                  @if (run.status === 'RUNNING') {
+                    <vx-icon class="animate-spin" size="s"
+                      >progress_activity</vx-icon
+                    >
+                  }
+                  {{ t('sync-statuses.' + run.status) }}
+                </vx-tag>
+              }
             }
             <span class="vx-text-muted-xs">
               @if (store.lastSuccessfulSyncAt(); as syncedAt) {

@@ -530,6 +530,7 @@ describe('WatchlistOverview', () => {
     expect(element.querySelector('#watchlist-sync-state .animate-spin')).toBe(
       null
     );
+    expect(text()).not.toContain('Synchronizing prices…');
 
     await new Promise(resolve =>
       setTimeout(resolve, PRICE_SYNC_RUNNING_INTERVAL * 1.5)
