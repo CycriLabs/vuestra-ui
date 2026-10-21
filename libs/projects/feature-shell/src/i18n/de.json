@@ -46,6 +46,11 @@
       "errorTitle": "Anhang nicht gelöscht"
     }
   },
+  "attachmentErrors": {
+    "projectNotFound": "Das Projekt existiert nicht mehr.",
+    "attachmentNotFound": "Der Anhang existiert nicht mehr.",
+    "tooLarge": "Die Datei ist größer als die maximale Upload-Größe."
+  },
   "createProjectDialog": {
     "dialogTitle": "Neues Projekt erstellen",
     "title": "Titel",
