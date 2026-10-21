@@ -48,6 +48,7 @@
   },
   "attachmentErrors": {
     "projectNotFound": "The project does not exist anymore.",
+    "issueNotFound": "The issue does not exist anymore.",
     "attachmentNotFound": "The attachment does not exist anymore.",
     "tooLarge": "The file is larger than the maximum upload size."
   },

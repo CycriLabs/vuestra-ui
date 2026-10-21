@@ -9,7 +9,11 @@ import {
 import { catchError, map, MonoTypeOperatorFunction, throwError } from 'rxjs';
 
 /** Translation keys of the errors explained to the user. */
-type AttachmentError = 'projectNotFound' | 'attachmentNotFound' | 'tooLarge';
+type AttachmentError =
+  | 'projectNotFound'
+  | 'issueNotFound'
+  | 'attachmentNotFound'
+  | 'tooLarge';
 
 /** Creates the {@link AttachmentsAdapter}s of projects and issues. */
 @Service()
@@ -37,6 +41,30 @@ export class ProjectAttachmentsAdapters {
       remove: attachment =>
         this.service
           .remove(projectSlug, attachment.id)
+          .pipe(this.explain('attachmentNotFound')),
+    };
+  }
+
+  /** The attachments of an issue of the project. */
+  issue(projectSlug: string, businessId: string): AttachmentsAdapter {
+    return {
+      queryKey: PROJECT_ATTACHMENTS_KEYS.issue(projectSlug, businessId),
+      list: () =>
+        this.service.listForIssue(projectSlug, businessId).pipe(
+          map(attachments => attachments.data),
+          this.explain('issueNotFound')
+        ),
+      upload: (file, displayName) =>
+        this.service
+          .uploadForIssue(projectSlug, businessId, file, displayName)
+          .pipe(this.explain('issueNotFound')),
+      download: attachment =>
+        this.service
+          .downloadForIssue(projectSlug, businessId, attachment.id)
+          .pipe(this.explain('attachmentNotFound')),
+      remove: attachment =>
+        this.service
+          .removeForIssue(projectSlug, businessId, attachment.id)
           .pipe(this.explain('attachmentNotFound')),
     };
   }
