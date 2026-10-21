@@ -8,8 +8,11 @@ import { provideRouter } from '@angular/router';
 import { BoardCell, BoardMove } from '@eam-js/components/board';
 import { Dialog } from '@eam-js/components/dialog';
 import { ToastService } from '@eam-js/components/toast';
-import { QueryClient } from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
+import {
+  expectRequest,
+  provideHttpTesting,
+  settleQueries,
+} from '@eam-js/core/http/testing';
 import { I18N_SCOPE, TranslocoTestingModule } from '@eam-js/core/i18n';
 import {
   IssueDto,
@@ -180,10 +183,7 @@ describe('ProjectBoards', () => {
 
   /** Waits for TanStack Query to process all responses and re-renders. */
   async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => {
-      expect(queryClient.isFetching() + queryClient.isMutating()).toBe(0);
-    });
+    await settleQueries();
     await fixture.whenStable();
   }
 
@@ -192,9 +192,7 @@ describe('ProjectBoards', () => {
     url: string,
     body: Parameters<TestRequest['flush']>[0]
   ) {
-    const request = await vi.waitFor(() =>
-      httpController.expectOne({ method, url })
-    );
+    const request = await expectRequest({ method, url });
     request.flush(body);
     return request;
   }
@@ -379,12 +377,10 @@ describe('ProjectBoards', () => {
       const revert = vi.fn();
       component().onMoved(move('EAM-1', 'doing', revert));
 
-      const request = await vi.waitFor(() =>
-        httpController.expectOne({
-          method: 'POST',
-          url: `${API}/command/projects/eam/issues/EAM-1`,
-        })
-      );
+      const request = await expectRequest({
+        method: 'POST',
+        url: `${API}/command/projects/eam/issues/EAM-1`,
+      });
       request.flush(
         { message: 'Invalid state transition' },
         { status: 400, statusText: 'Bad Request' }
@@ -528,12 +524,10 @@ describe('ProjectBoards', () => {
 
       const saved = data.save(data.board as KanbanBoardSettings);
       const result = expect(saved).rejects.toMatchObject({ status: 400 });
-      const request = await vi.waitFor(() =>
-        httpController.expectOne({
-          method: 'POST',
-          url: `${BOARDS_COMMAND_URL}/board-1`,
-        })
-      );
+      const request = await expectRequest({
+        method: 'POST',
+        url: `${BOARDS_COMMAND_URL}/board-1`,
+      });
       request.flush(
         { message: 'Invalid swimlane filter' },
         { status: 400, statusText: 'Bad Request' }
@@ -569,9 +563,7 @@ describe('ProjectBoards', () => {
     await flushBoards();
     await flush('GET', WORKFLOW_URL, WORKFLOW);
     await flush('GET', ASSIGNEES_URL, { data: [], meta: {} });
-    const request = await vi.waitFor(() =>
-      httpController.expectOne(issuesUrl('board-1'))
-    );
+    const request = await expectRequest(issuesUrl('board-1'));
     request.flush(
       { message: 'Invalid swimlane filter' },
       { status: 400, statusText: 'Bad Request' }

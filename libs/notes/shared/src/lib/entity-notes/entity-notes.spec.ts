@@ -1,8 +1,11 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { QueryClient } from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
+import {
+  expectRequest,
+  provideHttpTesting,
+  settleQueries,
+} from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
 import { NoteDto } from '@eam-js/notes/api';
@@ -62,19 +65,14 @@ describe('EntityNotes', () => {
   });
 
   async function flushNotes(notes: NoteDto[]) {
-    const request = await vi.waitFor(() =>
-      httpController.expectOne({ method: 'GET', url: QUERY_URL })
-    );
+    const request = await expectRequest({ method: 'GET', url: QUERY_URL });
     request.flush({ data: notes, meta: {} });
     await settle();
   }
 
   /** Waits for TanStack Query to process all responses and re-renders. */
   async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => {
-      expect(queryClient.isFetching() + queryClient.isMutating()).toBe(0);
-    });
+    await settleQueries();
     await fixture.whenStable();
   }
 
@@ -109,9 +107,7 @@ describe('EntityNotes', () => {
       new Event('submit', { cancelable: true })
     );
 
-    const request = await vi.waitFor(() =>
-      httpController.expectOne({ method: 'POST', url: COMMAND_URL })
-    );
+    const request = await expectRequest({ method: 'POST', url: COMMAND_URL });
     expect(request.request.body).toEqual({
       data: {
         businessModule: 'ACCOUNTING',
@@ -142,9 +138,10 @@ describe('EntityNotes', () => {
       expect.objectContaining({ params: { name: 'Note 1' } })
     );
 
-    const request = await vi.waitFor(() =>
-      httpController.expectOne({ method: 'DELETE', url: `${COMMAND_URL}/1` })
-    );
+    const request = await expectRequest({
+      method: 'DELETE',
+      url: `${COMMAND_URL}/1`,
+    });
     request.flush(null);
 
     await flushNotes([]);

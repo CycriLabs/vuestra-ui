@@ -7,8 +7,11 @@ import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import { ToastService } from '@eam-js/components/toast';
-import { QueryClient } from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
+import {
+  expectRequest,
+  provideHttpTesting,
+  settleQueries,
+} from '@eam-js/core/http/testing';
 import { enUS } from '@eam-js/core/time';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
@@ -80,10 +83,7 @@ describe('ExchangeRatesManagement', () => {
     ) as HTMLButtonElement;
 
   async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => {
-      expect(queryClient.isFetching() + queryClient.isMutating()).toBe(0);
-    });
+    await settleQueries();
     await fixture.whenStable();
   }
 
@@ -92,7 +92,7 @@ describe('ExchangeRatesManagement', () => {
     body: Parameters<TestRequest['flush']>[0],
     options?: Parameters<TestRequest['flush']>[1]
   ) {
-    const request = await vi.waitFor(() => httpController.expectOne(url));
+    const request = await expectRequest(url);
     request.flush(body, options);
     return request;
   }
