@@ -83,7 +83,7 @@ let nextId = 0;
                 type="button"
                 [attr.aria-controls]="detailId(row)"
                 [attr.aria-expanded]="isExpanded(row)"
-                [attr.aria-label]="expandLabel() | transloco"
+                [attr.aria-label]="'table.expand' | transloco"
                 (click)="onToggleExpanded(row); $event.stopPropagation()"
               >
                 <vx-icon size="s">
@@ -268,8 +268,6 @@ export class DataTable<T> {
 
   readonly emptyLabel = input('table.empty');
   readonly loadingLabel = input('table.loading');
-  /** Label of the button that expands or collapses a row. */
-  readonly expandLabel = input('table.expand');
 
   readonly selected = model<readonly T[]>([]);
   readonly stateChange = output<TableState>();
