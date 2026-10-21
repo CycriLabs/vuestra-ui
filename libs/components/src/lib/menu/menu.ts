@@ -136,6 +136,7 @@ export class UIMenu {
 @Directive({
   selector: '[vxMenuTrigger]',
   host: {
+    role: 'button',
     // Disabled triggers stay focusable, so they only get `aria-disabled`.
     class: 'aria-disabled:pointer-events-none aria-disabled:opacity-50',
   },

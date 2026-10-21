@@ -72,7 +72,7 @@
 /* Helper to include color palettes for custom themes */
 html {
   --azure-blue-primary: var(--color-sky-700);
-  --azure-blue-secondary: var(--color-blue-200);
+  --azure-blue-secondary: var(--color-blue-100);
   --azure-blue-on-secondary: var(--color-blue-700);
   --cyan-orange-primary: var(--color-cyan-700);
   --cyan-orange-secondary: var(--color-orange-200);
