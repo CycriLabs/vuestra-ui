@@ -15,7 +15,7 @@ interface DonutChartOptions {
     <demo-container>
       <demo-title>Donut Chart</demo-title>
       <demo-description>
-        The <code>vx-chart</code> allows to display a donut chart.
+        The <code>vc-chart</code> displays a donut chart.
       </demo-description>
 
       <demo-section
@@ -23,7 +23,7 @@ interface DonutChartOptions {
         title="Basic Usage"
         (widthChanged)="chartWidth.set($event - 42)"
       >
-        <eamc-chart
+        <vc-chart
           [config]="chartConfig()"
           [data]="chartData()"
           [height]="chartHeight()"
@@ -62,6 +62,7 @@ export class DonutChartDocs {
   protected readonly chartHeight = signal<number>(300);
   protected readonly chartConfig = computed<ChartConfig>(() => ({
     type: 'donut',
+    centerLabel: 'Total',
     enableBackground: this.optionsModel().background,
     backgroundColor: this.optionsModel().backgroundColor,
     enableCrosshair: false,

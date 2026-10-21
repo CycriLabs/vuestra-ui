@@ -2,7 +2,8 @@ import { Component, computed, inject } from '@angular/core';
 import { ChartService } from './chart.service';
 
 @Component({
-  selector: 'g[eamcChartZoom]',
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'g[vcChartZoom]',
   template: ` <!-- Selection Rectangle -->
     @if (selectionRect(); as rect) {
       <svg:rect

@@ -98,7 +98,7 @@ import { AccountDetailsStore } from './account-details.store';
       <vx-card class="mb-3">
         <vx-card-content class="flex flex-col">
           @if (data.hasValue()) {
-            <eamc-chart
+            <vc-chart
               vxResizeObserver
               [config]="chartConfig()"
               [data]="chartData()"
@@ -204,6 +204,7 @@ export class AccountDetails {
   readonly chartConfig = signal<ChartConfig>({
     type: 'line',
     xAxisFormat: { month: 'short', day: 'numeric' },
+    tooltipFormat: { dateStyle: 'medium' },
     padding: { top: 20, right: 20, bottom: 20, left: 80 },
   });
 

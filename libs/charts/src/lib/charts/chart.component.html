@@ -29,11 +29,11 @@
 
   <!-- Grid lines -->
   @if (config().enableXGrid || config().enableYGrid) {
-    <g eamcChartGrid />
+    <g vcChartGrid />
   }
 
   @if (config().enableCrosshair) {
-    <g eamcChartCrosshair />
+    <g vcChartCrosshair />
   }
 
   <!-- Axes -->
@@ -116,7 +116,7 @@
       }
 
       <!-- Highlighted Points -->
-      <g eamcChartDataPointHighlight />
+      <g vcChartDataPointHighlight />
     </g>
   }
 
@@ -160,8 +160,8 @@
 
   <!-- Selection Rectangle Zoom -->
   @if (config().enableZoom) {
-    <g eamcChartZoom />
+    <g vcChartZoom />
   }
 </svg>
 
-<eamc-chart-tooltip />
+<vc-chart-tooltip />

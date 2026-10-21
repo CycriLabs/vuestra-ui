@@ -9,7 +9,7 @@ import { ChartComponent } from './chart.component';
 @Component({
   imports: [ChartComponent],
   template: `
-    <eamc-chart
+    <vc-chart
       [config]="config()"
       [data]="data()"
       [height]="200"

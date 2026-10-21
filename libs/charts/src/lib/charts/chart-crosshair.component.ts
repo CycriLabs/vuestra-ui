@@ -2,7 +2,8 @@ import { Component, computed, inject } from '@angular/core';
 import { ChartService } from './chart.service';
 
 @Component({
-  selector: 'g[eamcChartCrosshair]',
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'g[vcChartCrosshair]',
   template: `
     @if (pointer(); as pointer) {
       <!-- Horizontal line -->

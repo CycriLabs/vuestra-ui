@@ -72,7 +72,7 @@ export class ChartService {
   }
 
   /** Unique id of the clip path, as multiple charts can share a page. */
-  readonly clipPathId = `eamc-chart-clip-${nextId++}`;
+  readonly clipPathId = `vc-chart-clip-${nextId++}`;
 
   /** Pixel bounds of the area the data is plotted in. */
   readonly plot = computed(() => {

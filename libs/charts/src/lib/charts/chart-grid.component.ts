@@ -2,7 +2,8 @@ import { Component, inject } from '@angular/core';
 import { ChartService } from './chart.service';
 
 @Component({
-  selector: 'g[eamcChartGrid]',
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'g[vcChartGrid]',
   template: `
     <svg:g class="grid" stroke-dasharray="3,3" stroke-width="1">
       <!-- Vertical grid lines -->
