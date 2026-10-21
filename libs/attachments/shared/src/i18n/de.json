@@ -11,5 +11,10 @@
     "display-name-hint": "Standardmäßig der Dateiname.",
     "cancel": "Abbrechen",
     "upload": "Hochladen"
+  },
+  "viewer": {
+    "no-preview": "Für diesen Dateityp gibt es keine Vorschau.",
+    "download": "Herunterladen",
+    "close": "Schließen"
   }
 }

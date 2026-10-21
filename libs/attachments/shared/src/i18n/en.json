@@ -11,5 +11,10 @@
     "display-name-hint": "Defaults to the file name.",
     "cancel": "Cancel",
     "upload": "Upload"
+  },
+  "viewer": {
+    "no-preview": "There is no preview for this file type.",
+    "download": "Download",
+    "close": "Close"
   }
 }
