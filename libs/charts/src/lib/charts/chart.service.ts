@@ -1,7 +1,18 @@
 import { computed, linkedSignal, signal } from '@angular/core';
-import { DataPoint, HoveredPoints, ScaledSeries } from './chart-data';
+import {
+  categoryAt,
+  categoryTicks,
+  categoryValues,
+  hoveredCategory,
+  stackBars,
+  stackedExtent,
+  unavailableBands,
+} from './chart-bar';
+import { HoveredPoints, ScaledSeries, hasValue } from './chart-data';
 import { donutSegments } from './chart-donut';
 import { ChartHost } from './chart-host';
+import { hoveredLine, lineSeries } from './chart-line';
+import { getDefaultColor, seriesStyles } from './chart-series';
 import {
   DEGENERATE_TIME_PADDING,
   Domain,
@@ -13,22 +24,6 @@ import {
   padDegenerate,
   timeTicks,
 } from './chart-scale';
-
-const colors = [
-  '#2196F3',
-  '#4CAF50',
-  '#FF9800',
-  '#F44336',
-  '#9C27B0',
-  '#00BCD4',
-  '#8BC34A',
-  '#FFC107',
-  '#E91E63',
-  '#3F51B5',
-];
-function getDefaultColor(index: number): string {
-  return colors[index % colors.length];
-}
 
 /** Approximate distance between x-axis ticks in pixels. */
 const X_TICK_SPACING = 100;
@@ -63,16 +58,23 @@ export class ChartService {
   readonly data: ChartHost['data'];
   readonly width: ChartHost['width'];
   readonly height: ChartHost['height'];
+  readonly categories: ChartHost['categories'];
+  readonly tooltipFormatter: ChartHost['tooltipFormatter'];
 
   constructor(host: ChartHost) {
     this.config = host.config;
     this.data = host.data;
     this.width = host.width;
     this.height = host.height;
+    this.categories = host.categories;
+    this.tooltipFormatter = host.tooltipFormatter;
   }
 
-  /** Unique id of the clip path, as multiple charts can share a page. */
-  readonly clipPathId = `vc-chart-clip-${nextId++}`;
+  /** Unique prefix of the SVG ids, as multiple charts can share a page. */
+  private readonly id = `vc-chart-${nextId++}`;
+  readonly clipPathId = `${this.id}-clip`;
+
+  private readonly isBar = computed(() => this.config().type === 'bar');
 
   /** Pixel bounds of the area the data is plotted in. */
   readonly plot = computed(() => {
@@ -96,9 +98,19 @@ export class ChartService {
   );
   readonly hasPoints = computed(() => this.points().length > 0);
 
+  /** Values of each series per category, for bar charts. */
+  private readonly barValues = computed(() =>
+    categoryValues(this.data(), this.categories().length)
+  );
+
   private readonly dataDomain = computed<Zoom>(() => {
-    const x = extent(this.points().map(point => point.x));
-    const y = extent(this.points().map(point => point.y));
+    const x = this.isBar()
+      ? // One unit per category, so that category `i` spans `[i, i + 1]`
+        { min: 0, max: Math.max(1, this.categories().length) }
+      : extent(this.points().map(point => point.x));
+    const y = this.isBar()
+      ? stackedExtent(this.barValues(), this.categories())
+      : extent(this.points().map(point => point.y));
     return {
       x: x ? padDegenerate(x, DEGENERATE_TIME_PADDING) : { min: 0, max: 1 },
       y: niceDomain(
@@ -132,7 +144,13 @@ export class ChartService {
     Math.max(2, Math.floor(this.plot().height / Y_TICK_SPACING))
   );
 
-  readonly xAxisTicks = computed(() => {
+  readonly xAxisTicks = computed<
+    { value: number; label?: string; x: number; y: number }[]
+  >(() => {
+    const y = this.plot().bottom + 20;
+    if (this.isBar()) {
+      return categoryTicks(this.categories(), this.xScale(), y);
+    }
     if (!this.hasPoints()) {
       return [];
     }
@@ -140,7 +158,7 @@ export class ChartService {
     return timeTicks(this.xDomain(), this.xTickCount()).map(value => ({
       value,
       x: scale(value),
-      y: this.plot().bottom + 20,
+      y,
     }));
   });
   readonly yAxisTicks = computed(() => {
@@ -152,25 +170,38 @@ export class ChartService {
     }));
   });
 
-  readonly series = computed<ScaledSeries[]>(() => {
-    const { scale: xScale } = this.xScale();
-    const { scale: yScale } = this.yScale();
-    return this.data().map((series, index) => {
-      const points = series.data.map(point => ({
-        x: xScale(point.x),
-        y: yScale(point.y),
-        origin: point,
-      }));
-      return {
-        color: series.color || getDefaultColor(index),
-        label: series.label,
-        points,
-        path: points
-          .map((point, i) => `${i === 0 ? 'M' : 'L'} ${point.x} ${point.y}`)
-          .join(' '),
-      };
-    });
-  });
+  readonly seriesStyles = computed(() => seriesStyles(this.data(), this.id));
+
+  readonly series = computed<ScaledSeries[]>(() =>
+    this.data().map((series, index) =>
+      lineSeries(
+        series,
+        this.seriesStyles()[index],
+        this.xScale(),
+        this.yScale()
+      )
+    )
+  );
+
+  readonly bars = computed(() =>
+    this.isBar()
+      ? stackBars(
+          this.barValues(),
+          this.categories(),
+          this.xScale(),
+          this.yScale()
+        )
+      : []
+  );
+  readonly unavailableBands = computed(() =>
+    this.isBar()
+      ? unavailableBands(
+          this.categories(),
+          this.xScale(),
+          this.config().unavailableLabel
+        )
+      : []
+  );
 
   readonly donutSegments = computed(() =>
     this.config().type === 'donut'
@@ -179,7 +210,7 @@ export class ChartService {
   );
   /** Donut charts render the positive data points of the first data set. */
   private readonly donutValues = computed(() =>
-    (this.data()[0]?.data ?? []).filter(point => point.y > 0)
+    (this.data()[0]?.data ?? []).filter(hasValue).filter(point => point.y > 0)
   );
   readonly donutTotal = computed(() =>
     this.donutValues().reduce((sum, point) => sum + point.y, 0)
@@ -195,42 +226,74 @@ export class ChartService {
     return pointer !== null && this.isOverPlot(pointer);
   });
 
-  /** Data points at the x value closest to the pointer, for line charts. */
-  readonly hovered = computed<HoveredPoints | null>(() => {
-    const pointer = this.pointer();
-    if (
-      this.config().type !== 'line' ||
-      !pointer ||
-      !this.isOverPlot(pointer)
-    ) {
-      return null;
-    }
-
-    const { min, max } = this.xDomain();
-    let closest: DataPoint | null = null;
-    let minDistance = Infinity;
-    const { scale } = this.xScale();
-    for (const point of this.points()) {
-      const distance = Math.abs(scale(point.x) - pointer.x);
-      if (point.x >= min && point.x <= max && distance < minDistance) {
-        minDistance = distance;
-        closest = point;
-      }
-    }
-    if (!closest) {
-      return null;
-    }
-
-    const x = closest.x;
-    return {
-      x,
-      points: this.series().flatMap(({ color, label, points }) =>
-        points
-          .filter(point => point.origin.x === x)
-          .map(point => ({ ...point, color, label }))
-      ),
-    };
+  /** Category selected with the keyboard, for bar charts. */
+  readonly focusedCategory = linkedSignal<unknown, number | null>({
+    source: () => this.categories(),
+    computation: () => null,
   });
+
+  /** Category below the pointer, or the focused one without pointer. */
+  readonly hoveredCategory = computed(() => {
+    const pointer = this.pointer();
+    return pointer ? this.categoryAt(pointer) : this.focusedCategory();
+  });
+
+  /** Center of the focused category, the tooltip is anchored at without pointer. */
+  readonly focusAnchor = computed<Point | null>(() => {
+    const index = this.focusedCategory();
+    return index === null
+      ? null
+      : { x: this.xScale().scale(index + 0.5), y: this.plot().top };
+  });
+
+  /**
+   * Data points at the x value closest to the pointer for line charts, or in
+   * the hovered category for bar charts.
+   */
+  readonly hovered = computed<HoveredPoints | null>(() => {
+    if (this.isBar()) {
+      const index = this.hoveredCategory();
+      return index === null
+        ? null
+        : hoveredCategory(index, this.categories(), this.barValues(), {
+            styles: this.seriesStyles(),
+            data: this.data(),
+            x: this.xScale(),
+            y: this.yScale(),
+          });
+    }
+    const pointer = this.pointer();
+    return this.config().type === 'line' && pointer && this.isOverPlot(pointer)
+      ? hoveredLine(pointer.x, this.data(), this.series(), this.xDomain())
+      : null;
+  });
+
+  /** Focuses the category at the given index, clamped to the categories. */
+  focusCategory(index: number) {
+    const count = this.categories().length;
+    if (this.isBar() && count > 0) {
+      this.focusedCategory.set(Math.min(Math.max(index, 0), count - 1));
+    }
+  }
+
+  /** Moves the focus by the given number of categories. */
+  moveFocus(offset: number) {
+    const focused = this.focusedCategory();
+    this.focusCategory(
+      focused === null
+        ? offset > 0
+          ? 0
+          : this.categories().length - 1
+        : focused + offset
+    );
+  }
+
+  /** Index of the category at the given point, for bar charts. */
+  categoryAt(point: Point): number | null {
+    return this.isBar() && this.isOverPlot(point)
+      ? categoryAt(point.x, this.categories(), this.xScale())
+      : null;
+  }
 
   pointerMove(point: Point) {
     this.pointer.set(point);
@@ -246,7 +309,12 @@ export class ChartService {
   }
 
   pointerDown(point: Point) {
-    if (this.config().enableZoom && this.isOverPlot(point)) {
+    // Categorical axes can not be zoomed
+    if (
+      this.config().type === 'line' &&
+      this.config().enableZoom &&
+      this.isOverPlot(point)
+    ) {
       this.selection.set({ start: point, end: point });
     }
   }

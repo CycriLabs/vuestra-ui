@@ -4,13 +4,15 @@
  */
 export interface DataPoint {
   /**
-   * X coordinate of the data point. This is a timestamp for line charts.
+   * X coordinate of the data point. This is a timestamp for line charts and
+   * the index of the category for bar charts.
    */
   x: number;
   /**
-   * Y coordinate of the data point. This is usually a number.
+   * Y coordinate of the data point. `null` renders no point or bar, lines are
+   * interrupted.
    */
-  y: number;
+  y: number | null;
   /**
    * Optional color of the data point. Used for the segments of donut charts;
    * if not provided, a default color is picked by index.
@@ -20,7 +22,8 @@ export interface DataPoint {
 
 /**
  * Chart data that should be rendered. Line charts render one line per entry,
- * donut charts render one segment per data point of the first entry.
+ * bar charts stack the entries per category, donut charts render one segment
+ * per data point of the first entry.
  */
 export interface ChartData {
   /**
@@ -33,10 +36,44 @@ export interface ChartData {
    */
   label?: string;
   /**
+   * Fill of the bars, e.g. `hatched` to tell forecast values apart from
+   * actual ones. Defaults to `solid`. Only used by bar charts.
+   */
+  fill?: 'solid' | 'hatched';
+  /**
    * Data points that should be rendered on the chart.
    */
   data: DataPoint[];
 }
+
+/**
+ * A category of the x axis of bar charts.
+ */
+export interface ChartCategory {
+  /**
+   * Label shown on the x axis and in the tooltip.
+   */
+  label: string;
+  /**
+   * Whether there is no data for the category. Unavailable categories are
+   * shown with a muted background and the `unavailableLabel` of the config
+   * instead of a bar.
+   */
+  unavailable?: boolean;
+}
+
+/**
+ * Emitted when a category of a bar chart is clicked.
+ */
+export interface ChartCategoryClick {
+  index: number;
+  category: ChartCategory;
+}
+
+/**
+ * Formats a value of a series for the tooltip.
+ */
+export type ChartValueFormatter = (value: number, series: ChartData) => string;
 
 /**
  * A single data point that has been scaled to fit into the chart.
@@ -54,7 +91,30 @@ export interface ScaledDataPoint {
   /**
    * Original data point that was scaled to this point.
    */
-  origin: DataPoint;
+  origin: ValuedDataPoint;
+}
+
+/**
+ * A data point with a value.
+ * Internal use only.
+ */
+export type ValuedDataPoint = DataPoint & { y: number };
+
+export function hasValue(point: DataPoint): point is ValuedDataPoint {
+  return point.y !== null;
+}
+
+/**
+ * Resolved color and fill of a series.
+ * Internal use only.
+ */
+export interface SeriesStyle {
+  color: string;
+  label?: string;
+  /** Color or pattern reference the bars are filled with. */
+  fill: string;
+  /** Id of the hatch pattern, if the series is hatched. */
+  patternId?: string;
 }
 
 /**
@@ -64,17 +124,24 @@ export interface ScaledDataPoint {
 export interface ScaledSeries {
   color: string;
   label?: string;
+  /** Points with a value, `null` values are left out. */
   points: ScaledDataPoint[];
-  /** SVG path connecting all points. */
+  /** SVG path connecting all points, interrupted at `null` values. */
   path: string;
 }
 
 /**
- * The data points at the x value closest to the mouse pointer.
+ * The data points at the x value or category closest to the mouse pointer.
  * Internal use only.
  */
 export interface HoveredPoints {
   /** Data x value all points share. */
   x: number;
-  points: (ScaledDataPoint & { color: string; label?: string })[];
+  /** Hovered category of bar charts. */
+  category?: ChartCategory;
+  points: (ScaledDataPoint & {
+    color: string;
+    label?: string;
+    series: ChartData;
+  })[];
 }

@@ -1,7 +1,7 @@
 import { DateFormatOptions, NumberFormatOptions } from '@eam-js/core/l10n';
 
 export interface ChartConfig {
-  type: 'line' | 'donut';
+  type: 'line' | 'bar' | 'donut';
   padding?: {
     top: number;
     right: number;
@@ -26,6 +26,8 @@ export interface ChartConfig {
   tooltipFormat?: DateFormatOptions;
   /** Label shown below the total in the center of donut charts. */
   centerLabel?: string;
+  /** Label shown for unavailable categories of bar charts, e.g. `No data`. */
+  unavailableLabel?: string;
 }
 
 export const DEFAULT_CONFIG: Required<ChartConfig> = {
@@ -44,6 +46,7 @@ export const DEFAULT_CONFIG: Required<ChartConfig> = {
   yAxisFormat: {},
   tooltipFormat: { dateStyle: 'medium', timeStyle: 'short' },
   centerLabel: '',
+  unavailableLabel: '',
   padding: {
     top: 20,
     right: 20,
@@ -65,10 +68,22 @@ const DONUT_DEFAULTS: Partial<ChartConfig> = {
   enableYAxisTicks: false,
 };
 
+/** Bar charts have a categorical x axis, which can not be zoomed. */
+const BAR_DEFAULTS: Partial<ChartConfig> = {
+  enableZoom: false,
+  enableXGrid: false,
+};
+
+const TYPE_DEFAULTS: Record<ChartConfig['type'], Partial<ChartConfig>> = {
+  line: {},
+  bar: BAR_DEFAULTS,
+  donut: DONUT_DEFAULTS,
+};
+
 export function mergeWithDefault(config: ChartConfig): Required<ChartConfig> {
   return {
     ...DEFAULT_CONFIG,
-    ...(config.type === 'donut' ? DONUT_DEFAULTS : {}),
+    ...TYPE_DEFAULTS[config.type],
     ...config,
     padding: {
       ...DEFAULT_CONFIG.padding,
