@@ -696,6 +696,7 @@
     "errors": {
       "load": "The watchlist could not be loaded: {{error}}",
       "sync-start": "The synchronization of the prices could not be started",
+      "sync-status": "The status of the price synchronization could not be loaded",
       "add": "The security could not be added to the watchlist",
       "remove": "The security could not be removed from the watchlist"
     }

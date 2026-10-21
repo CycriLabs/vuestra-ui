@@ -90,7 +90,7 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
           >
             @if (store.sync.data(); as run) {
               <vx-tag [variant]="syncStatusVariants[run.status]">
-                @if (run.status === 'RUNNING') {
+                @if (store.syncRunning()) {
                   <vx-icon class="animate-spin" size="s"
                     >progress_activity</vx-icon
                   >

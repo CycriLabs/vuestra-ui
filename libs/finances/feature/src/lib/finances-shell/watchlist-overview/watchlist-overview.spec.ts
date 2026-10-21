@@ -497,6 +497,47 @@ describe('WatchlistOverview', () => {
     expect(button('Synchronize prices').disabled).toBe(false);
   });
 
+  it('shows a status that cannot be read on load as a toast and keeps the shown data', async () => {
+    securitiesService.priceSyncStatus.mockReturnValue(
+      throwError(() => new ApiError('Internal Server Error', 500))
+    );
+    await render(() => of(page()));
+
+    expect(toast.error).toHaveBeenCalledWith({
+      title: 'finances.sec-watchlist.errors.sync-status',
+      message: 'Internal Server Error',
+    });
+    expect(text()).toContain('SAP SE');
+    expect(button('Synchronize prices').disabled).toBe(false);
+  });
+
+  it('stops following a run whose status cannot be read and shows a toast', async () => {
+    await render(() => of(page()));
+    securitiesService.priceSyncStatus.mockReturnValue(
+      throwError(() => new ApiError('Gateway Timeout', 504))
+    );
+
+    button('Synchronize prices').click();
+    await settle();
+
+    expect(toast.error).toHaveBeenCalledTimes(1);
+    expect(toast.error).toHaveBeenCalledWith({
+      title: 'finances.sec-watchlist.errors.sync-status',
+      message: 'Gateway Timeout',
+    });
+    expect(text()).toContain('SAP SE');
+    expect(button('Synchronize prices').disabled).toBe(false);
+    expect(element.querySelector('#watchlist-sync-state .animate-spin')).toBe(
+      null
+    );
+
+    await new Promise(resolve =>
+      setTimeout(resolve, PRICE_SYNC_RUNNING_INTERVAL * 1.5)
+    );
+    expect(securitiesService.priceSyncStatus).toHaveBeenCalledTimes(2);
+    expect(toast.error).toHaveBeenCalledTimes(1);
+  });
+
   it('reports no run that finished before the page was opened', async () => {
     securitiesService.priceSyncStatus.mockReturnValue(
       of(run({ status: 'FAILED', finishedAt: '2026-10-20T08:00:05Z' }))

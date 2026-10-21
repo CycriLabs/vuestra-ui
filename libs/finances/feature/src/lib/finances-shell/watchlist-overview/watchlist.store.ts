@@ -44,20 +44,23 @@ export class WatchlistStore {
 
   /**
    * The running or last price synchronization; `null` before the first one.
-   * Read once and read again only while a run is running.
+   * Read once and read again only while a run is running and its status
+   * could be read.
    */
   readonly sync = injectQuery(() => ({
     queryKey: SECURITIES_KEYS.priceSync(),
     queryFn: () => lastValueFrom(this.securitiesService.priceSyncStatus()),
     refetchInterval: (query: {
-      state: { data?: SecurityPriceSyncDto | null };
+      state: { data?: SecurityPriceSyncDto | null; status: string };
     }) =>
-      query.state.data?.status === 'RUNNING'
+      query.state.status !== 'error' && query.state.data?.status === 'RUNNING'
         ? PRICE_SYNC_RUNNING_INTERVAL
         : false,
   }));
 
-  readonly syncRunning = computed(() => this.sync.data()?.status === 'RUNNING');
+  readonly syncRunning = computed(
+    () => !this.sync.isError() && this.sync.data()?.status === 'RUNNING'
+  );
 
   readonly addMutation = injectMutation(() => ({
     mutationFn: (securityId: string) =>
@@ -109,6 +112,16 @@ export class WatchlistStore {
   constructor() {
     // reload the entries once the followed run finished
     effect(() => {
+      const error = this.sync.error();
+      if (error) {
+        untracked(() =>
+          this.toastService.error({
+            title: `${I18N}.errors.sync-status`,
+            message: error.message,
+          })
+        );
+        return;
+      }
       if (!this.sync.isSuccess()) {
         return;
       }
