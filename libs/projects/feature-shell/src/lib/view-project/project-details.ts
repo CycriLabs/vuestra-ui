@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { EntityAttachments } from '@eam-js/attachments/shared';
 import {
   AttributeComponent,
   AttributeListComponent,
@@ -18,6 +19,7 @@ import {
   ProjectStatusTag,
   ProjectTypeTag,
 } from '@eam-js/projects/ui';
+import { mockAttachmentsAdapter } from '../attachments/mock-attachments-adapter';
 import { ViewProjectStore } from './view-project-store';
 
 @Component({
@@ -36,6 +38,7 @@ import { ViewProjectStore } from './view-project-store';
     ProjectTypeTag,
     ApiErrorBox,
     ProjectComments,
+    EntityAttachments,
   ],
   template: `
     @if (projectQuery.isError()) {
@@ -115,6 +118,21 @@ import { ViewProjectStore } from './view-project-store';
           }
         </vx-card-content>
       </vx-card>
+
+      @if (attachmentsAdapter(); as adapter) {
+        <vx-card
+          *transloco="let t; prefix: 'projects.secViewProject'"
+          class="mt-4"
+        >
+          <vx-card-header>
+            <vx-card-title>{{ t('attachments') }}</vx-card-title>
+          </vx-card-header>
+
+          <vx-card-content>
+            <entity-attachments [adapter]="adapter" />
+          </vx-card-content>
+        </vx-card>
+      }
     }
   `,
 })
@@ -124,6 +142,17 @@ export class ProjectDetails {
 
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly commentsQuery = this.store.commentsQuery;
+
+  // TODO: back by the API (#476), until then the attachments are only kept in memory
+  protected readonly attachmentsAdapter = computed(() => {
+    const project = this.projectQuery.data();
+    return project
+      ? mockAttachmentsAdapter(
+          ['attachments', 'PROJECT', project.id],
+          project.creator
+        )
+      : null;
+  });
 
   readonly updateProjectMutation = injectMutation(() =>
     this.repository.updateProject()
