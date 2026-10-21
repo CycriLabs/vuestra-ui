@@ -47,13 +47,14 @@ export class UploadDocumentDialog {
     }
 
     const data = new FormData();
-    data.append('document', document, 'document.jpg');
+    data.append('document', document, document.name);
     data.append(
       'payload',
       JSON.stringify(
         createPayload<CreateAttachmentDto>({
           displayName: document.name,
           mimeType: document.type,
+          originalName: document.name,
         })
       )
     );
