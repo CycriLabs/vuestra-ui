@@ -1,14 +1,19 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { AttachmentDto } from '@eam-js/attachments/api';
+import {
+  AttachmentLoader,
+  AttachmentViewer,
+  ViewableAttachment,
+} from '@eam-js/attachments/shared';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { TabImports } from '@eam-js/components/tabs';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { DocumentViewer } from './document-viewer';
+import { DocumentsApiService } from '@eam-js/documents/data-access';
 
 @Component({
   selector: 'document-details',
-  imports: [TranslocoDirective, Button, Icon, TabImports, DocumentViewer],
+  imports: [TranslocoDirective, Button, Icon, TabImports, AttachmentViewer],
   template: `
     <ng-container *transloco="let t; prefix: 'documents.sec-manager'">
       <div class="text-primary mb-2 flex items-center gap-2">
@@ -26,7 +31,7 @@ import { DocumentViewer } from './document-viewer';
         <vx-tab label="Details" value="details"> Details </vx-tab>
         <vx-tab label="Content" value="content">
           <ng-template ngTabContent>
-            <document-viewer [document]="document()" />
+            <attachment-viewer [attachment]="attachment()" [loader]="loader" />
           </ng-template>
         </vx-tab>
         <vx-tab label="Metadata" value="metadata"> Metadata </vx-tab>
@@ -37,7 +42,16 @@ import { DocumentViewer } from './document-viewer';
   `,
 })
 export class DocumentDetails {
+  private readonly service = inject(DocumentsApiService);
+
   readonly document = input.required<AttachmentDto>();
 
   readonly closePanel = output<void>();
+
+  protected readonly attachment = computed<ViewableAttachment>(() => {
+    const document = this.document();
+    return { ...document, mimeType: document.fileType };
+  });
+  protected readonly loader: AttachmentLoader = attachment =>
+    this.service.download(attachment.id);
 }
