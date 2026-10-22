@@ -124,7 +124,11 @@
         "buildTarget": "eam-js:build",
         "staticFilePath": "dist/apps/eam-js/browser",
         "spa": true
-      }
+      },
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"]
     }
   }
 }

@@ -119,7 +119,11 @@
         "buildTarget": "horizons:build",
         "staticFilePath": "dist/apps/horizons/browser",
         "spa": true
-      }
+      },
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"]
     }
   }
 }
