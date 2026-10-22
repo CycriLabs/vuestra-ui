@@ -7,7 +7,9 @@
   "tags": ["type:shared-feature"],
   "targets": {
     "test": {
-      "executor": "@nx/vitest:test"
+      "options": {
+        "passWithNoTests": true
+      }
     },
     "lint": {
       "executor": "@nx/eslint:lint"

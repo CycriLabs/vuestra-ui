@@ -28,13 +28,6 @@
         "{workspaceRoot}/eslint.config.mjs",
         "{workspaceRoot}/tools/eslint-rules/**/*"
       ]
-    },
-    "@nx/vitest:test": {
-      "cache": true,
-      "inputs": ["default", "^production"],
-      "options": {
-        "passWithNoTests": true
-      }
     }
   },
   "generators": {
@@ -62,66 +55,7 @@
       "options": {
         "testTargetName": "test",
         "testMode": "watch"
-      },
-      "include": [
-        "apps/eam-js/**/*",
-        "apps/horizons/**/*",
-        "libs/attachments/api/**/*",
-        "libs/attachments/data-access/**/*",
-        "libs/backend/api/**/*",
-        "libs/blog/api/**/*",
-        "libs/blog/data-access/**/*",
-        "libs/blog/feature-shell/**/*",
-        "libs/charts/**/*",
-        "libs/comments/api/**/*",
-        "libs/comments/shared/**/*",
-        "libs/components/**/*",
-        "libs/core/auth/**/*",
-        "libs/core/common/**/*",
-        "libs/core/data-access/**/*",
-        "libs/core/environment-config/**/*",
-        "libs/core/http/**/*",
-        "libs/core/i18n/**/*",
-        "libs/core/l10n/**/*",
-        "libs/core/logging/**/*",
-        "libs/core/time/**/*",
-        "libs/dashboard/api/**/*",
-        "libs/dashboard/data-access/**/*",
-        "libs/dashboard/feature-shell/**/*",
-        "libs/documents/api/**/*",
-        "libs/documents/data-access/**/*",
-        "libs/documents/feature/**/*",
-        "libs/finances/api/**/*",
-        "libs/finances/data-access/**/*",
-        "libs/finances/feature/**/*",
-        "libs/finances/ui/**/*",
-        "libs/notes/api/**/*",
-        "libs/notes/data-access/**/*",
-        "libs/notes/feature/**/*",
-        "libs/notes/shared/**/*",
-        "libs/notes/ui/**/*",
-        "libs/persons/api/**/*",
-        "libs/persons/data-access/**/*",
-        "libs/persons/feature/**/*",
-        "libs/persons/shared/**/*",
-        "libs/projects/api/**/*",
-        "libs/projects/data-access/**/*",
-        "libs/projects/feature-shell/**/*",
-        "libs/projects/shared/**/*",
-        "libs/projects/ui/**/*",
-        "libs/tickets/api/**/*",
-        "libs/tickets/data-access/**/*",
-        "libs/tickets/feature-shell/**/*",
-        "libs/time-logs/api/**/*",
-        "libs/time-logs/data-access/**/*",
-        "libs/users/api/**/*",
-        "libs/users/data-access/**/*",
-        "libs/users/feature-shell/**/*",
-        "libs/users/shared/**/*",
-        "libs/users/ui/**/*",
-        "libs/utilities/inject/**/*",
-        "libs/utilities/rxjs/**/*"
-      ]
+      }
     },
     {
       "plugin": "@nx/eslint/plugin",

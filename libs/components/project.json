@@ -7,7 +7,9 @@
   "tags": ["type:lib", "scope:components"],
   "targets": {
     "test": {
-      "executor": "@nx/vitest:test"
+      "options": {
+        "passWithNoTests": true
+      }
     },
     "lint": {
       "executor": "@nx/eslint:lint"
