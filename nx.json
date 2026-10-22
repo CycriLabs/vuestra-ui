@@ -19,6 +19,22 @@
       "inputs": ["production", "^production"]
     }
   },
+  "plugins": [
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testTargetName": "test",
+        "ciTargetName": "test-ci",
+        "testMode": "watch"
+      }
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "targetName": "lint"
+      }
+    }
+  ],
   "generators": {
     "@nx/angular:application": {
       "e2eTestRunner": "none",
@@ -30,30 +46,11 @@
       "linter": "eslint",
       "unitTestRunner": "vitest-analog",
       "prefix": "",
-      "style": "css",
-      "changeDetection": "OnPush"
+      "style": "css"
     },
     "@nx/angular:component": {
       "style": "css"
     }
   },
-  "defaultBase": "origin/develop",
-  "plugins": [
-    {
-      "plugin": "@nx/vitest",
-      "options": {
-        "testTargetName": "test",
-        "testMode": "watch"
-      }
-    },
-    {
-      "plugin": "@nx/eslint/plugin",
-      "options": {
-        "targetName": "lint"
-      }
-    }
-  ],
-  "affected": {
-    "legacy": true
-  }
+  "defaultBase": "origin/develop"
 }

@@ -42,18 +42,17 @@ Thumbs.db
 
 .nx/cache
 .nx/workspace-data
-.angular
-
-# Custom
-environment.custom.ts
-
-vite.config.*.timestamp*
-vitest.config.*.timestamp*
 .cursor/rules/nx-rules.mdc
 .github/instructions/nx.instructions.md
 
-.claude/worktrees
+.angular
 .claude/settings.local.json
+.claude/worktrees
+.playwright-mcp
+
+vite.config.*.timestamp*
+vitest.config.*.timestamp*
+
 .nx/polygraph
 .nx/self-healing
 .nx/migrate-runs
