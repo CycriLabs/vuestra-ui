@@ -117,6 +117,23 @@
     "removeEmployeeConfirmation": {
       "title": "Remove Employee",
       "message": "Remove {{name}} from {{organization}}? The person is kept."
+    },
+    "refresh": "Refresh",
+    "notifications": {
+      "updated": "{{organization}} was updated.",
+      "archived": "{{organization}} was archived.",
+      "restored": "{{organization}} was restored.",
+      "employeeAdded": "The employee was added.",
+      "employmentUpdated": "The employment was updated.",
+      "employeeRemoved": "The employee was removed."
+    },
+    "errors": {
+      "update": "The organization could not be updated",
+      "archive": "The organization could not be archived",
+      "restore": "The organization could not be restored",
+      "addEmployee": "The employee could not be added",
+      "updateEmployment": "The employment could not be updated",
+      "removeEmployee": "The employee could not be removed"
     }
   }
 }

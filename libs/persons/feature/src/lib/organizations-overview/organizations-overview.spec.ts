@@ -10,7 +10,7 @@ import { OrganizationsApiService } from '@eam-js/persons/data-access';
 import { of, throwError } from 'rxjs';
 import en from '../../i18n/en.json';
 import { OrganizationDialog } from '../dialogs/organization-dialog';
-import { MOCK_ORGANIZATIONS } from '../mock-data';
+import { TEST_ORGANIZATIONS } from '../testing/test-data';
 import { OrganizationsOverview } from './organizations-overview';
 
 describe('OrganizationsOverview', () => {
@@ -49,12 +49,12 @@ describe('OrganizationsOverview', () => {
     service = {
       list: vi.fn((status?: PersonStatus) =>
         of({
-          data: MOCK_ORGANIZATIONS.filter(
+          data: TEST_ORGANIZATIONS.filter(
             organization => !status || organization.status === status
           ),
         })
       ),
-      create: vi.fn(() => of(MOCK_ORGANIZATIONS[0])),
+      create: vi.fn(() => of(TEST_ORGANIZATIONS[0])),
     };
     toast = { success: vi.fn(), error: vi.fn() };
     portal = document.createElement('div');
@@ -102,7 +102,7 @@ describe('OrganizationsOverview', () => {
     expect(text()).not.toContain('Old Ventures KG');
     expect(
       element.querySelector('organization-card a')?.getAttribute('href')
-    ).toBe(`/organizations/${MOCK_ORGANIZATIONS[0].id}`);
+    ).toBe(`/organizations/${TEST_ORGANIZATIONS[0].id}`);
   });
 
   it('shows archived organizations on request', async () => {
@@ -148,7 +148,7 @@ describe('OrganizationsOverview', () => {
     await vi.waitFor(() =>
       expect(navigate).toHaveBeenCalledWith([
         '/organizations',
-        MOCK_ORGANIZATIONS[0].id,
+        TEST_ORGANIZATIONS[0].id,
       ])
     );
     expect(service.create).toHaveBeenCalledWith({

@@ -1,10 +1,7 @@
 import { EmployeeDto, OrganizationDto } from '@eam-js/persons/api';
 
-/**
- * Organizations shown until the details are attached to the API
- * (CycriLabs/eam-js#485); also used as test data.
- */
-export const MOCK_ORGANIZATIONS: OrganizationDto[] = [
+/** Organizations of the specs: owned, employed and archived. */
+export const TEST_ORGANIZATIONS: OrganizationDto[] = [
   {
     id: '6df97007-7b67-45ed-b83b-60b2dc96d092',
     name: 'CycriLabs GmbH',
@@ -58,8 +55,8 @@ export const MOCK_ORGANIZATIONS: OrganizationDto[] = [
   },
 ];
 
-/** Employees of the first mock organization. */
-export const MOCK_EMPLOYEES: EmployeeDto[] = [
+/** Employees of the owned organization, including a former one. */
+export const TEST_EMPLOYEES: EmployeeDto[] = [
   {
     employmentId: 'emp-olivia',
     personId: 'person-olivia',

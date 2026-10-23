@@ -2,18 +2,24 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
-import { QueryClient } from '@eam-js/core/http';
+import { ToastService } from '@eam-js/components/toast';
+import { ApiError, QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
-import { of } from 'rxjs';
+import { EmployeesRequestParamDto } from '@eam-js/persons/api';
+import {
+  EmployeesApiService,
+  OrganizationsApiService,
+} from '@eam-js/persons/data-access';
+import { of, throwError } from 'rxjs';
 import en from '../../i18n/en.json';
 import { AddEmployeeDialog } from '../dialogs/employee-dialog';
-import { MOCK_ORGANIZATIONS } from '../mock-data';
+import { TEST_EMPLOYEES, TEST_ORGANIZATIONS } from '../testing/test-data';
 import { OrganizationDetails } from './organization-details';
 import { PATH_PARAM_ORGANIZATION_ID } from './organization-details-store';
 
-const [OWNED, EMPLOYED] = MOCK_ORGANIZATIONS;
+const [OWNED, EMPLOYED] = TEST_ORGANIZATIONS;
 
 describe('OrganizationDetails', () => {
   let fixture: ComponentFixture<OrganizationDetails>;
@@ -21,6 +27,31 @@ describe('OrganizationDetails', () => {
   let portal: HTMLElement;
   let openDialog: ReturnType<typeof vi.fn>;
   let confirm: ReturnType<typeof vi.fn>;
+  type Mock = ReturnType<typeof vi.fn>;
+  let organizations: { read: Mock; update: Mock; archive: Mock; restore: Mock };
+  let employees: { list: Mock; add: Mock; update: Mock; remove: Mock };
+  let toast: { success: Mock; error: Mock };
+
+  /** The employees of the owned organization, as the backend filters them. */
+  const list = (_: string, params: EmployeesRequestParamDto) => {
+    const search = params.search?.toLowerCase();
+    const data = TEST_EMPLOYEES.filter(
+      employee =>
+        (params.includeFormer || employee.employmentId !== 'emp-dave') &&
+        (!search ||
+          `${employee.firstName} ${employee.lastName}`
+            .toLowerCase()
+            .includes(search))
+    );
+    return of({
+      data,
+      meta: {
+        count: data.length,
+        filterCount: data.length,
+        totalCount: data.length,
+      },
+    });
+  };
 
   const text = () =>
     `${portal.textContent} ${element.textContent}`.replace(/\s+/g, ' ');
@@ -53,6 +84,24 @@ describe('OrganizationDetails', () => {
   beforeEach(async () => {
     openDialog = vi.fn(() => ({ closed: of(null) }));
     confirm = vi.fn(() => of(false));
+    organizations = {
+      read: vi.fn((id: string) => {
+        const organization = TEST_ORGANIZATIONS.find(o => o.id === id);
+        return organization
+          ? of(organization)
+          : throwError(() => new ApiError('Not Found', 404));
+      }),
+      update: vi.fn(() => of(OWNED)),
+      archive: vi.fn(() => of({ ...OWNED, status: 'ARCHIVED' })),
+      restore: vi.fn(() => of(OWNED)),
+    };
+    employees = {
+      list: vi.fn(list),
+      add: vi.fn(() => of(TEST_EMPLOYEES[2])),
+      update: vi.fn(() => of(TEST_EMPLOYEES[2])),
+      remove: vi.fn(() => of(undefined)),
+    };
+    toast = { success: vi.fn(), error: vi.fn() };
     portal = document.createElement('div');
     portal.id = 'persons-shell-actions__portal';
     document.body.appendChild(portal);
@@ -81,6 +130,9 @@ describe('OrganizationDetails', () => {
         { provide: ActivatedRoute, useValue: {} },
         { provide: Dialog, useValue: { open: openDialog } },
         { provide: ConfirmationService, useValue: { open: confirm } },
+        { provide: OrganizationsApiService, useValue: organizations },
+        { provide: EmployeesApiService, useValue: employees },
+        { provide: ToastService, useValue: toast },
       ],
     }).compileComponents();
   });
@@ -158,5 +210,72 @@ describe('OrganizationDetails', () => {
     await render('unknown');
 
     expect(text()).toContain('Organization not found');
+  });
+
+  it('saves the changes of the organization dialog', async () => {
+    const changes = { name: 'CycriLabs AG', email: null, address: null };
+    openDialog.mockReturnValue({ closed: of(changes) });
+    await render(OWNED.id);
+
+    button('Edit')!.click();
+
+    await vi.waitFor(() =>
+      expect(organizations.update).toHaveBeenCalledWith(OWNED.id, {
+        data: changes,
+        metadata: {},
+      })
+    );
+    await vi.waitFor(() => expect(toast.success).toHaveBeenCalled());
+  });
+
+  it('archives the organization once confirmed', async () => {
+    confirm.mockReturnValue(of(true));
+    await render(OWNED.id);
+
+    button('Archive')!.click();
+
+    await vi.waitFor(() =>
+      expect(organizations.archive).toHaveBeenCalledWith(OWNED.id)
+    );
+  });
+
+  it('reports a rejected change, e.g. of the owner role, as toast', async () => {
+    openDialog.mockReturnValue({ closed: of({ firstName: 'Eve' }) });
+    employees.add.mockReturnValue(
+      throwError(
+        () =>
+          new ApiError('Only owners may grant or revoke the role owner.', 403)
+      )
+    );
+    await render(OWNED.id);
+
+    button('Add Employee')!.click();
+
+    await vi.waitFor(() =>
+      expect(toast.error).toHaveBeenCalledWith({
+        title: 'persons.organizationDetails.errors.addEmployee',
+        message: 'Only owners may grant or revoke the role owner.',
+      })
+    );
+  });
+
+  it('removes an employee once confirmed', async () => {
+    confirm.mockReturnValue(of(true));
+    await render(OWNED.id);
+
+    (
+      fixture.componentInstance as unknown as {
+        onRemoveEmployee(employee: unknown): void;
+      }
+    ).onRemoveEmployee(TEST_EMPLOYEES[2]);
+
+    await vi.waitFor(() =>
+      expect(employees.remove).toHaveBeenCalledWith(OWNED.id, 'emp-alice')
+    );
+    expect(confirm).toHaveBeenCalledWith(
+      expect.objectContaining({
+        params: { organization: 'CycriLabs GmbH', name: 'Alice Doe' },
+      })
+    );
   });
 });

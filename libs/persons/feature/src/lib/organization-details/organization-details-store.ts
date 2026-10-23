@@ -1,11 +1,18 @@
 import { computed, inject, Injectable, Injector, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { CollectionDto } from '@eam-js/backend/api';
+import { createPayload } from '@eam-js/backend/api';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import { TableState } from '@eam-js/components/table';
-import { ApiError, injectQuery, keepPreviousData } from '@eam-js/core/http';
+import { ToastService } from '@eam-js/components/toast';
+import {
+  ApiError,
+  injectMutation,
+  injectQuery,
+  keepPreviousData,
+  QueryClient,
+} from '@eam-js/core/http';
 import {
   AddEmployeeDto,
   CreateOrganizationDto,
@@ -16,10 +23,12 @@ import {
 } from '@eam-js/persons/api';
 import {
   EMPLOYEES_KEYS,
+  EmployeesApiService,
   ORGANIZATIONS_KEYS,
+  OrganizationsApiService,
 } from '@eam-js/persons/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
-import { debounceTime, map, Observable } from 'rxjs';
+import { debounceTime, lastValueFrom, map, Observable } from 'rxjs';
 import {
   AddEmployeeDialog,
   EditEmploymentDialog,
@@ -30,45 +39,21 @@ import {
   OrganizationDialog,
   OrganizationDialogData,
 } from '../dialogs/organization-dialog';
-import { MOCK_EMPLOYEES, MOCK_ORGANIZATIONS } from '../mock-data';
 
 export const PATH_PARAM_ORGANIZATION_ID = 'organizationId';
 
 const SEARCH_DEBOUNCE = 300;
-const TODAY = () => new Date().toISOString().slice(0, 10);
-
-/** Mock of the employees request, until it is attached to the API. */
-function mockEmployees(
-  params: EmployeesRequestParamDto
-): CollectionDto<EmployeeDto> {
-  const search = params.search?.trim().toLowerCase();
-  const matches = MOCK_EMPLOYEES.filter(
-    employee =>
-      (params.includeFormer ||
-        !employee.endDate ||
-        employee.endDate >= TODAY()) &&
-      (!search ||
-        [employee.firstName, employee.lastName, employee.email]
-          .filter(Boolean)
-          .some(value => value!.toLowerCase().includes(search)))
-  );
-  const skip = params.$skip ?? 0;
-  const data = matches.slice(skip, skip + (params.$top ?? matches.length));
-  return {
-    data,
-    meta: {
-      count: data.length,
-      filterCount: matches.length,
-      totalCount: matches.length,
-    },
-  };
-}
+const I18N = 'persons.organizationDetails';
 
 @Injectable()
 export class OrganizationDetailsStore {
   private readonly injector = inject(Injector);
   private readonly dialogService = inject(Dialog);
   private readonly confirmationService = inject(ConfirmationService);
+  private readonly toastService = inject(ToastService);
+  private readonly queryClient = inject(QueryClient);
+  private readonly organizationsService = inject(OrganizationsApiService);
+  private readonly employeesService = inject(EmployeesApiService);
 
   readonly organizationId = toSignal(
     inject(ActivatedRoute).paramMap.pipe(
@@ -81,13 +66,7 @@ export class OrganizationDetailsStore {
     const id = this.organizationId();
     return {
       queryKey: ORGANIZATIONS_KEYS.organization(id),
-      queryFn: async (): Promise<OrganizationDto> => {
-        const organization = MOCK_ORGANIZATIONS.find(o => o.id === id);
-        if (!organization) {
-          throw new ApiError('Organization not found', 404);
-        }
-        return organization;
-      },
+      queryFn: () => lastValueFrom(this.organizationsService.read(id)),
       enabled: !!id,
       retry: false,
     };
@@ -138,7 +117,7 @@ export class OrganizationDetailsStore {
     const params = this.employeesParams();
     return {
       queryKey: EMPLOYEES_KEYS.list(id, params),
-      queryFn: async () => mockEmployees(params),
+      queryFn: () => lastValueFrom(this.employeesService.list(id, params)),
       enabled: !!this.organization(),
       placeholderData: keepPreviousData,
     };
@@ -148,6 +127,88 @@ export class OrganizationDetailsStore {
   readonly totalEmployees = computed(
     () => this.employeesQuery.data()?.meta.filterCount ?? 0
   );
+
+  readonly updateMutation = injectMutation(() => ({
+    mutationFn: (organization: CreateOrganizationDto) =>
+      lastValueFrom(
+        this.organizationsService.update(
+          this.organizationId(),
+          createPayload(organization)
+        )
+      ),
+    ...this.feedback('updated', 'update'),
+  }));
+
+  readonly archiveMutation = injectMutation(() => ({
+    mutationFn: () =>
+      lastValueFrom(this.organizationsService.archive(this.organizationId())),
+    ...this.feedback('archived', 'archive'),
+  }));
+
+  readonly restoreMutation = injectMutation(() => ({
+    mutationFn: () =>
+      lastValueFrom(this.organizationsService.restore(this.organizationId())),
+    ...this.feedback('restored', 'restore'),
+  }));
+
+  readonly addEmployeeMutation = injectMutation(() => ({
+    mutationFn: (employee: AddEmployeeDto) =>
+      lastValueFrom(
+        this.employeesService.add(
+          this.organizationId(),
+          createPayload(employee)
+        )
+      ),
+    ...this.feedback('employeeAdded', 'addEmployee'),
+  }));
+
+  readonly updateEmploymentMutation = injectMutation(() => ({
+    mutationFn: ({
+      employmentId,
+      employment,
+    }: {
+      employmentId: string;
+      employment: UpdateEmploymentDto;
+    }) =>
+      lastValueFrom(
+        this.employeesService.update(
+          this.organizationId(),
+          employmentId,
+          createPayload(employment)
+        )
+      ),
+    ...this.feedback('employmentUpdated', 'updateEmployment'),
+  }));
+
+  readonly removeEmployeeMutation = injectMutation(() => ({
+    mutationFn: (employmentId: string) =>
+      lastValueFrom(
+        this.employeesService.remove(this.organizationId(), employmentId),
+        { defaultValue: undefined }
+      ),
+    ...this.feedback('employeeRemoved', 'removeEmployee'),
+  }));
+
+  /** Whether a change is being saved. */
+  readonly saving = computed(
+    () =>
+      this.updateMutation.isPending() ||
+      this.archiveMutation.isPending() ||
+      this.restoreMutation.isPending() ||
+      this.addEmployeeMutation.isPending() ||
+      this.updateEmploymentMutation.isPending() ||
+      this.removeEmployeeMutation.isPending()
+  );
+
+  /** Reads the organization and its employees again. */
+  reload() {
+    this.queryClient.invalidateQueries({
+      queryKey: ORGANIZATIONS_KEYS.organization(this.organizationId()),
+    });
+    this.queryClient.invalidateQueries({
+      queryKey: EMPLOYEES_KEYS.organization(this.organizationId()),
+    });
+  }
 
   setSearch(search: string) {
     this.search.set(search);
@@ -211,11 +272,38 @@ export class OrganizationDetailsStore {
     const organization = this.organization();
     return this.confirmationService
       .open({
-        title: `persons.organizationDetails.${key}.title`,
-        message: `persons.organizationDetails.${key}.message`,
+        title: `${I18N}.${key}.title`,
+        message: `${I18N}.${key}.message`,
         params: { organization: organization?.name, ...params },
       })
       .pipe(truthy());
+  }
+
+  /**
+   * Toasts the outcome of a change, e.g. a missing role (403) or the last owner
+   * (400), and reads the changed data again. The overview shows the employee
+   * count and status, so the organizations are read again as well.
+   */
+  private feedback(success: string, failure: string) {
+    return {
+      onSuccess: () => {
+        this.toastService.success({
+          message: `${I18N}.notifications.${success}`,
+          params: { organization: this.organization()?.name },
+        });
+        this.queryClient.invalidateQueries({
+          queryKey: ORGANIZATIONS_KEYS.all(),
+        });
+        this.queryClient.invalidateQueries({
+          queryKey: EMPLOYEES_KEYS.organization(this.organizationId()),
+        });
+      },
+      onError: (error: ApiError) =>
+        this.toastService.error({
+          title: `${I18N}.errors.${failure}`,
+          message: error.message,
+        }),
+    };
   }
 
   private resetPage() {

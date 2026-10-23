@@ -88,26 +88,47 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
       } @else if (organizationQuery.isError()) {
         <vx-api-error-box [query]="organizationQuery" />
       } @else if (organization(); as organization) {
-        @if (store.canManage() || store.isOwner()) {
-          <vx-heading-actions-portal id="persons-shell-actions__portal">
-            @if (store.canManage()) {
-              <button variant="outline" vx-button (click)="onEdit()">
-                <vx-icon>edit</vx-icon> {{ t('edit') }}
+        <vx-heading-actions-portal id="persons-shell-actions__portal">
+          @if (store.canManage()) {
+            <button
+              variant="outline"
+              vx-button
+              [disabled]="store.saving()"
+              (click)="onEdit()"
+            >
+              <vx-icon>edit</vx-icon> {{ t('edit') }}
+            </button>
+          }
+          @if (store.isOwner()) {
+            @if (organization.status === 'ACTIVE') {
+              <button
+                variant="outline"
+                vx-button
+                [disabled]="store.saving()"
+                (click)="onArchive()"
+              >
+                <vx-icon>archive</vx-icon> {{ t('archive') }}
+              </button>
+            } @else {
+              <button
+                variant="outline"
+                vx-button
+                [disabled]="store.saving()"
+                (click)="onRestore()"
+              >
+                <vx-icon>unarchive</vx-icon> {{ t('restore') }}
               </button>
             }
-            @if (store.isOwner()) {
-              @if (organization.status === 'ACTIVE') {
-                <button variant="outline" vx-button (click)="onArchive()">
-                  <vx-icon>archive</vx-icon> {{ t('archive') }}
-                </button>
-              } @else {
-                <button variant="outline" vx-button (click)="onRestore()">
-                  <vx-icon>unarchive</vx-icon> {{ t('restore') }}
-                </button>
-              }
-            }
-          </vx-heading-actions-portal>
-        }
+          }
+          <button
+            vx-button
+            [attr.aria-label]="t('refresh')"
+            [disabled]="organizationQuery.isFetching()"
+            (click)="refresh()"
+          >
+            <vx-icon>refresh</vx-icon>
+          </button>
+        </vx-heading-actions-portal>
 
         <div class="flex flex-col gap-4">
           <vx-card class="gap-3 py-4">
@@ -145,7 +166,12 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
             <vx-card-header class="gap-3 px-4">
               <vx-card-title>{{ t('employees') }}</vx-card-title>
               @if (store.canManage()) {
-                <button size="sm" vx-button (click)="onAddEmployee()">
+                <button
+                  size="sm"
+                  vx-button
+                  [disabled]="store.saving()"
+                  (click)="onAddEmployee()"
+                >
                   <vx-icon>person_add</vx-icon> {{ t('addEmployee') }}
                 </button>
               }
@@ -359,35 +385,52 @@ export class OrganizationDetails {
     this.store.setSearch((event.target as HTMLInputElement).value);
   }
 
-  // the results are saved once the page is attached to the API
-  // (CycriLabs/eam-js#485)
   onEdit() {
     const organization = this.organization();
     if (organization) {
-      this.store.openEditDialog(organization).subscribe();
+      this.store
+        .openEditDialog(organization)
+        .subscribe(changes => this.store.updateMutation.mutate(changes));
     }
   }
 
   onArchive() {
-    this.store.confirm('archiveConfirmation').subscribe();
+    this.store
+      .confirm('archiveConfirmation')
+      .subscribe(() => this.store.archiveMutation.mutate());
   }
 
   onRestore() {
-    this.store.confirm('restoreConfirmation').subscribe();
+    this.store
+      .confirm('restoreConfirmation')
+      .subscribe(() => this.store.restoreMutation.mutate());
   }
 
   onAddEmployee() {
-    this.store.openAddEmployeeDialog().subscribe();
+    this.store
+      .openAddEmployeeDialog()
+      .subscribe(employee => this.store.addEmployeeMutation.mutate(employee));
   }
 
   onEditEmployment(employee: EmployeeDto) {
-    this.store.openEditEmploymentDialog(employee).subscribe();
+    this.store.openEditEmploymentDialog(employee).subscribe(employment =>
+      this.store.updateEmploymentMutation.mutate({
+        employmentId: employee.employmentId,
+        employment,
+      })
+    );
   }
 
   onRemoveEmployee(employee: EmployeeDto) {
     this.store
       .confirm('removeEmployeeConfirmation', { name: this.name(employee) })
-      .subscribe();
+      .subscribe(() =>
+        this.store.removeEmployeeMutation.mutate(employee.employmentId)
+      );
+  }
+
+  refresh() {
+    this.store.reload();
   }
 
   private date(value?: string | null): string {
