@@ -2,6 +2,7 @@
   "view-person": "Person anzeigen",
   "persons-overview": "Personenübersicht",
   "organizations-overview": "Organisationen",
+  "organization-details": "Organisation",
   "sec-persons": {
     "add-person": "Person hinzufügen"
   },
@@ -71,5 +72,46 @@
     "emptyTitle": "Noch keine Organisationen",
     "emptyText": "Erstellen Sie eine Organisation, um ihre Mitarbeiter zu verwalten.",
     "createFirst": "Erste Organisation erstellen"
+  },
+  "organizationDetails": {
+    "edit": "Bearbeiten",
+    "archive": "Archivieren",
+    "restore": "Wiederherstellen",
+    "archived": "Archiviert",
+    "noAddress": "Keine Adresse",
+    "employees": "Mitarbeiter",
+    "addEmployee": "Mitarbeiter hinzufügen",
+    "search": "Name oder E-Mail suchen",
+    "showFormer": "Ehemalige Mitarbeiter anzeigen",
+    "noEmployees": "Keine Mitarbeiter gefunden.",
+    "loading": "Mitarbeiter werden geladen…",
+    "name": "Name",
+    "email": "E-Mail",
+    "jobTitle": "Position",
+    "role": "Rolle",
+    "period": "Anstellung",
+    "loginStatus": "Anmeldung",
+    "actions": "Aktionen",
+    "since": "seit {{date}}",
+    "until": "bis {{date}}",
+    "employeeActions": "Aktionen für {{name}}",
+    "editEmployment": "Anstellung bearbeiten",
+    "removeEmployee": "Entfernen",
+    "more": "Weitere Bereiche",
+    "moreText": "Grundrisse und Arbeitsplatzbuchung folgen hier.",
+    "notFoundTitle": "Organisation nicht gefunden",
+    "notFoundText": "Die Organisation existiert nicht oder Sie sind nicht bei ihr angestellt.",
+    "archiveConfirmation": {
+      "title": "Organisation archivieren",
+      "message": "{{organization}} archivieren? Sie ist bis zur Wiederherstellung schreibgeschützt."
+    },
+    "restoreConfirmation": {
+      "title": "Organisation wiederherstellen",
+      "message": "{{organization}} wiederherstellen? Sie kann dann wieder geändert werden."
+    },
+    "removeEmployeeConfirmation": {
+      "title": "Mitarbeiter entfernen",
+      "message": "{{name}} aus {{organization}} entfernen? Die Person bleibt erhalten."
+    }
   }
 }

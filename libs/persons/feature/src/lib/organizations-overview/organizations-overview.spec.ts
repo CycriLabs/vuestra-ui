@@ -7,7 +7,7 @@ import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { of } from 'rxjs';
 import en from '../../i18n/en.json';
 import { OrganizationDialog } from '../dialogs/organization-dialog';
-import { MOCK_ORGANIZATIONS } from './mock-organizations';
+import { MOCK_ORGANIZATIONS } from '../mock-data';
 import { OrganizationsOverview } from './organizations-overview';
 
 describe('OrganizationsOverview', () => {

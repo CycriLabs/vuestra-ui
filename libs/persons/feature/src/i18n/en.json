@@ -2,6 +2,7 @@
   "view-person": "View Person",
   "persons-overview": "Persons Overview",
   "organizations-overview": "Organizations",
+  "organization-details": "Organization",
   "sec-persons": {
     "add-person": "Add Person"
   },
@@ -71,5 +72,46 @@
     "emptyTitle": "No organizations yet",
     "emptyText": "Create an organization to manage its employees.",
     "createFirst": "Create your first organization"
+  },
+  "organizationDetails": {
+    "edit": "Edit",
+    "archive": "Archive",
+    "restore": "Restore",
+    "archived": "Archived",
+    "noAddress": "No address",
+    "employees": "Employees",
+    "addEmployee": "Add Employee",
+    "search": "Search name or email",
+    "showFormer": "Show former employees",
+    "noEmployees": "No employees found.",
+    "loading": "Loading employees…",
+    "name": "Name",
+    "email": "Email",
+    "jobTitle": "Job Title",
+    "role": "Role",
+    "period": "Employment",
+    "loginStatus": "Login",
+    "actions": "Actions",
+    "since": "since {{date}}",
+    "until": "until {{date}}",
+    "employeeActions": "Actions for {{name}}",
+    "editEmployment": "Edit employment",
+    "removeEmployee": "Remove",
+    "more": "More sections",
+    "moreText": "Floor plans and desk booking will follow here.",
+    "notFoundTitle": "Organization not found",
+    "notFoundText": "The organization does not exist or you are not one of its employees.",
+    "archiveConfirmation": {
+      "title": "Archive Organization",
+      "message": "Archive {{organization}}? It becomes read-only until it is restored."
+    },
+    "restoreConfirmation": {
+      "title": "Restore Organization",
+      "message": "Restore {{organization}}? It can be changed again."
+    },
+    "removeEmployeeConfirmation": {
+      "title": "Remove Employee",
+      "message": "Remove {{name}} from {{organization}}? The person is kept."
+    }
   }
 }

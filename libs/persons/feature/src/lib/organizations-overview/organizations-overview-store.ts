@@ -10,7 +10,7 @@ import { ORGANIZATIONS_KEYS } from '@eam-js/persons/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { Observable } from 'rxjs';
 import { OrganizationDialog } from '../dialogs/organization-dialog';
-import { MOCK_ORGANIZATIONS } from './mock-organizations';
+import { MOCK_ORGANIZATIONS } from '../mock-data';
 
 @Injectable()
 export class OrganizationsOverviewStore {
