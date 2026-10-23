@@ -102,8 +102,6 @@
     "employeeActions": "Aktionen für {{name}}",
     "editEmployment": "Anstellung bearbeiten",
     "removeEmployee": "Entfernen",
-    "more": "Weitere Bereiche",
-    "moreText": "Grundrisse und Arbeitsplatzbuchung folgen hier.",
     "notFoundTitle": "Organisation nicht gefunden",
     "notFoundText": "Die Organisation existiert nicht oder Sie sind nicht bei ihr angestellt.",
     "archiveConfirmation": {
@@ -134,6 +132,35 @@
       "addEmployee": "Der Mitarbeiter konnte nicht hinzugefügt werden",
       "updateEmployment": "Die Anstellung konnte nicht aktualisiert werden",
       "removeEmployee": "Der Mitarbeiter konnte nicht entfernt werden"
+    }
+  },
+  "floorPlanDialog": {
+    "createTitle": "Grundriss anlegen",
+    "editTitle": "Grundriss umbenennen",
+    "name": "Name",
+    "nameHint": "Z. B. das Büro oder die Etage, wie „HQ 2. OG“",
+    "building": "Gebäude",
+    "create": "Anlegen",
+    "save": "Speichern",
+    "cancel": "Abbrechen"
+  },
+  "floorPlans": {
+    "title": "Grundrisse",
+    "create": "Grundriss anlegen",
+    "name": "Name",
+    "building": "Gebäude",
+    "floors": "Etagen",
+    "desks": "Arbeitsplätze",
+    "actionsColumn": "Aktionen",
+    "actions": "Aktionen für {{floorPlan}}",
+    "editLayout": "Grundriss bearbeiten",
+    "rename": "Umbenennen",
+    "delete": "Löschen",
+    "empty": "Noch keine Grundrisse.",
+    "loading": "Grundrisse werden geladen…",
+    "deleteConfirmation": {
+      "title": "Grundriss löschen?",
+      "message": "{{floorPlan}} wird mit seinen {{desks}} Arbeitsplätzen und allen Buchungen gelöscht. Das kann nicht rückgängig gemacht werden."
     }
   }
 }

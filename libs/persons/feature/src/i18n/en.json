@@ -102,8 +102,6 @@
     "employeeActions": "Actions for {{name}}",
     "editEmployment": "Edit employment",
     "removeEmployee": "Remove",
-    "more": "More sections",
-    "moreText": "Floor plans and desk booking will follow here.",
     "notFoundTitle": "Organization not found",
     "notFoundText": "The organization does not exist or you are not one of its employees.",
     "archiveConfirmation": {
@@ -134,6 +132,35 @@
       "addEmployee": "The employee could not be added",
       "updateEmployment": "The employment could not be updated",
       "removeEmployee": "The employee could not be removed"
+    }
+  },
+  "floorPlanDialog": {
+    "createTitle": "Create Floor Plan",
+    "editTitle": "Rename Floor Plan",
+    "name": "Name",
+    "nameHint": "E.g. the office or the floor, like \"HQ 2nd floor\"",
+    "building": "Building",
+    "create": "Create",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "floorPlans": {
+    "title": "Floor plans",
+    "create": "Create floor plan",
+    "name": "Name",
+    "building": "Building",
+    "floors": "Floors",
+    "desks": "Desks",
+    "actionsColumn": "Actions",
+    "actions": "Actions for {{floorPlan}}",
+    "editLayout": "Edit layout",
+    "rename": "Rename",
+    "delete": "Delete",
+    "empty": "No floor plans yet.",
+    "loading": "Loading floor plans…",
+    "deleteConfirmation": {
+      "title": "Delete floor plan?",
+      "message": "{{floorPlan}} will be deleted together with its {{desks}} desks and all their bookings. This cannot be undone."
     }
   }
 }
