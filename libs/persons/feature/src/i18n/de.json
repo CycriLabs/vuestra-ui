@@ -25,5 +25,22 @@
       "title": "Person erstellt",
       "message": "Person '{{person.firstName}}' wurde erfolgreich erstellt."
     }
+  },
+  "organizationDialog": {
+    "createTitle": "Organisation erstellen",
+    "editTitle": "Organisation bearbeiten",
+    "name": "Name",
+    "email": "E-Mail",
+    "emailHint": "Allgemeine Kontaktadresse, z. B. office@example.com",
+    "address": "Adresse",
+    "street": "Straße",
+    "houseNumber": "Nr.",
+    "zipCode": "PLZ",
+    "city": "Ort",
+    "region": "Bundesland/Region",
+    "country": "Land",
+    "create": "Erstellen",
+    "save": "Speichern",
+    "cancel": "Abbrechen"
   }
 }
