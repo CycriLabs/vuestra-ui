@@ -1,5 +1,22 @@
 export { type CreatePersonDto } from './lib/create-person';
 export {
+  DeskBookingSlotMapping,
+  type BookingPersonDto,
+  type CreateDeskBookingDto,
+  type DeskAvailabilityBookingDto,
+  type DeskAvailabilityDto,
+  type DeskBookingDto,
+  type DeskBookingErrorCode,
+  type DeskBookingSlot,
+  type FloorPlanAvailabilityDto,
+} from './lib/desk-booking';
+export {
+  isDeskMarker,
+  readDeskMarker,
+  writeDeskMarker,
+  type DeskMarkerData,
+} from './lib/desk-marker';
+export {
   LoginStatusMapping,
   type AddEmployeeDto,
   type EmployeeDto,
@@ -15,6 +32,17 @@ export {
   type OrganizationRole,
   type UpdateOrganizationDto,
 } from './lib/organization';
+export {
+  type CreateFloorPlanDto,
+  type DeskDto,
+  type FloorDto,
+  type FloorPlanDto,
+  type FloorPlanImageDto,
+  type FloorPlanLayoutErrorCode,
+  type SaveFloorPlanLayoutDto,
+  type UpdateFloorPlanDto,
+} from './lib/floor-plan';
+export { FloorPlansApi } from './lib/floor-plans-api';
 export { OrganizationsApi } from './lib/organizations-api';
 export {
   PersonTypeMapping,

@@ -1,0 +1,91 @@
+import { HttpTestingController } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideHttpTesting } from '@eam-js/core/http/testing';
+import { firstValueFrom } from 'rxjs';
+import { DeskBookingsApiService } from './desk-bookings-api.service';
+
+const API = 'https://api.cycrilabs.com/api/business';
+
+describe('DeskBookingsApiService', () => {
+  let httpController: HttpTestingController;
+  let service: DeskBookingsApiService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideHttpTesting()] });
+    httpController = TestBed.inject(HttpTestingController);
+    service = TestBed.inject(DeskBookingsApiService);
+  });
+
+  afterEach(() => httpController.verify());
+
+  it('should read the availability of a floor plan on a date', async () => {
+    const response = { date: '2026-10-20', bookingWindowDays: 14, desks: [] };
+    const result = firstValueFrom(
+      service.availability('org-1', 'plan-1', '2026-10-20')
+    );
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `${API}/query/organizations/org-1/floor-plans/plan-1/availability?date=2026-10-20`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response);
+  });
+
+  it('should book a desk', async () => {
+    const payload = {
+      data: { deskId: 'desk-1', date: '2026-10-20', slot: 'MORNING' as const },
+      metadata: {},
+    };
+    const result = firstValueFrom(service.book('org-1', payload));
+
+    const request = httpController.expectOne({
+      method: 'POST',
+      url: `${API}/command/organizations/org-1/desk-bookings`,
+    });
+    expect(request.request.body).toEqual(payload);
+    request.flush({ data: { id: 'booking-1' } });
+
+    expect(await result).toEqual({ id: 'booking-1' });
+  });
+
+  it('should list my bookings', async () => {
+    const result = firstValueFrom(service.mine());
+
+    httpController
+      .expectOne({ method: 'GET', url: `${API}/query/desk-bookings/mine` })
+      .flush({ data: [] });
+
+    expect(await result).toEqual({ data: [] });
+  });
+
+  it('should list my bookings from a date', async () => {
+    const result = firstValueFrom(service.mine('2026-11-01'));
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `${API}/query/desk-bookings/mine?from=2026-11-01`,
+      })
+      .flush({ data: [] });
+
+    expect(await result).toEqual({ data: [] });
+  });
+
+  it('should cancel a booking', async () => {
+    const result = firstValueFrom(service.cancel('booking-1'), {
+      defaultValue: undefined,
+    });
+
+    httpController
+      .expectOne({
+        method: 'DELETE',
+        url: `${API}/command/desk-bookings/booking-1`,
+      })
+      .flush(null, { status: 204, statusText: 'No Content' });
+
+    await result;
+  });
+});
