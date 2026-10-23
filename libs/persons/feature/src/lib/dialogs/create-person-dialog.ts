@@ -147,6 +147,7 @@ export class CreatePersonDialog {
     this.model.set({
       ...this.data.entity,
       lastName: '',
+      email: this.data.entity.email ?? '',
     });
   }
 
