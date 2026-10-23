@@ -1,6 +1,7 @@
 {
   "view-person": "Person anzeigen",
   "persons-overview": "Personenübersicht",
+  "organizations-overview": "Organisationen",
   "sec-persons": {
     "add-person": "Person hinzufügen"
   },
@@ -59,5 +60,16 @@
     "editTitle": "Anstellung von {{name}} bearbeiten",
     "ownerRoleLocked": "Nur Inhaber können die Rolle eines Inhabers ändern.",
     "save": "Speichern"
+  },
+  "organizationsOverview": {
+    "create": "Organisation erstellen",
+    "showArchived": "Archivierte Organisationen anzeigen",
+    "noCity": "Keine Adresse",
+    "archived": "Archiviert",
+    "oneEmployee": "1 Mitarbeiter",
+    "employeeCount": "{{count}} Mitarbeiter",
+    "emptyTitle": "Noch keine Organisationen",
+    "emptyText": "Erstellen Sie eine Organisation, um ihre Mitarbeiter zu verwalten.",
+    "createFirst": "Erste Organisation erstellen"
   }
 }
