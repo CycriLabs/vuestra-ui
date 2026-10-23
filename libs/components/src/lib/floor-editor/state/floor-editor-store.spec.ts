@@ -288,4 +288,24 @@ describe('FloorEditorStore', () => {
     expect(f.texts).toHaveLength(0);
     expect(store.selection()).toEqual([]);
   });
+
+  describe('marker defaults', () => {
+    it('applies the defaults to new markers', () => {
+      store.markerDefaults.set({ icon: 'chair', size: 28 });
+      store.addMarker();
+      expect(store.activeFloor().markers[0]).toMatchObject({
+        icon: 'chair',
+        size: 28,
+      });
+    });
+
+    it('lets the added marker override the defaults', () => {
+      store.markerDefaults.set({ icon: 'chair', label: 'Desk' });
+      store.addMarker({ icon: 'place' });
+      expect(store.activeFloor().markers[0]).toMatchObject({
+        icon: 'place',
+        label: 'Desk',
+      });
+    });
+  });
 });

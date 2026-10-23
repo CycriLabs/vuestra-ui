@@ -1,4 +1,5 @@
-import { Component, computed, inject } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, inject, input, TemplateRef } from '@angular/core';
 import { Button } from '../../button/button';
 import { Checkbox } from '../../checkbox/checkbox';
 import { FormFieldImports } from '../../form-field/public_api';
@@ -26,6 +27,7 @@ import {
   Wall,
 } from '../model/floor-plan.types';
 import { FloorEditorStore } from '../state/floor-editor-store';
+import { FloorMarkerPropertiesContext } from './floor-marker-properties';
 import { numberValue } from './number-value';
 
 let nextPanelId = 0;
@@ -75,12 +77,25 @@ const KIND_META: Record<SelKind, { label: string; icon: string }> = {
  */
 @Component({
   selector: 'vx-floor-editor-side-panel',
-  imports: [Button, Checkbox, FormFieldImports, Icon, Input, Select, Tooltip],
+  imports: [
+    Button,
+    Checkbox,
+    FormFieldImports,
+    Icon,
+    Input,
+    NgTemplateOutlet,
+    Select,
+    Tooltip,
+  ],
   templateUrl: './floor-editor-side-panel.html',
   styleUrl: './floor-editor-side-panel.css',
 })
 export class FloorEditorSidePanel {
   protected readonly store = inject(FloorEditorStore);
+
+  /** Feature-specific properties of the selected marker, see `FloorMarkerProperties`. */
+  readonly markerProperties =
+    input<TemplateRef<FloorMarkerPropertiesContext> | null>(null);
 
   /** Prefix for field ids, unique per editor so labels target their own input. */
   private readonly idPrefix = `vx-floor-panel-${nextPanelId++}`;
@@ -116,6 +131,18 @@ export class FloorEditorSidePanel {
   protected readonly marker = computed(() =>
     this.elementOf<FloorMarker>('marker')
   );
+
+  protected readonly markerContext =
+    computed<FloorMarkerPropertiesContext | null>(() => {
+      const marker = this.marker();
+      if (!marker) return null;
+      return {
+        $implicit: marker,
+        marker,
+        update: (patch, live = false) =>
+          this.store.updateElement('marker', marker.id, patch, live),
+      };
+    });
 
   protected readonly wallLength = computed(() => {
     const w = this.wall();

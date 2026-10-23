@@ -10,4 +10,11 @@ export {
   uid,
 } from './model/floor-plan.utils';
 export type { Sel, SelKind } from './geometry/geometry';
-export type { EditorTool } from './state/floor-editor-store';
+export type {
+  EditorTool,
+  FloorMarkerDefaults,
+} from './state/floor-editor-store';
+export {
+  FloorMarkerProperties,
+  type FloorMarkerPropertiesContext,
+} from './ui/floor-marker-properties';
