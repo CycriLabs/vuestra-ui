@@ -117,6 +117,23 @@
     "removeEmployeeConfirmation": {
       "title": "Mitarbeiter entfernen",
       "message": "{{name}} aus {{organization}} entfernen? Die Person bleibt erhalten."
+    },
+    "refresh": "Aktualisieren",
+    "notifications": {
+      "updated": "{{organization}} wurde aktualisiert.",
+      "archived": "{{organization}} wurde archiviert.",
+      "restored": "{{organization}} wurde wiederhergestellt.",
+      "employeeAdded": "Der Mitarbeiter wurde hinzugefügt.",
+      "employmentUpdated": "Die Anstellung wurde aktualisiert.",
+      "employeeRemoved": "Der Mitarbeiter wurde entfernt."
+    },
+    "errors": {
+      "update": "Die Organisation konnte nicht aktualisiert werden",
+      "archive": "Die Organisation konnte nicht archiviert werden",
+      "restore": "Die Organisation konnte nicht wiederhergestellt werden",
+      "addEmployee": "Der Mitarbeiter konnte nicht hinzugefügt werden",
+      "updateEmployment": "Die Anstellung konnte nicht aktualisiert werden",
+      "removeEmployee": "Der Mitarbeiter konnte nicht entfernt werden"
     }
   }
 }
