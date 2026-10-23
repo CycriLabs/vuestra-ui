@@ -1,0 +1,141 @@
+import { FloorMarker, FloorPlan } from '@eam-js/components/floor-editor';
+import {
+  DeskAvailabilityBookingDto,
+  DeskAvailabilityDto,
+  DeskBookingSlot,
+  FloorPlanAvailabilityDto,
+  readDeskMarker,
+} from '@eam-js/persons/api';
+import { addDays, format, parseISO, startOfDay } from 'date-fns';
+
+export const DESK_BOOKING_SLOTS: DeskBookingSlot[] = [
+  'FULL_DAY',
+  'MORNING',
+  'AFTERNOON',
+];
+
+/** How a desk is shown for the selected slot. */
+export type DeskState = 'free' | 'partly' | 'booked' | 'mine' | 'inactive';
+
+export const DESK_STATE_COLORS: Record<DeskState, string> = {
+  free: '#16a34a',
+  partly: '#16a34a',
+  booked: '#dc2626',
+  // distinct from the red of booked desks, whatever the theme's primary color
+  mine: '#2563eb',
+  inactive: '#9ca3af',
+};
+
+/** Color of the badge of partly booked desks. */
+export const PARTLY_BOOKED_BADGE_COLOR = '#f59e0b';
+
+/** A full day overlaps the morning and the afternoon. */
+export function slotsOverlap(a: DeskBookingSlot, b: DeskBookingSlot): boolean {
+  return a === b || a === 'FULL_DAY' || b === 'FULL_DAY';
+}
+
+/** The state of a desk for the slot, from its bookings on the day. */
+export function deskState(
+  desk: DeskAvailabilityDto,
+  slot: DeskBookingSlot
+): DeskState {
+  if (!desk.active) return 'inactive';
+  const overlapping = desk.bookings.filter(booking =>
+    slotsOverlap(booking.slot, slot)
+  );
+  if (overlapping.some(booking => booking.mine)) return 'mine';
+  if (overlapping.length) return 'booked';
+  return desk.bookings.length ? 'partly' : 'free';
+}
+
+/** The slots the desk can still be booked for on the day. */
+export function freeSlots(desk: DeskAvailabilityDto): DeskBookingSlot[] {
+  if (!desk.active) return [];
+  return DESK_BOOKING_SLOTS.filter(
+    slot => !desk.bookings.some(booking => slotsOverlap(booking.slot, slot))
+  );
+}
+
+/** The bookings of a desk in slot order: full day, morning, afternoon. */
+export function sortedBookings(
+  desk: DeskAvailabilityDto
+): DeskAvailabilityBookingDto[] {
+  return [...desk.bookings].sort(
+    (a, b) =>
+      DESK_BOOKING_SLOTS.indexOf(a.slot) - DESK_BOOKING_SLOTS.indexOf(b.slot)
+  );
+}
+
+/**
+ * The layout for `vx-floor-viewer`: desks are colored by their state for the
+ * slot, inactive desks disabled, partly booked desks get a badge; markers that
+ * are no desks are left out of the selection. `titleOf` names a desk in its
+ * state for tooltips and screen readers.
+ */
+export function bookingPlan(
+  layout: FloorPlan,
+  availability: FloorPlanAvailabilityDto | undefined,
+  slot: DeskBookingSlot,
+  titleOf: (number: string, state: DeskState) => string
+): FloorPlan {
+  const desks = new Map(
+    (availability?.desks ?? []).map(desk => [desk.markerId, desk])
+  );
+  return {
+    ...layout,
+    floors: layout.floors.map(floor => ({
+      ...floor,
+      markers: floor.markers.map(marker =>
+        bookingMarker(marker, desks.get(marker.id), slot, titleOf)
+      ),
+    })),
+  };
+}
+
+function bookingMarker(
+  marker: FloorMarker,
+  desk: DeskAvailabilityDto | undefined,
+  slot: DeskBookingSlot,
+  titleOf: (number: string, state: DeskState) => string
+): FloorMarker {
+  if (!desk) {
+    // a marker that is no (saved) desk only decorates the plan
+    return readDeskMarker(marker)
+      ? { ...marker, disabled: true, color: DESK_STATE_COLORS.inactive }
+      : { ...marker, disabled: true };
+  }
+  const state = deskState(desk, slot);
+  return {
+    ...marker,
+    label: desk.number,
+    color: DESK_STATE_COLORS[state],
+    title: titleOf(desk.number, state),
+    disabled: state === 'inactive' || undefined,
+    badge:
+      state === 'partly'
+        ? { color: PARTLY_BOOKED_BADGE_COLOR, text: '½' }
+        : undefined,
+  };
+}
+
+/** ISO date (`yyyy-MM-dd`) as used by the API. */
+export function isoDate(date: Date): string {
+  return format(date, 'yyyy-MM-dd');
+}
+
+export function today(): string {
+  return isoDate(startOfDay(new Date()));
+}
+
+/** The last bookable date: today plus the booking window. */
+export function lastBookableDate(windowDays: number): string {
+  return isoDate(addDays(startOfDay(new Date()), windowDays));
+}
+
+/** The date clamped to the booking window, today if not given or invalid. */
+export function clampDate(date: string | null, windowDays: number): string {
+  const first = today();
+  const last = lastBookableDate(windowDays);
+  if (!date || Number.isNaN(parseISO(date).getTime())) return first;
+  return date < first ? first : date > last ? last : date;
+}

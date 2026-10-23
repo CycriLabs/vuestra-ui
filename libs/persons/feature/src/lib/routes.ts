@@ -36,6 +36,12 @@ export const routes = [
         title: 'persons.persons-overview',
       },
       {
+        path: 'desk-booking',
+        loadComponent: () =>
+          import('./desk-booking/desk-booking').then(m => m.DeskBooking),
+        title: 'persons.desk-booking',
+      },
+      {
         path: `:${PATH_PARAM_ORGANIZATION_ID}/floor-plans/:${PATH_PARAM_FLOOR_PLAN_ID}/edit`,
         loadComponent: () =>
           import('./floor-plan-editor/floor-plan-editor').then(
