@@ -137,6 +137,23 @@ export interface FloorMarker {
   angle?: number;
   /** Opaque payload owned by the consuming feature. */
   data?: unknown;
+  /**
+   * Viewer only: rendered dimmed and cannot be focused or selected (no
+   * `markerSelect`), e.g. a desk under maintenance. Panning still works.
+   */
+  disabled?: boolean;
+  /** Tooltip and accessible name; falls back to the label, then the icon. */
+  title?: string;
+  /** Small dot or text at the badge's top right, e.g. partial occupancy. */
+  badge?: FloorMarkerBadge;
+}
+
+/** Indicator at the top right of a marker badge. */
+export interface FloorMarkerBadge {
+  /** Background color (CSS / hex). Falls back to the marker color. */
+  color?: string;
+  /** Short text, e.g. `½`; a plain dot if omitted. */
+  text?: string;
 }
 
 /**

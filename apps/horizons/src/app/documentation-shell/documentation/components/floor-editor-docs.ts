@@ -50,6 +50,7 @@ function demoPlan(): FloorPlan {
 
 const FREE_COLOR = '#16a34a';
 const BOOKED_COLOR = '#dc2626';
+const PARTLY_COLOR = '#f59e0b';
 
 interface DeskData {
   booked: boolean;
@@ -82,15 +83,26 @@ function officeFloor() {
         w: 100,
         h: 50,
       });
+      const desk = i * 2 + j + 1;
       floor.markers.push({
         id: uid('marker'),
         x,
         y: y + (j ? -50 : 50),
         icon: 'chair',
         size: 28,
-        label: `Desk ${i * 2 + j + 1}`,
+        label: `Desk ${desk}`,
         color: booked ? BOOKED_COLOR : FREE_COLOR,
         data: { booked } satisfies DeskData,
+        // viewer states: a desk under maintenance and a half-booked one
+        ...(desk === 8 && {
+          disabled: true,
+          title: 'Desk 8 — under maintenance',
+        }),
+        ...(desk === 4 &&
+          !booked && {
+            badge: { color: PARTLY_COLOR, text: '½' },
+            title: 'Desk 4 — booked in the morning',
+          }),
       });
     })
   );
@@ -151,7 +163,10 @@ function officeFloor() {
           <code>vx-floor-viewer</code> shows the same plan read-only: switch
           floors, drag or scroll to pan, <code>Ctrl</code> + wheel to zoom.
           Markers stay selectable — on the <em>Office</em> floor, select a desk
-          and book or release it.
+          and book or release it. <code>disabled</code> markers (desk 8, under
+          maintenance) are dimmed and cannot be selected;
+          <code>title</code> shows a tooltip and <code>badge</code> marks desk 4
+          as half booked.
         </p>
         <div class="mb-3 flex min-h-9 items-center gap-3 text-sm">
           @if (selectedDesk(); as desk) {

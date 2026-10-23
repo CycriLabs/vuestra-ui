@@ -58,6 +58,12 @@ pans), or Enter/Space on a focused marker, selects it and emits
 `selectedMarker` (marker id) is the source of truth for the selection. Setting it
 from outside switches to that marker's floor; switching floors clears it.
 Plan updates keep the view and selection, so a host can recolor a booked marker.
+Markers carry viewer states: `disabled` renders them dimmed (dashed) and keeps
+them out of focus and selection — a press on one still pans, but emits nothing;
+`title` is the tooltip and accessible name (before `label`); `badge`
+(`{ color?, text? }`) draws a dot or short text at the badge's top right, e.g.
+for a half-booked desk. The editor shows `disabled` and `badge` too, but keeps
+such markers editable.
 The view re-fits only when the plan's width/height changes.
 
 ## Data model (`model/`)
@@ -74,7 +80,8 @@ Opening   { id, type: door|window, x, y, length, angle,
             motion?: swing|slide, flipH?, flipV?, sliderStyle?: single|bypass|biparting }
 Furniture { id, type (23 glyphs), hand?, x, y, w, h, angle?, color? }
 FloorText { id, x, y, text, size?, color?, angle? }
-FloorMarker { id, x, y, icon?, label?, size?, color?, angle?, data?: unknown }
+FloorMarker { id, x, y, icon?, label?, size?, color?, angle?, data?: unknown,
+              disabled?, title?, badge?: { color?, text? } }
 ```
 
 `snap` is tri-state: `undefined` = snap to the visible grid, `0` = free placement,

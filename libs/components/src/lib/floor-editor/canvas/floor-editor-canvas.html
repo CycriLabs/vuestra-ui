@@ -156,10 +156,15 @@
       } @for (m of floor().markers; track m.id) {
       <div
         class="fp-marker"
-        [attr.aria-label]="store.readonly() ? (m.label ?? markerIcon(m)) : null"
+        [attr.aria-disabled]="store.readonly() && m.disabled ? true : null"
+        [attr.aria-label]="
+          store.readonly() ? (m.title ?? m.label ?? markerIcon(m)) : null
+        "
         [attr.aria-pressed]="store.readonly() ? isSelected('marker', m.id) : null"
         [attr.role]="store.readonly() ? 'button' : null"
-        [attr.tabindex]="store.readonly() ? 0 : null"
+        [attr.tabindex]="store.readonly() ? (m.disabled ? -1 : 0) : null"
+        [attr.title]="m.title ?? null"
+        [class.disabled]="m.disabled"
         [class.selected]="isSelected('marker', m.id)"
         [style.left.%]="(m.x / plan().width) * 100"
         [style.top.%]="(m.y / plan().height) * 100"
@@ -177,7 +182,17 @@
         >
           <vx-icon [size]="markerIconSize(m)">{{ markerIcon(m) }}</vx-icon>
         </div>
-        @if (m.label) {
+        @if (m.badge; as badge) {
+        <span
+          aria-hidden="true"
+          class="mbadge"
+          [class.dot]="!badge.text"
+          [style.background]="badge.color ?? m.color ?? null"
+          [style.margin-left.px]="markerSize(m) / 2 - 6"
+        >
+          {{ badge.text }}
+        </span>
+        } @if (m.label) {
         <div class="mlabel">{{ m.label }}</div>
         }
       </div>
