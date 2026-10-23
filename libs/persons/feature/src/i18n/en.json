@@ -1,6 +1,7 @@
 {
   "view-person": "View Person",
   "persons-overview": "Persons Overview",
+  "organizations-overview": "Organizations",
   "sec-persons": {
     "add-person": "Add Person"
   },
@@ -59,5 +60,16 @@
     "editTitle": "Edit Employment of {{name}}",
     "ownerRoleLocked": "Only owners can change the role of an owner.",
     "save": "Save"
+  },
+  "organizationsOverview": {
+    "create": "Create Organization",
+    "showArchived": "Show archived organizations",
+    "noCity": "No address",
+    "archived": "Archived",
+    "oneEmployee": "1 employee",
+    "employeeCount": "{{count}} employees",
+    "emptyTitle": "No organizations yet",
+    "emptyText": "Create an organization to manage its employees.",
+    "createFirst": "Create your first organization"
   }
 }

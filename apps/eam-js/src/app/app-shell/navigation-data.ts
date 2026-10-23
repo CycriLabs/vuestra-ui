@@ -54,8 +54,8 @@ export function createNavigationData(): Observable<NavigationData> {
           hidden: !user,
         },
         {
-          title: 'organization-administration',
-          tooltip: 'sec-nav.tooltip-organization-administration',
+          title: 'organizations',
+          tooltip: 'sec-nav.tooltip-organizations',
           url: 'organizations',
           hidden: !user,
         },

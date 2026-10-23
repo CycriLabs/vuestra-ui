@@ -15,7 +15,7 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           </div>
 
           <a routerLink="/organizations" variant="outline" vx-button>
-            {{ t('organization-administration') }}
+            {{ t('organizations') }}
           </a>
           <a routerLink="/organizations/persons" variant="outline" vx-button>
             {{ t('employees') }}

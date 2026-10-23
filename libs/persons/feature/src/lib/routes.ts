@@ -34,8 +34,12 @@ export const routes = [
       },
       {
         path: '',
-        redirectTo: 'persons',
         pathMatch: 'full',
+        loadComponent: () =>
+          import('./organizations-overview/organizations-overview').then(
+            m => m.OrganizationsOverview
+          ),
+        title: 'persons.organizations-overview',
       },
     ],
   },
