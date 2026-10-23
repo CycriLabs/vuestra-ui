@@ -55,6 +55,9 @@
     "endDate": "Ende",
     "endBeforeStart": "Das Ende darf nicht vor dem Beginn liegen.",
     "add": "Hinzufügen",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "editTitle": "Anstellung von {{name}} bearbeiten",
+    "ownerRoleLocked": "Nur Inhaber können die Rolle eines Inhabers ändern.",
+    "save": "Speichern"
   }
 }

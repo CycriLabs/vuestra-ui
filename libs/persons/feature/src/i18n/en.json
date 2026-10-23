@@ -55,6 +55,9 @@
     "endDate": "End Date",
     "endBeforeStart": "The end date must not be before the start date.",
     "add": "Add",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "editTitle": "Edit Employment of {{name}}",
+    "ownerRoleLocked": "Only owners can change the role of an owner.",
+    "save": "Save"
   }
 }
