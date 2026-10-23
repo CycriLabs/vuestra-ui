@@ -1,6 +1,8 @@
 import { emptyPlan, FloorPlan } from '@eam-js/components/floor-editor';
 import { DeskAvailabilityDto, DeskBookingSlot } from '@eam-js/persons/api';
+import { ApiError } from '@eam-js/core/http';
 import {
+  bookingErrorMessage,
   bookingPlan,
   clampDate,
   DESK_STATE_COLORS,
@@ -97,5 +99,20 @@ describe('desk booking model', () => {
     expect(clampDate('2000-01-01', 14)).toBe(today());
     expect(clampDate('2999-01-01', 14)).toBe(lastBookableDate(14));
     expect(clampDate('not a date', 14)).toBe(today());
+  });
+
+  it('names the violated booking rules by their codes', () => {
+    const translate = (key: string) => `<${key.split('.').at(-1)}>`;
+    const error = new ApiError('Validation failed.', 400, [
+      { code: 'DESK_ALREADY_BOOKED', message: 'already booked' },
+      { code: 'SOMETHING_ELSE', message: 'Something else.' },
+    ]);
+
+    expect(bookingErrorMessage(error, translate)).toBe(
+      '<DESK_ALREADY_BOOKED> Something else.'
+    );
+    expect(bookingErrorMessage(new ApiError('Gone', 404), translate)).toBe(
+      'Gone'
+    );
   });
 });

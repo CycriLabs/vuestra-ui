@@ -263,6 +263,14 @@
     "errors": {
       "book": "Der Arbeitsplatz konnte nicht gebucht werden",
       "cancel": "Die Buchung konnte nicht storniert werden"
+    },
+    "bookingErrors": {
+      "DESK_BOOKING_NOT_EMPLOYED": "Du bist an diesem Tag nicht bei der Organisation beschäftigt.",
+      "DESK_ALREADY_BOOKED": "Jemand anderes hat diesen Arbeitsplatz inzwischen für diese Zeit gebucht.",
+      "PERSON_ALREADY_BOOKED": "Du hast für diese Zeit bereits einen anderen Arbeitsplatz gebucht.",
+      "DESK_INACTIVE": "Dieser Arbeitsplatz kann derzeit nicht gebucht werden.",
+      "DATE_IN_PAST": "Buchungen in der Vergangenheit können nicht angelegt oder storniert werden.",
+      "OUTSIDE_BOOKING_WINDOW": "So weit im Voraus können keine Arbeitsplätze gebucht werden."
     }
   },
   "myDeskBookings": {

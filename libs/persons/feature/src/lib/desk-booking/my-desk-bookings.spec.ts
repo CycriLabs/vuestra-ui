@@ -6,9 +6,13 @@ import { QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
-import { OrganizationsApiService } from '@eam-js/persons/data-access';
+import {
+  DeskBookingsApiService,
+  OrganizationsApiService,
+} from '@eam-js/persons/data-access';
 import { of } from 'rxjs';
 import en from '../../i18n/en.json';
+import { FakeDeskBookings } from '../testing/fake-desk-bookings';
 import { TEST_ORGANIZATIONS } from '../testing/test-data';
 import { MyDeskBookings } from './my-desk-bookings';
 
@@ -64,6 +68,10 @@ describe('MyDeskBookings', () => {
         {
           provide: ToastService,
           useValue: { success: vi.fn(), error: vi.fn() },
+        },
+        {
+          provide: DeskBookingsApiService,
+          useFactory: () => new FakeDeskBookings(OWNED.id),
         },
         {
           provide: OrganizationsApiService,

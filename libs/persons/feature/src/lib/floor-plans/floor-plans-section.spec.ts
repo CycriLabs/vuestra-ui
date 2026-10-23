@@ -13,7 +13,7 @@ import { of } from 'rxjs';
 import en from '../../i18n/en.json';
 import { FloorPlanDialog } from '../dialogs/floor-plan-dialog';
 import { TEST_ORGANIZATIONS } from '../testing/test-data';
-import { mockFloorPlanList } from './mock-floor-plans';
+import { testFloorPlanList } from '../testing/test-floor-plans';
 import { FloorPlansSection } from './floor-plans-section';
 
 const [OWNED, EMPLOYED, ARCHIVED] = TEST_ORGANIZATIONS;
@@ -57,7 +57,7 @@ describe('FloorPlansSection', () => {
     confirm = vi.fn(() => of(false));
     floorPlans = {
       list: vi.fn((organizationId: string) => {
-        const data = mockFloorPlanList(organizationId);
+        const data = testFloorPlanList(organizationId);
         return of({
           data,
           meta: {
@@ -68,9 +68,9 @@ describe('FloorPlansSection', () => {
         });
       }),
       create: vi.fn(() =>
-        of({ ...mockFloorPlanList(OWNED.id)[0], id: 'new-plan' })
+        of({ ...testFloorPlanList(OWNED.id)[0], id: 'new-plan' })
       ),
-      update: vi.fn(() => of(mockFloorPlanList(OWNED.id)[0])),
+      update: vi.fn(() => of(testFloorPlanList(OWNED.id)[0])),
       delete: vi.fn(() => of(undefined)),
     };
     toast = { success: vi.fn(), error: vi.fn() };

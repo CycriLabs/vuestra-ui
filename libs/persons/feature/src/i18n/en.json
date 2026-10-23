@@ -263,6 +263,14 @@
     "errors": {
       "book": "The desk could not be booked",
       "cancel": "The booking could not be cancelled"
+    },
+    "bookingErrors": {
+      "DESK_BOOKING_NOT_EMPLOYED": "You are not employed by the organization on this date.",
+      "DESK_ALREADY_BOOKED": "Someone else booked this desk for this time in the meantime.",
+      "PERSON_ALREADY_BOOKED": "You have already booked another desk for this time.",
+      "DESK_INACTIVE": "This desk cannot be booked currently.",
+      "DATE_IN_PAST": "Bookings in the past cannot be made or cancelled.",
+      "OUTSIDE_BOOKING_WINDOW": "Desks cannot be booked that far ahead."
     }
   },
   "myDeskBookings": {

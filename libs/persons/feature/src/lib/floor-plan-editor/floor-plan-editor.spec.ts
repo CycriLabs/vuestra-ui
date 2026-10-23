@@ -17,7 +17,7 @@ import {
 } from '@eam-js/persons/data-access';
 import { firstValueFrom, of, throwError } from 'rxjs';
 import en from '../../i18n/en.json';
-import { mockFloorPlans } from '../floor-plans/mock-floor-plans';
+import { testFloorPlans } from '../testing/test-floor-plans';
 import { PATH_PARAM_ORGANIZATION_ID } from '../organization-details/organization-details-store';
 import { TEST_ORGANIZATIONS } from '../testing/test-data';
 import { FloorPlanEditor } from './floor-plan-editor';
@@ -85,7 +85,7 @@ describe('FloorPlanEditor', () => {
     confirm = vi.fn(() => of(true));
     floorPlans = {
       read: vi.fn((organizationId: string, floorPlanId: string) => {
-        const floorPlan = mockFloorPlans(organizationId).find(
+        const floorPlan = testFloorPlans(organizationId).find(
           candidate => candidate.id === floorPlanId
         );
         return floorPlan
@@ -139,7 +139,7 @@ describe('FloorPlanEditor', () => {
 
   afterEach(() => portal.remove());
 
-  const HQ = () => mockFloorPlans(OWNED.id)[0];
+  const HQ = () => testFloorPlans(OWNED.id)[0];
 
   it('shows the layout with its bookable desks', async () => {
     await render(OWNED.id, HQ().id);

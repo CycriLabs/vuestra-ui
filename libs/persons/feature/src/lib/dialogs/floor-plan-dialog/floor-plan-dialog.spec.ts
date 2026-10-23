@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import en from '../../../i18n/en.json';
-import { mockFloorPlans } from '../../floor-plans/mock-floor-plans';
+import { testFloorPlans } from '../../testing/test-floor-plans';
 import { FloorPlanDialog, FloorPlanDialogData } from './floor-plan-dialog';
 
 describe('FloorPlanDialog', () => {
@@ -73,16 +73,16 @@ describe('FloorPlanDialog', () => {
   });
 
   it('prefills a floor plan to rename', async () => {
-    await create({ floorPlan: mockFloorPlans('org-1')[0] });
+    await create({ floorPlan: testFloorPlans('org-1')[0] });
     expect(text()).toContain('Rename Floor Plan');
-    expect(input('name').value).toBe(mockFloorPlans('org-1')[0].name);
+    expect(input('name').value).toBe(testFloorPlans('org-1')[0].name);
 
     await enter('name', 'HQ second floor');
     await submit();
 
     expect(close).toHaveBeenCalledWith({
       name: 'HQ second floor',
-      building: mockFloorPlans('org-1')[0].building,
+      building: testFloorPlans('org-1')[0].building,
     });
   });
 

@@ -11,11 +11,17 @@ import { QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
-import { OrganizationsApiService } from '@eam-js/persons/data-access';
+import {
+  DeskBookingsApiService,
+  FloorPlansApiService,
+  OrganizationsApiService,
+} from '@eam-js/persons/data-access';
 import { enUS } from '@eam-js/core/time';
 import { BehaviorSubject, map, of } from 'rxjs';
 import en from '../../i18n/en.json';
+import { FakeDeskBookings } from '../testing/fake-desk-bookings';
 import { TEST_ORGANIZATIONS } from '../testing/test-data';
+import { testFloorPlanList, testFloorPlans } from '../testing/test-floor-plans';
 import { DeskBooking } from './desk-booking';
 
 const ACTIVE = TEST_ORGANIZATIONS.filter(o => o.status === 'ACTIVE');
@@ -101,6 +107,28 @@ describe('DeskBooking', () => {
         { provide: ConfirmationService, useValue: { open: () => of(false) } },
         { provide: ToastService, useValue: toast },
         {
+          provide: DeskBookingsApiService,
+          useFactory: () => new FakeDeskBookings(ACTIVE[0].id),
+        },
+        {
+          provide: FloorPlansApiService,
+          useValue: {
+            list: (organizationId: string) => {
+              const data = testFloorPlanList(organizationId);
+              return of({
+                data,
+                meta: { count: 2, filterCount: 2, totalCount: 2 },
+              });
+            },
+            read: (organizationId: string, floorPlanId: string) =>
+              of(
+                testFloorPlans(organizationId).find(
+                  floorPlan => floorPlan.id === floorPlanId
+                )
+              ),
+          },
+        },
+        {
           provide: OrganizationsApiService,
           useValue: {
             list: () =>
@@ -171,7 +199,7 @@ describe('DeskBooking', () => {
 
     expect(toast.error).toHaveBeenCalledWith(
       expect.objectContaining({
-        message: 'You have already booked a desk for this time.',
+        message: 'You have already booked another desk for this time.',
       })
     );
   });
