@@ -42,5 +42,19 @@
     "create": "Erstellen",
     "save": "Speichern",
     "cancel": "Abbrechen"
+  },
+  "employeeDialog": {
+    "addTitle": "Mitarbeiter hinzufügen",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "email": "E-Mail",
+    "emailHint": "Mit einer E-Mail kann sich die Person anmelden und wird automatisch verbunden.",
+    "jobTitle": "Position",
+    "role": "Rolle",
+    "startDate": "Beginn",
+    "endDate": "Ende",
+    "endBeforeStart": "Das Ende darf nicht vor dem Beginn liegen.",
+    "add": "Hinzufügen",
+    "cancel": "Abbrechen"
   }
 }
