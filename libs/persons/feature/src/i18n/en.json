@@ -25,5 +25,22 @@
       "title": "Person Created",
       "message": "Person '{{person.firstName}}' was created successfully."
     }
+  },
+  "organizationDialog": {
+    "createTitle": "Create Organization",
+    "editTitle": "Edit Organization",
+    "name": "Name",
+    "email": "Email",
+    "emailHint": "General contact address, e.g. office@example.com",
+    "address": "Address",
+    "street": "Street",
+    "houseNumber": "No.",
+    "zipCode": "ZIP Code",
+    "city": "City",
+    "region": "Region",
+    "country": "Country",
+    "create": "Create",
+    "save": "Save",
+    "cancel": "Cancel"
   }
 }
