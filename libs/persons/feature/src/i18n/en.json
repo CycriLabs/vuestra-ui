@@ -71,7 +71,12 @@
     "employeeCount": "{{count}} employees",
     "emptyTitle": "No organizations yet",
     "emptyText": "Create an organization to manage its employees.",
-    "createFirst": "Create your first organization"
+    "createFirst": "Create your first organization",
+    "refresh": "Refresh",
+    "created": "Organization {{name}} was created.",
+    "errors": {
+      "create": "The organization could not be created"
+    }
   },
   "organizationDetails": {
     "edit": "Edit",

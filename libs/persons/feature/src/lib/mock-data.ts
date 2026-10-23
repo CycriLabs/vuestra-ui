@@ -1,8 +1,8 @@
 import { EmployeeDto, OrganizationDto } from '@eam-js/persons/api';
 
 /**
- * Organizations shown until the overview and details are attached to the API
- * (CycriLabs/eam-js#484, CycriLabs/eam-js#485).
+ * Organizations shown until the details are attached to the API
+ * (CycriLabs/eam-js#485); also used as test data.
  */
 export const MOCK_ORGANIZATIONS: OrganizationDto[] = [
   {

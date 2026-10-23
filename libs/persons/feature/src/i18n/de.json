@@ -71,7 +71,12 @@
     "employeeCount": "{{count}} Mitarbeiter",
     "emptyTitle": "Noch keine Organisationen",
     "emptyText": "Erstellen Sie eine Organisation, um ihre Mitarbeiter zu verwalten.",
-    "createFirst": "Erste Organisation erstellen"
+    "createFirst": "Erste Organisation erstellen",
+    "refresh": "Aktualisieren",
+    "created": "Die Organisation {{name}} wurde erstellt.",
+    "errors": {
+      "create": "Die Organisation konnte nicht erstellt werden"
+    }
   },
   "organizationDetails": {
     "edit": "Bearbeiten",
