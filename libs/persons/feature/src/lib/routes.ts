@@ -1,6 +1,8 @@
 import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@eam-js/components/dialog';
 import { DataRoutes } from '@eam-js/core/common';
 import { provideI18nFeatureScope } from '@eam-js/core/i18n';
+import type { FloorPlanEditor } from './floor-plan-editor/floor-plan-editor';
+import { PATH_PARAM_FLOOR_PLAN_ID } from './floor-plan-editor/floor-plan-editor-store';
 import { PATH_PARAM_ORGANIZATION_ID } from './organization-details/organization-details-store';
 import { PersonsShell } from './persons-shell';
 
@@ -32,6 +34,17 @@ export const routes = [
             m => m.PersonsOverview
           ),
         title: 'persons.persons-overview',
+      },
+      {
+        path: `:${PATH_PARAM_ORGANIZATION_ID}/floor-plans/:${PATH_PARAM_FLOOR_PLAN_ID}/edit`,
+        loadComponent: () =>
+          import('./floor-plan-editor/floor-plan-editor').then(
+            m => m.FloorPlanEditor
+          ),
+        canDeactivate: [
+          (component: FloorPlanEditor) => component.confirmLeave(),
+        ],
+        title: 'persons.floor-plan-editor',
       },
       {
         path: `:${PATH_PARAM_ORGANIZATION_ID}`,

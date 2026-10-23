@@ -3,6 +3,7 @@
   "persons-overview": "Persons Overview",
   "organizations-overview": "Organizations",
   "organization-details": "Organization",
+  "floor-plan-editor": "Floor Plan Editor",
   "sec-persons": {
     "add-person": "Add Person"
   },
@@ -162,5 +163,38 @@
       "title": "Delete floor plan?",
       "message": "{{floorPlan}} will be deleted together with its {{desks}} desks and all their bookings. This cannot be undone."
     }
+  },
+  "floorPlanEditor": {
+    "back": "Organization",
+    "discard": "Discard",
+    "save": "Save",
+    "unsaved": "Unsaved changes",
+    "bookableDesks": "{{count}} bookable desks",
+    "inactiveDesks": "{{count}} inactive",
+    "invalidDesks": "{{count}} desks need a unique number",
+    "hint": "Desks are markers: add one with Add → Marker, then make it a bookable desk and give it a number in the panel on the right.",
+    "notFoundTitle": "Floor plan not found",
+    "notFoundText": "The floor plan does not exist or you are not a member of its organization.",
+    "readOnlyTitle": "Read-only floor plan",
+    "readOnlyText": "Only admins and owners of active organizations edit floor plans.",
+    "openBooking": "Open desk booking",
+    "leaveConfirmation": {
+      "title": "Discard changes?",
+      "message": "{{floorPlan}} has unsaved changes. Leave the editor and discard them?"
+    },
+    "notifications": {
+      "saved": "{{floorPlan}} was saved."
+    }
+  },
+  "deskForm": {
+    "bookable": "Bookable desk",
+    "number": "Desk number",
+    "numberHint": "Unique within the floor plan, e.g. A-12",
+    "numberRequired": "Enter a desk number.",
+    "numberDuplicate": "Another desk has this number.",
+    "description": "Description",
+    "descriptionPlaceholder": "E.g. window seat, standing desk",
+    "active": "Active",
+    "activeHint": "Inactive desks cannot be booked, e.g. during maintenance."
   }
 }
