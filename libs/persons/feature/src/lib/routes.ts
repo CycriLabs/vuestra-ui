@@ -1,6 +1,7 @@
 import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@eam-js/components/dialog';
 import { DataRoutes } from '@eam-js/core/common';
 import { provideI18nFeatureScope } from '@eam-js/core/i18n';
+import { PATH_PARAM_ORGANIZATION_ID } from './organization-details/organization-details-store';
 import { PersonsShell } from './persons-shell';
 
 export const PATH_PARAM_UUID = 'uuid';
@@ -31,6 +32,14 @@ export const routes = [
             m => m.PersonsOverview
           ),
         title: 'persons.persons-overview',
+      },
+      {
+        path: `:${PATH_PARAM_ORGANIZATION_ID}`,
+        loadComponent: () =>
+          import('./organization-details/organization-details').then(
+            m => m.OrganizationDetails
+          ),
+        title: 'persons.organization-details',
       },
       {
         path: '',
