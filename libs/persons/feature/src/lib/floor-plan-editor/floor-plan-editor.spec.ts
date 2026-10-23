@@ -7,12 +7,15 @@ import {
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { FloorPlan } from '@eam-js/components/floor-editor';
 import { ToastService } from '@eam-js/components/toast';
-import { QueryClient } from '@eam-js/core/http';
+import { ApiError, QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { writeDeskMarker } from '@eam-js/persons/api';
-import { OrganizationsApiService } from '@eam-js/persons/data-access';
-import { firstValueFrom, of } from 'rxjs';
+import {
+  FloorPlansApiService,
+  OrganizationsApiService,
+} from '@eam-js/persons/data-access';
+import { firstValueFrom, of, throwError } from 'rxjs';
 import en from '../../i18n/en.json';
 import { mockFloorPlans } from '../floor-plans/mock-floor-plans';
 import { PATH_PARAM_ORGANIZATION_ID } from '../organization-details/organization-details-store';
@@ -31,6 +34,9 @@ describe('FloorPlanEditor', () => {
   let portal: HTMLElement;
   let store: FloorPlanEditorStore;
   let confirm: ReturnType<typeof vi.fn>;
+  type Mock = ReturnType<typeof vi.fn>;
+  let floorPlans: { read: Mock; saveLayout: Mock };
+  let toast: { success: Mock; error: Mock };
 
   const text = () =>
     `${portal.textContent} ${element.textContent}`.replace(/\s+/g, ' ');
@@ -77,6 +83,29 @@ describe('FloorPlanEditor', () => {
 
   beforeEach(async () => {
     confirm = vi.fn(() => of(true));
+    floorPlans = {
+      read: vi.fn((organizationId: string, floorPlanId: string) => {
+        const floorPlan = mockFloorPlans(organizationId).find(
+          candidate => candidate.id === floorPlanId
+        );
+        return floorPlan
+          ? of(floorPlan)
+          : throwError(() => new ApiError('Not Found', 404));
+      }),
+      saveLayout: vi.fn(
+        (
+          _organizationId: string,
+          _floorPlanId: string,
+          payload: { data: { layout: unknown } }
+        ) =>
+          of({
+            ...HQ(),
+            version: HQ().version + 1,
+            layout: payload.data.layout,
+          })
+      ),
+    };
+    toast = { success: vi.fn(), error: vi.fn() };
     portal = document.createElement('div');
     portal.id = 'persons-shell-actions__portal';
     document.body.appendChild(portal);
@@ -93,7 +122,8 @@ describe('FloorPlanEditor', () => {
         provideRouter([]),
         { provide: ActivatedRoute, useValue: {} },
         { provide: ConfirmationService, useValue: { open: confirm } },
-        { provide: ToastService, useValue: { success: vi.fn() } },
+        { provide: ToastService, useValue: toast },
+        { provide: FloorPlansApiService, useValue: floorPlans },
         {
           provide: OrganizationsApiService,
           useValue: {
@@ -134,6 +164,69 @@ describe('FloorPlanEditor', () => {
     button('Discard')!.click();
     fixture.detectChanges();
     expect(store.dirty()).toBe(false);
+  });
+
+  it('saves the layout with the version it is based on', async () => {
+    await render(OWNED.id, HQ().id);
+    store.plan.set(renameFirstDesk(store.plan(), 'A-100'));
+    fixture.detectChanges();
+
+    button('Save')!.click();
+    await vi.waitFor(() => expect(toast.success).toHaveBeenCalled());
+    fixture.detectChanges();
+
+    expect(floorPlans.saveLayout).toHaveBeenCalledWith(
+      OWNED.id,
+      HQ().id,
+      expect.objectContaining({
+        data: expect.objectContaining({ version: HQ().version }),
+      })
+    );
+    expect(store.dirty()).toBe(false);
+  });
+
+  it('reports a version conflict and reloads on request', async () => {
+    floorPlans.saveLayout.mockReturnValue(
+      throwError(() => new ApiError('Conflict', 409))
+    );
+    await render(OWNED.id, HQ().id);
+    store.plan.set(renameFirstDesk(store.plan(), 'A-100'));
+    fixture.detectChanges();
+
+    button('Save')!.click();
+    await vi.waitFor(() => expect(store.conflict()).toBe(true));
+    fixture.detectChanges();
+    expect(text()).toContain('Someone else changed this floor plan');
+
+    button('Reload')!.click();
+    await vi.waitFor(() => expect(floorPlans.read).toHaveBeenCalledTimes(2));
+    expect(store.dirty()).toBe(false);
+  });
+
+  it('shows the violations reported by the backend', async () => {
+    floorPlans.saveLayout.mockReturnValue(
+      throwError(
+        () =>
+          new ApiError('Validation failed.', 400, [
+            {
+              code: 'DESK_HAS_UPCOMING_BOOKINGS',
+              message: 'Desk "A-1" has upcoming bookings.',
+              value: HQ().desks![0].markerId,
+            },
+          ])
+      )
+    );
+    await render(OWNED.id, HQ().id);
+    store.plan.set(renameFirstDesk(store.plan(), 'A-100'));
+    fixture.detectChanges();
+
+    button('Save')!.click();
+    await vi.waitFor(() => expect(store.layoutErrors()).toHaveLength(1));
+    fixture.detectChanges();
+
+    expect(text()).toContain(
+      'Desk A-1 has upcoming bookings and cannot be removed'
+    );
   });
 
   it('cannot save desks with duplicate numbers', async () => {

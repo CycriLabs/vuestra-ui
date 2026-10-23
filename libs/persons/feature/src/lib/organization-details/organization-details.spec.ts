@@ -10,6 +10,7 @@ import { provideL10n } from '@eam-js/core/l10n';
 import { EmployeesRequestParamDto } from '@eam-js/persons/api';
 import {
   EmployeesApiService,
+  FloorPlansApiService,
   OrganizationsApiService,
 } from '@eam-js/persons/data-access';
 import { of, throwError } from 'rxjs';
@@ -132,6 +133,16 @@ describe('OrganizationDetails', () => {
         { provide: ConfirmationService, useValue: { open: confirm } },
         { provide: OrganizationsApiService, useValue: organizations },
         { provide: EmployeesApiService, useValue: employees },
+        {
+          provide: FloorPlansApiService,
+          useValue: {
+            list: () =>
+              of({
+                data: [],
+                meta: { count: 0, filterCount: 0, totalCount: 0 },
+              }),
+          },
+        },
         { provide: ToastService, useValue: toast },
       ],
     }).compileComponents();

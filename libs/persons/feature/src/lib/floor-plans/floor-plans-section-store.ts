@@ -1,32 +1,44 @@
 import { computed, inject, Injectable, Injector, signal } from '@angular/core';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
-import { injectQuery } from '@eam-js/core/http';
+import { createPayload } from '@eam-js/backend/api';
+import { ToastService } from '@eam-js/components/toast';
+import {
+  ApiError,
+  injectMutation,
+  injectQuery,
+  QueryClient,
+} from '@eam-js/core/http';
 import {
   CreateFloorPlanDto,
   FloorPlanDto,
   OrganizationDto,
 } from '@eam-js/persons/api';
-import { FLOOR_PLANS_KEYS } from '@eam-js/persons/data-access';
+import {
+  FLOOR_PLANS_KEYS,
+  FloorPlansApiService,
+} from '@eam-js/persons/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
-import { Observable } from 'rxjs';
+import { lastValueFrom, Observable } from 'rxjs';
 import {
   FloorPlanDialog,
   FloorPlanDialogData,
 } from '../dialogs/floor-plan-dialog';
-import { mockFloorPlanList } from './mock-floor-plans';
 
 const I18N = 'persons.floorPlans';
 
 /**
- * The floor plans of an organization, on mock data until they are attached to
- * the API (#494). Admins and owners of an active organization manage them.
+ * The floor plans of an organization. Admins and owners of an active
+ * organization create, rename and delete them; missing roles answer 403.
  */
 @Injectable()
 export class FloorPlansSectionStore {
   private readonly injector = inject(Injector);
   private readonly dialogService = inject(Dialog);
   private readonly confirmationService = inject(ConfirmationService);
+  private readonly toastService = inject(ToastService);
+  private readonly queryClient = inject(QueryClient);
+  private readonly floorPlansService = inject(FloorPlansApiService);
 
   readonly organization = signal<OrganizationDto | null>(null);
   private readonly organizationId = computed(
@@ -37,17 +49,7 @@ export class FloorPlansSectionStore {
     const id = this.organizationId();
     return {
       queryKey: FLOOR_PLANS_KEYS.list(id),
-      queryFn: async () => {
-        const data = mockFloorPlanList(id);
-        return {
-          data,
-          meta: {
-            count: data.length,
-            filterCount: data.length,
-            totalCount: data.length,
-          },
-        };
-      },
+      queryFn: () => lastValueFrom(this.floorPlansService.list(id)),
       enabled: !!id,
     };
   });
@@ -63,6 +65,51 @@ export class FloorPlansSectionStore {
       organization.myRole !== 'EMPLOYEE'
     );
   });
+
+  readonly createMutation = injectMutation(() => ({
+    mutationFn: (floorPlan: CreateFloorPlanDto) =>
+      lastValueFrom(
+        this.floorPlansService.create(
+          this.organizationId(),
+          createPayload(floorPlan)
+        )
+      ),
+    ...this.feedback('created', 'create'),
+  }));
+
+  readonly renameMutation = injectMutation(() => ({
+    mutationFn: ({
+      floorPlan,
+      changes,
+    }: {
+      floorPlan: FloorPlanDto;
+      changes: CreateFloorPlanDto;
+    }) =>
+      lastValueFrom(
+        this.floorPlansService.update(
+          this.organizationId(),
+          floorPlan.id,
+          createPayload(changes)
+        )
+      ),
+    ...this.feedback('renamed', 'rename'),
+  }));
+
+  readonly deleteMutation = injectMutation(() => ({
+    mutationFn: (floorPlan: FloorPlanDto) =>
+      lastValueFrom(
+        this.floorPlansService.delete(this.organizationId(), floorPlan.id),
+        { defaultValue: undefined }
+      ),
+    ...this.feedback('deleted', 'delete'),
+  }));
+
+  readonly saving = computed(
+    () =>
+      this.createMutation.isPending() ||
+      this.renameMutation.isPending() ||
+      this.deleteMutation.isPending()
+  );
 
   openCreateDialog(): Observable<CreateFloorPlanDto> {
     return this.openDialog({});
@@ -92,5 +139,25 @@ export class FloorPlansSectionStore {
         FloorPlanDialogData
       >(FloorPlanDialog, { injector: this.injector, data })
       .closed.pipe(truthy());
+  }
+
+  /** Toasts the outcome of a change and reads the floor plans again. */
+  private feedback(success: string, failure: string) {
+    return {
+      onSuccess: (floorPlan: FloorPlanDto | void) => {
+        this.toastService.success({
+          message: `${I18N}.notifications.${success}`,
+          params: { floorPlan: floorPlan?.name },
+        });
+        this.queryClient.invalidateQueries({
+          queryKey: FLOOR_PLANS_KEYS.organization(this.organizationId()),
+        });
+      },
+      onError: (error: ApiError) =>
+        this.toastService.error({
+          title: `${I18N}.errors.${failure}`,
+          message: error.message,
+        }),
+    };
   }
 }

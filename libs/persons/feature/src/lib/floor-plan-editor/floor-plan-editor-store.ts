@@ -16,15 +16,22 @@ import {
 } from '@eam-js/components/floor-editor';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { ToastService } from '@eam-js/components/toast';
-import { ApiError, injectQuery } from '@eam-js/core/http';
+import { createPayload } from '@eam-js/backend/api';
+import {
+  ApiError,
+  ApiErrorDetail,
+  injectMutation,
+  injectQuery,
+  QueryClient,
+} from '@eam-js/core/http';
 import { FloorPlanDto, readDeskMarker } from '@eam-js/persons/api';
 import {
   FLOOR_PLANS_KEYS,
+  FloorPlansApiService,
   ORGANIZATIONS_KEYS,
   OrganizationsApiService,
 } from '@eam-js/persons/data-access';
 import { lastValueFrom, Observable, of } from 'rxjs';
-import { mockFloorPlans } from '../floor-plans/mock-floor-plans';
 import { PATH_PARAM_ORGANIZATION_ID } from '../organization-details/organization-details-store';
 
 export const PATH_PARAM_FLOOR_PLAN_ID = 'floorPlanId';
@@ -39,15 +46,21 @@ export interface EditedDesk {
   active: boolean;
 }
 
+/** Reference prefix of background images stored as attachments. */
+const ATTACHMENT_REF = 'attachment:';
+
 /**
- * The layout of a floor plan being edited, on mock data until it is attached
- * to the API (#494). Tracks unsaved changes against the last saved layout.
+ * The layout of a floor plan being edited. Tracks unsaved changes against the
+ * last saved layout; saving is based on its version, so changes by someone
+ * else in the meantime are reported as conflict instead of being overwritten.
  */
 @Injectable()
 export class FloorPlanEditorStore {
   private readonly confirmationService = inject(ConfirmationService);
   private readonly toastService = inject(ToastService);
+  private readonly queryClient = inject(QueryClient);
   private readonly organizationsService = inject(OrganizationsApiService);
+  private readonly floorPlansService = inject(FloorPlansApiService);
 
   private readonly params = toSignal(inject(ActivatedRoute).paramMap, {
     initialValue: null,
@@ -74,15 +87,8 @@ export class FloorPlanEditorStore {
     const floorPlanId = this.floorPlanId();
     return {
       queryKey: FLOOR_PLANS_KEYS.floorPlan(organizationId, floorPlanId),
-      queryFn: async (): Promise<FloorPlanDto> => {
-        const floorPlan = mockFloorPlans(organizationId).find(
-          candidate => candidate.id === floorPlanId
-        );
-        if (!floorPlan) {
-          throw new ApiError('Floor plan not found', 404);
-        }
-        return floorPlan;
-      },
+      queryFn: () =>
+        lastValueFrom(this.floorPlansService.read(organizationId, floorPlanId)),
       enabled: !!organizationId && !!floorPlanId,
       retry: false,
     };
@@ -109,7 +115,10 @@ export class FloorPlanEditorStore {
   private readonly saved = signal<FloorPlan | null>(null);
   /** The edited layout, two-way bound to the editor. */
   readonly plan = signal<FloorPlan>(emptyPlan());
-  readonly saving = signal(false);
+  /** The floor plan was changed by someone else since it was loaded. */
+  readonly conflict = signal(false);
+  /** Violations reported by the backend for the last save, e.g. duplicate desk numbers. */
+  readonly layoutErrors = signal<ApiErrorDetail[]>([]);
 
   readonly dirty = computed(() => {
     const saved = this.saved();
@@ -149,8 +158,45 @@ export class FloorPlanEditorStore {
 
   private loadedId: string | null = null;
 
-  /** In-memory images of the mock upload, by reference. */
-  private readonly images = new Map<string, Blob>();
+  readonly saveMutation = injectMutation(() => ({
+    mutationFn: (variables: { layout: FloorPlan; version: number }) =>
+      lastValueFrom(
+        this.floorPlansService.saveLayout(
+          this.organizationId(),
+          this.floorPlanId(),
+          createPayload(variables)
+        )
+      ),
+    onSuccess: (floorPlan: FloorPlanDto) => {
+      this.loadedId = floorPlan.id;
+      this.reset(normalizePlan(floorPlan.layout as Partial<FloorPlan>));
+      this.queryClient.setQueryData(
+        FLOOR_PLANS_KEYS.floorPlan(this.organizationId(), floorPlan.id),
+        floorPlan
+      );
+      // the list shows the floors and number of desks
+      this.queryClient.invalidateQueries({
+        queryKey: FLOOR_PLANS_KEYS.list(this.organizationId()),
+      });
+      this.toastService.success({
+        message: `${I18N}.notifications.saved`,
+        params: { floorPlan: floorPlan.name },
+      });
+    },
+    onError: (error: ApiError) => {
+      if (error.status === 409) {
+        this.conflict.set(true);
+      } else if (error.status === 400 && error.details.length) {
+        this.layoutErrors.set(error.details);
+      } else {
+        this.toastService.error({
+          title: `${I18N}.errors.save`,
+          message: error.message,
+        });
+      }
+    },
+  }));
+  readonly saving = computed(() => this.saveMutation.isPending());
 
   constructor() {
     // a refetch keeps unsaved changes; another floor plan replaces them
@@ -165,6 +211,15 @@ export class FloorPlanEditorStore {
     });
   }
 
+  /** The desk number of a marker as last saved, e.g. of a desk that was removed since. */
+  savedDeskNumber(markerId: string): string | null {
+    for (const floor of this.saved()?.floors ?? []) {
+      const marker = floor.markers.find(candidate => candidate.id === markerId);
+      if (marker) return readDeskMarker(marker)?.number ?? null;
+    }
+    return null;
+  }
+
   /** Desk numbers of all desks but the one of the marker. */
   otherNumbers(markerId: string): ReadonlySet<string> {
     return new Set(
@@ -175,17 +230,34 @@ export class FloorPlanEditorStore {
   }
 
   save() {
-    // stored once attached to the API (#494)
-    this.saved.set(this.plan());
-    this.toastService.success({
-      message: `${I18N}.notifications.saved`,
-      params: { floorPlan: this.floorPlan()?.name },
+    const floorPlan = this.floorPlan();
+    if (!floorPlan) return;
+    this.layoutErrors.set([]);
+    this.saveMutation.mutate({
+      layout: this.plan(),
+      version: floorPlan.version,
     });
   }
 
   discard() {
     const saved = this.saved();
     if (saved) this.plan.set(saved);
+    this.layoutErrors.set([]);
+  }
+
+  /** Drops the own changes and loads the floor plan as changed by someone else. */
+  reloadAfterConflict() {
+    this.conflict.set(false);
+    this.layoutErrors.set([]);
+    this.loadedId = null;
+    const saved = this.saved();
+    if (saved) this.plan.set(saved);
+    this.queryClient.invalidateQueries({
+      queryKey: FLOOR_PLANS_KEYS.floorPlan(
+        this.organizationId(),
+        this.floorPlanId()
+      ),
+    });
   }
 
   /** Asks to leave the editor with unsaved changes; emits true to leave. */
@@ -198,16 +270,40 @@ export class FloorPlanEditorStore {
     });
   }
 
-  /** Mock upload: keeps the image in memory until it is attached to the API (#494). */
+  /** Stores a background image and returns its reference for `Floor.image`. */
   readonly uploadImage = async (file: File): Promise<string> => {
-    const ref = `mock-image:${this.images.size + 1}`;
-    this.images.set(ref, file);
-    return ref;
+    try {
+      const image = await lastValueFrom(
+        this.floorPlansService.uploadImage(
+          this.organizationId(),
+          this.floorPlanId(),
+          file,
+          file.name
+        )
+      );
+      return image.ref;
+    } catch (error) {
+      this.toastService.error({
+        title: `${I18N}.errors.uploadImage`,
+        message: (error as ApiError).message,
+      });
+      throw error;
+    }
   };
 
+  /**
+   * An object URL of a stored background image, which needs the bearer token
+   * to be downloaded; other references are plain URLs.
+   */
   readonly resolveImage = async (ref: string): Promise<string> => {
-    const image = this.images.get(ref);
-    if (!image) throw new Error(`Unknown image ${ref}`);
+    if (!ref.startsWith(ATTACHMENT_REF)) return ref;
+    const image = await lastValueFrom(
+      this.floorPlansService.downloadImage(
+        this.organizationId(),
+        this.floorPlanId(),
+        ref.slice(ATTACHMENT_REF.length)
+      )
+    );
     return URL.createObjectURL(image);
   };
 

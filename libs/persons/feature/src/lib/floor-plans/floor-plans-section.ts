@@ -56,7 +56,12 @@ export function deskBookingLink(): string[] {
       <vx-card-header class="gap-3 px-4">
         <vx-card-title>{{ t('title') }}</vx-card-title>
         @if (store.canManage()) {
-          <button size="sm" vx-button (click)="onCreate()">
+          <button
+            size="sm"
+            vx-button
+            [disabled]="store.saving()"
+            (click)="onCreate()"
+          >
             <vx-icon>add</vx-icon> {{ t('create') }}
           </button>
         }
@@ -190,16 +195,29 @@ export class FloorPlansSection {
     });
   }
 
+  /** Creates a floor plan and opens it in the editor. */
   protected onCreate() {
-    // saved once attached to the API (#494)
-    this.store.openCreateDialog().subscribe();
+    this.store.openCreateDialog().subscribe(floorPlan =>
+      this.store.createMutation.mutate(floorPlan, {
+        onSuccess: created =>
+          this.router.navigate(floorPlanEditorLink(created), {
+            relativeTo: this.route,
+          }),
+      })
+    );
   }
 
   protected onRename(floorPlan: FloorPlanDto) {
-    this.store.openRenameDialog(floorPlan).subscribe();
+    this.store
+      .openRenameDialog(floorPlan)
+      .subscribe(changes =>
+        this.store.renameMutation.mutate({ floorPlan, changes })
+      );
   }
 
   protected onDelete(floorPlan: FloorPlanDto) {
-    this.store.confirmDelete(floorPlan).subscribe();
+    this.store
+      .confirmDelete(floorPlan)
+      .subscribe(() => this.store.deleteMutation.mutate(floorPlan));
   }
 }

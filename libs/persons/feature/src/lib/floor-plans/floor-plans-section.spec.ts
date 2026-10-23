@@ -3,14 +3,17 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
+import { ToastService } from '@eam-js/components/toast';
 import { QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { OrganizationDto } from '@eam-js/persons/api';
+import { FloorPlansApiService } from '@eam-js/persons/data-access';
 import { of } from 'rxjs';
 import en from '../../i18n/en.json';
 import { FloorPlanDialog } from '../dialogs/floor-plan-dialog';
 import { TEST_ORGANIZATIONS } from '../testing/test-data';
+import { mockFloorPlanList } from './mock-floor-plans';
 import { FloorPlansSection } from './floor-plans-section';
 
 const [OWNED, EMPLOYED, ARCHIVED] = TEST_ORGANIZATIONS;
@@ -28,6 +31,9 @@ describe('FloorPlansSection', () => {
   let element: HTMLElement;
   let openDialog: ReturnType<typeof vi.fn>;
   let confirm: ReturnType<typeof vi.fn>;
+  type Mock = ReturnType<typeof vi.fn>;
+  let floorPlans: { list: Mock; create: Mock; update: Mock; delete: Mock };
+  let toast: { success: Mock; error: Mock };
 
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
   const button = (label: string) =>
@@ -49,6 +55,25 @@ describe('FloorPlansSection', () => {
   beforeEach(async () => {
     openDialog = vi.fn(() => ({ closed: of(null) }));
     confirm = vi.fn(() => of(false));
+    floorPlans = {
+      list: vi.fn((organizationId: string) => {
+        const data = mockFloorPlanList(organizationId);
+        return of({
+          data,
+          meta: {
+            count: data.length,
+            filterCount: data.length,
+            totalCount: data.length,
+          },
+        });
+      }),
+      create: vi.fn(() =>
+        of({ ...mockFloorPlanList(OWNED.id)[0], id: 'new-plan' })
+      ),
+      update: vi.fn(() => of(mockFloorPlanList(OWNED.id)[0])),
+      delete: vi.fn(() => of(undefined)),
+    };
+    toast = { success: vi.fn(), error: vi.fn() };
     await TestBed.configureTestingModule({
       imports: [
         Host,
@@ -62,6 +87,8 @@ describe('FloorPlansSection', () => {
         provideRouter([]),
         { provide: Dialog, useValue: { open: openDialog } },
         { provide: ConfirmationService, useValue: { open: confirm } },
+        { provide: FloorPlansApiService, useValue: floorPlans },
+        { provide: ToastService, useValue: toast },
       ],
     }).compileComponents();
   });
@@ -95,6 +122,61 @@ describe('FloorPlansSection', () => {
         message: 'persons.floorPlans.deleteConfirmation.message',
         params: { floorPlan: 'HQ office', desks: 12 },
       })
+    );
+  });
+
+  it('creates a floor plan and opens it in the editor', async () => {
+    openDialog.mockReturnValue({
+      closed: of({ name: 'HQ', building: 'Main' }),
+    });
+    await render(OWNED);
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
+
+    button('Create floor plan')!.click();
+    await vi.waitFor(() => expect(navigate).toHaveBeenCalled());
+
+    expect(floorPlans.create).toHaveBeenCalledWith(
+      OWNED.id,
+      expect.objectContaining({ data: { name: 'HQ', building: 'Main' } })
+    );
+    expect(navigate).toHaveBeenCalledWith(
+      ['floor-plans', 'new-plan', 'edit'],
+      expect.anything()
+    );
+  });
+
+  it('renames a floor plan', async () => {
+    openDialog.mockReturnValue({ closed: of({ name: 'HQ 2', building: 'B' }) });
+    await render(OWNED);
+
+    element
+      .querySelector<HTMLButtonElement>('[aria-label="Actions for HQ office"]')!
+      .click();
+    await fixture.whenStable();
+    button('Rename')!.click();
+    await vi.waitFor(() => expect(toast.success).toHaveBeenCalled());
+
+    expect(floorPlans.update).toHaveBeenCalledWith(
+      OWNED.id,
+      'b6f0d6f2-1c7e-4f4f-9d43-2f6a7c1e5a10',
+      expect.objectContaining({ data: { name: 'HQ 2', building: 'B' } })
+    );
+  });
+
+  it('deletes a floor plan once confirmed', async () => {
+    confirm.mockReturnValue(of(true));
+    await render(OWNED);
+
+    element
+      .querySelector<HTMLButtonElement>('[aria-label="Actions for Annex"]')!
+      .click();
+    await fixture.whenStable();
+    button('Delete')!.click();
+    await vi.waitFor(() => expect(floorPlans.delete).toHaveBeenCalled());
+
+    expect(floorPlans.delete).toHaveBeenCalledWith(
+      OWNED.id,
+      '0c4e2a7b-8d55-4c3e-b1f9-6a2d9e8f7c31'
     );
   });
 
