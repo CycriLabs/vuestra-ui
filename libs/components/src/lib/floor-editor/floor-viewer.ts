@@ -11,6 +11,8 @@ import { Button } from '../button/button';
 import { FloorEditorCanvas } from './canvas/floor-editor-canvas';
 import { FloorMarker, FloorPlan } from './model/floor-plan.types';
 import { FloorEditorStore } from './state/floor-editor-store';
+import { FloorImageResolver, FloorImageUrls } from './state/floor-image-urls';
+import { syncFloorImages } from './state/sync-floor-images';
 
 /**
  * Read-only floor-plan view. See ARCHITECTURE.md in this folder.
@@ -51,7 +53,7 @@ import { FloorEditorStore } from './state/floor-editor-store';
     }
     <vx-floor-editor-canvas (markerSelect)="onMarkerSelect($event)" />
   `,
-  providers: [FloorEditorStore],
+  providers: [FloorEditorStore, FloorImageUrls],
   host: {
     '(keydown.escape)': 'onEscape($event)',
   },
@@ -88,10 +90,17 @@ export class FloorViewer {
   /** A marker was clicked or activated by keyboard, e.g. to book what it stands for. */
   readonly markerSelect = output<FloorMarker>();
 
+  /**
+   * Turns image references (e.g. `attachment:<id>`) into URLs to draw, see
+   * `vx-floor-editor`.
+   */
+  readonly imageResolver = input<FloorImageResolver>();
+
   private loaded = false;
 
   constructor() {
     this.store.readonly.set(true);
+    syncFloorImages(this.store, inject(FloorImageUrls), this.imageResolver);
 
     // Plan updates (e.g. a marker recolored once booked) keep floor, view
     // and selection; the view is only re-fitted when the plan's frame changes.

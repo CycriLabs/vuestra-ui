@@ -31,7 +31,7 @@
         [attr.height]="plan().height"
         [attr.width]="plan().width"
       />
-      @if (floor().image; as image) {
+      @if (images.url(floor().image); as image) {
       <svg:image
         preserveAspectRatio="none"
         x="0"

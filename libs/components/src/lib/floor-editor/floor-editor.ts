@@ -17,6 +17,12 @@ import {
   FloorEditorStore,
   FloorMarkerDefaults,
 } from './state/floor-editor-store';
+import {
+  FloorImageResolver,
+  FloorImageUpload,
+  FloorImageUrls,
+} from './state/floor-image-urls';
+import { syncFloorImages } from './state/sync-floor-images';
 import { FloorEditorContextBar } from './ui/floor-editor-context-bar';
 import { FloorEditorSidePanel } from './ui/floor-editor-side-panel';
 import { FloorEditorToolbar } from './ui/floor-editor-toolbar';
@@ -60,11 +66,12 @@ const TEXT_ENTRY =
     <div class="workspace">
       <vx-floor-editor-canvas (markerActivate)="markerActivate.emit($event)" />
       <vx-floor-editor-side-panel
+        [imageUpload]="imageUpload() ?? null"
         [markerProperties]="markerProperties()?.template ?? null"
       />
     </div>
   `,
-  providers: [FloorEditorStore],
+  providers: [FloorEditorStore, FloorImageUrls],
   host: {
     tabindex: '0',
     '(keydown)': 'onKeydown($event)',
@@ -114,6 +121,19 @@ export class FloorEditor {
    */
   readonly markerDefaults = input<FloorMarkerDefaults>({});
 
+  /**
+   * Stores a background image and returns the reference for `Floor.image`.
+   * If set, the side panel offers an upload next to the image URL.
+   */
+  readonly imageUpload = input<FloorImageUpload>();
+
+  /**
+   * Turns image references (e.g. `attachment:<id>`) into URLs to draw, e.g.
+   * object URLs of authenticated downloads; they are revoked on destroy.
+   * Without it, `Floor.image` is used as URL.
+   */
+  readonly imageResolver = input<FloorImageResolver>();
+
   /** Projected `ng-template[vxFloorMarkerProperties]` for the selected marker. */
   protected readonly markerProperties = contentChild(FloorMarkerProperties);
 
@@ -126,6 +146,7 @@ export class FloorEditor {
 
   constructor() {
     effect(() => this.store.markerDefaults.set(this.markerDefaults()));
+    syncFloorImages(this.store, inject(FloorImageUrls), this.imageResolver);
     // Incoming plan (initial value or external replacement) → store.
     effect(() => {
       const incoming = this.plan();

@@ -174,6 +174,12 @@ export class FileUpload {
   protected readonly isDraggingOverDropZone = signal(false);
   protected readonly files = signal<File[]>([]);
 
+  /** Forget the chosen files, e.g. once they have been uploaded. */
+  clear(): void {
+    this.files.set([]);
+    this.fileInput().nativeElement.value = '';
+  }
+
   choose(): void {
     this.fileInput().nativeElement.click();
   }

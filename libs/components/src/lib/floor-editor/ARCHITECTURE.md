@@ -42,6 +42,24 @@ nothing about `data` — the template owns its meaning.
 markers created with the marker tool, e.g. a desk icon; the marker keeps them
 as its own values.
 
+### Background images
+
+```html
+<vx-floor-editor [(plan)]="plan" [imageUpload]="upload" [imageResolver]="resolve" /> <vx-floor-viewer [plan]="plan" [imageResolver]="resolve" />
+```
+
+`Floor.image` is drawn with `<svg:image href>`, which cannot send a bearer
+token. `imageResolver` (`(ref) => Promise<string>`, editor and viewer) turns a
+stored reference such as `attachment:<id>` into a URL to draw, e.g. an object
+URL of an authenticated download. `FloorImageUrls` (`state/`, provided per
+editor/viewer) resolves each reference once (via `syncFloorImages`, an effect
+on the plan's images) and revokes object URLs on destroy or when the resolver
+is replaced; a failed reference draws nothing. Without a resolver the reference
+is the URL. `imageUpload` (`(file) => Promise<string>`, editor) adds a drop zone
+next to the image URL field; the returned reference becomes the floor's image
+(one undo step, also if the floor was switched meanwhile). "Fit plan to image"
+adapts the plan height to the image's aspect ratio.
+
 ### Read-only viewer
 
 ```html
@@ -97,6 +115,8 @@ floor-viewer.ts            <vx-floor-viewer> read-only shell: store in readonly
 ├─ state/
 │  ├─ floor-editor-store   All editor state as signals (plan, activeFloorId, tool,
 │  │                       selection, zoom, drafts, marquee) + every mutation
+│  ├─ floor-image-urls     Resolved floor image URLs (imageResolver), revoked on
+│  │                       destroy; sync-floor-images feeds it from the plan
 │  ├─ viewport             Pan/zoom math: zoomAround, fitViewport
 │  └─ history              Snapshot-based undo/redo (by reference, cap 60) with
 │                          “burst” keys and lazy push (see below)
