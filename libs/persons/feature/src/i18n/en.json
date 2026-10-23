@@ -42,5 +42,19 @@
     "create": "Create",
     "save": "Save",
     "cancel": "Cancel"
+  },
+  "employeeDialog": {
+    "addTitle": "Add Employee",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "emailHint": "With an email, the person can log in and is connected automatically.",
+    "jobTitle": "Job Title",
+    "role": "Role",
+    "startDate": "Start Date",
+    "endDate": "End Date",
+    "endBeforeStart": "The end date must not be before the start date.",
+    "add": "Add",
+    "cancel": "Cancel"
   }
 }

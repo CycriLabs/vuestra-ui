@@ -156,6 +156,16 @@
     "natural": "Natürliche Person",
     "juristic": "Juristische Person"
   },
+  "organizationRole": {
+    "owner": "Inhaber",
+    "admin": "Administrator",
+    "employee": "Mitarbeiter"
+  },
+  "loginStatus": {
+    "connected": "Verbunden",
+    "notConnected": "Noch nicht angemeldet",
+    "noEmail": "Keine E-Mail"
+  },
   "issueRelationships": {
     "blocks": "blockiert",
     "blockedBy": "wird blockiert von"
