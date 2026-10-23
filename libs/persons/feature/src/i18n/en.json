@@ -238,5 +238,29 @@
       "book": "The desk could not be booked",
       "cancel": "The booking could not be cancelled"
     }
+  },
+  "myDeskBookings": {
+    "title": "My bookings",
+    "date": "Date",
+    "slot": "Time",
+    "organization": "Organization",
+    "floorPlan": "Floor plan",
+    "desk": "Desk",
+    "actions": "Actions",
+    "openPlan": "Show on plan",
+    "cancel": "Cancel",
+    "cancelLabel": "Cancel desk {{desk}} on {{date}}",
+    "empty": "You have no upcoming bookings.",
+    "loading": "Loading your bookings…",
+    "cancelConfirmation": {
+      "title": "Cancel booking?",
+      "message": "Your booking of desk {{desk}} on {{date}} ({{slot}}) will be cancelled."
+    },
+    "notifications": {
+      "cancelled": "The booking was cancelled."
+    },
+    "errors": {
+      "cancel": "The booking could not be cancelled"
+    }
   }
 }
