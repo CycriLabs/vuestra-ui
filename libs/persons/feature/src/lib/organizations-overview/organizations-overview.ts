@@ -32,8 +32,20 @@ import { OrganizationsOverviewStore } from './organizations-overview-store';
   template: `
     <ng-container *transloco="let t; prefix: 'persons.organizationsOverview'">
       <vx-heading-actions-portal id="persons-shell-actions__portal">
-        <button vx-button (click)="createOrganization()">
+        <button
+          vx-button
+          [disabled]="createMutation.isPending()"
+          (click)="createOrganization()"
+        >
           <vx-icon>add</vx-icon> {{ t('create') }}
+        </button>
+        <button
+          vx-button
+          [attr.aria-label]="t('refresh')"
+          [disabled]="organizationsQuery.isFetching()"
+          (click)="refresh()"
+        >
+          <vx-icon>refresh</vx-icon>
         </button>
       </vx-heading-actions-portal>
 
@@ -93,9 +105,15 @@ export class OrganizationsOverview {
     () => this.organizationsQuery.data() ?? []
   );
   protected readonly showArchived = this.store.showArchived;
+  protected readonly createMutation = this.store.createMutation;
 
   createOrganization() {
-    // saving is attached to the API in CycriLabs/eam-js#484
-    this.store.openCreateDialog().subscribe();
+    this.store
+      .openCreateDialog()
+      .subscribe(organization => this.createMutation.mutate(organization));
+  }
+
+  refresh() {
+    this.store.reload();
   }
 }

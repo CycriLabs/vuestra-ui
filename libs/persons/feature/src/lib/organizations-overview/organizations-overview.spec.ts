@@ -1,10 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { Dialog } from '@eam-js/components/dialog';
-import { QueryClient } from '@eam-js/core/http';
+import { ToastService } from '@eam-js/components/toast';
+import { ApiError, QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { of } from 'rxjs';
+import { PersonStatus } from '@eam-js/persons/api';
+import { OrganizationsApiService } from '@eam-js/persons/data-access';
+import { of, throwError } from 'rxjs';
 import en from '../../i18n/en.json';
 import { OrganizationDialog } from '../dialogs/organization-dialog';
 import { MOCK_ORGANIZATIONS } from '../mock-data';
@@ -15,6 +18,14 @@ describe('OrganizationsOverview', () => {
   let element: HTMLElement;
   let portal: HTMLElement;
   let openDialog: ReturnType<typeof vi.fn>;
+  let service: {
+    list: ReturnType<typeof vi.fn>;
+    create: ReturnType<typeof vi.fn>;
+  };
+  let toast: {
+    success: ReturnType<typeof vi.fn>;
+    error: ReturnType<typeof vi.fn>;
+  };
 
   const text = () =>
     `${portal.textContent} ${element.textContent}`.replace(/\s+/g, ' ');
@@ -35,6 +46,17 @@ describe('OrganizationsOverview', () => {
 
   beforeEach(async () => {
     openDialog = vi.fn(() => ({ closed: of(null) }));
+    service = {
+      list: vi.fn((status?: PersonStatus) =>
+        of({
+          data: MOCK_ORGANIZATIONS.filter(
+            organization => !status || organization.status === status
+          ),
+        })
+      ),
+      create: vi.fn(() => of(MOCK_ORGANIZATIONS[0])),
+    };
+    toast = { success: vi.fn(), error: vi.fn() };
     portal = document.createElement('div');
     portal.id = 'persons-shell-actions__portal';
     document.body.appendChild(portal);
@@ -58,6 +80,8 @@ describe('OrganizationsOverview', () => {
         provideHttpTesting(),
         provideRouter([]),
         { provide: Dialog, useValue: { open: openDialog } },
+        { provide: OrganizationsApiService, useValue: service },
+        { provide: ToastService, useValue: toast },
       ],
     }).compileComponents();
   });
@@ -67,6 +91,7 @@ describe('OrganizationsOverview', () => {
   it('shows the active organizations with city, role and employees', async () => {
     await render();
 
+    expect(service.list).toHaveBeenCalledWith('ACTIVE');
     expect(cards()).toHaveLength(2);
     expect(text()).toContain('CycriLabs GmbH');
     expect(text()).toContain('Karlsruhe');
@@ -90,6 +115,7 @@ describe('OrganizationsOverview', () => {
       await fixture.whenStable();
       expect(cards()).toHaveLength(3);
     });
+    expect(service.list).toHaveBeenLastCalledWith(undefined);
     expect(text()).toContain('Old Ventures KG');
     expect(text()).toContain('Archived');
   });
@@ -105,5 +131,59 @@ describe('OrganizationsOverview', () => {
       OrganizationDialog,
       expect.anything()
     );
+  });
+
+  it('creates an organization and opens it', async () => {
+    const organization = { name: 'CycriLabs GmbH', email: null, address: null };
+    openDialog.mockReturnValue({ closed: of(organization) });
+    await render();
+    const navigate = vi
+      .spyOn(TestBed.inject(Router), 'navigate')
+      .mockResolvedValue(true);
+
+    Array.from(portal.querySelectorAll('button'))
+      .find(button => button.textContent?.includes('Create Organization'))!
+      .click();
+
+    await vi.waitFor(() =>
+      expect(navigate).toHaveBeenCalledWith([
+        '/organizations',
+        MOCK_ORGANIZATIONS[0].id,
+      ])
+    );
+    expect(service.create).toHaveBeenCalledWith({
+      data: organization,
+      metadata: {},
+    });
+    expect(toast.success).toHaveBeenCalled();
+  });
+
+  it('reports organizations that could not be created', async () => {
+    openDialog.mockReturnValue({ closed: of({ name: 'Copy' }) });
+    service.create.mockReturnValue(
+      throwError(() => new ApiError('Person with email exists.', 400))
+    );
+    await render();
+
+    Array.from(portal.querySelectorAll('button'))
+      .find(button => button.textContent?.includes('Create Organization'))!
+      .click();
+
+    await vi.waitFor(() =>
+      expect(toast.error).toHaveBeenCalledWith({
+        title: 'persons.organizationsOverview.errors.create',
+        message: 'Person with email exists.',
+      })
+    );
+  });
+
+  it('shows the error of a failed request', async () => {
+    service.list.mockReturnValue(
+      throwError(() => new ApiError('Service unavailable', 503))
+    );
+    await render();
+
+    expect(cards()).toHaveLength(0);
+    expect(element.querySelector('vx-api-error-box')).not.toBeNull();
   });
 });
