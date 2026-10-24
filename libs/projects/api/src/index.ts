@@ -51,6 +51,7 @@ export { type UpdateIssueDto } from './lib/update-issue';
 export type { UpdateMilestoneDto } from './lib/update-milestone';
 export {
   WorkflowsApi,
+  WorkflowStateCategoryMapping,
   type BaseDto,
   type CreateWorkflowPayloadDto,
   type CreateWorkflowStateDto,
@@ -58,6 +59,7 @@ export {
   type UpdateWorkflowDto,
   type CreateWorkflowDto,
   type WorkflowDto,
+  type WorkflowStateCategory,
   type WorkflowStateDto,
   type WorkflowTransitionDto,
 } from './lib/workflows-api';

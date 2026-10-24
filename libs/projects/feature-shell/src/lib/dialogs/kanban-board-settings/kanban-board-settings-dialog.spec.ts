@@ -14,6 +14,7 @@ const state = (id: string, position: number): WorkflowStateDto => ({
   id,
   name: id.toUpperCase(),
   position,
+  category: 'TODO',
   creator: 'alice',
   created: '2026-10-01T00:00:00',
   updated: '2026-10-01T00:00:00',

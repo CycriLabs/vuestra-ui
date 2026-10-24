@@ -1,6 +1,13 @@
 import { Component, inject, input } from '@angular/core';
 import { CardImports } from '@eam-js/components/card';
 import { Input } from '@eam-js/components/input';
+import { Select } from '@eam-js/components/select';
+import { translate, TranslocoDirective } from '@eam-js/core/i18n';
+import {
+  WorkflowStateCategory,
+  WorkflowStateCategoryMapping,
+} from '@eam-js/projects/api';
+import { WorkflowStateCategoryTag } from '@eam-js/projects/ui';
 import {
   NgDiagramModelService,
   NgDiagramNodeTemplate,
@@ -10,6 +17,7 @@ import {
 
 export interface WorkflowStateNodeData {
   label: string;
+  category: WorkflowStateCategory;
 }
 
 @Component({
@@ -34,15 +42,35 @@ export class WorkflowStartNode implements NgDiagramNodeTemplate {
 
 @Component({
   selector: 'workflow-state-node',
-  imports: [CardImports, Input, NgDiagramPortComponent],
+  imports: [
+    TranslocoDirective,
+    CardImports,
+    Input,
+    NgDiagramPortComponent,
+    Select,
+  ],
   template: `
-    <vx-card class="w-62.5">
-      <vx-card-content>
+    <vx-card
+      *transloco="let t; prefix: 'projects.secViewProject'"
+      class="w-62.5"
+    >
+      <vx-card-content class="flex flex-col gap-2">
         <input
           type="text"
           vxInput
+          [attr.aria-label]="t('state-name')"
           [value]="node().data.label"
           (input)="onLabelChange($event)"
+        />
+        <vx-select
+          bindLabel="label"
+          bindValue="value"
+          [ariaLabel]="t('state-category')"
+          [clearable]="false"
+          [items]="categories"
+          [searchable]="false"
+          [value]="node().data.category"
+          (valueChange)="onCategoryChange($event)"
         />
       </vx-card-content>
     </vx-card>
@@ -56,6 +84,18 @@ export class WorkflowStateNode implements NgDiagramNodeTemplate<WorkflowStateNod
 
   private readonly modelService = inject(NgDiagramModelService);
 
+  protected readonly categories = Object.entries(
+    WorkflowStateCategoryMapping
+  ).map(([value, label]) => ({ value, label: translate(label) }));
+
+  protected onCategoryChange(category: unknown) {
+    const node = this.node();
+    this.modelService.updateNodeData<WorkflowStateNodeData>(node.id, {
+      ...node.data,
+      category: category as WorkflowStateCategory,
+    });
+  }
+
   protected onLabelChange(event: Event) {
     const node = this.node();
     this.modelService.updateNodeData<WorkflowStateNodeData>(node.id, {
@@ -67,10 +107,13 @@ export class WorkflowStateNode implements NgDiagramNodeTemplate<WorkflowStateNod
 
 @Component({
   selector: 'workflow-state-view-node',
-  imports: [CardImports, NgDiagramPortComponent],
+  imports: [CardImports, NgDiagramPortComponent, WorkflowStateCategoryTag],
   template: `
     <vx-card class="w-62.5">
-      <vx-card-content>{{ node().data.label }}</vx-card-content>
+      <vx-card-content class="flex items-center justify-between gap-2">
+        <span class="truncate">{{ node().data.label }}</span>
+        <workflow-state-category-tag [category]="node().data.category" />
+      </vx-card-content>
     </vx-card>
 
     <ng-diagram-port id="port-left" side="left" type="target" />

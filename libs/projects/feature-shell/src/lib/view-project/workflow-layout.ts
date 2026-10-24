@@ -92,7 +92,7 @@ export function layoutWorkflow(workflow: WorkflowDto): {
         type: 'state',
         draggable: false,
         position: { x: columnX(rank), y: TOP_Y + row * ROW_HEIGHT },
-        data: { label: state.name },
+        data: { label: state.name, category: state.category },
       };
     }
   );
