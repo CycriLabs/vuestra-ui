@@ -8,6 +8,7 @@ import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
 import {
   DeskBookingsApiService,
+  ORGANIZATIONS_KEYS,
   OrganizationsApiService,
 } from '@eam-js/persons/data-access';
 import { of } from 'rxjs';
@@ -96,6 +97,17 @@ describe('MyDeskBookings', () => {
     expect(rows()[1].textContent).toContain('B-1');
     expect(text()).toContain(OWNED.name);
     expect(text()).toContain('HQ office');
+  });
+
+  it('caches the active organizations as the overview does', async () => {
+    await render();
+
+    // The organizations overview reads the same cache entry.
+    expect(
+      TestBed.inject(QueryClient).getQueryData(
+        ORGANIZATIONS_KEYS.list('ACTIVE')
+      )
+    ).toEqual([OWNED]);
   });
 
   it('links to the plan on the date of the booking', async () => {

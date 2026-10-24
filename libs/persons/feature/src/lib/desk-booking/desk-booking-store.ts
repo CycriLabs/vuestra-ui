@@ -28,8 +28,7 @@ import {
   DeskBookingsApiService,
   FLOOR_PLANS_KEYS,
   FloorPlansApiService,
-  ORGANIZATIONS_KEYS,
-  OrganizationsApiService,
+  OrganizationsRepository,
 } from '@eam-js/persons/data-access';
 import { lastValueFrom } from 'rxjs';
 import {
@@ -62,7 +61,7 @@ export class DeskBookingStore {
   private readonly route = inject(ActivatedRoute);
   private readonly toastService = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
-  private readonly organizationsService = inject(OrganizationsApiService);
+  private readonly organizationsRepository = inject(OrganizationsRepository);
   private readonly transloco = inject(TranslocoService);
   private readonly floorPlansService = inject(FloorPlansApiService);
   private readonly deskBookingsService = inject(DeskBookingsApiService);
@@ -72,12 +71,9 @@ export class DeskBookingStore {
   });
 
   readonly organizationsQuery = injectQuery(() => ({
-    queryKey: ORGANIZATIONS_KEYS.list('ACTIVE'),
-    queryFn: () => lastValueFrom(this.organizationsService.list('ACTIVE')),
+    ...this.organizationsRepository.organizations('ACTIVE'),
   }));
-  readonly organizations = computed(
-    () => this.organizationsQuery.data()?.data ?? []
-  );
+  readonly organizations = computed(() => this.organizationsQuery.data() ?? []);
   /** The organization of the query parameter, or the first one. */
   readonly organization = computed(() => {
     const id = this.params()?.get(DESK_BOOKING_PARAMS.organization);

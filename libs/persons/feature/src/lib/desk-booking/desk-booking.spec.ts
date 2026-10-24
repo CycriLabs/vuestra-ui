@@ -14,6 +14,7 @@ import { provideL10n } from '@eam-js/core/l10n';
 import {
   DeskBookingsApiService,
   FloorPlansApiService,
+  ORGANIZATIONS_KEYS,
   OrganizationsApiService,
 } from '@eam-js/persons/data-access';
 import { enUS } from '@eam-js/core/time';
@@ -154,6 +155,17 @@ describe('DeskBooking', () => {
       'A-4 — Booked by me'
     );
     expect(marker('B-4')!.getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('caches the active organizations as the overview does', async () => {
+    await render();
+
+    // The organizations overview reads the same cache entry.
+    expect(
+      TestBed.inject(QueryClient).getQueryData(
+        ORGANIZATIONS_KEYS.list('ACTIVE')
+      )
+    ).toEqual(ACTIVE);
   });
 
   it('shows partly booked desks for half days', async () => {
