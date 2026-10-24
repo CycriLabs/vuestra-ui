@@ -10,7 +10,9 @@ import { RequestBuilder } from '@eam-js/core/http';
 import {
   CreateIssueDto,
   IssueDto,
+  IssuesRequestParamDto,
   ProjectIssuesApi,
+  RankIssueDto,
   UpdateIssueDto,
 } from '@eam-js/projects/api';
 import { map, Observable } from 'rxjs';
@@ -44,7 +46,7 @@ export class ProjectIssuesApiService {
 
   read(
     projectSlug: string,
-    collectionParams?: CollectionRequestDto
+    collectionParams?: IssuesRequestParamDto
   ): Observable<CollectionDto<IssueDto>> {
     return this.rb.get<CollectionDto<IssueDto>>(ProjectIssuesApi.QUERY_ISSUES, {
       path: { projectSlug },
@@ -85,5 +87,23 @@ export class ProjectIssuesApiService {
     return this.rb.delete<void>(ProjectIssuesApi.COMMAND_ISSUE, {
       path: { projectSlug, id: businessId },
     });
+  }
+
+  /**
+   * Moves the issue directly before or after another issue of the project;
+   * lists sorted by `rank` show the new order.
+   */
+  rank(
+    projectSlug: string,
+    businessId: string,
+    payload: ProcessRequestDto<RankIssueDto>
+  ): Observable<void> {
+    return this.rb.post<void, ProcessRequestDto<RankIssueDto>>(
+      ProjectIssuesApi.COMMAND_ISSUE_RANK,
+      { value: payload },
+      {
+        path: { projectSlug, id: businessId },
+      }
+    );
   }
 }

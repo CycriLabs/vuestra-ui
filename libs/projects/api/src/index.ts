@@ -47,6 +47,19 @@ export {
   type ProjectType,
   type UpdateProjectDto,
 } from './lib/projects-api';
+export type { RankIssueDto } from './lib/rank-issue';
+export {
+  ProjectSprintsApi,
+  SprintStateMapping,
+  type CompleteSprintDto,
+  type CreateSprintDto,
+  type SprintCompletionDto,
+  type SprintDto,
+  type SprintsRequestParamDto,
+  type SprintState,
+  type StartSprintDto,
+  type UpdateSprintDto,
+} from './lib/sprint';
 export { type UpdateIssueDto } from './lib/update-issue';
 export type { UpdateMilestoneDto } from './lib/update-milestone';
 export {

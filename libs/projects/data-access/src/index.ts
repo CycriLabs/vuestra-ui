@@ -31,6 +31,10 @@ export {
   PROJECT_MILESTONES_KEYS,
   ProjectMilestonesApiService,
 } from './lib/project-milestones-api.service';
+export {
+  PROJECT_SPRINTS_KEYS,
+  ProjectSprintsApiService,
+} from './lib/project-sprints-api.service';
 export { PROJECTS_KEYS, ProjectsApiService } from './lib/projects-api.service';
 export { ProjectsRepository } from './lib/projects-repository';
 export {
