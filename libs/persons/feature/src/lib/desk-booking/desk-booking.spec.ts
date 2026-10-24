@@ -200,13 +200,23 @@ describe('DeskBooking', () => {
     );
   });
 
-  it('shows partly booked desks for half days', async () => {
-    await render({ slot: 'AFTERNOON' });
+  // A-2 is booked for the morning only
+  it.each(['FULL_DAY', 'AFTERNOON'])(
+    'shows desks booked for another half day as partly booked (%s)',
+    async slot => {
+      await render({ slot });
 
-    expect(marker('A-2')!.getAttribute('aria-label')).toBe(
-      'A-2 — Partly booked'
-    );
-    expect(marker('A-2')!.querySelector('.mbadge')).not.toBeNull();
+      expect(marker('A-2')!.getAttribute('aria-label')).toBe(
+        'A-2 — Partly booked'
+      );
+      expect(marker('A-2')!.querySelector('.mbadge')).not.toBeNull();
+    }
+  );
+
+  it('shows desks booked for the selected half day as booked', async () => {
+    await render({ slot: 'MORNING' });
+
+    expect(marker('A-2')!.getAttribute('aria-label')).toBe('A-2 — Booked');
   });
 
   it('shows who booked a desk and offers the free slots', async () => {

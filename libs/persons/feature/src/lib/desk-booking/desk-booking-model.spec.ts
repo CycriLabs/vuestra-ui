@@ -42,7 +42,18 @@ describe('desk booking model', () => {
   it('derives the state of a desk for the slot', () => {
     expect(deskState(desk([]), 'FULL_DAY')).toBe('free');
     expect(deskState(desk([['MORNING', false]]), 'AFTERNOON')).toBe('partly');
-    expect(deskState(desk([['MORNING', false]]), 'FULL_DAY')).toBe('booked');
+    expect(deskState(desk([['MORNING', false]]), 'FULL_DAY')).toBe('partly');
+    expect(deskState(desk([['MORNING', false]]), 'MORNING')).toBe('booked');
+    expect(deskState(desk([['FULL_DAY', false]]), 'AFTERNOON')).toBe('booked');
+    expect(
+      deskState(
+        desk([
+          ['MORNING', false],
+          ['AFTERNOON', false],
+        ]),
+        'FULL_DAY'
+      )
+    ).toBe('booked');
     expect(deskState(desk([['MORNING', true]]), 'MORNING')).toBe('mine');
     expect(deskState(desk([], false), 'MORNING')).toBe('inactive');
   });
