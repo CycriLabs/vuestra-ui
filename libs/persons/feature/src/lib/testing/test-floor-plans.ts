@@ -6,8 +6,7 @@ import {
 } from '@eam-js/persons/api';
 
 /**
- * Mock floor plans, until the floor plans are attached to the API (#494).
- * Every organization gets the same two plans.
+ * Floor plans of the specs; every organization gets the same two plans.
  */
 
 interface MockDesk {
@@ -137,7 +136,7 @@ function plan(
 }
 
 /** The floor plans of an organization with layout and desks. */
-export function mockFloorPlans(organizationId: string): FloorPlanDto[] {
+export function testFloorPlans(organizationId: string): FloorPlanDto[] {
   return [
     plan(
       organizationId,
@@ -159,8 +158,8 @@ export function mockFloorPlans(organizationId: string): FloorPlanDto[] {
 }
 
 /** The floor plans of an organization as listed: without layout and desks. */
-export function mockFloorPlanList(organizationId: string): FloorPlanDto[] {
-  return mockFloorPlans(organizationId).map(floorPlan => ({
+export function testFloorPlanList(organizationId: string): FloorPlanDto[] {
+  return testFloorPlans(organizationId).map(floorPlan => ({
     ...floorPlan,
     layout: undefined,
     desks: undefined,

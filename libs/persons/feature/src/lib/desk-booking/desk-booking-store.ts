@@ -13,6 +13,7 @@ import {
   FloorPlan,
   normalizePlan,
 } from '@eam-js/components/floor-editor';
+import { createPayload } from '@eam-js/backend/api';
 import { ToastService } from '@eam-js/components/toast';
 import {
   ApiError,
@@ -20,29 +21,24 @@ import {
   injectQuery,
   QueryClient,
 } from '@eam-js/core/http';
-import {
-  CreateDeskBookingDto,
-  DeskBookingSlot,
-  FloorPlanDto,
-} from '@eam-js/persons/api';
+import { TranslocoService } from '@eam-js/core/i18n';
+import { CreateDeskBookingDto, DeskBookingSlot } from '@eam-js/persons/api';
 import {
   DESK_BOOKINGS_KEYS,
+  DeskBookingsApiService,
   FLOOR_PLANS_KEYS,
+  FloorPlansApiService,
   ORGANIZATIONS_KEYS,
   OrganizationsApiService,
 } from '@eam-js/persons/data-access';
 import { lastValueFrom } from 'rxjs';
 import {
-  mockFloorPlanList,
-  mockFloorPlans,
-} from '../floor-plans/mock-floor-plans';
-import {
+  bookingErrorMessage,
   clampDate,
   DESK_BOOKING_SLOTS,
   lastBookableDate,
   today,
 } from './desk-booking-model';
-import { MockDeskBookings } from './mock-desk-bookings';
 
 /** Query parameters of the desk booking page. */
 export const DESK_BOOKING_PARAMS = {
@@ -58,7 +54,7 @@ const DEFAULT_WINDOW_DAYS = 14;
 /**
  * Desk booking for the current person: organization, floor plan, date and
  * slot live in the query parameters, so other pages link to a plan on a date.
- * Floor plans and bookings are mock data until attached to the API (#495).
+ * Booking and cancelling refresh the plan and the own bookings.
  */
 @Injectable()
 export class DeskBookingStore {
@@ -67,7 +63,9 @@ export class DeskBookingStore {
   private readonly toastService = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
   private readonly organizationsService = inject(OrganizationsApiService);
-  private readonly mockBookings = inject(MockDeskBookings);
+  private readonly transloco = inject(TranslocoService);
+  private readonly floorPlansService = inject(FloorPlansApiService);
+  private readonly deskBookingsService = inject(DeskBookingsApiService);
 
   private readonly params = toSignal(this.route.queryParamMap, {
     initialValue: null,
@@ -98,17 +96,7 @@ export class DeskBookingStore {
     const organizationId = this.organizationId();
     return {
       queryKey: FLOOR_PLANS_KEYS.list(organizationId),
-      queryFn: async () => {
-        const data = mockFloorPlanList(organizationId);
-        return {
-          data,
-          meta: {
-            count: data.length,
-            filterCount: data.length,
-            totalCount: data.length,
-          },
-        };
-      },
+      queryFn: () => lastValueFrom(this.floorPlansService.list(organizationId)),
       enabled: !!organizationId,
     };
   });
@@ -128,13 +116,8 @@ export class DeskBookingStore {
     const floorPlanId = this.floorPlanId();
     return {
       queryKey: FLOOR_PLANS_KEYS.floorPlan(organizationId, floorPlanId),
-      queryFn: async (): Promise<FloorPlanDto> => {
-        const floorPlan = mockFloorPlans(organizationId).find(
-          candidate => candidate.id === floorPlanId
-        );
-        if (!floorPlan) throw new ApiError('Floor plan not found', 404);
-        return floorPlan;
-      },
+      queryFn: () =>
+        lastValueFrom(this.floorPlansService.read(organizationId, floorPlanId)),
       enabled: !!organizationId && !!floorPlanId,
     };
   });
@@ -176,8 +159,14 @@ export class DeskBookingStore {
         floorPlanId,
         date
       ),
-      queryFn: async () =>
-        this.mockBookings.availability(organizationId, floorPlanId, date),
+      queryFn: () =>
+        lastValueFrom(
+          this.deskBookingsService.availability(
+            organizationId,
+            floorPlanId,
+            date
+          )
+        ),
       enabled: !!organizationId && !!floorPlanId,
     };
   });
@@ -193,8 +182,13 @@ export class DeskBookingStore {
   }
 
   readonly bookMutation = injectMutation(() => ({
-    mutationFn: async (booking: CreateDeskBookingDto) =>
-      this.mockBookings.book(this.organizationId(), booking),
+    mutationFn: (booking: CreateDeskBookingDto) =>
+      lastValueFrom(
+        this.deskBookingsService.book(
+          this.organizationId(),
+          createPayload(booking)
+        )
+      ),
     onSuccess: () => {
       this.toastService.success({ message: `${I18N}.notifications.booked` });
       this.invalidateBookings();
@@ -202,13 +196,17 @@ export class DeskBookingStore {
     onError: (error: ApiError) =>
       this.toastService.error({
         title: `${I18N}.errors.book`,
-        message: error.message,
+        message: bookingErrorMessage(error, key =>
+          this.transloco.translate(key)
+        ),
       }),
   }));
 
   readonly cancelMutation = injectMutation(() => ({
-    mutationFn: async (bookingId: string) =>
-      this.mockBookings.cancel(bookingId),
+    mutationFn: (bookingId: string) =>
+      lastValueFrom(this.deskBookingsService.cancel(bookingId), {
+        defaultValue: undefined,
+      }),
     onSuccess: () => {
       this.toastService.success({
         message: `${I18N}.notifications.cancelled`,

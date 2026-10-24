@@ -7,22 +7,22 @@ import {
   injectQuery,
   QueryClient,
 } from '@eam-js/core/http';
+import { TranslocoService } from '@eam-js/core/i18n';
 import { DeskBookingDto } from '@eam-js/persons/api';
 import {
   DESK_BOOKINGS_KEYS,
+  DeskBookingsApiService,
   ORGANIZATIONS_KEYS,
   OrganizationsApiService,
 } from '@eam-js/persons/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
-import { today } from './desk-booking-model';
-import { MockDeskBookings } from './mock-desk-bookings';
+import { bookingErrorMessage } from './desk-booking-model';
 
 const I18N = 'persons.myDeskBookings';
 
 /**
- * The upcoming desk bookings of the current person across organizations, on
- * mock data until attached to the API (#495).
+ * The upcoming desk bookings of the current person across organizations.
  */
 @Injectable()
 export class MyDeskBookingsStore {
@@ -30,7 +30,8 @@ export class MyDeskBookingsStore {
   private readonly toastService = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
   private readonly organizationsService = inject(OrganizationsApiService);
-  private readonly mockBookings = inject(MockDeskBookings);
+  private readonly transloco = inject(TranslocoService);
+  private readonly deskBookingsService = inject(DeskBookingsApiService);
 
   /** The organizations, to name the organization of each booking. */
   readonly organizationsQuery = injectQuery(() => ({
@@ -47,30 +48,17 @@ export class MyDeskBookingsStore {
       )
   );
 
-  readonly bookingsQuery = injectQuery(() => {
-    // the mock bookings belong to the first organization
-    const organizationId = this.organizationsQuery.data()?.data[0]?.id ?? '';
-    return {
-      queryKey: DESK_BOOKINGS_KEYS.mine(),
-      queryFn: async () => {
-        const data = this.mockBookings.mine(organizationId, today());
-        return {
-          data,
-          meta: {
-            count: data.length,
-            filterCount: data.length,
-            totalCount: data.length,
-          },
-        };
-      },
-      enabled: !!organizationId,
-    };
-  });
+  readonly bookingsQuery = injectQuery(() => ({
+    queryKey: DESK_BOOKINGS_KEYS.mine(),
+    queryFn: () => lastValueFrom(this.deskBookingsService.mine()),
+  }));
   readonly bookings = computed(() => this.bookingsQuery.data()?.data ?? []);
 
   readonly cancelMutation = injectMutation(() => ({
-    mutationFn: async (bookingId: string) =>
-      this.mockBookings.cancel(bookingId),
+    mutationFn: (bookingId: string) =>
+      lastValueFrom(this.deskBookingsService.cancel(bookingId), {
+        defaultValue: undefined,
+      }),
     onSuccess: () => {
       this.toastService.success({ message: `${I18N}.notifications.cancelled` });
       this.queryClient.invalidateQueries({
@@ -80,7 +68,9 @@ export class MyDeskBookingsStore {
     onError: (error: ApiError) =>
       this.toastService.error({
         title: `${I18N}.errors.cancel`,
-        message: error.message,
+        message: bookingErrorMessage(error, key =>
+          this.transloco.translate(key)
+        ),
       }),
   }));
 

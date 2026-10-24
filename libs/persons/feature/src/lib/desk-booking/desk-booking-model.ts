@@ -2,10 +2,12 @@ import { FloorMarker, FloorPlan } from '@eam-js/components/floor-editor';
 import {
   DeskAvailabilityBookingDto,
   DeskAvailabilityDto,
+  DeskBookingErrorCode,
   DeskBookingSlot,
   FloorPlanAvailabilityDto,
   readDeskMarker,
 } from '@eam-js/persons/api';
+import { ApiError } from '@eam-js/core/http';
 import { addDays, format, parseISO, startOfDay } from 'date-fns';
 
 export const DESK_BOOKING_SLOTS: DeskBookingSlot[] = [
@@ -116,6 +118,33 @@ function bookingMarker(
         ? { color: PARTLY_BOOKED_BADGE_COLOR, text: '½' }
         : undefined,
   };
+}
+
+/** Booking rules of the backend with a message of their own. */
+const BOOKING_ERRORS: DeskBookingErrorCode[] = [
+  'DESK_BOOKING_NOT_EMPLOYED',
+  'DESK_ALREADY_BOOKED',
+  'PERSON_ALREADY_BOOKED',
+  'DESK_INACTIVE',
+  'DATE_IN_PAST',
+  'OUTSIDE_BOOKING_WINDOW',
+];
+
+/**
+ * The message of a rejected booking or cancellation: the violated booking
+ * rules by their codes (`persons.deskBooking.bookingErrors.<code>`), else the
+ * message of the error.
+ */
+export function bookingErrorMessage(
+  error: ApiError,
+  translate: (key: string) => string
+): string {
+  const messages = error.details.map(detail =>
+    detail.code && BOOKING_ERRORS.includes(detail.code as DeskBookingErrorCode)
+      ? translate(`persons.deskBooking.bookingErrors.${detail.code}`)
+      : detail.message
+  );
+  return messages.length ? messages.join(' ') : error.message;
 }
 
 /** ISO date (`yyyy-MM-dd`) as used by the API. */
