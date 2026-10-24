@@ -36,7 +36,16 @@ export function slotsOverlap(a: DeskBookingSlot, b: DeskBookingSlot): boolean {
   return a === b || a === 'FULL_DAY' || b === 'FULL_DAY';
 }
 
-/** The state of a desk for the slot, from its bookings on the day. */
+/** The half days a slot consists of. */
+function halfDays(slot: DeskBookingSlot): DeskBookingSlot[] {
+  return slot === 'FULL_DAY' ? ['MORNING', 'AFTERNOON'] : [slot];
+}
+
+/**
+ * The state of a desk for the slot, from its bookings on the day: booked when
+ * no half day of the slot is free, partly booked when it has bookings but a
+ * half day of the slot (or the other half day) is still free.
+ */
 export function deskState(
   desk: DeskAvailabilityDto,
   slot: DeskBookingSlot
@@ -46,7 +55,10 @@ export function deskState(
     slotsOverlap(booking.slot, slot)
   );
   if (overlapping.some(booking => booking.mine)) return 'mine';
-  if (overlapping.length) return 'booked';
+  const booked = halfDays(slot).every(half =>
+    overlapping.some(booking => slotsOverlap(booking.slot, half))
+  );
+  if (booked) return 'booked';
   return desk.bookings.length ? 'partly' : 'free';
 }
 
