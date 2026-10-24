@@ -32,6 +32,7 @@ import {
   OrganizationsApiService,
 } from '@eam-js/persons/data-access';
 import { lastValueFrom, Observable, of } from 'rxjs';
+import { floorPlanImageResolver } from '../floor-plans/floor-plan-images';
 import { PATH_PARAM_ORGANIZATION_ID } from '../organization-details/organization-details-store';
 
 export const PATH_PARAM_FLOOR_PLAN_ID = 'floorPlanId';
@@ -45,9 +46,6 @@ export interface EditedDesk {
   number: string;
   active: boolean;
 }
-
-/** Reference prefix of background images stored as attachments. */
-const ATTACHMENT_REF = 'attachment:';
 
 /**
  * The layout of a floor plan being edited. Tracks unsaved changes against the
@@ -291,21 +289,12 @@ export class FloorPlanEditorStore {
     }
   };
 
-  /**
-   * An object URL of a stored background image, which needs the bearer token
-   * to be downloaded; other references are plain URLs.
-   */
-  readonly resolveImage = async (ref: string): Promise<string> => {
-    if (!ref.startsWith(ATTACHMENT_REF)) return ref;
-    const image = await lastValueFrom(
-      this.floorPlansService.downloadImage(
-        this.organizationId(),
-        this.floorPlanId(),
-        ref.slice(ATTACHMENT_REF.length)
-      )
-    );
-    return URL.createObjectURL(image);
-  };
+  /** Resolves the stored background images of the floor plan. */
+  readonly resolveImage = floorPlanImageResolver(
+    this.floorPlansService,
+    this.organizationId,
+    this.floorPlanId
+  );
 
   private reset(plan: FloorPlan) {
     this.saved.set(plan);

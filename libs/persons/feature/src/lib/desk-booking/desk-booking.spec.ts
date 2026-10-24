@@ -36,6 +36,9 @@ describe('DeskBooking', () => {
     error: ReturnType<typeof vi.fn>;
   };
   let queryParams: BehaviorSubject<Record<string, string>>;
+  /** Background image of the first floor of each plan. */
+  let floorImage: string | undefined;
+  let downloadImage: ReturnType<typeof vi.fn>;
 
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
   const marker = (label: string) =>
@@ -80,6 +83,8 @@ describe('DeskBooking', () => {
   }
 
   beforeEach(async () => {
+    floorImage = undefined;
+    downloadImage = vi.fn(() => of(new Blob(['png'])));
     toast = { success: vi.fn(), error: vi.fn() };
     portal = document.createElement('div');
     portal.id = 'persons-shell-actions__portal';
@@ -121,12 +126,20 @@ describe('DeskBooking', () => {
                 meta: { count: 2, filterCount: 2, totalCount: 2 },
               });
             },
-            read: (organizationId: string, floorPlanId: string) =>
-              of(
-                testFloorPlans(organizationId).find(
-                  floorPlan => floorPlan.id === floorPlanId
-                )
-              ),
+            read: (organizationId: string, floorPlanId: string) => {
+              const floorPlan = testFloorPlans(organizationId).find(
+                plan => plan.id === floorPlanId
+              )!;
+              const [first, ...floors] = floorPlan.layout!.floors;
+              return of({
+                ...floorPlan,
+                layout: {
+                  ...floorPlan.layout!,
+                  floors: [{ ...first, image: floorImage }, ...floors],
+                },
+              });
+            },
+            downloadImage,
           },
         },
         {
@@ -166,6 +179,25 @@ describe('DeskBooking', () => {
         ORGANIZATIONS_KEYS.list('ACTIVE')
       )
     ).toEqual(ACTIVE);
+  });
+
+  it('shows stored background images', async () => {
+    URL.createObjectURL = vi.fn(() => 'blob:floor-image');
+    URL.revokeObjectURL = vi.fn();
+    floorImage = 'attachment:image-1';
+
+    await render();
+
+    expect(downloadImage).toHaveBeenCalledWith(
+      ACTIVE[0].id,
+      testFloorPlans(ACTIVE[0].id)[0].id,
+      'image-1'
+    );
+    await vi.waitFor(() =>
+      expect(element.querySelector('image')?.getAttribute('href')).toBe(
+        'blob:floor-image'
+      )
+    );
   });
 
   it('shows partly booked desks for half days', async () => {
