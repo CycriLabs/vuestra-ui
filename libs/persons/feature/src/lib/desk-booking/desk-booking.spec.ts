@@ -5,10 +5,12 @@ import {
   convertToParamMap,
   provideRouter,
 } from '@angular/router';
+import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { ToastService } from '@eam-js/components/toast';
 import { QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { provideL10n } from '@eam-js/core/l10n';
 import { OrganizationsApiService } from '@eam-js/persons/data-access';
 import { enUS } from '@eam-js/core/time';
 import { BehaviorSubject, map, of } from 'rxjs';
@@ -95,6 +97,8 @@ describe('DeskBooking', () => {
         provideRouter([]),
         { provide: MAT_DATE_LOCALE, useValue: enUS },
         { provide: ActivatedRoute, useValue: {} },
+        provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
+        { provide: ConfirmationService, useValue: { open: () => of(false) } },
         { provide: ToastService, useValue: toast },
         {
           provide: OrganizationsApiService,

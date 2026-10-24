@@ -238,5 +238,29 @@
       "book": "Der Arbeitsplatz konnte nicht gebucht werden",
       "cancel": "Die Buchung konnte nicht storniert werden"
     }
+  },
+  "myDeskBookings": {
+    "title": "Meine Buchungen",
+    "date": "Datum",
+    "slot": "Zeit",
+    "organization": "Organisation",
+    "floorPlan": "Grundriss",
+    "desk": "Arbeitsplatz",
+    "actions": "Aktionen",
+    "openPlan": "Im Grundriss zeigen",
+    "cancel": "Stornieren",
+    "cancelLabel": "Arbeitsplatz {{desk}} am {{date}} stornieren",
+    "empty": "Du hast keine anstehenden Buchungen.",
+    "loading": "Deine Buchungen werden geladen…",
+    "cancelConfirmation": {
+      "title": "Buchung stornieren?",
+      "message": "Deine Buchung von Arbeitsplatz {{desk}} am {{date}} ({{slot}}) wird storniert."
+    },
+    "notifications": {
+      "cancelled": "Die Buchung wurde storniert."
+    },
+    "errors": {
+      "cancel": "Die Buchung konnte nicht storniert werden"
+    }
   }
 }

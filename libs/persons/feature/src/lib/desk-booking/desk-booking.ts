@@ -24,6 +24,7 @@ import {
 } from './desk-booking-model';
 import { DeskBookingStore } from './desk-booking-store';
 import { DeskDetails } from './desk-details';
+import { MyDeskBookings } from './my-desk-bookings';
 
 const I18N = 'persons.deskBooking';
 
@@ -48,6 +49,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
     HeadingActionsPortalComponent,
     Icon,
     Input,
+    MyDeskBookings,
     Select,
     SkeletonComponent,
   ],
@@ -223,6 +225,8 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
               </div>
             </div>
           }
+
+          <my-desk-bookings />
         </div>
       }
     </ng-container>
