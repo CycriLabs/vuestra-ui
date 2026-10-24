@@ -172,7 +172,8 @@
     "workflow-name": "Workflow name",
     "state-names-invalid": "Every state needs a unique, non-empty name.",
     "state-name": "State name",
-    "state-category": "State category"
+    "state-category": "State category",
+    "backlog": "Backlog"
   },
   "secViewBoards": {
     "board": "Board",
@@ -182,6 +183,14 @@
     "editBoard": "Edit board",
     "noBoards": "The project has no boards yet.",
     "noWorkflow": "Assign a workflow to the project to use boards."
+  },
+  "secViewBacklog": {
+    "backlog": "Backlog",
+    "active": "Active",
+    "issueCount": "Issues",
+    "estimation": "Estimation",
+    "noIssues": "No issues, drag issues here to plan them.",
+    "sampleData": "The backlog shows sample data until it is attached to the API."
   },
   "secViewMilestones": {
     "addMilestone": "Add Milestone",

@@ -172,7 +172,8 @@
     "workflow-name": "Name des Aufgaben-Ablaufs",
     "state-names-invalid": "Jeder Status benötigt einen eindeutigen, nicht leeren Namen.",
     "state-name": "Name des Status",
-    "state-category": "Kategorie des Status"
+    "state-category": "Kategorie des Status",
+    "backlog": "Backlog"
   },
   "secViewBoards": {
     "board": "Board",
@@ -182,6 +183,14 @@
     "editBoard": "Board bearbeiten",
     "noBoards": "Das Projekt hat noch keine Boards.",
     "noWorkflow": "Weise dem Projekt einen Workflow zu, um Boards zu verwenden."
+  },
+  "secViewBacklog": {
+    "backlog": "Backlog",
+    "active": "Aktiv",
+    "issueCount": "Aufgaben",
+    "estimation": "Schätzung",
+    "noIssues": "Keine Aufgaben, ziehen Sie Aufgaben hierher, um sie einzuplanen.",
+    "sampleData": "Das Backlog zeigt Beispieldaten, bis es an die API angebunden ist."
   },
   "secViewMilestones": {
     "addMilestone": "Meilenstein hinzufügen",
