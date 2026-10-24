@@ -206,7 +206,8 @@
     "state-names-invalid": "Jeder Status benötigt einen eindeutigen, nicht leeren Namen.",
     "state-name": "Name des Status",
     "state-category": "Kategorie des Status",
-    "backlog": "Backlog"
+    "backlog": "Backlog",
+    "sprint": "Sprint"
   },
   "secViewBoards": {
     "board": "Board",
@@ -224,6 +225,19 @@
     "estimation": "Schätzung",
     "noIssues": "Keine Aufgaben, ziehen Sie Aufgaben hierher, um sie einzuplanen.",
     "sampleData": "Das Backlog zeigt Beispieldaten, bis es an die API angebunden ist."
+  },
+  "secViewSprint": {
+    "done": "Erledigt",
+    "daysLeft": "Noch {{ days }} Tage",
+    "lastDay": "Letzter Tag",
+    "ended": "Beendet",
+    "noEndDate": "Kein Enddatum",
+    "assignees": "Bearbeiter",
+    "allAssignees": "Alle Bearbeiter",
+    "types": "Typen",
+    "allTypes": "Alle Typen",
+    "noActiveSprint": "Es gibt keinen aktiven Sprint. Starten Sie einen Sprint im Backlog.",
+    "sampleData": "Das Sprint-Board zeigt Beispieldaten, bis es an die API angebunden ist."
   },
   "secViewMilestones": {
     "addMilestone": "Meilenstein hinzufügen",

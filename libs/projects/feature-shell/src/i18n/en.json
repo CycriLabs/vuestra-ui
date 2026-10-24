@@ -206,7 +206,8 @@
     "state-names-invalid": "Every state needs a unique, non-empty name.",
     "state-name": "State name",
     "state-category": "State category",
-    "backlog": "Backlog"
+    "backlog": "Backlog",
+    "sprint": "Sprint"
   },
   "secViewBoards": {
     "board": "Board",
@@ -224,6 +225,19 @@
     "estimation": "Estimation",
     "noIssues": "No issues, drag issues here to plan them.",
     "sampleData": "The backlog shows sample data until it is attached to the API."
+  },
+  "secViewSprint": {
+    "done": "Done",
+    "daysLeft": "{{ days }} days left",
+    "lastDay": "Last day",
+    "ended": "Ended",
+    "noEndDate": "No end date",
+    "assignees": "Assignees",
+    "allAssignees": "All assignees",
+    "types": "Types",
+    "allTypes": "All types",
+    "noActiveSprint": "There is no active sprint. Start a sprint in the backlog.",
+    "sampleData": "The sprint board shows sample data until it is attached to the API."
   },
   "secViewMilestones": {
     "addMilestone": "Add Milestone",

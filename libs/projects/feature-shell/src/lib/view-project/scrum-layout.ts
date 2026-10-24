@@ -135,3 +135,70 @@ export function parseLocalDate(date: string): Date {
   const [year, month, day] = date.split('-').map(Number);
   return new Date(year, month - 1, day);
 }
+
+/** Estimation sums (minutes) of a sprint's issues. */
+export interface SprintProgress {
+  /** All issues of the sprint. */
+  readonly committed: number;
+  /** Issues in a workflow state of the `DONE` category. */
+  readonly done: number;
+}
+
+/**
+ * Committed and done estimation of a sprint's issues.
+ *
+ * @param doneStateIds IDs of the workflow states of the `DONE` category
+ */
+export function sprintProgress(
+  issues: readonly ScrumIssue[],
+  doneStateIds: ReadonlySet<string>
+): SprintProgress {
+  return {
+    committed: sumEstimation(issues),
+    done: sumEstimation(
+      issues.filter(
+        issue =>
+          !!issue.workflowStateId && doneStateIds.has(issue.workflowStateId)
+      )
+    ),
+  };
+}
+
+/**
+ * Days left in a sprint, including today: 1 on its last day, 0 or less once
+ * it's over.
+ */
+export function remainingDays(
+  sprint: Pick<SprintDto, 'endDate'>,
+  today: Date
+): number | null {
+  if (!sprint.endDate) {
+    return null;
+  }
+  const end = parseLocalDate(sprint.endDate);
+  const start = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+  );
+  const days = Math.round((end.getTime() - start.getTime()) / 86_400_000);
+  return days + 1;
+}
+
+/** Filter of the sprint board; an empty list doesn't filter. */
+export interface ScrumIssueFilter {
+  readonly assignees: readonly string[];
+  readonly types: readonly ScrumIssue['type'][];
+}
+
+export function filterIssues(
+  issues: readonly ScrumIssue[],
+  filter: ScrumIssueFilter
+): ScrumIssue[] {
+  return issues.filter(
+    issue =>
+      (filter.assignees.length === 0 ||
+        (!!issue.assignee && filter.assignees.includes(issue.assignee))) &&
+      (filter.types.length === 0 || filter.types.includes(issue.type))
+  );
+}

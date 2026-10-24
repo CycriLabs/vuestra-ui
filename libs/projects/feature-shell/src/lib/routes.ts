@@ -75,6 +75,13 @@ export const routes = [
               ),
           },
           {
+            path: 'sprint',
+            loadComponent: () =>
+              import('./view-project/project-sprint-board').then(
+                m => m.ProjectSprintBoard
+              ),
+          },
+          {
             path: 'boards',
             loadComponent: () =>
               import('./view-project/project-boards').then(
