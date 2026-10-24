@@ -10,14 +10,32 @@ import {
 } from '@eam-js/components/floor-editor';
 import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
 import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox } from '@eam-js/components/notification';
+import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { Tag } from '@eam-js/components/tag';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { DeskMarkerData, writeDeskMarker } from '@eam-js/persons/api';
+import { ApiErrorDetail } from '@eam-js/core/http';
+import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
+import {
+  DeskMarkerData,
+  FloorPlanLayoutErrorCode,
+  writeDeskMarker,
+} from '@eam-js/persons/api';
 import { Observable } from 'rxjs';
 import { DeskMarkerForm } from './desk-marker-form';
 import { FloorPlanEditorStore } from './floor-plan-editor-store';
+
+const I18N = 'persons.floorPlanEditor';
+
+/** Layout errors of the backend with a message of their own. */
+const LAYOUT_ERRORS: FloorPlanLayoutErrorCode[] = [
+  'FLOOR_PLAN_LAYOUT_INVALID',
+  'DESK_NUMBER_BLANK',
+  'DESK_NUMBER_TOO_LONG',
+  'DESK_NUMBER_DUPLICATE',
+  'DESK_DESCRIPTION_TOO_LONG',
+  'DESK_MARKER_DUPLICATE',
+  'DESK_HAS_UPCOMING_BOOKINGS',
+];
 
 /** Markers added with the marker tool start as desks. */
 const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
@@ -40,6 +58,7 @@ const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
     FloorMarkerProperties,
     HeadingActionsPortalComponent,
     Icon,
+    NotificationBox,
     SkeletonComponent,
     Tag,
   ],
@@ -131,6 +150,32 @@ const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
           </div>
           <p class="vx-text-muted-sm">{{ t('hint') }}</p>
 
+          @if (store.conflict()) {
+            <vx-notification-box type="warning">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="grow">{{ t('conflict') }}</span>
+                <button
+                  size="sm"
+                  variant="outline"
+                  vx-button
+                  (click)="store.reloadAfterConflict()"
+                >
+                  <vx-icon>refresh</vx-icon> {{ t('reload') }}
+                </button>
+              </div>
+            </vx-notification-box>
+          }
+          @if (store.layoutErrors().length) {
+            <vx-notification-box type="error">
+              <p class="font-medium">{{ t('layoutErrorsTitle') }}</p>
+              <ul class="mt-1 list-inside list-disc">
+                @for (error of store.layoutErrors(); track $index) {
+                  <li>{{ layoutError(error) }}</li>
+                }
+              </ul>
+            </vx-notification-box>
+          }
+
           <vx-floor-editor
             class="min-h-[40rem]"
             [imageResolver]="store.resolveImage"
@@ -156,6 +201,7 @@ const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
   },
 })
 export class FloorPlanEditor {
+  private readonly transloco = inject(TranslocoService);
   protected readonly store = inject(FloorPlanEditorStore);
   protected readonly markerDefaults = DESK_MARKER_DEFAULTS;
 
@@ -169,6 +215,19 @@ export class FloorPlanEditor {
   ): Partial<FloorMarker> {
     const { data } = writeDeskMarker(marker, desk) as FloorMarker;
     return desk ? { data, label: desk.number } : { data };
+  }
+
+  /** A layout violation reported by the backend, by its code. */
+  protected layoutError(error: ApiErrorDetail): string {
+    const code = error.code as FloorPlanLayoutErrorCode | undefined;
+    if (!code || !LAYOUT_ERRORS.includes(code)) return error.message;
+    const desk =
+      code === 'DESK_HAS_UPCOMING_BOOKINGS'
+        ? this.store.savedDeskNumber(String(error.value))
+        : error.value;
+    return this.transloco.translate(`${I18N}.layoutErrors.${code}`, {
+      desk: desk ?? '–',
+    });
   }
 
   /** Leave guard of the route: asks first if there are unsaved changes. */

@@ -163,6 +163,16 @@
     "deleteConfirmation": {
       "title": "Grundriss löschen?",
       "message": "{{floorPlan}} wird mit seinen {{desks}} Arbeitsplätzen und allen Buchungen gelöscht. Das kann nicht rückgängig gemacht werden."
+    },
+    "notifications": {
+      "created": "{{floorPlan}} wurde angelegt.",
+      "renamed": "{{floorPlan}} wurde umbenannt.",
+      "deleted": "Der Grundriss wurde gelöscht."
+    },
+    "errors": {
+      "create": "Der Grundriss konnte nicht angelegt werden",
+      "rename": "Der Grundriss konnte nicht umbenannt werden",
+      "delete": "Der Grundriss konnte nicht gelöscht werden"
     }
   },
   "floorPlanEditor": {
@@ -185,6 +195,22 @@
     },
     "notifications": {
       "saved": "{{floorPlan}} wurde gespeichert."
+    },
+    "conflict": "Jemand anderes hat diesen Grundriss inzwischen geändert. Lade ihn neu, um die Änderungen zu sehen; deine ungespeicherten Änderungen werden verworfen.",
+    "reload": "Neu laden",
+    "layoutErrorsTitle": "Der Grundriss konnte nicht gespeichert werden:",
+    "layoutErrors": {
+      "FLOOR_PLAN_LAYOUT_INVALID": "Der Grundriss ist ungültig.",
+      "DESK_NUMBER_BLANK": "Ein Arbeitsplatz hat keine Nummer.",
+      "DESK_NUMBER_TOO_LONG": "Die Arbeitsplatznummer {{desk}} ist zu lang.",
+      "DESK_NUMBER_DUPLICATE": "Die Arbeitsplatznummer {{desk}} ist doppelt vergeben.",
+      "DESK_DESCRIPTION_TOO_LONG": "Eine Arbeitsplatzbeschreibung ist zu lang.",
+      "DESK_MARKER_DUPLICATE": "Zwei Arbeitsplätze nutzen dieselbe Markierung.",
+      "DESK_HAS_UPCOMING_BOOKINGS": "Arbeitsplatz {{desk}} hat anstehende Buchungen und kann nicht entfernt werden; deaktiviere ihn stattdessen."
+    },
+    "errors": {
+      "save": "Der Grundriss konnte nicht gespeichert werden",
+      "uploadImage": "Das Bild konnte nicht hochgeladen werden"
     }
   },
   "deskForm": {

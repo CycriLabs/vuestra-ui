@@ -163,6 +163,16 @@
     "deleteConfirmation": {
       "title": "Delete floor plan?",
       "message": "{{floorPlan}} will be deleted together with its {{desks}} desks and all their bookings. This cannot be undone."
+    },
+    "notifications": {
+      "created": "{{floorPlan}} was created.",
+      "renamed": "{{floorPlan}} was renamed.",
+      "deleted": "The floor plan was deleted."
+    },
+    "errors": {
+      "create": "The floor plan could not be created",
+      "rename": "The floor plan could not be renamed",
+      "delete": "The floor plan could not be deleted"
     }
   },
   "floorPlanEditor": {
@@ -185,6 +195,22 @@
     },
     "notifications": {
       "saved": "{{floorPlan}} was saved."
+    },
+    "conflict": "Someone else changed this floor plan in the meantime. Reload it to see their changes; your unsaved changes are discarded.",
+    "reload": "Reload",
+    "layoutErrorsTitle": "The floor plan could not be saved:",
+    "layoutErrors": {
+      "FLOOR_PLAN_LAYOUT_INVALID": "The layout is invalid.",
+      "DESK_NUMBER_BLANK": "A desk has no number.",
+      "DESK_NUMBER_TOO_LONG": "The desk number {{desk}} is too long.",
+      "DESK_NUMBER_DUPLICATE": "The desk number {{desk}} is used twice.",
+      "DESK_DESCRIPTION_TOO_LONG": "A desk description is too long.",
+      "DESK_MARKER_DUPLICATE": "Two desks use the same marker.",
+      "DESK_HAS_UPCOMING_BOOKINGS": "Desk {{desk}} has upcoming bookings and cannot be removed; deactivate it instead."
+    },
+    "errors": {
+      "save": "The floor plan could not be saved",
+      "uploadImage": "The image could not be uploaded"
     }
   },
   "deskForm": {
