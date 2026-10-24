@@ -31,6 +31,7 @@ import {
   OrganizationRoleMapping,
 } from '@eam-js/persons/api';
 import { parseEmploymentDate } from '../dialogs/employee-dialog/employment-model';
+import { FloorPlansSection } from '../floor-plans/floor-plans-section';
 import { OrganizationDetailsStore } from './organization-details-store';
 
 const I18N = 'persons.organizationDetails';
@@ -62,6 +63,7 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
     CellDef,
     DataTable,
     EmptyState,
+    FloorPlansSection,
     HeadingActionsPortalComponent,
     Icon,
     Input,
@@ -276,20 +278,7 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
             }
           </vx-card>
 
-          <vx-card
-            class="gap-2 py-4"
-            role="region"
-            [attr.aria-label]="t('more')"
-          >
-            <vx-card-content class="px-4">
-              <vx-empty-state
-                icon="floor"
-                size="small"
-                [text]="t('moreText')"
-                [title]="t('more')"
-              />
-            </vx-card-content>
-          </vx-card>
+          <organization-floor-plans [organization]="organization" />
         </div>
       }
     </ng-container>
