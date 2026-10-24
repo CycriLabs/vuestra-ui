@@ -84,8 +84,10 @@ import { ViewProjectStore } from './view-project-store';
             <a routerLink="workflow" vxTabLink>{{ t('workflow') }}</a>
             <a routerLink="issues" vxTabLink>{{ t('issues') }}</a>
             <a routerLink="boards" vxTabLink>{{ t('boards') }}</a>
-            <a routerLink="backlog" vxTabLink>{{ t('backlog') }}</a>
-            <a routerLink="sprint" vxTabLink>{{ t('sprint') }}</a>
+            @if (projectQuery.data()?.scrumEnabled) {
+              <a routerLink="backlog" vxTabLink>{{ t('backlog') }}</a>
+              <a routerLink="sprint" vxTabLink>{{ t('sprint') }}</a>
+            }
           </nav>
 
           <router-outlet />

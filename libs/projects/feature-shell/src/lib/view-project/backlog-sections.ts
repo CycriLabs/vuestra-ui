@@ -12,10 +12,12 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { Tag } from '@eam-js/components/tag';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TranslocoDatePipe } from '@eam-js/core/l10n';
+import { SprintDto } from '@eam-js/projects/api';
 import {
   formatEstimation,
   IssueCard,
@@ -35,7 +37,8 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
 /**
  * The sprints and the backlog as collapsible sections of issue cards. Issues
  * can be reordered and moved between the sections by drag & drop; a drop is
- * only emitted as `moved`, the consumer updates the sections.
+ * only emitted as `moved`, the consumer updates the sections. With `actions`,
+ * the sprints can be started, completed, edited and deleted.
  */
 @Component({
   selector: 'backlog-sections',
@@ -45,6 +48,7 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
     CdkDropListGroup,
     TranslocoDirective,
     TranslocoDatePipe,
+    Button,
     Icon,
     IssueCard,
     Tag,
@@ -101,6 +105,60 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
                 {{ estimation(section) }}
               </span>
             </span>
+
+            @if (section.sprint; as sprint) {
+              @if (actions()) {
+                <span class="flex items-center gap-1">
+                  @if (sprint.state === 'ACTIVE') {
+                    <button
+                      size="sm"
+                      type="button"
+                      variant="outline"
+                      vx-button
+                      (click)="completeSprint.emit(sprint)"
+                    >
+                      <vx-icon size="s">flag</vx-icon> {{ t('complete') }}
+                    </button>
+                  } @else {
+                    <button
+                      size="sm"
+                      type="button"
+                      variant="outline"
+                      vx-button
+                      [disabled]="!canStart()"
+                      [title]="canStart() ? '' : t('otherSprintActive')"
+                      (click)="startSprint.emit(sprint)"
+                    >
+                      <vx-icon size="s">play_arrow</vx-icon> {{ t('start') }}
+                    </button>
+                  }
+                  <button
+                    size="icon"
+                    type="button"
+                    variant="none"
+                    vx-button
+                    [attr.aria-label]="t('editSprint', { sprint: sprint.name })"
+                    (click)="editSprint.emit(sprint)"
+                  >
+                    <vx-icon size="s">edit</vx-icon>
+                  </button>
+                  @if (sprint.state === 'PLANNED') {
+                    <button
+                      size="icon"
+                      type="button"
+                      variant="none"
+                      vx-button
+                      [attr.aria-label]="
+                        t('deleteSprint', { sprint: sprint.name })
+                      "
+                      (click)="deleteSprint.emit(sprint)"
+                    >
+                      <vx-icon size="s">delete</vx-icon>
+                    </button>
+                  }
+                </span>
+              }
+            }
           </header>
 
           @if (!collapsed) {
@@ -161,8 +219,16 @@ export class BacklogSections {
   readonly assigneeNames = input<ReadonlyMap<string, string>>(new Map());
   /** Disables drag & drop, e.g. while a move is saved. */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Shows the actions of the sprints: start, complete, edit and delete. */
+  readonly actions = input(false, { transform: booleanAttribute });
+  /** Whether a planned sprint can be started, i.e. no sprint is active. */
+  readonly canStart = input(true, { transform: booleanAttribute });
 
   readonly moved = output<BacklogMove>();
+  readonly editSprint = output<SprintDto>();
+  readonly deleteSprint = output<SprintDto>();
+  readonly startSprint = output<SprintDto>();
+  readonly completeSprint = output<SprintDto>();
 
   protected readonly dateFormat = { dateStyle: 'medium' } as const;
 
