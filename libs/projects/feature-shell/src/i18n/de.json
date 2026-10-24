@@ -121,6 +121,39 @@
     "create": "Erstellen",
     "save": "Speichern"
   },
+  "sprintDialog": {
+    "createTitle": "Sprint erstellen",
+    "editTitle": "Sprint bearbeiten",
+    "name": "Name",
+    "goal": "Ziel",
+    "startDate": "Startdatum",
+    "endDate": "Enddatum",
+    "datesHint": "Die Daten können beim Starten des Sprints festgelegt werden.",
+    "endBeforeStart": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+    "cancel": "Abbrechen",
+    "create": "Erstellen",
+    "save": "Speichern"
+  },
+  "startSprintDialog": {
+    "title": "{{ sprint }} starten",
+    "issues": "Der Sprint enthält {{ count }} Aufgabe(n) mit einer Schätzung von {{ estimation }}.",
+    "startDate": "Startdatum",
+    "endDate": "Enddatum",
+    "goal": "Ziel",
+    "cancel": "Abbrechen",
+    "start": "Starten"
+  },
+  "completeSprintDialog": {
+    "title": "{{ sprint }} abschließen",
+    "done": "Erledigt",
+    "unfinished": "Unerledigt",
+    "issues": "{{ count }} Aufgabe(n), {{ estimation }}",
+    "moveTo": "Unerledigte Aufgaben verschieben nach",
+    "backlog": "Backlog",
+    "allDone": "Alle Aufgaben des Sprints sind erledigt.",
+    "cancel": "Abbrechen",
+    "complete": "Abschließen"
+  },
   "secOverview": {
     "projects": "Projekte",
     "create": "Erstellen",

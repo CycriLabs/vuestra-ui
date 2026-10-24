@@ -121,6 +121,39 @@
     "create": "Create",
     "save": "Save"
   },
+  "sprintDialog": {
+    "createTitle": "Create sprint",
+    "editTitle": "Edit sprint",
+    "name": "Name",
+    "goal": "Goal",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "datesHint": "The dates can be set when the sprint is started.",
+    "endBeforeStart": "The end date must not be before the start date.",
+    "cancel": "Cancel",
+    "create": "Create",
+    "save": "Save"
+  },
+  "startSprintDialog": {
+    "title": "Start {{ sprint }}",
+    "issues": "The sprint contains {{ count }} issue(s) with an estimation of {{ estimation }}.",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "goal": "Goal",
+    "cancel": "Cancel",
+    "start": "Start"
+  },
+  "completeSprintDialog": {
+    "title": "Complete {{ sprint }}",
+    "done": "Done",
+    "unfinished": "Unfinished",
+    "issues": "{{ count }} issue(s), {{ estimation }}",
+    "moveTo": "Move unfinished issues to",
+    "backlog": "Backlog",
+    "allDone": "All issues of the sprint are done.",
+    "cancel": "Cancel",
+    "complete": "Complete"
+  },
   "secOverview": {
     "projects": "Projects",
     "create": "Create",
