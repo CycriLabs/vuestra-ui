@@ -1,4 +1,4 @@
-import { SprintDto } from '@eam-js/projects/api';
+import { SprintDto, WorkflowDto } from '@eam-js/projects/api';
 import { ScrumIssue } from './scrum-layout';
 
 const base = {
@@ -111,4 +111,65 @@ export const MOCK_SCRUM_ISSUES: ScrumIssue[] = [
 export const MOCK_SCRUM_ASSIGNEES: Record<string, string> = {
   alice: 'Alice Wagner',
   bob: 'Bob Becker',
+};
+
+const workflowBase = {
+  creator: 'mock',
+  created: '2026-10-01T08:00:00Z',
+  updated: '2026-10-01T08:00:00Z',
+};
+
+const transition = (fromStateId: string, toStateId: string) => ({
+  ...workflowBase,
+  name: `${fromStateId} → ${toStateId}`,
+  fromStateId,
+  toStateId,
+});
+
+export const MOCK_SCRUM_WORKFLOW: WorkflowDto = {
+  ...workflowBase,
+  id: 'mock-workflow',
+  name: 'Development',
+  standard: false,
+  states: [
+    {
+      ...workflowBase,
+      id: 'todo',
+      name: 'To Do',
+      color: '#3b82f6',
+      position: 0,
+      category: 'TODO',
+    },
+    {
+      ...workflowBase,
+      id: 'in-progress',
+      name: 'In Progress',
+      color: '#f59e0b',
+      position: 1,
+      category: 'IN_PROGRESS',
+    },
+    {
+      ...workflowBase,
+      id: 'review',
+      name: 'Review',
+      color: '#a855f7',
+      position: 2,
+      category: 'IN_PROGRESS',
+    },
+    {
+      ...workflowBase,
+      id: 'done',
+      name: 'Done',
+      color: '#22c55e',
+      position: 3,
+      category: 'DONE',
+    },
+  ],
+  transitions: [
+    transition('todo', 'in-progress'),
+    transition('in-progress', 'todo'),
+    transition('in-progress', 'review'),
+    transition('review', 'in-progress'),
+    transition('review', 'done'),
+  ],
 };

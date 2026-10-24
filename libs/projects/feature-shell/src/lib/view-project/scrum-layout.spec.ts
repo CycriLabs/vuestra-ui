@@ -2,10 +2,13 @@ import { SprintDto } from '@eam-js/projects/api';
 import {
   applyBacklogMove,
   backlogSections,
+  filterIssues,
   parseLocalDate,
   rankRelativeTo,
+  remainingDays,
   ScrumIssue,
   sortByRank,
+  sprintProgress,
   sumEstimation,
 } from './scrum-layout';
 
@@ -162,5 +165,60 @@ describe('parseLocalDate', () => {
     expect([date.getFullYear(), date.getMonth(), date.getDate()]).toEqual([
       2026, 9, 26,
     ]);
+  });
+});
+
+describe('sprintProgress', () => {
+  it('sums the estimation of all and of the done issues', () => {
+    const issues = [
+      issue('A', 'a0', { estimation: 60, workflowStateId: 'done' }),
+      issue('B', 'a1', { estimation: 30, workflowStateId: 'doing' }),
+      issue('C', 'a2', { workflowStateId: 'done' }),
+      issue('D', 'a3', { estimation: 15 }),
+    ];
+
+    expect(sprintProgress(issues, new Set(['done']))).toEqual({
+      committed: 105,
+      done: 60,
+    });
+  });
+});
+
+describe('remainingDays', () => {
+  const today = new Date(2026, 9, 24, 15, 30);
+
+  it('counts the days left including today', () => {
+    expect(remainingDays({ endDate: '2026-10-30' }, today)).toBe(7);
+    expect(remainingDays({ endDate: '2026-10-24' }, today)).toBe(1);
+    expect(remainingDays({ endDate: '2026-10-23' }, today)).toBe(0);
+  });
+
+  it('has no remaining days without end date', () => {
+    expect(remainingDays({}, today)).toBeNull();
+  });
+});
+
+describe('filterIssues', () => {
+  const issues = [
+    issue('A', 'a0', { assignee: 'alice', type: 'BUG' }),
+    issue('B', 'a1', { assignee: 'bob', type: 'STORY' }),
+    issue('C', 'a2', { type: 'BUG' }),
+  ];
+
+  it('filters by assignees and types', () => {
+    expect(ids(filterIssues(issues, { assignees: [], types: [] }))).toEqual([
+      'A',
+      'B',
+      'C',
+    ]);
+    expect(
+      ids(filterIssues(issues, { assignees: ['alice', 'bob'], types: [] }))
+    ).toEqual(['A', 'B']);
+    expect(
+      ids(filterIssues(issues, { assignees: [], types: ['BUG'] }))
+    ).toEqual(['A', 'C']);
+    expect(
+      ids(filterIssues(issues, { assignees: ['bob'], types: ['BUG'] }))
+    ).toEqual([]);
   });
 });
