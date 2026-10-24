@@ -163,7 +163,7 @@ export class WatchlistStore {
     const toast = {
       title: `${I18N}.sync-statuses.${run.status}`,
       message: `${I18N}.sync-result`,
-      params: { synchronized: run.synchronized, failed: run.failed },
+      params: { synchronized: run.succeeded, failed: run.failed },
     };
     if (run.status === 'SUCCEEDED') {
       this.toastService.success(toast);

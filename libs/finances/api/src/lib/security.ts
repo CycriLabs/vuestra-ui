@@ -82,7 +82,7 @@ export interface SecurityPriceSyncDto {
   startedAt: string;
   finishedAt?: string;
   /** Number of securities whose prices were synchronized. */
-  synchronized: number;
+  succeeded: number;
   /** Number of securities whose prices could not be synchronized. */
   failed: number;
   /** End of the last run that succeeded. */

@@ -181,7 +181,7 @@ const run = (extra: Partial<SecurityPriceSyncDto>): SecurityPriceSyncDto => ({
   status: 'RUNNING',
   trigger: 'MANUAL',
   startedAt: '2026-10-20T08:00:00Z',
-  synchronized: 0,
+  succeeded: 0,
   failed: 0,
   failures: [],
   ...extra,
@@ -412,7 +412,7 @@ describe('WatchlistOverview', () => {
         run({
           status: 'SUCCEEDED',
           finishedAt: '2026-10-20T08:00:05Z',
-          synchronized: 5,
+          succeeded: 5,
         })
       )
     );
@@ -448,7 +448,7 @@ describe('WatchlistOverview', () => {
         run({
           status: 'COMPLETED_WITH_ERRORS',
           finishedAt: '2026-10-20T08:00:05Z',
-          synchronized: 4,
+          succeeded: 4,
           failed: 1,
           failures: [
             {
