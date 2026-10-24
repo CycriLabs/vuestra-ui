@@ -426,7 +426,11 @@ export class FloorEditorCanvas {
       startY: ev.clientY,
       viewX: v.x,
       viewY: v.y,
-      click: this.store.readonly() && ev.button === 0 ? { marker } : undefined,
+      // a press on a disabled marker still pans, but selects nothing
+      click:
+        this.store.readonly() && ev.button === 0 && !marker?.disabled
+          ? { marker }
+          : undefined,
     };
     this.panning.set(true);
     this.beginGesture(ev, 'pan');
@@ -485,7 +489,7 @@ export class FloorEditorCanvas {
 
   /** View-only mode: Enter/Space on a focused marker selects it. */
   protected onMarkerKey(ev: Event, marker: FloorMarker): void {
-    if (!this.store.readonly()) return;
+    if (!this.store.readonly() || marker.disabled) return;
     ev.preventDefault();
     this.selectMarker(marker);
   }

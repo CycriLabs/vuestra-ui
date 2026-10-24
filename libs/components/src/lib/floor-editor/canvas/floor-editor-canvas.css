@@ -122,6 +122,34 @@ svg.tool-window {
   outline-offset: 2px;
 }
 
+.fp-marker .mbadge {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 9999px;
+  border: 2px solid var(--vx-background, #fff);
+  background: var(--vx-primary, #0369a1);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 10px;
+  text-align: center;
+}
+
+.fp-marker .mbadge.dot {
+  min-width: 12px;
+  height: 12px;
+  padding: 0;
+}
+
+.fp-marker.disabled .badge {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
 .fp-marker .mlabel {
   font-size: 12px;
   line-height: 1.2;
@@ -184,4 +212,12 @@ svg.tool-window {
 .canvas-wrap.readonly .fp-marker:focus-visible .badge {
   outline: 2px solid var(--vx-ring, var(--vx-primary, #0369a1));
   outline-offset: 3px;
+}
+
+.canvas-wrap.readonly .fp-marker.disabled {
+  cursor: not-allowed;
+}
+
+.canvas-wrap.readonly .fp-marker.disabled:hover .badge {
+  scale: 1;
 }
