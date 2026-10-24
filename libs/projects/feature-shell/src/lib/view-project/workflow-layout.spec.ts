@@ -17,6 +17,7 @@ function workflow(
       id,
       name: id,
       position,
+      category: 'TODO',
     })),
     transitions: transitions.map(([fromStateId, toStateId]) => ({
       ...base,
@@ -100,6 +101,20 @@ describe('findRoots', () => {
 });
 
 describe('layoutWorkflow', () => {
+  it('shows the name and category of each state', () => {
+    const states = workflow([['todo'], ['done']], [['todo', 'done']]);
+    states.states[1].category = 'DONE';
+
+    const { nodes } = layoutWorkflow(states);
+
+    expect(
+      nodes.filter(node => node.type === 'state').map(node => node.data)
+    ).toEqual([
+      { label: 'todo', category: 'TODO' },
+      { label: 'done', category: 'DONE' },
+    ]);
+  });
+
   it('places states in columns by rank and connects start and end', () => {
     const { nodes, edges } = layoutWorkflow(
       workflow(

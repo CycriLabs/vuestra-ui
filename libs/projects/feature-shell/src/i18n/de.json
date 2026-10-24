@@ -170,7 +170,9 @@
     "create-and-attach": "Erstellen & zuweisen",
     "add-state": "Status hinzufügen",
     "workflow-name": "Name des Aufgaben-Ablaufs",
-    "state-names-invalid": "Jeder Status benötigt einen eindeutigen, nicht leeren Namen."
+    "state-names-invalid": "Jeder Status benötigt einen eindeutigen, nicht leeren Namen.",
+    "state-name": "Name des Status",
+    "state-category": "Kategorie des Status"
   },
   "secViewBoards": {
     "board": "Board",

@@ -11,10 +11,23 @@ const base = { creator: 'me', created: '', updated: '' };
 
 const WORKFLOW: Pick<WorkflowDto, 'states'> = {
   states: [
-    { ...base, id: 'done', name: 'Done', position: 2 },
-    { ...base, id: 'later', name: 'Later' },
-    { ...base, id: 'todo', name: 'To Do', color: '#3b82f6', position: 0 },
-    { ...base, id: 'doing', name: 'Doing', position: 1 },
+    { ...base, id: 'done', name: 'Done', position: 2, category: 'DONE' },
+    { ...base, id: 'later', name: 'Later', category: 'TODO' },
+    {
+      ...base,
+      id: 'todo',
+      name: 'To Do',
+      color: '#3b82f6',
+      position: 0,
+      category: 'TODO',
+    },
+    {
+      ...base,
+      id: 'doing',
+      name: 'Doing',
+      position: 1,
+      category: 'IN_PROGRESS',
+    },
   ],
 };
 

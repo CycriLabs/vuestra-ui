@@ -170,7 +170,9 @@
     "create-and-attach": "Create & Attach",
     "add-state": "Add State",
     "workflow-name": "Workflow name",
-    "state-names-invalid": "Every state needs a unique, non-empty name."
+    "state-names-invalid": "Every state needs a unique, non-empty name.",
+    "state-name": "State name",
+    "state-category": "State category"
   },
   "secViewBoards": {
     "board": "Board",

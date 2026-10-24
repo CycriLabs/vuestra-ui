@@ -4,13 +4,24 @@ import { IssueStatePicker } from './issue-state-picker';
 
 const base = { creator: 'test', created: '', updated: '' };
 
-const OPEN: WorkflowStateDto = { ...base, id: 'open', name: 'Open' };
+const OPEN: WorkflowStateDto = {
+  ...base,
+  id: 'open',
+  name: 'Open',
+  category: 'TODO',
+};
 const IN_PROGRESS: WorkflowStateDto = {
   ...base,
   id: 'in-progress',
   name: 'In Progress',
+  category: 'IN_PROGRESS',
 };
-const DONE: WorkflowStateDto = { ...base, id: 'done', name: 'Done' };
+const DONE: WorkflowStateDto = {
+  ...base,
+  id: 'done',
+  name: 'Done',
+  category: 'DONE',
+};
 
 const WORKFLOW: WorkflowDto = {
   ...base,

@@ -43,6 +43,7 @@ const state = (id: string, name: string, position: number) => ({
   id,
   name,
   position,
+  category: 'TODO' as const,
 });
 
 const WORKFLOW: WorkflowDto = {

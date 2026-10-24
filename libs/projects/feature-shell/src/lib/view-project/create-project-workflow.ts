@@ -143,7 +143,7 @@ export class CreateProjectWorkflow {
               id: '2',
               type: 'state',
               position: { x: 200, y: 130 },
-              data: { label: 'Backlog' },
+              data: { label: 'Backlog', category: 'TODO' },
             },
             {
               id: '3',
@@ -216,6 +216,7 @@ export class CreateProjectWorkflow {
       states: orderedStates.map((node, position) => ({
         name: name(node.id),
         position,
+        category: (node as Node<WorkflowStateNodeData>).data.category,
       })),
       // the backend links transitions to states by name
       transitions: transitions.map(({ from, to }) => ({
@@ -233,7 +234,7 @@ export class CreateProjectWorkflow {
         id: Math.random().toString(),
         position: { x: 200, y: 200 },
         type: 'state',
-        data: { label: 'New Node' },
+        data: { label: 'New Node', category: 'TODO' },
       },
     ]);
   }

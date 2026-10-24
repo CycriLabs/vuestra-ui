@@ -4,11 +4,29 @@ export interface BaseDto {
   updated: string;
 }
 
+/**
+ * Whether the issues in a workflow state are to do, in progress or done,
+ * independently of the state's name. Sprints count issues in `DONE` states as
+ * done.
+ */
+export type WorkflowStateCategory = 'TODO' | 'IN_PROGRESS' | 'DONE';
+
+export const WorkflowStateCategoryMapping: Record<
+  WorkflowStateCategory,
+  string
+> = {
+  ['TODO']: 'workflowStateCategory.todo',
+  ['IN_PROGRESS']: 'workflowStateCategory.inProgress',
+  ['DONE']: 'workflowStateCategory.done',
+};
+
 export interface CreateWorkflowStateDto {
   name: string;
   description?: string;
   color?: string;
   position?: number;
+  /** Defaults to `TODO`. */
+  category?: WorkflowStateCategory;
 }
 
 export interface CreateWorkflowTransitionDto {
@@ -46,6 +64,7 @@ export interface WorkflowStateDto extends BaseDto {
    * Lower values appear first (leftmost).
    */
   position?: number;
+  category: WorkflowStateCategory;
 }
 
 export interface WorkflowTransitionDto extends BaseDto {

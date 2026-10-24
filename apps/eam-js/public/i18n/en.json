@@ -136,6 +136,11 @@
     "high": "High",
     "urgent": "Urgent"
   },
+  "workflowStateCategory": {
+    "todo": "To do",
+    "inProgress": "In progress",
+    "done": "Done"
+  },
   "issueType": {
     "feature": "Feature",
     "bug": "Bug",
