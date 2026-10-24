@@ -3,6 +3,7 @@
   "persons-overview": "Personenübersicht",
   "organizations-overview": "Organisationen",
   "organization-details": "Organisation",
+  "floor-plan-editor": "Grundriss-Editor",
   "sec-persons": {
     "add-person": "Person hinzufügen"
   },
@@ -162,5 +163,38 @@
       "title": "Grundriss löschen?",
       "message": "{{floorPlan}} wird mit seinen {{desks}} Arbeitsplätzen und allen Buchungen gelöscht. Das kann nicht rückgängig gemacht werden."
     }
+  },
+  "floorPlanEditor": {
+    "back": "Organisation",
+    "discard": "Verwerfen",
+    "save": "Speichern",
+    "unsaved": "Ungespeicherte Änderungen",
+    "bookableDesks": "{{count}} buchbare Arbeitsplätze",
+    "inactiveDesks": "{{count}} inaktiv",
+    "invalidDesks": "{{count}} Arbeitsplätze brauchen eine eindeutige Nummer",
+    "hint": "Arbeitsplätze sind Markierungen: Füge eine über Hinzufügen → Markierung hinzu, mache sie zum buchbaren Arbeitsplatz und gib ihr rechts eine Nummer.",
+    "notFoundTitle": "Grundriss nicht gefunden",
+    "notFoundText": "Der Grundriss existiert nicht oder du bist kein Mitglied seiner Organisation.",
+    "readOnlyTitle": "Grundriss nur lesbar",
+    "readOnlyText": "Nur Admins und Eigentümer aktiver Organisationen bearbeiten Grundrisse.",
+    "openBooking": "Arbeitsplatzbuchung öffnen",
+    "leaveConfirmation": {
+      "title": "Änderungen verwerfen?",
+      "message": "{{floorPlan}} hat ungespeicherte Änderungen. Editor verlassen und Änderungen verwerfen?"
+    },
+    "notifications": {
+      "saved": "{{floorPlan}} wurde gespeichert."
+    }
+  },
+  "deskForm": {
+    "bookable": "Buchbarer Arbeitsplatz",
+    "number": "Arbeitsplatznummer",
+    "numberHint": "Eindeutig im Grundriss, z. B. A-12",
+    "numberRequired": "Gib eine Arbeitsplatznummer ein.",
+    "numberDuplicate": "Ein anderer Arbeitsplatz hat diese Nummer.",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "Z. B. Fensterplatz, Stehtisch",
+    "active": "Aktiv",
+    "activeHint": "Inaktive Arbeitsplätze können nicht gebucht werden, z. B. während einer Wartung."
   }
 }

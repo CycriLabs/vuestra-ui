@@ -1,0 +1,184 @@
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Button } from '@eam-js/components/button';
+import { EmptyState } from '@eam-js/components/empty-state';
+import {
+  FloorEditor,
+  FloorMarker,
+  FloorMarkerDefaults,
+  FloorMarkerProperties,
+} from '@eam-js/components/floor-editor';
+import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { Icon } from '@eam-js/components/icon';
+import { ApiErrorBox } from '@eam-js/components/notification';
+import { SkeletonComponent } from '@eam-js/components/skeleton';
+import { Tag } from '@eam-js/components/tag';
+import { TranslocoDirective } from '@eam-js/core/i18n';
+import { DeskMarkerData, writeDeskMarker } from '@eam-js/persons/api';
+import { Observable } from 'rxjs';
+import { DeskMarkerForm } from './desk-marker-form';
+import { FloorPlanEditorStore } from './floor-plan-editor-store';
+
+/** Markers added with the marker tool start as desks. */
+const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
+
+/**
+ * Edits the layout of a floor plan: walls, furniture, background images and
+ * the bookable desks, which are markers with a desk number. Admins and owners
+ * only; changes are kept until saved or discarded, leaving asks first.
+ */
+@Component({
+  selector: 'floor-plan-editor',
+  imports: [
+    RouterLink,
+    TranslocoDirective,
+    ApiErrorBox,
+    Button,
+    DeskMarkerForm,
+    EmptyState,
+    FloorEditor,
+    FloorMarkerProperties,
+    HeadingActionsPortalComponent,
+    Icon,
+    SkeletonComponent,
+    Tag,
+  ],
+  template: `
+    <ng-container *transloco="let t; prefix: 'persons.floorPlanEditor'">
+      @if (store.notFound()) {
+        <vx-empty-state
+          icon="domain_disabled"
+          [text]="t('notFoundText')"
+          [title]="t('notFoundTitle')"
+        />
+      } @else if (store.organizationQuery.isError()) {
+        <vx-api-error-box [query]="store.organizationQuery" />
+      } @else if (store.floorPlanQuery.isError()) {
+        <vx-api-error-box [query]="store.floorPlanQuery" />
+      } @else if (!store.organization() || !store.floorPlan()) {
+        <div class="flex flex-col gap-3">
+          <vx-skeleton height="24px" width="240px" />
+          <vx-skeleton height="480px" width="100%" />
+        </div>
+      } @else if (!store.canManage()) {
+        <vx-empty-state
+          icon="lock"
+          [text]="t('readOnlyText')"
+          [title]="t('readOnlyTitle')"
+        >
+          <a
+            slot="actions"
+            vx-button
+            [queryParams]="{
+              organization: store.organizationId(),
+              floorPlan: store.floorPlanId(),
+            }"
+            [routerLink]="['..', 'desk-booking']"
+          >
+            <vx-icon>event_seat</vx-icon> {{ t('openBooking') }}
+          </a>
+        </vx-empty-state>
+      } @else if (store.floorPlan(); as floorPlan) {
+        <vx-heading-actions-portal id="persons-shell-actions__portal">
+          <a
+            variant="outline"
+            vx-button
+            [routerLink]="['..', store.organizationId()]"
+          >
+            <vx-icon>arrow_back</vx-icon> {{ t('back') }}
+          </a>
+          <button
+            variant="outline"
+            vx-button
+            [disabled]="!store.dirty() || store.saving()"
+            (click)="store.discard()"
+          >
+            <vx-icon>undo</vx-icon> {{ t('discard') }}
+          </button>
+          <button
+            vx-button
+            [disabled]="
+              !store.dirty() || store.saving() || store.invalidDesks() > 0
+            "
+            (click)="store.save()"
+          >
+            <vx-icon>save</vx-icon> {{ t('save') }}
+          </button>
+        </vx-heading-actions-portal>
+
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="vx-text-lg font-semibold">{{ floorPlan.name }}</h2>
+            <span class="vx-text-muted-sm">{{ floorPlan.building }}</span>
+            <span class="grow"></span>
+            <vx-tag variant="primary">
+              <vx-icon class="text-base">chair</vx-icon>
+              {{ t('bookableDesks', { count: store.desks().length }) }}
+            </vx-tag>
+            @if (store.inactiveDesks()) {
+              <vx-tag variant="warning">
+                {{ t('inactiveDesks', { count: store.inactiveDesks() }) }}
+              </vx-tag>
+            }
+            @if (store.invalidDesks()) {
+              <vx-tag variant="error">
+                {{ t('invalidDesks', { count: store.invalidDesks() }) }}
+              </vx-tag>
+            }
+            @if (store.dirty()) {
+              <vx-tag>{{ t('unsaved') }}</vx-tag>
+            }
+          </div>
+          <p class="vx-text-muted-sm">{{ t('hint') }}</p>
+
+          <vx-floor-editor
+            class="min-h-[40rem]"
+            [imageResolver]="store.resolveImage"
+            [imageUpload]="store.uploadImage"
+            [markerDefaults]="markerDefaults"
+            [(plan)]="store.plan"
+          >
+            <ng-template let-marker let-update="update" vxFloorMarkerProperties>
+              <floor-plan-desk-form
+                [marker]="marker"
+                [otherNumbers]="store.otherNumbers(marker.id)"
+                (deskChange)="update(deskPatch(marker, $event), true)"
+              />
+            </ng-template>
+          </vx-floor-editor>
+        </div>
+      }
+    </ng-container>
+  `,
+  providers: [FloorPlanEditorStore],
+  host: {
+    '(window:beforeunload)': 'onBeforeUnload($event)',
+  },
+})
+export class FloorPlanEditor {
+  protected readonly store = inject(FloorPlanEditorStore);
+  protected readonly markerDefaults = DESK_MARKER_DEFAULTS;
+
+  /**
+   * The marker patch for a changed desk: the desk goes to `data.desk`, the
+   * desk number becomes the marker label.
+   */
+  protected deskPatch(
+    marker: FloorMarker,
+    desk: DeskMarkerData | null
+  ): Partial<FloorMarker> {
+    const { data } = writeDeskMarker(marker, desk) as FloorMarker;
+    return desk ? { data, label: desk.number } : { data };
+  }
+
+  /** Leave guard of the route: asks first if there are unsaved changes. */
+  confirmLeave(): Observable<boolean> {
+    return this.store.confirmLeave();
+  }
+
+  protected onBeforeUnload(event: BeforeUnloadEvent) {
+    if (this.store.dirty()) {
+      event.preventDefault();
+    }
+  }
+}
