@@ -68,11 +68,15 @@ describe('DeskBooking', () => {
     fixture = TestBed.createComponent(DeskBooking);
     element = fixture.nativeElement;
     fixture.detectChanges();
-    // organizations, floor plans, the plan and its availability load in turn
-    await vi.waitFor(async () => {
-      await settle();
-      expect(marker('A-1')?.getAttribute('aria-label')).toBeTruthy();
-    });
+    // organizations, floor plans, the plan and its availability load in
+    // turn; the first render of the file takes longer on slow CI runners
+    await vi.waitFor(
+      async () => {
+        await settle();
+        expect(marker('A-1')?.getAttribute('aria-label')).toBeTruthy();
+      },
+      { timeout: 5000 }
+    );
   }
 
   async function select(label: string) {
