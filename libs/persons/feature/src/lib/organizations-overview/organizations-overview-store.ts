@@ -18,6 +18,7 @@ import {
 import {
   ORGANIZATIONS_KEYS,
   OrganizationsApiService,
+  OrganizationsRepository,
 } from '@eam-js/persons/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
@@ -33,6 +34,7 @@ export class OrganizationsOverviewStore {
   private readonly toastService = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(OrganizationsApiService);
+  private readonly repository = inject(OrganizationsRepository);
 
   /** Whether archived organizations are shown as well. */
   readonly showArchived = signal(false);
@@ -40,15 +42,10 @@ export class OrganizationsOverviewStore {
   private readonly status = (): PersonStatus | undefined =>
     this.showArchived() ? undefined : 'ACTIVE';
 
-  readonly organizationsQuery = injectQuery(() => {
-    const status = this.status();
-    return {
-      queryKey: ORGANIZATIONS_KEYS.list(status),
-      queryFn: async (): Promise<OrganizationDto[]> =>
-        (await lastValueFrom(this.service.list(status))).data,
-      placeholderData: keepPreviousData,
-    };
-  });
+  readonly organizationsQuery = injectQuery(() => ({
+    ...this.repository.organizations(this.status()),
+    placeholderData: keepPreviousData,
+  }));
 
   /** Creates an organization and opens it. */
   readonly createMutation = injectMutation(() => ({

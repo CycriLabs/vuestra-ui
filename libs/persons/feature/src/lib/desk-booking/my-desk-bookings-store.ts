@@ -12,8 +12,7 @@ import { DeskBookingDto } from '@eam-js/persons/api';
 import {
   DESK_BOOKINGS_KEYS,
   DeskBookingsApiService,
-  ORGANIZATIONS_KEYS,
-  OrganizationsApiService,
+  OrganizationsRepository,
 } from '@eam-js/persons/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
@@ -29,19 +28,18 @@ export class MyDeskBookingsStore {
   private readonly confirmationService = inject(ConfirmationService);
   private readonly toastService = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
-  private readonly organizationsService = inject(OrganizationsApiService);
+  private readonly organizationsRepository = inject(OrganizationsRepository);
   private readonly transloco = inject(TranslocoService);
   private readonly deskBookingsService = inject(DeskBookingsApiService);
 
   /** The organizations, to name the organization of each booking. */
   readonly organizationsQuery = injectQuery(() => ({
-    queryKey: ORGANIZATIONS_KEYS.list('ACTIVE'),
-    queryFn: () => lastValueFrom(this.organizationsService.list('ACTIVE')),
+    ...this.organizationsRepository.organizations('ACTIVE'),
   }));
   private readonly organizationNames = computed(
     () =>
       new Map(
-        (this.organizationsQuery.data()?.data ?? []).map(organization => [
+        (this.organizationsQuery.data() ?? []).map(organization => [
           organization.id,
           organization.name,
         ])
