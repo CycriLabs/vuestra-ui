@@ -158,6 +158,21 @@ function officeFloor() {
         </vx-floor-editor>
       </demo-section>
 
+      <demo-section id="images" title="Background images">
+        <p class="mb-3 text-sm">
+          <code>imageUpload</code> adds a drop zone for floor backgrounds and
+          stores the returned reference in <code>Floor.image</code>;
+          <code>imageResolver</code> turns references into URLs to draw, e.g.
+          object URLs of authenticated downloads. Here, images are kept in
+          memory as <code>demo-image:&lt;n&gt;</code>.
+        </p>
+        <vx-floor-editor
+          [imageResolver]="resolveImage"
+          [imageUpload]="uploadImage"
+          [(plan)]="imagePlan"
+        />
+      </demo-section>
+
       <demo-section id="viewer" title="Viewer">
         <p class="mb-3 text-sm">
           <code>vx-floor-viewer</code> shows the same plan read-only: switch
@@ -234,6 +249,24 @@ function officeFloor() {
 export class FloorEditorDocs {
   protected readonly plan = signal<FloorPlan>(demoPlan());
   protected readonly selectedMarker = signal<string | null>(null);
+  protected readonly imagePlan = signal<FloorPlan>(emptyPlan());
+  private readonly uploadedImages = new Map<string, Blob>();
+
+  /** Demo upload: keeps the file in memory and returns a reference to it. */
+  protected readonly uploadImage = (file: File): Promise<string> => {
+    const ref = `demo-image:${this.uploadedImages.size + 1}`;
+    this.uploadedImages.set(ref, file);
+    return Promise.resolve(ref);
+  };
+
+  /** Demo resolver: an object URL of the stored file; the editor revokes it. */
+  protected readonly resolveImage = (ref: string): Promise<string> => {
+    const blob = this.uploadedImages.get(ref);
+    return blob
+      ? Promise.resolve(URL.createObjectURL(blob))
+      : Promise.reject(new Error(`Unknown image ${ref}`));
+  };
+
   protected readonly deskDefaults: Partial<FloorMarker> = {
     icon: 'chair',
     size: 28,

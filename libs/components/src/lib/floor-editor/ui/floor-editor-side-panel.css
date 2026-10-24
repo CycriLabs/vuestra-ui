@@ -82,3 +82,7 @@
   padding-top: 0.75rem;
   border-top: 1px solid var(--vx-border, #e5e7eb);
 }
+
+.hint-text.error {
+  color: var(--vx-destructive, #dc2626);
+}

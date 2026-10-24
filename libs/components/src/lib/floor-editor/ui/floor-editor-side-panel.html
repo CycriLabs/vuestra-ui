@@ -390,7 +390,7 @@
     </vx-form-field>
     <vx-form-field class="wide">
       <label vxLabel [attr.for]="fid('floor-image')">
-        Background image URL
+        {{ imageUpload() ? 'Background image' : 'Background image URL' }}
       </label>
       <input
         type="text"
@@ -400,7 +400,31 @@
         (change)="setFloorImage($event)"
       />
     </vx-form-field>
-    @if (store.activeFloor().image) {
+    @if (imageUpload()) {
+    <div class="wide">
+      <vx-file-upload
+        [accept]="imageTypes"
+        [disabled]="uploading()"
+        (filesChanged)="uploadFloorImage($event)"
+      />
+      @if (uploading()) {
+      <p class="hint-text">Uploading image…</p>
+      }
+    </div>
+    } @if (imageError(); as error) {
+    <p class="hint-text error wide" role="alert">{{ error }}</p>
+    } @if (store.activeFloor().image) {
+    <button
+      class="wide"
+      size="sm"
+      type="button"
+      variant="outline"
+      vxButton
+      (click)="fitPlanToImage()"
+    >
+      <vx-icon size="s">aspect_ratio</vx-icon>
+      Fit plan to image
+    </button>
     <label class="range wide">
       Image opacity
       <input

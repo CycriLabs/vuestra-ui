@@ -213,6 +213,20 @@ export class FloorEditorStore {
     this.emitFloor(patch);
   }
 
+  /**
+   * Set the background image of a floor, also if it is not the active one
+   * anymore (e.g. after an upload). One history snapshot.
+   */
+  setFloorImage(floorId: string, image: string | undefined): void {
+    const plan = this.planState();
+    if (!plan.floors.some(f => f.id === floorId)) return;
+    this.history.push(plan);
+    this.planState.set({
+      ...plan,
+      floors: plan.floors.map(f => (f.id === floorId ? { ...f, image } : f)),
+    });
+  }
+
   // ---- undo / redo ------------------------------------------------------------
 
   undo(): void {

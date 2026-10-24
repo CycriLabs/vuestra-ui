@@ -1,6 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
+import { FileUpload } from '../file-upload/file-upload';
 import { FloorEditor } from './floor-editor';
 import { FloorPlan } from './model/floor-plan.types';
 import { emptyPlan } from './model/floor-plan.utils';
@@ -83,5 +84,55 @@ describe('FloorEditor', () => {
 
     const markers = fixture.componentInstance.plan().floors[0].markers;
     expect(markers[1].icon).toBe('chair');
+  });
+
+  describe('images', () => {
+    @Component({
+      imports: [FloorEditor],
+      template: `
+        <vx-floor-editor
+          [imageResolver]="resolve"
+          [imageUpload]="upload"
+          [(plan)]="plan"
+        />
+      `,
+    })
+    class ImageHost {
+      readonly plan = signal<FloorPlan>(emptyPlan());
+      readonly upload = vi.fn((file: File) =>
+        Promise.resolve(`attachment:${file.name}`)
+      );
+      readonly resolve = vi.fn((ref: string) => Promise.resolve(`blob:${ref}`));
+    }
+
+    async function flush(fixture: { whenStable(): Promise<unknown> }) {
+      for (let i = 0; i < 3; i++) await fixture.whenStable();
+    }
+
+    it('uploads a background image and draws it with the resolved URL', async () => {
+      const fixture = TestBed.createComponent(ImageHost);
+      fixture.detectChanges();
+      const upload = fixture.debugElement.query(By.directive(FileUpload));
+      const file = new File(['png'], 'plan.png', { type: 'image/png' });
+
+      (upload.componentInstance as FileUpload).filesChanged.emit([file]);
+      await flush(fixture);
+      fixture.detectChanges();
+
+      const host = fixture.componentInstance;
+      expect(host.upload).toHaveBeenCalledWith(file);
+      expect(host.plan().floors[0].image).toBe('attachment:plan.png');
+      expect(host.resolve).toHaveBeenCalledWith('attachment:plan.png');
+      const image = (fixture.nativeElement as HTMLElement).querySelector(
+        'svg image'
+      );
+      expect(image?.getAttribute('href')).toBe('blob:attachment:plan.png');
+    });
+
+    it('offers no upload without imageUpload', () => {
+      const fixture = TestBed.createComponent(Host);
+      fixture.detectChanges();
+      expect(fixture.debugElement.query(By.directive(FileUpload))).toBeNull();
+    });
   });
 });

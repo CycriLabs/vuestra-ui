@@ -1,7 +1,16 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, inject, input, TemplateRef } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+  TemplateRef,
+  viewChild,
+} from '@angular/core';
 import { Button } from '../../button/button';
 import { Checkbox } from '../../checkbox/checkbox';
+import { FileUpload } from '../../file-upload/file-upload';
 import { FormFieldImports } from '../../form-field/public_api';
 import { Icon } from '../../icon/icon';
 import { Input } from '../../input/input';
@@ -27,6 +36,7 @@ import {
   Wall,
 } from '../model/floor-plan.types';
 import { FloorEditorStore } from '../state/floor-editor-store';
+import { FloorImageUpload, FloorImageUrls } from '../state/floor-image-urls';
 import { FloorMarkerPropertiesContext } from './floor-marker-properties';
 import { numberValue } from './number-value';
 
@@ -62,6 +72,9 @@ const FURNITURE_TYPES: SelectOption<FurnitureType>[] = (
   Object.keys(FURNITURE_DEFAULT_SIZE) as FurnitureType[]
 ).map(value => ({ value, label: FURNITURE_LABELS[value] }));
 
+/** Image types offered by the background image upload. */
+const IMAGE_TYPES = 'image/png,image/jpeg,image/webp';
+
 const KIND_META: Record<SelKind, { label: string; icon: string }> = {
   wall: { label: 'Wall', icon: 'polyline' },
   opening: { label: 'Opening', icon: 'door_front' },
@@ -80,6 +93,7 @@ const KIND_META: Record<SelKind, { label: string; icon: string }> = {
   imports: [
     Button,
     Checkbox,
+    FileUpload,
     FormFieldImports,
     Icon,
     Input,
@@ -92,6 +106,16 @@ const KIND_META: Record<SelKind, { label: string; icon: string }> = {
 })
 export class FloorEditorSidePanel {
   protected readonly store = inject(FloorEditorStore);
+
+  private readonly images = inject(FloorImageUrls);
+  private readonly fileUpload = viewChild(FileUpload);
+
+  /** Stores a background image, see `vx-floor-editor`. Hides the upload if null. */
+  readonly imageUpload = input<FloorImageUpload | null>(null);
+
+  protected readonly imageTypes = IMAGE_TYPES;
+  protected readonly uploading = signal(false);
+  protected readonly imageError = signal<string | null>(null);
 
   /** Feature-specific properties of the selected marker, see `FloorMarkerProperties`. */
   readonly markerProperties =
@@ -225,6 +249,42 @@ export class FloorEditorSidePanel {
       { image: value || undefined },
       `floor:${this.store.activeFloor().id}:image`
     );
+  }
+
+  protected async uploadFloorImage(files: File[]): Promise<void> {
+    const upload = this.imageUpload();
+    const file = files[0];
+    if (!upload || !file || this.uploading()) return;
+    const floorId = this.store.activeFloor().id;
+    this.uploading.set(true);
+    this.imageError.set(null);
+    try {
+      this.store.setFloorImage(floorId, await upload(file));
+    } catch {
+      this.imageError.set('The image could not be uploaded.');
+    } finally {
+      this.uploading.set(false);
+      this.fileUpload()?.clear();
+    }
+  }
+
+  /** Adapt the plan height to the aspect ratio of the floor's image. */
+  protected async fitPlanToImage(): Promise<void> {
+    const url = this.images.url(this.store.activeFloor().image);
+    if (!url) return;
+    this.imageError.set(null);
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      if (!image.naturalWidth || !image.naturalHeight) return;
+      const height = Math.round(
+        (this.store.plan().width * image.naturalHeight) / image.naturalWidth
+      );
+      this.store.updatePlan({ height: Math.max(100, height) });
+    } catch {
+      this.imageError.set('The image could not be loaded.');
+    }
   }
 
   protected setFloorImageOpacity(ev: Event): void {

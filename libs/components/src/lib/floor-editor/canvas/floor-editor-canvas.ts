@@ -46,6 +46,7 @@ import {
   Wall,
 } from '../model/floor-plan.types';
 import { FloorEditorStore } from '../state/floor-editor-store';
+import { FloorImageUrls } from '../state/floor-image-urls';
 import { DragHistoryToken } from '../state/history';
 import { fitViewport } from '../state/viewport';
 import { FloorFurniture } from './furniture';
@@ -156,6 +157,7 @@ interface ActiveDrag {
 })
 export class FloorEditorCanvas {
   protected readonly store = inject(FloorEditorStore);
+  protected readonly images = inject(FloorImageUrls);
   private readonly injector = inject(Injector);
 
   /** A marker was double-clicked. */
