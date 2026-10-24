@@ -4,6 +4,7 @@
   "organizations-overview": "Organizations",
   "organization-details": "Organization",
   "floor-plan-editor": "Floor Plan Editor",
+  "desk-booking": "Desk Booking",
   "sec-persons": {
     "add-person": "Add Person"
   },
@@ -196,5 +197,46 @@
     "descriptionPlaceholder": "E.g. window seat, standing desk",
     "active": "Active",
     "activeHint": "Inactive desks cannot be booked, e.g. during maintenance."
+  },
+  "deskBooking": {
+    "organization": "Organization",
+    "floorPlan": "Floor plan",
+    "date": "Date",
+    "slot": "Time",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "refresh": "Refresh",
+    "legend": "Legend",
+    "states": {
+      "free": "Free",
+      "partly": "Partly booked",
+      "booked": "Booked",
+      "mine": "Booked by me",
+      "inactive": "Inactive"
+    },
+    "deskState": "{{number}} — {{state}}",
+    "selectDate": "Select a date",
+    "selectDesk": "Select a desk on the plan to see its bookings and book it.",
+    "deskTitle": "Desk {{number}}",
+    "bookings": "Bookings",
+    "bookedByMe": "You",
+    "noBookings": "Nobody booked this desk on this day.",
+    "book": "Book {{slot}}",
+    "cancel": "Cancel",
+    "fullyBooked": "This desk is fully booked on this day.",
+    "inactive": "Inactive",
+    "inactiveText": "This desk cannot be booked currently, e.g. during maintenance.",
+    "noOrganizationsTitle": "No organizations",
+    "noOrganizationsText": "Desks can be booked in the floor plans of your organizations.",
+    "noFloorPlansTitle": "No floor plans",
+    "noFloorPlansText": "This organization has no floor plans yet; admins create them on the organization's page.",
+    "notifications": {
+      "booked": "The desk was booked.",
+      "cancelled": "The booking was cancelled."
+    },
+    "errors": {
+      "book": "The desk could not be booked",
+      "cancel": "The booking could not be cancelled"
+    }
   }
 }

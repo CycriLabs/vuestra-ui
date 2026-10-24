@@ -10,6 +10,7 @@
   "dashboard": "Dashboard",
   "organizations": "Organisationen",
   "employees": "Mitarbeiter",
+  "desk-booking": "Arbeitsplatzbuchung",
   "finances": "Finanzen",
   "accounts": "Konten",
   "transactions": "Transaktionen",
@@ -47,7 +48,8 @@
     "tooltip-ticket-management": "Ticketverwaltung",
     "tooltip-customer-management": "Kundenverwaltung",
     "tooltip-list-customers": "Liste aller Kunden",
-    "tooltip-notes": "Ihre Notizen, Notizbücher, PDFs und Recherchen"
+    "tooltip-notes": "Ihre Notizen, Notizbücher, PDFs und Recherchen",
+    "tooltip-desk-booking": "Einen Arbeitsplatz buchen"
   },
   "confirmationService": {
     "confirm": "Bestätigen",
@@ -164,6 +166,11 @@
     "connected": "Verbunden",
     "notConnected": "Noch nicht angemeldet",
     "noEmail": "Keine E-Mail"
+  },
+  "deskBookingSlot": {
+    "fullDay": "Ganzer Tag",
+    "morning": "Vormittag",
+    "afternoon": "Nachmittag"
   },
   "issueRelationships": {
     "blocks": "blockiert",

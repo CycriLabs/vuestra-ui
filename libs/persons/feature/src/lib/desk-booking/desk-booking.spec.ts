@@ -1,0 +1,184 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MAT_DATE_LOCALE } from '@angular/material/core';
+import {
+  ActivatedRoute,
+  convertToParamMap,
+  provideRouter,
+} from '@angular/router';
+import { ToastService } from '@eam-js/components/toast';
+import { QueryClient } from '@eam-js/core/http';
+import { provideHttpTesting } from '@eam-js/core/http/testing';
+import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { OrganizationsApiService } from '@eam-js/persons/data-access';
+import { enUS } from '@eam-js/core/time';
+import { BehaviorSubject, map, of } from 'rxjs';
+import en from '../../i18n/en.json';
+import { TEST_ORGANIZATIONS } from '../testing/test-data';
+import { DeskBooking } from './desk-booking';
+
+const ACTIVE = TEST_ORGANIZATIONS.filter(o => o.status === 'ACTIVE');
+
+describe('DeskBooking', () => {
+  let fixture: ComponentFixture<DeskBooking>;
+  let element: HTMLElement;
+  let portal: HTMLElement;
+  let toast: {
+    success: ReturnType<typeof vi.fn>;
+    error: ReturnType<typeof vi.fn>;
+  };
+  let queryParams: BehaviorSubject<Record<string, string>>;
+
+  const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
+  const marker = (label: string) =>
+    Array.from(element.querySelectorAll<HTMLElement>('.fp-marker')).find(
+      m => m.querySelector('.mlabel')?.textContent?.trim() === label
+    );
+  const button = (label: string) =>
+    Array.from(element.querySelectorAll('button')).find(candidate =>
+      candidate.textContent?.trim().endsWith(label)
+    );
+
+  async function settle() {
+    const queryClient = TestBed.inject(QueryClient);
+    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
+    await vi.waitFor(() => expect(queryClient.isMutating()).toBe(0));
+    await fixture.whenStable();
+  }
+
+  async function render(params: Record<string, string> = {}) {
+    queryParams = new BehaviorSubject(params);
+    TestBed.overrideProvider(ActivatedRoute, {
+      useValue: {
+        queryParamMap: queryParams.pipe(map(convertToParamMap)),
+        snapshot: {},
+      },
+    });
+    fixture = TestBed.createComponent(DeskBooking);
+    element = fixture.nativeElement;
+    fixture.detectChanges();
+    // organizations, floor plans, the plan and its availability load in turn
+    await vi.waitFor(async () => {
+      await settle();
+      expect(marker('A-1')?.getAttribute('aria-label')).toBeTruthy();
+    });
+  }
+
+  async function select(label: string) {
+    marker(label)!.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter' })
+    );
+    await fixture.whenStable();
+  }
+
+  beforeEach(async () => {
+    toast = { success: vi.fn(), error: vi.fn() };
+    portal = document.createElement('div');
+    portal.id = 'persons-shell-actions__portal';
+    document.body.appendChild(portal);
+    await TestBed.configureTestingModule({
+      imports: [
+        DeskBooking,
+        TranslocoTestingModule.forRoot({
+          langs: {
+            en: {
+              persons: en,
+              'deskBookingSlot.fullDay': 'Full day',
+              'deskBookingSlot.morning': 'Morning',
+              'deskBookingSlot.afternoon': 'Afternoon',
+            },
+          },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        }),
+      ],
+      providers: [
+        provideHttpTesting(),
+        provideRouter([]),
+        { provide: MAT_DATE_LOCALE, useValue: enUS },
+        { provide: ActivatedRoute, useValue: {} },
+        { provide: ToastService, useValue: toast },
+        {
+          provide: OrganizationsApiService,
+          useValue: {
+            list: () =>
+              of({
+                data: ACTIVE,
+                meta: { count: 2, filterCount: 2, totalCount: 2 },
+              }),
+          },
+        },
+      ],
+    }).compileComponents();
+  });
+
+  afterEach(() => portal.remove());
+
+  it('shows the desks of the first floor plan in their state', async () => {
+    await render();
+
+    expect(text()).toContain('Partly booked');
+    expect(marker('A-1')!.getAttribute('aria-label')).toBe('A-1 — Free');
+    expect(marker('A-3')!.getAttribute('aria-label')).toBe('A-3 — Booked');
+    expect(marker('A-4')!.getAttribute('aria-label')).toBe(
+      'A-4 — Booked by me'
+    );
+    expect(marker('B-4')!.getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('shows partly booked desks for half days', async () => {
+    await render({ slot: 'AFTERNOON' });
+
+    expect(marker('A-2')!.getAttribute('aria-label')).toBe(
+      'A-2 — Partly booked'
+    );
+    expect(marker('A-2')!.querySelector('.mbadge')).not.toBeNull();
+  });
+
+  it('shows who booked a desk and offers the free slots', async () => {
+    await render();
+
+    await select('A-2');
+
+    expect(text()).toContain('Desk A-2');
+    expect(text()).toContain('Bob Doe');
+    expect(button('Book Afternoon')).toBeDefined();
+    expect(button('Book Full day')).toBeUndefined();
+  });
+
+  it('books a free desk and refreshes the plan', async () => {
+    await render({ slot: 'MORNING' });
+    await select('A-1');
+
+    button('Book Morning')!.click();
+    await settle();
+
+    expect(toast.success).toHaveBeenCalled();
+    expect(marker('A-1')!.getAttribute('aria-label')).toBe(
+      'A-1 — Booked by me'
+    );
+  });
+
+  it('reports rejected bookings', async () => {
+    await render({ slot: 'AFTERNOON' });
+    // A-4 is booked by me in the afternoon, so another desk overlaps
+    await select('A-1');
+
+    button('Book Afternoon')!.click();
+    await settle();
+
+    expect(toast.error).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: 'You have already booked a desk for this time.',
+      })
+    );
+  });
+
+  it('cancels my booking', async () => {
+    await render();
+    await select('A-4');
+
+    button('Cancel')!.click();
+    await settle();
+
+    expect(marker('A-4')!.getAttribute('aria-label')).toBe('A-4 — Free');
+  });
+});

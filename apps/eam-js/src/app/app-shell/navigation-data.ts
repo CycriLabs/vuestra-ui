@@ -66,6 +66,12 @@ export function createNavigationData(): Observable<NavigationData> {
           hidden: !user,
         },
         {
+          title: 'desk-booking',
+          tooltip: 'sec-nav.tooltip-desk-booking',
+          url: 'organizations/desk-booking',
+          hidden: !user,
+        },
+        {
           title: 'finances',
           icon: 'bar_chart',
           type: 'divider',

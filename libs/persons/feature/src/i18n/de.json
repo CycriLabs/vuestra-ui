@@ -4,6 +4,7 @@
   "organizations-overview": "Organisationen",
   "organization-details": "Organisation",
   "floor-plan-editor": "Grundriss-Editor",
+  "desk-booking": "Arbeitsplatzbuchung",
   "sec-persons": {
     "add-person": "Person hinzufügen"
   },
@@ -196,5 +197,46 @@
     "descriptionPlaceholder": "Z. B. Fensterplatz, Stehtisch",
     "active": "Aktiv",
     "activeHint": "Inaktive Arbeitsplätze können nicht gebucht werden, z. B. während einer Wartung."
+  },
+  "deskBooking": {
+    "organization": "Organisation",
+    "floorPlan": "Grundriss",
+    "date": "Datum",
+    "slot": "Zeit",
+    "previousDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "refresh": "Aktualisieren",
+    "legend": "Legende",
+    "states": {
+      "free": "Frei",
+      "partly": "Teilweise gebucht",
+      "booked": "Gebucht",
+      "mine": "Von mir gebucht",
+      "inactive": "Inaktiv"
+    },
+    "deskState": "{{number}} — {{state}}",
+    "selectDate": "Datum wählen",
+    "selectDesk": "Wähle einen Arbeitsplatz im Grundriss, um seine Buchungen zu sehen und ihn zu buchen.",
+    "deskTitle": "Arbeitsplatz {{number}}",
+    "bookings": "Buchungen",
+    "bookedByMe": "Du",
+    "noBookings": "Niemand hat diesen Arbeitsplatz an diesem Tag gebucht.",
+    "book": "{{slot}} buchen",
+    "cancel": "Stornieren",
+    "fullyBooked": "Dieser Arbeitsplatz ist an diesem Tag ausgebucht.",
+    "inactive": "Inaktiv",
+    "inactiveText": "Dieser Arbeitsplatz kann derzeit nicht gebucht werden, z. B. während einer Wartung.",
+    "noOrganizationsTitle": "Keine Organisationen",
+    "noOrganizationsText": "Arbeitsplätze lassen sich in den Grundrissen deiner Organisationen buchen.",
+    "noFloorPlansTitle": "Keine Grundrisse",
+    "noFloorPlansText": "Diese Organisation hat noch keine Grundrisse; Admins legen sie auf der Seite der Organisation an.",
+    "notifications": {
+      "booked": "Der Arbeitsplatz wurde gebucht.",
+      "cancelled": "Die Buchung wurde storniert."
+    },
+    "errors": {
+      "book": "Der Arbeitsplatz konnte nicht gebucht werden",
+      "cancel": "Die Buchung konnte nicht storniert werden"
+    }
   }
 }
