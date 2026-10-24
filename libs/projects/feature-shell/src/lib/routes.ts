@@ -68,6 +68,13 @@ export const routes = [
               ),
           },
           {
+            path: 'backlog',
+            loadComponent: () =>
+              import('./view-project/project-backlog').then(
+                m => m.ProjectBacklog
+              ),
+          },
+          {
             path: 'boards',
             loadComponent: () =>
               import('./view-project/project-boards').then(

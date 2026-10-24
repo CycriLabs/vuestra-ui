@@ -1,0 +1,232 @@
+import {
+  CdkDrag,
+  CdkDragDrop,
+  CdkDropList,
+  CdkDropListGroup,
+} from '@angular/cdk/drag-drop';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { Icon } from '@eam-js/components/icon';
+import { Tag } from '@eam-js/components/tag';
+import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDatePipe } from '@eam-js/core/l10n';
+import {
+  formatEstimation,
+  IssueCard,
+  IssueCardModel,
+} from '@eam-js/projects/ui';
+import {
+  BacklogMove,
+  BacklogSection,
+  parseLocalDate,
+  rankRelativeTo,
+  ScrumIssue,
+} from './scrum-layout';
+
+/** Key of a section for collapsing it; the backlog has no sprint ID. */
+const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
+
+/**
+ * The sprints and the backlog as collapsible sections of issue cards. Issues
+ * can be reordered and moved between the sections by drag & drop; a drop is
+ * only emitted as `moved`, the consumer updates the sections.
+ */
+@Component({
+  selector: 'backlog-sections',
+  imports: [
+    CdkDrag,
+    CdkDropList,
+    CdkDropListGroup,
+    TranslocoDirective,
+    TranslocoDatePipe,
+    Icon,
+    IssueCard,
+    Tag,
+  ],
+  template: `
+    <div
+      *transloco="let t; prefix: 'projects.secViewBacklog'"
+      cdkDropListGroup
+      class="flex flex-col gap-3"
+    >
+      @for (section of sections(); track trackSection(section)) {
+        @let collapsed = isCollapsed(section);
+        <section
+          class="bg-muted rounded-lg"
+          [attr.aria-label]="section.sprint?.name ?? t('backlog')"
+        >
+          <header class="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-2">
+            <button
+              class="hover:bg-background flex cursor-pointer items-center gap-1 rounded-lg px-1 py-1 text-left text-sm font-medium"
+              type="button"
+              [attr.aria-expanded]="!collapsed"
+              (click)="toggle(section)"
+            >
+              <vx-icon size="s">
+                {{ collapsed ? 'chevron_right' : 'expand_more' }}
+              </vx-icon>
+              {{ section.sprint?.name ?? t('backlog') }}
+            </button>
+
+            @if (section.sprint; as sprint) {
+              @if (sprint.state === 'ACTIVE') {
+                <vx-tag variant="info">{{ t('active') }}</vx-tag>
+              }
+              @if (sprint.startDate && sprint.endDate) {
+                <span class="vx-text-muted-xs">
+                  {{ date(sprint.startDate) | translocoDate: dateFormat }} –
+                  {{ date(sprint.endDate) | translocoDate: dateFormat }}
+                </span>
+              }
+              @if (sprint.goal) {
+                <span class="vx-text-muted-xs truncate">{{ sprint.goal }}</span>
+              }
+            }
+
+            <span
+              class="vx-text-muted-xs ml-auto flex items-center gap-3 tabular-nums"
+            >
+              <span class="flex items-center gap-1" [title]="t('issueCount')">
+                <vx-icon size="xs">assignment</vx-icon>
+                {{ section.issues.length }}
+              </span>
+              <span class="flex items-center gap-1" [title]="t('estimation')">
+                <vx-icon size="xs">schedule</vx-icon>
+                {{ estimation(section) }}
+              </span>
+            </span>
+          </header>
+
+          @if (!collapsed) {
+            <div
+              cdkDropList
+              class="flex min-h-14 flex-col gap-2 px-2 pb-2"
+              role="list"
+              [attr.aria-label]="section.sprint?.name ?? t('backlog')"
+              [cdkDropListData]="section"
+              [cdkDropListDisabled]="disabled()"
+              (cdkDropListDropped)="onDrop($event)"
+            >
+              @for (issue of section.issues; track issue.id) {
+                <div
+                  cdkDrag
+                  role="listitem"
+                  [cdkDragData]="issue"
+                  [class.cursor-grab]="!disabled()"
+                >
+                  <issue-card [issue]="card(issue)" />
+                </div>
+              } @empty {
+                <p
+                  class="vx-text-muted-xs flex min-h-12 items-center justify-center rounded-lg border border-dashed"
+                >
+                  {{ t('noIssues') }}
+                </p>
+              }
+            </div>
+          }
+        </section>
+      }
+    </div>
+  `,
+  styles: `
+    .cdk-drag-placeholder {
+      opacity: 0.4;
+    }
+
+    .cdk-drag-preview {
+      box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.15);
+      cursor: grabbing;
+    }
+
+    .cdk-drag-animating,
+    .cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
+      transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+    }
+  `,
+  host: {
+    class: 'block',
+  },
+})
+export class BacklogSections {
+  readonly sections = input.required<readonly BacklogSection[]>();
+  readonly projectSlug = input.required<string>();
+  /** Display names of the assignees by ID. */
+  readonly assigneeNames = input<ReadonlyMap<string, string>>(new Map());
+  /** Disables drag & drop, e.g. while a move is saved. */
+  readonly disabled = input(false, { transform: booleanAttribute });
+
+  readonly moved = output<BacklogMove>();
+
+  protected readonly dateFormat = { dateStyle: 'medium' } as const;
+
+  private readonly collapsedKeys = signal<ReadonlySet<string>>(new Set());
+
+  protected readonly project = computed(() => ({ slug: this.projectSlug() }));
+
+  protected trackSection(section: BacklogSection): string {
+    return sectionKey(section);
+  }
+
+  protected isCollapsed(section: BacklogSection): boolean {
+    return this.collapsedKeys().has(sectionKey(section));
+  }
+
+  protected toggle(section: BacklogSection) {
+    const key = sectionKey(section);
+    this.collapsedKeys.update(keys => {
+      const next = new Set(keys);
+      if (!next.delete(key)) {
+        next.add(key);
+      }
+      return next;
+    });
+  }
+
+  protected estimation(section: BacklogSection): string {
+    return formatEstimation(section.estimation);
+  }
+
+  protected date(date: string): Date {
+    return parseLocalDate(date);
+  }
+
+  protected card(issue: ScrumIssue): IssueCardModel {
+    const assignee = issue.assignee
+      ? this.assigneeNames().get(issue.assignee)
+      : undefined;
+    return {
+      businessId: issue.businessId,
+      title: issue.title,
+      type: issue.type,
+      priority: issue.priority,
+      estimation: issue.estimation,
+      project: this.project(),
+      assignee: assignee ? { name: assignee } : undefined,
+    };
+  }
+
+  protected onDrop(
+    event: CdkDragDrop<BacklogSection, BacklogSection, ScrumIssue>
+  ) {
+    const { previousContainer, container, previousIndex, currentIndex } = event;
+    if (previousContainer === container && previousIndex === currentIndex) {
+      return;
+    }
+
+    const issue = event.item.data;
+    const others = container.data.issues.filter(other => other.id !== issue.id);
+    this.moved.emit({
+      issue,
+      from: previousContainer.data.id,
+      to: container.data.id,
+      rank: rankRelativeTo(others, currentIndex),
+    });
+  }
+}
