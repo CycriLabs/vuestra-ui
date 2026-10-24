@@ -1,8 +1,10 @@
 import {
   Component,
+  contentChild,
   effect,
   ElementRef,
   inject,
+  input,
   model,
   output,
   untracked,
@@ -11,10 +13,14 @@ import {
 import { FloorEditorCanvas } from './canvas/floor-editor-canvas';
 import { FloorMarker, FloorPlan } from './model/floor-plan.types';
 import { emptyPlan, plansEqual } from './model/floor-plan.utils';
-import { FloorEditorStore } from './state/floor-editor-store';
+import {
+  FloorEditorStore,
+  FloorMarkerDefaults,
+} from './state/floor-editor-store';
 import { FloorEditorContextBar } from './ui/floor-editor-context-bar';
 import { FloorEditorSidePanel } from './ui/floor-editor-side-panel';
 import { FloorEditorToolbar } from './ui/floor-editor-toolbar';
+import { FloorMarkerProperties } from './ui/floor-marker-properties';
 
 /**
  * Elements that take keyboard input themselves. Includes `vx-select`'s
@@ -31,7 +37,10 @@ const TEXT_ENTRY =
  * <vx-floor-editor [(plan)]="plan" />
  * ```
  *
- * The plan is plain JSON data — the editor owns no persistence. Keyboard:
+ * The plan is plain JSON data — the editor owns no persistence. Features
+ * edit their own marker properties (`FloorMarker.data`) in a projected
+ * `ng-template[vxFloorMarkerProperties]`, see {@link FloorMarkerProperties}.
+ * Keyboard:
  * Ctrl+Z/Ctrl+Shift+Z/Ctrl+Y undo/redo, Ctrl+C/V/D copy/paste/duplicate,
  * Delete removes the selection, arrows nudge (Shift = full grid cell),
  * Escape cancels the active gesture, then the selection. Space-drag, middle-
@@ -50,7 +59,9 @@ const TEXT_ENTRY =
     <vx-floor-editor-context-bar />
     <div class="workspace">
       <vx-floor-editor-canvas (markerActivate)="markerActivate.emit($event)" />
-      <vx-floor-editor-side-panel />
+      <vx-floor-editor-side-panel
+        [markerProperties]="markerProperties()?.template ?? null"
+      />
     </div>
   `,
   providers: [FloorEditorStore],
@@ -98,6 +109,15 @@ export class FloorEditor {
   readonly markerActivate = output<FloorMarker>();
 
   /**
+   * Properties of markers created with the marker tool, e.g.
+   * `{ icon: 'chair' }`. Markers keep them as their own values.
+   */
+  readonly markerDefaults = input<FloorMarkerDefaults>({});
+
+  /** Projected `ng-template[vxFloorMarkerProperties]` for the selected marker. */
+  protected readonly markerProperties = contentChild(FloorMarkerProperties);
+
+  /**
    * The plan object last exchanged between model and store. Comparing against
    * it by reference keeps drag ticks free of deep comparisons and stops the
    * normalized copy of an incoming plan from echoing back as a `planChange`.
@@ -105,6 +125,7 @@ export class FloorEditor {
   private synced: FloorPlan | null = null;
 
   constructor() {
+    effect(() => this.store.markerDefaults.set(this.markerDefaults()));
     // Incoming plan (initial value or external replacement) → store.
     effect(() => {
       const incoming = this.plan();

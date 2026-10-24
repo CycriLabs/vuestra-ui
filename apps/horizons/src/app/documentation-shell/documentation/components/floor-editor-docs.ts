@@ -1,10 +1,12 @@
 import { JsonPipe } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
 import { Button } from '@eam-js/components/button';
+import { Checkbox } from '@eam-js/components/checkbox';
 import {
   emptyPlan,
   FloorEditor,
   FloorMarker,
+  FloorMarkerProperties,
   FloorPlan,
   FloorViewer,
   makeFloor,
@@ -96,7 +98,15 @@ function officeFloor() {
 }
 
 @Component({
-  imports: [Button, DemoComponents, FloorEditor, FloorViewer, JsonPipe],
+  imports: [
+    Button,
+    Checkbox,
+    DemoComponents,
+    FloorEditor,
+    FloorMarkerProperties,
+    FloorViewer,
+    JsonPipe,
+  ],
   template: `
     <demo-container>
       <demo-title>Floor Editor Component</demo-title>
@@ -111,6 +121,29 @@ function officeFloor() {
 
       <demo-section id="editor" title="Editor">
         <vx-floor-editor [(plan)]="plan" />
+      </demo-section>
+
+      <demo-section id="marker-properties" title="Marker properties">
+        <p class="mb-3 text-sm">
+          Features edit their own marker data in a projected
+          <code>ng-template[vxFloorMarkerProperties]</code>; its
+          <code>update</code> goes through the editor history, so the changes
+          can be undone. <code>markerDefaults</code> applies to markers added
+          with the marker tool — here, new markers are desks. Select a desk on
+          the <em>Office</em> floor to toggle its booking.
+        </p>
+        <vx-floor-editor [markerDefaults]="deskDefaults" [(plan)]="plan">
+          <ng-template let-marker let-update="update" vxFloorMarkerProperties>
+            <div class="flex items-center gap-2 text-sm">
+              <vx-checkbox
+                id="demo-desk-booked"
+                [checked]="isBooked(marker)"
+                (checkedChange)="update(bookingPatch($event))"
+              />
+              <label for="demo-desk-booked">Booked</label>
+            </div>
+          </ng-template>
+        </vx-floor-editor>
       </demo-section>
 
       <demo-section id="viewer" title="Viewer">
@@ -186,6 +219,12 @@ function officeFloor() {
 export class FloorEditorDocs {
   protected readonly plan = signal<FloorPlan>(demoPlan());
   protected readonly selectedMarker = signal<string | null>(null);
+  protected readonly deskDefaults: Partial<FloorMarker> = {
+    icon: 'chair',
+    size: 28,
+    color: FREE_COLOR,
+    data: { booked: false } satisfies DeskData,
+  };
 
   protected readonly selectedDesk = computed(() => {
     const id = this.selectedMarker();
@@ -198,6 +237,13 @@ export class FloorEditorDocs {
 
   protected isBooked(marker: FloorMarker): boolean {
     return !!(marker.data as DeskData | undefined)?.booked;
+  }
+
+  protected bookingPatch(booked: boolean): Partial<FloorMarker> {
+    return {
+      color: booked ? BOOKED_COLOR : FREE_COLOR,
+      data: { booked } satisfies DeskData,
+    };
   }
 
   /** Plans are immutable: replace the marker instead of mutating it. */

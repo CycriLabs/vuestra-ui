@@ -64,6 +64,9 @@ interface ClipboardData {
   markers: FloorMarker[];
 }
 
+/** Marker properties applied to markers created with the marker tool. */
+export type FloorMarkerDefaults = Partial<Omit<FloorMarker, 'id' | 'x' | 'y'>>;
+
 /**
  * All editor state and every mutation, as signals. Provided per
  * `<vx-floor-editor>` instance so multiple editors stay isolated.
@@ -96,6 +99,8 @@ export class FloorEditorStore {
   readonly marquee = signal<Rect | null>(null);
   readonly freeWalls = signal(false);
   readonly defaultOpeningLength = signal(DEFAULT_OPENING_LENGTH);
+  /** Properties of markers created with the marker tool, e.g. an icon. */
+  readonly markerDefaults = signal<FloorMarkerDefaults>({});
 
   private readonly history = new PlanHistory();
   readonly canUndo = this.history.canUndo;
@@ -355,12 +360,14 @@ export class FloorEditorStore {
     this.finishPlacement({ kind: 'text', id: t.id });
   }
 
+  /** Add a marker; `markerDefaults` apply unless the marker overrides them. */
   addMarker(marker: Partial<FloorMarker> = {}): void {
     const m: FloorMarker = {
       id: uid('marker'),
       x: marker.x ?? this.snap(this.planState().width / 2),
       y: marker.y ?? this.snap(this.planState().height / 2),
-      icon: marker.icon ?? DEFAULT_MARKER_ICON,
+      icon: DEFAULT_MARKER_ICON,
+      ...this.markerDefaults(),
       ...marker,
     };
     this.commitFloor({ markers: [...this.activeFloor().markers, m] });

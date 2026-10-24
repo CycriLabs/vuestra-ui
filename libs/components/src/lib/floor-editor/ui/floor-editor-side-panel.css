@@ -76,3 +76,9 @@
   color: var(--vx-on-muted, #6b7280);
   margin: 0;
 }
+
+.marker-properties {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--vx-border, #e5e7eb);
+}

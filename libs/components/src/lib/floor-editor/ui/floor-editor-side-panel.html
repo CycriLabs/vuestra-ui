@@ -341,7 +341,14 @@
       />
     </vx-form-field>
   </div>
-  } } @else if (selectionCount() > 1) {
+  @if (markerProperties(); as properties) {
+  <div class="marker-properties">
+    <ng-container
+      [ngTemplateOutlet]="properties"
+      [ngTemplateOutletContext]="markerContext()"
+    />
+  </div>
+  } } } @else if (selectionCount() > 1) {
   <p class="hint-text">
     Edit elements one at a time; move, duplicate or delete them together.
   </p>

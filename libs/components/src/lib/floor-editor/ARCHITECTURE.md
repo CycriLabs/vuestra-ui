@@ -22,6 +22,26 @@ generic replacement for easy-floorplan's HA entity items: a positioned icon + la
 with an opaque `data` payload, so features can attach their own meaning (assets,
 sensors, rooms) without this library knowing about it.
 
+### Feature-specific marker properties
+
+```html
+<vx-floor-editor [(plan)]="plan" [markerDefaults]="{ icon: 'chair' }">
+  <ng-template let-marker let-update="update" vxFloorMarkerProperties>
+    <my-desk-form [desk]="marker.data" (changed)="update({ data: $event })" />
+  </ng-template>
+</vx-floor-editor>
+```
+
+A projected `ng-template[vxFloorMarkerProperties]` is rendered in the side panel
+below the built-in fields of the selected marker, with the context
+`{ $implicit: marker, marker, update(patch, live?) }`. `update` goes through
+`store.updateElement`, so feature edits are undoable like any other; `live`
+edits collapse into one undo step per field (bursts). The editor still knows
+nothing about `data` — the template owns its meaning.
+`markerDefaults` (`Partial<FloorMarker>` without id and position) applies to
+markers created with the marker tool, e.g. a desk icon; the marker keeps them
+as its own values.
+
 ### Read-only viewer
 
 ```html
@@ -90,7 +110,9 @@ floor-viewer.ts            <vx-floor-viewer> read-only shell: store in readonly
 └─ ui/
    ├─ floor-editor-toolbar     Tool switch, add menu, undo/redo, floor switcher
    ├─ floor-editor-context-bar Per-tool hints, straighten toggle, opening length, snap
-   └─ floor-editor-side-panel  Property form for the selection + project settings
+   ├─ floor-editor-side-panel  Property form for the selection + project settings
+   └─ floor-marker-properties  ng-template[vxFloorMarkerProperties]: feature fields
+                               for the selected marker, rendered by the side panel
 ```
 
 The store is provided **at the `<vx-floor-editor>` component level**, so multiple
