@@ -92,7 +92,7 @@ const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
               organization: store.organizationId(),
               floorPlan: store.floorPlanId(),
             }"
-            [routerLink]="['..', 'desk-booking']"
+            [routerLink]="['/organizations', 'desk-booking']"
           >
             <vx-icon>event_seat</vx-icon> {{ t('openBooking') }}
           </a>
@@ -102,7 +102,7 @@ const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
           <a
             variant="outline"
             vx-button
-            [routerLink]="['..', store.organizationId()]"
+            [routerLink]="['/organizations', store.organizationId()]"
           >
             <vx-icon>arrow_back</vx-icon> {{ t('back') }}
           </a>

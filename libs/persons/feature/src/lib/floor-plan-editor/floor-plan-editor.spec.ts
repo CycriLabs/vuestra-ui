@@ -152,6 +152,15 @@ describe('FloorPlanEditor', () => {
     expect(button('Discard')!.disabled).toBe(true);
   });
 
+  it('links back to the organization', async () => {
+    await render(OWNED.id, HQ().id);
+
+    const back = Array.from(portal.querySelectorAll('a')).find(link =>
+      link.textContent?.includes('arrow_back')
+    );
+    expect(back?.getAttribute('href')).toBe(`/organizations/${OWNED.id}`);
+  });
+
   it('tracks changes until they are discarded', async () => {
     await render(OWNED.id, HQ().id);
 
@@ -257,6 +266,12 @@ describe('FloorPlanEditor', () => {
     expect(text()).toContain('Read-only floor plan');
     expect(element.querySelector('vx-floor-editor')).toBeNull();
     expect(text()).toContain('Open desk booking');
+    const link = Array.from(element.querySelectorAll('a')).find(candidate =>
+      candidate.textContent?.includes('Open desk booking')
+    );
+    expect(link?.getAttribute('href')).toBe(
+      `/organizations/desk-booking?organization=${EMPLOYED.id}&floorPlan=${HQ().id}`
+    );
   });
 
   it('reports unknown floor plans', async () => {
