@@ -141,6 +141,11 @@
     "inProgress": "In progress",
     "done": "Done"
   },
+  "sprintState": {
+    "planned": "Planned",
+    "active": "Active",
+    "completed": "Completed"
+  },
   "issueType": {
     "feature": "Feature",
     "bug": "Bug",

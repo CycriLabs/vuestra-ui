@@ -15,4 +15,6 @@ export interface CreateIssueDto {
   milestoneId?: string;
   assignee?: string;
   parentId?: string;
+  /** Sprint to plan the issue in; unset for the backlog. */
+  sprintId?: string;
 }

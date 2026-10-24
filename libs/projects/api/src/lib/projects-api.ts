@@ -54,6 +54,8 @@ export interface ProjectDto {
   startDate?: string;
   dueDate?: string;
   workflowId?: string;
+  /** Whether the project is planned in sprints (Scrum). */
+  scrumEnabled: boolean;
   creator: string;
   created: string;
   updated: string;
@@ -68,6 +70,7 @@ export interface UpdateProjectDto {
   startDate?: string;
   dueDate?: string;
   workflowId?: string;
+  scrumEnabled?: boolean;
 }
 
 export class ProjectsApi {

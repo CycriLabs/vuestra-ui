@@ -20,6 +20,8 @@ export class ProjectIssuesApi {
     '{api}/business/command/projects/{projectSlug}/issues/{id}/relationships/create';
   static readonly COMMAND_ISSUE_REMOVE_RELATIONSHIP =
     '{api}/business/command/projects/{projectSlug}/issues/{id}/relationships/remove';
+  static readonly COMMAND_ISSUE_RANK =
+    '{api}/business/command/projects/{projectSlug}/issues/{id}/rank';
   static readonly COMMAND_ISSUE_COMMENTS =
     '{api}/business/command/projects/{projectSlug}/issues/{id}/comments';
 }

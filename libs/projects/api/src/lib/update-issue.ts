@@ -16,4 +16,9 @@ export interface UpdateIssueDto {
   assignee?: string | null;
   parentId?: string | null;
   workflowStateId?: string;
+  /**
+   * Sprint to plan the issue in: unset keeps the sprint, `''` moves the issue
+   * into the backlog.
+   */
+  sprintId?: string;
 }
