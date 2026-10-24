@@ -5,12 +5,11 @@ import { Icon } from '@eam-js/components/icon';
 import { Tag } from '@eam-js/components/tag';
 import { TranslocoDirective, TranslocoPipe } from '@eam-js/core/i18n';
 import {
-  BookingPersonDto,
   DeskAvailabilityDto,
   DeskBookingSlot,
   DeskBookingSlotMapping,
 } from '@eam-js/persons/api';
-import { freeSlots, sortedBookings } from './desk-booking-model';
+import { freeSlots, personName, sortedBookings } from './desk-booking-model';
 
 /**
  * The selected desk on the booking date: its bookings per slot with the
@@ -109,7 +108,5 @@ export class DeskDetails {
     return DeskBookingSlotMapping[slot];
   }
 
-  protected name(person: BookingPersonDto): string {
-    return [person.firstName, person.lastName].filter(Boolean).join(' ');
-  }
+  protected readonly name = personName;
 }

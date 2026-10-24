@@ -1,5 +1,6 @@
 import { FloorMarker, FloorPlan } from '@eam-js/components/floor-editor';
 import {
+  BookingPersonDto,
   DeskAvailabilityBookingDto,
   DeskAvailabilityDto,
   DeskBookingErrorCode,
@@ -70,6 +71,11 @@ export function freeSlots(desk: DeskAvailabilityDto): DeskBookingSlot[] {
   );
 }
 
+/** The full name of a person who booked a desk. */
+export function personName(person: BookingPersonDto): string {
+  return [person.firstName, person.lastName].filter(Boolean).join(' ');
+}
+
 /** The bookings of a desk in slot order: full day, morning, afternoon. */
 export function sortedBookings(
   desk: DeskAvailabilityDto
@@ -130,6 +136,61 @@ function bookingMarker(
         ? { color: PARTLY_BOOKED_BADGE_COLOR, text: '½' }
         : undefined,
   };
+}
+
+/** A desk in the list of the booking page. */
+export interface DeskListEntry {
+  desk: DeskAvailabilityDto;
+  description: string | null;
+  state: DeskState;
+  /** The bookings in slot order. */
+  bookings: DeskAvailabilityBookingDto[];
+}
+
+/** The desks of a floor in the list of the booking page. */
+export interface DeskListFloor {
+  id: string;
+  name: string;
+  desks: DeskListEntry[];
+}
+
+/** Whether a desk can still be booked for (part of) the slot. */
+export function isAvailable(state: DeskState): boolean {
+  return state === 'free' || state === 'partly';
+}
+
+/**
+ * The desks of the plan per floor in the order of the floors, sorted by
+ * number (`A-2` before `A-10`), with their state for the slot. Floors
+ * without desks are left out.
+ */
+export function deskList(
+  layout: FloorPlan,
+  availability: FloorPlanAvailabilityDto | undefined,
+  slot: DeskBookingSlot,
+  descriptions: ReadonlyMap<string, string | null | undefined> = new Map()
+): DeskListFloor[] {
+  const desks = new Map(
+    (availability?.desks ?? []).map(desk => [desk.markerId, desk])
+  );
+  return layout.floors
+    .map(floor => ({
+      id: floor.id,
+      name: floor.name,
+      desks: floor.markers
+        .map(marker => desks.get(marker.id))
+        .filter(desk => desk !== undefined)
+        .sort((a, b) =>
+          a.number.localeCompare(b.number, undefined, { numeric: true })
+        )
+        .map(desk => ({
+          desk,
+          description: descriptions.get(desk.deskId) ?? null,
+          state: deskState(desk, slot),
+          bookings: sortedBookings(desk),
+        })),
+    }))
+    .filter(floor => floor.desks.length);
 }
 
 /** Booking rules of the backend with a message of their own. */
