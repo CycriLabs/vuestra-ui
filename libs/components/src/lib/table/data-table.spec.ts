@@ -78,6 +78,21 @@ class ExpandableHostComponent {
   readonly rowId = (row: Row) => row.id;
 }
 
+@Component({
+  selector: 'vx-aligned-host',
+  imports: [DataTable],
+  template: `<vx-data-table [columns]="columns" [data]="data" />`,
+})
+class AlignedHostComponent {
+  readonly columns: TableColumn<Row>[] = [
+    { id: 'name', header: 'Name' },
+    { id: 'id', header: 'Id', align: 'center' },
+    { id: 'amount', header: 'Amount', align: 'end', sortable: true },
+  ];
+
+  readonly data = ROWS;
+}
+
 describe('DataTable', () => {
   let fixture: ComponentFixture<TestHostComponent>;
   let host: TestHostComponent;
@@ -265,5 +280,31 @@ describe('DataTable with row details', () => {
     fixture.detectChanges();
 
     expect(details()).toEqual(['Details of Charlie']);
+  });
+});
+
+describe('DataTable column alignment', () => {
+  it('aligns the headers like their column', () => {
+    TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { en: {} },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        }),
+      ],
+    });
+
+    const fixture = TestBed.createComponent(AlignedHostComponent);
+    fixture.detectChanges();
+
+    const alignments = fixture.debugElement
+      .queryAll(By.css('th[cdk-header-cell]'))
+      .map(cell =>
+        ['text-start', 'text-center', 'text-end'].filter(name =>
+          cell.nativeElement.classList.contains(name)
+        )
+      );
+
+    expect(alignments).toEqual([['text-start'], ['text-center'], ['text-end']]);
   });
 });

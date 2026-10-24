@@ -5,7 +5,8 @@
  */
 /* eslint-disable @angular-eslint/directive-selector */
 import { CdkTableModule } from '@angular/cdk/table';
-import { Directive } from '@angular/core';
+import { Directive, input } from '@angular/core';
+import { CellAlign } from './column';
 
 /**
  * Styling layer on top of `@angular/cdk/table`.
@@ -53,12 +54,21 @@ export class Row {}
 
 @Directive({
   selector: 'th[cdk-header-cell]',
+  // The alignment is bound instead of being a static class. A static
+  // `text-start` next to a `text-end` from the consumer would be decided by
+  // the order of the rules in the generated CSS.
   host: {
     class:
-      'bg-card text-on-muted sticky top-0 z-10 border-b px-3 text-start align-middle font-medium whitespace-nowrap',
+      'bg-card text-on-muted sticky top-0 z-10 border-b px-3 align-middle font-medium whitespace-nowrap',
+    '[class.text-start]': "align() === 'start'",
+    '[class.text-center]': "align() === 'center'",
+    '[class.text-end]': "align() === 'end'",
   },
 })
-export class HeaderCell {}
+export class HeaderCell {
+  /** Text alignment of the header, matching the column's cells. */
+  readonly align = input<CellAlign>('start');
+}
 
 @Directive({
   selector: 'td[cdk-cell]',

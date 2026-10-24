@@ -145,8 +145,8 @@ let nextId = 0;
             <th
               *cdkHeaderCellDef
               cdk-header-cell
+              [align]="column.align ?? 'start'"
               [attr.aria-sort]="ariaSort(column)"
-              [class]="align(column)"
               [style.width]="column.width"
             >
               @if (column.sortable) {
