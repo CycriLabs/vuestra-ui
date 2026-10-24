@@ -44,6 +44,11 @@
       "title": "Attachment Deleted",
       "message": "The attachment '{{attachment.displayName}}' was deleted successfully.",
       "errorTitle": "Attachment Not Deleted"
+    },
+    "deleteSprint": {
+      "title": "Delete Sprint",
+      "message": "Are you sure you want to delete the sprint '{{sprint.name}}'? Its issues are moved into the backlog.",
+      "errorTitle": "Sprint Not Deleted"
     }
   },
   "attachmentErrors": {
@@ -207,7 +212,10 @@
     "state-name": "State name",
     "state-category": "State category",
     "backlog": "Backlog",
-    "sprint": "Sprint"
+    "sprint": "Sprint",
+    "scrum": "Scrum",
+    "scrumOn": "Planned in sprints",
+    "scrumOff": "Off"
   },
   "secViewBoards": {
     "board": "Board",
@@ -224,7 +232,13 @@
     "issueCount": "Issues",
     "estimation": "Estimation",
     "noIssues": "No issues, drag issues here to plan them.",
-    "sampleData": "The backlog shows sample data until it is attached to the API."
+    "scrumDisabled": "Scrum is not enabled for the project. Enable it in the project details to plan work in sprints.",
+    "createSprint": "Create sprint",
+    "start": "Start",
+    "complete": "Complete",
+    "otherSprintActive": "Complete the active sprint first.",
+    "editSprint": "Edit {{ sprint }}",
+    "deleteSprint": "Delete {{ sprint }}"
   },
   "secViewSprint": {
     "done": "Done",
@@ -237,7 +251,9 @@
     "types": "Types",
     "allTypes": "All types",
     "noActiveSprint": "There is no active sprint. Start a sprint in the backlog.",
-    "sampleData": "The sprint board shows sample data until it is attached to the API."
+    "scrumDisabled": "Scrum is not enabled for the project. Enable it in the project details to plan work in sprints.",
+    "noWorkflow": "Assign a workflow to the project to use the sprint board.",
+    "complete": "Complete sprint"
   },
   "secViewMilestones": {
     "addMilestone": "Add Milestone",

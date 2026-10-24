@@ -8,6 +8,7 @@ import { CardImports } from '@eam-js/components/card';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
+import { Switch } from '@eam-js/components/switch';
 import { injectMutation } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { PersonDto } from '@eam-js/persons/api';
@@ -31,6 +32,7 @@ import { ViewProjectStore } from './view-project-store';
     CardImports,
     DateTimeDisplayComponent,
     SkeletonDirective,
+    Switch,
     PersonAvatarLazy,
     PersonPicker,
     ProjectStatusTag,
@@ -67,6 +69,17 @@ import { ViewProjectStore } from './view-project-store';
               </vx-attribute>
               <vx-attribute [key]="t('status')">
                 <project-status-tag [state]="project.state" />
+              </vx-attribute>
+              <vx-attribute [key]="t('scrum')">
+                <vx-switch
+                  showLabels
+                  [ariaLabel]="t('scrum')"
+                  [checked]="project.scrumEnabled"
+                  [disabled]="updateProjectMutation.isPending()"
+                  [offLabel]="t('scrumOff')"
+                  [onLabel]="t('scrumOn')"
+                  (checkedChange)="onScrumChange(project.slug, $event)"
+                />
               </vx-attribute>
             </vx-attribute-list>
 
@@ -157,6 +170,14 @@ export class ProjectDetails {
     this.updateProjectMutation.mutate({
       projectSlug,
       payload: { manager: person?.id },
+    });
+  }
+
+  /** Plans the project in sprints (Scrum), which shows the Scrum views. */
+  onScrumChange(projectSlug: string, scrumEnabled: boolean) {
+    this.updateProjectMutation.mutate({
+      projectSlug,
+      payload: { scrumEnabled },
     });
   }
 

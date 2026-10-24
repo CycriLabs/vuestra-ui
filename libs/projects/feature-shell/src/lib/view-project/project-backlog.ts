@@ -1,55 +1,79 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { NotificationBox } from '@eam-js/components/notification';
+import { Component, computed, inject } from '@angular/core';
+import { Button } from '@eam-js/components/button';
+import { Icon } from '@eam-js/components/icon';
+import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
+import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { BacklogSections } from './backlog-sections';
-import {
-  MOCK_SCRUM_ASSIGNEES,
-  MOCK_SCRUM_ISSUES,
-  MOCK_SPRINTS,
-} from './scrum-mock';
-import { applyBacklogMove, BacklogMove, backlogSections } from './scrum-layout';
-import { ViewProjectStore } from './view-project-store';
+import { ProjectScrumStore } from './project-scrum-store';
+import { ProjectSprintActions } from './project-sprint-actions';
+import { backlogSections } from './scrum-layout';
 
 /**
  * Backlog of a Scrum project: the active and planned sprints above the
- * backlog. Issues are reordered and planned by drag & drop. Shows mock data
- * until the view is attached to the API.
+ * backlog. Issues are ranked and planned by drag & drop, and sprints are
+ * created, started and completed from here.
  */
 @Component({
   selector: 'project-backlog',
-  imports: [TranslocoDirective, BacklogSections, NotificationBox],
+  imports: [
+    TranslocoDirective,
+    ApiErrorBox,
+    BacklogSections,
+    Button,
+    Icon,
+    NotificationBox,
+    SkeletonDirective,
+  ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewBacklog'">
-      <vx-notification-box class="mb-2" type="info">
-        {{ t('sampleData') }}
-      </vx-notification-box>
+      @if (projectQuery.isError()) {
+        <vx-api-error-box [query]="projectQuery" />
+      } @else if (projectQuery.isLoading()) {
+        <div *vxSkeleton="true; height: '300px'"></div>
+      } @else if (!store.scrumEnabled()) {
+        <vx-notification-box type="info">
+          {{ t('scrumDisabled') }}
+        </vx-notification-box>
+      } @else if (store.failedQuery(); as query) {
+        <vx-api-error-box [query]="query" />
+      } @else if (store.loading()) {
+        <div *vxSkeleton="true; height: '300px'"></div>
+      } @else {
+        <div class="mb-2 flex items-center justify-end gap-2">
+          <button
+            variant="outline"
+            vx-button
+            (click)="actions.openSprintDialog()"
+          >
+            <vx-icon>add</vx-icon> {{ t('createSprint') }}
+          </button>
+        </div>
 
-      <backlog-sections
-        [assigneeNames]="assigneeNames"
-        [projectSlug]="projectSlug()"
-        [sections]="sections()"
-        (moved)="onMoved($event)"
-      />
+        <backlog-sections
+          actions
+          [assigneeNames]="store.assigneeNames()"
+          [canStart]="!store.activeSprint()"
+          [disabled]="store.moving()"
+          [projectSlug]="store.projectSlug()"
+          [sections]="sections()"
+          (completeSprint)="actions.openCompleteDialog($event)"
+          (deleteSprint)="actions.deleteSprint($event)"
+          (editSprint)="actions.openSprintDialog($event)"
+          (moved)="store.moveIssue($event)"
+          (startSprint)="actions.openStartDialog($event)"
+        />
+      }
     </ng-container>
   `,
+  providers: [ProjectScrumStore, ProjectSprintActions],
 })
 export class ProjectBacklog {
-  private readonly projectQuery = inject(ViewProjectStore).projectQuery;
-
-  protected readonly projectSlug = computed(
-    () => this.projectQuery.data()?.slug ?? ''
-  );
-  protected readonly assigneeNames = new Map(
-    Object.entries(MOCK_SCRUM_ASSIGNEES)
-  );
-
-  private readonly issues = signal(MOCK_SCRUM_ISSUES);
+  protected readonly store = inject(ProjectScrumStore);
+  protected readonly actions = inject(ProjectSprintActions);
+  protected readonly projectQuery = this.store.projectQuery;
 
   protected readonly sections = computed(() =>
-    backlogSections(MOCK_SPRINTS, this.issues())
+    backlogSections(this.store.sprints(), this.store.issues())
   );
-
-  protected onMoved(move: BacklogMove) {
-    this.issues.update(issues => applyBacklogMove(issues, move));
-  }
 }

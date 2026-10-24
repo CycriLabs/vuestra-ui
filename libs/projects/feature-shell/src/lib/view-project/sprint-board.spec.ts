@@ -2,10 +2,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { BoardCell, BoardMove } from '@eam-js/components/board';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { IssueType, SprintDto } from '@eam-js/projects/api';
+import { IssueType, SprintDto, WorkflowDto } from '@eam-js/projects/api';
 import en from '../../i18n/en.json';
 import { ScrumIssue } from './scrum-layout';
-import { MOCK_SCRUM_WORKFLOW } from './scrum-mock';
 import { SprintBoard } from './sprint-board';
 
 const SPRINT: SprintDto = {
@@ -19,6 +18,44 @@ const SPRINT: SprintDto = {
   creator: 'alice',
   created: '2026-10-01T08:00:00Z',
   updated: '2026-10-01T08:00:00Z',
+};
+
+const base = {
+  creator: 'alice',
+  created: '2026-10-01T08:00:00Z',
+  updated: '2026-10-01T08:00:00Z',
+};
+
+const state = (
+  id: string,
+  name: string,
+  position: number,
+  category: WorkflowDto['states'][number]['category']
+) => ({ ...base, id, name, position, category });
+
+const transition = (fromStateId: string, toStateId: string) => ({
+  ...base,
+  name: `${fromStateId} → ${toStateId}`,
+  fromStateId,
+  toStateId,
+});
+
+const WORKFLOW: WorkflowDto = {
+  ...base,
+  id: 'wf-1',
+  name: 'Development',
+  standard: false,
+  states: [
+    state('done', 'Done', 3, 'DONE'),
+    state('todo', 'To Do', 0, 'TODO'),
+    state('in-progress', 'In Progress', 1, 'IN_PROGRESS'),
+    state('review', 'Review', 2, 'IN_PROGRESS'),
+  ],
+  transitions: [
+    transition('todo', 'in-progress'),
+    transition('in-progress', 'review'),
+    transition('review', 'done'),
+  ],
 };
 
 const issue = (
@@ -79,7 +116,7 @@ describe('SprintBoard', () => {
 
     fixture = TestBed.createComponent(SprintBoard);
     fixture.componentRef.setInput('sprint', sprint);
-    fixture.componentRef.setInput('workflow', MOCK_SCRUM_WORKFLOW);
+    fixture.componentRef.setInput('workflow', WORKFLOW);
     fixture.componentRef.setInput('issues', ISSUES);
     fixture.componentRef.setInput('projectSlug', 'eam');
     fixture.componentRef.setInput('today', today);

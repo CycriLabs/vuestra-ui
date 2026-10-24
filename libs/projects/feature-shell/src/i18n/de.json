@@ -44,6 +44,11 @@
       "title": "Anhang gelöscht",
       "message": "Der Anhang '{{attachment.displayName}}' wurde erfolgreich gelöscht.",
       "errorTitle": "Anhang nicht gelöscht"
+    },
+    "deleteSprint": {
+      "title": "Sprint löschen",
+      "message": "Möchten Sie den Sprint '{{sprint.name}}' wirklich löschen? Seine Aufgaben werden ins Backlog verschoben.",
+      "errorTitle": "Sprint nicht gelöscht"
     }
   },
   "attachmentErrors": {
@@ -207,7 +212,10 @@
     "state-name": "Name des Status",
     "state-category": "Kategorie des Status",
     "backlog": "Backlog",
-    "sprint": "Sprint"
+    "sprint": "Sprint",
+    "scrum": "Scrum",
+    "scrumOn": "In Sprints geplant",
+    "scrumOff": "Aus"
   },
   "secViewBoards": {
     "board": "Board",
@@ -224,7 +232,13 @@
     "issueCount": "Aufgaben",
     "estimation": "Schätzung",
     "noIssues": "Keine Aufgaben, ziehen Sie Aufgaben hierher, um sie einzuplanen.",
-    "sampleData": "Das Backlog zeigt Beispieldaten, bis es an die API angebunden ist."
+    "scrumDisabled": "Scrum ist für das Projekt nicht aktiviert. Aktivieren Sie es in den Projektdetails, um Arbeit in Sprints zu planen.",
+    "createSprint": "Sprint erstellen",
+    "start": "Starten",
+    "complete": "Abschließen",
+    "otherSprintActive": "Schließen Sie zuerst den aktiven Sprint ab.",
+    "editSprint": "{{ sprint }} bearbeiten",
+    "deleteSprint": "{{ sprint }} löschen"
   },
   "secViewSprint": {
     "done": "Erledigt",
@@ -237,7 +251,9 @@
     "types": "Typen",
     "allTypes": "Alle Typen",
     "noActiveSprint": "Es gibt keinen aktiven Sprint. Starten Sie einen Sprint im Backlog.",
-    "sampleData": "Das Sprint-Board zeigt Beispieldaten, bis es an die API angebunden ist."
+    "scrumDisabled": "Scrum ist für das Projekt nicht aktiviert. Aktivieren Sie es in den Projektdetails, um Arbeit in Sprints zu planen.",
+    "noWorkflow": "Weisen Sie dem Projekt einen Workflow zu, um das Sprint-Board zu nutzen.",
+    "complete": "Sprint abschließen"
   },
   "secViewMilestones": {
     "addMilestone": "Meilenstein hinzufügen",
