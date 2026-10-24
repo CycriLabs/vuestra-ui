@@ -31,6 +31,7 @@ import {
   OrganizationsRepository,
 } from '@eam-js/persons/data-access';
 import { lastValueFrom } from 'rxjs';
+import { floorPlanImageResolver } from '../floor-plans/floor-plan-images';
 import {
   bookingErrorMessage,
   clampDate,
@@ -105,6 +106,12 @@ export class DeskBookingStore {
   });
   private readonly floorPlanId = computed(
     () => this.floorPlanSummary()?.id ?? ''
+  );
+  /** Resolves the stored background images of the floor plan. */
+  readonly resolveImage = floorPlanImageResolver(
+    this.floorPlansService,
+    this.organizationId,
+    this.floorPlanId
   );
 
   readonly floorPlanQuery = injectQuery(() => {

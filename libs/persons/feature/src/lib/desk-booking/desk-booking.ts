@@ -206,6 +206,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
             >
               <vx-floor-viewer
                 class="min-h-[32rem]"
+                [imageResolver]="store.resolveImage"
                 [plan]="plan()"
                 [(selectedMarker)]="selectedMarker"
               />
