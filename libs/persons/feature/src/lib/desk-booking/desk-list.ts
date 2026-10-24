@@ -1,0 +1,150 @@
+import { Component, computed, input, model, signal } from '@angular/core';
+import { CardImports } from '@eam-js/components/card';
+import { Switch } from '@eam-js/components/switch';
+import { TranslocoDirective, TranslocoPipe } from '@eam-js/core/i18n';
+import { DeskBookingSlot, DeskBookingSlotMapping } from '@eam-js/persons/api';
+import { DeskListFloor, isAvailable, personName } from './desk-booking-model';
+import { DeskStateIcon } from './desk-state-icon';
+
+/**
+ * All desks of the floor plan per floor with their state and who booked them
+ * on the booking date. Selecting a desk selects it on the plan as well, and
+ * the other way round.
+ */
+@Component({
+  selector: 'desk-booking-list',
+  imports: [
+    CardImports,
+    DeskStateIcon,
+    Switch,
+    TranslocoDirective,
+    TranslocoPipe,
+  ],
+  template: `
+    <vx-card
+      *transloco="let t; prefix: 'persons.deskBooking'"
+      class="gap-3 py-4"
+      role="region"
+      [attr.aria-label]="t('deskList.title')"
+    >
+      <vx-card-header class="gap-1 px-4">
+        <vx-card-title>{{ t('deskList.title') }}</vx-card-title>
+        <vx-card-subtitle>
+          {{
+            t('deskList.summary', {
+              available: availableCount(),
+              total: totalCount(),
+            })
+          }}
+        </vx-card-subtitle>
+      </vx-card-header>
+      <vx-card-content class="flex flex-col gap-3 px-4">
+        <label
+          class="vx-text-sm flex items-center gap-2"
+          for="desk-list-only-available"
+        >
+          <vx-switch
+            id="desk-list-only-available"
+            [(checked)]="onlyAvailable"
+          />
+          {{ t('deskList.onlyAvailable') }}
+        </label>
+
+        <div class="flex max-h-[28rem] flex-col gap-3 overflow-y-auto">
+          @for (floor of shownFloors(); track floor.id) {
+            <section class="flex flex-col gap-1" [attr.aria-label]="floor.name">
+              @if (floors().length > 1) {
+                <h3 class="vx-text-muted-sm font-medium">{{ floor.name }}</h3>
+              }
+              <ul class="flex flex-col gap-1">
+                @for (entry of floor.desks; track entry.desk.deskId) {
+                  <li>
+                    <button
+                      class="hover:bg-muted aria-pressed:bg-primary-subtle flex w-full cursor-pointer gap-2 rounded-md px-2 py-1.5 text-start disabled:cursor-default disabled:opacity-60"
+                      type="button"
+                      [attr.aria-pressed]="
+                        entry.desk.markerId === selectedMarker()
+                      "
+                      [disabled]="entry.state === 'inactive'"
+                      (click)="selectedMarker.set(entry.desk.markerId)"
+                    >
+                      <desk-state-icon class="mt-1" [state]="entry.state" />
+                      <span class="flex min-w-0 grow flex-col">
+                        <span class="flex items-baseline justify-between gap-2">
+                          <span class="font-medium">{{
+                            entry.desk.number
+                          }}</span>
+                          <span class="vx-text-muted-sm shrink-0">
+                            {{ t('states.' + entry.state) }}
+                          </span>
+                        </span>
+                        @if (entry.description) {
+                          <span class="vx-text-muted-sm truncate">
+                            {{ entry.description }}
+                          </span>
+                        }
+                        @for (booking of entry.bookings; track booking.id) {
+                          <span class="vx-text-sm">
+                            {{ slotLabel(booking.slot) | transloco }} ·
+                            {{
+                              booking.mine
+                                ? t('bookedByMe')
+                                : name(booking.person)
+                            }}
+                          </span>
+                        }
+                      </span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            </section>
+          } @empty {
+            <p class="vx-text-muted-sm">
+              {{
+                onlyAvailable()
+                  ? t('deskList.noneAvailable')
+                  : t('deskList.empty')
+              }}
+            </p>
+          }
+        </div>
+      </vx-card-content>
+    </vx-card>
+  `,
+})
+export class DeskList {
+  readonly floors = input.required<DeskListFloor[]>();
+  /** Id of the marker of the selected desk; shared with the plan. */
+  readonly selectedMarker = model<string | null>(null);
+
+  /** Whether only desks that can still be booked for the slot are shown. */
+  protected readonly onlyAvailable = signal(false);
+
+  protected readonly shownFloors = computed(() =>
+    this.onlyAvailable()
+      ? this.floors()
+          .map(floor => ({
+            ...floor,
+            desks: floor.desks.filter(entry => isAvailable(entry.state)),
+          }))
+          .filter(floor => floor.desks.length)
+      : this.floors()
+  );
+  protected readonly totalCount = computed(() =>
+    this.floors().reduce((count, floor) => count + floor.desks.length, 0)
+  );
+  protected readonly availableCount = computed(() =>
+    this.floors().reduce(
+      (count, floor) =>
+        count + floor.desks.filter(entry => isAvailable(entry.state)).length,
+      0
+    )
+  );
+
+  protected readonly name = personName;
+
+  protected slotLabel(slot: DeskBookingSlot): string {
+    return DeskBookingSlotMapping[slot];
+  }
+}

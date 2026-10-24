@@ -242,7 +242,14 @@
     },
     "deskState": "{{number}} — {{state}}",
     "selectDate": "Select a date",
-    "selectDesk": "Select a desk on the plan to see its bookings and book it.",
+    "selectDesk": "Select a desk on the plan or in the list to see its bookings and book it.",
+    "deskList": {
+      "title": "Desks",
+      "summary": "{{available}} of {{total}} available",
+      "onlyAvailable": "Only available desks",
+      "empty": "This floor plan has no desks yet.",
+      "noneAvailable": "No desk is available for this time."
+    },
     "deskTitle": "Desk {{number}}",
     "bookings": "Bookings",
     "bookedByMe": "You",

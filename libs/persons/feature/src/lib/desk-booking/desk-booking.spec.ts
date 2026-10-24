@@ -230,6 +230,76 @@ describe('DeskBooking', () => {
     expect(button('Book Full day')).toBeUndefined();
   });
 
+  describe('desk list', () => {
+    const list = () => element.querySelector<HTMLElement>('desk-booking-list')!;
+    const entry = (number: string) =>
+      Array.from(list().querySelectorAll('button')).find(
+        candidate =>
+          candidate.querySelector('.font-medium')?.textContent?.trim() ===
+          number
+      );
+    const listed = () =>
+      Array.from(list().querySelectorAll('li .font-medium')).map(number =>
+        number.textContent?.trim()
+      );
+
+    it('lists the desks per floor with their state and bookings', async () => {
+      await render();
+
+      expect(list().textContent).toContain('9 of 12 available');
+      expect(
+        Array.from(list().querySelectorAll('section')).map(section =>
+          section.getAttribute('aria-label')
+        )
+      ).toEqual(['2nd floor', '3rd floor']);
+      expect(entry('A-1')!.textContent).toContain('Window seat');
+      expect(entry('A-2')!.textContent).toContain('Partly booked');
+      expect(entry('A-2')!.textContent).toContain('Morning · Bob Doe');
+      expect(entry('A-4')!.textContent).toContain('Afternoon · You');
+      expect(entry('B-4')!.disabled).toBe(true);
+    });
+
+    it('selects a desk on the plan and the other way round', async () => {
+      await render();
+
+      entry('A-2')!.click();
+      await fixture.whenStable();
+
+      expect(text()).toContain('Desk A-2');
+      expect(marker('A-2')!.classList).toContain('selected');
+      expect(entry('A-2')!.getAttribute('aria-pressed')).toBe('true');
+
+      await select('A-1');
+
+      expect(entry('A-1')!.getAttribute('aria-pressed')).toBe('true');
+      expect(entry('A-2')!.getAttribute('aria-pressed')).toBe('false');
+    });
+
+    it('switches to the floor of a desk selected in the list', async () => {
+      await render();
+
+      entry('C-1')!.click();
+      await fixture.whenStable();
+
+      expect(text()).toContain('Desk C-1');
+      expect(button('3rd floor')!.getAttribute('aria-pressed')).toBe('true');
+      expect(marker('C-1')!.classList).toContain('selected');
+    });
+
+    it('shows only the available desks on request', async () => {
+      await render();
+
+      list().querySelector<HTMLElement>('[role="switch"]')!.click();
+      await fixture.whenStable();
+
+      expect(listed()).not.toContain('A-3');
+      expect(listed()).not.toContain('A-4');
+      expect(listed()).not.toContain('B-4');
+      expect(listed()).toContain('A-2');
+      expect(listed()).toHaveLength(9);
+    });
+  });
+
   it('books a free desk and refreshes the plan', async () => {
     await render({ slot: 'MORNING' });
     await select('A-1');

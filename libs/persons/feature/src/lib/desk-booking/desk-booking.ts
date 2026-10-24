@@ -17,13 +17,14 @@ import { addDays, parseISO } from 'date-fns';
 import {
   bookingPlan,
   DESK_BOOKING_SLOTS,
-  DESK_STATE_COLORS,
+  deskList,
   DeskState,
   isoDate,
-  PARTLY_BOOKED_BADGE_COLOR,
 } from './desk-booking-model';
 import { DeskBookingStore } from './desk-booking-store';
 import { DeskDetails } from './desk-details';
+import { DeskList } from './desk-list';
+import { DeskStateIcon } from './desk-state-icon';
 import { MyDeskBookings } from './my-desk-bookings';
 
 const I18N = 'persons.deskBooking';
@@ -43,6 +44,8 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
     ApiErrorBox,
     Button,
     DeskDetails,
+    DeskList,
+    DeskStateIcon,
     EmptyState,
     FloorViewer,
     FormFieldImports,
@@ -183,19 +186,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
             >
               @for (state of legend; track state) {
                 <li class="flex items-center gap-1.5">
-                  <span
-                    aria-hidden="true"
-                    class="relative inline-block size-3 rounded-full border-2"
-                    [class.border-dashed]="state === 'inactive'"
-                    [style.border-color]="colors[state]"
-                  >
-                    @if (state === 'partly') {
-                      <span
-                        class="absolute -top-1.5 -right-1.5 size-2 rounded-full"
-                        [style.background]="partlyColor"
-                      ></span>
-                    }
-                  </span>
+                  <desk-state-icon [state]="state" />
                   {{ t('states.' + state) }}
                 </li>
               }
@@ -223,6 +214,10 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                 } @else {
                   <p class="vx-text-muted-sm">{{ t('selectDesk') }}</p>
                 }
+                <desk-booking-list
+                  [floors]="desks()"
+                  [(selectedMarker)]="selectedMarker"
+                />
               </div>
             </div>
           }
@@ -239,8 +234,6 @@ export class DeskBooking {
   protected readonly store = inject(DeskBookingStore);
 
   protected readonly legend = LEGEND;
-  protected readonly colors = DESK_STATE_COLORS;
-  protected readonly partlyColor = PARTLY_BOOKED_BADGE_COLOR;
 
   protected readonly organizationOptions = computed(() =>
     this.store.organizations().map(organization => ({
@@ -283,6 +276,21 @@ export class DeskBooking {
           number,
           state: this.transloco.translate(`${I18N}.states.${state}`),
         })
+    )
+  );
+
+  /** The desks per floor for the list next to the plan. */
+  protected readonly desks = computed(() =>
+    deskList(
+      this.store.layout(),
+      this.store.availability(),
+      this.store.slot(),
+      new Map(
+        (this.store.floorPlanQuery.data()?.desks ?? []).map(desk => [
+          desk.id,
+          desk.description,
+        ])
+      )
     )
   );
 

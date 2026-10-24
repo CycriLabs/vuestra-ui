@@ -242,7 +242,14 @@
     },
     "deskState": "{{number}} — {{state}}",
     "selectDate": "Datum wählen",
-    "selectDesk": "Wähle einen Arbeitsplatz im Grundriss, um seine Buchungen zu sehen und ihn zu buchen.",
+    "selectDesk": "Wähle einen Arbeitsplatz im Grundriss oder in der Liste, um seine Buchungen zu sehen und ihn zu buchen.",
+    "deskList": {
+      "title": "Arbeitsplätze",
+      "summary": "{{available}} von {{total}} verfügbar",
+      "onlyAvailable": "Nur verfügbare Arbeitsplätze",
+      "empty": "Dieser Grundriss hat noch keine Arbeitsplätze.",
+      "noneAvailable": "Für diese Zeit ist kein Arbeitsplatz verfügbar."
+    },
     "deskTitle": "Arbeitsplatz {{number}}",
     "bookings": "Buchungen",
     "bookedByMe": "Du",

@@ -6,6 +6,7 @@ import {
   bookingPlan,
   clampDate,
   DESK_STATE_COLORS,
+  deskList,
   deskState,
   freeSlots,
   lastBookableDate,
@@ -103,6 +104,61 @@ describe('desk booking model', () => {
     });
     expect(unsaved).toMatchObject({ disabled: true });
     expect(plant).toMatchObject({ disabled: true });
+  });
+
+  it('lists the desks per floor sorted by number', () => {
+    const layout: FloorPlan = {
+      ...emptyPlan(),
+      floors: [
+        { id: 'f1', name: 'Ground', walls: [], markers: [] },
+        {
+          id: 'f2',
+          name: 'First',
+          walls: [],
+          markers: [
+            { id: 'm10', x: 0, y: 0 },
+            { id: 'm2', x: 0, y: 0 },
+            { id: 'plant', x: 0, y: 0, icon: 'eco' },
+          ],
+        },
+      ],
+    };
+    const a10 = { ...desk([]), deskId: 'd10', markerId: 'm10', number: 'A-10' };
+    const a2 = {
+      ...desk([
+        ['AFTERNOON', false],
+        ['MORNING', false],
+      ]),
+      deskId: 'd2',
+      markerId: 'm2',
+      number: 'A-2',
+    };
+
+    const floors = deskList(
+      layout,
+      { date: today(), bookingWindowDays: 14, desks: [a10, a2] },
+      'MORNING',
+      new Map([['d2', 'Window seat']])
+    );
+
+    expect(floors).toHaveLength(1);
+    expect(floors[0]).toMatchObject({ id: 'f2', name: 'First' });
+    expect(floors[0].desks.map(entry => entry.desk.number)).toEqual([
+      'A-2',
+      'A-10',
+    ]);
+    expect(floors[0].desks[0]).toMatchObject({
+      description: 'Window seat',
+      state: 'booked',
+    });
+    expect(floors[0].desks[0].bookings.map(booking => booking.slot)).toEqual([
+      'MORNING',
+      'AFTERNOON',
+    ]);
+    expect(floors[0].desks[1]).toMatchObject({
+      description: null,
+      state: 'free',
+    });
   });
 
   it('keeps dates within the booking window', () => {
