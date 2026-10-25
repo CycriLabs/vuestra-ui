@@ -55,7 +55,7 @@ import { DemoComponents } from '../../../../components/demo-components';
                       Forgot your password?
                     </a>
                   </div>
-                  <input id="password" type="password" />
+                  <input id="password" type="password" vxInput />
                 </div>
               </div>
             </form>
