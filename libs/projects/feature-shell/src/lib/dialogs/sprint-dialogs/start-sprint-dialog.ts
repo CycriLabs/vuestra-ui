@@ -13,7 +13,7 @@ import {
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { Textarea } from '@eam-js/components/textarea';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
@@ -52,7 +52,7 @@ export interface StartSprintDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
-    NotificationBox,
+    ApiErrorBox,
     Textarea,
     TranslocoDirective,
   ],
@@ -68,7 +68,7 @@ export interface StartSprintDialogData {
 
       <div class="flex flex-col gap-4" vx-dialog-content>
         @if (error()) {
-          <vx-notification-box type="error">{{ error() }}</vx-notification-box>
+          <vx-api-error-box [apiError]="error()" />
         }
 
         <p class="vx-text-sm">
@@ -141,7 +141,7 @@ export class StartSprintDialog {
     inject<DialogRef<StartSprintDto | null>>(DialogRef);
   protected readonly data = inject<StartSprintDialogData>(DIALOG_DATA);
 
-  protected readonly error = signal('');
+  protected readonly error = signal<ApiError | null>(null);
   protected readonly estimation = formatEstimation(this.data.issues.estimation);
 
   protected readonly model = signal(
@@ -158,12 +158,12 @@ export class StartSprintDialog {
       submission: {
         action: async f => {
           const start = toStartSprint(f().value());
-          this.error.set('');
+          this.error.set(null);
           try {
             await this.data.start(start);
             this.dialogRef.close(start);
           } catch (err: unknown) {
-            this.error.set((err as ApiError).message);
+            this.error.set(err as ApiError);
           }
         },
         onInvalid: focusFirstInvalidField,

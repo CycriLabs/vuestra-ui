@@ -17,7 +17,7 @@ import {
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { Textarea } from '@eam-js/components/textarea';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -52,7 +52,7 @@ const PREVIEW_DELAY_MS = 400;
     Icon,
     Input,
     LoadingButtonDirective,
-    NotificationBox,
+    ApiErrorBox,
     Textarea,
     TranslocoDirective,
   ],
@@ -68,9 +68,7 @@ const PREVIEW_DELAY_MS = 400;
       <div vx-dialog-content>
         <div class="flex flex-col gap-3">
           @if (error()) {
-            <vx-notification-box type="error">
-              {{ error() }}
-            </vx-notification-box>
+            <vx-api-error-box [apiError]="error()" />
           }
 
           <div class="grid grid-cols-2 gap-x-3 gap-y-2">
@@ -176,7 +174,7 @@ export class ReconcileAccountDialog {
   protected readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
   protected readonly data = inject<ReconcileAccountDialogData>(DIALOG_DATA);
 
-  readonly error = signal('');
+  readonly error = signal<ApiError | null>(null);
 
   protected readonly model = signal({
     date: new Date(),
@@ -207,7 +205,7 @@ export class ReconcileAccountDialog {
             );
             this.dialogRef.close(true);
           } catch (err: unknown) {
-            this.error.set((err as ApiError).message);
+            this.error.set(err as ApiError);
           }
         },
         onInvalid: focusFirstInvalidField,

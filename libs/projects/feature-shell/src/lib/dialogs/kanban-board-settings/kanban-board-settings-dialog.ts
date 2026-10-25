@@ -21,7 +21,7 @@ import {
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { Textarea } from '@eam-js/components/textarea';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
@@ -64,7 +64,7 @@ export interface KanbanBoardSettingsDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
-    NotificationBox,
+    ApiErrorBox,
     Textarea,
     TranslocoDirective,
   ],
@@ -80,7 +80,7 @@ export interface KanbanBoardSettingsDialogData {
 
       <div class="flex flex-col gap-4" vx-dialog-content>
         @if (error()) {
-          <vx-notification-box type="error">{{ error() }}</vx-notification-box>
+          <vx-api-error-box [apiError]="error()" />
         }
 
         <vx-form-field>
@@ -256,7 +256,7 @@ export class KanbanBoardSettingsDialog {
     inject<DialogRef<KanbanBoardSettings | null>>(DialogRef);
   protected readonly data = inject<KanbanBoardSettingsDialogData>(DIALOG_DATA);
 
-  protected readonly error = signal('');
+  protected readonly error = signal<ApiError | null>(null);
 
   protected readonly model = signal(
     toSettingsModel(this.data.states, this.data.board)
@@ -278,12 +278,12 @@ export class KanbanBoardSettingsDialog {
       submission: {
         action: async f => {
           const settings = toSettings(f().value());
-          this.error.set('');
+          this.error.set(null);
           try {
             await this.data.save(settings);
             this.dialogRef.close(settings);
           } catch (err: unknown) {
-            this.error.set((err as ApiError).message);
+            this.error.set(err as ApiError);
           }
         },
         onInvalid: focusFirstInvalidField,

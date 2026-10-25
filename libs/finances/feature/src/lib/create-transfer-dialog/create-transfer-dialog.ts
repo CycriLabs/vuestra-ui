@@ -20,7 +20,7 @@ import {
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { SelectLabelDef, SelectOptionDef } from '@eam-js/components/select';
 import { Textarea } from '@eam-js/components/textarea';
 import { ApiError } from '@eam-js/core/http';
@@ -63,7 +63,7 @@ export interface CreateTransferDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
-    NotificationBox,
+    ApiErrorBox,
     SelectLabelDef,
     SelectOptionDef,
     Textarea,
@@ -80,9 +80,7 @@ export interface CreateTransferDialogData {
       <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <vx-notification-box type="error">
-              {{ error() }}
-            </vx-notification-box>
+            <vx-api-error-box [apiError]="error()" />
           }
 
           <div class="grid grid-cols-[1fr_auto_1fr] items-start gap-x-2">
@@ -242,7 +240,7 @@ export class CreateTransferDialog {
     optional: true,
   });
 
-  readonly error = signal('');
+  readonly error = signal<ApiError | null>(null);
 
   protected readonly accountLoader: DataLoader<AccountDto> = params =>
     this.accountsService.read(params);
@@ -271,7 +269,7 @@ export class CreateTransferDialog {
             );
             this.dialogRef.close(true);
           } catch (err: unknown) {
-            this.error.set((err as ApiError).message);
+            this.error.set(err as ApiError);
           }
         },
         onInvalid: focusFirstInvalidField,

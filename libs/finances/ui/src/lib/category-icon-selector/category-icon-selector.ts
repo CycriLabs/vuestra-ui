@@ -2,6 +2,7 @@ import { Component, output } from '@angular/core';
 import { Icon } from '@eam-js/components/icon';
 
 const ICONS = [
+  'category',
   'attach_money',
   'ambulance',
   'nutrition',

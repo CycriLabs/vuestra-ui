@@ -20,7 +20,7 @@ import {
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import {
@@ -54,7 +54,7 @@ export interface EditBudgetCategoryDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
-    NotificationBox,
+    ApiErrorBox,
     TranslocoDirective,
     BudgetSuggestions,
   ],
@@ -67,9 +67,7 @@ export interface EditBudgetCategoryDialogData {
       <div vx-dialog-content>
         <div class="flex flex-col gap-4">
           @if (error()) {
-            <vx-notification-box type="error">
-              {{ error() }}
-            </vx-notification-box>
+            <vx-api-error-box [apiError]="error()" />
           }
 
           <vx-form-field>
@@ -122,7 +120,7 @@ export class EditBudgetCategoryDialog {
   protected readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
   protected readonly data = inject<EditBudgetCategoryDialogData>(DIALOG_DATA);
 
-  readonly error = signal('');
+  readonly error = signal<ApiError | null>(null);
 
   protected readonly model = signal({
     budgetedSpending: this.data.category.budgetedSpending,
@@ -147,7 +145,7 @@ export class EditBudgetCategoryDialog {
             );
             this.dialogRef.close(true);
           } catch (err: unknown) {
-            this.error.set((err as ApiError).message);
+            this.error.set(err as ApiError);
           }
         },
         onInvalid: focusFirstInvalidField,
