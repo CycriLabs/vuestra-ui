@@ -58,6 +58,8 @@ export interface ReplaceCategoryDialogData {
 
           <transaction-category-selector
             multiple="false"
+            showUncategorized="false"
+            [excludedIds]="[data.entity.id]"
             [formField]="form.newCategory"
           />
         </div>
