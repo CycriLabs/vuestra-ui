@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { chartRoutes, componentRoutes, generalRoutes } from './routes';
+import { chartRoutes, componentGroups, generalRoutes } from './routes';
 
 @Component({
   selector: 'documentation-sidebar',
@@ -51,12 +51,17 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
 
         Components
       </li>
-      @for (route of componentRoutes; track route.path) {
-        <li class="menu-item block py-1 pl-6 text-sm">
-          <a routerLinkActive="vx-text-primary" [routerLink]="route.path">
-            {{ route.title }}
-          </a>
+      @for (group of componentGroups; track group.id) {
+        <li class="menu-item block py-1 pl-6 text-sm font-semibold">
+          {{ group.title }}
         </li>
+        @for (route of group.routes; track route.path) {
+          <li class="menu-item menu-item-nested block py-1 pl-10 text-sm">
+            <a routerLinkActive="vx-text-primary" [routerLink]="route.path">
+              {{ route.title }}
+            </a>
+          </li>
+        }
       }
     </ul>
 
@@ -124,6 +129,10 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
         background-size: 2px 1px;
         background-repeat: repeat-x;
       }
+
+      .menu-item-nested::after {
+        width: 1.75rem;
+      }
     `,
   ],
   host: {
@@ -132,6 +141,6 @@ import { chartRoutes, componentRoutes, generalRoutes } from './routes';
 })
 export class DocumentationSidebar {
   readonly generalRoutes = generalRoutes;
-  readonly componentRoutes = componentRoutes;
+  readonly componentGroups = componentGroups;
   readonly chartRoutes = chartRoutes;
 }

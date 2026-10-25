@@ -1,401 +1,455 @@
 import { DataRoutes } from '@eam-js/core/common';
 
-export const componentRoutes: DataRoutes = [
+export interface ComponentGroup {
+  readonly id: string;
+  readonly title: string;
+  readonly routes: DataRoutes;
+}
+
+export const componentGroups: ComponentGroup[] = [
   {
-    path: 'audio',
-    loadComponent: () =>
-      import('./documentation/components/audio-docs').then(m => m.AudioDocs),
-    title: 'Audio',
-    data: {
-      description: 'Record audio with markers and play it back.',
-    },
+    id: 'actions',
+    title: 'Actions',
+    routes: [
+      {
+        path: 'button',
+        loadComponent: () =>
+          import('./documentation/components/button-docs').then(
+            m => m.ButtonDocs
+          ),
+        title: 'Button',
+        data: {
+          description: 'Style buttons with various variants and sizes.',
+        },
+      },
+      {
+        path: 'menu',
+        loadComponent: () =>
+          import('./documentation/components/menu-docs').then(m => m.MenuDocs),
+        title: 'Menu',
+        data: {
+          description:
+            'Popup list of actions with submenus, built on Angular Aria.',
+        },
+      },
+    ],
   },
   {
-    path: 'avatar',
-    loadComponent: () =>
-      import('./documentation/components/avatar-docs').then(m => m.AvatarDocs),
-    title: 'Avatar',
-    data: {
-      description:
-        'Display user avatars with customizable size, shape, and color.',
-    },
+    id: 'data-display',
+    title: 'Data Display',
+    routes: [
+      {
+        path: 'avatar',
+        loadComponent: () =>
+          import('./documentation/components/avatar-docs').then(
+            m => m.AvatarDocs
+          ),
+        title: 'Avatar',
+        data: {
+          description:
+            'Display user avatars with customizable size, shape, and color.',
+        },
+      },
+      {
+        path: 'avatar-group',
+        loadComponent: () =>
+          import('./documentation/components/avatar-group-docs').then(
+            m => m.AvatarGroupDocs
+          ),
+        title: 'Avatar Group',
+        data: {
+          description:
+            'Display a collection of avatars in a compact, overlapping group.',
+        },
+      },
+      {
+        path: 'board',
+        loadComponent: () =>
+          import('./documentation/components/board-docs').then(
+            m => m.BoardDocs
+          ),
+        title: 'Board',
+        data: {
+          description:
+            'Move cards between columns and swimlanes by drag & drop, e.g. on a Kanban board.',
+        },
+      },
+      {
+        path: 'chat',
+        loadComponent: () =>
+          import('./documentation/components/chat-docs').then(m => m.ChatDocs),
+        title: 'Chat',
+        data: {
+          description:
+            'Display a conversation of two or more participants, e.g. with an assistant.',
+        },
+      },
+      {
+        path: 'empty-state',
+        loadComponent: () =>
+          import('./documentation/components/empty-state-docs').then(
+            m => m.EmptyStateDocs
+          ),
+        title: 'Empty State',
+        data: {
+          description: 'Display empty states with icon and message.',
+        },
+      },
+      {
+        path: 'icon',
+        loadComponent: () =>
+          import('./documentation/components/icon-docs').then(m => m.IconDocs),
+        title: 'Icon',
+        data: {
+          description: 'Display Material Icons with customizable size.',
+        },
+      },
+      {
+        path: 'pdf-annotator',
+        loadComponent: () =>
+          import('./documentation/components/pdf-annotator-docs').then(
+            m => m.PdfAnnotatorDocs
+          ),
+        title: 'PDF Annotator',
+        data: {
+          description:
+            'View PDFs and annotate them with ink, highlights and notes.',
+        },
+      },
+      {
+        path: 'stat',
+        loadComponent: () =>
+          import('./documentation/components/stat-docs').then(m => m.StatDocs),
+        title: 'Stat',
+        data: {
+          description: 'Display statistics with label and value.',
+        },
+      },
+      {
+        path: 'tag',
+        loadComponent: () =>
+          import('./documentation/components/tag-docs').then(m => m.TagDocs),
+        title: 'Tag',
+        data: {
+          description:
+            'Display tags, categories and statuses as pills that can be clicked or removed.',
+        },
+      },
+    ],
   },
   {
-    path: 'avatar-group',
-    loadComponent: () =>
-      import('./documentation/components/avatar-group-docs').then(
-        m => m.AvatarGroupDocs
-      ),
-    title: 'Avatar Group',
-    data: {
-      description:
-        'Display a collection of avatars in a compact, overlapping group.',
-    },
+    id: 'navigation',
+    title: 'Navigation',
+    routes: [
+      {
+        path: 'paginator',
+        loadComponent: () =>
+          import('./documentation/components/paginator-docs').then(
+            m => m.PaginatorDocs
+          ),
+        title: 'Paginator',
+        data: {
+          description: 'Navigate through paginated content.',
+        },
+      },
+      {
+        path: 'skip-links',
+        loadComponent: () =>
+          import('./documentation/components/skip-links-docs').then(
+            m => m.SkipLinksDocs
+          ),
+        title: 'Skip Links',
+        data: {
+          description: 'Keyboard links to bypass repeated page regions.',
+        },
+      },
+      {
+        path: 'tabs',
+        loadComponent: () =>
+          import('./documentation/components/tabs-docs').then(m => m.TabsDocs),
+        title: 'Tabs',
+        data: {
+          description: 'Create tabbed interfaces for content navigation.',
+        },
+      },
+    ],
   },
   {
-    path: 'board',
-    loadComponent: () =>
-      import('./documentation/components/board-docs').then(m => m.BoardDocs),
-    title: 'Board',
-    data: {
-      description:
-        'Move cards between columns and swimlanes by drag & drop, e.g. on a Kanban board.',
-    },
+    id: 'feedback',
+    title: 'Feedback',
+    routes: [
+      {
+        path: 'confirmation-dialog',
+        loadComponent: () =>
+          import('./documentation/components/confirmation-dialog-docs').then(
+            m => m.ConfirmationDialogDocs
+          ),
+        title: 'Confirmation Dialog',
+        data: {
+          description: 'Display confirmation dialogs to the user.',
+        },
+      },
+      {
+        path: 'notification',
+        loadComponent: () =>
+          import('./documentation/components/notification-docs').then(
+            m => m.NotificationDocs
+          ),
+        title: 'Notification',
+        data: {
+          description: 'Display notifications and alerts to users.',
+        },
+      },
+      {
+        path: 'progress',
+        loadComponent: () =>
+          import('./documentation/components/progress-docs').then(
+            m => m.ProgressDocs
+          ),
+        title: 'Progress',
+        data: {
+          description: 'Display progress with a customizable bar.',
+        },
+      },
+      {
+        path: 'toast',
+        loadComponent: () =>
+          import('./documentation/components/toast-docs').then(
+            m => m.ToastDocs
+          ),
+        title: 'Toast',
+        data: {
+          description: 'Show temporary toast notifications to the user.',
+        },
+      },
+      {
+        path: 'tooltip',
+        loadComponent: () =>
+          import('./documentation/components/tooltip-docs').then(
+            m => m.TooltipDocs
+          ),
+        title: 'Tooltip',
+        data: {
+          description:
+            'Show a short label when hovering or focusing an element.',
+        },
+      },
+    ],
   },
   {
-    path: 'button',
-    loadComponent: () =>
-      import('./documentation/components/button-docs').then(m => m.ButtonDocs),
-    title: 'Button',
-    data: {
-      description: 'Style buttons with various variants and sizes.',
-    },
+    id: 'data-input',
+    title: 'Data Input',
+    routes: [
+      {
+        path: 'audio',
+        loadComponent: () =>
+          import('./documentation/components/audio-docs').then(
+            m => m.AudioDocs
+          ),
+        title: 'Audio',
+        data: {
+          description: 'Record audio with markers and play it back.',
+        },
+      },
+      {
+        path: 'checkbox',
+        loadComponent: () =>
+          import('./documentation/components/checkbox-docs').then(
+            m => m.CheckboxDocs
+          ),
+        title: 'Checkbox',
+        data: {
+          description: 'Styled checkbox component for forms.',
+        },
+      },
+      {
+        path: 'file-upload',
+        loadComponent: () =>
+          import('./documentation/components/file-upload-docs').then(
+            m => m.FileUploadDocs
+          ),
+        title: 'File Upload',
+        data: {
+          description: 'Upload files with drag and drop support.',
+        },
+      },
+      {
+        path: 'floor-editor',
+        loadComponent: () =>
+          import('./documentation/components/floor-editor-docs').then(
+            m => m.FloorEditorDocs
+          ),
+        title: 'Floor Editor',
+        data: {
+          description:
+            'Draw and edit 2D floor plans with walls, openings, furniture and markers.',
+        },
+      },
+      {
+        path: 'form-field',
+        loadComponent: () =>
+          import('./documentation/components/form-field-docs').then(
+            m => m.FormFieldDocs
+          ),
+        title: 'Form Field',
+        data: {
+          description: 'Wrapper for form inputs with labels and validation.',
+        },
+      },
+      {
+        path: 'infinite-canvas',
+        loadComponent: () =>
+          import('./documentation/components/infinite-canvas-docs').then(
+            m => m.InfiniteCanvasDocs
+          ),
+        title: 'Infinite Canvas',
+        data: {
+          description: 'Whiteboard with cards, images, links and handwriting.',
+        },
+      },
+      {
+        path: 'ink',
+        loadComponent: () =>
+          import('./documentation/components/ink-docs').then(m => m.InkDocs),
+        title: 'Ink',
+        data: {
+          description:
+            'Handwriting layer and toolbar for pens, highlighter and eraser.',
+        },
+      },
+      {
+        path: 'input',
+        loadComponent: () =>
+          import('./documentation/components/input-docs').then(
+            m => m.InputDocs
+          ),
+        title: 'Input',
+        data: {
+          description: 'Styled text input component for forms.',
+        },
+      },
+      {
+        path: 'interactive-datepicker',
+        loadComponent: () =>
+          import('./documentation/components/interactive-datepicker-docs').then(
+            m => m.InteractiveDatepickerDocs
+          ),
+        title: 'Interactive Datepicker',
+        data: {
+          description: 'Select dates with an interactive calendar picker.',
+        },
+      },
+      {
+        path: 'radio-group',
+        loadComponent: () =>
+          import('./documentation/components/radio-group-docs').then(
+            m => m.RadioGroupDocs
+          ),
+        title: 'Radio Group',
+        data: {
+          description: 'Group of radio buttons for single selection.',
+        },
+      },
+      {
+        path: 'select',
+        loadComponent: () =>
+          import('./documentation/components/select-docs').then(
+            m => m.SelectDocs
+          ),
+        title: 'Select',
+        data: {
+          description:
+            'Searchable single and multi select built on Angular Aria.',
+        },
+      },
+      {
+        path: 'switch',
+        loadComponent: () =>
+          import('./documentation/components/switch-docs').then(
+            m => m.SwitchDocs
+          ),
+        title: 'Switch',
+        data: {
+          description: 'Toggle switch for boolean inputs.',
+        },
+      },
+      {
+        path: 'textarea',
+        loadComponent: () =>
+          import('./documentation/components/textarea-docs').then(
+            m => m.TextareaDocs
+          ),
+        title: 'Textarea',
+        data: {
+          description: 'Multi-line text input component.',
+        },
+      },
+    ],
   },
   {
-    path: 'card',
-    loadComponent: () =>
-      import('./documentation/components/card-docs').then(m => m.CardDocs),
-    title: 'Card',
-    data: {
-      description: 'Display content within a styled container.',
-    },
-  },
-  {
-    path: 'chat',
-    loadComponent: () =>
-      import('./documentation/components/chat-docs').then(m => m.ChatDocs),
-    title: 'Chat',
-    data: {
-      description:
-        'Display a conversation of two or more participants, e.g. with an assistant.',
-    },
-  },
-  {
-    path: 'checkbox',
-    loadComponent: () =>
-      import('./documentation/components/checkbox-docs').then(
-        m => m.CheckboxDocs
-      ),
-    title: 'Checkbox',
-    data: {
-      description: 'Styled checkbox component for forms.',
-    },
-  },
-  {
-    path: 'confirmation-dialog',
-    loadComponent: () =>
-      import('./documentation/components/confirmation-dialog-docs').then(
-        m => m.ConfirmationDialogDocs
-      ),
-    title: 'Confirmation Dialog',
-    data: {
-      description: 'Display confirmation dialogs to the user.',
-    },
-  },
-  {
-    path: 'dialog',
-    loadComponent: () =>
-      import('./documentation/components/dialog-docs').then(m => m.DialogDocs),
-    title: 'Dialog',
-    data: {
-      description: 'Display modal dialogs to the user.',
-    },
-  },
-  {
-    path: 'divider',
-    loadComponent: () =>
-      import('./documentation/components/divider-docs').then(
-        m => m.DividerDocs
-      ),
-    title: 'Divider',
-    data: {
-      description: 'Visual separator for content sections.',
-    },
-  },
-  {
-    path: 'empty-state',
-    loadComponent: () =>
-      import('./documentation/components/empty-state-docs').then(
-        m => m.EmptyStateDocs
-      ),
-    title: 'Empty State',
-    data: {
-      description: 'Display empty states with icon and message.',
-    },
-  },
-  {
-    path: 'file-upload',
-    loadComponent: () =>
-      import('./documentation/components/file-upload-docs').then(
-        m => m.FileUploadDocs
-      ),
-    title: 'File Upload',
-    data: {
-      description: 'Upload files with drag and drop support.',
-    },
-  },
-  {
-    path: 'floor-editor',
-    loadComponent: () =>
-      import('./documentation/components/floor-editor-docs').then(
-        m => m.FloorEditorDocs
-      ),
-    title: 'Floor Editor',
-    data: {
-      description:
-        'Draw and edit 2D floor plans with walls, openings, furniture and markers.',
-    },
-  },
-  {
-    path: 'form-field',
-    loadComponent: () =>
-      import('./documentation/components/form-field-docs').then(
-        m => m.FormFieldDocs
-      ),
-    title: 'Form Field',
-    data: {
-      description: 'Wrapper for form inputs with labels and validation.',
-    },
-  },
-  {
-    path: 'icon',
-    loadComponent: () =>
-      import('./documentation/components/icon-docs').then(m => m.IconDocs),
-    title: 'Icon',
-    data: {
-      description: 'Display Material Icons with customizable size.',
-    },
-  },
-  {
-    path: 'infinite-canvas',
-    loadComponent: () =>
-      import('./documentation/components/infinite-canvas-docs').then(
-        m => m.InfiniteCanvasDocs
-      ),
-    title: 'Infinite Canvas',
-    data: {
-      description: 'Whiteboard with cards, images, links and handwriting.',
-    },
-  },
-  {
-    path: 'ink',
-    loadComponent: () =>
-      import('./documentation/components/ink-docs').then(m => m.InkDocs),
-    title: 'Ink',
-    data: {
-      description:
-        'Handwriting layer and toolbar for pens, highlighter and eraser.',
-    },
-  },
-  {
-    path: 'input',
-    loadComponent: () =>
-      import('./documentation/components/input-docs').then(m => m.InputDocs),
-    title: 'Input',
-    data: {
-      description: 'Styled text input component for forms.',
-    },
-  },
-  {
-    path: 'interactive-datepicker',
-    loadComponent: () =>
-      import('./documentation/components/interactive-datepicker-docs').then(
-        m => m.InteractiveDatepickerDocs
-      ),
-    title: 'Interactive Datepicker',
-    data: {
-      description: 'Select dates with an interactive calendar picker.',
-    },
-  },
-  {
-    path: 'menu',
-    loadComponent: () =>
-      import('./documentation/components/menu-docs').then(m => m.MenuDocs),
-    title: 'Menu',
-    data: {
-      description:
-        'Popup list of actions with submenus, built on Angular Aria.',
-    },
-  },
-  {
-    path: 'notification',
-    loadComponent: () =>
-      import('./documentation/components/notification-docs').then(
-        m => m.NotificationDocs
-      ),
-    title: 'Notification',
-    data: {
-      description: 'Display notifications and alerts to users.',
-    },
-  },
-  {
-    path: 'paginator',
-    loadComponent: () =>
-      import('./documentation/components/paginator-docs').then(
-        m => m.PaginatorDocs
-      ),
-    title: 'Paginator',
-    data: {
-      description: 'Navigate through paginated content.',
-    },
-  },
-  {
-    path: 'pdf-annotator',
-    loadComponent: () =>
-      import('./documentation/components/pdf-annotator-docs').then(
-        m => m.PdfAnnotatorDocs
-      ),
-    title: 'PDF Annotator',
-    data: {
-      description:
-        'View PDFs and annotate them with ink, highlights and notes.',
-    },
-  },
-  {
-    path: 'popover',
-    loadComponent: () =>
-      import('./documentation/components/popover-docs').then(
-        m => m.PopoverDocs
-      ),
-    title: 'Popover',
-    data: {
-      description: 'Display content in a floating popover.',
-    },
-  },
-  {
-    path: 'progress',
-    loadComponent: () =>
-      import('./documentation/components/progress-docs').then(
-        m => m.ProgressDocs
-      ),
-    title: 'Progress',
-    data: {
-      description: 'Display progress with a customizable bar.',
-    },
-  },
-  {
-    path: 'radio-group',
-    loadComponent: () =>
-      import('./documentation/components/radio-group-docs').then(
-        m => m.RadioGroupDocs
-      ),
-    title: 'Radio Group',
-    data: {
-      description: 'Group of radio buttons for single selection.',
-    },
-  },
-  {
-    path: 'select',
-    loadComponent: () =>
-      import('./documentation/components/select-docs').then(m => m.SelectDocs),
-    title: 'Select',
-    data: {
-      description: 'Searchable single and multi select built on Angular Aria.',
-    },
-  },
-  {
-    path: 'side-panel',
-    loadComponent: () =>
-      import('./documentation/components/side-panel-docs').then(
-        m => m.SidePanelDocs
-      ),
-    title: 'Side Panel',
-    data: {
-      description: 'Slide-in panel for displaying content.',
-    },
-  },
-  {
-    path: 'skip-links',
-    loadComponent: () =>
-      import('./documentation/components/skip-links-docs').then(
-        m => m.SkipLinksDocs
-      ),
-    title: 'Skip Links',
-    data: {
-      description: 'Keyboard links to bypass repeated page regions.',
-    },
-  },
-  {
-    path: 'stat',
-    loadComponent: () =>
-      import('./documentation/components/stat-docs').then(m => m.StatDocs),
-    title: 'Stat',
-    data: {
-      description: 'Display statistics with label and value.',
-    },
-  },
-  {
-    path: 'switch',
-    loadComponent: () =>
-      import('./documentation/components/switch-docs').then(m => m.SwitchDocs),
-    title: 'Switch',
-    data: {
-      description: 'Toggle switch for boolean inputs.',
-    },
-  },
-  {
-    path: 'tabs',
-    loadComponent: () =>
-      import('./documentation/components/tabs-docs').then(m => m.TabsDocs),
-    title: 'Tabs',
-    data: {
-      description: 'Create tabbed interfaces for content navigation.',
-    },
-  },
-  {
-    path: 'tag',
-    loadComponent: () =>
-      import('./documentation/components/tag-docs').then(m => m.TagDocs),
-    title: 'Tag',
-    data: {
-      description:
-        'Display tags, categories and statuses as pills that can be clicked or removed.',
-    },
-  },
-  {
-    path: 'textarea',
-    loadComponent: () =>
-      import('./documentation/components/textarea-docs').then(
-        m => m.TextareaDocs
-      ),
-    title: 'Textarea',
-    data: {
-      description: 'Multi-line text input component.',
-    },
-  },
-  {
-    path: 'toast',
-    loadComponent: () =>
-      import('./documentation/components/toast-docs').then(m => m.ToastDocs),
-    title: 'Toast',
-    data: {
-      description: 'Show temporary toast notifications to the user.',
-    },
-  },
-  {
-    path: 'tooltip',
-    loadComponent: () =>
-      import('./documentation/components/tooltip-docs').then(
-        m => m.TooltipDocs
-      ),
-    title: 'Tooltip',
-    data: {
-      description: 'Show a short label when hovering or focusing an element.',
-    },
-  },
-  {
-    path: 'typography',
-    loadComponent: () =>
-      import('./documentation/components/typography-docs').then(
-        m => m.TypographyDocs
-      ),
-    title: 'Typography',
-    data: {
-      description:
-        'Set of typography classes to style text elements consistently.',
-    },
+    id: 'layout',
+    title: 'Layout',
+    routes: [
+      {
+        path: 'card',
+        loadComponent: () =>
+          import('./documentation/components/card-docs').then(m => m.CardDocs),
+        title: 'Card',
+        data: {
+          description: 'Display content within a styled container.',
+        },
+      },
+      {
+        path: 'dialog',
+        loadComponent: () =>
+          import('./documentation/components/dialog-docs').then(
+            m => m.DialogDocs
+          ),
+        title: 'Dialog',
+        data: {
+          description: 'Display modal dialogs to the user.',
+        },
+      },
+      {
+        path: 'divider',
+        loadComponent: () =>
+          import('./documentation/components/divider-docs').then(
+            m => m.DividerDocs
+          ),
+        title: 'Divider',
+        data: {
+          description: 'Visual separator for content sections.',
+        },
+      },
+      {
+        path: 'popover',
+        loadComponent: () =>
+          import('./documentation/components/popover-docs').then(
+            m => m.PopoverDocs
+          ),
+        title: 'Popover',
+        data: {
+          description: 'Display content in a floating popover.',
+        },
+      },
+      {
+        path: 'side-panel',
+        loadComponent: () =>
+          import('./documentation/components/side-panel-docs').then(
+            m => m.SidePanelDocs
+          ),
+        title: 'Side Panel',
+        data: {
+          description: 'Slide-in panel for displaying content.',
+        },
+      },
+    ],
   },
 ];
+
+export const componentRoutes: DataRoutes = componentGroups.flatMap(
+  group => group.routes
+);
 
 export const chartRoutes: DataRoutes = [
   {
@@ -460,6 +514,22 @@ export const generalRoutes: DataRoutes = [
     loadComponent: () =>
       import('./documentation/charts-overview').then(m => m.ChartsOverview),
     title: 'Charts Overview',
+  },
+  {
+    path: 'theming',
+    loadComponent: () =>
+      import('./documentation/theming-docs').then(m => m.ThemingDocs),
+    title: 'Theming',
+  },
+  {
+    path: 'typography',
+    loadComponent: () =>
+      import('./documentation/typography-docs').then(m => m.TypographyDocs),
+    title: 'Typography',
+    data: {
+      description:
+        'Set of typography classes to style text elements consistently.',
+    },
   },
   {
     path: 'api',
