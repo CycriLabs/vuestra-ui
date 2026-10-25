@@ -9,7 +9,7 @@ import { HeadingModule } from '../heading';
   selector: 'vx-feature-shell-container',
   imports: [RouterOutlet, TranslocoPipe, BreadcrumbComponent, HeadingModule],
   template: `
-    <vx-heading>
+    <vx-heading class="shrink-0">
       @if (titleId()) {
         <!-- the portal brings its own <h1> -->
         <div class="vx-heading-title" [attr.id]="titleId()"></div>
@@ -29,55 +29,21 @@ import { HeadingModule } from '../heading';
       }
     </vx-heading>
 
-    <div
-      class="layout-wrapper overflow-auto"
-      [class.layout-sidebar-inactive]="!hasSidebar()"
-    >
+    <div class="flex min-h-0 flex-1">
       @if (hasSidebar()) {
-        <div class="layout-sidebar p-3">
+        <div class="w-[300px] shrink-0 overflow-auto p-3">
           <ng-content select="[slot=sidebar]" />
         </div>
       }
 
-      <div class="layout-main-container p-3">
-        <div class="layout-main">
+      <div class="flex min-w-0 flex-1 flex-col overflow-auto p-3">
+        <div class="flex-auto">
           <router-outlet />
         </div>
       </div>
     </div>
   `,
-  styles: [
-    `
-      .layout-wrapper {
-        height: calc(100vh - 148px);
-      }
-
-      .layout-sidebar {
-        bottom: 0;
-        overflow: auto;
-        position: absolute;
-        top: 85px;
-        width: 300px;
-      }
-
-      .layout-main-container {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        height: 100%;
-        margin-left: 300px;
-        overflow: auto;
-      }
-
-      .layout-main {
-        flex: 1 1 auto;
-      }
-
-      .layout-wrapper.layout-sidebar-inactive .layout-main-container {
-        margin-left: 0;
-      }
-    `,
-  ],
+  host: { class: 'flex h-full flex-col' },
 })
 export class FeatureShellContainer {
   readonly actionsId = input<string>('');
