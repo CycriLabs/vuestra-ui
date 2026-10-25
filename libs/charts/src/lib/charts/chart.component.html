@@ -209,40 +209,46 @@
 
   <!-- Donut Chart -->
   @if (config().type === 'donut') {
+    @if (donutTrack(); as track) {
+      <path class="unavailable" [attr.d]="track" />
+    }
     @for (segment of donutSegments(); track $index) {
+      <!-- Style binding, so that colors can be CSS variables -->
       <path
         class="donut-segment"
         stroke-width="2"
         [attr.d]="segment.pathData"
-        [attr.fill]="segment.color"
+        [style.fill]="segment.color"
       />
     }
 
-    <!-- Center text showing the total -->
-    <text
-      dominant-baseline="middle"
-      fill="currentColor"
-      text-anchor="middle"
-      [attr.x]="plot().left + plot().width / 2"
-      [attr.y]="plot().top + plot().height / 2"
-    >
-      <tspan
-        font-size="16"
-        font-weight="bold"
-        [attr.dy]="config().centerLabel ? '-0.5em' : null"
+    <!-- Center text showing the total, unless custom content is projected -->
+    @if (!center()) {
+      <text
+        dominant-baseline="middle"
+        fill="currentColor"
+        text-anchor="middle"
+        [attr.x]="plot().left + plot().width / 2"
+        [attr.y]="plot().top + plot().height / 2"
       >
-        {{ donutTotal() | translocoDecimal: config().yAxisFormat }}
-      </tspan>
-      @if (config().centerLabel) {
         <tspan
-          dy="1.4em"
-          font-size="12"
-          [attr.x]="plot().left + plot().width / 2"
+          font-size="16"
+          font-weight="bold"
+          [attr.dy]="config().centerLabel ? '-0.5em' : null"
         >
-          {{ config().centerLabel }}
+          {{ donutTotal() | translocoDecimal: config().yAxisFormat }}
         </tspan>
-      }
-    </text>
+        @if (config().centerLabel) {
+          <tspan
+            dy="1.4em"
+            font-size="12"
+            [attr.x]="plot().left + plot().width / 2"
+          >
+            {{ config().centerLabel }}
+          </tspan>
+        }
+      </text>
+    }
   }
 
   <!-- Selection Rectangle Zoom -->
@@ -250,5 +256,17 @@
     <g vcChartZoom />
   }
 </svg>
+
+@if (config().type === 'donut' && center()) {
+  <div
+    class="center"
+    [style.height.px]="donutHole().size"
+    [style.left.px]="donutHole().left"
+    [style.top.px]="donutHole().top"
+    [style.width.px]="donutHole().size"
+  >
+    <ng-content select="[vcChartCenter]" />
+  </div>
+}
 
 <vc-chart-tooltip />

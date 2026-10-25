@@ -1,6 +1,15 @@
-import { Component, inject, input, output } from '@angular/core';
+import {
+  Component,
+  computed,
+  contentChild,
+  inject,
+  input,
+  output,
+} from '@angular/core';
 import { TranslocoDatePipe, TranslocoDecimalPipe } from '@eam-js/core/l10n';
+import { ChartCenter } from './chart-center';
 import { DEFAULT_CONFIG, mergeWithDefault } from './chart-config';
+import { donutRing, donutRingPath } from './chart-donut';
 import { ChartCrosshairComponent } from './chart-crosshair.component';
 import {
   ChartCategory,
@@ -44,6 +53,16 @@ import { ChartService, Point } from './chart.service';
     .donut-segment {
       stroke: var(--vx-card, white);
     }
+    .center {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      border-radius: 50%;
+    }
     .unavailable {
       fill: var(--vx-muted, #f4f4f5);
     }
@@ -70,6 +89,9 @@ export class ChartComponent implements ChartHost {
   /** Accessible name of the chart, e.g. its title. */
   readonly label = input<string>();
 
+  /** Content projected into the center of donut charts, see `ChartCenter`. */
+  protected readonly center = contentChild(ChartCenter);
+
   /** Emitted when a category of a bar chart is clicked. */
   readonly categoryClick = output<ChartCategoryClick>();
 
@@ -86,6 +108,19 @@ export class ChartComponent implements ChartHost {
   protected readonly unavailableBands = this.chartService.unavailableBands;
   protected readonly donutSegments = this.chartService.donutSegments;
   protected readonly donutTotal = this.chartService.donutTotal;
+  /** Muted ring shown instead of the segments if there is nothing to show. */
+  protected readonly donutTrack = computed(() =>
+    this.donutTotal() ? null : donutRingPath(this.plot())
+  );
+  /** Square inside the donut hole the projected center content is placed in. */
+  protected readonly donutHole = computed(() => {
+    const { centerX, centerY, innerRadius } = donutRing(this.plot());
+    return {
+      left: centerX - innerRadius,
+      top: centerY - innerRadius,
+      size: 2 * innerRadius,
+    };
+  });
 
   protected onMouseMove(event: MouseEvent) {
     this.chartService.pointerMove(this.toSvgPoint(event));

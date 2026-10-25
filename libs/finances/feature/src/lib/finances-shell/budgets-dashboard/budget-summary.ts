@@ -1,11 +1,22 @@
 import { Component, computed, input, output } from '@angular/core';
+import {
+  ChartCenter,
+  ChartComponent,
+  ChartConfig,
+  ChartData,
+} from '@eam-js/charts';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { Progress } from '@eam-js/components/progress';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { BudgetDto } from '@eam-js/finances/api';
-import { BudgetDonut, BudgetDonutSegment } from '@eam-js/finances/ui';
 import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
+
+/** Size of the donut in pixels. */
+const DONUT_SIZE = 192;
+
+/** Color of the part of the planned spending the segments do not cover. */
+const REMAINING_COLOR = 'var(--vx-muted)';
 
 function percentage(actual: number, planned: number | undefined): number {
   if (!planned) {
@@ -26,37 +37,47 @@ function percentage(actual: number, planned: number | undefined): number {
     Icon,
     Progress,
     TranslocoDirective,
-    BudgetDonut,
+    ChartCenter,
+    ChartComponent,
   ],
   template: `
     <div
       *transloco="let t; prefix: 'finances.sec-budgets'"
       class="flex flex-col gap-5"
     >
-      <budget-donut class="mx-auto w-48" [segments]="segments()">
-        @if (planned()) {
-          <span class="vx-text-muted-xs">
-            {{ t(overspent() ? 'over-budget' : 'available-to-spend') }}
-          </span>
-          <span
-            class="text-xl font-semibold tabular-nums"
-            [class.text-error]="overspent()"
-          >
-            {{
-              absoluteAvailable()
-                | translocoCurrency: 'symbol' : {} : budget().currency
-            }}
-          </span>
-        } @else {
-          <span class="vx-text-muted-xs">{{ t('spent') }}</span>
-          <span class="text-xl font-semibold tabular-nums">
-            {{
-              budget().actualSpending
-                | translocoCurrency: 'symbol' : {} : budget().currency
-            }}
-          </span>
-        }
-      </budget-donut>
+      <vc-chart
+        class="mx-auto w-fit"
+        [config]="donutConfig"
+        [data]="donutData()"
+        [height]="donutSize"
+        [label]="t('spending')"
+        [width]="donutSize"
+      >
+        <div class="flex flex-col items-center" vcChartCenter>
+          @if (planned()) {
+            <span class="vx-text-muted-xs">
+              {{ t(overspent() ? 'over-budget' : 'available-to-spend') }}
+            </span>
+            <span
+              class="text-xl font-semibold tabular-nums"
+              [class.text-error]="overspent()"
+            >
+              {{
+                absoluteAvailable()
+                  | translocoCurrency: 'symbol' : {} : budget().currency
+              }}
+            </span>
+          } @else {
+            <span class="vx-text-muted-xs">{{ t('spent') }}</span>
+            <span class="text-xl font-semibold tabular-nums">
+              {{
+                budget().actualSpending
+                  | translocoCurrency: 'symbol' : {} : budget().currency
+              }}
+            </span>
+          }
+        </div>
+      </vc-chart>
 
       <div class="flex flex-col gap-1.5">
         <div class="flex items-baseline justify-between gap-2">
@@ -164,14 +185,31 @@ export class BudgetSummary {
     percentage(this.budget().actualIncome, this.budget().expectedIncome)
   );
 
-  /** Allocations per category, or the actual spending if nothing is allocated. */
-  protected readonly segments = computed<BudgetDonutSegment[]>(() => {
-    const { categories, allocatedSpending } = this.budget();
-    return categories.map(category => ({
-      color: category.color,
-      value: allocatedSpending
+  protected readonly donutSize = DONUT_SIZE;
+  protected readonly donutConfig: ChartConfig = {
+    type: 'donut',
+    enableBackground: false,
+    padding: { top: 0, right: 0, bottom: 0, left: 0 },
+  };
+
+  /**
+   * Allocations per category, or the actual spending if nothing is allocated,
+   * followed by the rest of the planned spending in a muted color.
+   */
+  protected readonly donutData = computed<ChartData[]>(() => {
+    const { categories, allocatedSpending, budgetedSpending } = this.budget();
+    const data = categories.map((category, index) => ({
+      x: index,
+      y: allocatedSpending
         ? category.budgetedSpending
         : category.actualSpending,
+      color: category.color,
     }));
+    const covered = data.reduce((sum, point) => sum + Math.max(0, point.y), 0);
+    const remaining = (budgetedSpending ?? 0) - covered;
+    if (remaining > 0) {
+      data.push({ x: data.length, y: remaining, color: REMAINING_COLOR });
+    }
+    return [{ data }];
   });
 }
