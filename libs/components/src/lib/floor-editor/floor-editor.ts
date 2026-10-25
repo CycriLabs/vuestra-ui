@@ -25,7 +25,11 @@ import {
 import { syncFloorImages } from './state/sync-floor-images';
 import { FloorEditorContextBar } from './ui/floor-editor-context-bar';
 import { FloorEditorSidePanel } from './ui/floor-editor-side-panel';
-import { FloorEditorToolbar } from './ui/floor-editor-toolbar';
+import {
+  ADD_KEYS,
+  FloorEditorToolbar,
+  TOOL_KEYS,
+} from './ui/floor-editor-toolbar';
 import { FloorMarkerProperties } from './ui/floor-marker-properties';
 
 /**
@@ -49,8 +53,10 @@ const TEXT_ENTRY =
  * Keyboard:
  * Ctrl+Z/Ctrl+Shift+Z/Ctrl+Y undo/redo, Ctrl+C/V/D copy/paste/duplicate,
  * Delete removes the selection, arrows nudge (Shift = full grid cell),
- * Escape cancels the active gesture, then the selection. Space-drag, middle-
- * drag or the pan tool move the view; wheel pans, Ctrl+wheel zooms.
+ * Escape cancels the active gesture, then the selection, then returns to the
+ * select tool. 1–5 pick the tools in toolbar order, M/T add a marker/text.
+ * Space-drag, middle-drag or the pan tool move the view; wheel pans,
+ * Ctrl+wheel zooms.
  */
 @Component({
   selector: 'vx-floor-editor',
@@ -61,7 +67,7 @@ const TEXT_ENTRY =
     FloorEditorToolbar,
   ],
   template: `
-    <vx-floor-editor-toolbar />
+    <vx-floor-editor-toolbar [shortcuts]="shortcuts()" />
     <vx-floor-editor-context-bar />
     <div class="workspace">
       <vx-floor-editor-canvas (markerActivate)="markerActivate.emit($event)" />
@@ -133,6 +139,12 @@ export class FloorEditor {
    * Without it, `Floor.image` is used as URL.
    */
   readonly imageResolver = input<FloorImageResolver>();
+
+  /**
+   * Single keys for the toolbar: 1–5 pick the tools, M/T add a marker/text,
+   * Escape returns to the select tool. Ignored while typing in a field.
+   */
+  readonly shortcuts = input(true);
 
   /** Projected `ng-template[vxFloorMarkerProperties]` for the selected marker. */
   protected readonly markerProperties = contentChild(FloorMarkerProperties);
@@ -206,10 +218,17 @@ export class FloorEditor {
       } else if (this.store.selection().length) {
         this.store.clearSelection();
         ev.preventDefault();
+      } else if (this.shortcuts() && this.store.tool() !== 'select') {
+        this.store.setTool('select');
+        ev.preventDefault();
       }
       return;
     }
     if (typing) return;
+    if (this.onToolKey(ev)) {
+      ev.preventDefault();
+      return;
+    }
 
     const mod = ev.ctrlKey || ev.metaKey;
     const key = ev.key.toLowerCase();
@@ -240,5 +259,33 @@ export class FloorEditor {
       return;
     }
     ev.preventDefault();
+  }
+
+  /**
+   * Single-key toolbar shortcuts; returns whether the key was handled.
+   * Auto-repeat is ignored so holding M does not stack markers.
+   */
+  private onToolKey(ev: KeyboardEvent): boolean {
+    if (
+      !this.shortcuts() ||
+      ev.repeat ||
+      ev.ctrlKey ||
+      ev.metaKey ||
+      ev.altKey
+    ) {
+      return false;
+    }
+    const key = ev.key.toLowerCase();
+    const tool = TOOL_KEYS[key];
+    if (tool) {
+      this.store.setTool(tool);
+    } else if (key === ADD_KEYS.marker) {
+      this.store.addMarker();
+    } else if (key === ADD_KEYS.text) {
+      this.store.addText();
+    } else {
+      return false;
+    }
+    return true;
   }
 }

@@ -261,6 +261,13 @@ export class FloorEditorStore {
     if (snapshot) this.planState.set(snapshot);
   }
 
+  /** Switch the tool; drops a half-drawn wall and an open marquee. */
+  setTool(tool: EditorTool): void {
+    this.tool.set(tool);
+    this.draftWall.set(null);
+    this.marquee.set(null);
+  }
+
   // ---- selection ----------------------------------------------------------------
 
   selectOne(sel: Sel): void {

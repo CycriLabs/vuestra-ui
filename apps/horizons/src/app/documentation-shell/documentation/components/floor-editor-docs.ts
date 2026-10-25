@@ -210,7 +210,17 @@ function officeFloor() {
       </demo-section>
 
       <demo-section id="shortcuts" title="Keyboard shortcuts">
+        <p class="mb-3 text-sm">
+          The keys work while the editor has focus and not while typing in a
+          field. <code>[shortcuts]="false"</code> turns off the single-key
+          shortcuts (tools, <em>Add</em>, <code>Escape</code> to select).
+        </p>
         <ul class="list-inside list-disc space-y-1 text-sm">
+          <li>
+            <code>1</code>–<code>5</code> — select, pan, draw walls, place door,
+            place window
+          </li>
+          <li><code>M</code> / <code>T</code> — add a marker / a text</li>
           <li>
             <code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code> /
             <code>Ctrl+Y</code> — undo / redo
@@ -228,7 +238,7 @@ function officeFloor() {
           </li>
           <li>
             <code>Escape</code> — cancel the active gesture, then clear the
-            selection
+            selection, then return to the select tool
           </li>
           <li>
             <code>Shift</code>/<code>Ctrl</code>-click or drag a box —

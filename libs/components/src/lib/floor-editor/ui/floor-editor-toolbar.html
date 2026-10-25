@@ -5,10 +5,11 @@
       size="icon-s"
       type="button"
       vxButton
+      [attr.aria-keyshortcuts]="key(t.id)"
       [attr.aria-label]="t.label"
       [attr.aria-pressed]="store.tool() === t.id"
       [variant]="store.tool() === t.id ? 'default' : 'outline'"
-      [vxTooltip]="t.label"
+      [vxTooltip]="tooltip(t)"
       (click)="setTool(t.id)"
     >
       <vx-icon size="s">{{ t.icon }}</vx-icon>
@@ -35,20 +36,26 @@
           type="button"
           variant="none"
           vxButton
+          [attr.aria-keyshortcuts]="addKey('marker')"
           (click)="addMarker()"
         >
           <vx-icon size="s">place</vx-icon>
-          Marker
+          Marker @if (addKey('marker'); as key) {
+          <vx-kbd size="xs">{{ key }}</vx-kbd>
+          }
         </button>
         <button
           size="sm"
           type="button"
           variant="none"
           vxButton
+          [attr.aria-keyshortcuts]="addKey('text')"
           (click)="addText()"
         >
           <vx-icon size="s">text_fields</vx-icon>
-          Text
+          Text @if (addKey('text'); as key) {
+          <vx-kbd size="xs">{{ key }}</vx-kbd>
+          }
         </button>
       </div>
       <div class="furniture-grid">
