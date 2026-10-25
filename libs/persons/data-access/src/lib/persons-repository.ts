@@ -1,10 +1,13 @@
 import { HttpContext } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { CollectionRequestDto, createPayload } from '@eam-js/backend/api';
-import { ToastService } from '@eam-js/components/toast';
+import {
+  CollectionRequestDto,
+  createPayload,
+  ProcessResponseDto,
+} from '@eam-js/backend/api';
 import { mutationOptions, QueryClient, queryOptions } from '@eam-js/core/http';
 import { milliseconds } from '@eam-js/core/time';
-import { CreatePersonDto } from '@eam-js/persons/api';
+import { CreatePersonDto, PersonDto } from '@eam-js/persons/api';
 import { lastValueFrom } from 'rxjs';
 import { PERSONS_KEYS, PersonsClient } from './persons-client';
 
@@ -15,7 +18,6 @@ const STALE_TIME_MS = milliseconds({ minutes: 5 });
 
 @Service()
 export class PersonsRepository {
-  private readonly toast = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
   private readonly client = inject(PersonsClient);
 
@@ -44,14 +46,18 @@ export class PersonsRepository {
     return mutationOptions({
       mutationFn: ({ payload }: { payload: CreatePersonDto }) =>
         lastValueFrom(this.client.create(createPayload(payload))),
-      onSuccess: result => {
-        this.toast.success({
-          title: 'persons.notifications.personCreated.title',
-          message: 'persons.notifications.personCreated.message',
-          params: {
-            person: result.data,
+      meta: {
+        notify: {
+          success: {
+            title: 'persons.notifications.personCreated.title',
+            message: 'persons.notifications.personCreated.message',
+            params: (result: ProcessResponseDto<PersonDto>) => ({
+              person: result.data,
+            }),
           },
-        });
+        },
+      },
+      onSuccess: () => {
         this.queryClient.invalidateQueries({
           queryKey: PERSONS_KEYS.criteriaBase(),
         });

@@ -29,6 +29,14 @@ export {
 export { REDIRECT_ON_404 } from './lib/http-not-found.interceptor';
 export { provideHttp, QUERY_CLIENT } from './lib/http.providers';
 export {
+  MUTATION_NOTIFIER,
+  type MutationNotification,
+  type MutationNotifications,
+  type MutationNotifier,
+  provideMutationNotifier,
+  type ResolvedMutationNotification,
+} from './lib/mutation-notifications';
+export {
   HeaderParameter,
   PathParameter,
   QueryParameter,

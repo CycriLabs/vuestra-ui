@@ -11,14 +11,18 @@ import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { provideRouter, TitleStrategy } from '@angular/router';
 import { processErrorMapper, queryErrorMapper } from '@eam-js/backend/api';
 import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@eam-js/components/dialog';
-import { provideToast } from '@eam-js/components/toast';
+import { provideToast, ToastService } from '@eam-js/components/toast';
 import { provideAuth } from '@eam-js/core/auth';
 import { AppTitleStrategy, provideCore } from '@eam-js/core/common';
 import {
   EnvironmentConfig,
   provideEnvironmentConfig,
 } from '@eam-js/core/environment-config';
-import { provideHttp, provideHttpErrorMappers } from '@eam-js/core/http';
+import {
+  provideHttp,
+  provideHttpErrorMappers,
+  provideMutationNotifier,
+} from '@eam-js/core/http';
 import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
 import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
@@ -73,6 +77,7 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
       defaultLocale: 'en-US',
     }),
     provideToast(),
+    provideMutationNotifier(ToastService),
     provideRouter(appRoutes),
     { provide: TitleStrategy, useExisting: AppTitleStrategy },
     { provide: MAT_DATE_LOCALE, useValue: enUS },
