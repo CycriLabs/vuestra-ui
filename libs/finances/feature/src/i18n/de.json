@@ -793,6 +793,11 @@
     "start": "Startdatum",
     "end": "Enddatum"
   },
+  "year-navigator": {
+    "previous": "Vorheriges Jahr",
+    "next": "Nächstes Jahr",
+    "current-year": "Aktuelles Jahr"
+  },
   "ai": {
     "suggest": "KI-Vorschlag abrufen",
     "thinking": "Denke nach …",

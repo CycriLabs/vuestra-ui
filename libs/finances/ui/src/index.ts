@@ -55,3 +55,4 @@ export {
   type SecurityKeyFigureFormat,
   SecurityKeyFigures,
 } from './lib/security-key-figures';
+export { YearNavigator } from './lib/year-navigator';
