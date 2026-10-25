@@ -6,6 +6,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
+import {
+  provideFeatureShellSlotsTesting,
+  renderFeatureShellSlot,
+} from '@eam-js/components/feature-shell-container/testing';
 import { ToastService } from '@eam-js/components/toast';
 import {
   expectRequest,
@@ -111,9 +115,6 @@ describe('ExchangeRatesManagement', () => {
     toast = { success: vi.fn(), error: vi.fn() };
     confirm = vi.fn(() => of(true));
     openDialog = vi.fn();
-    portal = document.createElement('div');
-    portal.id = 'finances-shell-actions__portal';
-    document.body.appendChild(portal);
 
     await TestBed.configureTestingModule({
       imports: [
@@ -125,6 +126,7 @@ describe('ExchangeRatesManagement', () => {
       ],
       providers: [
         provideHttpTesting(),
+        provideFeatureShellSlotsTesting(),
         { provide: MAT_DATE_LOCALE, useValue: enUS },
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: ToastService, useValue: toast },
@@ -137,6 +139,7 @@ describe('ExchangeRatesManagement', () => {
     fixture = TestBed.createComponent(ExchangeRatesManagement);
     element = fixture.nativeElement;
     fixture.detectChanges();
+    portal = renderFeatureShellSlot('actions');
   });
 
   afterEach(() => {

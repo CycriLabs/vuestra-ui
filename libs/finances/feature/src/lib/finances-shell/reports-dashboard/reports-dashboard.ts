@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { NotificationBox } from '@eam-js/components/notification';
 import { RadioButton, RadioGroup } from '@eam-js/components/radio-group';
@@ -40,7 +40,7 @@ const DIMENSIONS: Dimension[] = ['categories', 'merchants', 'accounts', 'tags'];
   imports: [
     Button,
     CardImports,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     Icon,
     NotificationBox,
     RadioButton,
@@ -55,7 +55,7 @@ const DIMENSIONS: Dimension[] = ['categories', 'merchants', 'accounts', 'tags'];
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-reports'">
-      <vx-heading-actions-portal id="finances-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button
           vx-button
           [attr.aria-label]="t('refresh')"
@@ -63,7 +63,7 @@ const DIMENSIONS: Dimension[] = ['categories', 'merchants', 'accounts', 'tags'];
         >
           <vx-icon>refresh</vx-icon>
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       <div class="mb-3 flex flex-wrap items-center gap-2">
         @for (preset of presets; track preset) {

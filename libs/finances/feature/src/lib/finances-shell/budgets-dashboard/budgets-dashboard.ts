@@ -3,7 +3,7 @@ import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { Dialog } from '@eam-js/components/dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { NotificationBox } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
@@ -31,7 +31,7 @@ import { EditBudgetDialog, EditBudgetDialogData } from './edit-budget-dialog';
     CardImports,
     EmptyState,
     Icon,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     NotificationBox,
     SkeletonComponent,
     TranslocoDirective,
@@ -41,7 +41,7 @@ import { EditBudgetDialog, EditBudgetDialogData } from './edit-budget-dialog';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-budgets'">
-      <vx-heading-actions-portal id="finances-shell-actions__portal">
+      <ng-container *vxShellActions>
         <budget-time-navigator
           [date]="budgetDate()"
           [hasNext]="!!budget()?.nextMonth"
@@ -51,7 +51,7 @@ import { EditBudgetDialog, EditBudgetDialogData } from './edit-budget-dialog';
           [todayLabel]="t('today')"
           (dateChanged)="onDateChanged($event)"
         />
-      </vx-heading-actions-portal>
+      </ng-container>
 
       @if (error()) {
         <vx-notification-box class="mb-4" type="error">

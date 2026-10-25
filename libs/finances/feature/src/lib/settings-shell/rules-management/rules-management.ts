@@ -6,7 +6,7 @@ import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import { Divider } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { MenuImports } from '@eam-js/components/menu';
 import { NotificationBox } from '@eam-js/components/notification';
@@ -38,7 +38,7 @@ import { RulesStore } from './rules.store';
     Divider,
     EmptyState,
     Icon,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     MenuImports,
     NotificationBox,
     SkeletonComponent,
@@ -46,14 +46,14 @@ import { RulesStore } from './rules.store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <vx-heading-actions-portal id="finances-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button vx-button (click)="onCreate()">
           <vx-icon>add</vx-icon> {{ t('sec-settings.add-rule') }}
         </button>
         <button vx-button (click)="store.reload()">
           <vx-icon>refresh</vx-icon>
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       @if (store.rules.isError()) {
         <vx-notification-box type="error">

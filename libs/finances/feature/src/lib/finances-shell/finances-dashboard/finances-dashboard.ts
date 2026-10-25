@@ -4,7 +4,7 @@ import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { Dialog } from '@eam-js/components/dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SidePanel, SidePanelHeadless } from '@eam-js/components/side-panel';
@@ -52,7 +52,7 @@ export class AiNexusCommandService implements AiCommandService {
     Button,
     CardImports,
     EmptyState,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     Icon,
     ApiErrorBox,
     SidePanel,
@@ -68,7 +68,7 @@ export class AiNexusCommandService implements AiCommandService {
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <vx-heading-actions-portal id="finances-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button
           vx-button
           [attr.aria-label]="t('sec-dashboard.refresh')"
@@ -76,7 +76,7 @@ export class AiNexusCommandService implements AiCommandService {
         >
           <vx-icon>refresh</vx-icon>
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       <div class="flex flex-col gap-6">
         <ai-command-field [placeholder]="t('ai.placeholder')" />
