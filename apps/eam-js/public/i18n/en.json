@@ -11,6 +11,7 @@
   "organizations": "Organizations",
   "employees": "Employees",
   "desk-booking": "Desk booking",
+  "bookings": "My bookings",
   "finances": "Finances",
   "accounts": "Accounts",
   "transactions": "Transactions",
@@ -49,7 +50,8 @@
     "tooltip-customer-management": "Customer Management",
     "tooltip-list-customers": "List of all customers",
     "tooltip-notes": "Your notes, notebooks, PDFs and research",
-    "tooltip-desk-booking": "Book a desk"
+    "tooltip-desk-booking": "Book a desk",
+    "tooltip-bookings": "Your upcoming and completed desk bookings"
   },
   "confirmationService": {
     "confirm": "Confirm",

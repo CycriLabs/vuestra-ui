@@ -1,14 +1,15 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { ToastService } from '@eam-js/components/toast';
 import { QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
+import { OrganizationDto } from '@eam-js/persons/api';
 import {
   DeskBookingsApiService,
-  ORGANIZATIONS_KEYS,
   OrganizationsApiService,
 } from '@eam-js/persons/data-access';
 import { of } from 'rxjs';
@@ -16,39 +17,45 @@ import en from '../../i18n/en.json';
 import { FakeDeskBookings } from '../testing/fake-desk-bookings';
 import { TEST_ORGANIZATIONS } from '../testing/test-data';
 import { MyDeskBookings } from './my-desk-bookings';
+import { PATH_PARAM_BOOKING_STATUS } from './my-desk-bookings-store';
 
 const [OWNED] = TEST_ORGANIZATIONS;
 
 describe('MyDeskBookings', () => {
-  let fixture: ComponentFixture<MyDeskBookings>;
+  let harness: RouterTestingHarness;
   let element: HTMLElement;
   let confirm: ReturnType<typeof vi.fn>;
+  let organizations: OrganizationDto[];
 
-  const rows = () => Array.from(element.querySelectorAll('tbody tr'));
+  const rows = () =>
+    Array.from(element.querySelectorAll('tbody tr')).filter(
+      row => !row.querySelector('td[colspan]')
+    );
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
+  const url = () => TestBed.inject(Router).url;
 
   async function settle() {
     const queryClient = TestBed.inject(QueryClient);
     await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
     await vi.waitFor(() => expect(queryClient.isMutating()).toBe(0));
-    await fixture.whenStable();
+    harness.detectChanges();
   }
 
-  async function render() {
-    fixture = TestBed.createComponent(MyDeskBookings);
-    element = fixture.nativeElement;
-    fixture.detectChanges();
+  async function open(path: string, expectedRows: number) {
+    harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(path, MyDeskBookings);
+    element = harness.routeNativeElement!;
     await vi.waitFor(async () => {
       await settle();
-      expect(rows().length).toBeGreaterThan(1);
+      expect(rows()).toHaveLength(expectedRows);
     });
   }
 
   beforeEach(async () => {
     confirm = vi.fn(() => of(true));
+    organizations = [OWNED];
     await TestBed.configureTestingModule({
       imports: [
-        MyDeskBookings,
         TranslocoTestingModule.forRoot({
           langs: {
             en: {
@@ -63,7 +70,12 @@ describe('MyDeskBookings', () => {
       ],
       providers: [
         provideHttpTesting(),
-        provideRouter([]),
+        provideRouter([
+          {
+            path: `bookings/:${PATH_PARAM_BOOKING_STATUS}`,
+            component: MyDeskBookings,
+          },
+        ]),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: ConfirmationService, useValue: { open: confirm } },
         {
@@ -79,7 +91,7 @@ describe('MyDeskBookings', () => {
           useValue: {
             list: () =>
               of({
-                data: [OWNED],
+                data: organizations,
                 meta: { count: 1, filterCount: 1, totalCount: 1 },
               }),
           },
@@ -89,9 +101,8 @@ describe('MyDeskBookings', () => {
   });
 
   it('lists my upcoming bookings in date and slot order', async () => {
-    await render();
+    await open('/bookings/upcoming', 2);
 
-    expect(rows()).toHaveLength(2);
     expect(rows()[0].textContent).toContain('Afternoon');
     expect(rows()[0].textContent).toContain('A-4');
     expect(rows()[1].textContent).toContain('B-1');
@@ -99,27 +110,76 @@ describe('MyDeskBookings', () => {
     expect(text()).toContain('HQ office');
   });
 
-  it('caches the active organizations as the overview does', async () => {
-    await render();
+  it('lists my completed bookings newest first and read-only', async () => {
+    await open('/bookings/completed', 2);
 
-    // The organizations overview reads the same cache entry.
-    expect(
-      TestBed.inject(QueryClient).getQueryData(
-        ORGANIZATIONS_KEYS.list('ACTIVE')
-      )
-    ).toEqual([OWNED]);
+    expect(rows()[0].textContent).toContain('A-1');
+    expect(rows()[1].textContent).toContain('B-2');
+    expect(element.querySelector('tbody button')).toBeNull();
+    expect(text()).not.toContain('Show on plan');
+  });
+
+  it('keeps upcoming bookings of archived organizations read-only', async () => {
+    organizations = [{ ...OWNED, status: 'ARCHIVED' }];
+    await open('/bookings/upcoming', 2);
+
+    expect(element.querySelector('tbody button')).toBeNull();
+    expect(text()).not.toContain('Show on plan');
+  });
+
+  it('filters by the slot of the URL', async () => {
+    await open('/bookings/completed?slot=FULL_DAY', 1);
+
+    expect(rows()[0].textContent).toContain('B-2');
+    expect(text()).toContain('Clear filters');
+  });
+
+  it('pages by the URL', async () => {
+    await open('/bookings/completed?pageSize=1&page=2', 1);
+
+    expect(rows()[0].textContent).toContain('B-2');
+  });
+
+  it('searches for the desk and keeps the search in the URL', async () => {
+    await open('/bookings/upcoming', 2);
+
+    const search = element.querySelector<HTMLInputElement>(
+      '#my-desk-bookings-search'
+    )!;
+    search.value = 'b-1';
+    search.dispatchEvent(new Event('input'));
+
+    await vi.waitFor(async () => {
+      await settle();
+      expect(rows()).toHaveLength(1);
+    });
+    expect(rows()[0].textContent).toContain('B-1');
+    expect(url()).toContain('search=b-1');
+  });
+
+  it('switches the tab with the filters and from the first page', async () => {
+    await open('/bookings/upcoming?slot=FULL_DAY&page=2', 0);
+
+    const completed = Array.from(
+      element.querySelectorAll<HTMLAnchorElement>('nav a')
+    ).find(link => link.textContent?.includes('Completed'))!;
+
+    expect(completed.getAttribute('href')).toBe(
+      '/bookings/completed?slot=FULL_DAY'
+    );
   });
 
   it('links to the plan on the date of the booking', async () => {
-    await render();
+    await open('/bookings/upcoming', 2);
 
     const link = rows()[1].querySelector('a')!;
+    expect(link.getAttribute('href')).toContain('/desk-booking?');
     expect(link.getAttribute('href')).toContain('date=');
     expect(link.getAttribute('href')).toContain('slot=FULL_DAY');
   });
 
   it('cancels a booking after confirmation', async () => {
-    await render();
+    await open('/bookings/upcoming', 2);
 
     rows()[0].querySelector<HTMLButtonElement>('button')!.click();
     await settle();

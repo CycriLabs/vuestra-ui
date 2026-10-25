@@ -11,6 +11,7 @@
   "organizations": "Organisationen",
   "employees": "Mitarbeiter",
   "desk-booking": "Arbeitsplatzbuchung",
+  "bookings": "Meine Buchungen",
   "finances": "Finanzen",
   "accounts": "Konten",
   "transactions": "Transaktionen",
@@ -49,7 +50,8 @@
     "tooltip-customer-management": "Kundenverwaltung",
     "tooltip-list-customers": "Liste aller Kunden",
     "tooltip-notes": "Ihre Notizen, Notizbücher, PDFs und Recherchen",
-    "tooltip-desk-booking": "Einen Arbeitsplatz buchen"
+    "tooltip-desk-booking": "Einen Arbeitsplatz buchen",
+    "tooltip-bookings": "Deine anstehenden und abgeschlossenen Arbeitsplatzbuchungen"
   },
   "confirmationService": {
     "confirm": "Bestätigen",

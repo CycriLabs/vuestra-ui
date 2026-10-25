@@ -3,6 +3,10 @@ import { DataRoutes } from '@eam-js/core/common';
 import { provideI18nFeatureScope } from '@eam-js/core/i18n';
 import type { FloorPlanEditor } from './floor-plan-editor/floor-plan-editor';
 import { PATH_PARAM_FLOOR_PLAN_ID } from './floor-plan-editor/floor-plan-editor-store';
+import {
+  BOOKING_STATUS_PATHS,
+  PATH_PARAM_BOOKING_STATUS,
+} from './my-desk-bookings/my-desk-bookings-store';
 import { PATH_PARAM_ORGANIZATION_ID } from './organization-details/organization-details-store';
 import { PersonsShell } from './persons-shell';
 
@@ -40,6 +44,19 @@ export const routes = [
         loadComponent: () =>
           import('./desk-booking/desk-booking').then(m => m.DeskBooking),
         title: 'persons.desk-booking',
+      },
+      {
+        path: 'bookings',
+        pathMatch: 'full',
+        redirectTo: `bookings/${BOOKING_STATUS_PATHS.UPCOMING}`,
+      },
+      {
+        path: `bookings/:${PATH_PARAM_BOOKING_STATUS}`,
+        loadComponent: () =>
+          import('./my-desk-bookings/my-desk-bookings').then(
+            m => m.MyDeskBookings
+          ),
+        title: 'persons.bookings',
       },
       {
         path: `:${PATH_PARAM_ORGANIZATION_ID}/floor-plans/:${PATH_PARAM_FLOOR_PLAN_ID}/edit`,

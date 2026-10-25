@@ -8,7 +8,9 @@ export {
   type DeskBookingDto,
   type DeskBookingErrorCode,
   type DeskBookingSlot,
+  type DeskBookingStatus,
   type FloorPlanAvailabilityDto,
+  type MyDeskBookingsRequestParamDto,
 } from './lib/desk-booking';
 export {
   isDeskMarker,

@@ -6,6 +6,7 @@ import {
   DeskBookingDto,
   DeskBookingErrorCode,
   FloorPlanAvailabilityDto,
+  MyDeskBookingsRequestParamDto,
 } from '@eam-js/persons/api';
 import { addDays, startOfDay } from 'date-fns';
 import { Observable, of, throwError } from 'rxjs';
@@ -51,7 +52,9 @@ function rejected(code: DeskBookingErrorCode, message: string) {
  * A `DeskBookingsApiService` of the specs: the bookings of the test floor
  * plans of one organization, kept in memory with the rules of the backend.
  * Today, Bob booked A-2 in the morning, Carla A-3 for the full day and I A-4
- * in the afternoon; tomorrow I booked B-1, Carla B-2 in the morning.
+ * in the afternoon; tomorrow I booked B-1, Carla B-2 in the morning. In the
+ * past, I booked A-1 yesterday in the morning and B-2 three days ago for the
+ * full day.
  */
 export class FakeDeskBookings {
   private bookings: FakeBooking[] = [
@@ -60,6 +63,8 @@ export class FakeDeskBookings {
     seed('A-4', 0, 'AFTERNOON', ME),
     seed('B-1', 1, 'FULL_DAY', ME),
     seed('B-2', 1, 'MORNING', CARLA),
+    seed('A-1', -1, 'MORNING', ME),
+    seed('B-2', -3, 'FULL_DAY', ME),
   ];
   private nextId = 1;
 
@@ -147,24 +152,46 @@ export class FakeDeskBookings {
     return of(undefined);
   }
 
-  mine(from?: string): Observable<CollectionDto<DeskBookingDto>> {
+  /** Own bookings as the backend selects, orders and pages them. */
+  mine(
+    filter: MyDeskBookingsRequestParamDto = {}
+  ): Observable<CollectionDto<DeskBookingDto>> {
+    const today = day(0);
+    const completed = filter.status === 'COMPLETED';
+    const from =
+      filter.status === 'UPCOMING' && (filter.from ?? '') < today
+        ? today
+        : (filter.from ?? (!filter.status && !filter.to ? today : ''));
+    const to = completed && (filter.to ?? '9') >= today ? day(-1) : filter.to;
+    const search = filter.search?.toLowerCase();
     const order = ['FULL_DAY', 'MORNING', 'AFTERNOON'];
-    const data = this.bookings
+    const matches = this.bookings
       .filter(
-        booking => booking.person === ME && booking.date >= (from ?? day(0))
+        booking =>
+          booking.person === ME &&
+          booking.date >= from &&
+          (!to || booking.date <= to) &&
+          (!filter.organization?.length ||
+            filter.organization.includes(this.organizationId)) &&
+          (!filter.slot?.length || filter.slot.includes(booking.slot)) &&
+          (!search || booking.deskNumber.toLowerCase().includes(search))
       )
       .sort(
         (a, b) =>
-          a.date.localeCompare(b.date) ||
-          order.indexOf(a.slot) - order.indexOf(b.slot)
-      )
+          (a.date.localeCompare(b.date) ||
+            order.indexOf(a.slot) - order.indexOf(b.slot)) *
+          (completed ? -1 : 1)
+      );
+    const skip = filter.$skip ?? 0;
+    const data = matches
+      .slice(skip, skip + (filter.$top ?? 100))
       .map(booking => this.toDto(booking));
     return of({
       data,
       meta: {
         count: data.length,
-        filterCount: data.length,
-        totalCount: data.length,
+        filterCount: matches.length,
+        totalCount: matches.length,
       },
     });
   }
