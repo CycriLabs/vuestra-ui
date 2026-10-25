@@ -866,6 +866,16 @@
     },
     "per-month": "Dividenden pro Monat",
     "per-month-subtitle": "Erhaltene Dividenden und die Prognose; klicken Sie auf einen Monat, um seine Zahlungen zu sehen",
-    "payments-title": "Zahlungen"
+    "payments-title": "Zahlungen",
+    "errors": {
+      "load": "Die Dividenden konnten nicht geladen werden: {{error}}",
+      "invalid": "Die Dividenden konnten nicht berechnet werden: {{error}}. Ergänzen Sie den fehlenden Wechselkurs in den Einstellungen.",
+      "unavailable": "Es sind keine Dividendendaten verfügbar: {{error}}. Konfigurieren Sie einen Anbieter für Dividendendaten, z. B. einen Alpha-Vantage-API-Schlüssel.",
+      "sync-running": "Es läuft bereits eine Synchronisierung der Dividenden.",
+      "sync-start": "Die Synchronisierung konnte nicht gestartet werden"
+    },
+    "sync-toast": "{{succeeded}} synchronisiert, {{skipped}} aktuell, {{failed}} fehlgeschlagen",
+    "sync-error": "{{error}}",
+    "sync-failures": "{{failed}} fehlgeschlagen: {{failures}}"
   }
 }
