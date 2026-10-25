@@ -27,6 +27,9 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
           >
             {{ t('desk-booking') }}
           </a>
+          <a routerLink="/organizations/bookings" variant="outline" vx-button>
+            {{ t('bookings') }}
+          </a>
 
           <div class="vx-text-muted-xs uppercase">
             {{ t('finances') }}

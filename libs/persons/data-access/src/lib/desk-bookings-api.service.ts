@@ -10,6 +10,7 @@ import {
   DeskBookingDto,
   FloorPlanAvailabilityDto,
   FloorPlansApi,
+  MyDeskBookingsRequestParamDto,
 } from '@eam-js/persons/api';
 import { map, Observable } from 'rxjs';
 
@@ -23,8 +24,8 @@ export const DESK_BOOKINGS_KEYS = {
       floorPlanId,
       date,
     ] as const,
-  mine: (from?: string) =>
-    [...DESK_BOOKINGS_KEYS.all(), 'mine', from ?? 'today'] as const,
+  mine: (filter?: MyDeskBookingsRequestParamDto) =>
+    [...DESK_BOOKINGS_KEYS.all(), 'mine', filter] as const,
 };
 
 /**
@@ -60,11 +61,16 @@ export class DeskBookingsApiService {
       .pipe(map(response => response.data));
   }
 
-  /** Own bookings from the date on (today if not given), across organizations. */
-  mine(from?: string): Observable<CollectionDto<DeskBookingDto>> {
+  /**
+   * Own bookings across organizations, one page of the filter; without filter, the bookings of
+   * today and later.
+   */
+  mine(
+    filter?: MyDeskBookingsRequestParamDto
+  ): Observable<CollectionDto<DeskBookingDto>> {
     return this.rb.get<CollectionDto<DeskBookingDto>>(
       FloorPlansApi.QUERY_MY_DESK_BOOKINGS,
-      { query: from ? { from } : undefined }
+      { query: filter }
     );
   }
 

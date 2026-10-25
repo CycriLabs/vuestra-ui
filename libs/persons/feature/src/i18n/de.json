@@ -5,6 +5,7 @@
   "organization-details": "Organisation",
   "floor-plan-editor": "Grundriss-Editor",
   "desk-booking": "Arbeitsplatzbuchung",
+  "bookings": "Buchungen",
   "sec-persons": {
     "add-person": "Person hinzufügen"
   },
@@ -278,10 +279,16 @@
       "DESK_INACTIVE": "Dieser Arbeitsplatz kann derzeit nicht gebucht werden.",
       "DATE_IN_PAST": "Buchungen in der Vergangenheit können nicht angelegt oder storniert werden.",
       "OUTSIDE_BOOKING_WINDOW": "So weit im Voraus können keine Arbeitsplätze gebucht werden."
-    }
+    },
+    "myBookings": "Meine Buchungen"
   },
   "myDeskBookings": {
     "title": "Meine Buchungen",
+    "tabs": "Buchungen",
+    "upcoming": "Anstehend",
+    "completed": "Abgeschlossen",
+    "bookDesk": "Arbeitsplatz buchen",
+    "refresh": "Aktualisieren",
     "date": "Datum",
     "slot": "Zeit",
     "organization": "Organisation",
@@ -291,7 +298,9 @@
     "openPlan": "Im Grundriss zeigen",
     "cancel": "Stornieren",
     "cancelLabel": "Arbeitsplatz {{desk}} am {{date}} stornieren",
-    "empty": "Du hast keine anstehenden Buchungen.",
+    "emptyUpcoming": "Du hast keine anstehenden Buchungen.",
+    "emptyCompleted": "Du hast keine abgeschlossenen Buchungen.",
+    "emptyFiltered": "Keine Buchungen passen zu den Filtern.",
     "loading": "Deine Buchungen werden geladen…",
     "cancelConfirmation": {
       "title": "Buchung stornieren?",
@@ -302,6 +311,18 @@
     },
     "errors": {
       "cancel": "Die Buchung konnte nicht storniert werden"
+    },
+    "filter": {
+      "label": "Buchungen filtern",
+      "search": "Suche",
+      "searchPlaceholder": "Arbeitsplatz oder Grundriss",
+      "organization": "Organisation",
+      "allOrganizations": "Alle Organisationen",
+      "from": "Von",
+      "to": "Bis",
+      "slot": "Zeit",
+      "allSlots": "Alle Zeiten",
+      "clear": "Filter zurücksetzen"
     }
   }
 }

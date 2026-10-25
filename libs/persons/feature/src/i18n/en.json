@@ -5,6 +5,7 @@
   "organization-details": "Organization",
   "floor-plan-editor": "Floor Plan Editor",
   "desk-booking": "Desk Booking",
+  "bookings": "Bookings",
   "sec-persons": {
     "add-person": "Add Person"
   },
@@ -278,10 +279,16 @@
       "DESK_INACTIVE": "This desk cannot be booked currently.",
       "DATE_IN_PAST": "Bookings in the past cannot be made or cancelled.",
       "OUTSIDE_BOOKING_WINDOW": "Desks cannot be booked that far ahead."
-    }
+    },
+    "myBookings": "My bookings"
   },
   "myDeskBookings": {
     "title": "My bookings",
+    "tabs": "Bookings",
+    "upcoming": "Upcoming",
+    "completed": "Completed",
+    "bookDesk": "Book a desk",
+    "refresh": "Refresh",
     "date": "Date",
     "slot": "Time",
     "organization": "Organization",
@@ -291,7 +298,9 @@
     "openPlan": "Show on plan",
     "cancel": "Cancel",
     "cancelLabel": "Cancel desk {{desk}} on {{date}}",
-    "empty": "You have no upcoming bookings.",
+    "emptyUpcoming": "You have no upcoming bookings.",
+    "emptyCompleted": "You have no completed bookings.",
+    "emptyFiltered": "No bookings match the filters.",
     "loading": "Loading your bookings…",
     "cancelConfirmation": {
       "title": "Cancel booking?",
@@ -302,6 +311,18 @@
     },
     "errors": {
       "cancel": "The booking could not be cancelled"
+    },
+    "filter": {
+      "label": "Filter bookings",
+      "search": "Search",
+      "searchPlaceholder": "Desk or floor plan",
+      "organization": "Organization",
+      "allOrganizations": "All organizations",
+      "from": "From",
+      "to": "To",
+      "slot": "Time",
+      "allSlots": "All times",
+      "clear": "Clear filters"
     }
   }
 }

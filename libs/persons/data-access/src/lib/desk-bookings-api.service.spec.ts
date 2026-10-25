@@ -61,14 +61,34 @@ describe('DeskBookingsApiService', () => {
     expect(await result).toEqual({ data: [] });
   });
 
-  it('should list my bookings from a date', async () => {
-    const result = firstValueFrom(service.mine('2026-11-01'));
+  it('should list my bookings by filter', async () => {
+    const result = firstValueFrom(
+      service.mine({
+        status: 'COMPLETED',
+        from: '2026-01-01',
+        to: '2026-03-31',
+        organization: ['org-1'],
+        slot: ['MORNING', 'FULL_DAY'],
+        search: 'A-1',
+        $top: 25,
+        $skip: 50,
+      })
+    );
 
     httpController
-      .expectOne({
-        method: 'GET',
-        url: `${API}/query/desk-bookings/mine?from=2026-11-01`,
-      })
+      .expectOne(
+        request =>
+          request.method === 'GET' &&
+          request.url === `${API}/query/desk-bookings/mine` &&
+          request.params.get('status') === 'COMPLETED' &&
+          request.params.get('from') === '2026-01-01' &&
+          request.params.get('to') === '2026-03-31' &&
+          request.params.get('organization') === 'org-1' &&
+          request.params.getAll('slot')?.join() === 'MORNING,FULL_DAY' &&
+          request.params.get('search') === 'A-1' &&
+          request.params.get('$top') === '25' &&
+          request.params.get('$skip') === '50'
+      )
       .flush({ data: [] });
 
     expect(await result).toEqual({ data: [] });

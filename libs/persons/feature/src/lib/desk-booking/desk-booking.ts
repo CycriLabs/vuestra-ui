@@ -1,6 +1,7 @@
 import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { VpFloorViewer } from '@eam-js/pro/floor-editor';
@@ -25,7 +26,6 @@ import { DeskBookingStore } from './desk-booking-store';
 import { DeskDetails } from './desk-details';
 import { DeskList } from './desk-list';
 import { DeskStateIcon } from './desk-state-icon';
-import { MyDeskBookings } from './my-desk-bookings';
 
 const I18N = 'persons.deskBooking';
 
@@ -40,6 +40,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
   selector: 'desk-booking',
   imports: [
     MatDatepickerModule,
+    RouterLink,
     TranslocoDirective,
     ApiErrorBox,
     Button,
@@ -52,13 +53,15 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
     FeatureShellActions,
     Icon,
     Input,
-    MyDeskBookings,
     Select,
     SkeletonComponent,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'persons.deskBooking'">
       <ng-container *vxShellActions>
+        <a routerLink="../bookings" variant="outline" vx-button>
+          <vx-icon>event_note</vx-icon> {{ t('myBookings') }}
+        </a>
         <button
           vx-button
           [attr.aria-label]="t('refresh')"
@@ -221,8 +224,6 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
               </div>
             </div>
           }
-
-          <my-desk-bookings />
         </div>
       }
     </ng-container>
