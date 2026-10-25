@@ -86,6 +86,27 @@ export type { DataPointDto } from './lib/data-point';
 export type { DeleteCategoryDto } from './lib/delete-category';
 export type { DiscardDraftTransactionDto } from './lib/discard-draft-transaction';
 export {
+  type DividendAmountDto,
+  type DividendAmountMode,
+  type DividendMonthDto,
+  type DividendMonthStatus,
+  DividendMonthStatuses,
+  type DividendPaymentDto,
+  type DividendPaymentType,
+  DividendPaymentTypes,
+  type DividendReportDto,
+  type DividendReportParams,
+  type DividendSecurityDto,
+  type DividendSyncDto,
+  type DividendSyncFailureDto,
+  type DividendSyncStatus,
+  type DividendSyncTrigger,
+  type DividendTotalDto,
+  type SyncDividendsDto,
+  type YearRangeDto,
+} from './lib/dividend';
+export { DividendsApi } from './lib/dividends-api';
+export {
   type ExchangeRateDto,
   type ExchangeRateQueryParams,
   type ExchangeRateSource,

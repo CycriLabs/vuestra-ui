@@ -30,6 +30,10 @@ export {
   MERCHANTS_KEYS,
   MerchantsApiService,
 } from './lib/merchants-api.service';
+export {
+  DIVIDENDS_KEYS,
+  DividendsApiService,
+} from './lib/dividends-api.service';
 export { REPORTS_KEYS, ReportsApiService } from './lib/reports-api.service';
 export { RULES_KEYS, RulesApiService } from './lib/rules-api.service';
 export {
