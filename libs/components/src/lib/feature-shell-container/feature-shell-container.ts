@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { booleanAttribute, Component, inject, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ROUTE_TITLE } from '@eam-js/core/common';
 import { TranslocoPipe } from '@eam-js/core/i18n';
@@ -7,6 +7,13 @@ import { BreadcrumbComponent } from '../breadcrumb';
 import { HeadingModule } from '../heading';
 import { FeatureShellSlots } from './feature-shell-slots';
 
+/**
+ * Layout of a feature: a heading with title, breadcrumb and actions, an
+ * optional menubar and sidebar, and the routed content. Pages and the shell
+ * itself fill title, actions, menubar and sidebar through the slot
+ * directives, e.g. `*vxShellActions`; without a registered title, the route
+ * title is shown.
+ */
 @Component({
   selector: 'vx-feature-shell-container',
   imports: [
@@ -22,9 +29,6 @@ import { FeatureShellSlots } from './feature-shell-slots';
         <vx-heading-title>
           <ng-container [ngTemplateOutlet]="titleTemplate" />
         </vx-heading-title>
-      } @else if (titleId()) {
-        <!-- the portal brings its own <h1> -->
-        <div class="vx-heading-title" [attr.id]="titleId()"></div>
       } @else {
         <vx-heading-title>
           {{ title() || fallbackTitle() | transloco }}
@@ -36,20 +40,12 @@ import { FeatureShellSlots } from './feature-shell-slots';
         <vx-heading-actions>
           <ng-container [ngTemplateOutlet]="actionsTemplate" />
         </vx-heading-actions>
-      } @else if (actionsId()) {
-        <vx-heading-actions [attr.id]="actionsId()" />
-      } @else {
-        <vx-heading-actions>
-          <ng-content select="[slot=actions]" />
-        </vx-heading-actions>
       }
 
       @if (slots.menubar(); as menubarTemplate) {
         <vx-heading-menubar>
           <ng-container [ngTemplateOutlet]="menubarTemplate" />
         </vx-heading-menubar>
-      } @else if (menubarId()) {
-        <vx-heading-menubar [attr.id]="menubarId()" />
       }
     </vx-heading>
 
@@ -57,10 +53,6 @@ import { FeatureShellSlots } from './feature-shell-slots';
       @if (slots.sidebar(); as sidebarTemplate) {
         <div class="w-[300px] shrink-0 overflow-auto p-3">
           <ng-container [ngTemplateOutlet]="sidebarTemplate" />
-        </div>
-      } @else if (hasSidebar()) {
-        <div class="w-[300px] shrink-0 overflow-auto p-3">
-          <ng-content select="[slot=sidebar]" />
         </div>
       }
 
@@ -75,16 +67,8 @@ import { FeatureShellSlots } from './feature-shell-slots';
   host: { class: 'flex h-full flex-col' },
 })
 export class FeatureShellContainer {
-  readonly actionsId = input<string>('');
+  /** Translation key of the title for routes without a title. */
   readonly fallbackTitle = input<string>('');
-  readonly hasSidebar = input<boolean>(true, { transform: booleanAttribute });
-  /**
-   * Id of an optional full-width row below the heading. Routed children fill
-   * it via `vx-heading-actions-portal`, e.g. with a tab nav bar. It stays
-   * hidden while empty.
-   */
-  readonly menubarId = input<string>('');
-  readonly titleId = input<string>('');
 
   protected readonly slots = inject(FeatureShellSlots);
   protected readonly title = inject(ROUTE_TITLE);
