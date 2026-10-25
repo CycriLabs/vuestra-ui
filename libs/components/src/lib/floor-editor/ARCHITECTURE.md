@@ -224,7 +224,10 @@ Keyboard: `Ctrl+Z` / `Ctrl+Shift+Z` / `Ctrl+Y` undo/redo · `Ctrl+C/V/D`
 copy/paste/duplicate (clipboard is floor-agnostic; repeated pastes cascade
 one grid cell each) · `Delete`/`Backspace` ·
 arrows nudge by snap step (`Shift` = full grid cell) · `Escape` cancels
-draft → selection · `Space` (held) pans · wheel pans, `Ctrl`+wheel zooms.
+draft → selection → back to the select tool · `1`–`5` pick the tools in
+toolbar order (`TOOL_KEYS`), `M`/`T` add a marker/text (`ADD_KEYS`) — off
+with `[shortcuts]="false"` · `Space` (held) pans · wheel pans, `Ctrl`+wheel
+zooms.
 
 ## Testing
 

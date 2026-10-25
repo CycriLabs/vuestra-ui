@@ -86,6 +86,132 @@ describe('FloorEditor', () => {
     expect(markers[1].icon).toBe('chair');
   });
 
+  describe('tool keys', () => {
+    function press(target: Element, key: string, init: KeyboardEventInit = {}) {
+      const event = new KeyboardEvent('keydown', {
+        key,
+        bubbles: true,
+        cancelable: true,
+        ...init,
+      });
+      target.dispatchEvent(event);
+      return event;
+    }
+
+    function editorEl(el: HTMLElement) {
+      return el.querySelector('vx-floor-editor') as HTMLElement;
+    }
+
+    it('selects the tools with the number keys in toolbar order', () => {
+      const { store, el } = setup();
+      const editor = editorEl(el);
+
+      expect(press(editor, '3').defaultPrevented).toBe(true);
+      expect(store.tool()).toBe('wall');
+      press(editor, '5');
+      expect(store.tool()).toBe('window');
+      press(editor, '2');
+      expect(store.tool()).toBe('pan');
+      expect(press(editor, '6').defaultPrevented).toBe(false);
+      expect(store.tool()).toBe('pan');
+    });
+
+    it('drops the draft wall when switching by key', () => {
+      const { store, el } = setup();
+      store.setTool('wall');
+      store.draftWall.set({ x1: 0, y1: 0, x2: 10, y2: 0 });
+
+      press(editorEl(el), '1');
+
+      expect(store.tool()).toBe('select');
+      expect(store.draftWall()).toBeNull();
+    });
+
+    it('adds a marker with M and a text with T', () => {
+      const { fixture, store, el } = setup();
+      press(editorEl(el), 'm');
+      press(editorEl(el), 'T', { shiftKey: true });
+      fixture.detectChanges();
+
+      const floor = fixture.componentInstance.plan().floors[0];
+      expect(floor.markers).toHaveLength(2);
+      expect(floor.texts).toHaveLength(1);
+      expect(store.selection()).toEqual([
+        { kind: 'text', id: floor.texts[0].id },
+      ]);
+    });
+
+    it('ignores auto-repeat, modifiers and keys typed into fields', () => {
+      const { fixture, store, el } = setup();
+      const editor = editorEl(el);
+
+      press(editor, 'm', { repeat: true });
+      press(editor, '3', { ctrlKey: true });
+      press(editor, '3', { altKey: true });
+      press(editor, '3', { metaKey: true });
+      store.selectOne({ kind: 'marker', id: 'm1' });
+      fixture.detectChanges();
+      const field = el.querySelector('vx-floor-editor-side-panel input');
+      expect(field).not.toBeNull();
+      press(field as Element, '3');
+      press(field as Element, 'm');
+
+      expect(store.tool()).toBe('select');
+      expect(fixture.componentInstance.plan().floors[0].markers).toHaveLength(
+        1
+      );
+    });
+
+    it('returns to the select tool on Escape after clearing the selection', () => {
+      const { store, el } = setup();
+      const editor = editorEl(el);
+      store.setTool('door');
+      store.selectOne({ kind: 'marker', id: 'm1' });
+
+      press(editor, 'Escape');
+      expect(store.selection()).toEqual([]);
+      expect(store.tool()).toBe('door');
+
+      expect(press(editor, 'Escape').defaultPrevented).toBe(true);
+      expect(store.tool()).toBe('select');
+      expect(press(editor, 'Escape').defaultPrevented).toBe(false);
+    });
+
+    it('shows the keys in the toolbar', () => {
+      const { el } = setup();
+      const wall = el.querySelector('[aria-label="Draw walls"]');
+      expect(wall?.getAttribute('aria-keyshortcuts')).toBe('3');
+    });
+
+    it('turns the keys off with shortcuts = false', () => {
+      @Component({
+        imports: [FloorEditor],
+        template: `<vx-floor-editor [shortcuts]="false" [(plan)]="plan" />`,
+      })
+      class NoShortcutsHost {
+        readonly plan = signal<FloorPlan>(planWithMarker());
+      }
+      const fixture = TestBed.createComponent(NoShortcutsHost);
+      fixture.detectChanges();
+      const el = fixture.nativeElement as HTMLElement;
+      const store = fixture.debugElement
+        .query(By.directive(FloorEditor))
+        .injector.get(FloorEditorStore);
+
+      press(editorEl(el), '3');
+      press(editorEl(el), 'm');
+      store.setTool('wall');
+      press(editorEl(el), 'Escape');
+
+      expect(store.tool()).toBe('wall');
+      expect(fixture.componentInstance.plan().floors[0].markers).toHaveLength(
+        1
+      );
+      const wall = el.querySelector('[aria-label="Draw walls"]');
+      expect(wall?.hasAttribute('aria-keyshortcuts')).toBe(false);
+    });
+  });
+
   describe('images', () => {
     @Component({
       imports: [FloorEditor],
