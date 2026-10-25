@@ -12,11 +12,15 @@ import { ConfigService } from '@eam-js/core/common';
   template: `
     <div class="layout-top-bar">
       <a routerLink="/" variant="link" vx-button>Home</a>
+      <a routerLink="/blocks" variant="link" vx-button>Blocks</a>
       <a routerLink="/documentation/components" variant="link" vx-button>
         Components
       </a>
       <a routerLink="/documentation/charts" variant="link" vx-button>
         Charts
+      </a>
+      <a routerLink="/theme-generator" variant="link" vx-button>
+        Theme Generator
       </a>
 
       <div class="grow"></div>
