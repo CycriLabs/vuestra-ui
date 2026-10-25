@@ -65,6 +65,25 @@ import { ViewProjectStore } from './view-project-store';
         </button>
       </vx-heading-actions-portal>
 
+      <vx-heading-actions-portal id="projects-shell-menubar__portal">
+        <nav
+          class="-ml-3"
+          variant="underline"
+          vx-tab-nav-bar
+          [attr.aria-label]="projectQuery.data()?.title"
+        >
+          <a routerLink="details" vxTabLink>{{ t('details') }}</a>
+          <a routerLink="milestones" vxTabLink>{{ t('milestones') }}</a>
+          <a routerLink="workflow" vxTabLink>{{ t('workflow') }}</a>
+          <a routerLink="issues" vxTabLink>{{ t('issues') }}</a>
+          <a routerLink="boards" vxTabLink>{{ t('boards') }}</a>
+          @if (projectQuery.data()?.scrumEnabled) {
+            <a routerLink="backlog" vxTabLink>{{ t('backlog') }}</a>
+            <a routerLink="sprint" vxTabLink>{{ t('sprint') }}</a>
+          }
+        </nav>
+      </vx-heading-actions-portal>
+
       <div class="grid h-full grid-cols-12 gap-4">
         <div class="col-span-9">
           @if (projectQuery.isSuccess() && !projectQuery.data().workflowId) {
@@ -72,23 +91,6 @@ import { ViewProjectStore } from './view-project-store';
               {{ t('no-workflow-assigned') }}
             </vx-notification-box>
           }
-
-          <nav
-            class="mb-2"
-            stretchTabs
-            vx-tab-nav-bar
-            [attr.aria-label]="projectQuery.data()?.title"
-          >
-            <a routerLink="details" vxTabLink>{{ t('details') }}</a>
-            <a routerLink="milestones" vxTabLink>{{ t('milestones') }}</a>
-            <a routerLink="workflow" vxTabLink>{{ t('workflow') }}</a>
-            <a routerLink="issues" vxTabLink>{{ t('issues') }}</a>
-            <a routerLink="boards" vxTabLink>{{ t('boards') }}</a>
-            @if (projectQuery.data()?.scrumEnabled) {
-              <a routerLink="backlog" vxTabLink>{{ t('backlog') }}</a>
-              <a routerLink="sprint" vxTabLink>{{ t('sprint') }}</a>
-            }
-          </nav>
 
           <router-outlet />
         </div>

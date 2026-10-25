@@ -7,6 +7,7 @@ import { FeatureShellContainer } from '@eam-js/components/feature-shell-containe
   template: `
     <vx-feature-shell-container
       actionsId="projects-shell-actions__portal"
+      menubarId="projects-shell-menubar__portal"
       titleId="projects-shell-title__portal"
       [hasSidebar]="false"
     />
