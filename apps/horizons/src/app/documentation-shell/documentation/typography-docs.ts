@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { DemoComponents } from '../../../../components/demo-components';
+import { DemoComponents } from '../../../components/demo-components';
 
 @Component({
   imports: [DemoComponents],
