@@ -822,6 +822,27 @@
       "forecast": "Prognose",
       "total": "Summe",
       "no-data": "Keine Daten"
+    },
+    "summary": {
+      "total": "Dividenden {{year}}",
+      "no-data": "Keine Daten",
+      "received": "Erhalten",
+      "forecast": "Prognose",
+      "without-data": "Für diese gehaltenen Wertpapiere gibt es noch keine Dividendendaten; ihre Dividenden fehlen in der Prognose:",
+      "last-sync": "Dividendendaten synchronisiert am {{date}}",
+      "never-synced": "Dividendendaten noch nicht synchronisiert"
+    },
+    "payments": {
+      "types": {
+        "RECEIVED": "Erhalten",
+        "ANNOUNCED": "Angekündigt",
+        "ESTIMATED": "Geschätzt"
+      },
+      "per-share": "{{quantity}} × {{amount}}",
+      "ex-date": "ex {{date}}",
+      "net-estimated": "vor Steuern",
+      "none": "Keine Dividenden in diesem Jahr",
+      "none-in-month": "Keine Dividenden in diesem Monat"
     }
   }
 }
