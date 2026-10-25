@@ -1,5 +1,11 @@
 import { NgClass, NgOptimizedImage, NgStyle } from '@angular/common';
-import { booleanAttribute, Component, computed, input } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  input,
+  signal,
+} from '@angular/core';
 import { Icon } from '../icon';
 
 export type AvatarShape = 'square' | 'circle';
@@ -10,15 +16,20 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
   imports: [NgClass, NgStyle, NgOptimizedImage, Icon],
   template: `
     <div [ngClass]="containerClasses()" [ngStyle]="style()" [style]="styles()">
-      @if (image(); as imageUrl) {
+      @if (imageUrl(); as imageUrl) {
         @if (imageUrl.startsWith('blob:')) {
-          <img [alt]="ariaLabel() ?? ''" [src]="imageUrl" />
+          <img
+            [alt]="ariaLabel() ?? ''"
+            [src]="imageUrl"
+            (error)="failedImage.set(imageUrl)"
+          />
         } @else {
           <img
             disableOptimizedSrcset
             fill
             [alt]="ariaLabel() ?? ''"
             [ngSrc]="imageUrl"
+            (error)="failedImage.set(imageUrl)"
           />
         }
       } @else if (icon()) {
@@ -86,7 +97,7 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
   ],
   host: {
     class: 'inline-block vx-avatar',
-    '[class.align-middle]': '!!this.image()',
+    '[class.align-middle]': '!!this.imageUrl()',
   },
 })
 export class Avatar {
@@ -100,6 +111,12 @@ export class Avatar {
   readonly style = input<{ [klass: string]: unknown } | null | undefined>();
   readonly ariaLabel = input<string | undefined>();
 
+  /** Image that failed to load; the icon or label is shown instead. */
+  protected readonly failedImage = signal<string | undefined>(undefined);
+  protected readonly imageUrl = computed(() => {
+    const image = this.image();
+    return image && image !== this.failedImage() ? image : undefined;
+  });
   protected readonly displayLabel = computed(() =>
     this.shortLabel() && this.label()
       ? this.label()?.charAt(0).toLocaleUpperCase()
@@ -107,7 +124,7 @@ export class Avatar {
   );
   protected readonly containerClasses = computed(() => ({
     avatar: true,
-    'avatar-image': !!this.image(),
+    'avatar-image': !!this.imageUrl(),
     'avatar-circle': this.shape() === 'circle',
     'avatar-s': this.size() === 's',
     'avatar-l': this.size() === 'l',
