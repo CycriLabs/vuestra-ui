@@ -27,6 +27,10 @@ import { HeadingModule } from '../heading';
           <ng-content select="[slot=actions]" />
         </vx-heading-actions>
       }
+
+      @if (menubarId()) {
+        <vx-heading-menubar [attr.id]="menubarId()" />
+      }
     </vx-heading>
 
     <div class="flex min-h-0 flex-1">
@@ -49,6 +53,12 @@ export class FeatureShellContainer {
   readonly actionsId = input<string>('');
   readonly fallbackTitle = input<string>('');
   readonly hasSidebar = input<boolean>(true, { transform: booleanAttribute });
+  /**
+   * Id of an optional full-width row below the heading. Routed children fill
+   * it via `vx-heading-actions-portal`, e.g. with a tab nav bar. It stays
+   * hidden while empty.
+   */
+  readonly menubarId = input<string>('');
   readonly titleId = input<string>('');
 
   protected readonly title = inject(ROUTE_TITLE);
