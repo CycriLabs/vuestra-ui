@@ -4,7 +4,7 @@ import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { Dialog } from '@eam-js/components/dialog';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { PageEvent } from '@eam-js/components/paginator';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
@@ -46,7 +46,7 @@ import { AccountDetailsStore } from './account-details.store';
     CardImports,
     ChartComponent,
     Button,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     Icon,
     SidePanel,
     SidePanelHeadless,
@@ -61,7 +61,7 @@ import { AccountDetailsStore } from './account-details.store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <vx-heading-actions-portal id="finances-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button vx-button (click)="addTransaction()">
           <vx-icon>add</vx-icon> {{ t('sec-transactions.add-transaction') }}
         </button>
@@ -75,7 +75,7 @@ import { AccountDetailsStore } from './account-details.store';
         <button vx-button (click)="refresh()">
           <vx-icon>refresh</vx-icon>
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       <div class="mb-3 flex gap-2">
         <div [style.width.px]="300">

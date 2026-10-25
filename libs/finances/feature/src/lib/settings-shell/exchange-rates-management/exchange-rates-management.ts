@@ -3,7 +3,7 @@ import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { MenuImports } from '@eam-js/components/menu';
 import { NotificationBox } from '@eam-js/components/notification';
@@ -47,7 +47,7 @@ const RATE_FORMAT: Intl.NumberFormatOptions = {
     DataTable,
     ExchangeRateFilterBar,
     ExchangeRateSyncPanel,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     Icon,
     MenuImports,
     NotificationBox,
@@ -56,7 +56,7 @@ const RATE_FORMAT: Intl.NumberFormatOptions = {
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-exchange-rates'">
-      <vx-heading-actions-portal id="finances-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button vx-button (click)="onCreate()">
           <vx-icon>add</vx-icon> {{ t('add-rate') }}
         </button>
@@ -68,7 +68,7 @@ const RATE_FORMAT: Intl.NumberFormatOptions = {
         >
           <vx-icon>refresh</vx-icon>
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       <div class="flex flex-col gap-4">
         <exchange-rate-sync-panel

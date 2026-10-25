@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { Dialog } from '@eam-js/components/dialog';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { NotificationBox } from '@eam-js/components/notification';
 import { PageEvent } from '@eam-js/components/paginator';
@@ -37,7 +37,7 @@ import { TransactionsStore } from './transactions.store';
     Button,
     CardImports,
     Icon,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     NotificationBox,
     SidePanel,
     SidePanelHeadless,
@@ -48,7 +48,7 @@ import { TransactionsStore } from './transactions.store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <vx-heading-actions-portal id="finances-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button disabled variant="outline" vx-button>
           <vx-icon>more_horiz</vx-icon>
         </button>
@@ -68,7 +68,7 @@ import { TransactionsStore } from './transactions.store';
         <button vx-button (click)="refresh()">
           <vx-icon>refresh</vx-icon>
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       <transaction-stats
         class="mb-4 block"

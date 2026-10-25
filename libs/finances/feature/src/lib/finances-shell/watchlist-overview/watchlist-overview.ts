@@ -4,7 +4,7 @@ import { CardImports } from '@eam-js/components/card';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
@@ -54,7 +54,7 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
     CellDef,
     DataTable,
     EmptyState,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     Icon,
     LoadingButtonDirective,
     NotificationBox,
@@ -67,7 +67,7 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-watchlist'">
-      <vx-heading-actions-portal id="finances-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button variant="outline" vx-button (click)="onAdd()">
           <vx-icon>add</vx-icon> {{ t('add-security') }}
         </button>
@@ -79,7 +79,7 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
         >
           <vx-icon>sync</vx-icon> {{ t('sync-action') }}
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       <vx-card role="region" [attr.aria-label]="t('title')">
         <vx-card-header class="flex-wrap gap-3">

@@ -2,7 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { Dialog } from '@eam-js/components/dialog';
 import { EmptyState } from '@eam-js/components/empty-state';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { RepeatPipe } from '@eam-js/components/repeat';
@@ -26,14 +26,14 @@ import { CreateAccountDialog } from '../../create-account-dialog';
     Button,
     EmptyState,
     Icon,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     RepeatPipe,
     AccountCard,
     AccountCardSkeleton,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <vx-heading-actions-portal id="finances-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button vx-button (click)="addAccount()">
           <vx-icon>add</vx-icon> {{ t('sec-accounts.add-account') }}
         </button>
@@ -41,7 +41,7 @@ import { CreateAccountDialog } from '../../create-account-dialog';
         <button vx-button (click)="refresh()">
           <vx-icon>refresh</vx-icon>
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       @if (accountsQuery.isLoading()) {
         <div class="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3">
