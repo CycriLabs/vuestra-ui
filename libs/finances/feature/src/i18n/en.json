@@ -866,6 +866,16 @@
     },
     "per-month": "Dividends per month",
     "per-month-subtitle": "Received dividends and the forecast; click a month to see its payments",
-    "payments-title": "Payments"
+    "payments-title": "Payments",
+    "errors": {
+      "load": "The dividends could not be loaded: {{error}}",
+      "invalid": "The dividends could not be calculated: {{error}}. Add the missing exchange rate in the settings.",
+      "unavailable": "No dividend data is available: {{error}}. Configure a dividend data provider, e.g. an Alpha Vantage API key.",
+      "sync-running": "A dividend synchronization is already running.",
+      "sync-start": "The synchronization could not be started"
+    },
+    "sync-toast": "{{succeeded}} synchronized, {{skipped}} up to date, {{failed}} failed",
+    "sync-error": "{{error}}",
+    "sync-failures": "{{failed}} failed: {{failures}}"
   }
 }
