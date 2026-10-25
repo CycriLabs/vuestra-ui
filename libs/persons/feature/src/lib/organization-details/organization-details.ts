@@ -2,7 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { EmptyState } from '@eam-js/components/empty-state';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { MenuImports } from '@eam-js/components/menu';
@@ -64,7 +64,7 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
     DataTable,
     EmptyState,
     FloorPlansSection,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     Icon,
     Input,
     MenuImports,
@@ -90,7 +90,7 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
       } @else if (organizationQuery.isError()) {
         <vx-api-error-box [query]="organizationQuery" />
       } @else if (organization(); as organization) {
-        <vx-heading-actions-portal id="persons-shell-actions__portal">
+        <ng-container *vxShellActions>
           @if (store.canManage()) {
             <button
               variant="outline"
@@ -130,7 +130,7 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
           >
             <vx-icon>refresh</vx-icon>
           </button>
-        </vx-heading-actions-portal>
+        </ng-container>
 
         <div class="flex flex-col gap-4">
           <vx-card class="gap-3 py-4">

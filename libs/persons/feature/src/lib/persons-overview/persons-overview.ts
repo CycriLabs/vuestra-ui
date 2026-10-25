@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { PageEvent, Paginator } from '@eam-js/components/paginator';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -14,16 +14,16 @@ import { PersonsOverviewStore } from './persons-overview-store';
     TranslocoDirective,
     Button,
     Icon,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     Paginator,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'persons'">
-      <vx-heading-actions-portal id="persons-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button vxButton (click)="onCreatePerson($event)">
           <vx-icon>add</vx-icon> {{ t('sec-persons.add-person') }}
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       @if (personsQuery.isSuccess()) {
         @for (person of personsQuery.data().data; track person.id) {

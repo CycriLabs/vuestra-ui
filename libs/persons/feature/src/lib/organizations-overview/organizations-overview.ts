@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { RepeatPipe } from '@eam-js/components/repeat';
@@ -22,7 +22,7 @@ import { OrganizationsOverviewStore } from './organizations-overview-store';
     ApiErrorBox,
     Button,
     EmptyState,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     Icon,
     RepeatPipe,
     Switch,
@@ -31,7 +31,7 @@ import { OrganizationsOverviewStore } from './organizations-overview-store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'persons.organizationsOverview'">
-      <vx-heading-actions-portal id="persons-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button
           vx-button
           [disabled]="createMutation.isPending()"
@@ -47,7 +47,7 @@ import { OrganizationsOverviewStore } from './organizations-overview-store';
         >
           <vx-icon>refresh</vx-icon>
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       <div class="flex flex-col gap-4">
         <div class="flex items-center justify-end gap-2">

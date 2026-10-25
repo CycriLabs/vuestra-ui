@@ -2,6 +2,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
+import {
+  provideFeatureShellSlotsTesting,
+  renderFeatureShellSlot,
+} from '@eam-js/components/feature-shell-container/testing';
 import { ToastService } from '@eam-js/components/toast';
 import { ApiError, QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
@@ -76,6 +80,7 @@ describe('OrganizationDetails', () => {
       },
     });
     fixture = TestBed.createComponent(OrganizationDetails);
+    portal = renderFeatureShellSlot('actions');
     element = fixture.nativeElement;
     fixture.detectChanges();
     await settle();
@@ -103,9 +108,6 @@ describe('OrganizationDetails', () => {
       remove: vi.fn(() => of(undefined)),
     };
     toast = { success: vi.fn(), error: vi.fn() };
-    portal = document.createElement('div');
-    portal.id = 'persons-shell-actions__portal';
-    document.body.appendChild(portal);
 
     await TestBed.configureTestingModule({
       imports: [
@@ -127,6 +129,7 @@ describe('OrganizationDetails', () => {
       ],
       providers: [
         provideHttpTesting(),
+        provideFeatureShellSlotsTesting(),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: ActivatedRoute, useValue: {} },
         { provide: Dialog, useValue: { open: openDialog } },

@@ -6,6 +6,10 @@ import {
   provideRouter,
 } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import {
+  provideFeatureShellSlotsTesting,
+  renderFeatureShellSlot,
+} from '@eam-js/components/feature-shell-container/testing';
 import { ToastService } from '@eam-js/components/toast';
 import { QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
@@ -66,6 +70,7 @@ describe('DeskBooking', () => {
       },
     });
     fixture = TestBed.createComponent(DeskBooking);
+    portal = renderFeatureShellSlot('actions');
     element = fixture.nativeElement;
     fixture.detectChanges();
     // organizations, floor plans, the plan and its availability load in
@@ -90,9 +95,6 @@ describe('DeskBooking', () => {
     floorImage = undefined;
     downloadImage = vi.fn(() => of(new Blob(['png'])));
     toast = { success: vi.fn(), error: vi.fn() };
-    portal = document.createElement('div');
-    portal.id = 'persons-shell-actions__portal';
-    document.body.appendChild(portal);
     await TestBed.configureTestingModule({
       imports: [
         DeskBooking,
@@ -110,6 +112,7 @@ describe('DeskBooking', () => {
       ],
       providers: [
         provideHttpTesting(),
+        provideFeatureShellSlotsTesting(),
         provideRouter([]),
         { provide: MAT_DATE_LOCALE, useValue: enUS },
         { provide: ActivatedRoute, useValue: {} },

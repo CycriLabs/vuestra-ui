@@ -5,7 +5,7 @@ import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { FloorViewer } from '@eam-js/components/floor-editor';
 import { FormFieldImports } from '@eam-js/components/form-field';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { ApiErrorBox } from '@eam-js/components/notification';
@@ -49,7 +49,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
     EmptyState,
     FloorViewer,
     FormFieldImports,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     Icon,
     Input,
     MyDeskBookings,
@@ -58,7 +58,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'persons.deskBooking'">
-      <vx-heading-actions-portal id="persons-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button
           vx-button
           [attr.aria-label]="t('refresh')"
@@ -67,7 +67,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
         >
           <vx-icon>refresh</vx-icon>
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       @if (store.organizationsQuery.isPending()) {
         <vx-skeleton height="480px" width="100%" />

@@ -8,7 +8,7 @@ import {
   FloorMarkerDefaults,
   FloorMarkerProperties,
 } from '@eam-js/components/floor-editor';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
@@ -56,7 +56,7 @@ const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
     EmptyState,
     FloorEditor,
     FloorMarkerProperties,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     Icon,
     NotificationBox,
     SkeletonComponent,
@@ -98,7 +98,7 @@ const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
           </a>
         </vx-empty-state>
       } @else if (store.floorPlan(); as floorPlan) {
-        <vx-heading-actions-portal id="persons-shell-actions__portal">
+        <ng-container *vxShellActions>
           <a
             variant="outline"
             vx-button
@@ -123,7 +123,7 @@ const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
           >
             <vx-icon>save</vx-icon> {{ t('save') }}
           </button>
-        </vx-heading-actions-portal>
+        </ng-container>
 
         <div class="flex flex-col gap-3">
           <div class="flex flex-wrap items-center gap-2">
