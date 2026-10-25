@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { Button } from '../button';
 import { Icon } from '../icon';
+import { Select } from '../select';
 
 export type PaginatorSize = 'sm' | 'md' | 'lg';
 
@@ -29,27 +30,23 @@ export interface PageEvent {
 
 @Component({
   selector: 'vx-paginator',
-  imports: [Button, Icon],
+  imports: [Button, Icon, Select],
   template: `
     <nav aria-label="Pagination" role="navigation" [class]="containerClasses()">
       <!-- Page size selector -->
       @if (showPageSizeSelector()) {
         <div [class]="pageSizeClasses()">
-          <label class="text-sm" for="pageSize">Rows per page:</label>
-          <select
-            id="pageSize"
-            [class]="selectClasses()"
-            (change)="onPageSizeSelectChange($event)"
-          >
-            @for (option of pageSizeOptions(); track option) {
-              <option
-                [selected]="option === calculatedPageSize()"
-                [value]="option"
-              >
-                {{ option }}
-              </option>
-            }
-          </select>
+          <span aria-hidden="true">Rows per page:</span>
+          <vx-select
+            ariaLabel="Rows per page"
+            class="w-24"
+            [clearable]="false"
+            [disabled]="disabled()"
+            [items]="pageSizeOptions()"
+            [searchable]="false"
+            [value]="calculatedPageSize()"
+            (valueChange)="onPageSizeChange($event)"
+          />
         </div>
       }
 
@@ -324,23 +321,6 @@ export class Paginator {
     return classes.join(' ');
   });
 
-  protected readonly selectClasses = computed(() => {
-    const classes = [
-      'rounded-md',
-      'border',
-      'border-outline',
-      'bg-surface',
-      'px-2',
-      'py-1',
-      'text-sm',
-      'focus:outline-none',
-      'focus:ring-2',
-      'focus:ring-primary',
-      'cursor-pointer',
-    ];
-    return classes.join(' ');
-  });
-
   protected readonly ellipsisClasses = computed(() => {
     const classes = ['px-2', 'text-sm', 'select-none'];
     return classes.join(' ');
@@ -452,9 +432,10 @@ export class Paginator {
     }
   }
 
-  protected onPageSizeSelectChange(event: Event): void {
-    const select = event.target as HTMLSelectElement;
-    const newSize = Number(select.value);
+  protected onPageSizeChange(newSize: number | null): void {
+    if (newSize === null || newSize === this.calculatedPageSize()) {
+      return;
+    }
     this.calculatedPageSize.set(newSize);
     this.page.emit({
       pageIndex: 1,

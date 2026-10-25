@@ -246,7 +246,8 @@ import { DemoComponents } from '../../../../components/demo-components';
           </li>
           <li>
             <code>showPageSizeSelector</code>: boolean - Whether to show the
-            rows per page dropdown (default: false)
+            rows per page select, rendered with <code>vx-select</code> (default:
+            false)
           </li>
           <li>
             <code>pageSize</code>: number - The current page size (rows per
@@ -254,11 +255,11 @@ import { DemoComponents } from '../../../../components/demo-components';
           </li>
           <li>
             <code>pageSizeOptions</code>: number[] - Available page size options
-            for the dropdown (default: [10, 25, 50, 100])
+            for the select (default: [10, 25, 50, 100])
           </li>
           <li>
-            <code>size</code>: 's' | 'm' | 'l' - The size of the paginator
-            buttons (default: 'm')
+            <code>size</code>: 'sm' | 'md' | 'lg' - The size of the paginator
+            buttons (default: 'md')
           </li>
           <li>
             <code>align</code>: 'start' | 'center' | 'end' - Alignment of the
