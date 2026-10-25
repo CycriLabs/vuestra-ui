@@ -11,8 +11,24 @@ export const appRoutes: Routes = [
         loadChildren: () => import('./documentation-shell'),
       },
       {
+        path: 'blocks',
+        loadComponent: () =>
+          import('./blocks/blocks-view').then(m => m.BlocksView),
+        title: 'Blocks',
+      },
+      {
+        path: 'theme-generator',
+        loadComponent: () =>
+          import('./theme-generator/theme-generator-view').then(
+            m => m.ThemeGeneratorView
+          ),
+        title: 'Theme Generator',
+      },
+      {
         path: '',
-        loadChildren: () => import('./welcome-shell'),
+        pathMatch: 'full',
+        loadComponent: () => import('./home/home-view').then(m => m.HomeView),
+        title: 'Home',
       },
       {
         path: '**',
