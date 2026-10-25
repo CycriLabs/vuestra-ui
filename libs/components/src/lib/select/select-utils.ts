@@ -30,7 +30,7 @@ export const POPUP_POSITIONS: ConnectedPosition[] = [
 export const SCROLL_END_THRESHOLD = 32;
 
 export const selectTriggerVariants = cva(
-  'border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-expanded:border-ring aria-expanded:ring-ring/50 aria-invalid:border-error aria-invalid:ring-error/20 flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-md border bg-transparent py-1 text-base shadow-xs transition-[color,box-shadow] outline-none select-none focus-visible:ring-[3px] aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-expanded:ring-[3px] md:text-sm',
+  'border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-expanded:border-ring aria-expanded:ring-ring/50 aria-invalid:border-error aria-invalid:ring-error/20 dark:aria-invalid:ring-error/40 bg-background dark:bg-input/30 flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-md border py-1 text-base shadow-xs transition-[color,box-shadow] outline-none select-none focus-visible:ring-[3px] aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-expanded:ring-[3px] md:text-sm',
   {
     variants: {
       size: {
