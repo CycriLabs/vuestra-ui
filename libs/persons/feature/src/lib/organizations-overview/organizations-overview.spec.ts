@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { Dialog } from '@eam-js/components/dialog';
+import {
+  provideFeatureShellSlotsTesting,
+  renderFeatureShellSlot,
+} from '@eam-js/components/feature-shell-container/testing';
 import { ToastService } from '@eam-js/components/toast';
 import { ApiError, QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
@@ -39,6 +43,7 @@ describe('OrganizationsOverview', () => {
 
   async function render() {
     fixture = TestBed.createComponent(OrganizationsOverview);
+    portal = renderFeatureShellSlot('actions');
     element = fixture.nativeElement;
     fixture.detectChanges();
     await settle();
@@ -57,9 +62,6 @@ describe('OrganizationsOverview', () => {
       create: vi.fn(() => of(TEST_ORGANIZATIONS[0])),
     };
     toast = { success: vi.fn(), error: vi.fn() };
-    portal = document.createElement('div');
-    portal.id = 'persons-shell-actions__portal';
-    document.body.appendChild(portal);
 
     await TestBed.configureTestingModule({
       imports: [
@@ -78,6 +80,7 @@ describe('OrganizationsOverview', () => {
       ],
       providers: [
         provideHttpTesting(),
+        provideFeatureShellSlotsTesting(),
         provideRouter([]),
         { provide: Dialog, useValue: { open: openDialog } },
         { provide: OrganizationsApiService, useValue: service },

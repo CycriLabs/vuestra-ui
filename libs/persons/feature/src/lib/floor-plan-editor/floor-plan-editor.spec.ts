@@ -5,6 +5,10 @@ import {
   provideRouter,
 } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import {
+  provideFeatureShellSlotsTesting,
+  renderFeatureShellSlot,
+} from '@eam-js/components/feature-shell-container/testing';
 import { FloorPlan } from '@eam-js/components/floor-editor';
 import { ToastService } from '@eam-js/components/toast';
 import { ApiError, QueryClient } from '@eam-js/core/http';
@@ -57,6 +61,7 @@ describe('FloorPlanEditor', () => {
       },
     });
     fixture = TestBed.createComponent(FloorPlanEditor);
+    portal = renderFeatureShellSlot('actions');
     element = fixture.nativeElement;
     fixture.detectChanges();
     const queryClient = TestBed.inject(QueryClient);
@@ -106,9 +111,6 @@ describe('FloorPlanEditor', () => {
       ),
     };
     toast = { success: vi.fn(), error: vi.fn() };
-    portal = document.createElement('div');
-    portal.id = 'persons-shell-actions__portal';
-    document.body.appendChild(portal);
     await TestBed.configureTestingModule({
       imports: [
         FloorPlanEditor,
@@ -119,6 +121,7 @@ describe('FloorPlanEditor', () => {
       ],
       providers: [
         provideHttpTesting(),
+        provideFeatureShellSlotsTesting(),
         provideRouter([]),
         { provide: ActivatedRoute, useValue: {} },
         { provide: ConfirmationService, useValue: { open: confirm } },
