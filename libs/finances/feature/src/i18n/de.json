@@ -6,6 +6,7 @@
   "transactions": "Transaktionen",
   "budgets": "Budgets",
   "reports": "Berichte",
+  "dividends": "Dividenden",
   "watchlist": "Watchlist",
   "settings": "Einstellungen",
   "portfolio": "Portfolio",
@@ -843,6 +844,28 @@
       "net-estimated": "vor Steuern",
       "none": "Keine Dividenden in diesem Jahr",
       "none-in-month": "Keine Dividenden in diesem Monat"
-    }
+    },
+    "refresh": "Aktualisieren",
+    "sync-action": "Synchronisieren",
+    "mode": "Beträge",
+    "modes": {
+      "net": "Netto",
+      "gross": "Brutto"
+    },
+    "sync-statuses": {
+      "RUNNING": "Synchronisiert …",
+      "SUCCEEDED": "Synchronisiert",
+      "PARTIALLY_FAILED": "Teilweise synchronisiert",
+      "FAILED": "Synchronisierung fehlgeschlagen"
+    },
+    "sync-result": "{{succeeded}} synchronisiert, {{skipped}} aktuell, {{failed}} fehlgeschlagen um {{time}}",
+    "retry": "Erneut versuchen",
+    "empty": {
+      "title": "Noch keine Dividenden",
+      "text": "Legen Sie ein Depot mit Wertpapieren an oder buchen Sie eine Dividende, um Ihre Dividenden und ihre Prognose zu sehen."
+    },
+    "per-month": "Dividenden pro Monat",
+    "per-month-subtitle": "Erhaltene Dividenden und die Prognose; klicken Sie auf einen Monat, um seine Zahlungen zu sehen",
+    "payments-title": "Zahlungen"
   }
 }

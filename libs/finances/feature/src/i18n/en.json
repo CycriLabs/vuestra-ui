@@ -6,6 +6,7 @@
   "transactions": "Transactions",
   "budgets": "Budgets",
   "reports": "Reports",
+  "dividends": "Dividends",
   "watchlist": "Watchlist",
   "settings": "Settings",
   "portfolio": "Portfolio",
@@ -843,6 +844,28 @@
       "net-estimated": "before taxes",
       "none": "No dividends in this year",
       "none-in-month": "No dividends in this month"
-    }
+    },
+    "refresh": "Refresh",
+    "sync-action": "Synchronize",
+    "mode": "Amounts",
+    "modes": {
+      "net": "Net",
+      "gross": "Gross"
+    },
+    "sync-statuses": {
+      "RUNNING": "Synchronizing",
+      "SUCCEEDED": "Synchronized",
+      "PARTIALLY_FAILED": "Partially synchronized",
+      "FAILED": "Synchronization failed"
+    },
+    "sync-result": "{{succeeded}} synchronized, {{skipped}} up to date, {{failed}} failed at {{time}}",
+    "retry": "Retry",
+    "empty": {
+      "title": "No dividends yet",
+      "text": "Add an investment account with securities or book a dividend to see your dividends and their forecast."
+    },
+    "per-month": "Dividends per month",
+    "per-month-subtitle": "Received dividends and the forecast; click a month to see its payments",
+    "payments-title": "Payments"
   }
 }

@@ -114,6 +114,12 @@ export function createNavigationData(): Observable<NavigationData> {
           hidden: !user,
         },
         {
+          title: 'dividends',
+          tooltip: 'sec-nav.tooltip-dividends',
+          url: 'finances/dividends',
+          hidden: !user,
+        },
+        {
           title: 'watchlist',
           tooltip: 'sec-nav.tooltip-watchlist',
           url: 'finances/watchlist',
