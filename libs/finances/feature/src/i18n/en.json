@@ -822,6 +822,27 @@
       "forecast": "Forecast",
       "total": "Total",
       "no-data": "No data"
+    },
+    "summary": {
+      "total": "Dividends {{year}}",
+      "no-data": "No data",
+      "received": "Received",
+      "forecast": "Forecast",
+      "without-data": "No dividend data for these held securities yet; their dividends are missing in the forecast:",
+      "last-sync": "Dividend data synchronized {{date}}",
+      "never-synced": "Dividend data not synchronized yet"
+    },
+    "payments": {
+      "types": {
+        "RECEIVED": "Received",
+        "ANNOUNCED": "Announced",
+        "ESTIMATED": "Estimated"
+      },
+      "per-share": "{{quantity}} × {{amount}}",
+      "ex-date": "ex {{date}}",
+      "net-estimated": "before taxes",
+      "none": "No dividends in this year",
+      "none-in-month": "No dividends in this month"
     }
   }
 }
