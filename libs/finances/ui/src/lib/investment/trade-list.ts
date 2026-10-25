@@ -28,7 +28,11 @@ import { SecurityAvatar } from '../security-avatar';
     <ul *transloco="let t; prefix: 'finances.sec-investments'" class="divide-y">
       @for (trade of sortedTrades(); track trade.id) {
         <li class="flex items-center gap-3 py-2.5">
-          <security-avatar [security]="trade" />
+          <security-avatar
+            [hasIcon]="trade.hasIcon"
+            [securityId]="trade.securityId"
+            [ticker]="trade.ticker"
+          />
 
           <div class="flex min-w-0 grow flex-col">
             <span class="vx-text-sm flex items-center gap-2">

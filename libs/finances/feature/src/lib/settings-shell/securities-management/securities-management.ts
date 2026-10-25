@@ -70,7 +70,12 @@ import { WatchlistStore } from '../../watchlist.store';
           <vx-card-content>
             @for (security of securities(); track security.id) {
               <div class="flex items-center gap-3">
-                <security-avatar [security]="security" />
+                <security-avatar
+                  [hasIcon]="security.hasIcon"
+                  [name]="security.name"
+                  [securityId]="security.id"
+                  [ticker]="security.ticker"
+                />
                 <div class="flex min-w-0 grow flex-col">
                   <span class="flex items-center gap-2">
                     <span class="font-medium">{{ security.ticker }}</span>

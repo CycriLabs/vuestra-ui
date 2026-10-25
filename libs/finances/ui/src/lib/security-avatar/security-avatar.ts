@@ -1,16 +1,11 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { Avatar } from '@eam-js/components/avatar';
-
-/** The parts of a security, position, trade or instrument the avatar needs. */
-export interface SecurityAvatarSource {
-  ticker: string;
-  name?: string;
-  iconUrl?: string | null;
-}
+import { HttpConfiguration } from '@eam-js/core/http';
+import { SecuritiesApi } from '@eam-js/finances/api';
 
 /**
- * Shows the logo of a security if the backend knows one and it can be loaded,
- * otherwise the first letter of its ticker.
+ * Shows the logo of a security from the public icon endpoint of the backend,
+ * or the first letter of its ticker if there is none or it cannot be loaded.
  */
 @Component({
   selector: 'security-avatar',
@@ -18,19 +13,30 @@ export interface SecurityAvatarSource {
   template: `
     <vx-avatar
       shortLabel
-      [ariaLabel]="security().name ?? security().ticker"
+      [ariaLabel]="name() ?? ticker()"
       [image]="image()"
-      [label]="security().ticker"
+      [label]="ticker()"
       [size]="size()"
     />
   `,
   host: { class: 'inline-flex shrink-0' },
 })
 export class SecurityAvatar {
-  readonly security = input.required<SecurityAvatarSource>();
+  private readonly httpConfiguration = inject(HttpConfiguration);
+
+  readonly securityId = input.required<string>();
+  readonly ticker = input.required<string>();
+  readonly name = input<string>();
+  /** False if the backend knows that the security has no logo. */
+  readonly hasIcon = input<boolean | null>();
   readonly size = input<'s' | 'm' | 'l'>('m');
 
-  protected readonly image = computed(
-    () => this.security().iconUrl || undefined
+  protected readonly image = computed(() =>
+    this.hasIcon() === false
+      ? undefined
+      : SecuritiesApi.PUBLIC_SECURITY_ICON.replace(
+          '{api}',
+          this.httpConfiguration.getUrl('api')
+        ).replace('{id}', encodeURIComponent(this.securityId()))
   );
 }

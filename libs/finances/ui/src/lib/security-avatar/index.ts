@@ -1,1 +1,1 @@
-export { SecurityAvatar, type SecurityAvatarSource } from './security-avatar';
+export { SecurityAvatar } from './security-avatar';

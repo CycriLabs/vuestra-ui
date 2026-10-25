@@ -164,7 +164,13 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
           >
             <ng-template let-entry vxCellDef="name">
               <span class="flex items-center gap-2">
-                <security-avatar size="s" [security]="entry.security" />
+                <security-avatar
+                  size="s"
+                  [hasIcon]="entry.security.hasIcon"
+                  [name]="entry.security.name"
+                  [securityId]="entry.security.id"
+                  [ticker]="entry.security.ticker"
+                />
                 <span class="font-medium">{{ entry.security.name }}</span>
               </span>
             </ng-template>

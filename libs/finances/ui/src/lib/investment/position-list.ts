@@ -59,7 +59,12 @@ export interface PositionTradeEvent {
           role="row"
         >
           <span class="flex min-w-0 items-center gap-2" role="cell">
-            <security-avatar [security]="position" />
+            <security-avatar
+              [hasIcon]="position.hasIcon"
+              [name]="position.name"
+              [securityId]="position.securityId"
+              [ticker]="position.ticker"
+            />
             <span class="flex min-w-0 flex-col">
               <span class="vx-text-sm truncate font-medium">
                 {{ position.ticker }}

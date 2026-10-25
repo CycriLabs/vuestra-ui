@@ -57,7 +57,13 @@ const EMPTY_COLLECTION = {
           </ng-template>
           <ng-template let-item vxSelectOption>
             <span class="flex items-center gap-2">
-              <security-avatar size="s" [security]="item" />
+              <security-avatar
+                size="s"
+                [hasIcon]="item.hasIcon"
+                [name]="item.name"
+                [securityId]="item.id"
+                [ticker]="item.ticker"
+              />
               <span class="flex flex-col">
                 <span class="font-medium">{{ item.ticker }}</span>
                 <span class="vx-text-muted-xs">

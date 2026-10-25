@@ -48,10 +48,7 @@ export {
   type CategoryGroup,
   type CategoryNode,
 } from './lib/category-tree';
-export {
-  SecurityAvatar,
-  type SecurityAvatarSource,
-} from './lib/security-avatar';
+export { SecurityAvatar } from './lib/security-avatar';
 export {
   SECURITY_KEY_FIGURES,
   type SecurityKeyFigure,

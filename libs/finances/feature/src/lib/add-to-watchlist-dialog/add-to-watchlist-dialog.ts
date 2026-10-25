@@ -110,7 +110,12 @@ export interface AddToWatchlistDialogData {
                     [value]="security.id"
                     (change)="selected.set(security.id)"
                   />
-                  <security-avatar [security]="security" />
+                  <security-avatar
+                    [hasIcon]="security.hasIcon"
+                    [name]="security.name"
+                    [securityId]="security.id"
+                    [ticker]="security.ticker"
+                  />
                   <span class="flex min-w-0 grow flex-col">
                     <span class="flex items-center gap-2">
                       <span class="font-medium">{{ security.ticker }}</span>
