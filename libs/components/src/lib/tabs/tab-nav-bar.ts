@@ -1,6 +1,7 @@
 import {
   booleanAttribute,
   Component,
+  computed,
   Directive,
   inject,
   input,
@@ -21,14 +22,16 @@ import { RouterLinkActive } from '@angular/router';
  *   <a vxTabLink routerLink="issues">Issues</a>
  * </nav>
  * <router-outlet />
+ *
+ * Use `variant="underline"` for a flat bar that marks the active link with an
+ * underline, e.g. as menubar inside a page heading.
  */
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'nav[vx-tab-nav-bar]',
   template: `<ng-content />`,
   host: {
-    class:
-      'text-muted-foreground bg-muted flex w-fit items-center rounded-lg p-0.75',
+    '[class]': 'variantClasses()',
     '[class.self-start]': `alignTabs() === 'start'`,
     '[class.self-center]': `alignTabs() === 'center'`,
     '[class.self-end]': `alignTabs() === 'end'`,
@@ -38,6 +41,13 @@ import { RouterLinkActive } from '@angular/router';
 export class UITabNavBar {
   readonly alignTabs = input<'start' | 'center' | 'end'>('start');
   readonly stretchTabs = input(false, { transform: booleanAttribute });
+  readonly variant = input<'segmented' | 'underline'>('segmented');
+
+  protected readonly variantClasses = computed(() =>
+    this.variant() === 'underline'
+      ? 'flex w-fit items-end gap-1'
+      : 'text-muted-foreground bg-muted flex w-fit items-center rounded-lg p-0.75'
+  );
 }
 
 /**
@@ -47,7 +57,8 @@ export class UITabNavBar {
   selector: 'a[vxTabLink]',
   host: {
     class:
-      'text-foreground/60 hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:border-input aria-[current=page]:bg-background focus-visible:outline-ring flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap focus-visible:rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-4 aria-disabled:pointer-events-none aria-disabled:opacity-50',
+      'text-foreground/60 hover:text-foreground aria-[current=page]:text-foreground focus-visible:outline-ring flex cursor-pointer items-center justify-center gap-1.5 text-sm font-medium whitespace-nowrap focus-visible:rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-4 aria-disabled:pointer-events-none aria-disabled:opacity-50',
+    '[class]': 'variantClasses()',
     '[class.flex-1]': 'navBar.stretchTabs()',
     '[attr.aria-disabled]': 'disabled() || null',
     '[attr.tabindex]': 'disabled() ? -1 : null',
@@ -63,6 +74,12 @@ export class UITabLink {
   protected readonly navBar = inject(UITabNavBar);
 
   readonly disabled = input(false, { transform: booleanAttribute });
+
+  protected readonly variantClasses = computed(() =>
+    this.navBar.variant() === 'underline'
+      ? 'aria-[current=page]:border-primary border-b-2 border-transparent px-3 pt-2 pb-2.5'
+      : 'aria-[current=page]:border-input aria-[current=page]:bg-background rounded-md border border-transparent px-2 py-1'
+  );
 
   constructor() {
     inject(RouterLinkActive).ariaCurrentWhenActive = 'page';
