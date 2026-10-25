@@ -10,6 +10,11 @@ export interface SecurityDto {
   isin?: string;
   assetClass?: AssetClass;
   assetSubClass?: AssetSubClass;
+  /**
+   * Whether the logo is served by the public icon endpoint: true if stored, false
+   * if there is none, null if not looked up yet (the endpoint looks it up).
+   */
+  hasIcon?: boolean | null;
   /** The latest recorded price in the currency of the security. */
   latestPrice?: number;
   /** The day of the latest recorded price, e.g. '2026-10-05'. */

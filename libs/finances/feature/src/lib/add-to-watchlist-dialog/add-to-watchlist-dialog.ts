@@ -17,6 +17,7 @@ import { Tag } from '@eam-js/components/tag';
 import { injectQuery, keepPreviousData, QueryClient } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { SecurityDto } from '@eam-js/finances/api';
+import { SecurityAvatar } from '@eam-js/finances/ui';
 import {
   SECURITIES_KEYS,
   SecuritiesApiService,
@@ -47,6 +48,7 @@ export interface AddToWatchlistDialogData {
     Icon,
     Input,
     NotificationBox,
+    SecurityAvatar,
     SkeletonComponent,
     Tag,
     TranslocoDirective,
@@ -107,6 +109,12 @@ export interface AddToWatchlistDialogData {
                     [disabled]="watched"
                     [value]="security.id"
                     (change)="selected.set(security.id)"
+                  />
+                  <security-avatar
+                    [hasIcon]="security.hasIcon"
+                    [name]="security.name"
+                    [securityId]="security.id"
+                    [ticker]="security.ticker"
                   />
                   <span class="flex min-w-0 grow flex-col">
                     <span class="flex items-center gap-2">

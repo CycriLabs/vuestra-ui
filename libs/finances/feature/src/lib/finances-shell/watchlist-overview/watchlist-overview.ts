@@ -21,7 +21,7 @@ import {
   SecurityPriceSyncStatus,
   WatchlistEntryDto,
 } from '@eam-js/finances/api';
-import { SecurityKeyFigures } from '@eam-js/finances/ui';
+import { SecurityAvatar, SecurityKeyFigures } from '@eam-js/finances/ui';
 import { truthy } from '@eam-js/utilities/rxjs';
 import {
   AddToWatchlistDialog,
@@ -59,6 +59,7 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
     LoadingButtonDirective,
     NotificationBox,
     RowDetailDef,
+    SecurityAvatar,
     SecurityKeyFigures,
     Tag,
     TranslocoCurrencyPipe,
@@ -162,7 +163,16 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
             [rowId]="rowId"
           >
             <ng-template let-entry vxCellDef="name">
-              <span class="font-medium">{{ entry.security.name }}</span>
+              <span class="flex items-center gap-2">
+                <security-avatar
+                  size="s"
+                  [hasIcon]="entry.security.hasIcon"
+                  [name]="entry.security.name"
+                  [securityId]="entry.security.id"
+                  [ticker]="entry.security.ticker"
+                />
+                <span class="font-medium">{{ entry.security.name }}</span>
+              </span>
             </ng-template>
 
             <ng-template let-entry vxCellDef="price">

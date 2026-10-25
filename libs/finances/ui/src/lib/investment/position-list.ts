@@ -9,6 +9,7 @@ import {
   TranslocoDecimalPipe,
   TranslocoPercentPipe,
 } from '@eam-js/core/l10n';
+import { SecurityAvatar } from '../security-avatar';
 
 export interface PositionTradeEvent {
   position: PositionDto;
@@ -28,6 +29,7 @@ export interface PositionTradeEvent {
     Button,
     Icon,
     MenuImports,
+    SecurityAvatar,
     TranslocoDirective,
   ],
   template: `
@@ -56,12 +58,20 @@ export interface PositionTradeEvent {
           class="grid grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))_auto] items-center gap-3 border-b py-2.5 last:border-b-0"
           role="row"
         >
-          <span class="flex min-w-0 flex-col" role="cell">
-            <span class="vx-text-sm truncate font-medium">
-              {{ position.ticker }}
-            </span>
-            <span class="vx-text-muted-xs truncate">
-              {{ position.name }}
+          <span class="flex min-w-0 items-center gap-2" role="cell">
+            <security-avatar
+              [hasIcon]="position.hasIcon"
+              [name]="position.name"
+              [securityId]="position.securityId"
+              [ticker]="position.ticker"
+            />
+            <span class="flex min-w-0 flex-col">
+              <span class="vx-text-sm truncate font-medium">
+                {{ position.ticker }}
+              </span>
+              <span class="vx-text-muted-xs truncate">
+                {{ position.name }}
+              </span>
             </span>
           </span>
           <span class="vx-text-sm text-right tabular-nums" role="cell">

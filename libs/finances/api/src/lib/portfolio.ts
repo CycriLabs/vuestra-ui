@@ -7,6 +7,11 @@ export interface PositionDto {
   isin?: string;
   assetClass?: AssetClass;
   assetSubClass?: AssetSubClass;
+  /**
+   * Whether the logo is served by the public icon endpoint: true if stored, false
+   * if there is none, null if not looked up yet (the endpoint looks it up).
+   */
+  hasIcon?: boolean | null;
   qty: number;
   price: number;
   priceCurrency: string;
