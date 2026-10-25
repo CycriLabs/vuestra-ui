@@ -28,6 +28,11 @@ export interface ChartConfig {
   centerLabel?: string;
   /** Label shown for unavailable categories of bar charts, e.g. `No data`. */
   unavailableLabel?: string;
+  /**
+   * Label of the sum of all values shown below the values in the tooltip of
+   * bar charts, e.g. `Total`; no sum is shown if empty.
+   */
+  tooltipTotalLabel?: string;
 }
 
 export const DEFAULT_CONFIG: Required<ChartConfig> = {
@@ -47,6 +52,7 @@ export const DEFAULT_CONFIG: Required<ChartConfig> = {
   tooltipFormat: { dateStyle: 'medium', timeStyle: 'short' },
   centerLabel: '',
   unavailableLabel: '',
+  tooltipTotalLabel: '',
   padding: {
     top: 20,
     right: 20,

@@ -51,6 +51,18 @@ const OFFSET = 12;
             </span>
           </div>
         }
+        @if (total(); as total) {
+          <div class="row total">
+            <span>{{ config().tooltipTotalLabel }}</span>
+            <span class="value">
+              @if (formatter(); as formatter) {
+                {{ formatter(total.value, total.series) }}
+              } @else {
+                {{ total.value | translocoDecimal: config().yAxisFormat }}
+              }
+            </span>
+          </div>
+        }
       </div>
     }
   `,
@@ -95,6 +107,11 @@ const OFFSET = 12;
       );
       box-shadow: inset 0 0 0 1px var(--swatch);
     }
+    .total {
+      margin-top: 0.125rem;
+      border-top: 1px solid var(--vx-border, #e0e0e0);
+      font-weight: 600;
+    }
     .value {
       margin-left: auto;
       padding-left: 0.75rem;
@@ -108,6 +125,18 @@ export class ChartTooltipComponent {
   protected readonly config = this.chartService.config;
   protected readonly hovered = this.chartService.hovered;
   protected readonly formatter = this.chartService.tooltipFormatter;
+
+  // the sum is formatted like a value of the first hovered series
+  protected readonly total = computed(() => {
+    const points = this.hovered()?.points ?? [];
+    if (!this.config().tooltipTotalLabel || points.length === 0) {
+      return null;
+    }
+    return {
+      value: points.reduce((sum, point) => sum + point.origin.y, 0),
+      series: points[0].series,
+    };
+  });
 
   // The tooltip flips to the other side of the pointer in the right / bottom
   // half of the chart, so that it never overflows the chart.
