@@ -14,7 +14,7 @@ import {
 import { FileUpload } from '@eam-js/components/file-upload';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { SelectLabelDef, SelectOptionDef } from '@eam-js/components/select';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -41,7 +41,7 @@ export interface CreateReceiptTransactionDialogData {
     FileUpload,
     FormFieldImports,
     Icon,
-    NotificationBox,
+    ApiErrorBox,
     SelectLabelDef,
     SelectOptionDef,
     AccountOption,
@@ -55,9 +55,7 @@ export interface CreateReceiptTransactionDialogData {
       <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <vx-notification-box type="error">
-              {{ error() }}
-            </vx-notification-box>
+            <vx-api-error-box [apiError]="error()" />
           }
 
           <vx-form-field class="w-full">
@@ -118,7 +116,7 @@ export class CreateReceiptTransactionDialog {
     this.accountsService.read(params);
 
   private readonly file = signal<File | null>(null);
-  protected readonly error = signal('');
+  protected readonly error = signal<ApiError | null>(null);
 
   onFileInput(fileList: File[]) {
     if (fileList?.length === 1) {
@@ -154,7 +152,7 @@ export class CreateReceiptTransactionDialog {
         );
         this.dialogRef.close(true);
       } catch (err: unknown) {
-        this.error.set((err as ApiError).message);
+        this.error.set(err as ApiError);
         return;
       }
     });

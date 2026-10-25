@@ -12,7 +12,7 @@ import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import {
@@ -40,7 +40,7 @@ export interface CreateMerchantDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
-    NotificationBox,
+    ApiErrorBox,
     FormField,
   ],
   template: `
@@ -58,9 +58,7 @@ export interface CreateMerchantDialogData {
       <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <vx-notification-box type="error">
-              {{ error() }}
-            </vx-notification-box>
+            <vx-api-error-box [apiError]="error()" />
           }
 
           <vx-avatar
@@ -122,7 +120,7 @@ export class CreateMerchantDialog {
 
   protected readonly mode = computed(() => (this.data ? 'UPDATE' : 'CREATE'));
   protected readonly loading = signal(false);
-  protected readonly error = signal('');
+  protected readonly error = signal<ApiError | null>(null);
 
   constructor() {
     if (!this.data || !this.data.entity) {
@@ -156,7 +154,7 @@ export class CreateMerchantDialog {
         );
         this.dialogRef.close(true);
       } catch (err: unknown) {
-        this.error.set((err as ApiError).message);
+        this.error.set(err as ApiError);
         return;
       }
     });

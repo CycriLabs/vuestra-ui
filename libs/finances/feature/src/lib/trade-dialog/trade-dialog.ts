@@ -16,7 +16,7 @@ import {
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { RadioButton, RadioGroup } from '@eam-js/components/radio-group';
 import { Textarea } from '@eam-js/components/textarea';
 import { ApiError } from '@eam-js/core/http';
@@ -64,7 +64,7 @@ export interface TradeDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
-    NotificationBox,
+    ApiErrorBox,
     RadioButton,
     RadioGroup,
     Textarea,
@@ -83,9 +83,7 @@ export interface TradeDialogData {
       <div vx-dialog-content>
         <div class="flex flex-col gap-3">
           @if (error()) {
-            <vx-notification-box type="error">
-              {{ error() }}
-            </vx-notification-box>
+            <vx-api-error-box [apiError]="error()" />
           }
 
           <span class="sr-only" id="trade-type">{{ t('type') }}</span>
@@ -233,7 +231,7 @@ export class TradeDialog {
   protected readonly data = inject<TradeDialogData>(DIALOG_DATA);
 
   protected readonly types = TradeTypes;
-  readonly error = signal('');
+  readonly error = signal<ApiError | null>(null);
 
   protected readonly model = signal(
     toTradeModel(
@@ -275,7 +273,7 @@ export class TradeDialog {
             );
             this.dialogRef.close(true);
           } catch (err: unknown) {
-            this.error.set((err as ApiError).message);
+            this.error.set(err as ApiError);
           }
         },
         onInvalid: focusFirstInvalidField,

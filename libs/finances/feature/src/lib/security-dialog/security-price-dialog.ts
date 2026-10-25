@@ -22,7 +22,7 @@ import {
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
 import { TranslocoCurrencyPipe, TranslocoDatePipe } from '@eam-js/core/l10n';
@@ -57,7 +57,7 @@ export interface SecurityPriceDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
-    NotificationBox,
+    ApiErrorBox,
     TranslocoCurrencyPipe,
     TranslocoDatePipe,
     TranslocoDirective,
@@ -74,9 +74,7 @@ export interface SecurityPriceDialogData {
       <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <vx-notification-box type="error">
-              {{ error() }}
-            </vx-notification-box>
+            <vx-api-error-box [apiError]="error()" />
           }
           <span class="vx-text-muted-xs">
             @if (!data.price) {
@@ -161,7 +159,7 @@ export class SecurityPriceDialog {
   protected readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
   protected readonly data = inject<SecurityPriceDialogData>(DIALOG_DATA);
 
-  readonly error = signal('');
+  readonly error = signal<ApiError | null>(null);
 
   protected readonly model = signal({
     date: new Date(),
@@ -196,7 +194,7 @@ export class SecurityPriceDialog {
             );
             this.dialogRef.close(true);
           } catch (err: unknown) {
-            this.error.set((err as ApiError).message);
+            this.error.set(err as ApiError);
           }
         },
         onInvalid: focusFirstInvalidField,

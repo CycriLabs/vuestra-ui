@@ -16,7 +16,7 @@ import {
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
 import { Switch } from '@eam-js/components/switch';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
@@ -47,6 +47,7 @@ export interface RuleDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
+    ApiErrorBox,
     NotificationBox,
     Switch,
     TranslocoDirective,
@@ -62,9 +63,7 @@ export interface RuleDialogData {
       <div vx-dialog-content>
         <div class="flex flex-col gap-4">
           @if (error()) {
-            <vx-notification-box type="error">
-              {{ error() }}
-            </vx-notification-box>
+            <vx-api-error-box [apiError]="error()" />
           }
 
           <div class="grid grid-cols-[1fr_12rem] items-start gap-x-3">
@@ -173,7 +172,7 @@ export class RuleDialog {
       ? this.data.entity.conditions
       : undefined;
 
-  readonly error = signal('');
+  readonly error = signal<ApiError | null>(null);
 
   protected readonly model = signal(toRuleModel(this.data?.entity));
 
@@ -197,7 +196,7 @@ export class RuleDialog {
             );
             this.dialogRef.close(rule);
           } catch (err: unknown) {
-            this.error.set((err as ApiError).message);
+            this.error.set(err as ApiError);
           }
         },
         onInvalid: focusFirstInvalidField,

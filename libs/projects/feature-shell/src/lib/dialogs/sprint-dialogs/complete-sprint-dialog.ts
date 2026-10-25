@@ -9,7 +9,7 @@ import {
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { Select } from '@eam-js/components/select';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
@@ -45,7 +45,7 @@ export interface CompleteSprintDialogData {
     FormFieldImports,
     Icon,
     LoadingButtonDirective,
-    NotificationBox,
+    ApiErrorBox,
     Select,
     TranslocoDirective,
   ],
@@ -61,7 +61,7 @@ export interface CompleteSprintDialogData {
 
       <div class="flex flex-col gap-4" vx-dialog-content>
         @if (error()) {
-          <vx-notification-box type="error">{{ error() }}</vx-notification-box>
+          <vx-api-error-box [apiError]="error()" />
         }
 
         <dl class="grid grid-cols-2 gap-4">
@@ -127,7 +127,7 @@ export class CompleteSprintDialog {
     inject<DialogRef<CompleteSprintDto | null>>(DialogRef);
   protected readonly data = inject<CompleteSprintDialogData>(DIALOG_DATA);
 
-  protected readonly error = signal('');
+  protected readonly error = signal<ApiError | null>(null);
 
   /** The backlog has the empty ID. */
   protected readonly targets = [
@@ -147,12 +147,12 @@ export class CompleteSprintDialog {
     submission: {
       action: async f => {
         const complete = toCompleteSprint(f().value());
-        this.error.set('');
+        this.error.set(null);
         try {
           await this.data.complete(complete);
           this.dialogRef.close(complete);
         } catch (err: unknown) {
-          this.error.set((err as ApiError).message);
+          this.error.set(err as ApiError);
         }
       },
     },

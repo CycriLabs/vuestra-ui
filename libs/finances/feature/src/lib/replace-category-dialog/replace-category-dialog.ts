@@ -9,7 +9,7 @@ import {
 } from '@eam-js/components/dialog';
 import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { CategoryDto, DeleteCategoryDto } from '@eam-js/finances/api';
@@ -32,6 +32,7 @@ export interface ReplaceCategoryDialogData {
     DialogImports,
     LoadingButtonDirective,
     Icon,
+    ApiErrorBox,
     NotificationBox,
     TransactionCategorySelector,
     TransactionCategory,
@@ -45,9 +46,7 @@ export interface ReplaceCategoryDialogData {
       <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <vx-notification-box type="error">
-              {{ error() }}
-            </vx-notification-box>
+            <vx-api-error-box [apiError]="error()" />
           }
 
           <vx-notification-box type="warning">
@@ -81,7 +80,7 @@ export class ReplaceCategoryDialog {
   protected readonly data = inject<ReplaceCategoryDialogData>(DIALOG_DATA);
 
   protected readonly loading = signal(false);
-  protected readonly error = signal('');
+  protected readonly error = signal<ApiError | null>(null);
 
   protected readonly model = signal({
     newCategory: [] as CategoryDto[],
@@ -108,7 +107,7 @@ export class ReplaceCategoryDialog {
         );
         this.dialogRef.close(true);
       } catch (err: unknown) {
-        this.error.set((err as ApiError).message);
+        this.error.set(err as ApiError);
       }
     });
   }

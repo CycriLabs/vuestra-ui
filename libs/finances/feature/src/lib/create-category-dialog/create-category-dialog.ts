@@ -11,7 +11,7 @@ import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@eam-js/components/notification';
 import { Select } from '@eam-js/components/select';
 import { Tag } from '@eam-js/components/tag';
 import { ApiError } from '@eam-js/core/http';
@@ -47,7 +47,7 @@ export interface CreateCategoryDialogData {
     Icon,
     Input,
     LoadingButtonDirective,
-    NotificationBox,
+    ApiErrorBox,
     Select,
     CategoryIconSelector,
   ],
@@ -66,9 +66,7 @@ export interface CreateCategoryDialogData {
       <div vx-dialog-content>
         <div class="flex flex-col gap-2">
           @if (error()) {
-            <vx-notification-box type="error">
-              {{ error() }}
-            </vx-notification-box>
+            <vx-api-error-box [apiError]="error()" />
           }
 
           <vx-tag
@@ -161,7 +159,7 @@ export class CreateCategoryDialog {
 
   readonly mode = computed(() => (this.data?.entity ? 'UPDATE' : 'CREATE'));
   readonly loading = signal(false);
-  readonly error = signal('');
+  readonly error = signal<ApiError | null>(null);
 
   constructor() {
     if (!this.data || !this.data.entity) {
@@ -210,7 +208,7 @@ export class CreateCategoryDialog {
         );
         this.dialogRef.close(true);
       } catch (err: unknown) {
-        this.error.set((err as ApiError).message);
+        this.error.set(err as ApiError);
         return;
       }
     });
