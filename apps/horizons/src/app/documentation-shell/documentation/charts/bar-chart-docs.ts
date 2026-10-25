@@ -128,6 +128,7 @@ export class BarChartDocs {
     enableCrosshair: this.optionsModel().crosshair,
     enableYGrid: this.optionsModel().yGrid,
     unavailableLabel: this.optionsModel().unavailableLabel,
+    tooltipTotalLabel: 'Total',
     padding: { top: 20, right: 20, bottom: 30, left: 50 },
   }));
   protected readonly categories = computed<ChartCategory[]>(() =>

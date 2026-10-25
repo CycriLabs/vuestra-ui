@@ -371,6 +371,22 @@ describe('ChartComponent with bars', () => {
     expect(tooltip()?.textContent).toMatch(/Forecast\s*5/);
   });
 
+  it('shows the sum of the values in the tooltip', async () => {
+    fixture.componentInstance.config.set({
+      type: 'bar',
+      tooltipTotalLabel: 'Total',
+    });
+    await mouse('mousemove', 150);
+    expect(tooltip()?.querySelector('.total')?.textContent).toMatch(
+      /Total\s*25/
+    );
+  });
+
+  it('shows no sum in the tooltip by default', async () => {
+    await mouse('mousemove', 150);
+    expect(tooltip()?.querySelector('.total')).toBeNull();
+  });
+
   it('shows the unavailable label in the tooltip', async () => {
     await mouse('mousemove', 240);
     expect(tooltip()?.textContent).toMatch(/Mar\s*No data/);
