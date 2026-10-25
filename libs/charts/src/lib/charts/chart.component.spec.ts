@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideL10n } from '@eam-js/core/l10n';
 import { TranslocoTestingModule } from '@jsverse/transloco';
+import { ChartCenter } from './chart-center';
 import { ChartConfig, mergeWithDefault } from './chart-config';
 import {
   ChartCategory,
@@ -31,6 +32,23 @@ class TestHost {
   readonly categories = signal<ChartCategory[]>([]);
   readonly formatter = signal<ChartValueFormatter | undefined>(undefined);
   readonly clicked: ChartCategoryClick[] = [];
+}
+
+@Component({
+  imports: [ChartComponent, ChartCenter],
+  template: `
+    <vc-chart
+      [config]="{ type: 'donut' }"
+      [data]="data"
+      [height]="100"
+      [width]="200"
+    >
+      <span vcChartCenter>Left to spend</span>
+    </vc-chart>
+  `,
+})
+class CenterHost {
+  readonly data: ChartData[] = [{ data: [{ x: 1, y: 20 }] }];
 }
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -164,6 +182,37 @@ describe('ChartComponent', () => {
     expect(
       (fixture.nativeElement as HTMLElement).querySelector('[role="tooltip"]')
     ).toBeNull();
+  });
+
+  it('shows the total and the center label in donut charts', async () => {
+    const element = await render(
+      [
+        {
+          data: [
+            { x: 1, y: 20, color: 'var(--vx-muted)' },
+            { x: 2, y: 30 },
+          ],
+        },
+      ],
+      { type: 'donut', centerLabel: 'Total' }
+    );
+
+    expect(element.querySelector('svg text')?.textContent).toMatch(
+      /50\s+Total/
+    );
+    expect(element.querySelector('.center')).toBeNull();
+    const segments = element.querySelectorAll<SVGPathElement>('.donut-segment');
+    expect(segments).toHaveLength(2);
+    expect(segments[0].style.fill).toBe('var(--vx-muted)');
+  });
+
+  it('shows a muted ring for donut charts without values', async () => {
+    const element = await render([{ data: [{ x: 1, y: 0 }] }], {
+      type: 'donut',
+    });
+
+    expect(element.querySelectorAll('.donut-segment')).toHaveLength(0);
+    expect(element.querySelectorAll('path.unavailable')).toHaveLength(1);
   });
 
   it('resets the zoom to the initial domain', async () => {
@@ -333,6 +382,26 @@ describe('ChartComponent with bars', () => {
     svg.dispatchEvent(new FocusEvent('blur'));
     await fixture.whenStable();
     expect(tooltip()).toBeNull();
+  });
+});
+
+describe('ChartComponent donut center', () => {
+  it('replaces the total with the projected content', async () => {
+    TestBed.configureTestingModule({
+      imports: [TranslocoTestingModule.forRoot({ langs: {} })],
+      providers: [provideL10n({ langToLocaleMapping: { en: 'en-US' } })],
+    });
+    const fixture = TestBed.createComponent(CenterHost);
+    await fixture.whenStable();
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('svg text')).toBeNull();
+    const center = element.querySelector<HTMLElement>('.center');
+    expect(center?.textContent?.trim()).toBe('Left to spend');
+    // Default padding of 20, so the plot is 160 x 60 and the hole has a radius of 24
+    expect(center?.style.left).toBe('76px');
+    expect(center?.style.top).toBe('26px');
+    expect(center?.style.width).toBe('48px');
   });
 });
 

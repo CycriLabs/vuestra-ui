@@ -1,6 +1,11 @@
 import { Component, computed, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
-import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
+import {
+  ChartCenter,
+  ChartComponent,
+  ChartConfig,
+  ChartData,
+} from '@eam-js/charts';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface DonutChartOptions {
@@ -10,7 +15,7 @@ interface DonutChartOptions {
 }
 
 @Component({
-  imports: [FormField, DemoComponents, ChartComponent],
+  imports: [FormField, DemoComponents, ChartCenter, ChartComponent],
   template: `
     <demo-container>
       <demo-title>Donut Chart</demo-title>
@@ -47,6 +52,27 @@ interface DonutChartOptions {
           </form>
         </ng-template>
       </demo-section>
+
+      <demo-section id="custom-center" title="Custom Center">
+        <p>
+          Content marked with <code>vcChartCenter</code> replaces the total and
+          the <code>centerLabel</code> in the center of the donut, e.g. to show
+          a currency amount or a status. Segment colors can be CSS variables,
+          e.g. <code>var(--vx-muted)</code> for a remainder. Donuts without
+          values show a muted ring.
+        </p>
+        <vc-chart
+          [config]="centerConfig"
+          [data]="centerData"
+          [height]="192"
+          [width]="192"
+        >
+          <div vcChartCenter>
+            <div class="vx-text-muted-xs">Left to spend</div>
+            <div class="text-xl font-semibold tabular-nums">$ 1,250.00</div>
+          </div>
+        </vc-chart>
+      </demo-section>
     </demo-container>
   `,
 })
@@ -74,6 +100,20 @@ export class DonutChartDocs {
     enableXAxisTicks: false,
     enableYAxisTicks: false,
   }));
+  protected readonly centerConfig: ChartConfig = {
+    type: 'donut',
+    enableBackground: false,
+    padding: { top: 0, right: 0, bottom: 0, left: 0 },
+  };
+  protected readonly centerData: ChartData[] = [
+    {
+      data: [
+        { x: 1, y: 900, color: '#2196F3' },
+        { x: 2, y: 600, color: '#4CAF50' },
+        { x: 3, y: 1250, color: 'var(--vx-muted)' },
+      ],
+    },
+  ];
   protected readonly chartData = computed<ChartData[]>(() =>
     this.optionsModel().randomData
       ? [

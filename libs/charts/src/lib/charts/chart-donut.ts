@@ -7,6 +7,30 @@ interface Bounds {
   height: number;
 }
 
+/** Center and radii of the donut ring, centered in the given bounds. */
+export function donutRing(bounds: Bounds) {
+  const outerRadius = Math.min(bounds.width, bounds.height) / 2;
+  return {
+    centerX: bounds.left + bounds.width / 2,
+    centerY: bounds.top + bounds.height / 2,
+    outerRadius,
+    innerRadius: outerRadius * 0.8, // Creates the donut hole
+  };
+}
+
+/** SVG path of the full donut ring, e.g. as a track behind empty donuts. */
+export function donutRingPath(bounds: Bounds): string {
+  const { centerX, centerY, outerRadius, innerRadius } = donutRing(bounds);
+  return donutSegmentPath(
+    centerX,
+    centerY,
+    outerRadius,
+    innerRadius,
+    0,
+    2 * Math.PI
+  );
+}
+
 /** One donut segment per value, centered in the given bounds. */
 export function donutSegments(
   values: ValuedDataPoint[],
@@ -18,10 +42,7 @@ export function donutSegments(
     return [];
   }
 
-  const centerX = bounds.left + bounds.width / 2;
-  const centerY = bounds.top + bounds.height / 2;
-  const outerRadius = Math.min(bounds.width, bounds.height) / 2;
-  const innerRadius = outerRadius * 0.8; // Creates the donut hole
+  const { centerX, centerY, outerRadius, innerRadius } = donutRing(bounds);
 
   let currentAngle = 0;
   return values.map((value, index) => {

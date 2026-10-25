@@ -1,3 +1,4 @@
+export { ChartCenter } from './lib/charts/chart-center';
 export type { ChartConfig } from './lib/charts/chart-config';
 export type {
   ChartCategory,
