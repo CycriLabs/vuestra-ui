@@ -1,4 +1,4 @@
-import { FloorMarker, FloorPlan } from '@eam-js/components/floor-editor';
+import { FloorMarker, FloorPlan } from '@eam-js/pro/floor-editor';
 import {
   BookingPersonDto,
   DeskAvailabilityBookingDto,
@@ -87,7 +87,7 @@ export function sortedBookings(
 }
 
 /**
- * The layout for `vx-floor-viewer`: desks are colored by their state for the
+ * The layout for `vp-floor-viewer`: desks are colored by their state for the
  * slot, inactive desks disabled, partly booked desks get a badge; markers that
  * are no desks are left out of the selection. `titleOf` names a desk in its
  * state for tooltips and screen readers.

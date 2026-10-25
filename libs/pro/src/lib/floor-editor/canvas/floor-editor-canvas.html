@@ -1,0 +1,255 @@
+<div
+  #wrap
+  class="canvas-wrap"
+  [class.pan-ready]="panReady()"
+  [class.panning]="panning()"
+  [class.readonly]="store.readonly()"
+  (mousedown)="onWrapMouseDown($event)"
+  (pointercancel)="onPointerCancel($event)"
+  (pointerdown)="onWrapDown($event)"
+  (pointermove)="onCanvasMove($event)"
+  (pointerup)="onCanvasUp($event)"
+  (wheel)="onWheel($event)"
+>
+  <div
+    class="stage"
+    [style.height.px]="plan().height"
+    [style.transform]="stageTransform()"
+    [style.width.px]="plan().width"
+  >
+    <svg
+      #stageSvg
+      [attr.viewBox]="viewBox()"
+      [class]="'tool-' + store.tool()"
+      (pointerdown)="onCanvasDown($event)"
+    >
+      <svg:rect
+        class="bg"
+        x="0"
+        y="0"
+        [attr.fill]="plan().background ?? 'transparent'"
+        [attr.height]="plan().height"
+        [attr.width]="plan().width"
+      />
+      @if (images.url(floor().image); as image) {
+      <svg:image
+        preserveAspectRatio="none"
+        x="0"
+        y="0"
+        [attr.height]="plan().height"
+        [attr.href]="image"
+        [attr.opacity]="floor().imageOpacity ?? 1"
+        [attr.width]="plan().width"
+      />
+      }
+      <svg:g class="grid" [attr.stroke-width]="px()">
+        @for (line of gridLines(); track $index) {
+        <svg:line
+          [attr.x1]="line.x1"
+          [attr.x2]="line.x2"
+          [attr.y1]="line.y1"
+          [attr.y2]="line.y2"
+        />
+        }
+      </svg:g>
+
+      <svg:defs>
+        <svg:mask maskUnits="userSpaceOnUse" [attr.id]="maskId">
+          <svg:rect
+            fill="white"
+            x="0"
+            y="0"
+            [attr.height]="plan().height"
+            [attr.width]="plan().width"
+          />
+          @for (o of floor().openings; track o.id) {
+          <svg:rect
+            fill="black"
+            height="12"
+            [attr.transform]="'rotate(' + o.angle + ' ' + o.x + ' ' + o.y + ')'"
+            [attr.width]="o.length"
+            [attr.x]="o.x - o.length / 2"
+            [attr.y]="o.y - 6"
+          />
+          }
+        </svg:mask>
+      </svg:defs>
+
+      @for (w of floor().walls; track w.id) {
+      <svg:g
+        vpFloorWall
+        [maskRef]="maskRef"
+        [minHit]="minHit()"
+        [selected]="isSelected('wall', w.id)"
+        [wall]="w"
+        (grab)="onElementDown($event, { kind: 'wall', id: w.id })"
+        (grabHandle)="onWallHandleDown($event, w)"
+      />
+      }
+
+      <!-- Furniture above walls: a piece placed against a wall must win the
+           press over the wall's wide hit line. -->
+      @for (f of floor().furniture; track f.id) {
+      <svg:g
+        vpFloorFurniture
+        [furniture]="f"
+        [minHit]="minHit()"
+        [selected]="isSelected('furniture', f.id)"
+        (grab)="onElementDown($event, { kind: 'furniture', id: f.id })"
+      />
+      } @for (o of floor().openings; track o.id) {
+      <svg:g
+        vpFloorOpening
+        [minHit]="minHit()"
+        [opening]="o"
+        [selected]="isSelected('opening', o.id)"
+        (grab)="onElementDown($event, { kind: 'opening', id: o.id })"
+      />
+      } @if (transformTarget(); as tf) {
+      <svg:g
+        vpFloorTransformHandles
+        [box]="tf.box"
+        [handles]="tf.handles"
+        [minHit]="minHit()"
+        [rotatable]="tf.rotatable"
+        (resizeGrab)="onResizeDown($event, tf)"
+        (rotateGrab)="onRotateDown($event, tf)"
+      />
+      } @if (store.draftWall(); as d) {
+      <svg:line
+        class="draft-wall"
+        [attr.mask]="maskRef"
+        [attr.x1]="d.x1"
+        [attr.x2]="d.x2"
+        [attr.y1]="d.y1"
+        [attr.y2]="d.y2"
+      />
+      } @if (marqueeRect(); as m) {
+      <svg:rect
+        class="marquee"
+        [attr.height]="m.h"
+        [attr.stroke-dasharray]="4 * px() + ' ' + 3 * px()"
+        [attr.stroke-width]="px()"
+        [attr.width]="m.w"
+        [attr.x]="m.x"
+        [attr.y]="m.y"
+      />
+      }
+    </svg>
+
+    <div class="overlay">
+      @for (t of floor().texts; track t.id) {
+      <div
+        class="fp-text"
+        [class.selected]="isSelected('text', t.id)"
+        [style.color]="t.color ?? null"
+        [style.font-size.px]="t.size ?? defaultTextSize"
+        [style.left.%]="(t.x / plan().width) * 100"
+        [style.top.%]="(t.y / plan().height) * 100"
+        [style.transform]="
+            'translate(-50%, -50%) rotate(' + (t.angle ?? 0) + 'deg)'
+          "
+        (pointerdown)="onElementDown($event, { kind: 'text', id: t.id })"
+      >
+        {{ t.text }}
+      </div>
+      } @for (m of floor().markers; track m.id) {
+      <div
+        class="fp-marker"
+        [attr.aria-disabled]="store.readonly() && m.disabled ? true : null"
+        [attr.aria-label]="
+          store.readonly() ? (m.title ?? m.label ?? markerIcon(m)) : null
+        "
+        [attr.aria-pressed]="store.readonly() ? isSelected('marker', m.id) : null"
+        [attr.role]="store.readonly() ? 'button' : null"
+        [attr.tabindex]="store.readonly() ? (m.disabled ? -1 : 0) : null"
+        [attr.title]="m.title ?? null"
+        [class.disabled]="m.disabled"
+        [class.selected]="isSelected('marker', m.id)"
+        [style.left.%]="(m.x / plan().width) * 100"
+        [style.top.%]="(m.y / plan().height) * 100"
+        (keydown.enter)="onMarkerKey($event, m)"
+        (keydown.space)="onMarkerKey($event, m)"
+        (pointerdown)="onMarkerDown($event, m)"
+      >
+        <div
+          class="badge"
+          [style.border-color]="m.color ?? null"
+          [style.color]="m.color ?? null"
+          [style.height.px]="markerSize(m)"
+          [style.transform]="'rotate(' + (m.angle ?? 0) + 'deg)'"
+          [style.width.px]="markerSize(m)"
+        >
+          <vx-icon [size]="markerIconSize(m)">{{ markerIcon(m) }}</vx-icon>
+        </div>
+        @if (m.badge; as badge) {
+        <span
+          aria-hidden="true"
+          class="mbadge"
+          [class.dot]="!badge.text"
+          [style.background]="badge.color ?? m.color ?? null"
+          [style.margin-left.px]="markerSize(m) / 2 - 6"
+        >
+          {{ badge.text }}
+        </span>
+        } @if (m.label) {
+        <div class="mlabel">{{ m.label }}</div>
+        }
+      </div>
+      }
+    </div>
+  </div>
+</div>
+
+@if (floor().walls.length === 0 && store.tool() === 'select' &&
+!store.readonly()) {
+<div class="empty-hint">
+  Draw walls with the wall tool, or add elements from the toolbar.
+</div>
+}
+
+<div class="zoom-overlay">
+  <button
+    aria-label="Zoom out"
+    size="icon-s"
+    type="button"
+    variant="outline"
+    vxButton
+    vxTooltip="Zoom out"
+    (click)="zoomOut()"
+  >
+    <vx-icon size="s">zoom_out</vx-icon>
+  </button>
+  <button
+    size="sm"
+    type="button"
+    variant="outline"
+    vxButton
+    vxTooltip="Reset zoom"
+    (click)="resetZoom()"
+  >
+    {{ zoomPercent() }}%
+  </button>
+  <button
+    aria-label="Zoom in"
+    size="icon-s"
+    type="button"
+    variant="outline"
+    vxButton
+    vxTooltip="Zoom in"
+    (click)="zoomIn()"
+  >
+    <vx-icon size="s">zoom_in</vx-icon>
+  </button>
+  <button
+    aria-label="Fit view"
+    size="icon-s"
+    type="button"
+    variant="outline"
+    vxButton
+    vxTooltip="Fit view"
+    (click)="fitView()"
+  >
+    <vx-icon size="s">fit_screen</vx-icon>
+  </button>
+</div>

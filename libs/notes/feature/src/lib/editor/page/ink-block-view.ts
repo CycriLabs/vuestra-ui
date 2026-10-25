@@ -8,13 +8,13 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { InkStroke } from '@eam-js/components/ink';
+import { InkStroke } from '@eam-js/pro/ink';
 import {
-  InkSurface,
+  VpInkSurface,
   InkTool,
   strokeBounds,
   unionBounds,
-} from '@eam-js/components/ink';
+} from '@eam-js/pro/ink';
 import { InkBlock } from '../../model/note-body-format';
 import { INK_UNITS } from './page-blocks';
 
@@ -29,14 +29,14 @@ const MIN_HEIGHT = 80;
  */
 @Component({
   selector: 'ink-block-view',
-  imports: [InkSurface],
+  imports: [VpInkSurface],
   template: `
     <div
       class="notes-ink-paper relative w-full overflow-hidden rounded-lg"
       [class.notes-ink-active]="drawing()"
       [style.height.px]="block().height * scale()"
     >
-      <vx-ink-surface
+      <vp-ink-surface
         [scale]="scale()"
         [strokes]="block().strokes"
         [tool]="tool()"

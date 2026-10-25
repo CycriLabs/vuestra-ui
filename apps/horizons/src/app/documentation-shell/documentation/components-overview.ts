@@ -9,7 +9,7 @@ import {
   ComponentCard,
   ComponentData,
 } from '../../../components/component-card';
-import { componentGroups } from '../routes';
+import { componentGroups, proRoutes } from '../routes';
 
 @Component({
   selector: 'components-overview',
@@ -69,7 +69,7 @@ export class ComponentsOverview {
   });
 
   protected readonly groups = computed(() =>
-    componentGroups
+    [{ id: 'pro', title: 'Pro', routes: proRoutes }, ...componentGroups]
       .map(group => ({
         id: group.id,
         title: group.title,

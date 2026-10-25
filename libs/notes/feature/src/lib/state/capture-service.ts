@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { injectMutation, QueryClient } from '@eam-js/core/http';
-import { createId } from '@eam-js/components/ink';
+import { createId } from '@eam-js/pro/ink';
 import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
 import { captureToNote, textToHtml } from '../model/capture';
 import { pageBody, pageContent, plainText } from '../model/note-body';

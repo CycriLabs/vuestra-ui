@@ -3,7 +3,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
-import { PDFEditor } from '@eam-js/components/pdf-editor';
+import { VpPdfEditor } from '@eam-js/pro/pdf-editor';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { provideI18nFeatureScope, TranslocoDirective } from '@eam-js/core/i18n';
 import { map, Observable } from 'rxjs';
@@ -41,7 +41,7 @@ export type AttachmentLoader = (
     ApiErrorBox,
     Button,
     Icon,
-    PDFEditor,
+    VpPdfEditor,
     SkeletonDirective,
   ],
   template: `
@@ -54,7 +54,7 @@ export type AttachmentLoader = (
         @let src = url.value();
         @switch (kind()) {
           @case ('pdf') {
-            <vx-pdf-editor class="block text-center" [src]="src" />
+            <vp-pdf-editor class="block text-center" [src]="src" />
           }
           @case ('image') {
             <div class="flex justify-center">

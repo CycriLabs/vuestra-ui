@@ -10,7 +10,7 @@ import {
   untracked,
   ViewEncapsulation,
 } from '@angular/core';
-import { TextEditorComponent } from '@eam-js/components/text-editor';
+import { VpTextEditor } from '@eam-js/pro/text-editor';
 import { QuillModules } from 'ngx-quill';
 import type Quill from 'quill';
 import type { Range } from 'quill';
@@ -41,15 +41,15 @@ const LINE_SHORTCUTS: Record<string, [string, unknown]> = {
 };
 
 /**
- * A rich text block: `vx-text-editor` with the bubble theme (formatting
+ * A rich text block: `vp-text-editor` with the bubble theme (formatting
  * appears on selection), note links and block navigation. Emits HTML in
  * Quill's own format, which round-trips losslessly.
  */
 @Component({
   selector: 'rich-text',
-  imports: [TextEditorComponent],
+  imports: [VpTextEditor],
   template: `
-    <vx-text-editor
+    <vp-text-editor
       height="auto"
       html="editor"
       theme="bubble"

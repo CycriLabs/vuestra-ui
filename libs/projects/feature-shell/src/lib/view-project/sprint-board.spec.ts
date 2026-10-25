@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { BoardCell, BoardMove } from '@eam-js/components/board';
+import { BoardCell, BoardMove } from '@eam-js/pro/board';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { IssueType, SprintDto, WorkflowDto } from '@eam-js/projects/api';
 import en from '../../i18n/en.json';

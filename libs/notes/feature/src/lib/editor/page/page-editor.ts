@@ -22,7 +22,7 @@ import { MenuImports } from '@eam-js/components/menu';
 import { Tooltip } from '@eam-js/components/tooltip';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { AudioRecorder } from '@eam-js/components/audio';
-import { InkTool, InkToolbar } from '@eam-js/components/ink';
+import { InkTool, VpInkToolbar } from '@eam-js/pro/ink';
 import { RichText } from '@eam-js/notes/ui';
 import { InkBlock, PageBlock, PageBody } from '../../model/note-body-format';
 import { NoteTitle } from '../header/note-title';
@@ -77,7 +77,7 @@ const TOOLS: InkTool[] = ['select', 'pen', 'highlighter', 'eraser'];
     MenuImports,
     Tooltip,
     AudioRecorder,
-    InkToolbar,
+    VpInkToolbar,
     RichText,
     NoteTitle,
     TagEditor,

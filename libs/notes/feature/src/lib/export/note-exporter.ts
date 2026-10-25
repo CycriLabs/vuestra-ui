@@ -3,8 +3,8 @@ import { ToastService } from '@eam-js/components/toast';
 import { QueryClient } from '@eam-js/core/http';
 import { NoteDto } from '@eam-js/notes/api';
 import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
-import { canvasToSvg } from '@eam-js/components/canvas';
-import { exportAnnotatedPdf } from '@eam-js/components/pdf-annotator';
+import { canvasToSvg } from '@eam-js/pro/canvas';
+import { exportAnnotatedPdf } from '@eam-js/pro/pdf-annotator';
 import { NoteBody } from '../model/note-body-format';
 import { displayName } from '../model/display-name';
 import {

@@ -1,4 +1,4 @@
-import { createId } from '@eam-js/components/ink';
+import { createId } from '@eam-js/pro/ink';
 import { ResearchItem, ResearchItemKind } from '../../model/note-body-format';
 
 export function researchItem(

@@ -7,11 +7,11 @@ import {
   signal,
 } from '@angular/core';
 import {
-  Board,
-  BoardCardDef,
+  VpBoard,
+  VpBoardCardDef,
   BoardCell,
   BoardMove,
-} from '@eam-js/components/board';
+} from '@eam-js/pro/board';
 import { CardImports } from '@eam-js/components/card';
 import { Progress } from '@eam-js/components/progress';
 import { Select } from '@eam-js/components/select';
@@ -45,8 +45,8 @@ import {
   selector: 'sprint-board',
   imports: [
     TranslocoDirective,
-    Board,
-    BoardCardDef,
+    VpBoard,
+    VpBoardCardDef,
     CardImports,
     IssueCard,
     Progress,
@@ -111,7 +111,7 @@ import {
         />
       </div>
 
-      <vx-board
+      <vp-board
         class="min-h-0 flex-1"
         [canDrop]="canDrop"
         [columnOf]="stateOf"
@@ -121,10 +121,10 @@ import {
         [trackBy]="idOf"
         (moved)="moved.emit($event)"
       >
-        <ng-template let-issue vxBoardCard>
+        <ng-template let-issue vpBoardCard>
           <issue-card [issue]="card(issue)" />
         </ng-template>
-      </vx-board>
+      </vp-board>
     </ng-container>
   `,
   host: {

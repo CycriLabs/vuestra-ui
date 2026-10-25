@@ -1,11 +1,11 @@
 import { Component, input, output } from '@angular/core';
-import { InteractiveEditor } from '@eam-js/components/text-editor';
+import { VpInteractiveEditor } from '@eam-js/pro/text-editor';
 
 @Component({
   selector: 'project-description',
-  imports: [InteractiveEditor],
+  imports: [VpInteractiveEditor],
   template: `
-    <vx-interactive-editor
+    <vp-interactive-editor
       [content]="description()"
       (edited)="onUpdate($event)"
     />

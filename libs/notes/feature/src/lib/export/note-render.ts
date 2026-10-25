@@ -1,6 +1,6 @@
 import { NoteDto } from '@eam-js/notes/api';
 import { formatDuration } from '@eam-js/components/audio';
-import { strokesToSvg } from '@eam-js/components/ink';
+import { strokesToSvg } from '@eam-js/pro/ink';
 import {
   CanvasBody,
   PageBlock,

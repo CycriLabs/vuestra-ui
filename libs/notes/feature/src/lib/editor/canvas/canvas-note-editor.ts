@@ -5,12 +5,12 @@ import { Icon } from '@eam-js/components/icon';
 import { Tooltip } from '@eam-js/components/tooltip';
 import {
   CanvasChange,
-  CanvasEditor,
+  VpCanvasEditor,
   CanvasFileDrop,
   CanvasItem,
   CanvasViewport,
-} from '@eam-js/components/canvas';
-import { createId } from '@eam-js/components/ink';
+} from '@eam-js/pro/canvas';
+import { createId } from '@eam-js/pro/ink';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { canvasDocument, fromCanvasDocument } from '../../model/note-body';
 import { CanvasBody } from '../../model/note-body-format';
@@ -29,12 +29,12 @@ const MAX_IMAGE_SIZE = 480;
     Button,
     Icon,
     Tooltip,
-    CanvasEditor,
+    VpCanvasEditor,
     NoteLinkPicker,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'notesApp'">
-      <vx-canvas-editor
+      <vp-canvas-editor
         class="absolute inset-0"
         linkIcon="description"
         [body]="document()"
@@ -76,7 +76,7 @@ const MAX_IMAGE_SIZE = 480;
             >progress_activity</vx-icon
           >
         }
-      </vx-canvas-editor>
+      </vp-canvas-editor>
       @if (picking()) {
         <note-link-picker
           class="absolute top-16 left-1/2 z-20 -translate-x-1/2"
@@ -104,7 +104,7 @@ export class CanvasNoteEditor {
   protected readonly uploader = inject(AssetUploader);
   private readonly router = inject(Router);
   private readonly lookup = injectNoteLookup();
-  private readonly editor = viewChild.required(CanvasEditor);
+  private readonly editor = viewChild.required(VpCanvasEditor);
 
   protected readonly picking = signal(false);
   protected readonly body = computed(() => this.store.body() as CanvasBody);

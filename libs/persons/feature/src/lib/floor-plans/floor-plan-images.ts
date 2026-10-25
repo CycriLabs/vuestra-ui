@@ -1,4 +1,4 @@
-import { FloorImageResolver } from '@eam-js/components/floor-editor';
+import { FloorImageResolver } from '@eam-js/pro/floor-editor';
 import { FloorPlansApiService } from '@eam-js/persons/data-access';
 import { lastValueFrom } from 'rxjs';
 
@@ -6,8 +6,8 @@ import { lastValueFrom } from 'rxjs';
 const ATTACHMENT_REF = 'attachment:';
 
 /**
- * Resolves the background images of a floor plan for `vx-floor-editor` and
- * `vx-floor-viewer`: stored images need the bearer token to be downloaded and
+ * Resolves the background images of a floor plan for `vp-floor-editor` and
+ * `vp-floor-viewer`: stored images need the bearer token to be downloaded and
  * are shown as object URLs; other references are plain URLs.
  */
 export function floorPlanImageResolver(

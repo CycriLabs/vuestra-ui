@@ -3,11 +3,11 @@ import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
 import {
-  FloorEditor,
+  VpFloorEditor,
   FloorMarker,
   FloorMarkerDefaults,
-  FloorMarkerProperties,
-} from '@eam-js/components/floor-editor';
+  VpFloorMarkerProperties,
+} from '@eam-js/pro/floor-editor';
 import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
@@ -54,8 +54,8 @@ const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
     Button,
     DeskMarkerForm,
     EmptyState,
-    FloorEditor,
-    FloorMarkerProperties,
+    VpFloorEditor,
+    VpFloorMarkerProperties,
     FeatureShellActions,
     Icon,
     NotificationBox,
@@ -176,21 +176,21 @@ const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
             </vx-notification-box>
           }
 
-          <vx-floor-editor
+          <vp-floor-editor
             class="min-h-[40rem]"
             [imageResolver]="store.resolveImage"
             [imageUpload]="store.uploadImage"
             [markerDefaults]="markerDefaults"
             [(plan)]="store.plan"
           >
-            <ng-template let-marker let-update="update" vxFloorMarkerProperties>
+            <ng-template let-marker let-update="update" vpFloorMarkerProperties>
               <floor-plan-desk-form
                 [marker]="marker"
                 [otherNumbers]="store.otherNumbers(marker.id)"
                 (deskChange)="update(deskPatch(marker, $event), true)"
               />
             </ng-template>
-          </vx-floor-editor>
+          </vp-floor-editor>
         </div>
       }
     </ng-container>

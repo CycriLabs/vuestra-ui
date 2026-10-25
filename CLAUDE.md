@@ -57,7 +57,8 @@ libs/<domain>/
 Shared cross-domain libraries:
 
 - `libs/core/*` — auth (angular-oauth2-oidc), http (RequestBuilder), i18n (transloco), logging, common (CoreFacade, AppTitleStrategy, DataRoutes), environment-config, processes, time
-- `libs/components/*` — generic UI components (dialog, toast, etc.) imported via `@eam-js/components/<name>`
+- `libs/components/*` — generic UI components (dialog, toast, etc.) imported via `@eam-js/components/<name>`, selector prefix `vx`
+- `libs/pro/*` — enterprise components (board, canvas, floor editor, ink, PDF annotator/editor, text editor) imported via `@eam-js/pro/<name>`, selector prefix `vp`
 - `libs/utilities/inject` and `libs/utilities/rxjs` — utility helpers
 
 ### Key Patterns
@@ -96,7 +97,7 @@ Commits are enforced by commitlint (conventional commits + custom scope + ticket
 <type>(<scope>): <subject> (#<ticket-number>)
 ```
 
-Valid scopes: `*`, `eam-js`, `horizons`, `attachments`, `blog`, `charts`, `comments`, `components`, `core`, `dashboard`, `documents`, `finances`, `notes`, `persons`, `projects`, `settings`, `styles`, `tickets`, `users`, `utilities`.
+Valid scopes: `*`, `eam-js`, `horizons`, `attachments`, `blog`, `charts`, `comments`, `components`, `core`, `dashboard`, `documents`, `finances`, `notes`, `persons`, `pro`, `projects`, `settings`, `styles`, `tickets`, `users`, `utilities`.
 
 Example: `feat(projects): add milestone filter to project list (#42)`
 

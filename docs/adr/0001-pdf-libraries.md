@@ -6,7 +6,7 @@
 ## Context
 
 `pdf-editor` (2025-09) already renders PDFs with `pdfjs-dist`. The PDF annotator
-(`libs/components/src/lib/pdf-annotator`) also has to save highlights, ink strokes
+(`libs/pro/src/lib/pdf-annotator`) also has to save highlights, ink strokes
 and text notes back into a PDF file, so users can download an annotated copy that
 opens in any PDF reader.
 

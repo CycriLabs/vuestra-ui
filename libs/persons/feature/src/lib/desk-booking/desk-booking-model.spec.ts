@@ -1,4 +1,4 @@
-import { emptyPlan, FloorPlan } from '@eam-js/components/floor-editor';
+import { emptyPlan, FloorPlan } from '@eam-js/pro/floor-editor';
 import { DeskAvailabilityDto, DeskBookingSlot } from '@eam-js/persons/api';
 import { ApiError } from '@eam-js/core/http';
 import {

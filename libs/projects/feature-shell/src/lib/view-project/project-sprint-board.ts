@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { BoardMove } from '@eam-js/components/board';
+import { BoardMove } from '@eam-js/pro/board';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';

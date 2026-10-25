@@ -1,4 +1,4 @@
-import { BoardColumn, BoardSwimlane } from '@eam-js/components/board';
+import { BoardColumn, BoardSwimlane } from '@eam-js/pro/board';
 import { KanbanBoardDto, WorkflowDto } from '@eam-js/projects/api';
 
 /** Lane of the issues that belong to no swimlane of the board. */

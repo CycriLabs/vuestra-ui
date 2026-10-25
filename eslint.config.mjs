@@ -31,7 +31,7 @@ export default [
             {
               sourceTag: 'type:api',
               onlyDependOnLibsWithTags: ['type:lib', 'type:api'],
-              notDependOnLibsWithTags: ['scope:components'],
+              notDependOnLibsWithTags: ['scope:components', 'scope:pro'],
               bannedExternalImports: [
                 '@jsverse/transloco',
                 '@tanstack/angular-query-experimental',
@@ -40,7 +40,7 @@ export default [
             {
               sourceTag: 'type:util',
               onlyDependOnLibsWithTags: ['type:lib', 'type:api', 'type:util'],
-              notDependOnLibsWithTags: ['scope:components'],
+              notDependOnLibsWithTags: ['scope:components', 'scope:pro'],
               bannedExternalImports: [
                 '@jsverse/transloco',
                 '@tanstack/angular-query-experimental',
@@ -54,7 +54,7 @@ export default [
                 'type:util',
                 'type:data-access',
               ],
-              notDependOnLibsWithTags: ['scope:components'],
+              notDependOnLibsWithTags: ['scope:components', 'scope:pro'],
               bannedExternalImports: [
                 '@jsverse/transloco',
                 '@tanstack/angular-query-experimental',
@@ -128,6 +128,16 @@ export default [
               onlyDependOnLibsWithTags: [
                 'scope:core',
                 'scope:components',
+                'type:lib',
+              ],
+              notDependOnLibsWithTags: ['scope:pro'],
+            },
+            {
+              sourceTag: 'scope:pro',
+              onlyDependOnLibsWithTags: [
+                'scope:core',
+                'scope:components',
+                'scope:pro',
                 'type:lib',
               ],
             },

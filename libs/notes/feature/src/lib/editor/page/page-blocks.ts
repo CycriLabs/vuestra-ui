@@ -1,4 +1,4 @@
-import { createId } from '@eam-js/components/ink';
+import { createId } from '@eam-js/pro/ink';
 import { PageBlock, PageBody, TextBlock } from '../../model/note-body-format';
 
 /** Width of the coordinate space of ink blocks; they scale to the page. */
