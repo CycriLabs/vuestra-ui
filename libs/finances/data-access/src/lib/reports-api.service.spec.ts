@@ -59,4 +59,20 @@ describe('ReportsApiService', () => {
 
     expect(await result).toBeDefined();
   });
+
+  it('should fetch the dividend report', async () => {
+    const response = {};
+
+    const result$ = service.dividends({ year: 2026, currency: 'USD' });
+    const result = firstValueFrom(result$);
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `https://api.cycrilabs.com/api/business/query/accounting/reports/dividends?currency=USD&year=2026`,
+      })
+      .flush(response);
+
+    expect(await result).toBeDefined();
+  });
 });
