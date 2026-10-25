@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { booleanAttribute, Component, inject, input } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ROUTE_TITLE } from '@eam-js/core/common';
 import { TranslocoPipe } from '@eam-js/core/i18n';
@@ -77,10 +77,10 @@ import { HeadingModule } from '../heading';
   ],
 })
 export class FeatureShellContainer {
-  protected readonly title = inject(ROUTE_TITLE);
-
-  readonly hasSidebar = input<boolean>(true);
-  readonly fallbackTitle = input<string>('');
   readonly actionsId = input<string>('');
+  readonly fallbackTitle = input<string>('');
+  readonly hasSidebar = input<boolean>(true, { transform: booleanAttribute });
   readonly titleId = input<string>('');
+
+  protected readonly title = inject(ROUTE_TITLE);
 }
