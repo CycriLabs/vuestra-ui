@@ -1,5 +1,5 @@
 import { ConnectedPosition, OverlayRef } from '@angular/cdk/overlay';
-import { cva } from '../core';
+import { CONTROL_MIN_HEIGHTS, cva, VariantProps } from '../core';
 
 export interface SelectScrollToEndEvent {
   itemSize: number;
@@ -30,8 +30,22 @@ export const POPUP_POSITIONS: ConnectedPosition[] = [
 export const SCROLL_END_THRESHOLD = 32;
 
 export const selectTriggerVariants = cva(
-  'border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-expanded:border-ring aria-expanded:ring-ring/50 aria-invalid:border-error aria-invalid:ring-error/20 flex min-h-9 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none select-none focus-visible:ring-[3px] aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-expanded:ring-[3px] md:text-sm'
+  'border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-expanded:border-ring aria-expanded:ring-ring/50 aria-invalid:border-error aria-invalid:ring-error/20 flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-md border bg-transparent py-1 text-base shadow-xs transition-[color,box-shadow] outline-none select-none focus-visible:ring-[3px] aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-expanded:ring-[3px] md:text-sm',
+  {
+    variants: {
+      size: {
+        sm: `${CONTROL_MIN_HEIGHTS.sm} px-2.5`,
+        default: `${CONTROL_MIN_HEIGHTS.default} px-3`,
+        lg: `${CONTROL_MIN_HEIGHTS.lg} px-4`,
+      },
+    },
+    defaultVariants: {
+      size: 'default',
+    },
+  }
 );
+
+export type SelectVariants = VariantProps<typeof selectTriggerVariants>;
 
 /**
  * Default equality used to match values against items. Objects that carry an

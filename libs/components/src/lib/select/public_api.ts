@@ -4,6 +4,7 @@ export {
   selectTriggerVariants,
   type SelectCompareFn,
   type SelectScrollToEndEvent,
+  type SelectVariants,
 } from './select-utils';
 export {
   SelectLabelDef,

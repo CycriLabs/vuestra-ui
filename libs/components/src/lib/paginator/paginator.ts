@@ -44,6 +44,7 @@ export interface PageEvent {
             [disabled]="disabled()"
             [items]="pageSizeOptions()"
             [searchable]="false"
+            [size]="controlSize()"
             [value]="calculatedPageSize()"
             (valueChange)="onPageSizeChange($event)"
           />
@@ -64,7 +65,7 @@ export interface PageEvent {
           variant="outline"
           vxButton
           [disabled]="isFirstPage()"
-          [size]="buttonSize()"
+          [size]="controlSize()"
           (click)="goToFirstPage()"
         >
           <vx-icon>first_page</vx-icon>
@@ -79,7 +80,7 @@ export interface PageEvent {
           variant="outline"
           vxButton
           [disabled]="isFirstPage()"
-          [size]="buttonSize()"
+          [size]="controlSize()"
           (click)="goToPreviousPage()"
         >
           <vx-icon>chevron_left</vx-icon>
@@ -98,7 +99,7 @@ export interface PageEvent {
               vxButton
               [attr.aria-current]="isCurrentPage(page) ? 'page' : null"
               [disabled]="disabled()"
-              [size]="buttonSize()"
+              [size]="controlSize()"
               [variant]="isCurrentPage(page) ? 'default' : 'outline'"
               (click)="goToPage(+page)"
             >
@@ -125,7 +126,7 @@ export interface PageEvent {
           variant="outline"
           vxButton
           [disabled]="isLastPage()"
-          [size]="buttonSize()"
+          [size]="controlSize()"
           (click)="goToNextPage()"
         >
           <vx-icon>chevron_right</vx-icon>
@@ -140,7 +141,7 @@ export interface PageEvent {
           variant="outline"
           vxButton
           [disabled]="isLastPage()"
-          [size]="buttonSize()"
+          [size]="controlSize()"
           (click)="goToLastPage()"
         >
           <vx-icon>last_page</vx-icon>
@@ -272,7 +273,7 @@ export class Paginator {
     return `${startIndex + 1} - ${endIndex} of ${length}`;
   });
 
-  protected readonly buttonSize = computed(() => {
+  protected readonly controlSize = computed(() => {
     const sizeMap = {
       sm: 'sm' as const,
       md: 'default' as const,

@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { Button } from '@eam-js/components/button';
 import { Label } from '@eam-js/components/form-field';
 import {
   Select,
@@ -30,7 +31,14 @@ const FRAMEWORKS: Framework[] = [
 ];
 
 @Component({
-  imports: [DemoComponents, Label, Select, SelectLabelDef, SelectOptionDef],
+  imports: [
+    Button,
+    DemoComponents,
+    Label,
+    Select,
+    SelectLabelDef,
+    SelectOptionDef,
+  ],
   template: `
     <demo-container>
       <demo-title>Select Component</demo-title>
@@ -127,6 +135,30 @@ const FRAMEWORKS: Framework[] = [
         </div>
       </demo-section>
 
+      <demo-section id="sizes-usage" title="Sizes">
+        <p class="text-on-muted mb-4 text-sm">
+          <code>size</code> is <code>sm</code>, <code>default</code> or
+          <code>lg</code> and matches the height of a button with the same size.
+        </p>
+        <div class="grid gap-3">
+          @for (size of sizes; track size) {
+            <div class="flex items-center gap-2">
+              <vx-select
+                bindLabel="name"
+                bindValue="id"
+                class="w-60"
+                placeholder="Select a framework"
+                [items]="frameworks"
+                [size]="size"
+              />
+              <button type="button" variant="outline" vxButton [size]="size">
+                {{ size }}
+              </button>
+            </div>
+          }
+        </div>
+      </demo-section>
+
       <demo-section id="disabled-usage" title="Disabled">
         <div class="w-80">
           <vx-select
@@ -142,6 +174,7 @@ const FRAMEWORKS: Framework[] = [
 })
 export class SelectDocs {
   protected readonly frameworks = FRAMEWORKS;
+  protected readonly sizes = ['sm', 'default', 'lg'] as const;
   protected readonly single = signal<string | null>('angular');
   protected readonly many = signal<string[] | null>(['next', 'nuxt']);
 
