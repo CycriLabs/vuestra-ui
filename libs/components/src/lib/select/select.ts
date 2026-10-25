@@ -45,6 +45,7 @@ import {
   SelectCompareFn,
   SelectScrollToEndEvent,
   selectTriggerVariants,
+  SelectVariants,
 } from './select-utils';
 
 @Component({
@@ -106,6 +107,7 @@ export class Select<T>
    */
   readonly forceInvalid = input(false, { transform: booleanAttribute });
   readonly id = input<string>();
+  readonly size = input<SelectVariants['size']>('default');
   readonly ariaLabel = input<string>();
   readonly labelTemplate = input<TemplateRef<SelectLabelContext>>();
   readonly optionsTemplate = input<TemplateRef<SelectOptionContext>>();
@@ -146,7 +148,9 @@ export class Select<T>
     () => this.errorState() || this.forceInvalid()
   );
 
-  protected readonly triggerClass = computed(() => selectTriggerVariants());
+  protected readonly triggerClass = computed(() =>
+    selectTriggerVariants({ size: this.size() })
+  );
   protected readonly popupClass = SELECT_CLASSES.popup;
   protected readonly popupPositions = POPUP_POSITIONS;
   protected readonly listboxClass = SELECT_CLASSES.listbox;

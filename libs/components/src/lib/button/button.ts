@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, fromEvent } from 'rxjs';
-import { cva, VariantProps } from '../core';
+import { CONTROL_HEIGHTS, cva, VariantProps } from '../core';
 import { injectButtonConfig } from './default-config.providers';
 
 export const buttonVariants = cva(
@@ -29,9 +29,9 @@ export const buttonVariants = cva(
         link: 'text-primary active:text-primary/80 underline-offset-4 hover:translate-y-0 hover:underline hover:shadow-none',
       },
       size: {
-        default: 'h-9 px-4',
-        sm: 'h-8 px-3',
-        lg: 'h-10 px-6',
+        default: `${CONTROL_HEIGHTS.default} px-4`,
+        sm: `${CONTROL_HEIGHTS.sm} px-3`,
+        lg: `${CONTROL_HEIGHTS.lg} px-6`,
         'icon-xs': 'size-7',
         'icon-s': 'size-8',
         icon: 'size-9',

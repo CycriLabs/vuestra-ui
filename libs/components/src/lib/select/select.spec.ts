@@ -29,6 +29,7 @@ const FRUITS: Fruit[] = [
       [items]="items()"
       [multiple]="multiple()"
       [searchable]="searchable()"
+      [size]="size()"
       [(expanded)]="expanded"
       [(value)]="value"
       (selectedItems)="emitted.set($event)"
@@ -48,6 +49,7 @@ class TestHostComponent {
   readonly multiple = signal(false);
   readonly searchable = signal(true);
   readonly disabled = signal(false);
+  readonly size = signal<'sm' | 'default' | 'lg'>('default');
   readonly customLabel = signal(false);
   readonly expanded = signal(false);
   readonly value = signal<unknown>(null);
@@ -277,6 +279,21 @@ describe('Select', () => {
     expect(host.expanded()).toBe(false);
     expect(trigger().getAttribute('aria-disabled')).toBe('true');
   });
+
+  it.each([
+    ['sm', 'min-h-8', 'px-2.5'],
+    ['default', 'min-h-9', 'px-3'],
+    ['lg', 'min-h-10', 'px-4'],
+  ] as const)(
+    'sizes the trigger for size %s',
+    async (size, height, padding) => {
+      host.size.set(size);
+      await fixture.whenStable();
+
+      expect(trigger().classList).toContain(height);
+      expect(trigger().classList).toContain(padding);
+    }
+  );
 
   it('renders a custom label template', async () => {
     host.customLabel.set(true);

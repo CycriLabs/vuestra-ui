@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
+import { Button } from '@eam-js/components/button';
 import { Label } from '@eam-js/components/form-field';
 import { Input } from '@eam-js/components/input';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [DemoComponents, Input, Label],
+  imports: [Button, DemoComponents, Input, Label],
   template: `
     <demo-container>
       <demo-title>Input Component</demo-title>
@@ -18,6 +19,29 @@ import { DemoComponents } from '../../../../components/demo-components';
         <form>
           <input id="email" placeholder="Email" type="email" vxInput />
         </form>
+      </demo-section>
+
+      <demo-section id="sizes-usage" title="Sizes">
+        <p class="text-on-muted mb-4 text-sm">
+          <code>size</code> is <code>sm</code>, <code>default</code> or
+          <code>lg</code> and matches the height of a button with the same size.
+        </p>
+        <div class="grid gap-3">
+          @for (size of sizes; track size) {
+            <div class="flex items-center gap-2">
+              <input
+                class="w-60"
+                placeholder="Email"
+                type="email"
+                vxInput
+                [size]="size"
+              />
+              <button type="button" variant="outline" vxButton [size]="size">
+                {{ size }}
+              </button>
+            </div>
+          }
+        </div>
       </demo-section>
 
       <demo-section id="disabled-usage" title="Disabled Usage">
@@ -43,4 +67,6 @@ import { DemoComponents } from '../../../../components/demo-components';
     </demo-container>
   `,
 })
-export class InputDocs {}
+export class InputDocs {
+  protected readonly sizes = ['sm', 'default', 'lg'] as const;
+}

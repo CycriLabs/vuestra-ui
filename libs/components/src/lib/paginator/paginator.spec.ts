@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { PageEvent, Paginator } from './paginator';
+import { PageEvent, Paginator, PaginatorSize } from './paginator';
 
 @Component({
   selector: 'vx-test-host',
@@ -12,6 +12,7 @@ import { PageEvent, Paginator } from './paginator';
       [pageSize]="pageSize()"
       [pageSizeOptions]="[10, 25, 50]"
       [showPageSizeSelector]="true"
+      [size]="size()"
       [totalItems]="100"
       (page)="events.push($event)"
     />
@@ -26,6 +27,7 @@ class TestHostComponent {
   readonly currentPage = signal(3);
   readonly pageSize = signal(25);
   readonly disabled = signal(false);
+  readonly size = signal<PaginatorSize>('md');
   readonly events: PageEvent[] = [];
 }
 
@@ -123,4 +125,22 @@ describe('Paginator', () => {
 
     expect(trigger().getAttribute('aria-disabled')).toBe('true');
   });
+
+  it.each([
+    ['sm', 'min-h-8', 'h-8'],
+    ['md', 'min-h-9', 'h-9'],
+    ['lg', 'min-h-10', 'h-10'],
+  ] as const)(
+    'sizes the page size select like the buttons for size %s',
+    async (size, selectHeight, buttonHeight) => {
+      host.size.set(size);
+      await fixture.whenStable();
+
+      const next = fixture.nativeElement.querySelector(
+        'button[aria-label="Next page"]'
+      ) as HTMLButtonElement;
+      expect(trigger().classList).toContain(selectHeight);
+      expect(next.classList).toContain(buttonHeight);
+    }
+  );
 });

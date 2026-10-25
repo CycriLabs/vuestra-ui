@@ -14,7 +14,7 @@ import { map, Observable, of, Subscription } from 'rxjs';
 import { FormFieldControl } from '../form-field/form-field-control';
 import { Select } from '../select/select';
 import { SelectLabelDef, SelectOptionDef } from '../select/select-templates';
-import { SelectScrollToEndEvent } from '../select/select-utils';
+import { SelectScrollToEndEvent, SelectVariants } from '../select/select-utils';
 import type { CollectionDto, CollectionRequestDto } from './collection-models';
 
 const EMPTY_COLLECTION$ = of({
@@ -48,6 +48,7 @@ export type DataLoader<T> = (
       [multiple]="multiple()"
       [optionsTemplate]="optionDef()?.template"
       [placeholder]="placeholder()"
+      [size]="size()"
       [(value)]="value"
       (scrollToEnd)="onScrollToEnd($event)"
       (search)="onSearch($event)"
@@ -73,6 +74,7 @@ export class CollectionSelectComponent<T>
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly id = input<string>();
+  readonly size = input<SelectVariants['size']>('default');
 
   readonly selectedItems = output<T>();
   readonly touch = output<void>();

@@ -259,7 +259,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           </li>
           <li>
             <code>size</code>: 'sm' | 'md' | 'lg' - The size of the paginator
-            buttons (default: 'md')
+            buttons and the page size select (default: 'md')
           </li>
           <li>
             <code>align</code>: 'start' | 'center' | 'end' - Alignment of the
