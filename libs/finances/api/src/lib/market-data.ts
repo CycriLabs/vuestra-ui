@@ -18,6 +18,8 @@ export interface InstrumentDto {
   isin?: string;
   assetClass?: AssetClass;
   assetSubClass?: AssetSubClass;
+  /** URL of the logo; null if none is known. The image can still be missing. */
+  iconUrl?: string | null;
   sector?: string;
   industry?: string;
   /** The current market price in the currency of the instrument; only in the details. */

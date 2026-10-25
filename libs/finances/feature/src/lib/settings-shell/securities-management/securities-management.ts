@@ -14,6 +14,7 @@ import { injectQuery, QueryClient } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { TranslocoCurrencyPipe, TranslocoDatePipe } from '@eam-js/core/l10n';
 import { SecurityDto } from '@eam-js/finances/api';
+import { SecurityAvatar } from '@eam-js/finances/ui';
 import {
   INVESTMENTS_KEYS,
   SECURITIES_KEYS,
@@ -44,6 +45,7 @@ import { WatchlistStore } from '../../watchlist.store';
     FeatureShellActions,
     MenuImports,
     NotificationBox,
+    SecurityAvatar,
     SkeletonComponent,
     TranslocoCurrencyPipe,
     TranslocoDatePipe,
@@ -68,6 +70,7 @@ import { WatchlistStore } from '../../watchlist.store';
           <vx-card-content>
             @for (security of securities(); track security.id) {
               <div class="flex items-center gap-3">
+                <security-avatar [security]="security" />
                 <div class="flex min-w-0 grow flex-col">
                   <span class="flex items-center gap-2">
                     <span class="font-medium">{{ security.ticker }}</span>

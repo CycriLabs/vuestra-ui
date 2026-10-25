@@ -14,6 +14,8 @@ export interface TradeDto {
   securityId: string;
   ticker: string;
   isin?: string;
+  /** URL of the logo; null if none is known. The image can still be missing. */
+  iconUrl?: string | null;
   type: TradeType;
   date: string;
   qty: number;

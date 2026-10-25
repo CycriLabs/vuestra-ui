@@ -8,6 +8,7 @@ import { SelectLabelDef, SelectOptionDef } from '@eam-js/components/select';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
 import { InstrumentDto } from '@eam-js/finances/api';
 import { MarketDataApiService } from '@eam-js/finances/data-access';
+import { SecurityAvatar } from '@eam-js/finances/ui';
 import { lastValueFrom, of } from 'rxjs';
 import { applyInstrument, SecurityModel } from './security-model';
 
@@ -28,6 +29,7 @@ const EMPTY_COLLECTION = {
   imports: [
     CollectionSelectComponent,
     FormFieldImports,
+    SecurityAvatar,
     SelectLabelDef,
     SelectOptionDef,
     TranslocoDirective,
@@ -45,12 +47,15 @@ const EMPTY_COLLECTION = {
           {{ item.symbol }} · {{ item.name }}
         </ng-template>
         <ng-template let-item vxSelectOption>
-          <span class="flex flex-col">
-            <span class="font-medium">
-              {{ item.symbol }}
-              <span class="font-normal">{{ item.name }}</span>
+          <span class="flex items-center gap-2">
+            <security-avatar size="s" [security]="item" />
+            <span class="flex flex-col">
+              <span class="font-medium">
+                {{ item.symbol }}
+                <span class="font-normal">{{ item.name }}</span>
+              </span>
+              <span class="vx-text-muted-xs">{{ describe(item) }}</span>
             </span>
-            <span class="vx-text-muted-xs">{{ describe(item) }}</span>
           </span>
         </ng-template>
       </vx-collection-select>

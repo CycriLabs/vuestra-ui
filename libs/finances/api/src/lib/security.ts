@@ -10,6 +10,8 @@ export interface SecurityDto {
   isin?: string;
   assetClass?: AssetClass;
   assetSubClass?: AssetSubClass;
+  /** URL of the logo; null if none is known. The image can still be missing. */
+  iconUrl?: string | null;
   /** The latest recorded price in the currency of the security. */
   latestPrice?: number;
   /** The day of the latest recorded price, e.g. '2026-10-05'. */

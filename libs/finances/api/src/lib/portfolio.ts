@@ -7,6 +7,8 @@ export interface PositionDto {
   isin?: string;
   assetClass?: AssetClass;
   assetSubClass?: AssetSubClass;
+  /** URL of the logo; null if none is known. The image can still be missing. */
+  iconUrl?: string | null;
   qty: number;
   price: number;
   priceCurrency: string;
