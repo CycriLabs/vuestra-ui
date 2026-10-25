@@ -18,6 +18,22 @@ $vx-heading-padding: 16px !default;
 
   z-index: 1000;
 
+  /* the menubar wraps into its own row and sits flush on the bottom edge */
+  flex-wrap: wrap;
+
+  &:has(> .vx-heading-menubar:not(:empty)) {
+    padding-bottom: 0;
+  }
+
+  .vx-heading-menubar {
+    flex-basis: 100%;
+    margin-top: 8px;
+
+    &:empty {
+      display: none;
+    }
+  }
+
   .vx-heading-actions {
     align-items: center;
     display: flex;

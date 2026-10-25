@@ -18,6 +18,13 @@ export class HeadingTitleComponent {}
 })
 export class HeadingActionsDirective {}
 
+/** Full-width row below title and actions, e.g. for a tab nav bar. */
+@Directive({
+  selector: 'vx-heading-menubar, [vx-heading-menubar], [vxHeadingMenubar]',
+  host: { class: 'vx-heading-menubar' },
+})
+export class HeadingMenubarDirective {}
+
 @Component({
   selector: 'vx-heading',
   template: `
@@ -25,6 +32,7 @@ export class HeadingActionsDirective {}
       <ng-content />
     </div>
     <ng-content select="vx-heading-actions" />
+    <ng-content select="vx-heading-menubar" />
   `,
   styleUrls: ['./heading.component.scss'],
   encapsulation: ViewEncapsulation.None,
