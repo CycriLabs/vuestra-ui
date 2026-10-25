@@ -10,11 +10,14 @@ import { HeadingModule } from '../heading';
   imports: [RouterOutlet, TranslocoPipe, BreadcrumbComponent, HeadingModule],
   template: `
     <vx-heading>
-      <vx-heading-title [attr.id]="titleId()">
-        @if (!titleId()) {
+      @if (titleId()) {
+        <!-- the portal brings its own <h1> -->
+        <div class="vx-heading-title" [attr.id]="titleId()"></div>
+      } @else {
+        <vx-heading-title>
           {{ title() || fallbackTitle() | transloco }}
-        }
-      </vx-heading-title>
+        </vx-heading-title>
+      }
       <vx-breadcrumb />
 
       @if (actionsId()) {
