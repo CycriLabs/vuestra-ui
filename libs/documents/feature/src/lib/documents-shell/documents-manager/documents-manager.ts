@@ -4,7 +4,7 @@ import { AttachmentDto } from '@eam-js/attachments/api';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { Dialog } from '@eam-js/components/dialog';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { PageEvent, Paginator } from '@eam-js/components/paginator';
@@ -23,7 +23,7 @@ import { DocumentsStore } from './documents.store';
     ApiErrorBox,
     Button,
     CardImports,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
     Icon,
     Paginator,
     PopoverModule,
@@ -34,11 +34,11 @@ import { DocumentsStore } from './documents.store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'documents.sec-manager'">
-      <vx-heading-actions-portal id="documents-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button vx-button (click)="uploadDocument()">
           <vx-icon>add</vx-icon> {{ t('upload-document') }}
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       @if (documentsError()) {
         <vx-api-error-box [query]="documentsQuery" />
