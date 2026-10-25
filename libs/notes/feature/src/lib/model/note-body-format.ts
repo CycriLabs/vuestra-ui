@@ -3,9 +3,9 @@ import {
   CanvasImageItem,
   CanvasTextItem,
   CanvasViewport,
-} from '@eam-js/components/canvas';
-import { InkStroke } from '@eam-js/components/ink';
-import { PdfPageAnnotations } from '@eam-js/components/pdf-annotator';
+} from '@eam-js/pro/canvas';
+import { InkStroke } from '@eam-js/pro/ink';
+import { PdfPageAnnotations } from '@eam-js/pro/pdf-annotator';
 
 /**
  * Structured content of a note, serialized as JSON into `NoteDto.body`. The

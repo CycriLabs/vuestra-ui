@@ -1,11 +1,11 @@
 import { Component, input, output } from '@angular/core';
 import { CardImports } from '@eam-js/components/card';
-import { InteractiveEditor } from '@eam-js/components/text-editor';
+import { VpInteractiveEditor } from '@eam-js/pro/text-editor';
 import { IssueDto } from '@eam-js/projects/api';
 
 @Component({
   selector: 'issue-description',
-  imports: [CardImports, InteractiveEditor],
+  imports: [CardImports, VpInteractiveEditor],
   template: `
     <vx-card>
       <vx-card-header>
@@ -13,7 +13,7 @@ import { IssueDto } from '@eam-js/projects/api';
       </vx-card-header>
 
       <vx-card-content>
-        <vx-interactive-editor
+        <vp-interactive-editor
           [content]="issue().description || ''"
           (edited)="updateDescription.emit($event)"
         />

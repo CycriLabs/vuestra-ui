@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FloorMarker } from '@eam-js/components/floor-editor';
+import { FloorMarker } from '@eam-js/pro/floor-editor';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { DeskMarkerData } from '@eam-js/persons/api';
 import en from '../../i18n/en.json';

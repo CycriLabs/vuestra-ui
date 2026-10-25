@@ -13,7 +13,7 @@ import {
   FloorPlan,
   normalizePlan,
   plansEqual,
-} from '@eam-js/components/floor-editor';
+} from '@eam-js/pro/floor-editor';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { ToastService } from '@eam-js/components/toast';
 import { createPayload } from '@eam-js/backend/api';

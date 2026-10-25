@@ -2,7 +2,7 @@ import { Component, input, output } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { Icon } from '@eam-js/components/icon';
-import { EditorView } from '@eam-js/components/text-editor';
+import { VpEditorView } from '@eam-js/pro/text-editor';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { NoteDto } from '@eam-js/notes/api';
 
@@ -12,7 +12,7 @@ import { NoteDto } from '@eam-js/notes/api';
     TranslocoDirective,
     Button,
     DateTimeDisplayComponent,
-    EditorView,
+    VpEditorView,
     Icon,
   ],
   template: `
@@ -49,7 +49,7 @@ import { NoteDto } from '@eam-js/notes/api';
       </div>
 
       @if (note().content; as content) {
-        <vx-editor-view class="mt-2 block" [content]="content" />
+        <vp-editor-view class="mt-2 block" [content]="content" />
       }
     </ng-container>
   `,

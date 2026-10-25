@@ -5,7 +5,7 @@ import {
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { BoardCell, BoardMove } from '@eam-js/components/board';
+import { BoardCell, BoardMove } from '@eam-js/pro/board';
 import { Dialog } from '@eam-js/components/dialog';
 import { ToastService } from '@eam-js/components/toast';
 import {
@@ -170,7 +170,7 @@ describe('ProjectBoards', () => {
       header.textContent?.replace(/\s+/g, ' ').trim()
     );
   const laneTitles = () =>
-    Array.from(element.querySelectorAll('vx-board button')).map(button =>
+    Array.from(element.querySelectorAll('vp-board button')).map(button =>
       button.textContent?.replace(/\s+/g, ' ').trim()
     );
   const cardIds = (cell: Element) =>
@@ -311,7 +311,7 @@ describe('ProjectBoards', () => {
 
     it('places the issues by swimlane and workflow state', () => {
       const lists = Array.from(
-        element.querySelectorAll('vx-board [role="list"]')
+        element.querySelectorAll('vp-board [role="list"]')
       );
 
       expect(lists.map(cardIds)).toEqual([
@@ -544,7 +544,7 @@ describe('ProjectBoards', () => {
     await settle();
 
     expect(element.textContent).toContain('No workflow');
-    expect(element.querySelector('vx-board')).toBeNull();
+    expect(element.querySelector('vp-board')).toBeNull();
   });
 
   it('offers to create a board if the project has none', async () => {
@@ -572,6 +572,6 @@ describe('ProjectBoards', () => {
     await settle();
 
     expect(element.querySelector('vx-api-error-box')).not.toBeNull();
-    expect(element.querySelector('vx-board')).toBeNull();
+    expect(element.querySelector('vp-board')).toBeNull();
   });
 });

@@ -6,6 +6,64 @@ export interface ComponentGroup {
   readonly routes: DataRoutes;
 }
 
+export const proRoutes: DataRoutes = [
+  {
+    path: 'board',
+    loadComponent: () =>
+      import('./documentation/pro/board-docs').then(m => m.BoardDocs),
+    title: 'Board',
+    data: {
+      description:
+        'Move cards between columns and swimlanes by drag & drop, e.g. on a Kanban board.',
+    },
+  },
+  {
+    path: 'floor-editor',
+    loadComponent: () =>
+      import('./documentation/pro/floor-editor-docs').then(
+        m => m.FloorEditorDocs
+      ),
+    title: 'Floor Editor',
+    data: {
+      description:
+        'Draw and edit 2D floor plans with walls, openings, furniture and markers.',
+    },
+  },
+  {
+    path: 'infinite-canvas',
+    loadComponent: () =>
+      import('./documentation/pro/infinite-canvas-docs').then(
+        m => m.InfiniteCanvasDocs
+      ),
+    title: 'Infinite Canvas',
+    data: {
+      description: 'Whiteboard with cards, images, links and handwriting.',
+    },
+  },
+  {
+    path: 'ink',
+    loadComponent: () =>
+      import('./documentation/pro/ink-docs').then(m => m.InkDocs),
+    title: 'Ink',
+    data: {
+      description:
+        'Handwriting layer and toolbar for pens, highlighter and eraser.',
+    },
+  },
+  {
+    path: 'pdf-annotator',
+    loadComponent: () =>
+      import('./documentation/pro/pdf-annotator-docs').then(
+        m => m.PdfAnnotatorDocs
+      ),
+    title: 'PDF Annotator',
+    data: {
+      description:
+        'View PDFs and annotate them with ink, highlights and notes.',
+    },
+  },
+];
+
 export const componentGroups: ComponentGroup[] = [
   {
     id: 'actions',
@@ -63,18 +121,6 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
-        path: 'board',
-        loadComponent: () =>
-          import('./documentation/components/board-docs').then(
-            m => m.BoardDocs
-          ),
-        title: 'Board',
-        data: {
-          description:
-            'Move cards between columns and swimlanes by drag & drop, e.g. on a Kanban board.',
-        },
-      },
-      {
         path: 'chat',
         loadComponent: () =>
           import('./documentation/components/chat-docs').then(m => m.ChatDocs),
@@ -102,18 +148,6 @@ export const componentGroups: ComponentGroup[] = [
         title: 'Icon',
         data: {
           description: 'Display Material Icons with customizable size.',
-        },
-      },
-      {
-        path: 'pdf-annotator',
-        loadComponent: () =>
-          import('./documentation/components/pdf-annotator-docs').then(
-            m => m.PdfAnnotatorDocs
-          ),
-        title: 'PDF Annotator',
-        data: {
-          description:
-            'View PDFs and annotate them with ink, highlights and notes.',
         },
       },
       {
@@ -274,18 +308,6 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
-        path: 'floor-editor',
-        loadComponent: () =>
-          import('./documentation/components/floor-editor-docs').then(
-            m => m.FloorEditorDocs
-          ),
-        title: 'Floor Editor',
-        data: {
-          description:
-            'Draw and edit 2D floor plans with walls, openings, furniture and markers.',
-        },
-      },
-      {
         path: 'form-field',
         loadComponent: () =>
           import('./documentation/components/form-field-docs').then(
@@ -294,27 +316,6 @@ export const componentGroups: ComponentGroup[] = [
         title: 'Form Field',
         data: {
           description: 'Wrapper for form inputs with labels and validation.',
-        },
-      },
-      {
-        path: 'infinite-canvas',
-        loadComponent: () =>
-          import('./documentation/components/infinite-canvas-docs').then(
-            m => m.InfiniteCanvasDocs
-          ),
-        title: 'Infinite Canvas',
-        data: {
-          description: 'Whiteboard with cards, images, links and handwriting.',
-        },
-      },
-      {
-        path: 'ink',
-        loadComponent: () =>
-          import('./documentation/components/ink-docs').then(m => m.InkDocs),
-        title: 'Ink',
-        data: {
-          description:
-            'Handwriting layer and toolbar for pens, highlighter and eraser.',
         },
       },
       {
@@ -562,6 +563,11 @@ export const routes = [
     loadComponent: () =>
       import('./documentation-shell').then(m => m.DocumentationShell),
     title: 'Documentation',
-    children: [...generalRoutes, ...componentRoutes, ...chartRoutes],
+    children: [
+      ...generalRoutes,
+      ...proRoutes,
+      ...componentRoutes,
+      ...chartRoutes,
+    ],
   },
 ] as DataRoutes;

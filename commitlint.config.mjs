@@ -25,6 +25,7 @@ const Configuration = {
         'finances',
         'notes',
         'persons',
+        'pro',
         'projects',
         'settings',
         'styles',

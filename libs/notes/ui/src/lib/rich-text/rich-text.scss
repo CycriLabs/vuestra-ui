@@ -5,8 +5,8 @@
   display: block;
   position: relative;
 
-  // Nested in vx-text-editor so these rules win over its snow styles.
-  .vx-text-editor {
+  // Nested in vp-text-editor so these rules win over its snow styles.
+  .vp-text-editor {
     .ql-container {
       font-family: inherit;
       font-size: 1rem;

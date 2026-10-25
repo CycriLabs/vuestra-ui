@@ -8,11 +8,7 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import {
-  emptyPlan,
-  FloorPlan,
-  normalizePlan,
-} from '@eam-js/components/floor-editor';
+import { emptyPlan, FloorPlan, normalizePlan } from '@eam-js/pro/floor-editor';
 import { createPayload } from '@eam-js/backend/api';
 import { ToastService } from '@eam-js/components/toast';
 import {

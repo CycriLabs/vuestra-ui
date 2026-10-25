@@ -1,13 +1,13 @@
 import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { PDFEditor } from '@eam-js/components/pdf-editor';
+import { VpPdfEditor } from '@eam-js/pro/pdf-editor';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { Observable, of, Subject, throwError } from 'rxjs';
 import { AttachmentViewer, ViewableAttachment } from './attachment-viewer';
 
 // renders on a canvas, which jsdom does not support
-@Component({ selector: 'vx-pdf-editor', template: '' })
+@Component({ selector: 'vp-pdf-editor', template: '' })
 class PDFEditorStub {
   readonly src = input.required<string>();
 }
@@ -31,7 +31,7 @@ describe('AttachmentViewer', () => {
     // the i18n scope requires the environment config, which is not needed here
     TestBed.overrideComponent(AttachmentViewer, { set: { providers: [] } });
     TestBed.overrideComponent(AttachmentViewer, {
-      remove: { imports: [PDFEditor] },
+      remove: { imports: [VpPdfEditor] },
       add: { imports: [PDFEditorStub] },
     });
   });
@@ -65,7 +65,7 @@ describe('AttachmentViewer', () => {
   it('should show a PDF', async () => {
     await view('application/pdf');
 
-    expect(element.querySelector('vx-pdf-editor')).not.toBeNull();
+    expect(element.querySelector('vp-pdf-editor')).not.toBeNull();
   });
 
   it('should show an image', async () => {
@@ -82,7 +82,7 @@ describe('AttachmentViewer', () => {
     const link = element.querySelector('a');
     expect(link?.getAttribute('href')).toBe('blob:content');
     expect(link?.getAttribute('download')).toBe('report.txt');
-    expect(element.querySelector('img, vx-pdf-editor')).toBeNull();
+    expect(element.querySelector('img, vp-pdf-editor')).toBeNull();
   });
 
   it('should download with the display name without an original name', async () => {

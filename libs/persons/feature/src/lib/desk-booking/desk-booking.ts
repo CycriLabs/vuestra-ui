@@ -3,7 +3,7 @@ import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
-import { FloorViewer } from '@eam-js/components/floor-editor';
+import { VpFloorViewer } from '@eam-js/pro/floor-editor';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
@@ -47,7 +47,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
     DeskList,
     DeskStateIcon,
     EmptyState,
-    FloorViewer,
+    VpFloorViewer,
     FormFieldImports,
     FeatureShellActions,
     Icon,
@@ -195,7 +195,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
             <div
               class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]"
             >
-              <vx-floor-viewer
+              <vp-floor-viewer
                 class="min-h-[32rem]"
                 [imageResolver]="store.resolveImage"
                 [plan]="plan()"

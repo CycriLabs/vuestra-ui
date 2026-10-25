@@ -1,7 +1,7 @@
 <ng-container *transloco="let t; prefix: 'notesApp'">
   @if (body(); as body) {
   <div class="relative min-w-0 grow">
-    <vx-pdf-annotator
+    <vp-pdf-annotator
       #annotator
       class="absolute inset-0"
       [annotations]="body.pages"
@@ -29,7 +29,7 @@
         <vx-icon size="s">view_sidebar</vx-icon>
       </button>
       <span class="bg-border mx-1 h-5 w-px"></span>
-      <vx-ink-toolbar
+      <vp-ink-toolbar
         [canRedo]="store.canRedo()"
         [canUndo]="store.canUndo()"
         [tools]="tools"

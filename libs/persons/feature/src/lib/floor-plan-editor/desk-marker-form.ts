@@ -8,7 +8,7 @@ import {
   untracked,
 } from '@angular/core';
 import { form, FormField, maxLength, validate } from '@angular/forms/signals';
-import { FloorMarker } from '@eam-js/components/floor-editor';
+import { FloorMarker } from '@eam-js/pro/floor-editor';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Input } from '@eam-js/components/input';
 import { Switch } from '@eam-js/components/switch';

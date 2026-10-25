@@ -10,7 +10,7 @@ import { Button } from '@eam-js/components/button';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { TextEditorComponent } from '@eam-js/components/text-editor';
+import { VpTextEditor } from '@eam-js/pro/text-editor';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { NoteDto } from '@eam-js/notes/api';
 
@@ -29,7 +29,7 @@ export interface NoteFormValue {
     FormFieldImports,
     Input,
     LoadingButtonDirective,
-    TextEditorComponent,
+    VpTextEditor,
   ],
   template: `
     <form
@@ -50,7 +50,7 @@ export interface NoteFormValue {
         />
       </vx-form-field>
 
-      <vx-text-editor
+      <vp-text-editor
         height="150px"
         [formField]="form.content"
         [placeholder]="t('content')"

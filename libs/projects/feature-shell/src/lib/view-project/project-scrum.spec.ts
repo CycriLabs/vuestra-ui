@@ -5,7 +5,7 @@ import {
 import { signal, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { BoardMove } from '@eam-js/components/board';
+import { BoardMove } from '@eam-js/pro/board';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import { ToastService } from '@eam-js/components/toast';

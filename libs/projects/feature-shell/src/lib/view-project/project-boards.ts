@@ -1,10 +1,10 @@
 import { Component, computed, inject, Signal } from '@angular/core';
 import {
-  Board,
-  BoardCardDef,
+  VpBoard,
+  VpBoardCardDef,
   BoardCell,
   BoardMove,
-} from '@eam-js/components/board';
+} from '@eam-js/pro/board';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
@@ -36,8 +36,8 @@ interface KanbanCard {
   imports: [
     TranslocoDirective,
     ApiErrorBox,
-    Board,
-    BoardCardDef,
+    VpBoard,
+    VpBoardCardDef,
     Button,
     Icon,
     NotificationBox,
@@ -100,7 +100,7 @@ interface KanbanCard {
         } @else if (issuesQuery.isLoading()) {
           <div *vxSkeleton="true; height: '300px'"></div>
         } @else if (board()) {
-          <vx-board
+          <vp-board
             class="min-h-0 flex-1"
             [canDrop]="canDrop"
             [columnOf]="stateOf"
@@ -112,10 +112,10 @@ interface KanbanCard {
             [trackBy]="idOf"
             (moved)="onMoved($event)"
           >
-            <ng-template let-card vxBoardCard>
+            <ng-template let-card vpBoardCard>
               <issue-card [issue]="card.issue" />
             </ng-template>
-          </vx-board>
+          </vp-board>
         }
       } @else {
         <div *vxSkeleton="true; height: '300px'"></div>

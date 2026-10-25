@@ -9,7 +9,7 @@ import {
   provideFeatureShellSlotsTesting,
   renderFeatureShellSlot,
 } from '@eam-js/components/feature-shell-container/testing';
-import { FloorPlan } from '@eam-js/components/floor-editor';
+import { FloorPlan } from '@eam-js/pro/floor-editor';
 import { ToastService } from '@eam-js/components/toast';
 import { ApiError, QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
@@ -150,7 +150,7 @@ describe('FloorPlanEditor', () => {
     expect(text()).toContain('HQ office');
     expect(text()).toContain('12 bookable desks');
     expect(text()).toContain('1 inactive');
-    expect(element.querySelector('vx-floor-editor')).not.toBeNull();
+    expect(element.querySelector('vp-floor-editor')).not.toBeNull();
     expect(button('Save')!.disabled).toBe(true);
     expect(button('Discard')!.disabled).toBe(true);
   });
@@ -267,7 +267,7 @@ describe('FloorPlanEditor', () => {
     await render(EMPLOYED.id, HQ().id);
 
     expect(text()).toContain('Read-only floor plan');
-    expect(element.querySelector('vx-floor-editor')).toBeNull();
+    expect(element.querySelector('vp-floor-editor')).toBeNull();
     expect(text()).toContain('Open desk booking');
     const link = Array.from(element.querySelectorAll('a')).find(candidate =>
       candidate.textContent?.includes('Open desk booking')

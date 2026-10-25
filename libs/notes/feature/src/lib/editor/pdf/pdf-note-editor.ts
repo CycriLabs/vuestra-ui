@@ -13,9 +13,9 @@ import { FileUpload } from '@eam-js/components/file-upload';
 import { Icon } from '@eam-js/components/icon';
 import { Tooltip } from '@eam-js/components/tooltip';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { PdfPageAnnotations } from '@eam-js/components/pdf-annotator';
-import { InkPreferences, InkTool, InkToolbar } from '@eam-js/components/ink';
-import { PdfAnnotator } from '@eam-js/components/pdf-annotator';
+import { PdfPageAnnotations } from '@eam-js/pro/pdf-annotator';
+import { InkPreferences, InkTool, VpInkToolbar } from '@eam-js/pro/ink';
+import { VpPdfAnnotator } from '@eam-js/pro/pdf-annotator';
 import { RichText } from '@eam-js/notes/ui';
 import { PdfBody } from '../../model/note-body-format';
 import { escapeHtml } from '../../model/capture';
@@ -46,8 +46,8 @@ interface AnnotationEntry {
     FileUpload,
     Icon,
     Tooltip,
-    InkToolbar,
-    PdfAnnotator,
+    VpInkToolbar,
+    VpPdfAnnotator,
     RichText,
   ],
   templateUrl: './pdf-note-editor.html',
@@ -60,7 +60,7 @@ export class PdfNoteEditor {
   private readonly uploader = inject(AssetUploader);
   private readonly router = inject(Router);
   private readonly preferences = inject(InkPreferences);
-  private readonly annotator = viewChild<PdfAnnotator>('annotator');
+  private readonly annotator = viewChild<VpPdfAnnotator>('annotator');
 
   protected readonly tools = TOOLS;
   protected readonly panelTabs: PanelTab[] = [

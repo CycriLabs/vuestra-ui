@@ -26,7 +26,7 @@ import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { Select } from '@eam-js/components/select';
-import { TextEditorComponent } from '@eam-js/components/text-editor';
+import { VpTextEditor } from '@eam-js/pro/text-editor';
 import { injectMutation } from '@eam-js/core/http';
 import { translate, TranslocoDirective } from '@eam-js/core/i18n';
 import {
@@ -75,7 +75,7 @@ export interface CreateIssueDialogData {
     Input,
     LoadingButtonDirective,
     Select,
-    TextEditorComponent,
+    VpTextEditor,
   ],
   template: `
     <form
@@ -138,7 +138,7 @@ export interface CreateIssueDialogData {
           <vx-hint>{{ t('titleHint') }}</vx-hint>
         </vx-form-field>
 
-        <vx-text-editor
+        <vp-text-editor
           [formField]="form.description"
           [placeholder]="t('description')"
         />
