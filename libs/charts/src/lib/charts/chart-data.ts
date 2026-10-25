@@ -14,7 +14,7 @@ export interface DataPoint {
    */
   y: number | null;
   /**
-   * Optional color of the data point. Used for the segments of donut charts;
+   * Optional color of the data point. Used for the segments of donut and pie charts;
    * if not provided, a default color is picked by index.
    */
   color?: string;
@@ -22,8 +22,8 @@ export interface DataPoint {
 
 /**
  * Chart data that should be rendered. Line charts render one line per entry,
- * bar charts stack the entries per category, donut charts render one segment
- * per data point of the first entry.
+ * bar charts stack the entries per category, donut and pie charts render one
+ * segment per data point of the first entry.
  */
 export interface ChartData {
   /**

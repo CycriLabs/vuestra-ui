@@ -207,8 +207,8 @@
     </g>
   }
 
-  <!-- Donut Chart -->
-  @if (config().type === 'donut') {
+  <!-- Donut and Pie Chart -->
+  @if (isRound()) {
     @if (donutTrack(); as track) {
       <path class="unavailable" [attr.d]="track" />
     }
@@ -222,8 +222,8 @@
       />
     }
 
-    <!-- Center text showing the total, unless custom content is projected -->
-    @if (!center()) {
+    <!-- Center text of donuts showing the total, unless custom content is projected -->
+    @if (config().type === 'donut' && !center()) {
       <text
         dominant-baseline="middle"
         fill="currentColor"

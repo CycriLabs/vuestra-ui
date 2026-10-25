@@ -215,6 +215,44 @@ describe('ChartComponent', () => {
     expect(element.querySelectorAll('path.unavailable')).toHaveLength(1);
   });
 
+  it('renders pie slices from the center without a total', async () => {
+    const element = await render(
+      [
+        {
+          data: [
+            { x: 1, y: 20 },
+            { x: 2, y: 30 },
+          ],
+        },
+      ],
+      { type: 'pie', centerLabel: 'Total' }
+    );
+
+    const segments = element.querySelectorAll('.donut-segment');
+    expect(segments).toHaveLength(2);
+    // Plot of 360 x 160 centered at (200, 100)
+    expect(segments[0].getAttribute('d')).toMatch(/^M 200 100 L /);
+    expect(element.querySelector('svg text')).toBeNull();
+  });
+
+  it('renders a single pie value as a full disc', async () => {
+    const element = await render([{ data: [{ x: 1, y: 20 }] }], {
+      type: 'pie',
+    });
+
+    const path = element.querySelector('.donut-segment')?.getAttribute('d');
+    expect(path).toMatch(
+      /^M 200 20 A 80 80 0 0 1 200 180 A 80 80 0 0 1 200 20 Z$/
+    );
+  });
+
+  it('shows a muted disc for pie charts without values', async () => {
+    const element = await render([{ data: [] }], { type: 'pie' });
+
+    expect(element.querySelectorAll('.donut-segment')).toHaveLength(0);
+    expect(element.querySelectorAll('path.unavailable')).toHaveLength(1);
+  });
+
   it('resets the zoom to the initial domain', async () => {
     const element = await render([
       {
@@ -411,6 +449,12 @@ describe('mergeWithDefault', () => {
     expect(config.enableXAxis).toBe(false);
     expect(config.enableZoom).toBe(false);
     expect(config.enableBackground).toBe(true);
+  });
+
+  it('disables axes and interaction for pie charts', () => {
+    const config = mergeWithDefault({ type: 'pie' });
+    expect(config.enableYAxis).toBe(false);
+    expect(config.enableCrosshair).toBe(false);
   });
 
   it('keeps explicit options and merges the padding', () => {

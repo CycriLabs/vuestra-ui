@@ -1,3 +1,4 @@
+import { ChartConfig } from './chart-config';
 import { ValuedDataPoint } from './chart-data';
 
 interface Bounds {
@@ -7,20 +8,35 @@ interface Bounds {
   height: number;
 }
 
-/** Center and radii of the donut ring, centered in the given bounds. */
-export function donutRing(bounds: Bounds) {
+/** Donut and pie charts share the rendering, pies just have no hole. */
+export function isRound(type: ChartConfig['type']): boolean {
+  return type === 'donut' || type === 'pie';
+}
+
+/**
+ * Center and radii of the ring of donut charts, or the disc of pie charts,
+ * centered in the given bounds.
+ */
+export function donutRing(bounds: Bounds, type: ChartConfig['type']) {
   const outerRadius = Math.min(bounds.width, bounds.height) / 2;
   return {
     centerX: bounds.left + bounds.width / 2,
     centerY: bounds.top + bounds.height / 2,
     outerRadius,
-    innerRadius: outerRadius * 0.8, // Creates the donut hole
+    // Creates the donut hole
+    innerRadius: type === 'pie' ? 0 : outerRadius * 0.8,
   };
 }
 
-/** SVG path of the full donut ring, e.g. as a track behind empty donuts. */
-export function donutRingPath(bounds: Bounds): string {
-  const { centerX, centerY, outerRadius, innerRadius } = donutRing(bounds);
+/** SVG path of the full ring or disc, e.g. as a track behind empty charts. */
+export function donutRingPath(
+  bounds: Bounds,
+  type: ChartConfig['type']
+): string {
+  const { centerX, centerY, outerRadius, innerRadius } = donutRing(
+    bounds,
+    type
+  );
   return donutSegmentPath(
     centerX,
     centerY,
@@ -31,10 +47,11 @@ export function donutRingPath(bounds: Bounds): string {
   );
 }
 
-/** One donut segment per value, centered in the given bounds. */
+/** One donut or pie segment per value, centered in the given bounds. */
 export function donutSegments(
   values: ValuedDataPoint[],
   bounds: Bounds,
+  type: ChartConfig['type'],
   defaultColor: (index: number) => string
 ) {
   const total = values.reduce((sum, value) => sum + value.y, 0);
@@ -42,7 +59,10 @@ export function donutSegments(
     return [];
   }
 
-  const { centerX, centerY, outerRadius, innerRadius } = donutRing(bounds);
+  const { centerX, centerY, outerRadius, innerRadius } = donutRing(
+    bounds,
+    type
+  );
 
   let currentAngle = 0;
   return values.map((value, index) => {
@@ -67,7 +87,10 @@ export function donutSegments(
   });
 }
 
-/** SVG path of a donut segment between two angles, clockwise from the top. */
+/**
+ * SVG path of a donut segment between two angles, clockwise from the top. An
+ * inner radius of `0` gives a pie slice.
+ */
 function donutSegmentPath(
   centerX: number,
   centerY: number,
@@ -83,9 +106,13 @@ function donutSegmentPath(
       `M ${centerX} ${centerY - outerRadius}`, // Move to top of outer circle
       `A ${outerRadius} ${outerRadius} 0 0 1 ${centerX} ${centerY + outerRadius}`, // First semicircle
       `A ${outerRadius} ${outerRadius} 0 0 1 ${centerX} ${centerY - outerRadius}`, // Second semicircle
-      `M ${centerX} ${centerY - innerRadius}`, // Move to top of inner circle
-      `A ${innerRadius} ${innerRadius} 0 0 0 ${centerX} ${centerY + innerRadius}`, // First inner semicircle (reverse)
-      `A ${innerRadius} ${innerRadius} 0 0 0 ${centerX} ${centerY - innerRadius}`, // Second inner semicircle (reverse)
+      ...(innerRadius > 0
+        ? [
+            `M ${centerX} ${centerY - innerRadius}`, // Move to top of inner circle
+            `A ${innerRadius} ${innerRadius} 0 0 0 ${centerX} ${centerY + innerRadius}`, // First inner semicircle (reverse)
+            `A ${innerRadius} ${innerRadius} 0 0 0 ${centerX} ${centerY - innerRadius}`, // Second inner semicircle (reverse)
+          ]
+        : []),
       'Z', // Close path
     ].join(' ');
   }
@@ -99,12 +126,21 @@ function donutSegmentPath(
   const x2 = centerX + outerRadius * Math.cos(endAngleRadians);
   const y2 = centerY + outerRadius * Math.sin(endAngleRadians);
 
+  const largeArcFlag = endAngle - startAngle > Math.PI ? 1 : 0;
+
+  if (innerRadius === 0) {
+    return [
+      `M ${centerX} ${centerY}`, // Move to the center
+      `L ${x1} ${y1}`, // Line to start of outer arc
+      `A ${outerRadius} ${outerRadius} 0 ${largeArcFlag} 1 ${x2} ${y2}`, // Outer arc
+      'Z', // Close path back to the center
+    ].join(' ');
+  }
+
   const x3 = centerX + innerRadius * Math.cos(endAngleRadians);
   const y3 = centerY + innerRadius * Math.sin(endAngleRadians);
   const x4 = centerX + innerRadius * Math.cos(startAngleRadians);
   const y4 = centerY + innerRadius * Math.sin(startAngleRadians);
-
-  const largeArcFlag = endAngle - startAngle > Math.PI ? 1 : 0;
 
   return [
     `M ${x1} ${y1}`, // Move to start of outer arc

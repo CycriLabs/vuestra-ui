@@ -1,7 +1,7 @@
 import { DateFormatOptions, NumberFormatOptions } from '@eam-js/core/l10n';
 
 export interface ChartConfig {
-  type: 'line' | 'bar' | 'donut';
+  type: 'line' | 'bar' | 'donut' | 'pie';
   padding?: {
     top: number;
     right: number;
@@ -55,7 +55,7 @@ export const DEFAULT_CONFIG: Required<ChartConfig> = {
   },
 };
 
-/** Donut charts have no axes, so everything axis related is off by default. */
+/** Donut and pie charts have no axes, so everything axis related is off by default. */
 const DONUT_DEFAULTS: Partial<ChartConfig> = {
   enableBackground: true,
   enableCrosshair: false,
@@ -78,6 +78,7 @@ const TYPE_DEFAULTS: Record<ChartConfig['type'], Partial<ChartConfig>> = {
   line: {},
   bar: BAR_DEFAULTS,
   donut: DONUT_DEFAULTS,
+  pie: DONUT_DEFAULTS,
 };
 
 export function mergeWithDefault(config: ChartConfig): Required<ChartConfig> {
