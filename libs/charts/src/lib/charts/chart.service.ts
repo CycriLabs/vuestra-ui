@@ -9,7 +9,7 @@ import {
   unavailableBands,
 } from './chart-bar';
 import { HoveredPoints, ScaledSeries, hasValue } from './chart-data';
-import { donutSegments } from './chart-donut';
+import { donutSegments, isRound } from './chart-donut';
 import { ChartHost } from './chart-host';
 import { hoveredLine, lineSeries } from './chart-line';
 import { getDefaultColor, seriesStyles } from './chart-series';
@@ -203,12 +203,13 @@ export class ChartService {
       : []
   );
 
-  readonly donutSegments = computed(() =>
-    this.config().type === 'donut'
-      ? donutSegments(this.donutValues(), this.plot(), getDefaultColor)
-      : []
-  );
-  /** Donut charts render the positive data points of the first data set. */
+  readonly donutSegments = computed(() => {
+    const { type } = this.config();
+    return isRound(type)
+      ? donutSegments(this.donutValues(), this.plot(), type, getDefaultColor)
+      : [];
+  });
+  /** Donut and pie charts render the positive data points of the first data set. */
   private readonly donutValues = computed(() =>
     (this.data()[0]?.data ?? []).filter(hasValue).filter(point => point.y > 0)
   );

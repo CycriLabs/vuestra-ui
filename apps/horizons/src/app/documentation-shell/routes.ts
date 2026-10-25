@@ -429,6 +429,15 @@ export const chartRoutes: DataRoutes = [
       description: 'Display data trends in a line chart.',
     },
   },
+  {
+    path: 'pie-chart',
+    loadComponent: () =>
+      import('./documentation/charts/pie-chart-docs').then(m => m.PieChartDocs),
+    title: 'Pie Chart',
+    data: {
+      description: 'Display the shares of a whole in a pie chart.',
+    },
+  },
 ];
 
 export const generalRoutes: DataRoutes = [

@@ -9,7 +9,7 @@ import {
 import { TranslocoDatePipe, TranslocoDecimalPipe } from '@eam-js/core/l10n';
 import { ChartCenter } from './chart-center';
 import { DEFAULT_CONFIG, mergeWithDefault } from './chart-config';
-import { donutRing, donutRingPath } from './chart-donut';
+import { donutRing, donutRingPath, isRound } from './chart-donut';
 import { ChartCrosshairComponent } from './chart-crosshair.component';
 import {
   ChartCategory,
@@ -108,13 +108,14 @@ export class ChartComponent implements ChartHost {
   protected readonly unavailableBands = this.chartService.unavailableBands;
   protected readonly donutSegments = this.chartService.donutSegments;
   protected readonly donutTotal = this.chartService.donutTotal;
-  /** Muted ring shown instead of the segments if there is nothing to show. */
+  protected readonly isRound = computed(() => isRound(this.config().type));
+  /** Muted ring or disc shown instead of the segments if there is nothing to show. */
   protected readonly donutTrack = computed(() =>
-    this.donutTotal() ? null : donutRingPath(this.plot())
+    this.donutTotal() ? null : donutRingPath(this.plot(), this.config().type)
   );
   /** Square inside the donut hole the projected center content is placed in. */
   protected readonly donutHole = computed(() => {
-    const { centerX, centerY, innerRadius } = donutRing(this.plot());
+    const { centerX, centerY, innerRadius } = donutRing(this.plot(), 'donut');
     return {
       left: centerX - innerRadius,
       top: centerY - innerRadius,
