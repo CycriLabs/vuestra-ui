@@ -56,3 +56,4 @@ export {
   SecurityKeyFigures,
 } from './lib/security-key-figures';
 export { YearNavigator } from './lib/year-navigator';
+export { DividendChart } from './lib/dividend';
