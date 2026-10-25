@@ -4,7 +4,10 @@ import { AutofocusDirective } from '@eam-js/components/autofocus';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { EmptyState } from '@eam-js/components/empty-state';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import {
+  FeatureShellActions,
+  FeatureShellTitle,
+} from '@eam-js/components/feature-shell-container';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
@@ -28,21 +31,20 @@ import { ProjectsOverviewStore } from './projects-overview-store';
     EmptyState,
     Icon,
     Input,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
+    FeatureShellTitle,
     SkeletonDirective,
     ProjectList,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secOverview'">
-      <vx-heading-actions-portal id="projects-shell-title__portal">
-        <h1>{{ t('projects') }}</h1>
-      </vx-heading-actions-portal>
+      <ng-container *vxShellTitle>{{ t('projects') }}</ng-container>
 
-      <vx-heading-actions-portal id="projects-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button vx-button (click)="onCreateProject($event)">
           <vx-icon>create</vx-icon> {{ t('create') }}
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       <vx-card>
         <vx-card-content>

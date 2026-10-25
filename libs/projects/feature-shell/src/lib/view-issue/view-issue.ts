@@ -5,7 +5,10 @@ import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import {
+  FeatureShellActions,
+  FeatureShellTitle,
+} from '@eam-js/components/feature-shell-container';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
@@ -38,7 +41,8 @@ import { ViewIssueStore } from './view-issue-store';
     Button,
     CardImports,
     EntityAttachments,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
+    FeatureShellTitle,
     Icon,
     SkeletonDirective,
     IssueActivity,
@@ -53,36 +57,34 @@ import { ViewIssueStore } from './view-issue-store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <vx-heading-actions-portal id="projects-shell-title__portal">
-        <h1 class="flex gap-2">
-          <a
-            *vxSkeleton="issueQuery.isLoading(); width: '200px'"
-            [routerLink]="['/projects', issueQuery.data()?.project?.slug]"
-          >
-            {{ issueQuery.data()?.project?.title }}
-          </a>
-          @if (issueQuery.data()?.parentId) {
-            <span>/</span>
-            <a
-              *vxSkeleton="issueParentQuery.isLoading(); width: '200px'"
-              [routerLink]="[
-                '/projects',
-                issueParentQuery.data()?.project?.slug,
-                'issues',
-                issueParentQuery.data()?.businessId,
-              ]"
-            >
-              {{ issueParentQuery.data()?.businessId }}
-            </a>
-          }
+      <span *vxShellTitle class="flex gap-2">
+        <a
+          *vxSkeleton="issueQuery.isLoading(); width: '200px'"
+          [routerLink]="['/projects', issueQuery.data()?.project?.slug]"
+        >
+          {{ issueQuery.data()?.project?.title }}
+        </a>
+        @if (issueQuery.data()?.parentId) {
           <span>/</span>
-          <span *vxSkeleton="issueQuery.isLoading(); width: '200px'">
-            {{ issueQuery.data()?.businessId }}: {{ issueQuery.data()?.title }}
-          </span>
-        </h1>
-      </vx-heading-actions-portal>
+          <a
+            *vxSkeleton="issueParentQuery.isLoading(); width: '200px'"
+            [routerLink]="[
+              '/projects',
+              issueParentQuery.data()?.project?.slug,
+              'issues',
+              issueParentQuery.data()?.businessId,
+            ]"
+          >
+            {{ issueParentQuery.data()?.businessId }}
+          </a>
+        }
+        <span>/</span>
+        <span *vxSkeleton="issueQuery.isLoading(); width: '200px'">
+          {{ issueQuery.data()?.businessId }}: {{ issueQuery.data()?.title }}
+        </span>
+      </span>
 
-      <vx-heading-actions-portal id="projects-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button
           *vxSkeleton="issueQuery.isLoading(); type: 'vx-btn'"
           variant="outline"
@@ -91,7 +93,7 @@ import { ViewIssueStore } from './view-issue-store';
         >
           <vx-icon>delete</vx-icon> {{ t('deleteIssue') }}
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       @if (issueQuery.isError()) {
         <vx-api-error-box [query]="issueQuery" />

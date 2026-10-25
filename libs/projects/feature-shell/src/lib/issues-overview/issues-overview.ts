@@ -1,6 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import {
+  FeatureShellActions,
+  FeatureShellTitle,
+} from '@eam-js/components/feature-shell-container';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
 import { QueryClient } from '@eam-js/core/http';
@@ -16,17 +19,16 @@ import { IssuesOverviewStore } from './issues-overview-store';
   imports: [
     TranslocoDirective,
     Button,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
+    FeatureShellTitle,
     Icon,
     IssueTable,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secIssuesOverview'">
-      <vx-heading-actions-portal id="projects-shell-title__portal">
-        <h1>{{ t('issues') }}</h1>
-      </vx-heading-actions-portal>
+      <ng-container *vxShellTitle>{{ t('issues') }}</ng-container>
 
-      <vx-heading-actions-portal id="projects-shell-actions__portal">
+      <ng-container *vxShellActions>
         <button variant="outline" vx-button (click)="onCreateIssue($event)">
           <vx-icon>create</vx-icon> {{ t('createIssue') }}
         </button>
@@ -39,7 +41,7 @@ import { IssuesOverviewStore } from './issues-overview-store';
           <vx-icon>delete</vx-icon> {{ t('deleteIssue') }}
           {{ selectionCount > 0 ? '(' + selectionCount + ')' : '' }}
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
       <issue-table (selectionChange)="onSelectionChanged($event)" />
     </ng-container>

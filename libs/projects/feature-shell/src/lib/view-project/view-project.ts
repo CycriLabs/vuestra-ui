@@ -1,7 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Button } from '@eam-js/components/button';
-import { HeadingActionsPortalComponent } from '@eam-js/components/heading';
+import {
+  FeatureShellActions,
+  FeatureShellMenubar,
+  FeatureShellTitle,
+} from '@eam-js/components/feature-shell-container';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
@@ -19,7 +23,9 @@ import { ViewProjectStore } from './view-project-store';
     TranslocoDirective,
     ApiErrorBox,
     Button,
-    HeadingActionsPortalComponent,
+    FeatureShellActions,
+    FeatureShellMenubar,
+    FeatureShellTitle,
     Icon,
     SkeletonDirective,
     TabNavImports,
@@ -28,13 +34,13 @@ import { ViewProjectStore } from './view-project-store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewProject'">
-      <vx-heading-actions-portal id="projects-shell-title__portal">
-        <h1 *vxSkeleton="projectQuery.isLoading(); width: '200px'">
+      <ng-container *vxShellTitle>
+        <span *vxSkeleton="projectQuery.isLoading(); width: '200px'">
           {{ projectQuery.data()?.title }}
-        </h1>
-      </vx-heading-actions-portal>
+        </span>
+      </ng-container>
 
-      <vx-heading-actions-portal id="projects-shell-actions__portal">
+      <ng-container *vxShellActions>
         @let loading = projectQuery.isLoading();
         <button
           *vxSkeleton="loading; type: 'vx-btn'"
@@ -63,26 +69,25 @@ import { ViewProjectStore } from './view-project-store';
         >
           <vx-icon>add</vx-icon> {{ t('issue') }}
         </button>
-      </vx-heading-actions-portal>
+      </ng-container>
 
-      <vx-heading-actions-portal id="projects-shell-menubar__portal">
-        <nav
-          class="-ml-3"
-          variant="underline"
-          vx-tab-nav-bar
-          [attr.aria-label]="projectQuery.data()?.title"
-        >
-          <a routerLink="details" vxTabLink>{{ t('details') }}</a>
-          <a routerLink="milestones" vxTabLink>{{ t('milestones') }}</a>
-          <a routerLink="workflow" vxTabLink>{{ t('workflow') }}</a>
-          <a routerLink="issues" vxTabLink>{{ t('issues') }}</a>
-          <a routerLink="boards" vxTabLink>{{ t('boards') }}</a>
-          @if (projectQuery.data()?.scrumEnabled) {
-            <a routerLink="backlog" vxTabLink>{{ t('backlog') }}</a>
-            <a routerLink="sprint" vxTabLink>{{ t('sprint') }}</a>
-          }
-        </nav>
-      </vx-heading-actions-portal>
+      <nav
+        *vxShellMenubar
+        class="-ml-3"
+        variant="underline"
+        vx-tab-nav-bar
+        [attr.aria-label]="projectQuery.data()?.title"
+      >
+        <a routerLink="details" vxTabLink>{{ t('details') }}</a>
+        <a routerLink="milestones" vxTabLink>{{ t('milestones') }}</a>
+        <a routerLink="workflow" vxTabLink>{{ t('workflow') }}</a>
+        <a routerLink="issues" vxTabLink>{{ t('issues') }}</a>
+        <a routerLink="boards" vxTabLink>{{ t('boards') }}</a>
+        @if (projectQuery.data()?.scrumEnabled) {
+          <a routerLink="backlog" vxTabLink>{{ t('backlog') }}</a>
+          <a routerLink="sprint" vxTabLink>{{ t('sprint') }}</a>
+        }
+      </nav>
 
       <div class="grid h-full grid-cols-12 gap-4">
         <div class="col-span-9">
