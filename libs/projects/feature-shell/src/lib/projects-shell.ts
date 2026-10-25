@@ -4,6 +4,6 @@ import { FeatureShellContainer } from '@eam-js/components/feature-shell-containe
 @Component({
   selector: 'projects-shell',
   imports: [FeatureShellContainer],
-  template: ` <vx-feature-shell-container [hasSidebar]="false" /> `,
+  template: `<vx-feature-shell-container />`,
 })
 export class ProjectsShell {}
