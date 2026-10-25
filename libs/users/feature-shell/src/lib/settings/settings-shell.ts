@@ -1,7 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
-import { FeatureShellContainer } from '@eam-js/components/feature-shell-container';
+import {
+  FeatureShellActions,
+  FeatureShellContainer,
+  FeatureShellSidebar,
+} from '@eam-js/components/feature-shell-container';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { SettingsMenu } from './settings-menu/settings-menu';
 
@@ -11,21 +15,24 @@ import { SettingsMenu } from './settings-menu/settings-menu';
     RouterLink,
     Button,
     TranslocoDirective,
+    FeatureShellActions,
     FeatureShellContainer,
+    FeatureShellSidebar,
     SettingsMenu,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'settings'">
       <vx-feature-shell-container fallbackTitle="settings.label">
-        <ng-container slot="actions">
-          <a routerLink="/users/profiles" variant="outline" vx-button>
-            {{ t('goToYourPersonalProfile') }}
-          </a>
-        </ng-container>
+        <a
+          *vxShellActions
+          routerLink="/users/profiles"
+          variant="outline"
+          vx-button
+        >
+          {{ t('goToYourPersonalProfile') }}
+        </a>
 
-        <ng-container slot="sidebar">
-          <settings-menu />
-        </ng-container>
+        <settings-menu *vxShellSidebar />
       </vx-feature-shell-container>
     </ng-container>
   `,
