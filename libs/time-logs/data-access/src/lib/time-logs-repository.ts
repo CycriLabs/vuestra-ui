@@ -1,12 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { createPayload } from '@eam-js/backend/api';
-import { ToastService } from '@eam-js/components/toast';
-import {
-  ApiError,
-  mutationOptions,
-  QueryClient,
-  queryOptions,
-} from '@eam-js/core/http';
+import { mutationOptions, QueryClient, queryOptions } from '@eam-js/core/http';
 import {
   CreateTimeLogDto,
   TimeLogEntitySummaryRequestParamsDto,
@@ -21,7 +15,6 @@ import {
 
 @Service()
 export class TimeLogsRepository {
-  private readonly toast = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
   private readonly client = inject(TimeLogsApiService);
   private readonly summaryClient = inject(TimeLogsSummaryApiService);
@@ -37,19 +30,18 @@ export class TimeLogsRepository {
     return mutationOptions({
       mutationFn: ({ payload }: { payload: CreateTimeLogDto }) =>
         lastValueFrom(this.client.create(createPayload(payload))),
+      meta: {
+        notify: {
+          success: {
+            title: 'timeLogs.notifications.timeLogCreated.title',
+            message: 'timeLogs.notifications.timeLogCreated.message',
+          },
+          error: { title: 'timeLogs.notifications.timeLogCreated.errorTitle' },
+        },
+      },
       onSuccess: () => {
-        this.toast.success({
-          title: 'timeLogs.notifications.timeLogCreated.title',
-          message: 'timeLogs.notifications.timeLogCreated.message',
-        });
         this.queryClient.invalidateQueries({
           queryKey: TIME_LOGS_KEYS.criteria({}),
-        });
-      },
-      onError: (error: ApiError) => {
-        this.toast.error({
-          title: 'timeLogs.notifications.timeLogCreated.errorTitle',
-          message: error.message,
         });
       },
     });

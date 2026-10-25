@@ -1,9 +1,7 @@
 import { HttpContext } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { CollectionRequestDto, createPayload } from '@eam-js/backend/api';
-import { ToastService } from '@eam-js/components/toast';
 import {
-  ApiError,
   keepPreviousData,
   mutationOptions,
   QueryClient,
@@ -20,7 +18,6 @@ import {
 @Service()
 export class DashboardsRepository {
   private readonly queryClient = inject(QueryClient);
-  private readonly toastService = inject(ToastService);
   private readonly client = inject(DashboardsApiService);
 
   dashboards(params?: CollectionRequestDto) {
@@ -53,19 +50,20 @@ export class DashboardsRepository {
     return mutationOptions({
       mutationFn: ({ payload }: { payload: CreateDashboardDto }) =>
         lastValueFrom(this.client.create(createPayload(payload))),
+      meta: {
+        notify: {
+          success: {
+            title: 'dashboards.notifications.dashboardCreated.title',
+            message: 'dashboards.notifications.dashboardCreated.message',
+          },
+          error: {
+            title: 'dashboards.notifications.dashboardCreated.errorTitle',
+          },
+        },
+      },
       onSuccess: () => {
-        this.toastService.success({
-          title: 'dashboards.notifications.dashboardCreated.title',
-          message: 'dashboards.notifications.dashboardCreated.message',
-        });
         this.queryClient.invalidateQueries({
           queryKey: DASHBOARDS_KEYS.criteria({}),
-        });
-      },
-      onError: (error: ApiError) => {
-        this.toastService.error({
-          title: 'dashboards.notifications.dashboardCreated.errorTitle',
-          message: error.message,
         });
       },
     });
@@ -83,18 +81,19 @@ export class DashboardsRepository {
         lastValueFrom(
           this.client.updateWidgets(dashboardId, createPayload(payload))
         ),
-      onSuccess: (_, payload) => {
-        this.toastService.success({
-          title: 'dashboards.notifications.dashboardUpdated.title',
-          message: 'dashboards.notifications.dashboardUpdated.message',
-        });
-        this.discardChanges(payload.dashboardId);
+      meta: {
+        notify: {
+          success: {
+            title: 'dashboards.notifications.dashboardUpdated.title',
+            message: 'dashboards.notifications.dashboardUpdated.message',
+          },
+          error: {
+            title: 'dashboards.notifications.dashboardUpdated.errorTitle',
+          },
+        },
       },
-      onError: (error: ApiError) => {
-        this.toastService.error({
-          title: 'dashboards.notifications.dashboardUpdated.errorTitle',
-          message: error.message,
-        });
+      onSuccess: (_, payload) => {
+        this.discardChanges(payload.dashboardId);
       },
     });
   }

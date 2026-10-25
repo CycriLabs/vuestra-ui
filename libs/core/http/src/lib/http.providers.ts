@@ -25,11 +25,12 @@ import { HttpConfigOptions } from './http-config-options';
 import { HttpErrorHandler } from './http-error-handler.service';
 import { HttpErrorInterceptor } from './http-error.interceptor';
 import { HttpNotFoundInterceptor } from './http-not-found.interceptor';
+import { createMutationCache } from './mutation-notifications';
 
 export const QUERY_CLIENT = new InjectionToken(
   '[@eam-js/core/http] Query Client',
   {
-    factory: () => new QueryClient(),
+    factory: () => new QueryClient({ mutationCache: createMutationCache() }),
   }
 );
 
@@ -67,6 +68,7 @@ export function provideHttp(config: HttpConfigOptions): EnvironmentProviders {
       provide: QUERY_CLIENT,
       useFactory: () =>
         new QueryClient({
+          mutationCache: createMutationCache(),
           defaultOptions: {
             queries: {
               retry: config?.queryClient?.retry ?? true,

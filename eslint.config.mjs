@@ -54,6 +54,7 @@ export default [
                 'type:util',
                 'type:data-access',
               ],
+              notDependOnLibsWithTags: ['scope:components'],
               bannedExternalImports: [
                 '@jsverse/transloco',
                 '@tanstack/angular-query-experimental',

@@ -1,9 +1,7 @@
 import { HttpContext } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { createPayload } from '@eam-js/backend/api';
-import { ToastService } from '@eam-js/components/toast';
 import {
-  ApiError,
   keepPreviousData,
   mutationOptions,
   QueryClient,
@@ -15,10 +13,13 @@ import {
   CreateMilestoneDto,
   CreateProjectPayloadDto,
   CreateWorkflowPayloadDto,
+  IssueDto,
+  MilestoneDto,
   ProjectAttachmentDto,
   ProjectDto,
   ProjectRequestParamDto,
   UpdateProjectDto,
+  WorkflowDto,
 } from '@eam-js/projects/api';
 import { lastValueFrom } from 'rxjs';
 import {
@@ -43,7 +44,6 @@ import { WORKFLOWS_KEYS, WorkflowsApiService } from './workflows-api.service';
 @Service()
 export class ProjectsRepository {
   private readonly queryClient = inject(QueryClient);
-  private readonly toastService = inject(ToastService);
   private readonly projectsApiService = inject(ProjectsApiService);
   private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
   private readonly projectCommentsApiService = inject(
@@ -141,19 +141,18 @@ export class ProjectsRepository {
     return mutationOptions({
       mutationFn: ({ payload }: { payload: CreateProjectPayloadDto }) =>
         lastValueFrom(this.projectsApiService.create(createPayload(payload))),
+      meta: {
+        notify: {
+          success: {
+            title: 'projects.notifications.projectCreated.title',
+            message: 'projects.notifications.projectCreated.message',
+          },
+          error: { title: 'projects.notifications.projectCreated.errorTitle' },
+        },
+      },
       onSuccess: () => {
-        this.toastService.success({
-          title: 'projects.notifications.projectCreated.title',
-          message: 'projects.notifications.projectCreated.message',
-        });
         this.queryClient.invalidateQueries({
           queryKey: PROJECTS_KEYS.criteria({}),
-        });
-      },
-      onError: (error: ApiError) => {
-        this.toastService.error({
-          title: 'projects.notifications.projectCreated.errorTitle',
-          message: error.message,
         });
       },
     });
@@ -171,11 +170,15 @@ export class ProjectsRepository {
         lastValueFrom(
           this.projectsApiService.update(projectSlug, createPayload(payload))
         ),
+      meta: {
+        notify: {
+          success: {
+            title: 'projects.notifications.projectUpdated.title',
+            message: 'projects.notifications.projectUpdated.message',
+          },
+        },
+      },
       onSuccess: (_, variables) => {
-        this.toastService.success({
-          title: 'projects.notifications.projectUpdated.title',
-          message: 'projects.notifications.projectUpdated.message',
-        });
         this.queryClient.invalidateQueries({
           queryKey: PROJECTS_KEYS.project(variables.projectSlug),
         });
@@ -187,20 +190,15 @@ export class ProjectsRepository {
     return mutationOptions({
       mutationFn: (project: ProjectDto) =>
         lastValueFrom(this.projectsApiService.delete(project.slug)),
-      onSuccess: (_, project) => {
-        this.toastService.success({
-          title: 'projects.notifications.projectDeleted.title',
-          message: 'projects.notifications.projectDeleted.message',
-          params: {
-            project,
+      meta: {
+        notify: {
+          success: {
+            title: 'projects.notifications.projectDeleted.title',
+            message: 'projects.notifications.projectDeleted.message',
+            params: (_: unknown, project: ProjectDto) => ({ project }),
           },
-        });
-      },
-      onError: (error: ApiError) => {
-        this.toastService.error({
-          title: 'projects.notifications.projectDeleted.errorTitle',
-          message: error.message,
-        });
+          error: { title: 'projects.notifications.projectDeleted.errorTitle' },
+        },
       },
     });
   }
@@ -214,20 +212,15 @@ export class ProjectsRepository {
             createPayload(payload.request)
           )
         ),
-      onSuccess: issue => {
-        this.toastService.success({
-          title: 'projects.notifications.issueCreated.title',
-          message: 'projects.notifications.issueCreated.message',
-          params: {
-            issue,
+      meta: {
+        notify: {
+          success: {
+            title: 'projects.notifications.issueCreated.title',
+            message: 'projects.notifications.issueCreated.message',
+            params: (issue: IssueDto) => ({ issue }),
           },
-        });
-      },
-      onError: (error: ApiError) => {
-        this.toastService.error({
-          title: 'projects.notifications.issueCreated.errorTitle',
-          message: error.message,
-        });
+          error: { title: 'projects.notifications.issueCreated.errorTitle' },
+        },
       },
     });
   }
@@ -244,20 +237,17 @@ export class ProjectsRepository {
             createPayload(payload.request)
           )
         ),
-      onSuccess: milestone => {
-        this.toastService.success({
-          title: 'projects.notifications.milestoneCreated.title',
-          message: 'projects.notifications.milestoneCreated.message',
-          params: {
-            milestone,
+      meta: {
+        notify: {
+          success: {
+            title: 'projects.notifications.milestoneCreated.title',
+            message: 'projects.notifications.milestoneCreated.message',
+            params: (milestone: MilestoneDto) => ({ milestone }),
           },
-        });
-      },
-      onError: (error: ApiError) => {
-        this.toastService.error({
-          title: 'projects.notifications.milestoneCreated.errorTitle',
-          message: error.message,
-        });
+          error: {
+            title: 'projects.notifications.milestoneCreated.errorTitle',
+          },
+        },
       },
     });
   }
@@ -282,7 +272,17 @@ export class ProjectsRepository {
     return mutationOptions({
       mutationFn: (payload: CreateWorkflowPayloadDto) =>
         lastValueFrom(this.workflowsApiService.create(createPayload(payload))),
-      onSuccess: (workflow, { projectSlug }) => {
+      meta: {
+        notify: {
+          success: {
+            title: 'projects.notifications.workflowCreated.title',
+            message: 'projects.notifications.workflowCreated.message',
+            params: (workflow: WorkflowDto) => ({ workflow }),
+          },
+          error: { title: 'projects.notifications.workflowCreated.errorTitle' },
+        },
+      },
+      onSuccess: (_, { projectSlug }) => {
         this.queryClient.invalidateQueries({
           queryKey: WORKFLOWS_KEYS.criteria({}),
         });
@@ -291,19 +291,6 @@ export class ProjectsRepository {
             queryKey: PROJECTS_KEYS.project(projectSlug),
           });
         }
-        this.toastService.success({
-          title: 'projects.notifications.workflowCreated.title',
-          message: 'projects.notifications.workflowCreated.message',
-          params: {
-            workflow,
-          },
-        });
-      },
-      onError: (error: ApiError) => {
-        this.toastService.error({
-          title: 'projects.notifications.workflowCreated.errorTitle',
-          message: error.message,
-        });
       },
     });
   }
@@ -339,22 +326,21 @@ export class ProjectsRepository {
                 displayName
               )
         ),
-      onSuccess: (attachment, { projectSlug, businessId }) => {
-        this.toastService.success({
-          title: 'projects.notifications.attachmentUploaded.title',
-          message: 'projects.notifications.attachmentUploaded.message',
-          params: {
-            attachment,
+      meta: {
+        notify: {
+          success: {
+            title: 'projects.notifications.attachmentUploaded.title',
+            message: 'projects.notifications.attachmentUploaded.message',
+            params: (attachment: ProjectAttachmentDto) => ({ attachment }),
           },
-        });
+          error: {
+            title: 'projects.notifications.attachmentUploaded.errorTitle',
+          },
+        },
+      },
+      onSuccess: (_, { projectSlug, businessId }) => {
         this.queryClient.invalidateQueries({
           queryKey: this.attachmentsKey(projectSlug, businessId),
-        });
-      },
-      onError: (error: ApiError) => {
-        this.toastService.error({
-          title: 'projects.notifications.attachmentUploaded.errorTitle',
-          message: error.message,
         });
       },
     });
@@ -387,22 +373,24 @@ export class ProjectsRepository {
                 attachment.id
               )
         ),
-      onSuccess: (_, { projectSlug, businessId, attachment }) => {
-        this.toastService.success({
-          title: 'projects.notifications.attachmentDeleted.title',
-          message: 'projects.notifications.attachmentDeleted.message',
-          params: {
-            attachment,
+      meta: {
+        notify: {
+          success: {
+            title: 'projects.notifications.attachmentDeleted.title',
+            message: 'projects.notifications.attachmentDeleted.message',
+            params: (
+              _: unknown,
+              { attachment }: { attachment: ProjectAttachmentDto }
+            ) => ({ attachment }),
           },
-        });
+          error: {
+            title: 'projects.notifications.attachmentDeleted.errorTitle',
+          },
+        },
+      },
+      onSuccess: (_, { projectSlug, businessId }) => {
         this.queryClient.invalidateQueries({
           queryKey: this.attachmentsKey(projectSlug, businessId),
-        });
-      },
-      onError: (error: ApiError) => {
-        this.toastService.error({
-          title: 'projects.notifications.attachmentDeleted.errorTitle',
-          message: error.message,
         });
       },
     });
