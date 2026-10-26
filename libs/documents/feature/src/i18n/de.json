@@ -214,5 +214,22 @@
     "progress": "{{name}} wird hochgeladen",
     "cancel": "Abbrechen",
     "upload": "Version hochladen"
+  },
+  "stats": {
+    "count": "Dokumente",
+    "size": "Belegter Speicher",
+    "drafts": "Entwürfe",
+    "drafts-hint": "Noch nicht veröffentlicht",
+    "unclassified": "Ohne Typ",
+    "unclassified-hint": "Weisen Sie einen Typ zu, um sie schneller zu finden"
+  },
+  "overview": {
+    "recent": "Zuletzt geändert",
+    "show-all": "Alle anzeigen",
+    "quick-upload": "Schnell hochladen",
+    "by-status": "Nach Status",
+    "by-type": "Nach Typ",
+    "no-types": "Noch kein Dokument hat einen Typ.",
+    "unclassified": "{{count}} Dokument(e) ohne Typ"
   }
 }
