@@ -1,57 +1,303 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { Button } from '@eam-js/components/button';
-import { DialogImports, DialogRef } from '@eam-js/components/dialog';
+import {
+  DIALOG_DATA,
+  DialogImports,
+  DialogRef,
+} from '@eam-js/components/dialog';
 import { FileUpload } from '@eam-js/components/file-upload';
+import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
+import { Input } from '@eam-js/components/input';
+import { Select } from '@eam-js/components/select';
+import { ApiError, injectQuery } from '@eam-js/core/http';
+import {
+  translateObjectSignal,
+  translateSignal,
+  TranslocoDirective,
+} from '@eam-js/core/i18n';
+import {
+  CreateDocumentDto,
+  DOCUMENT_TYPES,
+  DocumentType,
+} from '@eam-js/documents/api';
 import { DocumentsRepository } from '@eam-js/documents/data-access';
-import { filter } from 'rxjs';
+import { from, lastValueFrom, mergeMap, tap } from 'rxjs';
+import { UNFILED } from '../model/documents-params';
+import { folderPath, folderTree } from '../model/folder-tree';
+import {
+  MAX_FILE_SIZE,
+  percentage,
+  UploadEntry,
+  uploadEntry,
+} from '../model/upload-entry';
+import { DocumentTagsInput } from '../shared/document-tags-input';
+import { UploadEntryList } from './upload-entry-list';
 
+export interface UploadDocumentDialogData {
+  /** Files to upload, e.g. dropped on the list. */
+  files?: File[];
+  /** Folder the documents are uploaded to; `null` for the top level. */
+  folderId?: string | null;
+}
+
+/** Files uploaded at the same time. */
+const CONCURRENCY = 2;
+
+/**
+ * Uploads one or more files as documents, all with the same folder, type
+ * and tags. Shows the progress per file and warns about files that are
+ * already stored. Closes with the number of uploaded documents.
+ */
 @Component({
   selector: 'upload-document-dialog',
-  imports: [Button, DialogImports, Icon, FileUpload],
+  imports: [
+    TranslocoDirective,
+    Button,
+    DialogImports,
+    DocumentTagsInput,
+    FileUpload,
+    FormFieldImports,
+    Icon,
+    Input,
+    Select,
+    UploadEntryList,
+  ],
   template: `
-    <div icon="upload_file" vx-dialog-title>Upload document</div>
+    <ng-container *transloco="let t; prefix: 'documents.upload'">
+      <div icon="upload_file" vx-dialog-title>{{ t('title') }}</div>
 
-    <div vx-dialog-content>
-      <vx-file-upload (filesChanged)="onFileInput($event)" />
-    </div>
+      <div class="flex flex-col gap-4" vx-dialog-content>
+        @if (!started()) {
+          @if (!data.files?.length) {
+            <vx-file-upload
+              [multiple]="true"
+              (filesChanged)="onFilesChanged($event)"
+            />
+          }
 
-    <div vx-dialog-actions>
-      <button type="button" variant="outline" vx-button (click)="onCancel()">
-        Cancel
-      </button>
-      <button type="submit" vx-button (click)="onCreate()">
-        <vx-icon>add</vx-icon>
-        Upload
-      </button>
-    </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <vx-form-field>
+              <label for="upload-folder" vxLabel>{{ t('folder') }}</label>
+              <vx-select
+                bindLabel="label"
+                bindValue="value"
+                id="upload-folder"
+                [clearable]="false"
+                [items]="folderOptions()"
+                [value]="folder()"
+                (valueChange)="folder.set($any($event) ?? unfiled)"
+              />
+            </vx-form-field>
+
+            <vx-form-field>
+              <label for="upload-type" vxLabel>{{ t('type') }}</label>
+              <vx-select
+                bindLabel="label"
+                bindValue="value"
+                id="upload-type"
+                [items]="typeOptions()"
+                [placeholder]="t('no-type')"
+                [value]="documentType()"
+                (valueChange)="documentType.set($any($event))"
+              />
+            </vx-form-field>
+
+            @if (entries().length === 1) {
+              <vx-form-field class="sm:col-span-2">
+                <label for="upload-name" vxLabel>{{ t('name') }}</label>
+                <input
+                  id="upload-name"
+                  type="text"
+                  vxInput
+                  [placeholder]="entries()[0].file.name"
+                  [value]="displayName()"
+                  (input)="displayName.set($any($event.target).value)"
+                />
+              </vx-form-field>
+            }
+
+            <vx-form-field class="sm:col-span-2">
+              <label for="upload-tags" vxLabel>{{ t('tags') }}</label>
+              <document-tags-input
+                inputId="upload-tags"
+                [suggestions]="tagSuggestions()"
+                [(tags)]="tags"
+              />
+            </vx-form-field>
+          </div>
+        }
+
+        @if (started() || data.files?.length) {
+          <upload-entry-list
+            [entries]="entries()"
+            [removable]="!started()"
+            (removed)="remove($event)"
+          />
+        }
+      </div>
+
+      <div align="end" vx-dialog-actions>
+        @if (finished()) {
+          <button type="button" vx-button (click)="close()">
+            {{ t('done') }}
+          </button>
+        } @else {
+          <button
+            type="button"
+            variant="outline"
+            vx-button
+            [disabled]="started()"
+            (click)="dialogRef.close(0)"
+          >
+            {{ t('cancel') }}
+          </button>
+          <button
+            type="button"
+            vx-button
+            [disabled]="entries().length === 0 || started()"
+            (click)="start()"
+          >
+            <vx-icon>upload</vx-icon>
+            {{ t('upload', { count: entries().length }) }}
+          </button>
+        }
+      </div>
+    </ng-container>
   `,
 })
 export class UploadDocumentDialog {
+  protected readonly data =
+    inject<UploadDocumentDialogData | null>(DIALOG_DATA, { optional: true }) ??
+    {};
+  protected readonly dialogRef = inject<DialogRef<number>>(DialogRef);
   private readonly repository = inject(DocumentsRepository);
-  private readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
 
-  private readonly file = signal<File | null>(null);
+  protected readonly unfiled = UNFILED;
 
-  onFileInput(fileList: File[]) {
-    if (fileList?.length === 1) {
-      this.file.set(fileList[0]);
-    }
+  protected readonly entries = signal<UploadEntry[]>(
+    (this.data.files ?? []).map(file => uploadEntry(file))
+  );
+  protected readonly folder = signal(this.data.folderId ?? UNFILED);
+  protected readonly documentType = signal<DocumentType | null>(null);
+  protected readonly displayName = signal('');
+  protected readonly tags = signal<string[]>([]);
+
+  protected readonly started = signal(false);
+  protected readonly finished = computed(
+    () =>
+      this.started() &&
+      this.entries().every(
+        entry => entry.state === 'done' || entry.state === 'failed'
+      )
+  );
+
+  private readonly tagsInput = viewChild(DocumentTagsInput);
+
+  private readonly foldersQuery = injectQuery(() => this.repository.folders());
+  private readonly tagsQuery = injectQuery(() => this.repository.tags());
+  private readonly typeLabels = translateObjectSignal('types');
+  private readonly topLevel = translateSignal('folders.top-level');
+  private readonly tooLarge = translateSignal('upload.too-large');
+
+  protected readonly folderOptions = computed(() => {
+    const folders = this.foldersQuery.data()?.data ?? [];
+    const byId = new Map(folders.map(folder => [folder.id, folder]));
+    return [
+      { value: UNFILED, label: this.topLevel() },
+      ...folderTree(folders).map(node => ({
+        value: node.folder.id,
+        label: folderPath(node.folder, byId),
+      })),
+    ];
+  });
+  protected readonly typeOptions = computed(() =>
+    DOCUMENT_TYPES.map(type => ({
+      value: type,
+      label: this.typeLabels()[type] ?? type,
+    }))
+  );
+  protected readonly tagSuggestions = computed(
+    () => this.tagsQuery.data()?.data.map(tag => tag.name) ?? []
+  );
+
+  protected onFilesChanged(files: File[]) {
+    this.entries.set(files.map(file => uploadEntry(file)));
   }
 
-  onCreate() {
-    const document = this.file();
-    if (!document) {
+  protected remove(entry: UploadEntry) {
+    this.entries.update(entries => entries.filter(e => e.id !== entry.id));
+  }
+
+  /** Uploads all files, {@link CONCURRENCY} at a time. */
+  protected async start() {
+    // a tag still being typed is added
+    this.tagsInput()?.commit();
+    const payload = this.payload();
+    this.started.set(true);
+    await lastValueFrom(
+      from(this.entries()).pipe(
+        mergeMap(entry => this.upload(entry, payload), CONCURRENCY)
+      ),
+      { defaultValue: undefined }
+    );
+  }
+
+  protected close() {
+    this.dialogRef.close(
+      this.entries().filter(entry => entry.state === 'done').length
+    );
+  }
+
+  private payload(): CreateDocumentDto {
+    const folder = this.folder();
+    const type = this.documentType();
+    const name = this.displayName().trim();
+    const tags = this.tags();
+    return {
+      ...(folder !== UNFILED ? { folderId: folder } : {}),
+      ...(type ? { documentType: type } : {}),
+      ...(name && this.entries().length === 1 ? { displayName: name } : {}),
+      ...(tags.length ? { tags } : {}),
+    };
+  }
+
+  private async upload(entry: UploadEntry, payload: CreateDocumentDto) {
+    if (entry.file.size > MAX_FILE_SIZE) {
+      this.patch(entry, { state: 'failed', error: this.tooLarge() });
       return;
     }
-
-    this.repository
-      .upload(document, { displayName: document.name })
-      .pipe(filter(event => event.type === 'done'))
-      .subscribe(() => this.dialogRef.close(true));
+    this.patch(entry, { state: 'uploading' });
+    try {
+      const done = await lastValueFrom(
+        this.repository
+          .upload(entry.file, payload)
+          .pipe(
+            tap(event =>
+              this.patch(
+                entry,
+                event.type === 'progress'
+                  ? { progress: percentage(event.loaded, event.total) }
+                  : { state: 'done', progress: 100, document: event.document }
+              )
+            )
+          )
+      );
+      if (done.type === 'done') {
+        const duplicates = await this.repository.duplicates(done.document);
+        this.patch(entry, { duplicates });
+      }
+    } catch (error) {
+      this.patch(entry, {
+        state: 'failed',
+        error: error instanceof ApiError ? error.message : String(error),
+      });
+    }
   }
 
-  onCancel() {
-    this.dialogRef.close(false);
+  private patch(entry: UploadEntry, changes: Partial<UploadEntry>) {
+    this.entries.update(entries =>
+      entries.map(e => (e.id === entry.id ? { ...e, ...changes } : e))
+    );
   }
 }

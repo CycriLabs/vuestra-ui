@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { AttachmentStatus } from '@eam-js/attachments/api';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
@@ -32,6 +33,7 @@ describe('DocumentsActions', () => {
         DocumentsActions,
         DocumentsRepository,
         provideHttpTesting(),
+        provideRouter([]),
         {
           provide: DocumentsApiService,
           useValue: { update, delete: remove },

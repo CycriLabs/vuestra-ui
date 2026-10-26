@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
 import {
@@ -62,7 +62,15 @@ import { DocumentsStore } from './documents.store';
         </button>
       </ng-container>
 
-      <div class="flex flex-col gap-3">
+      <div
+        class="flex flex-col gap-3 rounded-md outline-offset-4"
+        [class.outline-2]="draggingFiles()"
+        [class.outline-dashed]="draggingFiles()"
+        [class.outline-primary]="draggingFiles()"
+        (dragleave)="draggingFiles.set(false)"
+        (dragover)="onDragOver($event)"
+        (drop)="onDrop($event)"
+      >
         <documents-filter-bar />
 
         @if (store.selected().length) {
@@ -134,6 +142,9 @@ export class DocumentsManager {
     return folder === UNFILED ? null : (this.store.folder()?.name ?? null);
   });
 
+  /** Files dragged over the list are uploaded when dropped. */
+  protected readonly draggingFiles = signal(false);
+
   protected readonly isEmpty = computed(
     () => this.store.documentsQuery.isSuccess() && this.store.totalCount() === 0
   );
@@ -147,4 +158,24 @@ export class DocumentsManager {
     }
     return this.params.view() === 'trash' ? 'empty.trash' : 'empty.text';
   });
+
+  protected onDragOver(event: DragEvent) {
+    if (
+      event.dataTransfer?.types.includes('Files') &&
+      this.params.view() !== 'trash'
+    ) {
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'copy';
+      this.draggingFiles.set(true);
+    }
+  }
+
+  protected onDrop(event: DragEvent) {
+    this.draggingFiles.set(false);
+    const files = [...(event.dataTransfer?.files ?? [])];
+    if (files.length && this.params.view() !== 'trash') {
+      event.preventDefault();
+      this.actions.upload(files);
+    }
+  }
 }

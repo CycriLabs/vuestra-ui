@@ -78,6 +78,20 @@ export class DocumentsRepository {
     });
   }
 
+  /**
+   * Other documents with the same content as the given one; documents in
+   * the trash are left out.
+   */
+  async duplicates(document: DocumentDto): Promise<DocumentDto[]> {
+    if (!document.contentHash) {
+      return [];
+    }
+    const result = await this.queryClient.fetchQuery(
+      this.documents({ contentHash: document.contentHash, $top: 20 })
+    );
+    return result.data.filter(candidate => candidate.id !== document.id);
+  }
+
   download(id: string): Observable<Blob> {
     return this.service.download(id);
   }

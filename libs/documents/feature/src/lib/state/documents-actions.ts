@@ -8,7 +8,7 @@ import { ApiError, injectMutation } from '@eam-js/core/http';
 import { DocumentDto, UpdateDocumentDto } from '@eam-js/documents/api';
 import { DocumentsRepository } from '@eam-js/documents/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
-import { firstValueFrom } from 'rxjs';
+import { filter, firstValueFrom } from 'rxjs';
 import { canTransition } from '../model/document-meta';
 import {
   FolderPickerData,
@@ -16,7 +16,13 @@ import {
   FolderPickerResult,
 } from '../shared/folder-picker-dialog';
 import { TagsDialog, TagsDialogData } from '../shared/tags-dialog';
-import { UploadDocumentDialog } from '../upload-document-dialog';
+import {
+  UploadDocumentDialog,
+  UploadDocumentDialogData,
+  UploadVersionDialog,
+  UploadVersionDialogData,
+} from '../upload-document-dialog';
+import { documentsParams, UNFILED } from '../model/documents-params';
 
 const I18N = 'documents.notifications';
 
@@ -31,6 +37,7 @@ export class DocumentsActions {
   private readonly dialog = inject(Dialog);
   private readonly confirmation = inject(ConfirmationService);
   private readonly toast = inject(ToastService);
+  private readonly params = documentsParams();
 
   private readonly updateMutation = injectMutation(() =>
     this.repository.updateDocuments()
@@ -43,12 +50,40 @@ export class DocumentsActions {
     () => this.updateMutation.isPending() || this.deleteMutation.isPending()
   );
 
-  /** Opens the upload dialog. */
-  upload() {
+  /**
+   * Uploads files as documents into the shown folder; without files, they
+   * are chosen in the dialog.
+   */
+  upload(files?: File[]) {
+    const folder = this.params.folder();
     this.dialog
-      .open<boolean>(UploadDocumentDialog, { injector: this.injector })
-      .closed.pipe(truthy())
-      .subscribe(() => this.toast.success({ message: `${I18N}.uploaded` }));
+      .open<number, UploadDocumentDialogData>(UploadDocumentDialog, {
+        data: { files, folderId: folder !== UNFILED ? folder : null },
+        injector: this.injector,
+      })
+      .closed.pipe(filter(count => !!count))
+      .subscribe(count =>
+        this.toast.success({
+          message: `${I18N}.uploaded`,
+          params: { count },
+        })
+      );
+  }
+
+  /** Uploads a new version of the document; resolves with the result. */
+  uploadVersion(document: DocumentDto): Promise<DocumentDto | undefined> {
+    return this.open<DocumentDto, UploadVersionDialogData>(
+      UploadVersionDialog,
+      { document }
+    ).then(result => {
+      if (result) {
+        this.toast.success({
+          message: `${I18N}.version-uploaded`,
+          params: { version: result.version },
+        });
+      }
+      return result;
+    });
   }
 
   /**
