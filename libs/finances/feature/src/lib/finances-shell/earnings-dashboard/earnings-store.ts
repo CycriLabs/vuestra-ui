@@ -1,19 +1,69 @@
-import { computed, Injectable, signal } from '@angular/core';
+import {
+  computed,
+  effect,
+  inject,
+  Injectable,
+  signal,
+  untracked,
+} from '@angular/core';
 import { isoDate } from '@eam-js/components/calendar';
-import { EarningsCalendarDto, EarningsSyncDto } from '@eam-js/finances/api';
-import { mockEarningsCalendar, mockEarningsSync } from './earnings-mock';
+import { ToastService } from '@eam-js/components/toast';
+import {
+  ApiError,
+  injectMutation,
+  injectQuery,
+  QueryClient,
+} from '@eam-js/core/http';
+import { TranslocoService } from '@eam-js/core/i18n';
+import {
+  EarningsCalendarDto,
+  EarningsCalendarParams,
+  EarningsSyncDto,
+} from '@eam-js/finances/api';
+import {
+  EARNINGS_KEYS,
+  EarningsApiService,
+} from '@eam-js/finances/data-access';
+import { lastValueFrom } from 'rxjs';
 import { earningsParams, EarningsView } from './earnings-params';
 
-/** Duration of a mocked earnings synchronization. */
-const MOCK_SYNC_DURATION = 1_500;
+const I18N = 'finances.sec-earnings';
+
+/** Interval to read the status of a running earnings synchronization. */
+export const EARNINGS_SYNC_RUNNING_INTERVAL = 2_000;
+
+/** Message of an error of the calendar or the synchronization. */
+export function earningsErrorMessage(
+  error: ApiError,
+  translate: (key: string, params?: Record<string, unknown>) => string
+): string {
+  switch (error.status) {
+    // e.g. a range ending before it starts
+    case 400:
+      return translate(`${I18N}.errors.invalid`, { error: error.message });
+    // no earnings data provider configured or reachable
+    case 503:
+      return translate(`${I18N}.errors.unavailable`, { error: error.message });
+    case 409:
+      return translate(`${I18N}.errors.sync-running`);
+    default:
+      return translate(`${I18N}.errors.load`, { error: error.message });
+  }
+}
 
 /**
  * State of the earnings page: the filters, the calendar of the selected range
  * and scope, the selected day of the month view and the earnings
- * synchronization. Serves mock data until it is attached to the API.
+ * synchronization. A started synchronization is followed until it finished;
+ * then the calendar is read again.
  */
 @Injectable()
 export class EarningsStore {
+  private readonly queryClient = inject(QueryClient);
+  private readonly toastService = inject(ToastService);
+  private readonly transloco = inject(TranslocoService);
+  private readonly earningsService = inject(EarningsApiService);
+
   private readonly params = earningsParams();
 
   readonly view = this.params.view;
@@ -30,18 +80,28 @@ export class EarningsStore {
   /** ISO date of the day selected in the month view. */
   readonly day = signal<string | null>(null);
 
-  private readonly lastSuccessAt = signal<string | null>(
-    new Date(Date.now() - 6 * 3_600_000).toISOString().slice(0, 19)
-  );
+  private readonly calendarParams = computed<EarningsCalendarParams>(() => ({
+    ...this.params.range(),
+    scope: this.scope(),
+  }));
 
-  readonly calendar = computed<EarningsCalendarDto | undefined>(() => {
-    const { from, to } = this.params.range();
-    return mockEarningsCalendar(from, to, this.scope(), this.lastSuccessAt());
-  });
-  readonly loading = signal(false);
+  private readonly calendarQuery = injectQuery(() => ({
+    queryKey: EARNINGS_KEYS.calendar(this.calendarParams()),
+    queryFn: () => {
+      const { from, to, scope } = this.calendarParams();
+      return lastValueFrom(this.earningsService.calendar(from, to, scope));
+    },
+    placeholderData: (previous: EarningsCalendarDto | undefined) => previous,
+  }));
+
+  readonly calendar = computed(() => this.calendarQuery.data());
+  readonly loading = computed(() => this.calendarQuery.isPending());
   /** Whether a previous calendar is shown while the selected one is loaded. */
-  readonly stale = signal(false);
-  readonly error = signal<string | null>(null);
+  readonly stale = computed(() => this.calendarQuery.isPlaceholderData());
+  readonly error = computed(() => {
+    const error = this.calendarQuery.error();
+    return error ? this.message(error) : null;
+  });
 
   /** Events of the calendar of the selected period. */
   readonly events = computed(() => {
@@ -60,9 +120,59 @@ export class EarningsStore {
       : this.events();
   });
 
-  /** The running or last earnings synchronization; `null` before the first. */
-  readonly sync = signal<EarningsSyncDto | null>(null);
-  readonly synchronizing = computed(() => this.sync()?.status === 'RUNNING');
+  /**
+   * The running or last earnings synchronization; `null` before the first.
+   * Read again only while a run is running and its status could be read.
+   */
+  private readonly syncQuery = injectQuery(() => ({
+    queryKey: EARNINGS_KEYS.sync(),
+    queryFn: () => lastValueFrom(this.earningsService.syncStatus()),
+    refetchInterval: (query: {
+      state: { data?: EarningsSyncDto | null; status: string };
+    }) =>
+      query.state.status !== 'error' && query.state.data?.status === 'RUNNING'
+        ? EARNINGS_SYNC_RUNNING_INTERVAL
+        : false,
+  }));
+
+  readonly sync = computed(() => this.syncQuery.data() ?? null);
+
+  private readonly syncMutation = injectMutation(() => ({
+    mutationFn: () => lastValueFrom(this.earningsService.sync()),
+    onSuccess: (run: EarningsSyncDto) => this.syncStarted(run),
+    // the shown calendar is kept
+    onError: (error: ApiError) =>
+      this.toastService.error({
+        title: `${I18N}.errors.sync-start`,
+        message: this.message(error),
+      }),
+  }));
+
+  readonly synchronizing = computed(
+    () =>
+      this.syncMutation.isPending() ||
+      (!this.syncQuery.isError() && this.sync()?.status === 'RUNNING')
+  );
+
+  /** Start of the run that was started here or seen running. */
+  private followed: number | null = null;
+
+  constructor() {
+    effect(() => {
+      if (!this.syncQuery.isSuccess()) {
+        return;
+      }
+      const run = this.sync();
+      untracked(() => {
+        if (run?.status === 'RUNNING') {
+          this.followed = Date.parse(run.startedAt);
+        } else if (run && Date.parse(run.startedAt) === this.followed) {
+          this.followed = null;
+          this.syncFinished(run);
+        }
+      });
+    });
+  }
 
   setView(view: EarningsView) {
     this.day.set(null);
@@ -80,19 +190,63 @@ export class EarningsStore {
   }
 
   synchronize() {
-    if (this.synchronizing()) {
-      return;
+    if (!this.synchronizing()) {
+      this.syncMutation.mutate();
     }
-    const startedAt = new Date();
-    this.sync.set(mockEarningsSync('RUNNING', startedAt));
-    setTimeout(() => {
-      const run = mockEarningsSync('PARTIALLY_FAILED', startedAt);
-      this.sync.set(run);
-      this.lastSuccessAt.set(run.lastSuccessAt ?? null);
-    }, MOCK_SYNC_DURATION);
   }
 
   reload() {
-    // the mock data never changes
+    this.queryClient.invalidateQueries({
+      queryKey: EARNINGS_KEYS.calendars(),
+    });
+    this.queryClient.invalidateQueries({ queryKey: EARNINGS_KEYS.sync() });
+  }
+
+  private message(error: ApiError): string {
+    return earningsErrorMessage(error, (key, params) =>
+      this.transloco.translate(key, params)
+    );
+  }
+
+  /** Shows a just started run and reads its status again. */
+  private syncStarted(run: EarningsSyncDto) {
+    this.followed = Date.parse(run.startedAt);
+    this.queryClient.setQueryData(EARNINGS_KEYS.sync(), run);
+    // the run may be over already
+    this.queryClient.invalidateQueries({ queryKey: EARNINGS_KEYS.sync() });
+  }
+
+  private syncFinished(run: EarningsSyncDto) {
+    // even a failed run may have stored earnings before its failure
+    this.queryClient.invalidateQueries({
+      queryKey: EARNINGS_KEYS.calendars(),
+    });
+    const toast = {
+      title: `${I18N}.sync-statuses.${run.status}`,
+      message: `${I18N}.sync-toast`,
+      params: {
+        succeeded: run.succeeded,
+        skipped: run.skipped,
+        failed: run.failed,
+      },
+    };
+    if (run.status === 'SUCCEEDED') {
+      this.toastService.success(toast);
+    } else {
+      this.toastService.error({
+        ...toast,
+        message: run.error ? `${I18N}.sync-error` : `${I18N}.sync-failures`,
+        params: {
+          ...toast.params,
+          error: run.error ?? '',
+          failures: run.failures
+            .map(
+              failure =>
+                `${failure.ticker ?? failure.securityId}: ${failure.message}`
+            )
+            .join('; '),
+        },
+      });
+    }
   }
 }
