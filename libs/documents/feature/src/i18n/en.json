@@ -1,10 +1,145 @@
 {
   "dashboard": "Dashboard",
   "manager": "Documents",
-  "sec-manager": {
-    "upload-document": "Upload Document",
-    "open-document": "Open",
-    "preview-document": "Preview",
-    "document-upload-success": "Document uploaded successfully"
+  "actions": {
+    "upload": "Upload",
+    "refresh": "Refresh",
+    "cancel": "Cancel",
+    "move": "Move"
+  },
+  "views": {
+    "recent": "Recent",
+    "all": "All documents",
+    "drafts": "Drafts",
+    "published": "Published",
+    "archived": "Archived",
+    "restored": "Restored",
+    "trash": "Trash"
+  },
+  "sidebar": {
+    "label": "Documents navigation",
+    "tags": "Tags"
+  },
+  "folders": {
+    "title": "Folders",
+    "folder": "Folder",
+    "create": "New folder",
+    "create-sub": "New subfolder",
+    "first": "Create your first folder",
+    "unfiled": "Unfiled",
+    "top-level": "No folder (top level)",
+    "name": "Folder name",
+    "toggle": "Expand or collapse {{name}}",
+    "actions": "Actions of {{name}}",
+    "rename": "Rename",
+    "move": "Move to…",
+    "move-title": "Move folder",
+    "delete": "Delete",
+    "delete-title": "Delete folder",
+    "delete-message": "Delete the folder \"{{name}}\"? Its documents and subfolders are moved to the parent folder."
+  },
+  "tags": {
+    "add": "Add tag…",
+    "remove": "Remove tag {{tag}}"
+  },
+  "bulk": {
+    "label": "Actions on the selected documents",
+    "selected": "Selected: {{count}}",
+    "move": "Move",
+    "move-title": "Move documents",
+    "add-tags": "Add tags",
+    "add-tags-title": "Add tags to {{count}} document(s)",
+    "publish": "Publish",
+    "archive": "Archive",
+    "delete": "Delete",
+    "delete-title": "Move to trash",
+    "delete-message": "Move {{count}} document(s) to the trash? They can be restored from there.",
+    "restore": "Restore",
+    "clear": "Clear selection"
+  },
+  "notifications": {
+    "uploaded": "Document uploaded",
+    "status-published": "Published: {{count}}",
+    "status-archived": "Archived: {{count}}",
+    "status-recovered": "Restored: {{count}}",
+    "moved": "Moved: {{count}}",
+    "tagged": "Tagged: {{count}}",
+    "deleted": "Moved to the trash: {{count}}",
+    "skipped": "Not changed, as their status doesn't allow it or they could not be updated: {{count}}",
+    "nothing-to-change": "None of the selected documents can be changed that way.",
+    "failed": "The documents could not be changed"
+  },
+  "filter": {
+    "label": "Filter documents",
+    "search": "Search",
+    "search-placeholder": "Name, description or tag",
+    "type": "Type",
+    "all-types": "All types",
+    "kind": "File",
+    "all-kinds": "All files",
+    "sort": "Sort by",
+    "sorts": {
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "updated": "Recently changed",
+      "name-asc": "Name A–Z",
+      "name-desc": "Name Z–A",
+      "largest": "Largest first",
+      "smallest": "Smallest first",
+      "type": "Type"
+    },
+    "remove-tag": "Remove filter #{{tag}}",
+    "clear": "Clear filters",
+    "display": "Display",
+    "list": "List",
+    "grid": "Grid"
+  },
+  "types": {
+    "CONTRACT": "Contract",
+    "INVOICE": "Invoice",
+    "RECEIPT": "Receipt",
+    "REPORT": "Report",
+    "CERTIFICATE": "Certificate",
+    "TECHNICAL_DRAWING": "Technical drawing",
+    "CORRESPONDENCE": "Correspondence",
+    "MANUAL": "Manual",
+    "OTHER": "Other",
+    "none": "No type"
+  },
+  "kinds": {
+    "pdf": "PDF",
+    "image": "Images",
+    "text": "Text",
+    "office": "Office documents",
+    "audio": "Audio",
+    "video": "Video"
+  },
+  "status": {
+    "DRAFT": "Draft",
+    "PUBLISHED": "Published",
+    "ARCHIVED": "Archived",
+    "DELETED": "In trash",
+    "RECOVERED": "Restored"
+  },
+  "columns": {
+    "name": "Name",
+    "type": "Type",
+    "status": "Status",
+    "size": "Size",
+    "updated": "Changed"
+  },
+  "grid": {
+    "label": "Documents",
+    "select": "Select {{name}}"
+  },
+  "empty": {
+    "title": "No documents",
+    "text": "Upload documents to store, organize and find them here.",
+    "filtered": "No documents match the filters.",
+    "folder": "This folder is empty. Drop documents on it in the sidebar or move them here.",
+    "trash": "The trash is empty."
+  },
+  "details": {
+    "tags": "Tags"
   }
 }
