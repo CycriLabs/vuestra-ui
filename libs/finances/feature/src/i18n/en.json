@@ -877,5 +877,35 @@
     "sync-toast": "{{succeeded}} synchronized, {{skipped}} up to date, {{failed}} failed",
     "sync-error": "{{error}}",
     "sync-failures": "{{failed}} failed: {{failures}}"
+  },
+  "sec-earnings": {
+    "list": {
+      "sections": {
+        "REPORTED": "Historical",
+        "UPCOMING": "Upcoming"
+      },
+      "statuses": {
+        "REPORTED": "Reported",
+        "UPCOMING": "Estimate"
+      },
+      "timings": {
+        "BEFORE_MARKET_OPEN": "Before market open",
+        "DURING_MARKET_HOURS": "During market hours",
+        "AFTER_MARKET_CLOSE": "After market close",
+        "UNKNOWN": "Time unknown"
+      },
+      "quarter-ending": "Quarter ending {{date}}",
+      "fiscal-period-unknown": "Fiscal period n/a",
+      "watched": "Watched",
+      "owned": "Owned",
+      "eps-estimate": "EPS estimate",
+      "eps-reported": "EPS reported",
+      "surprise": "Surprise",
+      "revenue-estimate": "Revenue estimate",
+      "revenue-reported": "Revenue reported",
+      "pending": "pending",
+      "n-a": "n/a",
+      "none": "No earnings events"
+    }
   }
 }
