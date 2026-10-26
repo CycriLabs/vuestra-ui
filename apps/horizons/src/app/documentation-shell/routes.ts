@@ -121,6 +121,18 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
+        path: 'calendar',
+        loadComponent: () =>
+          import('./documentation/components/calendar-docs').then(
+            m => m.CalendarDocs
+          ),
+        title: 'Calendar',
+        data: {
+          description:
+            'Month grid with week rows, navigation and content per day.',
+        },
+      },
+      {
         path: 'chat',
         loadComponent: () =>
           import('./documentation/components/chat-docs').then(m => m.ChatDocs),
