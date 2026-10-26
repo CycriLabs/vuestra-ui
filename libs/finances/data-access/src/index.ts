@@ -34,6 +34,7 @@ export {
   DIVIDENDS_KEYS,
   DividendsApiService,
 } from './lib/dividends-api.service';
+export { EARNINGS_KEYS, EarningsApiService } from './lib/earnings-api.service';
 export { REPORTS_KEYS, ReportsApiService } from './lib/reports-api.service';
 export { RULES_KEYS, RulesApiService } from './lib/rules-api.service';
 export {
