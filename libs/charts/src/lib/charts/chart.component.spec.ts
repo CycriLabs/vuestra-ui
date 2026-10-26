@@ -350,6 +350,18 @@ describe('ChartComponent with bars', () => {
     ]);
   });
 
+  it('starts the y axis at zero if all bars are zero', async () => {
+    fixture.componentInstance.data.set([
+      { label: 'Actual', data: [0, 1, 2, 3].map(x => ({ x, y: 0 })) },
+    ]);
+    await fixture.whenStable();
+    const ticks = [...element().querySelectorAll('text')]
+      .map(text => text.textContent?.trim())
+      .filter(text => text && !/[A-Za-z]/.test(text));
+    expect(ticks).toContain('0');
+    expect(ticks.some(tick => tick?.startsWith('-'))).toBe(false);
+  });
+
   it('labels the categories on the x axis', () => {
     const labels = [...element().querySelectorAll('text')].map(text =>
       text.textContent?.trim()
