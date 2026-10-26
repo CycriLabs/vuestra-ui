@@ -151,7 +151,7 @@ export interface DividendSyncFailureDto {
 export interface DividendSyncDto {
   status: DividendSyncStatus;
   trigger: DividendSyncTrigger;
-  /** Id of the dividend data provider, e.g. `alpha-vantage`. */
+  /** Id of the dividend data provider, e.g. `eulerpool`. */
   provider: string;
   /** Whether recently synchronized securities were synchronized again. */
   force: boolean;

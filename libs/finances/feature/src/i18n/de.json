@@ -870,7 +870,7 @@
     "errors": {
       "load": "Die Dividenden konnten nicht geladen werden: {{error}}",
       "invalid": "Die Dividenden konnten nicht berechnet werden: {{error}}. Ergänzen Sie den fehlenden Wechselkurs in den Einstellungen.",
-      "unavailable": "Es sind keine Dividendendaten verfügbar: {{error}}. Konfigurieren Sie einen Anbieter für Dividendendaten, z. B. einen Alpha-Vantage-API-Schlüssel.",
+      "unavailable": "Es sind keine Dividendendaten verfügbar: {{error}}. Konfigurieren Sie einen Anbieter für Dividendendaten, z. B. einen Eulerpool-API-Schlüssel.",
       "sync-running": "Es läuft bereits eine Synchronisierung der Dividenden.",
       "sync-start": "Die Synchronisierung konnte nicht gestartet werden"
     },
