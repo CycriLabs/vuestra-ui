@@ -1,6 +1,7 @@
 import {
   HttpClient,
   HttpContext,
+  HttpEvent,
   HttpHeaders,
   HttpParams,
   HttpRequest,
@@ -132,6 +133,21 @@ export class RequestBuilder {
         filter((r): r is HttpResponse<TResponse> => r instanceof HttpResponse),
         map((r: HttpResponse<TResponse>) => r.body as TResponse)
       );
+  }
+
+  /**
+   * Like {@link request}, but emits all events of the request, e.g. the
+   * upload progress with `reportProgress: true`.
+   */
+  public events<TResponse, TBody = TResponse>(
+    method: string,
+    operationPath: string,
+    body?: Body<TBody>,
+    options: RequestOptions = {}
+  ): Observable<HttpEvent<TResponse>> {
+    return this.http.request<TResponse>(
+      this.build<TBody>(method, operationPath, body, options)
+    );
   }
 
   private build<T>(

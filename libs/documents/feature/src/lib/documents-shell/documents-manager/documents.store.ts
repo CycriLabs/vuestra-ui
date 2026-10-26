@@ -20,7 +20,10 @@ export class DocumentsStore extends composeMixins(
   private readonly service = inject(DocumentsApiService);
 
   readonly documentsQuery = injectQuery(() => ({
-    queryKey: DOCUMENTS_KEYS.criteria(this.pageSize(), this.pageIndex()),
+    queryKey: DOCUMENTS_KEYS.list({
+      $skip: this.offset(),
+      $top: this.pageSize(),
+    }),
     queryFn: () =>
       lastValueFrom(
         this.service.read({

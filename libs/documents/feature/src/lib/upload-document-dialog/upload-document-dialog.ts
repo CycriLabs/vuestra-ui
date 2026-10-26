@@ -1,11 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
-import { CreateAttachmentDto } from '@eam-js/attachments/api';
-import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import { DialogImports, DialogRef } from '@eam-js/components/dialog';
 import { FileUpload } from '@eam-js/components/file-upload';
 import { Icon } from '@eam-js/components/icon';
-import { DocumentsApiService } from '@eam-js/documents/data-access';
+import { DocumentsRepository } from '@eam-js/documents/data-access';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'upload-document-dialog',
@@ -29,7 +28,7 @@ import { DocumentsApiService } from '@eam-js/documents/data-access';
   `,
 })
 export class UploadDocumentDialog {
-  private readonly service = inject(DocumentsApiService);
+  private readonly repository = inject(DocumentsRepository);
   private readonly dialogRef = inject<DialogRef<boolean>>(DialogRef);
 
   private readonly file = signal<File | null>(null);
@@ -46,20 +45,10 @@ export class UploadDocumentDialog {
       return;
     }
 
-    const data = new FormData();
-    data.append('document', document, document.name);
-    data.append(
-      'payload',
-      JSON.stringify(
-        createPayload<CreateAttachmentDto>({
-          displayName: document.name,
-          mimeType: document.type || 'application/octet-stream',
-          originalName: document.name,
-        })
-      )
-    );
-
-    this.service.upload(data).subscribe(() => this.dialogRef.close(true));
+    this.repository
+      .upload(document, { displayName: document.name })
+      .pipe(filter(event => event.type === 'done'))
+      .subscribe(() => this.dialogRef.close(true));
   }
 
   onCancel() {

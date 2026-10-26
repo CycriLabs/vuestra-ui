@@ -1,11 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 import { DialogRef } from '@eam-js/components/dialog';
-import { DocumentsApiService } from '@eam-js/documents/data-access';
+import { DocumentsRepository } from '@eam-js/documents/data-access';
 import { of } from 'rxjs';
 import { UploadDocumentDialog } from './upload-document-dialog';
 
 describe('UploadDocumentDialog', () => {
-  const upload = vi.fn((data: FormData) => of(data));
+  const upload = vi.fn(() =>
+    of(
+      { type: 'progress', loaded: 1, total: 2 },
+      { type: 'done', document: { id: '1' } }
+    )
+  );
   const close = vi.fn();
 
   async function setup() {
@@ -13,7 +18,7 @@ describe('UploadDocumentDialog', () => {
     close.mockClear();
     TestBed.configureTestingModule({
       providers: [
-        { provide: DocumentsApiService, useValue: { upload } },
+        { provide: DocumentsRepository, useValue: { upload } },
         { provide: DialogRef, useValue: { close } },
       ],
     });
@@ -22,28 +27,14 @@ describe('UploadDocumentDialog', () => {
     return fixture;
   }
 
-  function uploaded() {
-    const data = upload.mock.calls[0][0];
-    return {
-      document: data.get('document') as File,
-      payload: JSON.parse(data.get('payload') as string).data,
-    };
-  }
-
-  it('should upload the file with its original name', async () => {
+  it('should upload the file with its name as display name', async () => {
     const fixture = await setup();
     const scan = new File(['scan'], 'scan.png', { type: 'image/png' });
 
     fixture.componentInstance.onFileInput([scan]);
     fixture.componentInstance.onCreate();
 
-    const { document, payload } = uploaded();
-    expect(document.name).toBe('scan.png');
-    expect(payload).toEqual({
-      displayName: 'scan.png',
-      mimeType: 'image/png',
-      originalName: 'scan.png',
-    });
+    expect(upload).toHaveBeenCalledWith(scan, { displayName: 'scan.png' });
     expect(close).toHaveBeenCalledWith(true);
   });
 
@@ -54,27 +45,5 @@ describe('UploadDocumentDialog', () => {
     ) as HTMLInputElement;
 
     expect(input.accept).toBe('*');
-  });
-
-  it('should upload a PDF', async () => {
-    const fixture = await setup();
-    const contract = new File(['%PDF'], 'contract.pdf', {
-      type: 'application/pdf',
-    });
-
-    fixture.componentInstance.onFileInput([contract]);
-    fixture.componentInstance.onCreate();
-
-    expect(uploaded().payload.mimeType).toBe('application/pdf');
-  });
-
-  it('should fall back to a generic MIME type for unknown files', async () => {
-    const fixture = await setup();
-    const data = new File(['data'], 'export.xyz');
-
-    fixture.componentInstance.onFileInput([data]);
-    fixture.componentInstance.onCreate();
-
-    expect(uploaded().payload.mimeType).toBe('application/octet-stream');
   });
 });

@@ -1,4 +1,4 @@
-import { HttpContext } from '@angular/common/http';
+import { HttpContext, HttpEventType } from '@angular/common/http';
 import {
   HttpTestingController,
   provideHttpClientTesting,
@@ -532,6 +532,36 @@ describe('RequestBuilderService', () => {
         expect(req.request.reportProgress).toBe(true);
         req.flush({});
         await result;
+      });
+
+      it('should emit progress and response events', async () => {
+        const events: HttpEventType[] = [];
+        const done = new Promise<void>(resolve =>
+          builder
+            .events(
+              'POST',
+              '{api}/upload',
+              { value: new FormData() },
+              { reportProgress: true }
+            )
+            .subscribe({
+              next: event => events.push(event.type),
+              complete: resolve,
+            })
+        );
+
+        const req = httpTesting.expectOne(
+          'https://eam.cycrilabs.com/api/upload'
+        );
+        req.event({ type: HttpEventType.UploadProgress, loaded: 1, total: 2 });
+        req.flush({});
+        await done;
+
+        expect(events).toEqual([
+          HttpEventType.Sent,
+          HttpEventType.UploadProgress,
+          HttpEventType.Response,
+        ]);
       });
 
       it('should include HttpContext when provided', async () => {
