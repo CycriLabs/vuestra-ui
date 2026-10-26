@@ -107,6 +107,24 @@ export {
 } from './lib/dividend';
 export { DividendsApi } from './lib/dividends-api';
 export {
+  type EarningsAnnouncementTiming,
+  EarningsAnnouncementTimings,
+  type EarningsCalendarDto,
+  type EarningsCalendarParams,
+  type EarningsEventDto,
+  type EarningsEventStatus,
+  EarningsEventStatuses,
+  type EarningsScope,
+  EarningsScopes,
+  type EarningsSecurityDto,
+  type EarningsSyncDto,
+  type EarningsSyncFailureDto,
+  type EarningsSyncStatus,
+  type EarningsSyncTrigger,
+  type SyncEarningsDto,
+} from './lib/earnings';
+export { EarningsApi } from './lib/earnings-api';
+export {
   type ExchangeRateDto,
   type ExchangeRateQueryParams,
   type ExchangeRateSource,
