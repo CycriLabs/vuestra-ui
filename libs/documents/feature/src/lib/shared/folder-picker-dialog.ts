@@ -12,7 +12,7 @@ import { injectQuery } from '@eam-js/core/http';
 import { translateSignal, TranslocoDirective } from '@eam-js/core/i18n';
 import { DocumentsRepository } from '@eam-js/documents/data-access';
 import { UNFILED } from '../model/documents-params';
-import { folderPath, folderTree } from '../model/folder-tree';
+import { folderOptions } from '../model/folder-tree';
 
 export interface FolderPickerData {
   /** Translation key of the title. */
@@ -89,19 +89,9 @@ export class FolderPickerDialog {
   protected readonly selected = signal(this.data.current ?? UNFILED);
   protected readonly options = computed(() => {
     const folders = this.foldersQuery.data()?.data ?? [];
-    const byId = new Map(folders.map(folder => [folder.id, folder]));
-    const exclude = this.data.exclude ?? new Set<string>();
     return [
-      {
-        value: UNFILED,
-        label: this.topLevel(),
-      },
-      ...folderTree(folders)
-        .filter(node => !exclude.has(node.folder.id))
-        .map(node => ({
-          value: node.folder.id,
-          label: folderPath(node.folder, byId),
-        })),
+      { value: UNFILED, label: this.topLevel() },
+      ...folderOptions(folders, this.data.exclude),
     ];
   });
 

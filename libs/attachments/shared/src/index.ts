@@ -1,4 +1,4 @@
-export { fileIcon, fileSize } from './lib/attachment-file';
+export { fileIcon, fileSize, saveFile } from './lib/attachment-file';
 export {
   AttachmentList,
   type AttachmentListItem,

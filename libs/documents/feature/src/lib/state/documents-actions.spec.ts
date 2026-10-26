@@ -10,7 +10,7 @@ import {
   DocumentsApiService,
   DocumentsRepository,
 } from '@eam-js/documents/data-access';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { DocumentsActions } from './documents-actions';
 
 function document(id: string, status: AttachmentStatus, tags: string[] = []) {
@@ -20,6 +20,7 @@ function document(id: string, status: AttachmentStatus, tags: string[] = []) {
 describe('DocumentsActions', () => {
   const update = vi.fn((id: string) => of({ id }));
   const remove = vi.fn(() => of(undefined));
+  const download = vi.fn(() => of(new Blob(['pdf'])));
   const toast = { success: vi.fn(), warning: vi.fn(), error: vi.fn() };
   const dialogResult = vi.fn();
   const confirm = vi.fn(() => of(true));
@@ -36,7 +37,7 @@ describe('DocumentsActions', () => {
         provideRouter([]),
         {
           provide: DocumentsApiService,
-          useValue: { update, delete: remove },
+          useValue: { update, delete: remove, download },
         },
         { provide: ToastService, useValue: toast },
         {
@@ -114,6 +115,32 @@ describe('DocumentsActions', () => {
     expect(toast.success).toHaveBeenCalledWith({
       message: 'documents.notifications.deleted',
       params: { count: 2 },
+    });
+  });
+
+  it('saves the metadata of a document', async () => {
+    const saved = await actions.edit(document('1', AttachmentStatus.DRAFT), {
+      displayName: 'Lease',
+    });
+
+    expect(saved).toEqual({ id: '1' });
+    expect(update).toHaveBeenCalledWith('1', {
+      metadata: {},
+      data: { displayName: 'Lease' },
+    });
+    expect(toast.success).toHaveBeenCalledWith({
+      message: 'documents.notifications.saved',
+    });
+  });
+
+  it('reports a failed download', () => {
+    download.mockReturnValue(throwError(() => new Error('gone')));
+
+    actions.download(document('1', AttachmentStatus.DRAFT));
+
+    expect(toast.error).toHaveBeenCalledWith({
+      title: 'documents.notifications.download-failed',
+      message: 'Error: gone',
     });
   });
 });

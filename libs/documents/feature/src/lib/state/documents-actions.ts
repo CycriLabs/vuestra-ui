@@ -5,10 +5,15 @@ import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import { ToastService } from '@eam-js/components/toast';
 import { ApiError, injectMutation } from '@eam-js/core/http';
-import { DocumentDto, UpdateDocumentDto } from '@eam-js/documents/api';
+import { saveFile } from '@eam-js/attachments/shared';
+import {
+  DocumentDto,
+  DocumentVersionDto,
+  UpdateDocumentDto,
+} from '@eam-js/documents/api';
 import { DocumentsRepository } from '@eam-js/documents/data-access';
 import { truthy } from '@eam-js/utilities/rxjs';
-import { filter, firstValueFrom } from 'rxjs';
+import { filter, firstValueFrom, Observable } from 'rxjs';
 import { canTransition } from '../model/document-meta';
 import {
   FolderPickerData,
@@ -45,9 +50,15 @@ export class DocumentsActions {
   private readonly deleteMutation = injectMutation(() =>
     this.repository.deleteDocuments()
   );
+  private readonly saveMutation = injectMutation(() =>
+    this.repository.updateDocument()
+  );
 
   readonly pending = computed(
-    () => this.updateMutation.isPending() || this.deleteMutation.isPending()
+    () =>
+      this.updateMutation.isPending() ||
+      this.deleteMutation.isPending() ||
+      this.saveMutation.isPending()
   );
 
   /**
@@ -84,6 +95,37 @@ export class DocumentsActions {
       }
       return result;
     });
+  }
+
+  /** Saves the current version of the document as a file. */
+  download(document: DocumentDto) {
+    this.save(this.repository.download(document.id), document.originalName);
+  }
+
+  /** Saves a previous version of the document as a file. */
+  downloadVersion(document: DocumentDto, version: DocumentVersionDto) {
+    this.save(
+      this.repository.downloadVersion(document.id, version.version),
+      version.originalName
+    );
+  }
+
+  /** Changes the metadata of a document; resolves with the result. */
+  async edit(
+    document: DocumentDto,
+    payload: UpdateDocumentDto
+  ): Promise<DocumentDto | undefined> {
+    try {
+      const result = await this.saveMutation.mutateAsync({
+        id: document.id,
+        payload,
+      });
+      this.toast.success({ message: `${I18N}.saved` });
+      return result;
+    } catch (error) {
+      this.fail(error);
+      return undefined;
+    }
   }
 
   /**
@@ -220,6 +262,17 @@ export class DocumentsActions {
     this.toast.error({
       title: `${I18N}.failed`,
       message: error instanceof ApiError ? error.message : String(error),
+    });
+  }
+
+  private save(blob: Observable<Blob>, fileName: string) {
+    blob.subscribe({
+      next: content => saveFile(content, fileName),
+      error: (error: unknown) =>
+        this.toast.error({
+          title: `${I18N}.download-failed`,
+          message: error instanceof ApiError ? error.message : String(error),
+        }),
     });
   }
 

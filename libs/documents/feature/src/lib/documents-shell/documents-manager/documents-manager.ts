@@ -12,7 +12,7 @@ import { Tooltip } from '@eam-js/components/tooltip';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { UNFILED } from '../../model/documents-params';
 import { DocumentsActions } from '../../state/documents-actions';
-import { DocumentDetails } from './document-details';
+import { DocumentDetails } from '../../document-details/document-details';
 import { DocumentsBulkBar } from './documents-bulk-bar';
 import { DocumentsFilterBar } from './documents-filter-bar';
 import { DocumentsGrid } from './documents-grid';

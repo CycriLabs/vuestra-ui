@@ -1,5 +1,6 @@
 import { DocumentFolderDto } from '@eam-js/documents/api';
 import {
+  folderOptions,
   folderPath,
   folderTree,
   folderWithDescendants,
@@ -41,6 +42,15 @@ describe('folder tree', () => {
     expect(
       visibleFolders(nodes, new Set(['finances'])).map(node => node.folder.id)
     ).toEqual(['contracts', 'finances', 'tax', 'orphan']);
+  });
+
+  it('offers the folders in tree order, labeled with their path', () => {
+    expect(folderOptions(folders, new Set(['contracts']))).toEqual([
+      { value: 'finances', label: 'Finances' },
+      { value: 'tax', label: 'Finances / Tax' },
+      { value: '2026', label: 'Finances / Tax / 2026' },
+      { value: 'orphan', label: 'Orphan' },
+    ]);
   });
 
   it('builds the path of a folder', () => {
