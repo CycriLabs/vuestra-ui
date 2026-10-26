@@ -214,5 +214,22 @@
     "progress": "Uploading {{name}}",
     "cancel": "Cancel",
     "upload": "Upload version"
+  },
+  "stats": {
+    "count": "Documents",
+    "size": "Storage used",
+    "drafts": "Drafts",
+    "drafts-hint": "Not published yet",
+    "unclassified": "Without type",
+    "unclassified-hint": "Assign a type to find them faster"
+  },
+  "overview": {
+    "recent": "Recently changed",
+    "show-all": "Show all",
+    "quick-upload": "Quick upload",
+    "by-status": "By status",
+    "by-type": "By type",
+    "no-types": "No document has a type yet.",
+    "unclassified": "{{count}} document(s) without type"
   }
 }
