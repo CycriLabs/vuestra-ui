@@ -7,6 +7,7 @@
   "budgets": "Budgets",
   "reports": "Berichte",
   "dividends": "Dividenden",
+  "earnings": "Quartalszahlen",
   "watchlist": "Watchlist",
   "settings": "Einstellungen",
   "portfolio": "Portfolio",
@@ -906,6 +907,53 @@
       "pending": "ausstehend",
       "n-a": "k. A.",
       "none": "Keine Quartalszahlen"
+    },
+    "refresh": "Aktualisieren",
+    "last-updated": "Quartalszahlen aktualisiert {{date}}",
+    "never-updated": "Quartalszahlen noch nicht synchronisiert",
+    "sync-action": "Synchronisieren",
+    "sync-statuses": {
+      "RUNNING": "Wird synchronisiert",
+      "SUCCEEDED": "Synchronisiert",
+      "PARTIALLY_FAILED": "Teilweise synchronisiert",
+      "FAILED": "Synchronisierung fehlgeschlagen"
+    },
+    "sync-result": "{{succeeded}} synchronisiert, {{skipped}} aktuell, {{failed}} fehlgeschlagen um {{time}}",
+    "view": "Ansicht",
+    "views": {
+      "list": "Liste",
+      "month": "Monat"
+    },
+    "scope": "Wertpapiere",
+    "scopes": {
+      "ALL": "Beobachtet und im Bestand",
+      "WATCHED": "Beobachtet",
+      "OWNED": "Im Bestand"
+    },
+    "period": "Quartalszahlen",
+    "periods": {
+      "ALL": "Anstehend und vergangen",
+      "UPCOMING": "Anstehend",
+      "REPORTED": "Vergangen"
+    },
+    "default-range": "± 3 Monate",
+    "retry": "Erneut versuchen",
+    "events-title": "Quartalszahlen",
+    "show-all": "Alle Tage anzeigen",
+    "empty": {
+      "title": "Noch keine Quartalszahlen",
+      "text": "In diesem Zeitraum gibt es keine Quartalszahlen beobachteter oder gehaltener Wertpapiere. Fügen Sie Wertpapiere Ihrer Watchlist hinzu oder kaufen Sie sie in einem Anlagekonto, um ihre Quartalszahlen zu verfolgen.",
+      "action": "Watchlist öffnen"
+    },
+    "without-data": {
+      "title": "Wertpapiere ohne Quartalszahlen",
+      "subtitle": "Für diese Wertpapiere sind noch keine Quartalszahlen bekannt, z. B. für Fonds und ETFs oder vor der ersten Synchronisierung"
+    },
+    "month": {
+      "previous": "Vorheriger Monat",
+      "next": "Nächster Monat",
+      "today": "Heute",
+      "more": "+{{count}} weitere"
     }
   }
 }
