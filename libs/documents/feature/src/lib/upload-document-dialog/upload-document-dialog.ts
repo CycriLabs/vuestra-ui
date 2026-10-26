@@ -24,7 +24,7 @@ import {
 import { DocumentsRepository } from '@eam-js/documents/data-access';
 import { from, lastValueFrom, mergeMap, tap } from 'rxjs';
 import { UNFILED } from '../model/documents-params';
-import { folderPath, folderTree } from '../model/folder-tree';
+import { folderOptions } from '../model/folder-tree';
 import {
   MAX_FILE_SIZE,
   percentage,
@@ -202,13 +202,9 @@ export class UploadDocumentDialog {
 
   protected readonly folderOptions = computed(() => {
     const folders = this.foldersQuery.data()?.data ?? [];
-    const byId = new Map(folders.map(folder => [folder.id, folder]));
     return [
       { value: UNFILED, label: this.topLevel() },
-      ...folderTree(folders).map(node => ({
-        value: node.folder.id,
-        label: folderPath(node.folder, byId),
-      })),
+      ...folderOptions(folders),
     ];
   });
   protected readonly typeOptions = computed(() =>

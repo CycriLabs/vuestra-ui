@@ -14,6 +14,7 @@ import { provideI18nFeatureScope, TranslocoDirective } from '@eam-js/core/i18n';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
 import { toApiError } from '../api-error';
+import { saveFile } from '../attachment-file';
 import {
   AttachmentList,
   AttachmentListItem,
@@ -163,7 +164,7 @@ export class EntityAttachments {
       .download(attachment)
       .subscribe({
         next: blob =>
-          save(blob, attachment.originalName || attachment.displayName),
+          saveFile(blob, attachment.originalName || attachment.displayName),
         error: (error: Error) =>
           this.toastService.error({
             title: 'attachments.notify.download-failed',
@@ -186,13 +187,4 @@ export class EntityAttachments {
   private invalidate(adapter: AttachmentsAdapter) {
     return this.queryClient.invalidateQueries({ queryKey: adapter.queryKey });
   }
-}
-
-function save(blob: Blob, fileName: string) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = fileName;
-  link.click();
-  URL.revokeObjectURL(url);
 }

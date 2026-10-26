@@ -68,7 +68,9 @@
     "skipped": "Not changed, as their status doesn't allow it or they could not be updated: {{count}}",
     "nothing-to-change": "None of the selected documents can be changed that way.",
     "failed": "The documents could not be changed",
-    "version-uploaded": "Version {{version}} uploaded"
+    "version-uploaded": "Version {{version}} uploaded",
+    "saved": "Changes saved",
+    "download-failed": "The document could not be downloaded"
   },
   "filter": {
     "label": "Filter documents",
@@ -141,7 +143,54 @@
     "trash": "The trash is empty."
   },
   "details": {
-    "tags": "Tags"
+    "tags": "Tags",
+    "close": "Close details",
+    "actions": "Document actions",
+    "download": "Download",
+    "upload-version": "Upload new version",
+    "publish": "Publish",
+    "archive": "Archive",
+    "restore": "Restore",
+    "delete": "Move to trash",
+    "version": "Version {{version}}",
+    "tabs": {
+      "details": "Details",
+      "preview": "Preview",
+      "versions": "Versions",
+      "notes": "Notes"
+    },
+    "form": {
+      "label": "Metadata",
+      "name": "Name",
+      "description": "Description",
+      "description-placeholder": "What is this document about?",
+      "type": "Type",
+      "no-type": "No type",
+      "folder": "Folder",
+      "tags": "Tags",
+      "save": "Save",
+      "reset": "Discard changes",
+      "trashed": "This document is in the trash and can't be changed. Restore it to edit it."
+    },
+    "info": {
+      "original-name": "Original file name",
+      "file-type": "File type",
+      "size": "Size",
+      "version": "Version",
+      "created": "Uploaded",
+      "updated": "Changed",
+      "hash": "Checksum (SHA-256)",
+      "duplicates": "Same content",
+      "duplicates-text": "These documents contain the same file:"
+    },
+    "versions": {
+      "label": "Versions",
+      "count": "{{count}} version(s)",
+      "current": "Current",
+      "download": "Download version {{version}}",
+      "upload": "Upload new version",
+      "none": "There are no previous versions yet. Uploading a new version keeps the current one here."
+    }
   },
   "upload": {
     "title": "Upload documents",

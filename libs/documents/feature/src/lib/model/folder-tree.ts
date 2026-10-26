@@ -94,3 +94,25 @@ function ancestors(
   }
   return result;
 }
+
+export interface FolderOption {
+  value: string;
+  label: string;
+}
+
+/**
+ * The folders as select options in tree order, labeled with their path;
+ * `exclude` leaves folders out, e.g. the ones a folder can't be moved into.
+ */
+export function folderOptions(
+  folders: DocumentFolderDto[],
+  exclude: ReadonlySet<string> = new Set()
+): FolderOption[] {
+  const byId = new Map(folders.map(folder => [folder.id, folder]));
+  return folderTree(folders)
+    .filter(node => !exclude.has(node.folder.id))
+    .map(node => ({
+      value: node.folder.id,
+      label: folderPath(node.folder, byId),
+    }));
+}

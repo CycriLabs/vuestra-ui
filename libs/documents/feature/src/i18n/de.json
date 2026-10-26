@@ -68,7 +68,9 @@
     "skipped": "Nicht geändert, da ihr Status es nicht erlaubt oder die Änderung fehlschlug: {{count}}",
     "nothing-to-change": "Keines der ausgewählten Dokumente kann so geändert werden.",
     "failed": "Die Dokumente konnten nicht geändert werden",
-    "version-uploaded": "Version {{version}} hochgeladen"
+    "version-uploaded": "Version {{version}} hochgeladen",
+    "saved": "Änderungen gespeichert",
+    "download-failed": "Das Dokument konnte nicht heruntergeladen werden"
   },
   "filter": {
     "label": "Dokumente filtern",
@@ -141,7 +143,54 @@
     "trash": "Der Papierkorb ist leer."
   },
   "details": {
-    "tags": "Tags"
+    "tags": "Tags",
+    "close": "Details schließen",
+    "actions": "Aktionen zum Dokument",
+    "download": "Herunterladen",
+    "upload-version": "Neue Version hochladen",
+    "publish": "Veröffentlichen",
+    "archive": "Archivieren",
+    "restore": "Wiederherstellen",
+    "delete": "In den Papierkorb",
+    "version": "Version {{version}}",
+    "tabs": {
+      "details": "Details",
+      "preview": "Vorschau",
+      "versions": "Versionen",
+      "notes": "Notizen"
+    },
+    "form": {
+      "label": "Metadaten",
+      "name": "Name",
+      "description": "Beschreibung",
+      "description-placeholder": "Worum geht es in diesem Dokument?",
+      "type": "Typ",
+      "no-type": "Kein Typ",
+      "folder": "Ordner",
+      "tags": "Tags",
+      "save": "Speichern",
+      "reset": "Änderungen verwerfen",
+      "trashed": "Dieses Dokument liegt im Papierkorb und kann nicht geändert werden. Stellen Sie es wieder her, um es zu bearbeiten."
+    },
+    "info": {
+      "original-name": "Ursprünglicher Dateiname",
+      "file-type": "Dateityp",
+      "size": "Größe",
+      "version": "Version",
+      "created": "Hochgeladen",
+      "updated": "Geändert",
+      "hash": "Prüfsumme (SHA-256)",
+      "duplicates": "Gleicher Inhalt",
+      "duplicates-text": "Diese Dokumente enthalten dieselbe Datei:"
+    },
+    "versions": {
+      "label": "Versionen",
+      "count": "{{count}} Version(en)",
+      "current": "Aktuell",
+      "download": "Version {{version}} herunterladen",
+      "upload": "Neue Version hochladen",
+      "none": "Es gibt noch keine früheren Versionen. Beim Hochladen einer neuen Version bleibt die aktuelle hier erhalten."
+    }
   },
   "upload": {
     "title": "Dokumente hochladen",

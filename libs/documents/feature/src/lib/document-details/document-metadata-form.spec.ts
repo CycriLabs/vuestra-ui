@@ -1,0 +1,89 @@
+import { TestBed } from '@angular/core/testing';
+import { AttachmentStatus } from '@eam-js/attachments/api';
+import { provideHttpTesting } from '@eam-js/core/http/testing';
+import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { DocumentDto } from '@eam-js/documents/api';
+import { DocumentsApiService } from '@eam-js/documents/data-access';
+import { of } from 'rxjs';
+import { DocumentsActions } from '../state/documents-actions';
+import { DocumentMetadataForm } from './document-metadata-form';
+
+const EMPTY = { data: [], meta: { totalCount: 0 } };
+
+describe('DocumentMetadataForm', () => {
+  const edit = vi.fn();
+
+  async function setup(status = AttachmentStatus.DRAFT) {
+    vi.clearAllMocks();
+    TestBed.configureTestingModule({
+      imports: [TranslocoTestingModule.forRoot({ langs: { en: {} } })],
+      providers: [
+        provideHttpTesting(),
+        {
+          provide: DocumentsApiService,
+          useValue: {
+            readFolders: () => of(EMPTY),
+            readTags: () => of(EMPTY),
+          },
+        },
+        { provide: DocumentsActions, useValue: { edit, pending: () => false } },
+      ],
+    });
+    const fixture = TestBed.createComponent(DocumentMetadataForm);
+    fixture.componentRef.setInput('document', {
+      id: '1',
+      displayName: 'Lease',
+      description: null,
+      documentType: null,
+      folderId: null,
+      tags: ['home'],
+      status,
+      updated: '2026-10-01T10:00:00Z',
+    } as unknown as DocumentDto);
+    await fixture.whenStable();
+    return fixture;
+  }
+
+  function button(element: HTMLElement, text: string) {
+    return [...element.querySelectorAll('button')].find(b =>
+      b.textContent?.includes(text)
+    ) as HTMLButtonElement;
+  }
+
+  it('saves only the changed fields', async () => {
+    const fixture = await setup();
+    const element = fixture.nativeElement as HTMLElement;
+    const save = button(element, 'documents.details.form.save');
+    expect(save.disabled).toBe(true);
+
+    const name = element.querySelector('#document-name') as HTMLInputElement;
+    name.value = 'Lease 2026';
+    name.dispatchEvent(new Event('input'));
+    const description = element.querySelector(
+      '#document-description'
+    ) as HTMLTextAreaElement;
+    description.value = 'Flat';
+    description.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(save.disabled).toBe(false);
+    save.click();
+    await Promise.resolve();
+
+    expect(edit).toHaveBeenCalledWith(expect.objectContaining({ id: '1' }), {
+      displayName: 'Lease 2026',
+      description: 'Flat',
+    });
+  });
+
+  it('does not allow changes to a document in the trash', async () => {
+    const element = (await setup(AttachmentStatus.DELETED))
+      .nativeElement as HTMLElement;
+
+    expect(element.textContent).toContain('documents.details.form.trashed');
+    expect(
+      (element.querySelector('#document-name') as HTMLInputElement).disabled
+    ).toBe(true);
+    expect(button(element, 'documents.details.form.save')).toBeUndefined();
+  });
+});
