@@ -954,6 +954,16 @@
       "next": "Next month",
       "today": "Today",
       "more": "+{{count}} more"
-    }
+    },
+    "errors": {
+      "load": "The earnings could not be loaded: {{error}}",
+      "invalid": "The earnings could not be loaded: {{error}}. Check the selected range.",
+      "unavailable": "No earnings data is available: {{error}}. Configure an earnings data provider, e.g. an Eulerpool API key.",
+      "sync-running": "An earnings synchronization is already running.",
+      "sync-start": "The synchronization could not be started"
+    },
+    "sync-toast": "{{succeeded}} synchronized, {{skipped}} up to date, {{failed}} failed",
+    "sync-error": "{{error}}",
+    "sync-failures": "{{failed}} failed: {{failures}}"
   }
 }

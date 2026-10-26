@@ -954,6 +954,16 @@
       "next": "Nächster Monat",
       "today": "Heute",
       "more": "+{{count}} weitere"
-    }
+    },
+    "errors": {
+      "load": "Die Quartalszahlen konnten nicht geladen werden: {{error}}",
+      "invalid": "Die Quartalszahlen konnten nicht geladen werden: {{error}}. Prüfen Sie den gewählten Zeitraum.",
+      "unavailable": "Es sind keine Quartalszahlen verfügbar: {{error}}. Konfigurieren Sie einen Anbieter für Quartalszahlen, z. B. einen Eulerpool-API-Schlüssel.",
+      "sync-running": "Es läuft bereits eine Synchronisierung der Quartalszahlen.",
+      "sync-start": "Die Synchronisierung konnte nicht gestartet werden"
+    },
+    "sync-toast": "{{succeeded}} synchronisiert, {{skipped}} aktuell, {{failed}} fehlgeschlagen",
+    "sync-error": "{{error}}",
+    "sync-failures": "{{failed}} fehlgeschlagen: {{failures}}"
   }
 }
