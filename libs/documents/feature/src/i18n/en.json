@@ -58,7 +58,7 @@
     "clear": "Clear selection"
   },
   "notifications": {
-    "uploaded": "Document uploaded",
+    "uploaded": "Uploaded: {{count}}",
     "status-published": "Published: {{count}}",
     "status-archived": "Archived: {{count}}",
     "status-recovered": "Restored: {{count}}",
@@ -67,7 +67,8 @@
     "deleted": "Moved to the trash: {{count}}",
     "skipped": "Not changed, as their status doesn't allow it or they could not be updated: {{count}}",
     "nothing-to-change": "None of the selected documents can be changed that way.",
-    "failed": "The documents could not be changed"
+    "failed": "The documents could not be changed",
+    "version-uploaded": "Version {{version}} uploaded"
   },
   "filter": {
     "label": "Filter documents",
@@ -134,12 +135,35 @@
   },
   "empty": {
     "title": "No documents",
-    "text": "Upload documents to store, organize and find them here.",
+    "text": "Upload documents or drop files here to store, organize and find them.",
     "filtered": "No documents match the filters.",
     "folder": "This folder is empty. Drop documents on it in the sidebar or move them here.",
     "trash": "The trash is empty."
   },
   "details": {
     "tags": "Tags"
+  },
+  "upload": {
+    "title": "Upload documents",
+    "folder": "Folder",
+    "type": "Type",
+    "no-type": "No type",
+    "name": "Name",
+    "tags": "Tags",
+    "files": "Files",
+    "remove": "Remove {{name}}",
+    "progress": "Uploading {{name}}",
+    "duplicate": "Already stored as: {{names}}",
+    "too-large": "The file exceeds the maximum size of 100 MB.",
+    "cancel": "Cancel",
+    "done": "Done",
+    "upload": "Upload ({{count}})"
+  },
+  "upload-version": {
+    "title": "Upload new version",
+    "current": "\"{{name}}\" is at version {{version}} ({{size}}). The new file becomes the current version; the previous one stays in the history.",
+    "progress": "Uploading {{name}}",
+    "cancel": "Cancel",
+    "upload": "Upload version"
   }
 }

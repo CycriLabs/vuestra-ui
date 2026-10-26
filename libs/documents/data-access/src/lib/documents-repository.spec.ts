@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { QueryClient } from '@eam-js/core/http';
+import { DocumentDto } from '@eam-js/documents/api';
 import { of, throwError } from 'rxjs';
 import { DocumentsApiService } from './documents-api.service';
 import { DocumentsRepository } from './documents-repository';
@@ -7,15 +8,20 @@ import { DocumentsRepository } from './documents-repository';
 describe('DocumentsRepository', () => {
   const update = vi.fn();
   const invalidateQueries = vi.fn(() => Promise.resolve());
+  const fetchQuery = vi.fn();
   let repository: DocumentsRepository;
 
   beforeEach(() => {
     update.mockReset();
+    fetchQuery.mockReset();
     invalidateQueries.mockClear();
     TestBed.configureTestingModule({
       providers: [
         { provide: DocumentsApiService, useValue: { update } },
-        { provide: QueryClient, useValue: { invalidateQueries } },
+        {
+          provide: QueryClient,
+          useValue: { invalidateQueries, fetchQuery },
+        },
       ],
     });
     repository = TestBed.inject(DocumentsRepository);
@@ -49,5 +55,31 @@ describe('DocumentsRepository', () => {
     update.mockReturnValue(throwError(() => new Error('not found')));
 
     await expect(updateDocuments(['1', '2'])).rejects.toThrow('not found');
+  });
+
+  it('should find other documents with the same content', async () => {
+    fetchQuery.mockResolvedValue({
+      data: [{ id: '1' }, { id: '2' }],
+      meta: { totalCount: 2 },
+    });
+
+    const duplicates = await repository.duplicates({
+      id: '1',
+      contentHash: 'abc',
+    } as DocumentDto);
+
+    expect(duplicates).toEqual([{ id: '2' }]);
+    expect(fetchQuery.mock.calls[0][0].queryKey).toEqual([
+      'documents',
+      'list',
+      { contentHash: 'abc', $top: 20 },
+    ]);
+  });
+
+  it('should not look for duplicates without content hash', async () => {
+    expect(
+      await repository.duplicates({ id: '1', contentHash: null } as DocumentDto)
+    ).toEqual([]);
+    expect(fetchQuery).not.toHaveBeenCalled();
   });
 });

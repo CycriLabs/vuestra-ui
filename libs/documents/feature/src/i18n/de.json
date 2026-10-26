@@ -58,7 +58,7 @@
     "clear": "Auswahl aufheben"
   },
   "notifications": {
-    "uploaded": "Dokument hochgeladen",
+    "uploaded": "Hochgeladen: {{count}}",
     "status-published": "Veröffentlicht: {{count}}",
     "status-archived": "Archiviert: {{count}}",
     "status-recovered": "Wiederhergestellt: {{count}}",
@@ -67,7 +67,8 @@
     "deleted": "In den Papierkorb verschoben: {{count}}",
     "skipped": "Nicht geändert, da ihr Status es nicht erlaubt oder die Änderung fehlschlug: {{count}}",
     "nothing-to-change": "Keines der ausgewählten Dokumente kann so geändert werden.",
-    "failed": "Die Dokumente konnten nicht geändert werden"
+    "failed": "Die Dokumente konnten nicht geändert werden",
+    "version-uploaded": "Version {{version}} hochgeladen"
   },
   "filter": {
     "label": "Dokumente filtern",
@@ -134,12 +135,35 @@
   },
   "empty": {
     "title": "Keine Dokumente",
-    "text": "Laden Sie Dokumente hoch, um sie hier abzulegen, zu ordnen und zu finden.",
+    "text": "Laden Sie Dokumente hoch oder legen Sie Dateien hier ab, um sie abzulegen, zu ordnen und zu finden.",
     "filtered": "Keine Dokumente entsprechen den Filtern.",
     "folder": "Dieser Ordner ist leer. Ziehen Sie Dokumente in der Seitenleiste darauf oder verschieben Sie sie hierher.",
     "trash": "Der Papierkorb ist leer."
   },
   "details": {
     "tags": "Tags"
+  },
+  "upload": {
+    "title": "Dokumente hochladen",
+    "folder": "Ordner",
+    "type": "Typ",
+    "no-type": "Kein Typ",
+    "name": "Name",
+    "tags": "Tags",
+    "files": "Dateien",
+    "remove": "{{name}} entfernen",
+    "progress": "{{name}} wird hochgeladen",
+    "duplicate": "Bereits gespeichert als: {{names}}",
+    "too-large": "Die Datei überschreitet die maximale Größe von 100 MB.",
+    "cancel": "Abbrechen",
+    "done": "Fertig",
+    "upload": "Hochladen ({{count}})"
+  },
+  "upload-version": {
+    "title": "Neue Version hochladen",
+    "current": "„{{name}}“ liegt in Version {{version}} vor ({{size}}). Die neue Datei wird zur aktuellen Version; die vorherige bleibt im Verlauf erhalten.",
+    "progress": "{{name}} wird hochgeladen",
+    "cancel": "Abbrechen",
+    "upload": "Version hochladen"
   }
 }
