@@ -61,7 +61,7 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
         sendAccessToken: true,
       },
       showDebugInformation: isDevMode(),
-      postLogoutPathname: 'customers',
+      postLogoutPathname: 'home',
     }),
     provideI18n({
       config: {
