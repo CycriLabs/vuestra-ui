@@ -91,7 +91,7 @@ function run(status: DividendSyncDto['status']): DividendSyncDto {
   return {
     status,
     trigger: 'MANUAL',
-    provider: 'alpha-vantage',
+    provider: 'eulerpool',
     force: false,
     startedAt: `${CURRENT_YEAR}-01-02T06:00:00`,
     finishedAt:
