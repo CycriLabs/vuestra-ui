@@ -1,61 +1,135 @@
-import { computed, inject } from '@angular/core';
-import { AttachmentDto } from '@eam-js/attachments/api';
 import {
-  composeMixins,
-  Pagination,
-  SelectedEntity,
-} from '@eam-js/core/data-access';
-import { injectQuery, keepPreviousData, QueryClient } from '@eam-js/core/http';
+  computed,
+  effect,
+  inject,
+  Injectable,
+  signal,
+  untracked,
+} from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { TableState } from '@eam-js/components/table';
+import { injectQuery } from '@eam-js/core/http';
+import { DocumentDto } from '@eam-js/documents/api';
+import { DocumentsRepository } from '@eam-js/documents/data-access';
+import { debounceTime, skip } from 'rxjs';
 import {
-  DOCUMENTS_KEYS,
-  DocumentsApiService,
-} from '@eam-js/documents/data-access';
-import { lastValueFrom, Observable } from 'rxjs';
+  documentsFilter,
+  documentsParams,
+  DocumentsSortField,
+  SORT_FIELDS,
+} from '../../model/documents-params';
 
-export class DocumentsStore extends composeMixins(
-  Pagination,
-  SelectedEntity('document')
-) {
-  private readonly queryClient = inject(QueryClient);
-  private readonly service = inject(DocumentsApiService);
+const SEARCH_DEBOUNCE = 300;
 
-  readonly documentsQuery = injectQuery(() => ({
-    queryKey: DOCUMENTS_KEYS.list({
-      $skip: this.offset(),
-      $top: this.pageSize(),
-    }),
-    queryFn: () =>
-      lastValueFrom(
-        this.service.read({
-          $skip: this.offset(),
-          $top: this.pageSize(),
-          $sort: ['created,desc'],
-        })
-      ),
-    placeholderData: keepPreviousData,
-    staleTime: 1000 * 5,
-  }));
+/**
+ * The documents list: the documents matching the query parameters, the
+ * selection for bulk actions and the document shown in the details.
+ */
+@Injectable()
+export class DocumentsStore {
+  private readonly repository = inject(DocumentsRepository);
+  readonly params = documentsParams();
 
-  readonly totalCount = computed(
-    () => this.documentsQuery.data()?.meta.totalCount || 0
+  /** What is typed into the search field; applied debounced. */
+  readonly searchInput = signal(this.params.search() ?? '');
+
+  readonly filter = computed(() => documentsFilter(this.params.criteria()));
+  readonly documentsQuery = injectQuery(() =>
+    this.repository.documents(this.filter())
   );
-  readonly error = computed(() => this.documentsQuery.error()?.message || null);
+  readonly documents = computed(() => this.documentsQuery.data()?.data ?? []);
+  readonly totalCount = computed(
+    () => this.documentsQuery.data()?.meta.totalCount ?? 0
+  );
 
-  readonly selectedEntity = computed(() => {
-    const id = this.selectedEntityId();
-    return id
-      ? this.documentsQuery.data()?.data.find(entity => entity.id === id) ||
-          null
-      : null;
+  private readonly foldersQuery = injectQuery(() => this.repository.folders());
+  readonly folders = computed(() => this.foldersQuery.data()?.data ?? []);
+  readonly folder = computed(() => {
+    const id = this.params.folder();
+    return this.folders().find(folder => folder.id === id) ?? null;
   });
 
-  loadDocument(document: AttachmentDto): Observable<Blob> {
-    return this.service.download(document.id);
+  private readonly tagsQuery = injectQuery(() => this.repository.tags());
+  readonly tags = computed(() => this.tagsQuery.data()?.data ?? []);
+
+  /** The criteria except sort and page, i.e. which documents are listed. */
+  private readonly scope = computed(() => {
+    const { view, folder, tag, search, type, kind } = this.params.criteria();
+    return [view, folder, tag, search, type, kind].join('|');
+  });
+
+  /** Selected documents; kept across pages, cleared by other criteria. */
+  readonly selected = signal<DocumentDto[]>([]);
+
+  private readonly selectedId = this.params.document;
+  private readonly selectedQuery = injectQuery(() => ({
+    ...this.repository.document(this.selectedId() ?? ''),
+    enabled: !!this.selectedId(),
+  }));
+  /** The document shown in the details. */
+  readonly selectedDocument = computed(() => {
+    const id = this.selectedId();
+    if (!id) {
+      return null;
+    }
+    return (
+      this.documents().find(document => document.id === id) ??
+      this.selectedQuery.data() ??
+      null
+    );
+  });
+
+  constructor() {
+    toObservable(this.searchInput)
+      .pipe(skip(1), debounceTime(SEARCH_DEBOUNCE))
+      .subscribe(search => this.params.setSearch(search.trim()));
+
+    // other documents start with an empty selection; paging keeps it
+    effect(() => {
+      this.scope();
+      untracked(() => this.selected.set([]));
+    });
   }
 
-  refresh() {
-    this.queryClient.invalidateQueries({
-      queryKey: DOCUMENTS_KEYS.all(),
+  open(document: DocumentDto) {
+    this.selectedId.set(document.id);
+  }
+
+  close() {
+    this.selectedId.set(null);
+  }
+
+  isSelected(document: DocumentDto) {
+    return this.selected().some(candidate => candidate.id === document.id);
+  }
+
+  toggle(document: DocumentDto, checked: boolean) {
+    this.selected.update(selected => {
+      const others = selected.filter(candidate => candidate.id !== document.id);
+      return checked ? [...others, document] : others;
     });
+  }
+
+  clearSelection() {
+    this.selected.set([]);
+  }
+
+  setTableState(state: TableState) {
+    this.params.setPage(state.pageIndex, state.pageSize);
+    const field = state.sort?.columnId as DocumentsSortField | undefined;
+    this.params.setSort(
+      field && SORT_FIELDS.includes(field)
+        ? { field, direction: state.sort?.direction ?? 'asc' }
+        : null
+    );
+  }
+
+  clearFilters() {
+    this.searchInput.set('');
+    this.params.clearFilters();
+  }
+
+  reload() {
+    return this.repository.invalidate();
   }
 }

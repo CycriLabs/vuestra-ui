@@ -1,0 +1,204 @@
+import { ComponentType } from '@angular/cdk/portal';
+import { computed, inject, Injectable, Injector } from '@angular/core';
+import { AttachmentStatus } from '@eam-js/attachments/api';
+import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { Dialog } from '@eam-js/components/dialog';
+import { ToastService } from '@eam-js/components/toast';
+import { ApiError, injectMutation } from '@eam-js/core/http';
+import { DocumentDto, UpdateDocumentDto } from '@eam-js/documents/api';
+import { DocumentsRepository } from '@eam-js/documents/data-access';
+import { truthy } from '@eam-js/utilities/rxjs';
+import { firstValueFrom } from 'rxjs';
+import { canTransition } from '../model/document-meta';
+import {
+  FolderPickerData,
+  FolderPickerDialog,
+  FolderPickerResult,
+} from '../shared/folder-picker-dialog';
+import { TagsDialog, TagsDialogData } from '../shared/tags-dialog';
+import { UploadDocumentDialog } from '../upload-document-dialog';
+
+const I18N = 'documents.notifications';
+
+/**
+ * Actions on one or more documents, used by the list and the details. Every
+ * action sends one command per document and reports the outcome as a toast.
+ */
+@Injectable()
+export class DocumentsActions {
+  private readonly injector = inject(Injector);
+  private readonly repository = inject(DocumentsRepository);
+  private readonly dialog = inject(Dialog);
+  private readonly confirmation = inject(ConfirmationService);
+  private readonly toast = inject(ToastService);
+
+  private readonly updateMutation = injectMutation(() =>
+    this.repository.updateDocuments()
+  );
+  private readonly deleteMutation = injectMutation(() =>
+    this.repository.deleteDocuments()
+  );
+
+  readonly pending = computed(
+    () => this.updateMutation.isPending() || this.deleteMutation.isPending()
+  );
+
+  /** Opens the upload dialog. */
+  upload() {
+    this.dialog
+      .open<boolean>(UploadDocumentDialog, { injector: this.injector })
+      .closed.pipe(truthy())
+      .subscribe(() => this.toast.success({ message: `${I18N}.uploaded` }));
+  }
+
+  /**
+   * Changes the status of the documents that allow it; the others are left
+   * as they are.
+   */
+  setStatus(documents: DocumentDto[], status: AttachmentStatus) {
+    const eligible = documents.filter(document =>
+      canTransition(document.status, status)
+    );
+    return this.update(
+      eligible.map(document => ({ id: document.id, payload: { status } })),
+      `status-${status.toLowerCase()}`,
+      documents.length - eligible.length
+    );
+  }
+
+  restore(documents: DocumentDto[]) {
+    return this.setStatus(documents, AttachmentStatus.RECOVERED);
+  }
+
+  /** Asks for a folder and moves the documents there. */
+  async move(documents: DocumentDto[]): Promise<boolean> {
+    const folders = new Set(documents.map(document => document.folderId));
+    const result = await this.open<FolderPickerResult, FolderPickerData>(
+      FolderPickerDialog,
+      {
+        title: 'bulk.move-title',
+        current: folders.size === 1 ? [...folders][0] : null,
+      }
+    );
+    if (!result) {
+      return false;
+    }
+    return this.moveTo(
+      documents.map(document => document.id),
+      result.folderId
+    );
+  }
+
+  /** Moves the documents into the folder; `null` for the top level. */
+  moveTo(ids: string[], folderId: string | null) {
+    const payload: UpdateDocumentDto = folderId
+      ? { folderId }
+      : { clearFolder: true };
+    return this.update(
+      ids.map(id => ({ id, payload })),
+      'moved'
+    );
+  }
+
+  /** Asks for tags and adds them to the documents. */
+  async addTags(documents: DocumentDto[]): Promise<boolean> {
+    const tags = await this.open<string[], TagsDialogData>(TagsDialog, {
+      count: documents.length,
+    });
+    if (!tags) {
+      return false;
+    }
+    return this.update(
+      documents.map(document => ({
+        id: document.id,
+        payload: { tags: [...new Set([...document.tags, ...tags])] },
+      })),
+      'tagged'
+    );
+  }
+
+  /** Moves the documents to the trash after a confirmation. */
+  async delete(documents: DocumentDto[]): Promise<boolean> {
+    const confirmed = await firstValueFrom(
+      this.confirmation
+        .open({
+          title: 'documents.bulk.delete-title',
+          message: 'documents.bulk.delete-message',
+          params: { count: documents.length },
+        })
+        .pipe(truthy()),
+      { defaultValue: false }
+    );
+    if (!confirmed) {
+      return false;
+    }
+    try {
+      const failed = await this.deleteMutation.mutateAsync(
+        documents.map(document => document.id)
+      );
+      this.report('deleted', documents.length - failed.length, failed.length);
+      return true;
+    } catch (error) {
+      this.fail(error);
+      return false;
+    }
+  }
+
+  /** Resolves with whether the documents were updated. */
+  private async update(
+    updates: { id: string; payload: UpdateDocumentDto }[],
+    notification: string,
+    skipped = 0
+  ): Promise<boolean> {
+    if (updates.length === 0) {
+      this.toast.warning({ message: `${I18N}.nothing-to-change` });
+      return false;
+    }
+    try {
+      const failed = await this.updateMutation.mutateAsync(updates);
+      this.report(
+        notification,
+        updates.length - failed.length,
+        failed.length + skipped
+      );
+      return true;
+    } catch (error) {
+      this.fail(error);
+      return false;
+    }
+  }
+
+  private report(notification: string, done: number, skipped: number) {
+    this.toast.success({
+      message: `${I18N}.${notification}`,
+      params: { count: done },
+    });
+    if (skipped > 0) {
+      this.toast.warning({
+        message: `${I18N}.skipped`,
+        params: { count: skipped },
+      });
+    }
+  }
+
+  private fail(error: unknown) {
+    this.toast.error({
+      title: `${I18N}.failed`,
+      message: error instanceof ApiError ? error.message : String(error),
+    });
+  }
+
+  private open<R, D>(
+    component: ComponentType<unknown>,
+    data: D
+  ): Promise<R | undefined> {
+    return firstValueFrom(
+      this.dialog.open<R, D, unknown>(component, {
+        data,
+        injector: this.injector,
+        width: '480px',
+      }).closed,
+      { defaultValue: undefined }
+    );
+  }
+}

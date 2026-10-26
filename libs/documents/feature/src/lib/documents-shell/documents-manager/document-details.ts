@@ -1,5 +1,4 @@
 import { Component, computed, inject, input, output } from '@angular/core';
-import { AttachmentDto } from '@eam-js/attachments/api';
 import {
   AttachmentLoader,
   AttachmentViewer,
@@ -9,13 +8,14 @@ import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { TabImports } from '@eam-js/components/tabs';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { DocumentsApiService } from '@eam-js/documents/data-access';
+import { DocumentDto } from '@eam-js/documents/api';
+import { DocumentsRepository } from '@eam-js/documents/data-access';
 
 @Component({
   selector: 'document-details',
   imports: [TranslocoDirective, Button, Icon, TabImports, AttachmentViewer],
   template: `
-    <ng-container *transloco="let t; prefix: 'documents.sec-manager'">
+    <ng-container *transloco="let t; prefix: 'documents'">
       <div class="text-primary mb-2 flex items-center gap-2">
         <div class="flex flex-col gap-2 p-4">
           <h2>{{ document().displayName }}</h2>
@@ -42,9 +42,9 @@ import { DocumentsApiService } from '@eam-js/documents/data-access';
   `,
 })
 export class DocumentDetails {
-  private readonly service = inject(DocumentsApiService);
+  private readonly repository = inject(DocumentsRepository);
 
-  readonly document = input.required<AttachmentDto>();
+  readonly document = input.required<DocumentDto>();
 
   readonly closePanel = output<void>();
 
@@ -53,5 +53,5 @@ export class DocumentDetails {
     return { ...document, mimeType: document.fileType };
   });
   protected readonly loader: AttachmentLoader = attachment =>
-    this.service.download(attachment.id);
+    this.repository.download(attachment.id);
 }

@@ -1,10 +1,145 @@
 {
   "dashboard": "Dashboard",
   "manager": "Dokumente",
-  "sec-manager": {
-    "upload-document": "Dokument hochladen",
-    "open-document": "Öffnen",
-    "preview-document": "Vorschau",
-    "document-upload-success": "Dokument erfolgreich hochgeladen"
+  "actions": {
+    "upload": "Hochladen",
+    "refresh": "Aktualisieren",
+    "cancel": "Abbrechen",
+    "move": "Verschieben"
+  },
+  "views": {
+    "recent": "Zuletzt geändert",
+    "all": "Alle Dokumente",
+    "drafts": "Entwürfe",
+    "published": "Veröffentlicht",
+    "archived": "Archiviert",
+    "restored": "Wiederhergestellt",
+    "trash": "Papierkorb"
+  },
+  "sidebar": {
+    "label": "Navigation der Dokumente",
+    "tags": "Tags"
+  },
+  "folders": {
+    "title": "Ordner",
+    "folder": "Ordner",
+    "create": "Neuer Ordner",
+    "create-sub": "Neuer Unterordner",
+    "first": "Ersten Ordner anlegen",
+    "unfiled": "Ohne Ordner",
+    "top-level": "Kein Ordner (oberste Ebene)",
+    "name": "Name des Ordners",
+    "toggle": "{{name}} auf- oder zuklappen",
+    "actions": "Aktionen für {{name}}",
+    "rename": "Umbenennen",
+    "move": "Verschieben nach…",
+    "move-title": "Ordner verschieben",
+    "delete": "Löschen",
+    "delete-title": "Ordner löschen",
+    "delete-message": "Den Ordner „{{name}}“ löschen? Seine Dokumente und Unterordner werden in den übergeordneten Ordner verschoben."
+  },
+  "tags": {
+    "add": "Tag hinzufügen…",
+    "remove": "Tag {{tag}} entfernen"
+  },
+  "bulk": {
+    "label": "Aktionen für die ausgewählten Dokumente",
+    "selected": "Ausgewählt: {{count}}",
+    "move": "Verschieben",
+    "move-title": "Dokumente verschieben",
+    "add-tags": "Tags hinzufügen",
+    "add-tags-title": "Tags zu {{count}} Dokument(en) hinzufügen",
+    "publish": "Veröffentlichen",
+    "archive": "Archivieren",
+    "delete": "Löschen",
+    "delete-title": "In den Papierkorb verschieben",
+    "delete-message": "{{count}} Dokument(e) in den Papierkorb verschieben? Sie können dort wiederhergestellt werden.",
+    "restore": "Wiederherstellen",
+    "clear": "Auswahl aufheben"
+  },
+  "notifications": {
+    "uploaded": "Dokument hochgeladen",
+    "status-published": "Veröffentlicht: {{count}}",
+    "status-archived": "Archiviert: {{count}}",
+    "status-recovered": "Wiederhergestellt: {{count}}",
+    "moved": "Verschoben: {{count}}",
+    "tagged": "Getaggt: {{count}}",
+    "deleted": "In den Papierkorb verschoben: {{count}}",
+    "skipped": "Nicht geändert, da ihr Status es nicht erlaubt oder die Änderung fehlschlug: {{count}}",
+    "nothing-to-change": "Keines der ausgewählten Dokumente kann so geändert werden.",
+    "failed": "Die Dokumente konnten nicht geändert werden"
+  },
+  "filter": {
+    "label": "Dokumente filtern",
+    "search": "Suche",
+    "search-placeholder": "Name, Beschreibung oder Tag",
+    "type": "Typ",
+    "all-types": "Alle Typen",
+    "kind": "Datei",
+    "all-kinds": "Alle Dateien",
+    "sort": "Sortieren nach",
+    "sorts": {
+      "newest": "Neueste zuerst",
+      "oldest": "Älteste zuerst",
+      "updated": "Zuletzt geändert",
+      "name-asc": "Name A–Z",
+      "name-desc": "Name Z–A",
+      "largest": "Größte zuerst",
+      "smallest": "Kleinste zuerst",
+      "type": "Typ"
+    },
+    "remove-tag": "Filter #{{tag}} entfernen",
+    "clear": "Filter zurücksetzen",
+    "display": "Darstellung",
+    "list": "Liste",
+    "grid": "Raster"
+  },
+  "types": {
+    "CONTRACT": "Vertrag",
+    "INVOICE": "Rechnung",
+    "RECEIPT": "Beleg",
+    "REPORT": "Bericht",
+    "CERTIFICATE": "Zertifikat",
+    "TECHNICAL_DRAWING": "Technische Zeichnung",
+    "CORRESPONDENCE": "Korrespondenz",
+    "MANUAL": "Handbuch",
+    "OTHER": "Sonstiges",
+    "none": "Kein Typ"
+  },
+  "kinds": {
+    "pdf": "PDF",
+    "image": "Bilder",
+    "text": "Text",
+    "office": "Office-Dokumente",
+    "audio": "Audio",
+    "video": "Video"
+  },
+  "status": {
+    "DRAFT": "Entwurf",
+    "PUBLISHED": "Veröffentlicht",
+    "ARCHIVED": "Archiviert",
+    "DELETED": "Im Papierkorb",
+    "RECOVERED": "Wiederhergestellt"
+  },
+  "columns": {
+    "name": "Name",
+    "type": "Typ",
+    "status": "Status",
+    "size": "Größe",
+    "updated": "Geändert"
+  },
+  "grid": {
+    "label": "Dokumente",
+    "select": "{{name}} auswählen"
+  },
+  "empty": {
+    "title": "Keine Dokumente",
+    "text": "Laden Sie Dokumente hoch, um sie hier abzulegen, zu ordnen und zu finden.",
+    "filtered": "Keine Dokumente entsprechen den Filtern.",
+    "folder": "Dieser Ordner ist leer. Ziehen Sie Dokumente in der Seitenleiste darauf oder verschieben Sie sie hierher.",
+    "trash": "Der Papierkorb ist leer."
+  },
+  "details": {
+    "tags": "Tags"
   }
 }

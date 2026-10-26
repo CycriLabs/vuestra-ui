@@ -1,0 +1,117 @@
+import { TestBed } from '@angular/core/testing';
+import { AttachmentStatus } from '@eam-js/attachments/api';
+import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { Dialog } from '@eam-js/components/dialog';
+import { ToastService } from '@eam-js/components/toast';
+import { provideHttpTesting } from '@eam-js/core/http/testing';
+import { DocumentDto } from '@eam-js/documents/api';
+import {
+  DocumentsApiService,
+  DocumentsRepository,
+} from '@eam-js/documents/data-access';
+import { of } from 'rxjs';
+import { DocumentsActions } from './documents-actions';
+
+function document(id: string, status: AttachmentStatus, tags: string[] = []) {
+  return { id, status, tags, folderId: null } as unknown as DocumentDto;
+}
+
+describe('DocumentsActions', () => {
+  const update = vi.fn((id: string) => of({ id }));
+  const remove = vi.fn(() => of(undefined));
+  const toast = { success: vi.fn(), warning: vi.fn(), error: vi.fn() };
+  const dialogResult = vi.fn();
+  const confirm = vi.fn(() => of(true));
+
+  let actions: DocumentsActions;
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    TestBed.configureTestingModule({
+      providers: [
+        DocumentsActions,
+        DocumentsRepository,
+        provideHttpTesting(),
+        {
+          provide: DocumentsApiService,
+          useValue: { update, delete: remove },
+        },
+        { provide: ToastService, useValue: toast },
+        {
+          provide: Dialog,
+          useValue: { open: () => ({ closed: of(dialogResult()) }) },
+        },
+        { provide: ConfirmationService, useValue: { open: confirm } },
+      ],
+    });
+    actions = TestBed.inject(DocumentsActions);
+  });
+
+  it('publishes only the documents whose status allows it', async () => {
+    const done = await actions.setStatus(
+      [
+        document('1', AttachmentStatus.DRAFT),
+        document('2', AttachmentStatus.ARCHIVED),
+        document('3', AttachmentStatus.PUBLISHED),
+      ],
+      AttachmentStatus.PUBLISHED
+    );
+
+    expect(done).toBe(true);
+    expect(update.mock.calls.map(([id]) => id)).toEqual(['1', '2']);
+    expect(toast.success).toHaveBeenCalledWith({
+      message: 'documents.notifications.status-published',
+      params: { count: 2 },
+    });
+    expect(toast.warning).toHaveBeenCalledWith({
+      message: 'documents.notifications.skipped',
+      params: { count: 1 },
+    });
+  });
+
+  it('adds the chosen tags to the existing ones', async () => {
+    dialogResult.mockReturnValue(['tax', 'new']);
+
+    await actions.addTags([document('1', AttachmentStatus.DRAFT, ['tax'])]);
+
+    expect(update).toHaveBeenCalledWith('1', {
+      metadata: {},
+      data: { tags: ['tax', 'new'] },
+    });
+  });
+
+  it('moves documents to the top level', async () => {
+    dialogResult.mockReturnValue({ folderId: null });
+
+    await actions.move([document('1', AttachmentStatus.DRAFT)]);
+
+    expect(update).toHaveBeenCalledWith('1', {
+      metadata: {},
+      data: { clearFolder: true },
+    });
+  });
+
+  it('does nothing if the folder dialog is cancelled', async () => {
+    dialogResult.mockReturnValue(undefined);
+
+    expect(await actions.move([document('1', AttachmentStatus.DRAFT)])).toBe(
+      false
+    );
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  it('moves documents to the trash after a confirmation', async () => {
+    expect(
+      await actions.delete([
+        document('1', AttachmentStatus.DRAFT),
+        document('2', AttachmentStatus.PUBLISHED),
+      ])
+    ).toBe(true);
+
+    expect(remove).toHaveBeenCalledTimes(2);
+    expect(toast.success).toHaveBeenCalledWith({
+      message: 'documents.notifications.deleted',
+      params: { count: 2 },
+    });
+  });
+});

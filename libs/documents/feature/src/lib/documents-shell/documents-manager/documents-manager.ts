@@ -1,157 +1,150 @@
-import { Component, inject, signal } from '@angular/core';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { AttachmentDto } from '@eam-js/attachments/api';
+import { Component, computed, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Dialog } from '@eam-js/components/dialog';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
+import { EmptyState } from '@eam-js/components/empty-state';
+import {
+  FeatureShellActions,
+  FeatureShellTitle,
+} from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { ApiErrorBox } from '@eam-js/components/notification';
-import { PageEvent, Paginator } from '@eam-js/components/paginator';
-import { PopoverModule } from '@eam-js/components/popover';
 import { SidePanel, SidePanelHeadless } from '@eam-js/components/side-panel';
-import { ToastService } from '@eam-js/components/toast';
+import { Tooltip } from '@eam-js/components/tooltip';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { truthy } from '@eam-js/utilities/rxjs';
-import { UploadDocumentDialog } from '../../upload-document-dialog';
+import { UNFILED } from '../../model/documents-params';
+import { DocumentsActions } from '../../state/documents-actions';
 import { DocumentDetails } from './document-details';
+import { DocumentsBulkBar } from './documents-bulk-bar';
+import { DocumentsFilterBar } from './documents-filter-bar';
+import { DocumentsGrid } from './documents-grid';
+import { DocumentsTable } from './documents-table';
 import { DocumentsStore } from './documents.store';
 
+/**
+ * The documents of a view or folder, filtered, sorted and paged by the query
+ * parameters, as a list or grid. Selected documents can be changed at once;
+ * a clicked document opens in the details.
+ */
 @Component({
   selector: 'documents-manager',
   imports: [
+    TranslocoDirective,
     ApiErrorBox,
     Button,
-    CardImports,
+    EmptyState,
     FeatureShellActions,
+    FeatureShellTitle,
     Icon,
-    Paginator,
-    PopoverModule,
     SidePanel,
     SidePanelHeadless,
-    TranslocoDirective,
+    Tooltip,
     DocumentDetails,
+    DocumentsBulkBar,
+    DocumentsFilterBar,
+    DocumentsGrid,
+    DocumentsTable,
   ],
   template: `
-    <ng-container *transloco="let t; prefix: 'documents.sec-manager'">
+    <ng-container *transloco="let t; prefix: 'documents'">
+      <span *vxShellTitle>{{ title() ?? t('views.' + params.view()) }}</span>
+
       <ng-container *vxShellActions>
-        <button vx-button (click)="uploadDocument()">
-          <vx-icon>add</vx-icon> {{ t('upload-document') }}
+        <button
+          vx-button
+          [attr.aria-label]="t('actions.refresh')"
+          [disabled]="store.documentsQuery.isFetching()"
+          [vxTooltip]="t('actions.refresh')"
+          (click)="store.reload()"
+        >
+          <vx-icon>refresh</vx-icon>
+        </button>
+        <button vx-button (click)="actions.upload()">
+          <vx-icon>upload_file</vx-icon> {{ t('actions.upload') }}
         </button>
       </ng-container>
 
-      @if (documentsError()) {
-        <vx-api-error-box [query]="documentsQuery" />
-      } @else {
-        <vx-paginator
-          align="end"
-          class="mb-2 block"
-          [currentPage]="pageIndex()"
-          [pageSize]="pageSize()"
-          [showFirstLastButtons]="true"
-          [showPageInfo]="true"
-          [showPageNumbers]="true"
-          [showPageSizeSelector]="true"
-          [totalItems]="totalCount()"
-          (page)="onPage($event)"
-        />
+      <div class="flex flex-col gap-3">
+        <documents-filter-bar />
 
-        <div class="flex flex-wrap gap-2">
-          @for (
-            document of documentsQuery.data()?.data || [];
-            track document.id
-          ) {
-            <vx-card [style.width.px]="'200'">
-              <vx-card-content>
-                <div>{{ document.displayName }}</div>
-              </vx-card-content>
+        @if (store.selected().length) {
+          <documents-bulk-bar />
+        }
 
-              <vx-card-footer>
-                <button vxButton (click)="onOpen(document)">
-                  {{ t('open-document') }}
-                </button>
+        @if (store.documentsQuery.isError()) {
+          <vx-api-error-box [query]="store.documentsQuery" />
+        } @else if (isEmpty()) {
+          <vx-empty-state
+            [icon]="params.view() === 'trash' ? 'delete' : 'description'"
+            [text]="t(emptyText())"
+            [title]="t('empty.title')"
+          >
+            @if (params.hasFilters()) {
+              <div slot="actions">
                 <button
-                  vxButton
-                  [vxPopoverTriggerData]="{ document }"
-                  [vxPopoverTriggerFor]="documentPopover"
-                  (vxPopoverClosed)="image.set(null)"
-                  (vxPopoverOpened)="onPreview(document)"
+                  variant="outline"
+                  vx-button
+                  (click)="store.clearFilters()"
                 >
-                  {{ t('preview-document') }}
+                  <vx-icon>filter_list_off</vx-icon> {{ t('filter.clear') }}
                 </button>
-              </vx-card-footer>
-            </vx-card>
-          }
-        </div>
-      }
+              </div>
+            } @else if (params.view() !== 'trash') {
+              <div slot="actions">
+                <button vx-button (click)="actions.upload()">
+                  <vx-icon>upload_file</vx-icon> {{ t('actions.upload') }}
+                </button>
+              </div>
+            }
+          </vx-empty-state>
+        } @else if (params.display() === 'grid') {
+          <documents-grid />
+        } @else {
+          <documents-table />
+        }
+      </div>
 
       <vx-side-panel
         position="right"
-        [opened]="selectedDocument()"
+        [opened]="!!store.selectedDocument()"
         [width]="1024"
       >
         <ng-template vxHeadless>
-          <document-details
-            [document]="selectedDocument()!"
-            (closePanel)="deselectEntity()"
-          />
+          @if (store.selectedDocument(); as document) {
+            <document-details
+              [document]="document"
+              (closePanel)="store.close()"
+            />
+          }
         </ng-template>
       </vx-side-panel>
-
-      <ng-template #documentPopover let-document>
-        @if (image()) {
-          <div class="flex justify-center">
-            <img alt="Attachment" class="w-full" [src]="image()" />
-          </div>
-        }
-      </ng-template>
     </ng-container>
   `,
   providers: [DocumentsStore],
 })
 export class DocumentsManager {
-  private readonly documentsStore = inject(DocumentsStore);
-  private readonly sanitizer = inject(DomSanitizer);
-  private readonly dialogService = inject(Dialog);
-  private readonly toastService = inject(ToastService);
+  protected readonly store = inject(DocumentsStore);
+  protected readonly actions = inject(DocumentsActions);
+  protected readonly params = this.store.params;
 
-  protected readonly documentsQuery = this.documentsStore.documentsQuery;
-  protected readonly documentsError = this.documentsStore.error;
-  protected readonly totalCount = this.documentsStore.totalCount;
-  protected readonly pageIndex = this.documentsStore.pageIndex;
-  protected readonly pageSize = this.documentsStore.pageSize;
-  protected readonly image = signal<SafeUrl | null>(null);
-  protected readonly selectedDocument = this.documentsStore.selectedEntity;
+  /** The name of the shown folder; `null` shows the name of the view. */
+  protected readonly title = computed(() => {
+    const folder = this.params.folder();
+    if (!folder) {
+      return null;
+    }
+    return folder === UNFILED ? null : (this.store.folder()?.name ?? null);
+  });
 
-  protected uploadDocument() {
-    this.dialogService
-      .open<boolean>(UploadDocumentDialog)
-      .closed.pipe(truthy())
-      .subscribe(() => {
-        this.toastService.success({
-          message: 'documents.sec-manager.document-upload-success',
-        });
-        this.documentsStore.refresh();
-      });
-  }
+  protected readonly isEmpty = computed(
+    () => this.store.documentsQuery.isSuccess() && this.store.totalCount() === 0
+  );
 
-  protected onOpen(document: AttachmentDto): void {
-    this.documentsStore.selectEntity(document);
-  }
-
-  protected onPreview(document: AttachmentDto): void {
-    // this.documentsStore.previewDocument(document);
-    this.documentsStore.loadDocument(document).subscribe(image => {
-      const url = window.URL.createObjectURL(image);
-      this.image.set(this.sanitizer.bypassSecurityTrustUrl(url));
-    });
-  }
-
-  onPage($event: PageEvent) {
-    this.documentsStore.setPage($event);
-  }
-
-  deselectEntity() {
-    this.documentsStore.deselectEntity();
-  }
+  protected readonly emptyText = computed(() => {
+    if (this.params.hasFilters()) {
+      return 'empty.filtered';
+    }
+    if (this.params.folder()) {
+      return 'empty.folder';
+    }
+    return this.params.view() === 'trash' ? 'empty.trash' : 'empty.text';
+  });
 }
