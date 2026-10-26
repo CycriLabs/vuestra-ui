@@ -2,6 +2,7 @@ import { AccountDetails } from './account-details';
 import { AccountsOverview } from './accounts-overview';
 import { BudgetsDashboard } from './budgets-dashboard';
 import { DividendsDashboard } from './dividends-dashboard';
+import { EarningsDashboard } from './earnings-dashboard';
 import { FinancesDashboard } from './finances-dashboard';
 import { ReportsDashboard } from './reports-dashboard';
 import { TransactionsOverview } from './transactions-overview';
@@ -44,6 +45,11 @@ export const routes = [
     path: 'dividends',
     component: DividendsDashboard,
     title: 'finances.dividends',
+  },
+  {
+    path: 'earnings',
+    component: EarningsDashboard,
+    title: 'finances.earnings',
   },
   {
     path: 'watchlist',

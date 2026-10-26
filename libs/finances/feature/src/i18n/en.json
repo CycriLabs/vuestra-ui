@@ -7,6 +7,7 @@
   "budgets": "Budgets",
   "reports": "Reports",
   "dividends": "Dividends",
+  "earnings": "Earnings",
   "watchlist": "Watchlist",
   "settings": "Settings",
   "portfolio": "Portfolio",
@@ -906,6 +907,53 @@
       "pending": "pending",
       "n-a": "n/a",
       "none": "No earnings events"
+    },
+    "refresh": "Refresh",
+    "last-updated": "Earnings data updated {{date}}",
+    "never-updated": "Earnings data not synchronized yet",
+    "sync-action": "Synchronize",
+    "sync-statuses": {
+      "RUNNING": "Synchronizing",
+      "SUCCEEDED": "Synchronized",
+      "PARTIALLY_FAILED": "Partially synchronized",
+      "FAILED": "Synchronization failed"
+    },
+    "sync-result": "{{succeeded}} synchronized, {{skipped}} up to date, {{failed}} failed at {{time}}",
+    "view": "View",
+    "views": {
+      "list": "List",
+      "month": "Month"
+    },
+    "scope": "Securities",
+    "scopes": {
+      "ALL": "Watched and owned",
+      "WATCHED": "Watched",
+      "OWNED": "Owned"
+    },
+    "period": "Earnings",
+    "periods": {
+      "ALL": "Upcoming and historical",
+      "UPCOMING": "Upcoming",
+      "REPORTED": "Historical"
+    },
+    "default-range": "± 3 months",
+    "retry": "Retry",
+    "events-title": "Earnings",
+    "show-all": "Show all days",
+    "empty": {
+      "title": "No earnings yet",
+      "text": "There are no earnings of watched or owned securities in this period. Add securities to your watchlist or buy them in an investment account to follow their earnings.",
+      "action": "Open watchlist"
+    },
+    "without-data": {
+      "title": "Securities without earnings data",
+      "subtitle": "No earnings are known for these securities yet, e.g. for funds and ETFs or before the first synchronization"
+    },
+    "month": {
+      "previous": "Previous month",
+      "next": "Next month",
+      "today": "Today",
+      "more": "+{{count}} more"
     }
   }
 }
