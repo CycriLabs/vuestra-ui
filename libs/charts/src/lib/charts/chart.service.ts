@@ -111,10 +111,14 @@ export class ChartService {
     const y = this.isBar()
       ? stackedExtent(this.barValues(), this.categories())
       : extent(this.points().map(point => point.y));
+    const yDomain = includeZero(y ?? { min: 0, max: 1 });
     return {
       x: x ? padDegenerate(x, DEGENERATE_TIME_PADDING) : { min: 0, max: 1 },
       y: niceDomain(
-        padDegenerate(includeZero(y ?? { min: 0, max: 1 }), 1),
+        // bars of zero sit on the axis instead of in the middle of the chart
+        this.isBar() && yDomain.min === 0 && yDomain.max === 0
+          ? { min: 0, max: 1 }
+          : padDegenerate(yDomain, 1),
         this.yTickCount()
       ),
     };
