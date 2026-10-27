@@ -112,7 +112,9 @@ import { DemoComponents } from '../../../../components/demo-components';
             date
           </li>
           <li>Keyboard accessible with focus indicators</li>
-          <li>Uses native Material datepicker for date selection</li>
+          <li>
+            Opens the calendar of <code>vx-date-picker</code>, keyboard operable
+          </li>
         </ul>
       </api-docs>
     </demo-container>
