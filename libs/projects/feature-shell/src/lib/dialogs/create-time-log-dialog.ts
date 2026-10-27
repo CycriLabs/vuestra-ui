@@ -1,8 +1,7 @@
 import { Component, inject, signal, type Signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatTimepickerModule } from '@angular/material/timepicker';
 import { Button } from '@eam-js/components/button';
+import { DatePicker } from '@eam-js/components/date-picker';
 import {
   CollectionSelectComponent,
   DataLoader,
@@ -43,7 +42,7 @@ interface CreateTimeLogFormModel {
   imports: [
     FormField,
     FormRoot,
-    MatTimepickerModule,
+    DatePicker,
     TranslocoDirective,
     ApiErrorBox,
     Button,
@@ -93,25 +92,21 @@ interface CreateTimeLogFormModel {
         <vx-form-field>
           <label for="start-time" vx-label>{{ t('startTime') }}</label>
 
-          <input
+          <vx-date-picker
             id="start-time"
-            vxInput
+            mode="time"
             [formField]="form.startTime"
-            [matTimepicker]="startTimePicker"
           />
-          <mat-timepicker #startTimePicker />
         </vx-form-field>
 
         <vx-form-field>
           <label for="end-time" vx-label>{{ t('endTime') }}</label>
 
-          <input
+          <vx-date-picker
             id="end-time"
-            vxInput
+            mode="time"
             [formField]="form.endTime"
-            [matTimepicker]="endTimePicker"
           />
-          <mat-timepicker #endTimePicker />
         </vx-form-field>
       </div>
 
@@ -137,7 +132,6 @@ interface CreateTimeLogFormModel {
       </div>
     </form>
   `,
-  providers: [provideDateFnsAdapter()],
 })
 export class CreateTimeLogDialog {
   private readonly repository = inject(TimeLogsRepository);
