@@ -4,7 +4,6 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
-import { MAT_DATE_LOCALE } from '@angular/material/core';
 import {
   provideClientHydration,
   withEventReplay,
@@ -15,7 +14,6 @@ import { provideToast } from '@eam-js/components/toast';
 import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
 import { provideLogging } from '@eam-js/core/logging';
-import { enUS } from '@eam-js/core/time';
 import { appRoutes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -42,6 +40,5 @@ export const appConfig: ApplicationConfig = {
         scrollPositionRestoration: 'enabled',
       })
     ),
-    { provide: MAT_DATE_LOCALE, useValue: enUS },
   ],
 };
