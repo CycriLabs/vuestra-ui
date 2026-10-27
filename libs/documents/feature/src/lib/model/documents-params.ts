@@ -65,6 +65,12 @@ const RECENT_SORT: DocumentsSort = { field: 'updated', direction: 'desc' };
 /** Value of the folder parameter for documents without folder. */
 export const UNFILED = 'unfiled';
 
+/** Value of the type parameter for documents without type. */
+export const UNCLASSIFIED = 'unclassified';
+
+/** A document type or {@link UNCLASSIFIED}. */
+export type DocumentTypeFilter = DocumentType | typeof UNCLASSIFIED;
+
 export const DEFAULT_PAGE_SIZE = 25;
 
 /** Query parameters of the documents area. */
@@ -89,7 +95,8 @@ export interface DocumentsCriteria {
   folder: string | null;
   tag: string | null;
   search: string | null;
-  type: DocumentType | null;
+  /** Document type, {@link UNCLASSIFIED} or `null` for all types. */
+  type: DocumentTypeFilter | null;
   kind: FileKind | null;
   sort: DocumentsSort;
   page: number;
@@ -102,6 +109,7 @@ export function documentsFilter(
 ): DocumentsFilterParamDto {
   const sort = criteria.view === 'recent' ? RECENT_SORT : criteria.sort;
   const folder = criteria.folder;
+  const type = criteria.type;
   return {
     $top: criteria.pageSize,
     $skip: (criteria.page - 1) * criteria.pageSize,
@@ -111,7 +119,8 @@ export function documentsFilter(
     unfiled: folder === UNFILED ? true : undefined,
     tag: criteria.tag ?? undefined,
     search: criteria.search ?? undefined,
-    documentType: criteria.type ?? undefined,
+    documentType: type && type !== UNCLASSIFIED ? type : undefined,
+    unclassified: type === UNCLASSIFIED ? true : undefined,
     fileType: criteria.kind ? FILE_KINDS[criteria.kind] : undefined,
   };
 }
@@ -147,9 +156,10 @@ export function documentsParams() {
   const folder = linkedQueryParam<string | null>(DOCUMENTS_PARAMS.folder);
   const tag = linkedQueryParam<string | null>(DOCUMENTS_PARAMS.tag);
   const search = linkedQueryParam<string | null>(DOCUMENTS_PARAMS.search);
-  const type = linkedQueryParam<DocumentType | null>(DOCUMENTS_PARAMS.type, {
-    parse: oneOf(DOCUMENT_TYPES),
-  });
+  const type = linkedQueryParam<DocumentTypeFilter | null>(
+    DOCUMENTS_PARAMS.type,
+    { parse: oneOf<DocumentTypeFilter>([...DOCUMENT_TYPES, UNCLASSIFIED]) }
+  );
   const kind = linkedQueryParam<FileKind | null>(DOCUMENTS_PARAMS.kind, {
     parse: oneOf(Object.keys(FILE_KINDS) as FileKind[]),
   });
@@ -220,7 +230,7 @@ export function documentsParams() {
     criteria,
     hasFilters,
     setSearch: (value: string | null) => setFilter(search, value),
-    setType: (value: DocumentType | null) => setFilter(type, value),
+    setType: (value: DocumentTypeFilter | null) => setFilter(type, value),
     setKind: (value: FileKind | null) => setFilter(kind, value),
     setTag: (value: string | null) => setFilter(tag, value),
     setSort: (value: DocumentsSort | null) =>

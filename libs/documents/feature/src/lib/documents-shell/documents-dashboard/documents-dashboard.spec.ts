@@ -76,6 +76,15 @@ describe('DocumentsDashboard', () => {
     expect(element.textContent).toContain('types.INVOICE');
   });
 
+  it('links the documents without type', async () => {
+    const element = await setup(5);
+
+    const link = [...element.querySelectorAll('a')].find(a =>
+      a.textContent?.includes('overview.unclassified')
+    );
+    expect(link?.getAttribute('href')).toContain('type=unclassified');
+  });
+
   it('offers an upload when there are no documents', async () => {
     const element = await setup(0);
 

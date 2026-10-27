@@ -6,13 +6,18 @@ import { Input } from '@eam-js/components/input';
 import { Select } from '@eam-js/components/select';
 import { Tag } from '@eam-js/components/tag';
 import { Tooltip } from '@eam-js/components/tooltip';
-import { translateObjectSignal, TranslocoDirective } from '@eam-js/core/i18n';
+import {
+  translateObjectSignal,
+  translateSignal,
+  TranslocoDirective,
+} from '@eam-js/core/i18n';
 import { DOCUMENT_TYPES, DocumentType } from '@eam-js/documents/api';
 import { FILE_KINDS, FileKind } from '../../model/document-meta';
 import {
   DocumentsDisplay,
   DocumentsSort,
   parseSort,
+  UNCLASSIFIED,
 } from '../../model/documents-params';
 import { DocumentsStore } from './documents.store';
 
@@ -159,15 +164,17 @@ export class DocumentsFilterBar {
   ];
 
   private readonly typeLabels = translateObjectSignal('types');
+  private readonly unclassified = translateSignal('filter.unclassified');
   private readonly kindLabels = translateObjectSignal('kinds');
   private readonly sortLabels = translateObjectSignal('filter.sorts');
 
-  protected readonly typeOptions = computed(() =>
-    DOCUMENT_TYPES.map((type: DocumentType) => ({
-      value: type,
+  protected readonly typeOptions = computed(() => [
+    ...DOCUMENT_TYPES.map((type: DocumentType) => ({
+      value: type as string,
       label: this.typeLabels()[type] ?? type,
-    }))
-  );
+    })),
+    { value: UNCLASSIFIED, label: this.unclassified() },
+  ]);
   protected readonly kindOptions = computed(() =>
     (Object.keys(FILE_KINDS) as FileKind[]).map(kind => ({
       value: kind,

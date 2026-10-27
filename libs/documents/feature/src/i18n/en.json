@@ -78,6 +78,7 @@
     "search-placeholder": "Name, description or tag",
     "type": "Type",
     "all-types": "All types",
+    "unclassified": "Without type",
     "kind": "File",
     "all-kinds": "All files",
     "sort": "Sort by",
