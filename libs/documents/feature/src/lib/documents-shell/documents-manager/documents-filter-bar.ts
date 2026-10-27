@@ -4,6 +4,7 @@ import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { Select } from '@eam-js/components/select';
+import { SelectButtonImports } from '@eam-js/components/select-button';
 import { Tag } from '@eam-js/components/tag';
 import { Tooltip } from '@eam-js/components/tooltip';
 import {
@@ -45,6 +46,7 @@ const SORTS: { key: string; value: string }[] = [
     Icon,
     Input,
     Select,
+    SelectButtonImports,
     Tag,
     Tooltip,
   ],
@@ -132,25 +134,21 @@ const SORTS: { key: string; value: string }[] = [
         </button>
       }
 
-      <div
-        class="mb-0.5 ml-auto flex gap-1"
-        role="group"
+      <vx-select-button
+        class="ml-auto"
         [attr.aria-label]="t('display')"
+        [value]="params.display()"
+        (valueChange)="$event && params.setDisplay($event)"
       >
         @for (option of displays; track option.value) {
-          <button
-            size="icon"
-            vx-button
+          <vx-select-button-option
             [attr.aria-label]="t(option.value)"
-            [attr.aria-pressed]="params.display() === option.value"
-            [variant]="params.display() === option.value ? 'secondary' : 'none'"
+            [icon]="option.icon"
+            [value]="option.value"
             [vxTooltip]="t(option.value)"
-            (click)="params.setDisplay(option.value)"
-          >
-            <vx-icon>{{ option.icon }}</vx-icon>
-          </button>
+          />
         }
-      </div>
+      </vx-select-button>
     </div>
   `,
 })
