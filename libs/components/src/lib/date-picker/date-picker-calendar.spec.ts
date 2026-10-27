@@ -104,6 +104,21 @@ describe('DatePickerCalendar', () => {
     expect(cell('2026-10-20').getAttribute('aria-selected')).toBe('true');
   });
 
+  it('should mirror the left and right arrows right to left', async () => {
+    document.documentElement.setAttribute('dir', 'rtl');
+    try {
+      const { active, keydown } = await create();
+
+      await keydown('ArrowLeft');
+      expect(active().dataset['date']).toBe('2026-10-16');
+      await keydown('ArrowRight');
+      await keydown('ArrowRight');
+      expect(active().dataset['date']).toBe('2026-10-14');
+    } finally {
+      document.documentElement.removeAttribute('dir');
+    }
+  });
+
   it('should move the focus with the keyboard and pick with Enter', async () => {
     const { host, active, keydown, query } = await create();
 

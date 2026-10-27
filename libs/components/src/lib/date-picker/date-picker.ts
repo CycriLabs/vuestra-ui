@@ -22,12 +22,14 @@ import { FormFieldControl } from '../form-field/form-field-control';
 import { Icon } from '../icon';
 import { inputVariants } from '../input/input';
 import {
+  dayPeriods,
   DatePickerMode,
   formatDate,
   formatPattern,
   modeHasDate,
   modeHasTime,
   parseDate,
+  usesTwelveHours,
 } from './date-format';
 import { DatePickerCalendar } from './date-picker-calendar';
 import {
@@ -36,6 +38,7 @@ import {
   DATE_PICKER_POSITIONS,
   datePickerFieldVariants,
   DatePickerFieldVariants,
+  provideHostDirectionality,
 } from './date-picker-field';
 import { CalendarView, DateFilter } from './date-utils';
 
@@ -70,7 +73,10 @@ function toOptionalDate(date: unknown): Date | undefined {
     TranslocoPipe,
   ],
   templateUrl: './date-picker.html',
-  providers: [{ provide: FormFieldControl, useExisting: DatePicker }],
+  providers: [
+    { provide: FormFieldControl, useExisting: DatePicker },
+    provideHostDirectionality(),
+  ],
   host: {
     class: 'block',
     '[attr.id]': 'null',
@@ -174,7 +180,21 @@ export class DatePicker
     this.hasDate() ? 'datePicker.openCalendar' : 'datePicker.openTime'
   );
 
-  protected readonly hours = computed(() => this.value()?.getHours() ?? null);
+  /** Whether the hours go from 1 to 12 with AM and PM, as in `en-US`. */
+  protected readonly twelveHours = computed(() =>
+    usesTwelveHours(this.resolvedLocale())
+  );
+  protected readonly periods = computed(() =>
+    dayPeriods(this.resolvedLocale())
+  );
+  protected readonly pm = computed(() => (this.value()?.getHours() ?? 0) >= 12);
+  protected readonly hours = computed(() => {
+    const hours = this.value()?.getHours();
+    if (hours === undefined) {
+      return null;
+    }
+    return this.twelveHours() ? hours % 12 || 12 : hours;
+  });
   protected readonly minutes = computed(
     () => this.value()?.getMinutes() ?? null
   );
@@ -266,21 +286,43 @@ export class DatePicker
   }
 
   protected onTimeInput(part: 'hours' | 'minutes', event: Event) {
-    const input = event.target as HTMLInputElement;
-    const number = input.valueAsNumber;
-    const limit = part === 'hours' ? 23 : 59;
-    if (!Number.isInteger(number) || number < 0 || number > limit) {
+    const number = (event.target as HTMLInputElement).valueAsNumber;
+    const twelveHours = part === 'hours' && this.twelveHours();
+    const [first, last] = twelveHours
+      ? [1, 12]
+      : [0, part === 'hours' ? 23 : 59];
+    if (!Number.isInteger(number) || number < first || number > last) {
       return;
     }
-    const next = new Date(this.value() ?? this.startAt() ?? new Date());
-    if (!this.value()) {
+    this.updateTime(date => {
+      if (part === 'minutes') {
+        date.setMinutes(number);
+      } else {
+        // 12 AM is midnight and 12 PM noon
+        date.setHours(
+          twelveHours ? (number % 12) + (this.pm() ? 12 : 0) : number
+        );
+      }
+    });
+  }
+
+  protected setPm(pm: boolean) {
+    this.updateTime(date => {
+      const hours = date.getHours();
+      if (pm !== hours >= 12) {
+        date.setHours(hours + (pm ? 12 : -12));
+      }
+    });
+  }
+
+  /** Changes the time of the value, or of the start day at midnight. */
+  private updateTime(change: (date: Date) => void) {
+    const current = this.value();
+    const next = new Date(current ?? this.startAt() ?? new Date());
+    if (!current) {
       next.setHours(0, 0, 0, 0);
     }
-    if (part === 'hours') {
-      next.setHours(number);
-    } else {
-      next.setMinutes(number);
-    }
+    change(next);
     next.setSeconds(0, 0);
     this.value.set(next);
   }

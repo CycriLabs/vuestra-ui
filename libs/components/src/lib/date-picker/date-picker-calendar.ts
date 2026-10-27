@@ -18,8 +18,10 @@ import { TranslocoLocaleService } from '@eam-js/core/l10n';
 import { Button } from '../button';
 import { calendarWeeks, firstDayOfWeek } from '../calendar/utils';
 import { Icon } from '../icon';
+import { textDirection } from './date-picker-field';
 import {
   CalendarCell,
+  calendarFormats,
   cellKey,
   CellContext,
   createCell,
@@ -31,6 +33,7 @@ import {
   rowEdge,
   step,
   viewDates,
+  weekdayNames,
 } from './date-picker-calendar-cells';
 import {
   CalendarView,
@@ -156,18 +159,12 @@ export class DatePickerCalendar {
     periodLabel(this.view(), this.activeDate(), this.resolvedLocale())
   );
 
-  protected readonly weekdays = computed(() => {
-    const short = new Intl.DateTimeFormat(this.resolvedLocale(), {
-      weekday: 'short',
-    });
-    const long = new Intl.DateTimeFormat(this.resolvedLocale(), {
-      weekday: 'long',
-    });
-    return calendarWeeks(this.activeDate(), this.firstDay())[0].map(day => ({
-      short: short.format(day),
-      long: long.format(day),
-    }));
-  });
+  protected readonly weekdays = computed(() =>
+    weekdayNames(
+      calendarWeeks(this.activeDate(), this.firstDay())[0],
+      this.resolvedLocale()
+    )
+  );
 
   protected readonly activeKey = computed(() =>
     cellKey(this.activeDate(), this.view())
@@ -195,18 +192,9 @@ export class DatePickerCalendar {
     );
   });
 
-  private readonly formats = computed(() => {
-    const locale = this.resolvedLocale();
-    return {
-      day: new Intl.DateTimeFormat(locale, { dateStyle: 'full' }),
-      month: new Intl.DateTimeFormat(locale, {
-        month: 'long',
-        year: 'numeric',
-      }),
-      monthShort: new Intl.DateTimeFormat(locale, { month: 'short' }),
-      year: new Intl.DateTimeFormat(locale, { year: 'numeric' }),
-    };
-  });
+  private readonly formats = computed(() =>
+    calendarFormats(this.resolvedLocale())
+  );
 
   /** The range including the preview of its end while picking it. */
   private readonly shownRange = computed<DateRange | null>(() => {
@@ -304,11 +292,16 @@ export class DatePickerCalendar {
     let next: Date;
     switch (event.key) {
       case 'ArrowLeft':
-        next = step(view, active, -1);
+      case 'ArrowRight': {
+        // the arrows follow the visual order, which is mirrored right to left
+        const forward = event.key === 'ArrowRight' ? 1 : -1;
+        next = step(
+          view,
+          active,
+          textDirection(event.target as Element) === 'rtl' ? -forward : forward
+        );
         break;
-      case 'ArrowRight':
-        next = step(view, active, 1);
-        break;
+      }
       case 'ArrowUp':
         next = step(view, active, view === 'day' ? -7 : -PERIOD_COLUMNS);
         break;

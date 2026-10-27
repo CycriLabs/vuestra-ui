@@ -16,6 +16,7 @@ import { DatePickerCalendar } from '../date-picker/date-picker-calendar';
 import {
   DATE_PICKER_POPUP_CLASS,
   DATE_PICKER_POSITIONS,
+  provideHostDirectionality,
 } from '../date-picker/date-picker-field';
 import { DateTimeDisplayComponent } from '../date-time-display';
 
@@ -81,6 +82,7 @@ let nextId = 0;
       </div>
     </ng-template>
   `,
+  providers: [provideHostDirectionality()],
   host: { class: 'block' },
 })
 export class InteractiveDatepicker {

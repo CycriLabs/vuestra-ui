@@ -1,4 +1,14 @@
+import { Direction, Directionality } from '@angular/cdk/bidi';
 import { ConnectedPosition } from '@angular/cdk/overlay';
+import {
+  ElementRef,
+  EventEmitter,
+  inject,
+  Injectable,
+  OnDestroy,
+  Provider,
+  signal,
+} from '@angular/core';
 import { CONTROL_HEIGHTS, cva, VariantProps } from '../core';
 
 /** The box around the text fields and the toggle, styled like `vx-input`. */
@@ -47,3 +57,37 @@ export const DATE_PICKER_POSITIONS: ConnectedPosition[] = [
     offsetY: -4,
   },
 ];
+
+/**
+ * The direction of the element from the closest `dir` attribute. Read when
+ * needed, since the app switches it at runtime on the root element.
+ */
+export function textDirection(element: Element): Direction {
+  return element.closest('[dir]')?.getAttribute('dir') === 'rtl'
+    ? 'rtl'
+    : 'ltr';
+}
+
+/**
+ * The direction of the host element for the popup, which the overlay otherwise
+ * takes from the direction of the document when the app started.
+ */
+@Injectable()
+class HostDirectionality implements Directionality, OnDestroy {
+  private readonly element: Element = inject(ElementRef).nativeElement;
+  readonly change = new EventEmitter<Direction>();
+  readonly valueSignal = signal<Direction>(textDirection(this.element));
+
+  get value(): Direction {
+    return textDirection(this.element);
+  }
+
+  ngOnDestroy() {
+    this.change.complete();
+  }
+}
+
+/** Opens the popup of the component in the direction of its host element. */
+export function provideHostDirectionality(): Provider {
+  return { provide: Directionality, useClass: HostDirectionality };
+}

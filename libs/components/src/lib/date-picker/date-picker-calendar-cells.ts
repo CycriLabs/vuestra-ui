@@ -15,6 +15,7 @@ import {
   YEARS_PER_PAGE,
   yearPageStart,
 } from './date-utils';
+import { GREGORIAN_LATIN } from './date-format';
 
 /** A day, month or year of the grid of the calendar. */
 export interface CalendarCell {
@@ -179,12 +180,7 @@ export interface CellContext {
   min: Date | null;
   max: Date | null;
   dateFilter: DateFilter | null;
-  formats: {
-    day: Intl.DateTimeFormat;
-    month: Intl.DateTimeFormat;
-    monthShort: Intl.DateTimeFormat;
-    year: Intl.DateTimeFormat;
-  };
+  formats: CalendarFormats;
 }
 
 export function createCell(date: Date, context: CellContext): CalendarCell {
@@ -265,14 +261,47 @@ export function periodLabel(
   switch (view) {
     case 'day':
       return new Intl.DateTimeFormat(locale, {
+        ...GREGORIAN_LATIN,
         month: 'long',
         year: 'numeric',
       }).format(date);
     case 'month':
-      return new Intl.DateTimeFormat(locale, { year: 'numeric' }).format(date);
+      return new Intl.DateTimeFormat(locale, {
+        ...GREGORIAN_LATIN,
+        year: 'numeric',
+      }).format(date);
     case 'year': {
       const first = yearPageStart(date.getFullYear());
       return `${first} – ${first + YEARS_PER_PAGE - 1}`;
     }
   }
+}
+
+export type CalendarFormats = ReturnType<typeof calendarFormats>;
+
+/** The formats of the labels of the cells in the locale. */
+export function calendarFormats(locale: string) {
+  const format = (options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(locale, { ...GREGORIAN_LATIN, ...options });
+  return {
+    day: format({ dateStyle: 'full' }),
+    month: format({ month: 'long', year: 'numeric' }),
+    monthShort: format({ month: 'short' }),
+    year: format({ year: 'numeric' }),
+  };
+}
+
+/** The short and long names of the days of a week in the locale. */
+export function weekdayNames(
+  week: Date[],
+  locale: string
+): { short: string; long: string }[] {
+  const format = (weekday: 'short' | 'long') =>
+    new Intl.DateTimeFormat(locale, { ...GREGORIAN_LATIN, weekday });
+  const short = format('short');
+  const long = format('long');
+  return week.map(day => ({
+    short: short.format(day),
+    long: long.format(day),
+  }));
 }

@@ -18,6 +18,16 @@ const FORMAT_OPTIONS: Record<DatePickerMode, Intl.DateTimeFormatOptions> = {
   year: { year: 'numeric' },
 };
 
+/**
+ * The values are Gregorian dates, so the text and the names use the Gregorian
+ * calendar and the digits 0-9 in all locales, e.g. 2026 instead of the
+ * Buddhist 2569 in `th-TH` or `٢٠٢٦` in `ar-EG`.
+ */
+export const GREGORIAN_LATIN: Intl.DateTimeFormatOptions = {
+  calendar: 'gregory',
+  numberingSystem: 'latn',
+};
+
 const PARTS: DatePart[] = ['day', 'month', 'year', 'hour', 'minute'];
 
 /** 22 November 2026, 15:30: every part differs, and the hour is past noon. */
@@ -32,7 +42,10 @@ export function modeHasTime(mode: DatePickerMode): boolean {
 }
 
 function formatter(mode: DatePickerMode, locale: string) {
-  return new Intl.DateTimeFormat(locale, FORMAT_OPTIONS[mode]);
+  return new Intl.DateTimeFormat(locale, {
+    ...FORMAT_OPTIONS[mode],
+    ...GREGORIAN_LATIN,
+  });
 }
 
 /** The date as typed in the locale, e.g. `27.10.2026` or `10/27/2026`. */
@@ -77,7 +90,7 @@ export function parseDate(
   locale: string,
   reference: Date | null = null
 ): Date | null | undefined {
-  const trimmed = text.trim();
+  const trimmed = toLatinDigits(text).trim();
   if (!trimmed) {
     return null;
   }
@@ -161,19 +174,48 @@ export function parseDate(
   return date;
 }
 
+/** Whether the locale shows the hours from 1 to 12 with a day period. */
+export function usesTwelveHours(locale: string): boolean {
+  const { hourCycle } = new Intl.DateTimeFormat(locale, {
+    hour: 'numeric',
+  }).resolvedOptions();
+  return hourCycle === 'h11' || hourCycle === 'h12';
+}
+
+/** The names of the morning and the afternoon in the locale, e.g. AM and PM. */
+export function dayPeriods(locale: string): { am: string; pm: string } {
+  const period = (hour: number) =>
+    new Intl.DateTimeFormat(locale, { hour: 'numeric', hour12: true })
+      .formatToParts(new Date(2026, 0, 1, hour))
+      .find(part => part.type === 'dayPeriod')?.value ?? '';
+  return { am: period(3) || 'AM', pm: period(15) || 'PM' };
+}
+
+/**
+ * Replaces the decimal digits of other scripts, e.g. Arabic-Indic `٠٧` or
+ * Devanagari `०७`, by 0-9, so that native input is parsed as well.
+ */
+export function toLatinDigits(text: string): string {
+  return text.replace(/\p{Nd}/gu, digit => {
+    const code = digit.codePointAt(0) ?? 0;
+    // decimal digits are encoded in runs from 0 to 9 in every script
+    let zero = code;
+    while (code - zero < 9 && /\p{Nd}/u.test(String.fromCodePoint(zero - 1))) {
+      zero--;
+    }
+    return String(code - zero);
+  });
+}
+
 /**
  * Whether the text names the afternoon (`true`), the morning (`false`) or
  * neither (`null`), in the day periods of the locale or as `am`/`pm`.
  */
 function isPm(text: string, locale: string): boolean | null {
   const lower = text.toLocaleLowerCase(locale);
-  const period = (hour: number) =>
-    new Intl.DateTimeFormat(locale, { hour: 'numeric', hour12: true })
-      .formatToParts(new Date(2026, 0, 1, hour))
-      .find(part => part.type === 'dayPeriod')
-      ?.value.toLocaleLowerCase(locale);
-  const pm = period(15);
-  const am = period(3);
+  const periods = dayPeriods(locale);
+  const pm = periods.pm.toLocaleLowerCase(locale);
+  const am = periods.am.toLocaleLowerCase(locale);
   if ((pm && lower.includes(pm)) || /\bp\.?\s?m?\.?\s*$/.test(lower)) {
     return true;
   }

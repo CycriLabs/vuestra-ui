@@ -86,7 +86,8 @@
     "minutes": "Minutes",
     "done": "Done",
     "start": "Start date",
-    "end": "End date"
+    "end": "End date",
+    "dayPeriod": "AM/PM"
   },
   "ink": {
     "select": "Select & type",

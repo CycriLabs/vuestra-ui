@@ -25,7 +25,7 @@
     [disabled]="!canMove(-1)"
     (click)="move(-1)"
   >
-    <vx-icon>chevron_left</vx-icon>
+    <vx-icon class="rtl:rotate-180">chevron_left</vx-icon>
   </button>
   <button
     data-test="next"
@@ -36,7 +36,7 @@
     [disabled]="!canMove(1)"
     (click)="move(1)"
   >
-    <vx-icon>chevron_right</vx-icon>
+    <vx-icon class="rtl:rotate-180">chevron_right</vx-icon>
   </button>
 </div>
 
