@@ -32,6 +32,11 @@
       "message": "The milestone '{{milestone.version}}' was created successfully.",
       "errorTitle": "Milestone Not Created"
     },
+    "milestoneUpdated": {
+      "title": "Milestone Updated",
+      "message": "The milestone '{{milestone.version}}' was updated successfully.",
+      "errorTitle": "Milestone Not Updated"
+    },
     "issueMoved": {
       "errorTitle": "Issue Not Moved"
     },
@@ -80,8 +85,9 @@
     "create": "Create",
     "createMoreIssues": "Create more issues"
   },
-  "createMilestoneDialog": {
-    "dialogTitle": "Create New Milestone",
+  "milestoneDialog": {
+    "createTitle": "Create New Milestone",
+    "editTitle": "Edit Milestone",
     "project": "Project",
     "version": "Enter the milestone title",
     "versionHint": "Please enter a valid milestone title.",
@@ -89,7 +95,8 @@
     "dueDate": "Due Date",
     "description": "Describe the milestone...",
     "cancel": "Cancel",
-    "create": "Create"
+    "create": "Create",
+    "save": "Save"
   },
   "createTimeLogDialog": {
     "dialogTitle": "Create Time Log",
@@ -258,7 +265,9 @@
   "secViewMilestones": {
     "addMilestone": "Add Milestone",
     "noMilestones": "No Milestones",
-    "noMilestonesDescription": "There are currently no milestones for this project."
+    "noMilestonesDescription": "There are currently no milestones for this project.",
+    "editMilestone": "Edit",
+    "actions": "Milestone actions"
   },
   "secIssuesOverview": {
     "issues": "Issue Overview",

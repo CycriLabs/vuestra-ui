@@ -1,4 +1,4 @@
-import { Component, inject, Signal, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import {
   disabled,
   form,
@@ -24,15 +24,31 @@ import { Select } from '@eam-js/components/select';
 import { VpTextEditor } from '@eam-js/pro/text-editor';
 import { injectMutation } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { ProjectDto } from '@eam-js/projects/api';
+import { MilestoneDto, ProjectDto } from '@eam-js/projects/api';
 import { ProjectsRepository } from '@eam-js/projects/data-access';
 
-export interface CreateMilestoneDialogData {
+export interface MilestoneDialogData {
   project: ProjectDto;
+  /** Milestone to edit; without one, a new milestone is created. */
+  milestone?: MilestoneDto | null;
 }
 
+/** The date of a date input (UTC midnight) as `yyyy-MM-dd`. */
+function toLocalDate(date: Date | null): string | null {
+  return date ? date.toISOString().slice(0, 10) : null;
+}
+
+/** A `yyyy-MM-dd` date as the UTC midnight a date input expects. */
+function fromLocalDate(date: string | null | undefined): Date | null {
+  return date ? new Date(date) : null;
+}
+
+/**
+ * Creates a milestone of the project, or edits the given one. Closes with
+ * `true` once saved.
+ */
 @Component({
-  selector: 'create-milestone-dialog',
+  selector: 'milestone-dialog',
   imports: [
     FormField,
     FormRoot,
@@ -49,15 +65,17 @@ export interface CreateMilestoneDialogData {
   ],
   template: `
     <form
-      *transloco="let t; prefix: 'projects.createMilestoneDialog'"
+      *transloco="let t; prefix: 'projects.milestoneDialog'"
       vxDialogForm
       [formRoot]="form"
     >
-      <div icon="flag" vx-dialog-title>{{ t('dialogTitle') }}</div>
+      <div icon="flag" vx-dialog-title>
+        {{ t(data.milestone ? 'editTitle' : 'createTitle') }}
+      </div>
 
       <div class="flex flex-col gap-2" vx-dialog-content>
-        @if (error(); as error) {
-          <vx-api-error-box [mutation]="mutation" />
+        @if (error()) {
+          <vx-api-error-box [apiError]="error()" />
         }
 
         <vx-form-field>
@@ -113,24 +131,24 @@ export interface CreateMilestoneDialogData {
           [disabled]="loading()"
           [loading]="loading()"
         >
-          <vx-icon>add</vx-icon>
-          {{ t('create') }}
+          <vx-icon>{{ data.milestone ? 'save' : 'add' }}</vx-icon>
+          {{ t(data.milestone ? 'save' : 'create') }}
         </button>
       </div>
     </form>
   `,
 })
-export class CreateMilestoneDialog {
+export class MilestoneDialog {
   private readonly store = inject(ProjectsRepository);
   private readonly dialogRef = inject(DialogRef);
-  private readonly data = inject<CreateMilestoneDialogData>(DIALOG_DATA);
+  protected readonly data = inject<MilestoneDialogData>(DIALOG_DATA);
 
   protected readonly model = signal({
-    project: null as ProjectDto | null,
-    version: '',
-    startDate: null as Date | null,
-    dueDate: null as Date | null,
-    description: '',
+    project: this.data.project as ProjectDto | null,
+    version: this.data.milestone?.version ?? '',
+    startDate: fromLocalDate(this.data.milestone?.startDate),
+    dueDate: fromLocalDate(this.data.milestone?.dueDate),
+    description: this.data.milestone?.description ?? '',
   });
 
   protected readonly form = form(
@@ -143,48 +161,64 @@ export class CreateMilestoneDialog {
     {
       submission: {
         action: async f => {
-          const formValue = f().value();
-          if (!this.data.project) {
-            return;
-          }
+          const { version, description, startDate, dueDate } = f().value();
+          const project = this.data.project;
+          const milestone = this.data.milestone;
+          const onSuccess = () => this.dialogRef.close(true);
 
-          this.mutation.mutate(
-            {
-              project: this.data.project,
-              request: {
-                ...formValue,
-                startDate: formValue.startDate
-                  ? formValue.startDate.toISOString()
-                  : null,
-                dueDate: formValue.dueDate
-                  ? formValue.dueDate.toISOString()
-                  : null,
+          if (milestone) {
+            this.updateMutation.mutate(
+              {
+                project,
+                milestone,
+                request: {
+                  version,
+                  description,
+                  // the backend keeps dates that are not sent
+                  ...(startDate ? { startDate: toLocalDate(startDate) } : {}),
+                  ...(dueDate ? { dueDate: toLocalDate(dueDate) } : {}),
+                  // the backend resets a missing flag
+                  closed: milestone.closed,
+                },
               },
-            },
-            {
-              onSuccess: () => this.dialogRef.close(true),
-            }
-          );
+              { onSuccess }
+            );
+          } else {
+            this.createMutation.mutate(
+              {
+                project,
+                request: {
+                  version,
+                  description,
+                  startDate: toLocalDate(startDate),
+                  dueDate: toLocalDate(dueDate),
+                },
+              },
+              { onSuccess }
+            );
+          }
         },
         onInvalid: focusFirstInvalidField,
       },
     }
   );
 
-  protected readonly mutation = injectMutation(() =>
+  private readonly createMutation = injectMutation(() =>
     this.store.createMilestone()
   );
-  protected readonly error = this.mutation.error;
-  protected readonly loading: Signal<boolean> = this.mutation.isPending;
-
-  constructor() {
-    if (this.data?.project) {
-      this.model.set({
-        ...this.model(),
-        project: this.data.project,
-      });
-    }
-  }
+  private readonly updateMutation = injectMutation(() =>
+    this.store.updateMilestone()
+  );
+  protected readonly error = computed(() =>
+    this.data.milestone
+      ? this.updateMutation.error()
+      : this.createMutation.error()
+  );
+  protected readonly loading = computed(() =>
+    this.data.milestone
+      ? this.updateMutation.isPending()
+      : this.createMutation.isPending()
+  );
 
   onCancel() {
     this.dialogRef.close(false);

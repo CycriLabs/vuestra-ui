@@ -32,6 +32,11 @@
       "message": "Der Meilenstein '{{milestone.version}}' wurde erfolgreich erstellt.",
       "errorTitle": "Meilenstein nicht erstellt"
     },
+    "milestoneUpdated": {
+      "title": "Meilenstein aktualisiert",
+      "message": "Der Meilenstein '{{milestone.version}}' wurde erfolgreich aktualisiert.",
+      "errorTitle": "Meilenstein nicht aktualisiert"
+    },
     "issueMoved": {
       "errorTitle": "Aufgabe nicht verschoben"
     },
@@ -80,8 +85,9 @@
     "create": "Erstellen",
     "createMoreIssues": "Weitere Aufgaben erstellen"
   },
-  "createMilestoneDialog": {
-    "dialogTitle": "Neuen Meilenstein erstellen",
+  "milestoneDialog": {
+    "createTitle": "Neuen Meilenstein erstellen",
+    "editTitle": "Meilenstein bearbeiten",
     "project": "Projekt",
     "version": "Meilenstein Titel",
     "versionHint": "Geben Sie den Meilensteintitel ein",
@@ -89,7 +95,8 @@
     "dueDate": "Fälligkeitsdatum",
     "description": "Beschreiben Sie den Meilenstein...",
     "cancel": "Abbrechen",
-    "create": "Erstellen"
+    "create": "Erstellen",
+    "save": "Speichern"
   },
   "createTimeLogDialog": {
     "dialogTitle": "Zeitprotokoll erstellen",
@@ -258,7 +265,9 @@
   "secViewMilestones": {
     "addMilestone": "Meilenstein hinzufügen",
     "noMilestones": "Keine Meilensteine",
-    "noMilestonesDescription": "Derzeit gibt es keine Meilensteine für dieses Projekt."
+    "noMilestonesDescription": "Derzeit gibt es keine Meilensteine für dieses Projekt.",
+    "editMilestone": "Bearbeiten",
+    "actions": "Meilenstein-Aktionen"
   },
   "secIssuesOverview": {
     "issues": "Aufgabenübersicht",

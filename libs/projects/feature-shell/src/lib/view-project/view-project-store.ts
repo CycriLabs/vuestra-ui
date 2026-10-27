@@ -3,12 +3,19 @@ import { Router } from '@angular/router';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import { injectMutation, injectQuery } from '@eam-js/core/http';
-import { CreateWorkflowDto, ProjectDto } from '@eam-js/projects/api';
+import {
+  CreateWorkflowDto,
+  MilestoneDto,
+  ProjectDto,
+} from '@eam-js/projects/api';
 import { ProjectsRepository } from '@eam-js/projects/data-access';
 import { injectParams } from '@eam-js/utilities/inject';
 import { truthy } from '@eam-js/utilities/rxjs';
 import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
-import { CreateMilestoneDialog } from '../dialogs/create-milestone-dialog';
+import {
+  MilestoneDialog,
+  MilestoneDialogData,
+} from '../dialogs/milestone-dialog';
 import { PATH_PARAM_PROJECT_SLUG } from '../routes';
 
 export class ViewProjectStore {
@@ -89,15 +96,16 @@ export class ViewProjectStore {
       .subscribe(() => this.issuesQuery.refetch());
   }
 
-  openCreateMilestoneDialog(project: ProjectDto) {
+  /** Opens the dialog to create a milestone, or to edit the given one. */
+  openMilestoneDialog(project: ProjectDto, milestone?: MilestoneDto) {
     if (this.dialogService.openDialogs.length > 0) {
       return;
     }
 
     this.dialogService
-      .open(CreateMilestoneDialog, {
+      .open<boolean, MilestoneDialogData>(MilestoneDialog, {
         injector: this.injector,
-        data: { project },
+        data: { project, milestone },
       })
       .closed.pipe(truthy())
       .subscribe(() => this.milestonesQuery.refetch());
