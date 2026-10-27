@@ -10,6 +10,8 @@ export interface DocumentsFilterParamDto extends CollectionRequestDto {
   /** Words that each must occur in the name, description or a tag. */
   search?: string;
   documentType?: DocumentType;
+  /** Only documents without type. */
+  unclassified?: boolean;
   tag?: string;
   folderId?: string;
   /** Only documents without folder. */

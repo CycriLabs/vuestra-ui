@@ -20,6 +20,7 @@ import {
   DEFAULT_SORT,
   DOCUMENTS_PARAMS,
   documentsFilter,
+  UNCLASSIFIED,
 } from '../../model/documents-params';
 import { DocumentStatusTag } from '../../shared/document-status-tag';
 import { DocumentsActions } from '../../state/documents-actions';
@@ -241,13 +242,17 @@ const RECENT_COUNT = 8;
                     }
                   </ul>
                   @if (statistics.unclassified) {
-                    <p class="vx-text-muted-sm mt-3">
+                    <a
+                      class="vx-text-muted-sm mt-3 block hover:underline"
+                      [queryParams]="{ type: unclassified }"
+                      [routerLink]="manager"
+                    >
                       {{
                         t('overview.unclassified', {
                           count: statistics.unclassified,
                         })
                       }}
-                    </p>
+                    </a>
                   }
                 </vx-card-content>
               </vx-card>
@@ -264,6 +269,7 @@ export class DocumentsDashboard {
 
   protected readonly manager = DOCUMENTS_MANAGER;
   protected readonly statusViews = STATUS_VIEWS;
+  protected readonly unclassified = UNCLASSIFIED;
 
   protected readonly statisticsQuery = injectQuery(() =>
     this.repository.statistics()

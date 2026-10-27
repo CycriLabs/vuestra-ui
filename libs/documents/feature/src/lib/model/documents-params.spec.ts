@@ -4,6 +4,7 @@ import {
   DocumentsCriteria,
   documentsFilter,
   parseSort,
+  UNCLASSIFIED,
   UNFILED,
 } from './documents-params';
 
@@ -31,6 +32,7 @@ describe('documents params', () => {
       tag: undefined,
       search: undefined,
       documentType: undefined,
+      unclassified: undefined,
       fileType: undefined,
     });
   });
@@ -58,6 +60,7 @@ describe('documents params', () => {
       tag: 'tax',
       search: 'lease',
       documentType: 'CONTRACT',
+      unclassified: undefined,
       fileType: 'image/',
     });
   });
@@ -66,6 +69,13 @@ describe('documents params', () => {
     expect(documentsFilter({ ...criteria, folder: UNFILED })).toMatchObject({
       folderId: undefined,
       unfiled: true,
+    });
+  });
+
+  it('requests documents without type', () => {
+    expect(documentsFilter({ ...criteria, type: UNCLASSIFIED })).toMatchObject({
+      documentType: undefined,
+      unclassified: true,
     });
   });
 
