@@ -1,3 +1,4 @@
+import { DatePicker } from '@eam-js/components/date-picker';
 import { Component, inject, signal } from '@angular/core';
 import {
   email,
@@ -7,8 +8,6 @@ import {
   required,
   validate,
 } from '@angular/forms/signals';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { Button } from '@eam-js/components/button';
 import {
   DIALOG_DATA,
@@ -49,7 +48,7 @@ interface AddEmployeeModel {
 @Component({
   selector: 'add-employee-dialog',
   imports: [
-    MatDatepickerModule,
+    DatePicker,
     FormField,
     FormRoot,
     Button,
@@ -130,25 +129,14 @@ interface AddEmployeeModel {
             <label for="employee-start-date" vxLabel>
               {{ t('startDate') }}
             </label>
-            <input
+            <vx-date-picker
               id="employee-start-date"
-              vxInput
               [formField]="form.startDate"
-              [matDatepicker]="startDatepicker"
             />
-            <mat-datepicker-toggle matIconSuffix [for]="startDatepicker" />
-            <mat-datepicker #startDatepicker />
           </vx-form-field>
           <vx-form-field>
             <label for="employee-end-date" vxLabel>{{ t('endDate') }}</label>
-            <input
-              id="employee-end-date"
-              vxInput
-              [formField]="form.endDate"
-              [matDatepicker]="endDatepicker"
-            />
-            <mat-datepicker-toggle matIconSuffix [for]="endDatepicker" />
-            <mat-datepicker #endDatepicker />
+            <vx-date-picker id="employee-end-date" [formField]="form.endDate" />
           </vx-form-field>
         </div>
       </div>
@@ -169,7 +157,6 @@ interface AddEmployeeModel {
       </div>
     </form>
   `,
-  providers: [provideDateFnsAdapter()],
 })
 export class AddEmployeeDialog {
   private readonly transloco = inject(TranslocoService);

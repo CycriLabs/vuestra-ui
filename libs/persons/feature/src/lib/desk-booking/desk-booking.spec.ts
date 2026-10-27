@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MAT_DATE_LOCALE } from '@angular/material/core';
 import {
   ActivatedRoute,
   convertToParamMap,
@@ -21,7 +20,6 @@ import {
   ORGANIZATIONS_KEYS,
   OrganizationsApiService,
 } from '@eam-js/persons/data-access';
-import { enUS } from '@eam-js/core/time';
 import { BehaviorSubject, map, of } from 'rxjs';
 import en from '../../i18n/en.json';
 import { FakeDeskBookings } from '../testing/fake-desk-bookings';
@@ -114,7 +112,6 @@ describe('DeskBooking', () => {
         provideHttpTesting(),
         provideFeatureShellSlotsTesting(),
         provideRouter([]),
-        { provide: MAT_DATE_LOCALE, useValue: enUS },
         { provide: ActivatedRoute, useValue: {} },
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: ConfirmationService, useValue: { open: () => of(false) } },
