@@ -1,7 +1,6 @@
 import {
   HTTP_INTERCEPTORS,
   provideHttpClient,
-  withFetch,
   withInterceptorsFromDi,
 } from '@angular/common/http';
 import {
@@ -78,7 +77,7 @@ export function provideHttp(config: HttpConfigOptions): EnvironmentProviders {
           },
         }),
     },
-    provideHttpClient(withFetch(), withInterceptorsFromDi()),
+    provideHttpClient(withInterceptorsFromDi()),
     provideTanStackQuery(QUERY_CLIENT, withDevtools()),
     HttpConfiguration,
     HttpErrorHandler,
