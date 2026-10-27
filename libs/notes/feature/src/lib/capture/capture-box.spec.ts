@@ -54,4 +54,23 @@ describe('CaptureBox', () => {
 
     expect(capture).not.toHaveBeenCalled();
   });
+
+  it('should save to the picked destination and remember it', async () => {
+    const scratch: HTMLElement = fixture.nativeElement.querySelectorAll(
+      'vx-select-button-option'
+    )[1];
+    scratch.click();
+    await fixture.whenStable();
+
+    await type('Milk');
+
+    expect(capture).toHaveBeenCalledWith(
+      'Milk',
+      { kind: 'scratch', hours: expect.any(Number) },
+      false
+    );
+    expect(localStorage.getItem('eam-notes.capture-destination')).toBe(
+      'scratch'
+    );
+  });
 });

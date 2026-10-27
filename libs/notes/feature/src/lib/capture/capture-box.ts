@@ -18,6 +18,7 @@ import {
   SelectLabelDef,
   SelectOptionDef,
 } from '@eam-js/components/select';
+import { SelectButtonImports } from '@eam-js/components/select-button';
 import { Textarea } from '@eam-js/components/textarea';
 import { injectQuery } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -48,6 +49,7 @@ const DESTINATION_KEY = 'eam-notes.capture-destination';
     Select,
     SelectLabelDef,
     SelectOptionDef,
+    SelectButtonImports,
     Textarea,
   ],
   template: `
@@ -66,21 +68,18 @@ const DESTINATION_KEY = 'eam-notes.capture-destination';
       ></textarea>
 
       <div class="flex flex-wrap items-center gap-2">
-        <div class="bg-muted flex rounded-md p-0.5" role="radiogroup">
+        <vx-select-button
+          size="sm"
+          [attr.aria-label]="t('capture.destination')"
+          [value]="destination()"
+          (valueChange)="setDestination($event)"
+        >
           @for (option of destinations; track option) {
-            <button
-              class="rounded px-2 py-1 text-xs"
-              role="radio"
-              type="button"
-              [attr.aria-checked]="destination() === option"
-              [class.bg-background]="destination() === option"
-              [class.shadow-sm]="destination() === option"
-              (click)="setDestination(option)"
-            >
+            <vx-select-button-option [value]="option">
               {{ t('capture.to-' + option) }}
-            </button>
+            </vx-select-button-option>
           }
-        </div>
+        </vx-select-button>
 
         @if (destination() === 'scratch') {
           <vx-select
@@ -202,7 +201,10 @@ export class CaptureBox {
     this.save(event.ctrlKey || event.metaKey);
   }
 
-  protected setDestination(destination: Destination) {
+  protected setDestination(destination: Destination | null) {
+    if (!destination) {
+      return;
+    }
     this.destination.set(destination);
     try {
       localStorage.setItem(DESTINATION_KEY, destination);

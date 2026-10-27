@@ -42,6 +42,7 @@
   "capture": {
     "title": "Schnell festhalten",
     "placeholder": "Gedanken, Aufgabe oder Link festhalten… #Schlagwörter möglich",
+    "destination": "Ziel",
     "to-inbox": "Eingang",
     "to-scratch": "Schmierzettel",
     "to-append": "An Notiz anhängen",
