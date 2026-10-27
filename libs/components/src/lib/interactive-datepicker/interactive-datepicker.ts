@@ -1,59 +1,126 @@
-import { Component, computed, input, output, viewChild } from '@angular/core';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
+import { CdkTrapFocus } from '@angular/cdk/a11y';
+import { CdkConnectedOverlay } from '@angular/cdk/overlay';
 import {
-  MatDatepicker,
-  MatDatepickerInputEvent,
-  MatDatepickerModule,
-} from '@angular/material/datepicker';
+  afterRenderEffect,
+  Component,
+  computed,
+  ElementRef,
+  input,
+  output,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
 import { DateFormatOptions } from '@eam-js/core/l10n';
+import { DatePickerCalendar } from '../date-picker/date-picker-calendar';
+import {
+  DATE_PICKER_POPUP_CLASS,
+  DATE_PICKER_POSITIONS,
+} from '../date-picker/date-picker-field';
 import { DateTimeDisplayComponent } from '../date-time-display';
 
+let nextId = 0;
+
+/**
+ * A date shown as text that opens a calendar to change it, e.g. in attribute
+ * lists. Escape closes the calendar and returns to the date.
+ */
 @Component({
   selector: 'vx-interactive-datepicker',
-  imports: [MatDatepickerModule, DateTimeDisplayComponent],
+  imports: [
+    CdkConnectedOverlay,
+    CdkTrapFocus,
+    DateTimeDisplayComponent,
+    DatePickerCalendar,
+  ],
   template: `
-    <div class="flex items-center">
-      <button
-        class="grow cursor-pointer text-start"
-        type="button"
-        (click)="openPicker()"
-      >
-        @if (date()) {
-          <vx-date-time [date]="date()" [options]="options()" />
-        } @else {
-          <span class="vx-text-muted">{{ placeholder() }}</span>
-        }
-      </button>
+    <button
+      #trigger
+      aria-haspopup="dialog"
+      class="w-full cursor-pointer text-start"
+      data-test="trigger"
+      type="button"
+      [attr.aria-controls]="expanded() ? popupId : null"
+      [attr.aria-expanded]="expanded()"
+      (click)="expanded() ? close() : openPicker()"
+    >
+      @if (pickerDate(); as date) {
+        <vx-date-time [date]="date" [options]="options()" />
+      } @else {
+        <span class="vx-text-muted">{{ placeholder() }}</span>
+      }
+    </button>
 
-      <div class="w-0">
-        <input
-          class="w-0"
-          [matDatepicker]="picker"
-          [value]="pickerDate()"
-          (dateChange)="onDateChange($event)"
+    <ng-template
+      [cdkConnectedOverlay]="{
+        origin: trigger,
+        usePopover: 'inline',
+        positions: positions,
+        viewportMargin: 8,
+      }"
+      [cdkConnectedOverlayDisableClose]="true"
+      [cdkConnectedOverlayOpen]="expanded()"
+      (detach)="close()"
+      (overlayOutsideClick)="close()"
+    >
+      <div
+        aria-modal="true"
+        cdkTrapFocus
+        data-test="popup"
+        role="dialog"
+        [attr.aria-label]="placeholder()"
+        [class]="popupClass"
+        [id]="popupId"
+        (keydown.escape)="close(true)"
+      >
+        <vx-date-picker-calendar
+          [selected]="pickerDate()"
+          (selectedChange)="onDateChange($event)"
+          (selectionDone)="close(true)"
         />
-        <mat-datepicker #picker />
       </div>
-    </div>
+    </ng-template>
   `,
-  providers: [provideDateFnsAdapter()],
+  host: { class: 'block' },
 })
 export class InteractiveDatepicker {
+  private readonly trigger =
+    viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
+  private readonly calendar = viewChild(DatePickerCalendar);
+
   readonly date = input<Date | string | number | null | undefined>();
   readonly options = input<DateFormatOptions>({ dateStyle: 'medium' });
   readonly placeholder = input<string>('Select date');
 
   readonly dateChange = output<Date | null>();
 
-  protected readonly picker = viewChild.required<MatDatepicker<Date>>('picker');
+  protected readonly popupId = `vx-interactive-datepicker-${nextId++}`;
+  protected readonly popupClass = DATE_PICKER_POPUP_CLASS;
+  protected readonly positions = DATE_PICKER_POSITIONS;
+  protected readonly expanded = signal(false);
   protected readonly pickerDate = computed(() => this.toDate(this.date()));
 
-  openPicker() {
-    this.picker().open();
+  constructor() {
+    afterRenderEffect(() => {
+      if (this.expanded()) {
+        untracked(() => this.calendar()?.focusActiveCell());
+      }
+    });
   }
 
-  protected onDateChange(event: MatDatepickerInputEvent<Date>) {
-    this.dateChange.emit(event.value);
+  openPicker() {
+    this.expanded.set(true);
+  }
+
+  close(refocus = false) {
+    this.expanded.set(false);
+    if (refocus) {
+      this.trigger().nativeElement.focus();
+    }
+  }
+
+  protected onDateChange(date: Date | null) {
+    this.dateChange.emit(date);
   }
 
   private toDate(
