@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { provideL10n } from '@eam-js/core/l10n';
 import { YearNavigator } from './year-navigator';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -8,6 +9,8 @@ describe('YearNavigator', () => {
   let fixture: ComponentFixture<YearNavigator>;
   let emitted: number[];
 
+  const yearInput = (): HTMLInputElement =>
+    fixture.nativeElement.querySelector('[data-test="year"] input');
   const button = (name: string): HTMLButtonElement =>
     fixture.nativeElement.querySelector(`[data-test="${name}"]`);
 
@@ -27,6 +30,7 @@ describe('YearNavigator', () => {
                   previous: 'Previous year',
                   next: 'Next year',
                   'current-year': 'Current year',
+                  year: 'Year',
                 },
               },
             },
@@ -35,6 +39,7 @@ describe('YearNavigator', () => {
           preloadLangs: true,
         }),
       ],
+      providers: [provideL10n({ langToLocaleMapping: { en: 'en-US' } })],
     });
     fixture = TestBed.createComponent(YearNavigator);
     fixture.componentRef.setInput('year', year);
@@ -48,9 +53,8 @@ describe('YearNavigator', () => {
   it('shows the year and the labels', async () => {
     await create(2025);
 
-    expect(
-      fixture.nativeElement.querySelector('[data-test="year"]').textContent
-    ).toContain('2025');
+    expect(yearInput().value).toBe('2025');
+    expect(yearInput().getAttribute('aria-label')).toBe('Year');
     expect(button('previous').getAttribute('aria-label')).toBe('Previous year');
     expect(button('next').getAttribute('aria-label')).toBe('Next year');
     expect(button('current').textContent).toContain('Current year');
@@ -63,6 +67,22 @@ describe('YearNavigator', () => {
     button('next').click();
 
     expect(emitted).toEqual([2024, 2026]);
+  });
+
+  it('emits the typed year', async () => {
+    await create(2025);
+
+    type(yearInput(), '2023');
+
+    expect(emitted).toEqual([2023]);
+  });
+
+  it('ignores a typed year outside of the range', async () => {
+    await create(2025, 2024, 2026);
+
+    type(yearInput(), '2020');
+
+    expect(emitted).toEqual([]);
   });
 
   it('disables the buttons outside of the range', async () => {
@@ -99,3 +119,8 @@ describe('YearNavigator', () => {
     expect(button('current').disabled).toBe(true);
   });
 });
+
+function type(input: HTMLInputElement, text: string) {
+  input.value = text;
+  input.dispatchEvent(new Event('input'));
+}

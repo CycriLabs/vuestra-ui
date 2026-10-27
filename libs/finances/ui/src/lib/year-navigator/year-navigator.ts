@@ -1,15 +1,16 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Button } from '@eam-js/components/button';
+import { DatePicker } from '@eam-js/components/date-picker';
 import { Icon } from '@eam-js/components/icon';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
 /**
- * Switches between years: previous and next year, and back to the current
- * year. The buttons are disabled outside of `min` and `max`.
+ * Switches between years: previous and next year, a year picker, and back to
+ * the current year. Years outside of `min` and `max` cannot be selected.
  */
 @Component({
   selector: 'year-navigator',
-  imports: [Button, Icon, TranslocoDirective],
+  imports: [Button, DatePicker, Icon, TranslocoDirective],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.year-navigator'">
       <button
@@ -22,13 +23,16 @@ import { TranslocoDirective } from '@eam-js/core/i18n';
       >
         <vx-icon>chevron_left</vx-icon>
       </button>
-      <span
-        aria-live="polite"
-        class="min-w-16 text-center text-lg font-semibold tabular-nums"
+      <vx-date-picker
+        class="w-28"
         data-test="year"
-      >
-        {{ year() }}
-      </span>
+        mode="year"
+        [ariaLabel]="t('year')"
+        [max]="maxDate()"
+        [min]="minDate()"
+        [value]="date()"
+        (valueChange)="pick($event)"
+      />
       <button
         data-test="next"
         variant="outline"
@@ -65,6 +69,10 @@ export class YearNavigator {
 
   protected readonly currentYear = new Date().getFullYear();
 
+  protected readonly date = computed(() => new Date(this.year(), 0, 1));
+  protected readonly minDate = computed(() => toDate(this.min()));
+  protected readonly maxDate = computed(() => toDate(this.max()));
+
   protected readonly hasPrevious = computed(() =>
     this.isSelectable(this.year() - 1)
   );
@@ -75,6 +83,12 @@ export class YearNavigator {
     () =>
       this.year() !== this.currentYear && this.isSelectable(this.currentYear)
   );
+
+  protected pick(date: Date | null) {
+    if (date && date.getFullYear() !== this.year()) {
+      this.select(date.getFullYear());
+    }
+  }
 
   protected select(year: number) {
     if (this.isSelectable(year)) {
@@ -87,4 +101,8 @@ export class YearNavigator {
     const max = this.max();
     return (min === null || year >= min) && (max === null || year <= max);
   }
+}
+
+function toDate(year: number | null): Date | null {
+  return year === null ? null : new Date(year, 0, 1);
 }

@@ -131,6 +131,8 @@ describe('DividendsDashboard', () => {
 
   const query = (name: string) =>
     element.querySelector<HTMLElement>(`[data-test="${name}"]`);
+  const year = () =>
+    element.querySelector<HTMLInputElement>('[data-test="year"] input')?.value;
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
   const url = () => TestBed.inject(Router).url;
 
@@ -197,7 +199,7 @@ describe('DividendsDashboard', () => {
     await open('/dividends');
 
     expect(reports.requests).toEqual([{ year: CURRENT_YEAR }]);
-    expect(query('year')?.textContent).toContain(String(CURRENT_YEAR));
+    expect(year()).toBe(String(CURRENT_YEAR));
     expect(element.querySelector('dividend-chart')).not.toBeNull();
     expect(query('total')?.textContent).toContain('€30.00');
     expect(element.querySelectorAll('[data-test="payment"]')).toHaveLength(2);
@@ -212,7 +214,7 @@ describe('DividendsDashboard', () => {
 
     expect(url()).toBe(`/dividends?year=${CURRENT_YEAR - 1}`);
     expect(reports.requests.at(-1)).toEqual({ year: CURRENT_YEAR - 1 });
-    expect(query('year')?.textContent).toContain(String(CURRENT_YEAR - 1));
+    expect(year()).toBe(String(CURRENT_YEAR - 1));
     // the first year with data
     expect((query('previous') as HTMLButtonElement).disabled).toBe(true);
   });
