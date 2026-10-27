@@ -86,7 +86,8 @@
     "minutes": "Minuten",
     "done": "Fertig",
     "start": "Startdatum",
-    "end": "Enddatum"
+    "end": "Enddatum",
+    "dayPeriod": "Tageshälfte"
   },
   "ink": {
     "select": "Auswählen & tippen",

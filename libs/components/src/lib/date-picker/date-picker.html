@@ -81,21 +81,21 @@
       role="group"
       [attr.aria-label]="'datePicker.time' | transloco"
     >
-      <label class="flex flex-1 flex-col gap-1 text-xs font-medium">
+      <label class="flex min-w-0 flex-1 flex-col gap-1 text-xs font-medium">
         {{ 'datePicker.hours' | transloco }}
         <input
           #hoursInput
           data-test="hours"
-          max="23"
-          min="0"
           type="number"
+          [attr.max]="twelveHours() ? 12 : 23"
+          [attr.min]="twelveHours() ? 1 : 0"
           [class]="timeInputClass"
           [value]="hours()"
           (input)="onTimeInput('hours', $event)"
         />
       </label>
       <span aria-hidden="true" class="pb-2">:</span>
-      <label class="flex flex-1 flex-col gap-1 text-xs font-medium">
+      <label class="flex min-w-0 flex-1 flex-col gap-1 text-xs font-medium">
         {{ 'datePicker.minutes' | transloco }}
         <input
           data-test="minutes"
@@ -107,6 +107,39 @@
           (input)="onTimeInput('minutes', $event)"
         />
       </label>
+      @if (twelveHours()) {
+      <div
+        class="flex shrink-0 gap-1"
+        data-test="day-period"
+        role="group"
+        [attr.aria-label]="'datePicker.dayPeriod' | transloco"
+      >
+        <button
+          data-test="am"
+          size="sm"
+          type="button"
+          vx-button
+          [attr.aria-pressed]="!pm()"
+          [variant]="pm() ? 'outline' : 'default'"
+          (click)="setPm(false)"
+        >
+          {{ periods().am }}
+        </button>
+        <button
+          data-test="pm"
+          size="sm"
+          type="button"
+          vx-button
+          [attr.aria-pressed]="pm()"
+          [variant]="pm() ? 'default' : 'outline'"
+          (click)="setPm(true)"
+        >
+          {{ periods().pm }}
+        </button>
+      </div>
+      }
+    </div>
+    <div class="flex justify-end">
       <button
         data-test="done"
         size="sm"

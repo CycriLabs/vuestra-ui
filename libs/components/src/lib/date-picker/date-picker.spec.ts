@@ -16,8 +16,8 @@ import { DateRange } from './date-utils';
       <label for="date" vxLabel>Date</label>
       <vx-date-picker
         id="date"
-        locale="de-DE"
         [formField]="form.date"
+        [locale]="locale()"
         [mode]="mode()"
         [startAt]="startAt"
       />
@@ -31,6 +31,7 @@ import { DateRange } from './date-utils';
 })
 class Host {
   readonly mode = signal<DatePickerMode>('date');
+  readonly locale = signal('de-DE');
   readonly startAt = new Date(2026, 9, 15);
   readonly model = signal({ date: null as Date | null });
   readonly form = form(this.model, path => required(path.date));
@@ -189,6 +190,34 @@ describe('DatePicker', () => {
 
     expect(host.model().date).toEqual(new Date(2026, 9, 20, 9, 30));
     expect(popup()).toBeNull();
+  });
+
+  it('should show 12 hours with AM and PM in a locale like en-US', async () => {
+    const { host, picker, popup, click, type } = await create(host => {
+      host.mode.set('time');
+      host.locale.set('en-US');
+    });
+
+    await type(picker('input'), '2:30 PM');
+    expect(host.model().date?.getHours()).toBe(14);
+
+    await click(picker('toggle'));
+    const field = (name: string) =>
+      popup()?.querySelector(`[data-test="${name}"]`) as HTMLInputElement;
+    expect(field('hours').value).toBe('2');
+    expect(field('hours').getAttribute('max')).toBe('12');
+    expect(field('pm').getAttribute('aria-pressed')).toBe('true');
+
+    await click(field('am'));
+    expect(host.model().date?.getHours()).toBe(2);
+
+    field('hours').value = '12';
+    field('hours').dispatchEvent(new Event('input'));
+    // 12 AM is midnight
+    expect(host.model().date?.getHours()).toBe(0);
+    await click(field('pm'));
+    expect(host.model().date?.getHours()).toBe(12);
+    expect(host.model().date?.getMinutes()).toBe(30);
   });
 
   it('should pick a month in the month mode', async () => {

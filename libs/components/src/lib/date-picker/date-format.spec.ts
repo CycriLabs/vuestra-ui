@@ -1,4 +1,11 @@
-import { formatDate, formatPattern, parseDate } from './date-format';
+import {
+  dayPeriods,
+  formatDate,
+  formatPattern,
+  parseDate,
+  toLatinDigits,
+  usesTwelveHours,
+} from './date-format';
 
 describe('date format', () => {
   const date = new Date(2026, 9, 7, 15, 5);
@@ -66,5 +73,32 @@ describe('date format', () => {
     expect(parseDate('abc', 'date', 'de-DE')).toBeUndefined();
     expect(parseDate('25:00', 'time', 'de-DE')).toBeUndefined();
     expect(parseDate('13:00 PM', 'time', 'en-US')).toBeUndefined();
+  });
+
+  it('should use the Gregorian calendar and the digits 0-9 in all locales', () => {
+    expect(formatDate(date, 'date', 'ar-EG')).toMatch(/^07.*10.*2026$/);
+    expect(formatDate(date, 'date', 'th-TH')).toBe('07/10/2026');
+    expect(formatDate(date, 'date', 'fa-IR')).toMatch(/^2026.*10.*07$/);
+    for (const locale of ['ar-EG', 'fa-IR', 'th-TH', 'hi-IN', 'he-IL']) {
+      expect(
+        parseDate(formatDate(date, 'datetime', locale), 'datetime', locale)
+      ).toEqual(date);
+    }
+  });
+
+  it('should parse the digits of other scripts', () => {
+    expect(toLatinDigits('٠٧/١٠/٢٠٢٦ ۱۵ ०७')).toBe('07/10/2026 15 07');
+    expect(parseDate('٠٧/١٠/٢٠٢٦', 'date', 'ar-EG')).toEqual(
+      new Date(2026, 9, 7)
+    );
+    expect(parseDate('۲۰۲۶/۱۰/۰۷', 'date', 'fa-IR')).toEqual(
+      new Date(2026, 9, 7)
+    );
+  });
+
+  it('should know whether a locale uses 12 hours and its day periods', () => {
+    expect(usesTwelveHours('en-US')).toBe(true);
+    expect(usesTwelveHours('de-DE')).toBe(false);
+    expect(dayPeriods('en-US')).toEqual({ am: 'AM', pm: 'PM' });
   });
 });

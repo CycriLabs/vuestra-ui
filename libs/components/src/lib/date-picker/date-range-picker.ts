@@ -29,6 +29,7 @@ import {
   DATE_PICKER_POSITIONS,
   datePickerFieldVariants,
   DatePickerFieldVariants,
+  provideHostDirectionality,
 } from './date-picker-field';
 import { DateFilter, DateRange } from './date-utils';
 
@@ -150,7 +151,10 @@ let nextId = 0;
       </div>
     </ng-template>
   `,
-  providers: [{ provide: FormFieldControl, useExisting: DateRangePicker }],
+  providers: [
+    { provide: FormFieldControl, useExisting: DateRangePicker },
+    provideHostDirectionality(),
+  ],
   host: {
     class: 'block',
     '[attr.id]': 'null',
