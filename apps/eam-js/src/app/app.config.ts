@@ -6,7 +6,6 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
-import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { provideRouter, TitleStrategy } from '@angular/router';
 import { processErrorMapper, queryErrorMapper } from '@eam-js/backend/api';
 import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@eam-js/components/dialog';
@@ -78,10 +77,6 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
     provideMutationNotifier(ToastService),
     provideRouter(appRoutes),
     { provide: TitleStrategy, useExisting: AppTitleStrategy },
-    {
-      provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
-      useValue: { appearance: 'outline' },
-    },
     {
       provide: OVERLAY_DEFAULT_CONFIG,
       useValue: {
