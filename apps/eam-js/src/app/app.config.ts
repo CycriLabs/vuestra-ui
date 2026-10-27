@@ -6,7 +6,6 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
-import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { provideRouter, TitleStrategy } from '@angular/router';
 import { processErrorMapper, queryErrorMapper } from '@eam-js/backend/api';
@@ -26,7 +25,6 @@ import {
 import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
 import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
-import { enUS } from '@eam-js/core/time';
 import { appRoutes } from './app.routes';
 
 export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
@@ -80,7 +78,6 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
     provideMutationNotifier(ToastService),
     provideRouter(appRoutes),
     { provide: TitleStrategy, useExisting: AppTitleStrategy },
-    { provide: MAT_DATE_LOCALE, useValue: enUS },
     {
       provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
       useValue: { appearance: 'outline' },
