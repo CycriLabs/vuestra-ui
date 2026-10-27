@@ -42,6 +42,7 @@
   "capture": {
     "title": "Quick capture",
     "placeholder": "Capture a thought, a to-do or a link… use #tags",
+    "destination": "Destination",
     "to-inbox": "Inbox",
     "to-scratch": "Scratch",
     "to-append": "Append to note",
