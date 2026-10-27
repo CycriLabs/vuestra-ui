@@ -388,6 +388,17 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
+        path: 'select-button',
+        loadComponent: () =>
+          import('./documentation/components/select-button-docs').then(
+            m => m.SelectButtonDocs
+          ),
+        title: 'Select Button',
+        data: {
+          description: 'Segmented control to pick one of a few options.',
+        },
+      },
+      {
         path: 'switch',
         loadComponent: () =>
           import('./documentation/components/switch-docs').then(
