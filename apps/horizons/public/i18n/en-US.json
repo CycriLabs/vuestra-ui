@@ -68,5 +68,27 @@
     "resume": "Resume",
     "stop": "Stop & save",
     "markers": "{{count}} markers"
+  },
+  "datePicker": {
+    "chooseMonth": "Choose month and year",
+    "chooseYear": "Choose year",
+    "previous": {
+      "day": "Previous month",
+      "month": "Previous year",
+      "year": "Previous years"
+    },
+    "next": {
+      "day": "Next month",
+      "month": "Next year",
+      "year": "Next years"
+    },
+    "openCalendar": "Open calendar",
+    "openTime": "Choose time",
+    "time": "Time",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "done": "Done",
+    "start": "Start date",
+    "end": "End date"
   }
 }

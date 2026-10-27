@@ -309,6 +309,18 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
+        path: 'date-picker',
+        loadComponent: () =>
+          import('./documentation/components/date-picker-docs').then(
+            m => m.DatePickerDocs
+          ),
+        title: 'Date Picker',
+        data: {
+          description:
+            'Pick dates, months, years and ranges with the keyboard or mouse.',
+        },
+      },
+      {
         path: 'file-upload',
         loadComponent: () =>
           import('./documentation/components/file-upload-docs').then(

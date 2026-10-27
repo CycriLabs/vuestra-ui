@@ -1,0 +1,122 @@
+<div
+  #origin
+  [attr.data-disabled]="disabled() || null"
+  [attr.data-invalid]="showInvalid() || null"
+  [class]="fieldClass()"
+>
+  <input
+    #input
+    autocomplete="off"
+    data-test="input"
+    [attr.aria-invalid]="showInvalid() || null"
+    [attr.aria-label]="ariaLabel() || null"
+    [attr.id]="id() || null"
+    [class]="inputClass"
+    [disabled]="disabled()"
+    [placeholder]="shownPlaceholder()"
+    [readOnly]="readonly()"
+    [value]="text()"
+    (blur)="onBlur()"
+    (input)="onInput($event)"
+    (keydown.alt.arrowdown)="open()"
+  />
+  <button
+    #toggleButton
+    aria-haspopup="dialog"
+    data-test="toggle"
+    size="icon-xs"
+    type="button"
+    variant="none"
+    vx-button
+    [attr.aria-controls]="expanded() ? popupId : null"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-label]="toggleLabel() | transloco"
+    [disabled]="!interactive()"
+    (click)="toggle()"
+  >
+    <vx-icon aria-hidden="true" class="text-on-muted" size="s">
+      {{ hasDate() ? 'calendar_today' : 'schedule' }}
+    </vx-icon>
+  </button>
+</div>
+
+<ng-template
+  [cdkConnectedOverlay]="{
+    origin: origin,
+    usePopover: 'inline',
+    positions: positions,
+    viewportMargin: 8,
+  }"
+  [cdkConnectedOverlayDisableClose]="true"
+  [cdkConnectedOverlayOpen]="expanded()"
+  (detach)="close()"
+  (overlayOutsideClick)="close()"
+>
+  <div
+    aria-modal="true"
+    cdkTrapFocus
+    data-test="popup"
+    role="dialog"
+    [attr.aria-label]="ariaLabel() || shownPlaceholder()"
+    [class]="popupClass"
+    [id]="popupId"
+    (keydown.escape)="close(true)"
+  >
+    @if (hasDate()) {
+    <vx-date-picker-calendar
+      [dateFilter]="dateFilter()"
+      [firstDayOfWeek]="firstDayOfWeek()"
+      [locale]="resolvedLocale()"
+      [max]="max() ?? null"
+      [min]="min() ?? null"
+      [pickView]="pickView()"
+      [selected]="value()"
+      [startAt]="startAt()"
+      (selectedChange)="onDatePick($event)"
+      (selectionDone)="onSelectionDone()"
+    />
+    } @if (hasTime()) {
+    <div
+      class="flex items-end gap-2"
+      role="group"
+      [attr.aria-label]="'datePicker.time' | transloco"
+    >
+      <label class="flex flex-1 flex-col gap-1 text-xs font-medium">
+        {{ 'datePicker.hours' | transloco }}
+        <input
+          #hoursInput
+          data-test="hours"
+          max="23"
+          min="0"
+          type="number"
+          [class]="timeInputClass"
+          [value]="hours()"
+          (input)="onTimeInput('hours', $event)"
+        />
+      </label>
+      <span aria-hidden="true" class="pb-2">:</span>
+      <label class="flex flex-1 flex-col gap-1 text-xs font-medium">
+        {{ 'datePicker.minutes' | transloco }}
+        <input
+          data-test="minutes"
+          max="59"
+          min="0"
+          type="number"
+          [class]="timeInputClass"
+          [value]="minutes()"
+          (input)="onTimeInput('minutes', $event)"
+        />
+      </label>
+      <button
+        data-test="done"
+        size="sm"
+        type="button"
+        vx-button
+        (click)="close(true)"
+      >
+        {{ 'datePicker.done' | transloco }}
+      </button>
+    </div>
+    }
+  </div>
+</ng-template>

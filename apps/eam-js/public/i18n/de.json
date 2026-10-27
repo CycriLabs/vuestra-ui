@@ -66,6 +66,28 @@
     "loading": "Wird geladen…",
     "expand": "Details anzeigen"
   },
+  "datePicker": {
+    "chooseMonth": "Monat und Jahr wählen",
+    "chooseYear": "Jahr wählen",
+    "previous": {
+      "day": "Vorheriger Monat",
+      "month": "Vorheriges Jahr",
+      "year": "Vorherige Jahre"
+    },
+    "next": {
+      "day": "Nächster Monat",
+      "month": "Nächstes Jahr",
+      "year": "Nächste Jahre"
+    },
+    "openCalendar": "Kalender öffnen",
+    "openTime": "Uhrzeit wählen",
+    "time": "Uhrzeit",
+    "hours": "Stunden",
+    "minutes": "Minuten",
+    "done": "Fertig",
+    "start": "Startdatum",
+    "end": "Enddatum"
+  },
   "ink": {
     "select": "Auswählen & tippen",
     "hand": "Verschieben",
