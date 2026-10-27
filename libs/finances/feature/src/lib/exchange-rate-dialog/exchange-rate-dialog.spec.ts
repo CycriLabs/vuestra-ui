@@ -1,13 +1,12 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { processErrorMapper } from '@eam-js/backend/api';
 import { DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
 import { provideHttpErrorMappers } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { enUS } from '@eam-js/core/time';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { ExchangeRateDto } from '@eam-js/finances/api';
+import { provideL10n } from '@eam-js/core/l10n';
 import en from '../../i18n/en.json';
 import { ExchangeRateDialog } from './exchange-rate-dialog';
 import { ExchangeRateDialogData } from './exchange-rate-model';
@@ -52,9 +51,9 @@ describe('ExchangeRateDialog', () => {
         }),
       ],
       providers: [
+        provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         provideHttpTesting(),
         provideHttpErrorMappers(processErrorMapper),
-        { provide: MAT_DATE_LOCALE, useValue: enUS },
         { provide: DialogRef, useValue: { close } },
         { provide: DIALOG_DATA, useValue: data },
       ],

@@ -1,8 +1,7 @@
+import { DatePicker } from '@eam-js/components/date-picker';
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import {
@@ -42,8 +41,8 @@ const PREVIEW_DELAY_MS = 400;
 @Component({
   selector: 'reconcile-account-dialog',
   imports: [
+    DatePicker,
     TranslocoCurrencyPipe,
-    MatDatepickerModule,
     FormField,
     FormRoot,
     Button,
@@ -88,14 +87,7 @@ const PREVIEW_DELAY_MS = 400;
 
             <vx-form-field>
               <label for="reconcile-date" vxLabel>{{ t('date') }}</label>
-              <input
-                id="reconcile-date"
-                vxInput
-                [formField]="form.date"
-                [matDatepicker]="datepicker"
-              />
-              <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
-              <mat-datepicker #datepicker />
+              <vx-date-picker id="reconcile-date" [formField]="form.date" />
             </vx-form-field>
           </div>
 
@@ -167,7 +159,6 @@ const PREVIEW_DELAY_MS = 400;
       </div>
     </form>
   `,
-  providers: [provideDateFnsAdapter()],
 })
 export class ReconcileAccountDialog {
   private readonly service = inject(ValuationsApiService);

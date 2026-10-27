@@ -1,7 +1,6 @@
+import { DatePicker } from '@eam-js/components/date-picker';
 import { Component, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import {
@@ -38,7 +37,7 @@ export interface RuleDialogData {
 @Component({
   selector: 'rule-dialog',
   imports: [
-    MatDatepickerModule,
+    DatePicker,
     FormField,
     FormRoot,
     Button,
@@ -82,15 +81,11 @@ export interface RuleDialogData {
               <label for="rule-effective-date" vxLabel>
                 {{ t('effective-date') }}
               </label>
-              <input
+              <vx-date-picker
                 id="rule-effective-date"
-                vxInput
                 [formField]="form.effectiveDate"
-                [matDatepicker]="datepicker"
                 [placeholder]="t('effective-date-placeholder')"
               />
-              <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
-              <mat-datepicker #datepicker />
             </vx-form-field>
           </div>
 
@@ -156,7 +151,6 @@ export interface RuleDialogData {
       </div>
     </form>
   `,
-  providers: [provideDateFnsAdapter()],
 })
 export class RuleDialog {
   private readonly service = inject(RulesApiService);

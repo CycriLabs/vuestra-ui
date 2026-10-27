@@ -1,6 +1,5 @@
 import { Component, inject, input, model } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { isoDate } from '@eam-js/components/calendar';
@@ -15,7 +14,6 @@ import {
 import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
-import { enUS } from '@eam-js/core/time';
 import {
   EarningsCalendarDto,
   EarningsCalendarParams,
@@ -243,7 +241,6 @@ describe('EarningsDashboard', () => {
         provideHttpTesting(),
         provideRouter([{ path: 'earnings', component: EarningsDashboard }]),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
-        { provide: MAT_DATE_LOCALE, useValue: enUS },
         HttpConfiguration,
         {
           provide: MODULE_CONFIGS,

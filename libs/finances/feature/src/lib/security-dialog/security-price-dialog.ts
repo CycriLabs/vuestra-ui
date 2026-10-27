@@ -1,3 +1,4 @@
+import { DatePicker } from '@eam-js/components/date-picker';
 import { Component, inject, signal } from '@angular/core';
 import {
   form,
@@ -6,8 +7,6 @@ import {
   required,
   validate,
 } from '@angular/forms/signals';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import {
@@ -48,7 +47,7 @@ export interface SecurityPriceDialogData {
 @Component({
   selector: 'security-price-dialog',
   imports: [
-    MatDatepickerModule,
+    DatePicker,
     FormField,
     FormRoot,
     Button,
@@ -115,14 +114,10 @@ export interface SecurityPriceDialogData {
               <label for="security-price-date" vxLabel>
                 {{ t('date') }}
               </label>
-              <input
+              <vx-date-picker
                 id="security-price-date"
-                vxInput
                 [formField]="form.date"
-                [matDatepicker]="datepicker"
               />
-              <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
-              <mat-datepicker #datepicker />
             </vx-form-field>
           </div>
           <span class="vx-text-muted-xs">{{ t('price-hint') }}</span>
@@ -151,7 +146,6 @@ export interface SecurityPriceDialogData {
       </div>
     </form>
   `,
-  providers: [provideDateFnsAdapter()],
 })
 export class SecurityPriceDialog {
   private readonly service = inject(SecuritiesApiService);

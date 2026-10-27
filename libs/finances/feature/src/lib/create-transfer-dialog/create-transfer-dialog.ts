@@ -1,7 +1,6 @@
+import { DatePicker } from '@eam-js/components/date-picker';
 import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import {
@@ -53,7 +52,7 @@ export interface CreateTransferDialogData {
 @Component({
   selector: 'create-transfer-dialog',
   imports: [
-    MatDatepickerModule,
+    DatePicker,
     FormField,
     FormRoot,
     Button,
@@ -170,14 +169,7 @@ export interface CreateTransferDialogData {
 
             <vx-form-field>
               <label for="transfer-date" vxLabel>{{ t('date') }}</label>
-              <input
-                id="transfer-date"
-                vxInput
-                [formField]="form.issueDate"
-                [matDatepicker]="datepicker"
-              />
-              <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
-              <mat-datepicker #datepicker />
+              <vx-date-picker id="transfer-date" [formField]="form.issueDate" />
             </vx-form-field>
           </div>
 
@@ -229,7 +221,6 @@ export interface CreateTransferDialogData {
       </div>
     </form>
   `,
-  providers: [provideDateFnsAdapter()],
 })
 export class CreateTransferDialog {
   private readonly accountsService = inject(AccountsApiService);

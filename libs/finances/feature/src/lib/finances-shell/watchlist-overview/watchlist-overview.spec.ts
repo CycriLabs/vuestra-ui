@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
 import { Dialog } from '@eam-js/components/dialog';
 import {
@@ -11,7 +10,6 @@ import { ApiError, QueryClient } from '@eam-js/core/http';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
-import { enUS } from '@eam-js/core/time';
 import {
   SecurityPriceSyncDto,
   WatchlistDto,
@@ -276,7 +274,6 @@ describe('WatchlistOverview', () => {
       providers: [
         provideHttpTesting(),
         provideFeatureShellSlotsTesting(),
-        { provide: MAT_DATE_LOCALE, useValue: enUS },
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: ToastService, useValue: toast },
         { provide: Dialog, useValue: { open: openDialog } },
