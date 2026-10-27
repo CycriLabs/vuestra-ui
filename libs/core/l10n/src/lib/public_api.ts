@@ -9,4 +9,5 @@ export {
   TranslocoDecimalPipe,
   TranslocoPercentPipe,
 } from './number-pipes';
+export { injectLocale } from './inject-locale';
 export { provideL10n } from './providers';
