@@ -1,7 +1,6 @@
+import { DatePicker } from '@eam-js/components/date-picker';
 import { Component, inject, signal } from '@angular/core';
 import { form, FormField, min, required, submit } from '@angular/forms/signals';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import { Checkbox } from '@eam-js/components/checkbox';
@@ -66,8 +65,8 @@ export interface CreateTransactionDialogData {
 @Component({
   selector: 'create-transaction-dialog',
   imports: [
+    DatePicker,
     TranslocoDirective,
-    MatDatepickerModule,
     Button,
     Checkbox,
     CollectionSelectComponent,
@@ -200,13 +199,7 @@ export interface CreateTransactionDialogData {
             <label for="issueDate" vxLabel>
               {{ t('sec-transaction-dialog.issue-date') }}
             </label>
-            <input
-              vxInput
-              [formField]="form.issueDate"
-              [matDatepicker]="datepicker"
-            />
-            <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
-            <mat-datepicker #datepicker />
+            <vx-date-picker id="issueDate" [formField]="form.issueDate" />
           </vx-form-field>
         </div>
       </div>
@@ -236,7 +229,6 @@ export interface CreateTransactionDialogData {
       </div>
     </form>
   `,
-  providers: [provideDateFnsAdapter()],
 })
 export class CreateTransactionDialog {
   private readonly accountsService = inject(AccountsApiService);

@@ -1,10 +1,8 @@
-import { Component, input, output } from '@angular/core';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
+import { Component, computed, input, output } from '@angular/core';
 import {
-  MatDatepickerInputEvent,
-  MatDatepickerModule,
-} from '@angular/material/datepicker';
-import { MatFormFieldModule } from '@angular/material/form-field';
+  DateRangePicker,
+  DateRange as PickedRange,
+} from '@eam-js/components/date-picker';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 
 export interface DateRange {
@@ -14,28 +12,17 @@ export interface DateRange {
 
 @Component({
   selector: 'date-range-filter',
-  imports: [MatDatepickerModule, MatFormFieldModule, TranslocoDirective],
+  imports: [DateRangePicker, TranslocoDirective],
   template: `
-    <mat-form-field *transloco="let t; prefix: 'finances.date-range'">
-      <mat-date-range-input [rangePicker]="picker">
-        <input
-          matStartDate
-          [placeholder]="t('start')"
-          [value]="start() ?? null"
-          (dateChange)="onStartChange($event)"
-        />
-        <input
-          matEndDate
-          [placeholder]="t('end')"
-          [value]="end() ?? null"
-          (dateChange)="onEndChange($event)"
-        />
-      </mat-date-range-input>
-      <mat-datepicker-toggle matIconSuffix [for]="picker" />
-      <mat-date-range-picker #picker />
-    </mat-form-field>
+    <vx-date-range-picker
+      *transloco="let t; prefix: 'finances.date-range'"
+      class="w-72"
+      [endLabel]="t('end')"
+      [startLabel]="t('start')"
+      [value]="range()"
+      (valueChange)="onRangeChange($event)"
+    />
   `,
-  providers: [provideDateFnsAdapter()],
 })
 export class DateRangeFilterComponent {
   readonly start = input<Date>();
@@ -43,15 +30,14 @@ export class DateRangeFilterComponent {
 
   readonly dateRangeChanged = output<DateRange>();
 
-  private pendingStart: Date | null = null;
+  protected readonly range = computed<PickedRange>(() => ({
+    start: this.start() ?? null,
+    end: this.end() ?? null,
+  }));
 
-  protected onStartChange(event: MatDatepickerInputEvent<Date>) {
-    this.pendingStart = event.value;
-  }
-
-  protected onEndChange(event: MatDatepickerInputEvent<Date>) {
-    const start = this.pendingStart ?? this.start();
-    const end = event.value;
+  protected onRangeChange(range: PickedRange | null) {
+    const start = range?.start;
+    const end = range?.end;
     if (!start || !end) {
       return;
     }

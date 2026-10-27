@@ -1,12 +1,10 @@
+import { DatePicker } from '@eam-js/components/date-picker';
 import { Component, computed, inject, input, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FieldTree, FormField } from '@angular/forms/signals';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { Button } from '@eam-js/components/button';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
 import { Select } from '@eam-js/components/select';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
 import { ExchangeRateSources } from '@eam-js/finances/api';
@@ -20,13 +18,12 @@ import { ExchangeRateFilter } from './exchange-rates.store';
 @Component({
   selector: 'exchange-rate-filter-bar',
   imports: [
-    MatDatepickerModule,
+    DatePicker,
     FormField,
     Button,
     CurrencySelect,
     FormFieldImports,
     Icon,
-    Input,
     Select,
     TranslocoDirective,
   ],
@@ -66,27 +63,19 @@ import { ExchangeRateFilter } from './exchange-rates.store';
         <label for="exchange-rate-filter-start" vxLabel>
           {{ t('filter-start-date') }}
         </label>
-        <input
+        <vx-date-picker
           id="exchange-rate-filter-start"
-          vxInput
           [formField]="filter().startDate"
-          [matDatepicker]="startPicker"
         />
-        <mat-datepicker-toggle matIconSuffix [for]="startPicker" />
-        <mat-datepicker #startPicker />
       </vx-form-field>
       <vx-form-field>
         <label for="exchange-rate-filter-end" vxLabel>
           {{ t('filter-end-date') }}
         </label>
-        <input
+        <vx-date-picker
           id="exchange-rate-filter-end"
-          vxInput
           [formField]="filter().endDate"
-          [matDatepicker]="endPicker"
         />
-        <mat-datepicker-toggle matIconSuffix [for]="endPicker" />
-        <mat-datepicker #endPicker />
       </vx-form-field>
       <vx-form-field>
         <label for="exchange-rate-filter-source" vxLabel>
@@ -116,7 +105,6 @@ import { ExchangeRateFilter } from './exchange-rates.store';
       </button>
     </form>
   `,
-  providers: [provideDateFnsAdapter()],
   // the columns follow the width of the content area, not the viewport, as
   // the page sits between the navigation and the settings menu
   host: { class: '@container block' },

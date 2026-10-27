@@ -1,3 +1,4 @@
+import { DatePicker } from '@eam-js/components/date-picker';
 import { Component, computed, inject, signal } from '@angular/core';
 import {
   disabled,
@@ -7,8 +8,6 @@ import {
   required,
   validate,
 } from '@angular/forms/signals';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import {
@@ -50,7 +49,7 @@ const I18N = 'finances.sec-exchange-rates';
 @Component({
   selector: 'exchange-rate-dialog',
   imports: [
-    MatDatepickerModule,
+    DatePicker,
     FormField,
     FormRoot,
     Button,
@@ -110,14 +109,7 @@ const I18N = 'finances.sec-exchange-rates';
               <label for="exchange-rate-date" vxLabel>
                 {{ t('effective-date') }}
               </label>
-              <input
-                id="exchange-rate-date"
-                vxInput
-                [formField]="form.date"
-                [matDatepicker]="datepicker"
-              />
-              <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
-              <mat-datepicker #datepicker />
+              <vx-date-picker id="exchange-rate-date" [formField]="form.date" />
             </vx-form-field>
             <vx-form-field>
               <label for="exchange-rate-rate" vxLabel>
@@ -178,7 +170,6 @@ const I18N = 'finances.sec-exchange-rates';
       </div>
     </form>
   `,
-  providers: [provideDateFnsAdapter()],
 })
 export class ExchangeRateDialog {
   private readonly service = inject(ExchangeRatesApiService);

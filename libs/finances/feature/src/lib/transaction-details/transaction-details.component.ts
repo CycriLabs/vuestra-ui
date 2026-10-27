@@ -6,11 +6,10 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { createPayload } from '@eam-js/backend/api';
 import { Tag } from '@eam-js/components/tag';
 import { Button } from '@eam-js/components/button';
+import { DatePicker } from '@eam-js/components/date-picker';
 import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
@@ -44,7 +43,7 @@ import { TransactionTags } from './transaction-tags';
   imports: [
     TranslocoCurrencyPipe,
     TranslocoDirective,
-    MatDatepickerModule,
+    DatePicker,
     Tag,
     Button,
     DateTimeDisplayComponent,
@@ -205,14 +204,11 @@ import { TransactionTags } from './transaction-tags';
                 <label for="issue-date" vxLabel>
                   {{ t('sec-transactions.issue-date') }}
                 </label>
-                <input
+                <vx-date-picker
                   disabled
                   id="issue-date"
-                  vxInput
-                  [matDatepicker]="datepicker"
-                  [value]="transaction().issueDate"
+                  [value]="issueDate()"
                 />
-                <mat-datepicker #datepicker />
               </vx-form-field>
 
               <div class="flex flex-col gap-1.5">
@@ -309,7 +305,7 @@ import { TransactionTags } from './transaction-tags';
       </div>
     </ng-container>
   `,
-  providers: [provideDateFnsAdapter(), CategoriesStore],
+  providers: [CategoriesStore],
 })
 export class TransactionDetailsComponent {
   readonly accounts = input.required<AccountDto[]>();
@@ -324,6 +320,9 @@ export class TransactionDetailsComponent {
   private readonly service = inject(AccountTransactionsApiService);
 
   protected readonly categories = this.categoriesStore.entities;
+  protected readonly issueDate = computed(
+    () => new Date(this.transaction().issueDate)
+  );
   protected readonly selectedAccount = computed(() =>
     this.accounts().find(account => account.id === this.transaction().accountId)
   );

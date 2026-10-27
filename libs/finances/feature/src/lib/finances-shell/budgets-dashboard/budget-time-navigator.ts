@@ -1,38 +1,12 @@
 import { Component, input, linkedSignal, output } from '@angular/core';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import {
-  MatDatepicker,
-  MatDatepickerModule,
-} from '@angular/material/datepicker';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
 import { Button } from '@eam-js/components/button';
+import { DatePicker } from '@eam-js/components/date-picker';
 import { Icon } from '@eam-js/components/icon';
 import { addMonths, startOfMonth } from '@eam-js/core/time';
-import { TranslocoDatePipe } from '@eam-js/core/l10n';
-
-export const FORMATS = {
-  parse: {
-    dateInput: 'MM/yyyy',
-  },
-  display: {
-    dateInput: 'MM/yyyy',
-    monthYearLabel: 'MMM yyyy',
-    dateA11yLabel: 'LL',
-    monthYearA11yLabel: 'MMMM yyyy',
-  },
-};
 
 @Component({
   selector: 'budget-time-navigator',
-  imports: [
-    TranslocoDatePipe,
-    MatDatepickerModule,
-    MatFormFieldModule,
-    MatInputModule,
-    Button,
-    Icon,
-  ],
+  imports: [Button, DatePicker, Icon],
   template: `
     <button
       variant="outline"
@@ -53,40 +27,20 @@ export const FORMATS = {
       <vx-icon>chevron_right</vx-icon>
     </button>
 
-    <mat-form-field class="date-display" (click)="picker.open()">
-      <input
-        disabled
-        matInput
-        [matDatepicker]="picker"
-        [max]="maxDate"
-        [min]="minDate"
-        [value]="currentDate()"
-      />
-      <mat-datepicker
-        #picker
-        disabled="false"
-        startView="multi-year"
-        (monthSelected)="setMonthAndYear($event, picker)"
-      />
-    </mat-form-field>
-    <button vx-button (click)="picker.open()">
-      {{ currentDate() | translocoDate: { month: '2-digit', year: 'numeric' } }}
-    </button>
+    <vx-date-picker
+      class="w-36"
+      mode="month"
+      [ariaLabel]="monthLabel()"
+      [max]="maxDate"
+      [min]="minDate"
+      [value]="currentDate()"
+      (valueChange)="setMonthAndYear($event)"
+    />
 
     <button variant="outline" vx-button (click)="jumpToToday()">
       {{ todayLabel() }}
     </button>
   `,
-  styles: [
-    `
-      .date-display {
-        visibility: hidden;
-        width: 0;
-        height: 0;
-      }
-    `,
-  ],
-  providers: [provideDateFnsAdapter(FORMATS)],
   host: {
     class: 'flex items-end gap-2',
   },
@@ -98,6 +52,7 @@ export class BudgetTimeNavigator {
   readonly previousLabel = input('Previous month');
   readonly nextLabel = input('Next month');
   readonly todayLabel = input('Today');
+  readonly monthLabel = input('Month');
 
   readonly dateChanged = output<Date>();
 
@@ -106,11 +61,13 @@ export class BudgetTimeNavigator {
   protected readonly maxDate = startOfMonth(addMonths(new Date(), 12));
   protected readonly currentDate = linkedSignal(() => this.date());
 
-  setMonthAndYear(monthAndYear: Date, datepicker: MatDatepicker<Date>) {
+  setMonthAndYear(monthAndYear: Date | null) {
+    if (!monthAndYear) {
+      return;
+    }
     const date = new Date(this.currentDate());
     date.setFullYear(monthAndYear.getFullYear(), monthAndYear.getMonth());
     this.selectDate(date);
-    datepicker.close();
   }
 
   jumpToPreviousMonth() {

@@ -1,7 +1,6 @@
+import { DatePicker } from '@eam-js/components/date-picker';
 import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { createPayload } from '@eam-js/backend/api';
 import { Button } from '@eam-js/components/button';
 import {
@@ -54,8 +53,8 @@ export interface TradeDialogData {
 @Component({
   selector: 'trade-dialog',
   imports: [
+    DatePicker,
     TranslocoCurrencyPipe,
-    MatDatepickerModule,
     FormField,
     FormRoot,
     Button,
@@ -135,14 +134,7 @@ export interface TradeDialogData {
             </vx-form-field>
             <vx-form-field>
               <label for="trade-date" vxLabel>{{ t('date') }}</label>
-              <input
-                id="trade-date"
-                vxInput
-                [formField]="form.date"
-                [matDatepicker]="datepicker"
-              />
-              <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
-              <mat-datepicker #datepicker />
+              <vx-date-picker id="trade-date" [formField]="form.date" />
             </vx-form-field>
           </div>
 
@@ -222,7 +214,6 @@ export interface TradeDialogData {
       </div>
     </form>
   `,
-  providers: [provideDateFnsAdapter()],
 })
 export class TradeDialog {
   private readonly service = inject(InvestmentsApiService);
