@@ -290,6 +290,38 @@ export class ProjectsRepository {
     });
   }
 
+  deleteMilestone() {
+    return mutationOptions({
+      mutationFn: (payload: { project: ProjectDto; milestone: MilestoneDto }) =>
+        lastValueFrom(
+          this.projectMilestonesApiService.delete(
+            payload.project.slug,
+            payload.milestone.id
+          )
+        ),
+      meta: {
+        notify: {
+          success: {
+            title: 'projects.notifications.milestoneDeleted.title',
+            message: 'projects.notifications.milestoneDeleted.message',
+            params: (
+              _: unknown,
+              { milestone }: { milestone: MilestoneDto }
+            ) => ({ milestone }),
+          },
+          error: {
+            title: 'projects.notifications.milestoneDeleted.errorTitle',
+          },
+        },
+      },
+      onSuccess: (_, { project }) => {
+        this.queryClient.invalidateQueries({
+          queryKey: PROJECT_MILESTONES_KEYS.milestones(project.slug),
+        });
+      },
+    });
+  }
+
   workflows() {
     return queryOptions({
       queryKey: WORKFLOWS_KEYS.criteria({}),

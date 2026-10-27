@@ -92,6 +92,15 @@ import { ViewProjectStore } from './view-project-store';
                               <vx-icon>edit</vx-icon>
                               <span>{{ t('editMilestone') }}</span>
                             </button>
+                            <button
+                              value="delete"
+                              variant="destructive"
+                              vxMenuItem
+                              (click)="onDeleteMilestone(milestone)"
+                            >
+                              <vx-icon>delete</vx-icon>
+                              <span>{{ t('deleteMilestone') }}</span>
+                            </button>
                           </ng-template>
                         </vx-menu>
                       </div>
@@ -139,6 +148,13 @@ export class ProjectMilestones {
     const project = this.projectQuery.data();
     if (project) {
       this.store.openMilestoneDialog(project, milestone);
+    }
+  }
+
+  onDeleteMilestone(milestone: MilestoneDto) {
+    const project = this.projectQuery.data();
+    if (project) {
+      this.store.deleteMilestoneConfirmation(project, milestone);
     }
   }
 }
