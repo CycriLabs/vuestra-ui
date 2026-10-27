@@ -1,0 +1,96 @@
+<div class="mb-2 flex items-center gap-1">
+  <button
+    class="grow justify-start"
+    data-test="period"
+    size="sm"
+    variant="none"
+    vx-button
+    [attr.aria-label]="periodButtonLabel() | transloco"
+    [disabled]="!coarserView()"
+    (click)="showCoarserView()"
+  >
+    <span aria-live="polite" data-test="period-label" [id]="periodId"
+      >{{ periodLabel() }}</span
+    >
+    @if (coarserView()) {
+    <vx-icon aria-hidden="true" size="s">arrow_drop_down</vx-icon>
+    }
+  </button>
+  <button
+    data-test="previous"
+    size="icon-s"
+    variant="none"
+    vx-button
+    [attr.aria-label]="'datePicker.previous.' + view() | transloco"
+    [disabled]="!canMove(-1)"
+    (click)="move(-1)"
+  >
+    <vx-icon>chevron_left</vx-icon>
+  </button>
+  <button
+    data-test="next"
+    size="icon-s"
+    variant="none"
+    vx-button
+    [attr.aria-label]="'datePicker.next.' + view() | transloco"
+    [disabled]="!canMove(1)"
+    (click)="move(1)"
+  >
+    <vx-icon>chevron_right</vx-icon>
+  </button>
+</div>
+
+<table
+  #grid
+  class="w-full border-separate border-spacing-y-0.5"
+  data-test="grid"
+  role="grid"
+  [attr.aria-labelledby]="periodId"
+  [attr.data-view]="view()"
+>
+  @if (view() === 'day') {
+  <thead>
+    <tr>
+      @for (weekday of weekdays(); track weekday.long) {
+      <th
+        class="vx-text-muted-xs pb-1 text-center font-medium"
+        data-test="weekday"
+        scope="col"
+        [attr.aria-label]="weekday.long"
+      >
+        {{ weekday.short }}
+      </th>
+      }
+    </tr>
+  </thead>
+  }
+  <tbody>
+    @for (row of rows(); track row[0].key) {
+    <tr>
+      @for (cell of row; track cell.key) {
+      <td
+        class="group/cell p-0 text-center outline-none"
+        data-test="cell"
+        role="gridcell"
+        [attr.aria-current]="cell.today ? 'date' : null"
+        [attr.aria-disabled]="cell.disabled || null"
+        [attr.aria-label]="cell.ariaLabel"
+        [attr.aria-selected]="cell.selected || cell.inRange"
+        [attr.data-date]="cell.key"
+        [class.bg-primary/15]="cell.inRange"
+        [class.rounded-e-md]="cell.rangeEnd"
+        [class.rounded-s-md]="cell.rangeStart"
+        [tabindex]="cell.key === activeKey() ? 0 : -1"
+        (click)="pick(cell)"
+        (keydown)="onKeydown($event)"
+        (mouseenter)="hovered.set(cell.date)"
+      >
+        <span aria-hidden="true" [class]="cell.className">
+          {{ cell.label }}
+        </span>
+      </td>
+      }
+    </tr>
+    }
+  </tbody>
+</table>

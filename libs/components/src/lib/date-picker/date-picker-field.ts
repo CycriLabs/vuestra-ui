@@ -1,0 +1,49 @@
+import { ConnectedPosition } from '@angular/cdk/overlay';
+import { CONTROL_HEIGHTS, cva, VariantProps } from '../core';
+
+/** The box around the text fields and the toggle, styled like `vx-input`. */
+export const datePickerFieldVariants = cva(
+  'border-input focus-within:border-ring focus-within:ring-ring/50 data-invalid:border-error data-invalid:ring-error/20 dark:data-invalid:ring-error/40 bg-background dark:bg-input/30 flex w-full min-w-0 items-center gap-1 rounded-md border text-base shadow-xs transition-[color,box-shadow] focus-within:ring-[3px] data-disabled:cursor-not-allowed data-disabled:opacity-50 md:text-sm',
+  {
+    variants: {
+      size: {
+        sm: `${CONTROL_HEIGHTS.sm} ps-2.5 pe-1`,
+        default: `${CONTROL_HEIGHTS.default} ps-3 pe-1`,
+        lg: `${CONTROL_HEIGHTS.lg} ps-4 pe-1.5`,
+      },
+    },
+    defaultVariants: {
+      size: 'default',
+    },
+  }
+);
+
+export type DatePickerFieldVariants = VariantProps<
+  typeof datePickerFieldVariants
+>;
+
+/** The text field inside the box. */
+export const DATE_PICKER_INPUT_CLASS =
+  'placeholder:text-muted-foreground h-full w-full min-w-0 bg-transparent outline-none disabled:cursor-not-allowed';
+
+/** The popup, like the one of `vx-select`. */
+export const DATE_PICKER_POPUP_CLASS =
+  'bg-background text-foreground flex w-72 flex-col gap-3 rounded-md border p-3 shadow-md';
+
+/** Open below the field, or above when there is not enough space below. */
+export const DATE_PICKER_POSITIONS: ConnectedPosition[] = [
+  {
+    originX: 'start',
+    originY: 'bottom',
+    overlayX: 'start',
+    overlayY: 'top',
+    offsetY: 4,
+  },
+  {
+    originX: 'start',
+    originY: 'top',
+    overlayX: 'start',
+    overlayY: 'bottom',
+    offsetY: -4,
+  },
+];
