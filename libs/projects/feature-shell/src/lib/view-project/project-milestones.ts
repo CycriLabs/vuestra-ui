@@ -5,10 +5,12 @@ import { Divider } from '@eam-js/components/divider';
 import { EmptyState } from '@eam-js/components/empty-state';
 import { isTypingInForm } from '@eam-js/components/hotkeys';
 import { Icon } from '@eam-js/components/icon';
+import { MenuImports } from '@eam-js/components/menu';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
 import { injectMutation } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { MilestoneDto } from '@eam-js/projects/api';
 import { ProjectsRepository } from '@eam-js/projects/data-access';
 import { ViewProjectStore } from './view-project-store';
 
@@ -22,6 +24,7 @@ import { ViewProjectStore } from './view-project-store';
     Divider,
     EmptyState,
     Icon,
+    MenuImports,
     SkeletonDirective,
   ],
   template: `
@@ -70,9 +73,27 @@ import { ViewProjectStore } from './view-project-store';
                           {{ milestone.version }}
                         </div>
 
-                        <button variant="outline" vx-button>
+                        <button
+                          variant="outline"
+                          vx-button
+                          [attr.aria-label]="t('actions')"
+                          [vxMenuTrigger]="milestoneMenu"
+                        >
                           <vx-icon>more_horiz</vx-icon>
                         </button>
+
+                        <vx-menu #milestoneMenu="ngMenu">
+                          <ng-template ngMenuContent>
+                            <button
+                              value="edit"
+                              vxMenuItem
+                              (click)="onEditMilestone(milestone)"
+                            >
+                              <vx-icon>edit</vx-icon>
+                              <span>{{ t('editMilestone') }}</span>
+                            </button>
+                          </ng-template>
+                        </vx-menu>
                       </div>
 
                       @if (!$last) {
@@ -110,7 +131,14 @@ export class ProjectMilestones {
       return true;
     }
 
-    this.store.openCreateMilestoneDialog(project);
+    this.store.openMilestoneDialog(project);
     return false;
+  }
+
+  onEditMilestone(milestone: MilestoneDto) {
+    const project = this.projectQuery.data();
+    if (project) {
+      this.store.openMilestoneDialog(project, milestone);
+    }
   }
 }

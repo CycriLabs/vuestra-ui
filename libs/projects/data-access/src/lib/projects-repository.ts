@@ -18,6 +18,7 @@ import {
   ProjectAttachmentDto,
   ProjectDto,
   ProjectRequestParamDto,
+  UpdateMilestoneDto,
   UpdateProjectDto,
   WorkflowDto,
 } from '@eam-js/projects/api';
@@ -248,6 +249,43 @@ export class ProjectsRepository {
             title: 'projects.notifications.milestoneCreated.errorTitle',
           },
         },
+      },
+    });
+  }
+
+  updateMilestone() {
+    return mutationOptions({
+      mutationFn: (payload: {
+        project: ProjectDto;
+        milestone: MilestoneDto;
+        request: UpdateMilestoneDto;
+      }) =>
+        lastValueFrom(
+          this.projectMilestonesApiService.update(
+            payload.project.slug,
+            payload.milestone.id,
+            createPayload(payload.request)
+          )
+        ),
+      meta: {
+        notify: {
+          success: {
+            title: 'projects.notifications.milestoneUpdated.title',
+            message: 'projects.notifications.milestoneUpdated.message',
+            params: (
+              _: unknown,
+              { request }: { request: UpdateMilestoneDto }
+            ) => ({ milestone: request }),
+          },
+          error: {
+            title: 'projects.notifications.milestoneUpdated.errorTitle',
+          },
+        },
+      },
+      onSuccess: (_, { project }) => {
+        this.queryClient.invalidateQueries({
+          queryKey: PROJECT_MILESTONES_KEYS.milestones(project.slug),
+        });
       },
     });
   }
