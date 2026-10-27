@@ -1,25 +1,10 @@
-import { Component, input, model, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { form, FormValueControl } from '@angular/forms/signals';
-import { RadioButton, RadioGroup } from '@eam-js/components/radio-group';
+import { form } from '@angular/forms/signals';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { RuleConditionsEditor } from './rule-conditions-editor';
 import { ruleSchema, RuleModel, toRuleModel } from './rule-model';
 import { RuleOptions } from './rule-options';
-
-// The radio group and button import each other, which the JIT compiler of the
-// tests can't resolve; the editor uses these stand-ins instead.
-@Component({ selector: 'vx-radio-group', template: '<ng-content />' })
-class RadioGroupStub implements FormValueControl<string | null> {
-  readonly value = model<string | null>(null);
-  readonly ariaLabelledby = input<string>();
-  readonly orientation = input<string>();
-}
-
-@Component({ selector: 'vx-radio-button', template: '<ng-content />' })
-class RadioButtonStub {
-  readonly value = input<string>();
-}
 
 @Component({
   imports: [RuleConditionsEditor],
@@ -118,10 +103,6 @@ describe('RuleConditionsEditor', () => {
           },
         },
       ],
-    });
-    TestBed.overrideComponent(RuleConditionsEditor, {
-      remove: { imports: [RadioGroup, RadioButton] },
-      add: { imports: [RadioGroupStub, RadioButtonStub] },
     });
     fixture = TestBed.createComponent(TestHostComponent);
     element = fixture.nativeElement;

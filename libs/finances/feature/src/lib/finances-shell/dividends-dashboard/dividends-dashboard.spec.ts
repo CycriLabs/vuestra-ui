@@ -1,8 +1,6 @@
-import { Component, inject, input, model } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { RadioButton, RadioGroup } from '@eam-js/components/radio-group';
 import { ToastService } from '@eam-js/components/toast';
 import {
   ApiError,
@@ -28,25 +26,6 @@ import en from '../../../i18n/en.json';
 import { DividendsDashboard } from './dividends-dashboard';
 
 const CURRENT_YEAR = new Date().getFullYear();
-
-// The radio group and button import each other, which the JIT compiler of the
-// tests can't resolve; the page uses these stand-ins instead.
-@Component({ selector: 'vx-radio-group', template: '<ng-content />' })
-class RadioGroupStub {
-  readonly value = model<string | null>(null);
-  readonly ariaLabelledby = input<string>();
-  readonly orientation = input<string>();
-}
-
-@Component({
-  selector: 'vx-radio-button',
-  template: '<ng-content />',
-  host: { '(click)': 'group.value.set(value())' },
-})
-class RadioButtonStub {
-  protected readonly group = inject(RadioGroupStub);
-  readonly value = input<string>();
-}
 
 /** Report with data from the previous to the next year and two payments. */
 function report(year: number): DividendReportDto {
@@ -211,10 +190,6 @@ describe('DividendsDashboard', () => {
         { provide: DividendsApiService, useValue: dividends },
       ],
     });
-    TestBed.overrideComponent(DividendsDashboard, {
-      remove: { imports: [RadioGroup, RadioButton] },
-      add: { imports: [RadioGroupStub, RadioButtonStub] },
-    });
     await TestBed.compileComponents();
   });
 
@@ -252,7 +227,7 @@ describe('DividendsDashboard', () => {
   it('switches between net and gross amounts', async () => {
     await open('/dividends');
 
-    element.querySelectorAll<HTMLElement>('vx-radio-button')[1].click();
+    element.querySelectorAll<HTMLElement>('vx-select-button-option')[1].click();
     await settle();
 
     expect(query('total')?.textContent).toContain('€36.00');

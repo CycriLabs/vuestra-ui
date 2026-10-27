@@ -4,7 +4,7 @@ import { CardImports } from '@eam-js/components/card';
 import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
 import { NotificationBox } from '@eam-js/components/notification';
-import { RadioButton, RadioGroup } from '@eam-js/components/radio-group';
+import { SelectButtonImports } from '@eam-js/components/select-button';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { TabImports } from '@eam-js/components/tabs';
 import { injectQuery } from '@eam-js/core/http';
@@ -38,13 +38,12 @@ const DIMENSIONS: Dimension[] = ['categories', 'merchants', 'accounts', 'tags'];
 @Component({
   selector: 'reports-dashboard',
   imports: [
+    SelectButtonImports,
     Button,
     CardImports,
     FeatureShellActions,
     Icon,
     NotificationBox,
-    RadioButton,
-    RadioGroup,
     SkeletonComponent,
     TabImports,
     TranslocoDirective,
@@ -66,17 +65,18 @@ const DIMENSIONS: Dimension[] = ['categories', 'merchants', 'accounts', 'tags'];
       </ng-container>
 
       <div class="mb-3 flex flex-wrap items-center gap-2">
-        @for (preset of presets; track preset) {
-          <button
-            size="sm"
-            vx-button
-            [attr.aria-pressed]="store.preset() === preset"
-            [variant]="store.preset() === preset ? 'default' : 'outline'"
-            (click)="store.selectPreset(preset)"
-          >
-            {{ t('presets.' + preset) }}
-          </button>
-        }
+        <vx-select-button
+          size="sm"
+          [attr.aria-label]="t('period')"
+          [value]="store.preset()"
+          (valueChange)="$event && store.selectPreset($event)"
+        >
+          @for (preset of presets; track preset) {
+            <vx-select-button-option [value]="preset">
+              {{ t('presets.' + preset) }}
+            </vx-select-button-option>
+          }
+        </vx-select-button>
         <div class="grow"></div>
         <date-range-filter
           [end]="store.period().end"
@@ -128,19 +128,18 @@ const DIMENSIONS: Dimension[] = ['categories', 'merchants', 'accounts', 'tags'];
         <vx-card-header>
           <vx-card-title>{{ t('breakdown') }}</vx-card-title>
           <vx-card-subtitle>{{ t('breakdown-subtitle') }}</vx-card-subtitle>
-          <span class="sr-only" id="report-flow">{{ t('flow') }}</span>
-          <vx-radio-group
-            ariaLabelledby="report-flow"
-            orientation="horizontal"
+          <vx-select-button
+            size="sm"
+            [attr.aria-label]="t('flow')"
             [(value)]="flow"
           >
-            <vx-radio-button value="expense">
+            <vx-select-button-option value="expense">
               {{ t('expense') }}
-            </vx-radio-button>
-            <vx-radio-button value="income">
+            </vx-select-button-option>
+            <vx-select-button-option value="income">
               {{ t('income') }}
-            </vx-radio-button>
-          </vx-radio-group>
+            </vx-select-button-option>
+          </vx-select-button>
         </vx-card-header>
         <vx-card-content>
           @if (statementQuery.data(); as statement) {

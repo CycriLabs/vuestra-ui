@@ -1,10 +1,9 @@
-import { _IdGenerator } from '@angular/cdk/a11y';
 import { Component, computed, inject, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
-import { RadioButton, RadioGroup } from '@eam-js/components/radio-group';
 import { Select } from '@eam-js/components/select';
+import { SelectButtonImports } from '@eam-js/components/select-button';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
 import { RuleOperator } from '@eam-js/finances/api';
 import {
@@ -33,11 +32,10 @@ function hasAmount(conditions: ConditionModel[]): boolean {
 @Component({
   selector: 'rule-conditions-editor',
   imports: [
+    SelectButtonImports,
     FormField,
     Button,
     Icon,
-    RadioButton,
-    RadioGroup,
     Select,
     TranslocoDirective,
     RuleValueField,
@@ -45,15 +43,18 @@ function hasAmount(conditions: ConditionModel[]): boolean {
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-rules'">
       @if (conditions()().value().length > 1) {
-        <span class="sr-only" [id]="matchId">{{ t('match') }}</span>
-        <vx-radio-group
-          orientation="horizontal"
-          [ariaLabelledby]="matchId"
+        <vx-select-button
+          class="self-start"
+          [attr.aria-label]="t('match')"
           [formField]="match()"
         >
-          <vx-radio-button value="AND">{{ t('match-AND') }}</vx-radio-button>
-          <vx-radio-button value="OR">{{ t('match-OR') }}</vx-radio-button>
-        </vx-radio-group>
+          <vx-select-button-option value="AND">
+            {{ t('match-AND') }}
+          </vx-select-button-option>
+          <vx-select-button-option value="OR">
+            {{ t('match-OR') }}
+          </vx-select-button-option>
+        </vx-select-button>
       }
 
       @for (condition of conditions(); track condition) {
@@ -161,7 +162,6 @@ export class RuleConditionsEditor {
   /** Whether the editor shows the conditions of a group. */
   readonly nested = input(false);
 
-  protected readonly matchId = inject(_IdGenerator).getId('rule-match-');
   protected readonly valueKinds = CONDITION_VALUE_KINDS;
 
   protected readonly conditionTypes = computed(() =>

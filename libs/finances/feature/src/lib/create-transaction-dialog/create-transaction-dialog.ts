@@ -18,12 +18,12 @@ import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
-import { RadioButton, RadioGroup } from '@eam-js/components/radio-group';
 import {
   Select,
   SelectLabelDef,
   SelectOptionDef,
 } from '@eam-js/components/select';
+import { SelectButtonImports } from '@eam-js/components/select-button';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import {
@@ -65,6 +65,7 @@ export interface CreateTransactionDialogData {
 @Component({
   selector: 'create-transaction-dialog',
   imports: [
+    SelectButtonImports,
     DatePicker,
     TranslocoDirective,
     Button,
@@ -76,8 +77,6 @@ export interface CreateTransactionDialogData {
     Input,
     NotificationBox,
     LoadingButtonDirective,
-    RadioButton,
-    RadioGroup,
     Select,
     SelectOptionDef,
     SelectLabelDef,
@@ -163,21 +162,18 @@ export interface CreateTransactionDialogData {
             </vx-hint>
           </vx-form-field>
 
-          <span class="sr-only" id="direction">
-            {{ t('sec-transaction-dialog.direction') }}
-          </span>
-          <vx-radio-group
-            ariaLabelledby="direction"
-            orientation="horizontal"
+          <vx-select-button
+            class="self-start"
+            [attr.aria-label]="t('sec-transaction-dialog.direction')"
             [formField]="form.direction"
           >
-            <vx-radio-button value="EXPENSE">
+            <vx-select-button-option value="EXPENSE">
               {{ t('sec-transaction-dialog.expense') }}
-            </vx-radio-button>
-            <vx-radio-button value="INCOME">
+            </vx-select-button-option>
+            <vx-select-button-option value="INCOME">
               {{ t('sec-transaction-dialog.income') }}
-            </vx-radio-button>
-          </vx-radio-group>
+            </vx-select-button-option>
+          </vx-select-button>
 
           <vx-form-field class="w-full">
             <label for="amount" vxLabel>

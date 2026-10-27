@@ -6,7 +6,7 @@ import { FeatureShellActions } from '@eam-js/components/feature-shell-container'
 import { Icon } from '@eam-js/components/icon';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { NotificationBox } from '@eam-js/components/notification';
-import { RadioButton, RadioGroup } from '@eam-js/components/radio-group';
+import { SelectButtonImports } from '@eam-js/components/select-button';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
 import { Tag, TagVariant } from '@eam-js/components/tag';
 import { TranslocoDirective } from '@eam-js/core/i18n';
@@ -34,6 +34,7 @@ const SYNC_STATUS_VARIANTS: Record<DividendSyncStatus, TagVariant> = {
 @Component({
   selector: 'dividends-dashboard',
   imports: [
+    SelectButtonImports,
     Button,
     CardImports,
     EmptyState,
@@ -41,8 +42,6 @@ const SYNC_STATUS_VARIANTS: Record<DividendSyncStatus, TagVariant> = {
     Icon,
     LoadingButtonDirective,
     NotificationBox,
-    RadioButton,
-    RadioGroup,
     SkeletonComponent,
     Tag,
     TranslocoDatePipe,
@@ -71,17 +70,14 @@ const SYNC_STATUS_VARIANTS: Record<DividendSyncStatus, TagVariant> = {
           [year]="store.year()"
           (yearChange)="store.setYear($event)"
         />
-        <span class="sr-only" id="dividend-mode">{{ t('mode') }}</span>
-        <vx-radio-group
-          ariaLabelledby="dividend-mode"
-          orientation="horizontal"
-          [(value)]="store.mode"
-        >
-          <vx-radio-button value="net">{{ t('modes.net') }}</vx-radio-button>
-          <vx-radio-button value="gross">
+        <vx-select-button [attr.aria-label]="t('mode')" [(value)]="store.mode">
+          <vx-select-button-option value="net">
+            {{ t('modes.net') }}
+          </vx-select-button-option>
+          <vx-select-button-option value="gross">
             {{ t('modes.gross') }}
-          </vx-radio-button>
-        </vx-radio-group>
+          </vx-select-button-option>
+        </vx-select-button>
         <div class="grow"></div>
         <div
           aria-live="polite"

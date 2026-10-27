@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { Button } from '@eam-js/components/button';
-import { RadioButton, RadioGroup } from '@eam-js/components/radio-group';
 import {
   Select,
   SelectLabelDef,
   SelectOptionDef,
 } from '@eam-js/components/select';
+import { SelectButtonImports } from '@eam-js/components/select-button';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { EarningsScopes } from '@eam-js/finances/api';
 import { DateRange, DateRangeFilterComponent } from '@eam-js/finances/ui';
@@ -19,10 +19,9 @@ import { EarningsStore } from './earnings-store';
 @Component({
   selector: 'earnings-filters',
   imports: [
+    SelectButtonImports,
     Button,
     DateRangeFilterComponent,
-    RadioButton,
-    RadioGroup,
     Select,
     SelectLabelDef,
     SelectOptionDef,
@@ -30,18 +29,19 @@ import { EarningsStore } from './earnings-store';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-earnings'">
-      <span class="sr-only" id="earnings-view">{{ t('view') }}</span>
-      <vx-radio-group
-        ariaLabelledby="earnings-view"
-        orientation="horizontal"
+      <vx-select-button
+        size="sm"
+        [attr.aria-label]="t('view')"
         [value]="store.view()"
-        (valueChange)="store.setView($event === 'month' ? 'month' : 'list')"
+        (valueChange)="$event && store.setView($event)"
       >
-        <vx-radio-button value="list">{{ t('views.list') }}</vx-radio-button>
-        <vx-radio-button value="month">
+        <vx-select-button-option value="list">
+          {{ t('views.list') }}
+        </vx-select-button-option>
+        <vx-select-button-option value="month">
           {{ t('views.month') }}
-        </vx-radio-button>
-      </vx-radio-group>
+        </vx-select-button-option>
+      </vx-select-button>
       <vx-select
         class="w-44"
         data-test="scope"

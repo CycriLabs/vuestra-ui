@@ -1,9 +1,7 @@
-import { Component, inject, input, model } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { isoDate } from '@eam-js/components/calendar';
-import { RadioButton, RadioGroup } from '@eam-js/components/radio-group';
 import { ToastService } from '@eam-js/components/toast';
 import {
   ApiError,
@@ -27,28 +25,8 @@ import { addDays, addMonths, endOfMonth, startOfMonth } from 'date-fns';
 import { Observable, of, throwError } from 'rxjs';
 import en from '../../../i18n/en.json';
 import { EarningsDashboard } from './earnings-dashboard';
-import { EarningsFilters } from './earnings-filters';
 
 const TODAY = new Date();
-
-// The radio group and button import each other, which the JIT compiler of the
-// tests can't resolve; the filters use these stand-ins instead.
-@Component({ selector: 'vx-radio-group', template: '<ng-content />' })
-class RadioGroupStub {
-  readonly value = model<string | null>(null);
-  readonly ariaLabelledby = input<string>();
-  readonly orientation = input<string>();
-}
-
-@Component({
-  selector: 'vx-radio-button',
-  template: '<ng-content />',
-  host: { '(click)': 'group.value.set(value())' },
-})
-class RadioButtonStub {
-  protected readonly group = inject(RadioGroupStub);
-  readonly value = input<string>();
-}
 
 function security(
   ticker: string,
@@ -251,10 +229,6 @@ describe('EarningsDashboard', () => {
         { provide: EarningsApiService, useValue: earnings },
       ],
     });
-    TestBed.overrideComponent(EarningsFilters, {
-      remove: { imports: [RadioGroup, RadioButton] },
-      add: { imports: [RadioGroupStub, RadioButtonStub] },
-    });
     await TestBed.compileComponents();
   });
 
@@ -294,7 +268,7 @@ describe('EarningsDashboard', () => {
   it('loads the shown month in the month view', async () => {
     await open('/earnings');
 
-    element.querySelectorAll<HTMLElement>('vx-radio-button')[1].click();
+    element.querySelectorAll<HTMLElement>('vx-select-button-option')[1].click();
     await settle();
 
     expect(url()).toBe('/earnings?view=month');
