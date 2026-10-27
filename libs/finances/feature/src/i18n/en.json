@@ -799,7 +799,8 @@
   "year-navigator": {
     "previous": "Previous year",
     "next": "Next year",
-    "current-year": "Current year"
+    "current-year": "Current year",
+    "year": "Year"
   },
   "ai": {
     "suggest": "Get AI suggestion",
