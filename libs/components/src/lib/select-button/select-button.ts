@@ -43,7 +43,7 @@ export const selectButtonOptionVariants = cva(
   {
     variants: {
       size: {
-        sm: 'px-2 text-xs',
+        sm: 'px-2.5 text-sm',
         default: 'px-3 text-sm',
         lg: 'px-4 text-sm',
       },
