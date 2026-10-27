@@ -26,11 +26,18 @@ export interface ErrorTranslation {
  */
 export function errorTranslation(error: ValidationError): ErrorTranslation {
   const kind = KNOWN_ERROR_KINDS.has(error.kind) ? error.kind : 'invalid';
+  // only plain values: errors also carry their field tree, e.g. parse errors
   const params = Object.fromEntries(
-    Object.entries(error).map(([key, value]) => [
-      key,
-      value instanceof Date ? value.toLocaleDateString() : value,
-    ])
+    Object.entries(error)
+      .filter(
+        ([, value]) =>
+          value instanceof Date ||
+          ['string', 'number', 'boolean'].includes(typeof value)
+      )
+      .map(([key, value]) => [
+        key,
+        value instanceof Date ? value.toLocaleDateString() : value,
+      ])
   );
   return { key: `formErrors.${kind}`, params };
 }
