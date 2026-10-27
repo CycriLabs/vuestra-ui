@@ -6,7 +6,6 @@ import {
   Component,
   computed,
   ElementRef,
-  inject,
   input,
   linkedSignal,
   model,
@@ -14,10 +13,9 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { FormValueControl } from '@angular/forms/signals';
 import { TranslocoPipe } from '@eam-js/core/i18n';
-import { TranslocoLocaleService } from '@eam-js/core/l10n';
+import { injectLocale } from '@eam-js/core/l10n';
 import { Button } from '../button';
 import { FormFieldControl } from '../form-field/form-field-control';
 import { Icon } from '../icon';
@@ -164,16 +162,13 @@ export class DateRangePicker
   extends FormFieldControl
   implements FormValueControl<DateRange | null>
 {
-  private readonly localeService = inject(TranslocoLocaleService);
   private readonly startElement =
     viewChild.required<ElementRef<HTMLInputElement>>('start');
   private readonly toggleElement =
     viewChild.required<ElementRef<HTMLButtonElement>>('toggleButton');
   private readonly calendar = viewChild(DatePickerCalendar);
 
-  private readonly appLocale = toSignal(this.localeService.localeChanges$, {
-    initialValue: this.localeService.getLocale(),
-  });
+  private readonly appLocale = injectLocale();
 
   readonly value = model<DateRange | null>(null);
   /** The earliest day; `min` would clash with the form min of the range. */

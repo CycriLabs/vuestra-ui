@@ -6,17 +6,15 @@ import {
   Component,
   computed,
   ElementRef,
-  inject,
   input,
   model,
   output,
   untracked,
   viewChild,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { FormValueControl, transformedValue } from '@angular/forms/signals';
 import { TranslocoPipe } from '@eam-js/core/i18n';
-import { TranslocoLocaleService } from '@eam-js/core/l10n';
+import { injectLocale } from '@eam-js/core/l10n';
 import { Button } from '../button';
 import { FormFieldControl } from '../form-field/form-field-control';
 import { Icon } from '../icon';
@@ -87,7 +85,6 @@ export class DatePicker
   extends FormFieldControl
   implements FormValueControl<Date | null>
 {
-  private readonly localeService = inject(TranslocoLocaleService);
   private readonly inputElement =
     viewChild.required<ElementRef<HTMLInputElement>>('input');
   private readonly toggleElement =
@@ -96,9 +93,7 @@ export class DatePicker
   private readonly hoursElement =
     viewChild<ElementRef<HTMLInputElement>>('hoursInput');
 
-  private readonly appLocale = toSignal(this.localeService.localeChanges$, {
-    initialValue: this.localeService.getLocale(),
-  });
+  private readonly appLocale = injectLocale();
 
   readonly value = model<Date | null>(null);
   readonly mode = input<DatePickerMode>('date');

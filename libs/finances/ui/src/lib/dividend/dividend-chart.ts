@@ -6,7 +6,6 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import {
   ChartCategory,
   ChartCategoryClick,
@@ -17,7 +16,7 @@ import {
 } from '@eam-js/charts';
 import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
 import { translateObjectSignal, TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoLocaleService } from '@eam-js/core/l10n';
+import { injectLocale, TranslocoLocaleService } from '@eam-js/core/l10n';
 import {
   DividendAmountDto,
   DividendAmountMode,
@@ -114,9 +113,7 @@ export class DividendChart {
   protected readonly color = COLOR;
   protected readonly width = signal(800);
 
-  private readonly locale = toSignal(this.localeService.localeChanges$, {
-    initialValue: this.localeService.getLocale(),
-  });
+  private readonly locale = injectLocale();
   private readonly labels = translateObjectSignal('sec-dividends.chart');
 
   protected readonly hasUnavailableMonths = computed(() =>

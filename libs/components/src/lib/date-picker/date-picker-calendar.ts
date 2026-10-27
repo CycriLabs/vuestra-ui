@@ -3,7 +3,6 @@ import {
   Component,
   computed,
   ElementRef,
-  inject,
   input,
   linkedSignal,
   model,
@@ -12,9 +11,8 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe } from '@eam-js/core/i18n';
-import { TranslocoLocaleService } from '@eam-js/core/l10n';
+import { injectLocale } from '@eam-js/core/l10n';
 import { Button } from '../button';
 import { calendarWeeks, firstDayOfWeek } from '../calendar/utils';
 import { Icon } from '../icon';
@@ -71,12 +69,9 @@ let nextId = 0;
   },
 })
 export class DatePickerCalendar {
-  private readonly localeService = inject(TranslocoLocaleService);
   private readonly grid = viewChild.required<ElementRef<HTMLElement>>('grid');
 
-  private readonly appLocale = toSignal(this.localeService.localeChanges$, {
-    initialValue: this.localeService.getLocale(),
-  });
+  private readonly appLocale = injectLocale();
 
   /** Pick a single date or a range of days. */
   readonly selectionMode = input<'single' | 'range'>('single');

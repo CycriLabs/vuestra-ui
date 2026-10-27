@@ -10,8 +10,7 @@ import {
   output,
   TemplateRef,
 } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { TranslocoLocaleService } from '@eam-js/core/l10n';
+import { injectLocale } from '@eam-js/core/l10n';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { calendarWeeks, firstDayOfWeek, isoDate, startOfMonth } from './utils';
@@ -171,11 +170,7 @@ export class CalendarDay {
   host: { class: 'block' },
 })
 export class Calendar {
-  private readonly localeService = inject(TranslocoLocaleService);
-
-  private readonly appLocale = toSignal(this.localeService.localeChanges$, {
-    initialValue: this.localeService.getLocale(),
-  });
+  private readonly appLocale = injectLocale();
 
   /** A day of the shown month; the current month by default. */
   readonly month = model<Date>(startOfMonth(new Date()));

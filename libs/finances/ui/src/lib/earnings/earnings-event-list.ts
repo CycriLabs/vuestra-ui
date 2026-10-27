@@ -1,7 +1,6 @@
-import { Component, computed, inject, input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, input } from '@angular/core';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoDatePipe, TranslocoLocaleService } from '@eam-js/core/l10n';
+import { TranslocoDatePipe, injectLocale } from '@eam-js/core/l10n';
 import { EarningsEventDto, EarningsEventStatus } from '@eam-js/finances/api';
 import { EarningsEventItem } from './earnings-event-item';
 import {
@@ -92,10 +91,7 @@ interface EarningsSection {
   `,
 })
 export class EarningsEventList {
-  private readonly localeService = inject(TranslocoLocaleService);
-  private readonly locale = toSignal(this.localeService.localeChanges$, {
-    initialValue: this.localeService.getLocale(),
-  });
+  private readonly locale = injectLocale();
 
   /** Events ordered by announcement date. */
   readonly events = input.required<EarningsEventDto[]>();
