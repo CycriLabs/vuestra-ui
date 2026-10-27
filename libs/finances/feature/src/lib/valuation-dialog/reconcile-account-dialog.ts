@@ -213,10 +213,14 @@ export class ReconcileAccountDialog {
     }
   );
 
-  /** Calculated balance at the date; reloaded after typing pauses. */
+  /**
+   * Calculated balance at the date; reloaded after typing pauses. Reads the
+   * date and balance fields only, so editing the notes does not reload it.
+   */
   protected readonly preview = rxResource({
     params: () => {
-      const { date, balance } = this.model();
+      const date = this.form.date().value();
+      const balance = this.form.balance().value();
       return date && typeof balance === 'number'
         ? { date: format(date, DATE_FORMAT), balance }
         : undefined;
