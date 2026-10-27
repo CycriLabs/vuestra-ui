@@ -1,6 +1,5 @@
+import { DatePicker } from '@eam-js/components/date-picker';
 import { Component, computed, inject, linkedSignal } from '@angular/core';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { EmptyState } from '@eam-js/components/empty-state';
@@ -8,7 +7,6 @@ import { VpFloorViewer } from '@eam-js/pro/floor-editor';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
 import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { Select } from '@eam-js/components/select';
 import { SkeletonComponent } from '@eam-js/components/skeleton';
@@ -39,7 +37,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
 @Component({
   selector: 'desk-booking',
   imports: [
-    MatDatepickerModule,
+    DatePicker,
     RouterLink,
     TranslocoDirective,
     ApiErrorBox,
@@ -52,7 +50,6 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
     FormFieldImports,
     FeatureShellActions,
     Icon,
-    Input,
     Select,
     SkeletonComponent,
   ],
@@ -119,17 +116,13 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
               <vx-form-field class="w-56">
                 <label for="desk-booking-date" vxLabel>{{ t('date') }}</label>
                 <div class="flex items-center gap-1">
-                  <input
+                  <vx-date-picker
                     id="desk-booking-date"
-                    vxInput
-                    [matDatepicker]="datepicker"
                     [max]="lastDate()"
                     [min]="firstDate()"
                     [value]="date()"
-                    (dateChange)="onDate($event.value)"
+                    (valueChange)="onDate($event)"
                   />
-                  <mat-datepicker-toggle matIconSuffix [for]="datepicker" />
-                  <mat-datepicker #datepicker />
                 </div>
               </vx-form-field>
               <div class="flex gap-1 pb-0.5">
@@ -228,7 +221,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
       }
     </ng-container>
   `,
-  providers: [DeskBookingStore, provideDateFnsAdapter()],
+  providers: [DeskBookingStore],
 })
 export class DeskBooking {
   private readonly transloco = inject(TranslocoService);

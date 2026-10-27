@@ -1,6 +1,5 @@
+import { DatePicker } from '@eam-js/components/date-picker';
 import { Component, computed, inject } from '@angular/core';
-import { provideDateFnsAdapter } from '@angular/material-date-fns-adapter';
-import { MatDatepickerModule } from '@angular/material/datepicker';
 import { Button } from '@eam-js/components/button';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
@@ -22,7 +21,7 @@ import { MyDeskBookingsStore } from './my-desk-bookings-store';
 @Component({
   selector: 'my-desk-bookings-filter-bar',
   imports: [
-    MatDatepickerModule,
+    DatePicker,
     TranslocoDirective,
     Button,
     FormFieldImports,
@@ -69,32 +68,24 @@ import { MyDeskBookingsStore } from './my-desk-bookings-store';
       <vx-form-field class="w-44">
         <label for="my-desk-bookings-from" vxLabel>{{ t('from') }}</label>
         <div class="flex items-center gap-1">
-          <input
+          <vx-date-picker
             id="my-desk-bookings-from"
-            vxInput
-            [matDatepicker]="fromPicker"
             [max]="to()"
             [value]="from()"
-            (dateChange)="store.setFrom(toIso($event.value))"
+            (valueChange)="store.setFrom(toIso($event))"
           />
-          <mat-datepicker-toggle matIconSuffix [for]="fromPicker" />
-          <mat-datepicker #fromPicker />
         </div>
       </vx-form-field>
 
       <vx-form-field class="w-44">
         <label for="my-desk-bookings-to" vxLabel>{{ t('to') }}</label>
         <div class="flex items-center gap-1">
-          <input
+          <vx-date-picker
             id="my-desk-bookings-to"
-            vxInput
-            [matDatepicker]="toPicker"
             [min]="from()"
             [value]="to()"
-            (dateChange)="store.setTo(toIso($event.value))"
+            (valueChange)="store.setTo(toIso($event))"
           />
-          <mat-datepicker-toggle matIconSuffix [for]="toPicker" />
-          <mat-datepicker #toPicker />
         </div>
       </vx-form-field>
 
@@ -124,7 +115,6 @@ import { MyDeskBookingsStore } from './my-desk-bookings-store';
       }
     </div>
   `,
-  providers: [provideDateFnsAdapter()],
 })
 export class MyDeskBookingsFilterBar {
   private readonly transloco = inject(TranslocoService);

@@ -1,8 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { enUS } from '@eam-js/core/time';
+import { provideL10n } from '@eam-js/core/l10n';
 import en from '../../../i18n/en.json';
 import { AddEmployeeDialog } from './add-employee-dialog';
 import { EmploymentDialogData } from './employment-model';
@@ -27,7 +26,7 @@ describe('AddEmployeeDialog', () => {
         }),
       ],
       providers: [
-        { provide: MAT_DATE_LOCALE, useValue: enUS },
+        provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: DialogRef, useValue: { close } },
         { provide: DIALOG_DATA, useValue: data },
       ],
