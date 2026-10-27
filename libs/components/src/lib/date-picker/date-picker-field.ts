@@ -40,22 +40,21 @@ export const DATE_PICKER_INPUT_CLASS =
 export const DATE_PICKER_POPUP_CLASS =
   'bg-background text-foreground flex w-72 flex-col gap-3 rounded-md border p-3 shadow-md';
 
-/** Open below the field, or above when there is not enough space below. */
+const BELOW = { originY: 'bottom', overlayY: 'top', offsetY: 4 } as const;
+const ABOVE = { originY: 'top', overlayY: 'bottom', offsetY: -4 } as const;
+const START = { originX: 'start', overlayX: 'start' } as const;
+const END = { originX: 'end', overlayX: 'end' } as const;
+
+/**
+ * Open below the field, or above when there is not enough space below. The
+ * popup is wider than most fields, so it aligns with their end instead of
+ * their start when it would leave the viewport, e.g. near the right edge.
+ */
 export const DATE_PICKER_POSITIONS: ConnectedPosition[] = [
-  {
-    originX: 'start',
-    originY: 'bottom',
-    overlayX: 'start',
-    overlayY: 'top',
-    offsetY: 4,
-  },
-  {
-    originX: 'start',
-    originY: 'top',
-    overlayX: 'start',
-    overlayY: 'bottom',
-    offsetY: -4,
-  },
+  { ...START, ...BELOW },
+  { ...END, ...BELOW },
+  { ...START, ...ABOVE },
+  { ...END, ...ABOVE },
 ];
 
 /**
