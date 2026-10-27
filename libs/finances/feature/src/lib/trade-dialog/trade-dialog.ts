@@ -16,7 +16,7 @@ import { Icon } from '@eam-js/components/icon';
 import { Input } from '@eam-js/components/input';
 import { LoadingButtonDirective } from '@eam-js/components/loading-button';
 import { ApiErrorBox } from '@eam-js/components/notification';
-import { RadioButton, RadioGroup } from '@eam-js/components/radio-group';
+import { SelectButtonImports } from '@eam-js/components/select-button';
 import { Textarea } from '@eam-js/components/textarea';
 import { ApiError } from '@eam-js/core/http';
 import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
@@ -53,6 +53,7 @@ export interface TradeDialogData {
 @Component({
   selector: 'trade-dialog',
   imports: [
+    SelectButtonImports,
     DatePicker,
     TranslocoCurrencyPipe,
     FormField,
@@ -64,8 +65,6 @@ export interface TradeDialogData {
     Input,
     LoadingButtonDirective,
     ApiErrorBox,
-    RadioButton,
-    RadioGroup,
     Textarea,
     TranslocoDirective,
     TradeSecurityField,
@@ -85,18 +84,17 @@ export interface TradeDialogData {
             <vx-api-error-box [apiError]="error()" />
           }
 
-          <span class="sr-only" id="trade-type">{{ t('type') }}</span>
-          <vx-radio-group
-            ariaLabelledby="trade-type"
-            orientation="horizontal"
+          <vx-select-button
+            class="self-start"
+            [attr.aria-label]="t('type')"
             [formField]="form.type"
           >
             @for (type of types; track type) {
-              <vx-radio-button [value]="type">
+              <vx-select-button-option [value]="type">
                 {{ t('types.' + type) }}
-              </vx-radio-button>
+              </vx-select-button-option>
             }
-          </vx-radio-group>
+          </vx-select-button>
 
           <trade-security-field
             [currency]="data.account.currency"
