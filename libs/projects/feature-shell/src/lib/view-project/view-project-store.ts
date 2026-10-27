@@ -61,6 +61,10 @@ export class ViewProjectStore {
     this.projectsRepository.updateProject()
   );
 
+  readonly deleteMilestoneMutation = injectMutation(() =>
+    this.projectsRepository.deleteMilestone()
+  );
+
   deleteProjectConfirmation(project: ProjectDto) {
     if (this.dialogService.openDialogs.length > 0) {
       return;
@@ -109,6 +113,23 @@ export class ViewProjectStore {
       })
       .closed.pipe(truthy())
       .subscribe(() => this.milestonesQuery.refetch());
+  }
+
+  deleteMilestoneConfirmation(project: ProjectDto, milestone: MilestoneDto) {
+    if (this.dialogService.openDialogs.length > 0) {
+      return;
+    }
+
+    this.confirmationService
+      .open({
+        title: 'projects.notifications.deleteMilestone.title',
+        message: 'projects.notifications.deleteMilestone.message',
+        params: { milestone },
+      })
+      .pipe(truthy())
+      .subscribe(() =>
+        this.deleteMilestoneMutation.mutate({ project, milestone })
+      );
   }
 
   attachWorkflow(project: ProjectDto, workflowId: string) {
