@@ -28,7 +28,7 @@ const bubbleVariants = cva(
       {
         outgoing: true,
         colored: false,
-        class: 'bg-primary-container text-on-primary-container',
+        class: 'bg-primary-50 text-primary-900',
       },
       { outgoing: false, colored: false, class: 'bg-muted' },
     ],
@@ -75,7 +75,10 @@ const bubbleVariants = cva(
         [style]="bubbleStyle()"
       ></div>
       @if (message().timestamp; as timestamp) {
-        <time class="text-on-muted px-1 text-xs" [attr.datetime]="datetime()">
+        <time
+          class="text-muted-foreground px-1 text-xs"
+          [attr.datetime]="datetime()"
+        >
           {{ timestamp | date: timeFormat() }}
         </time>
       }

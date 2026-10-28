@@ -28,12 +28,10 @@ export const toastVariants = cva(
   {
     variants: {
       type: {
-        info: 'bg-info-container text-on-info-container border-info-subtle',
-        success:
-          'bg-success-container text-on-success-container border-success-subtle',
-        warning:
-          'bg-warning-container text-on-warning-container border-warning-subtle',
-        error: 'bg-error-container text-on-error-container border-error-subtle',
+        info: 'bg-info-50 text-info-900 border-info-200',
+        success: 'bg-success-50 text-success-900 border-success-200',
+        warning: 'bg-warning-50 text-warning-900 border-warning-200',
+        error: 'bg-destructive-50 text-destructive-900 border-destructive-200',
       },
     },
   }

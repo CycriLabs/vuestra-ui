@@ -21,7 +21,7 @@ import { NoteEditorStore } from '../note-editor-store';
       @if (compact()) {
         <input
           #input
-          class="placeholder:text-on-muted/60 block h-7 w-full bg-transparent text-sm outline-none"
+          class="placeholder:text-muted-foreground/60 block h-7 w-full bg-transparent text-sm outline-none"
           [attr.aria-label]="t('editor.title')"
           [placeholder]="t('untitled')"
           [value]="store.name()"
@@ -31,7 +31,7 @@ import { NoteEditorStore } from '../note-editor-store';
       } @else {
         <textarea
           #input
-          class="placeholder:text-on-muted/60 w-full resize-none overflow-hidden bg-transparent text-3xl leading-tight font-semibold outline-none"
+          class="placeholder:text-muted-foreground/60 w-full resize-none overflow-hidden bg-transparent text-3xl leading-tight font-semibold outline-none"
           rows="1"
           [attr.aria-label]="t('editor.title')"
           [placeholder]="t('untitled')"

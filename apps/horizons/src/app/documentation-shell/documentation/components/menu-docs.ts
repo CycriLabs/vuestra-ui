@@ -24,7 +24,9 @@ import { DemoComponents } from '../../../../components/demo-components';
             Options
             <vx-icon size="s">expand_more</vx-icon>
           </button>
-          <p class="text-on-muted text-sm">Selected: {{ selected() ?? '–' }}</p>
+          <p class="text-muted-foreground text-sm">
+            Selected: {{ selected() ?? '–' }}
+          </p>
         </div>
 
         <vx-menu #basic="ngMenu" (itemSelected)="selected.set($event)">
@@ -74,7 +76,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="lazy-usage" title="Lazy Content">
-        <p class="text-on-muted mb-3 text-sm">
+        <p class="text-muted-foreground mb-3 text-sm">
           Wrap items in <code>&lt;ng-template ngMenuContent&gt;</code> to render
           them only once the menu is opened for the first time.
         </p>

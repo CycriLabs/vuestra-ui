@@ -10,9 +10,9 @@
   height: 100%;
   /* Gestures (incl. touch) are handled by the editor, not the browser. */
   touch-action: none;
-  border: 1px solid var(--vx-border, #e5e7eb);
+  border: 1px solid var(--border, #e5e7eb);
   border-radius: 0.5rem;
-  background: var(--vx-background, #fff);
+  background: var(--background, #fff);
 }
 
 /* 1 px per virtual unit, positioned by the viewport's translate/scale. */
@@ -50,13 +50,13 @@ svg.tool-window {
 }
 
 .grid {
-  stroke: var(--vx-border, #9ca3af);
+  stroke: var(--border, #9ca3af);
   opacity: 0.25;
   pointer-events: none;
 }
 
 .draft-wall {
-  stroke: var(--vx-primary, #0369a1);
+  stroke: var(--primary, #0369a1);
   stroke-width: 8;
   stroke-linecap: round;
   opacity: 0.5;
@@ -64,9 +64,9 @@ svg.tool-window {
 }
 
 .marquee {
-  fill: var(--vx-primary, #0369a1);
+  fill: var(--primary, #0369a1);
   fill-opacity: 0.08;
-  stroke: var(--vx-primary, #0369a1);
+  stroke: var(--primary, #0369a1);
   pointer-events: none;
 }
 
@@ -88,13 +88,13 @@ svg.tool-window {
 
 .fp-text {
   white-space: nowrap;
-  color: var(--vx-foreground, #1f2937);
+  color: var(--foreground, #1f2937);
   border-radius: 0.25rem;
   padding: 0 0.25rem;
 }
 
 .fp-text.selected {
-  outline: 2px solid var(--vx-primary, #0369a1);
+  outline: 2px solid var(--primary, #0369a1);
   outline-offset: 2px;
 }
 
@@ -111,14 +111,14 @@ svg.tool-window {
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  border: 2px solid var(--vx-primary, #0369a1);
-  color: var(--vx-primary, #0369a1);
-  background: var(--vx-background, #fff);
+  border: 2px solid var(--primary, #0369a1);
+  color: var(--primary, #0369a1);
+  background: var(--background, #fff);
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
 }
 
 .fp-marker.selected .badge {
-  outline: 2px solid var(--vx-primary, #0369a1);
+  outline: 2px solid var(--primary, #0369a1);
   outline-offset: 2px;
 }
 
@@ -130,8 +130,8 @@ svg.tool-window {
   height: 14px;
   padding: 0 3px;
   border-radius: 9999px;
-  border: 2px solid var(--vx-background, #fff);
-  background: var(--vx-primary, #0369a1);
+  border: 2px solid var(--background, #fff);
+  background: var(--primary, #0369a1);
   color: #fff;
   font-size: 9px;
   font-weight: 600;
@@ -155,8 +155,8 @@ svg.tool-window {
   line-height: 1.2;
   padding: 0 0.375rem;
   border-radius: 0.25rem;
-  background: color-mix(in srgb, var(--vx-background, #fff) 80%, transparent);
-  color: var(--vx-foreground, #1f2937);
+  background: color-mix(in srgb, var(--background, #fff) 80%, transparent);
+  color: var(--foreground, #1f2937);
   white-space: nowrap;
 }
 
@@ -167,7 +167,7 @@ svg.tool-window {
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  color: var(--vx-on-muted, #6b7280);
+  color: var(--muted-foreground, #6b7280);
   font-size: 0.875rem;
 }
 
@@ -179,7 +179,7 @@ svg.tool-window {
   display: flex;
   gap: 0.375rem;
   align-items: center;
-  background: color-mix(in srgb, var(--vx-background, #fff) 85%, transparent);
+  background: color-mix(in srgb, var(--background, #fff) 85%, transparent);
   border-radius: 0.5rem;
   padding: 0.25rem;
 }
@@ -210,7 +210,7 @@ svg.tool-window {
 }
 
 .canvas-wrap.readonly .fp-marker:focus-visible .badge {
-  outline: 2px solid var(--vx-ring, var(--vx-primary, #0369a1));
+  outline: 2px solid var(--ring, var(--primary, #0369a1));
   outline-offset: 3px;
 }
 

@@ -32,7 +32,7 @@ import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
                   | translocoCurrency: 'symbol' : {} : currency()
               }}
               @if (budgeted()) {
-                <span class="text-on-muted">
+                <span class="text-muted-foreground">
                   /
                   {{
                     category().budgetedSpending
@@ -64,7 +64,7 @@ import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
               <span></span>
             }
             @if (budgeted()) {
-              <span [class.text-error]="overspent()">
+              <span [class.text-destructive]="overspent()">
                 {{
                   t(overspent() ? 'overspent' : 'left', {
                     amount:

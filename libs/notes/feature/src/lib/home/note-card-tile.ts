@@ -20,10 +20,10 @@ import { parseDate, relativeTime, typeIcon } from '../model/note-meta';
       (dragstart)="onDragStart($event)"
     >
       <span class="flex items-center gap-2">
-        <vx-icon class="text-on-muted" size="s">{{ icon() }}</vx-icon>
+        <vx-icon class="text-muted-foreground" size="s">{{ icon() }}</vx-icon>
         <span class="truncate font-medium">{{ name() || t('untitled') }}</span>
       </span>
-      <span class="text-on-muted line-clamp-3 grow text-sm">{{
+      <span class="text-muted-foreground line-clamp-3 grow text-sm">{{
         note().excerpt ?? ''
       }}</span>
       <span class="vx-text-muted-xs flex items-center gap-2">

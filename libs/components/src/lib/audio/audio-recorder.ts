@@ -43,7 +43,7 @@ function supportedMimeType(): string | undefined {
           </button>
         }
         @case ('error') {
-          <vx-icon class="text-error" size="s">mic_off</vx-icon>
+          <vx-icon class="text-destructive" size="s">mic_off</vx-icon>
           <span class="text-sm">{{ t('error') }}</span>
           <button size="sm" variant="none" vxButton (click)="cancelled.emit()">
             {{ t('cancel') }}
@@ -53,8 +53,8 @@ function supportedMimeType(): string | undefined {
           <span
             class="size-3 rounded-full"
             [class.animate-pulse]="state() === 'recording'"
-            [class.bg-error]="state() === 'recording'"
-            [class.bg-on-muted]="state() === 'paused'"
+            [class.bg-destructive]="state() === 'recording'"
+            [class.bg-muted-foreground]="state() === 'paused'"
           ></span>
 
           <span class="w-14 font-mono text-sm tabular-nums">{{

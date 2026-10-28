@@ -131,7 +131,7 @@ const EXPANDED_KEY = 'eam-documents.expanded-folders';
         />
       } @else if (foldersQuery.isSuccess() && nodes().length === 0) {
         <button
-          class="documents-nav-link text-on-muted"
+          class="documents-nav-link text-muted-foreground"
           type="button"
           (click)="startCreate(null)"
         >

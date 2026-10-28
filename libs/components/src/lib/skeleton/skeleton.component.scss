@@ -1,5 +1,5 @@
 .vx-skeleton {
-  --vx-skeleton-speed: 1500ms;
+  --skeleton-speed: 1500ms;
   border-radius: 4px;
 
   /*
@@ -22,7 +22,7 @@
       rgba(255, 255, 255, 0.3),
       rgba(255, 255, 255, 0)
     );
-    animation: vx-skeleton--wave var(--vx-skeleton-speed) linear 0.5s infinite;
+    animation: vx-skeleton--wave var(--skeleton-speed) linear 0.5s infinite;
   }
 
   &--anim {
@@ -116,7 +116,7 @@
   }
 
   &--anim-wave:after {
-    animation: vx-skeleton--wave var(--vx-skeleton-speed) linear 0.5s infinite;
+    animation: vx-skeleton--wave var(--skeleton-speed) linear 0.5s infinite;
   }
 }
 

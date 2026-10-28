@@ -54,7 +54,7 @@ const PREVIEW_LENGTH = 1200;
           (keydown.enter)="toggle(version)"
         >
           <span class="flex items-center gap-2 text-sm">
-            <vx-icon class="text-on-muted" size="s">{{
+            <vx-icon class="text-muted-foreground" size="s">{{
               version.kind === 'MANUAL' ? 'bookmark' : 'history'
             }}</vx-icon>
             <span class="grow truncate font-medium">
@@ -75,7 +75,7 @@ const PREVIEW_LENGTH = 1200;
             @if (preview.data(); as data) {
               <span class="font-medium">{{ data.name || '—' }}</span>
               <p
-                class="text-on-muted max-h-64 overflow-y-auto text-sm whitespace-pre-wrap"
+                class="text-muted-foreground max-h-64 overflow-y-auto text-sm whitespace-pre-wrap"
               >
                 {{ previewText() || t('empty') }}
               </p>

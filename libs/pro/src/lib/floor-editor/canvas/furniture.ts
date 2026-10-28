@@ -106,7 +106,7 @@ import { furnitureGlyph, GlyphPrimitive } from './furniture-glyph';
     }
     .furn-outline {
       fill: none;
-      stroke: var(--vx-primary, #0369a1);
+      stroke: var(--primary, #0369a1);
       stroke-width: 1.5;
       stroke-dasharray: 6 4;
       pointer-events: none;

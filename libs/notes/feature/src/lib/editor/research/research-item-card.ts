@@ -22,13 +22,13 @@ export const RESEARCH_ICONS: Record<ResearchItemKind, string> = {
     <ng-container *transloco="let t; prefix: 'notesApp.research'">
       <div class="flex items-start gap-3">
         <span
-          class="bg-muted text-on-muted flex size-8 shrink-0 items-center justify-center rounded-lg"
+          class="bg-muted text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-lg"
         >
           <vx-icon size="s">{{ icon() }}</vx-icon>
         </span>
         <div class="flex min-w-0 grow flex-col gap-1.5">
           <input
-            class="placeholder:text-on-muted/70 bg-transparent font-medium outline-none"
+            class="placeholder:text-muted-foreground/70 bg-transparent font-medium outline-none"
             [attr.aria-label]="t('title')"
             [placeholder]="t('title-placeholder')"
             [value]="item().title"
@@ -46,7 +46,7 @@ export const RESEARCH_ICONS: Record<ResearchItemKind, string> = {
               />
               @if (item().url) {
                 <a
-                  class="text-on-muted hover:text-primary"
+                  class="text-muted-foreground hover:text-primary"
                   rel="noopener noreferrer"
                   target="_blank"
                   [attr.aria-label]="t('open-link')"
@@ -59,7 +59,7 @@ export const RESEARCH_ICONS: Record<ResearchItemKind, string> = {
           }
           @if (item().kind === 'quote') {
             <textarea
-              class="border-border placeholder:text-on-muted/70 resize-y border-l-[3px] bg-transparent py-1 pl-3 italic outline-none"
+              class="border-border placeholder:text-muted-foreground/70 resize-y border-l-[3px] bg-transparent py-1 pl-3 italic outline-none"
               rows="3"
               [attr.aria-label]="t('quote')"
               [placeholder]="t('quote')"
@@ -89,14 +89,16 @@ export const RESEARCH_ICONS: Record<ResearchItemKind, string> = {
             </a>
           }
           <textarea
-            class="placeholder:text-on-muted/70 resize-y bg-transparent text-sm outline-none"
+            class="placeholder:text-muted-foreground/70 resize-y bg-transparent text-sm outline-none"
             rows="2"
             [attr.aria-label]="t('comment')"
             [placeholder]="t('comment')"
             [value]="item().comment"
             (change)="patch('comment', $any($event.target).value)"
           ></textarea>
-          <div class="text-on-muted flex flex-wrap items-center gap-2 text-xs">
+          <div
+            class="text-muted-foreground flex flex-wrap items-center gap-2 text-xs"
+          >
             <input
               class="min-w-40 grow bg-transparent outline-none"
               [attr.aria-label]="t('citation')"

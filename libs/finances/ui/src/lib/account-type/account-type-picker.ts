@@ -45,7 +45,9 @@ const GROUPS = AccountClassifications.map(classification => ({
                 [disabled]="disabled() && value() !== option.type"
                 (click)="select(option.type)"
               >
-                <vx-icon class="text-on-muted group-aria-checked:text-primary">
+                <vx-icon
+                  class="text-muted-foreground group-aria-checked:text-primary"
+                >
                   {{ option.icon }}
                 </vx-icon>
                 <span class="vx-text-sm truncate">

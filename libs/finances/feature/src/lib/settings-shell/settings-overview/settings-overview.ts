@@ -61,7 +61,9 @@ const GROUPS: SettingsGroup[] = [
                     <vx-icon class="order-first">{{ section.icon }}</vx-icon>
                     <vx-card-title>{{ t(section.key) }}</vx-card-title>
                   </vx-card-header>
-                  <vx-card-content class="vx-text-sm text-on-muted px-4">
+                  <vx-card-content
+                    class="vx-text-sm text-muted-foreground px-4"
+                  >
                     {{ t(section.key + '-description') }}
                   </vx-card-content>
                 </vx-card>

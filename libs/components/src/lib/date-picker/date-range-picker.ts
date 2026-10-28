@@ -77,7 +77,7 @@ let nextId = 0;
         (input)="onInput('start', $event)"
         (keydown.alt.arrowdown)="open()"
       />
-      <span aria-hidden="true" class="text-on-muted">–</span>
+      <span aria-hidden="true" class="text-muted-foreground">–</span>
       <input
         autocomplete="off"
         data-test="end"
@@ -106,7 +106,7 @@ let nextId = 0;
         [disabled]="!interactive()"
         (click)="expanded() ? close() : open()"
       >
-        <vx-icon aria-hidden="true" class="text-on-muted" size="s">
+        <vx-icon aria-hidden="true" class="text-muted-foreground" size="s">
           date_range
         </vx-icon>
       </button>

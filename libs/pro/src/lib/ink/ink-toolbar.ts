@@ -50,7 +50,7 @@ const STYLUS_MODES: StylusMode[] = ['auto', 'on', 'off'];
             vxButton
             [attr.aria-label]="t(option)"
             [attr.aria-pressed]="tool() === option"
-            [class.bg-primary-subtle]="tool() === option"
+            [class.bg-primary-200]="tool() === option"
             [variant]="tool() === option ? 'secondary' : 'none'"
             [vxPopoverTriggerData]="option"
             [vxPopoverTriggerFor]="tool() === option ? penOptions : null"
@@ -263,7 +263,7 @@ export class VpInkToolbar {
   }
 
   protected swatch(color: string) {
-    return color === 'currentColor' ? 'var(--vx-foreground)' : color;
+    return color === 'currentColor' ? 'var(--foreground)' : color;
   }
 
   protected dotSize(pen: InkPen, width: number) {

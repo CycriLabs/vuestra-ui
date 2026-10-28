@@ -111,7 +111,7 @@ export interface PositionTradeEvent {
           <span
             class="flex flex-col items-end tabular-nums"
             role="cell"
-            [class.text-error]="position.unrealizedGain < 0"
+            [class.text-destructive]="position.unrealizedGain < 0"
             [class.text-success]="position.unrealizedGain > 0"
           >
             <span class="vx-text-sm">

@@ -17,9 +17,9 @@ const ICONS = {
   template: `
     <span
       *transloco="let t; prefix: 'notesApp.editor'"
-      class="text-on-muted flex items-center gap-1 text-xs"
+      class="text-muted-foreground flex items-center gap-1 text-xs"
       role="status"
-      [class.text-error]="store.saveState() === 'error'"
+      [class.text-destructive]="store.saveState() === 'error'"
       [vxTooltip]="t('save-' + store.saveState())"
     >
       <vx-icon size="s" [class.animate-spin]="store.saveState() === 'saving'">{{

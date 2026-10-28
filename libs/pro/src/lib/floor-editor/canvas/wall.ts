@@ -57,17 +57,17 @@ export interface WallHandleGrab {
       cursor: move;
     }
     .wall-stroke {
-      stroke: var(--vx-foreground, #1f2937);
+      stroke: var(--foreground, #1f2937);
       stroke-width: 8;
       stroke-linecap: round;
       pointer-events: none;
     }
     :host(.selected) .wall-stroke {
-      stroke: var(--vx-primary, #0369a1);
+      stroke: var(--primary, #0369a1);
     }
     .wall-handle {
-      fill: var(--vx-background, #fff);
-      stroke: var(--vx-primary, #0369a1);
+      fill: var(--background, #fff);
+      stroke: var(--primary, #0369a1);
       pointer-events: none;
     }
     .wall-handle-hit {

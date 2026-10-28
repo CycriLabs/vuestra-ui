@@ -7,11 +7,11 @@
   &.vp-text-editor-invalid {
     .ql-container,
     .ql-toolbar {
-      border-color: var(--vx-error);
+      border-color: var(--destructive);
     }
 
     .ql-editor.ql-blank::before {
-      color: var(--vx-error);
+      color: var(--destructive);
     }
   }
 

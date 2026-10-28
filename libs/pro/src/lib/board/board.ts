@@ -71,15 +71,15 @@ let nextId = 0;
           <div
             class="flex items-center gap-2 rounded-lg border-t-4 px-3 py-2 text-sm font-medium"
             [class.bg-muted]="!isOverLimit(column)"
-            [class.bg-warning-container]="isOverLimit(column)"
-            [class.text-on-warning-container]="isOverLimit(column)"
+            [class.bg-warning-50]="isOverLimit(column)"
+            [class.text-warning-900]="isOverLimit(column)"
             [style.border-top-color]="column.color ?? 'transparent'"
           >
             <span class="truncate">{{ column.title }}</span>
             <span
               class="ml-auto shrink-0 text-xs tabular-nums"
               [class.font-semibold]="isOverLimit(column)"
-              [class.text-on-muted]="!isOverLimit(column)"
+              [class.text-muted-foreground]="!isOverLimit(column)"
             >
               {{ columnCounts().get(column.id) ?? 0 }}
               @if (column.wipLimit !== null && column.wipLimit !== undefined) {
@@ -102,7 +102,7 @@ let nextId = 0;
               {{ isCollapsed(lane) ? 'chevron_right' : 'expand_more' }}
             </vx-icon>
             {{ lane.title }}
-            <span class="text-on-muted text-xs tabular-nums">
+            <span class="text-muted-foreground text-xs tabular-nums">
               {{ laneCounts().get(lane.id) ?? 0 }}
             </span>
           </button>
@@ -120,7 +120,7 @@ let nextId = 0;
               [cdkDropListDisabled]="disabled()"
               [cdkDropListEnterPredicate]="canEnter"
               [class.bg-muted]="!isOverLimit(view.column)"
-              [class.bg-warning-container]="isOverLimit(view.column)"
+              [class.bg-warning-50]="isOverLimit(view.column)"
               [class.vp-board-blocked]="blockedCells().has(view.id)"
               [id]="view.id"
               (cdkDropListDropped)="onDrop($event)"
@@ -157,7 +157,7 @@ let nextId = 0;
       background-image: repeating-linear-gradient(
         -45deg,
         transparent 0 8px,
-        var(--vx-border) 8px 10px
+        var(--border) 8px 10px
       );
     }
 

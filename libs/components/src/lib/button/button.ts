@@ -18,13 +18,13 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-primary text-on-primary active:bg-primary/80 hover:bg-primary/90 active:shadow-inner',
+          'bg-primary text-primary-foreground active:bg-primary/80 hover:bg-primary/90 active:shadow-inner',
         secondary:
-          'bg-secondary text-on-secondary active:bg-secondary/70 hover:bg-secondary/80 active:shadow-inner',
+          'bg-secondary text-secondary-foreground active:bg-secondary/70 hover:bg-secondary/80 active:shadow-inner',
         destructive:
-          'bg-error text-on-error active:bg-error/80 hover:bg-error/90 active:shadow-inner',
+          'bg-destructive text-destructive-foreground active:bg-destructive/80 hover:bg-destructive/90 active:shadow-inner',
         outline:
-          'bg-background active:bg-secondary/50 hover:bg-secondary hover:text-on-secondary border shadow-xs active:shadow-inner',
+          'bg-background active:bg-secondary/50 hover:bg-secondary hover:text-secondary-foreground border shadow-xs active:shadow-inner',
         none: 'hover:bg-secondary/80',
         link: 'text-primary active:text-primary/80 underline-offset-4 hover:translate-y-0 hover:underline hover:shadow-none',
       },

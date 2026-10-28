@@ -23,7 +23,7 @@ import {
 } from '../select/select-utils';
 
 export const selectButtonVariants = cva(
-  'bg-muted aria-invalid:ring-error/40 inline-flex max-w-full items-stretch gap-0.5 rounded-md p-0.5 aria-invalid:ring-2',
+  'bg-muted aria-invalid:ring-destructive/40 inline-flex max-w-full items-stretch gap-0.5 rounded-md p-0.5 aria-invalid:ring-2',
   {
     variants: {
       size: {

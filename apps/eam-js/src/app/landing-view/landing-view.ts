@@ -57,7 +57,7 @@ const MODULES: PlatformModule[] = [
         <h1 class="text-primary text-4xl font-bold">
           Enterprise Administration & Management
         </h1>
-        <p class="text-on-muted max-w-2xl text-lg">
+        <p class="text-muted-foreground max-w-2xl text-lg">
           One platform to run your organization: people, finances, documents,
           notes, projects and customers in a single place.
         </p>

@@ -37,7 +37,7 @@ const SERIES = [
           @if (change(); as change) {
             <span
               class="text-xs tabular-nums"
-              [class.text-error]="change < 0"
+              [class.text-destructive]="change < 0"
               [class.text-success]="change > 0"
             >
               {{ change > 0 ? '+' : ''

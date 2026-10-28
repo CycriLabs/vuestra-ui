@@ -58,8 +58,8 @@ interface DonutChartOptions {
           Content marked with <code>vcChartCenter</code> replaces the total and
           the <code>centerLabel</code> in the center of the donut, e.g. to show
           a currency amount or a status. Segment colors can be CSS variables,
-          e.g. <code>var(--vx-muted)</code> for a remainder. Donuts without
-          values show a muted ring.
+          e.g. <code>var(--muted)</code> for a remainder. Donuts without values
+          show a muted ring.
         </p>
         <vc-chart
           [config]="centerConfig"
@@ -110,7 +110,7 @@ export class DonutChartDocs {
       data: [
         { x: 1, y: 900, color: '#2196F3' },
         { x: 2, y: 600, color: '#4CAF50' },
-        { x: 3, y: 1250, color: 'var(--vx-muted)' },
+        { x: 3, y: 1250, color: 'var(--muted)' },
       ],
     },
   ];

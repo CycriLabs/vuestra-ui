@@ -84,7 +84,7 @@ const VIEW_ICONS: Record<DocumentsView, string> = {
                   [selected]="params.tag() === tag.name"
                 >
                   #{{ tag.name }}
-                  <span class="text-on-muted">{{ tag.count }}</span>
+                  <span class="text-muted-foreground">{{ tag.count }}</span>
                 </a>
               }
             </div>

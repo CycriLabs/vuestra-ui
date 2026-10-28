@@ -45,7 +45,7 @@ export interface CanvasTextEdit {
           } @else {
             <div
               class="min-h-[1.4em] break-words whitespace-pre-wrap"
-              [class.text-on-muted]="!text()"
+              [class.text-muted-foreground]="!text()"
               [style.font-size.px]="fontSize()"
             >
               {{ text() || t('text-placeholder') }}
@@ -62,7 +62,7 @@ export interface CanvasTextEdit {
             />
           } @else {
             <div
-              class="bg-muted text-on-muted flex h-full w-full items-center justify-center rounded"
+              class="bg-muted text-muted-foreground flex h-full w-full items-center justify-center rounded"
             >
               <vx-icon>image</vx-icon>
             </div>
@@ -78,7 +78,7 @@ export interface CanvasTextEdit {
             <span class="truncate font-medium">{{
               title() || t('untitled-link')
             }}</span>
-            <vx-icon class="text-on-muted ml-auto shrink-0" size="xs">
+            <vx-icon class="text-muted-foreground ml-auto shrink-0" size="xs">
               open_in_new
             </vx-icon>
           </div>

@@ -67,7 +67,7 @@ export type AttachmentLoader = (
           }
           @default {
             <div class="flex flex-col items-center gap-3 p-4 text-center">
-              <vx-icon class="text-on-muted">{{ icon() }}</vx-icon>
+              <vx-icon class="text-muted-foreground">{{ icon() }}</vx-icon>
               <p>{{ t('no-preview') }}</p>
               <a vx-button [download]="fileName()" [href]="src">
                 <vx-icon>download</vx-icon>

@@ -30,7 +30,7 @@ const KIND_ICONS: Record<ValuationKind, string> = {
     <ul *transloco="let t; prefix: 'finances.sec-valuations'" class="divide-y">
       @for (entry of entries(); track entry.valuation.id) {
         <li class="flex items-center gap-3 py-2.5">
-          <vx-icon class="text-on-muted">{{ entry.icon }}</vx-icon>
+          <vx-icon class="text-muted-foreground">{{ entry.icon }}</vx-icon>
 
           <div class="flex min-w-0 grow flex-col">
             <span class="vx-text-sm flex items-center gap-2">
@@ -62,7 +62,7 @@ const KIND_ICONS: Record<ValuationKind, string> = {
             @if (entry.change) {
               <span
                 class="text-xs tabular-nums"
-                [class.text-error]="entry.change < 0"
+                [class.text-destructive]="entry.change < 0"
                 [class.text-success]="entry.change > 0"
               >
                 {{ entry.change > 0 ? '+' : ''

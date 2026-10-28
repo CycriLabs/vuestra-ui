@@ -50,15 +50,19 @@ import { SaveStatus } from './save-status';
             class="size-2.5 shrink-0 rounded-full"
             [style.background]="notebook.color"
           ></span>
-          <span class="text-on-muted truncate">{{ notebookLabel() }}</span>
+          <span class="text-muted-foreground truncate">{{
+            notebookLabel()
+          }}</span>
         } @else {
-          <vx-icon class="text-on-muted" size="s">inbox</vx-icon>
-          <span class="text-on-muted">{{ t('views.inbox') }}</span>
+          <vx-icon class="text-muted-foreground" size="s">inbox</vx-icon>
+          <span class="text-muted-foreground">{{ t('views.inbox') }}</span>
         }
       </button>
 
       @if (fullBleed()) {
-        <vx-icon class="text-on-muted shrink-0" size="s">{{ icon() }}</vx-icon>
+        <vx-icon class="text-muted-foreground shrink-0" size="s">{{
+          icon()
+        }}</vx-icon>
         <note-title class="min-w-0 grow" [compact]="true" />
       } @else {
         <span class="grow"></span>

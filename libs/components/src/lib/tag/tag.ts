@@ -16,16 +16,12 @@ const tagVariants = cva(
     variants: {
       variant: {
         default: 'text-foreground border-border',
-        primary:
-          'bg-primary-container text-on-primary-container border-primary-subtle',
-        secondary:
-          'bg-secondary-container text-on-secondary-container border-secondary-subtle',
-        info: 'bg-info-container text-on-info-container border-info-subtle',
-        success:
-          'bg-success-container text-on-success-container border-success-subtle',
-        warning:
-          'bg-warning-container text-on-warning-container border-warning-subtle',
-        error: 'bg-error-container text-on-error-container border-error-subtle',
+        primary: 'bg-primary-50 text-primary-900 border-primary-200',
+        secondary: 'bg-secondary-50 text-secondary-900 border-secondary-200',
+        info: 'bg-info-50 text-info-900 border-info-200',
+        success: 'bg-success-50 text-success-900 border-success-200',
+        warning: 'bg-warning-50 text-warning-900 border-warning-200',
+        error: 'bg-destructive-50 text-destructive-900 border-destructive-200',
       },
       selected: {
         true: '',
@@ -46,11 +42,11 @@ const tagVariants = cva(
     },
     compoundVariants: [
       { variant: 'default', selected: false, class: 'bg-muted' },
-      { variant: 'default', selected: true, class: 'bg-primary-subtle' },
+      { variant: 'default', selected: true, class: 'bg-primary-200' },
       {
         variant: 'default',
         interactive: true,
-        class: 'hover:bg-primary-subtle',
+        class: 'hover:bg-primary-200',
       },
       {
         variant: [

@@ -25,7 +25,7 @@ let nextId = 0;
         </vx-tag>
       }
       <input
-        class="placeholder:text-on-muted min-w-24 grow bg-transparent py-0.5 text-sm outline-none"
+        class="placeholder:text-muted-foreground min-w-24 grow bg-transparent py-0.5 text-sm outline-none"
         [attr.aria-label]="t('add')"
         [attr.list]="listId"
         [id]="inputId()"

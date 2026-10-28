@@ -38,7 +38,7 @@ const IMAGE_WIDTHS = [33, 50, 75, 100];
       />
       <div class="flex w-full items-center gap-2">
         <input
-          class="placeholder:text-on-muted/70 grow bg-transparent text-center text-sm outline-none"
+          class="placeholder:text-muted-foreground/70 grow bg-transparent text-center text-sm outline-none"
           [attr.aria-label]="t('caption')"
           [placeholder]="t('caption')"
           [value]="block().caption"
@@ -50,7 +50,7 @@ const IMAGE_WIDTHS = [33, 50, 75, 100];
           <button
             class="rounded px-1.5 text-xs"
             type="button"
-            [class.bg-primary-subtle]="block().width === width"
+            [class.bg-primary-200]="block().width === width"
             (click)="changed.emit({ width })"
           >
             {{ width }}%
@@ -74,7 +74,7 @@ export class ImageBlockView {
       *transloco="let t; prefix: 'notesApp.blocks'"
       class="bg-card flex items-center gap-3 rounded-xl border px-4 py-3"
     >
-      <vx-icon class="text-on-muted">{{
+      <vx-icon class="text-muted-foreground">{{
         isPdf() ? 'picture_as_pdf' : 'draft'
       }}</vx-icon>
       <span class="flex min-w-0 grow flex-col">
@@ -134,7 +134,7 @@ export class FileBlockView {
       class="bg-card flex flex-col gap-2 rounded-xl border px-4 py-3"
     >
       <div class="flex items-center gap-2">
-        <vx-icon class="text-on-muted" size="s">graphic_eq</vx-icon>
+        <vx-icon class="text-muted-foreground" size="s">graphic_eq</vx-icon>
         <input
           class="grow bg-transparent text-sm font-medium outline-none"
           [attr.aria-label]="t('recording-title')"
@@ -177,12 +177,12 @@ export class AudioBlockView {
       [attr.data-note-link]="block().noteLink"
       [routerLink]="['/notes/n', block().noteLink]"
     >
-      <vx-icon class="text-on-muted" size="s">{{ icon() }}</vx-icon>
+      <vx-icon class="text-muted-foreground" size="s">{{ icon() }}</vx-icon>
       <span class="flex min-w-0 grow flex-col">
         <span class="truncate font-medium">{{ title() || t('untitled') }}</span>
         <span class="vx-text-muted-xs line-clamp-1">{{ excerpt() }}</span>
       </span>
-      <vx-icon class="text-on-muted" size="s">arrow_forward</vx-icon>
+      <vx-icon class="text-muted-foreground" size="s">arrow_forward</vx-icon>
     </a>
   `,
 })

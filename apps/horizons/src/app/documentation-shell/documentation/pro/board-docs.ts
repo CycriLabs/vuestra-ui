@@ -54,12 +54,12 @@ const TASKS: Task[] = [
         >
           <ng-template let-task vpBoardCard>
             <div class="bg-card rounded-lg border p-3 text-sm shadow-xs">
-              <div class="text-on-muted text-xs">{{ task.id }}</div>
+              <div class="text-muted-foreground text-xs">{{ task.id }}</div>
               {{ task.title }}
             </div>
           </ng-template>
         </vp-board>
-        <p class="text-on-muted mt-4 text-sm">
+        <p class="text-muted-foreground mt-4 text-sm">
           Cards can't skip the review: they only move one column forward or
           back. The <em>Doing</em> column has a WIP limit of 2.
         </p>
@@ -84,7 +84,7 @@ const TASKS: Task[] = [
             </div>
           </ng-template>
         </vp-board>
-        <p class="text-on-muted mt-4 text-sm">
+        <p class="text-muted-foreground mt-4 text-sm">
           Collapsed: {{ collapsed().join(', ') || 'none' }}
         </p>
       </demo-section>

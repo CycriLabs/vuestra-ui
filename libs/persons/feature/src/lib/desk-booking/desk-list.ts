@@ -60,7 +60,7 @@ import { DeskStateIcon } from './desk-state-icon';
                 @for (entry of floor.desks; track entry.desk.deskId) {
                   <li>
                     <button
-                      class="hover:bg-muted aria-pressed:bg-primary-subtle flex w-full cursor-pointer gap-2 rounded-md px-2 py-1.5 text-start disabled:cursor-default disabled:opacity-60"
+                      class="hover:bg-muted aria-pressed:bg-primary-200 flex w-full cursor-pointer gap-2 rounded-md px-2 py-1.5 text-start disabled:cursor-default disabled:opacity-60"
                       type="button"
                       [attr.aria-pressed]="
                         entry.desk.markerId === selectedMarker()

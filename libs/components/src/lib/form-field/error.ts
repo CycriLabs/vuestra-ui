@@ -6,7 +6,7 @@ import { Directive, input } from '@angular/core';
 @Directive({
   selector: 'vx-error, [vx-error], [vxError]',
   host: {
-    class: 'text-error block text-sm font-medium',
+    class: 'text-destructive block text-sm font-medium',
     '[id]': 'id()',
   },
 })

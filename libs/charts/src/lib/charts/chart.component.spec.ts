@@ -189,7 +189,7 @@ describe('ChartComponent', () => {
       [
         {
           data: [
-            { x: 1, y: 20, color: 'var(--vx-muted)' },
+            { x: 1, y: 20, color: 'var(--muted)' },
             { x: 2, y: 30 },
           ],
         },
@@ -203,7 +203,7 @@ describe('ChartComponent', () => {
     expect(element.querySelector('.center')).toBeNull();
     const segments = element.querySelectorAll<SVGPathElement>('.donut-segment');
     expect(segments).toHaveLength(2);
-    expect(segments[0].style.fill).toBe('var(--vx-muted)');
+    expect(segments[0].style.fill).toBe('var(--muted)');
   });
 
   it('shows a muted ring for donut charts without values', async () => {

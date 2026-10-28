@@ -54,7 +54,7 @@ export const cellClass = cva(
       size: { day: 'size-9', period: 'h-9 w-full max-w-16 px-1' },
       state: {
         default: 'hover:bg-secondary cursor-pointer',
-        selected: 'bg-primary text-on-primary cursor-pointer',
+        selected: 'bg-primary text-primary-foreground cursor-pointer',
         disabled: 'cursor-not-allowed line-through opacity-40',
       },
       outside: { true: '', false: '' },

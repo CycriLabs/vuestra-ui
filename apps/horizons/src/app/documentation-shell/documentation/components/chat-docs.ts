@@ -67,7 +67,7 @@ const ASSISTANT_REPLY = `Sure, here is a **checklist** for the release:
             [participants]="assistantParticipants"
             [typing]="answering() ? ['assistant'] : []"
           >
-            <p class="text-on-muted m-auto text-sm">
+            <p class="text-muted-foreground m-auto text-sm">
               Ask the assistant anything.
             </p>
           </vx-chat>

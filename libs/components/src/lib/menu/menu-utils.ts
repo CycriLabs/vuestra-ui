@@ -75,7 +75,7 @@ export const SUBMENU_POSITIONS: ConnectedPosition[] = [
 export const MENU_CLASSES = {
   panel:
     'bg-background text-foreground flex max-h-96 min-w-40 flex-col overflow-y-auto rounded-md border p-1 shadow-md outline-none',
-  item: 'data-[active=true]:bg-muted aria-expanded:bg-muted flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-none select-none aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[variant=destructive]:text-error [&_vx-icon]:shrink-0',
+  item: 'data-[active=true]:bg-muted aria-expanded:bg-muted flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-none select-none aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[variant=destructive]:text-destructive [&_vx-icon]:shrink-0',
   separator: 'bg-border -mx-1 my-1 block h-px',
-  label: 'text-on-muted block px-2 py-1.5 text-xs font-medium',
+  label: 'text-muted-foreground block px-2 py-1.5 text-xs font-medium',
 };

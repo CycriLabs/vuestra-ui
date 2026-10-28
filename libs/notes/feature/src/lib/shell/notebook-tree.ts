@@ -111,7 +111,7 @@ const EXPANDED_KEY = 'eam-notes.expanded-notebooks';
         />
       } @else if (nodes().length === 0) {
         <button
-          class="notes-nav-link text-on-muted"
+          class="notes-nav-link text-muted-foreground"
           type="button"
           (click)="startCreate(null)"
         >

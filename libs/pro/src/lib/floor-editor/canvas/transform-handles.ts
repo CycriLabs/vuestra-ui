@@ -78,12 +78,12 @@ interface HandleVm {
   `,
   styles: `
     .stem {
-      stroke: var(--vx-primary, #0369a1);
+      stroke: var(--primary, #0369a1);
       pointer-events: none;
     }
     .handle {
-      fill: var(--vx-background, #fff);
-      stroke: var(--vx-primary, #0369a1);
+      fill: var(--background, #fff);
+      stroke: var(--primary, #0369a1);
       pointer-events: none;
     }
     .hit {

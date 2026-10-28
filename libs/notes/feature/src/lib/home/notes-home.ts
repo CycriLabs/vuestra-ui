@@ -130,7 +130,7 @@ const CREATE: { type: NoteType; key: string; shortcut: string }[] = [
           } @empty {
             @if (editedQuery.isSuccess()) {
               <div
-                class="text-on-muted flex flex-col items-start gap-2 rounded-xl border border-dashed p-6 text-sm"
+                class="text-muted-foreground flex flex-col items-start gap-2 rounded-xl border border-dashed p-6 text-sm"
               >
                 <span class="text-foreground font-medium">{{
                   t('home.welcome')
@@ -176,7 +176,7 @@ const CREATE: { type: NoteType; key: string; shortcut: string }[] = [
       align-items: center;
       gap: 0.5rem;
       padding-bottom: 0.75rem;
-      color: var(--vx-on-muted);
+      color: var(--muted-foreground);
       font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.05em;

@@ -7,19 +7,19 @@ import { DemoComponents } from '../../../components/demo-components';
 
 const THEME_SNIPPET = `:root {
   color-scheme: light;
-  --vx-background: oklch(100% 0 0);
-  --vx-foreground: oklch(14.5% 0 0);
-  --vx-primary: var(--color-sky-700);
-  --vx-on-primary: var(--color-white);
-  --vx-secondary: var(--color-blue-100);
-  --vx-on-secondary: var(--color-blue-700);
+  --background: oklch(100% 0 0);
+  --foreground: oklch(14.5% 0 0);
+  --primary: var(--color-sky-700);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-blue-100);
+  --secondary-foreground: var(--color-blue-700);
   /* ... */
 }
 
 .dark {
   color-scheme: dark;
-  --vx-background: oklch(14.5% 0 0);
-  --vx-foreground: oklch(98.5% 0 0);
+  --background: oklch(14.5% 0 0);
+  --foreground: oklch(98.5% 0 0);
   /* ... */
 }`;
 
@@ -61,9 +61,9 @@ const CONFIG_SNIPPET = `export class AppTopBar {
     <demo-container>
       <demo-title>Theming</demo-title>
       <demo-description>
-        All components are styled with CSS custom properties prefixed with
-        <code>--vx-</code>. A theme is a set of values for these properties, for
-        light mode on <code>:root</code> and for dark mode on
+        All components are styled with CSS custom properties that follow the
+        shadcn token naming. A theme is a set of values for these properties,
+        for light mode on <code>:root</code> and for dark mode on
         <code>.dark</code>. Switching the theme or the mode swaps the values, so
         every component follows without further changes.
       </demo-description>
@@ -96,9 +96,9 @@ const CONFIG_SNIPPET = `export class AppTopBar {
             <div class="flex items-center gap-3">
               <div
                 class="h-10 w-10 shrink-0 rounded-lg border"
-                [style.background-color]="'var(--vx-' + token + ')'"
+                [style.background-color]="'var(--' + token + ')'"
               ></div>
-              <code class="text-sm">--vx-{{ token }}</code>
+              <code class="text-sm">--{{ token }}</code>
             </div>
           }
         </div>
@@ -108,19 +108,22 @@ const CONFIG_SNIPPET = `export class AppTopBar {
         <p class="mb-4">
           Every token is registered as a Tailwind color in
           <code>libs/styles/src/utilities.css</code>, so it can be used with any
-          color utility by dropping the <code>--vx-</code> prefix, e.g.
-          <code>bg-primary</code>, <code>text-on-primary</code> or
-          <code>border-error</code>.
+          color utility by dropping the <code>--</code> prefix, e.g.
+          <code>bg-primary</code>, <code>text-primary-foreground</code> or
+          <code>border-destructive</code>. The primary, secondary and status
+          colors also provide a full scale from <code>50</code> to
+          <code>950</code>, e.g. <code>bg-success-50</code> or
+          <code>text-primary-900</code>.
         </p>
         <div class="flex flex-wrap gap-3">
-          <div class="bg-primary text-on-primary rounded-lg p-3">
-            bg-primary text-on-primary
+          <div class="bg-primary text-primary-foreground rounded-lg p-3">
+            bg-primary text-primary-foreground
           </div>
-          <div class="bg-secondary text-on-secondary rounded-lg p-3">
-            bg-secondary text-on-secondary
+          <div class="bg-secondary text-secondary-foreground rounded-lg p-3">
+            bg-secondary text-secondary-foreground
           </div>
-          <div class="bg-muted text-on-muted rounded-lg p-3">
-            bg-muted text-on-muted
+          <div class="bg-muted text-muted-foreground rounded-lg p-3">
+            bg-muted text-muted-foreground
           </div>
         </div>
       </demo-section>
@@ -194,18 +197,20 @@ export class ThemingDocs {
     'background',
     'foreground',
     'primary',
-    'on-primary',
-    'primary-container',
-    'on-primary-container',
+    'primary-foreground',
+    'primary-50',
+    'primary-900',
     'secondary',
-    'on-secondary',
+    'secondary-foreground',
     'muted',
-    'on-muted',
+    'muted-foreground',
+    'accent',
     'border',
     'card',
+    'popover',
     'success',
     'warning',
-    'error',
+    'destructive',
     'info',
   ];
 

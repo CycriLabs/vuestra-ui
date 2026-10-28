@@ -52,10 +52,10 @@ import { DemoComponents } from '../../../components/demo-components';
 
       <demo-section id="boxes" title="Boxes">
         <div class="flex flex-col gap-4">
-          <div class="bg-primary text-on-primary rounded-lg p-4">
+          <div class="bg-primary text-primary-foreground rounded-lg p-4">
             This text is colored primary on primary background.
           </div>
-          <div class="bg-secondary text-on-secondary rounded-lg p-4">
+          <div class="bg-secondary text-secondary-foreground rounded-lg p-4">
             This text is colored secondary on secondary background.
           </div>
         </div>
@@ -63,29 +63,23 @@ import { DemoComponents } from '../../../components/demo-components';
 
       <demo-section id="status" title="Status Text">
         <div class="text-success">Success Text</div>
-        <div class="text-error">Error Text</div>
+        <div class="text-destructive">Error Text</div>
         <div class="text-warning">Warning Text</div>
         <div class="text-info">Info Text</div>
       </demo-section>
 
       <demo-section id="status-boxes" title="Status Boxes">
         <div class="flex flex-col gap-4">
-          <div
-            class="bg-success-container text-on-success-container rounded-lg p-4"
-          >
+          <div class="bg-success-50 text-success-900 rounded-lg p-4">
             This text is colored success on success background.
           </div>
-          <div
-            class="bg-error-container text-on-error-container rounded-lg p-4"
-          >
+          <div class="bg-destructive-50 text-destructive-900 rounded-lg p-4">
             This text is colored error on error background.
           </div>
-          <div
-            class="bg-warning-container text-on-warning-container rounded-lg p-4"
-          >
+          <div class="bg-warning-50 text-warning-900 rounded-lg p-4">
             This text is colored warning on warning background.
           </div>
-          <div class="bg-info-container text-on-info-container rounded-lg p-4">
+          <div class="bg-info-50 text-info-900 rounded-lg p-4">
             This text is colored info on info background.
           </div>
         </div>

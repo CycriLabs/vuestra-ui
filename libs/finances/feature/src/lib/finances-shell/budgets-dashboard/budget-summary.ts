@@ -16,7 +16,7 @@ import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
 const DONUT_SIZE = 192;
 
 /** Color of the part of the planned spending the segments do not cover. */
-const REMAINING_COLOR = 'var(--vx-muted)';
+const REMAINING_COLOR = 'var(--muted)';
 
 function percentage(actual: number, planned: number | undefined): number {
   if (!planned) {
@@ -60,7 +60,7 @@ function percentage(actual: number, planned: number | undefined): number {
             </span>
             <span
               class="text-xl font-semibold tabular-nums"
-              [class.text-error]="overspent()"
+              [class.text-destructive]="overspent()"
             >
               {{
                 absoluteAvailable()
@@ -88,7 +88,7 @@ function percentage(actual: number, planned: number | undefined): number {
                 | translocoCurrency: 'symbol' : {} : budget().currency
             }}
             @if (planned()) {
-              <span class="text-on-muted">
+              <span class="text-muted-foreground">
                 /
                 {{
                   budget().budgetedSpending
@@ -114,7 +114,7 @@ function percentage(actual: number, planned: number | undefined): number {
                 | translocoCurrency: 'symbol' : {} : budget().currency
             }}
             @if (budget().expectedIncome) {
-              <span class="text-on-muted">
+              <span class="text-muted-foreground">
                 /
                 {{
                   budget().expectedIncome
@@ -134,14 +134,14 @@ function percentage(actual: number, planned: number | undefined): number {
       @if (planned()) {
         <div
           class="vx-text-sm flex items-center justify-between gap-2 rounded-md border px-3 py-2"
-          [class.border-error]="overAllocated()"
+          [class.border-destructive]="overAllocated()"
         >
           <span>
             {{ t(overAllocated() ? 'over-allocated' : 'to-allocate') }}
           </span>
           <span
             class="font-medium tabular-nums"
-            [class.text-error]="overAllocated()"
+            [class.text-destructive]="overAllocated()"
           >
             {{
               absoluteToAllocate()
