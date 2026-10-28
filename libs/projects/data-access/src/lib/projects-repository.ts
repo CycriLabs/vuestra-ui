@@ -290,6 +290,14 @@ export class ProjectsRepository {
     });
   }
 
+  finishMilestone() {
+    return this.closeMilestone(true, 'milestoneFinished');
+  }
+
+  reopenMilestone() {
+    return this.closeMilestone(false, 'milestoneReopened');
+  }
+
   deleteMilestone() {
     return mutationOptions({
       mutationFn: (payload: { project: ProjectDto; milestone: MilestoneDto }) =>
@@ -461,6 +469,44 @@ export class ProjectsRepository {
       onSuccess: (_, { projectSlug, businessId }) => {
         this.queryClient.invalidateQueries({
           queryKey: this.attachmentsKey(projectSlug, businessId),
+        });
+      },
+    });
+  }
+
+  /**
+   * Sets the closed flag of a milestone; the other fields are kept.
+   *
+   * @param notification key of the notifications below `projects.notifications`
+   */
+  private closeMilestone(closed: boolean, notification: string) {
+    return mutationOptions({
+      mutationFn: (payload: { project: ProjectDto; milestone: MilestoneDto }) =>
+        lastValueFrom(
+          this.projectMilestonesApiService.update(
+            payload.project.slug,
+            payload.milestone.id,
+            createPayload({ closed })
+          )
+        ),
+      meta: {
+        notify: {
+          success: {
+            title: `projects.notifications.${notification}.title`,
+            message: `projects.notifications.${notification}.message`,
+            params: (
+              _: unknown,
+              { milestone }: { milestone: MilestoneDto }
+            ) => ({ milestone }),
+          },
+          error: {
+            title: `projects.notifications.${notification}.errorTitle`,
+          },
+        },
+      },
+      onSuccess: (_, { project }) => {
+        this.queryClient.invalidateQueries({
+          queryKey: PROJECT_MILESTONES_KEYS.milestones(project.slug),
         });
       },
     });

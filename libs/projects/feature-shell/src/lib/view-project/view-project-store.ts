@@ -61,6 +61,14 @@ export class ViewProjectStore {
     this.projectsRepository.updateProject()
   );
 
+  readonly finishMilestoneMutation = injectMutation(() =>
+    this.projectsRepository.finishMilestone()
+  );
+
+  readonly reopenMilestoneMutation = injectMutation(() =>
+    this.projectsRepository.reopenMilestone()
+  );
+
   readonly deleteMilestoneMutation = injectMutation(() =>
     this.projectsRepository.deleteMilestone()
   );
@@ -113,6 +121,14 @@ export class ViewProjectStore {
       })
       .closed.pipe(truthy())
       .subscribe(() => this.milestonesQuery.refetch());
+  }
+
+  /** Finishes an open milestone, or reopens a finished one. */
+  toggleMilestoneFinished(project: ProjectDto, milestone: MilestoneDto) {
+    const mutation = milestone.closed
+      ? this.reopenMilestoneMutation
+      : this.finishMilestoneMutation;
+    mutation.mutate({ project, milestone });
   }
 
   deleteMilestoneConfirmation(project: ProjectDto, milestone: MilestoneDto) {

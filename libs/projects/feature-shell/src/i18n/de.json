@@ -37,6 +37,16 @@
       "message": "Der Meilenstein '{{milestone.version}}' wurde erfolgreich aktualisiert.",
       "errorTitle": "Meilenstein nicht aktualisiert"
     },
+    "milestoneFinished": {
+      "title": "Meilenstein abgeschlossen",
+      "message": "Der Meilenstein '{{milestone.version}}' wurde abgeschlossen.",
+      "errorTitle": "Meilenstein nicht abgeschlossen"
+    },
+    "milestoneReopened": {
+      "title": "Meilenstein wiedereröffnet",
+      "message": "Der Meilenstein '{{milestone.version}}' wurde wiedereröffnet.",
+      "errorTitle": "Meilenstein nicht wiedereröffnet"
+    },
     "deleteMilestone": {
       "title": "Meilenstein löschen",
       "message": "Sind Sie sicher, dass Sie den Meilenstein '{{milestone.version}}' löschen möchten?"
@@ -276,8 +286,11 @@
     "noMilestones": "Keine Meilensteine",
     "noMilestonesDescription": "Derzeit gibt es keine Meilensteine für dieses Projekt.",
     "editMilestone": "Bearbeiten",
+    "finishMilestone": "Abschließen",
+    "reopenMilestone": "Wiedereröffnen",
     "deleteMilestone": "Löschen",
-    "actions": "Meilenstein-Aktionen"
+    "actions": "Meilenstein-Aktionen",
+    "finished": "Abgeschlossen"
   },
   "secIssuesOverview": {
     "issues": "Aufgabenübersicht",
