@@ -5,40 +5,25 @@ import { RadioGroupImports } from '@eam-js/components/radio-group';
 import { ConfigService } from '@eam-js/core/common';
 import { DemoComponents } from '../../../components/demo-components';
 
-const THEME_SNIPPET = `:root {
-  color-scheme: light;
-  --background: oklch(100% 0 0);
-  --foreground: oklch(14.5% 0 0);
-  --primary: var(--color-sky-700);
-  --primary-foreground: var(--color-white);
-  --secondary: var(--color-blue-100);
-  --secondary-foreground: var(--color-blue-700);
-  /* ... */
-}
+const PRESET_SNIPPET = `import { BasePreset, definePreset, RADIUS_PRESETS } from '@eam-js/styles';
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(14.5% 0 0);
-  --foreground: oklch(98.5% 0 0);
-  /* ... */
-}`;
-
-const PROJECT_SNIPPET = `"styles": [
-  {
-    "inject": false,
-    "input": "libs/styles/src/lib/themes/my-theme.css",
-    "bundleName": "my-theme"
-  }
-]`;
-
-const THEMES_SNIPPET = `export const THEMES: Theme[] = [
-  // ...
-  {
-    name: 'my-theme',
-    displayName: 'My Theme',
-    isDark: false,
+export const MyPreset = definePreset(BasePreset, RADIUS_PRESETS.lg, {
+  semantic: {
+    primary: '{teal}',
+    colorScheme: {
+      light: { primary: '{teal.700}', secondary: '{teal.100}' },
+      dark: { primary: '{teal.500}', secondary: '{teal.900}' },
+    },
   },
-];`;
+});`;
+
+const PROVIDE_SNIPPET = `provideTheme({
+  themes: [
+    ...BUILT_IN_THEMES,
+    { name: 'my-theme', displayName: 'My Theme', preset: MyPreset },
+  ],
+  defaultTheme: 'rose-red',
+});`;
 
 const CONFIG_SNIPPET = `export class AppTopBar {
   private readonly configService = inject(ConfigService);
@@ -63,10 +48,11 @@ const CONFIG_SNIPPET = `export class AppTopBar {
       <demo-description>
         All components are styled with CSS custom properties such as
         <code>--primary</code> or <code>--muted-foreground</code>. A theme is a
-        set of values for these properties, for light mode on
-        <code>:root</code> and for dark mode on <code>.dark</code>. Switching
-        the theme or the mode swaps the values, so every component follows
-        without further changes.
+        preset defined in TypeScript that holds the values for light and dark
+        mode. The active preset is rendered at runtime as values on
+        <code>:root</code> and <code>.dark</code>, so switching the theme or the
+        mode swaps the values and every component follows without further
+        changes.
       </demo-description>
 
       <demo-section id="try-it" title="Try It">
@@ -142,10 +128,11 @@ const CONFIG_SNIPPET = `export class AppTopBar {
 
       <demo-section id="switching-themes" title="Switching Themes">
         <p class="mb-4">
-          The default theme is part of the global styles. Every other theme is
-          built as its own stylesheet bundle and loaded on demand by
-          <code>ConfigService.setTheme()</code>, which also stores the selection
-          in local storage.
+          The available themes are registered with
+          <code>provideTheme()</code> from <code>&#64;eam-js/styles</code>,
+          which applies the default theme before the first render.
+          <code>ConfigService.setTheme()</code> applies another theme through
+          <code>ThemeService</code> and stores the selection in local storage.
         </p>
         <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
           configSnippet
@@ -156,30 +143,22 @@ const CONFIG_SNIPPET = `export class AppTopBar {
         <ol class="flex list-decimal flex-col gap-4 pl-5">
           <li>
             <p class="mb-2">
-              Add a stylesheet to <code>libs/styles/src/lib/themes</code> that
-              overrides the tokens for light and dark mode:
+              Derive a preset from <code>BasePreset</code> with
+              <code>definePreset()</code>. Overrides are merged into the base,
+              so only the differing tokens are needed. Values in braces
+              reference palette colors (<code>&#123;teal.700&#125;</code>),
+              scale shades (<code>&#123;primary.200&#125;</code>) or other
+              tokens (<code>&#123;muted&#125;</code>), and the radius, density
+              and font presets can be merged in as well:
             </p>
             <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
-              themeSnippet
+              presetSnippet
             }}</pre>
           </li>
           <li>
-            <p class="mb-2">
-              Register it as a lazily loaded bundle in the
-              <code>styles</code> of the app's <code>project.json</code>:
-            </p>
+            <p class="mb-2">Register it in the app config:</p>
             <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
-              projectSnippet
-            }}</pre>
-          </li>
-          <li>
-            <p class="mb-2">
-              Add it to <code>THEMES</code> in
-              <code>libs/core/common/src/lib/theming/themes.ts</code>; the
-              <code>name</code> has to match the bundle name:
-            </p>
-            <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
-              themesSnippet
+              provideSnippet
             }}</pre>
           </li>
         </ol>
@@ -215,9 +194,8 @@ export class ThemingDocs {
     'info',
   ];
 
-  protected readonly themeSnippet = THEME_SNIPPET;
-  protected readonly projectSnippet = PROJECT_SNIPPET;
-  protected readonly themesSnippet = THEMES_SNIPPET;
+  protected readonly presetSnippet = PRESET_SNIPPET;
+  protected readonly provideSnippet = PROVIDE_SNIPPET;
   protected readonly configSnippet = CONFIG_SNIPPET;
 
   protected toggleDarkMode() {

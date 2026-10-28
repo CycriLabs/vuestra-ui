@@ -1,0 +1,113 @@
+export const SHADES = [
+  50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950,
+] as const;
+
+export type Shade = (typeof SHADES)[number];
+
+export type ColorScale = Record<Shade, string>;
+
+/**
+ * A token value: either plain CSS (`'oklch(97% 0 0)'`, `'0.5rem'`) or CSS
+ * containing references in braces, which resolve to custom properties:
+ *
+ * - `{pink.700}`, `{white}`: primitive colors
+ * - `{primary.200}`: shades of the semantic color scales
+ * - `{primary}`, `{mutedForeground}`: color scheme tokens
+ */
+export type TokenValue = string;
+
+/** A color scale, or a reference to a whole primitive palette (`'{sky}'`). */
+export type ScaleValue = ColorScale | `{${string}}`;
+
+export const COLOR_SCALES = [
+  'primary',
+  'secondary',
+  'success',
+  'warning',
+  'destructive',
+  'info',
+] as const;
+
+export type ColorScaleName = (typeof COLOR_SCALES)[number];
+
+export interface ColorSchemeTokens {
+  background: TokenValue;
+  foreground: TokenValue;
+  primary: TokenValue;
+  primaryForeground: TokenValue;
+  secondary: TokenValue;
+  secondaryForeground: TokenValue;
+  muted: TokenValue;
+  mutedForeground: TokenValue;
+  accent: TokenValue;
+  accentForeground: TokenValue;
+  card: TokenValue;
+  cardForeground: TokenValue;
+  popover: TokenValue;
+  popoverForeground: TokenValue;
+  border: TokenValue;
+  input: TokenValue;
+  ring: TokenValue;
+  success: TokenValue;
+  successForeground: TokenValue;
+  warning: TokenValue;
+  warningForeground: TokenValue;
+  destructive: TokenValue;
+  destructiveForeground: TokenValue;
+  info: TokenValue;
+  infoForeground: TokenValue;
+}
+
+export interface ColorScheme<T> {
+  light: T;
+  dark: T;
+}
+
+export type SemanticTokens = Record<ColorScaleName, ScaleValue> & {
+  /** Base radius; Tailwind's `--radius-xs` to `--radius-4xl` derive from it. */
+  radius: TokenValue;
+  /** Base of Tailwind's spacing scale (`p-4` is `4 * spacing`). */
+  spacing: TokenValue;
+  font: {
+    sans: TokenValue;
+  };
+  colorScheme: ColorScheme<ColorSchemeTokens>;
+};
+
+/**
+ * Design tokens per component, keyed by the component name. Components add
+ * their tokens via module augmentation:
+ *
+ * ```ts
+ * declare module '@eam-js/styles' {
+ *   interface ComponentTokenMap {
+ *     button: { background: TokenValue; foreground: TokenValue };
+ *   }
+ * }
+ * ```
+ *
+ * The tokens are rendered as `--<component>-<token>` on the component's host
+ * class `vx-<component>`.
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-interface, @typescript-eslint/no-empty-object-type
+export interface ComponentTokenMap {}
+
+export type ComponentTokens<T> = Partial<T> & {
+  colorScheme?: Partial<ColorScheme<Partial<T>>>;
+};
+
+export type ComponentsTokens = {
+  [K in keyof ComponentTokenMap]?: ComponentTokens<ComponentTokenMap[K]>;
+};
+
+export interface ThemePreset {
+  primitive: Record<string, ColorScale | TokenValue>;
+  semantic: SemanticTokens;
+  components: ComponentsTokens;
+}
+
+export type DeepPartial<T> = T extends string
+  ? T
+  : { [K in keyof T]?: DeepPartial<T[K]> };
+
+export type PresetOverride = DeepPartial<ThemePreset>;

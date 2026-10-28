@@ -1,5 +1,5 @@
 @layer theme, base, components, utilities;
-@import 'tailwindcss/theme.css' layer(theme) theme(static);
+@import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/preflight.css' layer(base);
 @import 'tailwindcss/utilities.css';
 
@@ -12,9 +12,10 @@
  Adding these variables here will automatically create additional
  color utilities in tailwind like bg-primary, text-primary, etc.
  Simply remove the --color prefix and replace by bg-, text-, border-, etc.
+ The values are set at runtime from the active theme preset, see
+ provideTheme() in @eam-js/styles.
 */
 @theme inline {
-  --font-sans: InterVariable, sans-serif;
   --font-sans--font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 
   --color-background: var(--background);
@@ -127,7 +128,6 @@
   }
 }
 
-@import './lib/themes/default-theme.css';
 @import './lib/0-base/typography.css';
 @import './lib/0-base/base.css';
 @import './lib/1-layouts/layout.css';

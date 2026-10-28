@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { BUILT_IN_THEMES, provideTheme, ThemeService } from '@eam-js/styles';
 import {
   AppState,
   CLASS_DARK_MODE,
@@ -42,7 +43,10 @@ describe('ConfigService', () => {
     });
 
     TestBed.configureTestingModule({
-      providers: [{ provide: PLATFORM_ID, useValue: 'browser' }],
+      providers: [
+        { provide: PLATFORM_ID, useValue: 'browser' },
+        provideTheme({ themes: BUILT_IN_THEMES, defaultTheme: 'rose-red' }),
+      ],
     });
 
     service = TestBed.inject(ConfigService);
@@ -101,6 +105,22 @@ describe('ConfigService', () => {
     expect(document.documentElement.classList.contains(CLASS_DARK_MODE)).toBe(
       false
     );
+  });
+
+  it('should apply the selected theme', () => {
+    TestBed.tick();
+    service.setTheme('azure-blue');
+    TestBed.tick();
+
+    expect(TestBed.inject(ThemeService).theme()).toBe('azure-blue');
+  });
+
+  it('should ignore unknown themes', () => {
+    const theme = service.theme();
+
+    service.setTheme('unknown');
+
+    expect(service.theme()).toBe(theme);
   });
 
   describe('view transitions', () => {

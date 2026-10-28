@@ -1,11 +1,17 @@
-import { booleanAttribute, Component, input, output } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  inject,
+  input,
+  output,
+} from '@angular/core';
 import { Divider } from '@eam-js/components/divider';
 import { Label } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Select } from '@eam-js/components/select';
 import { Switch } from '@eam-js/components/switch';
-import { THEMES } from '@eam-js/core/common';
 import { TranslocoDirective } from '@eam-js/core/i18n';
+import { ThemeService } from '@eam-js/styles';
 
 @Component({
   selector: 'themes-form',
@@ -69,8 +75,8 @@ export class ThemesForm {
   readonly selectNightTheme = output<string>();
   readonly toggleAutoNightMode = output<boolean>();
 
-  protected readonly themes = THEMES;
-  protected readonly nightThemes = THEMES.filter(theme => theme.isDark);
+  protected readonly themes = inject(ThemeService).themes;
+  protected readonly nightThemes = this.themes.filter(theme => theme.isDark);
 
   onThemeSelect($event: string | undefined | null) {
     if ($event) {

@@ -6,5 +6,5 @@ export { ErrorService } from './lib/errors/error.service';
 export { LocalStorageService } from './lib/local-storage/local-storage.service';
 export { ROUTE_TITLE } from './lib/route-title.providers';
 export { SettingsFacade } from './lib/state/settings/settings.facade';
-export { ConfigService, THEMES } from './lib/theming';
+export { ConfigService } from './lib/theming';
 export { WINDOW } from './lib/window.providers';

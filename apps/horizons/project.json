@@ -32,21 +32,6 @@
           },
           {
             "input": "apps/horizons/src/styles.css"
-          },
-          {
-            "inject": false,
-            "input": "libs/styles/src/lib/themes/magenta-violet.css",
-            "bundleName": "magenta-violet"
-          },
-          {
-            "inject": false,
-            "input": "libs/styles/src/lib/themes/azure-blue.css",
-            "bundleName": "azure-blue"
-          },
-          {
-            "inject": false,
-            "input": "libs/styles/src/lib/themes/cyan-orange.css",
-            "bundleName": "cyan-orange"
           }
         ],
         "scripts": [],
