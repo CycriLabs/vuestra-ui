@@ -10,6 +10,7 @@ Here are the guidelines we'd like you to follow:
 - [Submission Guidelines](#submit)
 - [Coding Rules](#rules)
 - [Commit Message Guidelines](#commit)
+- [License and Sign-off](#license)
 
 ## <a name="question"></a> Got a Question or Problem?
 
@@ -233,6 +234,20 @@ The rest of the commit message is then used for this.
 Add the diff of the commit from `git diff HEAD --stat=73`
 A git diff from a sub directory is possible with the parameter `--relative`.
 Filter can be used via `--diff-filter=[(A|C|D|M|R|T|U|X|B)…​[*]]`.
+
+## <a name="license"></a> License and Sign-off
+
+This project is licensed under the [GNU Affero General Public License v3.0](../LICENSE). By submitting
+a Pull Request, you agree that your contribution is licensed under the same terms.
+
+Every commit must be signed off to certify the [Developer Certificate of Origin](https://developercertificate.org/),
+i.e. that you wrote the change or otherwise have the right to submit it under this license:
+
+```shell
+git commit -s
+```
+
+This adds a `Signed-off-by: Your Name <your.email@example.com>` line to the commit message.
 
 [github]: https://github.com/MarcScheib/eam-js
 [stackoverflow]: http://stackoverflow.com/

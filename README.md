@@ -127,3 +127,12 @@ npx nx migrate
 npm i --force
 nx migrate --run-migrations --skip-install
 ```
+
+## License
+
+This project is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only).
+
+You are free to use, modify, and distribute it. If you distribute a modified version, or let users
+interact with it over a network, you must make the complete source code of your version available
+under the same license. Improvements are welcome back in this repository, see
+[CONTRIBUTING.md](.github/CONTRIBUTING.md).
