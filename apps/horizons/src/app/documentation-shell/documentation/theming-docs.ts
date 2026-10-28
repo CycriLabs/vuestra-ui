@@ -26,7 +26,7 @@ const THEME_SNIPPET = `:root {
 const PROJECT_SNIPPET = `"styles": [
   {
     "inject": false,
-    "input": "libs/styles/src/lib/themes/my-theme.scss",
+    "input": "libs/styles/src/lib/themes/my-theme.css",
     "bundleName": "my-theme"
   }
 ]`;

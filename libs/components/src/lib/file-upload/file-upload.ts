@@ -50,7 +50,7 @@ export function humanReadableFileSize(
   styles: [
     `
       :host {
-        border: 1px solid var(--mat-sys-outline-variant);
+        border: 1px solid var(--border);
       }
     `,
   ],

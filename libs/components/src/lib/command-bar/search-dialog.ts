@@ -175,14 +175,14 @@ export class SearchItem {
     }
 
     .search-container {
-      background-color: var(--mat-sys-background);
-      border-radius: var(--mat-sys-corner-medium);
-      box-shadow: var(--mat-sys-level3);
+      background-color: var(--background);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
       width: 750px;
       max-width: 90vw;
 
       .search-bar {
-        color: var(--mat-sys-on-surface);
+        color: var(--foreground);
         min-height: 56px;
 
         input[type='search']::-webkit-search-cancel-button,
@@ -195,7 +195,7 @@ export class SearchItem {
         .search-input {
           background-color: transparent;
           border: none;
-          color: var(--mat-sys-on-surface);
+          color: var(--foreground);
           font-size: 16px;
           outline: none;
           width: 100%;
@@ -203,7 +203,7 @@ export class SearchItem {
 
         .clear-search-button {
           background: none;
-          color: var(--mat-sys-on-surface);
+          color: var(--foreground);
           cursor: pointer;
         }
       }
@@ -214,7 +214,7 @@ export class SearchItem {
         padding-inline-start: 0;
 
         .active {
-          background-color: var(--mat-sys-primary-container);
+          background-color: light-dark(var(--primary-200), var(--primary-900));
         }
       }
 
@@ -222,13 +222,13 @@ export class SearchItem {
         box-shadow:
           inset 1px 1px 2px hsla(230, 6%, 60%, 0.24),
           inset 2px 2px 8px hsla(230, 6%, 60%, 0.1);
-        background-color: var(--mat-sys-surface);
-        color: var(--mat-sys-on-surface);
+        background-color: var(--background);
+        color: var(--foreground);
       }
 
       .search-footer {
-        border-top: 1px solid var(--mat-sys-outline-variant);
-        color: var(--mat-sys-on-background);
+        border-top: 1px solid var(--border);
+        color: var(--foreground);
         font-size: 14px;
       }
     }

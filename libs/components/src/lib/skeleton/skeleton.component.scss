@@ -8,11 +8,11 @@
    */
   box-sizing: border-box;
 
-  background: var(--mat-sys-inverse-surface);
+  background: var(--foreground);
   opacity: 0.1;
 
   &--bordered {
-    border: 1px solid var(--mat-sys-inverse-on-surface);
+    border: 1px solid var(--background);
   }
 
   &--anim-wave:after {

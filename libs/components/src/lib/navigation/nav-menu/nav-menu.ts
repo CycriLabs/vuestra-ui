@@ -33,9 +33,9 @@ import { NavigationFacade } from '../navigation.facade';
         border-left: 4px solid transparent;
 
         &.expanded {
-          color: var(--mat-sys-primary);
-          background-color: var(--mat-sys-surface);
-          border-left: 4px solid var(--mat-sys-primary);
+          color: var(--primary);
+          background-color: var(--background);
+          border-left: 4px solid var(--primary);
         }
       }
     `,

@@ -13,8 +13,8 @@ $vx-heading-padding: 16px !default;
   box-shadow:
     0px 1px 1px -1px rgba(0, 0, 0, 0.2),
     0px 1px 1px 0px rgba(0, 0, 0, 0.14);
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
+  background-color: var(--background);
+  color: var(--foreground);
 
   z-index: 1000;
 
@@ -46,7 +46,8 @@ $vx-heading-padding: 16px !default;
   h4,
   h5,
   h6 {
-    font: var(--mat-sys-headline-medium);
+    font-size: 1.75rem;
+    line-height: 2.25rem;
     margin: 8px 0;
     font-weight: 500;
   }

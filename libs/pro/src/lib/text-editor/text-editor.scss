@@ -18,11 +18,11 @@
   .ql-snow.ql-toolbar {
     .ql-stroke,
     .ql-fill {
-      stroke: var(--mat-sys-primary);
+      stroke: var(--primary);
     }
 
     .ql-picker {
-      color: var(--mat-sys-primary);
+      color: var(--primary);
     }
   }
 
@@ -40,7 +40,7 @@
   .ql-snow .ql-toolbar .ql-picker-item:hover,
   .ql-snow.ql-toolbar .ql-picker-item.ql-selected,
   .ql-snow .ql-toolbar .ql-picker-item.ql-selected {
-    color: var(--mat-sys-primary);
+    color: var(--primary);
   }
 
   .ql-snow.ql-toolbar button:hover .ql-stroke,
@@ -71,7 +71,7 @@
   .ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke-miter,
   .ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke-miter,
   .ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke-miter {
-    stroke: var(--mat-sys-primary);
+    stroke: var(--primary);
   }
 
   .ql-snow.ql-toolbar button:hover .ql-fill,
@@ -102,10 +102,10 @@
   .ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke.ql-fill,
   .ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke.ql-fill,
   .ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke.ql-fill {
-    fill: var(--mat-sys-primary);
+    fill: var(--primary);
   }
 
   .ql-editor.ql-blank::before {
-    color: var(--mat-sys-on-surface);
+    color: var(--foreground);
   }
 }
