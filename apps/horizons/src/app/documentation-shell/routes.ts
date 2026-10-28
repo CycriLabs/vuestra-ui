@@ -199,6 +199,18 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
+        path: 'sidebar',
+        loadComponent: () =>
+          import('./documentation/components/sidebar-docs').then(
+            m => m.SidebarDocs
+          ),
+        title: 'Sidebar',
+        data: {
+          description:
+            'Collapsible navigation panel that docks or opens off-canvas.',
+        },
+      },
+      {
         path: 'skip-links',
         loadComponent: () =>
           import('./documentation/components/skip-links-docs').then(
