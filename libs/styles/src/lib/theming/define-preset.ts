@@ -15,6 +15,14 @@ export function definePreset(
   );
 }
 
+/** Deep-merges partial presets into one, e.g. to store or export them. */
+export function mergeOverrides(...overrides: PresetOverride[]): PresetOverride {
+  return overrides.reduce<PresetOverride>(
+    (result, override) => merge(result, override) as PresetOverride,
+    {}
+  );
+}
+
 function merge(base: unknown, override: unknown): unknown {
   if (override === undefined) {
     return base;

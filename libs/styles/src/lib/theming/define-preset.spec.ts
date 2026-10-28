@@ -1,4 +1,4 @@
-import { definePreset } from './define-preset';
+import { definePreset, mergeOverrides } from './define-preset';
 import { BasePreset } from './presets/base';
 
 describe('definePreset', () => {
@@ -38,5 +38,24 @@ describe('definePreset', () => {
     definePreset(BasePreset, { semantic: { radius: '0' } });
 
     expect(BasePreset.semantic.radius).toBe('0.5rem');
+  });
+});
+
+describe('mergeOverrides', () => {
+  it('merges partial presets without a base', () => {
+    expect(
+      mergeOverrides(
+        {
+          semantic: { radius: '0', colorScheme: { light: { primary: 'red' } } },
+        },
+        { semantic: { colorScheme: { dark: { primary: 'blue' } } } },
+        { semantic: { radius: '1rem' } }
+      )
+    ).toEqual({
+      semantic: {
+        radius: '1rem',
+        colorScheme: { light: { primary: 'red' }, dark: { primary: 'blue' } },
+      },
+    });
   });
 });
