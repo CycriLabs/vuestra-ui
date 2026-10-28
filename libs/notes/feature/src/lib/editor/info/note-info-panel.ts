@@ -94,16 +94,16 @@ type Tab = 'links' | 'history' | 'details';
               <dl
                 class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 px-3 py-2 text-sm"
               >
-                <dt class="text-on-muted">{{ t('info.type') }}</dt>
+                <dt class="text-muted-foreground">{{ t('info.type') }}</dt>
                 <dd>{{ t(typeKey()) }}</dd>
-                <dt class="text-on-muted">{{ t('info.created') }}</dt>
+                <dt class="text-muted-foreground">{{ t('info.created') }}</dt>
                 <dd><vx-date-time [date]="note.created" /></dd>
-                <dt class="text-on-muted">{{ t('info.updated') }}</dt>
+                <dt class="text-muted-foreground">{{ t('info.updated') }}</dt>
                 <dd><vx-date-time [date]="note.updated" /></dd>
-                <dt class="text-on-muted">{{ t('info.words') }}</dt>
+                <dt class="text-muted-foreground">{{ t('info.words') }}</dt>
                 <dd>{{ words() }}</dd>
                 @if (note.expiresAt) {
-                  <dt class="text-on-muted">{{ t('info.expires') }}</dt>
+                  <dt class="text-muted-foreground">{{ t('info.expires') }}</dt>
                   <dd><vx-date-time [date]="note.expiresAt" /></dd>
                 }
               </dl>

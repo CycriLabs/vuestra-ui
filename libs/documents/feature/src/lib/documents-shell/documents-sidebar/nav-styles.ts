@@ -8,15 +8,15 @@ export const NAV_STYLES = `
     padding: 0 0.5rem;
     border-radius: 0.375rem;
     font-size: 0.875rem;
-    color: var(--vx-foreground);
+    color: var(--foreground);
     cursor: pointer;
   }
   .documents-nav-link:hover,
   .documents-nav-link.documents-drop-target {
-    background: var(--vx-muted);
+    background: var(--muted);
   }
   .documents-nav-link-active {
-    background: var(--vx-primary-subtle);
+    background: var(--primary-200);
     font-weight: 500;
   }
   .documents-nav-heading {
@@ -24,7 +24,7 @@ export const NAV_STYLES = `
     align-items: center;
     gap: 0.25rem;
     padding: 0 0.5rem 0.25rem;
-    color: var(--vx-on-muted);
+    color: var(--muted-foreground);
     font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.05em;

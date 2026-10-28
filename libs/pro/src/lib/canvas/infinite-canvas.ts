@@ -146,7 +146,7 @@ export class VpInfiniteCanvas implements CanvasPointerHost {
   private viewportTimer: ReturnType<typeof setTimeout> | undefined;
 
   protected readonly gridImage =
-    'radial-gradient(circle, var(--vx-border) 1px, transparent 1.5px)';
+    'radial-gradient(circle, var(--border) 1px, transparent 1.5px)';
   protected readonly gridSize = computed(() => {
     let size = GRID * this.viewport().zoom;
     while (size < 12) {

@@ -41,7 +41,7 @@ export const progressVariants = cva('rounded-full', {
       primary: 'bg-primary',
       secondary: 'bg-secondary',
       success: 'bg-success',
-      error: 'bg-error',
+      error: 'bg-destructive',
       warning: 'bg-warning',
       info: 'bg-info',
     },

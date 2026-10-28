@@ -21,7 +21,7 @@ import { ChartService } from './chart.service';
   `,
   styles: `
     .highlight {
-      stroke: var(--vx-card, white);
+      stroke: var(--card, white);
     }
   `,
 })

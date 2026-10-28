@@ -11,7 +11,7 @@ import { Directive, ElementRef, inject } from '@angular/core';
   selector: '[vx-label],[vxLabel]',
   host: {
     class:
-      'group-data-invalid/form-field:text-error text-sm leading-none font-medium select-none',
+      'group-data-invalid/form-field:text-destructive text-sm leading-none font-medium select-none',
     '(click)': 'onClick($event)',
   },
 })

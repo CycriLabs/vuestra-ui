@@ -44,8 +44,8 @@ describe('WorkflowStateCategoryTag', () => {
 
   it.each([
     ['TODO', 'To do', 'bg-muted'],
-    ['IN_PROGRESS', 'In progress', 'bg-info-container'],
-    ['DONE', 'Done', 'bg-success-container'],
+    ['IN_PROGRESS', 'In progress', 'bg-info-50'],
+    ['DONE', 'Done', 'bg-success-50'],
   ] as const)('shows %s as "%s"', async (category, label, variantClass) => {
     fixture.componentInstance.category.set(category);
     await fixture.whenStable();

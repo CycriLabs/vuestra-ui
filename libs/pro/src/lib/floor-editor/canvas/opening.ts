@@ -218,10 +218,10 @@ interface OpeningVm {
   `,
   styles: `
     :host {
-      color: var(--vx-foreground, #1f2937);
+      color: var(--foreground, #1f2937);
     }
     :host(.selected) {
-      color: var(--vx-primary, #0369a1);
+      color: var(--primary, #0369a1);
     }
     .opening-hit {
       fill: transparent;

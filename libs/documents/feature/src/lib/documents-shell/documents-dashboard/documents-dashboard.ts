@@ -140,7 +140,7 @@ const RECENT_COUNT = 8;
                           [queryParams]="documentParams(document.id)"
                           [routerLink]="manager"
                         >
-                          <vx-icon class="text-on-muted" size="s">
+                          <vx-icon class="text-muted-foreground" size="s">
                             {{ icon(document.fileType) }}
                           </vx-icon>
                           <span class="grow truncate text-sm">

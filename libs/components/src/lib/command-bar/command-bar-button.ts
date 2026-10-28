@@ -32,10 +32,10 @@ export const isApple =
   styles: [
     `
       button {
-        color: var(--vx-foreground);
+        color: var(--foreground);
         cursor: pointer;
         font-size: 14px;
-        background-color: var(--vx-secondary);
+        background-color: var(--secondary);
         box-shadow: var(--mat-sys-level2);
         min-width: 250px;
       }

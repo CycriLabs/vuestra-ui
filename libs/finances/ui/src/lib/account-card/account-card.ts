@@ -58,7 +58,7 @@ import { AccountAvatar } from '../account-type';
           @if (facts().length) {
             <dl class="vx-text-sm grid grid-cols-2 gap-x-4 gap-y-1">
               @for (fact of facts(); track fact.label) {
-                <dt class="text-on-muted">{{ t(fact.label) }}</dt>
+                <dt class="text-muted-foreground">{{ t(fact.label) }}</dt>
                 <dd class="truncate text-right tabular-nums">
                   @switch (fact.format) {
                     @case ('currency') {

@@ -24,7 +24,7 @@
         <vx-icon size="s">{{ option.icon }}</vx-icon>
       </button>
       } @if (uploader.pending()) {
-      <vx-icon class="text-on-muted animate-spin" size="s"
+      <vx-icon class="text-muted-foreground animate-spin" size="s"
         >progress_activity</vx-icon
       >
       }
@@ -62,14 +62,14 @@
         >
           <button
             cdkDragHandle
-            class="text-on-muted hover:bg-muted flex size-6 cursor-grab items-center justify-center rounded"
+            class="text-muted-foreground hover:bg-muted flex size-6 cursor-grab items-center justify-center rounded"
             type="button"
             [attr.aria-label]="t('blocks.drag')"
           >
             <vx-icon size="s">drag_indicator</vx-icon>
           </button>
           <button
-            class="text-on-muted hover:bg-muted flex size-6 items-center justify-center rounded"
+            class="text-muted-foreground hover:bg-muted flex size-6 items-center justify-center rounded"
             type="button"
             [attr.aria-label]="t('blocks.actions')"
             [vxMenuTrigger]="blockMenu"
@@ -172,7 +172,7 @@
     }
 
     <button
-      class="text-on-muted/0 hover:text-on-muted focus-visible:text-on-muted mt-2 flex min-h-48 w-full cursor-text items-start justify-center pt-4 text-xs transition-colors outline-none"
+      class="text-muted-foreground/0 hover:text-muted-foreground focus-visible:text-muted-foreground mt-2 flex min-h-48 w-full cursor-text items-start justify-center pt-4 text-xs transition-colors outline-none"
       type="button"
       (click)="onTailClick()"
       (pointerdown)="onTailPointer($event)"

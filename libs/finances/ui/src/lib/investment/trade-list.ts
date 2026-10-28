@@ -79,7 +79,7 @@ import { SecurityAvatar } from '../security-avatar';
 
           <span
             class="vx-text-sm shrink-0 font-medium tabular-nums"
-            [class.text-error]="trade.amount < 0"
+            [class.text-destructive]="trade.amount < 0"
             [class.text-success]="trade.amount > 0"
           >
             {{

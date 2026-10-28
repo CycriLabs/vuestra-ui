@@ -48,10 +48,10 @@ import { ChartService, Point } from './chart.service';
     }
     svg:focus-visible {
       border-radius: 0.25rem;
-      box-shadow: 0 0 0 2px var(--vx-ring, #2196f3);
+      box-shadow: 0 0 0 2px var(--ring, #2196f3);
     }
     .donut-segment {
-      stroke: var(--vx-card, white);
+      stroke: var(--card, white);
     }
     .center {
       position: absolute;
@@ -64,10 +64,10 @@ import { ChartService, Point } from './chart.service';
       border-radius: 50%;
     }
     .unavailable {
-      fill: var(--vx-muted, #f4f4f5);
+      fill: var(--muted, #f4f4f5);
     }
     .unavailable-label {
-      fill: var(--vx-on-muted, #71717a);
+      fill: var(--muted-foreground, #71717a);
     }
   `,
   providers: [

@@ -49,7 +49,7 @@ import { NotesSearchFilters } from './notes-search-filters';
       <div
         class="bg-card focus-within:border-primary flex items-center gap-3 rounded-xl border px-4 shadow-sm"
       >
-        <vx-icon class="text-on-muted">search</vx-icon>
+        <vx-icon class="text-muted-foreground">search</vx-icon>
         <input
           aria-controls="notes-search-results"
           class="h-14 grow bg-transparent text-lg outline-none"

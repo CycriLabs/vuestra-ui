@@ -54,7 +54,9 @@ const I18N = 'documents.columns';
           draggable="true"
           (dragstart)="onDragStart($event, document)"
         >
-          <vx-icon class="text-on-muted" size="s">{{ icon(document) }}</vx-icon>
+          <vx-icon class="text-muted-foreground" size="s">{{
+            icon(document)
+          }}</vx-icon>
           <span class="flex min-w-0 flex-col">
             <span class="truncate font-medium">{{ document.displayName }}</span>
             @if (document.tags.length) {

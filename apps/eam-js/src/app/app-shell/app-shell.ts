@@ -123,8 +123,8 @@ const mobileBreakpoint = 993;
         display: flex;
         align-items: center;
         height: 64px;
-        color: var(--vx-primary);
-        background: var(--vx-secondary);
+        color: var(--primary);
+        background: var(--secondary);
         box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.3);
         position: fixed;
         top: 0;
@@ -140,9 +140,9 @@ const mobileBreakpoint = 993;
       }
 
       .app-sidebar-provider {
-        --vx-sidebar-width: 260px;
-        --vx-sidebar-border: transparent;
-        --vx-sidebar-shadow:
+        --sidebar-width: 260px;
+        --sidebar-border: transparent;
+        --sidebar-shadow:
           0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 3px 1px -2px rgba(0, 0, 0, 0.2),
           0 1px 5px 0 rgba(0, 0, 0, 0.12);
       }

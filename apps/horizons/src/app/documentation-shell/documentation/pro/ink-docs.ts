@@ -55,7 +55,7 @@ function demoStroke(): InkStroke {
         </div>
         @defer (on idle) {
           <div class="relative h-64 rounded-lg border">
-            <p class="text-on-muted p-4 text-sm">
+            <p class="text-muted-foreground p-4 text-sm">
               Pick the pen or highlighter and write here. Select the active pen
               again for colors and widths.
             </p>

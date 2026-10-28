@@ -101,7 +101,7 @@ describe('Chat', () => {
     const { messages, bubble } = await create();
     const [own, ana, , bob] = messages();
 
-    expect(bubble(own).classList).toContain('bg-primary-container');
+    expect(bubble(own).classList).toContain('bg-primary-50');
     expect(bubble(ana).getAttribute('style')).toContain('rgb(255, 0, 0)');
     // the first palette color, as normalized by the DOM
     expect(CHAT_COLORS[0]).toBe('#0284c7');

@@ -33,7 +33,7 @@ import { ChartService } from './chart.service';
   `,
   styles: `
     .grid {
-      stroke: var(--vx-border, #e0e0e0);
+      stroke: var(--border, #e0e0e0);
     }
   `,
 })

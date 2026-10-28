@@ -61,7 +61,9 @@ const FRAMEWORKS: Framework[] = [
             [(value)]="single"
           />
 
-          <p class="text-on-muted text-sm">Value: {{ single() ?? 'null' }}</p>
+          <p class="text-muted-foreground text-sm">
+            Value: {{ single() ?? 'null' }}
+          </p>
         </div>
       </demo-section>
 
@@ -75,7 +77,7 @@ const FRAMEWORKS: Framework[] = [
             [items]="frameworks"
             [(value)]="many"
           />
-          <p class="text-on-muted text-sm">Value: {{ many() }}</p>
+          <p class="text-muted-foreground text-sm">Value: {{ many() }}</p>
         </div>
       </demo-section>
 
@@ -96,7 +98,7 @@ const FRAMEWORKS: Framework[] = [
             [items]="frameworks"
             [searchable]="false"
           />
-          <p class="text-on-muted text-sm">
+          <p class="text-muted-foreground text-sm">
             Focus the field and type to jump to an option.
           </p>
         </div>
@@ -111,12 +113,14 @@ const FRAMEWORKS: Framework[] = [
           >
             <ng-template let-item vxSelectLabel>
               {{ item.name }}
-              <span class="text-on-muted">({{ item.language }})</span>
+              <span class="text-muted-foreground">({{ item.language }})</span>
             </ng-template>
             <ng-template let-item vxSelectOption>
               <div class="flex flex-col">
                 <span>{{ item.name }}</span>
-                <span class="text-on-muted text-xs">{{ item.language }}</span>
+                <span class="text-muted-foreground text-xs">{{
+                  item.language
+                }}</span>
               </div>
             </ng-template>
           </vx-select>
@@ -136,7 +140,7 @@ const FRAMEWORKS: Framework[] = [
       </demo-section>
 
       <demo-section id="sizes-usage" title="Sizes">
-        <p class="text-on-muted mb-4 text-sm">
+        <p class="text-muted-foreground mb-4 text-sm">
           <code>size</code> is <code>sm</code>, <code>default</code> or
           <code>lg</code> and matches the height of a button with the same size.
         </p>

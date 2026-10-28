@@ -35,7 +35,7 @@ import { ImportResult, NoteImporter } from './note-importer';
             <vx-icon class="text-success" size="s">check_circle</vx-icon>
             {{ t('done', { count: result.created }) }}
             @if (result.failed.length) {
-              <span class="text-error">{{
+              <span class="text-destructive">{{
                 t('failed', { files: result.failed.join(', ') })
               }}</span>
             }

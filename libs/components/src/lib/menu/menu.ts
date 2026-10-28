@@ -160,7 +160,11 @@ export class UIMenuTrigger {}
   template: `
     <ng-content />
     @if (item.hasPopup()) {
-      <vx-icon aria-hidden="true" class="text-on-muted ml-auto" size="s">
+      <vx-icon
+        aria-hidden="true"
+        class="text-muted-foreground ml-auto"
+        size="s"
+      >
         chevron_right
       </vx-icon>
     }

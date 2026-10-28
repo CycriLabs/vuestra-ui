@@ -76,7 +76,7 @@ describe('BudgetSummary', () => {
     expect(segments()).toEqual([
       'rgb(255, 0, 0)',
       'rgb(0, 255, 0)',
-      'var(--vx-muted)',
+      'var(--muted)',
     ]);
   });
 
@@ -91,7 +91,7 @@ describe('BudgetSummary', () => {
     expect(segments()).toEqual([
       'rgb(255, 0, 0)',
       'rgb(0, 255, 0)',
-      'var(--vx-muted)',
+      'var(--muted)',
     ]);
   });
 
@@ -105,7 +105,7 @@ describe('BudgetSummary', () => {
     await render({ ...BUDGET, actualSpending: 1200, availableToSpend: -200 });
 
     expect(text('.center')).toBe('Over budget €200.00');
-    expect(element.querySelector('.center .text-error')).not.toBeNull();
+    expect(element.querySelector('.center .text-destructive')).not.toBeNull();
   });
 
   it('shows the spending without a remaining segment if nothing is planned', async () => {

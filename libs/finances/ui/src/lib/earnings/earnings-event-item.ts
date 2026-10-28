@@ -125,7 +125,7 @@ const STATUS_VARIANTS: Record<EarningsEventStatus, TagVariant> = {
           <dd
             class="vx-text-sm"
             data-test="surprise"
-            [class.text-error]="view().surpriseSign < 0"
+            [class.text-destructive]="view().surpriseSign < 0"
             [class.text-success]="view().surpriseSign > 0"
           >
             @if (event.status === 'UPCOMING') {

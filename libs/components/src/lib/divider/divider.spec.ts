@@ -107,7 +107,7 @@ describe('Divider', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const divider = compiled.querySelector('hr') as HTMLElement;
 
-    expect(divider.style.getPropertyValue('--vx-border-opacity')).toBe('0.5');
+    expect(divider.style.getPropertyValue('--border-opacity')).toBe('0.5');
   });
 
   it('should set correct aria-orientation for horizontal divider', () => {

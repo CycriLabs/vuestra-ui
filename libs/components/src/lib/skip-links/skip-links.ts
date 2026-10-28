@@ -54,12 +54,12 @@ export interface SkipLink {
       z-index: 1000;
       padding: 0.5rem 1rem;
       border-radius: 0.375rem;
-      color: var(--vx-primary);
-      background: var(--vx-background);
+      color: var(--primary);
+      background: var(--background);
       box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.3);
       font-weight: 600;
       text-decoration: underline;
-      outline: 2px solid var(--vx-ring);
+      outline: 2px solid var(--ring);
       outline-offset: 2px;
     }
 

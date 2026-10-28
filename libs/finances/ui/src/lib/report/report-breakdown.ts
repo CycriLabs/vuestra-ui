@@ -84,7 +84,10 @@ export interface BreakdownRow {
           } @else {
             <span></span>
           }
-          <span class="vx-text-sm truncate" [class.text-on-muted]="nested">
+          <span
+            class="vx-text-sm truncate"
+            [class.text-muted-foreground]="nested"
+          >
             {{ entry.row.name }}
           </span>
           <span class="bg-muted h-2 overflow-hidden rounded-full">

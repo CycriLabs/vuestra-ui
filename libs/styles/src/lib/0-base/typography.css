@@ -59,38 +59,38 @@
 
 /** Colors **/
 .vx-text-primary {
-  color: var(--vx-primary);
+  color: var(--primary);
 }
 
 .vx-text-secondary {
-  color: var(--vx-secondary);
+  color: var(--secondary);
 }
 
 .vx-text-accent {
-  color: var(--vx-accent);
+  color: var(--accent);
 }
 
 .vx-text-error {
-  color: var(--vx-error);
+  color: var(--destructive);
 }
 
 /** Text muted **/
 .vx-text-muted-xs {
-  color: var(--vx-on-muted);
+  color: var(--muted-foreground);
   @apply text-xs;
 }
 
 .vx-text-muted-sm {
-  color: var(--vx-on-muted);
+  color: var(--muted-foreground);
   @apply text-sm;
 }
 
 .vx-text-muted {
-  color: var(--vx-on-muted);
+  color: var(--muted-foreground);
   @apply text-base;
 }
 
 .vx-text-muted-lg {
-  color: var(--vx-on-muted);
+  color: var(--muted-foreground);
   @apply text-lg;
 }

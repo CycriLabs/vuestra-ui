@@ -29,7 +29,7 @@ export class CardTitle {}
 
 @Directive({
   selector: `vx-card-subtitle, [vx-card-subtitle], [vxCardSubtitle]`,
-  host: { class: 'block text-on-muted text-sm' },
+  host: { class: 'block text-muted-foreground text-sm' },
 })
 export class CardSubtitle {}
 

@@ -93,7 +93,7 @@ import { DocumentsActions } from '../state/documents-actions';
         }
         @for (version of versions(); track version.id) {
           <li class="flex items-center gap-3 p-3">
-            <span class="text-on-muted w-10 tabular-nums">
+            <span class="text-muted-foreground w-10 tabular-nums">
               v{{ version.version }}
             </span>
             <div class="flex min-w-0 grow flex-col">

@@ -95,14 +95,14 @@ const PREVIEW_DELAY_MS = 400;
             class="vx-text-sm grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 rounded-md border px-4 py-3"
             [class.opacity-50]="preview.isLoading()"
           >
-            <dt class="text-on-muted">{{ t('calculated-balance') }}</dt>
+            <dt class="text-muted-foreground">{{ t('calculated-balance') }}</dt>
             <dd class="text-right tabular-nums">
               {{
                 preview.value()?.calculatedBalance ?? null
                   | translocoCurrency: 'symbol' : {} : data.account.currency
               }}
             </dd>
-            <dt class="text-on-muted">{{ t('actual-balance') }}</dt>
+            <dt class="text-muted-foreground">{{ t('actual-balance') }}</dt>
             <dd class="text-right tabular-nums">
               {{
                 model().balance
@@ -112,7 +112,7 @@ const PREVIEW_DELAY_MS = 400;
             <dt class="border-t pt-1 font-medium">{{ t('difference') }}</dt>
             <dd
               class="border-t pt-1 text-right font-medium tabular-nums"
-              [class.text-error]="difference() !== 0"
+              [class.text-destructive]="difference() !== 0"
               [class.text-success]="difference() === 0"
             >
               {{

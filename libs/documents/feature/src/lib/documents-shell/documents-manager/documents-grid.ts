@@ -48,7 +48,7 @@ import { DocumentsStore } from './documents.store';
                   <document-status-tag [status]="document.status" />
                 </div>
                 <div
-                  class="bg-muted text-on-muted flex h-20 items-center justify-center rounded-md"
+                  class="bg-muted text-muted-foreground flex h-20 items-center justify-center rounded-md"
                 >
                   <vx-icon size="l">{{ icon(document) }}</vx-icon>
                 </div>

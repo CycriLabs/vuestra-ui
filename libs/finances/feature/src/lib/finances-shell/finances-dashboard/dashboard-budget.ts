@@ -44,7 +44,7 @@ function percentage(actual: number, planned: number | undefined): number {
                 | translocoCurrency: 'symbol' : {} : budget().currency
             }}
             @if (planned()) {
-              <span class="text-on-muted">
+              <span class="text-muted-foreground">
                 /
                 {{
                   budget().budgetedSpending
@@ -62,7 +62,7 @@ function percentage(actual: number, planned: number | undefined): number {
         @if (planned()) {
           <span
             class="vx-text-muted-xs text-right"
-            [class.text-error]="overspent()"
+            [class.text-destructive]="overspent()"
           >
             {{
               t(overspent() ? 'overspent' : 'left', {
@@ -92,7 +92,7 @@ function percentage(actual: number, planned: number | undefined): number {
                       | translocoCurrency: 'symbol' : {} : budget().currency
                   }}
                   @if (category.budgeted) {
-                    <span class="text-on-muted">
+                    <span class="text-muted-foreground">
                       /
                       {{
                         category.budgeted

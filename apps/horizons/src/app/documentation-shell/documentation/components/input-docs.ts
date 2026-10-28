@@ -22,7 +22,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="sizes-usage" title="Sizes">
-        <p class="text-on-muted mb-4 text-sm">
+        <p class="text-muted-foreground mb-4 text-sm">
           <code>size</code> is <code>sm</code>, <code>default</code> or
           <code>lg</code> and matches the height of a button with the same size.
         </p>

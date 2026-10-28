@@ -89,10 +89,12 @@ import { RulesStore } from './rules.store';
                     }
                   </span>
                   <span class="vx-text-sm">
-                    <span class="text-on-muted">{{ t('sec-rules.if') }}</span>
+                    <span class="text-muted-foreground">{{
+                      t('sec-rules.if')
+                    }}</span>
                     @for (condition of entry.conditions; track $index) {
                       @if (!$first) {
-                        <span class="text-on-muted">
+                        <span class="text-muted-foreground">
                           {{ t('sec-rules.join-' + entry.match) }}
                         </span>
                       }
@@ -100,7 +102,9 @@ import { RulesStore } from './rules.store';
                     }
                   </span>
                   <span class="vx-text-sm">
-                    <span class="text-on-muted">{{ t('sec-rules.then') }}</span>
+                    <span class="text-muted-foreground">{{
+                      t('sec-rules.then')
+                    }}</span>
                     @for (action of entry.actions; track $index) {
                       {{ t('sec-rules.' + action.key, action.params)
                       }}{{ $last ? '' : ',' }}

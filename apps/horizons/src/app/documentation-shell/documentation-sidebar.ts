@@ -139,7 +139,7 @@ import {
         width: 1px;
         background-image: linear-gradient(
           to bottom,
-          var(--vx-on-muted) 50%,
+          var(--muted-foreground) 50%,
           transparent 50%
         );
         background-size: 1px 3px;
@@ -155,7 +155,7 @@ import {
         height: 1px;
         background-image: linear-gradient(
           to right,
-          var(--vx-on-muted) 50%,
+          var(--muted-foreground) 50%,
           transparent 50%
         );
         background-size: 2px 1px;

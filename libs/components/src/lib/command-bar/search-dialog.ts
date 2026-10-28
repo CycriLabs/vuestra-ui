@@ -132,7 +132,7 @@ export class SearchItem {
                       d="M15.5 4.8c2 3 1.7 7-1 9.7h0l4.3 4.3-4.3-4.3a7.8 7.8 0 01-9.8 1m-2.2-2.2A7.8 7.8 0 0113.2 2.4M2 18L18 2"
                     />
                   </svg>
-                  <h2 class="vx-h5 text-on-muted">
+                  <h2 class="vx-h5 text-muted-foreground">
                     No results for <strong>“{{ searchQuery() }}“</strong>.
                   </h2>
                 </div>

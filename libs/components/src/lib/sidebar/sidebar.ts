@@ -34,7 +34,7 @@ let nextId = 0;
  * over the content. Both modes keep their own open state, so a docked
  * sidebar doesn't cover the content when the viewport shrinks.
  *
- * The width is set via the `--vx-sidebar-width` CSS variable (default 16rem).
+ * The width is set via the `--sidebar-width` CSS variable (default 16rem).
  *
  * @example
  * <vx-sidebar-provider [(open)]="open">
@@ -117,8 +117,8 @@ export class SidebarProvider {
  * collapsed. As off-canvas panel it traps focus, closes on Escape and on a
  * backdrop click, and returns focus to where it came from when closed.
  *
- * Styling hooks: `--vx-sidebar-background`, `--vx-sidebar-foreground`,
- * `--vx-sidebar-border` and `--vx-sidebar-shadow`.
+ * Styling hooks: `--sidebar-background`, `--sidebar-foreground`,
+ * `--sidebar-border` and `--sidebar-shadow`.
  */
 @Component({
   selector: 'vx-sidebar',
@@ -143,15 +143,15 @@ export class SidebarProvider {
   `,
   styles: `
     :host {
-      --vx-sidebar-transition-duration: 200ms;
+      --sidebar-transition-duration: 200ms;
 
       display: block;
       position: relative;
       z-index: 1;
       order: -1;
       flex-shrink: 0;
-      width: var(--vx-sidebar-width, 16rem);
-      transition: width var(--vx-sidebar-transition-duration) ease-in-out;
+      width: var(--sidebar-width, 16rem);
+      transition: width var(--sidebar-transition-duration) ease-in-out;
     }
 
     :host(.vx-sidebar-right) {
@@ -169,21 +169,21 @@ export class SidebarProvider {
       bottom: 0;
       left: 0;
       z-index: 2;
-      width: var(--vx-sidebar-width, 16rem);
+      width: var(--sidebar-width, 16rem);
       overflow-y: auto;
-      color: var(--vx-sidebar-foreground, var(--vx-foreground));
-      background: var(--vx-sidebar-background, var(--vx-background));
-      border-right: 1px solid var(--vx-sidebar-border, var(--vx-border));
-      box-shadow: var(--vx-sidebar-shadow, none);
+      color: var(--sidebar-foreground, var(--foreground));
+      background: var(--sidebar-background, var(--background));
+      border-right: 1px solid var(--sidebar-border, var(--border));
+      box-shadow: var(--sidebar-shadow, none);
       /* show at once, so focus can move into the panel when it opens */
-      transition: transform var(--vx-sidebar-transition-duration) ease-in-out;
+      transition: transform var(--sidebar-transition-duration) ease-in-out;
     }
 
     :host(.vx-sidebar-right) .vx-sidebar-panel {
       left: auto;
       right: 0;
       border-right: none;
-      border-left: 1px solid var(--vx-sidebar-border, var(--vx-border));
+      border-left: 1px solid var(--sidebar-border, var(--border));
     }
 
     :host(.vx-sidebar-collapsed) .vx-sidebar-panel {
@@ -191,8 +191,8 @@ export class SidebarProvider {
       transform: translateX(-100%);
       /* hide once slid out */
       transition:
-        transform var(--vx-sidebar-transition-duration) ease-in-out,
-        visibility 0s var(--vx-sidebar-transition-duration);
+        transform var(--sidebar-transition-duration) ease-in-out,
+        visibility 0s var(--sidebar-transition-duration);
     }
 
     :host(.vx-sidebar-right.vx-sidebar-collapsed) .vx-sidebar-panel {
@@ -208,7 +208,7 @@ export class SidebarProvider {
 
     :host(.vx-sidebar-mobile) .vx-sidebar-panel {
       box-shadow: var(
-        --vx-sidebar-shadow,
+        --sidebar-shadow,
         0 8px 10px -5px rgb(0 0 0 / 0.2),
         0 16px 24px 2px rgb(0 0 0 / 0.14)
       );
@@ -222,19 +222,19 @@ export class SidebarProvider {
       opacity: 0;
       visibility: hidden;
       transition:
-        opacity var(--vx-sidebar-transition-duration),
-        visibility 0s var(--vx-sidebar-transition-duration);
+        opacity var(--sidebar-transition-duration),
+        visibility 0s var(--sidebar-transition-duration);
     }
 
     .vx-sidebar-backdrop-visible {
       opacity: 1;
       visibility: visible;
-      transition: opacity var(--vx-sidebar-transition-duration);
+      transition: opacity var(--sidebar-transition-duration);
     }
 
     @media (prefers-reduced-motion: reduce) {
       :host {
-        --vx-sidebar-transition-duration: 0s;
+        --sidebar-transition-duration: 0s;
       }
     }
   `,

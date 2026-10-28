@@ -19,7 +19,9 @@ import { UploadEntry } from '../model/upload-entry';
       @for (entry of entries(); track entry.id) {
         <li class="flex flex-col gap-1 rounded-md border p-2">
           <div class="flex items-center gap-2">
-            <vx-icon class="text-on-muted" size="s">{{ icon(entry) }}</vx-icon>
+            <vx-icon class="text-muted-foreground" size="s">{{
+              icon(entry)
+            }}</vx-icon>
             <span class="grow truncate text-sm">{{ entry.file.name }}</span>
             <span class="vx-text-muted-xs tabular-nums">{{ size(entry) }}</span>
             @switch (entry.state) {
@@ -27,7 +29,7 @@ import { UploadEntry } from '../model/upload-entry';
                 <vx-icon class="text-success" size="s">check_circle</vx-icon>
               }
               @case ('failed') {
-                <vx-icon class="text-error" size="s">error</vx-icon>
+                <vx-icon class="text-destructive" size="s">error</vx-icon>
               }
               @case ('queued') {
                 @if (removable()) {
@@ -52,7 +54,7 @@ import { UploadEntry } from '../model/upload-entry';
             />
           }
           @if (entry.error) {
-            <span class="text-error text-xs">{{ entry.error }}</span>
+            <span class="text-destructive text-xs">{{ entry.error }}</span>
           }
           @if (entry.duplicates?.length) {
             <span class="text-warning text-xs" role="status">

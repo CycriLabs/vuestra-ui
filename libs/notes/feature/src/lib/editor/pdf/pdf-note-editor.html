@@ -105,7 +105,7 @@
         @if (entry.text) {
         <span class="line-clamp-3">{{ entry.text }}</span>
         } @if (entry.comment) {
-        <span class="text-on-muted italic">{{ entry.comment }}</span>
+        <span class="text-muted-foreground italic">{{ entry.comment }}</span>
         }
       </button>
       } @empty {
@@ -155,8 +155,8 @@
   </aside>
   } } @else {
   <div class="flex grow flex-col items-center justify-center gap-4 p-8">
-    <vx-icon class="text-on-muted" size="xl">picture_as_pdf</vx-icon>
-    <p class="text-on-muted">{{ t('pdf-note.missing') }}</p>
+    <vx-icon class="text-muted-foreground" size="xl">picture_as_pdf</vx-icon>
+    <p class="text-muted-foreground">{{ t('pdf-note.missing') }}</p>
     <vx-file-upload accept="application/pdf" (filesChanged)="attach($event)" />
   </div>
   }

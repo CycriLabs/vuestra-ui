@@ -73,10 +73,10 @@ import { truthy } from '@eam-js/utilities/rxjs';
       .logged-in-user-warn .vx-avatar .avatar {
         background-color: color-mix(
           in srgb,
-          var(--vx-error-container) 60%,
+          var(--destructive-50) 60%,
           transparent
         ) !important;
-        color: var(--vx-on-error-container) !important;
+        color: var(--destructive-900) !important;
       }
     `,
   ],

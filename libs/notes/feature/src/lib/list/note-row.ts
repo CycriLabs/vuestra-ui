@@ -33,7 +33,7 @@ import { parseDate, relativeTime, typeIcon } from '../model/note-meta';
         [routerLink]="['/notes/n', note().id]"
         (dragstart)="onDragStart($event)"
       >
-        <vx-icon class="text-on-muted mt-0.5 shrink-0" size="s">{{
+        <vx-icon class="text-muted-foreground mt-0.5 shrink-0" size="s">{{
           icon()
         }}</vx-icon>
         <span class="flex min-w-0 grow flex-col gap-0.5">
@@ -41,18 +41,18 @@ import { parseDate, relativeTime, typeIcon } from '../model/note-meta';
             <span class="truncate font-medium">
               @for (part of title(); track $index) {
                 @if (part.match) {
-                  <mark class="bg-warning-subtle rounded-sm text-inherit">{{
+                  <mark class="bg-warning-200 rounded-sm text-inherit">{{
                     part.text
                   }}</mark>
                 } @else {
                   {{ part.text }}
                 }
               } @empty {
-                <span class="text-on-muted">{{ t('untitled') }}</span>
+                <span class="text-muted-foreground">{{ t('untitled') }}</span>
               }
             </span>
             @if (note().pinned) {
-              <vx-icon class="text-on-muted" size="xs">keep</vx-icon>
+              <vx-icon class="text-muted-foreground" size="xs">keep</vx-icon>
             }
             @if (expires(); as expires) {
               <vx-tag class="shrink-0" prependIcon="timer" variant="warning">
@@ -61,10 +61,10 @@ import { parseDate, relativeTime, typeIcon } from '../model/note-meta';
             }
           </span>
           @if (!compact() && excerpt().length) {
-            <span class="text-on-muted line-clamp-2 text-sm">
+            <span class="text-muted-foreground line-clamp-2 text-sm">
               @for (part of excerpt(); track $index) {
                 @if (part.match) {
-                  <mark class="bg-warning-subtle rounded-sm text-inherit">{{
+                  <mark class="bg-warning-200 rounded-sm text-inherit">{{
                     part.text
                   }}</mark>
                 } @else {
@@ -76,7 +76,7 @@ import { parseDate, relativeTime, typeIcon } from '../model/note-meta';
           @if (!compact() && (notebook() || tags().length)) {
             <span class="flex flex-wrap items-center gap-1.5 text-xs">
               @if (notebook(); as notebook) {
-                <span class="text-on-muted flex items-center gap-1">
+                <span class="text-muted-foreground flex items-center gap-1">
                   <span
                     class="size-2 rounded-full"
                     [style.background]="notebook.color"

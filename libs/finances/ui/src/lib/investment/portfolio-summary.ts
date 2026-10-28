@@ -43,7 +43,7 @@ import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
         <dt class="vx-text-muted-xs">{{ t('unrealized-gain') }}</dt>
         <dd
           class="text-lg tabular-nums"
-          [class.text-error]="portfolio().unrealizedGain < 0"
+          [class.text-destructive]="portfolio().unrealizedGain < 0"
           [class.text-success]="portfolio().unrealizedGain > 0"
         >
           {{
@@ -65,7 +65,7 @@ import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
         <dt class="vx-text-muted-xs">{{ t('realized-gain') }}</dt>
         <dd
           class="text-lg tabular-nums"
-          [class.text-error]="portfolio().realizedGain < 0"
+          [class.text-destructive]="portfolio().realizedGain < 0"
           [class.text-success]="portfolio().realizedGain > 0"
         >
           {{

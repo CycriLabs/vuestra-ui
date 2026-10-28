@@ -63,7 +63,7 @@ const MAX_DUPLICATES = 20;
 
       @if (duplicates().length) {
         <section
-          class="border-warning bg-warning-subtle flex flex-col gap-1 rounded-md border p-3"
+          class="border-warning bg-warning-200 flex flex-col gap-1 rounded-md border p-3"
           role="status"
           [attr.aria-label]="t('duplicates')"
         >

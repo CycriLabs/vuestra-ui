@@ -39,10 +39,10 @@ import { ChartService } from './chart.service';
   `,
   styles: `
     .crosshair {
-      stroke: var(--vx-on-muted, rgba(80, 80, 80, 0.6));
+      stroke: var(--muted-foreground, rgba(80, 80, 80, 0.6));
     }
     .band {
-      fill: var(--vx-on-muted, rgb(80, 80, 80));
+      fill: var(--muted-foreground, rgb(80, 80, 80));
       fill-opacity: 0.1;
     }
   `,

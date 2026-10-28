@@ -24,7 +24,7 @@
       </span>
       @if (interactive()) {
       <button
-        class="text-on-muted hover:text-foreground inline-flex cursor-pointer rounded-sm"
+        class="text-muted-foreground hover:text-foreground inline-flex cursor-pointer rounded-sm"
         tabindex="-1"
         type="button"
         [attr.aria-label]="'Remove ' + labelOf(item)"
@@ -42,14 +42,14 @@
       />
     </span>
     } } @empty {
-    <span class="text-on-muted truncate">{{ placeholder() }}</span>
+    <span class="text-muted-foreground truncate">{{ placeholder() }}</span>
     }
   </div>
 
   @if (clearable() && interactive() && displayItems().length > 0) {
   <button
     aria-label="Clear"
-    class="text-on-muted hover:text-foreground inline-flex shrink-0 cursor-pointer rounded-sm"
+    class="text-muted-foreground hover:text-foreground inline-flex shrink-0 cursor-pointer rounded-sm"
     tabindex="-1"
     type="button"
     (click)="clear($event)"
@@ -59,7 +59,7 @@
   }
   <vx-icon
     aria-hidden="true"
-    class="text-on-muted shrink-0 transition-transform"
+    class="text-muted-foreground shrink-0 transition-transform"
     size="s"
     [class.rotate-180]="expanded()"
   >
@@ -90,7 +90,7 @@
       [class]="popupClass"
     >
       <div class="flex items-center gap-2 border-b px-3">
-        <vx-icon aria-hidden="true" class="text-on-muted" size="s">
+        <vx-icon aria-hidden="true" class="text-muted-foreground" size="s">
           search
         </vx-icon>
         <input
@@ -99,7 +99,7 @@
           alwaysExpanded
           aria-label="Search"
           autocomplete="off"
-          class="placeholder:text-on-muted h-9 w-full min-w-0 bg-transparent text-base outline-none md:text-sm"
+          class="placeholder:text-muted-foreground h-9 w-full min-w-0 bg-transparent text-base outline-none md:text-sm"
           ngCombobox
           [placeholder]="searchPlaceholder()"
           [(value)]="query"
@@ -216,11 +216,11 @@
 
 <ng-template #status>
   @if (loading()) {
-  <div class="text-on-muted px-3 py-2 text-sm" role="status">
+  <div class="text-muted-foreground px-3 py-2 text-sm" role="status">
     {{ loadingText() }}
   </div>
   } @else if (filteredItems().length === 0) {
-  <div class="text-on-muted px-3 py-2 text-sm" role="status">
+  <div class="text-muted-foreground px-3 py-2 text-sm" role="status">
     {{ notFoundText() }}
   </div>
   }

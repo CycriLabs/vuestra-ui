@@ -47,7 +47,7 @@ export class HeaderRow {}
   selector: 'tr[cdk-row]',
   host: {
     class:
-      'hover:bg-muted/50 data-[selected=true]:bg-primary-subtle transition-colors',
+      'hover:bg-muted/50 data-[selected=true]:bg-primary-200 transition-colors',
   },
 })
 export class Row {}
@@ -59,7 +59,7 @@ export class Row {}
   // the order of the rules in the generated CSS.
   host: {
     class:
-      'bg-card text-on-muted sticky top-0 z-10 border-b px-3 align-middle font-medium whitespace-nowrap',
+      'bg-card text-muted-foreground sticky top-0 z-10 border-b px-3 align-middle font-medium whitespace-nowrap',
     '[class.text-start]': "align() === 'start'",
     '[class.text-center]': "align() === 'center'",
     '[class.text-end]': "align() === 'end'",
@@ -84,7 +84,7 @@ export class FooterRow {}
 
 @Directive({
   selector: 'td[cdk-footer-cell]',
-  host: { class: 'text-on-muted px-3 py-2 align-middle font-medium' },
+  host: { class: 'text-muted-foreground px-3 py-2 align-middle font-medium' },
 })
 export class FooterCell {}
 

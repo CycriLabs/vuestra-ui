@@ -76,7 +76,7 @@ import { NoteRow } from './note-row';
             [style.background]="notebook.color"
           ></span>
         } @else {
-          <vx-icon class="text-on-muted">{{ icon() }}</vx-icon>
+          <vx-icon class="text-muted-foreground">{{ icon() }}</vx-icon>
         }
         <h1 class="vx-text-lg font-semibold">
           @switch (view()) {

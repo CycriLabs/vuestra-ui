@@ -41,7 +41,7 @@ import { currencyOptions } from './currency-options';
       <ng-template let-item vxSelectOption>
         <span class="flex min-w-0 items-center gap-2">
           <span class="w-9 shrink-0 font-medium">{{ item.code }}</span>
-          <span class="text-on-muted truncate">{{ item.name }}</span>
+          <span class="text-muted-foreground truncate">{{ item.name }}</span>
         </span>
       </ng-template>
     </vx-select>

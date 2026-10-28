@@ -49,8 +49,8 @@ interface PieChartOptions {
       <demo-section id="custom-colors" title="Custom Colors">
         <p>
           Each data point can have its own <code>color</code>, including CSS
-          variables such as <code>var(--vx-muted)</code>. Without values, a
-          muted disc is shown.
+          variables such as <code>var(--muted)</code>. Without values, a muted
+          disc is shown.
         </p>
         <div class="flex flex-wrap gap-6">
           <vc-chart
@@ -106,7 +106,7 @@ export class PieChartDocs {
       data: [
         { x: 1, y: 900, color: '#2196F3' },
         { x: 2, y: 600, color: '#4CAF50' },
-        { x: 3, y: 1250, color: 'var(--vx-muted)' },
+        { x: 3, y: 1250, color: 'var(--muted)' },
       ],
     },
   ];

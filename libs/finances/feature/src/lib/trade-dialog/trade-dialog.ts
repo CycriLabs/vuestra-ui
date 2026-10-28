@@ -165,10 +165,10 @@ export interface TradeDialogData {
             <div
               class="vx-text-sm flex items-center justify-between rounded-md border px-4 py-3"
             >
-              <span class="text-on-muted">{{ t('cash-effect') }}</span>
+              <span class="text-muted-foreground">{{ t('cash-effect') }}</span>
               <span
                 class="font-medium tabular-nums"
-                [class.text-error]="cash < 0"
+                [class.text-destructive]="cash < 0"
                 [class.text-success]="cash > 0"
               >
                 {{

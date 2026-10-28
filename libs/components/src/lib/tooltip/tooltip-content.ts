@@ -58,7 +58,7 @@ let nextId = 0;
   `,
   styles: `
     :host {
-      transform-origin: var(--vx-tooltip-origin);
+      transform-origin: var(--tooltip-origin);
       animation: vx-tooltip-enter 150ms ease-out;
     }
 
@@ -70,7 +70,7 @@ let nextId = 0;
       from {
         opacity: 0;
         scale: 0.95;
-        translate: var(--vx-tooltip-slide);
+        translate: var(--tooltip-slide);
       }
     }
 
@@ -95,8 +95,8 @@ let nextId = 0;
     '[attr.data-side]': 'side()',
     '[attr.data-align]': 'align()',
     '[attr.data-state]': 'state()',
-    '[style.--vx-tooltip-origin]': 'transformOrigin()',
-    '[style.--vx-tooltip-slide]': 'slideFrom()',
+    '[style.--tooltip-origin]': 'transformOrigin()',
+    '[style.--tooltip-slide]': 'slideFrom()',
     '(animationend)': 'handleAnimationEnd()',
   },
 })

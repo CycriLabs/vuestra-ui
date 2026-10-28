@@ -77,7 +77,7 @@ export interface AttachmentListItem {
             @let attachment = entry.attachment;
             @let name = { name: attachment.displayName };
             <li class="flex items-center gap-3 py-2">
-              <vx-icon class="text-on-muted">{{ entry.icon }}</vx-icon>
+              <vx-icon class="text-muted-foreground">{{ entry.icon }}</vx-icon>
               <div class="flex min-w-0 grow flex-col">
                 <span class="vx-text-sm truncate">
                   {{ attachment.displayName }}

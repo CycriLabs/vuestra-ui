@@ -59,7 +59,7 @@ export interface UploadVersionDialogData {
         }
 
         @if (error()) {
-          <p class="text-error text-sm" role="alert">{{ error() }}</p>
+          <p class="text-destructive text-sm" role="alert">{{ error() }}</p>
         }
       </div>
 

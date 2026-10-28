@@ -72,7 +72,7 @@ const MAX_IMAGE_SIZE = 480;
           <vx-icon size="s">link</vx-icon>
         </button>
         @if (uploader.pending()) {
-          <vx-icon class="text-on-muted animate-spin" size="s"
+          <vx-icon class="text-muted-foreground animate-spin" size="s"
             >progress_activity</vx-icon
           >
         }

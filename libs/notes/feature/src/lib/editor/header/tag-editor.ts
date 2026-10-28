@@ -25,7 +25,7 @@ import { NoteEditorStore } from '../note-editor-store';
         </vx-tag>
       }
       <input
-        class="placeholder:text-on-muted min-w-24 grow bg-transparent py-0.5 text-xs outline-none"
+        class="placeholder:text-muted-foreground min-w-24 grow bg-transparent py-0.5 text-xs outline-none"
         list="notes-tag-suggestions"
         [attr.aria-label]="t('add')"
         [placeholder]="store.tags().length ? '' : t('add')"

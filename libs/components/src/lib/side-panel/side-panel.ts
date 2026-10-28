@@ -58,8 +58,8 @@ export class SidePanelHeadless {
   styles: [
     `
       .side-panel-container {
-        background-color: var(--vx-background);
-        color: var(--vx-foreground);
+        background-color: var(--background);
+        color: var(--foreground);
         display: flex;
         overflow: auto;
         position: absolute;

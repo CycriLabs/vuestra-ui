@@ -48,7 +48,7 @@ const KINDS: ResearchItemKind[] = ['link', 'quote', 'image', 'file', 'note'];
         <note-title [autofocusEmpty]="true" />
         <tag-editor class="pt-3" />
         <textarea
-          class="placeholder:text-on-muted/70 mt-4 w-full resize-none bg-transparent text-lg outline-none"
+          class="placeholder:text-muted-foreground/70 mt-4 w-full resize-none bg-transparent text-lg outline-none"
           rows="2"
           [attr.aria-label]="t('research.question')"
           [placeholder]="t('research.question')"
@@ -63,11 +63,11 @@ const KINDS: ResearchItemKind[] = ['link', 'quote', 'image', 'file', 'note'];
             <div
               class="bg-card focus-within:border-primary flex items-start gap-2 rounded-xl border border-dashed p-2"
             >
-              <vx-icon class="text-on-muted mt-1.5 ml-1" size="s"
+              <vx-icon class="text-muted-foreground mt-1.5 ml-1" size="s"
                 >add_link</vx-icon
               >
               <textarea
-                class="placeholder:text-on-muted/70 min-h-9 grow resize-none bg-transparent py-1.5 text-sm outline-none"
+                class="placeholder:text-muted-foreground/70 min-h-9 grow resize-none bg-transparent py-1.5 text-sm outline-none"
                 rows="1"
                 [attr.aria-label]="t('research.add')"
                 [placeholder]="t('research.add')"
@@ -109,7 +109,7 @@ const KINDS: ResearchItemKind[] = ['link', 'quote', 'image', 'file', 'note'];
                 <button
                   class="flex items-center gap-1 rounded-full border px-2 py-0.5"
                   type="button"
-                  [class.bg-primary-subtle]="filter() === kind"
+                  [class.bg-primary-200]="filter() === kind"
                   (click)="filter.set(filter() === kind ? null : kind)"
                 >
                   <vx-icon size="xs">{{ icons[kind] }}</vx-icon>

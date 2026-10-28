@@ -13,7 +13,7 @@ import { CONTROL_HEIGHTS, cva, VariantProps } from '../core';
 
 /** The box around the text fields and the toggle, styled like `vx-input`. */
 export const datePickerFieldVariants = cva(
-  'border-input focus-within:border-ring focus-within:ring-ring/50 data-invalid:border-error data-invalid:ring-error/20 dark:data-invalid:ring-error/40 bg-background dark:bg-input/30 flex w-full min-w-0 items-center gap-1 rounded-md border text-base shadow-xs transition-[color,box-shadow] focus-within:ring-[3px] data-disabled:cursor-not-allowed data-disabled:opacity-50 md:text-sm',
+  'border-input focus-within:border-ring focus-within:ring-ring/50 data-invalid:border-destructive data-invalid:ring-destructive/20 dark:data-invalid:ring-destructive/40 bg-background dark:bg-input/30 flex w-full min-w-0 items-center gap-1 rounded-md border text-base shadow-xs transition-[color,box-shadow] focus-within:ring-[3px] data-disabled:cursor-not-allowed data-disabled:opacity-50 md:text-sm',
   {
     variants: {
       size: {

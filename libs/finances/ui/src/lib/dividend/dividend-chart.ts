@@ -92,8 +92,8 @@ function monthStart(month: string): Date {
       box-shadow: inset 0 0 0 1px var(--swatch);
     }
     .swatch.unavailable {
-      background: var(--vx-muted, #f4f4f5);
-      box-shadow: inset 0 0 0 1px var(--vx-border, #e0e0e0);
+      background: var(--muted, #f4f4f5);
+      box-shadow: inset 0 0 0 1px var(--border, #e0e0e0);
     }
   `,
 })

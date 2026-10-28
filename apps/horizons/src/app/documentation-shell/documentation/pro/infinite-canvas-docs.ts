@@ -105,7 +105,9 @@ import { demoDocument, imageSize, LINKS } from './infinite-canvas-demo-data';
             Export SVG
           </button>
         </div>
-        <ul class="text-on-muted mt-3 list-inside list-disc space-y-1 text-sm">
+        <ul
+          class="text-muted-foreground mt-3 list-inside list-disc space-y-1 text-sm"
+        >
           <li>
             Add link cards from the toolbar: the host offers the targets and
             calls <code>insert()</code>, which places them at the visible

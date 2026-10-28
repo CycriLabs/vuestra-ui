@@ -34,7 +34,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           <vx-sidebar>
             <nav aria-label="Docked demo" class="flex flex-col gap-1 p-2">
               @for (item of items; track item) {
-                <a class="rounded p-2 hover:bg-(--vx-muted)" href="#">
+                <a class="rounded p-2 hover:bg-(--muted)" href="#">
                   {{ item }}
                 </a>
               }
@@ -62,7 +62,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           <vx-sidebar side="right">
             <nav aria-label="Off-canvas demo" class="flex flex-col gap-1 p-2">
               @for (item of items; track item) {
-                <a class="rounded p-2 hover:bg-(--vx-muted)" href="#">
+                <a class="rounded p-2 hover:bg-(--muted)" href="#">
                   {{ item }}
                 </a>
               }
@@ -128,11 +128,11 @@ import { DemoComponents } from '../../../../components/demo-components';
         </p>
         <p class="mt-2">CSS variables:</p>
         <ul>
-          <li><code>--vx-sidebar-width</code> (default: <code>16rem</code>)</li>
+          <li><code>--sidebar-width</code> (default: <code>16rem</code>)</li>
           <li>
-            <code>--vx-sidebar-background</code>,
-            <code>--vx-sidebar-foreground</code>,
-            <code>--vx-sidebar-border</code>, <code>--vx-sidebar-shadow</code>
+            <code>--sidebar-background</code>,
+            <code>--sidebar-foreground</code>, <code>--sidebar-border</code>,
+            <code>--sidebar-shadow</code>
           </li>
         </ul>
         <p class="mt-2">Guidelines:</p>
@@ -150,10 +150,10 @@ import { DemoComponents } from '../../../../components/demo-components';
   `,
   styles: `
     .demo-layout {
-      --vx-sidebar-width: 12rem;
+      --sidebar-width: 12rem;
       width: 100%;
       height: 320px;
-      border: 1px solid var(--vx-border);
+      border: 1px solid var(--border);
       border-radius: 0.5rem;
     }
   `,

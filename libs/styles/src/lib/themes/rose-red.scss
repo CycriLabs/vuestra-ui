@@ -16,36 +16,36 @@ html {
 
 :root {
   color-scheme: light;
-  --vx-background: oklch(100% 0 0);
-  --vx-foreground: oklch(14.5% 0 0);
-  --vx-primary: var(--color-pink-700);
-  --vx-on-primary: var(--color-white);
-  --vx-secondary: var(--color-pink-200);
-  --vx-on-secondary: var(--color-pink-700);
-  --vx-muted: oklch(0.97 0 0);
-  --vx-on-muted: oklch(0.556 0 0);
-  --vx-ring: var(--vx-primary);
-  --vx-border: oklch(0.922 0 0);
-  --vx-input: oklch(0.922 0 0);
-  --vx-card: oklch(1 0 0);
-  --vx-card-foreground: oklch(0.145 0 0);
+  --background: oklch(100% 0 0);
+  --foreground: oklch(14.5% 0 0);
+  --primary: var(--color-pink-700);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-pink-200);
+  --secondary-foreground: var(--color-pink-700);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --ring: var(--primary);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
 }
 
 .dark {
   color-scheme: dark;
-  --vx-background: oklch(14.5% 0 0);
-  --vx-foreground: oklch(98.5% 0 0);
-  --vx-primary: var(--color-pink-700);
-  --vx-on-primary: var(--color-white);
-  --vx-secondary: var(--color-pink-200);
-  --vx-on-secondary: var(--color-pink-700);
-  --vx-error: var(--color-red-600);
-  --vx-on-error: var(--color-white);
-  --vx-muted: oklch(0.269 0 0);
-  --vx-on-muted: oklch(0.708 0 0);
-  --vx-ring: var(--vx-primary);
-  --vx-border: oklch(1 0 0 / 10%);
-  --vx-input: oklch(1 0 0 / 15%);
-  --vx-card: oklch(0.205 0 0);
-  --vx-card-foreground: oklch(0.985 0 0);
+  --background: oklch(14.5% 0 0);
+  --foreground: oklch(98.5% 0 0);
+  --primary: var(--color-pink-700);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-pink-200);
+  --secondary-foreground: var(--color-pink-700);
+  --destructive: var(--color-red-600);
+  --destructive-foreground: var(--color-white);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --ring: var(--primary);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
 }

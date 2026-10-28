@@ -51,7 +51,7 @@ import { injectCurrentNote } from '../shared/inject-current-note';
           </div>
         } @else if (expires(); as expires) {
           <div
-            class="bg-warning-subtle flex flex-wrap items-center gap-3 px-4 py-2 text-sm"
+            class="bg-warning-200 flex flex-wrap items-center gap-3 px-4 py-2 text-sm"
           >
             <vx-icon size="s">timer</vx-icon>
             <span class="grow">{{
@@ -82,7 +82,7 @@ import { injectCurrentNote } from '../shared/inject-current-note';
           </div>
         }
         @if (note.businessModule) {
-          <div class="bg-info-subtle flex items-center gap-3 px-4 py-2 text-sm">
+          <div class="bg-info-200 flex items-center gap-3 px-4 py-2 text-sm">
             <vx-icon size="s">link</vx-icon>
             <span>{{
               t('banner.attached', {

@@ -132,7 +132,7 @@ export class CalendarDay {
               role="gridcell"
               [attr.aria-selected]="day.selected"
               [attr.data-date]="day.date"
-              [class.bg-primary-subtle]="day.selected"
+              [class.bg-primary-200]="day.selected"
               [class.vx-text-muted]="!day.inMonth"
             >
               <!-- covers the cell, so that a click anywhere selects the day -->
@@ -150,7 +150,7 @@ export class CalendarDay {
                 data-test="day-number"
                 [class.bg-primary]="day.today"
                 [class.font-semibold]="day.today"
-                [class.text-on-primary]="day.today"
+                [class.text-primary-foreground]="day.today"
               >
                 {{ day.$implicit.getDate() }}
               </span>

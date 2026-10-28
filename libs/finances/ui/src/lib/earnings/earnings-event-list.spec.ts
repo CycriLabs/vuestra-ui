@@ -206,7 +206,7 @@ describe('EarningsEventList', () => {
     expect(apple.surprise?.classList).toContain('text-success');
 
     expect(microsoft.field('surprise')).toBe('-$0.15 (-4.48%)');
-    expect(microsoft.surprise?.classList).toContain('text-error');
+    expect(microsoft.surprise?.classList).toContain('text-destructive');
   });
 
   it('shows n/a for unavailable values', () => {

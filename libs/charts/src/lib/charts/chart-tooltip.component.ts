@@ -73,10 +73,10 @@ const OFFSET = 12;
       pointer-events: none;
       min-width: 8rem;
       padding: 0.375rem 0.625rem;
-      border: 1px solid var(--vx-border, #e0e0e0);
+      border: 1px solid var(--border, #e0e0e0);
       border-radius: 0.375rem;
-      background: var(--vx-card, white);
-      color: var(--vx-card-foreground, black);
+      background: var(--card, white);
+      color: var(--card-foreground, black);
       font-size: 0.75rem;
       line-height: 1.25rem;
       white-space: nowrap;
@@ -86,7 +86,7 @@ const OFFSET = 12;
       font-weight: 600;
     }
     .unavailable {
-      color: var(--vx-on-muted, #71717a);
+      color: var(--muted-foreground, #71717a);
     }
     .row {
       display: flex;
@@ -109,7 +109,7 @@ const OFFSET = 12;
     }
     .total {
       margin-top: 0.125rem;
-      border-top: 1px solid var(--vx-border, #e0e0e0);
+      border-top: 1px solid var(--border, #e0e0e0);
       font-weight: 600;
     }
     .value {

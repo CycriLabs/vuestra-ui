@@ -79,7 +79,7 @@ let nextId = 0;
             <th *cdkHeaderCellDef cdk-header-cell class="w-10"></th>
             <td *cdkCellDef="let row" cdk-cell class="w-10">
               <button
-                class="text-on-muted hover:text-on-surface -mx-1 inline-flex cursor-pointer items-center rounded p-1"
+                class="text-muted-foreground hover:text-foreground -mx-1 inline-flex cursor-pointer items-center rounded p-1"
                 type="button"
                 [attr.aria-controls]="detailId(row)"
                 [attr.aria-expanded]="isExpanded(row)"
@@ -215,7 +215,7 @@ let nextId = 0;
 
         <tr *cdkNoDataRow>
           <td
-            class="text-on-muted px-3 py-10 text-center"
+            class="text-muted-foreground px-3 py-10 text-center"
             [attr.colspan]="displayedColumns().length"
           >
             {{ (loading() ? loadingLabel() : emptyLabel()) | transloco }}

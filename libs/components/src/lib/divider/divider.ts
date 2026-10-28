@@ -16,7 +16,7 @@ import { booleanAttribute, Component, computed, input } from '@angular/core';
       flex: 1 1 100%;
       height: 0px;
       max-height: 0px;
-      opacity: var(--vx-border-opacity, 0.12);
+      opacity: var(--border-opacity, 0.12);
       transition: inherit;
       border-style: solid;
       border-width: thin 0 0 0;
@@ -124,7 +124,7 @@ export class Divider {
 
     const opacity = this.opacity();
     if (opacity) {
-      styles['--vx-border-opacity'] = opacity.toString();
+      styles['--border-opacity'] = opacity.toString();
     }
 
     return styles;

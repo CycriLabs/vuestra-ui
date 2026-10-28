@@ -56,7 +56,9 @@ const MAX_RESULTS = 8;
             (click)="choose($index)"
             (mousemove)="active.set($index)"
           >
-            <vx-icon class="text-on-muted" size="s">{{ option.icon }}</vx-icon>
+            <vx-icon class="text-muted-foreground" size="s">{{
+              option.icon
+            }}</vx-icon>
             <span class="grow truncate">{{
               option.title || t('untitled')
             }}</span>
