@@ -169,7 +169,7 @@ export type EmptyStateSize = 'small' | 'medium' | 'large';
         border-radius: 4px;
       }
 
-      .empty-state__media mat-icon {
+      .empty-state__media vx-icon {
         color: var(--foreground);
         display: flex;
         align-items: center;

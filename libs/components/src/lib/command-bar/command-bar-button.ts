@@ -36,7 +36,7 @@ export const isApple =
         cursor: pointer;
         font-size: 14px;
         background-color: var(--secondary);
-        box-shadow: var(--mat-sys-level2);
+        box-shadow: var(--shadow-md);
         min-width: 250px;
       }
     `,

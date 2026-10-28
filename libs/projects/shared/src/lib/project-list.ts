@@ -146,7 +146,7 @@ export const RIGHT_ARROW = 39;
   styles: [
     `
       .project-grid-row.active {
-        background-color: var(--mat-sys-primary-container);
+        background-color: light-dark(var(--primary-200), var(--primary-900));
       }
     `,
   ],

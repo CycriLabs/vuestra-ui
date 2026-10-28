@@ -44,7 +44,7 @@ export type AvatarSize = 's' | 'm' | 'l' | 'xl';
   styles: [
     `
       .avatar {
-        background-color: var(--mat-sys-inverse-on-surface);
+        background-color: var(--muted);
         border-radius: 4px;
         align-items: center;
         display: inline-flex;

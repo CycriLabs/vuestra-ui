@@ -35,28 +35,20 @@
           },
           {
             "inject": false,
-            "input": "libs/styles/src/lib/themes/magenta-violet.scss",
+            "input": "libs/styles/src/lib/themes/magenta-violet.css",
             "bundleName": "magenta-violet"
           },
           {
             "inject": false,
-            "input": "libs/styles/src/lib/themes/rose-red.scss",
-            "bundleName": "rose-red"
-          },
-          {
-            "inject": false,
-            "input": "libs/styles/src/lib/themes/azure-blue.scss",
+            "input": "libs/styles/src/lib/themes/azure-blue.css",
             "bundleName": "azure-blue"
           },
           {
             "inject": false,
-            "input": "libs/styles/src/lib/themes/cyan-orange.scss",
+            "input": "libs/styles/src/lib/themes/cyan-orange.css",
             "bundleName": "cyan-orange"
           }
         ],
-        "stylePreprocessorOptions": {
-          "includePaths": ["libs/"]
-        },
         "scripts": [],
         "server": "apps/horizons/src/main.server.ts",
         "ssr": {
