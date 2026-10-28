@@ -61,11 +61,12 @@ const CONFIG_SNIPPET = `export class AppTopBar {
     <demo-container>
       <demo-title>Theming</demo-title>
       <demo-description>
-        All components are styled with CSS custom properties that follow the
-        shadcn token naming. A theme is a set of values for these properties,
-        for light mode on <code>:root</code> and for dark mode on
-        <code>.dark</code>. Switching the theme or the mode swaps the values, so
-        every component follows without further changes.
+        All components are styled with CSS custom properties such as
+        <code>--primary</code> or <code>--muted-foreground</code>. A theme is a
+        set of values for these properties, for light mode on
+        <code>:root</code> and for dark mode on <code>.dark</code>. Switching
+        the theme or the mode swaps the values, so every component follows
+        without further changes.
       </demo-description>
 
       <demo-section id="try-it" title="Try It">
