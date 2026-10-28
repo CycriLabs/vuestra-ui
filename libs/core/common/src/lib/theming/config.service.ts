@@ -8,8 +8,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { StyleManager } from './style-manager.service';
-import { THEMES } from './themes';
+import { ThemeService } from '@eam-js/styles';
 
 export const CLASS_DARK_MODE = 'dark';
 export const STORAGE_KEY = 'appConfigState';
@@ -23,9 +22,9 @@ export interface AppState {
 export class ConfigService {
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
-  private readonly styleManager = inject(StyleManager);
+  private readonly themeService = inject(ThemeService);
 
-  readonly themes = THEMES;
+  readonly themes = this.themeService.themes;
   readonly appState = signal<AppState>({});
   readonly isDarkMode = computed(() => this.appState().darkMode);
   readonly darkModeIcon = computed(() =>
@@ -62,7 +61,9 @@ export class ConfigService {
   }
 
   setTheme(themeName: string | null | undefined) {
-    const theme = THEMES.find(currentTheme => currentTheme.name === themeName);
+    const theme = this.themes.find(
+      currentTheme => currentTheme.name === themeName
+    );
     if (!theme) {
       return;
     }
@@ -74,15 +75,9 @@ export class ConfigService {
   }
 
   private handleThemeTransition(themeName: string | undefined): void {
-    if (isPlatformBrowser(this.platformId)) {
-      const theme = THEMES.find(t => t.name === themeName);
-      if (theme) {
-        if (theme.isDefault) {
-          this.styleManager.removeStyle('theme');
-        } else {
-          this.styleManager.setStyle('theme', `${theme.name}.css`);
-        }
-      }
+    const theme = this.themes.find(({ name }) => name === themeName);
+    if (theme) {
+      this.themeService.use(theme.name);
     }
   }
 
@@ -115,7 +110,7 @@ export class ConfigService {
     }
     return {
       darkMode: false,
-      theme: this.themes.find(theme => theme.isDefault)?.name,
+      theme: this.themeService.theme(),
     };
   }
 

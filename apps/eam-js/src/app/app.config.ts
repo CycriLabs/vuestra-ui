@@ -24,6 +24,7 @@ import {
 import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
 import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
+import { BUILT_IN_THEMES, provideTheme } from '@eam-js/styles';
 import { appRoutes } from './app.routes';
 
 export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
@@ -35,6 +36,7 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
       level: config.loggerLevel || LoggingLevel.TRACE,
       details: config.loggerDetails || false,
     }),
+    provideTheme({ themes: BUILT_IN_THEMES, defaultTheme: 'rose-red' }),
     provideCore(),
     provideHttp({
       // TODO: adapt
