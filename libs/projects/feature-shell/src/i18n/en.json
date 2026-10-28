@@ -37,6 +37,16 @@
       "message": "The milestone '{{milestone.version}}' was updated successfully.",
       "errorTitle": "Milestone Not Updated"
     },
+    "milestoneFinished": {
+      "title": "Milestone Finished",
+      "message": "The milestone '{{milestone.version}}' was finished.",
+      "errorTitle": "Milestone Not Finished"
+    },
+    "milestoneReopened": {
+      "title": "Milestone Reopened",
+      "message": "The milestone '{{milestone.version}}' was reopened.",
+      "errorTitle": "Milestone Not Reopened"
+    },
     "deleteMilestone": {
       "title": "Delete Milestone",
       "message": "Are you sure you want to delete the milestone '{{milestone.version}}'?"
@@ -276,8 +286,11 @@
     "noMilestones": "No Milestones",
     "noMilestonesDescription": "There are currently no milestones for this project.",
     "editMilestone": "Edit",
+    "finishMilestone": "Finish",
+    "reopenMilestone": "Reopen",
     "deleteMilestone": "Delete",
-    "actions": "Milestone actions"
+    "actions": "Milestone actions",
+    "finished": "Finished"
   },
   "secIssuesOverview": {
     "issues": "Issue Overview",

@@ -8,6 +8,7 @@ import { Icon } from '@eam-js/components/icon';
 import { MenuImports } from '@eam-js/components/menu';
 import { ApiErrorBox } from '@eam-js/components/notification';
 import { SkeletonDirective } from '@eam-js/components/skeleton';
+import { Tag } from '@eam-js/components/tag';
 import { injectMutation } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { MilestoneDto } from '@eam-js/projects/api';
@@ -26,6 +27,7 @@ import { ViewProjectStore } from './view-project-store';
     Icon,
     MenuImports,
     SkeletonDirective,
+    Tag,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewMilestones'">
@@ -69,8 +71,13 @@ import { ViewProjectStore } from './view-project-store';
                       track milestone.id
                     ) {
                       <div class="flex items-center justify-between">
-                        <div>
+                        <div class="flex items-center gap-2">
                           {{ milestone.version }}
+                          @if (milestone.closed) {
+                            <vx-tag variant="success">{{
+                              t('finished')
+                            }}</vx-tag>
+                          }
                         </div>
 
                         <button
@@ -91,6 +98,19 @@ import { ViewProjectStore } from './view-project-store';
                             >
                               <vx-icon>edit</vx-icon>
                               <span>{{ t('editMilestone') }}</span>
+                            </button>
+                            <button
+                              value="finish"
+                              vxMenuItem
+                              (click)="onToggleMilestoneFinished(milestone)"
+                            >
+                              @if (milestone.closed) {
+                                <vx-icon>replay</vx-icon>
+                                <span>{{ t('reopenMilestone') }}</span>
+                              } @else {
+                                <vx-icon>check_circle</vx-icon>
+                                <span>{{ t('finishMilestone') }}</span>
+                              }
                             </button>
                             <button
                               value="delete"
@@ -148,6 +168,13 @@ export class ProjectMilestones {
     const project = this.projectQuery.data();
     if (project) {
       this.store.openMilestoneDialog(project, milestone);
+    }
+  }
+
+  onToggleMilestoneFinished(milestone: MilestoneDto) {
+    const project = this.projectQuery.data();
+    if (project) {
+      this.store.toggleMilestoneFinished(project, milestone);
     }
   }
 
