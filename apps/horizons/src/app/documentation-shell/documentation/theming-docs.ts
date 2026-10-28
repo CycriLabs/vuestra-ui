@@ -1,58 +1,37 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { RadioGroupImports } from '@eam-js/components/radio-group';
 import { ConfigService } from '@eam-js/core/common';
+import { BasePreset } from '@eam-js/styles';
 import { DemoComponents } from '../../../components/demo-components';
+import {
+  AUGMENTATION_SNIPPET,
+  CONFIG_SNIPPET,
+  CSS_SNIPPET,
+  LAYERS_SNIPPET,
+  PRESET_SNIPPET,
+  PROVIDE_SNIPPET,
+  SERVICE_SNIPPET,
+} from './theming-snippets';
 
-const PRESET_SNIPPET = `import { BasePreset, definePreset, RADIUS_PRESETS } from '@eam-js/styles';
-
-export const MyPreset = definePreset(BasePreset, RADIUS_PRESETS.lg, {
-  semantic: {
-    primary: '{teal}',
-    colorScheme: {
-      light: { primary: '{teal.700}', secondary: '{teal.100}' },
-      dark: { primary: '{teal.500}', secondary: '{teal.900}' },
-    },
-  },
-});`;
-
-const PROVIDE_SNIPPET = `provideTheme({
-  themes: [
-    ...BUILT_IN_THEMES,
-    { name: 'my-theme', displayName: 'My Theme', preset: MyPreset },
-  ],
-  defaultTheme: 'rose-red',
-});`;
-
-const CONFIG_SNIPPET = `export class AppTopBar {
-  private readonly configService = inject(ConfigService);
-
-  protected readonly themes = this.configService.themes;
-  protected readonly selectedTheme = this.configService.theme;
-
-  protected toggleDarkMode() {
-    this.configService.toggleDarkMode();
-  }
-
-  protected selectTheme(themeName: string) {
-    this.configService.setTheme(themeName);
-  }
-}`;
+function kebabCase(name: string): string {
+  return name.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+}
 
 @Component({
-  imports: [DemoComponents, Button, Icon, RadioGroupImports],
+  imports: [DemoComponents, Button, Icon, RadioGroupImports, RouterLink],
   template: `
     <demo-container>
       <demo-title>Theming</demo-title>
       <demo-description>
-        All components are styled with CSS custom properties such as
-        <code>--primary</code> or <code>--muted-foreground</code>. A theme is a
-        preset defined in TypeScript that holds the values for light and dark
-        mode. The active preset is rendered at runtime as values on
-        <code>:root</code> and <code>.dark</code>, so switching the theme or the
-        mode swaps the values and every component follows without further
-        changes.
+        A theme is a preset defined in TypeScript. It holds the values of all
+        design tokens for light and dark mode. The active preset is rendered at
+        runtime as CSS custom properties, so switching the theme or the mode
+        swaps the values and every component follows. Use the
+        <a class="underline" routerLink="/theme-generator">Theme Generator</a>
+        to design a preset interactively.
       </demo-description>
 
       <demo-section id="try-it" title="Try It">
@@ -77,6 +56,67 @@ const CONFIG_SNIPPET = `export class AppTopBar {
         </div>
       </demo-section>
 
+      <demo-section id="token-layers" title="Token Layers">
+        <p class="mb-4">
+          A preset has three layers, each building on the one before:
+        </p>
+        <ul class="mb-4 flex list-disc flex-col gap-2 pl-5">
+          <li>
+            <strong>Primitive</strong> tokens are the raw colors: Tailwind's
+            palettes such as <code>pink</code> or <code>slate</code>, plus
+            <code>black</code> and <code>white</code>. They are rendered as
+            <code>--color-pink-700</code> and so on.
+          </li>
+          <li>
+            <strong>Semantic</strong> tokens give colors a purpose. The scales
+            <code>primary</code>, <code>secondary</code>, <code>success</code>,
+            <code>warning</code>, <code>destructive</code> and
+            <code>info</code> provide shades from 50 to 950. The color scheme
+            holds the tokens per mode, e.g. <code>background</code>,
+            <code>primary</code> or <code>mutedForeground</code>. The base
+            <code>radius</code>, <code>spacing</code> and
+            <code>font</code> adapt Tailwind's utilities.
+          </li>
+          <li>
+            <strong>Component</strong> tokens describe the shape and surface of
+            a single component, such as the radius of a button or the background
+            of an input. They default to semantic tokens.
+          </li>
+        </ul>
+        <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
+          layersSnippet
+        }}</pre>
+      </demo-section>
+
+      <demo-section id="references" title="References">
+        <p>
+          A token value is plain CSS or CSS containing references in braces,
+          which resolve to the custom property of another token:
+        </p>
+        <ul class="mt-2 flex list-disc flex-col gap-1 pl-5">
+          <li>
+            <code>&#123;pink.700&#125;</code>, <code>&#123;white&#125;</code>:
+            primitive colors
+          </li>
+          <li>
+            <code>&#123;primary.200&#125;</code>: a shade of a semantic scale
+          </li>
+          <li>
+            <code>&#123;primary&#125;</code>,
+            <code>&#123;mutedForeground&#125;</code>: color scheme tokens
+          </li>
+          <li>
+            <code>&#123;radius&#125;</code>, <code>&#123;radius.md&#125;</code>:
+            the base radius and Tailwind's radius sizes
+          </li>
+        </ul>
+        <p class="mt-2">
+          References also work inside CSS, e.g.
+          <code>color-mix(in oklab, &#123;ring&#125; 50%, transparent)</code>.
+          An unknown reference fails when the preset is applied.
+        </p>
+      </demo-section>
+
       <demo-section id="color-tokens" title="Color Tokens">
         <div class="grid grid-cols-2 gap-3 md:grid-cols-3">
           @for (token of colorTokens; track token) {
@@ -93,14 +133,15 @@ const CONFIG_SNIPPET = `export class AppTopBar {
 
       <demo-section id="tailwind" title="Tailwind Utilities">
         <p class="mb-4">
-          Every token is registered as a Tailwind color in
+          Every color token is registered as a Tailwind color in
           <code>libs/styles/src/utilities.css</code>, so it can be used with any
           color utility by dropping the <code>--</code> prefix, e.g.
           <code>bg-primary</code>, <code>text-primary-foreground</code> or
-          <code>border-destructive</code>. The primary, secondary and status
-          colors also provide a full scale from <code>50</code> to
-          <code>950</code>, e.g. <code>bg-success-50</code> or
-          <code>text-primary-900</code>.
+          <code>border-destructive</code>. The scales are available as
+          <code>bg-success-50</code> or <code>text-primary-900</code>. Radius
+          and spacing utilities such as <code>rounded-md</code> or
+          <code>p-4</code> derive from the preset's <code>radius</code> and
+          <code>spacing</code>.
         </p>
         <div class="flex flex-wrap gap-3">
           <div class="bg-primary text-primary-foreground rounded-lg p-3">
@@ -115,27 +156,35 @@ const CONFIG_SNIPPET = `export class AppTopBar {
         </div>
       </demo-section>
 
-      <demo-section id="dark-mode" title="Dark Mode">
-        <p>
-          Dark mode is enabled by the <code>dark</code> class on the
-          <code>html</code> element, which activates the
-          <code>.dark</code> values of the current theme and Tailwind's
-          <code>dark:</code> variant. <code>ConfigService</code> from
-          <code>&#64;eam-js/core/common</code> toggles the class and keeps the
-          choice in local storage.
-        </p>
-      </demo-section>
-
-      <demo-section id="switching-themes" title="Switching Themes">
+      <demo-section id="component-tokens" title="Component Tokens">
         <p class="mb-4">
-          The available themes are registered with
-          <code>provideTheme()</code> from <code>&#64;eam-js/styles</code>,
-          which applies the default theme before the first render.
-          <code>ConfigService.setTheme()</code> applies another theme through
-          <code>ThemeService</code> and stores the selection in local storage.
+          Component tokens are rendered as
+          <code>--&lt;component&gt;-&lt;token&gt;</code> on the component's host
+          class <code>vx-&lt;component&gt;</code>. Variant colors, e.g. of a
+          destructive button, come from the semantic tokens. The core components
+          provide these tokens:
+        </p>
+        <div class="mb-4 grid gap-3 md:grid-cols-2">
+          @for (component of componentTokens; track component.name) {
+            <div class="flex flex-col gap-1">
+              <span class="font-mono font-semibold"
+                >.vx-{{ component.name }}</span
+              >
+              <div class="flex flex-wrap gap-x-3 gap-y-1">
+                @for (token of component.tokens; track token) {
+                  <span class="text-muted-foreground font-mono text-sm">{{
+                    token
+                  }}</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+        <p class="mb-2">
+          Further components add their tokens through module augmentation:
         </p>
         <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
-          configSnippet
+          augmentationSnippet
         }}</pre>
       </demo-section>
 
@@ -143,13 +192,14 @@ const CONFIG_SNIPPET = `export class AppTopBar {
         <ol class="flex list-decimal flex-col gap-4 pl-5">
           <li>
             <p class="mb-2">
-              Derive a preset from <code>BasePreset</code> with
-              <code>definePreset()</code>. Overrides are merged into the base,
-              so only the differing tokens are needed. Values in braces
-              reference palette colors (<code>&#123;teal.700&#125;</code>),
-              scale shades (<code>&#123;primary.200&#125;</code>) or other
-              tokens (<code>&#123;muted&#125;</code>), and the radius, density
-              and font presets can be merged in as well:
+              Derive a preset from <code>BasePreset</code> or a built-in theme
+              with <code>definePreset()</code>. The overrides are deep-merged in
+              order, so only the differing tokens are needed, for light and dark
+              mode separately. <code>brandColors()</code> and
+              <code>surfaceColors()</code> derive the brand and surface colors
+              from palettes, and <code>RADIUS_PRESETS</code>,
+              <code>DENSITY_PRESETS</code> and <code>FONT_PRESETS</code> provide
+              partial presets to merge in:
             </p>
             <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
               presetSnippet
@@ -162,6 +212,58 @@ const CONFIG_SNIPPET = `export class AppTopBar {
             }}</pre>
           </li>
         </ol>
+        <p class="mt-4">
+          The
+          <a class="underline" routerLink="/theme-generator">Theme Generator</a>
+          exports a design as such a <code>definePreset()</code> call or as
+          JSON.
+        </p>
+      </demo-section>
+
+      <demo-section id="switching-themes" title="Switching Themes">
+        <p class="mb-4">
+          <code>provideTheme()</code> from
+          <code>&#64;eam-js/styles</code> applies the default theme before the
+          first render, also on the server. <code>ThemeService</code> applies a
+          registered theme by name or any preset directly, and merges partial
+          updates into the active preset:
+        </p>
+        <pre class="bg-muted mb-4 overflow-x-auto rounded-lg p-4 text-sm">{{
+          serviceSnippet
+        }}</pre>
+        <p class="mb-4">
+          In the apps, <code>ConfigService.setTheme()</code> from
+          <code>&#64;eam-js/core/common</code> switches the theme and stores the
+          selection in local storage:
+        </p>
+        <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
+          configSnippet
+        }}</pre>
+      </demo-section>
+
+      <demo-section id="dark-mode" title="Dark Mode">
+        <p>
+          Dark mode is enabled by the <code>dark</code> class on the
+          <code>html</code> element, which activates the dark color scheme of
+          the current theme and Tailwind's <code>dark:</code> variant. Another
+          selector can be set with the <code>darkModeSelector</code> option of
+          <code>provideTheme()</code>. <code>ConfigService</code> toggles the
+          class and keeps the choice in local storage.
+        </p>
+      </demo-section>
+
+      <demo-section id="css-output" title="CSS Output">
+        <p class="mb-4">
+          The preset is rendered into a
+          <code>&lt;style id="vx-theme"&gt;</code> element in the
+          <code>theme</code> cascade layer. Unlayered application CSS therefore
+          always wins over the theme, and component tokens use
+          <code>:where()</code>, so a single class overrides them, e.g.
+          <code>[--button-radius:0]</code>:
+        </p>
+        <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
+          cssSnippet
+        }}</pre>
       </demo-section>
     </demo-container>
   `,
@@ -193,10 +295,22 @@ export class ThemingDocs {
     'destructive',
     'info',
   ];
+  protected readonly componentTokens = Object.entries(
+    BasePreset.components
+  ).map(([name, tokens]) => ({
+    name: kebabCase(name),
+    tokens: Object.keys(tokens)
+      .filter(token => token !== 'colorScheme')
+      .map(kebabCase),
+  }));
 
+  protected readonly layersSnippet = LAYERS_SNIPPET;
   protected readonly presetSnippet = PRESET_SNIPPET;
   protected readonly provideSnippet = PROVIDE_SNIPPET;
+  protected readonly serviceSnippet = SERVICE_SNIPPET;
   protected readonly configSnippet = CONFIG_SNIPPET;
+  protected readonly augmentationSnippet = AUGMENTATION_SNIPPET;
+  protected readonly cssSnippet = CSS_SNIPPET;
 
   protected toggleDarkMode() {
     this.configService.toggleDarkMode();

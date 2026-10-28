@@ -1,0 +1,203 @@
+<div class="m-auto flex w-full max-w-3/4 flex-col gap-8">
+  <header class="flex flex-col gap-2">
+    <h1 class="text-4xl font-bold">Theme Generator</h1>
+    <p class="vx-text-muted-lg">
+      Design a theme on top of a built-in theme and export it as preset. Changes
+      apply to the whole page while it is open.
+    </p>
+  </header>
+
+  <div class="flex flex-wrap items-end gap-4">
+    <div class="grid w-56 gap-2">
+      <label for="theme-base" vxLabel>Base theme</label>
+      <vx-select
+        bindLabel="displayName"
+        bindValue="name"
+        id="theme-base"
+        [clearable]="false"
+        [items]="themes"
+        [value]="design().base"
+        (valueChange)="setBase($event)"
+      />
+    </div>
+    <vx-select-button
+      aria-label="Color scheme"
+      [items]="colorSchemes"
+      [value]="colorScheme()"
+      (valueChange)="setColorScheme($event)"
+    />
+    <button variant="outline" vxButton (click)="reset()">Reset</button>
+  </div>
+
+  @if (error(); as error) {
+  <vx-notification-box type="error">{{ error }}</vx-notification-box>
+  }
+
+  <div class="grid gap-8 lg:grid-cols-2">
+    <vx-tab-group selectedTab="colors">
+      <vx-tab label="Colors" value="colors">
+        <ng-template ngTabContent>
+          <div class="grid gap-4 py-4 sm:grid-cols-2">
+            <div class="grid gap-2">
+              <label for="theme-primary" vxLabel>Primary palette</label>
+              <vx-select
+                id="theme-primary"
+                placeholder="From base theme"
+                [items]="brandPalettes"
+                [value]="design().primary ?? null"
+                (valueChange)="setChoice('primary', $event)"
+              />
+            </div>
+            <div class="grid gap-2">
+              <label for="theme-secondary" vxLabel>Secondary palette</label>
+              <vx-select
+                id="theme-secondary"
+                placeholder="Like primary"
+                [items]="brandPalettes"
+                [value]="design().secondary ?? null"
+                (valueChange)="setChoice('secondary', $event)"
+              />
+            </div>
+            <div class="grid gap-2">
+              <label for="theme-surface" vxLabel>Surface palette</label>
+              <vx-select
+                id="theme-surface"
+                placeholder="From base theme"
+                [items]="surfacePalettes"
+                [value]="design().surface ?? null"
+                (valueChange)="setChoice('surface', $event)"
+              />
+            </div>
+            <div class="grid gap-2">
+              <label for="theme-radius" vxLabel>Radius</label>
+              <vx-select
+                id="theme-radius"
+                placeholder="From base theme"
+                [items]="radiusPresets"
+                [value]="design().radius ?? null"
+                (valueChange)="setChoice('radius', $event)"
+              />
+            </div>
+            <div class="grid gap-2">
+              <label for="theme-density" vxLabel>Density</label>
+              <vx-select
+                id="theme-density"
+                placeholder="From base theme"
+                [items]="densityPresets"
+                [value]="design().density ?? null"
+                (valueChange)="setChoice('density', $event)"
+              />
+            </div>
+            <div class="grid gap-2">
+              <label for="theme-font" vxLabel>Font</label>
+              <vx-select
+                id="theme-font"
+                placeholder="From base theme"
+                [items]="fontPresets"
+                [value]="design().font ?? null"
+                (valueChange)="setChoice('font', $event)"
+              />
+            </div>
+          </div>
+        </ng-template>
+      </vx-tab>
+
+      <vx-tab label="Tokens" value="tokens">
+        <ng-template ngTabContent>
+          <p class="text-muted-foreground py-4 text-sm">
+            Values are CSS or references such as
+            <code>&#123;teal.700&#125;</code>,
+            <code>&#123;primary.200&#125;</code> or
+            <code>&#123;muted&#125;</code>. Empty fields keep the value shown as
+            placeholder.
+          </p>
+          <div class="grid grid-cols-[auto_1fr_1fr] items-center gap-2">
+            <span></span>
+            <span class="text-sm font-medium">Light</span>
+            <span class="text-sm font-medium">Dark</span>
+            @for (token of colorSchemeTokens; track token) {
+            <code class="text-sm">--{{ kebabCase(token) }}</code>
+            @for (scheme of colorSchemes; track scheme) {
+            <input
+              vxInput
+              [attr.aria-label]="token + ' ' + scheme"
+              [placeholder]="preset().semantic.colorScheme[scheme][token]"
+              [value]="design().colorScheme[scheme][token] ?? ''"
+              (change)="setToken(scheme, token, $event)"
+            />
+            } }
+          </div>
+        </ng-template>
+      </vx-tab>
+
+      <vx-tab label="Components" value="components">
+        <ng-template ngTabContent>
+          <div class="flex flex-col gap-6 py-4">
+            @for (component of components; track component.name) {
+            <section class="flex flex-col gap-2">
+              <h3 class="font-semibold">{{ component.name }}</h3>
+              <div class="grid grid-cols-[auto_1fr] items-center gap-2">
+                @for (token of component.tokens; track token) {
+                <code class="text-sm">
+                  --{{ kebabCase(component.name) }}-{{ kebabCase(token) }}
+                </code>
+                <input
+                  vxInput
+                  [attr.aria-label]="component.name + ' ' + token"
+                  [placeholder]="componentToken(component.name, token)"
+                  [value]="design().components[component.name]?.[token] ?? ''"
+                  (change)="setComponentToken(component.name, token, $event)"
+                />
+                }
+              </div>
+            </section>
+            }
+          </div>
+        </ng-template>
+      </vx-tab>
+
+      <vx-tab label="Export" value="export">
+        <ng-template ngTabContent>
+          <div class="flex flex-col gap-6 py-4">
+            <section class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold">TypeScript</h3>
+                <button
+                  size="sm"
+                  variant="outline"
+                  vxButton
+                  (click)="copy(typeScript())"
+                >
+                  Copy
+                </button>
+              </div>
+              <pre
+                class="bg-muted overflow-x-auto rounded-lg p-4 text-sm"
+                [textContent]="typeScript()"
+              ></pre>
+            </section>
+            <section class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold">JSON</h3>
+                <button
+                  size="sm"
+                  variant="outline"
+                  vxButton
+                  (click)="copy(json())"
+                >
+                  Copy
+                </button>
+              </div>
+              <pre
+                class="bg-muted overflow-x-auto rounded-lg p-4 text-sm"
+                [textContent]="json()"
+              ></pre>
+            </section>
+          </div>
+        </ng-template>
+      </vx-tab>
+    </vx-tab-group>
+
+    <theme-preview class="lg:sticky lg:top-4 lg:self-start" />
+  </div>
+</div>
