@@ -36,7 +36,7 @@ export abstract class DialogLayoutSection {
   `,
   host: {
     class:
-      'vx-dialog-title bg-background sticky top-0 z-10 flex items-center gap-3 border-b px-6 py-4 text-lg leading-tight font-semibold',
+      'vx-dialog-title bg-(--dialog-background) sticky top-0 z-10 flex items-center gap-3 border-b px-6 py-4 text-lg leading-tight font-semibold',
     '[id]': 'id()',
   },
 })
@@ -66,7 +66,7 @@ export class DialogContent {}
   selector: `[vx-dialog-actions], vx-dialog-actions, [vxDialogActions]`,
   host: {
     class:
-      'vx-dialog-actions bg-muted sticky bottom-0 z-10 flex items-center gap-2 border-t px-6 py-3',
+      'vx-dialog-actions bg-(--dialog-footer-background) sticky bottom-0 z-10 flex items-center gap-2 border-t px-6 py-3',
     '[class.justify-start]': 'align() === "start"',
     '[class.justify-center]': 'align() === "center"',
     '[class.justify-end]': 'align() === "end"',

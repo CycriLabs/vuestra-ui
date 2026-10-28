@@ -30,7 +30,7 @@ export const POPUP_POSITIONS: ConnectedPosition[] = [
 export const SCROLL_END_THRESHOLD = 32;
 
 export const selectTriggerVariants = cva(
-  'border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-expanded:border-ring aria-expanded:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 bg-background dark:bg-input/30 flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-md border py-1 text-base shadow-xs transition-[color,box-shadow] outline-none select-none focus-visible:ring-[3px] aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-expanded:ring-[3px] md:text-sm',
+  'vx-input aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 flex w-full min-w-0 cursor-pointer items-center gap-2 rounded-(--input-radius) border border-(--input-border) bg-(--input-background) py-1 text-base shadow-(--input-shadow) transition-[color,box-shadow] outline-none select-none focus-visible:border-(--input-focus-border) focus-visible:ring-[3px] focus-visible:ring-(--input-focus-ring) aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-expanded:border-(--input-focus-border) aria-expanded:ring-[3px] aria-expanded:ring-(--input-focus-ring) md:text-sm',
   {
     variants: {
       size: {
@@ -73,10 +73,10 @@ export function readProperty(item: unknown, key: string): unknown {
 /** Tailwind classes of the popup parts. */
 export const SELECT_CLASSES = {
   popup:
-    'bg-background text-foreground flex w-full flex-col overflow-hidden rounded-md border shadow-md',
+    'vx-select bg-(--select-background) text-(--select-foreground) flex w-full flex-col overflow-hidden rounded-(--select-radius) border shadow-(--select-shadow)',
   listbox: 'max-h-72 overflow-y-auto p-1 outline-none',
   option:
-    'data-[active=true]:bg-muted flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none aria-disabled:pointer-events-none aria-disabled:opacity-50',
+    'data-[active=true]:bg-(--select-option-active-background) flex cursor-pointer items-center gap-2 rounded-(--select-option-radius) px-2 py-1.5 text-sm outline-none aria-disabled:pointer-events-none aria-disabled:opacity-50',
 };
 
 /**

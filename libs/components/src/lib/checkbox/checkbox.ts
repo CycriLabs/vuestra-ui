@@ -12,12 +12,12 @@ import { FormCheckboxControl } from '@angular/forms/signals';
 import { cva, VariantProps } from '../core';
 
 export const checkboxVariants = cva(
-  'peer border-input focus-visible:border-ring focus-visible:ring-ring/50 size-4 shrink-0 cursor-pointer rounded border shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50',
+  'vx-checkbox peer focus-visible:border-ring focus-visible:ring-ring/50 size-4 shrink-0 cursor-pointer rounded-(--checkbox-radius) border border-(--checkbox-border) shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50',
   {
     variants: {
       variant: {
         default:
-          'checked:bg-primary checked:border-primary indeterminate:bg-primary indeterminate:border-primary',
+          'checked:border-(--checkbox-checked-border) checked:bg-(--checkbox-checked-background) indeterminate:border-(--checkbox-checked-border) indeterminate:bg-(--checkbox-checked-background)',
       },
     },
     defaultVariants: {

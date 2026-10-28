@@ -13,7 +13,7 @@ import { CONTROL_HEIGHTS, cva, VariantProps } from '../core';
 import { injectButtonConfig } from './default-config.providers';
 
 export const buttonVariants = cva(
-  'inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium hover:-translate-y-px hover:shadow active:translate-y-0 disabled:pointer-events-none disabled:opacity-50 disabled:select-none',
+  'vx-button inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-(--button-radius) text-sm [font-weight:var(--button-font-weight)] hover:-translate-y-px hover:shadow-(--button-hover-shadow) active:translate-y-0 disabled:pointer-events-none disabled:opacity-50 disabled:select-none',
   {
     variants: {
       variant: {
@@ -26,7 +26,7 @@ export const buttonVariants = cva(
         outline:
           'bg-background active:bg-secondary/50 hover:bg-secondary hover:text-secondary-foreground border shadow-xs active:shadow-inner',
         none: 'hover:bg-secondary/80',
-        link: 'text-primary active:text-primary/80 underline-offset-4 hover:translate-y-0 hover:underline hover:shadow-none',
+        link: 'text-primary active:text-primary/80 underline-offset-4 [--button-hover-shadow:0_0_#0000] hover:translate-y-0 hover:underline',
       },
       size: {
         default: `${CONTROL_HEIGHTS.default} px-4`,

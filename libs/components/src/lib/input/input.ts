@@ -3,7 +3,7 @@ import { CONTROL_HEIGHTS, cva, VariantProps } from '../core';
 import { FormFieldControl } from '../form-field/form-field-control';
 
 export const inputVariants = cva(
-  'border-input focus-visible:border-ring focus-visible:ring-ring/50 placeholder:text-muted-foreground aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 bg-background dark:bg-input/30 flex w-full min-w-0 rounded-md border py-1 text-base shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+  'vx-input placeholder:text-muted-foreground aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 flex w-full min-w-0 rounded-(--input-radius) border border-(--input-border) bg-(--input-background) py-1 text-base shadow-(--input-shadow) transition-[color,box-shadow] outline-none focus-visible:border-(--input-focus-border) focus-visible:ring-[3px] focus-visible:ring-(--input-focus-ring) disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
   {
     variants: {
       size: {

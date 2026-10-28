@@ -2,7 +2,7 @@ import { Component, Directive, input } from '@angular/core';
 import { cva, type VariantProps } from '../core';
 
 export const cardVariants = cva(
-  'bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm',
+  'vx-card bg-card text-card-foreground flex flex-col gap-6 rounded-(--card-radius) border py-(--card-padding) shadow-(--card-shadow)',
   {
     variants: {},
     defaultVariants: {},
@@ -16,7 +16,7 @@ export type CardVariants = VariantProps<typeof cardVariants>;
   template: ` <ng-content /> `,
   host: {
     class:
-      'bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm',
+      'vx-card bg-card text-card-foreground flex flex-col gap-6 rounded-(--card-radius) border py-(--card-padding) shadow-(--card-shadow)',
   },
 })
 export class Card {}
@@ -45,20 +45,21 @@ export class CardSubtitle {}
     </div>
     <ng-content />
   `,
-  host: { class: 'flex items-center px-6 gap-1.5' },
+  host: { class: 'flex items-center px-(--card-padding) gap-1.5' },
 })
 export class CardHeader {}
 
 @Directive({
   selector: 'vx-card-content, [vx-card-content], [vxCardContent]',
-  host: { class: 'px-6' },
+  host: { class: 'px-(--card-padding)' },
 })
 export class CardContent {}
 
 @Directive({
   selector: 'vx-card-footer, [vx-card-footer], [vxCardFooter]',
   host: {
-    class: 'flex items-center px-6 [.border-t]:pt-6 gap-1.5',
+    class:
+      'flex items-center px-(--card-padding) [.border-t]:pt-(--card-padding) gap-1.5',
     '[class.justify-start]': 'align() === "start"',
     '[class.justify-center]': 'align() === "center"',
     '[class.justify-end]': 'align() === "end"',

@@ -18,7 +18,7 @@ import { PopoverRef } from './popover-ref';
   template: ` <ng-template cdkPortalOutlet /> `,
   host: {
     class:
-      'vx-popover-container block p-4 rounded shadow-sm w-full h-full bg-card text-card-foreground',
+      'vx-popover vx-popover-container block p-(--popover-padding) rounded-(--popover-radius) shadow-(--popover-shadow) w-full h-full bg-popover text-popover-foreground',
     '(mouseover)': 'handleMouseOver()',
     '(mouseleave)': 'handleMouseLeave()',
   },
