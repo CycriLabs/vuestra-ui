@@ -72,17 +72,15 @@ export function renderPreset(
   root['--spacing'] = resolve(semantic.spacing);
   root['--font-sans'] = resolve(semantic.font.sans);
 
+  const light = colorSchemeProperties(semantic.colorScheme.light, resolve);
   const rules = [
-    rule(':root', {
-      'color-scheme': 'light',
-      ...root,
-      ...colorSchemeProperties(semantic.colorScheme.light, resolve),
-    }),
+    rule(':root', { 'color-scheme': 'light', ...root, ...light }),
     rule(dark, {
       'color-scheme': 'dark',
       ...colorSchemeProperties(semantic.colorScheme.dark, resolve),
     }),
   ];
+  const reserved = new Set([...Object.keys(root), ...Object.keys(light)]);
 
   for (const [name, tokens] of Object.entries(preset.components)) {
     const host = `:where(.vx-${kebabCase(name)})`;
@@ -91,11 +89,21 @@ export function renderPreset(
     >;
     rules.push(
       rule(host, {
-        ...componentProperties(name, common, resolve),
-        ...componentProperties(name, colorScheme?.light ?? {}, resolve),
+        ...componentProperties(name, common, resolve, reserved),
+        ...componentProperties(
+          name,
+          colorScheme?.light ?? {},
+          resolve,
+          reserved
+        ),
       }),
       rule(`${dark} ${host}`, {
-        ...componentProperties(name, colorScheme?.dark ?? {}, resolve),
+        ...componentProperties(
+          name,
+          colorScheme?.dark ?? {},
+          resolve,
+          reserved
+        ),
       })
     );
   }
@@ -118,15 +126,21 @@ function colorSchemeProperties(
 function componentProperties(
   component: string,
   tokens: Record<string, TokenValue | undefined>,
-  resolve: (value: TokenValue) => string
+  resolve: (value: TokenValue) => string,
+  reserved: Set<string>
 ): Record<string, string> {
   return Object.fromEntries(
     Object.entries(tokens)
       .filter((entry): entry is [string, TokenValue] => entry[1] !== undefined)
-      .map(([name, value]) => [
-        `--${kebabCase(component)}-${kebabCase(name)}`,
-        resolve(value),
-      ])
+      .map(([name, value]) => {
+        const property = `--${kebabCase(component)}-${kebabCase(name)}`;
+        if (reserved.has(property)) {
+          throw new Error(
+            `Component token ${component}.${name} collides with ${property}`
+          );
+        }
+        return [property, resolve(value)];
+      })
   );
 }
 
@@ -155,6 +169,14 @@ function createResolver(preset: ThemePreset): (value: TokenValue) => string {
       }
       if (scales.has(name) && isShade(shade)) {
         return `var(--${name}-${shade})`;
+      }
+    }
+    if (name === 'radius' && rest.length === 0) {
+      if (shade === undefined) {
+        return 'var(--radius)';
+      }
+      if (shade in RADIUS_SCALE) {
+        return `var(--radius-${shade})`;
       }
     }
     if (shade === undefined) {

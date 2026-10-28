@@ -1,3 +1,4 @@
+import { COMPONENT_TOKENS } from '../component-tokens';
 import { PALETTES } from '../palettes';
 import { ColorSchemeTokens, ThemePreset } from '../tokens';
 
@@ -88,5 +89,5 @@ export const BasePreset: ThemePreset = {
       },
     },
   },
-  components: {},
+  components: COMPONENT_TOKENS,
 };

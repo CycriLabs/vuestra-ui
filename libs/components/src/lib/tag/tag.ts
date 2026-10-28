@@ -11,7 +11,7 @@ import { cva } from '../core';
 import { Icon } from '../icon';
 
 const tagVariants = cva(
-  'inline-flex items-center gap-1 rounded-full py-0.5 text-xs font-medium whitespace-nowrap',
+  'vx-tag inline-flex items-center gap-1 rounded-(--tag-radius) py-0.5 text-xs [font-weight:var(--tag-font-weight)] whitespace-nowrap',
   {
     variants: {
       variant: {

@@ -126,7 +126,7 @@ export class TooltipContent implements OnDestroy {
 
   protected readonly computedClass = computed(() =>
     clsx(
-      'vx-tooltip relative block w-fit max-w-xs rounded-md bg-foreground px-3 py-1.5 text-xs text-balance wrap-break-word text-background shadow-sm',
+      'vx-tooltip relative block w-fit max-w-xs rounded-(--tooltip-radius) bg-(--tooltip-background) px-(--tooltip-padding-x) py-(--tooltip-padding-y) text-xs text-balance wrap-break-word text-(--tooltip-foreground) shadow-sm',
       this.panelClass()
     )
   );

@@ -1,3 +1,15 @@
+import type {
+  ButtonTokens,
+  CardTokens,
+  CheckboxTokens,
+  DialogTokens,
+  InputTokens,
+  PopoverTokens,
+  SelectTokens,
+  TagTokens,
+  TooltipTokens,
+} from './component-tokens';
+
 export const SHADES = [
   50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950,
 ] as const;
@@ -13,6 +25,7 @@ export type ColorScale = Record<Shade, string>;
  * - `{pink.700}`, `{white}`: primitive colors
  * - `{primary.200}`: shades of the semantic color scales
  * - `{primary}`, `{mutedForeground}`: color scheme tokens
+ * - `{radius}`, `{radius.md}`: the base radius and Tailwind's radius sizes
  */
 export type TokenValue = string;
 
@@ -75,22 +88,30 @@ export type SemanticTokens = Record<ColorScaleName, ScaleValue> & {
 };
 
 /**
- * Design tokens per component, keyed by the component name. Components add
- * their tokens via module augmentation:
+ * Design tokens per component, keyed by the component name. They are
+ * rendered as `--<component>-<token>` on the component's host class
+ * `vx-<component>`. Further components add their tokens via module
+ * augmentation:
  *
  * ```ts
  * declare module '@eam-js/styles' {
  *   interface ComponentTokenMap {
- *     button: { background: TokenValue; foreground: TokenValue };
+ *     floorPlan: { gridColor: TokenValue };
  *   }
  * }
  * ```
- *
- * The tokens are rendered as `--<component>-<token>` on the component's host
- * class `vx-<component>`.
  */
-// eslint-disable-next-line @typescript-eslint/no-empty-interface, @typescript-eslint/no-empty-object-type
-export interface ComponentTokenMap {}
+export interface ComponentTokenMap {
+  button: ButtonTokens;
+  input: InputTokens;
+  select: SelectTokens;
+  checkbox: CheckboxTokens;
+  dialog: DialogTokens;
+  popover: PopoverTokens;
+  tooltip: TooltipTokens;
+  card: CardTokens;
+  tag: TagTokens;
+}
 
 export type ComponentTokens<T> = Partial<T> & {
   colorScheme?: Partial<ColorScheme<Partial<T>>>;

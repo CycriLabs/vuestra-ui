@@ -1,7 +1,7 @@
 import { definePreset } from './define-preset';
 import { BasePreset } from './presets/base';
 import { renderPreset } from './render-preset';
-import { ThemePreset, TokenValue } from './tokens';
+import { ThemePreset } from './tokens';
 
 declare module './tokens' {
   interface ComponentTokenMap {
@@ -102,30 +102,44 @@ describe('renderPreset', () => {
     const preset: ThemePreset = definePreset(BasePreset, {
       components: {
         testButton: {
-          radius: '{radius}',
+          radius: '{radius.lg}',
           background: '{primary}',
           colorScheme: { dark: { background: '{primary.900}' } },
         },
       },
     });
-
-    expect(() => renderPreset(preset, OPTIONS)).toThrow(
-      'Unknown token reference {radius}'
-    );
-
-    const valid = definePreset(preset, {
-      components: { testButton: { radius: '0.25rem' } },
-    });
-    const rendered = renderPreset(valid, OPTIONS);
+    const rendered = renderPreset(preset, OPTIONS);
 
     expect(ruleOf(rendered, ':where(.vx-test-button)')).toContain(
       '--test-button-background: var(--primary);'
     );
     expect(ruleOf(rendered, ':where(.vx-test-button)')).toContain(
-      '--test-button-radius: 0.25rem;'
+      '--test-button-radius: var(--radius-lg);'
     );
     expect(ruleOf(rendered, '.dark :where(.vx-test-button)')).toContain(
       '--test-button-background: var(--primary-900);'
+    );
+  });
+
+  it('renders the core component defaults', () => {
+    expect(ruleOf(css, ':where(.vx-input)')).toContain(
+      '--input-radius: var(--radius-md);'
+    );
+    expect(ruleOf(css, ':where(.vx-card)')).toContain(
+      '--card-padding: 1.5rem;'
+    );
+    expect(ruleOf(css, '.dark :where(.vx-input)')).toContain(
+      '--input-background: color-mix(in oklab, var(--input) 30%, transparent);'
+    );
+  });
+
+  it('rejects component tokens that collide with semantic tokens', () => {
+    const preset = definePreset(BasePreset, {
+      components: { card: { foreground: 'red' } as never },
+    });
+
+    expect(() => renderPreset(preset, OPTIONS)).toThrow(
+      'Component token card.foreground collides with --card-foreground'
     );
   });
 
@@ -138,6 +152,14 @@ describe('renderPreset', () => {
         OPTIONS
       )
     ).toThrow('Unknown token reference {pink.750}');
+    expect(() =>
+      renderPreset(
+        definePreset(BasePreset, {
+          components: { card: { radius: '{radius.huge}' } },
+        }),
+        OPTIONS
+      )
+    ).toThrow('Unknown token reference {radius.huge}');
     expect(() =>
       renderPreset(
         definePreset(BasePreset, { semantic: { primary: '{primary}' } }),
