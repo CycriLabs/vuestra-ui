@@ -23,14 +23,7 @@ export class SettingsInitializer {
       )
     );
 
-    effect(() => {
-      const nightTheme = this.settingsFacade.nightTheme();
-      const theme = this.settingsFacade.theme();
-      const isNightHour =
-        this.settingsFacade.autoNightMode() && this.isNightHour();
-
-      this.configService.setTheme(isNightHour ? nightTheme : theme);
-    });
+    effect(() => this.configService.setTheme(this.settingsFacade.theme()));
 
     effect(() => this.styleManager.toggleRtl(this.settingsFacade.rtl()));
 
@@ -46,10 +39,5 @@ export class SettingsInitializer {
     } else {
       this.settingsFacade.selectLanguage(this.transloco.getDefaultLang());
     }
-  }
-
-  private isNightHour(): boolean {
-    const hour = new Date().getHours();
-    return hour >= 21 || hour <= 7;
   }
 }
