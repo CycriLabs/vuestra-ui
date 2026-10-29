@@ -49,7 +49,12 @@ import { TransactionsStore } from './transactions.store';
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <ng-container *vxShellActions>
-        <button disabled variant="outline" vx-button>
+        <button
+          disabled
+          variant="outline"
+          vx-button
+          [attr.aria-label]="t('actions.more')"
+        >
           <vx-icon>more_horiz</vx-icon>
         </button>
         <button disabled variant="outline" vx-button>
@@ -65,7 +70,11 @@ import { TransactionsStore } from './transactions.store';
         <button vx-button (click)="addReceipt()">
           <vx-icon>add</vx-icon> {{ t('sec-transactions.add-receipt') }}
         </button>
-        <button vx-button (click)="refresh()">
+        <button
+          vx-button
+          [attr.aria-label]="t('actions.refresh')"
+          (click)="refresh()"
+        >
           <vx-icon>refresh</vx-icon>
         </button>
       </ng-container>

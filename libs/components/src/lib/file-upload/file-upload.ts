@@ -43,7 +43,12 @@ export function humanReadableFileSize(
 
     <div class="grow"></div>
 
-    <button type="button" vx-button (click)="remove.emit()">
+    <button
+      aria-label="Remove file"
+      type="button"
+      vx-button
+      (click)="remove.emit()"
+    >
       <vx-icon>delete</vx-icon>
     </button>
   `,

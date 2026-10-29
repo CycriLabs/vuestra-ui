@@ -525,7 +525,8 @@
       "PRECIOUS_METAL": "Edelmetall",
       "PRIVATE_EQUITY": "Private Equity",
       "STOCK": "Aktie"
-    }
+    },
+    "refresh": "Aktualisieren"
   },
   "sec-add-to-watchlist": {
     "title": "Zur Watchlist hinzufügen",
@@ -967,5 +968,14 @@
     "sync-toast": "{{succeeded}} synchronisiert, {{skipped}} aktuell, {{failed}} fehlgeschlagen",
     "sync-error": "{{error}}",
     "sync-failures": "{{failed}} fehlgeschlagen: {{failures}}"
+  },
+  "actions": {
+    "refresh": "Aktualisieren",
+    "more": "Weitere Aktionen",
+    "details": "Details anzeigen",
+    "settings": "Einstellungen",
+    "close": "Schließen",
+    "discard-draft": "Entwurf verwerfen",
+    "apply-draft": "Entwurf übernehmen"
   }
 }

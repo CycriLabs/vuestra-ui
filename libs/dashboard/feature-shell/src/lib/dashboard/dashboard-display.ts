@@ -115,7 +115,7 @@ import { DashboardStore } from './dashboard.store';
         >
           <ng-container slot="actions">
             <button vxButton (click)="onCreateDashboard()">
-              <vx-icon>add</vx-icon>
+              <vx-icon>add</vx-icon> Create dashboard
             </button>
           </ng-container>
         </vx-empty-state>

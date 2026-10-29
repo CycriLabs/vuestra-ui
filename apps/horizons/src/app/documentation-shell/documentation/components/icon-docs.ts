@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
+import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [DemoComponents, Icon],
+  imports: [DemoComponents, Button, Icon],
   template: `
     <demo-container>
       <demo-title>Icon Component</demo-title>
@@ -29,9 +30,28 @@ import { DemoComponents } from '../../../../components/demo-components';
         <vx-icon size="xl">star</vx-icon>
       </demo-section>
 
+      <demo-section id="accessibility" title="Accessibility">
+        <p class="mb-4">
+          Icons are decorative and hidden from assistive technology, so the
+          ligature name is not read out. Label the surrounding control instead,
+          e.g. an icon-only button with <code>aria-label</code>. An icon that
+          conveys information on its own gets a <code>label</code> and is
+          exposed as an image with that name.
+        </p>
+        <div class="flex items-center gap-4">
+          <button aria-label="Delete" size="icon" variant="outline" vxButton>
+            <vx-icon size="s">delete</vx-icon>
+          </button>
+          <vx-icon label="Bug">bug_report</vx-icon>
+        </div>
+      </demo-section>
+
       <api-docs>
         <ul>
-          <li><code>label</code>: string - Sets the label text</li>
+          <li>
+            <code>label</code>: string - Exposes the icon as an image with this
+            name; without it, the icon is hidden from assistive technology
+          </li>
           <li>
             <code>size</code>: 'xs' | 's' | 'm' | 'l' | 'xl' - Sets the size of
             the icon

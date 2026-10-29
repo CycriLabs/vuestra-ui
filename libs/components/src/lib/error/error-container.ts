@@ -17,6 +17,7 @@ import { Icon } from '../icon';
     @if (errors().length) {
       <div class="flex items-center gap-3">
         <button
+          aria-label="Previous error"
           data-testid="previous-error-button"
           vx-button
           [disabled]="index() === 0"
@@ -30,6 +31,7 @@ import { Icon } from '../icon';
         </span>
 
         <button
+          aria-label="Next error"
           data-testid="next-error-button"
           vx-button
           [disabled]="index() === errors().length - 1"

@@ -50,7 +50,11 @@ import { RulesStore } from './rules.store';
         <button vx-button (click)="onCreate()">
           <vx-icon>add</vx-icon> {{ t('sec-settings.add-rule') }}
         </button>
-        <button vx-button (click)="store.reload()">
+        <button
+          vx-button
+          [attr.aria-label]="t('actions.refresh')"
+          (click)="store.reload()"
+        >
           <vx-icon>refresh</vx-icon>
         </button>
       </ng-container>
@@ -112,7 +116,12 @@ import { RulesStore } from './rules.store';
                   </span>
                 </div>
 
-                <button variant="none" vx-button [vxMenuTrigger]="ruleMenu">
+                <button
+                  variant="none"
+                  vx-button
+                  [attr.aria-label]="t('actions.more')"
+                  [vxMenuTrigger]="ruleMenu"
+                >
                   <vx-icon>more_horiz</vx-icon>
                 </button>
                 <vx-menu #ruleMenu="ngMenu">

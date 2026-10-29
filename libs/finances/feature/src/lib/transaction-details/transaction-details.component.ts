@@ -71,7 +71,12 @@ import { TransactionTags } from './transaction-tags';
 
           <div class="divider h-px grow"></div>
 
-          <button variant="none" vxButton (click)="closePanel.emit()">
+          <button
+            variant="none"
+            vxButton
+            [attr.aria-label]="t('actions.close')"
+            (click)="closePanel.emit()"
+          >
             <vx-icon>close</vx-icon>
           </button>
         </div>
@@ -88,10 +93,20 @@ import { TransactionTags } from './transaction-tags';
           <div class="grow"></div>
 
           @if (transaction().status === 'DRAFT') {
-            <button variant="none" vxButton (click)="discard()">
+            <button
+              variant="none"
+              vxButton
+              [attr.aria-label]="t('actions.discard-draft')"
+              (click)="discard()"
+            >
               <vx-icon>delete</vx-icon>
             </button>
-            <button variant="none" vxButton (click)="apply()">
+            <button
+              variant="none"
+              vxButton
+              [attr.aria-label]="t('actions.apply-draft')"
+              (click)="apply()"
+            >
               <vx-icon>check</vx-icon>
             </button>
           }

@@ -27,7 +27,12 @@ import { SimpleIssueList } from './simple-issue-list';
       <div class="flex items-center justify-between">
         <h3 class="text-xl font-bold">{{ t('relationships') }}</h3>
 
-        <button variant="none" vx-button (click)="onAddRelationship()">
+        <button
+          variant="none"
+          vx-button
+          [attr.aria-label]="t('addRelationship')"
+          (click)="onAddRelationship()"
+        >
           <vx-icon>add</vx-icon>
         </button>
       </div>
@@ -44,6 +49,7 @@ import { SimpleIssueList } from './simple-issue-list';
                 size="icon-xs"
                 variant="none"
                 vx-button
+                [attr.aria-label]="t('removeRelationship')"
                 (click)="onRemoveRelationship(issue, $event)"
               >
                 <vx-icon size="s">delete</vx-icon>

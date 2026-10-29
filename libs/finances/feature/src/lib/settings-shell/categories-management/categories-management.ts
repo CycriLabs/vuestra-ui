@@ -49,7 +49,11 @@ import {
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <ng-container *vxShellActions>
-        <button vx-button [vxMenuTrigger]="generalMenu">
+        <button
+          vx-button
+          [attr.aria-label]="t('actions.more')"
+          [vxMenuTrigger]="generalMenu"
+        >
           <vx-icon>more_horiz</vx-icon>
         </button>
 
@@ -64,7 +68,11 @@ import {
           <vx-icon>add</vx-icon> {{ t('sec-settings.add-category') }}
         </button>
 
-        <button vx-button (click)="onRefresh()">
+        <button
+          vx-button
+          [attr.aria-label]="t('actions.refresh')"
+          (click)="onRefresh()"
+        >
           <vx-icon>refresh</vx-icon>
         </button>
       </ng-container>
@@ -130,7 +138,12 @@ import {
               <div class="flex items-center justify-between py-1">
                 <transaction-category [category]="category" />
 
-                <button variant="none" vx-button [vxMenuTrigger]="itemMenu">
+                <button
+                  variant="none"
+                  vx-button
+                  [attr.aria-label]="t('actions.more')"
+                  [vxMenuTrigger]="itemMenu"
+                >
                   <vx-icon>more_horiz</vx-icon>
                 </button>
 

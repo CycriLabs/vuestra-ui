@@ -35,7 +35,11 @@ import { TagsStore } from './tags.store';
         <button vx-button (click)="onCreate()">
           <vx-icon>add</vx-icon> {{ t('sec-settings.add-tag') }}
         </button>
-        <button vx-button (click)="onRefresh()">
+        <button
+          vx-button
+          [attr.aria-label]="t('actions.refresh')"
+          (click)="onRefresh()"
+        >
           <vx-icon>refresh</vx-icon>
         </button>
       </ng-container>
@@ -73,7 +77,11 @@ import { TagsStore } from './tags.store';
                     {{ tag.name }}
                   </div>
 
-                  <button vx-button (click)="onSelect(tag)">
+                  <button
+                    vx-button
+                    [attr.aria-label]="t('actions.details')"
+                    (click)="onSelect(tag)"
+                  >
                     <vx-icon>more_horiz</vx-icon>
                   </button>
                 </div>

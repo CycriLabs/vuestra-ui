@@ -348,6 +348,8 @@
     "timeLogs": "Time Logs",
     "estimated": "Estimated",
     "logged": "Logged",
-    "remaining": "Remaining"
+    "remaining": "Remaining",
+    "removeRelationship": "Remove relationship",
+    "addTimeLog": "Log time"
   }
 }
