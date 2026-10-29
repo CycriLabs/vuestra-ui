@@ -348,6 +348,8 @@
     "timeLogs": "Zeitprotokolle",
     "estimated": "Geschätzt",
     "logged": "Protokolliert",
-    "remaining": "Verbleibend"
+    "remaining": "Verbleibend",
+    "removeRelationship": "Verknüpfung entfernen",
+    "addTimeLog": "Zeit erfassen"
   }
 }

@@ -18,6 +18,7 @@ import { TimeLogSummaryDto } from '@eam-js/time-logs/api';
             size="icon-s"
             variant="none"
             vxButton
+            [attr.aria-label]="t('addTimeLog')"
             (click)="onAddTimeLog()"
           >
             <vx-icon size="s">add</vx-icon>

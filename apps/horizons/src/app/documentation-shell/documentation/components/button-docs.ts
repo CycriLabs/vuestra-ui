@@ -48,15 +48,15 @@ interface ButtonOptions {
       <demo-section id="icons" title="Icons">
         <div class="flex flex-col gap-4">
           <div class="flex gap-4">
-            <button size="sm" vxButton>
+            <button aria-label="Like" size="sm" vxButton>
               <vx-icon>thumb_up</vx-icon>
             </button>
 
-            <button size="default" vxButton>
+            <button aria-label="Like" size="default" vxButton>
               <vx-icon>thumb_up</vx-icon>
             </button>
 
-            <button size="lg" vxButton>
+            <button aria-label="Like" size="lg" vxButton>
               <vx-icon>thumb_up</vx-icon>
             </button>
           </div>

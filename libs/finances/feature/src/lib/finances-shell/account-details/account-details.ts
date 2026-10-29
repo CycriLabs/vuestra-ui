@@ -72,7 +72,11 @@ import { AccountDetailsStore } from './account-details.store';
         <button vx-button (click)="addReceipt()">
           <vx-icon>add</vx-icon> {{ t('sec-transactions.add-receipt') }}
         </button>
-        <button vx-button (click)="refresh()">
+        <button
+          vx-button
+          [attr.aria-label]="t('actions.refresh')"
+          (click)="refresh()"
+        >
           <vx-icon>refresh</vx-icon>
         </button>
       </ng-container>

@@ -38,7 +38,11 @@ import { MerchantsStore } from './merchants.store';
         <button vx-button (click)="onCreate()">
           <vx-icon>add</vx-icon> {{ t('sec-settings.add-merchant') }}
         </button>
-        <button vx-button (click)="onRefresh()">
+        <button
+          vx-button
+          [attr.aria-label]="t('actions.refresh')"
+          (click)="onRefresh()"
+        >
           <vx-icon>refresh</vx-icon>
         </button>
       </ng-container>
@@ -77,7 +81,11 @@ import { MerchantsStore } from './merchants.store';
                     {{ merchant.name }}
                   </div>
 
-                  <button vx-button (click)="onSelect(merchant)">
+                  <button
+                    vx-button
+                    [attr.aria-label]="t('actions.details')"
+                    (click)="onSelect(merchant)"
+                  >
                     <vx-icon>more_horiz</vx-icon>
                   </button>
                 </div>

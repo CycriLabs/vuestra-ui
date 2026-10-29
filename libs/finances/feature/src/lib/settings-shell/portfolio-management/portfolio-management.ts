@@ -40,7 +40,11 @@ import {
         <button vx-button (click)="onCreate()">
           <vx-icon>add</vx-icon> {{ t('sec-settings.add-account') }}
         </button>
-        <button vx-button (click)="onRefresh()">
+        <button
+          vx-button
+          [attr.aria-label]="t('actions.refresh')"
+          (click)="onRefresh()"
+        >
           <vx-icon>refresh</vx-icon>
         </button>
       </ng-container>
@@ -85,6 +89,7 @@ import {
                   <button
                     variant="outline"
                     vx-button
+                    [attr.aria-label]="t('actions.details')"
                     (click)="onSelect(entity)"
                   >
                     <vx-icon>more_horiz</vx-icon>

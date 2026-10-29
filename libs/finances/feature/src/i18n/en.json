@@ -525,7 +525,8 @@
       "PRECIOUS_METAL": "Precious metal",
       "PRIVATE_EQUITY": "Private equity",
       "STOCK": "Stock"
-    }
+    },
+    "refresh": "Refresh"
   },
   "sec-add-to-watchlist": {
     "title": "Add to watchlist",
@@ -967,5 +968,14 @@
     "sync-toast": "{{succeeded}} synchronized, {{skipped}} up to date, {{failed}} failed",
     "sync-error": "{{error}}",
     "sync-failures": "{{failed}} failed: {{failures}}"
+  },
+  "actions": {
+    "refresh": "Refresh",
+    "more": "More actions",
+    "details": "Show details",
+    "settings": "Settings",
+    "close": "Close",
+    "discard-draft": "Discard draft",
+    "apply-draft": "Apply draft"
   }
 }

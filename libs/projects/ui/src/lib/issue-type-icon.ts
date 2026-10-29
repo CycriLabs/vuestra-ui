@@ -18,7 +18,7 @@ function deriveIcon(type: IssueType): string {
   selector: 'issue-type-icon',
   imports: [Icon],
   template: `
-    <vx-icon [attr.aria-label]="label()" [attr.title]="label()">
+    <vx-icon [attr.title]="label()" [label]="label()">
       {{ icon() }}
     </vx-icon>
   `,

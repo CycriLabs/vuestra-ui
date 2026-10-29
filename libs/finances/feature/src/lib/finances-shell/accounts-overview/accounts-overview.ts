@@ -38,7 +38,11 @@ import { CreateAccountDialog } from '../../create-account-dialog';
           <vx-icon>add</vx-icon> {{ t('sec-accounts.add-account') }}
         </button>
 
-        <button vx-button (click)="refresh()">
+        <button
+          vx-button
+          [attr.aria-label]="t('actions.refresh')"
+          (click)="refresh()"
+        >
           <vx-icon>refresh</vx-icon>
         </button>
       </ng-container>

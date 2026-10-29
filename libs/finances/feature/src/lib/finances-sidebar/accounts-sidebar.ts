@@ -33,13 +33,26 @@ import { CreateAccountDialog } from '../create-account-dialog';
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <div class="flex items-center justify-end gap-2">
-        <button variant="outline" vx-button (click)="settings()">
+        <button
+          variant="outline"
+          vx-button
+          [attr.aria-label]="t('actions.settings')"
+          (click)="settings()"
+        >
           <vx-icon>settings</vx-icon>
         </button>
-        <button vx-button (click)="refresh()">
+        <button
+          vx-button
+          [attr.aria-label]="t('actions.refresh')"
+          (click)="refresh()"
+        >
           <vx-icon>refresh</vx-icon>
         </button>
-        <button vx-button (click)="addAccount()">
+        <button
+          vx-button
+          [attr.aria-label]="t('sec-accounts.add-account')"
+          (click)="addAccount()"
+        >
           <vx-icon>add</vx-icon>
         </button>
       </div>

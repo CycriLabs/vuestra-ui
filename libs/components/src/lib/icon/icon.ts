@@ -2,6 +2,15 @@ import { Component, input, ViewEncapsulation } from '@angular/core';
 
 export type IconSize = 'xs' | 's' | 'm' | 'l' | 'xl';
 
+/**
+ * A Material Symbols icon, named by its ligature. Icons are decorative and
+ * hidden from assistive technology; label the surrounding control instead, or
+ * give an icon that conveys information on its own a `label`.
+ *
+ * @example
+ * <button vxButton aria-label="Delete"><vx-icon>delete</vx-icon></button>
+ * <vx-icon label="Bug">bug_report</vx-icon>
+ */
 @Component({
   selector: 'vx-icon',
   template: ` <ng-content /> `,
@@ -68,11 +77,16 @@ export type IconSize = 'xs' | 's' | 'm' | 'l' | 'xl';
   host: {
     '[class]': 'classes()',
     '[style]': 'styles()',
+    '[attr.aria-hidden]': 'label() ? null : true',
+    '[attr.role]': 'label() ? "img" : null',
+    '[attr.aria-label]': 'label() || null',
   },
 })
 export class Icon {
   readonly size = input<IconSize>('m');
   readonly color = input<string | undefined>();
+  /** Exposes the icon as an image with this name instead of hiding it. */
+  readonly label = input<string | null>();
 
   protected readonly classes = () => ({
     'vx-material-icons': true,

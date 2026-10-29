@@ -51,7 +51,13 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="submenu-usage" title="Submenus and Labels">
-        <button size="icon" variant="outline" vx-button [vxMenuTrigger]="file">
+        <button
+          aria-label="More actions"
+          size="icon"
+          variant="outline"
+          vx-button
+          [vxMenuTrigger]="file"
+        >
           <vx-icon size="s">more_vert</vx-icon>
         </button>
 

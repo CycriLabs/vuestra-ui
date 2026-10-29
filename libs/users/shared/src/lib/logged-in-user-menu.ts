@@ -42,7 +42,7 @@ import { truthy } from '@eam-js/utilities/rxjs';
         <vx-skeleton size="28px" type="circle" />
       }
     } @else {
-      <button variant="none" vxButton (click)="onSignIn()">
+      <button aria-label="Sign in" variant="none" vxButton (click)="onSignIn()">
         <vx-icon>lock</vx-icon>
       </button>
     }
