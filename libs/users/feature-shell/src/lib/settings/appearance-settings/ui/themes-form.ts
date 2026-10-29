@@ -1,21 +1,25 @@
-import {
-  booleanAttribute,
-  Component,
-  inject,
-  input,
-  output,
-} from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 import { Divider } from '@eam-js/components/divider';
-import { Label } from '@eam-js/components/form-field';
 import { Icon } from '@eam-js/components/icon';
 import { Select } from '@eam-js/components/select';
-import { Switch } from '@eam-js/components/switch';
+import {
+  SelectButton,
+  SelectButtonOption,
+} from '@eam-js/components/select-button';
+import type { ColorScheme } from '@eam-js/core/common';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { ThemeService } from '@eam-js/styles';
 
 @Component({
   selector: 'themes-form',
-  imports: [TranslocoDirective, Divider, Icon, Label, Select, Switch],
+  imports: [
+    TranslocoDirective,
+    Divider,
+    Icon,
+    Select,
+    SelectButton,
+    SelectButtonOption,
+  ],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secAppearance'">
       <h2 class="vx-h5">
@@ -38,45 +42,38 @@ import { ThemeService } from '@eam-js/styles';
       </div>
 
       <div class="flex items-center gap-3 p-3">
-        <vx-icon>wb_incandescent</vx-icon>
-
-        <label class="flex items-center" for="rtl-switch" vxLabel>
-          <vx-switch
-            class="mr-2"
-            id="rtl-switch"
-            [checked]="autoNightMode()"
-            (checkedChange)="onAutoNightModeToggle($event)"
-          />
-          {{ t('autoNightMode') }}
-        </label>
-      </div>
-
-      <div class="flex items-center gap-3 p-3">
-        <vx-icon>color_lens</vx-icon>
-        <vx-select
-          bindLabel="displayName"
-          bindValue="name"
-          class="grow"
-          [items]="nightThemes"
-          [placeholder]="t('nightTheme')"
-          [value]="nightTheme()"
-          (valueChange)="onNightThemeSelect($event)"
-        />
+        <vx-icon>contrast</vx-icon>
+        <vx-select-button
+          [attr.aria-label]="t('colorScheme')"
+          [value]="colorScheme()"
+          (valueChange)="onColorSchemeSelect($event)"
+        >
+          @for (option of colorSchemes; track option.value) {
+            <vx-select-button-option
+              [icon]="option.icon"
+              [value]="option.value"
+            >
+              {{ t(option.label) }}
+            </vx-select-button-option>
+          }
+        </vx-select-button>
       </div>
     </ng-container>
   `,
 })
 export class ThemesForm {
   readonly theme = input<string | undefined>();
-  readonly nightTheme = input<string | undefined>();
-  readonly autoNightMode = input(false, { transform: booleanAttribute });
+  readonly colorScheme = input.required<ColorScheme>();
 
   readonly selectTheme = output<string>();
-  readonly selectNightTheme = output<string>();
-  readonly toggleAutoNightMode = output<boolean>();
+  readonly selectColorScheme = output<ColorScheme>();
 
   protected readonly themes = inject(ThemeService).themes;
-  protected readonly nightThemes = this.themes.filter(theme => theme.isDark);
+  protected readonly colorSchemes = [
+    { value: 'light', icon: 'light_mode', label: 'colorSchemeLight' },
+    { value: 'dark', icon: 'dark_mode', label: 'colorSchemeDark' },
+    { value: 'auto', icon: 'brightness_auto', label: 'colorSchemeAuto' },
+  ] as const;
 
   onThemeSelect($event: string | undefined | null) {
     if ($event) {
@@ -84,13 +81,9 @@ export class ThemesForm {
     }
   }
 
-  onAutoNightModeToggle($event: boolean) {
-    this.toggleAutoNightMode.emit($event);
-  }
-
-  onNightThemeSelect($event: string | undefined | null) {
+  onColorSchemeSelect($event: ColorScheme | null) {
     if ($event) {
-      this.selectNightTheme.emit($event);
+      this.selectColorScheme.emit($event);
     }
   }
 }

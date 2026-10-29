@@ -1,1 +1,1 @@
-export { ConfigService } from './config.service';
+export { type ColorScheme, ConfigService } from './config.service';

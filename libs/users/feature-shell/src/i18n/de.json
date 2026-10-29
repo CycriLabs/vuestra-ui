@@ -38,8 +38,10 @@
   "secAppearance": {
     "themes": "Themen",
     "theme": "Thema",
-    "nightTheme": "Nacht-Thema",
-    "autoNightMode": "Automatischer Nachtmodus (von 21:00 bis 7:00)",
+    "colorScheme": "Farbschema",
+    "colorSchemeLight": "Hell",
+    "colorSchemeDark": "Dunkel",
+    "colorSchemeAuto": "Automatisch",
     "layout": "Layout",
     "rightToLeft": "Rechts-nach-Links (RTL)"
   }

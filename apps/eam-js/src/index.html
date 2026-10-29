@@ -15,17 +15,15 @@
 
     <script>
       (function () {
-        const APP_CONFIG_KEY = 'appConfigState';
-        const storedConfig = localStorage.getItem(APP_CONFIG_KEY);
-
-        if (storedConfig) {
-          const parsedConfig = JSON.parse(storedConfig);
-          if (parsedConfig.darkMode) {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
-        }
+        // applies the color scheme of the ConfigService before the first paint
+        const storedState = localStorage.getItem('appConfigState');
+        const colorScheme =
+          (storedState && JSON.parse(storedState).colorScheme) || 'auto';
+        const darkMode =
+          colorScheme === 'dark' ||
+          (colorScheme === 'auto' &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', darkMode);
       })();
     </script>
   </head>

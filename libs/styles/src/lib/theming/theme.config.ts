@@ -6,8 +6,6 @@ export interface ThemeDefinition {
   readonly name: string;
   readonly displayName: string;
   readonly preset: ThemePreset;
-  /** Offered as night theme in the appearance settings. */
-  readonly isDark?: boolean;
 }
 
 export interface ThemeConfig {

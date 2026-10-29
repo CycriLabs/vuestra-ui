@@ -19,17 +19,11 @@ export const MagentaViolet = definePreset(
 
 export const BUILT_IN_THEMES: ThemeDefinition[] = [
   { name: 'azure-blue', displayName: 'Azure & Blue', preset: AzureBlue },
-  {
-    name: 'cyan-orange',
-    displayName: 'Cyan & Orange',
-    preset: CyanOrange,
-    isDark: true,
-  },
+  { name: 'cyan-orange', displayName: 'Cyan & Orange', preset: CyanOrange },
   {
     name: 'magenta-violet',
     displayName: 'Magenta & Violet',
     preset: MagentaViolet,
-    isDark: true,
   },
   { name: 'rose-red', displayName: 'Rose & Red', preset: RoseRed },
 ];

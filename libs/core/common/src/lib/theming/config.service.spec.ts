@@ -64,30 +64,30 @@ describe('ConfigService', () => {
   });
 
   it('should load initial state from localStorage if available', () => {
-    const initialState: AppState = { darkMode: false, theme: 'rose-red' };
+    const initialState: AppState = { theme: 'rose-red' };
 
     expect(service.appState()).toEqual(initialState);
+    expect(service.colorScheme()).toBe('auto');
   });
 
   it('should toggle dark mode and save to localStorage', async () => {
-    expect(service.appState().darkMode).toBe(false);
+    expect(service.isDarkMode()).toBe(false);
 
     TestBed.tick();
     service.toggleDarkMode();
     TestBed.tick();
 
-    window.localStorage.setItem('another', 'test');
-    expect(service.appState().darkMode).toBe(true);
-
+    expect(service.colorScheme()).toBe('dark');
+    expect(service.isDarkMode()).toBe(true);
     expect(JSON.parse(mockLocalStorage.getItem(STORAGE_KEY))).toEqual({
-      darkMode: true,
+      colorScheme: 'dark',
       theme: 'rose-red',
     });
   });
 
   it('should add dark mode class to documentElement when dark mode is enabled', async () => {
     TestBed.tick();
-    service.appState.set({ darkMode: true });
+    service.setColorScheme('dark');
     TestBed.tick();
 
     expect(document.documentElement.classList.contains(CLASS_DARK_MODE)).toBe(
@@ -97,9 +97,9 @@ describe('ConfigService', () => {
 
   it('should remove dark mode class from documentElement when dark mode is disabled', async () => {
     TestBed.tick();
-    service.appState.set({ darkMode: true });
+    service.setColorScheme('dark');
     TestBed.tick();
-    service.appState.set({ darkMode: false });
+    service.setColorScheme('light');
     TestBed.tick();
 
     expect(document.documentElement.classList.contains(CLASS_DARK_MODE)).toBe(
@@ -166,14 +166,82 @@ describe('ConfigService', () => {
   });
 
   it('should update computed signals correctly', () => {
-    service.appState.set({ darkMode: true, theme: 'azure-blue' });
+    service.appState.set({ colorScheme: 'dark', theme: 'azure-blue' });
     expect(service.theme()).toBe('azure-blue');
     expect(service.isDarkMode()).toBe(true);
     expect(service.darkModeIcon()).toBe('light_mode');
 
-    service.appState.set({ darkMode: false, theme: 'azure-blue' });
+    service.appState.set({ colorScheme: 'light', theme: 'azure-blue' });
     expect(service.theme()).toBe('azure-blue');
     expect(service.isDarkMode()).toBe(false);
     expect(service.darkModeIcon()).toBe('dark_mode');
+  });
+
+  describe('automatic color scheme', () => {
+    let prefersDark: boolean;
+    let listeners: ((event: Partial<MediaQueryListEvent>) => void)[];
+
+    const createService = (storedState?: object) => {
+      mockLocalStorage.clear();
+      if (storedState) {
+        mockLocalStorage.setItem(STORAGE_KEY, JSON.stringify(storedState));
+      }
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        providers: [
+          { provide: PLATFORM_ID, useValue: 'browser' },
+          provideTheme({ themes: BUILT_IN_THEMES, defaultTheme: 'rose-red' }),
+        ],
+      });
+      return TestBed.inject(ConfigService);
+    };
+
+    beforeEach(() => {
+      prefersDark = true;
+      listeners = [];
+      Object.defineProperty(window, 'matchMedia', {
+        value: (query: string) => ({
+          matches: prefersDark,
+          media: query,
+          addEventListener: (
+            _: string,
+            listener: (event: Partial<MediaQueryListEvent>) => void
+          ) => listeners.push(listener),
+          removeEventListener: vi.fn(),
+        }),
+        writable: true,
+        configurable: true,
+      });
+    });
+
+    afterEach(() => {
+      delete (window as Partial<Window>).matchMedia;
+      mockLocalStorage.clear();
+    });
+
+    it('should follow the preferred color scheme', () => {
+      service = createService();
+
+      expect(service.colorScheme()).toBe('auto');
+      expect(service.isDarkMode()).toBe(true);
+
+      listeners.forEach(listener => listener({ matches: false }));
+
+      expect(service.isDarkMode()).toBe(false);
+    });
+
+    it('should keep an explicit color scheme', () => {
+      service = createService({ colorScheme: 'light' });
+
+      expect(service.isDarkMode()).toBe(false);
+    });
+
+    it('should toggle to the opposite of the preferred color scheme', () => {
+      service = createService();
+
+      service.toggleDarkMode();
+
+      expect(service.colorScheme()).toBe('light');
+    });
   });
 });

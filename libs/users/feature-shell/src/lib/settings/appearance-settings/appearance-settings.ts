@@ -1,5 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { SettingsFacade } from '@eam-js/core/common';
+import {
+  type ColorScheme,
+  ConfigService,
+  SettingsFacade,
+} from '@eam-js/core/common';
 import { LayoutForm } from './ui/layout-form';
 import { ThemesForm } from './ui/themes-form';
 
@@ -8,12 +12,10 @@ import { ThemesForm } from './ui/themes-form';
   imports: [LayoutForm, ThemesForm],
   template: `
     <themes-form
-      [autoNightMode]="settings.autoNightMode()"
-      [nightTheme]="settings.nightTheme()"
+      [colorScheme]="config.colorScheme()"
       [theme]="settings.theme()"
-      (selectNightTheme)="onNightThemeSelect($event)"
+      (selectColorScheme)="onColorSchemeSelect($event)"
       (selectTheme)="onThemeSelect($event)"
-      (toggleAutoNightMode)="onAutoNightModeToggle($event)"
     />
 
     <layout-form [rtl]="settings.rtl()" (toggleRtl)="onToggleRtl($event)" />
@@ -21,17 +23,14 @@ import { ThemesForm } from './ui/themes-form';
 })
 export class AppearanceSettings {
   protected readonly settings = inject(SettingsFacade);
+  protected readonly config = inject(ConfigService);
 
   onThemeSelect($event: string) {
     this.settings.selectTheme($event);
   }
 
-  onNightThemeSelect($event: string) {
-    this.settings.selectNightTheme($event);
-  }
-
-  onAutoNightModeToggle($event: boolean) {
-    this.settings.setAutoNightMode($event);
+  onColorSchemeSelect($event: ColorScheme) {
+    this.config.setColorScheme($event);
   }
 
   onToggleRtl($event: boolean) {
