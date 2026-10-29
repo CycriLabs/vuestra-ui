@@ -57,18 +57,18 @@ export const PROVIDE_SNIPPET = `provideTheme({
   defaultTheme: 'rose-red',
 });`;
 
-export const CONFIG_SNIPPET = `export class AppTopBar {
-  private readonly configService = inject(ConfigService);
+export const APPEARANCE_SNIPPET = `export class AppTopBar {
+  private readonly appearance = inject(AppearanceService);
 
-  protected readonly themes = this.configService.themes;
-  protected readonly selectedTheme = this.configService.theme;
+  protected readonly themes = this.appearance.themes;
+  protected readonly selectedTheme = this.appearance.theme;
 
   protected toggleDarkMode() {
-    this.configService.toggleDarkMode();
+    this.appearance.toggleDarkMode();
   }
 
   protected selectTheme(themeName: string) {
-    this.configService.setTheme(themeName);
+    this.appearance.setTheme(themeName);
   }
 }`;
 

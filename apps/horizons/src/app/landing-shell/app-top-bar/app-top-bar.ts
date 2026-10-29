@@ -4,7 +4,7 @@ import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { PopoverModule } from '@eam-js/components/popover';
 import { RadioGroupImports } from '@eam-js/components/radio-group';
-import { ConfigService } from '@eam-js/core/common';
+import { AppearanceService } from '@eam-js/styles';
 
 @Component({
   selector: 'app-top-bar',
@@ -62,18 +62,18 @@ import { ConfigService } from '@eam-js/core/common';
   `,
 })
 export class AppTopBar {
-  private readonly configService = inject(ConfigService);
+  private readonly appearance = inject(AppearanceService);
 
-  protected readonly isDarkMode = this.configService.isDarkMode;
-  protected readonly darkModeIcon = this.configService.darkModeIcon;
-  protected readonly themes = this.configService.themes;
-  protected readonly selectedTheme = this.configService.theme;
+  protected readonly isDarkMode = this.appearance.isDarkMode;
+  protected readonly darkModeIcon = this.appearance.darkModeIcon;
+  protected readonly themes = this.appearance.themes;
+  protected readonly selectedTheme = this.appearance.theme;
 
   protected toggleDarkMode() {
-    this.configService.toggleDarkMode();
+    this.appearance.toggleDarkMode();
   }
 
   protected selectTheme(themeName: string | null | undefined) {
-    this.configService.setTheme(themeName);
+    this.appearance.setTheme(themeName);
   }
 }

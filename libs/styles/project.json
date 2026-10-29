@@ -4,7 +4,7 @@
   "sourceRoot": "libs/styles/src",
   "prefix": "",
   "projectType": "library",
-  "tags": ["type:lib", "scope:core"],
+  "tags": ["type:lib", "scope:styles"],
   "targets": {
     "test": {
       "options": {

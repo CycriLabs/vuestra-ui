@@ -6,9 +6,8 @@ import {
   SelectButton,
   SelectButtonOption,
 } from '@eam-js/components/select-button';
-import type { ColorScheme } from '@eam-js/core/common';
 import { TranslocoDirective } from '@eam-js/core/i18n';
-import { ThemeService } from '@eam-js/styles';
+import { type ColorSchemePreference, ThemeService } from '@eam-js/styles';
 
 @Component({
   selector: 'themes-form',
@@ -63,10 +62,10 @@ import { ThemeService } from '@eam-js/styles';
 })
 export class ThemesForm {
   readonly theme = input<string | undefined>();
-  readonly colorScheme = input.required<ColorScheme>();
+  readonly colorScheme = input.required<ColorSchemePreference>();
 
   readonly selectTheme = output<string>();
-  readonly selectColorScheme = output<ColorScheme>();
+  readonly selectColorScheme = output<ColorSchemePreference>();
 
   protected readonly themes = inject(ThemeService).themes;
   protected readonly colorSchemes = [
@@ -81,7 +80,7 @@ export class ThemesForm {
     }
   }
 
-  onColorSchemeSelect($event: ColorScheme | null) {
+  onColorSchemeSelect($event: ColorSchemePreference | null) {
     if ($event) {
       this.selectColorScheme.emit($event);
     }

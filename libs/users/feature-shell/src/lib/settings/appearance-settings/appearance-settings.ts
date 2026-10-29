@@ -1,9 +1,6 @@
 import { Component, inject } from '@angular/core';
-import {
-  type ColorScheme,
-  ConfigService,
-  SettingsFacade,
-} from '@eam-js/core/common';
+import { SettingsFacade } from '@eam-js/core/common';
+import { AppearanceService, type ColorSchemePreference } from '@eam-js/styles';
 import { LayoutForm } from './ui/layout-form';
 import { ThemesForm } from './ui/themes-form';
 
@@ -12,8 +9,8 @@ import { ThemesForm } from './ui/themes-form';
   imports: [LayoutForm, ThemesForm],
   template: `
     <themes-form
-      [colorScheme]="config.colorScheme()"
-      [theme]="settings.theme()"
+      [colorScheme]="appearance.colorScheme()"
+      [theme]="appearance.theme()"
       (selectColorScheme)="onColorSchemeSelect($event)"
       (selectTheme)="onThemeSelect($event)"
     />
@@ -23,14 +20,14 @@ import { ThemesForm } from './ui/themes-form';
 })
 export class AppearanceSettings {
   protected readonly settings = inject(SettingsFacade);
-  protected readonly config = inject(ConfigService);
+  protected readonly appearance = inject(AppearanceService);
 
   onThemeSelect($event: string) {
-    this.settings.selectTheme($event);
+    this.appearance.setTheme($event);
   }
 
-  onColorSchemeSelect($event: ColorScheme) {
-    this.config.setColorScheme($event);
+  onColorSchemeSelect($event: ColorSchemePreference) {
+    this.appearance.setColorScheme($event);
   }
 
   onToggleRtl($event: boolean) {

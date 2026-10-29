@@ -1,13 +1,15 @@
 import { DOCUMENT } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { BUILT_IN_THEMES, provideTheme, ThemeService } from '@eam-js/styles';
 import {
-  AppState,
+  APPEARANCE_STORAGE_KEY,
+  AppearanceService,
+  AppearanceState,
   CLASS_DARK_MODE,
-  ConfigService,
-  STORAGE_KEY,
-} from './config.service';
+} from './appearance.service';
+import { BUILT_IN_THEMES } from './presets/themes';
+import { provideTheme } from './provide-theme';
+import { ThemeService } from './theme.service';
 
 const originalLocalStorage = window.localStorage;
 
@@ -33,8 +35,8 @@ const mockLocalStorage = (() => {
   };
 })();
 
-describe('ConfigService', () => {
-  let service: ConfigService;
+describe('AppearanceService', () => {
+  let service: AppearanceService;
   let document: Document;
 
   beforeEach(() => {
@@ -49,7 +51,7 @@ describe('ConfigService', () => {
       ],
     });
 
-    service = TestBed.inject(ConfigService);
+    service = TestBed.inject(AppearanceService);
     document = TestBed.inject(DOCUMENT);
   });
 
@@ -64,9 +66,9 @@ describe('ConfigService', () => {
   });
 
   it('should load initial state from localStorage if available', () => {
-    const initialState: AppState = { theme: 'rose-red' };
+    const initialState: AppearanceState = { theme: 'rose-red' };
 
-    expect(service.appState()).toEqual(initialState);
+    expect(service.state()).toEqual(initialState);
     expect(service.colorScheme()).toBe('auto');
   });
 
@@ -79,7 +81,9 @@ describe('ConfigService', () => {
 
     expect(service.colorScheme()).toBe('dark');
     expect(service.isDarkMode()).toBe(true);
-    expect(JSON.parse(mockLocalStorage.getItem(STORAGE_KEY))).toEqual({
+    expect(
+      JSON.parse(mockLocalStorage.getItem(APPEARANCE_STORAGE_KEY))
+    ).toEqual({
       colorScheme: 'dark',
       theme: 'rose-red',
     });
@@ -166,12 +170,12 @@ describe('ConfigService', () => {
   });
 
   it('should update computed signals correctly', () => {
-    service.appState.set({ colorScheme: 'dark', theme: 'azure-blue' });
+    service.state.set({ colorScheme: 'dark', theme: 'azure-blue' });
     expect(service.theme()).toBe('azure-blue');
     expect(service.isDarkMode()).toBe(true);
     expect(service.darkModeIcon()).toBe('light_mode');
 
-    service.appState.set({ colorScheme: 'light', theme: 'azure-blue' });
+    service.state.set({ colorScheme: 'light', theme: 'azure-blue' });
     expect(service.theme()).toBe('azure-blue');
     expect(service.isDarkMode()).toBe(false);
     expect(service.darkModeIcon()).toBe('dark_mode');
@@ -184,7 +188,10 @@ describe('ConfigService', () => {
     const createService = (storedState?: object) => {
       mockLocalStorage.clear();
       if (storedState) {
-        mockLocalStorage.setItem(STORAGE_KEY, JSON.stringify(storedState));
+        mockLocalStorage.setItem(
+          APPEARANCE_STORAGE_KEY,
+          JSON.stringify(storedState)
+        );
       }
       TestBed.resetTestingModule();
       TestBed.configureTestingModule({
@@ -193,7 +200,7 @@ describe('ConfigService', () => {
           provideTheme({ themes: BUILT_IN_THEMES, defaultTheme: 'rose-red' }),
         ],
       });
-      return TestBed.inject(ConfigService);
+      return TestBed.inject(AppearanceService);
     };
 
     beforeEach(() => {
