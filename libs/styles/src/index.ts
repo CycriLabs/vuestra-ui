@@ -1,3 +1,9 @@
+export {
+  APPEARANCE_STORAGE_KEY,
+  AppearanceService,
+  type AppearanceState,
+  type ColorSchemePreference,
+} from './lib/theming/appearance.service';
 export { definePreset, mergeOverrides } from './lib/theming/define-preset';
 export { PALETTES, type PaletteName } from './lib/theming/palettes';
 export { BasePreset } from './lib/theming/presets/base';

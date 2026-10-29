@@ -15,8 +15,8 @@
 
     <script>
       (function () {
-        // applies the color scheme of the ConfigService before the first paint
-        const storedState = localStorage.getItem('appConfigState');
+        // applies the color scheme of the AppearanceService before the first paint
+        const storedState = localStorage.getItem('appearance');
         const colorScheme =
           (storedState && JSON.parse(storedState).colorScheme) || 'auto';
         const darkMode =

@@ -3,12 +3,11 @@ import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
 import { Icon } from '@eam-js/components/icon';
 import { RadioGroupImports } from '@eam-js/components/radio-group';
-import { ConfigService } from '@eam-js/core/common';
-import { BasePreset } from '@eam-js/styles';
+import { AppearanceService, BasePreset } from '@eam-js/styles';
 import { DemoComponents } from '../../../components/demo-components';
 import {
   AUGMENTATION_SNIPPET,
-  CONFIG_SNIPPET,
+  APPEARANCE_SNIPPET,
   CSS_SNIPPET,
   LAYERS_SNIPPET,
   PRESET_SNIPPET,
@@ -232,12 +231,11 @@ function kebabCase(name: string): string {
           serviceSnippet
         }}</pre>
         <p class="mb-4">
-          In the apps, <code>ConfigService.setTheme()</code> from
-          <code>&#64;eam-js/core/common</code> switches the theme and stores the
-          selection in local storage:
+          In the apps, <code>AppearanceService.setTheme()</code> switches the
+          theme and stores the selection in local storage:
         </p>
         <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
-          configSnippet
+          appearanceSnippet
         }}</pre>
       </demo-section>
 
@@ -247,8 +245,10 @@ function kebabCase(name: string): string {
           <code>html</code> element, which activates the dark color scheme of
           the current theme and Tailwind's <code>dark:</code> variant. Another
           selector can be set with the <code>darkModeSelector</code> option of
-          <code>provideTheme()</code>. <code>ConfigService</code> toggles the
-          class and keeps the choice in local storage.
+          <code>provideTheme()</code>. <code>AppearanceService</code> toggles
+          the class and keeps the choice in local storage. Its color scheme is
+          <code>light</code>, <code>dark</code> or <code>auto</code>, which
+          follows <code>prefers-color-scheme</code> of the operating system.
         </p>
       </demo-section>
 
@@ -269,11 +269,11 @@ function kebabCase(name: string): string {
   `,
 })
 export class ThemingDocs {
-  private readonly configService = inject(ConfigService);
+  private readonly appearance = inject(AppearanceService);
 
-  protected readonly themes = this.configService.themes;
-  protected readonly selectedTheme = this.configService.theme;
-  protected readonly darkModeIcon = this.configService.darkModeIcon;
+  protected readonly themes = this.appearance.themes;
+  protected readonly selectedTheme = this.appearance.theme;
+  protected readonly darkModeIcon = this.appearance.darkModeIcon;
 
   protected readonly colorTokens = [
     'background',
@@ -308,15 +308,15 @@ export class ThemingDocs {
   protected readonly presetSnippet = PRESET_SNIPPET;
   protected readonly provideSnippet = PROVIDE_SNIPPET;
   protected readonly serviceSnippet = SERVICE_SNIPPET;
-  protected readonly configSnippet = CONFIG_SNIPPET;
+  protected readonly appearanceSnippet = APPEARANCE_SNIPPET;
   protected readonly augmentationSnippet = AUGMENTATION_SNIPPET;
   protected readonly cssSnippet = CSS_SNIPPET;
 
   protected toggleDarkMode() {
-    this.configService.toggleDarkMode();
+    this.appearance.toggleDarkMode();
   }
 
   protected selectTheme(themeName: string | null | undefined) {
-    this.configService.setTheme(themeName);
+    this.appearance.setTheme(themeName);
   }
 }

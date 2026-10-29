@@ -16,8 +16,8 @@ import { Select } from '@eam-js/components/select';
 import { SelectButtonImports } from '@eam-js/components/select-button';
 import { TabImports } from '@eam-js/components/tabs';
 import { ToastService } from '@eam-js/components/toast';
-import { ConfigService } from '@eam-js/core/common';
 import {
+  AppearanceService,
   BasePreset,
   DENSITY_PRESETS,
   definePreset,
@@ -81,7 +81,7 @@ function kebabCase(name: string): string {
 })
 export class ThemeGeneratorView {
   private readonly themeService = inject(ThemeService);
-  private readonly configService = inject(ConfigService);
+  private readonly appearance = inject(AppearanceService);
   private readonly clipboard = inject(Clipboard);
   private readonly toastService = inject(ToastService);
 
@@ -98,7 +98,7 @@ export class ThemeGeneratorView {
 
   protected readonly design = signal<ThemeDesign>(
     emptyDesign(
-      this.configService.theme() ?? this.themeService.theme() ?? 'rose-red'
+      this.appearance.theme() ?? this.themeService.theme() ?? 'rose-red'
     )
   );
   protected readonly error = signal<string | undefined>(undefined);
@@ -112,7 +112,7 @@ export class ThemeGeneratorView {
     definePreset(this.baseTheme().preset, designOverride(this.design()))
   );
   protected readonly colorScheme = computed<ColorSchemeName>(() =>
-    this.configService.isDarkMode() ? 'dark' : 'light'
+    this.appearance.isDarkMode() ? 'dark' : 'light'
   );
   protected readonly typeScript = computed(() =>
     exportTypeScript(this.design(), this.baseTheme())
@@ -122,7 +122,7 @@ export class ThemeGeneratorView {
   constructor() {
     // a theme picked in the top bar becomes the new base
     effect(() => {
-      const theme = this.configService.theme();
+      const theme = this.appearance.theme();
       untracked(() => this.setBase(theme ?? null));
     });
 
@@ -140,7 +140,7 @@ export class ThemeGeneratorView {
 
     // the design is a preview only, so the selected theme returns on leave
     inject(DestroyRef).onDestroy(() => {
-      const theme = this.configService.theme();
+      const theme = this.appearance.theme();
       if (theme) {
         this.themeService.use(theme);
       }
@@ -199,7 +199,7 @@ export class ThemeGeneratorView {
 
   protected setColorScheme(scheme: ColorSchemeName | null): void {
     if (scheme && scheme !== this.colorScheme()) {
-      this.configService.toggleDarkMode();
+      this.appearance.toggleDarkMode();
     }
   }
 

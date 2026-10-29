@@ -1,9 +1,8 @@
 import { Service, effect, inject } from '@angular/core';
 import { TranslocoService } from '@eam-js/core/i18n';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
-import { ConfigService } from '../../theming';
-import { StyleManager } from '../../theming/style-manager.service';
 import { SettingsFacade, SettingsState } from './settings.facade';
+import { StyleManager } from './style-manager.service';
 
 const SETTINGS_KEY = 'settings';
 
@@ -11,7 +10,6 @@ const SETTINGS_KEY = 'settings';
 export class SettingsInitializer {
   private readonly settingsFacade = inject(SettingsFacade);
   private readonly localStorageService = inject(LocalStorageService);
-  private readonly configService = inject(ConfigService);
   private readonly styleManager = inject(StyleManager);
   private readonly transloco = inject(TranslocoService);
 
@@ -22,8 +20,6 @@ export class SettingsInitializer {
         SETTINGS_KEY
       )
     );
-
-    effect(() => this.configService.setTheme(this.settingsFacade.theme()));
 
     effect(() => this.styleManager.toggleRtl(this.settingsFacade.rtl()));
 

@@ -9,29 +9,35 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { ThemeService } from '@eam-js/styles';
+import { ThemeService } from './theme.service';
 
 export const CLASS_DARK_MODE = 'dark';
-export const STORAGE_KEY = 'appConfigState';
+/** Also read by the inline script in the `index.html` of the apps. */
+export const APPEARANCE_STORAGE_KEY = 'appearance';
 const DARK_SCHEME_QUERY = '(prefers-color-scheme: dark)';
 
 /** `auto` follows the color scheme preferred by the operating system. */
-export type ColorScheme = 'light' | 'dark' | 'auto';
+export type ColorSchemePreference = 'light' | 'dark' | 'auto';
 
-export interface AppState {
-  colorScheme?: ColorScheme;
+export interface AppearanceState {
+  colorScheme?: ColorSchemePreference;
   theme?: string;
 }
 
+/**
+ * The theme and color scheme chosen by the user. Persists them in the local
+ * storage, applies the theme through the `ThemeService` and toggles the
+ * `.dark` class on the document element.
+ */
 @Service()
-export class ConfigService {
+export class AppearanceService {
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly themeService = inject(ThemeService);
 
   readonly themes = this.themeService.themes;
-  readonly appState = signal<AppState>({});
-  readonly colorScheme = computed(() => this.appState().colorScheme ?? 'auto');
+  readonly state = signal<AppearanceState>({});
+  readonly colorScheme = computed(() => this.state().colorScheme ?? 'auto');
   private readonly prefersDark = this.watchPrefersDark();
   readonly isDarkMode = computed(() => {
     const colorScheme = this.colorScheme();
@@ -42,14 +48,14 @@ export class ConfigService {
   readonly darkModeIcon = computed(() =>
     this.isDarkMode() ? 'light_mode' : 'dark_mode'
   );
-  readonly theme = computed(() => this.appState().theme);
+  readonly theme = computed(() => this.state().theme);
 
   constructor() {
-    this.appState.set({ ...this.loadAppState() });
+    this.state.set({ ...this.loadState() });
 
     effect(() => {
-      const state = this.appState();
-      untracked(() => this.saveAppState(state));
+      const state = this.state();
+      untracked(() => this.saveState(state));
     });
 
     effect(() => {
@@ -70,8 +76,8 @@ export class ConfigService {
     this.setColorScheme(this.isDarkMode() ? 'light' : 'dark');
   }
 
-  setColorScheme(colorScheme: ColorScheme) {
-    this.appState.update(state => ({ ...state, colorScheme }));
+  setColorScheme(colorScheme: ColorSchemePreference) {
+    this.state.update(state => ({ ...state, colorScheme }));
   }
 
   setTheme(themeName: string | null | undefined) {
@@ -82,7 +88,7 @@ export class ConfigService {
       return;
     }
 
-    this.appState.update(state => ({
+    this.state.update(state => ({
       ...state,
       theme: theme.name,
     }));
@@ -135,9 +141,9 @@ export class ConfigService {
     return prefersDark.asReadonly();
   }
 
-  private loadAppState(): AppState {
+  private loadState(): AppearanceState {
     if (isPlatformBrowser(this.platformId)) {
-      const storedState = window.localStorage.getItem(STORAGE_KEY);
+      const storedState = window.localStorage.getItem(APPEARANCE_STORAGE_KEY);
       if (storedState) {
         return JSON.parse(storedState);
       }
@@ -145,9 +151,12 @@ export class ConfigService {
     return { theme: this.themeService.theme() };
   }
 
-  private saveAppState(state: AppState): void {
+  private saveState(state: AppearanceState): void {
     if (isPlatformBrowser(this.platformId)) {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      window.localStorage.setItem(
+        APPEARANCE_STORAGE_KEY,
+        JSON.stringify(state)
+      );
     }
   }
 }
