@@ -217,6 +217,7 @@ export {
   TransactionStatuses,
   TransactionStatusNames,
 } from './lib/transaction-status';
+export type { TransactionTotalsDto } from './lib/transaction-totals';
 export { TransactionsApi } from './lib/transactions-api';
 export {
   type ConfirmTransferDto,

@@ -36,4 +36,21 @@ describe('TransactionsApiService', () => {
 
     expect(await result).toBeDefined();
   });
+
+  it('should fetch the totals of the filtered transactions', async () => {
+    const response = { currency: 'EUR', debit: 150.5, credit: 4000 };
+
+    const result = firstValueFrom(
+      service.readTotals({ description: 'rent', category: ['uncategorized'] })
+    );
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `https://api.cycrilabs.com/api/business/query/accounting/transactions/totals?category=uncategorized&description=rent`,
+      })
+      .flush(response);
+
+    expect(await result).toEqual(response);
+  });
 });

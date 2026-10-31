@@ -81,9 +81,8 @@ import { TransactionsStore } from './transactions.store';
 
       <transaction-stats
         class="mb-4 block"
-        [credit]="2430.0"
-        [debit]="3000.0"
         [totalCount]="totalCount()"
+        [totals]="totals()"
       />
 
       <vx-card>
@@ -141,6 +140,7 @@ export class TransactionsOverview {
 
   protected readonly accounts = this.accountsStore.entities;
   protected readonly totalCount = this.store.totalCount;
+  protected readonly totals = this.store.totalsData;
   protected readonly pageIndex = this.store.pageIndex;
   protected readonly pageSize = this.store.pageSize;
   protected readonly transactions = this.store.entities;
