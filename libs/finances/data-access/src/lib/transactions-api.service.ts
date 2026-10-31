@@ -1,10 +1,11 @@
 import { inject, Service } from '@angular/core';
-import { CollectionDto } from '@eam-js/backend/api';
+import { CollectionDto, CollectionRequestDto } from '@eam-js/backend/api';
 import { RequestBuilder } from '@eam-js/core/http';
 import {
   TransactionDto,
   TransactionQueryParams,
   TransactionsApi,
+  TransactionTotalsDto,
 } from '@eam-js/finances/api';
 import { Observable } from 'rxjs';
 
@@ -26,6 +27,20 @@ export const TRANSACTIONS_KEYS = {
     pageSize,
     pageIndex,
   ],
+  /** Totals of the filtered transactions; independent of the page. */
+  totals: (
+    startDate: Date,
+    endDate: Date,
+    descriptionFilter: string,
+    categoryFilter: string[]
+  ) => [
+    ...TRANSACTIONS_KEYS.all(),
+    'totals',
+    startDate,
+    endDate,
+    descriptionFilter,
+    categoryFilter,
+  ],
   /** The latest transactions, regardless of their date. */
   recent: (top: number) => [...TRANSACTIONS_KEYS.all(), 'recent', top],
 };
@@ -41,6 +56,17 @@ export class TransactionsApiService {
       TransactionsApi.QUERY_TRANSACTIONS,
       {
         query: { ...collectionParams },
+      }
+    );
+  }
+
+  readTotals(
+    filterParams: Omit<TransactionQueryParams, keyof CollectionRequestDto> = {}
+  ): Observable<TransactionTotalsDto> {
+    return this.rb.get<TransactionTotalsDto>(
+      TransactionsApi.QUERY_TRANSACTION_TOTALS,
+      {
+        query: { ...filterParams },
       }
     );
   }
