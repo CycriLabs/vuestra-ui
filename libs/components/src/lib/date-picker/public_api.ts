@@ -12,3 +12,8 @@ export {
 export { DatePicker } from './date-picker';
 export { formatDate, parseDate, type DatePickerMode } from './date-format';
 export { DateRangePicker } from './date-range-picker';
+export {
+  maxDateRange,
+  minDateRange,
+  type DateRangeLimitConfig,
+} from './date-range-rules';
