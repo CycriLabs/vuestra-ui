@@ -82,9 +82,7 @@ function kebabCase(name: string): string {
             of an input. They default to semantic tokens.
           </li>
         </ul>
-        <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
-          layersSnippet
-        }}</pre>
+        <docs-code-block language="ts" [code]="layersSnippet" />
       </demo-section>
 
       <demo-section id="references" title="References">
@@ -182,9 +180,7 @@ function kebabCase(name: string): string {
         <p class="mb-2">
           Further components add their tokens through module augmentation:
         </p>
-        <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
-          augmentationSnippet
-        }}</pre>
+        <docs-code-block language="ts" [code]="augmentationSnippet" />
       </demo-section>
 
       <demo-section id="creating-themes" title="Creating a Theme">
@@ -200,15 +196,11 @@ function kebabCase(name: string): string {
               <code>DENSITY_PRESETS</code> and <code>FONT_PRESETS</code> provide
               partial presets to merge in:
             </p>
-            <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
-              presetSnippet
-            }}</pre>
+            <docs-code-block language="ts" [code]="presetSnippet" />
           </li>
           <li>
             <p class="mb-2">Register it in the app config:</p>
-            <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
-              provideSnippet
-            }}</pre>
+            <docs-code-block language="ts" [code]="provideSnippet" />
           </li>
         </ol>
         <p class="mt-4">
@@ -227,16 +219,12 @@ function kebabCase(name: string): string {
           registered theme by name or any preset directly, and merges partial
           updates into the active preset:
         </p>
-        <pre class="bg-muted mb-4 overflow-x-auto rounded-lg p-4 text-sm">{{
-          serviceSnippet
-        }}</pre>
+        <docs-code-block class="mb-4" language="ts" [code]="serviceSnippet" />
         <p class="mb-4">
           In the apps, <code>AppearanceService.setTheme()</code> switches the
           theme and stores the selection in local storage:
         </p>
-        <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
-          appearanceSnippet
-        }}</pre>
+        <docs-code-block language="ts" [code]="appearanceSnippet" />
       </demo-section>
 
       <demo-section id="dark-mode" title="Dark Mode">
@@ -261,9 +249,7 @@ function kebabCase(name: string): string {
           <code>:where()</code>, so a single class overrides them, e.g.
           <code>[--button-radius:0]</code>:
         </p>
-        <pre class="bg-muted overflow-x-auto rounded-lg p-4 text-sm">{{
-          cssSnippet
-        }}</pre>
+        <docs-code-block language="css" [code]="cssSnippet" />
       </demo-section>
     </demo-container>
   `,

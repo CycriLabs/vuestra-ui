@@ -49,7 +49,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       </demo-section>
 
       <demo-section id="integration" title="Layout Integration">
-        <pre><code>{{ example }}</code></pre>
+        <docs-code-block language="html" [code]="example" />
       </demo-section>
 
       <api-docs>

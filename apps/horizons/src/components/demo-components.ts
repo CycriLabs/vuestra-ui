@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { ApiDocs } from './api-docs';
 import { DemoContainer, DemoDescription, DemoTitle } from './demo-container';
 import { DemoControls, DemoSection } from './demo-section';
+import { DocsCodeBlock } from './docs-code-block/docs-code-block';
 
 @NgModule({
   imports: [
@@ -11,6 +12,7 @@ import { DemoControls, DemoSection } from './demo-section';
     DemoDescription,
     DemoSection,
     DemoControls,
+    DocsCodeBlock,
   ],
   exports: [
     ApiDocs,
@@ -19,6 +21,7 @@ import { DemoControls, DemoSection } from './demo-section';
     DemoDescription,
     DemoSection,
     DemoControls,
+    DocsCodeBlock,
   ],
 })
 export class DemoComponents {}

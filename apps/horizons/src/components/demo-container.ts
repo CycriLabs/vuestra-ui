@@ -35,7 +35,8 @@ export class DemoDescription {}
         line-height: 1.6;
       }
 
-      code {
+      /* inline code only, not code blocks */
+      :not(pre) > code {
         background-color: rgb(245, 245, 245);
         color: rgb(0, 0, 0);
         border-radius: 4px;

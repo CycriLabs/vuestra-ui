@@ -26,6 +26,7 @@ import {
   RADIUS_PRESETS,
   ThemeService,
 } from '@eam-js/styles';
+import { DocsCodeBlock } from '../../components/docs-code-block/docs-code-block';
 import {
   BRAND_PALETTES,
   ColorSchemeName,
@@ -66,6 +67,7 @@ function kebabCase(name: string): string {
   selector: 'theme-generator-view',
   imports: [
     Button,
+    DocsCodeBlock,
     Input,
     Label,
     NotificationBox,
