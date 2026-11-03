@@ -1,6 +1,7 @@
 import { Injector, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { form } from '@angular/forms/signals';
+import { startOfDay } from '@eam-js/components/date-picker';
 import {
   formBlockSchema,
   FormBlockModel,
@@ -64,6 +65,14 @@ describe('formBlockSchema', () => {
       followUp: new Date(2100, 0, 9),
     });
     expect(kinds(field.followUp().errors())).toEqual(['beforeStart']);
+  });
+
+  it('limits the start date and the vacation to the next year', () => {
+    const { field } = createForm({
+      vacation: { start: new Date(2000, 0, 1), end: new Date(2100, 0, 1) },
+    });
+    expect(field.startDate().min?.()).toEqual(startOfDay(new Date()));
+    expect(kinds(field.vacation().errors())).toEqual(['minDate', 'maxDate']);
   });
 
   it('rejects a vacation without an end', () => {

@@ -13,7 +13,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { FormValueControl } from '@angular/forms/signals';
+import { FormValueControl, MAX_DATE, MIN_DATE } from '@angular/forms/signals';
 import { TranslocoPipe } from '@eam-js/core/i18n';
 import { injectLocale } from '@eam-js/core/l10n';
 import { Button } from '../button';
@@ -139,8 +139,8 @@ let nextId = 0;
           [dateFilter]="dateFilter()"
           [firstDayOfWeek]="firstDayOfWeek()"
           [locale]="resolvedLocale()"
-          [max]="maxDate()"
-          [min]="minDate()"
+          [max]="limitMax()"
+          [min]="limitMin()"
           [range]="value()"
           [startAt]="startAt()"
           (rangeChange)="value.set($event)"
@@ -171,8 +171,12 @@ export class DateRangePicker
   private readonly appLocale = injectLocale();
 
   readonly value = model<DateRange | null>(null);
-  /** The earliest day; `min` would clash with the form min of the range. */
+  /**
+   * The earliest day; by default the one of `minDateRange()` in the schema of
+   * the bound field. (`min` would be typed as a range by `FormValueControl`.)
+   */
   readonly minDate = input<Date | null>(null);
+  /** The latest day; by default the one of `maxDateRange()`. */
   readonly maxDate = input<Date | null>(null);
   /** Disables the days for which it returns `false`. */
   readonly dateFilter = input<DateFilter | null>(null);
@@ -192,6 +196,13 @@ export class DateRangePicker
   readonly expanded = model(false);
 
   readonly touch = output<void>();
+
+  protected readonly limitMin = computed(
+    () => this.minDate() ?? this.fieldLimit(MIN_DATE)
+  );
+  protected readonly limitMax = computed(
+    () => this.maxDate() ?? this.fieldLimit(MAX_DATE)
+  );
 
   protected readonly popupId = `vx-date-range-picker-popup-${nextId++}`;
   protected readonly inputClass = DATE_PICKER_INPUT_CLASS;
@@ -289,6 +300,10 @@ export class DateRangePicker
     if (!this.expanded()) {
       this.touch.emit();
     }
+  }
+
+  private fieldLimit(key: typeof MIN_DATE | typeof MAX_DATE): Date | null {
+    return this.formField?.state().metadata(key)?.() ?? null;
   }
 
   private parse(text: string): Date | null | undefined {

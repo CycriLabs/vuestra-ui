@@ -5,6 +5,7 @@ import {
   maxLength,
   min,
   max,
+  minDate,
   minLength,
   pattern,
   readonly,
@@ -12,10 +13,15 @@ import {
   schema,
   validate,
   validateAsync,
-  ValidationError,
 } from '@angular/forms/signals';
 import type { DataLoader } from '@eam-js/components/collection-select';
-import { DateRange, startOfDay } from '@eam-js/components/date-picker';
+import {
+  addYears,
+  DateRange,
+  maxDateRange,
+  minDateRange,
+  startOfDay,
+} from '@eam-js/components/date-picker';
 import { delay, of } from 'rxjs';
 
 export interface Team {
@@ -237,17 +243,11 @@ export function formBlockSchema(state: {
 
     // schedule
     required(path.startDate);
-    validate(path.startDate, ({ value }) => {
-      const date = value();
-      const today = startOfDay(new Date());
-      // carries `minDate` for the generic `formErrors.minDate` message
-      const error: ValidationError & { minDate: Date } = {
-        kind: 'minDate',
-        minDate: today,
-      };
-      return date && date < today ? error : null;
-    });
+    // also disables the past days in the calendar
+    minDate(path.startDate, () => startOfDay(new Date()));
     required(path.vacation);
+    minDateRange(path.vacation, () => startOfDay(new Date()));
+    maxDateRange(path.vacation, () => addYears(startOfDay(new Date()), 1));
     validate(path.vacation, ({ value }) => {
       const range = value();
       return range && (!range.start || !range.end)

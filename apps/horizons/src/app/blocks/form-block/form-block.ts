@@ -5,11 +5,7 @@ import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
 import { Checkbox } from '@eam-js/components/checkbox';
 import { CollectionSelectComponent } from '@eam-js/components/collection-select';
-import {
-  DatePicker,
-  DateRangePicker,
-  startOfDay,
-} from '@eam-js/components/date-picker';
+import { DatePicker, DateRangePicker } from '@eam-js/components/date-picker';
 import { FileUpload } from '@eam-js/components/file-upload';
 import {
   focusFirstInvalidField,
@@ -76,7 +72,6 @@ export class FormBlock {
   protected readonly timezones = TIMEZONES;
   protected readonly plans = PLANS;
   protected readonly loadTeams = loadTeams;
-  protected readonly notInPast = (date: Date) => date >= startOfDay(new Date());
 
   protected readonly disabledState = signal(false);
   protected readonly readonlyState = signal(false);

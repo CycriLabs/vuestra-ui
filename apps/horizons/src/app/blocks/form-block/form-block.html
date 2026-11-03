@@ -196,11 +196,7 @@
 
     <vx-form-field>
       <label for="form-block-start-date" vxLabel>Start date</label>
-      <vx-date-picker
-        id="form-block-start-date"
-        [dateFilter]="notInPast"
-        [formField]="form.startDate"
-      />
+      <vx-date-picker id="form-block-start-date" [formField]="form.startDate" />
       <vx-hint>Today or later.</vx-hint>
     </vx-form-field>
 
@@ -210,7 +206,7 @@
         id="form-block-vacation"
         [formField]="form.vacation"
       />
-      <vx-hint>Date range with start and end.</vx-hint>
+      <vx-hint>Start and end, within the next year.</vx-hint>
     </vx-form-field>
 
     <form-block-field [field]="form.followUp">

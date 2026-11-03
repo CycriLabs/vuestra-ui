@@ -1,10 +1,15 @@
 import { Component, signal, WritableSignal } from '@angular/core';
+import { form, FormField, minDate } from '@angular/forms/signals';
 import {
+  addMonths,
   DatePicker,
   DatePickerCalendar,
   DatePickerMode,
   DateRange,
   DateRangePicker,
+  maxDateRange,
+  minDateRange,
+  startOfDay,
 } from '@eam-js/components/date-picker';
 import { FormFieldImports } from '@eam-js/components/form-field';
 import { DemoComponents } from '../../../../components/demo-components';
@@ -15,6 +20,7 @@ import { DemoComponents } from '../../../../components/demo-components';
     DatePickerCalendar,
     DateRangePicker,
     DemoComponents,
+    FormField,
     FormFieldImports,
   ],
   template: `
@@ -58,6 +64,32 @@ import { DemoComponents } from '../../../../components/demo-components';
             <vx-date-picker disabled id="disabled" [value]="today" />
           </vx-form-field>
         </div>
+      </demo-section>
+
+      <demo-section id="schema-limits" title="Limits from the Schema">
+        <p>
+          With <code>[formField]</code>, the limits come from the schema:
+          <code>minDate()</code> and <code>maxDate()</code> of
+          <code>&#64;angular/forms/signals</code> for a date,
+          <code>minDateRange()</code> and <code>maxDateRange()</code> of
+          <code>&#64;eam-js/components/date-picker</code> for a range. They
+          disable the days outside the limits in the calendar and report
+          <code>minDate</code> / <code>maxDate</code> errors, e.g. for typed
+          dates.
+        </p>
+        <div class="grid max-w-xl gap-4 sm:grid-cols-2">
+          <vx-form-field>
+            <label for="schema-start" vxLabel>Start</label>
+            <vx-date-picker id="schema-start" [formField]="limits.start" />
+            <vx-hint>Today or later.</vx-hint>
+          </vx-form-field>
+          <vx-form-field>
+            <label for="schema-trip" vxLabel>Trip</label>
+            <vx-date-range-picker id="schema-trip" [formField]="limits.trip" />
+            <vx-hint>Within the next 3 months.</vx-hint>
+          </vx-form-field>
+        </div>
+        <pre class="mt-4"><code>{{ limitsCode }}</code></pre>
       </demo-section>
 
       <h2 class="mt-8 text-lg font-semibold">Calendar</h2>
@@ -149,9 +181,13 @@ import { DemoComponents } from '../../../../components/demo-components';
             day
           </li>
           <li>
-            <code>minDate</code>, <code>maxDate</code>, <code>dateFilter</code>,
-            <code>startLabel</code>, <code>endLabel</code> and the inputs of
-            <code>vx-date-picker</code>
+            <code>minDate</code>, <code>maxDate</code>: Date | null - Limits of
+            the days; by default the ones of <code>minDateRange()</code> and
+            <code>maxDateRange()</code> in the schema of the bound field
+          </li>
+          <li>
+            <code>dateFilter</code>, <code>startLabel</code>,
+            <code>endLabel</code> and the inputs of <code>vx-date-picker</code>
           </li>
         </ul>
         <h3 class="font-semibold">vx-date-picker-calendar</h3>
@@ -229,6 +265,20 @@ export class DatePickerDocs {
     new Date().getMonth() + 1,
     20
   );
+
+  protected readonly limits = form(
+    signal({ start: null as Date | null, trip: null as DateRange | null }),
+    path => {
+      minDate(path.start, () => startOfDay(new Date()));
+      minDateRange(path.trip, () => startOfDay(new Date()));
+      maxDateRange(path.trip, () => addMonths(startOfDay(new Date()), 3));
+    }
+  );
+  protected readonly limitsCode = `form(model, path => {
+  minDate(path.start, () => startOfDay(new Date()));
+  minDateRange(path.trip, () => startOfDay(new Date()));
+  maxDateRange(path.trip, () => addMonths(startOfDay(new Date()), 3));
+});`;
 
   protected readonly weekdays = (date: Date) =>
     date.getDay() !== 0 && date.getDay() !== 6;
