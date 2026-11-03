@@ -2,14 +2,18 @@ import {
   booleanAttribute,
   Component,
   computed,
+  ElementRef,
   input,
   model,
+  output,
+  viewChild,
 } from '@angular/core';
 import { FormCheckboxControl } from '@angular/forms/signals';
 import { cva } from '../core';
+import { FormFieldControl } from '../form-field/form-field-control';
 
 export const switchVariants = cva(
-  'focus-visible:ring-ring focus-visible:ring-offset-background inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+  'focus-visible:ring-ring focus-visible:ring-offset-background aria-invalid:border-destructive inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
   {
     variants: {
       checked: {
@@ -57,15 +61,19 @@ export const switchThumbVariants = cva(
   selector: 'vx-switch',
   template: `
     <button
+      #switchButton
       role="switch"
       type="button"
       [attr.aria-checked]="checked()"
       [attr.aria-describedby]="ariaDescribedby()"
+      [attr.aria-invalid]="errorState() || null"
       [attr.aria-label]="ariaLabel()"
       [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-required]="required() || null"
       [attr.id]="id()"
       [class]="computedSwitchClass()"
       [disabled]="disabled()"
+      (blur)="touch.emit()"
       (click)="toggle()"
       (keydown.enter)="onEnterKey($event)"
       (keydown.space)="onSpaceKey($event)"
@@ -82,6 +90,7 @@ export const switchThumbVariants = cva(
       </label>
     }
   `,
+  providers: [{ provide: FormFieldControl, useExisting: Switch }],
   host: {
     class: 'inline-flex items-center',
     '[attr.id]': 'null',
@@ -90,9 +99,14 @@ export const switchThumbVariants = cva(
     '[attr.aria-describedby]': 'null',
   },
 })
-export class Switch implements FormCheckboxControl {
+export class Switch extends FormFieldControl implements FormCheckboxControl {
+  private readonly switchButton =
+    viewChild.required<ElementRef<HTMLButtonElement>>('switchButton');
+
   /** Whether the switch is disabled. */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Announces the switch as required; set by `[formField]`. */
+  readonly required = input(false, { transform: booleanAttribute });
   /** Label to display when checked (requires showLabels=true). */
   readonly onLabel = input<string>('');
   /** Label to display when unchecked (requires showLabels=true). */
@@ -110,6 +124,9 @@ export class Switch implements FormCheckboxControl {
 
   /** The checked state of the switch. This is a controlled input - the parent manages the state. */
   readonly checked = model(false);
+
+  /** Emits when the switch loses focus; marks the bound field as touched. */
+  readonly touch = output<void>();
 
   protected readonly computedSwitchClass = computed(() =>
     switchVariants({ checked: this.checked() })
@@ -129,6 +146,11 @@ export class Switch implements FormCheckboxControl {
       return;
     }
     this.checked.set(!this.checked());
+  }
+
+  /** Focuses the switch, e.g. for `focusFirstInvalidField`. */
+  focus(options?: FocusOptions) {
+    this.switchButton().nativeElement.focus(options);
   }
 
   /** Handles Space key press to toggle the switch. */

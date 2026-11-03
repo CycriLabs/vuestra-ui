@@ -1,12 +1,24 @@
 import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
-import { FormField, form } from '@angular/forms/signals';
-import { Label } from '@eam-js/components/form-field';
+import { FormField, FormRoot, form, required } from '@angular/forms/signals';
+import { Button } from '@eam-js/components/button';
+import {
+  focusFirstInvalidField,
+  FormFieldImports,
+} from '@eam-js/components/form-field';
 import { Switch } from '@eam-js/components/switch';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [JsonPipe, FormField, DemoComponents, Label, Switch],
+  imports: [
+    Button,
+    JsonPipe,
+    FormField,
+    FormFieldImports,
+    FormRoot,
+    DemoComponents,
+    Switch,
+  ],
   template: `
     <demo-container>
       <demo-title>Switch Component</demo-title>
@@ -53,6 +65,24 @@ import { DemoComponents } from '../../../../components/demo-components';
           <pre>{{ optionsModel() | json }}</pre>
         </form>
       </demo-section>
+
+      <demo-section id="form-field-usage" title="Form Field">
+        <p>
+          In a <code>vx-form-field</code>, the switch shows the required marker,
+          its error once it was blurred or the form was submitted, and gets the
+          focus on an invalid submit.
+        </p>
+        <form class="flex flex-col items-start gap-4" [formRoot]="consent">
+          <vx-form-field>
+            <div class="flex items-center gap-2">
+              <vx-switch id="switch-consent" [formField]="consent.given" />
+              <label for="switch-consent" vxLabel>Share usage data</label>
+            </div>
+            <vx-hint>Required to continue.</vx-hint>
+          </vx-form-field>
+          <button type="submit" vx-button>Submit</button>
+        </form>
+      </demo-section>
     </demo-container>
   `,
 })
@@ -61,6 +91,17 @@ export class SwitchDocs {
     enabled: false,
   });
   readonly options = form(this.optionsModel);
+
+  readonly consent = form(
+    signal({ given: false }),
+    path => required(path.given, { message: 'Please agree to continue.' }),
+    {
+      submission: {
+        action: async () => undefined,
+        onInvalid: focusFirstInvalidField,
+      },
+    }
+  );
 
   readonly basicToggle = signal(false);
 

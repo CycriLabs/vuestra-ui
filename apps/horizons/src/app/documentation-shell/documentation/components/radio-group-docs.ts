@@ -1,11 +1,22 @@
 import { Component, signal } from '@angular/core';
-import { form, FormField } from '@angular/forms/signals';
-import { Label } from '@eam-js/components/form-field';
+import { form, FormField, FormRoot, required } from '@angular/forms/signals';
+import { Button } from '@eam-js/components/button';
+import {
+  focusFirstInvalidField,
+  FormFieldImports,
+} from '@eam-js/components/form-field';
 import { RadioGroupImports } from '@eam-js/components/radio-group';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [FormField, DemoComponents, Label, RadioGroupImports],
+  imports: [
+    Button,
+    FormField,
+    FormFieldImports,
+    FormRoot,
+    DemoComponents,
+    RadioGroupImports,
+  ],
   template: `
     <demo-container>
       <demo-title>Radio Group Component</demo-title>
@@ -81,6 +92,31 @@ import { DemoComponents } from '../../../../components/demo-components';
         <div>Your favorite season is: {{ optionsModel().season }}</div>
       </demo-section>
 
+      <demo-section id="form-field-usage" title="Form Field">
+        <p>
+          In a <code>vx-form-field</code>, the group shows the required marker
+          and its error once focus left the group or the form was submitted. An
+          invalid submit focuses the checked or the first option. Label the
+          group with <code>ariaLabelledby</code>.
+        </p>
+        <form class="flex flex-col items-start gap-4" [formRoot]="survey">
+          <vx-form-field>
+            <span id="radio-season-label" vxLabel>Season</span>
+            <vx-radio-group
+              ariaLabelledby="radio-season-label"
+              orientation="horizontal"
+              [formField]="survey.season"
+            >
+              @for (season of seasons; track season) {
+                <vx-radio-button [value]="season">{{ season }}</vx-radio-button>
+              }
+            </vx-radio-group>
+            <vx-hint>Pick your favorite season.</vx-hint>
+          </vx-form-field>
+          <button type="submit" vx-button>Submit</button>
+        </form>
+      </demo-section>
+
       <demo-section id="accessibility" title="Accessibility">
         <p>
           The <code>vx-radio-group</code> component includes built-in
@@ -99,4 +135,15 @@ export class RadioGroupDocs {
     season: 'Winter',
   });
   readonly options = form(this.optionsModel);
+
+  readonly survey = form(
+    signal({ season: null as string | null }),
+    path => required(path.season, { message: 'Please pick a season.' }),
+    {
+      submission: {
+        action: async () => undefined,
+        onInvalid: focusFirstInvalidField,
+      },
+    }
+  );
 }
