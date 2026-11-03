@@ -211,10 +211,12 @@ export function formBlockSchema(state: {
 
     // preferences
     required(path.country);
-    // `required` treats an empty array as a value, so check the length
+    // `required` covers null (and marks the field required), but treats an
+    // empty array as a value, so check the length, too
+    required(path.languages);
     validate(path.languages, ({ value }) => {
       const count = value()?.length ?? 0;
-      if (count === 0) {
+      if (value() && count === 0) {
         return { kind: 'required' };
       }
       return count > 3

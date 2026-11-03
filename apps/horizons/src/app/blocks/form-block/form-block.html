@@ -164,10 +164,8 @@
       <vx-hint>Select button.</vx-hint>
     </vx-form-field>
 
-    <form-block-field [field]="form.contact">
-      <span class="text-sm leading-none font-medium" id="form-block-contact"
-        >Contact me by</span
-      >
+    <vx-form-field>
+      <span id="form-block-contact" vxLabel>Contact me by</span>
       <vx-radio-group
         ariaLabelledby="form-block-contact"
         orientation="horizontal"
@@ -177,7 +175,7 @@
         <vx-radio-button value="phone">Phone</vx-radio-button>
       </vx-radio-group>
       <vx-hint>Radio group; phone makes the phone number required.</vx-hint>
-    </form-block-field>
+    </vx-form-field>
 
     <vx-form-field>
       <label for="form-block-phone" vxLabel>Phone</label>
@@ -269,7 +267,7 @@
       <vx-hint>Up to 3 files of at most 1 MB each.</vx-hint>
     </form-block-field>
 
-    <form-block-field [field]="form.newsletter">
+    <vx-form-field>
       <div class="flex items-center gap-2">
         <vx-switch id="form-block-newsletter" [formField]="form.newsletter" />
         <label for="form-block-newsletter" vxLabel>
@@ -277,9 +275,9 @@
         </label>
       </div>
       <vx-hint>Switch, optional.</vx-hint>
-    </form-block-field>
+    </vx-form-field>
 
-    <form-block-field [field]="form.terms">
+    <vx-form-field>
       <div class="flex items-center gap-2">
         <vx-checkbox id="form-block-terms" [formField]="form.terms" />
         <label for="form-block-terms" vxLabel>
@@ -287,7 +285,7 @@
         </label>
       </div>
       <vx-hint>Checkbox, required.</vx-hint>
-    </form-block-field>
+    </vx-form-field>
   </fieldset>
 
   <div class="flex gap-2">
