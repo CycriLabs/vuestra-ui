@@ -90,7 +90,7 @@ describe('RadioGroup in a form field', () => {
     expect(query('[role=radiogroup]').getAttribute('aria-invalid')).toBe(
       'true'
     );
-    expect(radios()[0].classList).toContain('ring-destructive');
+    expect(radios()[0].classList).toContain('border-destructive');
     expect(query('vx-error').textContent?.trim()).toBe('Please pick one');
   });
 

@@ -89,3 +89,42 @@ describe('Checkbox in a form field', () => {
     expect(query('vx-hint')).not.toBeNull();
   });
 });
+
+describe('Checkbox indicator', () => {
+  let fixture: ComponentFixture<Checkbox>;
+  let element: HTMLElement;
+
+  const path = () => element.querySelector('svg path')?.getAttribute('d');
+
+  beforeEach(async () => {
+    fixture = TestBed.createComponent(Checkbox);
+    element = fixture.nativeElement;
+    await fixture.whenStable();
+  });
+
+  it('renders the themed control instead of the native one', () => {
+    expect(element.classList).toContain('vx-checkbox');
+    expect(element.querySelector('input')?.classList).toContain(
+      'appearance-none'
+    );
+    expect(element.querySelector('svg')).toBeNull();
+  });
+
+  it('shows the check when checked', async () => {
+    element.querySelector('input')?.click();
+    await fixture.whenStable();
+
+    expect(path()).toBe('m3.5 8.5 3 3 6-6');
+    expect(element.querySelector('svg')?.getAttribute('aria-hidden')).toBe(
+      'true'
+    );
+  });
+
+  it('shows the dash when indeterminate, even if checked', async () => {
+    fixture.componentRef.setInput('checked', true);
+    fixture.componentRef.setInput('indeterminate', true);
+    await fixture.whenStable();
+
+    expect(path()).toBe('M4 8h8');
+  });
+});

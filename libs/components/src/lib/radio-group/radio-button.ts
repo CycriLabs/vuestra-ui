@@ -27,22 +27,19 @@ export const radioGroupOptionVariants = cva(
 );
 
 export const radioGroupOptionInputVariants = cva(
-  'border-primary text-primary ring-offset-background focus-visible:ring-ring size-4 shrink-0 rounded-full border transition-all focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+  'focus-visible:border-ring focus-visible:ring-ring/50 m-0 size-4 shrink-0 appearance-none rounded-full border shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50',
   {
     variants: {
-      checked: {
-        true: 'border-primary',
-        false: 'border-input',
-      },
-      // a ring, as the native radio ignores its border color
-      invalid: {
-        true: 'ring-destructive ring-2',
-        false: '',
+      state: {
+        // the dot: a ring in the background color inside the primary fill
+        checked: 'border-primary bg-primary inset-ring-background inset-ring-3',
+        invalid:
+          'border-destructive ring-destructive/20 dark:ring-destructive/40 dark:bg-input/30 bg-transparent',
+        default: 'border-input dark:bg-input/30 bg-transparent',
       },
     },
     defaultVariants: {
-      checked: false,
-      invalid: false,
+      state: 'default',
     },
   }
 );
@@ -93,8 +90,11 @@ export class RadioButton {
 
   protected readonly computedInputClass = computed(() =>
     radioGroupOptionInputVariants({
-      checked: this.isChecked(),
-      invalid: !!this.radioGroup?.errorState(),
+      state: this.isChecked()
+        ? 'checked'
+        : this.radioGroup?.errorState()
+          ? 'invalid'
+          : 'default',
     })
   );
 

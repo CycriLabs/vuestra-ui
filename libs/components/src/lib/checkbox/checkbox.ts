@@ -14,7 +14,7 @@ import { cva, VariantProps } from '../core';
 import { FormFieldControl } from '../form-field/form-field-control';
 
 export const checkboxVariants = cva(
-  'vx-checkbox peer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive size-4 shrink-0 cursor-pointer rounded-(--checkbox-radius) border border-(--checkbox-border) shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-2',
+  'peer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 dark:bg-input/30 m-0 size-4 shrink-0 cursor-pointer appearance-none rounded-(--checkbox-radius) border border-(--checkbox-border) bg-transparent shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50',
   {
     variants: {
       variant: {
@@ -50,26 +50,20 @@ export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
       (blur)="touch.emit()"
       (change)="onCheckboxChange($event)"
     />
+    @if (indeterminate()) {
+      <svg aria-hidden="true" viewBox="0 0 16 16" [class]="indicatorClass">
+        <path d="M4 8h8" />
+      </svg>
+    } @else if (checked()) {
+      <svg aria-hidden="true" viewBox="0 0 16 16" [class]="indicatorClass">
+        <path d="m3.5 8.5 3 3 6-6" />
+      </svg>
+    }
   `,
-  styles: [
-    `
-      input[type='checkbox']:indeterminate {
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e");
-        background-size: 100% 100%;
-        background-position: center;
-        background-repeat: no-repeat;
-      }
-
-      input[type='checkbox']:checked {
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2.5 8.5 3 3 8-8'/%3e%3c/svg%3e");
-        background-size: 100% 100%;
-        background-position: center;
-        background-repeat: no-repeat;
-      }
-    `,
-  ],
   providers: [{ provide: FormFieldControl, useExisting: Checkbox }],
   host: {
+    // carries the component tokens for the input and the indicator
+    class: 'vx-checkbox relative inline-flex shrink-0 align-middle',
     '[attr.id]': 'null',
     '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',
@@ -94,6 +88,9 @@ export class Checkbox extends FormFieldControl implements FormCheckboxControl {
 
   private readonly checkboxInputRef =
     viewChild.required<ElementRef<HTMLInputElement>>('checkboxInput');
+
+  protected readonly indicatorClass =
+    'pointer-events-none absolute inset-0 size-4 fill-none stroke-(--checkbox-checked-foreground) stroke-2 [stroke-linecap:round] [stroke-linejoin:round] peer-disabled:opacity-50';
 
   protected readonly computedClass = computed(() =>
     checkboxVariants({ variant: this.variant() })
