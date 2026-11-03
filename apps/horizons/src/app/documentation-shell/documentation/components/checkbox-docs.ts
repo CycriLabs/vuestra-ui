@@ -64,6 +64,17 @@ import { DemoComponents } from '../../../../components/demo-components';
         </div>
       </demo-section>
 
+      <demo-section id="readonly-usage" title="Read-only Usage">
+        <p>
+          A read-only checkbox stays focusable and isn't dimmed, but can't be
+          changed. Signal forms set it with the <code>readonly()</code> rule.
+        </p>
+        <div class="flex items-center gap-2">
+          <vx-checkbox id="checkbox-readonly" readonly [checked]="true" />
+          <label for="checkbox-readonly" vxLabel>Airplane mode</label>
+        </div>
+      </demo-section>
+
       <demo-section id="required-usage" title="Required Usage">
         <div class="flex items-center gap-2">
           <vx-checkbox id="checkbox-required" required />

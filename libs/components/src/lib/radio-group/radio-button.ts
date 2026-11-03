@@ -12,16 +12,17 @@ import { cva } from '../core';
 import { RadioGroup } from './radio-group';
 
 export const radioGroupOptionVariants = cva(
-  'flex cursor-pointer items-center gap-2 select-none',
+  'flex items-center gap-2 select-none',
   {
     variants: {
-      disabled: {
-        true: 'cursor-not-allowed opacity-50',
-        false: '',
+      state: {
+        enabled: 'cursor-pointer',
+        disabled: 'cursor-not-allowed opacity-50',
+        readonly: 'cursor-default',
       },
     },
     defaultVariants: {
-      disabled: false,
+      state: 'enabled',
     },
   }
 );
@@ -56,6 +57,7 @@ export const radioGroupOptionInputVariants = cva(
         [disabled]="isDisabled()"
         [value]="value()"
         (change)="onOptionChange()"
+        (click)="onClick($event)"
       />
       <span class="text-sm leading-none font-medium">
         <ng-content />
@@ -84,7 +86,11 @@ export class RadioButton {
 
   protected readonly computedClass = computed(() =>
     radioGroupOptionVariants({
-      disabled: this.isDisabled(),
+      state: this.isDisabled()
+        ? 'disabled'
+        : this.radioGroup?.readonly()
+          ? 'readonly'
+          : 'enabled',
     })
   );
 
@@ -100,6 +106,13 @@ export class RadioButton {
 
   focus(options?: FocusOptions) {
     this.radioInput().nativeElement.focus(options);
+  }
+
+  /** A native radio ignores `readonly`, so cancel the selection instead. */
+  protected onClick(event: Event): void {
+    if (this.radioGroup?.readonly()) {
+      event.preventDefault();
+    }
   }
 
   onOptionChange(): void {

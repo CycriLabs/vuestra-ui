@@ -14,7 +14,7 @@ import { cva, VariantProps } from '../core';
 import { FormFieldControl } from '../form-field/form-field-control';
 
 export const checkboxVariants = cva(
-  'peer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 dark:bg-input/30 m-0 size-4 shrink-0 cursor-pointer appearance-none rounded-(--checkbox-radius) border border-(--checkbox-border) bg-transparent shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50',
+  'peer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 dark:bg-input/30 m-0 size-4 shrink-0 cursor-pointer appearance-none rounded-(--checkbox-radius) border border-(--checkbox-border) bg-transparent shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 aria-readonly:cursor-default',
   {
     variants: {
       variant: {
@@ -41,6 +41,7 @@ export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
       [attr.aria-invalid]="errorState() || null"
       [attr.aria-label]="ariaLabel()"
       [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-readonly]="readonly() || null"
       [attr.id]="id()"
       [checked]="checked()"
       [class]="computedClass()"
@@ -49,6 +50,7 @@ export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
       [required]="required()"
       (blur)="touch.emit()"
       (change)="onCheckboxChange($event)"
+      (click)="onClick($event)"
     />
     @if (indeterminate()) {
       <svg aria-hidden="true" viewBox="0 0 16 16" [class]="indicatorClass">
@@ -75,6 +77,8 @@ export class Checkbox extends FormFieldControl implements FormCheckboxControl {
   readonly variant = input<CheckboxVariants['variant']>('default');
   readonly indeterminate = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Focusable, but can't be changed; set by `[formField]`. */
+  readonly readonly = input(false, { transform: booleanAttribute });
   readonly required = input(false, { transform: booleanAttribute });
   readonly id = input<string>();
   readonly ariaLabel = input<string>();
@@ -116,6 +120,13 @@ export class Checkbox extends FormFieldControl implements FormCheckboxControl {
   /** Focuses the checkbox, e.g. for `focusFirstInvalidField`. */
   focus(options?: FocusOptions) {
     this.checkboxInputRef().nativeElement.focus(options);
+  }
+
+  /** A native checkbox ignores `readonly`, so cancel the toggle instead. */
+  protected onClick(event: Event): void {
+    if (this.readonly()) {
+      event.preventDefault();
+    }
   }
 
   onCheckboxChange(event: Event): void {

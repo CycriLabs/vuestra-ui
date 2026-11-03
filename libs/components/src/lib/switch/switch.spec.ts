@@ -1,6 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { form, FormField, FormRoot, required } from '@angular/forms/signals';
+import {
+  form,
+  FormField,
+  FormRoot,
+  readonly,
+  required,
+} from '@angular/forms/signals';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import {
   focusFirstInvalidField,
@@ -24,10 +30,14 @@ import { Switch } from './switch';
   `,
 })
 class TestHostComponent {
+  readonly readonlyState = signal(false);
   readonly model = signal({ consent: false });
   readonly form = form(
     this.model,
-    path => required(path.consent, { message: 'Please consent' }),
+    path => {
+      required(path.consent, { message: 'Please consent' });
+      readonly(path, () => this.readonlyState());
+    },
     {
       submission: {
         action: async () => undefined,
@@ -77,5 +87,21 @@ describe('Switch in a form field', () => {
     await fixture.whenStable();
 
     expect(document.activeElement).toBe(query('#consent'));
+  });
+
+  it('cannot be toggled while read-only', async () => {
+    fixture.componentInstance.readonlyState.set(true);
+    await fixture.whenStable();
+    const button = query<HTMLButtonElement>('#consent');
+
+    expect(button.getAttribute('aria-readonly')).toBe('true');
+    expect(button.disabled).toBe(false);
+
+    button.click();
+    button.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.model().consent).toBe(false);
+    expect(button.getAttribute('aria-checked')).toBe('false');
   });
 });

@@ -35,6 +35,7 @@ export const radioGroupVariants = cva('flex flex-col gap-3', {
       [attr.aria-describedby]="ariaDescribedby()"
       [attr.aria-invalid]="errorState() || null"
       [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-readonly]="readonly() || null"
       [attr.aria-required]="required() || null"
       [class]="computedClass()"
     >
@@ -57,6 +58,8 @@ export class RadioGroup<T>
   readonly ariaLabelledby = input<string>();
   readonly ariaDescribedby = input<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Focusable, but the selection can't be changed; set by `[formField]`. */
+  readonly readonly = input(false, { transform: booleanAttribute });
   /** Announces the group as required; set by `[formField]`. */
   readonly required = input(false, { transform: booleanAttribute });
 
@@ -76,7 +79,7 @@ export class RadioGroup<T>
   );
 
   selectOption(value: T | null): void {
-    if (this.disabled()) {
+    if (this.disabled() || this.readonly()) {
       return;
     }
 

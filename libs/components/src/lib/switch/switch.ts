@@ -13,7 +13,7 @@ import { cva } from '../core';
 import { FormFieldControl } from '../form-field/form-field-control';
 
 export const switchVariants = cva(
-  'focus-visible:ring-ring focus-visible:ring-offset-background aria-invalid:border-destructive inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+  'focus-visible:ring-ring focus-visible:ring-offset-background aria-invalid:border-destructive inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-readonly:cursor-default',
   {
     variants: {
       checked: {
@@ -69,6 +69,7 @@ export const switchThumbVariants = cva(
       [attr.aria-invalid]="errorState() || null"
       [attr.aria-label]="ariaLabel()"
       [attr.aria-labelledby]="ariaLabelledby()"
+      [attr.aria-readonly]="readonly() || null"
       [attr.aria-required]="required() || null"
       [attr.id]="id()"
       [class]="computedSwitchClass()"
@@ -105,6 +106,8 @@ export class Switch extends FormFieldControl implements FormCheckboxControl {
 
   /** Whether the switch is disabled. */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Focusable, but can't be toggled; set by `[formField]`. */
+  readonly readonly = input(false, { transform: booleanAttribute });
   /** Announces the switch as required; set by `[formField]`. */
   readonly required = input(false, { transform: booleanAttribute });
   /** Label to display when checked (requires showLabels=true). */
@@ -142,7 +145,7 @@ export class Switch extends FormFieldControl implements FormCheckboxControl {
    * can respond to in the controlled component pattern.
    */
   toggle(): void {
-    if (this.disabled()) {
+    if (this.disabled() || this.readonly()) {
       return;
     }
     this.checked.set(!this.checked());

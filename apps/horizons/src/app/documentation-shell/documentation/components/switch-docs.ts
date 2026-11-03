@@ -47,6 +47,22 @@ import { DemoComponents } from '../../../../components/demo-components';
         </label>
       </demo-section>
 
+      <demo-section id="readonly-usage" title="Read-only Usage">
+        <p>
+          A read-only switch stays focusable and isn't dimmed, but can't be
+          toggled. Signal forms set it with the <code>readonly()</code> rule.
+        </p>
+        <label class="flex items-center" for="switch-readonly" vxLabel>
+          <vx-switch
+            class="mr-2"
+            id="switch-readonly"
+            readonly
+            [checked]="true"
+          />
+          Airplane mode
+        </label>
+      </demo-section>
+
       <demo-section id="label-usage" title="Labels">
         <vx-switch id="switch-label" offLabel="Off" onLabel="On" showLabels />
       </demo-section>

@@ -1,6 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { form, FormField, FormRoot, required } from '@angular/forms/signals';
+import {
+  form,
+  FormField,
+  FormRoot,
+  readonly,
+  required,
+} from '@angular/forms/signals';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import {
   focusFirstInvalidField,
@@ -25,10 +31,14 @@ import { Checkbox } from './checkbox';
   `,
 })
 class TestHostComponent {
+  readonly readonlyState = signal(false);
   readonly model = signal({ terms: false });
   readonly form = form(
     this.model,
-    path => required(path.terms, { message: 'Please accept' }),
+    path => {
+      required(path.terms, { message: 'Please accept' });
+      readonly(path, () => this.readonlyState());
+    },
     {
       submission: {
         action: async () => undefined,
@@ -87,6 +97,21 @@ describe('Checkbox in a form field', () => {
 
     expect(query('#terms').hasAttribute('aria-invalid')).toBe(false);
     expect(query('vx-hint')).not.toBeNull();
+  });
+
+  it('cannot be changed while read-only', async () => {
+    fixture.componentInstance.readonlyState.set(true);
+    await fixture.whenStable();
+    const input = query<HTMLInputElement>('#terms');
+
+    expect(input.getAttribute('aria-readonly')).toBe('true');
+    expect(input.disabled).toBe(false);
+
+    input.click();
+    await fixture.whenStable();
+
+    expect(input.checked).toBe(false);
+    expect(fixture.componentInstance.model().terms).toBe(false);
   });
 });
 
