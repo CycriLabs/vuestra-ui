@@ -1,6 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { form, FormField, FormRoot, required } from '@angular/forms/signals';
+import {
+  form,
+  FormField,
+  FormRoot,
+  readonly,
+  required,
+} from '@angular/forms/signals';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import {
   focusFirstInvalidField,
@@ -26,10 +32,14 @@ import { RadioGroupImports } from './public_api';
   `,
 })
 class TestHostComponent {
+  readonly readonlyState = signal(false);
   readonly model = signal({ season: null as string | null });
   readonly form = form(
     this.model,
-    path => required(path.season, { message: 'Please pick one' }),
+    path => {
+      required(path.season, { message: 'Please pick one' });
+      readonly(path, () => this.readonlyState());
+    },
     {
       submission: {
         action: async () => undefined,
@@ -112,5 +122,23 @@ describe('RadioGroup in a form field', () => {
     group.focus();
 
     expect(document.activeElement).toBe(radios()[1]);
+  });
+
+  it('keeps the selection while read-only', async () => {
+    fixture.componentInstance.model.set({ season: 'summer' });
+    fixture.componentInstance.readonlyState.set(true);
+    await fixture.whenStable();
+
+    expect(query('[role=radiogroup]').getAttribute('aria-readonly')).toBe(
+      'true'
+    );
+    expect(radios()[1].disabled).toBe(false);
+
+    radios()[1].click();
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.model().season).toBe('summer');
+    expect(radios()[0].checked).toBe(true);
+    expect(radios()[1].checked).toBe(false);
   });
 });

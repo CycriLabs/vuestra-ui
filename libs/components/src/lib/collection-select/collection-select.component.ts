@@ -48,6 +48,7 @@ export type DataLoader<T> = (
       [multiple]="multiple()"
       [optionsTemplate]="optionDef()?.template"
       [placeholder]="placeholder()"
+      [readonly]="readonly()"
       [required]="required()"
       [size]="size()"
       [(value)]="value"
@@ -60,7 +61,7 @@ export type DataLoader<T> = (
   providers: [
     { provide: FormFieldControl, useExisting: CollectionSelectComponent },
   ],
-  host: { '[attr.id]': 'null' },
+  host: { class: 'block', '[attr.id]': 'null' },
 })
 export class CollectionSelectComponent<T>
   extends FormFieldControl
@@ -74,6 +75,8 @@ export class CollectionSelectComponent<T>
   readonly showClear = input(true, { transform: booleanAttribute });
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Shows the value, but it can't be changed; set by `[formField]`. */
+  readonly readonly = input(false, { transform: booleanAttribute });
   /** Announces the select as required; set by `[formField]`. */
   readonly required = input(false, { transform: booleanAttribute });
   readonly id = input<string>();

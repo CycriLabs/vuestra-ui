@@ -75,6 +75,21 @@ import { DemoComponents } from '../../../../components/demo-components';
         <div>Your favorite season is: {{ favoriteSeason }}</div>
       </demo-section>
 
+      <demo-section id="readonly-state" title="Read-only State">
+        <p>
+          A read-only group stays focusable and isn't dimmed, but its selection
+          can't be changed. Signal forms set <code>readonly</code> with the
+          <code>readonly()</code> rule.
+        </p>
+        <vx-radio-group readonly [value]="favoriteSeason">
+          @for (season of seasons; track season) {
+            <vx-radio-button [value]="season">
+              {{ season }}
+            </vx-radio-button>
+          }
+        </vx-radio-group>
+      </demo-section>
+
       <demo-section id="form-usage" title="Form Usage">
         <p>
           The radio group can be easily integrated with Angular forms using
