@@ -1,0 +1,312 @@
+<div class="flex flex-wrap items-center gap-6">
+  <div class="flex items-center gap-2">
+    <vx-switch id="form-block-disabled" [(checked)]="disabledState" />
+    <label for="form-block-disabled" vxLabel>Disabled</label>
+  </div>
+  <div class="flex items-center gap-2">
+    <vx-switch id="form-block-readonly" [(checked)]="readonlyState" />
+    <label for="form-block-readonly" vxLabel>Read-only</label>
+  </div>
+  <span class="vx-text-muted-sm">
+    valid: {{ form().valid() }} · pending: {{ form().pending() }} · touched: {{
+    form().touched() }} · dirty: {{ form().dirty() }}
+  </span>
+</div>
+
+<form class="flex flex-col gap-8" [formRoot]="form">
+  <fieldset class="grid gap-4 md:grid-cols-2">
+    <legend class="mb-4 text-lg font-semibold">Account</legend>
+
+    <vx-form-field>
+      <label for="form-block-name" vxLabel>Name</label>
+      <input
+        id="form-block-name"
+        placeholder="Jane Doe"
+        vxInput
+        [formField]="form.name"
+      />
+      <vx-hint>Between 2 and 50 characters.</vx-hint>
+    </vx-form-field>
+
+    <vx-form-field>
+      <label for="form-block-username" vxLabel>Username</label>
+      <input
+        autocomplete="username"
+        id="form-block-username"
+        placeholder="jane_doe"
+        vxInput
+        [formField]="form.username"
+      />
+      <vx-hint>
+        @if (form.username().pending()) { Checking availability… } @else {
+        Checked asynchronously; admin, root and vuestra are taken. }
+      </vx-hint>
+    </vx-form-field>
+
+    <vx-form-field>
+      <label for="form-block-email" vxLabel>Email</label>
+      <input
+        autocomplete="email"
+        id="form-block-email"
+        placeholder="jane@example.com"
+        type="email"
+        vxInput
+        [formField]="form.email"
+      />
+      <vx-hint>We never share your email.</vx-hint>
+    </vx-form-field>
+
+    <vx-form-field>
+      <label for="form-block-age" vxLabel>Age</label>
+      <input id="form-block-age" type="number" vxInput [formField]="form.age" />
+      <vx-hint>Between 18 and 120.</vx-hint>
+    </vx-form-field>
+
+    <vx-form-field>
+      <label for="form-block-password" vxLabel>Password</label>
+      <input
+        autocomplete="new-password"
+        id="form-block-password"
+        type="password"
+        vxInput
+        [formField]="form.password"
+      />
+      <vx-hint>At least 8 characters including a digit.</vx-hint>
+    </vx-form-field>
+
+    <vx-form-field>
+      <label for="form-block-confirm-password" vxLabel>
+        Confirm password
+      </label>
+      <input
+        autocomplete="new-password"
+        id="form-block-confirm-password"
+        type="password"
+        vxInput
+        [formField]="form.confirmPassword"
+      />
+      <vx-hint>Must match the password (cross-field rule).</vx-hint>
+    </vx-form-field>
+
+    <vx-form-field class="md:col-span-2">
+      <label for="form-block-bio" vxLabel>Bio</label>
+      <textarea
+        id="form-block-bio"
+        placeholder="Tell us about yourself"
+        vx-textarea
+        [formField]="form.bio"
+      ></textarea>
+      <vx-hint>{{ form.bio().value().length }} / 200 characters.</vx-hint>
+    </vx-form-field>
+  </fieldset>
+
+  <fieldset class="grid gap-4 md:grid-cols-2">
+    <legend class="mb-4 text-lg font-semibold">Preferences</legend>
+
+    <vx-form-field>
+      <label for="form-block-country" vxLabel>Country</label>
+      <vx-select
+        id="form-block-country"
+        placeholder="Select a country"
+        [formField]="form.country"
+        [items]="countries"
+        [searchable]="false"
+      />
+      <vx-hint>Single select with type-ahead.</vx-hint>
+    </vx-form-field>
+
+    <vx-form-field>
+      <label for="form-block-languages" vxLabel>Languages</label>
+      <vx-select
+        bindLabel="label"
+        bindValue="code"
+        id="form-block-languages"
+        placeholder="Select languages"
+        [formField]="form.languages"
+        [items]="languages"
+        [multiple]="true"
+      />
+      <vx-hint>Multiple select, up to 3.</vx-hint>
+    </vx-form-field>
+
+    <vx-form-field>
+      <label for="form-block-timezone" vxLabel>Time zone</label>
+      <vx-select
+        id="form-block-timezone"
+        placeholder="Search a time zone"
+        [formField]="form.timezone"
+        [items]="timezones"
+      />
+      <vx-hint>Searchable select with many items.</vx-hint>
+    </vx-form-field>
+
+    <vx-form-field>
+      <label for="form-block-team" vxLabel>Team</label>
+      <vx-collection-select
+        id="form-block-team"
+        placeholder="Select a team"
+        [dataLoader]="loadTeams"
+        [formField]="form.team"
+      />
+      <vx-hint>Loaded page by page, filtered while typing.</vx-hint>
+    </vx-form-field>
+
+    <vx-form-field>
+      <label for="form-block-plan" vxLabel>Plan</label>
+      <div>
+        <vx-select-button
+          aria-label="Plan"
+          id="form-block-plan"
+          [formField]="form.plan"
+          [items]="plans"
+        />
+      </div>
+      <vx-hint>Select button.</vx-hint>
+    </vx-form-field>
+
+    <form-block-field [field]="form.contact">
+      <span class="text-sm leading-none font-medium" id="form-block-contact"
+        >Contact me by</span
+      >
+      <vx-radio-group
+        ariaLabelledby="form-block-contact"
+        orientation="horizontal"
+        [formField]="form.contact"
+      >
+        <vx-radio-button value="email">Email</vx-radio-button>
+        <vx-radio-button value="phone">Phone</vx-radio-button>
+      </vx-radio-group>
+      <vx-hint>Radio group; phone makes the phone number required.</vx-hint>
+    </form-block-field>
+
+    <vx-form-field>
+      <label for="form-block-phone" vxLabel>Phone</label>
+      <input
+        autocomplete="tel"
+        id="form-block-phone"
+        placeholder="+49 30 123456"
+        type="tel"
+        vxInput
+        [formField]="form.phone"
+      />
+      <vx-hint>Required when contact by phone is selected.</vx-hint>
+    </vx-form-field>
+  </fieldset>
+
+  <fieldset class="grid gap-4 md:grid-cols-2">
+    <legend class="mb-4 text-lg font-semibold">Schedule</legend>
+
+    <vx-form-field>
+      <label for="form-block-start-date" vxLabel>Start date</label>
+      <vx-date-picker
+        id="form-block-start-date"
+        [dateFilter]="notInPast"
+        [formField]="form.startDate"
+      />
+      <vx-hint>Today or later.</vx-hint>
+    </vx-form-field>
+
+    <vx-form-field>
+      <label for="form-block-vacation" vxLabel>Vacation</label>
+      <vx-date-range-picker
+        id="form-block-vacation"
+        [formField]="form.vacation"
+      />
+      <vx-hint>Date range with start and end.</vx-hint>
+    </vx-form-field>
+
+    <form-block-field [field]="form.followUp">
+      <span class="text-sm leading-none font-medium" id="form-block-follow-up"
+        >Follow-up</span
+      >
+      <vx-interactive-datepicker
+        aria-labelledby="form-block-follow-up"
+        placeholder="Pick a follow-up date"
+        [date]="form.followUp().value()"
+        (dateChange)="setFollowUp($event)"
+      />
+      <vx-hint>Interactive date picker; not before the start date.</vx-hint>
+    </form-block-field>
+  </fieldset>
+
+  <fieldset class="grid gap-4 md:grid-cols-2">
+    <legend class="mb-4 text-lg font-semibold">Extras</legend>
+
+    <form-block-field [field]="form.skills">
+      <label for="form-block-skills" vxLabel>Skills</label>
+      @if (form.skills().value().length) {
+      <div class="flex flex-wrap gap-1">
+        @for (skill of form.skills().value(); track skill) {
+        <vx-tag
+          [removable]="interactive()"
+          [removeLabel]="'Remove ' + skill"
+          (removed)="removeSkill(skill)"
+        >
+          {{ skill }}
+        </vx-tag>
+        }
+      </div>
+      }
+      <input
+        #skillInput
+        id="form-block-skills"
+        placeholder="Type a skill and press Enter"
+        vxInput
+        [disabled]="form().disabled()"
+        [readOnly]="form().readonly()"
+        (keydown.enter)="addSkill($event, skillInput)"
+      />
+      <vx-hint>Tags; between 1 and 5.</vx-hint>
+    </form-block-field>
+
+    <form-block-field [field]="form.attachments">
+      <span class="text-sm leading-none font-medium">Attachments</span>
+      <vx-file-upload
+        [disabled]="!interactive()"
+        [multiple]="true"
+        (filesChanged)="setAttachments($event)"
+      />
+      <vx-hint>Up to 3 files of at most 1 MB each.</vx-hint>
+    </form-block-field>
+
+    <form-block-field [field]="form.newsletter">
+      <div class="flex items-center gap-2">
+        <vx-switch id="form-block-newsletter" [formField]="form.newsletter" />
+        <label for="form-block-newsletter" vxLabel>
+          Send me the newsletter
+        </label>
+      </div>
+      <vx-hint>Switch, optional.</vx-hint>
+    </form-block-field>
+
+    <form-block-field [field]="form.terms">
+      <div class="flex items-center gap-2">
+        <vx-checkbox id="form-block-terms" [formField]="form.terms" />
+        <label for="form-block-terms" vxLabel>
+          I accept the terms and conditions
+        </label>
+      </div>
+      <vx-hint>Checkbox, required.</vx-hint>
+    </form-block-field>
+  </fieldset>
+
+  <div class="flex gap-2">
+    <button type="submit" vx-button [disabled]="form().submitting()">
+      Submit
+    </button>
+    <button type="button" variant="outline" vx-button (click)="reset()">
+      Reset
+    </button>
+  </div>
+</form>
+
+@if (submitted(); as value) {
+<vx-card>
+  <vx-card-header>
+    <h3 vx-card-title>Submitted value</h3>
+  </vx-card-header>
+  <div vx-card-content>
+    <pre class="overflow-x-auto text-xs">{{ value | json }}</pre>
+  </div>
+</vx-card>
+}
