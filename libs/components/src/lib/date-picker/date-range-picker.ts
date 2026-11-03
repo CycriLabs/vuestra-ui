@@ -67,6 +67,7 @@ let nextId = 0;
         data-test="start"
         [attr.aria-invalid]="startInvalid() || errorState() || null"
         [attr.aria-label]="startLabel() || ('datePicker.start' | transloco)"
+        [attr.aria-required]="required() || null"
         [attr.id]="id() || null"
         [class]="inputClass"
         [disabled]="disabled()"
@@ -83,6 +84,7 @@ let nextId = 0;
         data-test="end"
         [attr.aria-invalid]="endInvalid() || errorState() || null"
         [attr.aria-label]="endLabel() || ('datePicker.end' | transloco)"
+        [attr.aria-required]="required() || null"
         [class]="inputClass"
         [disabled]="disabled()"
         [placeholder]="placeholder()"
@@ -180,6 +182,8 @@ export class DateRangePicker
   readonly firstDayOfWeek = input<number | null>(null);
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
+  /** Announces both fields as required; set by `[formField]`. */
+  readonly required = input(false, { transform: booleanAttribute });
   /** The id of the start field, for its label. */
   readonly id = input<string>();
   readonly startLabel = input<string>();

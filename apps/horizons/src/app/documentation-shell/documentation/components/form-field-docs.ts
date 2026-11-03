@@ -60,6 +60,14 @@ import { DemoComponents } from '../../../../components/demo-components';
           <code>focusFirstInvalidField</code> is used as
           <code>onInvalid</code> handler.
         </p>
+        <p>
+          Fields with an active <code>required()</code> rule get an asterisk
+          after the label (<code>data-required</code> on
+          <code>vx-form-field</code>); it follows conditional rules and is
+          hidden from screen readers, as <code>[formField]</code> already marks
+          the control as required. Use <code>hideRequiredMarker</code> to hide
+          it.
+        </p>
 
         <form class="flex flex-col gap-4" [formRoot]="form">
           <vx-form-field>

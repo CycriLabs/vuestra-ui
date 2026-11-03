@@ -18,6 +18,13 @@ export class FormFieldControl {
   });
 
   /**
+   * Whether the bound field is required, i.e. has an active `required()` rule.
+   */
+  public readonly fieldRequired = computed(
+    () => !!this.formField?.state().required()
+  );
+
+  /**
    * Whether the control is in an error state, i.e. it is invalid and has been
    * touched (by blurring it or submitting the form).
    */
