@@ -6,13 +6,15 @@ import {
   ElementRef,
   input,
   model,
+  output,
   viewChild,
 } from '@angular/core';
 import { FormCheckboxControl } from '@angular/forms/signals';
 import { cva, VariantProps } from '../core';
+import { FormFieldControl } from '../form-field/form-field-control';
 
 export const checkboxVariants = cva(
-  'vx-checkbox peer focus-visible:border-ring focus-visible:ring-ring/50 size-4 shrink-0 cursor-pointer rounded-(--checkbox-radius) border border-(--checkbox-border) shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50',
+  'vx-checkbox peer focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive size-4 shrink-0 cursor-pointer rounded-(--checkbox-radius) border border-(--checkbox-border) shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-2',
   {
     variants: {
       variant: {
@@ -36,6 +38,7 @@ export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
       type="checkbox"
       [attr.aria-checked]="ariaChecked()"
       [attr.aria-describedby]="ariaDescribedby()"
+      [attr.aria-invalid]="errorState() || null"
       [attr.aria-label]="ariaLabel()"
       [attr.aria-labelledby]="ariaLabelledby()"
       [attr.id]="id()"
@@ -44,6 +47,7 @@ export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
       [disabled]="disabled()"
       [indeterminate]="indeterminate()"
       [required]="required()"
+      (blur)="touch.emit()"
       (change)="onCheckboxChange($event)"
     />
   `,
@@ -64,6 +68,7 @@ export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
       }
     `,
   ],
+  providers: [{ provide: FormFieldControl, useExisting: Checkbox }],
   host: {
     '[attr.id]': 'null',
     '[attr.aria-label]': 'null',
@@ -72,7 +77,7 @@ export type CheckboxVariants = VariantProps<typeof checkboxVariants>;
     '[attr.data-disabled]': 'disabled() ? "" : null',
   },
 })
-export class Checkbox implements FormCheckboxControl {
+export class Checkbox extends FormFieldControl implements FormCheckboxControl {
   readonly variant = input<CheckboxVariants['variant']>('default');
   readonly indeterminate = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -83,6 +88,9 @@ export class Checkbox implements FormCheckboxControl {
   readonly ariaDescribedby = input<string>();
 
   readonly checked = model<boolean>(false);
+
+  /** Emits when the checkbox loses focus; marks the bound field as touched. */
+  readonly touch = output<void>();
 
   private readonly checkboxInputRef =
     viewChild.required<ElementRef<HTMLInputElement>>('checkboxInput');
@@ -99,12 +107,18 @@ export class Checkbox implements FormCheckboxControl {
   });
 
   constructor() {
+    super();
     effect(() => {
       const inputElement = this.checkboxInputRef()?.nativeElement;
       if (inputElement) {
         inputElement.indeterminate = this.indeterminate();
       }
     });
+  }
+
+  /** Focuses the checkbox, e.g. for `focusFirstInvalidField`. */
+  focus(options?: FocusOptions) {
+    this.checkboxInputRef().nativeElement.focus(options);
   }
 
   onCheckboxChange(event: Event): void {

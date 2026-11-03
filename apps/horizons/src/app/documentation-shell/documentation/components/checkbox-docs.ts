@@ -1,12 +1,24 @@
 import { JsonPipe } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
-import { FormField, form } from '@angular/forms/signals';
+import { FormField, FormRoot, form, required } from '@angular/forms/signals';
 import { Checkbox } from '@eam-js/components/checkbox';
-import { Label } from '@eam-js/components/form-field';
+import { Button } from '@eam-js/components/button';
+import {
+  focusFirstInvalidField,
+  FormFieldImports,
+} from '@eam-js/components/form-field';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [JsonPipe, FormField, DemoComponents, Checkbox, Label],
+  imports: [
+    Button,
+    JsonPipe,
+    FormField,
+    FormFieldImports,
+    FormRoot,
+    DemoComponents,
+    Checkbox,
+  ],
   template: `
     <demo-container>
       <demo-title>Checkbox Component</demo-title>
@@ -70,6 +82,24 @@ import { DemoComponents } from '../../../../components/demo-components';
         </form>
       </demo-section>
 
+      <demo-section id="form-field-usage" title="Form Field">
+        <p>
+          In a <code>vx-form-field</code>, the checkbox shows the required
+          marker, its error once it was blurred or the form was submitted, and
+          gets the focus on an invalid submit.
+        </p>
+        <form class="flex flex-col items-start gap-4" [formRoot]="terms">
+          <vx-form-field>
+            <div class="flex items-center gap-2">
+              <vx-checkbox id="checkbox-terms" [formField]="terms.accepted" />
+              <label for="checkbox-terms" vxLabel>Accept the terms</label>
+            </div>
+            <vx-hint>Required to continue.</vx-hint>
+          </vx-form-field>
+          <button type="submit" vx-button>Submit</button>
+        </form>
+      </demo-section>
+
       <demo-section id="custom-aria" title="Custom ARIA Attributes">
         <div class="flex items-center gap-2">
           <vx-checkbox
@@ -91,6 +121,17 @@ export class CheckboxDocs {
     enabled: false,
   });
   readonly options = form(this.optionsModel);
+
+  readonly terms = form(
+    signal({ accepted: false }),
+    path => required(path.accepted, { message: 'Please accept the terms.' }),
+    {
+      submission: {
+        action: async () => undefined,
+        onInvalid: focusFirstInvalidField,
+      },
+    }
+  );
 
   readonly basicToggle = signal(false);
 

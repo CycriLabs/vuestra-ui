@@ -1,9 +1,11 @@
 import {
   Component,
   computed,
+  ElementRef,
   inject,
   input,
   signal,
+  viewChild,
   ViewEncapsulation,
 } from '@angular/core';
 import { cva } from '../core';
@@ -32,9 +34,15 @@ export const radioGroupOptionInputVariants = cva(
         true: 'border-primary',
         false: 'border-input',
       },
+      // a ring, as the native radio ignores its border color
+      invalid: {
+        true: 'ring-destructive ring-2',
+        false: '',
+      },
     },
     defaultVariants: {
       checked: false,
+      invalid: false,
     },
   }
 );
@@ -44,6 +52,7 @@ export const radioGroupOptionInputVariants = cva(
   template: `
     <label [class]="computedClass()">
       <input
+        #radioInput
         type="radio"
         [checked]="isChecked()"
         [class]="computedInputClass()"
@@ -64,11 +73,13 @@ export class RadioButton {
   readonly checked = signal(false);
 
   private readonly radioGroup = inject(RadioGroup, { optional: true });
+  private readonly radioInput =
+    viewChild.required<ElementRef<HTMLInputElement>>('radioInput');
 
-  protected readonly isChecked = computed(() =>
+  readonly isChecked = computed(() =>
     this.radioGroup ? this.radioGroup.value() === this.value() : this.checked()
   );
-  protected readonly isDisabled = computed(() =>
+  readonly isDisabled = computed(() =>
     this.radioGroup
       ? this.radioGroup.disabled() || this.disabled()
       : this.disabled()
@@ -81,8 +92,15 @@ export class RadioButton {
   );
 
   protected readonly computedInputClass = computed(() =>
-    radioGroupOptionInputVariants({ checked: this.isChecked() })
+    radioGroupOptionInputVariants({
+      checked: this.isChecked(),
+      invalid: !!this.radioGroup?.errorState(),
+    })
   );
+
+  focus(options?: FocusOptions) {
+    this.radioInput().nativeElement.focus(options);
+  }
 
   onOptionChange(): void {
     if (this.radioGroup && !this.isDisabled()) {
