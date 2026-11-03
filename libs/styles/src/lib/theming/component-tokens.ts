@@ -37,6 +37,8 @@ export interface CheckboxTokens {
   border: TokenValue;
   checkedBackground: TokenValue;
   checkedBorder: TokenValue;
+  /** The check and the dash of the indeterminate state. */
+  checkedForeground: TokenValue;
 }
 
 export interface DialogTokens {
@@ -102,6 +104,7 @@ export const COMPONENT_TOKENS = {
     border: '{input}',
     checkedBackground: '{primary}',
     checkedBorder: '{primary}',
+    checkedForeground: '{primaryForeground}',
   },
   dialog: {
     radius: '{radius.xl}',
