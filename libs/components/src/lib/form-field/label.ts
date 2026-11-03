@@ -9,15 +9,19 @@ import { Directive, ElementRef, inject } from '@angular/core';
  *
  * Inside a form field with a required control, an asterisk is appended. It is
  * hidden from screen readers; the control itself is announced as required.
- * The label then becomes `inline-flex`, which drops the trailing whitespace of
- * label text that is wrapped in the template, so the asterisk sits right after
- * the text; `align-text-top` keeps the field height of an inline label.
+ * The asterisk is positioned absolutely at its static position, i.e. right
+ * after the last word, also when the text wraps. Being out of flow, it lets
+ * the trailing whitespace of label text wrapped in the template collapse at
+ * the line end instead of leaving a gap. The label is its containing block,
+ * so the asterisk moves with it in scroll containers, and `inline-block`, so
+ * the asterisk aligns with the label's own lines instead of the parent's
+ * taller ones; `align-text-top` keeps the field height of an inline label.
  */
 @Directive({
   selector: '[vx-label],[vxLabel]',
   host: {
     class:
-      'group-data-invalid/form-field:text-destructive group-data-required/form-field:after:text-destructive text-sm leading-none font-medium select-none group-data-required/form-field:inline-flex group-data-required/form-field:align-text-top group-data-required/form-field:after:ms-0.5 group-data-required/form-field:after:content-["*"_/_""]',
+      'group-data-invalid/form-field:text-destructive group-data-required/form-field:after:text-destructive text-sm leading-none font-medium select-none group-data-required/form-field:relative group-data-required/form-field:inline-block group-data-required/form-field:align-text-top group-data-required/form-field:after:absolute group-data-required/form-field:after:ms-0.5 group-data-required/form-field:after:content-["*"_/_""]',
     '(click)': 'onClick($event)',
   },
 })
