@@ -142,8 +142,8 @@ import { DemoComponents } from '../../../../components/demo-components';
           </li>
           <li><code>size</code>: 'sm' | 'default' | 'lg'</li>
           <li>
-            <code>disabled</code>, <code>readonly</code>: boolean - Also set by
-            signal forms
+            <code>disabled</code>, <code>readonly</code>, <code>required</code>:
+            boolean - Also set by signal forms
           </li>
           <li>
             <code>touch</code>: output - Focus left the group; marks the form

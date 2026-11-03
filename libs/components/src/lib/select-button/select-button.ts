@@ -143,6 +143,7 @@ export class SelectButtonOption {
     role: 'radiogroup',
     '[attr.aria-disabled]': 'disabled() || null',
     '[attr.aria-readonly]': 'readonly() || null',
+    '[attr.aria-required]': 'required() || null',
     '[attr.aria-invalid]': 'errorState() || null',
     '[class]': 'computedClass()',
     '(keydown)': 'onKeydown($event)',
@@ -168,6 +169,8 @@ export class SelectButton<T>
   readonly size = input<ControlSize>('default');
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
+  /** Announces the group as required; set by `[formField]`. */
+  readonly required = input(false, { transform: booleanAttribute });
 
   readonly value = model<T | null>(null);
 

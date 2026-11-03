@@ -114,6 +114,8 @@ export class DatePicker
   readonly firstDayOfWeek = input<number | null>(null);
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
+  /** Announces the field as required; set by `[formField]`. */
+  readonly required = input(false, { transform: booleanAttribute });
   readonly id = input<string>();
   readonly ariaLabel = input<string>();
   readonly size = input<DatePickerFieldVariants['size']>('default');

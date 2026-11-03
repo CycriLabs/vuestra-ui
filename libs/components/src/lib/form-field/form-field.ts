@@ -1,10 +1,12 @@
 import {
   AfterContentChecked,
   AfterContentInit,
+  booleanAttribute,
   Component,
   computed,
   contentChild,
   contentChildren,
+  input,
 } from '@angular/core';
 import { TranslocoPipe } from '@eam-js/core/i18n';
 import { cva } from '../core';
@@ -49,11 +51,23 @@ export function getMatFormFieldMissingControlError(): Error {
   host: {
     '[class]': 'computedClass()',
     '[attr.data-invalid]': 'control()?.errorState() || null',
+    '[attr.data-required]': 'showRequiredMarker() || null',
   },
 })
 export class UIFormField implements AfterContentInit, AfterContentChecked {
   public readonly control = contentChild(FormFieldControl);
   public readonly errorChildren = contentChildren(VxError);
+
+  /** Hides the required marker (`*`) of the label. */
+  readonly hideRequiredMarker = input(false, { transform: booleanAttribute });
+
+  /**
+   * Whether the label shows the required marker: the bound field has an
+   * active `required()` rule.
+   */
+  protected readonly showRequiredMarker = computed(
+    () => !this.hideRequiredMarker() && !!this.control()?.fieldRequired()
+  );
 
   /**
    * The first validation error of the control. Shown with its own `message`,

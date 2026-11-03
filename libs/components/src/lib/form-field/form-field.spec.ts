@@ -35,6 +35,16 @@ import { FormFieldImports } from './public_api';
         <input id="code" vxInput [formField]="form.code" />
       </vx-form-field>
 
+      <vx-form-field id="note-field">
+        <label for="note" vxLabel>Note</label>
+        <input id="note" vxInput [formField]="form.note" />
+      </vx-form-field>
+
+      <vx-form-field hideRequiredMarker id="tag-field">
+        <label for="tag" vxLabel>Tag</label>
+        <input id="tag" vxInput [formField]="form.tag" />
+      </vx-form-field>
+
       <button type="submit">Submit</button>
     </form>
   `,
@@ -42,7 +52,14 @@ import { FormFieldImports } from './public_api';
 class TestHostComponent {
   readonly types = ['A', 'B'];
   // Declared in reverse DOM order to verify focus follows the DOM.
-  readonly model = signal({ title: '', type: null as string | null, code: '' });
+  readonly model = signal({
+    title: '',
+    type: null as string | null,
+    code: '',
+    note: '',
+    tag: 'tag',
+  });
+  readonly noteRequired = signal(false);
   readonly submitted = signal(false);
   readonly form = form(
     this.model,
@@ -51,6 +68,8 @@ class TestHostComponent {
       required(schemaPath.type);
       required(schemaPath.code, { message: 'Code is missing' });
       minLength(schemaPath.code, 3);
+      required(schemaPath.note, { when: () => this.noteRequired() });
+      required(schemaPath.tag);
     },
     {
       submission: {
@@ -170,5 +189,28 @@ describe('UIFormField with signal forms', () => {
     expect(query('#code-field vx-error').textContent?.trim()).toBe(
       'At least 3 characters'
     );
+  });
+
+  it('marks form fields with a required control', () => {
+    expect(query('#title-field').hasAttribute('data-required')).toBe(true);
+    expect(query('#type-field').hasAttribute('data-required')).toBe(true);
+    expect(query('#note-field').hasAttribute('data-required')).toBe(false);
+  });
+
+  it('updates the required marker with conditional rules', async () => {
+    fixture.componentInstance.noteRequired.set(true);
+    await fixture.whenStable();
+
+    expect(query('#note-field').hasAttribute('data-required')).toBe(true);
+    expect(query('#note').hasAttribute('required')).toBe(true);
+  });
+
+  it('hides the required marker on request', () => {
+    expect(query('#tag-field').hasAttribute('data-required')).toBe(false);
+    expect(query('#tag').hasAttribute('required')).toBe(true);
+  });
+
+  it('announces a required select', () => {
+    expect(query('[ngCombobox]').getAttribute('aria-required')).toBe('true');
   });
 });

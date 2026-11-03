@@ -48,6 +48,7 @@ export type DataLoader<T> = (
       [multiple]="multiple()"
       [optionsTemplate]="optionDef()?.template"
       [placeholder]="placeholder()"
+      [required]="required()"
       [size]="size()"
       [(value)]="value"
       (scrollToEnd)="onScrollToEnd($event)"
@@ -73,6 +74,8 @@ export class CollectionSelectComponent<T>
   readonly showClear = input(true, { transform: booleanAttribute });
   readonly multiple = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Announces the select as required; set by `[formField]`. */
+  readonly required = input(false, { transform: booleanAttribute });
   readonly id = input<string>();
   readonly size = input<SelectVariants['size']>('default');
 

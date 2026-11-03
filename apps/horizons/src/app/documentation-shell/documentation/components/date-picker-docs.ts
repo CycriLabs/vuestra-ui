@@ -138,7 +138,8 @@ import { DemoComponents } from '../../../../components/demo-components';
           </li>
           <li>
             <code>id</code>, <code>ariaLabel</code>, <code>disabled</code>,
-            <code>readonly</code>, <code>size</code>, <code>expanded</code>
+            <code>readonly</code>, <code>required</code>, <code>size</code>,
+            <code>expanded</code>
           </li>
         </ul>
         <h3 class="font-semibold">vx-date-range-picker</h3>

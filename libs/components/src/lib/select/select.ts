@@ -101,6 +101,8 @@ export class Select<T>
   readonly filterLocally = input(true, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
+  /** Announces the select as required; set by `[formField]`. */
+  readonly required = input(false, { transform: booleanAttribute });
   /**
    * Shows the error state regardless of the bound field. Used by wrapping
    * controls (e.g. `vx-collection-select`) that own the `[formField]`.
