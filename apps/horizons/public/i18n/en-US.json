@@ -122,5 +122,10 @@
     "select": "to select",
     "navigate": "to navigate",
     "close": "to close"
+  },
+  "table": {
+    "empty": "No data",
+    "loading": "Loading…",
+    "expand": "Show details"
   }
 }

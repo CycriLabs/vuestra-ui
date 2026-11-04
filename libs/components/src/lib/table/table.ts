@@ -13,7 +13,7 @@ import { CellAlign } from './column';
  *
  * The directives below do not add behaviour, they only attach the vx look to
  * the elements the CDK already knows. Consumers write plain CDK markup and
- * import {@link VX_TABLE}:
+ * import {@link TableImports}:
  *
  * ```html
  * <table cdk-table [dataSource]="rows()">
@@ -93,7 +93,7 @@ export class FooterCell {}
  * Everything needed to build a table by hand: the CDK table directives plus the
  * vx styling directives.
  */
-export const VX_TABLE = [
+export const TableImports = [
   CdkTableModule,
   Table,
   HeaderRow,

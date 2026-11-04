@@ -202,6 +202,18 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
+        path: 'table',
+        loadComponent: () =>
+          import('./documentation/components/table-docs').then(
+            m => m.TableDocs
+          ),
+        title: 'Table',
+        data: {
+          description:
+            'Data table with sorting, paging, selection and expandable rows, or a styled CDK table.',
+        },
+      },
+      {
         path: 'tag',
         loadComponent: () =>
           import('./documentation/components/tag-docs').then(m => m.TagDocs),
