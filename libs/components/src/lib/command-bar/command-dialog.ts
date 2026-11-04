@@ -221,9 +221,23 @@ export class CommandDialog {
       ),
   });
 
+  /**
+   * The last results stay while the next search runs (the resource drops its
+   * value when the query changes), so the list doesn't empty and jump while
+   * typing.
+   */
+  private readonly items = linkedSignal({
+    source: () => ({
+      status: this.results.status(),
+      items: this.results.hasValue() ? this.results.value() : undefined,
+    }),
+    computation: ({ status, items }, previous?: { value: CommandItem[] }) =>
+      items ?? (status === 'loading' ? (previous?.value ?? []) : []),
+  });
+
   /** The results in the order they are shown, i.e. grouped. */
   protected readonly groups = computed<CommandGroup[]>(() => {
-    const items = this.results.hasValue() ? this.results.value() : [];
+    const items = this.items();
     const groups = new Map<string, CommandItem[]>();
     for (const item of items) {
       const label = item.group ?? '';

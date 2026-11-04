@@ -203,6 +203,30 @@ describe('CommandBar', () => {
     await vi.waitFor(() => expect(input()).toBeNull());
   });
 
+  it('keeps the results while the next search runs', async () => {
+    const { input, options, open, type } = await setup();
+    await open();
+    await type('p');
+    const titles = () =>
+      options().map(option =>
+        option.querySelector('vx-command-highlight')?.textContent?.trim()
+      );
+    expect(titles()).toEqual(['Persons', 'Projects']);
+
+    let resolve: (results: CommandItem[]) => void = () => undefined;
+    search.mockReturnValueOnce(new Promise(done => (resolve = done)));
+    const field = input() as HTMLInputElement;
+    field.value = 'pr';
+    field.dispatchEvent(new Event('input'));
+    await vi.waitFor(() =>
+      expect(search).toHaveBeenLastCalledWith({ query: 'pr' })
+    );
+    expect(titles()).toEqual(['Persons', 'Projects']);
+
+    resolve([items[1]]);
+    await vi.waitFor(() => expect(titles()).toEqual(['Projects']));
+  });
+
   it('reports failed searches and empty results', async () => {
     const { open, type } = await setup();
     await open();
