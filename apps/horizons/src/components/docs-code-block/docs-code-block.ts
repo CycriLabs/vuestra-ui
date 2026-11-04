@@ -2,14 +2,19 @@ import { Clipboard } from '@angular/cdk/clipboard';
 import {
   Component,
   computed,
+  DestroyRef,
   inject,
   injectAsync,
   input,
   resource,
+  signal,
 } from '@angular/core';
 import { Button } from '@eam-js/components/button';
-import { ToastService } from '@eam-js/components/toast';
+import { Icon } from '@eam-js/components/icon';
 import type { DocsCodeLanguage, DocsCodeTheme } from './docs-code-block.types';
+
+/** How long the copy button shows "Copied". */
+const COPIED_DURATION = 2000;
 
 const LANGUAGE_LABELS: Record<DocsCodeLanguage, string> = {
   ts: 'TypeScript',
@@ -32,7 +37,7 @@ const LANGUAGE_LABELS: Record<DocsCodeLanguage, string> = {
  */
 @Component({
   selector: 'docs-code-block',
-  imports: [Button],
+  imports: [Button, Icon],
   template: `
     <div class="flex items-center justify-between gap-2 border-b px-4 py-1.5">
       <span class="vx-text-muted-xs font-medium" data-test="label">
@@ -44,10 +49,19 @@ const LANGUAGE_LABELS: Record<DocsCodeLanguage, string> = {
         variant="outline"
         vxButton
         [attr.aria-label]="'Copy ' + resolvedLabel() + ' code'"
+        [class.text-success]="copied()"
         (click)="copy()"
       >
-        Copy
+        @if (copied()) {
+          <vx-icon size="s">check</vx-icon>
+          Copied
+        } @else {
+          Copy
+        }
       </button>
+      <span aria-live="polite" class="sr-only">
+        {{ copied() ? 'Copied to the clipboard' : '' }}
+      </span>
     </div>
     <div class="overflow-x-auto p-4">
       @if (highlighted.hasValue()) {
@@ -64,7 +78,7 @@ const LANGUAGE_LABELS: Record<DocsCodeLanguage, string> = {
 })
 export class DocsCodeBlock {
   private readonly clipboard = inject(Clipboard);
-  private readonly toastService = inject(ToastService);
+  private copiedTimeout?: ReturnType<typeof setTimeout>;
   // loads the service, and with it Shiki, in a lazy chunk on first use
   private readonly highlighter = injectAsync(() =>
     import('../../services/code-highlight.service').then(
@@ -77,6 +91,8 @@ export class DocsCodeBlock {
   readonly theme = input<DocsCodeTheme>();
   /** Shown instead of the language, e.g. a file name. */
   readonly label = input<string>();
+
+  protected readonly copied = signal(false);
 
   protected readonly resolvedLabel = computed(
     () => this.label() ?? LANGUAGE_LABELS[this.language()]
@@ -91,9 +107,20 @@ export class DocsCodeBlock {
     loader: async ({ params }) => (await this.highlighter()).highlight(params),
   });
 
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.copiedTimeout));
+  }
+
+  /** Copies the code and shows "Copied" for a moment. */
   protected copy(): void {
-    if (this.clipboard.copy(this.code())) {
-      this.toastService.success({ message: 'Copied to the clipboard.' });
+    if (!this.clipboard.copy(this.code())) {
+      return;
     }
+    this.copied.set(true);
+    clearTimeout(this.copiedTimeout);
+    this.copiedTimeout = setTimeout(
+      () => this.copied.set(false),
+      COPIED_DURATION
+    );
   }
 }

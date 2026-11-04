@@ -1,6 +1,5 @@
 import { Clipboard } from '@angular/cdk/clipboard';
 import { TestBed } from '@angular/core/testing';
-import { ToastService } from '@eam-js/components/toast';
 import { CodeHighlightService } from '../../services/code-highlight.service';
 import { DocsCodeBlock } from './docs-code-block';
 
@@ -8,7 +7,6 @@ describe('DocsCodeBlock', () => {
   let resolve: (html: string) => void;
   let reject: (error: Error) => void;
   const copy = vi.fn(() => true);
-  const success = vi.fn();
 
   beforeEach(() => {
     // created up front: `highlight()` is only called once the lazily
@@ -26,7 +24,6 @@ describe('DocsCodeBlock', () => {
           useValue: { highlight: () => highlighted },
         },
         { provide: Clipboard, useValue: { copy } },
-        { provide: ToastService, useValue: { success } },
       ],
     });
   });
@@ -73,17 +70,28 @@ describe('DocsCodeBlock', () => {
     expect(label()).toBe('app.config.ts');
   });
 
-  it('copies the code to the clipboard', () => {
-    const { element } = create();
+  it('copies the code and shows "Copied" for a moment', () => {
+    vi.useFakeTimers();
+    const { fixture, element } = create();
     const button =
       element.querySelector<HTMLButtonElement>('[data-test="copy"]');
+    const liveRegion = element.querySelector('[aria-live]');
 
     expect(button?.getAttribute('aria-label')).toBe('Copy TypeScript code');
     button?.click();
+    fixture.detectChanges();
 
     expect(copy).toHaveBeenCalledWith('const a = 1;');
-    expect(success).toHaveBeenCalledWith({
-      message: 'Copied to the clipboard.',
-    });
+    expect(button?.textContent).toContain('Copied');
+    expect(button?.classList).toContain('text-success');
+    expect(liveRegion?.textContent?.trim()).toBe('Copied to the clipboard');
+
+    vi.advanceTimersByTime(2000);
+    fixture.detectChanges();
+
+    expect(button?.textContent?.trim()).toBe('Copy');
+    expect(button?.classList).not.toContain('text-success');
+    expect(liveRegion?.textContent?.trim()).toBe('');
+    vi.useRealTimers();
   });
 });
