@@ -56,6 +56,8 @@ let nextId = 0;
     }
   `,
   host: {
+    // carries the component tokens, so they can be overridden on the provider
+    class: 'vx-sidebar',
     '[attr.data-state]': 'expanded() ? "expanded" : "collapsed"',
     '[attr.data-mobile]': 'isMobile()',
   },
@@ -117,8 +119,10 @@ export class SidebarProvider {
  * collapsed. As off-canvas panel it traps focus, closes on Escape and on a
  * backdrop click, and returns focus to where it came from when closed.
  *
- * Styling hooks: `--sidebar-background`, `--sidebar-foreground`,
- * `--sidebar-border` and `--sidebar-shadow`.
+ * Styled by the `sidebar` component tokens: `--sidebar-width`,
+ * `--sidebar-background`, `--sidebar-foreground`, `--sidebar-border`,
+ * `--sidebar-shadow`, `--sidebar-mobile-shadow` and `--sidebar-backdrop`;
+ * override them in the theme or on the provider.
  */
 @Component({
   selector: 'vx-sidebar',
@@ -150,7 +154,7 @@ export class SidebarProvider {
       z-index: 1;
       order: -1;
       flex-shrink: 0;
-      width: var(--sidebar-width, 16rem);
+      width: var(--sidebar-width);
       transition: width var(--sidebar-transition-duration) ease-in-out;
     }
 
@@ -169,12 +173,12 @@ export class SidebarProvider {
       bottom: 0;
       left: 0;
       z-index: 2;
-      width: var(--sidebar-width, 16rem);
+      width: var(--sidebar-width);
       overflow-y: auto;
-      color: var(--sidebar-foreground, var(--foreground));
-      background: var(--sidebar-background, var(--background));
-      border-right: 1px solid var(--sidebar-border, var(--border));
-      box-shadow: var(--sidebar-shadow, none);
+      color: var(--sidebar-foreground);
+      background: var(--sidebar-background);
+      border-right: 1px solid var(--sidebar-border);
+      box-shadow: var(--sidebar-shadow);
       /* show at once, so focus can move into the panel when it opens */
       transition: transform var(--sidebar-transition-duration) ease-in-out;
     }
@@ -183,7 +187,7 @@ export class SidebarProvider {
       left: auto;
       right: 0;
       border-right: none;
-      border-left: 1px solid var(--sidebar-border, var(--border));
+      border-left: 1px solid var(--sidebar-border);
     }
 
     :host(.vx-sidebar-collapsed) .vx-sidebar-panel {
@@ -207,18 +211,14 @@ export class SidebarProvider {
     }
 
     :host(.vx-sidebar-mobile) .vx-sidebar-panel {
-      box-shadow: var(
-        --sidebar-shadow,
-        0 8px 10px -5px rgb(0 0 0 / 0.2),
-        0 16px 24px 2px rgb(0 0 0 / 0.14)
-      );
+      box-shadow: var(--sidebar-mobile-shadow);
     }
 
     .vx-sidebar-backdrop {
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: rgb(0 0 0 / 0.4);
+      background: var(--sidebar-backdrop);
       opacity: 0;
       visibility: hidden;
       transition:

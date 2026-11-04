@@ -13,12 +13,12 @@ import { cva } from '../core';
 import { FormFieldControl } from '../form-field/form-field-control';
 
 export const switchVariants = cva(
-  'focus-visible:ring-ring focus-visible:ring-offset-background aria-invalid:border-destructive inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-readonly:cursor-default',
+  'focus-visible:ring-ring focus-visible:ring-offset-background aria-invalid:border-destructive inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-(--switch-radius) border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 aria-readonly:cursor-default',
   {
     variants: {
       checked: {
-        true: 'bg-primary',
-        false: 'bg-input',
+        true: 'bg-(--switch-checked-background)',
+        false: 'bg-(--switch-background)',
       },
     },
     defaultVariants: {
@@ -28,7 +28,7 @@ export const switchVariants = cva(
 );
 
 export const switchThumbVariants = cva(
-  'bg-background pointer-events-none block h-5 w-5 rounded-full shadow-lg ring-0 transition-transform',
+  'pointer-events-none block h-5 w-5 rounded-(--switch-radius) bg-(--switch-thumb-background) shadow-(--switch-thumb-shadow) ring-0 transition-transform',
   {
     variants: {
       checked: {
@@ -93,7 +93,7 @@ export const switchThumbVariants = cva(
   `,
   providers: [{ provide: FormFieldControl, useExisting: Switch }],
   host: {
-    class: 'inline-flex items-center',
+    class: 'vx-switch inline-flex items-center',
     '[attr.id]': 'null',
     '[attr.aria-label]': 'null',
     '[attr.aria-labelledby]': 'null',

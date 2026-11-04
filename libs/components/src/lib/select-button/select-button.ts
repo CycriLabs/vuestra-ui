@@ -23,7 +23,7 @@ import {
 } from '../select/select-utils';
 
 export const selectButtonVariants = cva(
-  'bg-muted aria-invalid:ring-destructive/40 inline-flex max-w-full items-stretch gap-0.5 rounded-md p-0.5 aria-invalid:ring-2',
+  'vx-select-button aria-invalid:ring-destructive/40 inline-flex max-w-full items-stretch gap-0.5 rounded-(--select-button-radius) bg-(--select-button-background) p-(--select-button-padding) aria-invalid:ring-2',
   {
     variants: {
       size: {
@@ -39,7 +39,7 @@ export const selectButtonVariants = cva(
 );
 
 export const selectButtonOptionVariants = cva(
-  'text-muted-foreground hover:text-foreground aria-checked:bg-background aria-checked:text-foreground focus-visible:ring-ring/50 aria-disabled:hover:text-muted-foreground inline-flex cursor-pointer items-center justify-center gap-1.5 rounded font-medium whitespace-nowrap transition-[color,background-color,box-shadow] outline-none select-none focus-visible:ring-[3px] aria-checked:shadow-sm aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+  'text-muted-foreground hover:text-foreground aria-checked:text-foreground focus-visible:ring-ring/50 aria-disabled:hover:text-muted-foreground inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-(--select-button-option-radius) font-medium whitespace-nowrap transition-[color,background-color,box-shadow] outline-none select-none focus-visible:ring-[3px] aria-checked:bg-(--select-button-checked-background) aria-checked:shadow-(--select-button-checked-shadow) aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
   {
     variants: {
       size: {

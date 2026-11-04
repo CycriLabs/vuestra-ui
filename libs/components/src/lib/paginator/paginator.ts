@@ -283,7 +283,12 @@ export class Paginator {
   });
 
   protected readonly containerClasses = computed(() => {
-    const classes = ['flex', 'items-center', 'gap-2'];
+    const classes = [
+      'vx-paginator',
+      'flex',
+      'items-center',
+      'gap-(--paginator-gap)',
+    ];
     switch (this.align()) {
       case 'start':
         classes.push('justify-start');
@@ -304,7 +309,7 @@ export class Paginator {
       'items-center',
       'gap-1.5',
       'px-3',
-      'text-sm',
+      'text-(length:--paginator-font-size)',
       'select-none',
     ];
     return classes.join(' ');
@@ -315,7 +320,7 @@ export class Paginator {
       'flex',
       'items-center',
       'gap-2',
-      'text-sm',
+      'text-(length:--paginator-font-size)',
       'mr-4',
       'select-none',
     ];
@@ -323,7 +328,11 @@ export class Paginator {
   });
 
   protected readonly ellipsisClasses = computed(() => {
-    const classes = ['px-2', 'text-sm', 'select-none'];
+    const classes = [
+      'px-2',
+      'text-(length:--paginator-font-size)',
+      'select-none',
+    ];
     return classes.join(' ');
   });
 

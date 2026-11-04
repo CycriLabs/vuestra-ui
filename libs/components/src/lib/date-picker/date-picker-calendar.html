@@ -69,7 +69,7 @@
     <tr>
       @for (cell of row; track cell.key) {
       <td
-        class="group/cell p-0 text-center outline-none"
+        class="group/cell p-0 text-center outline-none data-in-range:bg-(--date-picker-calendar-range-background) data-range-end:rounded-e-(--date-picker-calendar-cell-radius) data-range-start:rounded-s-(--date-picker-calendar-cell-radius)"
         data-test="cell"
         role="gridcell"
         [attr.aria-current]="cell.today ? 'date' : null"
@@ -77,9 +77,9 @@
         [attr.aria-label]="cell.ariaLabel"
         [attr.aria-selected]="cell.selected || cell.inRange"
         [attr.data-date]="cell.key"
-        [class.bg-primary/15]="cell.inRange"
-        [class.rounded-e-md]="cell.rangeEnd"
-        [class.rounded-s-md]="cell.rangeStart"
+        [attr.data-in-range]="cell.inRange || null"
+        [attr.data-range-end]="cell.rangeEnd || null"
+        [attr.data-range-start]="cell.rangeStart || null"
         [tabindex]="cell.key === activeKey() ? 0 : -1"
         (click)="pick(cell)"
         (keydown)="onKeydown($event)"

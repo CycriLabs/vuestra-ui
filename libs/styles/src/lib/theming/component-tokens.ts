@@ -73,6 +73,151 @@ export interface TagTokens {
   fontWeight: TokenValue;
 }
 
+export interface SwitchTokens {
+  radius: TokenValue;
+  background: TokenValue;
+  checkedBackground: TokenValue;
+  thumbBackground: TokenValue;
+  thumbShadow: TokenValue;
+}
+
+export interface RadioTokens {
+  border: TokenValue;
+  checkedBackground: TokenValue;
+  checkedBorder: TokenValue;
+  /** The ring between the border and the dot. */
+  checkedForeground: TokenValue;
+}
+
+export interface SelectButtonTokens {
+  radius: TokenValue;
+  background: TokenValue;
+  padding: TokenValue;
+  optionRadius: TokenValue;
+  checkedBackground: TokenValue;
+  checkedShadow: TokenValue;
+}
+
+/** Shared by the tab group and the tab nav bar. */
+export interface TabsTokens {
+  radius: TokenValue;
+  background: TokenValue;
+  padding: TokenValue;
+  tabRadius: TokenValue;
+  activeBackground: TokenValue;
+  activeBorder: TokenValue;
+  activeShadow: TokenValue;
+  /** The line under the active link of the underlined nav bar. */
+  underline: TokenValue;
+}
+
+export interface MenuTokens {
+  radius: TokenValue;
+  background: TokenValue;
+  foreground: TokenValue;
+  shadow: TokenValue;
+  padding: TokenValue;
+  itemRadius: TokenValue;
+  itemActiveBackground: TokenValue;
+}
+
+/** Set on the provider, so they can be overridden there. */
+export interface SidebarTokens {
+  width: TokenValue;
+  background: TokenValue;
+  foreground: TokenValue;
+  border: TokenValue;
+  shadow: TokenValue;
+  /** The off-canvas sidebar on small screens. */
+  mobileShadow: TokenValue;
+  backdrop: TokenValue;
+}
+
+export interface SidePanelTokens {
+  background: TokenValue;
+  foreground: TokenValue;
+  shadowColor: TokenValue;
+  resizerColor: TokenValue;
+}
+
+export interface TableTokens {
+  border: TokenValue;
+  headerBackground: TokenValue;
+  headerForeground: TokenValue;
+  rowHoverBackground: TokenValue;
+  rowSelectedBackground: TokenValue;
+  detailBackground: TokenValue;
+  footerBackground: TokenValue;
+}
+
+export interface PaginatorTokens {
+  gap: TokenValue;
+  fontSize: TokenValue;
+}
+
+export interface CalendarTokens {
+  radius: TokenValue;
+  border: TokenValue;
+  headerBackground: TokenValue;
+  dayHoverBackground: TokenValue;
+  daySelectedBackground: TokenValue;
+  focusRing: TokenValue;
+  todayBackground: TokenValue;
+  todayForeground: TokenValue;
+}
+
+/** The popup of the date pickers. */
+export interface DatePickerTokens {
+  radius: TokenValue;
+  background: TokenValue;
+  foreground: TokenValue;
+  shadow: TokenValue;
+  padding: TokenValue;
+}
+
+/** The month grid of the date pickers, also used on its own. */
+export interface DatePickerCalendarTokens {
+  cellRadius: TokenValue;
+  cellHoverBackground: TokenValue;
+  cellSelectedBackground: TokenValue;
+  cellSelectedForeground: TokenValue;
+  todayBorder: TokenValue;
+  rangeBackground: TokenValue;
+}
+
+export interface NotificationBoxTokens {
+  radius: TokenValue;
+  padding: TokenValue;
+}
+
+/** Set on the container of the toasts. */
+export interface ToastTokens {
+  width: TokenValue;
+  gap: TokenValue;
+  radius: TokenValue;
+  padding: TokenValue;
+  shadow: TokenValue;
+}
+
+export interface AvatarTokens {
+  radius: TokenValue;
+  background: TokenValue;
+}
+
+export interface ProgressTokens {
+  radius: TokenValue;
+  background: TokenValue;
+}
+
+export interface SkeletonTokens {
+  radius: TokenValue;
+  background: TokenValue;
+  opacity: TokenValue;
+  /** The highlight of the wave animation. */
+  wave: TokenValue;
+  speed: TokenValue;
+}
+
 /** Defaults of the core component tokens, matching Tailwind's scales. */
 export const COMPONENT_TOKENS = {
   button: {
@@ -132,5 +277,125 @@ export const COMPONENT_TOKENS = {
   tag: {
     radius: '9999px',
     fontWeight: '500',
+  },
+  switch: {
+    radius: '9999px',
+    background: '{input}',
+    checkedBackground: '{primary}',
+    thumbBackground: '{background}',
+    thumbShadow: 'var(--shadow-lg)',
+  },
+  radio: {
+    border: '{input}',
+    checkedBackground: '{primary}',
+    checkedBorder: '{primary}',
+    checkedForeground: '{background}',
+  },
+  selectButton: {
+    radius: '{radius.md}',
+    background: '{muted}',
+    padding: '0.125rem',
+    optionRadius: '{radius.sm}',
+    checkedBackground: '{background}',
+    checkedShadow: 'var(--shadow-sm)',
+  },
+  tabs: {
+    radius: '{radius.lg}',
+    background: '{muted}',
+    padding: '0.1875rem',
+    tabRadius: '{radius.md}',
+    activeBackground: '{background}',
+    activeBorder: '{input}',
+    activeShadow: '0 0 #0000',
+    underline: '{primary}',
+  },
+  menu: {
+    radius: '{radius.md}',
+    background: '{background}',
+    foreground: '{foreground}',
+    shadow: 'var(--shadow-md)',
+    padding: '0.25rem',
+    itemRadius: '{radius.sm}',
+    itemActiveBackground: '{muted}',
+  },
+  sidebar: {
+    width: '16rem',
+    background: '{background}',
+    foreground: '{foreground}',
+    border: '{border}',
+    shadow: 'none',
+    mobileShadow:
+      '0 8px 10px -5px rgb(0 0 0 / 0.2), 0 16px 24px 2px rgb(0 0 0 / 0.14)',
+    backdrop: 'rgb(0 0 0 / 0.4)',
+  },
+  sidePanel: {
+    background: '{background}',
+    foreground: '{foreground}',
+    shadowColor: 'rgb(0 0 0 / 12%)',
+    resizerColor: 'rgb(0 140 255)',
+  },
+  table: {
+    border: '{border}',
+    headerBackground: '{card}',
+    headerForeground: '{mutedForeground}',
+    rowHoverBackground: 'color-mix(in oklab, {muted} 50%, transparent)',
+    rowSelectedBackground: '{primary.200}',
+    detailBackground: 'color-mix(in oklab, {muted} 30%, transparent)',
+    footerBackground: '{card}',
+  },
+  paginator: {
+    gap: '0.5rem',
+    fontSize: '0.875rem',
+  },
+  calendar: {
+    radius: '{radius.lg}',
+    border: '{border}',
+    headerBackground: '{muted}',
+    dayHoverBackground: 'color-mix(in oklab, {secondary} 40%, transparent)',
+    daySelectedBackground: '{primary.200}',
+    focusRing: '{primary}',
+    todayBackground: '{primary}',
+    todayForeground: '{primaryForeground}',
+  },
+  datePicker: {
+    radius: '{radius.md}',
+    background: '{background}',
+    foreground: '{foreground}',
+    shadow: 'var(--shadow-md)',
+    padding: '0.75rem',
+  },
+  datePickerCalendar: {
+    cellRadius: '{radius.md}',
+    cellHoverBackground: '{secondary}',
+    cellSelectedBackground: '{primary}',
+    cellSelectedForeground: '{primaryForeground}',
+    todayBorder: '{primary}',
+    rangeBackground: 'color-mix(in oklab, {primary} 15%, transparent)',
+  },
+  notificationBox: {
+    radius: '{radius.xl}',
+    padding: '0.75rem',
+  },
+  toast: {
+    width: '20rem',
+    gap: '0.5rem',
+    radius: '{radius.xl}',
+    padding: '0.75rem',
+    shadow: 'var(--shadow-lg)',
+  },
+  avatar: {
+    radius: '4px',
+    background: '{muted}',
+  },
+  progress: {
+    radius: '9999px',
+    background: '{muted}',
+  },
+  skeleton: {
+    radius: '4px',
+    background: '{foreground}',
+    opacity: '0.1',
+    wave: 'rgb(255 255 255 / 0.3)',
+    speed: '1500ms',
   },
 } satisfies ComponentsTokens;

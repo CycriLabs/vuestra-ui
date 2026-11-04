@@ -16,8 +16,9 @@ import { ToastStack } from './toast-stack';
     }
   `,
   host: {
+    // carries the component tokens for the toasts
     class:
-      'pointer-events-none fixed top-4 right-4 z-[9999] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2',
+      'vx-toast pointer-events-none fixed top-4 right-4 z-[9999] flex w-(--toast-width) max-w-[calc(100vw-2rem)] flex-col gap-(--toast-gap)',
   },
 })
 export class ToastContainer {

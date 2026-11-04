@@ -58,8 +58,8 @@ export class SidePanelHeadless {
   styles: [
     `
       .side-panel-container {
-        background-color: var(--background);
-        color: var(--foreground);
+        background-color: var(--side-panel-background);
+        color: var(--side-panel-foreground);
         display: flex;
         overflow: auto;
         position: absolute;
@@ -70,7 +70,7 @@ export class SidePanelHeadless {
         top: 0;
         bottom: 0;
         left: 0;
-        box-shadow: rgba(0, 0, 0, 0.12) 2px 2px 4px;
+        box-shadow: 2px 2px 4px var(--side-panel-shadow-color);
         min-width: 400px;
       }
 
@@ -78,7 +78,7 @@ export class SidePanelHeadless {
         top: 0;
         bottom: 0;
         right: 0;
-        box-shadow: rgba(0, 0, 0, 0.12) -2px 2px 4px;
+        box-shadow: -2px 2px 4px var(--side-panel-shadow-color);
         min-width: 400px;
       }
 
@@ -86,7 +86,7 @@ export class SidePanelHeadless {
         top: 0;
         left: 0;
         right: 0;
-        box-shadow: 2px 2px 4px rgb(0 0 0 / 12%);
+        box-shadow: 2px 2px 4px var(--side-panel-shadow-color);
         min-height: 400px;
       }
 
@@ -94,7 +94,7 @@ export class SidePanelHeadless {
         bottom: 0;
         left: 0;
         right: 0;
-        box-shadow: 2px -2px 4px rgb(0 0 0 / 12%);
+        box-shadow: 2px -2px 4px var(--side-panel-shadow-color);
         min-height: 400px;
       }
 
@@ -107,7 +107,7 @@ export class SidePanelHeadless {
       }
 
       .resizer:hover {
-        border-color: rgb(0, 140, 255);
+        border-color: var(--side-panel-resizer-color);
       }
 
       .resizer.left,
@@ -189,6 +189,8 @@ export class SidePanelHeadless {
       }
     `,
   ],
+  // carries the component tokens for the panel
+  host: { class: 'vx-side-panel' },
 })
 export class SidePanel {
   readonly appendTo = input<string>('body');

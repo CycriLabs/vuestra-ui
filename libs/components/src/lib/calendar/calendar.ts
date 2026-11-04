@@ -103,11 +103,14 @@ export class CalendarDay {
     </div>
 
     <div
-      class="overflow-hidden rounded-lg border"
+      class="overflow-hidden rounded-(--calendar-radius) border border-(--calendar-border)"
       role="grid"
       [attr.aria-label]="title()"
     >
-      <div class="bg-muted grid grid-cols-7 border-b" role="row">
+      <div
+        class="grid grid-cols-7 border-b border-(--calendar-border) bg-(--calendar-header-background)"
+        role="row"
+      >
         @for (weekday of weekdays(); track weekday.long) {
           <div
             class="vx-text-muted-xs px-2 py-1.5 text-center font-medium"
@@ -121,23 +124,22 @@ export class CalendarDay {
       </div>
       @for (week of weeks(); track week[0].date) {
         <div
-          class="grid grid-cols-7 not-last:border-b"
+          class="grid grid-cols-7 border-(--calendar-border) not-last:border-b"
           data-test="week"
           role="row"
         >
           @for (day of week; track day.date) {
             <div
-              class="relative flex min-h-16 min-w-0 flex-col gap-1 p-1 not-last:border-r sm:min-h-24"
+              class="relative flex min-h-16 min-w-0 flex-col gap-1 border-(--calendar-border) p-1 not-last:border-r aria-selected:bg-(--calendar-day-selected-background) sm:min-h-24"
               data-test="day"
               role="gridcell"
               [attr.aria-selected]="day.selected"
               [attr.data-date]="day.date"
-              [class.bg-primary-200]="day.selected"
               [class.vx-text-muted]="!day.inMonth"
             >
               <!-- covers the cell, so that a click anywhere selects the day -->
               <button
-                class="hover:bg-secondary/40 focus-visible:ring-primary absolute inset-0 cursor-pointer focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset"
+                class="absolute inset-0 cursor-pointer hover:bg-(--calendar-day-hover-background) focus-visible:ring-2 focus-visible:ring-(--calendar-focus-ring) focus-visible:outline-none focus-visible:ring-inset"
                 type="button"
                 [attr.aria-current]="day.today ? 'date' : null"
                 [attr.aria-label]="dayLabel(day.$implicit)"
@@ -146,11 +148,9 @@ export class CalendarDay {
               ></button>
               <span
                 aria-hidden="true"
-                class="pointer-events-none relative flex size-7 shrink-0 items-center justify-center self-end rounded-full text-sm tabular-nums sm:self-start"
+                class="pointer-events-none relative flex size-7 shrink-0 items-center justify-center self-end rounded-full text-sm tabular-nums data-today:bg-(--calendar-today-background) data-today:font-semibold data-today:text-(--calendar-today-foreground) sm:self-start"
                 data-test="day-number"
-                [class.bg-primary]="day.today"
-                [class.font-semibold]="day.today"
-                [class.text-primary-foreground]="day.today"
+                [attr.data-today]="day.today || null"
               >
                 {{ day.$implicit.getDate() }}
               </span>
@@ -167,7 +167,7 @@ export class CalendarDay {
       }
     </div>
   `,
-  host: { class: 'block' },
+  host: { class: 'vx-calendar block' },
 })
 export class Calendar {
   private readonly appLocale = injectLocale();

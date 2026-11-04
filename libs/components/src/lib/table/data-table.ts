@@ -97,7 +97,7 @@ let nextId = 0;
             <td
               *cdkCellDef="let row"
               cdk-cell
-              class="bg-muted/30"
+              class="bg-(--table-detail-background)"
               [attr.colspan]="displayedColumns().length"
               [attr.id]="detailId(row)"
             >
@@ -208,7 +208,7 @@ let nextId = 0;
           <tr
             *cdkRowDef="let row; columns: detailColumns"
             cdk-row
-            class="hover:bg-transparent"
+            class="[--table-row-hover-background:transparent]"
             [hidden]="!isExpanded(row)"
           ></tr>
         }
