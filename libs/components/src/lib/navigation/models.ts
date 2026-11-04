@@ -1,6 +1,10 @@
 export interface NavigationNode {
   title?: string;
-  url?: string;
+  /**
+   * Without a leading slash. `null` makes a group a button that only expands
+   * its children instead of a link.
+   */
+  url?: string | null;
   tooltip?: string;
   hidden?: boolean;
   icon?: string;

@@ -55,7 +55,7 @@ import { NavigationNode } from '../models';
               <button
                 class="nav-menu-item heading"
                 type="button"
-                [attr.aria-pressed]="isExpanded()"
+                [attr.aria-expanded]="isExpanded()"
                 [class]="itemClasses()"
                 [title]="t(node().tooltip!)"
                 (click)="headerClicked()"
