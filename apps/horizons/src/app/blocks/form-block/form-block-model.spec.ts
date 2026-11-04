@@ -64,7 +64,7 @@ describe('formBlockSchema', () => {
       startDate: new Date(2100, 0, 10),
       followUp: new Date(2100, 0, 9),
     });
-    expect(kinds(field.followUp().errors())).toEqual(['beforeStart']);
+    expect(kinds(field.followUp().errors())).toEqual(['minDate']);
   });
 
   it('limits the start date and the vacation to the next year', () => {

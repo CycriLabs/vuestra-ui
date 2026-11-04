@@ -4,8 +4,7 @@ import { VxError } from '@eam-js/components/form-field';
 
 /**
  * Label, hint and error around a control that `vx-form-field` cannot host,
- * because it is not bound via `[formField]` (file upload, tags, interactive
- * date picker).
+ * because it is not bound via `[formField]` (file upload, tags).
  */
 @Component({
   selector: 'form-block-field',

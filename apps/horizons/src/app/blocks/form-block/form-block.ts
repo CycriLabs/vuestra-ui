@@ -99,11 +99,6 @@ export class FormBlock {
     return !this.form().disabled() && !this.form().readonly();
   }
 
-  protected setFollowUp(date: Date | null) {
-    this.form.followUp().value.set(date);
-    this.form.followUp().markAsTouched();
-  }
-
   protected addSkill(event: Event, input: HTMLInputElement) {
     // Enter would submit the form otherwise
     event.preventDefault();

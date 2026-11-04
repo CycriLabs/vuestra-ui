@@ -1,26 +1,41 @@
 import { Component, computed, signal } from '@angular/core';
-import { FormField, form } from '@angular/forms/signals';
+import {
+  disabled,
+  FormField,
+  form,
+  minDate,
+  readonly,
+  required,
+} from '@angular/forms/signals';
+import { Checkbox } from '@eam-js/components/checkbox';
+import { startOfDay } from '@eam-js/components/date-picker';
+import { FormFieldImports } from '@eam-js/components/form-field';
 import { InteractiveDatepicker } from '@eam-js/components/interactive-datepicker';
 import { DateFormatOptions } from '@eam-js/core/l10n';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
-  imports: [FormField, DemoComponents, InteractiveDatepicker],
+  imports: [
+    Checkbox,
+    DemoComponents,
+    FormField,
+    FormFieldImports,
+    InteractiveDatepicker,
+  ],
   template: `
     <demo-container>
       <demo-title>Interactive Datepicker Component</demo-title>
       <demo-description>
         The <code>vx-interactive-datepicker</code> component displays a
         formatted date that opens a datepicker when clicked. This is useful for
-        inline date editing in forms, tables, or detail views.
+        inline date editing in forms, tables, or detail views. It implements
+        <code>FormValueControl&lt;Date | null&gt;</code>, so it can be bound
+        with <code>[(value)]</code> or <code>[formField]</code>.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
         <p class="mb-2">Click on the date to open the datepicker:</p>
-        <vx-interactive-datepicker
-          [date]="basicDate()"
-          (dateChange)="onBasicDateChange($event)"
-        />
+        <vx-interactive-datepicker [(value)]="basicDate" />
         <p class="mt-2 text-sm text-gray-600">
           Selected date: {{ basicDate()?.toISOString() || 'None' }}
         </p>
@@ -32,9 +47,8 @@ import { DemoComponents } from '../../../../components/demo-components';
           date is formatted according to the active locale:
         </p>
         <vx-interactive-datepicker
-          [date]="customDate()"
           [options]="customOptions()"
-          (dateChange)="onCustomDateChange($event)"
+          [(value)]="customDate"
         />
 
         <ng-template demo-controls>
@@ -66,27 +80,57 @@ import { DemoComponents } from '../../../../components/demo-components';
         <p class="mb-2">Show a placeholder when no date is selected:</p>
         <vx-interactive-datepicker
           placeholder="Click to select a date"
-          [date]="nullDate()"
-          (dateChange)="onNullDateChange($event)"
+          [(value)]="nullDate"
         />
         <p class="mt-2 text-sm text-gray-600">
           Selected date: {{ nullDate()?.toISOString() || 'None' }}
         </p>
       </demo-section>
 
-      <demo-section id="string-date" title="String Date Input">
+      <demo-section id="signal-forms" title="Signal Forms">
         <p class="mb-2">
-          The component also accepts string or number date values:
+          With <code>[formField]</code> the field state applies: required,
+          <code>minDate()</code> (earlier days are disabled), errors after the
+          date was left, <code>disabled()</code> and <code>readonly()</code>.
+          Inside <code>vx-form-field</code>, a label with <code>for</code> names
+          the date.
         </p>
-        <vx-interactive-datepicker [date]="stringDate" />
+        <vx-form-field class="max-w-xs">
+          <label for="follow-up" vxLabel>Follow-up</label>
+          <vx-interactive-datepicker
+            id="follow-up"
+            placeholder="Pick a follow-up date"
+            [formField]="followUpForm.followUp"
+          />
+          <vx-hint>Today or later.</vx-hint>
+        </vx-form-field>
+
+        <ng-template demo-controls>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2 text-sm">
+              <vx-checkbox
+                id="follow-up-disabled"
+                [(checked)]="followUpDisabled"
+              />
+              <label for="follow-up-disabled">Disabled</label>
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+              <vx-checkbox
+                id="follow-up-readonly"
+                [(checked)]="followUpReadonly"
+              />
+              <label for="follow-up-readonly">Read-only</label>
+            </div>
+          </div>
+        </ng-template>
       </demo-section>
 
       <api-docs>
         <h3 class="mb-2 text-lg font-semibold">Inputs</h3>
         <ul>
           <li>
-            <code>date</code>: Date | string | number | null | undefined - The
-            date value to display
+            <code>value</code>: model&lt;Date | null&gt; - The picked date; with
+            <code>[formField]</code> the field value
           </li>
           <li>
             <code>options</code>: DateFormatOptions - Locale-aware format
@@ -94,22 +138,37 @@ import { DemoComponents } from '../../../../components/demo-components';
             >)
           </li>
           <li>
-            <code>placeholder</code>: string - Placeholder text when date is
-            null/undefined (default: 'Select date')
+            <code>placeholder</code>: string - Placeholder text when no date is
+            picked (default: 'Select date')
+          </li>
+          <li>
+            <code>min</code>, <code>max</code>: Date - Limits of the calendar;
+            set by <code>[formField]</code> from <code>minDate()</code> and
+            <code>maxDate()</code>
+          </li>
+          <li>
+            <code>disabled</code>, <code>readonly</code>: boolean - The calendar
+            doesn't open; read-only stays focusable
+          </li>
+          <li>
+            <code>id</code>, <code>ariaLabel</code>,
+            <code>ariaLabelledby</code>, <code>ariaDescribedby</code> - Set on
+            the trigger button
           </li>
         </ul>
         <h3 class="mt-4 mb-2 text-lg font-semibold">Outputs</h3>
         <ul>
           <li>
-            <code>dateChange</code>: EventEmitter&lt;Date | null&gt; - Emitted
-            when the date changes
+            <code>touch</code>: output&lt;void&gt; - The date was left; marks
+            the bound field as touched
           </li>
         </ul>
         <h3 class="mt-4 mb-2 text-lg font-semibold">Accessibility</h3>
         <ul>
           <li>
-            The button has an <code>aria-label</code> that announces the current
-            date
+            The date is a button that opens a dialog; read-only sets
+            <code>aria-disabled</code>, an invalid field
+            <code>aria-invalid</code>
           </li>
           <li>Keyboard accessible with focus indicators</li>
           <li>
@@ -139,17 +198,16 @@ export class InteractiveDatepickerDocs {
   protected readonly basicDate = signal<Date | null>(new Date());
   protected readonly customDate = signal<Date | null>(new Date());
   protected readonly nullDate = signal<Date | null>(null);
-  protected readonly stringDate = '2024-12-25';
 
-  onBasicDateChange(date: Date | null) {
-    this.basicDate.set(date);
-  }
-
-  onCustomDateChange(date: Date | null) {
-    this.customDate.set(date);
-  }
-
-  onNullDateChange(date: Date | null) {
-    this.nullDate.set(date);
-  }
+  protected readonly followUpDisabled = signal(false);
+  protected readonly followUpReadonly = signal(false);
+  protected readonly followUpForm = form(
+    signal({ followUp: null as Date | null }),
+    path => {
+      required(path.followUp);
+      minDate(path.followUp, () => startOfDay(new Date()));
+      disabled(path.followUp, () => this.followUpDisabled());
+      readonly(path.followUp, () => this.followUpReadonly());
+    }
+  );
 }
