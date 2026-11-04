@@ -1,5 +1,4 @@
-import { Component, inject, input, resource } from '@angular/core';
-import { CodeHighlightService } from '../../services/code-highlight.service';
+import { Component, injectAsync, input, resource } from '@angular/core';
 import type { DocsCodeLanguage, DocsCodeTheme } from './docs-code-block.types';
 
 /**
@@ -27,7 +26,12 @@ import type { DocsCodeLanguage, DocsCodeTheme } from './docs-code-block.types';
   },
 })
 export class DocsCodeBlock {
-  private readonly highlighter = inject(CodeHighlightService);
+  // loads the service, and with it Shiki, in a lazy chunk on first use
+  private readonly highlighter = injectAsync(() =>
+    import('../../services/code-highlight.service').then(
+      m => m.CodeHighlightService
+    )
+  );
 
   readonly code = input.required<string>();
   readonly language = input<DocsCodeLanguage>('ts');
@@ -39,6 +43,6 @@ export class DocsCodeBlock {
       language: this.language(),
       theme: this.theme(),
     }),
-    loader: ({ params }) => this.highlighter.highlight(params),
+    loader: async ({ params }) => (await this.highlighter()).highlight(params),
   });
 }

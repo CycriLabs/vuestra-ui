@@ -1,10 +1,12 @@
 import { inject, Service } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import type {
-  HighlighterCore,
-  LanguageRegistration,
-  ThemeRegistration,
+import {
+  createHighlighterCore,
+  type HighlighterCore,
+  type LanguageRegistration,
+  type ThemeRegistration,
 } from 'shiki/core';
+import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 import type {
   DocsCodeLanguage,
   DocsCodeTheme,
@@ -43,8 +45,9 @@ const THEMES: Record<DocsCodeThemeName, Loader<ThemeRegistration>> = {
 };
 
 /**
- * Highlights code of the docs with Shiki. Shiki, the grammars and the themes
- * are loaded lazily, with the JavaScript regex engine instead of WASM.
+ * Highlights code of the docs with Shiki, with the JavaScript regex engine
+ * instead of WASM. The grammars and the themes are loaded lazily; import this
+ * service with `injectAsync()` to keep Shiki itself out of the initial bundle.
  *
  * Only for code written for the docs: the HTML bypasses the sanitizer.
  */
@@ -90,12 +93,9 @@ export class CodeHighlightService {
   }
 
   private loadHighlighter(): Promise<HighlighterCore> {
-    this.highlighter ??= Promise.all([
-      import('shiki/core'),
-      import('shiki/engine/javascript'),
-    ]).then(([{ createHighlighterCore }, { createJavaScriptRegexEngine }]) =>
-      createHighlighterCore({ engine: createJavaScriptRegexEngine() })
-    );
+    this.highlighter ??= createHighlighterCore({
+      engine: createJavaScriptRegexEngine(),
+    });
     return this.highlighter;
   }
 

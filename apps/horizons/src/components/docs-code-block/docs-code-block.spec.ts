@@ -7,17 +7,19 @@ describe('DocsCodeBlock', () => {
   let reject: (error: Error) => void;
 
   beforeEach(() => {
+    // created up front: `highlight()` is only called once the lazily
+    // injected service is loaded
+    const highlighted = new Promise<string>((res, rej) => {
+      resolve = res;
+      reject = rej;
+    });
+    // may be rejected before the component handles it
+    highlighted.catch(() => undefined);
     TestBed.configureTestingModule({
       providers: [
         {
           provide: CodeHighlightService,
-          useValue: {
-            highlight: () =>
-              new Promise<string>((res, rej) => {
-                resolve = res;
-                reject = rej;
-              }),
-          },
+          useValue: { highlight: () => highlighted },
         },
       ],
     });
