@@ -1,10 +1,14 @@
+import { Clipboard } from '@angular/cdk/clipboard';
 import { TestBed } from '@angular/core/testing';
+import { ToastService } from '@eam-js/components/toast';
 import { CodeHighlightService } from '../../services/code-highlight.service';
 import { DocsCodeBlock } from './docs-code-block';
 
 describe('DocsCodeBlock', () => {
   let resolve: (html: string) => void;
   let reject: (error: Error) => void;
+  const copy = vi.fn(() => true);
+  const success = vi.fn();
 
   beforeEach(() => {
     // created up front: `highlight()` is only called once the lazily
@@ -21,6 +25,8 @@ describe('DocsCodeBlock', () => {
           provide: CodeHighlightService,
           useValue: { highlight: () => highlighted },
         },
+        { provide: Clipboard, useValue: { copy } },
+        { provide: ToastService, useValue: { success } },
       ],
     });
   });
@@ -53,5 +59,31 @@ describe('DocsCodeBlock', () => {
     await fixture.whenStable();
 
     expect(element.querySelector('pre code')?.textContent).toBe('const a = 1;');
+  });
+
+  it('shows the language, or the label instead', () => {
+    const { fixture, element } = create();
+    const label = () =>
+      element.querySelector('[data-test="label"]')?.textContent?.trim();
+
+    expect(label()).toBe('TypeScript');
+
+    fixture.componentRef.setInput('label', 'app.config.ts');
+    fixture.detectChanges();
+    expect(label()).toBe('app.config.ts');
+  });
+
+  it('copies the code to the clipboard', () => {
+    const { element } = create();
+    const button =
+      element.querySelector<HTMLButtonElement>('[data-test="copy"]');
+
+    expect(button?.getAttribute('aria-label')).toBe('Copy TypeScript code');
+    button?.click();
+
+    expect(copy).toHaveBeenCalledWith('const a = 1;');
+    expect(success).toHaveBeenCalledWith({
+      message: 'Copied to the clipboard.',
+    });
   });
 });

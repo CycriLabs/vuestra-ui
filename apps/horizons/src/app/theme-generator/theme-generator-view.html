@@ -159,34 +159,8 @@
       <vx-tab label="Export" value="export">
         <ng-template ngTabContent>
           <div class="flex flex-col gap-6 py-4">
-            <section class="flex flex-col gap-2">
-              <div class="flex items-center justify-between">
-                <h3 class="font-semibold">TypeScript</h3>
-                <button
-                  size="sm"
-                  variant="outline"
-                  vxButton
-                  (click)="copy(typeScript())"
-                >
-                  Copy
-                </button>
-              </div>
-              <docs-code-block language="ts" [code]="typeScript()" />
-            </section>
-            <section class="flex flex-col gap-2">
-              <div class="flex items-center justify-between">
-                <h3 class="font-semibold">JSON</h3>
-                <button
-                  size="sm"
-                  variant="outline"
-                  vxButton
-                  (click)="copy(json())"
-                >
-                  Copy
-                </button>
-              </div>
-              <docs-code-block language="json" [code]="json()" />
-            </section>
+            <docs-code-block language="ts" [code]="typeScript()" />
+            <docs-code-block language="json" [code]="json()" />
           </div>
         </ng-template>
       </vx-tab>
