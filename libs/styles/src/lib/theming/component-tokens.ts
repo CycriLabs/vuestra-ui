@@ -218,6 +218,15 @@ export interface SkeletonTokens {
   speed: TokenValue;
 }
 
+/** The command bar dialog and its trigger button. */
+export interface CommandBarTokens {
+  itemRadius: TokenValue;
+  itemActiveBackground: TokenValue;
+  buttonRadius: TokenValue;
+  buttonBackground: TokenValue;
+  buttonShadow: TokenValue;
+}
+
 /** Defaults of the core component tokens, matching Tailwind's scales. */
 export const COMPONENT_TOKENS = {
   button: {
@@ -390,6 +399,16 @@ export const COMPONENT_TOKENS = {
   progress: {
     radius: '9999px',
     background: '{muted}',
+  },
+  commandBar: {
+    itemRadius: '{radius.sm}',
+    itemActiveBackground: '{primary.200}',
+    buttonRadius: '{radius.sm}',
+    buttonBackground: '{secondary}',
+    buttonShadow: 'var(--shadow-md)',
+    colorScheme: {
+      dark: { itemActiveBackground: '{primary.900}' },
+    },
   },
   skeleton: {
     radius: '4px',

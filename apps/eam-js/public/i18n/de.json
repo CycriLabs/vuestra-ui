@@ -233,5 +233,19 @@
   "tagInput": {
     "add": "Tag hinzufügen…",
     "remove": "Tag {{tag}} entfernen"
+  },
+  "commandBar": {
+    "search": "Suchen…",
+    "label": "Seiten und Aktionen durchsuchen",
+    "placeholder": "Wonach suchen Sie?",
+    "results": "Ergebnisse",
+    "clear": "Suche leeren",
+    "searching": "Suche nach „{{query}}“…",
+    "empty": "Keine Ergebnisse für „{{query}}“",
+    "error": "Die Suche ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "count": "{{count}} Ergebnisse",
+    "select": "zum Auswählen",
+    "navigate": "zum Navigieren",
+    "close": "zum Schließen"
   }
 }

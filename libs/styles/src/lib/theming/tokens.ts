@@ -4,6 +4,7 @@ import type {
   CalendarTokens,
   CardTokens,
   CheckboxTokens,
+  CommandBarTokens,
   DatePickerCalendarTokens,
   DatePickerTokens,
   DialogTokens,
@@ -145,6 +146,7 @@ export interface ComponentTokenMap {
   avatar: AvatarTokens;
   progress: ProgressTokens;
   skeleton: SkeletonTokens;
+  commandBar: CommandBarTokens;
 }
 
 export type ComponentTokens<T> = Partial<T> & {

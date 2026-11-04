@@ -1,8 +1,8 @@
 import { computed, inject } from '@angular/core';
 import {
   CommandClient,
-  SearchParams,
-  SearchResult,
+  CommandItem,
+  CommandQuery,
 } from '@eam-js/components/command-bar';
 import {
   NavigationFacade,
@@ -21,25 +21,23 @@ export class CustomCommandClient implements CommandClient {
     ])
   );
 
-  search(params: SearchParams): Promise<SearchResult[]> {
-    return Promise.resolve(
-      this.filterSearchResult(this.navigationNodes(), params)
-    );
+  search(params: CommandQuery): Promise<CommandItem[]> {
+    return Promise.resolve(this.filterItems(this.navigationNodes(), params));
   }
 
-  private filterSearchResult(result: SearchResult[], params: SearchParams) {
+  private filterItems(result: CommandItem[], params: CommandQuery) {
     return result.filter(
       node =>
         translate(node.title)
           .toLowerCase()
           .includes(params.query.toLowerCase()) ||
-        translate(node.description)
+        translate(node.description ?? '')
           .toLowerCase()
           .includes(params.query.toLowerCase())
     );
   }
 
-  private calculateNavList(nodes: NavigationNode[]): SearchResult[] {
+  private calculateNavList(nodes: NavigationNode[]): CommandItem[] {
     const result = [];
     for (let i = 0; i < nodes.length; i++) {
       const node = nodes[i];
@@ -48,7 +46,7 @@ export class CustomCommandClient implements CommandClient {
       }
 
       if (!node.children?.length && node.url) {
-        result.push(this.createSearchResult(node));
+        result.push(this.createItem(node));
       } else {
         const childList = this.calculateNavList(node.children || []);
         if (childList.length) {
@@ -59,10 +57,10 @@ export class CustomCommandClient implements CommandClient {
     return result;
   }
 
-  private createSearchResult(node: NavigationNode): SearchResult {
+  private createItem(node: NavigationNode): CommandItem {
     return {
       id: `${node.id || Math.random()}`,
-      type: 'document_search',
+      icon: 'document_search',
       title: node.title || '',
       description: node.tooltip || '',
       url: node.url || '',

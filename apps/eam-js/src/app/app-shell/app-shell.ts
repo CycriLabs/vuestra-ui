@@ -12,7 +12,6 @@ import {
   COMMAND_CLIENT,
   CommandBar,
   CommandBarButton,
-  Search,
 } from '@eam-js/components/command-bar';
 import { Icon } from '@eam-js/components/icon';
 import { NavMenu, provideNavigation } from '@eam-js/components/navigation';
@@ -151,7 +150,6 @@ const mobileBreakpoint = 993;
   ],
   providers: [
     provideNavigation({ client: CustomNavigationClient }),
-    Search,
     {
       provide: COMMAND_CLIENT,
       useFactory: () => new CustomCommandClient(),

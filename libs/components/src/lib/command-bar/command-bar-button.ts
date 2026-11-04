@@ -1,69 +1,46 @@
-import { isPlatformBrowser } from '@angular/common';
-import { Component, inject, PLATFORM_ID } from '@angular/core';
+import { afterNextRender, Component, inject, signal } from '@angular/core';
+import { TranslocoPipe } from '@eam-js/core/i18n';
 import { Icon } from '../icon';
 import { KbdComponent } from '../kbd';
-import { COMMAND, CONTROL, SEARCH_TRIGGER_KEY } from './keys';
-import { IS_SEARCH_DIALOG_OPEN } from './providers';
+import { CommandBarService } from './command-bar.service';
+import { COMMAND_BAR_KEY, isApplePlatform } from './keys';
 
-// TODO: better place needed
-export const isApple =
-  typeof window !== 'undefined' &&
-  (/iPad|iPhone/.test(window.navigator.userAgent) ||
-    window.navigator.userAgent.includes('Mac'));
-
+/** Opens the command bar and shows its shortcut, ⌘K or Ctrl+K. */
 @Component({
   selector: 'vx-command-bar-button',
-  imports: [Icon, KbdComponent],
+  imports: [Icon, KbdComponent, TranslocoPipe],
   template: `
     <button
-      class="flex items-center gap-2 rounded p-2"
-      title="Search"
+      aria-haspopup="dialog"
+      class="text-foreground flex min-w-62 cursor-pointer items-center gap-2 rounded-(--command-bar-button-radius) bg-(--command-bar-button-background) p-2 text-sm shadow-(--command-bar-button-shadow)"
       type="button"
-      (click)="toggleDialog($event)"
+      [attr.aria-expanded]="service.isOpen()"
+      [attr.aria-keyshortcuts]="keyShortcuts()"
+      (click)="service.toggle()"
     >
-      <vx-icon>search</vx-icon>
-      <span class="grow text-start">Search...</span>
-      <span [attr.aria-label]="'Open search dialog with ' + searchTitle">
-        <vx-kbd class="mr-1" size="xs">{{ searchLabel }}</vx-kbd>
-        <vx-kbd size="xs">{{ searchKey }}</vx-kbd>
+      <vx-icon aria-hidden="true">search</vx-icon>
+      <span class="grow text-start">{{ 'commandBar.search' | transloco }}</span>
+      <span aria-hidden="true" class="flex gap-1">
+        <vx-kbd size="xs">{{ modifier() }}</vx-kbd>
+        <vx-kbd size="xs">{{ key }}</vx-kbd>
       </span>
     </button>
   `,
-  styles: [
-    `
-      button {
-        color: var(--foreground);
-        cursor: pointer;
-        font-size: 14px;
-        background-color: var(--secondary);
-        box-shadow: var(--shadow-md);
-        min-width: 250px;
-      }
-    `,
-  ],
+  host: { class: 'vx-command-bar' },
 })
 export class CommandBarButton {
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  private readonly isSearchDialogOpen = inject(IS_SEARCH_DIALOG_OPEN);
+  protected readonly service = inject(CommandBarService);
+  protected readonly key = COMMAND_BAR_KEY.toUpperCase();
+  /** Ctrl until hydrated, the platform is only known in the browser. */
+  protected readonly modifier = signal('Ctrl');
+  protected readonly keyShortcuts = signal(`Control+${this.key}`);
 
-  // Set the values of the search label and title only on the client, because the label is user-agent specific.
-  readonly APPLE_SEARCH_LABEL = `⌘`;
-  readonly DEFAULT_SEARCH_LABEL = `ctrl`;
-
-  searchLabel = this.isBrowser
-    ? isApple
-      ? this.APPLE_SEARCH_LABEL
-      : this.DEFAULT_SEARCH_LABEL
-    : '';
-  searchTitle = this.isBrowser
-    ? isApple
-      ? `${COMMAND} ${SEARCH_TRIGGER_KEY}`
-      : `${CONTROL} ${SEARCH_TRIGGER_KEY}`
-    : '';
-  searchKey = SEARCH_TRIGGER_KEY;
-
-  toggleDialog(event: MouseEvent): void {
-    event.stopPropagation();
-    this.isSearchDialogOpen.update(isOpen => !isOpen);
+  constructor() {
+    afterNextRender(() => {
+      if (isApplePlatform()) {
+        this.modifier.set('⌘');
+        this.keyShortcuts.set(`Meta+${this.key}`);
+      }
+    });
   }
 }
