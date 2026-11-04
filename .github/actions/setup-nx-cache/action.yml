@@ -2,6 +2,10 @@ name: Setup Nx cache
 description: Restore the local Nx cache and save it again at the end of the job
 
 inputs:
+  key:
+    description: Prefix of the Actions cache key, one per job, so parallel jobs don't race for the same key
+    required: false
+    default: nx
   max-cache-size:
     description: Size Nx trims its local cache to after each run, keeps the saved Actions cache small
     required: false
@@ -40,6 +44,6 @@ runs:
         path: |
           .nx/cache
           .nx/workspace-data/*.db
-        key: nx-${{ runner.os }}-${{ github.sha }}
+        key: ${{ inputs.key }}-${{ runner.os }}-${{ github.sha }}
         restore-keys: |
-          nx-${{ runner.os }}-
+          ${{ inputs.key }}-${{ runner.os }}-
