@@ -224,6 +224,7 @@ export interface CommandBarTokens {
   itemActiveBackground: TokenValue;
   buttonRadius: TokenValue;
   buttonBackground: TokenValue;
+  buttonForeground: TokenValue;
   buttonShadow: TokenValue;
 }
 
@@ -405,9 +406,14 @@ export const COMPONENT_TOKENS = {
     itemActiveBackground: '{primary.200}',
     buttonRadius: '{radius.sm}',
     buttonBackground: '{secondary}',
+    buttonForeground: '{foreground}',
     buttonShadow: 'var(--shadow-md)',
     colorScheme: {
-      dark: { itemActiveBackground: '{primary.900}' },
+      // the light secondary color is too bright behind the light dark-mode text
+      dark: {
+        itemActiveBackground: '{primary.900}',
+        buttonBackground: '{muted}',
+      },
     },
   },
   skeleton: {
