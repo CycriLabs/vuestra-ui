@@ -30,6 +30,7 @@ describe('DocsCommandClient', () => {
     expect(results.map(item => item.title)).toEqual([
       'Select',
       'Select Button',
+      'Table',
       'Interactive Datepicker',
       'Radio Group',
     ]);
