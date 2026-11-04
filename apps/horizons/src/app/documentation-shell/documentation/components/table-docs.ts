@@ -10,7 +10,7 @@ import {
   TableState,
   templateColumn,
   textColumn,
-  VX_TABLE,
+  TableImports,
 } from '@eam-js/components/table';
 import { Tag, TagVariant } from '@eam-js/components/tag';
 import { delay, of } from 'rxjs';
@@ -48,7 +48,7 @@ const PROJECTS: Project[] = Array.from({ length: 36 }, (_, index) => ({
   id: index + 1,
   name: `${NAMES[index % NAMES.length]} ${Math.floor(index / NAMES.length) + 1}`,
   lead: LEADS[index % LEADS.length],
-  status: STATUSES[(index * 7) % STATUSES.length],
+  status: STATUSES[(index * 7 + Math.floor(index / 5)) % STATUSES.length],
   budget: 5000 + ((index * 3793) % 90000),
   description: `Scope, milestones and risks of project ${index + 1}.`,
 }));
@@ -58,6 +58,15 @@ interface ProjectPage {
   total: number;
 }
 
+function countByStatus(projects: Project[]): Record<Status, number> {
+  return Object.fromEntries(
+    STATUSES.map(status => [
+      status,
+      projects.filter(project => project.status === status).length,
+    ])
+  ) as Record<Status, number>;
+}
+
 const STATUS_VARIANTS: Record<Status, TagVariant> = {
   Planned: 'default',
   Active: 'info',
@@ -65,15 +74,23 @@ const STATUS_VARIANTS: Record<Status, TagVariant> = {
 };
 
 @Component({
-  imports: [CellDef, DataTable, DemoComponents, RowDetailDef, Tag, VX_TABLE],
+  imports: [
+    CellDef,
+    DataTable,
+    DemoComponents,
+    RowDetailDef,
+    Tag,
+    TableImports,
+  ],
   template: `
     <demo-container>
       <demo-title>Table Component</demo-title>
       <demo-description>
         <code>vx-data-table</code> renders rows from column definitions, with
         sorting, paging, selection and expandable rows. For full control of the
-        markup, write a <code>@angular/cdk/table</code> and import
-        <code>VX_TABLE</code>, which adds the same look.
+        markup, write the CDK table yourself and import
+        <code>TableImports</code>
+        (see Custom Markup).
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage" [width]="960">
@@ -162,42 +179,81 @@ const STATUS_VARIANTS: Record<Status, TagVariant> = {
         </div>
       </demo-section>
 
-      <demo-section id="cdk-table" title="Custom Table (CDK)" [width]="960">
+      <demo-section id="custom-markup" title="Custom Markup" [width]="960">
         <p class="mb-3 text-sm">
-          <code>VX_TABLE</code> styles the CDK table markup, including a footer
-          row.
+          <code>vx-data-table</code> builds the markup from the columns. When
+          the column model doesn't fit, e.g. for grouped headers, a total row or
+          cells spanning columns, write the table with
+          <code>@angular/cdk/table</code> yourself and import
+          <code>TableImports</code>. It contains the CDK table module and
+          directives that give the CDK elements the same look (and tokens) as
+          <code>vx-data-table</code>, without any extra attributes. Sorting,
+          paging and selection are then up to you.
         </p>
-        <table cdk-table [dataSource]="leads">
-          <ng-container cdkColumnDef="lead">
-            <th *cdkHeaderCellDef cdk-header-cell>Lead</th>
-            <td *cdkCellDef="let row" cdk-cell>{{ row.lead }}</td>
-            <td *cdkFooterCellDef cdk-footer-cell>Total</td>
-          </ng-container>
-          <ng-container cdkColumnDef="projects">
-            <th *cdkHeaderCellDef align="end" cdk-header-cell>Projects</th>
-            <td *cdkCellDef="let row" cdk-cell class="text-end">
-              {{ row.projects }}
-            </td>
-            <td *cdkFooterCellDef cdk-footer-cell class="text-end">
-              {{ projects.length }}
-            </td>
-          </ng-container>
-          <ng-container cdkColumnDef="budget">
-            <th *cdkHeaderCellDef align="end" cdk-header-cell>Budget</th>
-            <td *cdkCellDef="let row" cdk-cell class="text-end">
-              {{ row.budget }}
-            </td>
-            <td *cdkFooterCellDef cdk-footer-cell class="text-end">
-              {{ totalBudget }}
-            </td>
-          </ng-container>
+        <div class="overflow-auto">
+          <table cdk-table [dataSource]="leads">
+            <!-- the group header row: only header cells -->
+            <ng-container cdkColumnDef="lead-group">
+              <th *cdkHeaderCellDef cdk-header-cell></th>
+            </ng-container>
+            <ng-container cdkColumnDef="projects-group">
+              <th
+                *cdkHeaderCellDef
+                align="center"
+                cdk-header-cell
+                colspan="3"
+                scope="colgroup"
+              >
+                Projects
+              </th>
+            </ng-container>
+            <ng-container cdkColumnDef="budget-group">
+              <th *cdkHeaderCellDef cdk-header-cell></th>
+            </ng-container>
 
-          <tr *cdkHeaderRowDef="leadColumns" cdk-header-row></tr>
-          <tr *cdkRowDef="let row; columns: leadColumns" cdk-row></tr>
-          <tfoot>
-            <tr *cdkFooterRowDef="leadColumns" cdk-footer-row></tr>
-          </tfoot>
-        </table>
+            <ng-container cdkColumnDef="lead">
+              <th *cdkHeaderCellDef cdk-header-cell scope="col">Lead</th>
+              <td *cdkCellDef="let row" cdk-cell>{{ row.lead }}</td>
+              <td *cdkFooterCellDef cdk-footer-cell>Total</td>
+            </ng-container>
+            @for (status of statuses; track status) {
+              <ng-container [cdkColumnDef]="status">
+                <th *cdkHeaderCellDef align="end" cdk-header-cell scope="col">
+                  {{ status }}
+                </th>
+                <td *cdkCellDef="let row" cdk-cell class="text-end">
+                  {{ row.byStatus[status] }}
+                </td>
+                <td *cdkFooterCellDef cdk-footer-cell class="text-end">
+                  {{ totalByStatus[status] }}
+                </td>
+              </ng-container>
+            }
+            <ng-container cdkColumnDef="budget">
+              <th *cdkHeaderCellDef align="end" cdk-header-cell scope="col">
+                Budget
+              </th>
+              <td *cdkCellDef="let row" cdk-cell class="text-end">
+                {{ row.budget }}
+              </td>
+              <td *cdkFooterCellDef cdk-footer-cell class="text-end">
+                {{ totalBudget }}
+              </td>
+            </ng-container>
+
+            <tr *cdkHeaderRowDef="groupColumns" cdk-header-row></tr>
+            <tr *cdkHeaderRowDef="leadColumns" cdk-header-row></tr>
+            <tr *cdkRowDef="let row; columns: leadColumns" cdk-row></tr>
+            <tfoot>
+              <tr *cdkFooterRowDef="leadColumns" cdk-footer-row></tr>
+            </tfoot>
+          </table>
+        </div>
+        <docs-code-block
+          class="mt-3 block"
+          language="html"
+          [code]="customMarkupExample"
+        />
       </demo-section>
 
       <api-docs>
@@ -267,6 +323,15 @@ const STATUS_VARIANTS: Record<Status, TagVariant> = {
             horizontally scrolling table; give its cells an opaque background
           </li>
         </ul>
+        <p class="mt-2">
+          <code>TableImports</code>: <code>CdkTableModule</code> plus the
+          styling directives for <code>table[cdk-table]</code>,
+          <code>tr[cdk-header-row]</code>, <code>tr[cdk-row]</code>,
+          <code>th[cdk-header-cell]</code> (with an <code>align</code> input),
+          <code>td[cdk-cell]</code>, <code>tfoot tr[cdk-footer-row]</code> and
+          <code>td[cdk-footer-cell]</code>. Header cells are sticky, so wrap the
+          table in an <code>overflow-auto</code> container.
+        </p>
         <p class="mt-2">Templates:</p>
         <ul>
           <li>
@@ -367,15 +432,41 @@ export class TableDocs {
   (stateChange)="tableState.set($event)"
 />`;
 
-  protected readonly leadColumns = ['lead', 'projects', 'budget'];
+  protected readonly statuses = STATUSES;
+  protected readonly groupColumns = [
+    'lead-group',
+    'projects-group',
+    'budget-group',
+  ];
+  protected readonly leadColumns = ['lead', ...STATUSES, 'budget'];
   protected readonly leads = LEADS.map(lead => {
     const own = PROJECTS.filter(project => project.lead === lead);
     return {
       lead,
-      projects: own.length,
+      byStatus: countByStatus(own),
       budget: own.reduce((sum, project) => sum + project.budget, 0),
     };
   });
+  protected readonly totalByStatus = countByStatus(PROJECTS);
+  protected readonly customMarkupExample = `<!-- imports: [TableImports] -->
+<table cdk-table [dataSource]="leads">
+  <ng-container cdkColumnDef="projects-group">
+    <th cdk-header-cell *cdkHeaderCellDef colspan="3">Projects</th>
+  </ng-container>
+  <ng-container cdkColumnDef="lead">
+    <th cdk-header-cell *cdkHeaderCellDef>Lead</th>
+    <td cdk-cell *cdkCellDef="let row">{{ row.lead }}</td>
+    <td cdk-footer-cell *cdkFooterCellDef>Total</td>
+  </ng-container>
+  <!-- … -->
+
+  <tr cdk-header-row *cdkHeaderRowDef="groupColumns"></tr>
+  <tr cdk-header-row *cdkHeaderRowDef="leadColumns"></tr>
+  <tr cdk-row *cdkRowDef="let row; columns: leadColumns"></tr>
+  <tfoot>
+    <tr cdk-footer-row *cdkFooterRowDef="leadColumns"></tr>
+  </tfoot>
+</table>`;
   protected readonly totalBudget = PROJECTS.reduce(
     (sum, project) => sum + project.budget,
     0
