@@ -30,7 +30,7 @@ import {
 } from './column';
 import { RowDetailDef } from './row-detail-def';
 import { SelectionModel } from './selection-model';
-import { VX_TABLE } from './table';
+import { TableImports } from './table';
 
 /** Id of the implicit selection checkbox column. */
 const SELECT_COLUMN = '__select';
@@ -54,7 +54,7 @@ let nextId = 0;
 @Component({
   selector: 'vx-data-table',
   imports: [
-    VX_TABLE,
+    TableImports,
     NgTemplateOutlet,
     RouterLink,
     TranslocoPipe,

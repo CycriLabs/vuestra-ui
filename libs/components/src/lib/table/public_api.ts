@@ -23,7 +23,7 @@ export { RowDetailDef } from './row-detail-def';
 export { SelectionModel, type RowIdFn } from './selection-model';
 export {
   Cell,
-  VX_TABLE,
+  TableImports,
   FooterCell,
   FooterRow,
   HeaderCell,
