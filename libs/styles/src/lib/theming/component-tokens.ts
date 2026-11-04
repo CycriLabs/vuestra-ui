@@ -352,6 +352,10 @@ export const COMPONENT_TOKENS = {
     rowSelectedBackground: '{primary.200}',
     detailBackground: 'color-mix(in oklab, {muted} 30%, transparent)',
     footerBackground: '{card}',
+    colorScheme: {
+      // the light primary shade is too bright behind the light dark-mode text
+      dark: { rowSelectedBackground: '{primary.900}' },
+    },
   },
   paginator: {
     gap: '0.5rem',
