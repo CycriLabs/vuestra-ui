@@ -169,7 +169,7 @@ const RECENT_COUNT = 8;
                 <vx-card-content>
                   <vx-file-upload
                     [multiple]="true"
-                    (filesChanged)="upload($event)"
+                    (valueChange)="upload($event)"
                   />
                 </vx-card-content>
               </vx-card>

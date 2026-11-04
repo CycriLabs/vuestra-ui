@@ -229,5 +229,9 @@
     "invalid": "Please enter a valid value."
   },
   "notes": "Notes",
-  "notes-home": "My notes"
+  "notes-home": "My notes",
+  "tagInput": {
+    "add": "Add tag…",
+    "remove": "Remove tag {{tag}}"
+  }
 }

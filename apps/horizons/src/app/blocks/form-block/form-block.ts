@@ -1,5 +1,5 @@
 import { JsonPipe } from '@angular/common';
-import { Component, signal, viewChild } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
 import { Button } from '@eam-js/components/button';
 import { CardImports } from '@eam-js/components/card';
@@ -17,9 +17,8 @@ import { RadioGroupImports } from '@eam-js/components/radio-group';
 import { Select } from '@eam-js/components/select';
 import { SelectButton } from '@eam-js/components/select-button';
 import { Switch } from '@eam-js/components/switch';
-import { Tag } from '@eam-js/components/tag';
+import { TagInput } from '@eam-js/components/tag-input';
 import { Textarea } from '@eam-js/components/textarea';
-import { FormBlockField } from './form-block-field';
 import {
   COUNTRIES,
   formBlockSchema,
@@ -45,7 +44,6 @@ import {
     DatePicker,
     DateRangePicker,
     FileUpload,
-    FormBlockField,
     FormField,
     FormFieldImports,
     FormRoot,
@@ -56,7 +54,7 @@ import {
     Select,
     SelectButton,
     Switch,
-    Tag,
+    TagInput,
     Textarea,
   ],
   templateUrl: './form-block.html',
@@ -65,8 +63,6 @@ import {
   },
 })
 export class FormBlock {
-  private readonly fileUpload = viewChild.required(FileUpload);
-
   protected readonly countries = COUNTRIES;
   protected readonly languages = LANGUAGES;
   protected readonly timezones = TIMEZONES;
@@ -95,41 +91,8 @@ export class FormBlock {
 
   protected readonly submitted = signal<unknown>(null);
 
-  protected interactive() {
-    return !this.form().disabled() && !this.form().readonly();
-  }
-
-  protected addSkill(event: Event, input: HTMLInputElement) {
-    // Enter would submit the form otherwise
-    event.preventDefault();
-    const skill = input.value.trim();
-    if (!skill || !this.interactive()) {
-      return;
-    }
-    this.form
-      .skills()
-      .value.update(skills =>
-        skills.includes(skill) ? skills : [...skills, skill]
-      );
-    this.form.skills().markAsTouched();
-    input.value = '';
-  }
-
-  protected removeSkill(skill: string) {
-    this.form
-      .skills()
-      .value.update(skills => skills.filter(item => item !== skill));
-    this.form.skills().markAsTouched();
-  }
-
-  protected setAttachments(files: File[]) {
-    this.form.attachments().value.set(files);
-    this.form.attachments().markAsTouched();
-  }
-
   protected reset() {
     this.form().reset(initialFormBlockModel());
-    this.fileUpload().clear();
     this.submitted.set(null);
   }
 

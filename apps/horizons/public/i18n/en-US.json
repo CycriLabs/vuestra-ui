@@ -104,5 +104,9 @@
     "email": "Please enter a valid email address.",
     "parse": "Please enter a valid value.",
     "invalid": "Please enter a valid value."
+  },
+  "tagInput": {
+    "add": "Add tag…",
+    "remove": "Remove tag {{tag}}"
   }
 }

@@ -50,7 +50,7 @@ export interface UploadVersionDialogData {
         </p>
 
         @if (progress() === null) {
-          <vx-file-upload (filesChanged)="file.set($event[0] ?? null)" />
+          <vx-file-upload (valueChange)="file.set($event[0] ?? null)" />
         } @else {
           <vx-progress
             [label]="t('progress', { name: file()?.name })"

@@ -26,7 +26,7 @@ export interface AttachReceiptDialogData {
       </div>
 
       <div vx-dialog-content>
-        <vx-file-upload accept="image/*" (filesChanged)="onFileInput($event)" />
+        <vx-file-upload accept="image/*" (valueChange)="onFileInput($event)" />
       </div>
 
       <div align="end" vx-dialog-actions>

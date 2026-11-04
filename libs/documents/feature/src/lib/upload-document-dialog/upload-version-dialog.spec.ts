@@ -44,7 +44,7 @@ describe('UploadVersionDialog', () => {
     const file = new File(['v2'], 'lease-v2.pdf');
     fixture.debugElement
       .query(By.directive(FileUpload))
-      .componentInstance.filesChanged.emit([file]);
+      .componentInstance.value.set([file]);
     await fixture.whenStable();
 
     const upload = [...fixture.nativeElement.querySelectorAll('button')].find(

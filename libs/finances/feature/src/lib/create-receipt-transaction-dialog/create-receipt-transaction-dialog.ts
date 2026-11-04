@@ -79,7 +79,7 @@ export interface CreateReceiptTransactionDialogData {
 
           <vx-file-upload
             accept="image/*"
-            (filesChanged)="onFileInput($event)"
+            (valueChange)="onFileInput($event)"
           />
         </div>
       </div>

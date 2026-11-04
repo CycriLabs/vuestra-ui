@@ -1,14 +1,18 @@
 import {
+  booleanAttribute,
   Component,
   computed,
   ElementRef,
   input,
+  model,
   output,
   signal,
   viewChild,
 } from '@angular/core';
+import { FormValueControl } from '@angular/forms/signals';
 import { Avatar } from '../avatar';
 import { Button } from '../button';
+import { FormFieldControl } from '../form-field/form-field-control';
 import { Icon } from '../icon';
 import { FileEntry, type FileSystemFileEntry } from './file-entry';
 
@@ -43,14 +47,16 @@ export function humanReadableFileSize(
 
     <div class="grow"></div>
 
-    <button
-      aria-label="Remove file"
-      type="button"
-      vx-button
-      (click)="remove.emit()"
-    >
-      <vx-icon>delete</vx-icon>
-    </button>
+    @if (removable()) {
+      <button
+        type="button"
+        vx-button
+        [attr.aria-label]="'Remove ' + file().name"
+        (click)="remove.emit()"
+      >
+        <vx-icon>delete</vx-icon>
+      </button>
+    }
   `,
   styles: [
     `
@@ -65,6 +71,7 @@ export function humanReadableFileSize(
 })
 export class FileListItemComponent {
   readonly file = input.required<File>();
+  readonly removable = input(true);
 
   readonly remove = output<void>();
 
@@ -87,13 +94,18 @@ export class FileListItemComponent {
   template: `
     @if (files().length > 0) {
       @for (file of files(); track file.name + '-' + $index) {
-        <vx-file-list-item [file]="file" (remove)="onRemoveFile(file)" />
+        <vx-file-list-item
+          [file]="file"
+          [removable]="removable()"
+          (remove)="onRemoveFile(file)"
+        />
       }
     }
   `,
 })
 export class FileListComponent {
   readonly files = input.required<File[]>();
+  readonly removable = input(true);
 
   readonly remove = output<File>();
 
@@ -108,7 +120,9 @@ export class FileListComponent {
   template: `
     <div
       class="drop-zone"
+      [class.disabled]="disabled()"
       [class.dragging-over]="isDraggingOverDropZone()"
+      [class.invalid]="errorState()"
       (dragleave)="onDragLeave()"
       (dragover)="onDragOver()"
       (drop)="onDrop($event)"
@@ -128,9 +142,15 @@ export class FileListComponent {
       />
       <span class="drop-text">Drag & Drop your files or</span>
       <button
+        #browseButton
         type="button"
         vx-button
+        [attr.aria-describedby]="ariaDescribedby()"
+        [attr.aria-disabled]="readonly() || null"
+        [attr.aria-invalid]="errorState() || null"
+        [attr.id]="id()"
         [disabled]="disabled()"
+        (blur)="touch.emit()"
         (click)="choose()"
       >
         Browse
@@ -139,7 +159,8 @@ export class FileListComponent {
 
     <vx-file-list
       class="my-2 flex flex-col gap-2"
-      [files]="files()"
+      [files]="value()"
+      [removable]="interactive()"
       (remove)="onRemoveFile($event)"
     />
   `,
@@ -158,48 +179,91 @@ export class FileListComponent {
         background-color: #f0f8ff;
       }
 
+      .invalid {
+        border-color: var(--destructive);
+      }
+
+      .disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+
       .drop-text {
         display: block;
         margin-bottom: 10px;
       }
     `,
   ],
+  providers: [{ provide: FormFieldControl, useExisting: FileUpload }],
+  host: {
+    class: 'block',
+    '[attr.id]': 'null',
+    '[attr.aria-describedby]': 'null',
+  },
 })
-export class FileUpload {
+export class FileUpload
+  extends FormFieldControl
+  implements FormValueControl<File[]>
+{
   readonly accept = input('*');
   readonly directory = input(false);
-  readonly disabled = input(false);
   readonly multiple = input(false);
+  readonly disabled = input(false, { transform: booleanAttribute });
+  /** Shows the files, but they can't be changed; set by `[formField]`. */
+  readonly readonly = input(false, { transform: booleanAttribute });
+  /** The id of the browse button, for a label. */
+  readonly id = input<string>();
+  readonly ariaDescribedby = input<string>();
 
-  readonly filesChanged = output<File[]>();
+  /**
+   * The chosen files; with `[formField]` the field value. Setting `[]`
+   * clears the list.
+   */
+  readonly value = model<File[]>([]);
+
+  /** Emits when files are chosen or removed, or the browse button is left. */
+  readonly touch = output<void>();
 
   private readonly fileInput =
     viewChild.required<ElementRef<HTMLInputElement>>('fileInput');
+  private readonly browseButton =
+    viewChild.required<ElementRef<HTMLButtonElement>>('browseButton');
 
   protected readonly isDraggingOverDropZone = signal(false);
-  protected readonly files = signal<File[]>([]);
+  protected readonly interactive = computed(
+    () => !this.disabled() && !this.readonly()
+  );
 
   /** Forget the chosen files, e.g. once they have been uploaded. */
   clear(): void {
-    this.files.set([]);
-    this.fileInput().nativeElement.value = '';
+    this.value.set([]);
   }
 
   choose(): void {
-    this.fileInput().nativeElement.click();
+    if (this.interactive()) {
+      this.fileInput().nativeElement.click();
+    }
+  }
+
+  /** Focuses the browse button, e.g. for `focusFirstInvalidField`. */
+  focus(options?: FocusOptions): void {
+    this.browseButton().nativeElement.focus(options);
   }
 
   onFileChange(event: Event): void {
-    if (event.target) {
-      const items = (event.target as HTMLInputElement).files;
-      if (items) {
-        this.checkFiles(items);
-      }
+    const target = event.target as HTMLInputElement | null;
+    if (target?.files) {
+      this.checkFiles(target.files);
+      // the files are kept in `value`; choosing the same file again works
+      target.value = '';
     }
   }
 
   onDrop(event: DragEvent): boolean {
     this.isDraggingOverDropZone.set(false);
+    if (!this.interactive()) {
+      return false;
+    }
     if (event.dataTransfer) {
       event.dataTransfer.dropEffect = 'copy';
       let items: FileList | DataTransferItemList;
@@ -214,7 +278,7 @@ export class FileUpload {
   }
 
   onDragOver(): boolean {
-    this.isDraggingOverDropZone.set(true);
+    this.isDraggingOverDropZone.set(this.interactive());
     return false;
   }
 
@@ -303,20 +367,16 @@ export class FileUpload {
 
     // dropped entries provide their file asynchronously
     (fileEntry.fileSystemEntry as FileSystemFileEntry).file(file => {
-      if (this.multiple()) {
-        this.files.update(cur => [...cur, file]);
-      } else {
-        this.files.set([file]);
-      }
-      this.filesChanged.emit(this.files());
+      this.value.update(files => (this.multiple() ? [...files, file] : [file]));
+      this.touch.emit();
     });
   }
 
-  onRemoveFile($event: File): void {
-    if (!this.files().length) {
+  onRemoveFile(removed: File): void {
+    if (!this.interactive()) {
       return;
     }
-    this.files.update(files => files.filter(file => file.name !== $event.name));
-    this.filesChanged.emit(this.files());
+    this.value.update(files => files.filter(file => file !== removed));
+    this.touch.emit();
   }
 }

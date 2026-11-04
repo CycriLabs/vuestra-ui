@@ -46,7 +46,7 @@ export interface UploadAttachmentsResult {
       <div icon="upload_file" vx-dialog-title>{{ t('title') }}</div>
 
       <div class="flex flex-col gap-2" vx-dialog-content>
-        <vx-file-upload [multiple]="true" (filesChanged)="files.set($event)" />
+        <vx-file-upload [multiple]="true" [(value)]="files" />
 
         @if (single()) {
           <vx-form-field>
