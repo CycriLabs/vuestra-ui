@@ -266,6 +266,18 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
+        path: 'nav-menu',
+        loadComponent: () =>
+          import('./documentation/components/nav-menu-docs').then(
+            m => m.NavMenuDocs
+          ),
+        title: 'Nav Menu',
+        data: {
+          description:
+            'Side navigation tree with groups and dividers that highlights the current page.',
+        },
+      },
+      {
         path: 'paginator',
         loadComponent: () =>
           import('./documentation/components/paginator-docs').then(
@@ -503,6 +515,17 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
+        path: 'interactive-input',
+        loadComponent: () =>
+          import('./documentation/components/interactive-input-docs').then(
+            m => m.InteractiveInputDocs
+          ),
+        title: 'Interactive Input',
+        data: {
+          description: 'Show a value as text and edit it in place on click.',
+        },
+      },
+      {
         path: 'radio-group',
         loadComponent: () =>
           import('./documentation/components/radio-group-docs').then(
@@ -737,6 +760,16 @@ export const generalRoutes: DataRoutes = [
     data: {
       description:
         'Set of typography classes to style text elements consistently.',
+    },
+  },
+  {
+    path: 'utilities',
+    loadComponent: () =>
+      import('./documentation/utilities-docs').then(m => m.UtilitiesDocs),
+    title: 'Utilities',
+    data: {
+      description:
+        'Directives, pipes and helpers: autofocus, click outside, debounce click, hotkeys, repeat, resize observer, truncate, markdown and history.',
     },
   },
   {
