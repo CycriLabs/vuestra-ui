@@ -126,9 +126,7 @@ const TEAMS: Team[] = [
  * endpoint would.
  */
 export const loadTeams: DataLoader<Team> = request => {
-  const search = (
-    (request as { filter?: { value: string }[] }).filter?.[0]?.value ?? ''
-  ).toLowerCase();
+  const search = (request.filter?.[0]?.value ?? '').toLowerCase();
   const matches = TEAMS.filter(team =>
     team.name.toLowerCase().includes(search)
   );
