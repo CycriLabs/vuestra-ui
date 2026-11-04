@@ -1,3 +1,4 @@
+import { TagInput } from '@eam-js/components/tag-input';
 import { Component, computed, inject, signal } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import {
@@ -10,7 +11,7 @@ import { Icon } from '@eam-js/components/icon';
 import { injectQuery } from '@eam-js/core/http';
 import { TranslocoDirective } from '@eam-js/core/i18n';
 import { DocumentsRepository } from '@eam-js/documents/data-access';
-import { DocumentTagsInput } from './document-tags-input';
+import { normalizeTag, TAG_SEPARATORS } from '../model/document-meta';
 
 export interface TagsDialogData {
   /** Number of documents the tags are added to. */
@@ -24,7 +25,7 @@ export interface TagsDialogData {
     TranslocoDirective,
     Button,
     DialogImports,
-    DocumentTagsInput,
+    TagInput,
     FormFieldImports,
     Icon,
   ],
@@ -37,11 +38,14 @@ export interface TagsDialogData {
       <div vx-dialog-content>
         <vx-form-field>
           <label for="tags-dialog-input" vxLabel>{{ t('details.tags') }}</label>
-          <document-tags-input
+          <vx-tag-input
             #input
-            inputId="tags-dialog-input"
+            id="tags-dialog-input"
+            prefix="#"
+            [normalize]="normalizeTag"
+            [separators]="tagSeparators"
             [suggestions]="suggestions()"
-            [(tags)]="tags"
+            [(value)]="tags"
           />
         </vx-form-field>
       </div>
@@ -73,6 +77,8 @@ export class TagsDialog {
     () => this.tagsQuery.data()?.data.map(tag => tag.name) ?? []
   );
   protected readonly tags = signal<string[]>([]);
+  protected readonly normalizeTag = normalizeTag;
+  protected readonly tagSeparators = TAG_SEPARATORS;
 
   protected add() {
     const tags = this.tags();

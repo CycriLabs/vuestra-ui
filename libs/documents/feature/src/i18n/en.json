@@ -38,10 +38,6 @@
     "delete-title": "Delete folder",
     "delete-message": "Delete the folder \"{{name}}\"? Its documents and subfolders are moved to the parent folder."
   },
-  "tags": {
-    "add": "Add tag…",
-    "remove": "Remove tag {{tag}}"
-  },
   "bulk": {
     "label": "Actions on the selected documents",
     "selected": "Selected: {{count}}",

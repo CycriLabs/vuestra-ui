@@ -1,3 +1,4 @@
+import { TagInput } from '@eam-js/components/tag-input';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { Button } from '@eam-js/components/button';
 import {
@@ -31,7 +32,7 @@ import {
   UploadEntry,
   uploadEntry,
 } from '../model/upload-entry';
-import { DocumentTagsInput } from '../shared/document-tags-input';
+import { normalizeTag, TAG_SEPARATORS } from '../model/document-meta';
 import { UploadEntryList } from './upload-entry-list';
 
 export interface UploadDocumentDialogData {
@@ -55,7 +56,7 @@ const CONCURRENCY = 2;
     TranslocoDirective,
     Button,
     DialogImports,
-    DocumentTagsInput,
+    TagInput,
     FileUpload,
     FormFieldImports,
     Icon,
@@ -119,10 +120,13 @@ const CONCURRENCY = 2;
 
             <vx-form-field class="sm:col-span-2">
               <label for="upload-tags" vxLabel>{{ t('tags') }}</label>
-              <document-tags-input
-                inputId="upload-tags"
+              <vx-tag-input
+                id="upload-tags"
+                prefix="#"
+                [normalize]="normalizeTag"
+                [separators]="tagSeparators"
                 [suggestions]="tagSuggestions()"
-                [(tags)]="tags"
+                [(value)]="tags"
               />
             </vx-form-field>
           </div>
@@ -192,7 +196,9 @@ export class UploadDocumentDialog {
       )
   );
 
-  private readonly tagsInput = viewChild(DocumentTagsInput);
+  private readonly tagsInput = viewChild(TagInput);
+  protected readonly normalizeTag = normalizeTag;
+  protected readonly tagSeparators = TAG_SEPARATORS;
 
   private readonly foldersQuery = injectQuery(() => this.repository.folders());
   private readonly tagsQuery = injectQuery(() => this.repository.tags());
