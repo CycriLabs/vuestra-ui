@@ -10,14 +10,26 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lint-and-test:
-    name: Lint & Test affected
+  affected:
+    # lint, test and build run as parallel jobs, each on its own runner
+    name: ${{ matrix.name }} affected
     # drafts are work in progress, skip them to save runner minutes
     if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
+    strategy:
+      # report every failing target, not only the first one
+      fail-fast: false
+      matrix:
+        include:
+          - name: Lint
+            target: lint
+          - name: Test
+            target: test
+          - name: Build
+            target: build
     steps:
       - name: Checkout [${{ github.head_ref || github.ref_name }}]
         uses: actions/checkout@v6
@@ -30,13 +42,9 @@ jobs:
 
       - name: Setup Nx cache
         uses: ./.github/actions/setup-nx-cache
+        with:
+          key: nx-${{ matrix.target }}
 
       # compare against the PR's target branch instead of nx.json's defaultBase (origin/develop)
-      - name: Lint
-        run: npm run affected:lint -- --base=origin/${{ github.base_ref }}
-
-      - name: Test
-        run: npm run affected:test -- --base=origin/${{ github.base_ref }}
-
-      - name: Build
-        run: npm run affected:build -- --base=origin/${{ github.base_ref }}
+      - name: ${{ matrix.name }}
+        run: npm run affected:${{ matrix.target }} -- --base=origin/${{ github.base_ref }}

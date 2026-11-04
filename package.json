@@ -30,9 +30,9 @@
     "e2e": "ng e2e",
     "typecheck": "tsc -p tsconfig.typecheck.json",
     "affected": "nx affected",
-    "affected:lint": "nx affected:lint",
-    "affected:test": "nx affected:test --passWithNoTests",
-    "affected:build": "nx affected:build",
+    "affected:lint": "nx affected -t lint",
+    "affected:test": "nx affected -t test --passWithNoTests",
+    "affected:build": "nx affected -t build",
     "all:lint": "nx run-many --target=lint --all",
     "all:test": "nx run-many --target=test --all --passWithNoTests",
     "all:test:coverage": "nx run-many --target=test --all --passWithNoTests --coverage",
@@ -109,8 +109,8 @@
     "@typescript-eslint/eslint-plugin": "^8.70.0",
     "@typescript-eslint/parser": "^8.70.0",
     "@typescript-eslint/utils": "^8.70.0",
-    "@vitest/coverage-v8": "4.0.9",
-    "@vitest/ui": "4.0.9",
+    "@vitest/coverage-v8": "4.1.12",
+    "@vitest/ui": "4.1.12",
     "angular-eslint": "22.6.0",
     "eslint": "^10.10.0",
     "eslint-config-prettier": "^10.1.8",
@@ -126,8 +126,7 @@
     "typescript": "6.0.3",
     "typescript-eslint": "^8.70.0",
     "vite": "8.0.9",
-    "vite-tsconfig-paths": "6.1.1",
-    "vitest": "4.0.9"
+    "vitest": "4.1.12"
   },
   "allowScripts": {
     "@parcel/watcher": true,

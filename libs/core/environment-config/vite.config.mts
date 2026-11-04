@@ -1,12 +1,16 @@
 /// <reference types='vitest' />
 import angular from '@analogjs/vite-plugin-angular';
 import { defineConfig } from 'vite';
-import tsconfigPaths from 'vite-tsconfig-paths';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
   cacheDir: '../../../node_modules/.vite/libs/core/environment-config',
-  plugins: [angular(), tsconfigPaths()],
+  resolve: { tsconfigPaths: true },
+  plugins: [
+    // the vite configs only run the tests; without it, the plugin looks for a
+    // tsconfig.app.json when Nx loads the config outside of Vitest
+    angular({ tsconfig: './tsconfig.spec.json' }),
+  ],
   // Uncomment this if you are using workers.
   // worker: {
   //  plugins: [],

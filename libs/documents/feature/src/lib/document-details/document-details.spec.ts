@@ -1,6 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { AttachmentStatus } from '@eam-js/attachments/api';
+import {
+  EnvironmentConfig,
+  provideEnvironmentConfig,
+} from '@eam-js/core/environment-config';
 import { provideHttpTesting } from '@eam-js/core/http/testing';
 import { TranslocoTestingModule } from '@eam-js/core/i18n';
 import { provideL10n } from '@eam-js/core/l10n';
@@ -33,6 +37,11 @@ describe('DocumentDetails', () => {
     TestBed.configureTestingModule({
       imports: [TranslocoTestingModule.forRoot({ langs: { en: {} } })],
       providers: [
+        // the i18n scopes of child components read the languages
+        provideEnvironmentConfig({
+          languages: ['en'],
+          defaultLanguage: 'en',
+        } as EnvironmentConfig),
         provideHttpTesting(),
         provideRouter([]),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),

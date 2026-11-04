@@ -131,7 +131,15 @@ describe('EntityNotes', () => {
   it('should delete a note after confirmation', async () => {
     await flushNotes([note('1', 0)]);
 
-    const deleteButton = query<HTMLButtonElement>('note-card button')[1];
+    // the card's actions can render after the list under load, e.g. in CI
+    const deleteButton = await vi.waitFor(
+      () => {
+        const button = query<HTMLButtonElement>('note-card button')[1];
+        expect(button).toBeDefined();
+        return button;
+      },
+      { timeout: 5000 }
+    );
     deleteButton.click();
 
     expect(confirm).toHaveBeenCalledWith(
