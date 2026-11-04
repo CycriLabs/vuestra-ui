@@ -233,5 +233,19 @@
   "tagInput": {
     "add": "Add tag…",
     "remove": "Remove tag {{tag}}"
+  },
+  "commandBar": {
+    "search": "Search…",
+    "label": "Search pages and actions",
+    "placeholder": "What are you looking for?",
+    "results": "Results",
+    "clear": "Clear the search",
+    "searching": "Searching for “{{query}}”…",
+    "empty": "No results for “{{query}}”",
+    "error": "The search failed. Please try again.",
+    "count": "{{count}} results",
+    "select": "to select",
+    "navigate": "to navigate",
+    "close": "to close"
   }
 }
