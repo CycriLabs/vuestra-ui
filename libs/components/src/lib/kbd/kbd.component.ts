@@ -12,12 +12,11 @@ import { Component, input } from '@angular/core';
         align-items: center;
         justify-content: center;
         border-radius: 0.5rem;
-        background-color: #eee;
-        border: 1px solid #b4b4b4;
-        box-shadow:
-          0 1px 1px rgba(0, 0, 0, 0.2),
-          0 2px 0 0 rgba(255, 255, 255, 0.7) inset;
-        color: #333;
+        background-color: var(--muted);
+        border: 1px solid var(--border);
+        box-shadow: 0 1px 0 0 var(--border);
+        color: var(--foreground);
+        font-family: inherit;
 
         &.xs {
           padding-left: 0.25rem;

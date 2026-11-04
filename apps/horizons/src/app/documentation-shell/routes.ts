@@ -143,6 +143,17 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
+        path: 'date-time',
+        loadComponent: () =>
+          import('./documentation/components/date-time-docs').then(
+            m => m.DateTimeDocs
+          ),
+        title: 'Date Time',
+        data: {
+          description: 'Format dates and times in the active locale.',
+        },
+      },
+      {
         path: 'empty-state',
         loadComponent: () =>
           import('./documentation/components/empty-state-docs').then(
@@ -160,6 +171,25 @@ export const componentGroups: ComponentGroup[] = [
         title: 'Icon',
         data: {
           description: 'Display Material Icons with customizable size.',
+        },
+      },
+      {
+        path: 'kbd',
+        loadComponent: () =>
+          import('./documentation/components/kbd-docs').then(m => m.KbdDocs),
+        title: 'Kbd',
+        data: {
+          description: 'Display keys and keyboard shortcuts.',
+        },
+      },
+      {
+        path: 'list',
+        loadComponent: () =>
+          import('./documentation/components/list-docs').then(m => m.ListDocs),
+        title: 'List',
+        data: {
+          description:
+            'Stack items with icons in labelled sections, e.g. a settings menu.',
         },
       },
       {
@@ -187,6 +217,18 @@ export const componentGroups: ComponentGroup[] = [
     id: 'navigation',
     title: 'Navigation',
     routes: [
+      {
+        path: 'breadcrumb',
+        loadComponent: () =>
+          import('./documentation/components/breadcrumb-docs').then(
+            m => m.BreadcrumbDocs
+          ),
+        title: 'Breadcrumb',
+        data: {
+          description:
+            'Show the path to the current page, built from the routes.',
+        },
+      },
       {
         path: 'paginator',
         loadComponent: () =>
@@ -267,6 +309,18 @@ export const componentGroups: ComponentGroup[] = [
         title: 'Progress',
         data: {
           description: 'Display progress with a customizable bar.',
+        },
+      },
+      {
+        path: 'skeleton',
+        loadComponent: () =>
+          import('./documentation/components/skeleton-docs').then(
+            m => m.SkeletonDocs
+          ),
+        title: 'Skeleton',
+        data: {
+          description:
+            'Placeholders in the shape of the content while it loads.',
         },
       },
       {
@@ -478,6 +532,17 @@ export const componentGroups: ComponentGroup[] = [
         title: 'Divider',
         data: {
           description: 'Visual separator for content sections.',
+        },
+      },
+      {
+        path: 'heading',
+        loadComponent: () =>
+          import('./documentation/components/heading-docs').then(
+            m => m.HeadingDocs
+          ),
+        title: 'Heading',
+        data: {
+          description: 'Page header with title, actions and a menu bar.',
         },
       },
       {
