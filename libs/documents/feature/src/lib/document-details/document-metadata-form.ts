@@ -1,3 +1,4 @@
+import { TagInput } from '@eam-js/components/tag-input';
 import {
   Component,
   computed,
@@ -40,8 +41,8 @@ import {
 } from '../model/document-changes';
 import { UNFILED } from '../model/documents-params';
 import { folderOptions } from '../model/folder-tree';
-import { DocumentTagsInput } from '../shared/document-tags-input';
 import { DocumentsActions } from '../state/documents-actions';
+import { normalizeTag, TAG_SEPARATORS } from '../model/document-meta';
 
 /**
  * Edits the name, description, type, folder and tags of a document. Edits
@@ -54,7 +55,7 @@ import { DocumentsActions } from '../state/documents-actions';
     FormRoot,
     TranslocoDirective,
     Button,
-    DocumentTagsInput,
+    TagInput,
     FormFieldImports,
     Icon,
     Input,
@@ -136,11 +137,14 @@ import { DocumentsActions } from '../state/documents-actions';
       } @else {
         <vx-form-field>
           <label for="document-tags" vxLabel>{{ t('tags') }}</label>
-          <document-tags-input
-            inputId="document-tags"
+          <vx-tag-input
+            id="document-tags"
+            prefix="#"
+            [normalize]="normalizeTag"
+            [separators]="tagSeparators"
             [suggestions]="tagSuggestions()"
-            [tags]="model().tags"
-            (tagsChange)="setTags($event)"
+            [value]="model().tags"
+            (valueChange)="setTags($event)"
           />
         </vx-form-field>
       }
@@ -204,7 +208,9 @@ export class DocumentMetadataForm {
     () => Object.keys(this.changes()).length > 0
   );
 
-  private readonly tagsInput = viewChild(DocumentTagsInput);
+  private readonly tagsInput = viewChild(TagInput);
+  protected readonly normalizeTag = normalizeTag;
+  protected readonly tagSeparators = TAG_SEPARATORS;
   private readonly foldersQuery = injectQuery(() => this.repository.folders());
   private readonly tagsQuery = injectQuery(() => this.repository.tags());
   private readonly typeLabels = translateObjectSignal('types');

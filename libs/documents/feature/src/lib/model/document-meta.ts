@@ -55,3 +55,6 @@ export function normalizeTag(tag: string): string | null {
     .trim();
   return result || null;
 }
+
+/** Characters that add a typed tag besides Enter; tags have no spaces. */
+export const TAG_SEPARATORS = [',', ' '];

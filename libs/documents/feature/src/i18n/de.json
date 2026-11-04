@@ -38,10 +38,6 @@
     "delete-title": "Ordner löschen",
     "delete-message": "Den Ordner „{{name}}“ löschen? Seine Dokumente und Unterordner werden in den übergeordneten Ordner verschoben."
   },
-  "tags": {
-    "add": "Tag hinzufügen…",
-    "remove": "Tag {{tag}} entfernen"
-  },
   "bulk": {
     "label": "Aktionen für die ausgewählten Dokumente",
     "selected": "Ausgewählt: {{count}}",
