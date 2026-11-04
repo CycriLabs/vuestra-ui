@@ -33,10 +33,15 @@ describe('ReconcileAccountDialog', () => {
     httpController.match(request => request.url === PREVIEW_URL);
   const nextPreview = async (): Promise<TestRequest> => {
     let request: TestRequest | undefined;
-    await vi.waitFor(() => {
-      [request] = previews();
-      expect(request).toBeDefined();
-    });
+    // the preview waits for a real debounce timer, which takes longer than the
+    // default 1s of waitFor on a busy machine, e.g. under parallel CI load
+    await vi.waitFor(
+      () => {
+        [request] = previews();
+        expect(request).toBeDefined();
+      },
+      { timeout: 5000 }
+    );
     return request as TestRequest;
   };
   const type = (selector: string, value: string) => {
