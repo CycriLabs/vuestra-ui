@@ -1,14 +1,29 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@eam-js/components/button';
+import {
+  COMMAND_CLIENT,
+  CommandBar,
+  CommandBarButton,
+  CommandBarService,
+} from '@eam-js/components/command-bar';
 import { Icon } from '@eam-js/components/icon';
 import { PopoverModule } from '@eam-js/components/popover';
 import { RadioGroupImports } from '@eam-js/components/radio-group';
 import { AppearanceService } from '@eam-js/styles';
+import { DocsCommandClient } from './docs-command-client';
 
 @Component({
   selector: 'app-top-bar',
-  imports: [RouterLink, Button, Icon, PopoverModule, RadioGroupImports],
+  imports: [
+    RouterLink,
+    Button,
+    CommandBar,
+    CommandBarButton,
+    Icon,
+    PopoverModule,
+    RadioGroupImports,
+  ],
   template: `
     <div class="layout-top-bar">
       <a routerLink="/" variant="link" vx-button>Home</a>
@@ -24,6 +39,36 @@ import { AppearanceService } from '@eam-js/styles';
       </a>
 
       <div class="grow"></div>
+
+      <vx-command-bar>
+        <ng-template #quickLinks>
+          <nav aria-label="Popular pages" class="flex flex-col gap-1 p-1">
+            <div class="vx-text-muted-xs px-1">Popular</div>
+            @for (link of popularPages; track link.url) {
+              <a
+                class="text-foreground justify-start"
+                variant="none"
+                vx-button
+                [routerLink]="link.url"
+              >
+                <vx-icon aria-hidden="true">{{ link.icon }}</vx-icon>
+                {{ link.title }}
+              </a>
+            }
+          </nav>
+        </ng-template>
+      </vx-command-bar>
+      <vx-command-bar-button class="mr-2 max-md:hidden" />
+      <button
+        aria-label="Search"
+        class="mr-2 md:hidden"
+        size="icon-s"
+        variant="outline"
+        vx-button
+        (click)="commandBar.open()"
+      >
+        <vx-icon size="s">search</vx-icon>
+      </button>
 
       <button
         aria-label="darkMode"
@@ -60,9 +105,27 @@ import { AppearanceService } from '@eam-js/styles';
       </vx-radio-group>
     </ng-template>
   `,
+  providers: [{ provide: COMMAND_CLIENT, useClass: DocsCommandClient }],
 })
 export class AppTopBar {
   private readonly appearance = inject(AppearanceService);
+
+  protected readonly commandBar = inject(CommandBarService);
+  protected readonly popularPages = [
+    {
+      title: 'Getting Started',
+      url: '/documentation/getting-started',
+      icon: 'menu_book',
+    },
+    {
+      title: 'Components Overview',
+      url: '/documentation/components',
+      icon: 'widgets',
+    },
+    { title: 'Theming', url: '/documentation/theming', icon: 'palette' },
+    { title: 'Theme Generator', url: '/theme-generator', icon: 'web' },
+    { title: 'Blocks', url: '/blocks', icon: 'web' },
+  ];
 
   protected readonly isDarkMode = this.appearance.isDarkMode;
   protected readonly darkModeIcon = this.appearance.darkModeIcon;
