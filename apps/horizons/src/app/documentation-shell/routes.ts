@@ -97,6 +97,18 @@ export const componentGroups: ComponentGroup[] = [
     title: 'Data Display',
     routes: [
       {
+        path: 'attribute-list',
+        loadComponent: () =>
+          import('./documentation/components/attribute-list-docs').then(
+            m => m.AttributeListDocs
+          ),
+        title: 'Attribute List',
+        data: {
+          description:
+            'Show the properties of a record as label and value rows.',
+        },
+      },
+      {
         path: 'avatar',
         loadComponent: () =>
           import('./documentation/components/avatar-docs').then(
@@ -242,6 +254,18 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
+        path: 'command-bar',
+        loadComponent: () =>
+          import('./documentation/components/command-bar-docs').then(
+            m => m.CommandBarDocs
+          ),
+        title: 'Command Bar',
+        data: {
+          description:
+            'Search pages and actions in a dialog, opened with ⌘K or Ctrl+K.',
+        },
+      },
+      {
         path: 'paginator',
         loadComponent: () =>
           import('./documentation/components/paginator-docs').then(
@@ -302,6 +326,18 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
+        path: 'error-view',
+        loadComponent: () =>
+          import('./documentation/components/error-view-docs').then(
+            m => m.ErrorViewDocs
+          ),
+        title: 'Error View',
+        data: {
+          description:
+            'Error page that lists the last errors with their stack traces.',
+        },
+      },
+      {
         path: 'notification',
         loadComponent: () =>
           import('./documentation/components/notification-docs').then(
@@ -333,6 +369,18 @@ export const componentGroups: ComponentGroup[] = [
         data: {
           description:
             'Placeholders in the shape of the content while it loads.',
+        },
+      },
+      {
+        path: 'view-container',
+        loadComponent: () =>
+          import('./documentation/components/view-container-docs').then(
+            m => m.ViewContainerDocs
+          ),
+        title: 'View Container',
+        data: {
+          description:
+            'Render the loading, error, empty or data template for a view state.',
         },
       },
       {
@@ -384,6 +432,18 @@ export const componentGroups: ComponentGroup[] = [
         title: 'Checkbox',
         data: {
           description: 'Styled checkbox component for forms.',
+        },
+      },
+      {
+        path: 'collection-select',
+        loadComponent: () =>
+          import('./documentation/components/collection-select-docs').then(
+            m => m.CollectionSelectDocs
+          ),
+        title: 'Collection Select',
+        data: {
+          description:
+            'Select from a large backend collection, loaded page by page and searched on the server.',
         },
       },
       {
@@ -544,6 +604,18 @@ export const componentGroups: ComponentGroup[] = [
         title: 'Divider',
         data: {
           description: 'Visual separator for content sections.',
+        },
+      },
+      {
+        path: 'feature-shell-container',
+        loadComponent: () =>
+          import('./documentation/components/feature-shell-container-docs').then(
+            m => m.FeatureShellContainerDocs
+          ),
+        title: 'Feature Shell Container',
+        data: {
+          description:
+            'Layout of a feature with heading, breadcrumb, actions, menu bar and sidebar slots.',
         },
       },
       {

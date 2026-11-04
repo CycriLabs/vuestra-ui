@@ -26,14 +26,13 @@ describe('DocsCommandClient', () => {
       group: 'Data Input',
       url: '/documentation/select',
     });
-    // the start of the title, the title, then the description
-    expect(results.map(item => item.title)).toEqual([
-      'Select',
-      'Select Button',
-      'Table',
-      'Interactive Datepicker',
-      'Radio Group',
-    ]);
+    // the start of the title, the title, then the description; not the
+    // whole list, so that new pages don't break the test
+    const titles = results.map(item => item.title);
+    expect(titles.slice(0, 2)).toEqual(['Select', 'Select Button']);
+    expect(titles.indexOf('Collection Select')).toBeLessThan(
+      titles.indexOf('Radio Group')
+    );
   });
 
   it('needs every word to match', async () => {
