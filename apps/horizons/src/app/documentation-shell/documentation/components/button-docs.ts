@@ -158,6 +158,13 @@ interface ButtonOptions {
             <code>variant</code>: 'default' | 'destructive' | 'secondary' |
             'outline' | 'link' - Sets the variant of the button
           </li>
+          <li>
+            <code>loading</code>: boolean - Shows a spinner before the label;
+            import <code>LoadingButtonDirective</code> from
+            <code>@eam-js/components/loading-button</code>. It doesn't disable
+            the button, so also bind <code>disabled</code> to avoid double
+            submits.
+          </li>
         </ul>
       </api-docs>
     </demo-container>
