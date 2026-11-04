@@ -223,42 +223,25 @@
   <fieldset class="grid gap-4 md:grid-cols-2">
     <legend class="mb-4 text-lg font-semibold">Extras</legend>
 
-    <form-block-field [field]="form.skills">
+    <vx-form-field>
       <label for="form-block-skills" vxLabel>Skills</label>
-      @if (form.skills().value().length) {
-      <div class="flex flex-wrap gap-1">
-        @for (skill of form.skills().value(); track skill) {
-        <vx-tag
-          [removable]="interactive()"
-          [removeLabel]="'Remove ' + skill"
-          (removed)="removeSkill(skill)"
-        >
-          {{ skill }}
-        </vx-tag>
-        }
-      </div>
-      }
-      <input
-        #skillInput
+      <vx-tag-input
         id="form-block-skills"
         placeholder="Type a skill and press Enter"
-        vxInput
-        [disabled]="form().disabled()"
-        [readOnly]="form().readonly()"
-        (keydown.enter)="addSkill($event, skillInput)"
+        [formField]="form.skills"
       />
       <vx-hint>Tags; between 1 and 5.</vx-hint>
-    </form-block-field>
+    </vx-form-field>
 
-    <form-block-field [field]="form.attachments">
-      <span class="text-sm leading-none font-medium">Attachments</span>
+    <vx-form-field>
+      <label for="form-block-attachments" vxLabel>Attachments</label>
       <vx-file-upload
-        [disabled]="!interactive()"
+        id="form-block-attachments"
+        [formField]="form.attachments"
         [multiple]="true"
-        (filesChanged)="setAttachments($event)"
       />
       <vx-hint>Up to 3 files of at most 1 MB each.</vx-hint>
-    </form-block-field>
+    </vx-form-field>
 
     <vx-form-field>
       <div class="flex items-center gap-2">

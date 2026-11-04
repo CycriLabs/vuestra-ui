@@ -405,7 +405,7 @@
       <vx-file-upload
         [accept]="imageTypes"
         [disabled]="uploading()"
-        (filesChanged)="uploadFloorImage($event)"
+        (valueChange)="uploadFloorImage($event)"
       />
       @if (uploading()) {
       <p class="hint-text">Uploading image…</p>

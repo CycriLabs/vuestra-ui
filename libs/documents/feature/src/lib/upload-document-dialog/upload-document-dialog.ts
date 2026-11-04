@@ -72,7 +72,7 @@ const CONCURRENCY = 2;
           @if (!data.files?.length) {
             <vx-file-upload
               [multiple]="true"
-              (filesChanged)="onFilesChanged($event)"
+              (valueChange)="onFilesChanged($event)"
             />
           }
 

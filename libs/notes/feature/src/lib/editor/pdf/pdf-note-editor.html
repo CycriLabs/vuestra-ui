@@ -157,7 +157,7 @@
   <div class="flex grow flex-col items-center justify-center gap-4 p-8">
     <vx-icon class="text-muted-foreground" size="xl">picture_as_pdf</vx-icon>
     <p class="text-muted-foreground">{{ t('pdf-note.missing') }}</p>
-    <vx-file-upload accept="application/pdf" (filesChanged)="attach($event)" />
+    <vx-file-upload accept="application/pdf" (valueChange)="attach($event)" />
   </div>
   }
 </ng-container>

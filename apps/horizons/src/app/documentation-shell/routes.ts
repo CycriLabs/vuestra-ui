@@ -422,6 +422,17 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
+        path: 'tag-input',
+        loadComponent: () =>
+          import('./documentation/components/tag-input-docs').then(
+            m => m.TagInputDocs
+          ),
+        title: 'Tag Input',
+        data: {
+          description: 'Edit a list of tags with suggestions.',
+        },
+      },
+      {
         path: 'textarea',
         loadComponent: () =>
           import('./documentation/components/textarea-docs').then(

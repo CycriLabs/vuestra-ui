@@ -241,7 +241,7 @@ describe('VpFloorEditor', () => {
       const upload = fixture.debugElement.query(By.directive(FileUpload));
       const file = new File(['png'], 'plan.png', { type: 'image/png' });
 
-      (upload.componentInstance as FileUpload).filesChanged.emit([file]);
+      (upload.componentInstance as FileUpload).value.set([file]);
       await flush(fixture);
       fixture.detectChanges();
 

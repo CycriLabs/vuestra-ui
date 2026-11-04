@@ -229,5 +229,9 @@
     "invalid": "Bitte geben Sie einen gültigen Wert ein."
   },
   "notes": "Notizen",
-  "notes-home": "Meine Notizen"
+  "notes-home": "Meine Notizen",
+  "tagInput": {
+    "add": "Tag hinzufügen…",
+    "remove": "Tag {{tag}} entfernen"
+  }
 }

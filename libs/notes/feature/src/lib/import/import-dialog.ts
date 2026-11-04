@@ -28,7 +28,7 @@ import { ImportResult, NoteImporter } from './note-importer';
         <vx-file-upload
           accept=".md,.markdown,.txt,.html,.htm,.pdf,.json,text/*,application/pdf"
           [multiple]="true"
-          (filesChanged)="files.set($event)"
+          [(value)]="files"
         />
         @if (result(); as result) {
           <p class="text-sm">
