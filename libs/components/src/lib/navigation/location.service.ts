@@ -6,7 +6,8 @@ import { filter } from 'rxjs';
 export class LocationService {
   private readonly router = inject(Router);
 
-  private readonly url = signal('');
+  // starts with the current URL, the service may be created after a navigation
+  private readonly url = signal(this.router.url);
   readonly currentUrl = computed(() => this.stripSlashes(this.url()));
   readonly currentPath = computed(
     () => (this.currentUrl().match(/[^?#]*/) || [''])[0] // strip query and hash

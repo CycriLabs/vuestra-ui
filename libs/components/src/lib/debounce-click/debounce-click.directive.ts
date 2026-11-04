@@ -1,6 +1,6 @@
 import { Directive, input, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { debounceTime, Subject } from 'rxjs';
+import { debounce, Subject, timer } from 'rxjs';
 
 @Directive({
   selector: '[vxDebounceClick]',
@@ -16,7 +16,11 @@ export class DebounceClickDirective {
 
   constructor() {
     this.clicks$
-      .pipe(debounceTime(this.debounceTime()), takeUntilDestroyed())
+      .pipe(
+        // read per click: the input isn't set yet in the constructor
+        debounce(() => timer(this.debounceTime())),
+        takeUntilDestroyed()
+      )
       .subscribe(event => this.debounceClick.emit(event));
   }
 
