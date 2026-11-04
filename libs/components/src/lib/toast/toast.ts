@@ -24,7 +24,7 @@ const iconMap = {
 const RESUME_DURATION = 1000;
 
 export const toastVariants = cva(
-  'pointer-events-auto flex w-full cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm shadow-lg transition-all duration-300 ease-out starting:translate-x-4 starting:opacity-0',
+  'pointer-events-auto flex w-full cursor-pointer items-start gap-3 rounded-(--toast-radius) border p-(--toast-padding) text-sm shadow-(--toast-shadow) transition-all duration-300 ease-out starting:translate-x-4 starting:opacity-0',
   {
     variants: {
       type: {

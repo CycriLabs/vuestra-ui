@@ -1,6 +1,5 @@
 .vx-skeleton {
-  --skeleton-speed: 1500ms;
-  border-radius: 4px;
+  border-radius: var(--skeleton-radius);
 
   /*
     maintain size even with border
@@ -8,8 +7,8 @@
    */
   box-sizing: border-box;
 
-  background: var(--foreground);
-  opacity: 0.1;
+  background: var(--skeleton-background);
+  opacity: var(--skeleton-opacity);
 
   &--bordered {
     border: 1px solid var(--background);
@@ -19,7 +18,7 @@
     background: linear-gradient(
       90deg,
       rgba(255, 255, 255, 0),
-      rgba(255, 255, 255, 0.3),
+      var(--skeleton-wave),
       rgba(255, 255, 255, 0)
     );
     animation: vx-skeleton--wave var(--skeleton-speed) linear 0.5s infinite;

@@ -38,7 +38,7 @@ export const DATE_PICKER_INPUT_CLASS =
 
 /** The popup, like the one of `vx-select`. */
 export const DATE_PICKER_POPUP_CLASS =
-  'bg-background text-foreground flex w-72 flex-col gap-3 rounded-md border p-3 shadow-md';
+  'vx-date-picker flex w-72 flex-col gap-3 rounded-(--date-picker-radius) border bg-(--date-picker-background) p-(--date-picker-padding) text-(--date-picker-foreground) shadow-(--date-picker-shadow)';
 
 const BELOW = { originY: 'bottom', overlayY: 'top', offsetY: 4 } as const;
 const ABOVE = { originY: 'top', overlayY: 'bottom', offsetY: -4 } as const;

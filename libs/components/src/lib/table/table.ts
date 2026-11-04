@@ -32,7 +32,8 @@ import { CellAlign } from './column';
   // `border-separate` (instead of `collapse`) keeps sticky headers working in
   // native tables.
   host: {
-    class: 'w-full caption-bottom border-separate border-spacing-0 text-sm',
+    class:
+      'vx-table w-full caption-bottom border-separate border-spacing-0 text-sm',
   },
 })
 export class Table {}
@@ -47,7 +48,7 @@ export class HeaderRow {}
   selector: 'tr[cdk-row]',
   host: {
     class:
-      'hover:bg-muted/50 data-[selected=true]:bg-primary-200 transition-colors',
+      'hover:bg-(--table-row-hover-background) data-[selected=true]:bg-(--table-row-selected-background) transition-colors',
   },
 })
 export class Row {}
@@ -59,7 +60,7 @@ export class Row {}
   // the order of the rules in the generated CSS.
   host: {
     class:
-      'bg-card text-muted-foreground sticky top-0 z-10 border-b px-3 align-middle font-medium whitespace-nowrap',
+      'sticky top-0 z-10 border-b border-(--table-border) bg-(--table-header-background) px-3 text-(--table-header-foreground) align-middle font-medium whitespace-nowrap',
     '[class.text-start]': "align() === 'start'",
     '[class.text-center]': "align() === 'center'",
     '[class.text-end]': "align() === 'end'",
@@ -72,13 +73,13 @@ export class HeaderCell {
 
 @Directive({
   selector: 'td[cdk-cell]',
-  host: { class: 'border-b px-3 py-2 align-middle' },
+  host: { class: 'border-b border-(--table-border) px-3 py-2 align-middle' },
 })
 export class Cell {}
 
 @Directive({
   selector: 'tfoot tr[cdk-footer-row]',
-  host: { class: 'bg-card' },
+  host: { class: 'bg-(--table-footer-background)' },
 })
 export class FooterRow {}
 

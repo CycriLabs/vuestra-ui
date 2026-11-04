@@ -64,7 +64,7 @@ let nextId = 0;
   imports: [Button, Icon, TranslocoPipe],
   templateUrl: './date-picker-calendar.html',
   host: {
-    class: 'block select-none',
+    class: 'vx-date-picker-calendar block select-none',
     '(mouseleave)': 'hovered.set(null)',
   },
 })

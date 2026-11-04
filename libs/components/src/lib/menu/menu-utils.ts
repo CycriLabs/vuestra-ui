@@ -74,8 +74,8 @@ export const SUBMENU_POSITIONS: ConnectedPosition[] = [
 /** Tailwind classes of the menu parts. */
 export const MENU_CLASSES = {
   panel:
-    'bg-background text-foreground flex max-h-96 min-w-40 flex-col overflow-y-auto rounded-md border p-1 shadow-md outline-none',
-  item: 'data-[active=true]:bg-muted aria-expanded:bg-muted flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm outline-none select-none aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[variant=destructive]:text-destructive [&_vx-icon]:shrink-0',
+    'vx-menu flex max-h-96 min-w-40 flex-col overflow-y-auto rounded-(--menu-radius) border bg-(--menu-background) p-(--menu-padding) text-(--menu-foreground) shadow-(--menu-shadow) outline-none',
+  item: 'data-[active=true]:bg-(--menu-item-active-background) aria-expanded:bg-(--menu-item-active-background) flex cursor-pointer items-center gap-2 rounded-(--menu-item-radius) px-2 py-1.5 text-left text-sm outline-none select-none aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[variant=destructive]:text-destructive [&_vx-icon]:shrink-0',
   separator: 'bg-border -mx-1 my-1 block h-px',
   label: 'text-muted-foreground block px-2 py-1.5 text-xs font-medium',
 };

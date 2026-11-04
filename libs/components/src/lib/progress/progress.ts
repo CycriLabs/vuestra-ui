@@ -16,21 +16,24 @@ export type ProgressType =
   | 'warning'
   | 'info';
 
-export const barVariants = cva('bg-muted flex w-full rounded-full', {
-  variants: {
-    size: {
-      s: 'h-1',
-      m: 'h-2',
-      l: 'h-3',
+export const barVariants = cva(
+  'flex w-full rounded-(--progress-radius) bg-(--progress-background)',
+  {
+    variants: {
+      size: {
+        s: 'h-1',
+        m: 'h-2',
+        l: 'h-3',
+      },
+      inverted: {
+        true: 'justify-end',
+        false: '',
+      },
     },
-    inverted: {
-      true: 'justify-end',
-      false: '',
-    },
-  },
-});
+  }
+);
 
-export const progressVariants = cva('rounded-full', {
+export const progressVariants = cva('rounded-(--progress-radius)', {
   variants: {
     size: {
       s: 'h-1',
@@ -64,6 +67,7 @@ export const progressVariants = cva('rounded-full', {
       <div [class]="progressClasses()" [style.width.%]="percentage()"></div>
     </div>
   `,
+  host: { class: 'vx-progress' },
 })
 export class Progress {
   /**

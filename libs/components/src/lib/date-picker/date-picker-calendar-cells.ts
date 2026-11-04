@@ -48,13 +48,15 @@ export const FINER_VIEW: Record<CalendarView, CalendarView | null> = {
 };
 
 export const cellClass = cva(
-  'group-focus-visible/cell:ring-ring mx-auto flex items-center justify-center rounded-md border text-sm tabular-nums group-focus-visible/cell:ring-2',
+  'group-focus-visible/cell:ring-ring mx-auto flex items-center justify-center rounded-(--date-picker-calendar-cell-radius) border text-sm tabular-nums group-focus-visible/cell:ring-2',
   {
     variants: {
       size: { day: 'size-9', period: 'h-9 w-full max-w-16 px-1' },
       state: {
-        default: 'hover:bg-secondary cursor-pointer',
-        selected: 'bg-primary text-primary-foreground cursor-pointer',
+        default:
+          'cursor-pointer hover:bg-(--date-picker-calendar-cell-hover-background)',
+        selected:
+          'cursor-pointer bg-(--date-picker-calendar-cell-selected-background) text-(--date-picker-calendar-cell-selected-foreground)',
         disabled: 'cursor-not-allowed line-through opacity-40',
       },
       outside: { true: '', false: '' },
@@ -62,7 +64,11 @@ export const cellClass = cva(
     },
     compoundVariants: [
       { outside: true, state: ['default', 'disabled'], class: 'vx-text-muted' },
-      { today: true, state: ['default', 'disabled'], class: 'border-primary' },
+      {
+        today: true,
+        state: ['default', 'disabled'],
+        class: 'border-(--date-picker-calendar-today-border)',
+      },
       { today: true, state: 'selected', class: 'border-transparent' },
     ],
   }

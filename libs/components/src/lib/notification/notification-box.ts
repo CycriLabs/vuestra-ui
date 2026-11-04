@@ -12,7 +12,7 @@ const iconMap = {
 };
 
 export const notificationVariants = cva(
-  'flex w-full items-start gap-3 rounded-xl border p-3 text-sm',
+  'vx-notification-box flex w-full items-start gap-3 rounded-(--notification-box-radius) border p-(--notification-box-padding) text-sm',
   {
     variants: {
       type: {

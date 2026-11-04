@@ -45,8 +45,8 @@ export class UITabNavBar {
 
   protected readonly variantClasses = computed(() =>
     this.variant() === 'underline'
-      ? 'flex w-fit items-end gap-1'
-      : 'text-muted-foreground bg-muted flex w-fit items-center rounded-lg p-0.75'
+      ? 'vx-tabs flex w-fit items-end gap-1'
+      : 'vx-tabs text-muted-foreground flex w-fit items-center rounded-(--tabs-radius) bg-(--tabs-background) p-(--tabs-padding)'
   );
 }
 
@@ -77,8 +77,8 @@ export class UITabLink {
 
   protected readonly variantClasses = computed(() =>
     this.navBar.variant() === 'underline'
-      ? 'aria-[current=page]:border-primary border-b-2 border-transparent px-3 pt-2 pb-2.5'
-      : 'aria-[current=page]:border-input aria-[current=page]:bg-background rounded-md border border-transparent px-2 py-1'
+      ? 'aria-[current=page]:border-(--tabs-underline) border-b-2 border-transparent px-3 pt-2 pb-2.5'
+      : 'aria-[current=page]:border-(--tabs-active-border) aria-[current=page]:bg-(--tabs-active-background) aria-[current=page]:shadow-(--tabs-active-shadow) rounded-(--tabs-tab-radius) border border-transparent px-2 py-1'
   );
 
   constructor() {

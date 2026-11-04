@@ -133,6 +133,21 @@ describe('renderPreset', () => {
     );
   });
 
+  it('renders the defaults of the remaining components', () => {
+    expect(ruleOf(css, ':where(.vx-select-button)')).toContain(
+      '--select-button-option-radius: var(--radius-sm);'
+    );
+    expect(ruleOf(css, ':where(.vx-date-picker-calendar)')).toContain(
+      '--date-picker-calendar-range-background: color-mix(in oklab, var(--primary) 15%, transparent);'
+    );
+    expect(ruleOf(css, ':where(.vx-table)')).toContain(
+      '--table-row-selected-background: var(--primary-200);'
+    );
+    expect(ruleOf(css, ':where(.vx-sidebar)')).toContain(
+      '--sidebar-width: 16rem;'
+    );
+  });
+
   it('rejects component tokens that collide with semantic tokens', () => {
     const preset = definePreset(BasePreset, {
       components: { card: { foreground: 'red' } as never },

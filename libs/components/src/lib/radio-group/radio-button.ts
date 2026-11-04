@@ -33,10 +33,11 @@ export const radioGroupOptionInputVariants = cva(
     variants: {
       state: {
         // the dot: a ring in the background color inside the primary fill
-        checked: 'border-primary bg-primary inset-ring-background inset-ring-3',
+        checked:
+          'border-(--radio-checked-border) bg-(--radio-checked-background) inset-ring-3 inset-ring-(--radio-checked-foreground)',
         invalid:
           'border-destructive ring-destructive/20 dark:ring-destructive/40 dark:bg-input/30 bg-transparent',
-        default: 'border-input dark:bg-input/30 bg-transparent',
+        default: 'dark:bg-input/30 border-(--radio-border) bg-transparent',
       },
     },
     defaultVariants: {
@@ -65,6 +66,8 @@ export const radioGroupOptionInputVariants = cva(
     </label>
   `,
   encapsulation: ViewEncapsulation.None,
+  // carries the component tokens for the input
+  host: { class: 'vx-radio' },
 })
 export class RadioButton {
   readonly value = input.required<string>();

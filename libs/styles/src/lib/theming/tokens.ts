@@ -1,12 +1,29 @@
 import type {
+  AvatarTokens,
   ButtonTokens,
+  CalendarTokens,
   CardTokens,
   CheckboxTokens,
+  DatePickerCalendarTokens,
+  DatePickerTokens,
   DialogTokens,
   InputTokens,
+  MenuTokens,
+  NotificationBoxTokens,
+  PaginatorTokens,
   PopoverTokens,
+  ProgressTokens,
+  RadioTokens,
   SelectTokens,
+  SelectButtonTokens,
+  SidePanelTokens,
+  SidebarTokens,
+  SkeletonTokens,
+  SwitchTokens,
+  TableTokens,
+  TabsTokens,
   TagTokens,
+  ToastTokens,
   TooltipTokens,
 } from './component-tokens';
 
@@ -111,6 +128,23 @@ export interface ComponentTokenMap {
   tooltip: TooltipTokens;
   card: CardTokens;
   tag: TagTokens;
+  switch: SwitchTokens;
+  radio: RadioTokens;
+  selectButton: SelectButtonTokens;
+  tabs: TabsTokens;
+  menu: MenuTokens;
+  sidebar: SidebarTokens;
+  sidePanel: SidePanelTokens;
+  table: TableTokens;
+  paginator: PaginatorTokens;
+  calendar: CalendarTokens;
+  datePicker: DatePickerTokens;
+  datePickerCalendar: DatePickerCalendarTokens;
+  notificationBox: NotificationBoxTokens;
+  toast: ToastTokens;
+  avatar: AvatarTokens;
+  progress: ProgressTokens;
+  skeleton: SkeletonTokens;
 }
 
 export type ComponentTokens<T> = Partial<T> & {

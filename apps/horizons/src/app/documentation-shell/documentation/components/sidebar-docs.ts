@@ -126,13 +126,20 @@ import { DemoComponents } from '../../../../components/demo-components';
           <code>aria-expanded</code> and <code>aria-controls</code>.
           <code>vx-sidebar-inset</code>: the content next to the sidebar.
         </p>
-        <p class="mt-2">CSS variables:</p>
+        <p class="mt-2">
+          Component tokens (<code>sidebar</code>), also overridable as CSS
+          variables on the provider:
+        </p>
         <ul>
           <li><code>--sidebar-width</code> (default: <code>16rem</code>)</li>
           <li>
             <code>--sidebar-background</code>,
-            <code>--sidebar-foreground</code>, <code>--sidebar-border</code>,
-            <code>--sidebar-shadow</code>
+            <code>--sidebar-foreground</code>, <code>--sidebar-border</code>
+          </li>
+          <li>
+            <code>--sidebar-shadow</code>,
+            <code>--sidebar-mobile-shadow</code> (off-canvas),
+            <code>--sidebar-backdrop</code>
           </li>
         </ul>
         <p class="mt-2">Guidelines:</p>

@@ -31,7 +31,7 @@ import { UITabBody } from './tab-body';
       [attr.aria-orientation]="orientation()"
     >
       <ul
-        class="text-muted-foreground bg-muted flex w-fit items-center rounded-lg p-0.75 aria-[orientation='horizontal']:flex-row aria-[orientation='vertical']:flex-col"
+        class="text-muted-foreground flex w-fit items-center rounded-(--tabs-radius) bg-(--tabs-background) p-(--tabs-padding) aria-[orientation='horizontal']:flex-row aria-[orientation='vertical']:flex-col"
         ngTabList
         [class]="{
           'self-start': alignTabs() === 'start',
@@ -45,7 +45,7 @@ import { UITabBody } from './tab-body';
       >
         @for (tab of tabs(); track $index) {
           <li
-            class="text-foreground/60 hover:text-foreground aria-selected:text-foreground aria-selected:border-input focus-visible:outline-ring aria-selected:bg-background flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap focus-visible:rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-4 aria-disabled:pointer-events-none aria-disabled:opacity-50"
+            class="text-foreground/60 hover:text-foreground aria-selected:text-foreground focus-visible:outline-ring flex cursor-pointer items-center justify-center gap-1.5 rounded-(--tabs-tab-radius) border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap focus-visible:rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-4 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-selected:border-(--tabs-active-border) aria-selected:bg-(--tabs-active-background) aria-selected:shadow-(--tabs-active-shadow)"
             ngTab
             [class]="{
               'flex-1': stretchTabs(),
@@ -70,6 +70,8 @@ import { UITabBody } from './tab-body';
       }
     </div>
   `,
+  // carries the component tokens for the tab list
+  host: { class: 'vx-tabs' },
 })
 export class UITabGroup {
   readonly alignTabs = input<'start' | 'center' | 'end'>('start');
