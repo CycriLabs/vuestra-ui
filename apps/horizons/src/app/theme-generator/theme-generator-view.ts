@@ -1,4 +1,3 @@
-import { Clipboard } from '@angular/cdk/clipboard';
 import {
   Component,
   computed,
@@ -15,7 +14,6 @@ import { NotificationBox } from '@eam-js/components/notification';
 import { Select } from '@eam-js/components/select';
 import { SelectButtonImports } from '@eam-js/components/select-button';
 import { TabImports } from '@eam-js/components/tabs';
-import { ToastService } from '@eam-js/components/toast';
 import {
   AppearanceService,
   BasePreset,
@@ -26,6 +24,7 @@ import {
   RADIUS_PRESETS,
   ThemeService,
 } from '@eam-js/styles';
+import { DocsCodeBlock } from '../../components/docs-code-block/docs-code-block';
 import {
   BRAND_PALETTES,
   ColorSchemeName,
@@ -66,6 +65,7 @@ function kebabCase(name: string): string {
   selector: 'theme-generator-view',
   imports: [
     Button,
+    DocsCodeBlock,
     Input,
     Label,
     NotificationBox,
@@ -82,8 +82,6 @@ function kebabCase(name: string): string {
 export class ThemeGeneratorView {
   private readonly themeService = inject(ThemeService);
   private readonly appearance = inject(AppearanceService);
-  private readonly clipboard = inject(Clipboard);
-  private readonly toastService = inject(ToastService);
 
   protected readonly themes = this.themeService.themes;
   protected readonly colorSchemes: ColorSchemeName[] = ['light', 'dark'];
@@ -205,11 +203,5 @@ export class ThemeGeneratorView {
 
   protected reset(): void {
     this.design.set(emptyDesign(this.design().base));
-  }
-
-  protected copy(text: string): void {
-    if (this.clipboard.copy(text)) {
-      this.toastService.success({ message: 'Copied to the clipboard.' });
-    }
   }
 }

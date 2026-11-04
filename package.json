@@ -73,6 +73,7 @@
     "pdfjs-dist": "^6.3.289",
     "quill": "^2.0.3",
     "rxjs": "^7.8.2",
+    "shiki": "4.5.0",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {

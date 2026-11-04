@@ -24,3 +24,18 @@
   @apply top-24;
   @apply h-[calc(100vh-7rem)];
 }
+
+/* Shiki writes the colors of both themes as variables (`defaultColor: false`) */
+.docs-code-block .shiki,
+.docs-code-block .shiki span {
+  color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+}
+
+.dark .docs-code-block .shiki,
+.dark .docs-code-block .shiki span {
+  color: var(--shiki-dark);
+  font-style: var(--shiki-dark-font-style);
+  font-weight: var(--shiki-dark-font-weight);
+}
