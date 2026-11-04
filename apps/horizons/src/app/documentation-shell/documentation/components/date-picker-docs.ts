@@ -89,7 +89,7 @@ import { DemoComponents } from '../../../../components/demo-components';
             <vx-hint>Within the next 3 months.</vx-hint>
           </vx-form-field>
         </div>
-        <pre class="mt-4"><code>{{ limitsCode }}</code></pre>
+        <docs-code-block class="mt-4" language="ts" [code]="limitsCode" />
       </demo-section>
 
       <h2 class="mt-8 text-lg font-semibold">Calendar</h2>
