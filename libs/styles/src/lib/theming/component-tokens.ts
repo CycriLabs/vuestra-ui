@@ -185,9 +185,22 @@ export interface DatePickerCalendarTokens {
   rangeBackground: TokenValue;
 }
 
+/** The colors are per type: info, success, warning and error. */
 export interface NotificationBoxTokens {
   radius: TokenValue;
   padding: TokenValue;
+  infoBackground: TokenValue;
+  infoForeground: TokenValue;
+  infoBorder: TokenValue;
+  successBackground: TokenValue;
+  successForeground: TokenValue;
+  successBorder: TokenValue;
+  warningBackground: TokenValue;
+  warningForeground: TokenValue;
+  warningBorder: TokenValue;
+  errorBackground: TokenValue;
+  errorForeground: TokenValue;
+  errorBorder: TokenValue;
 }
 
 /** Set on the container of the toasts. */
@@ -389,6 +402,38 @@ export const COMPONENT_TOKENS = {
   notificationBox: {
     radius: '{radius.xl}',
     padding: '0.75rem',
+    infoBackground: '{info.50}',
+    infoForeground: '{info.900}',
+    infoBorder: '{info.200}',
+    successBackground: '{success.50}',
+    successForeground: '{success.900}',
+    successBorder: '{success.200}',
+    warningBackground: '{warning.50}',
+    warningForeground: '{warning.900}',
+    warningBorder: '{warning.200}',
+    errorBackground: '{destructive.50}',
+    errorForeground: '{destructive.900}',
+    errorBorder: '{destructive.200}',
+    colorScheme: {
+      // the light tints glare on a dark page; a faint tint of the color instead
+      dark: {
+        infoBackground: 'color-mix(in oklab, {info.500} 12%, transparent)',
+        infoForeground: '{info.200}',
+        infoBorder: 'color-mix(in oklab, {info.500} 35%, transparent)',
+        successBackground:
+          'color-mix(in oklab, {success.500} 12%, transparent)',
+        successForeground: '{success.200}',
+        successBorder: 'color-mix(in oklab, {success.500} 35%, transparent)',
+        warningBackground:
+          'color-mix(in oklab, {warning.500} 12%, transparent)',
+        warningForeground: '{warning.200}',
+        warningBorder: 'color-mix(in oklab, {warning.500} 35%, transparent)',
+        errorBackground:
+          'color-mix(in oklab, {destructive.500} 12%, transparent)',
+        errorForeground: '{destructive.200}',
+        errorBorder: 'color-mix(in oklab, {destructive.500} 35%, transparent)',
+      },
+    },
   },
   toast: {
     width: '20rem',

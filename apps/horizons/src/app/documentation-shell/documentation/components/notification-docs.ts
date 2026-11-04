@@ -110,6 +110,15 @@ interface NotificationOptions {
             plain text or richer HTML (e.g. lists, links, buttons).
           </li>
         </ul>
+        <p class="mt-2">
+          Component tokens (<code>notificationBox</code>):
+          <code>--notification-box-radius</code>,
+          <code>--notification-box-padding</code>, and per type
+          (<code>info</code>, <code>success</code>, <code>warning</code>,
+          <code>error</code>) a background, foreground and border, e.g.
+          <code>--notification-box-info-background</code>. In dark mode the
+          types use a faint tint of their color.
+        </p>
       </api-docs>
     </demo-container>
   `,
