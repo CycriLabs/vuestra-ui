@@ -209,18 +209,15 @@
       <vx-hint>Start and end, within the next year.</vx-hint>
     </vx-form-field>
 
-    <form-block-field [field]="form.followUp">
-      <span class="text-sm leading-none font-medium" id="form-block-follow-up"
-        >Follow-up</span
-      >
+    <vx-form-field>
+      <label for="form-block-follow-up" vxLabel>Follow-up</label>
       <vx-interactive-datepicker
-        aria-labelledby="form-block-follow-up"
+        id="form-block-follow-up"
         placeholder="Pick a follow-up date"
-        [date]="form.followUp().value()"
-        (dateChange)="setFollowUp($event)"
+        [formField]="form.followUp"
       />
       <vx-hint>Interactive date picker; not before the start date.</vx-hint>
-    </form-block-field>
+    </vx-form-field>
   </fieldset>
 
   <fieldset class="grid gap-4 md:grid-cols-2">

@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import {
   AttributeComponent,
   AttributeListComponent,
@@ -40,14 +40,14 @@ import { MilestonePicker } from '@eam-js/projects/shared';
             </vx-attribute>
             <vx-attribute [key]="t('startDate')">
               <vx-interactive-datepicker
-                [date]="issue().startDate"
-                (dateChange)="onStartDateChange($event)"
+                [value]="startDate()"
+                (valueChange)="onStartDateChange($event)"
               />
             </vx-attribute>
             <vx-attribute [key]="t('dueDate')">
               <vx-interactive-datepicker
-                [date]="issue().dueDate"
-                (dateChange)="onDueDateChange($event)"
+                [value]="dueDate()"
+                (valueChange)="onDueDateChange($event)"
               />
             </vx-attribute>
             <vx-attribute [key]="t('estimation')">
@@ -75,6 +75,9 @@ import { MilestonePicker } from '@eam-js/projects/shared';
 export class IssueDates {
   readonly issue = input.required<IssueDto>();
 
+  protected readonly startDate = computed(() => toDate(this.issue().startDate));
+  protected readonly dueDate = computed(() => toDate(this.issue().dueDate));
+
   readonly updateStartDate = output<Date | null>();
   readonly updateDueDate = output<Date | null>();
   readonly updateMilestone = output<string | undefined>();
@@ -99,4 +102,10 @@ export class IssueDates {
 
     this.updateEstimation.emit(Number(estimation));
   }
+}
+
+/** The ISO date of the API as a `Date`, `null` if missing or invalid. */
+function toDate(value: string | undefined): Date | null {
+  const date = value ? new Date(value) : null;
+  return date && !Number.isNaN(date.getTime()) ? date : null;
 }

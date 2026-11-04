@@ -92,9 +92,9 @@ import {
       }
       @case ('date') {
         <vx-interactive-datepicker
-          [date]="dateValue()"
           [placeholder]="definition().placeholder ?? 'Select date'"
-          (dateChange)="onDateChange($event)"
+          [value]="dateValue()"
+          (valueChange)="onDateChange($event)"
         />
       }
       @case ('checkbox') {
@@ -160,7 +160,8 @@ export class PropertyFormField {
 
   protected readonly dateValue = computed(() => {
     const value = this.state().value();
-    return typeof value === 'string' ? value : null;
+    const date = typeof value === 'string' ? new Date(value) : null;
+    return date && !Number.isNaN(date.getTime()) ? date : null;
   });
 
   protected readonly selectOptions = computed(

@@ -254,16 +254,14 @@ export function formBlockSchema(state: {
         ? { kind: 'incomplete', message: 'Please pick a start and an end.' }
         : null;
     });
-    validate(path.followUp, ({ value, valueOf }) => {
-      const followUp = value();
-      const start = valueOf(path.startDate);
-      return followUp && start && followUp < start
-        ? {
-            kind: 'beforeStart',
-            message: 'The follow-up must not be before the start date.',
-          }
-        : null;
-    });
+    // cross-field: the start date is the earliest follow-up day
+    minDate(
+      path.followUp,
+      ({ valueOf }) => valueOf(path.startDate) ?? undefined,
+      {
+        message: 'The follow-up must not be before the start date.',
+      }
+    );
 
     // extras
     minLength(path.skills, 1, { message: 'Please add at least one skill.' });
