@@ -16,10 +16,13 @@ export const notificationVariants = cva(
   {
     variants: {
       type: {
-        info: 'bg-info-50 text-info-900 border-info-200',
-        success: 'bg-success-50 text-success-900 border-success-200',
-        warning: 'bg-warning-50 text-warning-900 border-warning-200',
-        error: 'bg-destructive-50 text-destructive-900 border-destructive-200',
+        info: 'border-(--notification-box-info-border) bg-(--notification-box-info-background) text-(--notification-box-info-foreground)',
+        success:
+          'border-(--notification-box-success-border) bg-(--notification-box-success-background) text-(--notification-box-success-foreground)',
+        warning:
+          'border-(--notification-box-warning-border) bg-(--notification-box-warning-background) text-(--notification-box-warning-foreground)',
+        error:
+          'border-(--notification-box-error-border) bg-(--notification-box-error-background) text-(--notification-box-error-foreground)',
       },
     },
   }
