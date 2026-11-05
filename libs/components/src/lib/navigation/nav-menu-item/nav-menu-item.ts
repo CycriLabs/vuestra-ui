@@ -11,6 +11,8 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
 import { Icon } from '../../icon';
 import { NavigationNode } from '../models';
 
+let nextId = 0;
+
 @Component({
   selector: 'vx-nav-menu-item',
   imports: [RouterLink, TranslocoDirective, Icon, NavMenuItem],
@@ -30,6 +32,7 @@ import { NavigationNode } from '../models';
         @if (!node().children) {
           <a
             class="nav-menu-item"
+            [attr.aria-current]="ariaCurrent()"
             [class]="itemClasses()"
             [routerLink]="node().url"
             [title]="t(node().tooltip!)"
@@ -42,6 +45,7 @@ import { NavigationNode } from '../models';
             @if (node().url !== null) {
               <a
                 class="nav-menu-item heading"
+                [attr.aria-current]="ariaCurrent()"
                 [class]="itemClasses()"
                 [routerLink]="node().url"
                 [title]="t(node().tooltip!)"
@@ -55,6 +59,7 @@ import { NavigationNode } from '../models';
               <button
                 class="nav-menu-item heading"
                 type="button"
+                [attr.aria-controls]="childrenId"
                 [attr.aria-expanded]="isExpanded()"
                 [class]="itemClasses()"
                 [title]="t(node().tooltip!)"
@@ -65,7 +70,11 @@ import { NavigationNode } from '../models';
               </button>
             }
 
-            <div class="heading-children" [class]="childrenContainerClasses()">
+            <div
+              class="heading-children"
+              [class]="childrenContainerClasses()"
+              [id]="childrenId"
+            >
               @for (node of nodeChildren(); track node.id) {
                 <vx-nav-menu-item
                   class="nav-item"
@@ -95,10 +104,15 @@ export class NavMenuItem {
     source: this.selectedNodes,
     computation: () => this.selectedNodes().indexOf(this.node()) !== -1,
   });
+  /** Only the node of the current page, not its ancestors. */
+  protected readonly ariaCurrent = computed(() =>
+    this.selectedNodes()[0] === this.node() ? 'page' : null
+  );
   protected readonly isExpanded = linkedSignal({
     source: this.selectedNodes,
     computation: () => this.isParentExpanded() && this.isSelected(),
   });
+  protected readonly childrenId = `vx-nav-menu-children-${nextId++}`;
   protected readonly nodeChildren = computed(() =>
     (this.node().children || []).filter(n => !n.hidden)
   );
