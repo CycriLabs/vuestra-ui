@@ -71,7 +71,9 @@ import { normalizeTag, TAG_SEPARATORS } from '../model/document-meta';
       [formRoot]="form"
     >
       @if (readonly()) {
-        <p class="vx-text-muted-sm" role="note">{{ t('trashed') }}</p>
+        <p class="text-muted-foreground text-sm" role="note">
+          {{ t('trashed') }}
+        </p>
       }
 
       <vx-form-field>
@@ -130,7 +132,7 @@ import { normalizeTag, TAG_SEPARATORS } from '../model/document-meta';
             @for (tag of model().tags; track tag) {
               <vx-tag variant="secondary">#{{ tag }}</vx-tag>
             } @empty {
-              <span class="vx-text-muted-sm">–</span>
+              <span class="text-muted-foreground text-sm">–</span>
             }
           </div>
         </div>

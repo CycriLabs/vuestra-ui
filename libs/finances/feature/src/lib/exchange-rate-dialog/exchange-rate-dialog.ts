@@ -137,7 +137,7 @@ const I18N = 'finances.sec-exchange-rates';
           >
             {{ preview() }}
           </p>
-          <span class="vx-text-muted-xs">
+          <span class="text-muted-foreground text-xs">
             {{ t('direction-hint') }}
             @if (entity) {
               {{ t('identity-hint') }}

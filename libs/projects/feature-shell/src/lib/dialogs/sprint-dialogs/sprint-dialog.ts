@@ -101,7 +101,7 @@ export interface SprintDialogData {
             />
           </vx-form-field>
         </div>
-        <span class="vx-text-muted-xs">{{ t('datesHint') }}</span>
+        <span class="text-muted-foreground text-xs">{{ t('datesHint') }}</span>
       </div>
 
       <div align="end" vx-dialog-actions>

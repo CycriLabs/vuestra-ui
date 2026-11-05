@@ -19,9 +19,9 @@ import { NoteDto } from '@vuestra/notes/api';
     <ng-container *transloco="let t; prefix: 'notes'">
       <div class="flex items-start gap-2">
         <div class="flex min-w-0 grow flex-col">
-          <span class="vx-text-bold truncate">{{ note().name }}</span>
+          <span class="truncate font-bold">{{ note().name }}</span>
           <vx-date-time
-            class="vx-text-muted-xs"
+            class="text-muted-foreground text-xs"
             [date]="note().updated || note().created"
           />
         </div>

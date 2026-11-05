@@ -151,7 +151,7 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
               }
               @if (organization.email; as email) {
                 <a
-                  class="vx-text-sm text-primary ml-2 flex items-center gap-1 hover:underline"
+                  class="text-primary ml-2 flex items-center gap-1 text-sm hover:underline"
                   [href]="'mailto:' + email"
                 >
                   <vx-icon class="text-base">mail</vx-icon> {{ email }}
@@ -192,7 +192,7 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
                 (input)="onSearch($event)"
               />
               <div class="flex items-center gap-2">
-                <label class="vx-text-sm" for="organization-employees-former">
+                <label class="text-sm" for="organization-employees-former">
                   {{ t('showFormer') }}
                 </label>
                 <vx-switch

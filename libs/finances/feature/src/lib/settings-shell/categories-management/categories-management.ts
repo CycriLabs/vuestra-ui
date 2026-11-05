@@ -103,7 +103,7 @@ import {
             } @else {
               @for (group of groups(); track group.classification) {
                 <span
-                  class="vx-text-muted-xs mb-1 block uppercase"
+                  class="text-muted-foreground mb-1 block text-xs uppercase"
                   [class.mt-4]="!$first"
                 >
                   {{ t('category-classifications.' + group.classification) }}

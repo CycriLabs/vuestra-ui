@@ -26,7 +26,7 @@ import { parseDate, relativeTime, typeIcon } from '../model/note-meta';
       <span class="text-muted-foreground line-clamp-3 grow text-sm">{{
         note().excerpt ?? ''
       }}</span>
-      <span class="vx-text-muted-xs flex items-center gap-2">
+      <span class="text-muted-foreground flex items-center gap-2 text-xs">
         @if (notebook(); as notebook) {
           <span
             class="size-2 rounded-full"

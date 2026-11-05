@@ -90,7 +90,9 @@ import { parseDate, relativeTime, typeIcon } from '../model/note-meta';
             </span>
           }
         </span>
-        <span class="vx-text-muted-xs shrink-0 pt-0.5">{{ updated() }}</span>
+        <span class="text-muted-foreground shrink-0 pt-0.5 text-xs">{{
+          updated()
+        }}</span>
       </a>
     </ng-container>
   `,

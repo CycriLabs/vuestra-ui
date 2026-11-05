@@ -51,7 +51,7 @@ import { OrganizationsOverviewStore } from './organizations-overview-store';
 
       <div class="flex flex-col gap-4">
         <div class="flex items-center justify-end gap-2">
-          <label class="vx-text-sm" for="organizations-show-archived">
+          <label class="text-sm" for="organizations-show-archived">
             {{ t('showArchived') }}
           </label>
           <vx-switch

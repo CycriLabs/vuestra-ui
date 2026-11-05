@@ -127,8 +127,10 @@ const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
 
         <div class="flex flex-col gap-3">
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="vx-text-lg font-semibold">{{ floorPlan.name }}</h2>
-            <span class="vx-text-muted-sm">{{ floorPlan.building }}</span>
+            <h2 class="text-lg font-semibold">{{ floorPlan.name }}</h2>
+            <span class="text-muted-foreground text-sm">{{
+              floorPlan.building
+            }}</span>
             <span class="grow"></span>
             <vx-tag variant="primary">
               <vx-icon class="text-base">chair</vx-icon>
@@ -148,7 +150,7 @@ const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
               <vx-tag>{{ t('unsaved') }}</vx-tag>
             }
           </div>
-          <p class="vx-text-muted-sm">{{ t('hint') }}</p>
+          <p class="text-muted-foreground text-sm">{{ t('hint') }}</p>
 
           @if (store.conflict()) {
             <vx-notification-box type="warning">

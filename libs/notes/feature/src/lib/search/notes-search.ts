@@ -83,7 +83,7 @@ import { NotesSearchFilters } from './notes-search-filters';
             *vxSkeleton="true; repeat: 5; height: '64px'; className: 'mb-2'"
           ></div>
         } @else {
-          <p class="vx-text-muted-xs px-3 pb-2">
+          <p class="text-muted-foreground px-3 pb-2 text-xs">
             {{ t('search.count', { count: notes().length }) }}
           </p>
           <div class="flex flex-col" id="notes-search-results">
@@ -95,14 +95,16 @@ import { NotesSearchFilters } from './notes-search-filters';
                 [terms]="terms()"
               />
             } @empty {
-              <p class="vx-text-muted-sm p-6 text-center">
+              <p class="text-muted-foreground p-6 text-center text-sm">
                 {{ t('search.none') }}
               </p>
             }
           </div>
         }
       } @else {
-        <p class="vx-text-muted-sm p-6 text-center">{{ t('search.hint') }}</p>
+        <p class="text-muted-foreground p-6 text-center text-sm">
+          {{ t('search.hint') }}
+        </p>
       }
     </ng-container>
   `,

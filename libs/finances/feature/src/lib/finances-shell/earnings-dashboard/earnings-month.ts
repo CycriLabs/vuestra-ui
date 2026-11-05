@@ -46,7 +46,7 @@ interface DayEntries {
             </vx-tag>
           }
           @if (entries.more) {
-            <span class="vx-text-muted-xs px-1" data-test="more">
+            <span class="text-muted-foreground px-1 text-xs" data-test="more">
               {{ t('more', { count: entries.more }) }}
             </span>
           }

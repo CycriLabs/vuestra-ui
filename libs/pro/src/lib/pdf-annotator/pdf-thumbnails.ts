@@ -103,7 +103,7 @@ export class VpPdfThumbnail {
             [style.height.px]="thumbHeight(size)"
             [style.width.px]="thumbWidth"
           />
-          <span class="vx-text-muted-xs flex items-center gap-1">
+          <span class="text-muted-foreground flex items-center gap-1 text-xs">
             {{ $index + 1 }}
             @if (annotated().has($index + 1)) {
               <span class="bg-primary size-1.5 rounded-full"></span>

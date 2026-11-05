@@ -173,7 +173,9 @@ import { saveSecurity } from './security-save';
             </vx-form-field>
           </div>
           @if (entity) {
-            <span class="vx-text-muted-xs">{{ t('identity-hint') }}</span>
+            <span class="text-muted-foreground text-xs">{{
+              t('identity-hint')
+            }}</span>
           } @else {
             <div class="grid grid-cols-3 gap-x-3 gap-y-2">
               <vx-form-field>
@@ -189,7 +191,9 @@ import { saveSecurity } from './security-save';
                 />
               </vx-form-field>
             </div>
-            <span class="vx-text-muted-xs">{{ t('current-price-hint') }}</span>
+            <span class="text-muted-foreground text-xs">{{
+              t('current-price-hint')
+            }}</span>
           }
         </div>
       </div>

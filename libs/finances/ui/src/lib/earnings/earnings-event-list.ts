@@ -46,7 +46,7 @@ interface EarningsSection {
           [attr.data-test]="'section-' + section.status"
         >
           <h2
-            class="vx-text-muted-xs mb-2 flex items-center gap-2 font-semibold tracking-wide uppercase after:h-px after:grow after:bg-current after:opacity-20"
+            class="text-muted-foreground mb-2 flex items-center gap-2 text-xs font-semibold tracking-wide uppercase after:h-px after:grow after:bg-current after:opacity-20"
             [id]="'earnings-' + section.status"
           >
             {{ t('sections.' + section.status) }}
@@ -61,7 +61,7 @@ interface EarningsSection {
             @for (day of group.days; track day.date.getTime()) {
               <div class="flex gap-3 border-t py-2" data-test="day">
                 <span
-                  class="vx-text-muted-xs w-12 shrink-0 pt-1 text-center leading-tight"
+                  class="text-muted-foreground w-12 shrink-0 pt-1 text-center text-xs leading-tight"
                 >
                   <span class="block text-lg font-semibold">
                     {{ day.date.getDate() }}
@@ -83,7 +83,10 @@ interface EarningsSection {
           }
         </section>
       } @empty {
-        <p class="vx-text-muted-xs py-4 text-center" data-test="none">
+        <p
+          class="text-muted-foreground py-4 text-center text-xs"
+          data-test="none"
+        >
           {{ t('none') }}
         </p>
       }

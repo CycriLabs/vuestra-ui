@@ -82,10 +82,12 @@ export interface AttachmentListItem {
             <li class="flex items-center gap-3 py-2">
               <vx-icon class="text-muted-foreground">{{ entry.icon }}</vx-icon>
               <div class="flex min-w-0 grow flex-col">
-                <span class="vx-text-sm truncate">
+                <span class="truncate text-sm">
                   {{ attachment.displayName }}
                 </span>
-                <span class="vx-text-muted-xs flex items-center gap-1">
+                <span
+                  class="text-muted-foreground flex items-center gap-1 text-xs"
+                >
                   {{ entry.size }} ·
                   <vx-date-time [date]="attachment.created" />
                 </span>

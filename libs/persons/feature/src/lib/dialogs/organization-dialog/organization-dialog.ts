@@ -78,7 +78,7 @@ import {
           </vx-form-field>
 
           <fieldset class="flex flex-col gap-2">
-            <legend class="vx-text-muted-xs mb-1 uppercase">
+            <legend class="text-muted-foreground mb-1 text-xs uppercase">
               {{ t('address') }}
             </legend>
             <div class="grid grid-cols-3 gap-x-3 gap-y-2">

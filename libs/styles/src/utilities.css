@@ -128,6 +128,5 @@
   }
 }
 
-@import './lib/0-base/typography.css';
 @import './lib/0-base/base.css';
 @import './lib/1-layouts/layout.css';

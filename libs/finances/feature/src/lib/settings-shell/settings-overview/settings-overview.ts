@@ -48,7 +48,7 @@ const GROUPS: SettingsGroup[] = [
       <div class="flex flex-col gap-6">
         @for (group of groups; track group.key) {
           <section class="flex flex-col gap-3">
-            <h2 class="vx-text-semibold">{{ t(group.key) }}</h2>
+            <h2 class="font-semibold">{{ t(group.key) }}</h2>
             <div
               class="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-3"
             >
@@ -61,9 +61,7 @@ const GROUPS: SettingsGroup[] = [
                     <vx-icon class="order-first">{{ section.icon }}</vx-icon>
                     <vx-card-title>{{ t(section.key) }}</vx-card-title>
                   </vx-card-header>
-                  <vx-card-content
-                    class="vx-text-sm text-muted-foreground px-4"
-                  >
+                  <vx-card-content class="text-muted-foreground px-4 text-sm">
                     {{ t(section.key + '-description') }}
                   </vx-card-content>
                 </vx-card>

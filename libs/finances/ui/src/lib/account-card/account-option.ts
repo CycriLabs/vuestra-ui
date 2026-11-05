@@ -12,7 +12,7 @@ import { AccountAvatar } from '../account-type/account-avatar';
   template: `
     <account-avatar size="s" [account]="account()" />
     <span class="truncate">{{ account().name }}</span>
-    <span class="vx-text-muted-xs ml-auto shrink-0 tabular-nums">
+    <span class="text-muted-foreground ml-auto shrink-0 text-xs tabular-nums">
       {{
         account().balance
           | translocoCurrency: 'symbol' : {} : account().currency

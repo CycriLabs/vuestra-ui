@@ -37,8 +37,8 @@ function percentage(actual: number, planned: number | undefined): number {
     >
       <div class="flex flex-col gap-1.5">
         <div class="flex items-baseline justify-between gap-2">
-          <span class="vx-text-sm font-medium">{{ t('spending') }}</span>
-          <span class="vx-text-sm tabular-nums">
+          <span class="text-sm font-medium">{{ t('spending') }}</span>
+          <span class="text-sm tabular-nums">
             {{
               budget().actualSpending
                 | translocoCurrency: 'symbol' : {} : budget().currency
@@ -61,8 +61,9 @@ function percentage(actual: number, planned: number | undefined): number {
         />
         @if (planned()) {
           <span
-            class="vx-text-muted-xs text-right"
+            class="text-right text-xs"
             [class.text-destructive]="overspent()"
+            [class.text-muted-foreground]="!overspent()"
           >
             {{
               t(overspent() ? 'overspent' : 'left', {
@@ -79,7 +80,7 @@ function percentage(actual: number, planned: number | undefined): number {
         <ul class="flex flex-col gap-3">
           @for (category of categories(); track category.id) {
             <li class="flex flex-col gap-1">
-              <div class="vx-text-sm flex items-center gap-2">
+              <div class="flex items-center gap-2 text-sm">
                 <span
                   aria-hidden="true"
                   class="size-2.5 shrink-0 rounded-full"

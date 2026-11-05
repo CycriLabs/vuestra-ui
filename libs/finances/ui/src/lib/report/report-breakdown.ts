@@ -60,7 +60,9 @@ export interface BreakdownRow {
           }
         </li>
       } @empty {
-        <li class="vx-text-muted-xs py-6 text-center">{{ t('no-data') }}</li>
+        <li class="text-muted-foreground py-6 text-center text-xs">
+          {{ t('no-data') }}
+        </li>
       }
 
       <ng-template #rowTemplate let-entry let-nested="nested">
@@ -87,10 +89,7 @@ export interface BreakdownRow {
           } @else {
             <span></span>
           }
-          <span
-            class="vx-text-sm truncate"
-            [class.text-muted-foreground]="nested"
-          >
+          <span class="truncate text-sm" [class.text-muted-foreground]="nested">
             {{ entry.row.name }}
           </span>
           <span class="bg-muted h-2 overflow-hidden rounded-full">
@@ -101,12 +100,12 @@ export interface BreakdownRow {
             ></span>
           </span>
           <span class="flex items-baseline gap-2 tabular-nums">
-            <span class="vx-text-sm font-medium">
+            <span class="text-sm font-medium">
               {{
                 entry.row.amount | translocoCurrency: 'symbol' : {} : currency()
               }}
             </span>
-            <span class="vx-text-muted-xs w-12 text-right">
+            <span class="text-muted-foreground w-12 text-right text-xs">
               {{ entry.share | translocoPercent: { maximumFractionDigits: 0 } }}
             </span>
           </span>

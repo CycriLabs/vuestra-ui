@@ -38,7 +38,9 @@ const MAX_FILE_SIZE = 1_000_000;
 
       <demo-section id="basic-usage" title="Basic Usage">
         <vx-file-upload [(value)]="files" />
-        <p class="vx-text-muted-xs">Chosen: {{ files().length }} file(s)</p>
+        <p class="text-muted-foreground text-xs">
+          Chosen: {{ files().length }} file(s)
+        </p>
       </demo-section>
 
       <demo-section id="multiple-files" title="Multiple Files">

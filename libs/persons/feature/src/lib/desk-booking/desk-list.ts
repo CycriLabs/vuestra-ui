@@ -40,7 +40,7 @@ import { DeskStateIcon } from './desk-state-icon';
       </vx-card-header>
       <vx-card-content class="flex flex-col gap-3 px-4">
         <label
-          class="vx-text-sm flex items-center gap-2"
+          class="flex items-center gap-2 text-sm"
           for="desk-list-only-available"
         >
           <vx-switch
@@ -54,7 +54,9 @@ import { DeskStateIcon } from './desk-state-icon';
           @for (floor of shownFloors(); track floor.id) {
             <section class="flex flex-col gap-1" [attr.aria-label]="floor.name">
               @if (floors().length > 1) {
-                <h3 class="vx-text-muted-sm font-medium">{{ floor.name }}</h3>
+                <h3 class="text-muted-foreground text-sm font-medium">
+                  {{ floor.name }}
+                </h3>
               }
               <ul class="flex flex-col gap-1">
                 @for (entry of floor.desks; track entry.desk.deskId) {
@@ -74,17 +76,17 @@ import { DeskStateIcon } from './desk-state-icon';
                           <span class="font-medium">{{
                             entry.desk.number
                           }}</span>
-                          <span class="vx-text-muted-sm shrink-0">
+                          <span class="text-muted-foreground shrink-0 text-sm">
                             {{ t('states.' + entry.state) }}
                           </span>
                         </span>
                         @if (entry.description) {
-                          <span class="vx-text-muted-sm truncate">
+                          <span class="text-muted-foreground truncate text-sm">
                             {{ entry.description }}
                           </span>
                         }
                         @for (booking of entry.bookings; track booking.id) {
-                          <span class="vx-text-sm">
+                          <span class="text-sm">
                             {{ slotLabel(booking.slot) | transloco }} ·
                             {{
                               booking.mine
@@ -100,7 +102,7 @@ import { DeskStateIcon } from './desk-state-icon';
               </ul>
             </section>
           } @empty {
-            <p class="vx-text-muted-sm">
+            <p class="text-muted-foreground text-sm">
               {{
                 onlyAvailable()
                   ? t('deskList.noneAvailable')

@@ -78,7 +78,7 @@ import { DemoComponents } from '../../../../components/demo-components';
             </vx-list>
           }
         </vx-feature-shell-container>
-        <p class="vx-text-muted-sm mt-2">
+        <p class="text-muted-foreground mt-2 text-sm">
           The routed page is rendered in the empty area.
         </p>
       </demo-section>

@@ -163,7 +163,7 @@ export interface TradeDialogData {
           @let cash = amount();
           @if (cash !== null) {
             <div
-              class="vx-text-sm flex items-center justify-between rounded-md border px-4 py-3"
+              class="flex items-center justify-between rounded-md border px-4 py-3 text-sm"
             >
               <span class="text-muted-foreground">{{ t('cash-effect') }}</span>
               <span
@@ -178,7 +178,7 @@ export interface TradeDialogData {
               </span>
             </div>
           } @else if (currency()) {
-            <span class="vx-text-muted-xs">
+            <span class="text-muted-foreground text-xs">
               {{
                 t('converted-hint', {
                   from: currency(),

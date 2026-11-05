@@ -5,7 +5,7 @@ import { PostDto } from '@vuestra/blog/api';
   selector: 'post-header',
   template: `
     <section>
-      <h1 class="vx-h4">
+      <h1 class="text-4xl">
         {{ post().title }}
       </h1>
       <!--<ul>add some labels here</ul>-->

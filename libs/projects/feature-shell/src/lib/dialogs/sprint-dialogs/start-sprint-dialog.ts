@@ -71,7 +71,7 @@ export interface StartSprintDialogData {
           <vx-api-error-box [apiError]="error()" />
         }
 
-        <p class="vx-text-sm">
+        <p class="text-sm">
           {{
             t('issues', {
               count: data.issues.issues,

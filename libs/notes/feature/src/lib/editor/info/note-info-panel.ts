@@ -57,7 +57,9 @@ type Tab = 'links' | 'history' | 'details';
       <div class="min-h-0 grow overflow-y-auto p-2">
         @switch (tab()) {
           @case ('links') {
-            <h3 class="vx-text-muted-xs px-3 pt-2 pb-1 font-medium uppercase">
+            <h3
+              class="text-muted-foreground px-3 pt-2 pb-1 text-xs font-medium uppercase"
+            >
               {{ t('info.backlinks', { count: backlinks().length }) }}
             </h3>
             @for (note of backlinks(); track note.id) {
@@ -67,11 +69,13 @@ type Tab = 'links' | 'history' | 'details';
                 [notebooks]="notebooks.byId()"
               />
             } @empty {
-              <p class="vx-text-muted-sm px-3 py-2">
+              <p class="text-muted-foreground px-3 py-2 text-sm">
                 {{ t('info.no-backlinks') }}
               </p>
             }
-            <h3 class="vx-text-muted-xs px-3 pt-4 pb-1 font-medium uppercase">
+            <h3
+              class="text-muted-foreground px-3 pt-4 pb-1 text-xs font-medium uppercase"
+            >
               {{ t('info.outgoing', { count: outgoing().length }) }}
             </h3>
             @for (note of outgoing(); track note.id) {
@@ -81,7 +85,7 @@ type Tab = 'links' | 'history' | 'details';
                 [notebooks]="notebooks.byId()"
               />
             } @empty {
-              <p class="vx-text-muted-sm px-3 py-2">
+              <p class="text-muted-foreground px-3 py-2 text-sm">
                 {{ t('info.no-outgoing') }}
               </p>
             }

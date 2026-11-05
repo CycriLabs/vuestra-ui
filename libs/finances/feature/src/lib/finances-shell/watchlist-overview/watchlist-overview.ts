@@ -101,7 +101,7 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
                 </vx-tag>
               }
             }
-            <span class="vx-text-muted-xs">
+            <span class="text-muted-foreground text-xs">
               @if (store.lastSuccessfulSyncAt(); as syncedAt) {
                 {{
                   t('last-sync', {
@@ -184,7 +184,9 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
                   }}
                 </span>
               } @else {
-                <span class="vx-text-muted-xs" [attr.aria-label]="t('no-price')"
+                <span
+                  class="text-muted-foreground text-xs"
+                  [attr.aria-label]="t('no-price')"
                   >–</span
                 >
               }
@@ -200,7 +202,7 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
                     }}
                   </span>
                   @if (price.time; as time) {
-                    <span class="vx-text-muted-xs">
+                    <span class="text-muted-foreground text-xs">
                       {{ time | translocoDate: { timeStyle: 'short' } }}
                     </span>
                   }
@@ -243,7 +245,7 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
                 @if (entry.keyFigures; as keyFigures) {
                   <security-key-figures [fundamentals]="keyFigures" />
                 } @else {
-                  <span class="vx-text-muted-xs">
+                  <span class="text-muted-foreground text-xs">
                     {{ t('no-key-figures') }}
                   </span>
                 }

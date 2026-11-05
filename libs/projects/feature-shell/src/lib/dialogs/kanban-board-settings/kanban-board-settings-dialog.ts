@@ -113,8 +113,10 @@ export interface KanbanBoardSettingsDialogData {
         </vx-form-field>
 
         <section class="flex flex-col gap-2">
-          <h3 class="vx-text-sm font-medium">{{ t('columns') }}</h3>
-          <span class="vx-text-muted-xs">{{ t('columnsHint') }}</span>
+          <h3 class="text-sm font-medium">{{ t('columns') }}</h3>
+          <span class="text-muted-foreground text-xs">{{
+            t('columnsHint')
+          }}</span>
 
           @for (column of form.columns; track column) {
             <div class="grid grid-cols-[1fr_10rem] items-start gap-2">
@@ -156,8 +158,10 @@ export interface KanbanBoardSettingsDialogData {
         </section>
 
         <section class="flex flex-col gap-2">
-          <h3 class="vx-text-sm font-medium">{{ t('swimlanes') }}</h3>
-          <span class="vx-text-muted-xs">{{ t('swimlanesHint') }}</span>
+          <h3 class="text-sm font-medium">{{ t('swimlanes') }}</h3>
+          <span class="text-muted-foreground text-xs">{{
+            t('swimlanesHint')
+          }}</span>
 
           <div
             cdkDropList

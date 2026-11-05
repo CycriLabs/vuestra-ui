@@ -66,7 +66,7 @@ const EMPTY_COLLECTION = {
               />
               <span class="flex flex-col">
                 <span class="font-medium">{{ item.ticker }}</span>
-                <span class="vx-text-muted-xs">
+                <span class="text-muted-foreground text-xs">
                   {{ item.name }} · {{ item.currency }}
                 </span>
               </span>

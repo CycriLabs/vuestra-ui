@@ -29,7 +29,7 @@ import { lastValueFrom } from 'rxjs';
     >
       @for (tag of tags(); track tag.id) {
         <span
-          class="vx-text-xs inline-flex items-center gap-1 rounded-full py-0.5 pr-1 pl-2.5 font-medium text-white"
+          class="inline-flex items-center gap-1 rounded-full py-0.5 pr-1 pl-2.5 text-xs font-medium text-white"
           [style.background-color]="tag.color"
         >
           {{ tag.name }}
@@ -45,7 +45,7 @@ import { lastValueFrom } from 'rxjs';
         </span>
       } @empty {
         @if (!entryTags.isLoading()) {
-          <span class="vx-text-muted-xs">{{ t('no-tags') }}</span>
+          <span class="text-muted-foreground text-xs">{{ t('no-tags') }}</span>
         }
       }
 

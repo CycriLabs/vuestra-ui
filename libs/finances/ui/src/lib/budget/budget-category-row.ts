@@ -25,8 +25,8 @@ import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
 
         <div class="flex min-w-0 grow flex-col gap-1.5">
           <div class="flex items-baseline justify-between gap-2">
-            <span class="vx-text-sm truncate font-medium">{{ label() }}</span>
-            <span class="vx-text-sm shrink-0 tabular-nums">
+            <span class="truncate text-sm font-medium">{{ label() }}</span>
+            <span class="shrink-0 text-sm tabular-nums">
               {{
                 category().actualSpending
                   | translocoCurrency: 'symbol' : {} : currency()
@@ -47,7 +47,7 @@ import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
             [percentage]="percentage()"
             [type]="overspent() ? 'error' : 'primary'"
           />
-          <div class="vx-text-muted-xs flex justify-between gap-2">
+          <div class="text-muted-foreground flex justify-between gap-2 text-xs">
             @if (subcategories().length) {
               <button
                 class="hover:text-foreground flex items-center gap-0.5"
@@ -93,7 +93,7 @@ import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
       @if (expanded()) {
         <ul class="mb-3 ml-12 flex flex-col gap-1 border-l pl-3">
           @for (subcategory of subcategories(); track subcategory.categoryId) {
-            <li class="vx-text-sm flex justify-between gap-2">
+            <li class="flex justify-between gap-2 text-sm">
               <span class="truncate">
                 {{ translations()[subcategory.name] || subcategory.name }}
               </span>

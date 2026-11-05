@@ -42,10 +42,10 @@ const BUSINESS_TYPE = 'ACCOUNT_TRANSACTION';
         <div class="flex items-center gap-2">
           <vx-icon class="text-muted-foreground">{{ entry.icon }}</vx-icon>
           <div class="flex min-w-0 grow flex-col">
-            <span class="vx-text-sm truncate">
+            <span class="truncate text-sm">
               {{ entry.attachment.displayName }}
             </span>
-            <span class="vx-text-muted-xs">{{ entry.size }}</span>
+            <span class="text-muted-foreground text-xs">{{ entry.size }}</span>
           </div>
           @if (entry.image) {
             <button
@@ -77,7 +77,7 @@ const BUSINESS_TYPE = 'ACCOUNT_TRANSACTION';
         </div>
       } @empty {
         @if (!query.isLoading()) {
-          <span class="vx-text-muted-xs">
+          <span class="text-muted-foreground text-xs">
             {{ t('no-attachments-description') }}
           </span>
         }

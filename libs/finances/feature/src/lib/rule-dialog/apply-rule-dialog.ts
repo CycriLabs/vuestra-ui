@@ -57,7 +57,7 @@ export interface ApplyRuleDialogData {
           } @else if (preview.isLoading()) {
             <vx-skeleton height="20px" width="70%" />
           } @else if (preview.value(); as preview) {
-            <p class="vx-text-sm">
+            <p class="text-sm">
               {{
                 t('apply-preview', {
                   matched: preview.matched,
@@ -65,7 +65,9 @@ export interface ApplyRuleDialogData {
                 })
               }}
             </p>
-            <span class="vx-text-muted-xs">{{ t('apply-hint') }}</span>
+            <span class="text-muted-foreground text-xs">{{
+              t('apply-hint')
+            }}</span>
           }
         </div>
       </div>

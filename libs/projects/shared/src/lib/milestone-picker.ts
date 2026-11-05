@@ -24,7 +24,7 @@ import { ProjectMilestonesApiService } from '@vuestra/projects/data-access';
       </span>
     } @else if (!selectMode()) {
       <span
-        class="vx-text-muted block w-full cursor-pointer"
+        class="text-muted-foreground block w-full cursor-pointer"
         role="button"
         tabindex="0"
         (click)="onSelectMode()"

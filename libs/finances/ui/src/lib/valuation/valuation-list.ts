@@ -33,7 +33,7 @@ const KIND_ICONS: Record<ValuationKind, string> = {
           <vx-icon class="text-muted-foreground">{{ entry.icon }}</vx-icon>
 
           <div class="flex min-w-0 grow flex-col">
-            <span class="vx-text-sm flex items-center gap-2">
+            <span class="flex items-center gap-2 text-sm">
               <span class="font-medium">
                 {{
                   entry.valuation.date | translocoDate: { dateStyle: 'medium' }
@@ -42,7 +42,7 @@ const KIND_ICONS: Record<ValuationKind, string> = {
               <vx-tag>{{ t('kinds.' + entry.valuation.kind) }}</vx-tag>
             </span>
             @if (entry.valuation.name || entry.valuation.notes) {
-              <span class="vx-text-muted-xs truncate">
+              <span class="text-muted-foreground truncate text-xs">
                 {{ entry.valuation.name }}
                 @if (entry.valuation.name && entry.valuation.notes) {
                   ·
@@ -53,7 +53,7 @@ const KIND_ICONS: Record<ValuationKind, string> = {
           </div>
 
           <div class="flex shrink-0 flex-col items-end">
-            <span class="vx-text-sm font-medium tabular-nums">
+            <span class="text-sm font-medium tabular-nums">
               {{
                 entry.valuation.amount
                   | translocoCurrency: 'symbol' : {} : entry.valuation.currency
@@ -101,7 +101,9 @@ const KIND_ICONS: Record<ValuationKind, string> = {
           </div>
         </li>
       } @empty {
-        <li class="vx-text-muted-xs py-4 text-center">{{ t('empty') }}</li>
+        <li class="text-muted-foreground py-4 text-center text-xs">
+          {{ t('empty') }}
+        </li>
       }
     </ul>
   `,

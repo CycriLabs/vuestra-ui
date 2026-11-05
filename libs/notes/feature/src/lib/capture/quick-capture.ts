@@ -15,7 +15,7 @@ import { CaptureBox } from './capture-box';
           (cancelled)="dialogRef.close()"
           (captured)="dialogRef.close()"
         />
-        <p class="vx-text-muted-xs pt-2">{{ t('dialog-hint') }}</p>
+        <p class="text-muted-foreground pt-2 text-xs">{{ t('dialog-hint') }}</p>
       </div>
     </ng-container>
   `,

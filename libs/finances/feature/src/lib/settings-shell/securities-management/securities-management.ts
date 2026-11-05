@@ -81,7 +81,7 @@ import { WatchlistStore } from '../../watchlist.store';
                     <span class="font-medium">{{ security.ticker }}</span>
                     <span class="truncate">{{ security.name }}</span>
                   </span>
-                  <span class="vx-text-muted-xs">
+                  <span class="text-muted-foreground text-xs">
                     {{ security.currency }}
                     @if (security.isin) {
                       · {{ security.isin }}
@@ -100,13 +100,13 @@ import { WatchlistStore } from '../../watchlist.store';
                       }}
                     </span>
                     @if (security.latestPriceDate; as date) {
-                      <span class="vx-text-muted-xs">
+                      <span class="text-muted-foreground text-xs">
                         {{ date | translocoDate: { dateStyle: 'medium' } }}
                       </span>
                     }
                   } @else {
                     <span
-                      class="vx-text-muted-xs"
+                      class="text-muted-foreground text-xs"
                       [attr.aria-label]="t('no-price')"
                       >–</span
                     >

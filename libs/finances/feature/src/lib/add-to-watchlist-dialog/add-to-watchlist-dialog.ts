@@ -121,7 +121,7 @@ export interface AddToWatchlistDialogData {
                       <span class="font-medium">{{ security.ticker }}</span>
                       <span class="truncate">{{ security.name }}</span>
                     </span>
-                    <span class="vx-text-muted-xs">
+                    <span class="text-muted-foreground text-xs">
                       {{ security.currency }}
                       @if (security.isin) {
                         · {{ security.isin }}

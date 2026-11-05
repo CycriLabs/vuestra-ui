@@ -63,7 +63,11 @@ export const cellClass = cva(
       today: { true: 'font-semibold', false: 'border-transparent' },
     },
     compoundVariants: [
-      { outside: true, state: ['default', 'disabled'], class: 'vx-text-muted' },
+      {
+        outside: true,
+        state: ['default', 'disabled'],
+        class: 'text-muted-foreground',
+      },
       {
         today: true,
         state: ['default', 'disabled'],

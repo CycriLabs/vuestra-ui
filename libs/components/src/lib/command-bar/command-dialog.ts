@@ -105,7 +105,7 @@ let nextId = 0;
           <li role="presentation">
             @if (group.label) {
               <div
-                class="vx-text-muted-xs px-2 pt-2 pb-1 font-medium"
+                class="text-muted-foreground px-2 pt-2 pb-1 text-xs font-medium"
                 [id]="groupId($index)"
               >
                 {{ group.label | transloco }}
@@ -137,7 +137,10 @@ let nextId = 0;
                       [text]="entry.item.title | transloco"
                     />
                     @if (entry.item.description) {
-                      <span class="vx-text-muted-xs truncate">
+                      <span
+                        class="text-muted-foreground truncate text-xs"
+                        data-test="description"
+                      >
                         {{ entry.item.description | transloco }}
                       </span>
                     }
@@ -158,7 +161,10 @@ let nextId = 0;
           {{ 'commandBar.error' | transloco }}
         </p>
       } @else if (!entries().length) {
-        <p class="vx-text-muted-sm p-3 text-center" data-test="empty">
+        <p
+          class="text-muted-foreground p-3 text-center text-sm"
+          data-test="empty"
+        >
           {{
             (results.isLoading() ? 'commandBar.searching' : 'commandBar.empty')
               | transloco: { query: searchedQuery() }
@@ -169,7 +175,7 @@ let nextId = 0;
 
     <footer
       aria-hidden="true"
-      class="vx-text-muted-xs flex flex-wrap items-center gap-4 border-t px-3 py-2"
+      class="text-muted-foreground flex flex-wrap items-center gap-4 border-t px-3 py-2 text-xs"
     >
       <span class="flex items-center gap-1">
         <vx-kbd size="xs">↵</vx-kbd>{{ 'commandBar.select' | transloco }}

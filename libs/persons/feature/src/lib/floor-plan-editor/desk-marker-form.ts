@@ -71,7 +71,7 @@ function sameDesk(
       class="flex flex-col gap-3"
     >
       <div class="flex items-center justify-between gap-2">
-        <label class="vx-text-sm font-medium" for="desk-bookable">
+        <label class="text-sm font-medium" for="desk-bookable">
           {{ t('bookable') }}
         </label>
         <vx-switch
@@ -107,7 +107,7 @@ function sameDesk(
 
         <div class="flex flex-col gap-1">
           <div class="flex items-center justify-between gap-2">
-            <label class="vx-text-sm font-medium" for="desk-active">
+            <label class="text-sm font-medium" for="desk-active">
               {{ t('active') }}
             </label>
             <vx-switch
@@ -116,7 +116,7 @@ function sameDesk(
               (checkedChange)="setActive($event)"
             />
           </div>
-          <p class="vx-text-muted-xs">{{ t('activeHint') }}</p>
+          <p class="text-muted-foreground text-xs">{{ t('activeHint') }}</p>
         </div>
       }
     </div>

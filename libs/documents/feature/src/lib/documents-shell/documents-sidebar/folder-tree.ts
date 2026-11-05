@@ -103,7 +103,7 @@ const EXPANDED_KEY = 'vuestra-documents.expanded-folders';
               params.folder() === folder.id ? 'folder_open' : 'folder'
             }}</vx-icon>
             <span class="grow truncate">{{ folder.name }}</span>
-            <span class="vx-text-muted-xs group-hover:hidden">{{
+            <span class="text-muted-foreground text-xs group-hover:hidden">{{
               folder.documentCount || ''
             }}</span>
             <folder-menu

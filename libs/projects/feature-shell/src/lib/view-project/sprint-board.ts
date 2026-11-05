@@ -57,13 +57,15 @@ import {
       <vx-card class="mb-3">
         <vx-card-content class="flex flex-wrap items-center gap-x-6 gap-y-2">
           <div class="flex min-w-0 flex-col">
-            <span class="vx-text-bold">{{ sprint().name }}</span>
+            <span class="font-bold">{{ sprint().name }}</span>
             @if (sprint().goal) {
-              <span class="vx-text-muted-xs">{{ sprint().goal }}</span>
+              <span class="text-muted-foreground text-xs">{{
+                sprint().goal
+              }}</span>
             }
           </div>
 
-          <span class="vx-text-sm" data-testid="remaining">
+          <span class="text-sm" data-testid="remaining">
             @let days = remaining();
             @if (days === null) {
               {{ t('noEndDate') }}

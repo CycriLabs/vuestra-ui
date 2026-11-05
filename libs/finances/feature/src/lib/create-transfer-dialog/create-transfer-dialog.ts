@@ -131,7 +131,7 @@ export interface CreateTransferDialogData {
           </div>
 
           @if (kindHint(); as hint) {
-            <span class="vx-text-muted-xs">{{ t(hint) }}</span>
+            <span class="text-muted-foreground text-xs">{{ t(hint) }}</span>
           }
 
           <div class="grid grid-cols-2 gap-x-3 gap-y-2">

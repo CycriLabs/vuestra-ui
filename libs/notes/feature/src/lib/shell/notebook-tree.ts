@@ -84,7 +84,7 @@ const EXPANDED_KEY = 'vuestra-notes.expanded-notebooks';
               [style.background]="notebook.color || colors[0]"
             ></span>
             <span class="grow truncate">{{ notebook.name }}</span>
-            <span class="vx-text-muted-xs group-hover:hidden">{{
+            <span class="text-muted-foreground text-xs group-hover:hidden">{{
               notebook.noteCount || ''
             }}</span>
             <notebook-menu

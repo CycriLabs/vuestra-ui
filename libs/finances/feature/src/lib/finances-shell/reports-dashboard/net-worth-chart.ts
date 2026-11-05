@@ -27,7 +27,9 @@ const SERIES = [
     >
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="flex flex-col">
-          <span class="vx-text-muted-xs">{{ t('net-worth') }}</span>
+          <span class="text-muted-foreground text-xs">{{
+            t('net-worth')
+          }}</span>
           <span class="text-2xl font-semibold tabular-nums">
             {{
               latest()?.netWorth ?? 0
@@ -48,7 +50,7 @@ const SERIES = [
             </span>
           }
         </div>
-        <ul class="vx-text-xs flex gap-4">
+        <ul class="flex gap-4 text-xs">
           @for (series of series; track series.key) {
             <li class="flex items-center gap-1.5">
               <span
@@ -70,7 +72,7 @@ const SERIES = [
           (widthChanged)="width.set($event)"
         />
       } @else {
-        <span class="vx-text-muted-xs py-6 text-center">
+        <span class="text-muted-foreground py-6 text-center text-xs">
           {{ t('no-data') }}
         </span>
       }

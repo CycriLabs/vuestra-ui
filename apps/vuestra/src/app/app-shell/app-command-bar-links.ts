@@ -10,7 +10,7 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
     <ng-container *transloco="let t">
       <div class="grid grid-cols-1 gap-2 p-2 lg:grid-cols-2">
         <div class="flex flex-col gap-1">
-          <div class="vx-text-muted-xs uppercase">
+          <div class="text-muted-foreground text-xs uppercase">
             {{ t('organizations') }}
           </div>
 
@@ -31,7 +31,7 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
             {{ t('bookings') }}
           </a>
 
-          <div class="vx-text-muted-xs uppercase">
+          <div class="text-muted-foreground text-xs uppercase">
             {{ t('finances') }}
           </div>
           <a routerLink="/finances/dashboard" variant="outline" vx-button>
@@ -46,7 +46,7 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
         </div>
 
         <div class="flex flex-col gap-1">
-          <div class="vx-text-muted-xs uppercase">
+          <div class="text-muted-foreground text-xs uppercase">
             {{ t('projects') }}
           </div>
           <a routerLink="/projects" variant="outline" vx-button>
@@ -56,14 +56,14 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
             {{ t('issues') }}
           </a>
 
-          <div class="vx-text-muted-xs uppercase">
+          <div class="text-muted-foreground text-xs uppercase">
             {{ t('notes') }}
           </div>
           <a routerLink="/notes" variant="outline" vx-button>
             {{ t('notes-home') }}
           </a>
 
-          <div class="vx-text-muted-xs uppercase">
+          <div class="text-muted-foreground text-xs uppercase">
             {{ t('personal') }}
           </div>
           <a routerLink="/users/profiles" variant="outline" vx-button>
@@ -80,7 +80,7 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
             {{ t('appearance') }}
           </a>
 
-          <div class="vx-text-muted-xs uppercase">
+          <div class="text-muted-foreground text-xs uppercase">
             {{ t('about') }}
           </div>
           <a routerLink="/blog" variant="outline" vx-button>

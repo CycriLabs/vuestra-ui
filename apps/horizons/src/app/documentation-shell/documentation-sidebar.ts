@@ -31,7 +31,7 @@ import {
       </li>
       @for (route of generalRoutes; track route.path) {
         <li class="menu-item block py-1 pl-6 text-sm">
-          <a routerLinkActive="vx-text-primary" [routerLink]="route.path">
+          <a routerLinkActive="text-primary" [routerLink]="route.path">
             {{ route.title }}
           </a>
         </li>
@@ -58,7 +58,7 @@ import {
       </li>
       @for (route of proRoutes; track route.path) {
         <li class="menu-item block py-1 pl-6 text-sm">
-          <a routerLinkActive="vx-text-primary" [routerLink]="route.path">
+          <a routerLinkActive="text-primary" [routerLink]="route.path">
             {{ route.title }}
           </a>
         </li>
@@ -89,7 +89,7 @@ import {
         </li>
         @for (route of group.routes; track route.path) {
           <li class="menu-item menu-item-nested block py-1 pl-10 text-sm">
-            <a routerLinkActive="vx-text-primary" [routerLink]="route.path">
+            <a routerLinkActive="text-primary" [routerLink]="route.path">
               {{ route.title }}
             </a>
           </li>
@@ -117,7 +117,7 @@ import {
       </li>
       @for (route of chartRoutes; track route.path) {
         <li class="menu-item block py-1 pl-6 text-sm">
-          <a routerLinkActive="vx-text-primary" [routerLink]="route.path">
+          <a routerLinkActive="text-primary" [routerLink]="route.path">
             {{ route.title }}
           </a>
         </li>

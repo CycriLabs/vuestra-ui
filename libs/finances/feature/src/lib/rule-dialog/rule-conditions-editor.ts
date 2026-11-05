@@ -124,7 +124,9 @@ function hasAmount(conditions: ConditionModel[]): boolean {
         }
       }
       @if (amountHint()) {
-        <span class="vx-text-muted-xs">{{ t('amount-hint') }}</span>
+        <span class="text-muted-foreground text-xs">{{
+          t('amount-hint')
+        }}</span>
       }
 
       <div class="flex gap-2">

@@ -77,7 +77,7 @@ export interface CreateCategoryDialogData {
           >
 
           @if (parent) {
-            <span class="vx-text-muted-xs">
+            <span class="text-muted-foreground text-xs">
               {{
                 t('sec-category-dialog.subcategory-of', {
                   name: translations()[parent.name] || parent.name,

@@ -23,7 +23,7 @@ let nextId = 0;
           @if (node().icon) {
             <vx-icon>{{ node().icon }}</vx-icon>
           }
-          <span class="vx-text-xs vx-text-semibold uppercase">
+          <span class="text-xs font-semibold uppercase">
             {{ t(node().title!) }}
           </span>
           <div class="divider h-px grow"></div>

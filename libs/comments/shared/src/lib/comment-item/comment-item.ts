@@ -11,7 +11,10 @@ import { PersonAvatarLazy } from '@vuestra/persons/shared';
       <person-avatar-lazy [personId]="comment().creator" />
 
       <div class="flex flex-col gap-1">
-        <vx-date-time class="vx-text-muted-xs" [date]="comment().created" />
+        <vx-date-time
+          class="text-muted-foreground text-xs"
+          [date]="comment().created"
+        />
 
         {{ comment().content }}
       </div>

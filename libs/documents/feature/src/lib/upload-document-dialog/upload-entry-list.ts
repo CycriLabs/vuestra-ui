@@ -23,7 +23,9 @@ import { UploadEntry } from '../model/upload-entry';
               icon(entry)
             }}</vx-icon>
             <span class="grow truncate text-sm">{{ entry.file.name }}</span>
-            <span class="vx-text-muted-xs tabular-nums">{{ size(entry) }}</span>
+            <span class="text-muted-foreground text-xs tabular-nums">{{
+              size(entry)
+            }}</span>
             @switch (entry.state) {
               @case ('done') {
                 <vx-icon class="text-success" size="s">check_circle</vx-icon>

@@ -106,7 +106,7 @@ import { DemoComponents } from '../../../../components/demo-components';
         <div class="w-72 rounded-md border p-3">
           <vx-date-picker-calendar [(selected)]="date" />
         </div>
-        <p class="vx-text-muted-xs mt-2">
+        <p class="text-muted-foreground mt-2 text-xs">
           Picked: {{ date()?.toDateString() ?? 'none' }}
         </p>
       </demo-section>
@@ -131,7 +131,7 @@ import { DemoComponents } from '../../../../components/demo-components';
         <div class="w-72 rounded-md border p-3">
           <vx-date-picker-calendar selectionMode="range" [(range)]="range" />
         </div>
-        <p class="vx-text-muted-xs mt-2">
+        <p class="text-muted-foreground mt-2 text-xs">
           Picked: {{ range()?.start?.toDateString() ?? '…' }} –
           {{ range()?.end?.toDateString() ?? '…' }}
         </p>

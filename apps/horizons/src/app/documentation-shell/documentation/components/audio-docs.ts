@@ -47,7 +47,7 @@ interface DemoRecording {
           } @placeholder {
             <div class="h-12"></div>
           }
-          <p class="vx-text-muted-xs mt-2">
+          <p class="text-muted-foreground mt-2 text-xs">
             The browser asks for microphone access when recording starts.
             Nothing leaves this page.
           </p>
@@ -66,7 +66,7 @@ interface DemoRecording {
 
         @for (item of recordings(); track item.url) {
           <div class="mt-4 rounded-lg border p-3">
-            <p class="vx-text-muted-xs mb-2">
+            <p class="text-muted-foreground mb-2 text-xs">
               Recording {{ $index + 1 }} · {{ item.duration | formatDuration }}
             </p>
             <vx-audio-player

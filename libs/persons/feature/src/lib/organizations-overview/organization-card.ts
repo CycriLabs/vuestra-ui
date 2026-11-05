@@ -53,7 +53,7 @@ const ROLE_VARIANTS: Record<OrganizationRole, TagVariant> = {
               <vx-tag variant="warning">{{ t('archived') }}</vx-tag>
             }
             <span
-              class="vx-text-muted-xs ml-auto flex items-center gap-1 tabular-nums"
+              class="text-muted-foreground ml-auto flex items-center gap-1 text-xs tabular-nums"
             >
               <vx-icon class="text-base">group</vx-icon>
               {{

@@ -55,7 +55,7 @@ function percentage(actual: number, planned: number | undefined): number {
       >
         <div class="flex flex-col items-center" vcChartCenter>
           @if (planned()) {
-            <span class="vx-text-muted-xs">
+            <span class="text-muted-foreground text-xs">
               {{ t(overspent() ? 'over-budget' : 'available-to-spend') }}
             </span>
             <span
@@ -68,7 +68,7 @@ function percentage(actual: number, planned: number | undefined): number {
               }}
             </span>
           } @else {
-            <span class="vx-text-muted-xs">{{ t('spent') }}</span>
+            <span class="text-muted-foreground text-xs">{{ t('spent') }}</span>
             <span class="text-xl font-semibold tabular-nums">
               {{
                 budget().actualSpending
@@ -81,8 +81,8 @@ function percentage(actual: number, planned: number | undefined): number {
 
       <div class="flex flex-col gap-1.5">
         <div class="flex items-baseline justify-between gap-2">
-          <span class="vx-text-sm font-medium">{{ t('spending') }}</span>
-          <span class="vx-text-sm tabular-nums">
+          <span class="text-sm font-medium">{{ t('spending') }}</span>
+          <span class="text-sm tabular-nums">
             {{
               budget().actualSpending
                 | translocoCurrency: 'symbol' : {} : budget().currency
@@ -107,8 +107,8 @@ function percentage(actual: number, planned: number | undefined): number {
 
       <div class="flex flex-col gap-1.5">
         <div class="flex items-baseline justify-between gap-2">
-          <span class="vx-text-sm font-medium">{{ t('income') }}</span>
-          <span class="vx-text-sm tabular-nums">
+          <span class="text-sm font-medium">{{ t('income') }}</span>
+          <span class="text-sm tabular-nums">
             {{
               budget().actualIncome
                 | translocoCurrency: 'symbol' : {} : budget().currency
@@ -133,7 +133,7 @@ function percentage(actual: number, planned: number | undefined): number {
 
       @if (planned()) {
         <div
-          class="vx-text-sm flex items-center justify-between gap-2 rounded-md border px-3 py-2"
+          class="flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm"
           [class.border-destructive]="overAllocated()"
         >
           <span>

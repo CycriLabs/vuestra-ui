@@ -92,7 +92,7 @@ import { RulesStore } from './rules.store';
                       }}</vx-tag>
                     }
                   </span>
-                  <span class="vx-text-sm">
+                  <span class="text-sm">
                     <span class="text-muted-foreground">{{
                       t('sec-rules.if')
                     }}</span>
@@ -105,7 +105,7 @@ import { RulesStore } from './rules.store';
                       {{ t('sec-rules.' + condition.key, condition.params) }}
                     }
                   </span>
-                  <span class="vx-text-sm">
+                  <span class="text-sm">
                     <span class="text-muted-foreground">{{
                       t('sec-rules.then')
                     }}</span>

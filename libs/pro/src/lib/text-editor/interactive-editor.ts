@@ -15,7 +15,9 @@ import { VpTextEditor } from './text-editor';
         (submit)="onSave($event)"
       >
         <vp-text-editor [formField]="form.content" [height]="height()" />
-        <span class="vx-text-muted-xs">Press Ctrl + Enter for saving</span>
+        <span class="text-muted-foreground text-xs"
+          >Press Ctrl + Enter for saving</span
+        >
 
         <div class="flex justify-end gap-3">
           <button

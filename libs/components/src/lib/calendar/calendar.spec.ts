@@ -110,8 +110,8 @@ describe('Calendar', () => {
     expect(
       day('2026-10-27')?.querySelector('button')?.getAttribute('aria-current')
     ).toBeNull();
-    expect(day('2026-09-28')?.classList).toContain('vx-text-muted');
-    expect(day('2026-10-01')?.classList).not.toContain('vx-text-muted');
+    expect(day('2026-09-28')?.classList).toContain('text-muted-foreground');
+    expect(day('2026-10-01')?.classList).not.toContain('text-muted-foreground');
   });
 
   it('should render the content of each day', async () => {

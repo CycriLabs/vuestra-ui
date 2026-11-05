@@ -22,13 +22,13 @@ import { DividendAmountMode, DividendReportDto } from '@vuestra/finances/api';
       class="flex flex-col gap-4"
     >
       <div class="flex flex-col">
-        <span class="vx-text-muted-xs">
+        <span class="text-muted-foreground text-xs">
           {{ t('total', { year: report().year }) }}
         </span>
         <span
           class="text-3xl font-semibold tabular-nums"
           data-test="total"
-          [class.vx-text-muted]="total() === null"
+          [class.text-muted-foreground]="total() === null"
         >
           @if (total() !== null) {
             {{ total() | translocoCurrency: 'symbol' : {} : report().currency }}
@@ -40,7 +40,7 @@ import { DividendAmountMode, DividendReportDto } from '@vuestra/finances/api';
 
       <dl class="grid grid-cols-2 gap-3">
         <div class="flex flex-col rounded-lg border px-4 py-3">
-          <dt class="vx-text-muted-xs">{{ t('received') }}</dt>
+          <dt class="text-muted-foreground text-xs">{{ t('received') }}</dt>
           <dd class="text-xl font-semibold tabular-nums" data-test="received">
             @if (received() !== null) {
               {{
@@ -53,7 +53,7 @@ import { DividendAmountMode, DividendReportDto } from '@vuestra/finances/api';
           </dd>
         </div>
         <div class="flex flex-col rounded-lg border px-4 py-3">
-          <dt class="vx-text-muted-xs">{{ t('forecast') }}</dt>
+          <dt class="text-muted-foreground text-xs">{{ t('forecast') }}</dt>
           <dd class="text-xl font-semibold tabular-nums" data-test="forecast">
             @if (forecast() !== null) {
               {{
@@ -70,11 +70,11 @@ import { DividendAmountMode, DividendReportDto } from '@vuestra/finances/api';
       @if (report().securitiesWithoutData.length) {
         <vx-notification-box data-test="without-data" type="warning">
           <p>{{ t('without-data') }}</p>
-          <p class="vx-text-xs">{{ securitiesWithoutData() }}</p>
+          <p class="text-xs">{{ securitiesWithoutData() }}</p>
         </vx-notification-box>
       }
 
-      <span class="vx-text-muted-xs" data-test="last-sync">
+      <span class="text-muted-foreground text-xs" data-test="last-sync">
         @if (report().lastSyncAt; as lastSyncAt) {
           {{
             t('last-sync', {

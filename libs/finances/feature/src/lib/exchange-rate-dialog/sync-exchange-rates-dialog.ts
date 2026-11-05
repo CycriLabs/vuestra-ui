@@ -54,9 +54,13 @@ export interface SyncExchangeRatesDialogData {
           }
           <p>{{ t('sync-description') }}</p>
           @if (scope; as scope) {
-            <p class="vx-text-muted-xs">{{ t(scope.key, scope.params) }}</p>
+            <p class="text-muted-foreground text-xs">
+              {{ t(scope.key, scope.params) }}
+            </p>
           }
-          <span class="vx-text-muted-xs">{{ t('sync-hint') }}</span>
+          <span class="text-muted-foreground text-xs">{{
+            t('sync-hint')
+          }}</span>
         </div>
       </div>
 

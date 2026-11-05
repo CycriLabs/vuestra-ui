@@ -61,7 +61,7 @@ const MARKDOWN = `## Release notes
             />
           }
         </div>
-        <p class="vx-text-muted-sm mt-3">
+        <p class="text-muted-foreground mt-3 text-sm">
           <code>input[vxAutofocus]</code> focuses the input once it is rendered,
           e.g. when it appears after a click. Only use it in reaction to the
           user, as moving the focus on page load skips content for screen reader
@@ -76,7 +76,7 @@ const MARKDOWN = `## Release notes
         >
           Clicks outside of this box: {{ outsideClicks() }}
         </div>
-        <p class="vx-text-muted-sm mt-3">
+        <p class="text-muted-foreground mt-3 text-sm">
           The <code>clickOutside</code> output fires for clicks anywhere else on
           the page, e.g. to close a popup. Re-exported from ngxtension. Also
           close it on Escape, as keyboard users don't click.
@@ -101,7 +101,7 @@ const MARKDOWN = `## Release notes
             Clicks: {{ rawClicks() }}, saves: {{ debouncedClicks() }}
           </span>
         </div>
-        <p class="vx-text-muted-sm mt-3">
+        <p class="text-muted-foreground mt-3 text-sm">
           <code>debounceClick</code> emits once the clicks pause for
           <code>debounceTime</code> ms (default: 500), e.g. against double
           submits. It stops the native click from propagating and prevents its
@@ -124,7 +124,7 @@ const MARKDOWN = `## Release notes
             vxInput
           />
         </div>
-        <p class="vx-text-muted-sm mt-3">
+        <p class="text-muted-foreground mt-3 text-sm">
           <code>isTypingInForm(event)</code> is true when a key event comes from
           an input, select, textarea or editable element. Check it before
           handling single-key shortcuts, so they don't fire while typing.
@@ -139,7 +139,7 @@ const MARKDOWN = `## Release notes
             </vx-icon>
           }
         </div>
-        <p class="vx-text-muted-sm mt-3">
+        <p class="text-muted-foreground mt-3 text-sm">
           <code>&#64;for (i of 5 | repeat; track i)</code> loops a number of
           times. Re-exported from ngxtension.
         </p>
@@ -156,7 +156,7 @@ const MARKDOWN = `## Release notes
         >
           Drag the corner: {{ width() }} px wide
         </div>
-        <p class="vx-text-muted-sm mt-3">
+        <p class="text-muted-foreground mt-3 text-sm">
           Emits <code>resized</code> with the content rect, and
           <code>widthChanged</code> and <code>heightChanged</code>, whenever the
           element changes its size, e.g. to switch a layout by the size of a
@@ -175,7 +175,7 @@ const MARKDOWN = `## Release notes
           <dt class="font-medium">40, words, …</dt>
           <dd>{{ text | truncate: 40 : true : '…' }}</dd>
         </dl>
-        <p class="vx-text-muted-sm mt-3">
+        <p class="text-muted-foreground mt-3 text-sm">
           <code>truncate: limit : completeWords : ellipsis</code> shortens a
           text to <code>limit</code> characters (default: 25), at a word
           boundary with <code>completeWords</code>. For text in one line, the
@@ -198,7 +198,7 @@ const MARKDOWN = `## Release notes
             [innerHTML]="markdown() | markdownToHtml"
           ></div>
         </div>
-        <p class="vx-text-muted-sm mt-3">
+        <p class="text-muted-foreground mt-3 text-sm">
           Converts Markdown to HTML with <code>marked</code> and sanitizes it,
           for <code>[innerHTML]</code>.
         </p>
@@ -233,7 +233,7 @@ const MARKDOWN = `## Release notes
             </button>
           </div>
         </div>
-        <p class="vx-text-muted-sm mt-3">
+        <p class="text-muted-foreground mt-3 text-sm">
           An undo/redo stack of snapshots. Call
           <code>record(previous)</code> before a change; records of the same
           <code>group</code> within a second are merged, so typing a word is one

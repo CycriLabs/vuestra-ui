@@ -38,7 +38,7 @@ import { freeSlots, personName, sortedBookings } from './desk-booking-model';
       <vx-card-content class="flex flex-col gap-3 px-4">
         @if (!desk().active) {
           <vx-tag variant="warning">{{ t('inactive') }}</vx-tag>
-          <p class="vx-text-muted-sm">{{ t('inactiveText') }}</p>
+          <p class="text-muted-foreground text-sm">{{ t('inactiveText') }}</p>
         }
 
         @if (bookings().length) {
@@ -48,7 +48,7 @@ import { freeSlots, personName, sortedBookings } from './desk-booking-model';
                 <vx-tag [variant]="booking.mine ? 'primary' : 'default'">
                   {{ slotLabel(booking.slot) | transloco }}
                 </vx-tag>
-                <span class="vx-text-sm grow">
+                <span class="grow text-sm">
                   {{ booking.mine ? t('bookedByMe') : name(booking.person) }}
                 </span>
                 @if (booking.mine) {
@@ -66,7 +66,7 @@ import { freeSlots, personName, sortedBookings } from './desk-booking-model';
             }
           </ul>
         } @else if (desk().active) {
-          <p class="vx-text-muted-sm">{{ t('noBookings') }}</p>
+          <p class="text-muted-foreground text-sm">{{ t('noBookings') }}</p>
         }
 
         @if (free().length) {
@@ -85,7 +85,7 @@ import { freeSlots, personName, sortedBookings } from './desk-booking-model';
             }
           </div>
         } @else if (desk().active) {
-          <p class="vx-text-muted-sm">{{ t('fullyBooked') }}</p>
+          <p class="text-muted-foreground text-sm">{{ t('fullyBooked') }}</p>
         }
       </vx-card-content>
     </vx-card>

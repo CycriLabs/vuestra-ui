@@ -11,7 +11,7 @@ import { IssueTypeIcon } from './issue-type-icon';
     <div class="flex items-center gap-2">
       <issue-type-icon [type]="issue().type" />
       <a
-        class="vx-text-base vx-text-bold"
+        class="text-base font-bold"
         [routerLink]="[
           '/projects',
           issue().project.slug,

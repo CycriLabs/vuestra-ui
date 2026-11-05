@@ -19,7 +19,7 @@ interface Breadcrumb {
   imports: [RouterLink, TranslocoDirective],
   template: `
     <ng-container *transloco="let t">
-      <ol class="vx-breadcrumb vx-text-xs">
+      <ol class="vx-breadcrumb text-xs">
         @for (breadcrumb of breadcrumbs(); track $index) {
           <li
             class="vx-breadcrumb-item"

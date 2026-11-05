@@ -91,7 +91,7 @@ export const interactiveDatepickerTriggerVariants = cva(
       @if (value(); as date) {
         <vx-date-time [date]="date" [options]="options()" />
       } @else {
-        <span class="vx-text-muted">{{ placeholder() }}</span>
+        <span class="text-muted-foreground">{{ placeholder() }}</span>
       }
     </button>
     <ng-template

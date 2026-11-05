@@ -72,7 +72,9 @@ const TRANSITIONS: Partial<
           >
             {{ document().displayName }}
           </h2>
-          <div class="vx-text-muted-sm flex flex-wrap items-center gap-2">
+          <div
+            class="text-muted-foreground flex flex-wrap items-center gap-2 text-sm"
+          >
             <document-status-tag [status]="document().status" />
             <span>{{ t('version', { version: document().version }) }}</span>
             <span>·</span>

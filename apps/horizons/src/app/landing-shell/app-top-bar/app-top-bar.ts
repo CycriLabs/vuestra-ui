@@ -43,7 +43,7 @@ import { DocsCommandClient } from './docs-command-client';
       <vx-command-bar>
         <ng-template #quickLinks>
           <nav aria-label="Popular pages" class="flex flex-col gap-1 p-1">
-            <div class="vx-text-muted-xs px-1">Popular</div>
+            <div class="text-muted-foreground px-1 text-xs">Popular</div>
             @for (link of popularPages; track link.url) {
               <a
                 class="text-foreground justify-start"

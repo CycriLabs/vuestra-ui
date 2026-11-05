@@ -12,7 +12,10 @@ import { PersonAvatarLazy } from '@vuestra/persons/shared';
       <div class="flex items-end justify-between">
         <person-avatar-lazy [personId]="post().creator" [showInfo]="true" />
 
-        <vx-date-time class="vx-text-muted-xs" [date]="post().created" />
+        <vx-date-time
+          class="text-muted-foreground text-xs"
+          [date]="post().created"
+        />
       </div>
 
       <vx-divider length="100%" />

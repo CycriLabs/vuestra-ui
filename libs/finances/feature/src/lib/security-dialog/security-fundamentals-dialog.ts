@@ -76,7 +76,7 @@ const FIGURES: SecurityKeyFigure[] = [
 
       <div vx-dialog-content>
         <div class="flex flex-col gap-3">
-          <span class="vx-text-muted-xs">
+          <span class="text-muted-foreground text-xs">
             {{ data.security.name }}
             @if (query.data()?.sector) {
               · {{ query.data()?.sector }}
@@ -109,7 +109,7 @@ const FIGURES: SecurityKeyFigure[] = [
               [figures]="figures"
               [fundamentals]="fundamentals"
             />
-            <span class="vx-text-muted-xs">
+            <span class="text-muted-foreground text-xs">
               {{
                 t('fundamentals-source', {
                   provider: fundamentals.provider,

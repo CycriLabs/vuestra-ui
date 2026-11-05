@@ -58,7 +58,9 @@ import { DocumentsStore } from './documents.store';
                 >
                   {{ document.displayName }}
                 </div>
-                <div class="vx-text-muted-xs flex justify-between gap-2">
+                <div
+                  class="text-muted-foreground flex justify-between gap-2 text-xs"
+                >
                   <span class="truncate">{{
                     document.documentType
                       ? t('types.' + document.documentType)

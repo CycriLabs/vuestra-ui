@@ -86,7 +86,9 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
                 <vx-icon size="s">{{ icon(option.type) }}</vx-icon>
                 <span class="flex flex-col">
                   <span>{{ t(option.key) }}</span>
-                  <span class="vx-text-muted-xs">{{ t(option.hint) }}</span>
+                  <span class="text-muted-foreground text-xs">{{
+                    t(option.hint)
+                  }}</span>
                 </span>
               </button>
             }
@@ -98,7 +100,7 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
               <vx-icon size="s">timer</vx-icon>
               <span class="flex flex-col">
                 <span>{{ t('type.scratch') }}</span>
-                <span class="vx-text-muted-xs">{{
+                <span class="text-muted-foreground text-xs">{{
                   t('type.scratch-hint')
                 }}</span>
               </span>
@@ -108,7 +110,7 @@ const NEW_TYPES: { type: NoteType; key: string; hint: string }[] = [
               <vx-icon size="s">upload_file</vx-icon>
               <span class="flex flex-col">
                 <span>{{ t('type.import') }}</span>
-                <span class="vx-text-muted-xs">{{
+                <span class="text-muted-foreground text-xs">{{
                   t('type.import-hint')
                 }}</span>
               </span>

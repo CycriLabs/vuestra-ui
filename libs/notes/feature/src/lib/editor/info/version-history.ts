@@ -65,7 +65,7 @@ const PREVIEW_LENGTH = 1200;
             </span>
           </span>
           <vx-date-time
-            class="vx-text-muted-xs pl-7"
+            class="text-muted-foreground pl-7 text-xs"
             [date]="version.created"
           />
         </div>
@@ -89,14 +89,14 @@ const PREVIEW_LENGTH = 1200;
                 {{ t('restore') }}
               </button>
             } @else {
-              <span class="vx-text-muted-sm">…</span>
+              <span class="text-muted-foreground text-sm">…</span>
             }
           </div>
         }
       } @empty {
-        <p class="vx-text-muted-sm px-3 py-2">{{ t('none') }}</p>
+        <p class="text-muted-foreground px-3 py-2 text-sm">{{ t('none') }}</p>
       }
-      <p class="vx-text-muted-xs px-3 pt-3">{{ t('hint') }}</p>
+      <p class="text-muted-foreground px-3 pt-3 text-xs">{{ t('hint') }}</p>
     </ng-container>
   `,
 })

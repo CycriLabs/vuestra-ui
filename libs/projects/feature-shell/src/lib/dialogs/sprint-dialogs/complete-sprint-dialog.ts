@@ -66,14 +66,14 @@ export interface CompleteSprintDialogData {
 
         <dl class="grid grid-cols-2 gap-4">
           <div class="bg-muted flex flex-col gap-1 rounded-lg p-3">
-            <dt class="vx-text-muted-xs">{{ t('done') }}</dt>
-            <dd class="vx-text-sm font-medium" data-testid="done">
+            <dt class="text-muted-foreground text-xs">{{ t('done') }}</dt>
+            <dd class="text-sm font-medium" data-testid="done">
               {{ t('issues', summary(data.done)) }}
             </dd>
           </div>
           <div class="bg-muted flex flex-col gap-1 rounded-lg p-3">
-            <dt class="vx-text-muted-xs">{{ t('unfinished') }}</dt>
-            <dd class="vx-text-sm font-medium" data-testid="unfinished">
+            <dt class="text-muted-foreground text-xs">{{ t('unfinished') }}</dt>
+            <dd class="text-sm font-medium" data-testid="unfinished">
               {{ t('issues', summary(data.unfinished)) }}
             </dd>
           </div>
@@ -94,7 +94,7 @@ export interface CompleteSprintDialogData {
             />
           </vx-form-field>
         } @else {
-          <p class="vx-text-sm">{{ t('allDone') }}</p>
+          <p class="text-sm">{{ t('allDone') }}</p>
         }
       </div>
 

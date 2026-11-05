@@ -34,7 +34,7 @@ const DEMO_EVENTS: [number, DemoEvent][] = [
 
       <demo-section id="basic-usage" title="Basic Usage">
         <vx-calendar [(month)]="month" />
-        <p class="vx-text-muted-xs mt-2">
+        <p class="text-muted-foreground mt-2 text-xs">
           Shown month: {{ month().toDateString() }}
         </p>
       </demo-section>
@@ -61,7 +61,7 @@ const DEMO_EVENTS: [number, DemoEvent][] = [
             }
           </div>
         </vx-calendar>
-        <p class="vx-text-muted-xs mt-2">
+        <p class="text-muted-foreground mt-2 text-xs">
           Selected: {{ lastSelected()?.toDateString() ?? 'none' }}
         </p>
       </demo-section>

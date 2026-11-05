@@ -63,7 +63,7 @@ const VIEW_ICONS: Record<DocumentsView, string> = {
               <vx-icon size="s">{{ icons[view] }}</vx-icon>
               <span class="grow truncate">{{ t('views.' + view) }}</span>
               @if (counts()[view]; as count) {
-                <span class="vx-text-muted-xs">{{ count }}</span>
+                <span class="text-muted-foreground text-xs">{{ count }}</span>
               }
             </a>
           }

@@ -47,14 +47,16 @@ const TYPE_VARIANTS: Record<DividendPaymentType, TagVariant> = {
           />
 
           <div class="flex min-w-0 grow flex-col">
-            <span class="vx-text-sm flex items-center gap-2">
+            <span class="flex items-center gap-2 text-sm">
               <span class="font-medium">{{ payment.ticker }}</span>
-              <span class="vx-text-muted-xs truncate">{{ payment.name }}</span>
+              <span class="text-muted-foreground truncate text-xs">{{
+                payment.name
+              }}</span>
               <vx-tag data-test="type" [variant]="variants[payment.type]">
                 {{ t('types.' + payment.type) }}
               </vx-tag>
             </span>
-            <span class="vx-text-muted-xs truncate">
+            <span class="text-muted-foreground truncate text-xs">
               {{ payment.paymentDate | translocoDate: { dateStyle: 'medium' } }}
               ·
               {{
@@ -82,7 +84,7 @@ const TYPE_VARIANTS: Record<DividendPaymentType, TagVariant> = {
           </div>
 
           <span
-            class="vx-text-sm flex shrink-0 flex-col items-end font-medium tabular-nums"
+            class="flex shrink-0 flex-col items-end text-sm font-medium tabular-nums"
           >
             <span data-test="amount">
               {{
@@ -90,14 +92,17 @@ const TYPE_VARIANTS: Record<DividendPaymentType, TagVariant> = {
               }}
             </span>
             @if (mode() === 'net' && payment.netEstimated) {
-              <span class="vx-text-muted-xs" data-test="net-estimated">
+              <span
+                class="text-muted-foreground text-xs"
+                data-test="net-estimated"
+              >
                 {{ t('net-estimated') }}
               </span>
             }
           </span>
         </li>
       } @empty {
-        <li class="vx-text-muted-xs py-4 text-center">
+        <li class="text-muted-foreground py-4 text-center text-xs">
           {{ month() ? t('none-in-month') : t('none') }}
         </li>
       }

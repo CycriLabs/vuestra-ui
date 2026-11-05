@@ -177,7 +177,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
             <vx-api-error-box [query]="store.availabilityQuery" />
           } @else {
             <ul
-              class="vx-text-sm flex flex-wrap gap-x-4 gap-y-1"
+              class="flex flex-wrap gap-x-4 gap-y-1 text-sm"
               [attr.aria-label]="t('legend')"
             >
               @for (state of legend; track state) {
@@ -208,7 +208,9 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                     (cancelBooking)="store.cancel($event)"
                   />
                 } @else {
-                  <p class="vx-text-muted-sm">{{ t('selectDesk') }}</p>
+                  <p class="text-muted-foreground text-sm">
+                    {{ t('selectDesk') }}
+                  </p>
                 }
                 <desk-booking-list
                   [floors]="desks()"
