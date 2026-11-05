@@ -7,7 +7,11 @@ export {
 export { definePreset, mergeOverrides } from './lib/theming/define-preset';
 export { PALETTES, type PaletteName } from './lib/theming/palettes';
 export { BasePreset } from './lib/theming/presets/base';
-export { brandColors, surfaceColors } from './lib/theming/presets/colors';
+export {
+  brandColors,
+  secondaryColors,
+  surfaceColors,
+} from './lib/theming/presets/colors';
 export {
   DENSITY_PRESETS,
   FONT_PRESETS,

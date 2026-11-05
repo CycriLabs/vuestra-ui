@@ -9,6 +9,7 @@ import {
   PaletteName,
   PresetOverride,
   RADIUS_PRESETS,
+  secondaryColors,
   surfaceColors,
   ThemeDefinition,
 } from '@vuestra/styles';
@@ -109,19 +110,6 @@ export function exportTypeScript(
 
 export const MyTheme = definePreset(${baseName}, ${override});
 `;
-}
-
-function secondaryColors(secondary: PaletteName): PresetOverride {
-  const scheme = {
-    secondary: `{${secondary}.200}`,
-    secondaryForeground: `{${secondary}.700}`,
-  };
-  return {
-    semantic: {
-      secondary: `{${secondary}}`,
-      colorScheme: { light: scheme, dark: scheme },
-    },
-  };
 }
 
 function withoutEmpty<T extends Record<string, string | undefined>>(

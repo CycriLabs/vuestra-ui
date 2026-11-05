@@ -55,7 +55,10 @@ describe('theme design', () => {
 
     expect(override.semantic?.primary).toBeUndefined();
     expect(override.semantic?.secondary).toBe('{amber}');
-    expect(override.semantic?.colorScheme?.dark?.secondary).toBe('{amber.200}');
+    expect(override.semantic?.colorScheme?.light?.secondary).toBe(
+      '{amber.200}'
+    );
+    expect(override.semantic?.colorScheme?.dark?.secondary).toBe('{amber.900}');
   });
 
   it('renders a valid preset', () => {

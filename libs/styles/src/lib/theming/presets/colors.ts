@@ -1,3 +1,4 @@
+import { mergeOverrides } from '../define-preset';
 import { PaletteName } from '../palettes';
 import { PresetOverride } from '../tokens';
 
@@ -10,16 +11,35 @@ export function brandColors(
   secondary: PaletteName,
   secondaryShade: 100 | 200 = 200
 ): PresetOverride {
-  const scheme = {
-    primary: `{${primary}.700}`,
-    secondary: `{${secondary}.${secondaryShade}}`,
-    secondaryForeground: `{${secondary}.700}`,
-  };
-  return {
+  const scheme = { primary: `{${primary}.700}` };
+  return mergeOverrides(secondaryColors(secondary, secondaryShade), {
     semantic: {
       primary: `{${primary}}`,
-      secondary: `{${secondary}}`,
       colorScheme: { light: scheme, dark: scheme },
+    },
+  });
+}
+
+/**
+ * Colors a preset's secondary color with a palette: a light shade with its
+ * 700 shade as text in light mode, its 900 shade with its 100 shade as text
+ * in dark mode, so it doesn't glare on the dark page.
+ */
+export function secondaryColors(
+  secondary: PaletteName,
+  lightShade: 100 | 200 = 200
+): PresetOverride {
+  const shade = (value: number) => `{${secondary}.${value}}`;
+  return {
+    semantic: {
+      secondary: `{${secondary}}`,
+      colorScheme: {
+        light: {
+          secondary: shade(lightShade),
+          secondaryForeground: shade(700),
+        },
+        dark: { secondary: shade(900), secondaryForeground: shade(100) },
+      },
     },
   };
 }
