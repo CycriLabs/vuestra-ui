@@ -37,8 +37,8 @@ export class DemoDescription {}
 
       /* inline code only, not code blocks */
       :not(pre) > code {
-        background-color: rgb(245, 245, 245);
-        color: rgb(0, 0, 0);
+        background-color: var(--muted);
+        color: var(--foreground);
         border-radius: 4px;
         line-height: 1.8;
         font-size: 0.9em;
