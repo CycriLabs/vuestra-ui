@@ -109,8 +109,13 @@ export class DocsNavigationClient implements NavigationClient {
             Wrap the menu in a <code>nav</code> with an <code>aria-label</code>.
           </li>
           <li>
+            The link of the current page has <code>aria-current="page"</code>;
+            its ancestor groups are only highlighted.
+          </li>
+          <li>
             Groups without a <code>url</code> are buttons with
-            <code>aria-expanded</code>.
+            <code>aria-expanded</code> and <code>aria-controls</code> pointing
+            to their children.
           </li>
         </ul>
       </api-docs>
