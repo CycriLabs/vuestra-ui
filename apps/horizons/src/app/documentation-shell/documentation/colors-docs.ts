@@ -194,10 +194,10 @@ export class ColorsPanel {
       </demo-description>
 
       <vx-select-button
-        class="w-fit"
         aria-label="Color scheme"
         bindLabel="label"
         bindValue="value"
+        class="w-fit"
         [items]="schemeOptions"
         [(value)]="schemeFilter"
       />
