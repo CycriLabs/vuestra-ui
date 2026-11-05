@@ -68,9 +68,33 @@ export interface CardTokens {
   padding: TokenValue;
 }
 
+/**
+ * The colors are per variant: primary, secondary, info, success, warning and
+ * error. The default variant uses the muted color and `selectedBackground`.
+ */
 export interface TagTokens {
   radius: TokenValue;
   fontWeight: TokenValue;
+  /** Of the default variant while selected or hovered. */
+  selectedBackground: TokenValue;
+  primaryBackground: TokenValue;
+  primaryForeground: TokenValue;
+  primaryBorder: TokenValue;
+  secondaryBackground: TokenValue;
+  secondaryForeground: TokenValue;
+  secondaryBorder: TokenValue;
+  infoBackground: TokenValue;
+  infoForeground: TokenValue;
+  infoBorder: TokenValue;
+  successBackground: TokenValue;
+  successForeground: TokenValue;
+  successBorder: TokenValue;
+  warningBackground: TokenValue;
+  warningForeground: TokenValue;
+  warningBorder: TokenValue;
+  errorBackground: TokenValue;
+  errorForeground: TokenValue;
+  errorBorder: TokenValue;
 }
 
 export interface SwitchTokens {
@@ -203,13 +227,25 @@ export interface NotificationBoxTokens {
   errorBorder: TokenValue;
 }
 
-/** Set on the container of the toasts. */
+/** Set on the container of the toasts; the colors are per type. */
 export interface ToastTokens {
   width: TokenValue;
   gap: TokenValue;
   radius: TokenValue;
   padding: TokenValue;
   shadow: TokenValue;
+  infoBackground: TokenValue;
+  infoForeground: TokenValue;
+  infoBorder: TokenValue;
+  successBackground: TokenValue;
+  successForeground: TokenValue;
+  successBorder: TokenValue;
+  warningBackground: TokenValue;
+  warningForeground: TokenValue;
+  warningBorder: TokenValue;
+  errorBackground: TokenValue;
+  errorForeground: TokenValue;
+  errorBorder: TokenValue;
 }
 
 export interface AvatarTokens {
@@ -300,6 +336,55 @@ export const COMPONENT_TOKENS = {
   tag: {
     radius: '9999px',
     fontWeight: '500',
+    selectedBackground: '{primary.200}',
+    primaryBackground: '{primary.50}',
+    primaryForeground: '{primary.900}',
+    primaryBorder: '{primary.200}',
+    secondaryBackground: '{secondary.50}',
+    secondaryForeground: '{secondary.900}',
+    secondaryBorder: '{secondary.200}',
+    infoBackground: '{info.50}',
+    infoForeground: '{info.900}',
+    infoBorder: '{info.200}',
+    successBackground: '{success.50}',
+    successForeground: '{success.900}',
+    successBorder: '{success.200}',
+    warningBackground: '{warning.50}',
+    warningForeground: '{warning.900}',
+    warningBorder: '{warning.200}',
+    errorBackground: '{destructive.50}',
+    errorForeground: '{destructive.900}',
+    errorBorder: '{destructive.200}',
+    colorScheme: {
+      // the light tints glare on a dark page; a faint tint of the color instead
+      dark: {
+        selectedBackground: '{primary.900}',
+        primaryBackground:
+          'color-mix(in oklab, {primary.500} 15%, transparent)',
+        primaryForeground: '{primary.200}',
+        primaryBorder: 'color-mix(in oklab, {primary.500} 35%, transparent)',
+        secondaryBackground:
+          'color-mix(in oklab, {secondary.500} 15%, transparent)',
+        secondaryForeground: '{secondary.200}',
+        secondaryBorder:
+          'color-mix(in oklab, {secondary.500} 35%, transparent)',
+        infoBackground: 'color-mix(in oklab, {info.500} 15%, transparent)',
+        infoForeground: '{info.200}',
+        infoBorder: 'color-mix(in oklab, {info.500} 35%, transparent)',
+        successBackground:
+          'color-mix(in oklab, {success.500} 15%, transparent)',
+        successForeground: '{success.200}',
+        successBorder: 'color-mix(in oklab, {success.500} 35%, transparent)',
+        warningBackground:
+          'color-mix(in oklab, {warning.500} 15%, transparent)',
+        warningForeground: '{warning.200}',
+        warningBorder: 'color-mix(in oklab, {warning.500} 35%, transparent)',
+        errorBackground:
+          'color-mix(in oklab, {destructive.500} 15%, transparent)',
+        errorForeground: '{destructive.200}',
+        errorBorder: 'color-mix(in oklab, {destructive.500} 35%, transparent)',
+      },
+    },
   },
   switch: {
     radius: '9999px',
@@ -441,6 +526,36 @@ export const COMPONENT_TOKENS = {
     radius: '{radius.xl}',
     padding: '0.75rem',
     shadow: 'var(--shadow-lg)',
+    infoBackground: '{info.50}',
+    infoForeground: '{info.900}',
+    infoBorder: '{info.200}',
+    successBackground: '{success.50}',
+    successForeground: '{success.900}',
+    successBorder: '{success.200}',
+    warningBackground: '{warning.50}',
+    warningForeground: '{warning.900}',
+    warningBorder: '{warning.200}',
+    errorBackground: '{destructive.50}',
+    errorForeground: '{destructive.900}',
+    errorBorder: '{destructive.200}',
+    colorScheme: {
+      // a faint tint like the notification box, but opaque over the page
+      dark: {
+        infoBackground: 'color-mix(in oklab, {info.500} 15%, {popover})',
+        infoForeground: '{info.200}',
+        infoBorder: 'color-mix(in oklab, {info.500} 35%, transparent)',
+        successBackground: 'color-mix(in oklab, {success.500} 15%, {popover})',
+        successForeground: '{success.200}',
+        successBorder: 'color-mix(in oklab, {success.500} 35%, transparent)',
+        warningBackground: 'color-mix(in oklab, {warning.500} 15%, {popover})',
+        warningForeground: '{warning.200}',
+        warningBorder: 'color-mix(in oklab, {warning.500} 35%, transparent)',
+        errorBackground:
+          'color-mix(in oklab, {destructive.500} 15%, {popover})',
+        errorForeground: '{destructive.200}',
+        errorBorder: 'color-mix(in oklab, {destructive.500} 35%, transparent)',
+      },
+    },
   },
   avatar: {
     radius: '4px',

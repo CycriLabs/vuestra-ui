@@ -101,6 +101,16 @@ import { DemoComponents } from '../../../../components/demo-components';
           </li>
           <li><code>removed</code>: output - The remove button was clicked</li>
         </ul>
+        <p class="mt-2">
+          Component tokens (<code>tag</code>): <code>--tag-radius</code>,
+          <code>--tag-font-weight</code>,
+          <code>--tag-selected-background</code> for the default variant, and
+          per variant (<code>primary</code>, <code>secondary</code>,
+          <code>info</code>, <code>success</code>, <code>warning</code>,
+          <code>error</code>) a background, foreground and border, e.g.
+          <code>--tag-info-background</code>. In dark mode the variants use a
+          faint tint of their color.
+        </p>
       </api-docs>
     </demo-container>
   `,
