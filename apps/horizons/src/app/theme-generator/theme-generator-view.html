@@ -166,6 +166,47 @@
       </vx-tab>
     </vx-tab-group>
 
-    <theme-preview class="lg:sticky lg:top-4 lg:self-start" />
+    <div
+      class="flex min-w-0 flex-col gap-4"
+      [class]="previewMode() === 'components' ? 'lg:sticky lg:top-4 lg:self-start' : ''"
+    >
+      <vx-select-button
+        aria-label="Preview"
+        bindLabel="label"
+        bindValue="value"
+        class="w-fit"
+        [items]="previewOptions"
+        [(value)]="previewMode"
+      />
+      @if (previewMode() === 'components') {
+      <theme-preview />
+      } @else {
+      <p class="text-muted-foreground text-sm">
+        The design next to its base theme, both in light and dark.
+      </p>
+      @for (section of colorsSections; track section.id) {
+      <section class="flex flex-col gap-2">
+        <h3 class="font-semibold">{{ section.title }}</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <span class="text-sm font-medium">Design</span>
+          <span class="text-sm font-medium"
+            >Base: {{ baseTheme().displayName }}</span
+          >
+          @for (scheme of colorsSchemes; track scheme) {
+          <colors-panel
+            [scheme]="scheme"
+            [scope]="designScope"
+            [section]="section.id"
+          />
+          <colors-panel
+            [scheme]="scheme"
+            [scope]="baseScope"
+            [section]="section.id"
+          />
+          }
+        </div>
+      </section>
+      } }
+    </div>
   </div>
 </div>
