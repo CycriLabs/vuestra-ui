@@ -23,7 +23,9 @@ export function brandColors(
 /**
  * Colors a preset's secondary color with a palette: a light shade with its
  * 700 shade as text in light mode, its 900 shade with its 100 shade as text
- * in dark mode, so it doesn't glare on the dark page.
+ * in dark mode, so it doesn't glare on the dark page. Secondary text on the
+ * page (`text-secondary`) uses the 700 shade in light and the 300 shade in
+ * dark mode.
  */
 export function secondaryColors(
   secondary: PaletteName,
@@ -37,8 +39,13 @@ export function secondaryColors(
         light: {
           secondary: shade(lightShade),
           secondaryForeground: shade(700),
+          secondaryText: shade(700),
         },
-        dark: { secondary: shade(900), secondaryForeground: shade(100) },
+        dark: {
+          secondary: shade(900),
+          secondaryForeground: shade(100),
+          secondaryText: shade(300),
+        },
       },
     },
   };

@@ -138,7 +138,9 @@ function kebabCase(name: string): string {
           <code>bg-success-50</code> or <code>text-primary-900</code>. Radius
           and spacing utilities such as <code>rounded-md</code> or
           <code>p-4</code> derive from the preset's <code>radius</code> and
-          <code>spacing</code>.
+          <code>spacing</code>. <code>text-secondary</code> is the exception: it
+          uses <code>secondary-text</code>, as <code>secondary</code> is a
+          background shade that is too light or too dark for text.
         </p>
         <p class="mb-4">
           The stylesheet also sets a few base styles from the tokens: borders
@@ -281,6 +283,7 @@ export class ThemingDocs {
     'primary-900',
     'secondary',
     'secondary-foreground',
+    'secondary-text',
     'muted',
     'muted-foreground',
     'accent',

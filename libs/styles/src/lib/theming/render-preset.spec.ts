@@ -34,6 +34,7 @@ describe('renderPreset', () => {
     expect(root).toContain('--primary: var(--color-pink-700);');
     expect(root).toContain('--muted-foreground: oklch(0.556 0 0);');
     expect(root).toContain('--accent: var(--muted);');
+    expect(root).toContain('--secondary-text: var(--color-pink-700);');
     expect(root).toContain('color-scheme: light;');
   });
 
