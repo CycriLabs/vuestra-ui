@@ -10,7 +10,7 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
   imports: [TranslocoDirective, Divider, Label, Icon, Switch],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secAppearance'">
-      <h2 class="vx-h5">
+      <h2 class="text-3xl">
         {{ t('layout') }}
       </h2>
 

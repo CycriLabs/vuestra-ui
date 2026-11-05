@@ -79,7 +79,7 @@ export class ImageBlockView {
       }}</vx-icon>
       <span class="flex min-w-0 grow flex-col">
         <span class="truncate font-medium">{{ block().fileName }}</span>
-        <span class="vx-text-muted-xs">{{ size() }}</span>
+        <span class="text-muted-foreground text-xs">{{ size() }}</span>
       </span>
       @if (isPdf()) {
         <button size="sm" variant="outline" vxButton (click)="openAsPdf()">
@@ -180,7 +180,9 @@ export class AudioBlockView {
       <vx-icon class="text-muted-foreground" size="s">{{ icon() }}</vx-icon>
       <span class="flex min-w-0 grow flex-col">
         <span class="truncate font-medium">{{ title() || t('untitled') }}</span>
-        <span class="vx-text-muted-xs line-clamp-1">{{ excerpt() }}</span>
+        <span class="text-muted-foreground line-clamp-1 text-xs">{{
+          excerpt()
+        }}</span>
       </span>
       <vx-icon class="text-muted-foreground" size="s">arrow_forward</vx-icon>
     </a>

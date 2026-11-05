@@ -53,22 +53,31 @@ export const RIGHT_ARROW = 39;
             class="grid min-w-300 grid-cols-[110px_minmax(320px,1fr)_110px_300px_300px_300px] items-center gap-x-4 border-b p-2"
             role="row"
           >
-            <div class="vx-text-muted-xs text-center" role="columnheader">
+            <div
+              class="text-muted-foreground text-center text-xs"
+              role="columnheader"
+            >
               {{ t('status') }}
             </div>
-            <div class="vx-text-muted-xs" role="columnheader">
+            <div class="text-muted-foreground text-xs" role="columnheader">
               {{ t('title') }}
             </div>
-            <div class="vx-text-muted-xs text-center" role="columnheader">
+            <div
+              class="text-muted-foreground text-center text-xs"
+              role="columnheader"
+            >
               {{ t('type') }}
             </div>
-            <div class="vx-text-muted-xs" role="columnheader">
+            <div class="text-muted-foreground text-xs" role="columnheader">
               {{ t('manager') }}
             </div>
-            <div class="vx-text-muted-xs" role="columnheader">
+            <div class="text-muted-foreground text-xs" role="columnheader">
               {{ t('team') }}
             </div>
-            <div class="vx-text-muted-xs text-right" role="columnheader">
+            <div
+              class="text-muted-foreground text-right text-xs"
+              role="columnheader"
+            >
               {{ t('actions') }}
             </div>
           </div>
@@ -86,10 +95,10 @@ export const RIGHT_ARROW = 39;
               </div>
 
               <div role="cell">
-                <a class="vx-text-sm vx-text-bold" [routerLink]="project.slug">
+                <a class="text-sm font-bold" [routerLink]="project.slug">
                   {{ project.title }}
                 </a>
-                <small class="vx-text-muted-xs flex gap-1">
+                <small class="text-muted-foreground flex gap-1 text-xs">
                   {{ t('createdOn') }}
                   <vx-date-time [date]="project.created" />
                 </small>

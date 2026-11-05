@@ -78,7 +78,7 @@ import { NoteRow } from './note-row';
         } @else {
           <vx-icon class="text-muted-foreground">{{ icon() }}</vx-icon>
         }
-        <h1 class="vx-text-lg font-semibold">
+        <h1 class="text-lg font-semibold">
           @switch (view()) {
             @case ('notebook') {
               {{ notebookTitle() }}
@@ -91,7 +91,7 @@ import { NoteRow } from './note-row';
             }
           }
         </h1>
-        <span class="vx-text-muted-sm">{{ notes().length }}</span>
+        <span class="text-muted-foreground text-sm">{{ notes().length }}</span>
 
         <span class="grow"></span>
 
@@ -121,7 +121,7 @@ import { NoteRow } from './note-row';
       </header>
 
       @if (hint(); as hint) {
-        <p class="vx-text-muted-sm pb-3">{{ t(hint) }}</p>
+        <p class="text-muted-foreground pb-3 text-sm">{{ t(hint) }}</p>
       }
 
       @if (query.isError()) {

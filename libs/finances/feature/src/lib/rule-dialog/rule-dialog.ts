@@ -90,7 +90,7 @@ export interface RuleDialogData {
           </div>
 
           <section class="flex flex-col gap-2">
-            <h3 class="vx-text-sm font-medium">{{ t('conditions') }}</h3>
+            <h3 class="text-sm font-medium">{{ t('conditions') }}</h3>
 
             @if (keepConditions) {
               <vx-notification-box type="info">
@@ -105,7 +105,7 @@ export interface RuleDialogData {
           </section>
 
           <section class="flex flex-col gap-2">
-            <h3 class="vx-text-sm font-medium">{{ t('actions') }}</h3>
+            <h3 class="text-sm font-medium">{{ t('actions') }}</h3>
 
             <rule-actions-editor [actions]="form.actions" />
           </section>
@@ -118,10 +118,10 @@ export interface RuleDialogData {
               (checkedChange)="setActive($event)"
             />
             <span class="flex flex-col">
-              <span class="vx-text-sm" id="rule-active">
+              <span class="text-sm" id="rule-active">
                 {{ t('active') }}
               </span>
-              <span class="vx-text-muted-xs" id="rule-active-hint">
+              <span class="text-muted-foreground text-xs" id="rule-active-hint">
                 {{ t('active-hint') }}
               </span>
             </span>

@@ -75,7 +75,7 @@ export interface SecurityPriceDialogData {
           @if (error()) {
             <vx-api-error-box [apiError]="error()" />
           }
-          <span class="vx-text-muted-xs">
+          <span class="text-muted-foreground text-xs">
             @if (!data.price) {
               {{ t('no-price') }}
             } @else if (data.priceDate) {
@@ -120,7 +120,9 @@ export interface SecurityPriceDialogData {
               />
             </vx-form-field>
           </div>
-          <span class="vx-text-muted-xs">{{ t('price-hint') }}</span>
+          <span class="text-muted-foreground text-xs">{{
+            t('price-hint')
+          }}</span>
         </div>
       </div>
 

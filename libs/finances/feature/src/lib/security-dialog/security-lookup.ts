@@ -50,7 +50,9 @@ const EMPTY_COLLECTION = {
               {{ item.symbol }}
               <span class="font-normal">{{ item.name }}</span>
             </span>
-            <span class="vx-text-muted-xs">{{ describe(item) }}</span>
+            <span class="text-muted-foreground text-xs">{{
+              describe(item)
+            }}</span>
           </span>
         </ng-template>
       </vx-collection-select>

@@ -17,7 +17,7 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
           [routerLink]="['/finances']"
         >
           <vx-icon>chevron_left</vx-icon>
-          <span class="vx-text-base vx-text-bold">{{ t('back') }}</span>
+          <span class="text-base font-bold">{{ t('back') }}</span>
         </div>
         <vx-kbd size="sm">ESC</vx-kbd>
       </div>

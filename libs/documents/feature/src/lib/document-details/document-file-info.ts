@@ -71,7 +71,9 @@ const MAX_DUPLICATES = 20;
             <vx-icon size="s">content_copy</vx-icon>
             {{ t('duplicates') }}
           </span>
-          <span class="vx-text-muted-sm">{{ t('duplicates-text') }}</span>
+          <span class="text-muted-foreground text-sm">{{
+            t('duplicates-text')
+          }}</span>
           <ul class="flex flex-col gap-1">
             @for (duplicate of duplicates(); track duplicate.id) {
               <li>

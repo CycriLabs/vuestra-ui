@@ -63,7 +63,7 @@ const ROOT = 'ROOT';
             </vx-notification-box>
           }
 
-          <span class="vx-text-muted-xs" id="move-category-target">
+          <span class="text-muted-foreground text-xs" id="move-category-target">
             {{ t('move-category-hint') }}
           </span>
           <vx-radio-group

@@ -25,7 +25,7 @@ import { componentGroups, proRoutes } from '../routes';
     <div class="mx-auto max-w-6xl p-8">
       <div class="mb-8">
         <h1 class="mb-2 text-4xl font-bold">Components</h1>
-        <p class="vx-text-muted-lg">
+        <p class="text-muted-foreground text-lg">
           Beautifully designed components built with Angular. Copy, paste, and
           customize to your needs.
         </p>

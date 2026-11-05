@@ -40,7 +40,7 @@ const LANGUAGE_LABELS: Record<DocsCodeLanguage, string> = {
   imports: [Button, Icon],
   template: `
     <div class="flex items-center justify-between gap-2 border-b px-4 py-1.5">
-      <span class="vx-text-muted-xs font-medium" data-test="label">
+      <span class="text-muted-foreground text-xs font-medium" data-test="label">
         {{ resolvedLabel() }}
       </span>
       <button

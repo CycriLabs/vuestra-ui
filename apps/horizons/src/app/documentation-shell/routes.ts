@@ -759,7 +759,7 @@ export const generalRoutes: DataRoutes = [
     title: 'Typography',
     data: {
       description:
-        'Set of typography classes to style text elements consistently.',
+        'Style text with Tailwind sizes, weights and the theme color tokens.',
     },
   },
   {

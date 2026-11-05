@@ -16,7 +16,7 @@ import {
       class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6"
     >
       <div class="flex flex-col">
-        <dt class="vx-text-muted-xs">{{ t('total-value') }}</dt>
+        <dt class="text-muted-foreground text-xs">{{ t('total-value') }}</dt>
         <dd class="text-xl font-semibold tabular-nums">
           {{
             portfolio().totalValue
@@ -25,7 +25,7 @@ import {
         </dd>
       </div>
       <div class="flex flex-col">
-        <dt class="vx-text-muted-xs">{{ t('holdings-value') }}</dt>
+        <dt class="text-muted-foreground text-xs">{{ t('holdings-value') }}</dt>
         <dd class="text-lg tabular-nums">
           {{
             portfolio().holdingsValue
@@ -34,7 +34,7 @@ import {
         </dd>
       </div>
       <div class="flex flex-col">
-        <dt class="vx-text-muted-xs">{{ t('cash-balance') }}</dt>
+        <dt class="text-muted-foreground text-xs">{{ t('cash-balance') }}</dt>
         <dd class="text-lg tabular-nums">
           {{
             portfolio().cashBalance
@@ -43,7 +43,9 @@ import {
         </dd>
       </div>
       <div class="flex flex-col">
-        <dt class="vx-text-muted-xs">{{ t('unrealized-gain') }}</dt>
+        <dt class="text-muted-foreground text-xs">
+          {{ t('unrealized-gain') }}
+        </dt>
         <dd
           class="text-lg tabular-nums"
           [class.text-destructive]="portfolio().unrealizedGain < 0"
@@ -65,7 +67,7 @@ import {
         </dd>
       </div>
       <div class="flex flex-col">
-        <dt class="vx-text-muted-xs">{{ t('realized-gain') }}</dt>
+        <dt class="text-muted-foreground text-xs">{{ t('realized-gain') }}</dt>
         <dd
           class="text-lg tabular-nums"
           [class.text-destructive]="portfolio().realizedGain < 0"
@@ -78,7 +80,9 @@ import {
         </dd>
       </div>
       <div class="flex flex-col">
-        <dt class="vx-text-muted-xs">{{ t('dividend-income') }}</dt>
+        <dt class="text-muted-foreground text-xs">
+          {{ t('dividend-income') }}
+        </dt>
         <dd class="text-lg tabular-nums">
           {{
             portfolio().dividendIncome

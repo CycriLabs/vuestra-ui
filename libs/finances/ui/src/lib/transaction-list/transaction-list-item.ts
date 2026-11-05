@@ -62,7 +62,7 @@ export interface TransactionCategoryChange {
           }
         </span>
         <vx-date-time
-          class="vx-text-muted-xs"
+          class="text-muted-foreground text-xs"
           [date]="transaction().issueDate"
         />
       </span>

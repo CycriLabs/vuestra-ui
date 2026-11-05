@@ -143,7 +143,7 @@ describe('CommandBar', () => {
       'Projects',
       'Switchtheme',
     ]);
-    expect(text('.vx-text-muted-xs')).toEqual([
+    expect(text('[data-test="description"]')).toEqual([
       undefined,
       'Allprojects',
       undefined,

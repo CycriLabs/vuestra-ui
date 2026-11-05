@@ -70,11 +70,11 @@ import { CreateAccountDialog } from '../create-account-dialog';
           @for (group of groups(); track group.classification) {
             <section class="flex flex-col gap-1">
               <header class="flex items-center gap-2 px-2">
-                <span class="vx-text-muted-xs grow uppercase">
+                <span class="text-muted-foreground grow text-xs uppercase">
                   {{ t('account-classifications.' + group.classification) }}
                 </span>
                 @if (group.currency) {
-                  <span class="vx-text-muted-xs tabular-nums">
+                  <span class="text-muted-foreground text-xs tabular-nums">
                     {{
                       group.total
                         | translocoCurrency: 'symbol' : {} : group.currency

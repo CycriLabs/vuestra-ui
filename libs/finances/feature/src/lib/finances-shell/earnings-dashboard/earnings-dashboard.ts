@@ -63,7 +63,7 @@ const SYNC_STATUS_VARIANTS: Record<EarningsSyncStatus, TagVariant> = {
       </ng-container>
 
       <div class="mb-3 flex flex-wrap items-center gap-3">
-        <span class="vx-text-muted-xs" data-test="last-updated">
+        <span class="text-muted-foreground text-xs" data-test="last-updated">
           @if (calendar()?.lastSuccessAt; as lastSuccessAt) {
             {{
               t('last-updated', {
@@ -92,7 +92,7 @@ const SYNC_STATUS_VARIANTS: Record<EarningsSyncStatus, TagVariant> = {
               {{ t('sync-statuses.' + run.status) }}
             </vx-tag>
             @if (run.finishedAt) {
-              <span class="vx-text-muted-xs">
+              <span class="text-muted-foreground text-xs">
                 {{
                   t('sync-result', {
                     succeeded: run.succeeded,

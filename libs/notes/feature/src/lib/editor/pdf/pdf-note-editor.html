@@ -95,7 +95,7 @@
         type="button"
         (click)="goTo(entry.page)"
       >
-        <span class="vx-text-muted-xs flex items-center gap-1.5">
+        <span class="text-muted-foreground flex items-center gap-1.5 text-xs">
           <span
             class="size-2.5 rounded-full"
             [style.background]="entry.color"
@@ -109,7 +109,9 @@
         }
       </button>
       } @empty {
-      <p class="vx-text-muted-sm">{{ t('pdf-note.no-annotations') }}</p>
+      <p class="text-muted-foreground text-sm">
+        {{ t('pdf-note.no-annotations') }}
+      </p>
       } } @case ('bookmarks') { @for (bookmark of body.bookmarks; track
       bookmark.page) {
       <div class="hover:bg-muted flex items-center gap-2 rounded-lg px-2 py-1">
@@ -126,11 +128,13 @@
             (change)="renameBookmark(bookmark.page, $any($event.target).value)"
             (click)="$event.stopPropagation()"
           />
-          <span class="vx-text-muted-xs">{{ bookmark.page }}</span>
+          <span class="text-muted-foreground text-xs">{{ bookmark.page }}</span>
         </button>
       </div>
       } @empty {
-      <p class="vx-text-muted-sm">{{ t('pdf-note.no-bookmarks') }}</p>
+      <p class="text-muted-foreground text-sm">
+        {{ t('pdf-note.no-bookmarks') }}
+      </p>
       } } @case ('find') {
       <input
         class="bg-background mb-3 w-full rounded-md border px-2 py-1.5 text-sm"
@@ -146,7 +150,7 @@
         (click)="goTo(match.page)"
       >
         <span>{{ t('pdf-note.page') }} {{ match.page }}</span>
-        <span class="vx-text-muted-xs"
+        <span class="text-muted-foreground text-xs"
           >{{ t('pdf-note.matches', { count: match.count }) }}</span
         >
       </button>

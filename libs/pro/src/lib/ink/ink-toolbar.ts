@@ -144,7 +144,9 @@ const STYLUS_MODES: StylusMode[] = ['auto', 'on', 'off'];
             }
           </div>
           <div class="flex flex-col gap-1">
-            <span class="vx-text-muted-xs">{{ t('stylus-mode') }}</span>
+            <span class="text-muted-foreground text-xs">{{
+              t('stylus-mode')
+            }}</span>
             <div class="flex gap-1">
               @for (mode of stylusModes; track mode) {
                 <button

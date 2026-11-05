@@ -6,7 +6,7 @@ import { Directive, input } from '@angular/core';
 @Directive({
   selector: 'vx-hint, [vx-hint], [vxHint]',
   host: {
-    class: 'vx-text-muted-xs block',
+    class: 'text-muted-foreground text-xs block',
     '[class.align-end]': 'align() === "end"',
     '[id]': 'id',
     // Remove align attribute to prevent it from interfering with layout.

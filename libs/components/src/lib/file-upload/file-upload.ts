@@ -39,10 +39,10 @@ export function humanReadableFileSize(
   template: `
     <vx-avatar shape="circle" size="l" [icon]="icon()" [image]="previewUrl()" />
     <div class="flex flex-col">
-      <span class="vx-text-sm vx-text-bold"
+      <span class="text-sm font-bold"
         >{{ file().name }} ({{ fileSize() }})</span
       >
-      <span class="vx-text-muted-xs">{{ file().type }}</span>
+      <span class="text-muted-foreground text-xs">{{ file().type }}</span>
     </div>
 
     <div class="grow"></div>

@@ -49,7 +49,7 @@ import { Icon } from '../icon';
         </span>
       </div>
 
-      <p class="vx-text-bold">{{ error().message }}</p>
+      <p class="font-bold">{{ error().message }}</p>
 
       <!-- prettier-ignore -->
       <pre class="bg-black text-white text-surface-200 p-4 rounded-md overflow-x-auto text-sm">{{ error().error.stack }}</pre>

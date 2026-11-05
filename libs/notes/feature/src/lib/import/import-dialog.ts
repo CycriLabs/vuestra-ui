@@ -24,7 +24,7 @@ import { ImportResult, NoteImporter } from './note-importer';
     <ng-container *transloco="let t; prefix: 'notesApp.import'">
       <h2 icon="upload_file" vx-dialog-title>{{ t('title') }}</h2>
       <div class="flex flex-col gap-4" vx-dialog-content>
-        <p class="vx-text-muted-sm">{{ t('hint') }}</p>
+        <p class="text-muted-foreground text-sm">{{ t('hint') }}</p>
         <vx-file-upload
           accept=".md,.markdown,.txt,.html,.htm,.pdf,.json,text/*,application/pdf"
           [multiple]="true"
@@ -42,7 +42,9 @@ import { ImportResult, NoteImporter } from './note-importer';
           </p>
         }
         <div class="flex items-center gap-3 border-t pt-4">
-          <span class="vx-text-muted-sm grow">{{ t('backup-hint') }}</span>
+          <span class="text-muted-foreground grow text-sm">{{
+            t('backup-hint')
+          }}</span>
           <button
             size="sm"
             variant="outline"

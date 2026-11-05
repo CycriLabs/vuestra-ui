@@ -113,7 +113,7 @@ export class CalendarDay {
       >
         @for (weekday of weekdays(); track weekday.long) {
           <div
-            class="vx-text-muted-xs px-2 py-1.5 text-center font-medium"
+            class="text-muted-foreground px-2 py-1.5 text-center text-xs font-medium"
             data-test="weekday"
             role="columnheader"
             [attr.aria-label]="weekday.long"
@@ -135,7 +135,7 @@ export class CalendarDay {
               role="gridcell"
               [attr.aria-selected]="day.selected"
               [attr.data-date]="day.date"
-              [class.vx-text-muted]="!day.inMonth"
+              [class.text-muted-foreground]="!day.inMonth"
             >
               <!-- covers the cell, so that a click anywhere selects the day -->
               <button

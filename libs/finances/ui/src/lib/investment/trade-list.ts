@@ -35,11 +35,11 @@ import { SecurityAvatar } from '../security-avatar';
           />
 
           <div class="flex min-w-0 grow flex-col">
-            <span class="vx-text-sm flex items-center gap-2">
+            <span class="flex items-center gap-2 text-sm">
               <span class="font-medium">{{ trade.ticker }}</span>
               <vx-tag>{{ t('types.' + trade.type) }}</vx-tag>
             </span>
-            <span class="vx-text-muted-xs truncate">
+            <span class="text-muted-foreground truncate text-xs">
               {{ trade.date | translocoDate: { dateStyle: 'medium' } }} ·
               @if (trade.type === 'DIVIDEND') {
                 {{
@@ -78,7 +78,7 @@ import { SecurityAvatar } from '../security-avatar';
           </div>
 
           <span
-            class="vx-text-sm shrink-0 font-medium tabular-nums"
+            class="shrink-0 text-sm font-medium tabular-nums"
             [class.text-destructive]="trade.amount < 0"
             [class.text-success]="trade.amount > 0"
           >
@@ -98,7 +98,7 @@ import { SecurityAvatar } from '../security-avatar';
           </button>
         </li>
       } @empty {
-        <li class="vx-text-muted-xs py-4 text-center">
+        <li class="text-muted-foreground py-4 text-center text-xs">
           {{ t('no-trades') }}
         </li>
       }

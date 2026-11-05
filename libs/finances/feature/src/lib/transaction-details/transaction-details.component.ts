@@ -65,7 +65,7 @@ import { TransactionTags } from './transaction-tags';
     <ng-container *transloco="let t; prefix: 'finances'">
       <div class="flex flex-col gap-3 p-3">
         <div class="flex items-center gap-3">
-          <span class="text-primary vx-text-sm vx-text-bold uppercase">
+          <span class="text-primary text-sm font-bold uppercase">
             {{ t('sec-transactions.details') }}
           </span>
 
@@ -85,7 +85,7 @@ import { TransactionTags } from './transaction-tags';
           <div>
             <transaction-amount [transaction]="transaction()" />
             <vx-date-time
-              class="vx-text-muted-sm"
+              class="text-muted-foreground text-sm"
               [date]="transaction().issueDate"
             />
           </div>
@@ -232,7 +232,7 @@ import { TransactionTags } from './transaction-tags';
               </div>
 
               <div class="flex items-center gap-3">
-                <span class="text-primary vx-text-sm vx-text-bold uppercase">
+                <span class="text-primary text-sm font-bold uppercase">
                   {{ t('sec-transactions.items') }}
                 </span>
 
@@ -292,7 +292,7 @@ import { TransactionTags } from './transaction-tags';
               }
 
               <div class="flex items-center gap-3">
-                <span class="text-primary vx-text-sm vx-text-bold uppercase">
+                <span class="text-primary text-sm font-bold uppercase">
                   {{ t('sec-transactions.attachments') }}
                 </span>
 

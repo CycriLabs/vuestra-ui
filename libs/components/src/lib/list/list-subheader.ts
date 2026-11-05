@@ -3,7 +3,7 @@ import { Component, input, ViewEncapsulation } from '@angular/core';
 @Component({
   selector: 'vx-list-subheader',
   template: `
-    <span class="vx-text-xs vx-text-semibold uppercase">
+    <span class="text-xs font-semibold uppercase">
       {{ label() }}
     </span>
 

@@ -27,7 +27,9 @@ import { DemoComponents } from '../../../../components/demo-components';
 
       <demo-section id="basic-usage" title="Basic Usage">
         <vx-tag-input class="max-w-md" [(value)]="basic" />
-        <p class="vx-text-muted-xs">Tags: {{ basic().join(', ') || 'none' }}</p>
+        <p class="text-muted-foreground text-xs">
+          Tags: {{ basic().join(', ') || 'none' }}
+        </p>
       </demo-section>
 
       <demo-section id="suggestions" title="Suggestions and Normalizing">

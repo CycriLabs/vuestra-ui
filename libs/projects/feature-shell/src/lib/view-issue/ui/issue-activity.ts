@@ -54,7 +54,7 @@ import { ViewIssueStore } from '../view-issue-store';
                     />
                     <div class="flex flex-col gap-1">
                       <vx-date-time
-                        class="vx-text-muted"
+                        class="text-muted-foreground"
                         [date]="revision.revisionInfo.timestamp"
                       />
                       <span>{{ revision.revisionType }}</span>
@@ -94,12 +94,12 @@ import { ViewIssueStore } from '../view-issue-store';
                 <div class="flex flex-col gap-1">
                   <div class="flex">
                     <vx-date-time
-                      class="vx-text-muted"
+                      class="text-muted-foreground"
                       [date]="timeLog.startTime"
                     />
                     -
                     <vx-date-time
-                      class="vx-text-muted"
+                      class="text-muted-foreground"
                       [date]="timeLog.endTime"
                     />
                   </div>

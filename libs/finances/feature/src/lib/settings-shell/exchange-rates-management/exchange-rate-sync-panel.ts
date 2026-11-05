@@ -95,7 +95,7 @@ const COUNTS = [
               }
               {{ t('sync-statuses.' + sync.status) }}
             </vx-tag>
-            <span class="vx-text-sm">
+            <span class="text-sm">
               {{
                 t('sync-run', {
                   trigger: t('sync-triggers.' + sync.trigger),
@@ -106,7 +106,7 @@ const COUNTS = [
               }}
             </span>
           </div>
-          <span class="vx-text-muted-xs">
+          <span class="text-muted-foreground text-xs">
             @if (run.scope; as scope) {
               {{ t(scope.key, scope.params) }} ·
             }
@@ -122,7 +122,7 @@ const COUNTS = [
           <dl class="grid grid-cols-3 gap-2 sm:grid-cols-5">
             @for (count of counts; track count) {
               <div class="bg-muted/50 rounded-lg px-3 py-2">
-                <dt class="vx-text-muted-xs">
+                <dt class="text-muted-foreground text-xs">
                   {{ t('sync-counts.' + count) }}
                 </dt>
                 <dd class="text-lg font-semibold">{{ sync[count] }}</dd>
@@ -142,7 +142,9 @@ const COUNTS = [
             </vx-notification-box>
           }
         } @else {
-          <span class="vx-text-muted-xs">{{ t('sync-none') }}</span>
+          <span class="text-muted-foreground text-xs">{{
+            t('sync-none')
+          }}</span>
         }
       </vx-card-content>
     </vx-card>

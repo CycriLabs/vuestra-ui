@@ -34,7 +34,7 @@ import { DocumentsActions } from '../state/documents-actions';
       class="flex flex-col gap-3"
     >
       <div class="flex items-center gap-2">
-        <span class="vx-text-muted-sm grow">
+        <span class="text-muted-foreground grow text-sm">
           {{ t('count', { count: document().version }) }}
         </span>
         @if (canUpload()) {
@@ -64,7 +64,7 @@ import { DocumentsActions } from '../state/documents-actions';
           </span>
           <div class="flex min-w-0 grow flex-col">
             <span class="truncate text-sm">{{ document().originalName }}</span>
-            <span class="vx-text-muted-xs flex gap-1">
+            <span class="text-muted-foreground flex gap-1 text-xs">
               {{ size(document().size) }} ·
               <vx-date-time
                 [date]="document().contentCreated ?? document().created"
@@ -98,7 +98,7 @@ import { DocumentsActions } from '../state/documents-actions';
             </span>
             <div class="flex min-w-0 grow flex-col">
               <span class="truncate text-sm">{{ version.originalName }}</span>
-              <span class="vx-text-muted-xs flex gap-1">
+              <span class="text-muted-foreground flex gap-1 text-xs">
                 {{ size(version.size) }} ·
                 <vx-date-time [date]="version.created" />
                 · {{ version.creator }}
@@ -118,7 +118,7 @@ import { DocumentsActions } from '../state/documents-actions';
       </ol>
 
       @if (versionsQuery.isSuccess() && versions().length === 0) {
-        <p class="vx-text-muted-sm">{{ t('none') }}</p>
+        <p class="text-muted-foreground text-sm">{{ t('none') }}</p>
       }
     </div>
   `,

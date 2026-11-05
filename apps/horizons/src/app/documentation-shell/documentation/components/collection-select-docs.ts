@@ -97,7 +97,9 @@ const loadPeople: DataLoader<Person> = request => {
             <ng-template let-person vxSelectOption>
               <span class="flex flex-col">
                 {{ person.name }}
-                <span class="vx-text-muted-xs">{{ person.team }}</span>
+                <span class="text-muted-foreground text-xs">{{
+                  person.team
+                }}</span>
               </span>
             </ng-template>
           </vx-collection-select>

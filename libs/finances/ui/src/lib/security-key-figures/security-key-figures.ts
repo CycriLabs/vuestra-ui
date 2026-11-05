@@ -83,7 +83,7 @@ const COMPACT: Intl.NumberFormatOptions = {
     >
       @for (figure of values(); track figure.key) {
         <div class="flex flex-col">
-          <dt class="vx-text-muted-xs">{{ t(figure.label) }}</dt>
+          <dt class="text-muted-foreground text-xs">{{ t(figure.label) }}</dt>
           <dd class="font-medium tabular-nums">
             @if (figure.value === undefined) {
               {{ t('not-available') }}

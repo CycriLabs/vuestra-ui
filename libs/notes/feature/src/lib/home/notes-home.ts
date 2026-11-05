@@ -164,7 +164,9 @@ const CREATE: { type: NoteType; key: string; shortcut: string }[] = [
           @for (note of scratch(); track note.id) {
             <note-row [compact]="true" [note]="note" />
           } @empty {
-            <p class="vx-text-muted-sm px-3">{{ t('home.scratch-empty') }}</p>
+            <p class="text-muted-foreground px-3 text-sm">
+              {{ t('home.scratch-empty') }}
+            </p>
           }
         </section>
       </div>

@@ -32,7 +32,7 @@ const GROUPS = AccountClassifications.map(classification => ({
     >
       @for (group of groups; track group.classification) {
         <div class="flex flex-col gap-1.5">
-          <span class="vx-text-muted-xs uppercase">
+          <span class="text-muted-foreground text-xs uppercase">
             {{ t('account-classifications.' + group.classification) }}
           </span>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -50,7 +50,7 @@ const GROUPS = AccountClassifications.map(classification => ({
                 >
                   {{ option.icon }}
                 </vx-icon>
-                <span class="vx-text-sm truncate">
+                <span class="truncate text-sm">
                   {{ t('account-types.' + option.type) }}
                 </span>
               </button>

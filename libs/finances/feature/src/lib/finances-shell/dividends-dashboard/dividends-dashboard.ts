@@ -94,7 +94,7 @@ const SYNC_STATUS_VARIANTS: Record<DividendSyncStatus, TagVariant> = {
               {{ t('sync-statuses.' + run.status) }}
             </vx-tag>
             @if (run.finishedAt) {
-              <span class="vx-text-muted-xs">
+              <span class="text-muted-foreground text-xs">
                 {{
                   t('sync-result', {
                     succeeded: run.succeeded,

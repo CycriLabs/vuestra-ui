@@ -44,7 +44,7 @@ import { RuleValueField } from './rule-value-field';
           </button>
         </div>
       }
-      <span class="vx-text-muted-xs">{{ t('actions-hint') }}</span>
+      <span class="text-muted-foreground text-xs">{{ t('actions-hint') }}</span>
 
       <button
         class="self-start"

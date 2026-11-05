@@ -40,7 +40,7 @@ export interface PositionTradeEvent {
       [attr.aria-label]="t('positions')"
     >
       <div
-        class="vx-text-muted-xs grid grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))_auto] gap-3 border-b pb-2"
+        class="text-muted-foreground grid grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))_auto] gap-3 border-b pb-2 text-xs"
         role="row"
       >
         <span role="columnheader">{{ t('security') }}</span>
@@ -66,25 +66,25 @@ export interface PositionTradeEvent {
               [ticker]="position.ticker"
             />
             <span class="flex min-w-0 flex-col">
-              <span class="vx-text-sm truncate font-medium">
+              <span class="truncate text-sm font-medium">
                 {{ position.ticker }}
               </span>
-              <span class="vx-text-muted-xs truncate">
+              <span class="text-muted-foreground truncate text-xs">
                 {{ position.name }}
               </span>
             </span>
           </span>
-          <span class="vx-text-sm text-right tabular-nums" role="cell">
+          <span class="text-right text-sm tabular-nums" role="cell">
             {{ position.qty | translocoDecimal: { maximumFractionDigits: 6 } }}
           </span>
           <span class="flex flex-col items-end" role="cell">
-            <span class="vx-text-sm tabular-nums">
+            <span class="text-sm tabular-nums">
               {{
                 position.price
                   | translocoCurrency: 'symbol' : {} : position.priceCurrency
               }}
             </span>
-            <span class="vx-text-muted-xs tabular-nums">
+            <span class="text-muted-foreground text-xs tabular-nums">
               Ø
               {{
                 position.averageCost
@@ -93,14 +93,14 @@ export interface PositionTradeEvent {
             </span>
           </span>
           <span class="flex flex-col items-end" role="cell">
-            <span class="vx-text-sm font-medium tabular-nums">
+            <span class="text-sm font-medium tabular-nums">
               {{
                 position.marketValue
                   | translocoCurrency: 'symbol' : {} : currency()
               }}
             </span>
             @if (position.allocation !== null) {
-              <span class="vx-text-muted-xs tabular-nums">
+              <span class="text-muted-foreground text-xs tabular-nums">
                 {{
                   position.allocation
                     | translocoPercent: { maximumFractionDigits: 1 }
@@ -114,7 +114,7 @@ export interface PositionTradeEvent {
             [class.text-destructive]="position.unrealizedGain < 0"
             [class.text-success]="position.unrealizedGain > 0"
           >
-            <span class="vx-text-sm">
+            <span class="text-sm">
               {{
                 position.unrealizedGain
                   | translocoCurrency: 'symbol' : {} : currency()
@@ -202,7 +202,7 @@ export interface PositionTradeEvent {
           </span>
         </div>
       } @empty {
-        <span class="vx-text-muted-xs py-4 text-center">
+        <span class="text-muted-foreground py-4 text-center text-xs">
           {{ t('no-positions') }}
         </span>
       }

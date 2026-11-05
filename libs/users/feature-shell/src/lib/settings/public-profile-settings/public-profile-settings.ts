@@ -14,7 +14,7 @@ import { PublicProfileForm } from './ui/public-profile-form';
   imports: [Divider, TranslocoDirective, PublicProfileForm, AvatarUpload],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
-      <h2 class="vx-h5">{{ t('publicProfile') }}</h2>
+      <h2 class="text-3xl">{{ t('publicProfile') }}</h2>
 
       <vx-divider />
 

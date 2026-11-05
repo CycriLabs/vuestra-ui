@@ -7,7 +7,7 @@
     <vx-switch id="form-block-readonly" [(checked)]="readonlyState" />
     <label for="form-block-readonly" vxLabel>Read-only</label>
   </div>
-  <span class="vx-text-muted-sm">
+  <span class="text-muted-foreground text-sm">
     valid: {{ form().valid() }} · pending: {{ form().pending() }} · touched: {{
     form().touched() }} · dirty: {{ form().dirty() }}
   </span>

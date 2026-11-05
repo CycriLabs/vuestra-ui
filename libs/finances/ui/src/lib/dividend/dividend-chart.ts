@@ -43,10 +43,7 @@ function monthStart(month: string): Date {
       *transloco="let t; prefix: 'finances.sec-dividends.chart'"
       class="flex flex-col gap-3"
     >
-      <ul
-        class="vx-text-xs flex flex-wrap justify-end gap-4"
-        data-test="legend"
-      >
+      <ul class="flex flex-wrap justify-end gap-4 text-xs" data-test="legend">
         <li class="flex items-center gap-1.5">
           <span class="swatch" [style.--swatch]="color"></span>
           {{ t('received') }}

@@ -47,7 +47,7 @@ import { AccountAvatar } from '../account-type';
 
         <vx-card-content class="flex flex-col gap-3 px-4">
           <div class="flex flex-col">
-            <span class="vx-text-muted-xs">
+            <span class="text-muted-foreground text-xs">
               {{ t('sec-accounts.balance') }}
             </span>
             <span class="text-2xl font-semibold tabular-nums">
@@ -59,7 +59,7 @@ import { AccountAvatar } from '../account-type';
           </div>
 
           @if (facts().length) {
-            <dl class="vx-text-sm grid grid-cols-2 gap-x-4 gap-y-1">
+            <dl class="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
               @for (fact of facts(); track fact.label) {
                 <dt class="text-muted-foreground">{{ t(fact.label) }}</dt>
                 <dd class="truncate text-right tabular-nums">
@@ -101,7 +101,7 @@ import { AccountAvatar } from '../account-type';
           }
 
           @if (account().description) {
-            <p class="vx-text-muted-xs line-clamp-2">
+            <p class="text-muted-foreground line-clamp-2 text-xs">
               {{ account().description }}
             </p>
           }

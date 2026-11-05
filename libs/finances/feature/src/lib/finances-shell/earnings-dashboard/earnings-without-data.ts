@@ -22,12 +22,16 @@ import { SecurityAvatar } from '@vuestra/finances/ui';
             [ticker]="security.ticker"
           />
           <span class="flex min-w-0 grow flex-col">
-            <span class="vx-text-sm flex items-center gap-2">
+            <span class="flex items-center gap-2 text-sm">
               <span class="font-medium">{{ security.ticker }}</span>
-              <span class="vx-text-muted-xs truncate">{{ security.name }}</span>
+              <span class="text-muted-foreground truncate text-xs">{{
+                security.name
+              }}</span>
             </span>
             @if (security.isin) {
-              <span class="vx-text-muted-xs">{{ security.isin }}</span>
+              <span class="text-muted-foreground text-xs">{{
+                security.isin
+              }}</span>
             }
           </span>
           <span class="flex gap-1">

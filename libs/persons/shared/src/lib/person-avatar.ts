@@ -22,10 +22,10 @@ export type PersonAvatarModel = Pick<
 
       @if (showInfo()) {
         <div class="flex flex-col">
-          <span class="vx-text-sm vx-text-bold">
+          <span class="text-sm font-bold">
             {{ person().firstName }} {{ person().lastName }}
           </span>
-          <span class="vx-text-muted-xs">
+          <span class="text-muted-foreground text-xs">
             {{ person().email }}
           </span>
         </div>

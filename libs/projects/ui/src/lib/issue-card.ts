@@ -46,18 +46,20 @@ export function formatEstimation(minutes: number): string {
       class="bg-card text-card-foreground hover:bg-muted flex flex-col gap-2 rounded-lg border p-3 shadow-sm"
       [routerLink]="link()"
     >
-      <span class="vx-text-sm vx-text-bold line-clamp-2 break-words">
+      <span class="line-clamp-2 text-sm font-bold break-words">
         {{ issue().title }}
       </span>
 
       <div class="flex items-center gap-2">
         <issue-type-icon [type]="issue().type" />
-        <span class="vx-text-muted-xs">{{ issue().businessId }}</span>
+        <span class="text-muted-foreground text-xs">{{
+          issue().businessId
+        }}</span>
 
         <div class="grow"></div>
 
         @if (estimation(); as estimation) {
-          <span class="vx-text-muted-xs">{{ estimation }}</span>
+          <span class="text-muted-foreground text-xs">{{ estimation }}</span>
         }
         <issue-priority-tag [priority]="issue().priority" />
         @if (issue().assignee; as assignee) {

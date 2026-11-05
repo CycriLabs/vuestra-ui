@@ -75,9 +75,7 @@ import {
                   </div>
 
                   <div class="flex grow flex-col">
-                    <span class="vx-text-base vx-text-bold">{{
-                      entity.name
-                    }}</span>
+                    <span class="text-base font-bold">{{ entity.name }}</span>
                     <span>{{ entity.description || '&nbsp;' }}</span>
                   </div>
 

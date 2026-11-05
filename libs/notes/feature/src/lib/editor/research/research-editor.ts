@@ -140,7 +140,7 @@ const KINDS: ResearchItemKind[] = ['link', 'quote', 'image', 'file', 'note'];
               />
             } @empty {
               <p
-                class="vx-text-muted-sm rounded-xl border border-dashed p-6 text-center"
+                class="text-muted-foreground rounded-xl border border-dashed p-6 text-center text-sm"
               >
                 {{
                   t(
@@ -153,7 +153,7 @@ const KINDS: ResearchItemKind[] = ['link', 'quote', 'image', 'file', 'note'];
 
           <section class="min-w-0">
             <h2
-              class="vx-text-muted-xs pb-2 font-medium tracking-wide uppercase"
+              class="text-muted-foreground pb-2 text-xs font-medium tracking-wide uppercase"
             >
               {{ t('research.synthesis') }}
             </h2>

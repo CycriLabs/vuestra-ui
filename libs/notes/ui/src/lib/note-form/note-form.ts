@@ -55,7 +55,7 @@ export interface NoteFormValue {
         [formField]="form.content"
         [placeholder]="t('content')"
       />
-      <span class="vx-text-muted-xs">{{ t('save-hint') }}</span>
+      <span class="text-muted-foreground text-xs">{{ t('save-hint') }}</span>
 
       <div class="flex justify-end gap-3">
         <button

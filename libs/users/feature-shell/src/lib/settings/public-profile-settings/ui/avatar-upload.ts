@@ -12,7 +12,7 @@ import { AvatarUploadDialog } from './avatar-upload-dialog';
   imports: [TranslocoDirective, Button, Icon, UserAvatar],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secProfile'">
-      <div class="vx-text-muted-xs mb-2">
+      <div class="text-muted-foreground mb-2 text-xs">
         {{ t('profilePicture') }}
       </div>
 

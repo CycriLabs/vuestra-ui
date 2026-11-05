@@ -10,7 +10,7 @@ import { translate, TranslocoDirective } from '@vuestra/core/i18n';
   imports: [TranslocoDirective, Divider, Icon, Select],
   template: `
     <ng-container *transloco="let t; prefix: 'settings.secPreferences'">
-      <h2 class="vx-h5">
+      <h2 class="text-3xl">
         {{ t('languageAndRegion') }}
       </h2>
 

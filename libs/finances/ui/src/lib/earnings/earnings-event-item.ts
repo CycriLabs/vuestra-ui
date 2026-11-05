@@ -38,15 +38,15 @@ const STATUS_VARIANTS: Record<EarningsEventStatus, TagVariant> = {
       />
 
       <div class="flex min-w-0 grow basis-60 flex-col gap-1">
-        <span class="vx-text-sm flex flex-wrap items-center gap-x-2">
+        <span class="flex flex-wrap items-center gap-x-2 text-sm">
           <span class="font-medium" data-test="ticker">
             {{ event.ticker }}
           </span>
-          <span class="vx-text-muted-xs truncate">
+          <span class="text-muted-foreground truncate text-xs">
             {{ event.name }}
           </span>
         </span>
-        <span class="vx-text-muted-xs flex flex-wrap gap-x-2">
+        <span class="text-muted-foreground flex flex-wrap gap-x-2 text-xs">
           @if (event.isin) {
             <span data-test="isin">{{ event.isin }}</span>
           }
@@ -101,39 +101,39 @@ const STATUS_VARIANTS: Record<EarningsEventStatus, TagVariant> = {
         data-test="figures"
       >
         <div class="flex flex-col">
-          <dt class="vx-text-muted-xs">
+          <dt class="text-muted-foreground text-xs">
             {{ t('eps-estimate') }}
           </dt>
-          <dd class="vx-text-sm" data-test="eps-estimate">
+          <dd class="text-sm" data-test="eps-estimate">
             {{ view().estimatedEps ?? t('n-a') }}
           </dd>
         </div>
         <div class="flex flex-col">
-          <dt class="vx-text-muted-xs">
+          <dt class="text-muted-foreground text-xs">
             {{ t('eps-reported') }}
           </dt>
-          <dd class="vx-text-sm font-medium" data-test="eps-reported">
+          <dd class="text-sm font-medium" data-test="eps-reported">
             @if (event.status === 'UPCOMING') {
-              <span class="vx-text-muted">{{ t('pending') }}</span>
+              <span class="text-muted-foreground">{{ t('pending') }}</span>
             } @else {
               {{ view().reportedEps ?? t('n-a') }}
             }
           </dd>
         </div>
         <div class="flex flex-col">
-          <dt class="vx-text-muted-xs">{{ t('surprise') }}</dt>
+          <dt class="text-muted-foreground text-xs">{{ t('surprise') }}</dt>
           <dd
-            class="vx-text-sm"
+            class="text-sm"
             data-test="surprise"
             [class.text-destructive]="view().surpriseSign < 0"
             [class.text-success]="view().surpriseSign > 0"
           >
             @if (event.status === 'UPCOMING') {
-              <span class="vx-text-muted">{{ t('pending') }}</span>
+              <span class="text-muted-foreground">{{ t('pending') }}</span>
             } @else if (view().surprise !== null) {
               {{ view().surprise }}
               @if (view().surprisePercent !== null) {
-                <span class="vx-text-xs"> ({{ view().surprisePercent }}) </span>
+                <span class="text-xs"> ({{ view().surprisePercent }}) </span>
               }
             } @else {
               {{ t('n-a') }}
@@ -142,20 +142,20 @@ const STATUS_VARIANTS: Record<EarningsEventStatus, TagVariant> = {
         </div>
         @if (view().hasRevenue) {
           <div class="flex flex-col">
-            <dt class="vx-text-muted-xs">
+            <dt class="text-muted-foreground text-xs">
               {{ t('revenue-estimate') }}
             </dt>
-            <dd class="vx-text-sm" data-test="revenue-estimate">
+            <dd class="text-sm" data-test="revenue-estimate">
               {{ view().estimatedRevenue ?? t('n-a') }}
             </dd>
           </div>
           <div class="flex flex-col">
-            <dt class="vx-text-muted-xs">
+            <dt class="text-muted-foreground text-xs">
               {{ t('revenue-reported') }}
             </dt>
-            <dd class="vx-text-sm" data-test="revenue-reported">
+            <dd class="text-sm" data-test="revenue-reported">
               @if (event.status === 'UPCOMING') {
-                <span class="vx-text-muted">
+                <span class="text-muted-foreground">
                   {{ t('pending') }}
                 </span>
               } @else {

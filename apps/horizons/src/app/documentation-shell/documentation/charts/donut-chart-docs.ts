@@ -68,7 +68,7 @@ interface DonutChartOptions {
           [width]="192"
         >
           <div vcChartCenter>
-            <div class="vx-text-muted-xs">Left to spend</div>
+            <div class="text-muted-foreground text-xs">Left to spend</div>
             <div class="text-xl font-semibold tabular-nums">$ 1,250.00</div>
           </div>
         </vc-chart>

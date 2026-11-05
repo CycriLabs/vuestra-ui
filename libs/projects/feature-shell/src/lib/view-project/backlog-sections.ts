@@ -83,18 +83,20 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
                 <vx-tag variant="info">{{ t('active') }}</vx-tag>
               }
               @if (sprint.startDate && sprint.endDate) {
-                <span class="vx-text-muted-xs">
+                <span class="text-muted-foreground text-xs">
                   {{ date(sprint.startDate) | translocoDate: dateFormat }} –
                   {{ date(sprint.endDate) | translocoDate: dateFormat }}
                 </span>
               }
               @if (sprint.goal) {
-                <span class="vx-text-muted-xs truncate">{{ sprint.goal }}</span>
+                <span class="text-muted-foreground truncate text-xs">{{
+                  sprint.goal
+                }}</span>
               }
             }
 
             <span
-              class="vx-text-muted-xs ml-auto flex items-center gap-3 tabular-nums"
+              class="text-muted-foreground ml-auto flex items-center gap-3 text-xs tabular-nums"
             >
               <span class="flex items-center gap-1" [title]="t('issueCount')">
                 <vx-icon size="xs">assignment</vx-icon>
@@ -182,7 +184,7 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
                 </div>
               } @empty {
                 <p
-                  class="vx-text-muted-xs flex min-h-12 items-center justify-center rounded-lg border border-dashed"
+                  class="text-muted-foreground flex min-h-12 items-center justify-center rounded-lg border border-dashed text-xs"
                 >
                   {{ t('noIssues') }}
                 </p>

@@ -39,7 +39,7 @@ export function issueBusinessId(comment: CommentDto): string {
           <div class="flex min-w-0 flex-col gap-1">
             <div class="flex items-center gap-2">
               <a
-                class="vx-text-base vx-text-bold"
+                class="text-base font-bold"
                 [routerLink]="[
                   '/projects',
                   projectSlug(),
@@ -50,7 +50,7 @@ export function issueBusinessId(comment: CommentDto): string {
                 {{ item.issueId }}
               </a>
               <vx-date-time
-                class="vx-text-muted-xs"
+                class="text-muted-foreground text-xs"
                 [date]="item.comment.created"
               />
             </div>

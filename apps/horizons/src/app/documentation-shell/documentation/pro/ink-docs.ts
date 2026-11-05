@@ -68,7 +68,7 @@ function demoStroke(): InkStroke {
         } @placeholder {
           <div class="h-64 rounded-lg border"></div>
         }
-        <p class="vx-text-muted-xs mt-2">
+        <p class="text-muted-foreground mt-2 text-xs">
           {{ strokes().length }} stroke(s), tool: {{ tool() }}
         </p>
       </demo-section>

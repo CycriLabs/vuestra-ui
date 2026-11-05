@@ -57,7 +57,7 @@ const GROUPS: { key: string; shortcuts: Shortcut[] }[] = [
       <div class="flex flex-col gap-5" vx-dialog-content>
         @for (group of groups; track group.key) {
           <section class="flex flex-col gap-1.5">
-            <h3 class="vx-text-muted-xs font-medium uppercase">
+            <h3 class="text-muted-foreground text-xs font-medium uppercase">
               {{ t(group.key) }}
             </h3>
             @for (shortcut of group.shortcuts; track $index) {
@@ -72,7 +72,7 @@ const GROUPS: { key: string; shortcuts: Shortcut[] }[] = [
             }
           </section>
         }
-        <p class="vx-text-muted-xs">{{ t('shortcuts.mac') }}</p>
+        <p class="text-muted-foreground text-xs">{{ t('shortcuts.mac') }}</p>
       </div>
     </ng-container>
   `,

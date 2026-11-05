@@ -148,7 +148,7 @@ const RECENT_COUNT = 8;
                           </span>
                           <document-status-tag [status]="document.status" />
                           <vx-date-time
-                            class="vx-text-muted-xs hidden w-36 text-end sm:block"
+                            class="text-muted-foreground hidden w-36 text-end text-xs sm:block"
                             [date]="document.updated"
                           />
                         </a>
@@ -236,14 +236,14 @@ const RECENT_COUNT = 8;
                         </a>
                       </li>
                     } @empty {
-                      <li class="vx-text-muted-sm">
+                      <li class="text-muted-foreground text-sm">
                         {{ t('overview.no-types') }}
                       </li>
                     }
                   </ul>
                   @if (statistics.unclassified) {
                     <a
-                      class="vx-text-muted-sm mt-3 block hover:underline"
+                      class="text-muted-foreground mt-3 block text-sm hover:underline"
                       [queryParams]="{ type: unclassified }"
                       [routerLink]="manager"
                     >

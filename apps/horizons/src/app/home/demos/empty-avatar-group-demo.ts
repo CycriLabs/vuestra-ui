@@ -27,7 +27,7 @@ import { Icon } from '@vuestra/components/icon';
       </div>
 
       <div slot="text">
-        <p class="vx-text-muted-sm">
+        <p class="text-muted-foreground text-sm">
           Invite your team to collaborate on this project.
         </p>
       </div>

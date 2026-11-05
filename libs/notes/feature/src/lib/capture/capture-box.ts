@@ -122,7 +122,9 @@ const DESTINATION_KEY = 'vuestra-notes.capture-destination';
             {{ t('capture.saved') }}
           </a>
         } @else {
-          <span class="vx-text-muted-xs hidden items-center gap-1 sm:flex">
+          <span
+            class="text-muted-foreground hidden items-center gap-1 text-xs sm:flex"
+          >
             <vx-kbd size="xs">Enter</vx-kbd> {{ t('capture.save-hint') }}
           </span>
         }

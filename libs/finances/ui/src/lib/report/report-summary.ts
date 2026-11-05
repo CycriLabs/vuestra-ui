@@ -16,7 +16,7 @@ import {
       class="grid grid-cols-2 gap-3 lg:grid-cols-4"
     >
       <div class="flex flex-col rounded-lg border px-4 py-3">
-        <dt class="vx-text-muted-xs">{{ t('income') }}</dt>
+        <dt class="text-muted-foreground text-xs">{{ t('income') }}</dt>
         <dd class="text-success text-2xl font-semibold tabular-nums">
           {{
             statement().income
@@ -25,7 +25,7 @@ import {
         </dd>
       </div>
       <div class="flex flex-col rounded-lg border px-4 py-3">
-        <dt class="vx-text-muted-xs">{{ t('expense') }}</dt>
+        <dt class="text-muted-foreground text-xs">{{ t('expense') }}</dt>
         <dd class="text-destructive text-2xl font-semibold tabular-nums">
           {{
             statement().expense
@@ -34,7 +34,7 @@ import {
         </dd>
       </div>
       <div class="flex flex-col rounded-lg border px-4 py-3">
-        <dt class="vx-text-muted-xs">{{ t('net') }}</dt>
+        <dt class="text-muted-foreground text-xs">{{ t('net') }}</dt>
         <dd
           class="text-2xl font-semibold tabular-nums"
           [class.text-destructive]="statement().net < 0"
@@ -46,7 +46,7 @@ import {
         </dd>
       </div>
       <div class="flex flex-col rounded-lg border px-4 py-3">
-        <dt class="vx-text-muted-xs">{{ t('savings-rate') }}</dt>
+        <dt class="text-muted-foreground text-xs">{{ t('savings-rate') }}</dt>
         <dd
           class="text-2xl font-semibold tabular-nums"
           [class.text-destructive]="(statement().savingsRate ?? 0) < 0"

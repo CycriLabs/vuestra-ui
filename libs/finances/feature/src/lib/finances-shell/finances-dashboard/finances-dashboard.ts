@@ -83,7 +83,7 @@ export class AiNexusCommandService implements AiCommandService {
 
         <section class="flex flex-col gap-3">
           <header class="flex items-center gap-2">
-            <h2 class="vx-text-semibold grow">
+            <h2 class="grow font-semibold">
               {{ t('sec-dashboard.this-month') }}
             </h2>
             <a

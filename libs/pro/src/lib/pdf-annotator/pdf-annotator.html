@@ -28,7 +28,7 @@
     >
       @switch (state()) { @case ('loading') {
       <div
-        class="vx-text-muted-sm flex h-full items-center justify-center gap-2"
+        class="text-muted-foreground flex h-full items-center justify-center gap-2 text-sm"
       >
         <vx-icon class="animate-spin" size="s">progress_activity</vx-icon>
         {{ t('loading') }}
@@ -38,8 +38,10 @@
         class="flex h-full flex-col items-center justify-center gap-2 p-6 text-center"
       >
         <vx-icon class="text-destructive" size="l">error</vx-icon>
-        <span class="vx-text-medium">{{ t('error-title') }}</span>
-        <span class="vx-text-muted-sm max-w-sm">{{ t('error-text') }}</span>
+        <span class="font-medium">{{ t('error-title') }}</span>
+        <span class="text-muted-foreground max-w-sm text-sm"
+          >{{ t('error-text') }}</span
+        >
       </div>
       } } @if (doc(); as doc) {
       <div
@@ -103,7 +105,7 @@
     <div
       class="bg-card text-card-foreground absolute right-4 bottom-4 z-40 flex items-center gap-0.5 rounded-lg border p-1 shadow-md"
     >
-      <span class="vx-text-muted-xs px-2 tabular-nums">
+      <span class="text-muted-foreground px-2 text-xs tabular-nums">
         {{ t('page-of', { page: page(), count: sizes().length }) }}
       </span>
       <span class="bg-border h-4 w-px"></span>
@@ -118,7 +120,7 @@
         <vx-icon size="s">remove</vx-icon>
       </button>
       <button
-        class="vx-text-xs hover:bg-muted w-12 rounded-md py-0.5 tabular-nums"
+        class="hover:bg-muted w-12 rounded-md py-0.5 text-xs tabular-nums"
         type="button"
         [attr.aria-label]="t('zoom-reset')"
         [vxTooltip]="t('zoom-reset')"

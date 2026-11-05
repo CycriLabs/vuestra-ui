@@ -92,7 +92,7 @@ const PREVIEW_DELAY_MS = 400;
           </div>
 
           <dl
-            class="vx-text-sm grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 rounded-md border px-4 py-3"
+            class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 rounded-md border px-4 py-3 text-sm"
             [class.opacity-50]="preview.isLoading()"
           >
             <dt class="text-muted-foreground">{{ t('calculated-balance') }}</dt>
@@ -122,7 +122,9 @@ const PREVIEW_DELAY_MS = 400;
             </dd>
           </dl>
           @if (difference() === 0 && preview.hasValue()) {
-            <span class="vx-text-muted-xs">{{ t('in-sync') }}</span>
+            <span class="text-muted-foreground text-xs">{{
+              t('in-sync')
+            }}</span>
           }
 
           <vx-form-field>

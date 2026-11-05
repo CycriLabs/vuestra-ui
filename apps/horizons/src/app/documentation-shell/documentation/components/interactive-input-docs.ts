@@ -38,7 +38,7 @@ import { DemoComponents } from '../../../../components/demo-components';
             <vx-interactive-input ariaLabel="Owner" [(value)]="owner" />
           </vx-attribute>
         </vx-attribute-list>
-        <p class="vx-text-muted-sm mt-3">
+        <p class="text-muted-foreground mt-3 text-sm">
           Click a value or press Enter on it, change it and press Enter to save.
           Escape or a click outside cancels. After Enter or Escape the focus
           returns to the value.
