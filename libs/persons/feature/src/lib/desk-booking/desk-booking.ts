@@ -1,17 +1,17 @@
-import { DatePicker } from '@eam-js/components/date-picker';
+import { DatePicker } from '@vuestra/components/date-picker';
 import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { VpFloorViewer } from '@eam-js/pro/floor-editor';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { Select } from '@eam-js/components/select';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { DeskBookingSlot, DeskBookingSlotMapping } from '@eam-js/persons/api';
+import { Button } from '@vuestra/components/button';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { VpFloorViewer } from '@vuestra/pro/floor-editor';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { Select } from '@vuestra/components/select';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { DeskBookingSlot, DeskBookingSlotMapping } from '@vuestra/persons/api';
 import { addDays, parseISO } from 'date-fns';
 import {
   bookingPlan,

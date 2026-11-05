@@ -1,8 +1,8 @@
 import { HttpContext } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { injectQuery, REDIRECT_ON_404 } from '@eam-js/core/http';
-import { PersonsRepository } from '@eam-js/persons/data-access';
-import { injectParams } from '@eam-js/utilities/inject';
+import { injectQuery, REDIRECT_ON_404 } from '@vuestra/core/http';
+import { PersonsRepository } from '@vuestra/persons/data-access';
+import { injectParams } from '@vuestra/utilities/inject';
 import { PATH_PARAM_UUID } from '../routes';
 
 export class ViewPersonStore {

@@ -1,6 +1,6 @@
-import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@eam-js/components/dialog';
-import { DataRoutes } from '@eam-js/core/common';
-import { provideI18nFeatureScope } from '@eam-js/core/i18n';
+import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@vuestra/components/dialog';
+import { DataRoutes } from '@vuestra/core/common';
+import { provideI18nFeatureScope } from '@vuestra/core/i18n';
 import type { FloorPlanEditor } from './floor-plan-editor/floor-plan-editor';
 import { PATH_PARAM_FLOOR_PLAN_ID } from './floor-plan-editor/floor-plan-editor-store';
 import {

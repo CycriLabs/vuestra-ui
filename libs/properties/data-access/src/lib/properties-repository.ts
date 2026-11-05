@@ -1,5 +1,5 @@
 import { inject, Service } from '@angular/core';
-import { queryOptions } from '@eam-js/core/http';
+import { queryOptions } from '@vuestra/core/http';
 import { lastValueFrom } from 'rxjs';
 import { PROPERTIES_KEYS, PropertiesClient } from './properties-client';
 

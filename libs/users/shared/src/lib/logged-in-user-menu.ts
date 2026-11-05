@@ -1,16 +1,16 @@
 import { Component, computed, inject, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { Tooltip } from '@eam-js/components/tooltip';
-import { AuthService } from '@eam-js/core/auth';
-import { injectQuery } from '@eam-js/core/http';
-import { PersonAvatar, PersonAvatarModel } from '@eam-js/persons/shared';
-import { UsersRepository } from '@eam-js/users/data-access';
-import { truthy } from '@eam-js/utilities/rxjs';
+import { Button } from '@vuestra/components/button';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { Tooltip } from '@vuestra/components/tooltip';
+import { AuthService } from '@vuestra/core/auth';
+import { injectQuery } from '@vuestra/core/http';
+import { PersonAvatar, PersonAvatarModel } from '@vuestra/persons/shared';
+import { UsersRepository } from '@vuestra/users/data-access';
+import { truthy } from '@vuestra/utilities/rxjs';
 
 @Component({
   selector: 'logged-in-user-menu',

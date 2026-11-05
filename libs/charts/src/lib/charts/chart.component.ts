@@ -6,7 +6,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { TranslocoDatePipe, TranslocoDecimalPipe } from '@eam-js/core/l10n';
+import { TranslocoDatePipe, TranslocoDecimalPipe } from '@vuestra/core/l10n';
 import { ChartCenter } from './chart-center';
 import { DEFAULT_CONFIG, mergeWithDefault } from './chart-config';
 import { donutRing, donutRingPath, isRound } from './chart-donut';

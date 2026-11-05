@@ -1,9 +1,9 @@
 import { booleanAttribute, Component, inject, input } from '@angular/core';
-import { ApiErrorAvatar } from '@eam-js/components/notification';
-import { PopoverModule } from '@eam-js/components/popover';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { injectQuery } from '@eam-js/core/http';
-import { PersonsRepository } from '@eam-js/persons/data-access';
+import { ApiErrorAvatar } from '@vuestra/components/notification';
+import { PopoverModule } from '@vuestra/components/popover';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { injectQuery } from '@vuestra/core/http';
+import { PersonsRepository } from '@vuestra/persons/data-access';
 import { PersonAvatar } from './person-avatar';
 import { PersonCard } from './person-card';
 

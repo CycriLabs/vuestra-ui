@@ -1,16 +1,16 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   COMMAND_CLIENT,
   CommandBar,
   CommandBarButton,
   CommandBarService,
-} from '@eam-js/components/command-bar';
-import { Icon } from '@eam-js/components/icon';
-import { PopoverModule } from '@eam-js/components/popover';
-import { RadioGroupImports } from '@eam-js/components/radio-group';
-import { AppearanceService } from '@eam-js/styles';
+} from '@vuestra/components/command-bar';
+import { Icon } from '@vuestra/components/icon';
+import { PopoverModule } from '@vuestra/components/popover';
+import { RadioGroupImports } from '@vuestra/components/radio-group';
+import { AppearanceService } from '@vuestra/styles';
 import { DocsCommandClient } from './docs-command-client';
 
 @Component({

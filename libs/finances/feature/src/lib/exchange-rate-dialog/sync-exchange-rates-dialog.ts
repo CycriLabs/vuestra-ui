@@ -1,21 +1,21 @@
 import { Component, inject, signal } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { Button } from '@eam-js/components/button';
+import { createPayload } from '@vuestra/backend/api';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { Icon } from '@eam-js/components/icon';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
+} from '@vuestra/components/dialog';
+import { Icon } from '@vuestra/components/icon';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { NotificationBox } from '@vuestra/components/notification';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import {
   ExchangeRateSyncDto,
   SyncExchangeRatesDto,
-} from '@eam-js/finances/api';
-import { ExchangeRatesApiService } from '@eam-js/finances/data-access';
+} from '@vuestra/finances/api';
+import { ExchangeRatesApiService } from '@vuestra/finances/data-access';
 import { lastValueFrom } from 'rxjs';
 import { syncScope, toServerErrors } from './exchange-rate-model';
 

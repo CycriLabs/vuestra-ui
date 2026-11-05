@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { CommentItemList, CreateComment } from '@eam-js/comments/shared';
-import { CardImports } from '@eam-js/components/card';
-import { Divider } from '@eam-js/components/divider';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
+import { CommentItemList, CreateComment } from '@vuestra/comments/shared';
+import { CardImports } from '@vuestra/components/card';
+import { Divider } from '@vuestra/components/divider';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { PostStore } from './view-post-store';
 
 @Component({

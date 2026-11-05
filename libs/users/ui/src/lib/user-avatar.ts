@@ -1,9 +1,9 @@
 import { Component, computed, input } from '@angular/core';
-import { Avatar } from '@eam-js/components/avatar';
-import { UserDto } from '@eam-js/users/api';
+import { Avatar } from '@vuestra/components/avatar';
+import { UserDto } from '@vuestra/users/api';
 
 /**
- * @deprecated Use `PersonAvatar` from `@eam-js/persons/shared` instead.
+ * @deprecated Use `PersonAvatar` from `@vuestra/persons/shared` instead.
  */
 @Component({
   selector: 'user-avatar',

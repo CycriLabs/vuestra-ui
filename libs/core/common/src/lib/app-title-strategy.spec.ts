@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot } from '@angular/router';
-import { TranslocoService } from '@eam-js/core/i18n';
+import { TranslocoService } from '@vuestra/core/i18n';
 import { of, Subject } from 'rxjs';
 import { beforeEach, describe, expect, it, MockedFunction, vi } from 'vitest';
 import { AppTitleStrategy } from './app-title-strategy';
 
-const APP_TITLE = 'Enterprise Administration & Management';
+const APP_TITLE = 'Vuestra';
 
 interface TranslocoEvent {
   type: string;

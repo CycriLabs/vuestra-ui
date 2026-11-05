@@ -1,5 +1,5 @@
 import { inject, Service } from '@angular/core';
-import { Logger } from '@eam-js/core/logging';
+import { Logger } from '@vuestra/core/logging';
 import { WINDOW } from '../window.providers';
 import { ENCODER } from './encoder.providers';
 

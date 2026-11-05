@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import {
   FeatureShellContainer,
   FeatureShellSidebar,
-} from '@eam-js/components/feature-shell-container';
+} from '@vuestra/components/feature-shell-container';
 import { DocumentsActions } from '../state/documents-actions';
 import { DocumentsSidebar } from './documents-sidebar/documents-sidebar';
 

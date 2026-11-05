@@ -1,11 +1,11 @@
 import { Component, input, output } from '@angular/core';
-import { CollectionDto } from '@eam-js/backend/api';
-import { Button } from '@eam-js/components/button';
-import { Divider } from '@eam-js/components/divider';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { Icon } from '@eam-js/components/icon';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { IssueDto } from '@eam-js/projects/api';
+import { CollectionDto } from '@vuestra/backend/api';
+import { Button } from '@vuestra/components/button';
+import { Divider } from '@vuestra/components/divider';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { Icon } from '@vuestra/components/icon';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { IssueDto } from '@vuestra/projects/api';
 import { ProjectIssue } from './project-issue';
 
 @Component({

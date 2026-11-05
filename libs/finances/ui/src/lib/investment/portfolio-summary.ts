@@ -1,7 +1,10 @@
 import { Component, computed, input } from '@angular/core';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { PortfolioDto } from '@eam-js/finances/api';
-import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { PortfolioDto } from '@vuestra/finances/api';
+import {
+  TranslocoCurrencyPipe,
+  TranslocoPercentPipe,
+} from '@vuestra/core/l10n';
 
 /** Key figures of a portfolio: value, cash and the gains. */
 @Component({

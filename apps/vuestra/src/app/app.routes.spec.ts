@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { AuthService } from '@eam-js/core/auth';
+import { AuthService } from '@vuestra/core/auth';
 import { appRoutes } from './app.routes';
 
 describe('appRoutes', () => {

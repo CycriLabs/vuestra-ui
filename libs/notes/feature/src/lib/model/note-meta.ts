@@ -1,4 +1,4 @@
-import { NoteType } from '@eam-js/notes/api';
+import { NoteType } from '@vuestra/notes/api';
 
 export const NOTE_TYPE_ICONS: Record<NoteType, string> = {
   PAGE: 'description',

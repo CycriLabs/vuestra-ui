@@ -1,5 +1,5 @@
 import { Component, DestroyRef, inject, output, signal } from '@angular/core';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { AudioMarker } from './audio-types';

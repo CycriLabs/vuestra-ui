@@ -1,13 +1,13 @@
 import { HttpContext } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
+import { createPayload } from '@vuestra/backend/api';
 import {
   keepPreviousData,
   mutationOptions,
   QueryClient,
   queryOptions,
   REDIRECT_ON_404,
-} from '@eam-js/core/http';
+} from '@vuestra/core/http';
 import {
   CreateIssueDto,
   CreateMilestoneDto,
@@ -21,7 +21,7 @@ import {
   UpdateMilestoneDto,
   UpdateProjectDto,
   WorkflowDto,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 import { lastValueFrom } from 'rxjs';
 import {
   PROJECT_ATTACHMENTS_KEYS,

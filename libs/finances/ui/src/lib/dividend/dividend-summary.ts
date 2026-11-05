@@ -1,8 +1,8 @@
 import { Component, computed, input } from '@angular/core';
-import { NotificationBox } from '@eam-js/components/notification';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoCurrencyPipe, TranslocoDatePipe } from '@eam-js/core/l10n';
-import { DividendAmountMode, DividendReportDto } from '@eam-js/finances/api';
+import { NotificationBox } from '@vuestra/components/notification';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoCurrencyPipe, TranslocoDatePipe } from '@vuestra/core/l10n';
+import { DividendAmountMode, DividendReportDto } from '@vuestra/finances/api';
 
 /**
  * Dividends of a year: the total, split into received and forecast, the held

@@ -1,8 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
-import { AttachmentStatus } from '@eam-js/attachments/api';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { AttachmentStatus } from '@vuestra/attachments/api';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { canTransition } from '../../model/document-meta';
 import { DocumentsActions } from '../../state/documents-actions';
 import { DocumentsStore } from './documents.store';

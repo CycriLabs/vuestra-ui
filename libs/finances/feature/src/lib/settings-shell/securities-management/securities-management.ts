@@ -1,26 +1,26 @@
 import { Component, computed, inject, Injector } from '@angular/core';
-import { Tag } from '@eam-js/components/tag';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Dialog } from '@eam-js/components/dialog';
-import { Divider } from '@eam-js/components/divider';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { injectQuery, QueryClient } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoCurrencyPipe, TranslocoDatePipe } from '@eam-js/core/l10n';
-import { SecurityDto } from '@eam-js/finances/api';
-import { SecurityAvatar } from '@eam-js/finances/ui';
+import { Tag } from '@vuestra/components/tag';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Dialog } from '@vuestra/components/dialog';
+import { Divider } from '@vuestra/components/divider';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { injectQuery, QueryClient } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoCurrencyPipe, TranslocoDatePipe } from '@vuestra/core/l10n';
+import { SecurityDto } from '@vuestra/finances/api';
+import { SecurityAvatar } from '@vuestra/finances/ui';
 import {
   INVESTMENTS_KEYS,
   SECURITIES_KEYS,
   SecuritiesApiService,
-} from '@eam-js/finances/data-access';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/finances/data-access';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { lastValueFrom } from 'rxjs';
 import {
   SecurityDialog,

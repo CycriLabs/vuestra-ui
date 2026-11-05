@@ -1,5 +1,5 @@
 /** Data type of dragged documents; the data is a JSON array of their IDs. */
-export const DOCUMENTS_DRAG_TYPE = 'application/x-eam-documents';
+export const DOCUMENTS_DRAG_TYPE = 'application/x-vuestra-documents';
 
 export function readDraggedDocuments(event: DragEvent): string[] {
   try {

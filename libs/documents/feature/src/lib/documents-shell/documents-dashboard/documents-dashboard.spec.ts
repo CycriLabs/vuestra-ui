@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { AttachmentStatus } from '@eam-js/attachments/api';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { DocumentsApiService } from '@eam-js/documents/data-access';
+import { AttachmentStatus } from '@vuestra/attachments/api';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { DocumentsApiService } from '@vuestra/documents/data-access';
 import { of } from 'rxjs';
 import { DocumentsActions } from '../../state/documents-actions';
 import { DocumentsDashboard } from './documents-dashboard';

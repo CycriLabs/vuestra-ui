@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Button } from '@eam-js/components/button';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { truthy } from '@eam-js/utilities/rxjs';
+import { Button } from '@vuestra/components/button';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Input } from '@eam-js/components/input';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Input } from '@vuestra/components/input';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { CreditCardModel } from './account-details-model';
 
 @Component({

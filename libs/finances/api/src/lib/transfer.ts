@@ -1,4 +1,4 @@
-import { CollectionRequestDto } from '@eam-js/backend/api';
+import { CollectionRequestDto } from '@vuestra/backend/api';
 import { TransactionDto } from './transaction';
 
 export const TransferStatuses = ['PENDING', 'CONFIRMED'] as const;

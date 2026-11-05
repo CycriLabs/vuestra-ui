@@ -1,4 +1,4 @@
-import { CollectionRequestDto } from '@eam-js/backend/api';
+import { CollectionRequestDto } from '@vuestra/backend/api';
 
 /** Part of the day a desk is booked for; a full day overlaps the morning and the afternoon. */
 export type DeskBookingSlot = 'FULL_DAY' | 'MORNING' | 'AFTERNOON';

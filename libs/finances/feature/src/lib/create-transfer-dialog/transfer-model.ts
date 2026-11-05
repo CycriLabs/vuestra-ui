@@ -5,12 +5,12 @@ import {
   schema,
   validate,
 } from '@angular/forms/signals';
-import { format } from '@eam-js/core/time';
+import { format } from '@vuestra/core/time';
 import {
   AccountDto,
   AccountTypeTraits,
   CreateTransferDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 
 export interface TransferModel {
   from: AccountDto | null;

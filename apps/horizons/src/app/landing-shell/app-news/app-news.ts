@@ -1,5 +1,5 @@
 import { afterNextRender, Component, inject, signal } from '@angular/core';
-import { Icon } from '@eam-js/components/icon';
+import { Icon } from '@vuestra/components/icon';
 import News from '../../../../public/data/news.json';
 import { NEWS_ACTIVE } from '../news-provider';
 

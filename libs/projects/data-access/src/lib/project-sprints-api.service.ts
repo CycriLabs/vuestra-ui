@@ -4,8 +4,8 @@ import {
   CollectionDto,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   CompleteSprintDto,
   CreateSprintDto,
@@ -15,7 +15,7 @@ import {
   SprintsRequestParamDto,
   StartSprintDto,
   UpdateSprintDto,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 import { map, Observable } from 'rxjs';
 
 export const PROJECT_SPRINTS_KEYS = {

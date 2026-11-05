@@ -1,5 +1,5 @@
-import { addMonths, endOfMonth, startOfMonth } from '@eam-js/core/time';
-import { ReportInterval } from '@eam-js/finances/api';
+import { addMonths, endOfMonth, startOfMonth } from '@vuestra/core/time';
+import { ReportInterval } from '@vuestra/finances/api';
 
 export const REPORT_PRESETS = [
   'this-month',

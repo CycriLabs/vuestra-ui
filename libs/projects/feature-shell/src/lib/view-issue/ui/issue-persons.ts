@@ -2,12 +2,12 @@ import { Component, input, output } from '@angular/core';
 import {
   AttributeComponent,
   AttributeListComponent,
-} from '@eam-js/components/attribute-list';
-import { CardImports } from '@eam-js/components/card';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { PersonDto } from '@eam-js/persons/api';
-import { PersonAvatarLazy, PersonPicker } from '@eam-js/persons/shared';
-import { IssueDto } from '@eam-js/projects/api';
+} from '@vuestra/components/attribute-list';
+import { CardImports } from '@vuestra/components/card';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { PersonDto } from '@vuestra/persons/api';
+import { PersonAvatarLazy, PersonPicker } from '@vuestra/persons/shared';
+import { IssueDto } from '@vuestra/projects/api';
 
 @Component({
   selector: 'issue-persons',

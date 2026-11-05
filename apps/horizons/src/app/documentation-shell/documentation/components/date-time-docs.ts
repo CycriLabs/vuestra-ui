@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

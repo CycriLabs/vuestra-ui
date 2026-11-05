@@ -10,12 +10,12 @@ import { FormValueControl } from '@angular/forms/signals';
 import {
   CollectionSelectComponent,
   DataLoader,
-} from '@eam-js/components/collection-select';
-import { SelectLabelDef, SelectOptionDef } from '@eam-js/components/select';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { CategoryDto } from '@eam-js/finances/api';
-import { CategoriesApiService } from '@eam-js/finances/data-access';
-import { TransactionCategory } from '@eam-js/finances/ui';
+} from '@vuestra/components/collection-select';
+import { SelectLabelDef, SelectOptionDef } from '@vuestra/components/select';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { CategoryDto } from '@vuestra/finances/api';
+import { CategoriesApiService } from '@vuestra/finances/data-access';
+import { TransactionCategory } from '@vuestra/finances/ui';
 import { map } from 'rxjs';
 
 const UNCATEGORIZED_CATEGORY: CategoryDto = {

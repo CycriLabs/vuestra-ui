@@ -1,20 +1,20 @@
 import { Component, inject, output, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   CollectionSelectComponent,
   DataLoader,
-} from '@eam-js/components/collection-select';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { Select } from '@eam-js/components/select';
-import { translate, TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/components/collection-select';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { Select } from '@vuestra/components/select';
+import { translate, TranslocoDirective } from '@vuestra/core/i18n';
 import {
   CreateIssueRelationshipDto,
   IssueDto,
   IssueRelationshipType,
   IssueRelationshipTypeMapping,
-} from '@eam-js/projects/api';
-import { IssuesApiService } from '@eam-js/projects/data-access';
+} from '@vuestra/projects/api';
+import { IssuesApiService } from '@vuestra/projects/data-access';
 
 export interface UiBtxRequest<T> {
   payload: T;

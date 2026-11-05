@@ -1,9 +1,12 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import {
+  TranslocoCurrencyPipe,
+  TranslocoPercentPipe,
+} from '@vuestra/core/l10n';
 
 /** A total of the breakdown with a readable name. */
 export interface BreakdownRow {

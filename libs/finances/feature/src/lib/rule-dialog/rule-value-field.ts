@@ -1,14 +1,14 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
-import { UIFormField } from '@eam-js/components/form-field';
-import { Input } from '@eam-js/components/input';
+import { UIFormField } from '@vuestra/components/form-field';
+import { Input } from '@vuestra/components/input';
 import {
   Select,
   SelectLabelDef,
   SelectOptionDef,
-} from '@eam-js/components/select';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { AccountOption, TransactionCategory } from '@eam-js/finances/ui';
+} from '@vuestra/components/select';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { AccountOption, TransactionCategory } from '@vuestra/finances/ui';
 import { RULE_KINDS, RuleValueKind } from './rule-model';
 import { RuleOptions } from './rule-options';
 

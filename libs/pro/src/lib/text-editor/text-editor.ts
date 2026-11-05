@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
 import { FormValueControl } from '@angular/forms/signals';
 import { QuillEditorComponent, QuillModules } from 'ngx-quill';
 import type Quill from 'quill';
-import { FormFieldControl } from '@eam-js/components/form-field';
+import { FormFieldControl } from '@vuestra/components/form-field';
 
 /**
  * - `semantic`: Quill's `getSemanticHTML()`, e.g. for display outside Quill.

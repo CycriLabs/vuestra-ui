@@ -2,15 +2,15 @@ import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { QueryClient } from '@eam-js/core/http';
+import { QueryClient } from '@vuestra/core/http';
 import {
   expectRequest,
   provideHttpTesting,
   settleQueries,
-} from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { DashboardDto } from '@eam-js/dashboard/api';
-import { DASHBOARDS_KEYS } from '@eam-js/dashboard/data-access';
+} from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { DashboardDto } from '@vuestra/dashboard/api';
+import { DASHBOARDS_KEYS } from '@vuestra/dashboard/data-access';
 import { GridHTMLElement } from 'gridstack';
 import { routes } from '../routes';
 

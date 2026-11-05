@@ -3,14 +3,14 @@ import {
   CollectionDto,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   CreateNotebookDto,
   NotebookDto,
   NotesApi,
   UpdateNotebookDto,
-} from '@eam-js/notes/api';
+} from '@vuestra/notes/api';
 import { map, Observable } from 'rxjs';
 
 export const NOTEBOOKS_KEYS = {

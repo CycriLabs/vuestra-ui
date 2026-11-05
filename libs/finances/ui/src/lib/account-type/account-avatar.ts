@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
-import { Avatar } from '@eam-js/components/avatar';
-import { AccountDto } from '@eam-js/finances/api';
+import { Avatar } from '@vuestra/components/avatar';
+import { AccountDto } from '@vuestra/finances/api';
 import { AccountTypeIcons } from './account-type-icons';
 
 /**

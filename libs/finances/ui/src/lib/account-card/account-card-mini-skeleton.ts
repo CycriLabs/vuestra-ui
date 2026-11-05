@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
 
 @Component({
   selector: 'account-card-mini-skeleton',

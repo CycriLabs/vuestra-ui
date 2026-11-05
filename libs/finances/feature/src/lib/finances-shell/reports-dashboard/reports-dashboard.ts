@@ -1,30 +1,30 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SelectButtonImports } from '@eam-js/components/select-button';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { TabImports } from '@eam-js/components/tabs';
-import { injectQuery } from '@eam-js/core/http';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SelectButtonImports } from '@vuestra/components/select-button';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { TabImports } from '@vuestra/components/tabs';
+import { injectQuery } from '@vuestra/core/http';
 import {
   translateObjectSignal,
   TranslocoDirective,
   TranslocoService,
-} from '@eam-js/core/i18n';
-import { ReportTotalDto } from '@eam-js/finances/api';
+} from '@vuestra/core/i18n';
+import { ReportTotalDto } from '@vuestra/finances/api';
 import {
   CATEGORIES_KEYS,
   CategoriesApiService,
-} from '@eam-js/finances/data-access';
+} from '@vuestra/finances/data-access';
 import {
   BreakdownRow,
   DateRange,
   DateRangeFilterComponent,
   ReportBreakdown,
   ReportSummary,
-} from '@eam-js/finances/ui';
+} from '@vuestra/finances/ui';
 import { lastValueFrom } from 'rxjs';
 import { NetWorthChart } from './net-worth-chart';
 import { REPORT_PRESETS } from './report-period';

@@ -6,13 +6,13 @@ import {
   required,
   submit,
 } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Input } from '@eam-js/components/input';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { VpTextEditor } from '@eam-js/pro/text-editor';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NoteDto } from '@eam-js/notes/api';
+import { Button } from '@vuestra/components/button';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Input } from '@vuestra/components/input';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { VpTextEditor } from '@vuestra/pro/text-editor';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { NoteDto } from '@vuestra/notes/api';
 
 export interface NoteFormValue {
   name: string;

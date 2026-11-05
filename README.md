@@ -1,8 +1,8 @@
-[![Frontend - Develop - Push Snapshot](https://github.com/CycriLabs/eam-js/actions/workflows/push_branch-develop_snapshot.yml/badge.svg)](https://github.com/CycriLabs/eam-js/actions/workflows/push_branch-develop_snapshot.yml)
+[![Frontend - Develop - Push Snapshot](https://github.com/CycriLabs/vuestra-ui/actions/workflows/push_branch-develop_snapshot.yml/badge.svg)](https://github.com/CycriLabs/vuestra-ui/actions/workflows/push_branch-develop_snapshot.yml)
 
-# Enterprise Administration & Management
+# Vuestra
 
-This repository contains the frontend application of the EAM Platform to
+This repository contains the frontend application of the Vuestra platform to
 administrate and manage different areas of an enterprise, including among others
 HR & CR management.
 
@@ -31,7 +31,7 @@ As a database, Postgres is used. The environment can be brought up via
 
 #### API
 
-The frontend requires the API Gateway service of the EAM Platform. The service
+The frontend requires the API Gateway service of the Vuestra platform. The service
 can be started manually together with all backend services manually only for the
 moment.
 
@@ -67,16 +67,16 @@ docker buildx bake
 ```
 
 It is also possible to build each application individually. For example, to build
-the `eam-js` application, the following command can be executed:
+the `vuestra` application, the following command can be executed:
 
 ```bash
-docker buildx bake app-eam-js
+docker buildx bake app-vuestra
 ```
 
 Afterward, the image can be started with the following command:
 
 ```bash
-docker run -p 80:80 eam-js
+docker run -p 80:80 ghcr.io/cycrilabs/vuestra-ui:next
 ```
 
 ### Creating new applications
@@ -99,7 +99,7 @@ the following command should be used, to create new libraries to achieve the
 described structure:
 
 ```bash
-npx nx g @nx/angular:library --name=projects-feature --directory=libs/projects/feature --importPath=@eam-js/projects/feature --tags=type:api
+npx nx g @nx/angular:library --name=projects-feature --directory=libs/projects/feature --importPath=@vuestra/projects/feature --tags=type:api
 ```
 
 ### Moving existing libraries
@@ -108,7 +108,7 @@ Sometimes it is necessary to move existing libraries to a new location.
 This can be done by executing the following:
 
 ```bash
-npx nx g @nx/workspace:move --project common-http --destination libs/core/http --importPath=@eam-js/core/http --projectNameAndRootFormat=as-provided --newProjectName=core-http
+npx nx g @nx/workspace:move --project common-http --destination libs/core/http --importPath=@vuestra/core/http --projectNameAndRootFormat=as-provided --newProjectName=core-http
 ```
 
 ## Dependency updates

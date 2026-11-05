@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { Button } from '../button';
 import { DIALOG_DATA, DialogImports, DialogRef } from '../dialog';
 

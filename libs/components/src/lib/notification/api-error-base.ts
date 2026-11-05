@@ -3,7 +3,7 @@ import {
   ApiError,
   CreateMutationResult,
   CreateQueryResult,
-} from '@eam-js/core/http';
+} from '@vuestra/core/http';
 
 @Directive()
 export class ApiErrorBase {

@@ -1,5 +1,5 @@
 import { inject, Service, signal } from '@angular/core';
-import { Logger } from '@eam-js/core/logging';
+import { Logger } from '@vuestra/core/logging';
 import { ApplicationError } from './application-error';
 
 const ERROR_CACHE_SIZE = 10;

@@ -1,8 +1,8 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { AccountDto } from '@eam-js/finances/api';
-import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { AccountDto } from '@vuestra/finances/api';
+import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
 import { AccountStatus } from '../account-status';
 import { AccountAvatar } from '../account-type';
 

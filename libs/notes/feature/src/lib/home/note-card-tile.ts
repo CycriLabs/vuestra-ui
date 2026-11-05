@@ -1,8 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Icon } from '@eam-js/components/icon';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { NotebookDto, NoteSummaryDto } from '@eam-js/notes/api';
+import { Icon } from '@vuestra/components/icon';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { NotebookDto, NoteSummaryDto } from '@vuestra/notes/api';
 import { displayName } from '../model/display-name';
 import { NOTE_DRAG_TYPE } from '../model/drag';
 import { parseDate, relativeTime, typeIcon } from '../model/note-meta';

@@ -1,18 +1,18 @@
 import { Component, signal } from '@angular/core';
-import { AutofocusDirective } from '@eam-js/components/autofocus';
-import { Button } from '@eam-js/components/button';
-import { ClickOutside } from '@eam-js/components/click-outside';
-import { DebounceClickDirective } from '@eam-js/components/debounce-click';
-import { History } from '@eam-js/components/history';
-import { isTypingInForm } from '@eam-js/components/hotkeys';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { KbdComponent } from '@eam-js/components/kbd';
-import { MarkdownToHtml } from '@eam-js/components/markdown-to-html';
-import { RepeatPipe } from '@eam-js/components/repeat';
-import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
-import { Textarea } from '@eam-js/components/textarea';
-import { TruncatePipe } from '@eam-js/components/truncate';
+import { AutofocusDirective } from '@vuestra/components/autofocus';
+import { Button } from '@vuestra/components/button';
+import { ClickOutside } from '@vuestra/components/click-outside';
+import { DebounceClickDirective } from '@vuestra/components/debounce-click';
+import { History } from '@vuestra/components/history';
+import { isTypingInForm } from '@vuestra/components/hotkeys';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { KbdComponent } from '@vuestra/components/kbd';
+import { MarkdownToHtml } from '@vuestra/components/markdown-to-html';
+import { RepeatPipe } from '@vuestra/components/repeat';
+import { ResizeObserverDirective } from '@vuestra/components/resize-observer';
+import { Textarea } from '@vuestra/components/textarea';
+import { TruncatePipe } from '@vuestra/components/truncate';
 import { DemoComponents } from '../../../components/demo-components';
 
 const MARKDOWN = `## Release notes
@@ -41,9 +41,9 @@ const MARKDOWN = `## Release notes
       <demo-title>Utilities</demo-title>
       <demo-description>
         Small directives, pipes and helpers from
-        <code>@eam-js/components</code> that have no look of their own. Each has
-        its own entry point, e.g.
-        <code>@eam-js/components/debounce-click</code>.
+        <code>@vuestra/components</code> that have no look of their own. Each
+        has its own entry point, e.g.
+        <code>@vuestra/components/debounce-click</code>.
       </demo-description>
 
       <demo-section id="autofocus" title="Autofocus (vxAutofocus)">

@@ -2,7 +2,7 @@ import {
   CreateOrganizationDto,
   EditAddressDto,
   OrganizationDto,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 
 export interface OrganizationDialogData {
   /** The organization to edit; a new organization is created without. */

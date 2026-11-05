@@ -1,12 +1,12 @@
 import { JsonPipe } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
 import { FormField, FormRoot, form, required } from '@angular/forms/signals';
-import { Checkbox } from '@eam-js/components/checkbox';
-import { Button } from '@eam-js/components/button';
+import { Checkbox } from '@vuestra/components/checkbox';
+import { Button } from '@vuestra/components/button';
 import {
   focusFirstInvalidField,
   FormFieldImports,
-} from '@eam-js/components/form-field';
+} from '@vuestra/components/form-field';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

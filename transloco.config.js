@@ -1,5 +1,5 @@
 module.exports = {
-  rootTranslationsPath: 'apps/eam-js/src/assets/i18n/',
+  rootTranslationsPath: 'apps/vuestra/src/assets/i18n/',
   langs: ['en', 'de'],
-  keysManager: {}
+  keysManager: {},
 };

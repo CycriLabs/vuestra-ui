@@ -1,20 +1,20 @@
 import { Component, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { Select } from '@eam-js/components/select';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { CompleteSprintDto, SprintDto } from '@eam-js/projects/api';
-import { formatEstimation } from '@eam-js/projects/ui';
+} from '@vuestra/components/dialog';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { Select } from '@vuestra/components/select';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { CompleteSprintDto, SprintDto } from '@vuestra/projects/api';
+import { formatEstimation } from '@vuestra/projects/ui';
 import { IssueSummary, toCompleteSprint } from './sprint-dialogs-model';
 
 export interface CompleteSprintDialogData {

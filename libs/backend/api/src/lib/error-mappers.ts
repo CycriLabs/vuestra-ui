@@ -1,4 +1,4 @@
-import { ApiError, ApiErrorDetail, HttpErrorMapper } from '@eam-js/core/http';
+import { ApiError, ApiErrorDetail, HttpErrorMapper } from '@vuestra/core/http';
 import { ProcessErrorResponseDto } from './process-models';
 import { ApiErrorDetailDto, ApiErrorDto } from './query-models';
 

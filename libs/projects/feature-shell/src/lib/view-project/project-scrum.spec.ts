@@ -5,20 +5,20 @@ import {
 import { signal, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { BoardMove } from '@eam-js/pro/board';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { ToastService } from '@eam-js/components/toast';
-import { QueryClient } from '@eam-js/core/http';
+import { BoardMove } from '@vuestra/pro/board';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { ToastService } from '@vuestra/components/toast';
+import { QueryClient } from '@vuestra/core/http';
 import {
   expectRequest,
   provideHttpTesting,
   QUERY_TIMEOUT,
   settleQueries,
-} from '@eam-js/core/http/testing';
-import { I18N_SCOPE, TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { IssueDto, SprintDto, WorkflowDto } from '@eam-js/projects/api';
+} from '@vuestra/core/http/testing';
+import { I18N_SCOPE, TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { IssueDto, SprintDto, WorkflowDto } from '@vuestra/projects/api';
 import { of } from 'rxjs';
 import en from '../../i18n/en.json';
 import { CompleteSprintDialogData } from '../dialogs/sprint-dialogs/complete-sprint-dialog';

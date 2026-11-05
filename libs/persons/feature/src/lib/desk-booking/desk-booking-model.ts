@@ -1,4 +1,4 @@
-import { FloorMarker, FloorPlan } from '@eam-js/pro/floor-editor';
+import { FloorMarker, FloorPlan } from '@vuestra/pro/floor-editor';
 import {
   BookingPersonDto,
   DeskAvailabilityBookingDto,
@@ -7,8 +7,8 @@ import {
   DeskBookingSlot,
   FloorPlanAvailabilityDto,
   readDeskMarker,
-} from '@eam-js/persons/api';
-import { ApiError } from '@eam-js/core/http';
+} from '@vuestra/persons/api';
+import { ApiError } from '@vuestra/core/http';
 import { addDays, format, parseISO, startOfDay } from 'date-fns';
 
 export const DESK_BOOKING_SLOTS: DeskBookingSlot[] = [

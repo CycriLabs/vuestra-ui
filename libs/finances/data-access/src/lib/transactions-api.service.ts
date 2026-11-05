@@ -1,12 +1,12 @@
 import { inject, Service } from '@angular/core';
-import { CollectionDto, CollectionRequestDto } from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+import { CollectionDto, CollectionRequestDto } from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   TransactionDto,
   TransactionQueryParams,
   TransactionsApi,
   TransactionTotalsDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import { Observable } from 'rxjs';
 
 export const TRANSACTIONS_KEYS = {

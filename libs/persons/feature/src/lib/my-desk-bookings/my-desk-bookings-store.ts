@@ -1,29 +1,29 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { TableState } from '@eam-js/components/table';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { ToastService } from '@eam-js/components/toast';
+import { TableState } from '@vuestra/components/table';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   keepPreviousData,
   QueryClient,
-} from '@eam-js/core/http';
-import { TranslocoService } from '@eam-js/core/i18n';
+} from '@vuestra/core/http';
+import { TranslocoService } from '@vuestra/core/i18n';
 import {
   DeskBookingDto,
   DeskBookingSlot,
   DeskBookingStatus,
   MyDeskBookingsRequestParamDto,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 import {
   DESK_BOOKINGS_KEYS,
   DeskBookingsApiService,
   OrganizationsRepository,
-} from '@eam-js/persons/data-access';
-import { injectParams, linkedQueryParam } from '@eam-js/utilities/inject';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/persons/data-access';
+import { injectParams, linkedQueryParam } from '@vuestra/utilities/inject';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { debounceTime, lastValueFrom, Observable, skip } from 'rxjs';
 import {
   bookingErrorMessage,

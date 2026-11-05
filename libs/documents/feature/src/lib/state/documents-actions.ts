@@ -1,18 +1,18 @@
 import { ComponentType } from '@angular/cdk/portal';
 import { computed, inject, Injectable, Injector } from '@angular/core';
-import { AttachmentStatus } from '@eam-js/attachments/api';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { ToastService } from '@eam-js/components/toast';
-import { ApiError, injectMutation } from '@eam-js/core/http';
-import { saveFile } from '@eam-js/attachments/shared';
+import { AttachmentStatus } from '@vuestra/attachments/api';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { ToastService } from '@vuestra/components/toast';
+import { ApiError, injectMutation } from '@vuestra/core/http';
+import { saveFile } from '@vuestra/attachments/shared';
 import {
   DocumentDto,
   DocumentVersionDto,
   UpdateDocumentDto,
-} from '@eam-js/documents/api';
-import { DocumentsRepository } from '@eam-js/documents/data-access';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/documents/api';
+import { DocumentsRepository } from '@vuestra/documents/data-access';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { filter, firstValueFrom, Observable } from 'rxjs';
 import { canTransition } from '../model/document-meta';
 import {

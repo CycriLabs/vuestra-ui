@@ -6,29 +6,29 @@ import {
   FormRoot,
   required,
 } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
-import { Checkbox } from '@eam-js/components/checkbox';
+import { Button } from '@vuestra/components/button';
+import { Checkbox } from '@vuestra/components/checkbox';
 import {
   CollectionSelectComponent,
   DataLoader,
-} from '@eam-js/components/collection-select';
+} from '@vuestra/components/collection-select';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
+} from '@vuestra/components/dialog';
 import {
   focusFirstInvalidField,
   FormFieldImports,
-} from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { Select } from '@eam-js/components/select';
-import { VpTextEditor } from '@eam-js/pro/text-editor';
-import { injectMutation } from '@eam-js/core/http';
-import { translate, TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { Select } from '@vuestra/components/select';
+import { VpTextEditor } from '@vuestra/pro/text-editor';
+import { injectMutation } from '@vuestra/core/http';
+import { translate, TranslocoDirective } from '@vuestra/core/i18n';
 import {
   IssueDto,
   IssuePriority,
@@ -36,11 +36,11 @@ import {
   IssueType,
   IssueTypeMapping,
   ProjectDto,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 import {
   ProjectsApiService,
   ProjectsRepository,
-} from '@eam-js/projects/data-access';
+} from '@vuestra/projects/data-access';
 
 const initialModel = {
   project: null as ProjectDto | null,

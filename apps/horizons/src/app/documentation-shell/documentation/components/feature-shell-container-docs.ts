@@ -1,14 +1,14 @@
 import { Component, signal } from '@angular/core';
 import { IsActiveMatchOptions, RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   FeatureShellContainer,
   FeatureShellSlotImports,
-} from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { ListImports } from '@eam-js/components/list';
-import { Switch } from '@eam-js/components/switch';
-import { TabNavImports } from '@eam-js/components/tabs';
+} from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { ListImports } from '@vuestra/components/list';
+import { Switch } from '@vuestra/components/switch';
+import { TabNavImports } from '@vuestra/components/tabs';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

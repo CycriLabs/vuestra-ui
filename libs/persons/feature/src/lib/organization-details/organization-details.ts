@@ -1,35 +1,35 @@
 import { Component, computed, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { MenuImports } from '@eam-js/components/menu';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { Switch } from '@eam-js/components/switch';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { MenuImports } from '@vuestra/components/menu';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { Switch } from '@vuestra/components/switch';
 import {
   CellDef,
   DataTable,
   TableColumn,
   templateColumn,
   textColumn,
-} from '@eam-js/components/table';
-import { Tag, TagVariant } from '@eam-js/components/tag';
+} from '@vuestra/components/table';
+import { Tag, TagVariant } from '@vuestra/components/tag';
 import {
   TranslocoDirective,
   TranslocoPipe,
   TranslocoService,
-} from '@eam-js/core/i18n';
-import { TranslocoLocaleService } from '@eam-js/core/l10n';
+} from '@vuestra/core/i18n';
+import { TranslocoLocaleService } from '@vuestra/core/l10n';
 import {
   EmployeeDto,
   LoginStatus,
   LoginStatusMapping,
   OrganizationRole,
   OrganizationRoleMapping,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 import { parseEmploymentDate } from '../dialogs/employee-dialog/employment-model';
 import { FloorPlansSection } from '../floor-plans/floor-plans-section';
 import { OrganizationDetailsStore } from './organization-details-store';

@@ -7,29 +7,29 @@ import {
   untracked,
 } from '@angular/core';
 import { form, validate } from '@angular/forms/signals';
-import { createPayload, SortParameter } from '@eam-js/backend/api';
-import { TableState } from '@eam-js/components/table';
-import { ToastService } from '@eam-js/components/toast';
+import { createPayload, SortParameter } from '@vuestra/backend/api';
+import { TableState } from '@vuestra/components/table';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   keepPreviousData,
   QueryClient,
-} from '@eam-js/core/http';
-import { TranslocoService } from '@eam-js/core/i18n';
+} from '@vuestra/core/http';
+import { TranslocoService } from '@vuestra/core/i18n';
 import {
   ExchangeRateDto,
   ExchangeRateQueryParams,
   ExchangeRateSource,
   ExchangeRateSyncDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import {
   EXCHANGE_RATES_KEYS,
   ExchangeRatesApiService,
   INVESTMENTS_KEYS,
   REPORTS_KEYS,
-} from '@eam-js/finances/data-access';
+} from '@vuestra/finances/data-access';
 import { lastValueFrom } from 'rxjs';
 import { apiErrorMessage, formatRateDate } from '../../exchange-rate-dialog';
 

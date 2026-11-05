@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { Tag, TagVariant } from '@eam-js/components/tag';
+import { Tag, TagVariant } from '@vuestra/components/tag';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

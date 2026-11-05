@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   SkeletonComponent,
   SkeletonDirective,
   type SkeletonTypes,
-} from '@eam-js/components/skeleton';
+} from '@vuestra/components/skeleton';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

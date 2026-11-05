@@ -1,11 +1,11 @@
 import { inject, Service } from '@angular/core';
-import { ProcessRequestDto } from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+import { ProcessRequestDto } from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   AddWatchlistEntryDto,
   WatchlistApi,
   WatchlistDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import { Observable } from 'rxjs';
 
 export const WATCHLIST_KEYS = {

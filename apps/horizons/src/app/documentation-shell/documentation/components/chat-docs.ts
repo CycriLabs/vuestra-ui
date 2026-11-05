@@ -1,12 +1,12 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   ChatImports,
   ChatMessageDto,
   ChatParticipant,
-} from '@eam-js/components/chat';
-import { Input } from '@eam-js/components/input';
+} from '@vuestra/components/chat';
+import { Input } from '@vuestra/components/input';
 import { DemoComponents } from '../../../../components/demo-components';
 
 const ASSISTANT_REPLY = `Sure, here is a **checklist** for the release:

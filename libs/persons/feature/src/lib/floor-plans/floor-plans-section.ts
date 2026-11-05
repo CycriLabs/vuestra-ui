@@ -1,19 +1,19 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { ApiErrorBox } from '@eam-js/components/notification';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { ApiErrorBox } from '@vuestra/components/notification';
 import {
   CellDef,
   DataTable,
   TableColumn,
   templateColumn,
   textColumn,
-} from '@eam-js/components/table';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { FloorPlanDto, OrganizationDto } from '@eam-js/persons/api';
+} from '@vuestra/components/table';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { FloorPlanDto, OrganizationDto } from '@vuestra/persons/api';
 import { FloorPlansSectionStore } from './floor-plans-section-store';
 
 const I18N = 'persons.floorPlans';

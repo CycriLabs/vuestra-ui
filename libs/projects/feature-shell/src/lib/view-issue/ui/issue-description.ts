@@ -1,7 +1,7 @@
 import { Component, input, output } from '@angular/core';
-import { CardImports } from '@eam-js/components/card';
-import { VpInteractiveEditor } from '@eam-js/pro/text-editor';
-import { IssueDto } from '@eam-js/projects/api';
+import { CardImports } from '@vuestra/components/card';
+import { VpInteractiveEditor } from '@vuestra/pro/text-editor';
+import { IssueDto } from '@vuestra/projects/api';
 
 @Component({
   selector: 'issue-description',

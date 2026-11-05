@@ -1,4 +1,4 @@
-import { AccountType } from '@eam-js/finances/api';
+import { AccountType } from '@vuestra/finances/api';
 
 export const AccountTypeIcons: Record<AccountType, string> = {
   DEPOSITORY: 'account_balance',

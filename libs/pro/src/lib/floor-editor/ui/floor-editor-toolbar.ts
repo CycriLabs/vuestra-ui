@@ -1,10 +1,10 @@
 import { Component, inject, input, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { ClickOutside } from '@eam-js/components/click-outside';
-import { Icon } from '@eam-js/components/icon';
-import { KbdComponent } from '@eam-js/components/kbd';
-import { Select } from '@eam-js/components/select';
-import { Tooltip } from '@eam-js/components/tooltip';
+import { Button } from '@vuestra/components/button';
+import { ClickOutside } from '@vuestra/components/click-outside';
+import { Icon } from '@vuestra/components/icon';
+import { KbdComponent } from '@vuestra/components/kbd';
+import { Select } from '@vuestra/components/select';
+import { Tooltip } from '@vuestra/components/tooltip';
 import { VpFloorFurniture } from '../canvas/furniture';
 import {
   Furniture,

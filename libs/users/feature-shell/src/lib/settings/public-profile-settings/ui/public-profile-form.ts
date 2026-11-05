@@ -1,11 +1,11 @@
 import { Component, input, linkedSignal, output } from '@angular/core';
 import { FormField, form, maxLength, submit } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Input } from '@eam-js/components/input';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { UserDto } from '@eam-js/users/api';
+import { Button } from '@vuestra/components/button';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Input } from '@vuestra/components/input';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { UserDto } from '@vuestra/users/api';
 
 @Component({
   selector: 'public-profile-form',

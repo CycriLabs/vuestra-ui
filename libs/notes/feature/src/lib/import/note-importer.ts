@@ -1,7 +1,7 @@
 import { inject, Service } from '@angular/core';
-import { injectMutation } from '@eam-js/core/http';
-import { NotebookDto, NoteDto, NoteType } from '@eam-js/notes/api';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
+import { injectMutation } from '@vuestra/core/http';
+import { NotebookDto, NoteDto, NoteType } from '@vuestra/notes/api';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
 import { textToHtml } from '../model/capture';
 import { bodyOf, emptyPage, pageContent, plainText } from '../model/note-body';
 import { markdownToHtml } from '../export/html-convert';
@@ -97,11 +97,11 @@ export class NoteImporter {
       notes?: NoteDto[];
       notebooks?: NotebookDto[];
     };
-    if (archive.format === 'eam-notes' && archive.note) {
+    if (archive.format === 'vuestra-notes' && archive.note) {
       await this.restoreArchive(archive as NoteArchive, notebookId);
       return 1;
     }
-    if (archive.format === 'eam-notes-backup' && archive.notes) {
+    if (archive.format === 'vuestra-notes-backup' && archive.notes) {
       return this.restoreBackup(archive.notes, archive.notebooks ?? []);
     }
     throw new Error('Unknown JSON format');

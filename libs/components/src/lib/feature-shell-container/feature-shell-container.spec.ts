@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { ROUTE_TITLE } from '@eam-js/core/common';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { ROUTE_TITLE } from '@vuestra/core/common';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { FeatureShellContainer } from './feature-shell-container';
 import { FeatureShellSlotImports } from './feature-shell-slots';
 

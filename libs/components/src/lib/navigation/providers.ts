@@ -9,7 +9,7 @@ export interface NavigationOptions {
 }
 
 export const NAVIGATION_CLIENT = new InjectionToken<NavigationClient>(
-  '[@eam-js/components/navigation] Navigation Client'
+  '[@vuestra/components/navigation] Navigation Client'
 );
 
 export interface NavigationClient {

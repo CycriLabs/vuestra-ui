@@ -3,9 +3,9 @@ import {
   AttachmentDto,
   AttachmentsApi,
   AttachmentsFilterParamDto,
-} from '@eam-js/attachments/api';
-import { CollectionDto } from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/attachments/api';
+import { CollectionDto } from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import { Observable } from 'rxjs';
 
 @Service()

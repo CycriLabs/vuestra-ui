@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { SettingsFacade } from '@eam-js/core/common';
-import { AppearanceService, type ColorSchemePreference } from '@eam-js/styles';
+import { SettingsFacade } from '@vuestra/core/common';
+import { AppearanceService, type ColorSchemePreference } from '@vuestra/styles';
 import { LayoutForm } from './ui/layout-form';
 import { ThemesForm } from './ui/themes-form';
 

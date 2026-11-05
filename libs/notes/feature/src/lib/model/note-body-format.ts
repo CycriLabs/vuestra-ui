@@ -1,11 +1,11 @@
-import { AudioMarker } from '@eam-js/components/audio';
+import { AudioMarker } from '@vuestra/components/audio';
 import {
   CanvasImageItem,
   CanvasTextItem,
   CanvasViewport,
-} from '@eam-js/pro/canvas';
-import { InkStroke } from '@eam-js/pro/ink';
-import { PdfPageAnnotations } from '@eam-js/pro/pdf-annotator';
+} from '@vuestra/pro/canvas';
+import { InkStroke } from '@vuestra/pro/ink';
+import { PdfPageAnnotations } from '@vuestra/pro/pdf-annotator';
 
 /**
  * Structured content of a note, serialized as JSON into `NoteDto.body`. The

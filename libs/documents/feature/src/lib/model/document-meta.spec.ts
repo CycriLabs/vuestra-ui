@@ -1,4 +1,4 @@
-import { AttachmentStatus } from '@eam-js/attachments/api';
+import { AttachmentStatus } from '@vuestra/attachments/api';
 import { canTransition, normalizeTag } from './document-meta';
 
 describe('document meta', () => {

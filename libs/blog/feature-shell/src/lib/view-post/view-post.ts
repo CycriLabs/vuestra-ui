@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ApiErrorBox } from '@eam-js/components/notification';
+import { ApiErrorBox } from '@vuestra/components/notification';
 import { PostComments } from './post-comments';
 import { PostCard } from './ui/post-card';
 import { PostHeader } from './ui/post-header';

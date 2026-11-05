@@ -1,3 +1,3 @@
-import { DataRoutes } from '@eam-js/core/common';
+import { DataRoutes } from '@vuestra/core/common';
 
 export const routes = [] as DataRoutes;

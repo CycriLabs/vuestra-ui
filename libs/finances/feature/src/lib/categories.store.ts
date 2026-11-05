@@ -1,19 +1,19 @@
 import { computed, inject } from '@angular/core';
-import { createPayload, ProcessRequestDto } from '@eam-js/backend/api';
-import { ToastService } from '@eam-js/components/toast';
+import { createPayload, ProcessRequestDto } from '@vuestra/backend/api';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
-} from '@eam-js/core/http';
-import { TranslocoService } from '@eam-js/core/i18n';
-import { CategoryDto, DeleteCategoryDto } from '@eam-js/finances/api';
+} from '@vuestra/core/http';
+import { TranslocoService } from '@vuestra/core/i18n';
+import { CategoryDto, DeleteCategoryDto } from '@vuestra/finances/api';
 import {
   CATEGORIES_KEYS,
   CategoriesApiService,
-} from '@eam-js/finances/data-access';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+} from '@vuestra/finances/data-access';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 
 export class CategoriesStore {

@@ -1,28 +1,28 @@
-import { TagInput } from '@eam-js/components/tag-input';
+import { TagInput } from '@vuestra/components/tag-input';
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { FileUpload } from '@eam-js/components/file-upload';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { Select } from '@eam-js/components/select';
-import { ApiError, injectQuery } from '@eam-js/core/http';
+} from '@vuestra/components/dialog';
+import { FileUpload } from '@vuestra/components/file-upload';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { Select } from '@vuestra/components/select';
+import { ApiError, injectQuery } from '@vuestra/core/http';
 import {
   translateObjectSignal,
   translateSignal,
   TranslocoDirective,
-} from '@eam-js/core/i18n';
+} from '@vuestra/core/i18n';
 import {
   CreateDocumentDto,
   DOCUMENT_TYPES,
   DocumentType,
-} from '@eam-js/documents/api';
-import { DocumentsRepository } from '@eam-js/documents/data-access';
+} from '@vuestra/documents/api';
+import { DocumentsRepository } from '@vuestra/documents/data-access';
 import { from, lastValueFrom, mergeMap, tap } from 'rxjs';
 import { UNFILED } from '../model/documents-params';
 import { folderOptions } from '../model/folder-tree';

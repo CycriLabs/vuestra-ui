@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { PropertyDefinition, PropertyValue } from '@eam-js/properties/api';
+import { PropertyDefinition, PropertyValue } from '@vuestra/properties/api';
 import { PropertyField } from './property-field';
 
 @Component({

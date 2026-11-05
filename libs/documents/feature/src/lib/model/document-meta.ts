@@ -1,5 +1,5 @@
-import { AttachmentStatus } from '@eam-js/attachments/api';
-import { TagVariant } from '@eam-js/components/tag';
+import { AttachmentStatus } from '@vuestra/attachments/api';
+import { TagVariant } from '@vuestra/components/tag';
 
 /** Groups of file types offered as filter, by the prefix of their MIME type. */
 export type FileKind = 'pdf' | 'image' | 'text' | 'office' | 'audio' | 'video';

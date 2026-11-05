@@ -6,12 +6,12 @@ import {
   model,
   output,
 } from '@angular/core';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { Button } from '@eam-js/components/button';
-import { isTypingInForm } from '@eam-js/components/hotkeys';
-import { Icon } from '@eam-js/components/icon';
-import { PopoverModule } from '@eam-js/components/popover';
-import { Tooltip } from '@eam-js/components/tooltip';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { Button } from '@vuestra/components/button';
+import { isTypingInForm } from '@vuestra/components/hotkeys';
+import { Icon } from '@vuestra/components/icon';
+import { PopoverModule } from '@vuestra/components/popover';
+import { Tooltip } from '@vuestra/components/tooltip';
 import { InkPen } from './ink-types';
 import {
   HIGHLIGHTER_COLORS,

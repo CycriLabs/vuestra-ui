@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { PostDto } from '@eam-js/blog/api';
+import { PostDto } from '@vuestra/blog/api';
 
 @Component({
   selector: 'post-header',

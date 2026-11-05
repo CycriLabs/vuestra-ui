@@ -8,7 +8,7 @@ import { inject, Injectable, InjectionToken } from '@angular/core';
  * depending on the configuration of the module URLs or context paths.
  */
 export const API_GATEWAY = new InjectionToken<string>(
-  '[@eam-js/core/http] API Gateway'
+  '[@vuestra/core/http] API Gateway'
 );
 
 /**
@@ -54,7 +54,7 @@ export interface ModuleConfig {
  * querying data and another one for mutations.
  */
 export const MODULE_CONFIGS = new InjectionToken<readonly ModuleConfig[]>(
-  '[@eam-js/core/http] Module Configs'
+  '[@vuestra/core/http] Module Configs'
 );
 
 /**
@@ -62,7 +62,7 @@ export const MODULE_CONFIGS = new InjectionToken<readonly ModuleConfig[]>(
  * for the API and batches modules.
  */
 export const API_URL = new InjectionToken<string>(
-  '[@eam-js/core/http] API URL'
+  '[@vuestra/core/http] API URL'
 );
 
 /**
@@ -70,7 +70,7 @@ export const API_URL = new InjectionToken<string>(
  * for the API and batches modules.
  */
 export const BATCHES_URL = new InjectionToken<string>(
-  '[@eam-js/core/http] Batches URL'
+  '[@vuestra/core/http] Batches URL'
 );
 
 @Injectable()

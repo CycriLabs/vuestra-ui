@@ -1,14 +1,14 @@
 import { Component, inject } from '@angular/core';
-import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
-import { Button } from '@eam-js/components/button';
-import { HeadingModule } from '@eam-js/components/heading';
-import { NotificationBox } from '@eam-js/components/notification';
-import { AuthService } from '@eam-js/core/auth';
-import { injectMutation, injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { PersonsRepository } from '@eam-js/persons/data-access';
-import { PersonAvatar } from '@eam-js/persons/shared';
-import { UsersRepository } from '@eam-js/users/data-access';
+import { BreadcrumbComponent } from '@vuestra/components/breadcrumb';
+import { Button } from '@vuestra/components/button';
+import { HeadingModule } from '@vuestra/components/heading';
+import { NotificationBox } from '@vuestra/components/notification';
+import { AuthService } from '@vuestra/core/auth';
+import { injectMutation, injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { PersonsRepository } from '@vuestra/persons/data-access';
+import { PersonAvatar } from '@vuestra/persons/shared';
+import { UsersRepository } from '@vuestra/users/data-access';
 
 @Component({
   selector: 'view-profile',

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

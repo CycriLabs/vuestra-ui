@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { HttpConfiguration, MODULE_CONFIGS } from '@eam-js/core/http';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { EarningsEventDto } from '@eam-js/finances/api';
+import { HttpConfiguration, MODULE_CONFIGS } from '@vuestra/core/http';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { EarningsEventDto } from '@vuestra/finances/api';
 import { EarningsEventList } from './earnings-event-list';
 
 function earningsEvent(event: Partial<EarningsEventDto>): EarningsEventDto {

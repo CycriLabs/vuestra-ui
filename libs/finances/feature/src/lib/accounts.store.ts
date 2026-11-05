@@ -1,12 +1,12 @@
 import { computed, inject } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { injectMutation, injectQuery, QueryClient } from '@eam-js/core/http';
-import { AccountDto, UpdateAccountDto } from '@eam-js/finances/api';
+import { createPayload } from '@vuestra/backend/api';
+import { injectMutation, injectQuery, QueryClient } from '@vuestra/core/http';
+import { AccountDto, UpdateAccountDto } from '@vuestra/finances/api';
 import {
   ACCOUNTS_KEYS,
   AccountsApiService,
-} from '@eam-js/finances/data-access';
-import { injectParams, linkedQueryParam } from '@eam-js/utilities/inject';
+} from '@vuestra/finances/data-access';
+import { injectParams, linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 
 const PATH_PARAM_ACCOUNT_ID = 'accountId';

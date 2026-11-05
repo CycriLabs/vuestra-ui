@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
-import { AttachmentStatus } from '@eam-js/attachments/api';
-import { Tag } from '@eam-js/components/tag';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { AttachmentStatus } from '@vuestra/attachments/api';
+import { Tag } from '@vuestra/components/tag';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { STATUS_VARIANTS } from '../model/document-meta';
 
 /** The lifecycle status of a document as a colored tag. */

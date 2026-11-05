@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { form } from '@angular/forms/signals';
 import { TestBed } from '@angular/core/testing';
-import { SprintDto } from '@eam-js/projects/api';
+import { SprintDto } from '@vuestra/projects/api';
 import {
   formatLocalDate,
   SprintModel,

@@ -6,7 +6,7 @@ import {
   Router,
   RouterLink,
 } from '@angular/router';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { filter, map } from 'rxjs';
 
 interface Breadcrumb {

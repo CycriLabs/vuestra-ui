@@ -11,21 +11,21 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { isTypingInForm } from '@eam-js/components/hotkeys';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox } from '@eam-js/components/notification';
+import { Button } from '@vuestra/components/button';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { isTypingInForm } from '@vuestra/components/hotkeys';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox } from '@vuestra/components/notification';
 import {
   Select,
   SelectLabelDef,
   SelectOptionDef,
-} from '@eam-js/components/select';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NoteType } from '@eam-js/notes/api';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
+} from '@vuestra/components/select';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { NoteType } from '@vuestra/notes/api';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
 import { NoteActionsMenu } from '../actions/note-actions-menu';
 import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
 import { NotesActions } from '../state/notes-actions';

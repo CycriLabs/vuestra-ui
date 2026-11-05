@@ -1,24 +1,24 @@
 import { Component, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
+} from '@vuestra/components/dialog';
 import {
   focusFirstInvalidField,
   FormFieldImports,
-} from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { Textarea } from '@eam-js/components/textarea';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { SprintDto, StartSprintDto } from '@eam-js/projects/api';
-import { formatEstimation } from '@eam-js/projects/ui';
+} from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { Textarea } from '@vuestra/components/textarea';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { SprintDto, StartSprintDto } from '@vuestra/projects/api';
+import { formatEstimation } from '@vuestra/projects/ui';
 import {
   IssueSummary,
   startSprintSchema,

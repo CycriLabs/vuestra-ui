@@ -1,17 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { isoDate } from '@eam-js/components/calendar';
-import { ToastService } from '@eam-js/components/toast';
+import { isoDate } from '@vuestra/components/calendar';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   HttpConfiguration,
   MODULE_CONFIGS,
   QueryClient,
-} from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
+} from '@vuestra/core/http';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
 import {
   EarningsCalendarDto,
   EarningsCalendarParams,
@@ -19,8 +19,8 @@ import {
   EarningsScope,
   EarningsSecurityDto,
   EarningsSyncDto,
-} from '@eam-js/finances/api';
-import { EarningsApiService } from '@eam-js/finances/data-access';
+} from '@vuestra/finances/api';
+import { EarningsApiService } from '@vuestra/finances/data-access';
 import { addDays, addMonths, endOfMonth, startOfMonth } from 'date-fns';
 import { Observable, of, throwError } from 'rxjs';
 import en from '../../../i18n/en.json';

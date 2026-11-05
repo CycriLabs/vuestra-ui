@@ -1,21 +1,21 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { createPayload } from '@eam-js/backend/api';
-import { Button } from '@eam-js/components/button';
+import { createPayload } from '@vuestra/backend/api';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { Icon } from '@eam-js/components/icon';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { RuleApplicationResultDto, RuleDto } from '@eam-js/finances/api';
-import { RulesApiService } from '@eam-js/finances/data-access';
-import { indicate } from '@eam-js/utilities/rxjs';
+} from '@vuestra/components/dialog';
+import { Icon } from '@vuestra/components/icon';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { RuleApplicationResultDto, RuleDto } from '@vuestra/finances/api';
+import { RulesApiService } from '@vuestra/finances/data-access';
+import { indicate } from '@vuestra/utilities/rxjs';
 
 export interface ApplyRuleDialogData {
   rule: RuleDto;

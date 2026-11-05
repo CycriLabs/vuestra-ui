@@ -7,13 +7,13 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Label } from '@eam-js/components/form-field';
-import { Input } from '@eam-js/components/input';
-import { NotificationBox } from '@eam-js/components/notification';
-import { Select } from '@eam-js/components/select';
-import { SelectButtonImports } from '@eam-js/components/select-button';
-import { TabImports } from '@eam-js/components/tabs';
+import { Button } from '@vuestra/components/button';
+import { Label } from '@vuestra/components/form-field';
+import { Input } from '@vuestra/components/input';
+import { NotificationBox } from '@vuestra/components/notification';
+import { Select } from '@vuestra/components/select';
+import { SelectButtonImports } from '@vuestra/components/select-button';
+import { TabImports } from '@vuestra/components/tabs';
 import {
   AppearanceService,
   BasePreset,
@@ -23,7 +23,7 @@ import {
   PaletteName,
   RADIUS_PRESETS,
   ThemeService,
-} from '@eam-js/styles';
+} from '@vuestra/styles';
 import { DocsCodeBlock } from '../../components/docs-code-block/docs-code-block';
 import {
   BRAND_PALETTES,

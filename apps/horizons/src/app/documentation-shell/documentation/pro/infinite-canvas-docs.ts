@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   CanvasChange,
   CanvasDocument,
@@ -7,12 +7,12 @@ import {
   CanvasFileDrop,
   canvasToSvg,
   CanvasViewport,
-} from '@eam-js/pro/canvas';
-import { History } from '@eam-js/components/history';
-import { Icon } from '@eam-js/components/icon';
-import { createId } from '@eam-js/pro/ink';
-import { MenuImports } from '@eam-js/components/menu';
-import { Tooltip } from '@eam-js/components/tooltip';
+} from '@vuestra/pro/canvas';
+import { History } from '@vuestra/components/history';
+import { Icon } from '@vuestra/components/icon';
+import { createId } from '@vuestra/pro/ink';
+import { MenuImports } from '@vuestra/components/menu';
+import { Tooltip } from '@vuestra/components/tooltip';
 import { DemoComponents } from '../../../../components/demo-components';
 import { demoDocument, imageSize, LINKS } from './infinite-canvas-demo-data';
 

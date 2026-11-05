@@ -1,4 +1,4 @@
-import { SprintDto } from '@eam-js/projects/api';
+import { SprintDto } from '@vuestra/projects/api';
 import {
   applyBacklogMove,
   backlogSections,

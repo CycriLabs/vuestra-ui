@@ -3,7 +3,7 @@ import {
   definePreset,
   renderPreset,
   ThemeDefinition,
-} from '@eam-js/styles';
+} from '@vuestra/styles';
 import {
   compact,
   designOverride,
@@ -97,7 +97,7 @@ describe('theme design', () => {
     );
 
     expect(snippet)
-      .toBe(`import { AzureBlue, definePreset } from '@eam-js/styles';
+      .toBe(`import { AzureBlue, definePreset } from '@vuestra/styles';
 
 export const MyTheme = definePreset(AzureBlue, {
   semantic: {

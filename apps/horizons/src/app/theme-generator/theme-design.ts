@@ -11,7 +11,7 @@ import {
   RADIUS_PRESETS,
   surfaceColors,
   ThemeDefinition,
-} from '@eam-js/styles';
+} from '@vuestra/styles';
 
 export type ColorSchemeName = 'light' | 'dark';
 export type ColorSchemeTokenName = keyof ColorSchemeTokens;
@@ -105,7 +105,7 @@ export function exportTypeScript(
 ): string {
   const baseName = pascalCase(base.name);
   const override = toTypeScript(compact(designOverride(design)), '');
-  return `import { ${baseName}, definePreset } from '@eam-js/styles';
+  return `import { ${baseName}, definePreset } from '@vuestra/styles';
 
 export const MyTheme = definePreset(${baseName}, ${override});
 `;

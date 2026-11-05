@@ -1,13 +1,13 @@
 import { computed, inject } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { ToastService } from '@eam-js/components/toast';
+import { createPayload } from '@vuestra/backend/api';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
-} from '@eam-js/core/http';
-import { TranslocoService } from '@eam-js/core/i18n';
+} from '@vuestra/core/http';
+import { TranslocoService } from '@vuestra/core/i18n';
 import {
   ACCOUNT_TRANSACTIONS_KEYS,
   AccountTransactionsApiService,
@@ -16,8 +16,8 @@ import {
   CategoriesApiService,
   REPORTS_KEYS,
   TRANSACTIONS_KEYS,
-} from '@eam-js/finances/data-access';
-import { TransactionCategoryChange } from '@eam-js/finances/ui';
+} from '@vuestra/finances/data-access';
+import { TransactionCategoryChange } from '@vuestra/finances/ui';
 import { lastValueFrom } from 'rxjs';
 
 /**

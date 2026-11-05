@@ -13,7 +13,7 @@ import {
   KanbanBoardDto,
   UpdateKanbanBoardDto,
   WorkflowStateDto,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 
 export interface KanbanBoardSwimlaneSettings {
   /** ID of an existing swimlane; new swimlanes have none. */

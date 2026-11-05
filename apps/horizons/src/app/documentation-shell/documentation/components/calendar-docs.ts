@@ -1,7 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
-import { Calendar, CalendarDay, isoDate } from '@eam-js/components/calendar';
-import { RadioGroupImports } from '@eam-js/components/radio-group';
-import { Tag, TagVariant } from '@eam-js/components/tag';
+import { Calendar, CalendarDay, isoDate } from '@vuestra/components/calendar';
+import { RadioGroupImports } from '@vuestra/components/radio-group';
+import { Tag, TagVariant } from '@vuestra/components/tag';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface DemoEvent {

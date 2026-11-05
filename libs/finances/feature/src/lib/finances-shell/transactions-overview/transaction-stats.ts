@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
-import { Stat, Stats } from '@eam-js/components/stat';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
-import { TransactionTotalsDto } from '@eam-js/finances/api';
+import { Stat, Stats } from '@vuestra/components/stat';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
+import { TransactionTotalsDto } from '@vuestra/finances/api';
 
 @Component({
   selector: 'transaction-stats',

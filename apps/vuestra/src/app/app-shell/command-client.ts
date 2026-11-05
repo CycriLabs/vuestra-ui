@@ -3,12 +3,12 @@ import {
   CommandClient,
   CommandItem,
   CommandQuery,
-} from '@eam-js/components/command-bar';
+} from '@vuestra/components/command-bar';
 import {
   NavigationFacade,
   NavigationNode,
-} from '@eam-js/components/navigation';
-import { translate } from '@eam-js/core/i18n';
+} from '@vuestra/components/navigation';
+import { translate } from '@vuestra/core/i18n';
 
 export class CustomCommandClient implements CommandClient {
   private readonly navigationFacade = inject(NavigationFacade);

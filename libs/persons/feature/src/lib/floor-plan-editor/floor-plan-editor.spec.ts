@@ -4,21 +4,21 @@ import {
   convertToParamMap,
   provideRouter,
 } from '@angular/router';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import {
   provideFeatureShellSlotsTesting,
   renderFeatureShellSlot,
-} from '@eam-js/components/feature-shell-container/testing';
-import { FloorPlan } from '@eam-js/pro/floor-editor';
-import { ToastService } from '@eam-js/components/toast';
-import { ApiError, QueryClient } from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { writeDeskMarker } from '@eam-js/persons/api';
+} from '@vuestra/components/feature-shell-container/testing';
+import { FloorPlan } from '@vuestra/pro/floor-editor';
+import { ToastService } from '@vuestra/components/toast';
+import { ApiError, QueryClient } from '@vuestra/core/http';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { writeDeskMarker } from '@vuestra/persons/api';
 import {
   FloorPlansApiService,
   OrganizationsApiService,
-} from '@eam-js/persons/data-access';
+} from '@vuestra/persons/data-access';
 import { firstValueFrom, of, throwError } from 'rxjs';
 import en from '../../i18n/en.json';
 import { testFloorPlans } from '../testing/test-floor-plans';

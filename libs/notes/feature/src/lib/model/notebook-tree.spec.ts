@@ -1,4 +1,4 @@
-import { NotebookDto } from '@eam-js/notes/api';
+import { NotebookDto } from '@vuestra/notes/api';
 import { notebookTree, visibleNodes } from './notebook-tree';
 
 function notebook(

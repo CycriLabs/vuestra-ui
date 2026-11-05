@@ -11,22 +11,22 @@ import {
   VpBoardCardDef,
   BoardCell,
   BoardMove,
-} from '@eam-js/pro/board';
-import { CardImports } from '@eam-js/components/card';
-import { Progress } from '@eam-js/components/progress';
-import { Select } from '@eam-js/components/select';
-import { translate, TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/pro/board';
+import { CardImports } from '@vuestra/components/card';
+import { Progress } from '@vuestra/components/progress';
+import { Select } from '@vuestra/components/select';
+import { translate, TranslocoDirective } from '@vuestra/core/i18n';
 import {
   IssueType,
   IssueTypeMapping,
   SprintDto,
   WorkflowDto,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 import {
   formatEstimation,
   IssueCard,
   IssueCardModel,
-} from '@eam-js/projects/ui';
+} from '@vuestra/projects/ui';
 import { isKanbanTransition, kanbanColumns } from './kanban-board-layout';
 import {
   filterIssues,

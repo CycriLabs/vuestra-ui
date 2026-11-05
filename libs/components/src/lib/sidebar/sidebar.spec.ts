@@ -1,7 +1,7 @@
 import { InteractivityChecker } from '@angular/cdk/a11y';
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { WINDOW } from '@eam-js/core/common';
+import { WINDOW } from '@vuestra/core/common';
 import {
   Sidebar,
   SidebarInset,

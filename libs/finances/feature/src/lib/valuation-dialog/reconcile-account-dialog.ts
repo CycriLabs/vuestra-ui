@@ -1,30 +1,30 @@
-import { DatePicker } from '@eam-js/components/date-picker';
+import { DatePicker } from '@vuestra/components/date-picker';
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
-import { createPayload } from '@eam-js/backend/api';
-import { Button } from '@eam-js/components/button';
+import { createPayload } from '@vuestra/backend/api';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
+} from '@vuestra/components/dialog';
 import {
   focusFirstInvalidField,
   FormFieldImports,
-} from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { Textarea } from '@eam-js/components/textarea';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { format } from '@eam-js/core/time';
-import { AccountDto } from '@eam-js/finances/api';
-import { ValuationsApiService } from '@eam-js/finances/data-access';
+} from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { Textarea } from '@vuestra/components/textarea';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { format } from '@vuestra/core/time';
+import { AccountDto } from '@vuestra/finances/api';
+import { ValuationsApiService } from '@vuestra/finances/data-access';
 import { lastValueFrom, switchMap, timer } from 'rxjs';
-import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
+import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
 
 export interface ReconcileAccountDialogData {
   account: AccountDto;

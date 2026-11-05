@@ -7,8 +7,8 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { Icon } from '@eam-js/components/icon';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { Icon } from '@vuestra/components/icon';
 import { CanvasItem } from './canvas-types';
 import { cardBackground, cardBorder } from './canvas-colors';
 

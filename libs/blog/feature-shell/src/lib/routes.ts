@@ -1,4 +1,4 @@
-import { DataRoutes } from '@eam-js/core/common';
+import { DataRoutes } from '@vuestra/core/common';
 
 export const PATH_PARAM_POST_SLUG = 'slug';
 

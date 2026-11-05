@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { form } from '@angular/forms/signals';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { RuleConditionsEditor } from './rule-conditions-editor';
 import { ruleSchema, RuleModel, toRuleModel } from './rule-model';
 import { RuleOptions } from './rule-options';

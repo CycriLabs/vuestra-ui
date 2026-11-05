@@ -5,7 +5,7 @@ import {
   schema,
   validate,
 } from '@angular/forms/signals';
-import { format, parse } from '@eam-js/core/time';
+import { format, parse } from '@vuestra/core/time';
 import {
   RuleActionDto,
   RuleActionType,
@@ -14,7 +14,7 @@ import {
   RuleDto,
   RuleOperator,
   SaveRuleDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 
 /** Condition types of a single condition; COMPOUND conditions are groups. */
 export type LeafConditionType = Exclude<RuleConditionType, 'COMPOUND'>;

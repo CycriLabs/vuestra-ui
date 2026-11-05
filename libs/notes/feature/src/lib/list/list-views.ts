@@ -1,4 +1,4 @@
-import { NotesFilterDto } from '@eam-js/notes/api';
+import { NotesFilterDto } from '@vuestra/notes/api';
 
 export type ListView =
   | 'all'
@@ -17,7 +17,7 @@ export const SORTS: Record<SortKey, NotesFilterDto['$sort']> = {
   created: ['created,desc'],
   name: ['name,asc'],
 };
-const SORT_KEY = 'eam-notes.sort';
+const SORT_KEY = 'vuestra-notes.sort';
 
 export const SORT_OPTIONS: { value: SortKey; key: string }[] = [
   { value: 'updated', key: 'list.sort-updated' },

@@ -1,11 +1,11 @@
 import { Component, computed, signal } from '@angular/core';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SelectButtonImports } from '@eam-js/components/select-button';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SelectButtonImports } from '@vuestra/components/select-button';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
 import {
   ViewContainerComponent,
   ViewState,
-} from '@eam-js/components/view-container';
+} from '@vuestra/components/view-container';
 import { DemoComponents } from '../../../../components/demo-components';
 
 type DemoState = 'loading' | 'loaded' | 'empty' | 'error';

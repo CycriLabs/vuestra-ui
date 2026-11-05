@@ -1,30 +1,30 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox } from '@eam-js/components/notification';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox } from '@vuestra/components/notification';
 import {
   CellDef,
   DataTable,
   TableColumn,
   templateColumn,
   textColumn,
-} from '@eam-js/components/table';
-import { TabNavImports } from '@eam-js/components/tabs';
-import { Tag } from '@eam-js/components/tag';
+} from '@vuestra/components/table';
+import { TabNavImports } from '@vuestra/components/tabs';
+import { Tag } from '@vuestra/components/tag';
 import {
   TranslocoDirective,
   TranslocoPipe,
   TranslocoService,
-} from '@eam-js/core/i18n';
-import { TranslocoLocaleService } from '@eam-js/core/l10n';
+} from '@vuestra/core/i18n';
+import { TranslocoLocaleService } from '@vuestra/core/l10n';
 import {
   DeskBookingDto,
   DeskBookingSlot,
   DeskBookingSlotMapping,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 import { parseISO } from 'date-fns';
 import { DESK_BOOKING_PARAMS } from '../desk-booking/desk-booking-store';
 import { MyDeskBookingsFilterBar } from './my-desk-bookings-filter-bar';

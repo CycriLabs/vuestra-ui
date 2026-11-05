@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
-import { Icon } from '@eam-js/components/icon';
-import { translate } from '@eam-js/core/i18n';
-import { IssueType, IssueTypeMapping } from '@eam-js/projects/api';
+import { Icon } from '@vuestra/components/icon';
+import { translate } from '@vuestra/core/i18n';
+import { IssueType, IssueTypeMapping } from '@vuestra/projects/api';
 
 const TYPE_ICON_MAP: Record<IssueType, string> = {
   EPIC: 'crown',

@@ -31,7 +31,7 @@ class EncoderImpl implements Encoder {
   }
 }
 
-export const ENCODER = new InjectionToken<Encoder>('[@eam-js/core] Encoder', {
+export const ENCODER = new InjectionToken<Encoder>('[@vuestra/core] Encoder', {
   providedIn: 'root',
   factory: () => inject(EncoderImpl),
 });

@@ -7,11 +7,11 @@ import {
   signal,
 } from '@angular/core';
 import { form, FormField, required } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
-import { Input } from '@eam-js/components/input';
-import { NotificationBox } from '@eam-js/components/notification';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { CreateWorkflowDto, WorkflowDto } from '@eam-js/projects/api';
+import { Button } from '@vuestra/components/button';
+import { Input } from '@vuestra/components/input';
+import { NotificationBox } from '@vuestra/components/notification';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { CreateWorkflowDto, WorkflowDto } from '@vuestra/projects/api';
 import {
   initializeModel,
   NgDiagramComponent,

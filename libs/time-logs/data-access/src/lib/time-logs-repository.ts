@@ -1,11 +1,11 @@
 import { inject, Service } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { mutationOptions, QueryClient, queryOptions } from '@eam-js/core/http';
+import { createPayload } from '@vuestra/backend/api';
+import { mutationOptions, QueryClient, queryOptions } from '@vuestra/core/http';
 import {
   CreateTimeLogDto,
   TimeLogEntitySummaryRequestParamsDto,
   TimeLogRequestParamsDto,
-} from '@eam-js/time-logs/api';
+} from '@vuestra/time-logs/api';
 import { lastValueFrom } from 'rxjs';
 import { TIME_LOGS_KEYS, TimeLogsApiService } from './time-logs-api.service';
 import {

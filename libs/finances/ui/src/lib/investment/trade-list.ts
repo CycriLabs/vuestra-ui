@@ -1,14 +1,14 @@
 import { Component, computed, input, output } from '@angular/core';
-import { Tag } from '@eam-js/components/tag';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TradeDto } from '@eam-js/finances/api';
+import { Tag } from '@vuestra/components/tag';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TradeDto } from '@vuestra/finances/api';
 import {
   TranslocoCurrencyPipe,
   TranslocoDatePipe,
   TranslocoDecimalPipe,
-} from '@eam-js/core/l10n';
+} from '@vuestra/core/l10n';
 import { SecurityAvatar } from '../security-avatar';
 
 /** Trades of an investment account, newest first. */

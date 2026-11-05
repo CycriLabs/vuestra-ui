@@ -1,5 +1,5 @@
 import { Component, output } from '@angular/core';
-import { Icon } from '@eam-js/components/icon';
+import { Icon } from '@vuestra/components/icon';
 
 const ICONS = [
   'category',

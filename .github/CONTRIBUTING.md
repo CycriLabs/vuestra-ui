@@ -249,5 +249,5 @@ git commit -s
 
 This adds a `Signed-off-by: Your Name <your.email@example.com>` line to the commit message.
 
-[github]: https://github.com/MarcScheib/eam-js
+[github]: https://github.com/CycriLabs/vuestra-ui
 [stackoverflow]: http://stackoverflow.com/

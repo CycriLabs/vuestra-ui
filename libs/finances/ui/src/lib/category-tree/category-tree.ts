@@ -2,7 +2,7 @@ import {
   CategoryClassification,
   CategoryClassifications,
   CategoryDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 
 export interface CategoryNode {
   category: CategoryDto;

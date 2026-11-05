@@ -1,5 +1,5 @@
 import { computed, inject, Service, signal } from '@angular/core';
-import { Logger } from '@eam-js/core/logging';
+import { Logger } from '@vuestra/core/logging';
 import { OAuthService } from 'angular-oauth2-oidc';
 import { filter } from 'rxjs';
 

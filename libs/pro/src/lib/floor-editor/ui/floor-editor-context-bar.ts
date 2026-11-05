@@ -1,8 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { Tooltip } from '@eam-js/components/tooltip';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { Tooltip } from '@vuestra/components/tooltip';
 import { DEFAULT_CUSTOM_PERCENT } from '../model/floor-plan.types';
 import {
   gridPercentToSnap,

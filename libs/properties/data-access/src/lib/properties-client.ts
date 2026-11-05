@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
-import { RequestBuilder } from '@eam-js/core/http';
-import { PropertiesApi, PropertyDefinition } from '@eam-js/properties/api';
+import { RequestBuilder } from '@vuestra/core/http';
+import { PropertiesApi, PropertyDefinition } from '@vuestra/properties/api';
 import { Observable } from 'rxjs';
 
 export const PROPERTIES_KEYS = {

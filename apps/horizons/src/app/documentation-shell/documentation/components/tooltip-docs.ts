@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { Tooltip } from '@eam-js/components/tooltip';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { Tooltip } from '@vuestra/components/tooltip';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

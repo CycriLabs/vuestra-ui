@@ -7,14 +7,14 @@ import {
   FormRoot,
   required,
 } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   focusFirstInvalidField,
   Hint,
   Label,
   UIFormField,
-} from '@eam-js/components/form-field';
-import { Input } from '@eam-js/components/input';
+} from '@vuestra/components/form-field';
+import { Input } from '@vuestra/components/input';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

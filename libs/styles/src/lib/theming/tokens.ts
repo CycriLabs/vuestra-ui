@@ -112,7 +112,7 @@ export type SemanticTokens = Record<ColorScaleName, ScaleValue> & {
  * augmentation:
  *
  * ```ts
- * declare module '@eam-js/styles' {
+ * declare module '@vuestra/styles' {
  *   interface ComponentTokenMap {
  *     floorPlan: { gridColor: TokenValue };
  *   }

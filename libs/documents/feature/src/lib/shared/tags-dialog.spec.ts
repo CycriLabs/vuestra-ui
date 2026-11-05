@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { DocumentsApiService } from '@eam-js/documents/data-access';
+import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { DocumentsApiService } from '@vuestra/documents/data-access';
 import { of } from 'rxjs';
 import { TagsDialog } from './tags-dialog';
 

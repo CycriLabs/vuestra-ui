@@ -1,25 +1,25 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { EmptyState } from '@eam-js/components/empty-state';
+import { Button } from '@vuestra/components/button';
+import { EmptyState } from '@vuestra/components/empty-state';
 import {
   VpFloorEditor,
   FloorMarker,
   FloorMarkerDefaults,
   VpFloorMarkerProperties,
-} from '@eam-js/pro/floor-editor';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { Tag } from '@eam-js/components/tag';
-import { ApiErrorDetail } from '@eam-js/core/http';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
+} from '@vuestra/pro/floor-editor';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { Tag } from '@vuestra/components/tag';
+import { ApiErrorDetail } from '@vuestra/core/http';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import {
   DeskMarkerData,
   FloorPlanLayoutErrorCode,
   writeDeskMarker,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 import { Observable } from 'rxjs';
 import { DeskMarkerForm } from './desk-marker-form';
 import { FloorPlanEditorStore } from './floor-plan-editor-store';

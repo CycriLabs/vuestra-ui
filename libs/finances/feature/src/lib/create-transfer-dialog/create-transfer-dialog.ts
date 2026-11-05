@@ -1,35 +1,35 @@
-import { DatePicker } from '@eam-js/components/date-picker';
+import { DatePicker } from '@vuestra/components/date-picker';
 import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
-import { createPayload } from '@eam-js/backend/api';
-import { Button } from '@eam-js/components/button';
+import { createPayload } from '@vuestra/backend/api';
+import { Button } from '@vuestra/components/button';
 import {
   CollectionSelectComponent,
   DataLoader,
-} from '@eam-js/components/collection-select';
+} from '@vuestra/components/collection-select';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
+} from '@vuestra/components/dialog';
 import {
   focusFirstInvalidField,
   FormFieldImports,
-} from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { SelectLabelDef, SelectOptionDef } from '@eam-js/components/select';
-import { Textarea } from '@eam-js/components/textarea';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { AccountDto } from '@eam-js/finances/api';
+} from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { SelectLabelDef, SelectOptionDef } from '@vuestra/components/select';
+import { Textarea } from '@vuestra/components/textarea';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { AccountDto } from '@vuestra/finances/api';
 import {
   AccountsApiService,
   TransfersApiService,
-} from '@eam-js/finances/data-access';
-import { AccountOption } from '@eam-js/finances/ui';
+} from '@vuestra/finances/data-access';
+import { AccountOption } from '@vuestra/finances/ui';
 import { lastValueFrom } from 'rxjs';
 import {
   defaultTransferDescription,

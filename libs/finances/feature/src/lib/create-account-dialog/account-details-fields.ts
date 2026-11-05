@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { FieldTree } from '@angular/forms/signals';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { AccountType } from '@eam-js/finances/api';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { AccountType } from '@vuestra/finances/api';
 import { AccountModel } from './account-details-model';
 import { CreditCardFields } from './credit-card-fields';
 import { LoanFields } from './loan-fields';

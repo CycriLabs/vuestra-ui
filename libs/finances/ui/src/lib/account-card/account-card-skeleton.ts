@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { CardImports } from '@eam-js/components/card';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
+import { CardImports } from '@vuestra/components/card';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
 
 @Component({
   selector: 'account-card-skeleton',

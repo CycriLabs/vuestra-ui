@@ -1,12 +1,15 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
-import { DialogImports, DialogRef } from '@eam-js/components/dialog';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { FileUpload } from '@eam-js/components/file-upload';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { provideI18nFeatureScope, TranslocoDirective } from '@eam-js/core/i18n';
+import { Button } from '@vuestra/components/button';
+import { DialogImports, DialogRef } from '@vuestra/components/dialog';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { FileUpload } from '@vuestra/components/file-upload';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import {
+  provideI18nFeatureScope,
+  TranslocoDirective,
+} from '@vuestra/core/i18n';
 
 /** The files selected in {@link UploadAttachmentsDialog}. */
 export interface UploadAttachmentsResult {

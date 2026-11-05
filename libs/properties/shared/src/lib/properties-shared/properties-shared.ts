@@ -10,7 +10,7 @@ import {
   SelectPropertyDefinition,
   TextareaPropertyDefinition,
   TextPropertyDefinition,
-} from '@eam-js/properties/api';
+} from '@vuestra/properties/api';
 
 export function isTextProperty(
   d: PropertyDefinition

@@ -1,12 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
 import {
   Select,
   SelectLabelDef,
   SelectOptionDef,
-} from '@eam-js/components/select';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
+} from '@vuestra/components/select';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import {
   EXPIRY_OPTIONS,
   expiresIn,

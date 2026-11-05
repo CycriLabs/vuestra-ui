@@ -1,10 +1,10 @@
 import { Component, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Input } from '@eam-js/components/input';
-import { Select } from '@eam-js/components/select';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { LoanRateTypeNames, LoanRateTypes } from '@eam-js/finances/api';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Input } from '@vuestra/components/input';
+import { Select } from '@vuestra/components/select';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { LoanRateTypeNames, LoanRateTypes } from '@vuestra/finances/api';
 import { LoanModel } from './account-details-model';
 
 @Component({

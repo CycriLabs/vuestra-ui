@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Dialog } from '@eam-js/components/dialog';
-import { Icon } from '@eam-js/components/icon';
-import { KbdComponent } from '@eam-js/components/kbd';
-import { ListImports } from '@eam-js/components/list';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Dialog } from '@vuestra/components/dialog';
+import { Icon } from '@vuestra/components/icon';
+import { KbdComponent } from '@vuestra/components/kbd';
+import { ListImports } from '@vuestra/components/list';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 
 @Component({
   selector: 'settings-sidebar',

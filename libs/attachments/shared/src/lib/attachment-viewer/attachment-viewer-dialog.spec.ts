@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { of } from 'rxjs';
 import { AttachmentViewer } from './attachment-viewer';
 import {

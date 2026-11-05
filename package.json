@@ -1,6 +1,6 @@
 {
   "sideEffects": false,
-  "name": "eam-js",
+  "name": "vuestra-ui",
   "description": "Administrate and manage your enterprise employees/customers/projects/issues",
   "keywords": [
     "administration",
@@ -21,10 +21,10 @@
   "scripts": {
     "ng": "nx",
     "nx": "nx",
-    "start": "nx serve eam-js",
-    "start:eam-js": "nx serve eam-js",
+    "start": "nx serve vuestra",
+    "start:vuestra": "nx serve vuestra",
     "start:horizons": "nx serve horizons",
-    "build": "nx build eam-js",
+    "build": "nx build vuestra",
     "test": "ng test",
     "lint": "nx workspace-lint && ng lint",
     "e2e": "ng e2e",

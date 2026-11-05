@@ -13,24 +13,24 @@ import {
   FloorPlan,
   normalizePlan,
   plansEqual,
-} from '@eam-js/pro/floor-editor';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { ToastService } from '@eam-js/components/toast';
-import { createPayload } from '@eam-js/backend/api';
+} from '@vuestra/pro/floor-editor';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { ToastService } from '@vuestra/components/toast';
+import { createPayload } from '@vuestra/backend/api';
 import {
   ApiError,
   ApiErrorDetail,
   injectMutation,
   injectQuery,
   QueryClient,
-} from '@eam-js/core/http';
-import { FloorPlanDto, readDeskMarker } from '@eam-js/persons/api';
+} from '@vuestra/core/http';
+import { FloorPlanDto, readDeskMarker } from '@vuestra/persons/api';
 import {
   FLOOR_PLANS_KEYS,
   FloorPlansApiService,
   ORGANIZATIONS_KEYS,
   OrganizationsApiService,
-} from '@eam-js/persons/data-access';
+} from '@vuestra/persons/data-access';
 import { lastValueFrom, Observable, of } from 'rxjs';
 import { floorPlanImageResolver } from '../floor-plans/floor-plan-images';
 import { PATH_PARAM_ORGANIZATION_ID } from '../organization-details/organization-details-store';

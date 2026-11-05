@@ -1,6 +1,6 @@
 import { Component, input, linkedSignal, output, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import { VpEditorView } from './editor-view';
 import { VpTextEditor } from './text-editor';
 

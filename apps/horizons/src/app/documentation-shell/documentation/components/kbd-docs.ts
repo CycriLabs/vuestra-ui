@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { KbdComponent } from '@eam-js/components/kbd';
+import { KbdComponent } from '@vuestra/components/kbd';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

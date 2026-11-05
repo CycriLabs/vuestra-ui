@@ -1,18 +1,18 @@
 import { computed, inject, Injectable, Injector, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { createPayload } from '@eam-js/backend/api';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { TableState } from '@eam-js/components/table';
-import { ToastService } from '@eam-js/components/toast';
+import { createPayload } from '@vuestra/backend/api';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { TableState } from '@vuestra/components/table';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   keepPreviousData,
   QueryClient,
-} from '@eam-js/core/http';
+} from '@vuestra/core/http';
 import {
   AddEmployeeDto,
   CreateOrganizationDto,
@@ -20,14 +20,14 @@ import {
   EmployeesRequestParamDto,
   OrganizationDto,
   UpdateEmploymentDto,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 import {
   EMPLOYEES_KEYS,
   EmployeesApiService,
   ORGANIZATIONS_KEYS,
   OrganizationsApiService,
-} from '@eam-js/persons/data-access';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/persons/data-access';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { debounceTime, lastValueFrom, map, Observable } from 'rxjs';
 import {
   AddEmployeeDialog,

@@ -1,13 +1,13 @@
 import { inject, Service } from '@angular/core';
-import { ProcessRequestDto, ProcessResponseDto } from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+import { ProcessRequestDto, ProcessResponseDto } from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   BudgetDto,
   BudgetsApi,
   BudgetSuggestionsDto,
   UpdateBudgetCategoryDto,
   UpdateBudgetDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import { map, Observable } from 'rxjs';
 
 export const BUDGETS_KEYS = {

@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
-import { TransactionDto } from '@eam-js/finances/api';
-import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
+import { TransactionDto } from '@vuestra/finances/api';
+import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
 import { NumberFormatOptions } from '@jsverse/transloco-locale';
 
 @Component({

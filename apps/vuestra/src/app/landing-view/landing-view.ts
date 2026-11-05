@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Icon } from '@eam-js/components/icon';
-import { AuthService } from '@eam-js/core/auth';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Icon } from '@vuestra/components/icon';
+import { AuthService } from '@vuestra/core/auth';
 
 interface PlatformModule {
   icon: string;
@@ -54,9 +54,7 @@ const MODULES: PlatformModule[] = [
   template: `
     <div class="m-auto flex max-w-6xl flex-col gap-12 p-6">
       <header class="flex flex-col items-center gap-4 py-12 text-center">
-        <h1 class="text-primary text-4xl font-bold">
-          Enterprise Administration & Management
-        </h1>
+        <h1 class="text-primary text-4xl font-bold">Vuestra</h1>
         <p class="text-muted-foreground max-w-2xl text-lg">
           One platform to run your organization: people, finances, documents,
           notes, projects and customers in a single place.

@@ -1,10 +1,10 @@
 import { Component, computed, input, output } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Icon } from '@eam-js/components/icon';
-import { Progress } from '@eam-js/components/progress';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TimeLogSummaryDto } from '@eam-js/time-logs/api';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Icon } from '@vuestra/components/icon';
+import { Progress } from '@vuestra/components/progress';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TimeLogSummaryDto } from '@vuestra/time-logs/api';
 
 @Component({
   selector: 'issue-time-logs',

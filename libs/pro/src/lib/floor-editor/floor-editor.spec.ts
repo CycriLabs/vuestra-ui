@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { FileUpload } from '@eam-js/components/file-upload';
+import { FileUpload } from '@vuestra/components/file-upload';
 import { VpFloorEditor } from './floor-editor';
 import { FloorPlan } from './model/floor-plan.types';
 import { emptyPlan } from './model/floor-plan.utils';

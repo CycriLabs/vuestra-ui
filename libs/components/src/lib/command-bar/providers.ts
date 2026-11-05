@@ -7,5 +7,5 @@ export interface CommandClient {
 }
 
 export const COMMAND_CLIENT = new InjectionToken<CommandClient>(
-  '[@eam-js/components/command-bar] Command Client'
+  '[@vuestra/components/command-bar] Command Client'
 );

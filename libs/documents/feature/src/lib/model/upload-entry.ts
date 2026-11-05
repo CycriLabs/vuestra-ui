@@ -1,4 +1,4 @@
-import { DocumentDto } from '@eam-js/documents/api';
+import { DocumentDto } from '@vuestra/documents/api';
 
 export type UploadState = 'queued' | 'uploading' | 'done' | 'failed';
 

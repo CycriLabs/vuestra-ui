@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { WorkflowStateCategory } from '@eam-js/projects/api';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { WorkflowStateCategory } from '@vuestra/projects/api';
 import { WorkflowStateCategoryTag } from './workflow-state-category-tag';
 
 @Component({

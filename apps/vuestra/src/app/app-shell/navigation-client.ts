@@ -2,7 +2,7 @@ import { inject, Injector, runInInjectionContext } from '@angular/core';
 import {
   NavigationClient,
   NavigationData,
-} from '@eam-js/components/navigation';
+} from '@vuestra/components/navigation';
 import { from, Observable, switchMap } from 'rxjs';
 
 export class CustomNavigationClient implements NavigationClient {

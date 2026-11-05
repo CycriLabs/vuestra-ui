@@ -18,7 +18,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { WINDOW } from '@eam-js/core/common';
+import { WINDOW } from '@vuestra/core/common';
 
 export type SidebarSide = 'left' | 'right';
 

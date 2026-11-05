@@ -1,25 +1,25 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Dialog } from '@eam-js/components/dialog';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { PageEvent } from '@eam-js/components/paginator';
-import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
-import { SidePanel, SidePanelHeadless } from '@eam-js/components/side-panel';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TransactionDto } from '@eam-js/finances/api';
-import { AccountBalancesApiService } from '@eam-js/finances/data-access';
+import { ChartComponent, ChartConfig, ChartData } from '@vuestra/charts';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Dialog } from '@vuestra/components/dialog';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { PageEvent } from '@vuestra/components/paginator';
+import { ResizeObserverDirective } from '@vuestra/components/resize-observer';
+import { SidePanel, SidePanelHeadless } from '@vuestra/components/side-panel';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TransactionDto } from '@vuestra/finances/api';
+import { AccountBalancesApiService } from '@vuestra/finances/data-access';
 import {
   AccountCardMini,
   AccountCardMiniSkeleton,
   DateRange,
   DateRangeFilterComponent,
   TransactionList,
-} from '@eam-js/finances/ui';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/finances/ui';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
 import {
   CreateReceiptTransactionDialog,

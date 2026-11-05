@@ -1,21 +1,21 @@
 import { Component, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoDatePipe } from '@eam-js/core/l10n';
-import { SecurityDto } from '@eam-js/finances/api';
+} from '@vuestra/components/dialog';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDatePipe } from '@vuestra/core/l10n';
+import { SecurityDto } from '@vuestra/finances/api';
 import {
   SECURITIES_KEYS,
   SecuritiesApiService,
-} from '@eam-js/finances/data-access';
-import { SecurityKeyFigure, SecurityKeyFigures } from '@eam-js/finances/ui';
+} from '@vuestra/finances/data-access';
+import { SecurityKeyFigure, SecurityKeyFigures } from '@vuestra/finances/ui';
 import { lastValueFrom } from 'rxjs';
 
 export interface SecurityFundamentalsDialogData {

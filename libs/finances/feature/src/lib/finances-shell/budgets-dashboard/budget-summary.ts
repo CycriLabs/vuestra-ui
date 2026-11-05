@@ -4,13 +4,13 @@ import {
   ChartComponent,
   ChartConfig,
   ChartData,
-} from '@eam-js/charts';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { Progress } from '@eam-js/components/progress';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { BudgetDto } from '@eam-js/finances/api';
-import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
+} from '@vuestra/charts';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { Progress } from '@vuestra/components/progress';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { BudgetDto } from '@vuestra/finances/api';
+import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
 
 /** Size of the donut in pixels. */
 const DONUT_SIZE = 192;

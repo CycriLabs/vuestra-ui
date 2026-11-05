@@ -1,10 +1,10 @@
 import { Component, computed, input } from '@angular/core';
-import { Tag, TagVariant } from '@eam-js/components/tag';
-import { translate } from '@eam-js/core/i18n';
+import { Tag, TagVariant } from '@vuestra/components/tag';
+import { translate } from '@vuestra/core/i18n';
 import {
   WorkflowStateCategory,
   WorkflowStateCategoryMapping,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 
 const TAG_VARIANT_MAP: Record<WorkflowStateCategory, TagVariant> = {
   TODO: 'default',

@@ -1,13 +1,13 @@
 import { Component, inject } from '@angular/core';
-import { CommentItemList, CreateComment } from '@eam-js/comments/shared';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { TabImports } from '@eam-js/components/tabs';
-import { ViewContainerComponent } from '@eam-js/components/view-container';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { PersonAvatarLazy } from '@eam-js/persons/shared';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+import { CommentItemList, CreateComment } from '@vuestra/comments/shared';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { TabImports } from '@vuestra/components/tabs';
+import { ViewContainerComponent } from '@vuestra/components/view-container';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { PersonAvatarLazy } from '@vuestra/persons/shared';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { ViewIssueStore } from '../view-issue-store';
 
 @Component({

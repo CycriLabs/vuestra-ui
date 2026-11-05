@@ -1,11 +1,14 @@
 import { Component, computed, effect, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { VpPdfEditor } from '@eam-js/pro/pdf-editor';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { provideI18nFeatureScope, TranslocoDirective } from '@eam-js/core/i18n';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { VpPdfEditor } from '@vuestra/pro/pdf-editor';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
+import {
+  provideI18nFeatureScope,
+  TranslocoDirective,
+} from '@vuestra/core/i18n';
 import { map, Observable } from 'rxjs';
 import { toApiError } from '../api-error';
 import { fileIcon } from '../attachment-file';

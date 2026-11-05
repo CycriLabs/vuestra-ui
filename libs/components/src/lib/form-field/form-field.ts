@@ -8,7 +8,7 @@ import {
   contentChildren,
   input,
 } from '@angular/core';
-import { TranslocoPipe } from '@eam-js/core/i18n';
+import { TranslocoPipe } from '@vuestra/core/i18n';
 import { cva } from '../core';
 import { VxError } from './error';
 import { errorTranslation } from './error-message';

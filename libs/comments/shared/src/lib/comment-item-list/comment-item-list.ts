@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { CommentDto } from '@eam-js/comments/api';
+import { CommentDto } from '@vuestra/comments/api';
 import { CommentItem } from '../comment-item/comment-item';
 
 @Component({

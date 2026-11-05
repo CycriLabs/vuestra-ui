@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Label } from '@eam-js/components/form-field';
+import { Button } from '@vuestra/components/button';
+import { Label } from '@vuestra/components/form-field';
 import {
   Select,
   SelectLabelDef,
   SelectOptionDef,
   SelectScrollToEndEvent,
-} from '@eam-js/components/select';
+} from '@vuestra/components/select';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface Framework {

@@ -5,9 +5,9 @@ import {
   CollectionRequestDto,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
-import { CreatePersonDto, PersonDto, PersonsApi } from '@eam-js/persons/api';
+} from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
+import { CreatePersonDto, PersonDto, PersonsApi } from '@vuestra/persons/api';
 import { Observable } from 'rxjs';
 
 export const PERSONS_KEYS = {

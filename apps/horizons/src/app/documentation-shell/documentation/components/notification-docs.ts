@@ -1,10 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   NotificationBox,
   NotificationType,
-} from '@eam-js/components/notification';
+} from '@vuestra/components/notification';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface NotificationOptions {

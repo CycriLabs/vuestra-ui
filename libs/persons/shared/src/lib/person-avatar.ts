@@ -1,6 +1,6 @@
 import { booleanAttribute, Component, input } from '@angular/core';
-import { Avatar } from '@eam-js/components/avatar';
-import { PersonDto } from '@eam-js/persons/api';
+import { Avatar } from '@vuestra/components/avatar';
+import { PersonDto } from '@vuestra/persons/api';
 
 export type PersonAvatarModel = Pick<
   PersonDto,

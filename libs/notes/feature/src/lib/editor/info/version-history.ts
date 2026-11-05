@@ -1,14 +1,14 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { Icon } from '@eam-js/components/icon';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { injectMutation, injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NoteDto, NoteVersionSummaryDto } from '@eam-js/notes/api';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
-import { truthy } from '@eam-js/utilities/rxjs';
+import { Button } from '@vuestra/components/button';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { Icon } from '@vuestra/components/icon';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { injectMutation, injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { NoteDto, NoteVersionSummaryDto } from '@vuestra/notes/api';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { bodyOf, htmlToText, plainText } from '../../model/note-body';
 import { NoteEditorStore } from '../note-editor-store';
 

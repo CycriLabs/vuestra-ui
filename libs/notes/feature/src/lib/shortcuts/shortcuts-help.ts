@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
-import { DialogImports } from '@eam-js/components/dialog';
-import { KbdComponent } from '@eam-js/components/kbd';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { DialogImports } from '@vuestra/components/dialog';
+import { KbdComponent } from '@vuestra/components/kbd';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 
 interface Shortcut {
   keys: string[];

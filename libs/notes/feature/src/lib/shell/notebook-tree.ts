@@ -1,11 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { Tooltip } from '@eam-js/components/tooltip';
-import { injectMutation, injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { Tooltip } from '@vuestra/components/tooltip';
+import { injectMutation, injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
 import { NOTE_DRAG_TYPE } from '../model/drag';
 import {
   NOTEBOOK_COLORS,
@@ -17,7 +17,7 @@ import { NAV_STYLES } from './nav-styles';
 import { NotebookMenu } from './notebook-menu';
 import { NotebookNameInput } from './notebook-name-input';
 
-const EXPANDED_KEY = 'eam-notes.expanded-notebooks';
+const EXPANDED_KEY = 'vuestra-notes.expanded-notebooks';
 
 @Component({
   selector: 'notebook-tree',

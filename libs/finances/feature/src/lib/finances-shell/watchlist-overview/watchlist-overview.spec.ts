@@ -1,24 +1,24 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
 import {
   provideFeatureShellSlotsTesting,
   renderFeatureShellSlot,
-} from '@eam-js/components/feature-shell-container/testing';
-import { ToastService } from '@eam-js/components/toast';
-import { ApiError, QueryClient } from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
+} from '@vuestra/components/feature-shell-container/testing';
+import { ToastService } from '@vuestra/components/toast';
+import { ApiError, QueryClient } from '@vuestra/core/http';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
 import {
   SecurityPriceSyncDto,
   WatchlistDto,
   WatchlistEntryDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import {
   SecuritiesApiService,
   WatchlistApiService,
-} from '@eam-js/finances/data-access';
+} from '@vuestra/finances/data-access';
 import { Observable, of, Subject, throwError } from 'rxjs';
 import en from '../../../i18n/en.json';
 import { AddToWatchlistDialog } from '../../add-to-watchlist-dialog';

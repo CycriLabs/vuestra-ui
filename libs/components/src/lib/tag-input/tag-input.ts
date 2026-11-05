@@ -11,7 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { TranslocoPipe } from '@eam-js/core/i18n';
+import { TranslocoPipe } from '@vuestra/core/i18n';
 import { cva } from '../core';
 import { FormFieldControl } from '../form-field/form-field-control';
 import { Tag } from '../tag';

@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { HttpConfiguration, MODULE_CONFIGS } from '@eam-js/core/http';
+import { HttpConfiguration, MODULE_CONFIGS } from '@vuestra/core/http';
 import { SecurityAvatar } from './security-avatar';
 
 @Component({

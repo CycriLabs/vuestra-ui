@@ -1,24 +1,24 @@
 import { Component, computed, inject, Injector, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { NotificationBox } from '@eam-js/components/notification';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { NotificationBox } from '@vuestra/components/notification';
 import {
   CellDef,
   DataTable,
   TableColumn,
   templateColumn,
   textColumn,
-} from '@eam-js/components/table';
-import { Tag } from '@eam-js/components/tag';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { TranslocoLocaleService } from '@eam-js/core/l10n';
-import { ExchangeRateDto, ExchangeRateSyncDto } from '@eam-js/finances/api';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/components/table';
+import { Tag } from '@vuestra/components/tag';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { TranslocoLocaleService } from '@vuestra/core/l10n';
+import { ExchangeRateDto, ExchangeRateSyncDto } from '@vuestra/finances/api';
+import { truthy } from '@vuestra/utilities/rxjs';
 import {
   ExchangeRateDialog,
   ExchangeRateDialogData,

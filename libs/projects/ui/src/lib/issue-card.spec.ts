@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { formatEstimation, IssueCard, IssueCardModel } from './issue-card';
 
 const ISSUE: IssueCardModel = {
@@ -17,9 +17,7 @@ const ISSUE: IssueCardModel = {
 @Component({
   selector: 'test-host',
   imports: [IssueCard],
-  template: `
-    <issue-card [issue]="issue()" />
-  `,
+  template: ` <issue-card [issue]="issue()" /> `,
 })
 class TestHost {
   readonly issue = signal<IssueCardModel>(ISSUE);

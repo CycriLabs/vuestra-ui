@@ -1,7 +1,7 @@
 import { Location } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 
 @Component({
   selector: 'not-found',

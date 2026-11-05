@@ -4,8 +4,8 @@ import {
   CollectionDto,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   CreateDocumentDto,
   CreateDocumentFolderDto,
@@ -18,7 +18,7 @@ import {
   DocumentVersionDto,
   UpdateDocumentDto,
   UpdateDocumentFolderDto,
-} from '@eam-js/documents/api';
+} from '@vuestra/documents/api';
 import { filter, map, Observable } from 'rxjs';
 
 export const DOCUMENTS_KEYS = {

@@ -1,17 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { ToastService } from '@eam-js/components/toast';
-import { QueryClient } from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { OrganizationDto } from '@eam-js/persons/api';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { ToastService } from '@vuestra/components/toast';
+import { QueryClient } from '@vuestra/core/http';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { OrganizationDto } from '@vuestra/persons/api';
 import {
   DeskBookingsApiService,
   OrganizationsApiService,
-} from '@eam-js/persons/data-access';
+} from '@vuestra/persons/data-access';
 import { of } from 'rxjs';
 import en from '../../i18n/en.json';
 import { FakeDeskBookings } from '../testing/fake-desk-bookings';

@@ -1,9 +1,9 @@
 import { Component, computed, input, signal } from '@angular/core';
-import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
-import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
-import { translateSignal, TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
-import { NetWorthDto } from '@eam-js/finances/api';
+import { ChartComponent, ChartConfig, ChartData } from '@vuestra/charts';
+import { ResizeObserverDirective } from '@vuestra/components/resize-observer';
+import { translateSignal, TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
+import { NetWorthDto } from '@vuestra/finances/api';
 
 const SERIES = [
   { key: 'netWorth', color: '#2196F3' },

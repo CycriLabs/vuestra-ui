@@ -1,5 +1,5 @@
-import { InstrumentDto, SecurityDto } from '@eam-js/finances/api';
-import { DEFAULT_CURRENCY } from '@eam-js/finances/ui';
+import { InstrumentDto, SecurityDto } from '@vuestra/finances/api';
+import { DEFAULT_CURRENCY } from '@vuestra/finances/ui';
 
 /** Format of the day of a price, e.g. '2026-10-05'. */
 export const PRICE_DATE_FORMAT = 'yyyy-MM-dd';

@@ -1,7 +1,7 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { SprintCompletionDto, SprintDto } from '@eam-js/projects/api';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { SprintCompletionDto, SprintDto } from '@vuestra/projects/api';
 import { firstValueFrom } from 'rxjs';
 import {
   PROJECT_SPRINTS_KEYS,

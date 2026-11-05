@@ -1,4 +1,4 @@
-import { TagInput } from '@eam-js/components/tag-input';
+import { TagInput } from '@vuestra/components/tag-input';
 import {
   Component,
   computed,
@@ -14,26 +14,26 @@ import {
   FormRoot,
   required,
 } from '@angular/forms/signals';
-import { AttachmentStatus } from '@eam-js/attachments/api';
-import { Button } from '@eam-js/components/button';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { Select } from '@eam-js/components/select';
-import { Tag } from '@eam-js/components/tag';
-import { Textarea } from '@eam-js/components/textarea';
-import { injectQuery } from '@eam-js/core/http';
+import { AttachmentStatus } from '@vuestra/attachments/api';
+import { Button } from '@vuestra/components/button';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { Select } from '@vuestra/components/select';
+import { Tag } from '@vuestra/components/tag';
+import { Textarea } from '@vuestra/components/textarea';
+import { injectQuery } from '@vuestra/core/http';
 import {
   translateObjectSignal,
   translateSignal,
   TranslocoDirective,
-} from '@eam-js/core/i18n';
+} from '@vuestra/core/i18n';
 import {
   DOCUMENT_TYPES,
   DocumentDto,
   DocumentType,
-} from '@eam-js/documents/api';
-import { DocumentsRepository } from '@eam-js/documents/data-access';
+} from '@vuestra/documents/api';
+import { DocumentsRepository } from '@vuestra/documents/data-access';
 import {
   documentChanges,
   documentFormValue,

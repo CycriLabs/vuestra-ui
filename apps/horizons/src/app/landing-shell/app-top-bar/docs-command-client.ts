@@ -4,8 +4,8 @@ import {
   CommandClient,
   CommandItem,
   CommandQuery,
-} from '@eam-js/components/command-bar';
-import { AppearanceService } from '@eam-js/styles';
+} from '@vuestra/components/command-bar';
+import { AppearanceService } from '@vuestra/styles';
 import {
   chartRoutes,
   componentGroups,

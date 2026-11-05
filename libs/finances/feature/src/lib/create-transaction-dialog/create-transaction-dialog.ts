@@ -1,31 +1,31 @@
-import { DatePicker } from '@eam-js/components/date-picker';
+import { DatePicker } from '@vuestra/components/date-picker';
 import { Component, inject, signal } from '@angular/core';
 import { form, FormField, min, required, submit } from '@angular/forms/signals';
-import { createPayload } from '@eam-js/backend/api';
-import { Button } from '@eam-js/components/button';
-import { Checkbox } from '@eam-js/components/checkbox';
+import { createPayload } from '@vuestra/backend/api';
+import { Button } from '@vuestra/components/button';
+import { Checkbox } from '@vuestra/components/checkbox';
 import {
   CollectionSelectComponent,
   DataLoader,
-} from '@eam-js/components/collection-select';
+} from '@vuestra/components/collection-select';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
+} from '@vuestra/components/dialog';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { NotificationBox } from '@vuestra/components/notification';
 import {
   Select,
   SelectLabelDef,
   SelectOptionDef,
-} from '@eam-js/components/select';
-import { SelectButtonImports } from '@eam-js/components/select-button';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/components/select';
+import { SelectButtonImports } from '@vuestra/components/select-button';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import {
   AccountDto,
   CategoryDto,
@@ -33,14 +33,14 @@ import {
   type TransactionKind,
   TransactionKinds,
   type TransactionStatus,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import {
   AccountsApiService,
   AccountTransactionsApiService,
   CategoriesApiService,
-} from '@eam-js/finances/data-access';
-import { AccountOption, TransactionCategory } from '@eam-js/finances/ui';
-import { indicate } from '@eam-js/utilities/rxjs';
+} from '@vuestra/finances/data-access';
+import { AccountOption, TransactionCategory } from '@vuestra/finances/ui';
+import { indicate } from '@vuestra/utilities/rxjs';
 import { injectTranslatedOptions } from '../utils';
 
 /** Whether money leaves (expense) or enters (income) the account. */

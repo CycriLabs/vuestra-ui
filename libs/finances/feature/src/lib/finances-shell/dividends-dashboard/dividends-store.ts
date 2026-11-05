@@ -6,27 +6,27 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { ToastService } from '@eam-js/components/toast';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
-} from '@eam-js/core/http';
-import { TranslocoService } from '@eam-js/core/i18n';
+} from '@vuestra/core/http';
+import { TranslocoService } from '@vuestra/core/i18n';
 import {
   DividendAmountMode,
   DividendReportDto,
   DividendReportParams,
   DividendSyncDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import {
   DIVIDENDS_KEYS,
   DividendsApiService,
   REPORTS_KEYS,
   ReportsApiService,
-} from '@eam-js/finances/data-access';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+} from '@vuestra/finances/data-access';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 
 const I18N = 'finances.sec-dividends';

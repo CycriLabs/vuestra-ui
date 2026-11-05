@@ -3,14 +3,14 @@ import {
   CollectionDto,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   CreateTimeLogDto,
   TimeLogDto,
   TimeLogRequestParamsDto,
   TimeLogsApi,
-} from '@eam-js/time-logs/api';
+} from '@vuestra/time-logs/api';
 import { Observable } from 'rxjs';
 
 export const TIME_LOGS_KEYS = {

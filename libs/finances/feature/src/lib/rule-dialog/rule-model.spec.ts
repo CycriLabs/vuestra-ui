@@ -1,7 +1,7 @@
 import { Injector, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { form } from '@angular/forms/signals';
-import { RuleConditionDto, RuleDto } from '@eam-js/finances/api';
+import { RuleConditionDto, RuleDto } from '@vuestra/finances/api';
 import {
   ConditionModel,
   isEditable,

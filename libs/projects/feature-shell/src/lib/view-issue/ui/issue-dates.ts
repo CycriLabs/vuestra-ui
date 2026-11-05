@@ -2,14 +2,14 @@ import { Component, computed, input, output } from '@angular/core';
 import {
   AttributeComponent,
   AttributeListComponent,
-} from '@eam-js/components/attribute-list';
-import { CardImports } from '@eam-js/components/card';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { InteractiveDatepicker } from '@eam-js/components/interactive-datepicker';
-import { InteractiveInput } from '@eam-js/components/interactive-input';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { IssueDto, MilestoneDto } from '@eam-js/projects/api';
-import { MilestonePicker } from '@eam-js/projects/shared';
+} from '@vuestra/components/attribute-list';
+import { CardImports } from '@vuestra/components/card';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { InteractiveDatepicker } from '@vuestra/components/interactive-datepicker';
+import { InteractiveInput } from '@vuestra/components/interactive-input';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { IssueDto, MilestoneDto } from '@vuestra/projects/api';
+import { MilestonePicker } from '@vuestra/projects/shared';
 
 @Component({
   selector: 'issue-dates',

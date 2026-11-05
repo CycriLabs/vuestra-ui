@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { Avatar } from '@eam-js/components/avatar';
-import { HttpConfiguration } from '@eam-js/core/http';
-import { SecuritiesApi } from '@eam-js/finances/api';
+import { Avatar } from '@vuestra/components/avatar';
+import { HttpConfiguration } from '@vuestra/core/http';
+import { SecuritiesApi } from '@vuestra/finances/api';
 
 /**
  * Shows the logo of a security from the public icon endpoint of the backend,

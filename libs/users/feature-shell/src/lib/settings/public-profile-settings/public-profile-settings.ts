@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { Divider } from '@eam-js/components/divider';
-import { ToastService } from '@eam-js/components/toast';
-import { AuthService } from '@eam-js/core/auth';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { UserDto } from '@eam-js/users/api';
-import { UsersApiService } from '@eam-js/users/data-access';
+import { Divider } from '@vuestra/components/divider';
+import { ToastService } from '@vuestra/components/toast';
+import { AuthService } from '@vuestra/core/auth';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { UserDto } from '@vuestra/users/api';
+import { UsersApiService } from '@vuestra/users/data-access';
 import { AvatarUpload } from './ui/avatar-upload';
 import { PublicProfileForm } from './ui/public-profile-form';
 

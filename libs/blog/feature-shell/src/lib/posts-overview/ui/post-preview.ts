@@ -1,11 +1,11 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PostDto } from '@eam-js/blog/api';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { TruncatePipe } from '@eam-js/components/truncate';
-import { PersonAvatarLazy } from '@eam-js/persons/shared';
-import { TranslocoDatePipe } from '@eam-js/core/l10n';
+import { PostDto } from '@vuestra/blog/api';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { TruncatePipe } from '@vuestra/components/truncate';
+import { PersonAvatarLazy } from '@vuestra/persons/shared';
+import { TranslocoDatePipe } from '@vuestra/core/l10n';
 
 @Component({
   selector: 'post-preview',

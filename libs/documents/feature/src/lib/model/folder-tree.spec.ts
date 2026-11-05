@@ -1,4 +1,4 @@
-import { DocumentFolderDto } from '@eam-js/documents/api';
+import { DocumentFolderDto } from '@vuestra/documents/api';
 import {
   folderOptions,
   folderPath,

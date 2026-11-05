@@ -1,14 +1,14 @@
 import { Component, computed, input, output } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Icon } from '@eam-js/components/icon';
-import { Tag } from '@eam-js/components/tag';
-import { TranslocoDirective, TranslocoPipe } from '@eam-js/core/i18n';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Icon } from '@vuestra/components/icon';
+import { Tag } from '@vuestra/components/tag';
+import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
 import {
   DeskAvailabilityDto,
   DeskBookingSlot,
   DeskBookingSlotMapping,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 import { freeSlots, personName, sortedBookings } from './desk-booking-model';
 
 /**

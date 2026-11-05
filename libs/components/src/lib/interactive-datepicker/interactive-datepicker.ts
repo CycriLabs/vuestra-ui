@@ -14,7 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { DateFormatOptions } from '@eam-js/core/l10n';
+import { DateFormatOptions } from '@vuestra/core/l10n';
 import { cva } from '../core';
 import { DatePickerCalendar } from '../date-picker/date-picker-calendar';
 import {

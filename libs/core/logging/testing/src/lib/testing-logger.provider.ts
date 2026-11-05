@@ -6,7 +6,7 @@ import {
   LoggingConfiguration,
   LoggingLevel,
   MemoryLogTarget,
-} from '@eam-js/core/logging';
+} from '@vuestra/core/logging';
 
 /**
  * Provides a mock logger for testing purposes.

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { SecurityFundamentalsDto } from '@eam-js/finances/api';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { SecurityFundamentalsDto } from '@vuestra/finances/api';
 import {
   SecurityKeyFigure,
   SecurityKeyFigures,

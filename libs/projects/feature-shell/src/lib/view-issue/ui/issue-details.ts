@@ -2,9 +2,9 @@ import { Component, computed, input, output } from '@angular/core';
 import {
   AttributeComponent,
   AttributeListComponent,
-} from '@eam-js/components/attribute-list';
-import { CardImports } from '@eam-js/components/card';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/components/attribute-list';
+import { CardImports } from '@vuestra/components/card';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import {
   IssueDto,
   IssuePriority,
@@ -12,12 +12,12 @@ import {
   IssueTypeMapping,
   UpdateIssueDto,
   WorkflowDto,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 import {
   IssuePriorityPicker,
   IssueStatePicker,
   IssueTypePicker,
-} from '@eam-js/projects/shared';
+} from '@vuestra/projects/shared';
 
 @Component({
   selector: 'issue-details',

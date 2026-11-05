@@ -7,24 +7,24 @@ import {
   provideZonelessChangeDetection,
 } from '@angular/core';
 import { provideRouter, TitleStrategy } from '@angular/router';
-import { processErrorMapper, queryErrorMapper } from '@eam-js/backend/api';
-import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@eam-js/components/dialog';
-import { provideToast, ToastService } from '@eam-js/components/toast';
-import { provideAuth } from '@eam-js/core/auth';
-import { AppTitleStrategy, provideCore } from '@eam-js/core/common';
+import { processErrorMapper, queryErrorMapper } from '@vuestra/backend/api';
+import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@vuestra/components/dialog';
+import { provideToast, ToastService } from '@vuestra/components/toast';
+import { provideAuth } from '@vuestra/core/auth';
+import { AppTitleStrategy, provideCore } from '@vuestra/core/common';
 import {
   EnvironmentConfig,
   provideEnvironmentConfig,
-} from '@eam-js/core/environment-config';
+} from '@vuestra/core/environment-config';
 import {
   provideHttp,
   provideHttpErrorMappers,
   provideMutationNotifier,
-} from '@eam-js/core/http';
-import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { LoggingLevel, provideLogging } from '@eam-js/core/logging';
-import { BUILT_IN_THEMES, provideTheme } from '@eam-js/styles';
+} from '@vuestra/core/http';
+import { I18nLoader, provideI18n } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { LoggingLevel, provideLogging } from '@vuestra/core/logging';
+import { BUILT_IN_THEMES, provideTheme } from '@vuestra/styles';
 import { appRoutes } from './app.routes';
 
 export function provideApp(config: EnvironmentConfig): EnvironmentProviders {

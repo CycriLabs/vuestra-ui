@@ -1,4 +1,4 @@
-import { EarningsEventDto } from '@eam-js/finances/api';
+import { EarningsEventDto } from '@vuestra/finances/api';
 
 /** An earnings event with its amounts formatted; `null` if unavailable. */
 export interface EarningsEventView {

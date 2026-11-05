@@ -7,39 +7,39 @@ import {
   FormRoot,
   required,
 } from '@angular/forms/signals';
-import { createPayload } from '@eam-js/backend/api';
-import { Button } from '@eam-js/components/button';
+import { createPayload } from '@vuestra/backend/api';
+import { Button } from '@vuestra/components/button';
 import {
   CollectionSelectComponent,
   DataLoader,
-} from '@eam-js/components/collection-select';
+} from '@vuestra/components/collection-select';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
+} from '@vuestra/components/dialog';
 import {
   focusFirstInvalidField,
   FormFieldImports,
-} from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import {
   AccountDto,
   type AccountType,
   CreateAccountDto,
   InstitutionDto,
   UpdateAccountDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import {
   AccountsApiService,
   InstitutionsApiService,
-} from '@eam-js/finances/data-access';
-import { AccountTypePicker, CurrencySelect } from '@eam-js/finances/ui';
+} from '@vuestra/finances/data-access';
+import { AccountTypePicker, CurrencySelect } from '@vuestra/finances/ui';
 import { lastValueFrom, Observable } from 'rxjs';
 import {
   accountDetailsSchema,

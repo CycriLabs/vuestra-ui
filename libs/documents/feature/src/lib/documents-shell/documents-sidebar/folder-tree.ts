@@ -1,11 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { Tooltip } from '@eam-js/components/tooltip';
-import { injectMutation, injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { DocumentsRepository } from '@eam-js/documents/data-access';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { Tooltip } from '@vuestra/components/tooltip';
+import { injectMutation, injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { DocumentsRepository } from '@vuestra/documents/data-access';
 import { DOCUMENTS_MANAGER, folderParams } from '../../model/documents-links';
 import { documentsParams, UNFILED } from '../../model/documents-params';
 import { DOCUMENTS_DRAG_TYPE, readDraggedDocuments } from '../../model/drag';
@@ -15,7 +15,7 @@ import { FolderMenu } from './folder-menu';
 import { FolderNameInput } from './folder-name-input';
 import { NAV_STYLES } from './nav-styles';
 
-const EXPANDED_KEY = 'eam-documents.expanded-folders';
+const EXPANDED_KEY = 'vuestra-documents.expanded-folders';
 
 /**
  * The folders as a tree. Folders are created, renamed, moved and deleted

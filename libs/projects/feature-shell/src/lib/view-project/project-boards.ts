@@ -4,14 +4,14 @@ import {
   VpBoardCardDef,
   BoardCell,
   BoardMove,
-} from '@eam-js/pro/board';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
-import { Select } from '@eam-js/components/select';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { translateSignal, TranslocoDirective } from '@eam-js/core/i18n';
-import { IssueCard, IssueCardModel } from '@eam-js/projects/ui';
+} from '@vuestra/pro/board';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
+import { Select } from '@vuestra/components/select';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { translateSignal, TranslocoDirective } from '@vuestra/core/i18n';
+import { IssueCard, IssueCardModel } from '@vuestra/projects/ui';
 import {
   isKanbanTransition,
   kanbanColumns,

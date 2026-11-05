@@ -1,8 +1,8 @@
 import { Component, computed, input } from '@angular/core';
-import { Progress } from '@eam-js/components/progress';
-import { translateObjectSignal, TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
-import { BudgetDto } from '@eam-js/finances/api';
+import { Progress } from '@vuestra/components/progress';
+import { translateObjectSignal, TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
+import { BudgetDto } from '@vuestra/finances/api';
 
 const TOP_CATEGORIES = 4;
 

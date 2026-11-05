@@ -1,17 +1,17 @@
 import { Component, computed, input, output } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Icon } from '@eam-js/components/icon';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { Tag, TagVariant } from '@eam-js/components/tag';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoDatePipe } from '@eam-js/core/l10n';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Icon } from '@vuestra/components/icon';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { Tag, TagVariant } from '@vuestra/components/tag';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDatePipe } from '@vuestra/core/l10n';
 import {
   ExchangeRateSyncDto,
   ExchangeRateSyncStatus,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import { parseRateDate, syncScope } from '../../exchange-rate-dialog';
 
 const STATUS_VARIANTS: Record<ExchangeRateSyncStatus, TagVariant> = {

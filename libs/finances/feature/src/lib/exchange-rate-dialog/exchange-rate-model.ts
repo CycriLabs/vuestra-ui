@@ -1,11 +1,11 @@
-import { ApiError } from '@eam-js/core/http';
-import { format, parse } from '@eam-js/core/time';
+import { ApiError } from '@vuestra/core/http';
+import { format, parse } from '@vuestra/core/time';
 import {
   ExchangeRateDto,
   ExchangeRateSyncDto,
   SetExchangeRateDto,
-} from '@eam-js/finances/api';
-import { DEFAULT_CURRENCY } from '@eam-js/finances/ui';
+} from '@vuestra/finances/api';
+import { DEFAULT_CURRENCY } from '@vuestra/finances/ui';
 
 /** Format of the day a rate is valid from, e.g. '2026-10-16'. */
 export const RATE_DATE_FORMAT = 'yyyy-MM-dd';

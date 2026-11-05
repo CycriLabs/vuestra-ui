@@ -1,14 +1,14 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import {
   expectRequest,
   provideHttpTesting,
   settleQueries,
-} from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { NoteDto } from '@eam-js/notes/api';
+} from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { NoteDto } from '@vuestra/notes/api';
 import { of } from 'rxjs';
 import { EntityNotes } from './entity-notes';
 

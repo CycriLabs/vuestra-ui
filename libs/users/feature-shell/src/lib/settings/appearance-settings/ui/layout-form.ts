@@ -1,9 +1,9 @@
 import { Component, input, output } from '@angular/core';
-import { Divider } from '@eam-js/components/divider';
-import { Label } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Switch } from '@eam-js/components/switch';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Divider } from '@vuestra/components/divider';
+import { Label } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Switch } from '@vuestra/components/switch';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 
 @Component({
   selector: 'layout-form',

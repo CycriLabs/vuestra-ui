@@ -1,6 +1,6 @@
 import { computed, inject, Signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { TranslocoService } from '@eam-js/core/i18n';
+import { TranslocoService } from '@vuestra/core/i18n';
 
 export function getRandomHexColor() {
   // Generate a random number between 0 and 16777215 (0xFFFFFF in decimal)

@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Icon } from '@eam-js/components/icon';
-import { ListImports } from '@eam-js/components/list';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Icon } from '@vuestra/components/icon';
+import { ListImports } from '@vuestra/components/list';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 
 @Component({
   selector: 'settings-menu',

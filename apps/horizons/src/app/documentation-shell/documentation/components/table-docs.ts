@@ -11,8 +11,8 @@ import {
   templateColumn,
   textColumn,
   TableImports,
-} from '@eam-js/components/table';
-import { Tag, TagVariant } from '@eam-js/components/tag';
+} from '@vuestra/components/table';
+import { Tag, TagVariant } from '@vuestra/components/tag';
 import { delay, of } from 'rxjs';
 import { DemoComponents } from '../../../../components/demo-components';
 

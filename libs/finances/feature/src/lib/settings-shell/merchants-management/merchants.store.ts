@@ -1,11 +1,11 @@
 import { computed, inject } from '@angular/core';
-import { injectQuery, QueryClient } from '@eam-js/core/http';
-import { MerchantDto } from '@eam-js/finances/api';
+import { injectQuery, QueryClient } from '@vuestra/core/http';
+import { MerchantDto } from '@vuestra/finances/api';
 import {
   MERCHANTS_KEYS,
   MerchantsApiService,
-} from '@eam-js/finances/data-access';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+} from '@vuestra/finances/data-access';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 
 export class MerchantsStore {

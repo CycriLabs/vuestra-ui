@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { QueryClient } from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { OrganizationDto } from '@eam-js/persons/api';
+import { QueryClient } from '@vuestra/core/http';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { OrganizationDto } from '@vuestra/persons/api';
 import { of } from 'rxjs';
 import {
   ORGANIZATIONS_KEYS,

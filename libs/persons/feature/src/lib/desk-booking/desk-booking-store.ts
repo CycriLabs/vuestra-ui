@@ -8,24 +8,24 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { emptyPlan, FloorPlan, normalizePlan } from '@eam-js/pro/floor-editor';
-import { createPayload } from '@eam-js/backend/api';
-import { ToastService } from '@eam-js/components/toast';
+import { emptyPlan, FloorPlan, normalizePlan } from '@vuestra/pro/floor-editor';
+import { createPayload } from '@vuestra/backend/api';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
-} from '@eam-js/core/http';
-import { TranslocoService } from '@eam-js/core/i18n';
-import { CreateDeskBookingDto, DeskBookingSlot } from '@eam-js/persons/api';
+} from '@vuestra/core/http';
+import { TranslocoService } from '@vuestra/core/i18n';
+import { CreateDeskBookingDto, DeskBookingSlot } from '@vuestra/persons/api';
 import {
   DESK_BOOKINGS_KEYS,
   DeskBookingsApiService,
   FLOOR_PLANS_KEYS,
   FloorPlansApiService,
   OrganizationsRepository,
-} from '@eam-js/persons/data-access';
+} from '@vuestra/persons/data-access';
 import { lastValueFrom } from 'rxjs';
 import { floorPlanImageResolver } from '../floor-plans/floor-plan-images';
 import {

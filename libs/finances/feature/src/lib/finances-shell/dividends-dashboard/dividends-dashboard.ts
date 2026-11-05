@@ -1,23 +1,23 @@
 import { Component, computed, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SelectButtonImports } from '@eam-js/components/select-button';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { Tag, TagVariant } from '@eam-js/components/tag';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoDatePipe } from '@eam-js/core/l10n';
-import { DividendSyncStatus } from '@eam-js/finances/api';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SelectButtonImports } from '@vuestra/components/select-button';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { Tag, TagVariant } from '@vuestra/components/tag';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDatePipe } from '@vuestra/core/l10n';
+import { DividendSyncStatus } from '@vuestra/finances/api';
 import {
   DividendChart,
   DividendPaymentList,
   DividendSummary,
   YearNavigator,
-} from '@eam-js/finances/ui';
+} from '@vuestra/finances/ui';
 import { DividendsStore } from './dividends-store';
 
 const SYNC_STATUS_VARIANTS: Record<DividendSyncStatus, TagVariant> = {

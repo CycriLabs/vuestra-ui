@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Avatar } from '@eam-js/components/avatar';
-import { IssueDto, ProjectDto } from '@eam-js/projects/api';
+import { Avatar } from '@vuestra/components/avatar';
+import { IssueDto, ProjectDto } from '@vuestra/projects/api';
 import { IssuePriorityTag } from './issue-priority-tag';
 import { IssueTypeIcon } from './issue-type-icon';
 

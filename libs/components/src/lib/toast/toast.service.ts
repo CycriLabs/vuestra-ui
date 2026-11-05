@@ -7,7 +7,7 @@ import {
   inject,
   Service,
 } from '@angular/core';
-import { TranslocoService } from '@eam-js/core/i18n';
+import { TranslocoService } from '@vuestra/core/i18n';
 import { ToastContainer } from './toast-container';
 import { ToastData, ToastRef, ToastType } from './toast-data';
 import { ToastStack } from './toast-stack';

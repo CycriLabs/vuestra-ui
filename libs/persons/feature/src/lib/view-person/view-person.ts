@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { NotificationBox } from '@eam-js/components/notification';
+import { NotificationBox } from '@vuestra/components/notification';
 import { ViewPersonStore } from './view-person-store';
 
 @Component({

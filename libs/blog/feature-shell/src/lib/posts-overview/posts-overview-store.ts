@@ -1,8 +1,8 @@
 import { computed, inject, Injectable } from '@angular/core';
-import { PostDto } from '@eam-js/blog/api';
-import { POST_KEYS, PostsApiService } from '@eam-js/blog/data-access';
-import { ViewState } from '@eam-js/components/view-container';
-import { injectQuery } from '@eam-js/core/http';
+import { PostDto } from '@vuestra/blog/api';
+import { POST_KEYS, PostsApiService } from '@vuestra/blog/data-access';
+import { ViewState } from '@vuestra/components/view-container';
+import { injectQuery } from '@vuestra/core/http';
 import { lastValueFrom } from 'rxjs';
 
 @Injectable()

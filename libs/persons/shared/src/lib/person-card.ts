@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PersonDto } from '@eam-js/persons/api';
+import { PersonDto } from '@vuestra/persons/api';
 import { PersonAvatar } from './person-avatar';
 
 @Component({

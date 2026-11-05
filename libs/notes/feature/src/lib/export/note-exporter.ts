@@ -1,10 +1,10 @@
 import { inject, Service } from '@angular/core';
-import { ToastService } from '@eam-js/components/toast';
-import { QueryClient } from '@eam-js/core/http';
-import { NoteDto } from '@eam-js/notes/api';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
-import { canvasToSvg } from '@eam-js/pro/canvas';
-import { exportAnnotatedPdf } from '@eam-js/pro/pdf-annotator';
+import { ToastService } from '@vuestra/components/toast';
+import { QueryClient } from '@vuestra/core/http';
+import { NoteDto } from '@vuestra/notes/api';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
+import { canvasToSvg } from '@vuestra/pro/canvas';
+import { exportAnnotatedPdf } from '@vuestra/pro/pdf-annotator';
 import { NoteBody } from '../model/note-body-format';
 import { displayName } from '../model/display-name';
 import {
@@ -36,7 +36,7 @@ export const EXPORT_FORMATS: Record<string, ExportFormat[]> = {
 
 /** Portable single-note file, including its files. */
 export interface NoteArchive {
-  format: 'eam-notes';
+  format: 'vuestra-notes';
   version: 1;
   note: Pick<
     NoteDto,
@@ -118,7 +118,7 @@ export class NoteExporter {
     };
     await Promise.all(Array.from({ length: 6 }, worker));
     const backup = {
-      format: 'eam-notes-backup',
+      format: 'vuestra-notes-backup',
       version: 1,
       exported: new Date().toISOString(),
       notebooks: notebooks.data,
@@ -249,7 +249,7 @@ export class NoteExporter {
     }
     const { name, type, content, tags, created, updated } = note;
     return {
-      format: 'eam-notes',
+      format: 'vuestra-notes',
       version: 1,
       note: {
         name,

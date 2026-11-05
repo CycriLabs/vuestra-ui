@@ -1,22 +1,22 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
 import {
   provideFeatureShellSlotsTesting,
   renderFeatureShellSlot,
-} from '@eam-js/components/feature-shell-container/testing';
-import { ToastService } from '@eam-js/components/toast';
-import { ApiError, QueryClient } from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { EmployeesRequestParamDto } from '@eam-js/persons/api';
+} from '@vuestra/components/feature-shell-container/testing';
+import { ToastService } from '@vuestra/components/toast';
+import { ApiError, QueryClient } from '@vuestra/core/http';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { EmployeesRequestParamDto } from '@vuestra/persons/api';
 import {
   EmployeesApiService,
   FloorPlansApiService,
   OrganizationsApiService,
-} from '@eam-js/persons/data-access';
+} from '@vuestra/persons/data-access';
 import { of, throwError } from 'rxjs';
 import en from '../../i18n/en.json';
 import { AddEmployeeDialog } from '../dialogs/employee-dialog';

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { Avatar } from '@eam-js/components/avatar';
-import { AvatarGroup } from '@eam-js/components/avatar-group';
+import { Avatar } from '@vuestra/components/avatar';
+import { AvatarGroup } from '@vuestra/components/avatar-group';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

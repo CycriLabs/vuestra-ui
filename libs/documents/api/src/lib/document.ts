@@ -1,4 +1,4 @@
-import { AttachmentDto, AttachmentStatus } from '@eam-js/attachments/api';
+import { AttachmentDto, AttachmentStatus } from '@vuestra/attachments/api';
 import { DocumentType } from './document-type';
 
 /**

@@ -1,15 +1,15 @@
 import { Component, inject, input } from '@angular/core';
-import { Avatar } from '@eam-js/components/avatar';
-import { AvatarGroup } from '@eam-js/components/avatar-group';
-import { ApiErrorAvatar } from '@eam-js/components/notification';
-import { PopoverModule } from '@eam-js/components/popover';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { injectQuery } from '@eam-js/core/http';
-import { PersonCard } from '@eam-js/persons/shared';
+import { Avatar } from '@vuestra/components/avatar';
+import { AvatarGroup } from '@vuestra/components/avatar-group';
+import { ApiErrorAvatar } from '@vuestra/components/notification';
+import { PopoverModule } from '@vuestra/components/popover';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { injectQuery } from '@vuestra/core/http';
+import { PersonCard } from '@vuestra/persons/shared';
 import {
   PROJECTS_KEYS,
   ProjectsApiService,
-} from '@eam-js/projects/data-access';
+} from '@vuestra/projects/data-access';
 import { lastValueFrom } from 'rxjs';
 
 @Component({

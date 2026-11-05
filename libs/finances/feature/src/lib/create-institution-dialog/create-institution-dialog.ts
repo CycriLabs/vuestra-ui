@@ -1,30 +1,30 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
-import { createPayload, ProcessRequestDto } from '@eam-js/backend/api';
-import { Avatar } from '@eam-js/components/avatar';
-import { Button } from '@eam-js/components/button';
+import { createPayload, ProcessRequestDto } from '@vuestra/backend/api';
+import { Avatar } from '@vuestra/components/avatar';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { Select } from '@eam-js/components/select';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/components/dialog';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { Select } from '@vuestra/components/select';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import {
   CreateInstitutionDto,
   InstitutionDto,
   type InstitutionType,
   InstitutionTypes,
   UpdateInstitutionDto,
-} from '@eam-js/finances/api';
-import { InstitutionsApiService } from '@eam-js/finances/data-access';
-import { indicate } from '@eam-js/utilities/rxjs';
+} from '@vuestra/finances/api';
+import { InstitutionsApiService } from '@vuestra/finances/data-access';
+import { indicate } from '@vuestra/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
 import { getRandomHexColor, injectTranslatedOptions } from '../utils';
 

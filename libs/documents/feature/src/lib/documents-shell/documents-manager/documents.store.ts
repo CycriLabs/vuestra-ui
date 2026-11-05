@@ -7,10 +7,10 @@ import {
   untracked,
 } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { TableState } from '@eam-js/components/table';
-import { injectQuery } from '@eam-js/core/http';
-import { DocumentDto } from '@eam-js/documents/api';
-import { DocumentsRepository } from '@eam-js/documents/data-access';
+import { TableState } from '@vuestra/components/table';
+import { injectQuery } from '@vuestra/core/http';
+import { DocumentDto } from '@vuestra/documents/api';
+import { DocumentsRepository } from '@vuestra/documents/data-access';
 import { debounceTime, skip } from 'rxjs';
 import {
   documentsFilter,

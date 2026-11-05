@@ -1,7 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { BudgetSuggestionDto } from '@eam-js/finances/api';
-import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { BudgetSuggestionDto } from '@vuestra/finances/api';
+import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
 
 const PERIODS = [3, 6, 12] as const;
 

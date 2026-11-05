@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { CaptureService } from '../state/capture-service';
 import { CaptureBox } from './capture-box';
 
@@ -69,7 +69,7 @@ describe('CaptureBox', () => {
       { kind: 'scratch', hours: expect.any(Number) },
       false
     );
-    expect(localStorage.getItem('eam-notes.capture-destination')).toBe(
+    expect(localStorage.getItem('vuestra-notes.capture-destination')).toBe(
       'scratch'
     );
   });

@@ -13,9 +13,9 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
-import { Icon } from '@eam-js/components/icon';
+import { Icon } from '@vuestra/components/icon';
 import { InkStroke } from '../ink/ink-types';
 import { createId } from '../ink/ink-geometry';
 import { InkTool } from '../ink/ink-preferences';

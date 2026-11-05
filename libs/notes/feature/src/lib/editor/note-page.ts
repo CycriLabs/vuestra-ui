@@ -8,12 +8,12 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { isTypingInForm } from '@eam-js/components/hotkeys';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { injectMutation, injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
+import { isTypingInForm } from '@vuestra/components/hotkeys';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { injectMutation, injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
 import { bodyOf, noteType } from '../model/note-body';
 import { AssetUploader } from './asset-uploader';
 import { CanvasNoteEditor } from './canvas/canvas-note-editor';
@@ -151,7 +151,10 @@ export class NotePage {
     });
     effect(() => {
       try {
-        localStorage.setItem('eam-notes.info-open', String(this.infoOpen()));
+        localStorage.setItem(
+          'vuestra-notes.info-open',
+          String(this.infoOpen())
+        );
       } catch {
         // optional
       }
@@ -194,7 +197,7 @@ export class NotePage {
 
 function loadInfoOpen(): boolean {
   try {
-    return localStorage.getItem('eam-notes.info-open') === 'true';
+    return localStorage.getItem('vuestra-notes.info-open') === 'true';
   } catch {
     return false;
   }

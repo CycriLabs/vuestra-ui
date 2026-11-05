@@ -14,8 +14,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormValueControl, MAX_DATE, MIN_DATE } from '@angular/forms/signals';
-import { TranslocoPipe } from '@eam-js/core/i18n';
-import { injectLocale } from '@eam-js/core/l10n';
+import { TranslocoPipe } from '@vuestra/core/i18n';
+import { injectLocale } from '@vuestra/core/l10n';
 import { Button } from '../button';
 import { FormFieldControl } from '../form-field/form-field-control';
 import { Icon } from '../icon';

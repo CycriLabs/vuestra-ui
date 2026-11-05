@@ -4,10 +4,10 @@ import {
   CollectionRequestDto,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { CommentDto, CreateCommentDto } from '@eam-js/comments/api';
-import { RequestBuilder } from '@eam-js/core/http';
-import { ProjectIssuesApi } from '@eam-js/projects/api';
+} from '@vuestra/backend/api';
+import { CommentDto, CreateCommentDto } from '@vuestra/comments/api';
+import { RequestBuilder } from '@vuestra/core/http';
+import { ProjectIssuesApi } from '@vuestra/projects/api';
 import { map, Observable } from 'rxjs';
 
 export const ISSUE_COMMENTS_KEYS = {

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { SkipLink, SkipLinks } from '@eam-js/components/skip-links';
+import { SkipLink, SkipLinks } from '@vuestra/components/skip-links';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

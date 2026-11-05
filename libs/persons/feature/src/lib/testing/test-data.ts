@@ -1,4 +1,4 @@
-import { EmployeeDto, OrganizationDto } from '@eam-js/persons/api';
+import { EmployeeDto, OrganizationDto } from '@vuestra/persons/api';
 
 /** Organizations of the specs: owned, employed and archived. */
 export const TEST_ORGANIZATIONS: OrganizationDto[] = [

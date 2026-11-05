@@ -1,17 +1,17 @@
 import { Component, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   FeatureShellActions,
   FeatureShellTitle,
-} from '@eam-js/components/feature-shell-container';
-import { isTypingInForm } from '@eam-js/components/hotkeys';
-import { Icon } from '@eam-js/components/icon';
-import { QueryClient } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { IssueDto } from '@eam-js/projects/api';
-import { ISSUES_KEYS } from '@eam-js/projects/data-access';
-import { IssueTable } from '@eam-js/projects/shared';
-import { defined } from '@eam-js/utilities/rxjs';
+} from '@vuestra/components/feature-shell-container';
+import { isTypingInForm } from '@vuestra/components/hotkeys';
+import { Icon } from '@vuestra/components/icon';
+import { QueryClient } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { IssueDto } from '@vuestra/projects/api';
+import { ISSUES_KEYS } from '@vuestra/projects/data-access';
+import { IssueTable } from '@vuestra/projects/shared';
+import { defined } from '@vuestra/utilities/rxjs';
 import { IssuesOverviewStore } from './issues-overview-store';
 
 @Component({

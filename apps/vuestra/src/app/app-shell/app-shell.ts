@@ -7,29 +7,29 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   COMMAND_CLIENT,
   CommandBar,
   CommandBarButton,
-} from '@eam-js/components/command-bar';
-import { Icon } from '@eam-js/components/icon';
-import { NavMenu, provideNavigation } from '@eam-js/components/navigation';
+} from '@vuestra/components/command-bar';
+import { Icon } from '@vuestra/components/icon';
+import { NavMenu, provideNavigation } from '@vuestra/components/navigation';
 import {
   Sidebar,
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
-} from '@eam-js/components/sidebar';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { SkipLink, SkipLinks } from '@eam-js/components/skip-links';
-import { AuthService } from '@eam-js/core/auth';
-import { LoggedInUserMenu } from '@eam-js/users/shared';
+} from '@vuestra/components/sidebar';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { SkipLink, SkipLinks } from '@vuestra/components/skip-links';
+import { AuthService } from '@vuestra/core/auth';
+import { LoggedInUserMenu } from '@vuestra/users/shared';
 import { AppCommandBarLinks } from './app-command-bar-links';
 import { CustomCommandClient } from './command-client';
 import { CustomNavigationClient } from './navigation-client';
 
-export const IS_SIDENAV_OPEN = new InjectionToken('[@eam-js] Sidenav Open', {
+export const IS_SIDENAV_OPEN = new InjectionToken('[@vuestra] Sidenav Open', {
   providedIn: 'root',
   factory: () => signal(true),
 });
@@ -74,9 +74,7 @@ const mobileBreakpoint = 993;
         }
 
         @if (isSideBySide()) {
-          <a routerLink="/" variant="none" vx-button>
-            Enterprise Administration & Management
-          </a>
+          <a routerLink="/" variant="none" vx-button> Vuestra </a>
         }
 
         <div class="grow"></div>

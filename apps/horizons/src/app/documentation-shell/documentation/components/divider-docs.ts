@@ -1,12 +1,12 @@
 import { Component, computed, signal } from '@angular/core';
 import { apply, form } from '@angular/forms/signals';
-import { Divider } from '@eam-js/components/divider';
-import { PropertyDefinition } from '@eam-js/properties/api';
+import { Divider } from '@vuestra/components/divider';
+import { PropertyDefinition } from '@vuestra/properties/api';
 import {
   createPropertyValues,
   propertiesSchema,
-} from '@eam-js/properties/shared';
-import { PropertyForm } from '@eam-js/properties/ui';
+} from '@vuestra/properties/shared';
+import { PropertyForm } from '@vuestra/properties/ui';
 import { DemoComponents } from '../../../../components/demo-components';
 
 const DIVIDER_PROPERTIES: PropertyDefinition[] = [

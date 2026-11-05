@@ -1,25 +1,25 @@
 import { Component, computed, inject } from '@angular/core';
-import { EntityAttachments } from '@eam-js/attachments/shared';
+import { EntityAttachments } from '@vuestra/attachments/shared';
 import {
   AttributeComponent,
   AttributeListComponent,
-} from '@eam-js/components/attribute-list';
-import { CardImports } from '@eam-js/components/card';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { Switch } from '@eam-js/components/switch';
-import { injectMutation } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { PersonDto } from '@eam-js/persons/api';
-import { PersonAvatarLazy, PersonPicker } from '@eam-js/persons/shared';
-import { ProjectsRepository } from '@eam-js/projects/data-access';
-import { ProjectComments } from '@eam-js/projects/shared';
+} from '@vuestra/components/attribute-list';
+import { CardImports } from '@vuestra/components/card';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { Switch } from '@vuestra/components/switch';
+import { injectMutation } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { PersonDto } from '@vuestra/persons/api';
+import { PersonAvatarLazy, PersonPicker } from '@vuestra/persons/shared';
+import { ProjectsRepository } from '@vuestra/projects/data-access';
+import { ProjectComments } from '@vuestra/projects/shared';
 import {
   ProjectDescription,
   ProjectStatusTag,
   ProjectTypeTag,
-} from '@eam-js/projects/ui';
+} from '@vuestra/projects/ui';
 import { ProjectAttachmentsAdapters } from '../attachments/project-attachments-adapters';
 import { ViewProjectStore } from './view-project-store';
 

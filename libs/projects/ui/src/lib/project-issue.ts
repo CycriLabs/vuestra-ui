@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IssueDto } from '@eam-js/projects/api';
+import { IssueDto } from '@vuestra/projects/api';
 import { IssuePriorityTag } from './issue-priority-tag';
 import { IssueTypeIcon } from './issue-type-icon';
 

@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { HttpConfiguration, MODULE_CONFIGS } from '@eam-js/core/http';
-import { provideL10n } from '@eam-js/core/l10n';
-import { DividendPaymentDto } from '@eam-js/finances/api';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { HttpConfiguration, MODULE_CONFIGS } from '@vuestra/core/http';
+import { provideL10n } from '@vuestra/core/l10n';
+import { DividendPaymentDto } from '@vuestra/finances/api';
 import { DividendPaymentList } from './dividend-payment-list';
 
 const PAYMENTS: DividendPaymentDto[] = [

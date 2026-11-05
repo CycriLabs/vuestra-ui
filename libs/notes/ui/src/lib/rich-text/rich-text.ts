@@ -10,7 +10,7 @@ import {
   untracked,
   ViewEncapsulation,
 } from '@angular/core';
-import { VpTextEditor } from '@eam-js/pro/text-editor';
+import { VpTextEditor } from '@vuestra/pro/text-editor';
 import { QuillModules } from 'ngx-quill';
 import type Quill from 'quill';
 import type { Range } from 'quill';

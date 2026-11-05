@@ -1,21 +1,21 @@
 import { Component, computed, inject, Injector } from '@angular/core';
-import { Tag } from '@eam-js/components/tag';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { Divider } from '@eam-js/components/divider';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { Switch } from '@eam-js/components/switch';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { RuleDto } from '@eam-js/finances/api';
-import { truthy } from '@eam-js/utilities/rxjs';
-import { TranslocoDatePipe } from '@eam-js/core/l10n';
+import { Tag } from '@vuestra/components/tag';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { Divider } from '@vuestra/components/divider';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { Switch } from '@vuestra/components/switch';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { RuleDto } from '@vuestra/finances/api';
+import { truthy } from '@vuestra/utilities/rxjs';
+import { TranslocoDatePipe } from '@vuestra/core/l10n';
 import {
   ApplyRuleDialog,
   ApplyRuleDialogData,

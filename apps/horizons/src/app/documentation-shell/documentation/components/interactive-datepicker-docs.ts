@@ -7,11 +7,11 @@ import {
   readonly,
   required,
 } from '@angular/forms/signals';
-import { Checkbox } from '@eam-js/components/checkbox';
-import { startOfDay } from '@eam-js/components/date-picker';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { InteractiveDatepicker } from '@eam-js/components/interactive-datepicker';
-import { DateFormatOptions } from '@eam-js/core/l10n';
+import { Checkbox } from '@vuestra/components/checkbox';
+import { startOfDay } from '@vuestra/components/date-picker';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { InteractiveDatepicker } from '@vuestra/components/interactive-datepicker';
+import { DateFormatOptions } from '@vuestra/core/l10n';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

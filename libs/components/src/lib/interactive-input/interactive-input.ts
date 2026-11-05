@@ -1,5 +1,5 @@
 import { Component, input, output, signal } from '@angular/core';
-import { TranslocoDecimalPipe } from '@eam-js/core/l10n';
+import { TranslocoDecimalPipe } from '@vuestra/core/l10n';
 import { ClickOutside } from '../click-outside';
 import { Input } from '../input';
 

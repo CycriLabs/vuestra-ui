@@ -1,6 +1,6 @@
-import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@eam-js/components/dialog';
-import { DataRoutes } from '@eam-js/core/common';
-import { provideI18nFeatureScope } from '@eam-js/core/i18n';
+import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@vuestra/components/dialog';
+import { DataRoutes } from '@vuestra/core/common';
+import { provideI18nFeatureScope } from '@vuestra/core/i18n';
 import { AccountsStore } from './accounts.store';
 import { financesRoutes, FinancesShell } from './finances-shell';
 import { settingsRoutes } from './settings-shell';

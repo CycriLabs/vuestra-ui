@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { BoardMove } from '@eam-js/pro/board';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { BoardMove } from '@vuestra/pro/board';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { ProjectScrumStore } from './project-scrum-store';
 import { ProjectSprintActions } from './project-sprint-actions';
 import { ScrumIssue } from './scrum-layout';

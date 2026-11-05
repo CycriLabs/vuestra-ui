@@ -1,6 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
-import { ChartComponent, ChartConfig, ChartData } from '@eam-js/charts';
+import { ChartComponent, ChartConfig, ChartData } from '@vuestra/charts';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface LineChartOptions {

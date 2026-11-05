@@ -1,16 +1,16 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { fileSize } from '@eam-js/attachments/shared';
+import { fileSize } from '@vuestra/attachments/shared';
 import {
   AttributeComponent,
   AttributeListComponent,
-} from '@eam-js/components/attribute-list';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { Icon } from '@eam-js/components/icon';
-import { injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { DocumentDto } from '@eam-js/documents/api';
-import { DocumentsRepository } from '@eam-js/documents/data-access';
+} from '@vuestra/components/attribute-list';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { Icon } from '@vuestra/components/icon';
+import { injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { DocumentDto } from '@vuestra/documents/api';
+import { DocumentsRepository } from '@vuestra/documents/data-access';
 
 /** Maximum number of documents with the same content that are listed. */
 const MAX_DUPLICATES = 20;

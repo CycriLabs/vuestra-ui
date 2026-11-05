@@ -1,11 +1,11 @@
 import { inject, Service } from '@angular/core';
-import { CollectionDto } from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+import { CollectionDto } from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   AccountBalancesApi,
   DataFilterParams,
   DataPointDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import { Observable } from 'rxjs';
 
 @Service()

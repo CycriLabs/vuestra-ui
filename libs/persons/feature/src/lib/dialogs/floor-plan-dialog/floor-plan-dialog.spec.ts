@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import en from '../../../i18n/en.json';
 import { testFloorPlans } from '../../testing/test-floor-plans';
 import { FloorPlanDialog, FloorPlanDialogData } from './floor-plan-dialog';

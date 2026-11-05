@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
-import { queryOptions } from '@eam-js/core/http';
-import { milliseconds } from '@eam-js/core/time';
+import { queryOptions } from '@vuestra/core/http';
+import { milliseconds } from '@vuestra/core/time';
 import { lastValueFrom } from 'rxjs';
 import { USERS_KEYS, UsersApiService } from './users-api.service';
 

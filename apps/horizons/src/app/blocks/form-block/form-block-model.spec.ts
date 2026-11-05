@@ -1,7 +1,7 @@
 import { Injector, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { form } from '@angular/forms/signals';
-import { startOfDay } from '@eam-js/components/date-picker';
+import { startOfDay } from '@vuestra/components/date-picker';
 import {
   formBlockSchema,
   FormBlockModel,

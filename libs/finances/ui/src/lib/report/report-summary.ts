@@ -1,7 +1,10 @@
 import { Component, input } from '@angular/core';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { IncomeStatementDto } from '@eam-js/finances/api';
-import { TranslocoCurrencyPipe, TranslocoPercentPipe } from '@eam-js/core/l10n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { IncomeStatementDto } from '@vuestra/finances/api';
+import {
+  TranslocoCurrencyPipe,
+  TranslocoPercentPipe,
+} from '@vuestra/core/l10n';
 
 /** Income, expenses, net result and savings rate of a period. */
 @Component({

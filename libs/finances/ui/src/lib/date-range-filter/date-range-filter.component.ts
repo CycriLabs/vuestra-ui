@@ -2,8 +2,8 @@ import { Component, computed, input, output } from '@angular/core';
 import {
   DateRangePicker,
   DateRange as PickedRange,
-} from '@eam-js/components/date-picker';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/components/date-picker';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 
 export interface DateRange {
   start: Date;

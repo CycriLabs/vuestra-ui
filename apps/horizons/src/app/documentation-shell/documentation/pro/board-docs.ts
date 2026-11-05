@@ -6,8 +6,8 @@ import {
   BoardColumn,
   BoardMove,
   BoardSwimlane,
-} from '@eam-js/pro/board';
-import { Tag } from '@eam-js/components/tag';
+} from '@vuestra/pro/board';
+import { Tag } from '@vuestra/components/tag';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface Task {

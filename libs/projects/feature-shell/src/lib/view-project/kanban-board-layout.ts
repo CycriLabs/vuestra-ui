@@ -1,5 +1,5 @@
-import { BoardColumn, BoardSwimlane } from '@eam-js/pro/board';
-import { KanbanBoardDto, WorkflowDto } from '@eam-js/projects/api';
+import { BoardColumn, BoardSwimlane } from '@vuestra/pro/board';
+import { KanbanBoardDto, WorkflowDto } from '@vuestra/projects/api';
 
 /** Lane of the issues that belong to no swimlane of the board. */
 export const DEFAULT_SWIMLANE_ID = 'default';

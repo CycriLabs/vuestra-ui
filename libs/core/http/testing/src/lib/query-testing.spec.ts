@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { QueryClient } from '@eam-js/core/http';
+import { QueryClient } from '@vuestra/core/http';
 import { firstValueFrom } from 'rxjs';
 import { provideHttpTesting } from './http-testing.provider';
 import { expectRequest, settleQueries } from './query-testing';

@@ -1,13 +1,13 @@
 import { computed, inject, Injectable } from '@angular/core';
-import { injectQuery, QueryClient } from '@eam-js/core/http';
-import { format, parse } from '@eam-js/core/time';
+import { injectQuery, QueryClient } from '@vuestra/core/http';
+import { format, parse } from '@vuestra/core/time';
 import {
   IncomeStatementDto,
   NetWorthDto,
   ReportParams,
-} from '@eam-js/finances/api';
-import { REPORTS_KEYS, ReportsApiService } from '@eam-js/finances/data-access';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+} from '@vuestra/finances/api';
+import { REPORTS_KEYS, ReportsApiService } from '@vuestra/finances/data-access';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import {
   matchingPreset,

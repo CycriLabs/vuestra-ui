@@ -1,18 +1,18 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   FeatureShellActions,
   FeatureShellMenubar,
   FeatureShellTitle,
-} from '@eam-js/components/feature-shell-container';
-import { isTypingInForm } from '@eam-js/components/hotkeys';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { TabNavImports } from '@eam-js/components/tabs';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { ProjectIssues } from '@eam-js/projects/ui';
+} from '@vuestra/components/feature-shell-container';
+import { isTypingInForm } from '@vuestra/components/hotkeys';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { TabNavImports } from '@vuestra/components/tabs';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { ProjectIssues } from '@vuestra/projects/ui';
 import { ViewProjectStore } from './view-project-store';
 
 @Component({

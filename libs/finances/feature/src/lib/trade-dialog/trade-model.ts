@@ -1,6 +1,6 @@
 import { min, required, schema, validate } from '@angular/forms/signals';
-import { format } from '@eam-js/core/time';
-import { CreateTradeDto, SecurityDto, TradeType } from '@eam-js/finances/api';
+import { format } from '@vuestra/core/time';
+import { CreateTradeDto, SecurityDto, TradeType } from '@vuestra/finances/api';
 
 /** The parts of a security a trade needs. */
 export type SecurityRef = Pick<

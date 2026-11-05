@@ -17,7 +17,7 @@ export interface DeskDto {
 
 /**
  * Floor plan of an organization. Lists leave out `layout` and `desks`. The layout is the full
- * `vp-floor-editor` `FloorPlan` JSON (`@eam-js/pro/floor-editor`); bookable desks are its
+ * `vp-floor-editor` `FloorPlan` JSON (`@vuestra/pro/floor-editor`); bookable desks are its
  * markers with a `data.desk` payload, see {@link DeskMarkerData}.
  */
 export interface FloorPlanDto {

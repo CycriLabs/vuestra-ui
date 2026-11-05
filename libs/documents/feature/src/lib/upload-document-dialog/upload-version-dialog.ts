@@ -1,18 +1,18 @@
 import { Component, inject, signal } from '@angular/core';
-import { fileSize } from '@eam-js/attachments/shared';
-import { Button } from '@eam-js/components/button';
+import { fileSize } from '@vuestra/attachments/shared';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { FileUpload } from '@eam-js/components/file-upload';
-import { Icon } from '@eam-js/components/icon';
-import { Progress } from '@eam-js/components/progress';
-import { ApiError } from '@eam-js/core/http';
-import { translateSignal, TranslocoDirective } from '@eam-js/core/i18n';
-import { DocumentDto } from '@eam-js/documents/api';
-import { DocumentsRepository } from '@eam-js/documents/data-access';
+} from '@vuestra/components/dialog';
+import { FileUpload } from '@vuestra/components/file-upload';
+import { Icon } from '@vuestra/components/icon';
+import { Progress } from '@vuestra/components/progress';
+import { ApiError } from '@vuestra/core/http';
+import { translateSignal, TranslocoDirective } from '@vuestra/core/i18n';
+import { DocumentDto } from '@vuestra/documents/api';
+import { DocumentsRepository } from '@vuestra/documents/data-access';
 import { lastValueFrom, tap } from 'rxjs';
 import { MAX_FILE_SIZE, percentage } from '../model/upload-entry';
 

@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
-import { injectQuery, QueryClient } from '@eam-js/core/http';
-import { format } from '@eam-js/core/time';
-import { ReportParams } from '@eam-js/finances/api';
+import { injectQuery, QueryClient } from '@vuestra/core/http';
+import { format } from '@vuestra/core/time';
+import { ReportParams } from '@vuestra/finances/api';
 import {
   BUDGETS_KEYS,
   BudgetsApiService,
@@ -9,7 +9,7 @@ import {
   ReportsApiService,
   TRANSACTIONS_KEYS,
   TransactionsApiService,
-} from '@eam-js/finances/data-access';
+} from '@vuestra/finances/data-access';
 import { lastValueFrom } from 'rxjs';
 import {
   netWorthInterval,

@@ -3,7 +3,7 @@ import { Component, ErrorHandler, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { provideRouter, Router } from '@angular/router';
-import { provideLoggerTesting } from '@eam-js/core/logging/testing';
+import { provideLoggerTesting } from '@vuestra/core/logging/testing';
 import { CustomErrorHandler } from './custom-error-handler';
 import { ErrorService } from './error.service';
 

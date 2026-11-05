@@ -1,12 +1,12 @@
 import { inject, Injector } from '@angular/core';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { composeMixins, Pagination } from '@eam-js/core/data-access';
-import { injectMutation, injectQuery } from '@eam-js/core/http';
-import { ProjectDto } from '@eam-js/projects/api';
-import { ProjectsRepository } from '@eam-js/projects/data-access';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
-import { truthy } from '@eam-js/utilities/rxjs';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { composeMixins, Pagination } from '@vuestra/core/data-access';
+import { injectMutation, injectQuery } from '@vuestra/core/http';
+import { ProjectDto } from '@vuestra/projects/api';
+import { ProjectsRepository } from '@vuestra/projects/data-access';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { CreateProjectDialog } from '../dialogs/create-project-dialog';
 
 export class ProjectsOverviewStore extends composeMixins(Pagination) {

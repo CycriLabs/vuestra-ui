@@ -1,9 +1,9 @@
 import { booleanAttribute, Component, input, output } from '@angular/core';
-import { fileIcon, fileSize } from '@eam-js/attachments/shared';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { Progress } from '@eam-js/components/progress';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { fileIcon, fileSize } from '@vuestra/attachments/shared';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { Progress } from '@vuestra/components/progress';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { UploadEntry } from '../model/upload-entry';
 
 /** The files of an upload with their progress, errors and duplicates. */

@@ -7,13 +7,13 @@ import {
 } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { Button } from '@eam-js/components/button';
-import { DialogImports, DialogRef } from '@eam-js/components/dialog';
-import { Icon } from '@eam-js/components/icon';
-import { AuthService } from '@eam-js/core/auth';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { UsersApiService } from '@eam-js/users/data-access';
-import { defined } from '@eam-js/utilities/rxjs';
+import { Button } from '@vuestra/components/button';
+import { DialogImports, DialogRef } from '@vuestra/components/dialog';
+import { Icon } from '@vuestra/components/icon';
+import { AuthService } from '@vuestra/core/auth';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { UsersApiService } from '@vuestra/users/data-access';
+import { defined } from '@vuestra/utilities/rxjs';
 import { first, switchMap } from 'rxjs';
 
 @Component({

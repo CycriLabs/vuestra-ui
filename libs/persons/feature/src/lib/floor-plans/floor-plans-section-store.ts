@@ -1,24 +1,24 @@
 import { computed, inject, Injectable, Injector, signal } from '@angular/core';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { createPayload } from '@eam-js/backend/api';
-import { ToastService } from '@eam-js/components/toast';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { createPayload } from '@vuestra/backend/api';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
-} from '@eam-js/core/http';
+} from '@vuestra/core/http';
 import {
   CreateFloorPlanDto,
   FloorPlanDto,
   OrganizationDto,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 import {
   FLOOR_PLANS_KEYS,
   FloorPlansApiService,
-} from '@eam-js/persons/data-access';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/persons/data-access';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
 import {
   FloorPlanDialog,

@@ -1,14 +1,14 @@
 import { HttpContext } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { CollectionRequestDto, createPayload } from '@eam-js/backend/api';
+import { CollectionRequestDto, createPayload } from '@vuestra/backend/api';
 import {
   keepPreviousData,
   mutationOptions,
   QueryClient,
   queryOptions,
   REDIRECT_ON_404,
-} from '@eam-js/core/http';
-import { CreateDashboardDto, UpdateWidgetDto } from '@eam-js/dashboard/api';
+} from '@vuestra/core/http';
+import { CreateDashboardDto, UpdateWidgetDto } from '@vuestra/dashboard/api';
 import { lastValueFrom } from 'rxjs';
 import {
   DASHBOARDS_KEYS,

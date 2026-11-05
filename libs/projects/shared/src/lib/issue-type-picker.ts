@@ -1,8 +1,8 @@
 import { Component, computed, input, output, signal } from '@angular/core';
-import { ClickOutside } from '@eam-js/components/click-outside';
-import { translate } from '@eam-js/core/i18n';
-import { IssueType, IssueTypeMapping } from '@eam-js/projects/api';
-import { IssueTypeIcon } from '@eam-js/projects/ui';
+import { ClickOutside } from '@vuestra/components/click-outside';
+import { translate } from '@vuestra/core/i18n';
+import { IssueType, IssueTypeMapping } from '@vuestra/projects/api';
+import { IssueTypeIcon } from '@vuestra/projects/ui';
 
 @Component({
   selector: 'issue-type-picker',

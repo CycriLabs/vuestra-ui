@@ -1,4 +1,4 @@
-import { WatchlistEntryDto } from '@eam-js/finances/api';
+import { WatchlistEntryDto } from '@vuestra/finances/api';
 
 export type PriceState = 'current' | 'stale' | 'unavailable';
 

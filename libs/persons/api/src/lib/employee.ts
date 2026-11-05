@@ -1,4 +1,4 @@
-import { CollectionRequestDto } from '@eam-js/backend/api';
+import { CollectionRequestDto } from '@vuestra/backend/api';
 import { OrganizationRole } from './organization';
 
 export type LoginStatus = 'CONNECTED' | 'NOT_CONNECTED' | 'NO_EMAIL';

@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { LocationService } from '@eam-js/components/navigation';
+import { LocationService } from '@vuestra/components/navigation';
 import { AccountsSidebar } from './accounts-sidebar';
 import { SettingsSidebar } from './settings-sidebar';
 

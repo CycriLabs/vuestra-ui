@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { IsActiveMatchOptions, RouterLink } from '@angular/router';
-import { TabImports, TabNavImports } from '@eam-js/components/tabs';
-import { TranslocoDatePipe } from '@eam-js/core/l10n';
+import { TabImports, TabNavImports } from '@vuestra/components/tabs';
+import { TranslocoDatePipe } from '@vuestra/core/l10n';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

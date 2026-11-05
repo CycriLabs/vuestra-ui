@@ -1,6 +1,6 @@
 import { computed, inject } from '@angular/core';
-import { injectQuery } from '@eam-js/core/http';
-import { translateObjectSignal, TranslocoService } from '@eam-js/core/i18n';
+import { injectQuery } from '@vuestra/core/http';
+import { translateObjectSignal, TranslocoService } from '@vuestra/core/i18n';
 import {
   ACCOUNTS_KEYS,
   AccountsApiService,
@@ -10,7 +10,7 @@ import {
   MerchantsApiService,
   TAGS_KEYS,
   TagsApiService,
-} from '@eam-js/finances/data-access';
+} from '@vuestra/finances/data-access';
 import { lastValueFrom } from 'rxjs';
 import { RuleValueKind } from './rule-model';
 

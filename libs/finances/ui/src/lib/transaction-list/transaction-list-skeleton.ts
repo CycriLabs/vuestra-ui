@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { RepeatPipe } from '@eam-js/components/repeat';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
+import { RepeatPipe } from '@vuestra/components/repeat';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
 
 @Component({
   selector: 'transaction-list-skeleton',

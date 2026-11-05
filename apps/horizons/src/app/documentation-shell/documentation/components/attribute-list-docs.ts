@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import {
   AttributeComponent,
   AttributeListComponent,
-} from '@eam-js/components/attribute-list';
-import { Tag } from '@eam-js/components/tag';
+} from '@vuestra/components/attribute-list';
+import { Tag } from '@vuestra/components/tag';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

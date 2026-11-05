@@ -1,4 +1,4 @@
-import { CollectionDto } from '@eam-js/backend/api';
+import { CollectionDto } from '@vuestra/backend/api';
 
 /** The watched security, as embedded in a watchlist entry. */
 export interface WatchlistSecurityDto {

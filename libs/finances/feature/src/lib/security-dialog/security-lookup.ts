@@ -2,12 +2,12 @@ import { Component, inject, model, signal } from '@angular/core';
 import {
   CollectionSelectComponent,
   DataLoader,
-} from '@eam-js/components/collection-select';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { SelectLabelDef, SelectOptionDef } from '@eam-js/components/select';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { InstrumentDto } from '@eam-js/finances/api';
-import { MarketDataApiService } from '@eam-js/finances/data-access';
+} from '@vuestra/components/collection-select';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { SelectLabelDef, SelectOptionDef } from '@vuestra/components/select';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { InstrumentDto } from '@vuestra/finances/api';
+import { MarketDataApiService } from '@vuestra/finances/data-access';
 import { lastValueFrom, of } from 'rxjs';
 import { applyInstrument, SecurityModel } from './security-model';
 

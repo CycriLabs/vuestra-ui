@@ -3,7 +3,7 @@ import {
   FloorPlanDto,
   readDeskMarker,
   writeDeskMarker,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 
 /**
  * Floor plans of the specs; every organization gets the same two plans.

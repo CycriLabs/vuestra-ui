@@ -1,18 +1,18 @@
 import { Component, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Divider } from '@eam-js/components/divider';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { isTypingInForm } from '@eam-js/components/hotkeys';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { Tag } from '@eam-js/components/tag';
-import { injectMutation } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { MilestoneDto } from '@eam-js/projects/api';
-import { ProjectsRepository } from '@eam-js/projects/data-access';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Divider } from '@vuestra/components/divider';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { isTypingInForm } from '@vuestra/components/hotkeys';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { Tag } from '@vuestra/components/tag';
+import { injectMutation } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { MilestoneDto } from '@vuestra/projects/api';
+import { ProjectsRepository } from '@vuestra/projects/data-access';
 import { ViewProjectStore } from './view-project-store';
 
 @Component({

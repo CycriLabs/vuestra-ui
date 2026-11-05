@@ -21,7 +21,7 @@ const defaultConfig: TooltipConfig = {
 };
 
 const TooltipConfigToken = new InjectionToken<TooltipConfig>(
-  '[@eam-js/components/tooltip] Configuration'
+  '[@vuestra/components/tooltip] Configuration'
 );
 
 export function provideTooltipConfig(

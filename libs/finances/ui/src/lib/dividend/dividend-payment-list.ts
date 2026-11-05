@@ -1,16 +1,16 @@
 import { Component, computed, input } from '@angular/core';
-import { Tag, TagVariant } from '@eam-js/components/tag';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Tag, TagVariant } from '@vuestra/components/tag';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import {
   TranslocoCurrencyPipe,
   TranslocoDatePipe,
   TranslocoDecimalPipe,
-} from '@eam-js/core/l10n';
+} from '@vuestra/core/l10n';
 import {
   DividendAmountMode,
   DividendPaymentDto,
   DividendPaymentType,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import { SecurityAvatar } from '../security-avatar';
 
 const TYPE_VARIANTS: Record<DividendPaymentType, TagVariant> = {

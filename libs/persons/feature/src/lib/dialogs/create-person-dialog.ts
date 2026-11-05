@@ -1,24 +1,24 @@
 import { Component, computed, inject, Signal, signal } from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { Select } from '@eam-js/components/select';
-import { translate, TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/components/dialog';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { Select } from '@vuestra/components/select';
+import { translate, TranslocoDirective } from '@vuestra/core/i18n';
 import {
   CreatePersonDto,
   PersonDto,
   PersonType,
   PersonTypeMapping,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 import { PersonsOverviewStore } from '../persons-overview/persons-overview-store';
 
 export interface CreatePersonDialogData {

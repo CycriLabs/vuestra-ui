@@ -10,9 +10,9 @@ import {
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormValueControl } from '@angular/forms/signals';
-import { FormFieldControl } from '@eam-js/components/form-field';
-import { Select, SelectOptionDef } from '@eam-js/components/select';
-import { TranslocoService } from '@eam-js/core/i18n';
+import { FormFieldControl } from '@vuestra/components/form-field';
+import { Select, SelectOptionDef } from '@vuestra/components/select';
+import { TranslocoService } from '@vuestra/core/i18n';
 import { currencyOptions } from './currency-options';
 
 /**

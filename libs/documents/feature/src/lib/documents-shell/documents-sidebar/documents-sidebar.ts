@@ -1,12 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { LocationService } from '@eam-js/components/navigation';
-import { Tag } from '@eam-js/components/tag';
-import { injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { DocumentsRepository } from '@eam-js/documents/data-access';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { LocationService } from '@vuestra/components/navigation';
+import { Tag } from '@vuestra/components/tag';
+import { injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { DocumentsRepository } from '@vuestra/documents/data-access';
 import {
   DOCUMENTS_MANAGER,
   tagParams,

@@ -6,33 +6,33 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { Tag } from '@eam-js/components/tag';
-import { Button } from '@eam-js/components/button';
-import { DatePicker } from '@eam-js/components/date-picker';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { Select, SelectLabelDef } from '@eam-js/components/select';
-import { TabImports } from '@eam-js/components/tabs';
-import { ToastService } from '@eam-js/components/toast';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
+import { createPayload } from '@vuestra/backend/api';
+import { Tag } from '@vuestra/components/tag';
+import { Button } from '@vuestra/components/button';
+import { DatePicker } from '@vuestra/components/date-picker';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { Select, SelectLabelDef } from '@vuestra/components/select';
+import { TabImports } from '@vuestra/components/tabs';
+import { ToastService } from '@vuestra/components/toast';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import {
   AccountDto,
   TransactionDto,
   TransactionKinds,
-} from '@eam-js/finances/api';
-import { AccountTransactionsApiService } from '@eam-js/finances/data-access';
+} from '@vuestra/finances/api';
+import { AccountTransactionsApiService } from '@vuestra/finances/data-access';
 import {
   AccountOption,
   TransactionAmountComponent,
   TransactionCategory,
   TransactionStatusPipe,
-} from '@eam-js/finances/ui';
-import { EntityNotes } from '@eam-js/notes/shared';
-import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
+} from '@vuestra/finances/ui';
+import { EntityNotes } from '@vuestra/notes/shared';
+import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
 import { CategoriesStore } from '../categories.store';
 import { injectTranslatedOptions } from '../utils';
 import { TransactionAttachments } from './transaction-attachments';

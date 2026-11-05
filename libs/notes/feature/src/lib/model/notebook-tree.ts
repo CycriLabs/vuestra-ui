@@ -1,4 +1,4 @@
-import { NotebookDto } from '@eam-js/notes/api';
+import { NotebookDto } from '@vuestra/notes/api';
 
 export const NOTEBOOK_COLORS = [
   '#64748b',

@@ -1,10 +1,10 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { PageEvent, Paginator } from '@eam-js/components/paginator';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Button } from '@vuestra/components/button';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { PageEvent, Paginator } from '@vuestra/components/paginator';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { PersonsOverviewStore } from './persons-overview-store';
 
 @Component({

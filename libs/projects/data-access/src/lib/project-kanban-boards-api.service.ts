@@ -5,15 +5,15 @@ import {
   CollectionRequestDto,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   CreateKanbanBoardDto,
   KanbanBoardDto,
   KanbanBoardIssuesDto,
   ProjectKanbanBoardsApi,
   UpdateKanbanBoardDto,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 import { map, Observable } from 'rxjs';
 
 export const PROJECT_KANBAN_BOARDS_KEYS = {

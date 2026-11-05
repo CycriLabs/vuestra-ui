@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
-import { Icon } from '@eam-js/components/icon';
-import { Tooltip } from '@eam-js/components/tooltip';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Icon } from '@vuestra/components/icon';
+import { Tooltip } from '@vuestra/components/tooltip';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { NoteEditorStore } from '../note-editor-store';
 
 const ICONS = {

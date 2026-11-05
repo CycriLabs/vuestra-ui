@@ -4,7 +4,7 @@ import {
   PropertyDefinition,
   PropertyValues,
   PropertyValueType,
-} from '@eam-js/properties/api';
+} from '@vuestra/properties/api';
 import { PropertyFormField } from './property-form-field';
 
 /**

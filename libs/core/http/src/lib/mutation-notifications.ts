@@ -52,7 +52,7 @@ export interface MutationNotifier {
 }
 
 export const MUTATION_NOTIFIER = new InjectionToken<MutationNotifier>(
-  '[@eam-js/core/http] Mutation Notifier'
+  '[@vuestra/core/http] Mutation Notifier'
 );
 
 declare module '@tanstack/angular-query-experimental' {

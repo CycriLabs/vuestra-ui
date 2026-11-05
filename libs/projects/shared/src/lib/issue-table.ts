@@ -6,7 +6,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { SortParameter } from '@eam-js/backend/api';
+import { SortParameter } from '@vuestra/backend/api';
 import {
   CellDef,
   DataTable,
@@ -16,12 +16,12 @@ import {
   TableState,
   templateColumn,
   textColumn,
-} from '@eam-js/components/table';
-import { injectQuery, keepPreviousData } from '@eam-js/core/http';
-import { PersonAvatarLazy } from '@eam-js/persons/shared';
-import { IssueDto, IssuesRequestParamDto } from '@eam-js/projects/api';
-import { ISSUES_KEYS, IssuesApiService } from '@eam-js/projects/data-access';
-import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
+} from '@vuestra/components/table';
+import { injectQuery, keepPreviousData } from '@vuestra/core/http';
+import { PersonAvatarLazy } from '@vuestra/persons/shared';
+import { IssueDto, IssuesRequestParamDto } from '@vuestra/projects/api';
+import { ISSUES_KEYS, IssuesApiService } from '@vuestra/projects/data-access';
+import { IssuePriorityTag, IssueTypeIcon } from '@vuestra/projects/ui';
 import { lastValueFrom } from 'rxjs';
 
 const I18N = 'projects.secIssuesOverview';

@@ -1,8 +1,8 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { ProcessRequestDto } from '@eam-js/backend/api';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { CreateTimeLogDto } from '@eam-js/time-logs/api';
+import { ProcessRequestDto } from '@vuestra/backend/api';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { CreateTimeLogDto } from '@vuestra/time-logs/api';
 import { firstValueFrom } from 'rxjs';
 import { TimeLogsApiService } from './time-logs-api.service';
 

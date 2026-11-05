@@ -5,21 +5,21 @@ import {
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { BoardCell, BoardMove } from '@eam-js/pro/board';
-import { Dialog } from '@eam-js/components/dialog';
-import { ToastService } from '@eam-js/components/toast';
+import { BoardCell, BoardMove } from '@vuestra/pro/board';
+import { Dialog } from '@vuestra/components/dialog';
+import { ToastService } from '@vuestra/components/toast';
 import {
   expectRequest,
   provideHttpTesting,
   settleQueries,
-} from '@eam-js/core/http/testing';
-import { I18N_SCOPE, TranslocoTestingModule } from '@eam-js/core/i18n';
+} from '@vuestra/core/http/testing';
+import { I18N_SCOPE, TranslocoTestingModule } from '@vuestra/core/i18n';
 import {
   IssueDto,
   KanbanBoardDto,
   KanbanBoardIssuesDto,
   WorkflowDto,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 import { KanbanBoardSettingsDialogData } from '../dialogs/kanban-board-settings/kanban-board-settings-dialog';
 import { KanbanBoardSettings } from '../dialogs/kanban-board-settings/kanban-board-settings-model';
 import { ProjectBoards } from './project-boards';

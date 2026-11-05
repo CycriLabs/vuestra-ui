@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { Paginator } from '@eam-js/components/paginator';
+import { Paginator } from '@vuestra/components/paginator';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

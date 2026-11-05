@@ -8,20 +8,20 @@ import {
   signal,
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
-import { MarkdownToHtml } from '@eam-js/components/markdown-to-html';
-import { NotificationBox } from '@eam-js/components/notification';
-import { Textarea } from '@eam-js/components/textarea';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { ChatResponseDto } from '@eam-js/finances/api';
+import { Button } from '@vuestra/components/button';
+import { MarkdownToHtml } from '@vuestra/components/markdown-to-html';
+import { NotificationBox } from '@vuestra/components/notification';
+import { Textarea } from '@vuestra/components/textarea';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { ChatResponseDto } from '@vuestra/finances/api';
 
 export interface AiCommandService {
   suggest(text: string, signal?: AbortSignal): Promise<ChatResponseDto>;
 }
 
 export const AI_COMMAND_SERVICE = new InjectionToken<AiCommandService>(
-  '[@eam-js/components/ai-command-service] AI Command Service'
+  '[@vuestra/components/ai-command-service] AI Command Service'
 );
 
 type Status = 'idle' | 'loading' | 'ready' | 'error';

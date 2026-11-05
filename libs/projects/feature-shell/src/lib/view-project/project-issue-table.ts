@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
-import { IssuesRequestParamDto } from '@eam-js/projects/api';
-import { IssueTable } from '@eam-js/projects/shared';
+import { IssuesRequestParamDto } from '@vuestra/projects/api';
+import { IssueTable } from '@vuestra/projects/shared';
 import { ViewProjectStore } from './view-project-store';
 
 @Component({

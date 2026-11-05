@@ -1,13 +1,13 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Dialog, DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
+import { Dialog, DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
 import {
   expectRequest,
   provideHttpTesting,
   settleQueries,
-} from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { SecurityDto } from '@eam-js/finances/api';
+} from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { SecurityDto } from '@vuestra/finances/api';
 import { of } from 'rxjs';
 import en from '../../i18n/en.json';
 import { SecurityDialog } from '../security-dialog';

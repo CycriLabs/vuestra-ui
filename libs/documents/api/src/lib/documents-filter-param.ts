@@ -1,5 +1,5 @@
-import { AttachmentStatus } from '@eam-js/attachments/api';
-import { CollectionRequestDto } from '@eam-js/backend/api';
+import { AttachmentStatus } from '@vuestra/attachments/api';
+import { CollectionRequestDto } from '@vuestra/backend/api';
 import { DocumentType } from './document-type';
 
 /**
