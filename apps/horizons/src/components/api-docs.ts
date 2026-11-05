@@ -37,7 +37,8 @@ import { RouterLink } from '@angular/router';
       }
 
       .api-docs code {
-        background-color: #e5e7eb;
+        background-color: var(--muted);
+        color: var(--foreground);
         padding: 2px 4px;
         border-radius: 3px;
         font-family: 'Courier New', monospace;
