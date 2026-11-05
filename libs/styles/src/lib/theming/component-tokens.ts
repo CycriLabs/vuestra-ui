@@ -227,6 +227,13 @@ export interface NotificationBoxTokens {
   errorBorder: TokenValue;
 }
 
+/** The bubbles of the own (outgoing) and other (incoming) messages. */
+export interface ChatTokens {
+  outgoingBackground: TokenValue;
+  outgoingForeground: TokenValue;
+  incomingBackground: TokenValue;
+}
+
 /** Set on the container of the toasts; the colors are per type. */
 export interface ToastTokens {
   width: TokenValue;
@@ -517,6 +524,19 @@ export const COMPONENT_TOKENS = {
           'color-mix(in oklab, {destructive.500} 12%, transparent)',
         errorForeground: '{destructive.200}',
         errorBorder: 'color-mix(in oklab, {destructive.500} 35%, transparent)',
+      },
+    },
+  },
+  chat: {
+    outgoingBackground: '{primary.50}',
+    outgoingForeground: '{primary.900}',
+    incomingBackground: '{muted}',
+    colorScheme: {
+      // the light tint glares on a dark page; a faint tint of the color instead
+      dark: {
+        outgoingBackground:
+          'color-mix(in oklab, {primary.500} 20%, transparent)',
+        outgoingForeground: '{primary.100}',
       },
     },
   },
