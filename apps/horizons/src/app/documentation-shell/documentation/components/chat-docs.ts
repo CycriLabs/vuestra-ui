@@ -123,6 +123,14 @@ const ASSISTANT_REPLY = `Sure, here is a **checklist** for the release:
           <li><code>scrollToBottom()</code> - Scrolls to the newest message</li>
           <li>Content is shown while there are no messages</li>
         </ul>
+        <p class="mt-2">
+          Component tokens (<code>chat</code>):
+          <code>--chat-outgoing-background</code>,
+          <code>--chat-outgoing-foreground</code> and
+          <code>--chat-incoming-background</code> for the bubbles without a
+          participant color. In dark mode the own messages use a faint tint of
+          the primary color.
+        </p>
       </api-docs>
     </demo-container>
   `,

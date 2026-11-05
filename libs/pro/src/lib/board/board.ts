@@ -69,10 +69,9 @@ let nextId = 0;
           [class.opacity-40]="blockedColumns().has(column.id)"
         >
           <div
-            class="flex items-center gap-2 rounded-lg border-t-4 px-3 py-2 text-sm font-medium"
+            class="vp-board-header flex items-center gap-2 rounded-lg border-t-4 px-3 py-2 text-sm font-medium"
             [class.bg-muted]="!isOverLimit(column)"
-            [class.bg-warning-50]="isOverLimit(column)"
-            [class.text-warning-900]="isOverLimit(column)"
+            [class.vp-board-over-limit]="isOverLimit(column)"
             [style.border-top-color]="column.color ?? 'transparent'"
           >
             <span class="truncate">{{ column.title }}</span>
@@ -120,8 +119,8 @@ let nextId = 0;
               [cdkDropListDisabled]="disabled()"
               [cdkDropListEnterPredicate]="canEnter"
               [class.bg-muted]="!isOverLimit(view.column)"
-              [class.bg-warning-50]="isOverLimit(view.column)"
               [class.vp-board-blocked]="blockedCells().has(view.id)"
+              [class.vp-board-over-limit]="isOverLimit(view.column)"
               [id]="view.id"
               (cdkDropListDropped)="onDrop($event)"
             >
@@ -152,6 +151,27 @@ let nextId = 0;
     </div>
   `,
   styles: `
+    /* a light tint of the warning color; a faint one on a dark page */
+    .vp-board-over-limit {
+      background-color: var(--warning-50);
+    }
+
+    .vp-board-header.vp-board-over-limit {
+      color: var(--warning-900);
+    }
+
+    :host-context(.dark) .vp-board-over-limit {
+      background-color: color-mix(
+        in oklab,
+        var(--warning-500) 15%,
+        transparent
+      );
+    }
+
+    :host-context(.dark) .vp-board-header.vp-board-over-limit {
+      color: var(--warning-200);
+    }
+
     .vp-board-blocked {
       opacity: 0.4;
       background-image: repeating-linear-gradient(

@@ -3,6 +3,7 @@ import type {
   ButtonTokens,
   CalendarTokens,
   CardTokens,
+  ChatTokens,
   CheckboxTokens,
   CommandBarTokens,
   DatePickerCalendarTokens,
@@ -142,6 +143,7 @@ export interface ComponentTokenMap {
   datePicker: DatePickerTokens;
   datePickerCalendar: DatePickerCalendarTokens;
   notificationBox: NotificationBoxTokens;
+  chat: ChatTokens;
   toast: ToastTokens;
   avatar: AvatarTokens;
   progress: ProgressTokens;

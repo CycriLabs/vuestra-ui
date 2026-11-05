@@ -125,13 +125,14 @@ describe('VpBoard', () => {
 
   it('should mark a column exceeding its WIP limit', async () => {
     const doing = () => headers()[1].firstElementChild as HTMLElement;
-    expect(doing().classList).not.toContain('bg-warning-50');
+    expect(doing().classList).not.toContain('vp-board-over-limit');
 
     host.items.set([...TASKS, { id: 't5', state: 'doing', lane: 'a' }]);
     await fixture.whenStable();
 
-    expect(doing().classList).toContain('bg-warning-50');
-    expect(cellElements()[1].classList).toContain('bg-warning-50');
+    expect(doing().classList).toContain('vp-board-over-limit');
+    expect(doing().classList).not.toContain('bg-muted');
+    expect(cellElements()[1].classList).toContain('vp-board-over-limit');
   });
 
   it('should move a card between columns and emit moved', async () => {

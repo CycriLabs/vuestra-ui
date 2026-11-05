@@ -131,7 +131,7 @@ interface MessageView {
     }
   `,
   host: {
-    class: 'flex flex-col overflow-y-auto px-4 pt-1 pb-4',
+    class: 'vx-chat flex flex-col overflow-y-auto px-4 pt-1 pb-4',
     role: 'log',
     tabindex: '0',
     '[attr.aria-label]': 'label()',

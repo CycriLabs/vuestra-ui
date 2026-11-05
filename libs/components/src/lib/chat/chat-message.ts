@@ -28,9 +28,14 @@ const bubbleVariants = cva(
       {
         outgoing: true,
         colored: false,
-        class: 'bg-primary-50 text-primary-900',
+        class:
+          'bg-(--chat-outgoing-background) text-(--chat-outgoing-foreground)',
       },
-      { outgoing: false, colored: false, class: 'bg-muted' },
+      {
+        outgoing: false,
+        colored: false,
+        class: 'bg-(--chat-incoming-background)',
+      },
     ],
   }
 );
