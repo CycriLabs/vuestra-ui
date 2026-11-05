@@ -8,15 +8,15 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { FileUpload } from '@eam-js/components/file-upload';
-import { Icon } from '@eam-js/components/icon';
-import { Tooltip } from '@eam-js/components/tooltip';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { PdfPageAnnotations } from '@eam-js/pro/pdf-annotator';
-import { InkPreferences, InkTool, VpInkToolbar } from '@eam-js/pro/ink';
-import { VpPdfAnnotator } from '@eam-js/pro/pdf-annotator';
-import { RichText } from '@eam-js/notes/ui';
+import { Button } from '@vuestra/components/button';
+import { FileUpload } from '@vuestra/components/file-upload';
+import { Icon } from '@vuestra/components/icon';
+import { Tooltip } from '@vuestra/components/tooltip';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { PdfPageAnnotations } from '@vuestra/pro/pdf-annotator';
+import { InkPreferences, InkTool, VpInkToolbar } from '@vuestra/pro/ink';
+import { VpPdfAnnotator } from '@vuestra/pro/pdf-annotator';
+import { RichText } from '@vuestra/notes/ui';
 import { PdfBody } from '../../model/note-body-format';
 import { escapeHtml } from '../../model/capture';
 import { emptyPdf } from '../../model/note-body';

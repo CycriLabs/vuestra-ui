@@ -14,15 +14,15 @@ import {
   viewChildren,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AutofocusDirective } from '@eam-js/components/autofocus';
+import { AutofocusDirective } from '@vuestra/components/autofocus';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/components/dialog';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { fuzzyScore } from '../model/highlight';
 import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
 

@@ -16,7 +16,7 @@ export type HttpErrorMapper = (
 ) => ApiError | undefined;
 
 export const HTTP_ERROR_MAPPERS = new InjectionToken<HttpErrorMapper[]>(
-  '[@eam-js/core/http] HTTP Error Mappers'
+  '[@vuestra/core/http] HTTP Error Mappers'
 );
 
 /**

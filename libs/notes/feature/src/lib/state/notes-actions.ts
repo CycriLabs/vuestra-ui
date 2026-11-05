@@ -1,16 +1,16 @@
 import { inject, Injector, Service, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { Dialog } from '@eam-js/components/dialog';
-import { ToastService } from '@eam-js/components/toast';
-import { injectMutation } from '@eam-js/core/http';
+import { Dialog } from '@vuestra/components/dialog';
+import { ToastService } from '@vuestra/components/toast';
+import { injectMutation } from '@vuestra/core/http';
 import {
   CreateNoteDto,
   NoteDto,
   NoteSummaryDto,
   NoteType,
   UpdateNoteDto,
-} from '@eam-js/notes/api';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
+} from '@vuestra/notes/api';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
 import {
   emptyCanvas,
   emptyPage,

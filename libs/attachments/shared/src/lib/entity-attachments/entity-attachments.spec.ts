@@ -1,12 +1,12 @@
 import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { ToastService } from '@eam-js/components/toast';
-import { provideHttpTesting, settleQueries } from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { PersonAvatarLazy } from '@eam-js/persons/shared';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { ToastService } from '@vuestra/components/toast';
+import { provideHttpTesting, settleQueries } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { PersonAvatarLazy } from '@vuestra/persons/shared';
 import { defer, of, throwError } from 'rxjs';
 import {
   AttachmentList,

@@ -1,7 +1,7 @@
 import { inject, Service } from '@angular/core';
-import { CollectionDto } from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
-import { InstrumentDto, MarketDataApi } from '@eam-js/finances/api';
+import { CollectionDto } from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
+import { InstrumentDto, MarketDataApi } from '@vuestra/finances/api';
 import { Observable } from 'rxjs';
 
 export const MARKET_DATA_KEYS = {

@@ -1,17 +1,17 @@
 import { Component, inject } from '@angular/core';
-import { fileIcon, fileSize } from '@eam-js/attachments/shared';
-import { Icon } from '@eam-js/components/icon';
+import { fileIcon, fileSize } from '@vuestra/attachments/shared';
+import { Icon } from '@vuestra/components/icon';
 import {
   CellDef,
   DataTable,
   TableColumn,
   TableSort,
   templateColumn,
-} from '@eam-js/components/table';
-import { Tag } from '@eam-js/components/tag';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoDatePipe } from '@eam-js/core/l10n';
-import { DocumentDto } from '@eam-js/documents/api';
+} from '@vuestra/components/table';
+import { Tag } from '@vuestra/components/tag';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDatePipe } from '@vuestra/core/l10n';
+import { DocumentDto } from '@vuestra/documents/api';
 import { DOCUMENTS_DRAG_TYPE } from '../../model/drag';
 import { DocumentStatusTag } from '../../shared/document-status-tag';
 import { DocumentsStore } from './documents.store';

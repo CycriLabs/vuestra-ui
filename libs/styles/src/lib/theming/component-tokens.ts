@@ -1,7 +1,7 @@
 import type { ComponentsTokens, TokenValue } from './tokens';
 
 /*
- * Tokens of the core components in @eam-js/components. They cover shape and
+ * Tokens of the core components in @vuestra/components. They cover shape and
  * surface; variant colors come from the semantic tokens. Colors that a
  * semantic token already describes (card, popover) are not repeated here.
  */

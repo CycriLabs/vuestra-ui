@@ -6,7 +6,7 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { NoteEditorStore } from '../note-editor-store';
 
 /**

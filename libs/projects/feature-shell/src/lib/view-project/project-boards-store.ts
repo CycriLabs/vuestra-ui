@@ -1,14 +1,14 @@
 import { computed, inject, Injector, linkedSignal } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { Dialog } from '@eam-js/components/dialog';
-import { ToastService } from '@eam-js/components/toast';
+import { createPayload } from '@vuestra/backend/api';
+import { Dialog } from '@vuestra/components/dialog';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
-} from '@eam-js/core/http';
-import { IssueDto, KanbanBoardDto } from '@eam-js/projects/api';
+} from '@vuestra/core/http';
+import { IssueDto, KanbanBoardDto } from '@vuestra/projects/api';
 import {
   PROJECT_ISSUES_KEYS,
   PROJECT_KANBAN_BOARDS_KEYS,
@@ -17,7 +17,7 @@ import {
   PROJECTS_KEYS,
   ProjectsApiService,
   ProjectsRepository,
-} from '@eam-js/projects/data-access';
+} from '@vuestra/projects/data-access';
 import { lastValueFrom } from 'rxjs';
 import {
   KanbanBoardSettingsDialog,

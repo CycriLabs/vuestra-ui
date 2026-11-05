@@ -1,11 +1,11 @@
 import { Component, inject, input, output, signal } from '@angular/core';
-import { ClickOutside } from '@eam-js/components/click-outside';
+import { ClickOutside } from '@vuestra/components/click-outside';
 import {
   CollectionSelectComponent,
   DataLoader,
-} from '@eam-js/components/collection-select';
-import { MilestoneDto } from '@eam-js/projects/api';
-import { ProjectMilestonesApiService } from '@eam-js/projects/data-access';
+} from '@vuestra/components/collection-select';
+import { MilestoneDto } from '@vuestra/projects/api';
+import { ProjectMilestonesApiService } from '@vuestra/projects/data-access';
 
 @Component({
   selector: 'milestone-picker',

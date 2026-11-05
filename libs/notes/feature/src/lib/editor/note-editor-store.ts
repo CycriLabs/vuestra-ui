@@ -1,9 +1,9 @@
 import { computed, DestroyRef, inject, Service, signal } from '@angular/core';
-import { ToastService } from '@eam-js/components/toast';
-import { injectMutation } from '@eam-js/core/http';
-import { NoteDto, UpdateNoteDto } from '@eam-js/notes/api';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
-import { History } from '@eam-js/components/history';
+import { ToastService } from '@vuestra/components/toast';
+import { injectMutation } from '@vuestra/core/http';
+import { NoteDto, UpdateNoteDto } from '@vuestra/notes/api';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
+import { History } from '@vuestra/components/history';
 import { NoteBody } from '../model/note-body-format';
 import { displayName } from '../model/display-name';
 import { plainText } from '../model/note-body';

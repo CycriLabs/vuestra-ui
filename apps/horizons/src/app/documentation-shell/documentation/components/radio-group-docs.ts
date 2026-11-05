@@ -1,11 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   focusFirstInvalidField,
   FormFieldImports,
-} from '@eam-js/components/form-field';
-import { RadioGroupImports } from '@eam-js/components/radio-group';
+} from '@vuestra/components/form-field';
+import { RadioGroupImports } from '@vuestra/components/radio-group';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

@@ -10,10 +10,10 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
-import { translateSignal, TranslocoService } from '@eam-js/core/i18n';
+import { translateSignal, TranslocoService } from '@vuestra/core/i18n';
 import { filter } from 'rxjs';
 
-const APP_TITLE = 'Enterprise Administration & Management';
+const APP_TITLE = 'Vuestra';
 
 @Service()
 export class AppTitleStrategy extends TitleStrategy {

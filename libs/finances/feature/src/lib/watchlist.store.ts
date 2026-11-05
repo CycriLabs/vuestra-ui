@@ -1,13 +1,13 @@
 import { computed, inject, signal } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { ToastService } from '@eam-js/components/toast';
-import { ApiError, injectQuery, QueryClient } from '@eam-js/core/http';
-import { TranslocoService } from '@eam-js/core/i18n';
-import { AddWatchlistEntryDto } from '@eam-js/finances/api';
+import { createPayload } from '@vuestra/backend/api';
+import { ToastService } from '@vuestra/components/toast';
+import { ApiError, injectQuery, QueryClient } from '@vuestra/core/http';
+import { TranslocoService } from '@vuestra/core/i18n';
+import { AddWatchlistEntryDto } from '@vuestra/finances/api';
 import {
   WATCHLIST_KEYS,
   WatchlistApiService,
-} from '@eam-js/finances/data-access';
+} from '@vuestra/finances/data-access';
 import { lastValueFrom } from 'rxjs';
 
 /**

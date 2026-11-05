@@ -1,6 +1,6 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
 import { firstValueFrom } from 'rxjs';
 import { ProjectIssuesApiService } from './project-issues-api.service';
 

@@ -12,17 +12,17 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { Tag } from '@eam-js/components/tag';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoDatePipe } from '@eam-js/core/l10n';
-import { SprintDto } from '@eam-js/projects/api';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { Tag } from '@vuestra/components/tag';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDatePipe } from '@vuestra/core/l10n';
+import { SprintDto } from '@vuestra/projects/api';
 import {
   formatEstimation,
   IssueCard,
   IssueCardModel,
-} from '@eam-js/projects/ui';
+} from '@vuestra/projects/ui';
 import {
   BacklogMove,
   BacklogSection,

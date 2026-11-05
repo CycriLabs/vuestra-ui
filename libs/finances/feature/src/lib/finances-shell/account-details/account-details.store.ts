@@ -1,13 +1,17 @@
 import { HttpParams } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
-import { composeMixins, DateRange, Pagination } from '@eam-js/core/data-access';
-import { injectQuery, QueryClient } from '@eam-js/core/http';
-import { TransactionDto } from '@eam-js/finances/api';
+import {
+  composeMixins,
+  DateRange,
+  Pagination,
+} from '@vuestra/core/data-access';
+import { injectQuery, QueryClient } from '@vuestra/core/http';
+import { TransactionDto } from '@vuestra/finances/api';
 import {
   ACCOUNT_TRANSACTIONS_KEYS,
   AccountTransactionsApiService,
-} from '@eam-js/finances/data-access';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+} from '@vuestra/finances/data-access';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import { AccountsStore } from '../../accounts.store';
 

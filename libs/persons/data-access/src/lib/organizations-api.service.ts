@@ -4,15 +4,15 @@ import {
   CollectionDto,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   CreateOrganizationDto,
   OrganizationDto,
   OrganizationsApi,
   PersonStatus,
   UpdateOrganizationDto,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 import { map, Observable } from 'rxjs';
 
 export const ORGANIZATIONS_KEYS = {

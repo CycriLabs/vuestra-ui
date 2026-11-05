@@ -1,12 +1,12 @@
 import { computed } from '@angular/core';
-import { AttachmentStatus } from '@eam-js/attachments/api';
-import { SortParameter } from '@eam-js/backend/api';
+import { AttachmentStatus } from '@vuestra/attachments/api';
+import { SortParameter } from '@vuestra/backend/api';
 import {
   DOCUMENT_TYPES,
   DocumentsFilterParamDto,
   DocumentType,
-} from '@eam-js/documents/api';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+} from '@vuestra/documents/api';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { FILE_KINDS, FileKind } from './document-meta';
 
 /** Predefined selections of documents, offered in the sidebar. */

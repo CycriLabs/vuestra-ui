@@ -1,12 +1,12 @@
-import { DatePicker } from '@eam-js/components/date-picker';
+import { DatePicker } from '@vuestra/components/date-picker';
 import { Component, computed, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { Select } from '@eam-js/components/select';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { DeskBookingSlot, DeskBookingSlotMapping } from '@eam-js/persons/api';
+import { Button } from '@vuestra/components/button';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { Select } from '@vuestra/components/select';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { DeskBookingSlot, DeskBookingSlotMapping } from '@vuestra/persons/api';
 import { parseISO } from 'date-fns';
 import {
   DESK_BOOKING_SLOTS,

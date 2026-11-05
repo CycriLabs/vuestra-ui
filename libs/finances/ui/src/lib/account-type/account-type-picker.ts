@@ -1,13 +1,13 @@
 import { booleanAttribute, Component, input, model } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { Icon } from '@eam-js/components/icon';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Icon } from '@vuestra/components/icon';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import {
   AccountClassifications,
   AccountType,
   AccountTypes,
   AccountTypeTraits,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import { AccountTypeIcons } from './account-type-icons';
 
 const GROUPS = AccountClassifications.map(classification => ({

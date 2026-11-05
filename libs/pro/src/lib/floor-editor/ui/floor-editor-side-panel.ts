@@ -8,14 +8,14 @@ import {
   TemplateRef,
   viewChild,
 } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Checkbox } from '@eam-js/components/checkbox';
-import { FileUpload } from '@eam-js/components/file-upload';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { Select } from '@eam-js/components/select';
-import { Tooltip } from '@eam-js/components/tooltip';
+import { Button } from '@vuestra/components/button';
+import { Checkbox } from '@vuestra/components/checkbox';
+import { FileUpload } from '@vuestra/components/file-upload';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { Select } from '@vuestra/components/select';
+import { Tooltip } from '@vuestra/components/tooltip';
 import { Sel, SelKind } from '../geometry/geometry';
 import {
   DEFAULT_MARKER_ICON,

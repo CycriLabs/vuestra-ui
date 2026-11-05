@@ -6,36 +6,36 @@ import {
   input,
   output,
 } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { Icon } from '@eam-js/components/icon';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { ToastService } from '@eam-js/components/toast';
+import { createPayload } from '@vuestra/backend/api';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { Icon } from '@vuestra/components/icon';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
-} from '@eam-js/core/http';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { TranslocoLocaleService } from '@eam-js/core/l10n';
-import { AccountDto, PositionDto, TradeDto } from '@eam-js/finances/api';
+} from '@vuestra/core/http';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { TranslocoLocaleService } from '@vuestra/core/l10n';
+import { AccountDto, PositionDto, TradeDto } from '@vuestra/finances/api';
 import {
   INVESTMENTS_KEYS,
   InvestmentsApiService,
   SECURITIES_KEYS,
-} from '@eam-js/finances/data-access';
+} from '@vuestra/finances/data-access';
 import {
   PortfolioSummary,
   PositionList,
   PositionTradeEvent,
   TradeList,
-} from '@eam-js/finances/ui';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/finances/ui';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
 import {
   SecurityFundamentalsDialog,

@@ -1,15 +1,15 @@
 import { Component, inject, signal } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { Button } from '@eam-js/components/button';
+import { createPayload } from '@vuestra/backend/api';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { FileUpload } from '@eam-js/components/file-upload';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { AccountDto, TransactionDto } from '@eam-js/finances/api';
-import { AccountTransactionsApiService } from '@eam-js/finances/data-access';
+} from '@vuestra/components/dialog';
+import { FileUpload } from '@vuestra/components/file-upload';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { AccountDto, TransactionDto } from '@vuestra/finances/api';
+import { AccountTransactionsApiService } from '@vuestra/finances/data-access';
 
 export interface AttachReceiptDialogData {
   account?: AccountDto;

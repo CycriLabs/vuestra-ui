@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Input } from '@eam-js/components/input';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Input } from '@vuestra/components/input';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

@@ -1,9 +1,9 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { ApiError } from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { PROJECT_ATTACHMENTS_KEYS } from '@eam-js/projects/data-access';
+import { ApiError } from '@vuestra/core/http';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { PROJECT_ATTACHMENTS_KEYS } from '@vuestra/projects/data-access';
 import { firstValueFrom } from 'rxjs';
 import { ProjectAttachmentsAdapters } from './project-attachments-adapters';
 

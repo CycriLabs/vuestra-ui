@@ -1,21 +1,21 @@
 import { Component, inject, Injector, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   CollectionSelectComponent,
   DataLoader,
-} from '@eam-js/components/collection-select';
-import { Dialog } from '@eam-js/components/dialog';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { SelectLabelDef, SelectOptionDef } from '@eam-js/components/select';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { SecurityDto } from '@eam-js/finances/api';
-import { SecuritiesApiService } from '@eam-js/finances/data-access';
-import { SecurityAvatar } from '@eam-js/finances/ui';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/components/collection-select';
+import { Dialog } from '@vuestra/components/dialog';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { SelectLabelDef, SelectOptionDef } from '@vuestra/components/select';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { SecurityDto } from '@vuestra/finances/api';
+import { SecuritiesApiService } from '@vuestra/finances/data-access';
+import { SecurityAvatar } from '@vuestra/finances/ui';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { of } from 'rxjs';
-import { TranslocoDecimalPipe } from '@eam-js/core/l10n';
+import { TranslocoDecimalPipe } from '@vuestra/core/l10n';
 import { SecurityDialog, SecurityDialogData } from '../security-dialog';
 import { SecurityRef } from './trade-model';
 

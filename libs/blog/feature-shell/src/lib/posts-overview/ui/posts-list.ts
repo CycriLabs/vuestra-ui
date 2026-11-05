@@ -1,11 +1,11 @@
 import { Component, input } from '@angular/core';
-import { PostDto } from '@eam-js/blog/api';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
+import { PostDto } from '@vuestra/blog/api';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
 import {
   ViewContainerComponent,
   ViewState,
-} from '@eam-js/components/view-container';
+} from '@vuestra/components/view-container';
 import { PostPreview } from './post-preview';
 
 @Component({

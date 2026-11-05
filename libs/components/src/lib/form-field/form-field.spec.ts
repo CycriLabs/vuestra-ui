@@ -7,7 +7,7 @@ import {
   minLength,
   required,
 } from '@angular/forms/signals';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { Input } from '../input/input';
 import { Select } from '../select/select';
 import { focusFirstInvalidField } from './focus-first-invalid-field';

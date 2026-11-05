@@ -11,8 +11,8 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { TranslocoPipe } from '@eam-js/core/i18n';
-import { injectLocale } from '@eam-js/core/l10n';
+import { TranslocoPipe } from '@vuestra/core/i18n';
+import { injectLocale } from '@vuestra/core/l10n';
 import { Button } from '../button';
 import { calendarWeeks, firstDayOfWeek } from '../calendar/utils';
 import { Icon } from '../icon';

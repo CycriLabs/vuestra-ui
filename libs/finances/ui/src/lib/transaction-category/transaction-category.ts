@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
-import { Tag } from '@eam-js/components/tag';
-import { translateObjectSignal } from '@eam-js/core/i18n';
-import { CategoryDto } from '@eam-js/finances/api';
+import { Tag } from '@vuestra/components/tag';
+import { translateObjectSignal } from '@vuestra/core/i18n';
+import { CategoryDto } from '@vuestra/finances/api';
 
 @Component({
   selector: 'transaction-category',

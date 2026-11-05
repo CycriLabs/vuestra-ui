@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
-import { Stat, StatActions, Stats } from '@eam-js/components/stat';
+import { Stat, StatActions, Stats } from '@vuestra/components/stat';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface StatOptions {

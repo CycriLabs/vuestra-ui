@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { TranslocoDatePipe, TranslocoDecimalPipe } from '@eam-js/core/l10n';
+import { TranslocoDatePipe, TranslocoDecimalPipe } from '@vuestra/core/l10n';
 import { ChartService } from './chart.service';
 
 /** Offset between the pointer and the tooltip in pixels. */

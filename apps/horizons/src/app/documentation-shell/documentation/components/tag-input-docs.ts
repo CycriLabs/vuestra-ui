@@ -7,9 +7,9 @@ import {
   minLength,
   readonly,
 } from '@angular/forms/signals';
-import { Checkbox } from '@eam-js/components/checkbox';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { TagInput } from '@eam-js/components/tag-input';
+import { Checkbox } from '@vuestra/components/checkbox';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { TagInput } from '@vuestra/components/tag-input';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

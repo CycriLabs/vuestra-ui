@@ -1,7 +1,7 @@
 import { inject, Service } from '@angular/core';
-import { RequestBuilder } from '@eam-js/core/http';
-import { type PersonDto } from '@eam-js/persons/api';
-import { UserDto, UsersApi } from '@eam-js/users/api';
+import { RequestBuilder } from '@vuestra/core/http';
+import { type PersonDto } from '@vuestra/persons/api';
+import { UserDto, UsersApi } from '@vuestra/users/api';
 import { Observable } from 'rxjs';
 
 export const USERS_KEYS = {

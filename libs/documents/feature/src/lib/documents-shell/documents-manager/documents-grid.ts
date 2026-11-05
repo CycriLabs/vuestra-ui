@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { fileIcon, fileSize } from '@eam-js/attachments/shared';
-import { CardImports } from '@eam-js/components/card';
-import { Checkbox } from '@eam-js/components/checkbox';
-import { Icon } from '@eam-js/components/icon';
-import { PageEvent, Paginator } from '@eam-js/components/paginator';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { DocumentDto } from '@eam-js/documents/api';
+import { fileIcon, fileSize } from '@vuestra/attachments/shared';
+import { CardImports } from '@vuestra/components/card';
+import { Checkbox } from '@vuestra/components/checkbox';
+import { Icon } from '@vuestra/components/icon';
+import { PageEvent, Paginator } from '@vuestra/components/paginator';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { DocumentDto } from '@vuestra/documents/api';
 import { DOCUMENTS_DRAG_TYPE } from '../../model/drag';
 import { DocumentStatusTag } from '../../shared/document-status-tag';
 import { DocumentsStore } from './documents.store';

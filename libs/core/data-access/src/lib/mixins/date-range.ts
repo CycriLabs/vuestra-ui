@@ -1,5 +1,5 @@
 import { computed } from '@angular/core';
-import { endOfQuarter, startOfQuarter } from '@eam-js/core/time';
+import { endOfQuarter, startOfQuarter } from '@vuestra/core/time';
 import { linkedQueryParam } from 'ngxtension/linked-query-param';
 import { Constructor } from './base';
 

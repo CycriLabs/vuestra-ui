@@ -1,13 +1,13 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
+import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
 import {
   expectRequest,
   provideHttpTesting,
   settleQueries,
-} from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { MilestoneDto, ProjectDto } from '@eam-js/projects/api';
+} from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { MilestoneDto, ProjectDto } from '@vuestra/projects/api';
 import en from '../../i18n/en.json';
 import { MilestoneDialog, MilestoneDialogData } from './milestone-dialog';
 

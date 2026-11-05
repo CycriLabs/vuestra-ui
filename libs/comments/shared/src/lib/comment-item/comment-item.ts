@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
-import { CommentDto } from '@eam-js/comments/api';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { PersonAvatarLazy } from '@eam-js/persons/shared';
+import { CommentDto } from '@vuestra/comments/api';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { PersonAvatarLazy } from '@vuestra/persons/shared';
 
 @Component({
   selector: 'comment-item',

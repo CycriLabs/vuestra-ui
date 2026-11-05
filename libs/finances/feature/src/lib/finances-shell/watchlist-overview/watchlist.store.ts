@@ -1,24 +1,24 @@
 import { computed, effect, inject, untracked } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { ToastService } from '@eam-js/components/toast';
+import { createPayload } from '@vuestra/backend/api';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
-} from '@eam-js/core/http';
+} from '@vuestra/core/http';
 import {
   AddWatchlistEntryDto,
   SecurityPriceSyncDto,
   WatchlistEntryDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import {
   INVESTMENTS_KEYS,
   SECURITIES_KEYS,
   SecuritiesApiService,
   WATCHLIST_KEYS,
   WatchlistApiService,
-} from '@eam-js/finances/data-access';
+} from '@vuestra/finances/data-access';
 import { lastValueFrom } from 'rxjs';
 
 const I18N = 'finances.sec-watchlist';

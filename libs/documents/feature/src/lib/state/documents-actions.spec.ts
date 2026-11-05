@@ -1,15 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { AttachmentStatus } from '@eam-js/attachments/api';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { ToastService } from '@eam-js/components/toast';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { DocumentDto } from '@eam-js/documents/api';
+import { AttachmentStatus } from '@vuestra/attachments/api';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { ToastService } from '@vuestra/components/toast';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { DocumentDto } from '@vuestra/documents/api';
 import {
   DocumentsApiService,
   DocumentsRepository,
-} from '@eam-js/documents/data-access';
+} from '@vuestra/documents/data-access';
 import { of, throwError } from 'rxjs';
 import { DocumentsActions } from './documents-actions';
 

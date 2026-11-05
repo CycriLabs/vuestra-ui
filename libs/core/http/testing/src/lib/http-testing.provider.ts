@@ -4,7 +4,7 @@ import {
   type HttpConfigOptions,
   MODULE_CONFIGS,
   provideHttp,
-} from '@eam-js/core/http';
+} from '@vuestra/core/http';
 
 const DEFAULT_OPTIONS: HttpConfigOptions = {
   apiGateway: 'https://api.cycrilabs.com',

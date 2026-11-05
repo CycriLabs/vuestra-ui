@@ -1,20 +1,20 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { fileIcon, fileSize } from '@eam-js/attachments/shared';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { FileUpload } from '@eam-js/components/file-upload';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { Stat, Stats } from '@eam-js/components/stat';
-import { Tooltip } from '@eam-js/components/tooltip';
-import { injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { DocumentsRepository } from '@eam-js/documents/data-access';
+import { fileIcon, fileSize } from '@vuestra/attachments/shared';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { FileUpload } from '@vuestra/components/file-upload';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { Stat, Stats } from '@vuestra/components/stat';
+import { Tooltip } from '@vuestra/components/tooltip';
+import { injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { DocumentsRepository } from '@vuestra/documents/data-access';
 import { DOCUMENTS_MANAGER } from '../../model/documents-links';
 import {
   DEFAULT_SORT,

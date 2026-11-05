@@ -1,9 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Tag } from '@eam-js/components/tag';
-import { injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
+import { Tag } from '@vuestra/components/tag';
+import { injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
 import { normalizeTag } from '../../model/note-meta';
 import { NoteEditorStore } from '../note-editor-store';
 

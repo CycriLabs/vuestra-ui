@@ -9,8 +9,8 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
 import type { DocsCodeLanguage, DocsCodeTheme } from './docs-code-block.types';
 
 /** How long the copy button shows "Copied". */

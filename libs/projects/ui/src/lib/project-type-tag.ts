@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
-import { Tag } from '@eam-js/components/tag';
-import { translate } from '@eam-js/core/i18n';
-import { ProjectType, ProjectTypeMapping } from '@eam-js/projects/api';
+import { Tag } from '@vuestra/components/tag';
+import { translate } from '@vuestra/core/i18n';
+import { ProjectType, ProjectTypeMapping } from '@vuestra/projects/api';
 
 @Component({
   selector: 'project-type-tag',

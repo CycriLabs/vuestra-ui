@@ -2,7 +2,7 @@ import {
   AccountClassification,
   AccountClassifications,
   AccountDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 
 export interface AccountGroup {
   classification: AccountClassification;

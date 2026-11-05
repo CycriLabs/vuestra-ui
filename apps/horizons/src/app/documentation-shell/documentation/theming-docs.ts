@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { RadioGroupImports } from '@eam-js/components/radio-group';
-import { AppearanceService, BasePreset } from '@eam-js/styles';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { RadioGroupImports } from '@vuestra/components/radio-group';
+import { AppearanceService, BasePreset } from '@vuestra/styles';
 import { DemoComponents } from '../../../components/demo-components';
 import {
   AUGMENTATION_SNIPPET,
@@ -214,7 +214,7 @@ function kebabCase(name: string): string {
       <demo-section id="switching-themes" title="Switching Themes">
         <p class="mb-4">
           <code>provideTheme()</code> from
-          <code>&#64;eam-js/styles</code> applies the default theme before the
+          <code>&#64;vuestra/styles</code> applies the default theme before the
           first render, also on the server. <code>ThemeService</code> applies a
           registered theme by name or any preset directly, and merges partial
           updates into the active preset:

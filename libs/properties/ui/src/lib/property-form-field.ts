@@ -1,10 +1,10 @@
 import { Component, computed, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
-import { Checkbox } from '@eam-js/components/checkbox';
-import { Input } from '@eam-js/components/input';
-import { InteractiveDatepicker } from '@eam-js/components/interactive-datepicker';
-import { Select } from '@eam-js/components/select';
-import { Textarea } from '@eam-js/components/textarea';
+import { Checkbox } from '@vuestra/components/checkbox';
+import { Input } from '@vuestra/components/input';
+import { InteractiveDatepicker } from '@vuestra/components/interactive-datepicker';
+import { Select } from '@vuestra/components/select';
+import { Textarea } from '@vuestra/components/textarea';
 import {
   MultiSelectPropertyDefinition,
   NumberPropertyDefinition,
@@ -13,7 +13,7 @@ import {
   RangePropertyDefinition,
   SelectOption,
   SelectPropertyDefinition,
-} from '@eam-js/properties/api';
+} from '@vuestra/properties/api';
 
 /**
  * Renders a single dynamic property as a signal-forms control.

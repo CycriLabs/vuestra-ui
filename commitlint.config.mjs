@@ -12,7 +12,7 @@ const Configuration = {
       'always',
       [
         '*',
-        'eam-js',
+        'vuestra',
         'horizons',
         'attachments',
         'blog',

@@ -1,12 +1,16 @@
 import { computed, inject } from '@angular/core';
-import { composeMixins, DateRange, Pagination } from '@eam-js/core/data-access';
-import { injectQuery, QueryClient } from '@eam-js/core/http';
-import { CategoryDto, TransactionDto } from '@eam-js/finances/api';
+import {
+  composeMixins,
+  DateRange,
+  Pagination,
+} from '@vuestra/core/data-access';
+import { injectQuery, QueryClient } from '@vuestra/core/http';
+import { CategoryDto, TransactionDto } from '@vuestra/finances/api';
 import {
   TRANSACTIONS_KEYS,
   TransactionsApiService,
-} from '@eam-js/finances/data-access';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+} from '@vuestra/finances/data-access';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 
 export class TransactionsStore extends composeMixins(Pagination, DateRange) {

@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { Dialog } from '@eam-js/components/dialog';
+import { Dialog } from '@vuestra/components/dialog';
 import {
   provideFeatureShellSlotsTesting,
   renderFeatureShellSlot,
-} from '@eam-js/components/feature-shell-container/testing';
-import { ToastService } from '@eam-js/components/toast';
-import { ApiError, QueryClient } from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { PersonStatus } from '@eam-js/persons/api';
-import { OrganizationsApiService } from '@eam-js/persons/data-access';
+} from '@vuestra/components/feature-shell-container/testing';
+import { ToastService } from '@vuestra/components/toast';
+import { ApiError, QueryClient } from '@vuestra/core/http';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { PersonStatus } from '@vuestra/persons/api';
+import { OrganizationsApiService } from '@vuestra/persons/data-access';
 import { of, throwError } from 'rxjs';
 import en from '../../i18n/en.json';
 import { OrganizationDialog } from '../dialogs/organization-dialog';

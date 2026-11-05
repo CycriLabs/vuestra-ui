@@ -8,12 +8,12 @@ import {
   untracked,
 } from '@angular/core';
 import { form, FormField, maxLength, validate } from '@angular/forms/signals';
-import { FloorMarker } from '@eam-js/pro/floor-editor';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Input } from '@eam-js/components/input';
-import { Switch } from '@eam-js/components/switch';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { DeskMarkerData, readDeskMarker } from '@eam-js/persons/api';
+import { FloorMarker } from '@vuestra/pro/floor-editor';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Input } from '@vuestra/components/input';
+import { Switch } from '@vuestra/components/switch';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { DeskMarkerData, readDeskMarker } from '@vuestra/persons/api';
 
 const I18N = 'persons.deskForm';
 /** Maximum length of desk numbers and descriptions, as stored by the backend. */

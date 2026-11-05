@@ -8,7 +8,7 @@ import {
   minLength,
   readonly,
 } from '@angular/forms/signals';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { FormFieldImports } from '../form-field/public_api';
 import { TagInput } from './tag-input';
 

@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
-import { Tag } from '@eam-js/components/tag';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { EarningsSecurityDto } from '@eam-js/finances/api';
-import { SecurityAvatar } from '@eam-js/finances/ui';
+import { Tag } from '@vuestra/components/tag';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { EarningsSecurityDto } from '@vuestra/finances/api';
+import { SecurityAvatar } from '@vuestra/finances/ui';
 
 /** Tracked securities without any earnings data. */
 @Component({

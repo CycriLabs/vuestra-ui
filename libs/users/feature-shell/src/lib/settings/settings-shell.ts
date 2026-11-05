@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   FeatureShellActions,
   FeatureShellContainer,
   FeatureShellSidebar,
-} from '@eam-js/components/feature-shell-container';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/components/feature-shell-container';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { SettingsMenu } from './settings-menu/settings-menu';
 
 @Component({

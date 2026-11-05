@@ -1,10 +1,10 @@
 import { Component, computed, input, output, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { Progress } from '@eam-js/components/progress';
-import { translateObjectSignal, TranslocoDirective } from '@eam-js/core/i18n';
-import { BudgetCategoryDto } from '@eam-js/finances/api';
-import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { Progress } from '@vuestra/components/progress';
+import { translateObjectSignal, TranslocoDirective } from '@vuestra/core/i18n';
+import { BudgetCategoryDto } from '@vuestra/finances/api';
+import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
 
 /**
  * Single category of a budget: actual versus budgeted spending, what is left

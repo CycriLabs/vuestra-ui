@@ -5,14 +5,14 @@ import {
   CollectionRequestDto,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   CreateDashboardDto,
   type DashboardDto,
   DashboardsApi,
   UpdateWidgetDto,
-} from '@eam-js/dashboard/api';
+} from '@vuestra/dashboard/api';
 import { Observable } from 'rxjs';
 
 export const DASHBOARDS_KEYS = {

@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { CategoryDto } from '@eam-js/finances/api';
-import { DateRange, DateRangeFilterComponent } from '@eam-js/finances/ui';
+import { CategoryDto } from '@vuestra/finances/api';
+import { DateRange, DateRangeFilterComponent } from '@vuestra/finances/ui';
 import { TransactionCategorySelector } from '../../transaction-category-selector';
 import { TransactionsStore } from './transactions.store';
 

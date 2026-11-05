@@ -1,18 +1,18 @@
 import { computed, inject, linkedSignal } from '@angular/core';
 import { Router } from '@angular/router';
-import { injectMutation, injectQuery } from '@eam-js/core/http';
+import { injectMutation, injectQuery } from '@vuestra/core/http';
 import {
   CreateDashboardDto,
   DashboardDto,
   UpdateWidgetDto,
   WidgetDto,
-} from '@eam-js/dashboard/api';
-import { DashboardsRepository } from '@eam-js/dashboard/data-access';
+} from '@vuestra/dashboard/api';
+import { DashboardsRepository } from '@vuestra/dashboard/data-access';
 import {
   injectParams,
   linkedQueryParam,
   paramToBoolean,
-} from '@eam-js/utilities/inject';
+} from '@vuestra/utilities/inject';
 import { GridStackOptions } from 'gridstack';
 import { PATH_PARAM_DASHBOARD_ID } from '../routes';
 

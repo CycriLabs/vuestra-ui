@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { AppearanceService } from '@eam-js/styles';
+import { AppearanceService } from '@vuestra/styles';
 import { DocsCommandClient } from './docs-command-client';
 
 describe('DocsCommandClient', () => {

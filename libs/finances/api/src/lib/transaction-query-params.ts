@@ -1,4 +1,4 @@
-import { CollectionRequestDto } from '@eam-js/backend/api';
+import { CollectionRequestDto } from '@vuestra/backend/api';
 import { TransactionStatus } from './transaction-status';
 
 export interface TransactionQueryParams extends CollectionRequestDto {

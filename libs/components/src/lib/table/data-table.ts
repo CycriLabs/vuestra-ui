@@ -14,7 +14,7 @@ import {
   TemplateRef,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslocoPipe } from '@eam-js/core/i18n';
+import { TranslocoPipe } from '@vuestra/core/i18n';
 import { Checkbox } from '../checkbox';
 import { Icon } from '../icon';
 import { PageEvent, Paginator } from '../paginator';

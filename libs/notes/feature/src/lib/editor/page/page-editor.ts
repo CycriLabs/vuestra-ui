@@ -15,15 +15,15 @@ import {
   viewChildren,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { isTypingInForm } from '@eam-js/components/hotkeys';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { Tooltip } from '@eam-js/components/tooltip';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { AudioRecorder } from '@eam-js/components/audio';
-import { InkTool, VpInkToolbar } from '@eam-js/pro/ink';
-import { RichText } from '@eam-js/notes/ui';
+import { Button } from '@vuestra/components/button';
+import { isTypingInForm } from '@vuestra/components/hotkeys';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { Tooltip } from '@vuestra/components/tooltip';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { AudioRecorder } from '@vuestra/components/audio';
+import { InkTool, VpInkToolbar } from '@vuestra/pro/ink';
+import { RichText } from '@vuestra/notes/ui';
 import { InkBlock, PageBlock, PageBody } from '../../model/note-body-format';
 import { NoteTitle } from '../header/note-title';
 import { TagEditor } from '../header/tag-editor';

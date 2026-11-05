@@ -1,5 +1,5 @@
-import { ApiError } from '@eam-js/core/http';
-import { ExchangeRateDto } from '@eam-js/finances/api';
+import { ApiError } from '@vuestra/core/http';
+import { ExchangeRateDto } from '@vuestra/finances/api';
 import {
   normalizeRate,
   rateError,

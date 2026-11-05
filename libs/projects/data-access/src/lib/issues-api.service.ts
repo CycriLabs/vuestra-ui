@@ -3,14 +3,14 @@ import {
   CollectionDto,
   CollectionRequestDto,
   ProcessRequestDto,
-} from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   BulkDeleteIssuesDto,
   IssueDto,
   IssuesApi,
   IssuesRequestParamDto,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 import { Observable, of } from 'rxjs';
 
 export const ISSUES_KEYS = {

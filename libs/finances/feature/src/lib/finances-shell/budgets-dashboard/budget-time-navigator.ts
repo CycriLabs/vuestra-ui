@@ -1,8 +1,8 @@
 import { Component, input, linkedSignal, output } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { DatePicker } from '@eam-js/components/date-picker';
-import { Icon } from '@eam-js/components/icon';
-import { addMonths, startOfMonth } from '@eam-js/core/time';
+import { Button } from '@vuestra/components/button';
+import { DatePicker } from '@vuestra/components/date-picker';
+import { Icon } from '@vuestra/components/icon';
+import { addMonths, startOfMonth } from '@vuestra/core/time';
 
 @Component({
   selector: 'budget-time-navigator',

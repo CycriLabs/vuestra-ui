@@ -26,100 +26,100 @@
     "allowUnreachableCode": false,
     "noUncheckedSideEffectImports": true,
     "paths": {
-      "@eam-js/attachments/api": ["./libs/attachments/api/src/index.ts"],
-      "@eam-js/attachments/data-access": [
+      "@vuestra/attachments/api": ["./libs/attachments/api/src/index.ts"],
+      "@vuestra/attachments/data-access": [
         "./libs/attachments/data-access/src/index.ts"
       ],
-      "@eam-js/attachments/shared": ["./libs/attachments/shared/src/index.ts"],
-      "@eam-js/backend/api": ["./libs/backend/api/src/index.ts"],
-      "@eam-js/blog/api": ["./libs/blog/api/src/index.ts"],
-      "@eam-js/blog/data-access": ["./libs/blog/data-access/src/index.ts"],
-      "@eam-js/blog/feature-shell": ["./libs/blog/feature-shell/src/index.ts"],
-      "@eam-js/charts": ["./libs/charts/src/index.ts"],
-      "@eam-js/comments/api": ["./libs/comments/api/src/index.ts"],
-      "@eam-js/comments/shared": ["./libs/comments/shared/src/index.ts"],
-      "@eam-js/components/*": ["./libs/components/src/lib/*"],
-      "@eam-js/pro/*": ["./libs/pro/src/lib/*"],
-      "@eam-js/core/auth": ["./libs/core/auth/src/index.ts"],
-      "@eam-js/core/common": ["./libs/core/common/src/index.ts"],
-      "@eam-js/core/data-access": ["./libs/core/data-access/src/index.ts"],
-      "@eam-js/core/environment-config": [
+      "@vuestra/attachments/shared": ["./libs/attachments/shared/src/index.ts"],
+      "@vuestra/backend/api": ["./libs/backend/api/src/index.ts"],
+      "@vuestra/blog/api": ["./libs/blog/api/src/index.ts"],
+      "@vuestra/blog/data-access": ["./libs/blog/data-access/src/index.ts"],
+      "@vuestra/blog/feature-shell": ["./libs/blog/feature-shell/src/index.ts"],
+      "@vuestra/charts": ["./libs/charts/src/index.ts"],
+      "@vuestra/comments/api": ["./libs/comments/api/src/index.ts"],
+      "@vuestra/comments/shared": ["./libs/comments/shared/src/index.ts"],
+      "@vuestra/components/*": ["./libs/components/src/lib/*"],
+      "@vuestra/pro/*": ["./libs/pro/src/lib/*"],
+      "@vuestra/core/auth": ["./libs/core/auth/src/index.ts"],
+      "@vuestra/core/common": ["./libs/core/common/src/index.ts"],
+      "@vuestra/core/data-access": ["./libs/core/data-access/src/index.ts"],
+      "@vuestra/core/environment-config": [
         "./libs/core/environment-config/src/index.ts"
       ],
-      "@eam-js/core/http": ["./libs/core/http/src/index.ts"],
-      "@eam-js/core/http/testing": ["./libs/core/http/testing/src/index.ts"],
-      "@eam-js/core/i18n": ["./libs/core/i18n/src/index.ts"],
-      "@eam-js/core/l10n": ["./libs/core/l10n/src/index.ts"],
-      "@eam-js/core/logging": ["./libs/core/logging/src/index.ts"],
-      "@eam-js/core/logging/testing": [
+      "@vuestra/core/http": ["./libs/core/http/src/index.ts"],
+      "@vuestra/core/http/testing": ["./libs/core/http/testing/src/index.ts"],
+      "@vuestra/core/i18n": ["./libs/core/i18n/src/index.ts"],
+      "@vuestra/core/l10n": ["./libs/core/l10n/src/index.ts"],
+      "@vuestra/core/logging": ["./libs/core/logging/src/index.ts"],
+      "@vuestra/core/logging/testing": [
         "./libs/core/logging/testing/src/index.ts"
       ],
-      "@eam-js/core/time": ["./libs/core/time/src/index.ts"],
-      "@eam-js/dashboard/api": ["./libs/dashboard/api/src/index.ts"],
-      "@eam-js/dashboard/data-access": [
+      "@vuestra/core/time": ["./libs/core/time/src/index.ts"],
+      "@vuestra/dashboard/api": ["./libs/dashboard/api/src/index.ts"],
+      "@vuestra/dashboard/data-access": [
         "./libs/dashboard/data-access/src/index.ts"
       ],
-      "@eam-js/dashboard/feature-shell": [
+      "@vuestra/dashboard/feature-shell": [
         "./libs/dashboard/feature-shell/src/index.ts"
       ],
-      "@eam-js/documents/api": ["./libs/documents/api/src/index.ts"],
-      "@eam-js/documents/data-access": [
+      "@vuestra/documents/api": ["./libs/documents/api/src/index.ts"],
+      "@vuestra/documents/data-access": [
         "./libs/documents/data-access/src/index.ts"
       ],
-      "@eam-js/documents/feature": ["./libs/documents/feature/src/index.ts"],
-      "@eam-js/finances/api": ["./libs/finances/api/src/index.ts"],
-      "@eam-js/finances/data-access": [
+      "@vuestra/documents/feature": ["./libs/documents/feature/src/index.ts"],
+      "@vuestra/finances/api": ["./libs/finances/api/src/index.ts"],
+      "@vuestra/finances/data-access": [
         "./libs/finances/data-access/src/index.ts"
       ],
-      "@eam-js/finances/feature": ["./libs/finances/feature/src/index.ts"],
-      "@eam-js/finances/ui": ["./libs/finances/ui/src/index.ts"],
-      "@eam-js/projects/api": ["./libs/projects/api/src/index.ts"],
-      "@eam-js/projects/data-access": [
+      "@vuestra/finances/feature": ["./libs/finances/feature/src/index.ts"],
+      "@vuestra/finances/ui": ["./libs/finances/ui/src/index.ts"],
+      "@vuestra/projects/api": ["./libs/projects/api/src/index.ts"],
+      "@vuestra/projects/data-access": [
         "./libs/projects/data-access/src/index.ts"
       ],
-      "@eam-js/projects/feature-shell": [
+      "@vuestra/projects/feature-shell": [
         "./libs/projects/feature-shell/src/index.ts"
       ],
-      "@eam-js/projects/shared": ["./libs/projects/shared/src/index.ts"],
-      "@eam-js/projects/ui": ["./libs/projects/ui/src/index.ts"],
-      "@eam-js/notes/api": ["./libs/notes/api/src/index.ts"],
-      "@eam-js/notes/data-access": ["./libs/notes/data-access/src/index.ts"],
-      "@eam-js/notes/feature": ["./libs/notes/feature/src/index.ts"],
-      "@eam-js/notes/shared": ["./libs/notes/shared/src/index.ts"],
-      "@eam-js/notes/ui": ["./libs/notes/ui/src/index.ts"],
-      "@eam-js/persons/api": ["./libs/persons/api/src/index.ts"],
-      "@eam-js/persons/data-access": [
+      "@vuestra/projects/shared": ["./libs/projects/shared/src/index.ts"],
+      "@vuestra/projects/ui": ["./libs/projects/ui/src/index.ts"],
+      "@vuestra/notes/api": ["./libs/notes/api/src/index.ts"],
+      "@vuestra/notes/data-access": ["./libs/notes/data-access/src/index.ts"],
+      "@vuestra/notes/feature": ["./libs/notes/feature/src/index.ts"],
+      "@vuestra/notes/shared": ["./libs/notes/shared/src/index.ts"],
+      "@vuestra/notes/ui": ["./libs/notes/ui/src/index.ts"],
+      "@vuestra/persons/api": ["./libs/persons/api/src/index.ts"],
+      "@vuestra/persons/data-access": [
         "./libs/persons/data-access/src/index.ts"
       ],
-      "@eam-js/persons/feature": ["./libs/persons/feature/src/index.ts"],
-      "@eam-js/persons/shared": ["./libs/persons/shared/src/index.ts"],
-      "@eam-js/properties/api": ["./libs/properties/api/src/index.ts"],
-      "@eam-js/properties/data-access": [
+      "@vuestra/persons/feature": ["./libs/persons/feature/src/index.ts"],
+      "@vuestra/persons/shared": ["./libs/persons/shared/src/index.ts"],
+      "@vuestra/properties/api": ["./libs/properties/api/src/index.ts"],
+      "@vuestra/properties/data-access": [
         "./libs/properties/data-access/src/index.ts"
       ],
-      "@eam-js/properties/shared": ["./libs/properties/shared/src/index.ts"],
-      "@eam-js/properties/ui": ["./libs/properties/ui/src/index.ts"],
-      "@eam-js/styles": ["./libs/styles/src/index.ts"],
-      "@eam-js/tickets/api": ["./libs/tickets/api/src/index.ts"],
-      "@eam-js/tickets/data-access": [
+      "@vuestra/properties/shared": ["./libs/properties/shared/src/index.ts"],
+      "@vuestra/properties/ui": ["./libs/properties/ui/src/index.ts"],
+      "@vuestra/styles": ["./libs/styles/src/index.ts"],
+      "@vuestra/tickets/api": ["./libs/tickets/api/src/index.ts"],
+      "@vuestra/tickets/data-access": [
         "./libs/tickets/data-access/src/index.ts"
       ],
-      "@eam-js/tickets/feature-shell": [
+      "@vuestra/tickets/feature-shell": [
         "./libs/tickets/feature-shell/src/index.ts"
       ],
-      "@eam-js/time-logs/api": ["./libs/time-logs/api/src/index.ts"],
-      "@eam-js/time-logs/data-access": [
+      "@vuestra/time-logs/api": ["./libs/time-logs/api/src/index.ts"],
+      "@vuestra/time-logs/data-access": [
         "./libs/time-logs/data-access/src/index.ts"
       ],
-      "@eam-js/users/api": ["./libs/users/api/src/index.ts"],
-      "@eam-js/users/data-access": ["./libs/users/data-access/src/index.ts"],
-      "@eam-js/users/feature-shell": [
+      "@vuestra/users/api": ["./libs/users/api/src/index.ts"],
+      "@vuestra/users/data-access": ["./libs/users/data-access/src/index.ts"],
+      "@vuestra/users/feature-shell": [
         "./libs/users/feature-shell/src/index.ts"
       ],
-      "@eam-js/users/ui": ["./libs/users/ui/src/index.ts"],
-      "@eam-js/users/shared": ["./libs/users/shared/src/index.ts"],
-      "@eam-js/utilities/inject": ["./libs/utilities/inject/src/index.ts"],
-      "@eam-js/utilities/rxjs": ["./libs/utilities/rxjs/src/index.ts"]
+      "@vuestra/users/ui": ["./libs/users/ui/src/index.ts"],
+      "@vuestra/users/shared": ["./libs/users/shared/src/index.ts"],
+      "@vuestra/utilities/inject": ["./libs/utilities/inject/src/index.ts"],
+      "@vuestra/utilities/rxjs": ["./libs/utilities/rxjs/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"],

@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { Divider } from '@eam-js/components/divider';
-import { Icon } from '@eam-js/components/icon';
+import { Button } from '@vuestra/components/button';
+import { Divider } from '@vuestra/components/divider';
+import { Icon } from '@vuestra/components/icon';
 import { AppearanceSettingsDemo } from './demos/appearance-settings-demo';
 import { EmptyAvatarGroupDemo } from './demos/empty-avatar-group-demo';
 import { FieldDemo } from './demos/field-demo';
@@ -26,7 +26,7 @@ import { ItemDemo } from './demos/item-demo';
     <div class="m-auto w-full max-w-3/4">
       <header class="mb-3 flex flex-col items-center gap-4">
         <h1 class="text-primary text-4xl font-bold">
-          Welcome to EAM Component Library
+          Welcome to the Vuestra Component Library
         </h1>
         <p class="text-lg">
           Browse the component library to see examples and documentation for
@@ -39,7 +39,7 @@ import { ItemDemo } from './demos/item-demo';
             View Components
           </a>
           <a
-            href="https://github.com/cycrilabs/eam-js"
+            href="https://github.com/CycriLabs/vuestra-ui"
             target="_blank"
             variant="outline"
             vxButton

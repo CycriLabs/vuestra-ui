@@ -1,22 +1,22 @@
 {
-  "name": "eam-js",
+  "name": "vuestra",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "",
-  "sourceRoot": "apps/eam-js/src",
+  "sourceRoot": "apps/vuestra/src",
   "tags": ["type:app"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
       "defaultConfiguration": "production",
       "options": {
-        "outputPath": "dist/apps/eam-js",
-        "browser": "apps/eam-js/src/main.ts",
-        "tsConfig": "apps/eam-js/tsconfig.app.json",
+        "outputPath": "dist/apps/vuestra",
+        "browser": "apps/vuestra/src/main.ts",
+        "tsConfig": "apps/vuestra/tsconfig.app.json",
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/eam-js/public"
+            "input": "apps/vuestra/public"
           },
           {
             "glob": "pdf.worker.min.mjs",
@@ -64,10 +64,10 @@
       "defaultConfiguration": "development",
       "configurations": {
         "production": {
-          "buildTarget": "eam-js:build:production"
+          "buildTarget": "vuestra:build:production"
         },
         "development": {
-          "buildTarget": "eam-js:build:development"
+          "buildTarget": "vuestra:build:development"
         }
       },
       "readyWhen": {
@@ -95,8 +95,8 @@
       },
       "dependsOn": ["build"],
       "options": {
-        "buildTarget": "eam-js:build",
-        "staticFilePath": "dist/apps/eam-js/browser",
+        "buildTarget": "vuestra:build",
+        "staticFilePath": "dist/apps/vuestra/browser",
         "spa": true
       }
     }

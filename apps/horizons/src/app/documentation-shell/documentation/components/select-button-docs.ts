@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { form, FormField, required } from '@angular/forms/signals';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { SelectButtonImports } from '@eam-js/components/select-button';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { SelectButtonImports } from '@vuestra/components/select-button';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

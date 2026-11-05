@@ -1,14 +1,14 @@
 import { Component, inject, Injector, input, output } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { injectMutation, injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { DocumentFolderDto } from '@eam-js/documents/api';
-import { DocumentsRepository } from '@eam-js/documents/data-access';
-import { truthy } from '@eam-js/utilities/rxjs';
+import { Button } from '@vuestra/components/button';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { injectMutation, injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { DocumentFolderDto } from '@vuestra/documents/api';
+import { DocumentsRepository } from '@vuestra/documents/data-access';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { filter } from 'rxjs';
 import { folderWithDescendants } from '../../model/folder-tree';
 import {

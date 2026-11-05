@@ -1,5 +1,5 @@
-import { CanvasDocument } from '@eam-js/pro/canvas';
-import { createId } from '@eam-js/pro/ink';
+import { CanvasDocument } from '@vuestra/pro/canvas';
+import { createId } from '@vuestra/pro/ink';
 
 export const LINKS: Record<string, string> = {
   'docs:ink': 'Ink components',

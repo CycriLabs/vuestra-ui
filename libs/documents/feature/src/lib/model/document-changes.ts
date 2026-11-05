@@ -2,7 +2,7 @@ import {
   DocumentDto,
   DocumentType,
   UpdateDocumentDto,
-} from '@eam-js/documents/api';
+} from '@vuestra/documents/api';
 
 /** The editable metadata of a document. */
 export interface DocumentFormValue {

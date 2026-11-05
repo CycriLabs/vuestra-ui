@@ -1,13 +1,13 @@
 import { KeyValuePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import {
   CreateIssueRelationshipDto,
   IssueDto,
   IssueRelationshipType,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 import { ViewIssueStore } from '../view-issue-store';
 import { AddRelationshipForm, UiBtxRequest } from './add-relationship-form';
 import { SimpleIssueList } from './simple-issue-list';

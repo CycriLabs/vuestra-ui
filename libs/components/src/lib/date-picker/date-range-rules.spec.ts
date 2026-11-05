@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { form, FormField, MIN_DATE, minDate } from '@angular/forms/signals';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
 import { DatePicker } from './date-picker';
 import { DateRangePicker } from './date-range-picker';
 import { maxDateRange, minDateRange } from './date-range-rules';

@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { VpInteractiveEditor } from '@eam-js/pro/text-editor';
+import { VpInteractiveEditor } from '@vuestra/pro/text-editor';
 
 @Component({
   selector: 'project-description',

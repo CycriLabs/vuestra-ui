@@ -1,14 +1,14 @@
-import { DatePicker } from '@eam-js/components/date-picker';
+import { DatePicker } from '@vuestra/components/date-picker';
 import { Component, computed, inject, input, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FieldTree, FormField } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Select } from '@eam-js/components/select';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { ExchangeRateSources } from '@eam-js/finances/api';
-import { CurrencySelect } from '@eam-js/finances/ui';
+import { Button } from '@vuestra/components/button';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Select } from '@vuestra/components/select';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { ExchangeRateSources } from '@vuestra/finances/api';
+import { CurrencySelect } from '@vuestra/finances/ui';
 import { ExchangeRateFilter } from './exchange-rates.store';
 
 /**

@@ -1,11 +1,11 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { Select } from '@eam-js/components/select';
-import { SelectButtonImports } from '@eam-js/components/select-button';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { RuleOperator } from '@eam-js/finances/api';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { Select } from '@vuestra/components/select';
+import { SelectButtonImports } from '@vuestra/components/select-button';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { RuleOperator } from '@vuestra/finances/api';
 import {
   CONDITION_OPERATORS,
   CONDITION_VALUE_KINDS,

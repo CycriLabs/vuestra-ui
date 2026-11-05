@@ -4,7 +4,7 @@ import {
   Provider,
 } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { EnvironmentConfigService } from '@eam-js/core/environment-config';
+import { EnvironmentConfigService } from '@vuestra/core/environment-config';
 import { AppShell } from './app/app-shell/app-shell';
 import { provideApp } from './app/app.config';
 

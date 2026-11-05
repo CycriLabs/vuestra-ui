@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Dialog } from '@eam-js/components/dialog';
-import { Icon } from '@eam-js/components/icon';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { truthy } from '@eam-js/utilities/rxjs';
+import { Button } from '@vuestra/components/button';
+import { Dialog } from '@vuestra/components/dialog';
+import { Icon } from '@vuestra/components/icon';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { truthy } from '@vuestra/utilities/rxjs';
 import {
   CreateIssueDialog,
   CreateIssueDialogData,

@@ -1,10 +1,10 @@
 import { Component, input, output } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { Icon } from '@eam-js/components/icon';
-import { VpEditorView } from '@eam-js/pro/text-editor';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NoteDto } from '@eam-js/notes/api';
+import { Button } from '@vuestra/components/button';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { Icon } from '@vuestra/components/icon';
+import { VpEditorView } from '@vuestra/pro/text-editor';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { NoteDto } from '@vuestra/notes/api';
 
 @Component({
   selector: 'note-card',

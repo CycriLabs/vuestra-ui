@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { PopoverModule, PopoverService } from '@eam-js/components/popover';
+import { PopoverModule, PopoverService } from '@vuestra/components/popover';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

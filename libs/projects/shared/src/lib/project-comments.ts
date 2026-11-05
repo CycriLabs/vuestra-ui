@@ -1,12 +1,12 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CollectionDto } from '@eam-js/backend/api';
-import { CommentDto } from '@eam-js/comments/api';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { Divider } from '@eam-js/components/divider';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { PersonAvatarLazy } from '@eam-js/persons/shared';
+import { CollectionDto } from '@vuestra/backend/api';
+import { CommentDto } from '@vuestra/comments/api';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { Divider } from '@vuestra/components/divider';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { PersonAvatarLazy } from '@vuestra/persons/shared';
 
 /**
  * Extracts the business id of the issue a comment belongs to. Issue comments

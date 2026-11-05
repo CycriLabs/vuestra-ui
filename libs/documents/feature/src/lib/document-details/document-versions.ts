@@ -1,16 +1,16 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { AttachmentStatus } from '@eam-js/attachments/api';
-import { fileSize } from '@eam-js/attachments/shared';
-import { Button } from '@eam-js/components/button';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { Tag } from '@eam-js/components/tag';
-import { injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { DocumentDto, DocumentVersionDto } from '@eam-js/documents/api';
-import { DocumentsRepository } from '@eam-js/documents/data-access';
+import { AttachmentStatus } from '@vuestra/attachments/api';
+import { fileSize } from '@vuestra/attachments/shared';
+import { Button } from '@vuestra/components/button';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { Tag } from '@vuestra/components/tag';
+import { injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { DocumentDto, DocumentVersionDto } from '@vuestra/documents/api';
+import { DocumentsRepository } from '@vuestra/documents/data-access';
 import { DocumentsActions } from '../state/documents-actions';
 
 /**

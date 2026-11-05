@@ -2,7 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 import {
   TransactionStatus,
   TransactionStatusNames,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 
 @Pipe({ name: 'transactionStatus' })
 export class TransactionStatusPipe implements PipeTransform {

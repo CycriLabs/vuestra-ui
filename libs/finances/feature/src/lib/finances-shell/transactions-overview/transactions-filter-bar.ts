@@ -8,11 +8,11 @@ import {
 } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { PopoverModule, PopoverService } from '@eam-js/components/popover';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { PopoverModule, PopoverService } from '@vuestra/components/popover';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { debounceTime } from 'rxjs';
 import { TransactionsFilterPanel } from './transactions-filter-panel';
 import { TransactionsStore } from './transactions.store';

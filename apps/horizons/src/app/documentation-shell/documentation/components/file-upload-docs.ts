@@ -8,10 +8,10 @@ import {
   readonly,
   validate,
 } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
-import { Checkbox } from '@eam-js/components/checkbox';
-import { FileUpload } from '@eam-js/components/file-upload';
-import { FormFieldImports } from '@eam-js/components/form-field';
+import { Button } from '@vuestra/components/button';
+import { Checkbox } from '@vuestra/components/checkbox';
+import { FileUpload } from '@vuestra/components/file-upload';
+import { FormFieldImports } from '@vuestra/components/form-field';
 import { DemoComponents } from '../../../../components/demo-components';
 
 const MAX_FILE_SIZE = 1_000_000;

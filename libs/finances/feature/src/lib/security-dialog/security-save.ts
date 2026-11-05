@@ -1,8 +1,8 @@
-import { createPayload } from '@eam-js/backend/api';
-import { ApiError } from '@eam-js/core/http';
-import { format } from '@eam-js/core/time';
-import { SecurityDto } from '@eam-js/finances/api';
-import { SecuritiesApiService } from '@eam-js/finances/data-access';
+import { createPayload } from '@vuestra/backend/api';
+import { ApiError } from '@vuestra/core/http';
+import { format } from '@vuestra/core/time';
+import { SecurityDto } from '@vuestra/finances/api';
+import { SecuritiesApiService } from '@vuestra/finances/data-access';
 import { lastValueFrom } from 'rxjs';
 import { orNull, PRICE_DATE_FORMAT, SecurityModel } from './security-model';
 

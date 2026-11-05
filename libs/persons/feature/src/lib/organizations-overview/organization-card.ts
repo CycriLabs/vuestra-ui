@@ -1,14 +1,14 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CardImports } from '@eam-js/components/card';
-import { Icon } from '@eam-js/components/icon';
-import { Tag, TagVariant } from '@eam-js/components/tag';
-import { TranslocoDirective, TranslocoPipe } from '@eam-js/core/i18n';
+import { CardImports } from '@vuestra/components/card';
+import { Icon } from '@vuestra/components/icon';
+import { Tag, TagVariant } from '@vuestra/components/tag';
+import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
 import {
   OrganizationDto,
   OrganizationRole,
   OrganizationRoleMapping,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 
 const ROLE_VARIANTS: Record<OrganizationRole, TagVariant> = {
   OWNER: 'primary',

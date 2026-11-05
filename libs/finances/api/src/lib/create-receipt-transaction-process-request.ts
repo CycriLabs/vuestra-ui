@@ -1,4 +1,4 @@
-import { ProcessRequestDto } from '@eam-js/backend/api';
+import { ProcessRequestDto } from '@vuestra/backend/api';
 
 export interface CreateReceiptTransactionDto {
   mimeType: string;

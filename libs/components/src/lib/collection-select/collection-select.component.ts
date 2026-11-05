@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormValueControl } from '@angular/forms/signals';
-import { indicate } from '@eam-js/utilities/rxjs';
+import { indicate } from '@vuestra/utilities/rxjs';
 import { map, Observable, of, Subscription } from 'rxjs';
 import { FormFieldControl } from '../form-field/form-field-control';
 import { Select } from '../select/select';

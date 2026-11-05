@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
 import {
   Sidebar,
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
-} from '@eam-js/components/sidebar';
+} from '@vuestra/components/sidebar';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

@@ -1,9 +1,9 @@
 import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { PersonAvatarLazy } from '@eam-js/persons/shared';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { PersonAvatarLazy } from '@vuestra/persons/shared';
 import { AttachmentList, AttachmentListItem } from './attachment-list';
 
 @Component({ selector: 'person-avatar-lazy', template: '' })

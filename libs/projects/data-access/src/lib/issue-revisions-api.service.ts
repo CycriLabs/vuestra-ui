@@ -1,7 +1,7 @@
 import { inject, Service } from '@angular/core';
-import { CollectionDto, CollectionRequestDto } from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
-import { IssueRevisionDto, ProjectIssuesApi } from '@eam-js/projects/api';
+import { CollectionDto, CollectionRequestDto } from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
+import { IssueRevisionDto, ProjectIssuesApi } from '@vuestra/projects/api';
 import { Observable } from 'rxjs';
 
 export const ISSUE_ACTIVITY_KEYS = {

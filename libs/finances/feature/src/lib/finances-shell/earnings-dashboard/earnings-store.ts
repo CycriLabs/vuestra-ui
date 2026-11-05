@@ -6,24 +6,24 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { isoDate } from '@eam-js/components/calendar';
-import { ToastService } from '@eam-js/components/toast';
+import { isoDate } from '@vuestra/components/calendar';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
-} from '@eam-js/core/http';
-import { TranslocoService } from '@eam-js/core/i18n';
+} from '@vuestra/core/http';
+import { TranslocoService } from '@vuestra/core/i18n';
 import {
   EarningsCalendarDto,
   EarningsCalendarParams,
   EarningsSyncDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import {
   EARNINGS_KEYS,
   EarningsApiService,
-} from '@eam-js/finances/data-access';
+} from '@vuestra/finances/data-access';
 import { lastValueFrom } from 'rxjs';
 import { earningsParams, EarningsView } from './earnings-params';
 

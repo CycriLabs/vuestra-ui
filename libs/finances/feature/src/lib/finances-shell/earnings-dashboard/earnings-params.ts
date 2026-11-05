@@ -1,11 +1,11 @@
 import { computed } from '@angular/core';
-import { isoDate } from '@eam-js/components/calendar';
+import { isoDate } from '@vuestra/components/calendar';
 import {
   EarningsEventStatus,
   EarningsScope,
   EarningsScopes,
-} from '@eam-js/finances/api';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+} from '@vuestra/finances/api';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import {
   addMonths,
   endOfMonth,

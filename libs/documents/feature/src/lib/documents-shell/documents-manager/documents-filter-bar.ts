@@ -1,18 +1,18 @@
 import { Component, computed, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { Select } from '@eam-js/components/select';
-import { SelectButtonImports } from '@eam-js/components/select-button';
-import { Tag } from '@eam-js/components/tag';
-import { Tooltip } from '@eam-js/components/tooltip';
+import { Button } from '@vuestra/components/button';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { Select } from '@vuestra/components/select';
+import { SelectButtonImports } from '@vuestra/components/select-button';
+import { Tag } from '@vuestra/components/tag';
+import { Tooltip } from '@vuestra/components/tooltip';
 import {
   translateObjectSignal,
   translateSignal,
   TranslocoDirective,
-} from '@eam-js/core/i18n';
-import { DOCUMENT_TYPES, DocumentType } from '@eam-js/documents/api';
+} from '@vuestra/core/i18n';
+import { DOCUMENT_TYPES, DocumentType } from '@vuestra/documents/api';
 import { FILE_KINDS, FileKind } from '../../model/document-meta';
 import {
   DocumentsDisplay,

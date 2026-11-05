@@ -15,11 +15,11 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { Tooltip } from '@eam-js/components/tooltip';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { Tooltip } from '@vuestra/components/tooltip';
 import { createId } from '../ink/ink-geometry';
 import { InkTool } from '../ink/ink-preferences';
 import { PdfPageAnnotations } from './pdf-types';

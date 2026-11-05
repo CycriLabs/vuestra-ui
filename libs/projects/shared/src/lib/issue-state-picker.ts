@@ -1,11 +1,11 @@
 import { Component, computed, input, output, signal } from '@angular/core';
-import { Tag } from '@eam-js/components/tag';
-import { ClickOutside } from '@eam-js/components/click-outside';
+import { Tag } from '@vuestra/components/tag';
+import { ClickOutside } from '@vuestra/components/click-outside';
 import {
   WorkflowDto,
   WorkflowStateDto,
   WorkflowTransitionDto,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 
 export interface IssueStateTransitionOption {
   toStateId: string;

@@ -12,7 +12,7 @@ const defaultConfig: ButtonConfig = {
 };
 
 const ButtonConfigToken = new InjectionToken<ButtonConfig>(
-  '[@eam-js/components/button] Configuration'
+  '[@vuestra/components/button] Configuration'
 );
 
 export function provideButtonConfig(

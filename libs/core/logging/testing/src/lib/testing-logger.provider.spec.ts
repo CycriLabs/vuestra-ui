@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { Logger, LoggingLevel } from '@eam-js/core/logging';
+import { Logger, LoggingLevel } from '@vuestra/core/logging';
 import {
   injectMemoryLogTarget,
   provideLoggerTesting,

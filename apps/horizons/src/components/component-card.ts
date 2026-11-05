@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CardImports } from '@eam-js/components/card';
+import { CardImports } from '@vuestra/components/card';
 
 export interface ComponentData {
   title: string;

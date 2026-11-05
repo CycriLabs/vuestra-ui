@@ -1,12 +1,12 @@
 import { afterNextRender, Component, computed, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { InkTool, VpInkToolbar } from '@eam-js/pro/ink';
+import { Button } from '@vuestra/components/button';
+import { InkTool, VpInkToolbar } from '@vuestra/pro/ink';
 import {
   exportAnnotatedPdf,
   pdfAnnotationText,
   VpPdfAnnotator,
   PdfPageAnnotations,
-} from '@eam-js/pro/pdf-annotator';
+} from '@vuestra/pro/pdf-annotator';
 import { DemoComponents } from '../../../../components/demo-components';
 
 const TOOLS: InkTool[] = ['select', 'text', 'pen', 'highlighter', 'eraser'];

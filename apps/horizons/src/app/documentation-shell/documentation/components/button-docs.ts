@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
-import { Button, type ButtonVariants } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
+import { Button, type ButtonVariants } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface ButtonOptions {
@@ -161,7 +161,7 @@ interface ButtonOptions {
           <li>
             <code>loading</code>: boolean - Shows a spinner before the label;
             import <code>LoadingButtonDirective</code> from
-            <code>@eam-js/components/loading-button</code>. It doesn't disable
+            <code>@vuestra/components/loading-button</code>. It doesn't disable
             the button, so also bind <code>disabled</code> to avoid double
             submits.
           </li>

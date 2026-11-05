@@ -1,8 +1,8 @@
 import { Component, computed, input, output } from '@angular/core';
-import { Calendar, CalendarDay } from '@eam-js/components/calendar';
-import { Tag, TagVariant } from '@eam-js/components/tag';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { EarningsEventDto } from '@eam-js/finances/api';
+import { Calendar, CalendarDay } from '@vuestra/components/calendar';
+import { Tag, TagVariant } from '@vuestra/components/tag';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { EarningsEventDto } from '@vuestra/finances/api';
 
 /** Entries shown per day; the others are counted. */
 const MAX_ENTRIES = 3;

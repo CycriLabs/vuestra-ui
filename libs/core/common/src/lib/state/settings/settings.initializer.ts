@@ -1,5 +1,5 @@
 import { Service, effect, inject } from '@angular/core';
-import { TranslocoService } from '@eam-js/core/i18n';
+import { TranslocoService } from '@vuestra/core/i18n';
 import { LocalStorageService } from '../../local-storage/local-storage.service';
 import { SettingsFacade, SettingsState } from './settings.facade';
 import { StyleManager } from './style-manager.service';

@@ -1,17 +1,17 @@
 import { Component, effect, inject } from '@angular/core';
-import { Avatar } from '@eam-js/components/avatar';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Dialog } from '@eam-js/components/dialog';
-import { Divider } from '@eam-js/components/divider';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { InstitutionDto } from '@eam-js/finances/api';
-import { truthy } from '@eam-js/utilities/rxjs';
+import { Avatar } from '@vuestra/components/avatar';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Dialog } from '@vuestra/components/dialog';
+import { Divider } from '@vuestra/components/divider';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { InstitutionDto } from '@vuestra/finances/api';
+import { truthy } from '@vuestra/utilities/rxjs';
 import {
   CreateInstitutionDialog,
   CreateInstitutionDialogData,

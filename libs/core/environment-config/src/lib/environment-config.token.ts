@@ -9,7 +9,7 @@ import { EnvironmentConfig } from './environment-config';
 
 export const ENVIRONMENT_CONFIG = new InjectionToken<
   WritableSignal<EnvironmentConfig>
->('[@eam-js/core/environment-config] Configuration');
+>('[@vuestra/core/environment-config] Configuration');
 
 /**
  * Provides the environment configuration to the application. This function can

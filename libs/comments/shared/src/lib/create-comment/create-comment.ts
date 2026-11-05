@@ -1,11 +1,11 @@
 import { Component, ElementRef, input, viewChild } from '@angular/core';
-import { CommentDto } from '@eam-js/comments/api';
-import { Button } from '@eam-js/components/button';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { Textarea } from '@eam-js/components/textarea';
-import { ApiError, CreateMutationResult } from '@eam-js/core/http';
+import { CommentDto } from '@vuestra/comments/api';
+import { Button } from '@vuestra/components/button';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { Textarea } from '@vuestra/components/textarea';
+import { ApiError, CreateMutationResult } from '@vuestra/core/http';
 
 @Component({
   selector: 'create-comment',

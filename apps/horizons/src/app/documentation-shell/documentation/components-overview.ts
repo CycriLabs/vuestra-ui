@@ -1,10 +1,10 @@
 import { Component, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Label, UIFormField } from '@eam-js/components/form-field';
-import { Input } from '@eam-js/components/input';
-import { NotificationBox } from '@eam-js/components/notification';
-import { DataRoute } from '@eam-js/core/common';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+import { Label, UIFormField } from '@vuestra/components/form-field';
+import { Input } from '@vuestra/components/input';
+import { NotificationBox } from '@vuestra/components/notification';
+import { DataRoute } from '@vuestra/core/common';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import {
   ComponentCard,
   ComponentData,

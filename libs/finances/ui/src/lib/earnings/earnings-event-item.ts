@@ -1,11 +1,11 @@
 import { Component, input } from '@angular/core';
-import { Tag, TagVariant } from '@eam-js/components/tag';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoDatePipe } from '@eam-js/core/l10n';
+import { Tag, TagVariant } from '@vuestra/components/tag';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDatePipe } from '@vuestra/core/l10n';
 import {
   EarningsAnnouncementTiming,
   EarningsEventStatus,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import { SecurityAvatar } from '../security-avatar';
 import { EarningsEventView } from './earnings-event-view';
 

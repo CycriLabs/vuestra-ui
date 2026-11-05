@@ -1,5 +1,5 @@
-import { ErrorView } from '@eam-js/components/error';
-import { DataRoutes } from '@eam-js/core/common';
+import { ErrorView } from '@vuestra/components/error';
+import { DataRoutes } from '@vuestra/core/common';
 
 const routes = [
   {

@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 # Development
-npm start                          # Start eam-js app (alias: nx serve eam-js)
+npm start                          # Start vuestra app (alias: nx serve vuestra)
 npm run start:horizons             # Start horizons app
 
 # Testing
@@ -21,7 +21,7 @@ nx format:write                    # Auto-format
 nx format:check                    # Check formatting
 
 # Build
-npx nx build                       # Build eam-js (dev)
+npx nx build                       # Build vuestra (dev)
 npx nx build --prod                # Production build
 ```
 
@@ -37,7 +37,7 @@ This is an **Nx monorepo** with Angular 21 using zoneless change detection and s
 
 ### Apps
 
-- `apps/eam-js` — main EAM business application (HR, CR, projects, finances, documents)
+- `apps/vuestra` — main Vuestra business application (HR, CR, projects, finances, documents)
 - `apps/horizons` — component documentation/showcase app
 
 ### Library Structure
@@ -57,17 +57,17 @@ libs/<domain>/
 Shared cross-domain libraries:
 
 - `libs/core/*` — auth (angular-oauth2-oidc), http (RequestBuilder), i18n (transloco), logging, common (CoreFacade, AppTitleStrategy, DataRoutes), environment-config, processes, time
-- `libs/components/*` — generic UI components (dialog, toast, etc.) imported via `@eam-js/components/<name>`, selector prefix `vx`
-- `libs/pro/*` — enterprise components (board, canvas, floor editor, ink, PDF annotator/editor, text editor) imported via `@eam-js/pro/<name>`, selector prefix `vp`
+- `libs/components/*` — generic UI components (dialog, toast, etc.) imported via `@vuestra/components/<name>`, selector prefix `vx`
+- `libs/pro/*` — enterprise components (board, canvas, floor editor, ink, PDF annotator/editor, text editor) imported via `@vuestra/pro/<name>`, selector prefix `vp`
 - `libs/utilities/inject` and `libs/utilities/rxjs` — utility helpers
 
 ### Key Patterns
 
-**HTTP / data access**: All HTTP calls go through `RequestBuilder` from `@eam-js/core/http`. Clients are `@Injectable({ providedIn: 'root' })` services that inject `RequestBuilder` and expose typed Observables. Query key factories (e.g. `PERSONS_KEYS`) are co-located in the client file.
+**HTTP / data access**: All HTTP calls go through `RequestBuilder` from `@vuestra/core/http`. Clients are `@Injectable({ providedIn: 'root' })` services that inject `RequestBuilder` and expose typed Observables. Query key factories (e.g. `PERSONS_KEYS`) are co-located in the client file.
 
 **State**: Components use Angular signals (`signal`, `computed`). For server state, `@tanstack/angular-query-experimental` is used (injected via `injectQuery`).
 
-**Routing**: All routes use lazy loading via `loadChildren`/`loadComponent`. Feature-shells own their sub-routes. `AuthGuard` from `@eam-js/core/auth` protects authenticated routes.
+**Routing**: All routes use lazy loading via `loadChildren`/`loadComponent`. Feature-shells own their sub-routes. `AuthGuard` from `@vuestra/core/auth` protects authenticated routes.
 
 **i18n**: transloco (`@jsverse/transloco`). Translation files are loaded via `I18nLoader`. Templates use the `transloco` pipe or structural directive.
 
@@ -75,7 +75,7 @@ Shared cross-domain libraries:
 
 ### Import Aliases
 
-All libraries are imported via `@eam-js/<domain>/<layer>`, never by relative path across library boundaries. Aliases are defined in `tsconfig.base.json`.
+All libraries are imported via `@vuestra/<domain>/<layer>`, never by relative path across library boundaries. Aliases are defined in `tsconfig.base.json`.
 
 ## Angular Rules (from copilot-instructions)
 
@@ -97,7 +97,7 @@ Commits are enforced by commitlint (conventional commits + custom scope + ticket
 <type>(<scope>): <subject> (#<ticket-number>)
 ```
 
-Valid scopes: `*`, `eam-js`, `horizons`, `attachments`, `blog`, `charts`, `comments`, `components`, `core`, `dashboard`, `documents`, `finances`, `notes`, `persons`, `pro`, `projects`, `settings`, `styles`, `tickets`, `users`, `utilities`.
+Valid scopes: `*`, `vuestra`, `horizons`, `attachments`, `blog`, `charts`, `comments`, `components`, `core`, `dashboard`, `documents`, `finances`, `notes`, `persons`, `pro`, `projects`, `settings`, `styles`, `tickets`, `users`, `utilities`.
 
 Example: `feat(projects): add milestone filter to project list (#42)`
 
@@ -108,8 +108,8 @@ Example: `feat(projects): add milestone filter to project list (#42)`
 npx nx g @nx/angular:application apps/my-app --style=css --tags=type:app --e2eTestRunner=none
 
 # New library (follow domain/layer structure)
-npx nx g @nx/angular:library --name=<domain>-<layer> --directory=libs/<domain>/<layer> --importPath=@eam-js/<domain>/<layer> --tags=type:<layer>
+npx nx g @nx/angular:library --name=<domain>-<layer> --directory=libs/<domain>/<layer> --importPath=@vuestra/<domain>/<layer> --tags=type:<layer>
 
 # Move existing library
-npx nx g @nx/workspace:move --project <old-name> --destination libs/<domain>/<layer> --importPath=@eam-js/<domain>/<layer> --newProjectName=<new-name>
+npx nx g @nx/workspace:move --project <old-name> --destination libs/<domain>/<layer> --importPath=@vuestra/<domain>/<layer> --newProjectName=<new-name>
 ```

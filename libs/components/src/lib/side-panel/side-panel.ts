@@ -13,7 +13,7 @@ import {
   PLATFORM_ID,
   TemplateRef,
 } from '@angular/core';
-import { WINDOW } from '@eam-js/core/common';
+import { WINDOW } from '@vuestra/core/common';
 
 const defaultHeight = 400;
 const defaultWidth = 400;

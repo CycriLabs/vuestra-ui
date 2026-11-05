@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
-import { isTypingInForm } from '@eam-js/components/hotkeys';
+import { isTypingInForm } from '@vuestra/components/hotkeys';
 import { NotesActions } from '../state/notes-actions';
 import { NotesSidebar } from './notes-sidebar';
 

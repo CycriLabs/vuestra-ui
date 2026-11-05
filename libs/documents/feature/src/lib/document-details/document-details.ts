@@ -6,21 +6,21 @@ import {
   linkedSignal,
   output,
 } from '@angular/core';
-import { AttachmentStatus } from '@eam-js/attachments/api';
+import { AttachmentStatus } from '@vuestra/attachments/api';
 import {
   AttachmentLoader,
   AttachmentViewer,
   fileSize,
   ViewableAttachment,
-} from '@eam-js/attachments/shared';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { TabImports } from '@eam-js/components/tabs';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { DocumentDto } from '@eam-js/documents/api';
-import { DocumentsRepository } from '@eam-js/documents/data-access';
-import { EntityNotes } from '@eam-js/notes/shared';
+} from '@vuestra/attachments/shared';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { TabImports } from '@vuestra/components/tabs';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { DocumentDto } from '@vuestra/documents/api';
+import { DocumentsRepository } from '@vuestra/documents/data-access';
+import { EntityNotes } from '@vuestra/notes/shared';
 import { STATUS_TRANSITIONS } from '../model/document-meta';
 import { DocumentStatusTag } from '../shared/document-status-tag';
 import { DocumentsActions } from '../state/documents-actions';

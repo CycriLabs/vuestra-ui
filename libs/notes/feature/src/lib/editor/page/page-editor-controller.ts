@@ -1,7 +1,7 @@
 import { inject, Service, signal } from '@angular/core';
-import { createId } from '@eam-js/pro/ink';
-import { LinkTrigger, RichText } from '@eam-js/notes/ui';
-import { Recording } from '@eam-js/components/audio';
+import { createId } from '@vuestra/pro/ink';
+import { LinkTrigger, RichText } from '@vuestra/notes/ui';
+import { Recording } from '@vuestra/components/audio';
 import { PageBlock, PageBody } from '../../model/note-body-format';
 import { pageContent } from '../../model/note-body';
 import { AssetUploader } from '../asset-uploader';

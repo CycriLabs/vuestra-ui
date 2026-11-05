@@ -1,18 +1,18 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { ToastService } from '@eam-js/components/toast';
+import { createPayload } from '@vuestra/backend/api';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
-} from '@eam-js/core/http';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { TagDto } from '@eam-js/finances/api';
-import { TAGS_KEYS, TagsApiService } from '@eam-js/finances/data-access';
+} from '@vuestra/core/http';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { TagDto } from '@vuestra/finances/api';
+import { TAGS_KEYS, TagsApiService } from '@vuestra/finances/data-access';
 import { lastValueFrom } from 'rxjs';
 
 /**

@@ -1,9 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { Tooltip } from '@eam-js/components/tooltip';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { Tooltip } from '@vuestra/components/tooltip';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { NoteEditorStore } from '../editor/note-editor-store';
 import { noteType } from '../model/note-body';
 import { EXPORT_FORMATS, ExportFormat, NoteExporter } from './note-exporter';

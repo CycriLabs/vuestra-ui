@@ -8,13 +8,13 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { InkStroke } from '@eam-js/pro/ink';
+import { InkStroke } from '@vuestra/pro/ink';
 import {
   VpInkSurface,
   InkTool,
   strokeBounds,
   unionBounds,
-} from '@eam-js/pro/ink';
+} from '@vuestra/pro/ink';
 import { InkBlock } from '../../model/note-body-format';
 import { INK_UNITS } from './page-blocks';
 

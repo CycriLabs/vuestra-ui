@@ -10,8 +10,8 @@ import {
   maxDateRange,
   minDateRange,
   startOfDay,
-} from '@eam-js/components/date-picker';
-import { FormFieldImports } from '@eam-js/components/form-field';
+} from '@vuestra/components/date-picker';
+import { FormFieldImports } from '@vuestra/components/form-field';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
@@ -72,7 +72,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           <code>minDate()</code> and <code>maxDate()</code> of
           <code>&#64;angular/forms/signals</code> for a date,
           <code>minDateRange()</code> and <code>maxDateRange()</code> of
-          <code>&#64;eam-js/components/date-picker</code> for a range. They
+          <code>&#64;vuestra/components/date-picker</code> for a range. They
           disable the days outside the limits in the calendar and report
           <code>minDate</code> / <code>maxDate</code> errors, e.g. for typed
           dates.

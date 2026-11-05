@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideLoggerTesting } from '@eam-js/core/logging/testing';
+import { provideLoggerTesting } from '@vuestra/core/logging/testing';
 import { ErrorService } from './error.service';
 
 const CURRENT_DATE = new Date(2000, 1, 1, 12, 35);

@@ -8,10 +8,10 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Icon } from '@eam-js/components/icon';
-import { Tag } from '@eam-js/components/tag';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { NotebookDto, NoteSummaryDto } from '@eam-js/notes/api';
+import { Icon } from '@vuestra/components/icon';
+import { Tag } from '@vuestra/components/tag';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { NotebookDto, NoteSummaryDto } from '@vuestra/notes/api';
 import { displayName } from '../model/display-name';
 import { NOTE_DRAG_TYPE } from '../model/drag';
 import { highlight } from '../model/highlight';

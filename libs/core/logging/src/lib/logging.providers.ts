@@ -9,7 +9,7 @@ import { LogTarget } from './log-target';
 import { Logger } from './logger';
 
 export const LOG_TARGET = new InjectionToken<LogTarget[]>(
-  '[@eam-js/core/logger] Log target',
+  '[@vuestra/core/logger] Log target',
   {
     providedIn: 'root',
     factory: () => [new ConsoleLogTarget()],

@@ -3,8 +3,8 @@ import {
   createPayload,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { ApiError, RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/backend/api';
+import { ApiError, RequestBuilder } from '@vuestra/core/http';
 import {
   EarningsApi,
   EarningsCalendarDto,
@@ -12,7 +12,7 @@ import {
   EarningsScope,
   EarningsSyncDto,
   SyncEarningsDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import { catchError, map, Observable, of, throwError } from 'rxjs';
 
 export const EARNINGS_KEYS = {

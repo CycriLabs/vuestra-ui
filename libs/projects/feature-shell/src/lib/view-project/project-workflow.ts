@@ -1,5 +1,5 @@
 import { Component, computed, inject, Injector, input } from '@angular/core';
-import { WorkflowDto } from '@eam-js/projects/api';
+import { WorkflowDto } from '@vuestra/projects/api';
 import {
   initializeModel,
   NgDiagramComponent,

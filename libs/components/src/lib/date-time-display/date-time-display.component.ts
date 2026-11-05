@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { DateFormatOptions, TranslocoDatePipe } from '@eam-js/core/l10n';
+import { DateFormatOptions, TranslocoDatePipe } from '@vuestra/core/l10n';
 
 @Component({
   selector: 'vx-date-time',

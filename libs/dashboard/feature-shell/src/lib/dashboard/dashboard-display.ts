@@ -6,17 +6,17 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
-import { Button } from '@eam-js/components/button';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { Label } from '@eam-js/components/form-field';
-import { HeadingModule } from '@eam-js/components/heading';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { Select } from '@eam-js/components/select';
-import { Switch } from '@eam-js/components/switch';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { DashboardDto, UpdateWidgetDto } from '@eam-js/dashboard/api';
+import { BreadcrumbComponent } from '@vuestra/components/breadcrumb';
+import { Button } from '@vuestra/components/button';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { Label } from '@vuestra/components/form-field';
+import { HeadingModule } from '@vuestra/components/heading';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { Select } from '@vuestra/components/select';
+import { Switch } from '@vuestra/components/switch';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { DashboardDto, UpdateWidgetDto } from '@vuestra/dashboard/api';
 import { GridstackComponent, nodesCB } from 'gridstack/dist/angular';
 import { DashboardStore } from './dashboard.store';
 

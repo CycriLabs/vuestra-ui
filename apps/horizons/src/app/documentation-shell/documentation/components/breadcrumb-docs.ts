@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { BreadcrumbComponent } from '@eam-js/components/breadcrumb';
+import { BreadcrumbComponent } from '@vuestra/components/breadcrumb';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

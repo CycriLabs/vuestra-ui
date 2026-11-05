@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { IsActiveMatchOptions, RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { HeadingModule } from '@eam-js/components/heading';
-import { Icon } from '@eam-js/components/icon';
-import { TabNavImports } from '@eam-js/components/tabs';
+import { Button } from '@vuestra/components/button';
+import { HeadingModule } from '@vuestra/components/heading';
+import { Icon } from '@vuestra/components/icon';
+import { TabNavImports } from '@vuestra/components/tabs';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

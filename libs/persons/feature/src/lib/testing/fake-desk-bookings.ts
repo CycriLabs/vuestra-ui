@@ -1,5 +1,5 @@
-import { CollectionDto, ProcessRequestDto } from '@eam-js/backend/api';
-import { ApiError } from '@eam-js/core/http';
+import { CollectionDto, ProcessRequestDto } from '@vuestra/backend/api';
+import { ApiError } from '@vuestra/core/http';
 import {
   BookingPersonDto,
   CreateDeskBookingDto,
@@ -7,7 +7,7 @@ import {
   DeskBookingErrorCode,
   FloorPlanAvailabilityDto,
   MyDeskBookingsRequestParamDto,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 import { addDays, startOfDay } from 'date-fns';
 import { Observable, of, throwError } from 'rxjs';
 import { isoDate, slotsOverlap } from '../desk-booking/desk-booking-model';

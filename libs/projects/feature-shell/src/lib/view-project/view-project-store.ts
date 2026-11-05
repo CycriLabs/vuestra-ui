@@ -1,16 +1,16 @@
 import { inject, Injector } from '@angular/core';
 import { Router } from '@angular/router';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { injectMutation, injectQuery } from '@eam-js/core/http';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { injectMutation, injectQuery } from '@vuestra/core/http';
 import {
   CreateWorkflowDto,
   MilestoneDto,
   ProjectDto,
-} from '@eam-js/projects/api';
-import { ProjectsRepository } from '@eam-js/projects/data-access';
-import { injectParams } from '@eam-js/utilities/inject';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/projects/api';
+import { ProjectsRepository } from '@vuestra/projects/data-access';
+import { injectParams } from '@vuestra/utilities/inject';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
 import {
   MilestoneDialog,

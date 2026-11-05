@@ -5,16 +5,16 @@ import {
   CollectionRequestDto,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
-import { PersonDto } from '@eam-js/persons/api';
+} from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
+import { PersonDto } from '@vuestra/persons/api';
 import {
   CreateProjectPayloadDto,
   ProjectDto,
   ProjectRequestParamDto,
   ProjectsApi,
   UpdateProjectDto,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 import { Observable } from 'rxjs';
 
 export const PROJECTS_KEYS = {

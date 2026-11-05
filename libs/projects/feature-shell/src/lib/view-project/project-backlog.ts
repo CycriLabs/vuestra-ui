@@ -1,9 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { BacklogSections } from './backlog-sections';
 import { ProjectScrumStore } from './project-scrum-store';
 import { ProjectSprintActions } from './project-sprint-actions';

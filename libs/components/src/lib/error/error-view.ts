@@ -1,7 +1,7 @@
 import { Location } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ErrorService } from '@eam-js/core/common';
+import { ErrorService } from '@vuestra/core/common';
 import { Button } from '../button';
 import { ErrorContainer } from './error-container';
 

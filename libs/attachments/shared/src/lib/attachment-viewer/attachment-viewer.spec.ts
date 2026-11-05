@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { VpPdfEditor } from '@eam-js/pro/pdf-editor';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { VpPdfEditor } from '@vuestra/pro/pdf-editor';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { Observable, of, Subject, throwError } from 'rxjs';
 import { AttachmentViewer, ViewableAttachment } from './attachment-viewer';
 

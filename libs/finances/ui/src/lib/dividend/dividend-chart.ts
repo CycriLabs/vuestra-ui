@@ -13,15 +13,15 @@ import {
   ChartConfig,
   ChartData,
   ChartValueFormatter,
-} from '@eam-js/charts';
-import { ResizeObserverDirective } from '@eam-js/components/resize-observer';
-import { translateObjectSignal, TranslocoDirective } from '@eam-js/core/i18n';
-import { injectLocale, TranslocoLocaleService } from '@eam-js/core/l10n';
+} from '@vuestra/charts';
+import { ResizeObserverDirective } from '@vuestra/components/resize-observer';
+import { translateObjectSignal, TranslocoDirective } from '@vuestra/core/i18n';
+import { injectLocale, TranslocoLocaleService } from '@vuestra/core/l10n';
 import {
   DividendAmountDto,
   DividendAmountMode,
   DividendMonthDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 
 const COLOR = '#4CAF50';
 

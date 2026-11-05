@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { Divider } from '@eam-js/components/divider';
-import { Icon } from '@eam-js/components/icon';
-import { Select } from '@eam-js/components/select';
-import { SettingsFacade } from '@eam-js/core/common';
-import { translate, TranslocoDirective } from '@eam-js/core/i18n';
+import { Divider } from '@vuestra/components/divider';
+import { Icon } from '@vuestra/components/icon';
+import { Select } from '@vuestra/components/select';
+import { SettingsFacade } from '@vuestra/core/common';
+import { translate, TranslocoDirective } from '@vuestra/core/i18n';
 
 @Component({
   selector: 'preferences-settings',

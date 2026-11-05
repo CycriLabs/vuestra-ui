@@ -1,6 +1,6 @@
 import { Highlightable } from '@angular/cdk/a11y';
 import { Directive, ElementRef, inject, input, signal } from '@angular/core';
-import { ProjectDto } from '@eam-js/projects/api';
+import { ProjectDto } from '@vuestra/projects/api';
 
 @Directive({
   selector: '[projectListItem]',

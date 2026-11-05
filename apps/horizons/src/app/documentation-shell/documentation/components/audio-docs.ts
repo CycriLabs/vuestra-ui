@@ -1,13 +1,13 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   AudioMarker,
   AudioPlayer,
   AudioRecorder,
   FormatDurationPipe,
   Recording,
-} from '@eam-js/components/audio';
-import { Icon } from '@eam-js/components/icon';
+} from '@vuestra/components/audio';
+import { Icon } from '@vuestra/components/icon';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface DemoRecording {

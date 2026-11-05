@@ -29,22 +29,27 @@ variable "GITHUB_ACTIONS" {
 }
 
 target "default" {
-    name = "app-${app}"
+    name = "app-${item.app}"
     context = "."
     dockerfile = "./Dockerfile"
+    # `app` is the Nx project, `image` the published image name. The vuestra app
+    # publishes as vuestra-ui, since ghcr.io/cycrilabs/vuestra is the backend image.
     matrix = {
-        "app" = [ "eam-js", "horizons" ]
+        item = [
+            { app = "vuestra", image = "vuestra-ui" },
+            { app = "horizons", image = "horizons" }
+        ]
     }
     args = {
-        APP_NAME = "${app}"
+        APP_NAME = "${item.app}"
     }
     # one cache scope per app, otherwise the matrix targets overwrite each other's cache
-    cache-from = GITHUB_ACTIONS == "true" ? ["type=gha,scope=${app}"] : []
-    cache-to = GITHUB_ACTIONS == "true" ? ["type=gha,scope=${app},mode=max"] : []
+    cache-from = GITHUB_ACTIONS == "true" ? ["type=gha,scope=${item.app}"] : []
+    cache-to = GITHUB_ACTIONS == "true" ? ["type=gha,scope=${item.app},mode=max"] : []
     tags = [
-        "${DOCKER_HOST}/${DOCKER_GROUP}/${app}:${TAG_CHANNEL}",
-        "${DOCKER_HOST}/${DOCKER_GROUP}/${app}:${TAG_MAJOR}",
-        "${DOCKER_HOST}/${DOCKER_GROUP}/${app}:${TAG_MINOR}",
-        "${DOCKER_HOST}/${DOCKER_GROUP}/${app}:${TAG_PATCH}"
+        "${DOCKER_HOST}/${DOCKER_GROUP}/${item.image}:${TAG_CHANNEL}",
+        "${DOCKER_HOST}/${DOCKER_GROUP}/${item.image}:${TAG_MAJOR}",
+        "${DOCKER_HOST}/${DOCKER_GROUP}/${item.image}:${TAG_MINOR}",
+        "${DOCKER_HOST}/${DOCKER_GROUP}/${item.image}:${TAG_PATCH}"
     ]
 }

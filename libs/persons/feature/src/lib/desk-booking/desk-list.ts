@@ -1,8 +1,8 @@
 import { Component, computed, input, model, signal } from '@angular/core';
-import { CardImports } from '@eam-js/components/card';
-import { Switch } from '@eam-js/components/switch';
-import { TranslocoDirective, TranslocoPipe } from '@eam-js/core/i18n';
-import { DeskBookingSlot, DeskBookingSlotMapping } from '@eam-js/persons/api';
+import { CardImports } from '@vuestra/components/card';
+import { Switch } from '@vuestra/components/switch';
+import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
+import { DeskBookingSlot, DeskBookingSlotMapping } from '@vuestra/persons/api';
 import { DeskListFloor, isAvailable, personName } from './desk-booking-model';
 import { DeskStateIcon } from './desk-state-icon';
 

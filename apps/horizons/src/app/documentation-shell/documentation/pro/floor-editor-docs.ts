@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Checkbox } from '@eam-js/components/checkbox';
+import { Button } from '@vuestra/components/button';
+import { Checkbox } from '@vuestra/components/checkbox';
 import {
   emptyPlan,
   VpFloorEditor,
@@ -11,7 +11,7 @@ import {
   VpFloorViewer,
   makeFloor,
   uid,
-} from '@eam-js/pro/floor-editor';
+} from '@vuestra/pro/floor-editor';
 import { DemoComponents } from '../../../../components/demo-components';
 
 function demoPlan(): FloorPlan {

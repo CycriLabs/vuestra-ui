@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
-import { provideCore } from '@eam-js/core/common';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { provideLoggerTesting } from '@eam-js/core/logging/testing';
+import { provideCore } from '@vuestra/core/common';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { provideLoggerTesting } from '@vuestra/core/logging/testing';
 import { ErrorView } from './error-view';
 
 @Component({

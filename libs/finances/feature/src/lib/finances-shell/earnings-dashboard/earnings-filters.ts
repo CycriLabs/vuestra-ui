@@ -1,14 +1,14 @@
 import { Component, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   Select,
   SelectLabelDef,
   SelectOptionDef,
-} from '@eam-js/components/select';
-import { SelectButtonImports } from '@eam-js/components/select-button';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { EarningsScopes } from '@eam-js/finances/api';
-import { DateRange, DateRangeFilterComponent } from '@eam-js/finances/ui';
+} from '@vuestra/components/select';
+import { SelectButtonImports } from '@vuestra/components/select-button';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { EarningsScopes } from '@vuestra/finances/api';
+import { DateRange, DateRangeFilterComponent } from '@vuestra/finances/ui';
 import { EarningsPeriods } from './earnings-params';
 import { EarningsStore } from './earnings-store';
 

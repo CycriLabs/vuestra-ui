@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Hint, Label, UIFormField } from '@eam-js/components/form-field';
-import { Input } from '@eam-js/components/input';
-import { Textarea } from '@eam-js/components/textarea';
+import { Button } from '@vuestra/components/button';
+import { Hint, Label, UIFormField } from '@vuestra/components/form-field';
+import { Input } from '@vuestra/components/input';
+import { Textarea } from '@vuestra/components/textarea';
 
 @Component({
   selector: 'field-demo',

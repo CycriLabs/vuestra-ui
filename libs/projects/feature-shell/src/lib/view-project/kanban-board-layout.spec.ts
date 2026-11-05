@@ -1,4 +1,4 @@
-import { KanbanBoardSwimlaneDto, WorkflowDto } from '@eam-js/projects/api';
+import { KanbanBoardSwimlaneDto, WorkflowDto } from '@vuestra/projects/api';
 import {
   DEFAULT_SWIMLANE_ID,
   isKanbanTransition,

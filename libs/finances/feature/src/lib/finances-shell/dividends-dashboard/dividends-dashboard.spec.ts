@@ -1,26 +1,26 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { ToastService } from '@eam-js/components/toast';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   HttpConfiguration,
   MODULE_CONFIGS,
   QueryClient,
-} from '@eam-js/core/http';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
+} from '@vuestra/core/http';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
 import {
   DividendMonthDto,
   DividendReportDto,
   DividendReportParams,
   DividendSyncDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import {
   DividendsApiService,
   ReportsApiService,
-} from '@eam-js/finances/data-access';
+} from '@vuestra/finances/data-access';
 import { Observable, of, throwError } from 'rxjs';
 import en from '../../../i18n/en.json';
 import { DividendsDashboard } from './dividends-dashboard';

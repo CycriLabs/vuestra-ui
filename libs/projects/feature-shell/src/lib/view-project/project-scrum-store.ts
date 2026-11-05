@@ -1,12 +1,12 @@
 import { computed, inject, linkedSignal } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { ToastService } from '@eam-js/components/toast';
+import { createPayload } from '@vuestra/backend/api';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
-} from '@eam-js/core/http';
+} from '@vuestra/core/http';
 import {
   PROJECT_ISSUES_KEYS,
   PROJECT_SPRINTS_KEYS,
@@ -15,7 +15,7 @@ import {
   ProjectsApiService,
   ProjectSprintsApiService,
   ProjectsRepository,
-} from '@eam-js/projects/data-access';
+} from '@vuestra/projects/data-access';
 import { lastValueFrom } from 'rxjs';
 import {
   applyBacklogMove,

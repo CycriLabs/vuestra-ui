@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
-import { Tag, TagVariant } from '@eam-js/components/tag';
-import { translate } from '@eam-js/core/i18n';
-import { ProjectState, ProjectStateMapping } from '@eam-js/projects/api';
+import { Tag, TagVariant } from '@vuestra/components/tag';
+import { translate } from '@vuestra/core/i18n';
+import { ProjectState, ProjectStateMapping } from '@vuestra/projects/api';
 
 const COLOR_MAPPING: Record<ProjectState, TagVariant> = {
   ACTIVE: 'success',

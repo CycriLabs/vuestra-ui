@@ -7,7 +7,7 @@ import {
   ChartConfig,
   ChartData,
   ChartValueFormatter,
-} from '@eam-js/charts';
+} from '@vuestra/charts';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface BarChartOptions {

@@ -1,6 +1,6 @@
 import { afterNextRender, Component, inject, viewChild } from '@angular/core';
-import { DialogImports, DialogRef } from '@eam-js/components/dialog';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { DialogImports, DialogRef } from '@vuestra/components/dialog';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { CaptureBox } from './capture-box';
 
 /** Capture from anywhere in the notes app (C / Alt+C). */

@@ -1,16 +1,16 @@
 import { Component, computed, input } from '@angular/core';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import {
   type NumberFormatOptions,
   TranslocoCurrencyPipe,
   TranslocoDatePipe,
   TranslocoDecimalPipe,
   TranslocoPercentPipe,
-} from '@eam-js/core/l10n';
+} from '@vuestra/core/l10n';
 import {
   SecurityFundamentalsDto,
   WatchlistKeyFiguresDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 
 /**
  * How a figure is shown: amounts in the security's currency, amounts in

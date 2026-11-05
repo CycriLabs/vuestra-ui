@@ -1,9 +1,9 @@
 import { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { WorkflowStateDto } from '@eam-js/projects/api';
+import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { WorkflowStateDto } from '@vuestra/projects/api';
 import {
   KanbanBoardSettingsDialog,
   KanbanBoardSettingsDialogData,

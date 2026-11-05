@@ -1,19 +1,19 @@
 import { Component, inject, signal } from '@angular/core';
 import { form, FormField, FormRoot, required } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
+} from '@vuestra/components/dialog';
 import {
   focusFirstInvalidField,
   FormFieldImports,
-} from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { CreateFloorPlanDto, FloorPlanDto } from '@eam-js/persons/api';
+} from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { CreateFloorPlanDto, FloorPlanDto } from '@vuestra/persons/api';
 
 export interface FloorPlanDialogData {
   /** The floor plan to rename; creates a new one if not given. */

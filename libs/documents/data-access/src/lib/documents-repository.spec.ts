@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { QueryClient } from '@eam-js/core/http';
-import { DocumentDto } from '@eam-js/documents/api';
+import { QueryClient } from '@vuestra/core/http';
+import { DocumentDto } from '@vuestra/documents/api';
 import { of, throwError } from 'rxjs';
 import { DocumentsApiService } from './documents-api.service';
 import { DocumentsRepository } from './documents-repository';

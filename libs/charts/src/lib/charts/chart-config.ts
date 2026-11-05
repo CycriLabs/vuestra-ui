@@ -1,4 +1,4 @@
-import { DateFormatOptions, NumberFormatOptions } from '@eam-js/core/l10n';
+import { DateFormatOptions, NumberFormatOptions } from '@vuestra/core/l10n';
 
 export interface ChartConfig {
   type: 'line' | 'bar' | 'donut' | 'pie';

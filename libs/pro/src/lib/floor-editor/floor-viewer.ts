@@ -7,7 +7,7 @@ import {
   output,
   untracked,
 } from '@angular/core';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import { VpFloorEditorCanvas } from './canvas/floor-editor-canvas';
 import { FloorMarker, FloorPlan } from './model/floor-plan.types';
 import { FloorEditorStore } from './state/floor-editor-store';

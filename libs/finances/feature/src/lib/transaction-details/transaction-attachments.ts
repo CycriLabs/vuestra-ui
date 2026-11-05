@@ -7,17 +7,17 @@ import {
   signal,
 } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { AttachmentDto } from '@eam-js/attachments/api';
-import { AttachmentsApiService } from '@eam-js/attachments/data-access';
-import { fileIcon, fileSize } from '@eam-js/attachments/shared';
-import { Button } from '@eam-js/components/button';
-import { Dialog } from '@eam-js/components/dialog';
-import { Icon } from '@eam-js/components/icon';
-import { ToastService } from '@eam-js/components/toast';
-import { ApiError, injectQuery, QueryClient } from '@eam-js/core/http';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { AccountDto, TransactionDto } from '@eam-js/finances/api';
-import { truthy } from '@eam-js/utilities/rxjs';
+import { AttachmentDto } from '@vuestra/attachments/api';
+import { AttachmentsApiService } from '@vuestra/attachments/data-access';
+import { fileIcon, fileSize } from '@vuestra/attachments/shared';
+import { Button } from '@vuestra/components/button';
+import { Dialog } from '@vuestra/components/dialog';
+import { Icon } from '@vuestra/components/icon';
+import { ToastService } from '@vuestra/components/toast';
+import { ApiError, injectQuery, QueryClient } from '@vuestra/core/http';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { AccountDto, TransactionDto } from '@vuestra/finances/api';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { lastValueFrom } from 'rxjs';
 import {
   AttachReceiptDialog,

@@ -11,7 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Icon } from '@eam-js/components/icon';
+import { Icon } from '@vuestra/components/icon';
 import { PdfTextNote } from './pdf-types';
 
 /**

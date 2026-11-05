@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { Avatar } from '@eam-js/components/avatar';
-import { AvatarGroup } from '@eam-js/components/avatar-group';
-import { Button } from '@eam-js/components/button';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { Icon } from '@eam-js/components/icon';
+import { Avatar } from '@vuestra/components/avatar';
+import { AvatarGroup } from '@vuestra/components/avatar-group';
+import { Button } from '@vuestra/components/button';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { Icon } from '@vuestra/components/icon';
 
 @Component({
   selector: 'empty-avatar-group-demo',

@@ -1,7 +1,7 @@
 import { Component, input, output } from '@angular/core';
-import { AutofocusDirective } from '@eam-js/components/autofocus';
-import { Input } from '@eam-js/components/input';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { AutofocusDirective } from '@vuestra/components/autofocus';
+import { Input } from '@vuestra/components/input';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 
 /** Inline input for the name of a new or renamed notebook. */
 @Component({

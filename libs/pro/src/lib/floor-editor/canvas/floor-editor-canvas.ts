@@ -12,9 +12,9 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon, IconSize } from '@eam-js/components/icon';
-import { Tooltip } from '@eam-js/components/tooltip';
+import { Button } from '@vuestra/components/button';
+import { Icon, IconSize } from '@vuestra/components/icon';
+import { Tooltip } from '@vuestra/components/tooltip';
 import {
   applyDelta,
   AttachedCorner,

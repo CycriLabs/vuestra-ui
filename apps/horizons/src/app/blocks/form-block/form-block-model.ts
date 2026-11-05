@@ -14,14 +14,14 @@ import {
   validate,
   validateAsync,
 } from '@angular/forms/signals';
-import type { DataLoader } from '@eam-js/components/collection-select';
+import type { DataLoader } from '@vuestra/components/collection-select';
 import {
   addYears,
   DateRange,
   maxDateRange,
   minDateRange,
   startOfDay,
-} from '@eam-js/components/date-picker';
+} from '@vuestra/components/date-picker';
 import { delay, of } from 'rxjs';
 
 export interface Team {

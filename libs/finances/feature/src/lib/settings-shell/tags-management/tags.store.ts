@@ -1,8 +1,8 @@
 import { computed, inject } from '@angular/core';
-import { injectQuery, QueryClient } from '@eam-js/core/http';
-import { TagDto } from '@eam-js/finances/api';
-import { TAGS_KEYS, TagsApiService } from '@eam-js/finances/data-access';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+import { injectQuery, QueryClient } from '@vuestra/core/http';
+import { TagDto } from '@vuestra/finances/api';
+import { TAGS_KEYS, TagsApiService } from '@vuestra/finances/data-access';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 
 export class TagsStore {

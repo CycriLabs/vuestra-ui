@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { NoteDto } from '@eam-js/notes/api';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { NoteDto } from '@vuestra/notes/api';
 import { NoteForm, NoteFormValue } from './note-form';
 
 describe('NoteForm', () => {

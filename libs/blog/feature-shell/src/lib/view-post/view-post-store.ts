@@ -1,14 +1,14 @@
 import { inject } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
+import { createPayload } from '@vuestra/backend/api';
 import {
   POST_COMMENTS_KEYS,
   POST_KEYS,
   PostCommentsApiService,
   PostsApiService,
-} from '@eam-js/blog/data-access';
-import { ToastService } from '@eam-js/components/toast';
-import { injectMutation, injectQuery, QueryClient } from '@eam-js/core/http';
-import { injectParams } from '@eam-js/utilities/inject';
+} from '@vuestra/blog/data-access';
+import { ToastService } from '@vuestra/components/toast';
+import { injectMutation, injectQuery, QueryClient } from '@vuestra/core/http';
+import { injectParams } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_POST_SLUG } from '../routes';
 

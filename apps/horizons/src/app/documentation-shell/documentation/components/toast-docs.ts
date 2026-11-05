@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
-import { ToastRef, ToastService, ToastType } from '@eam-js/components/toast';
+import { Button } from '@vuestra/components/button';
+import { ToastRef, ToastService, ToastType } from '@vuestra/components/toast';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface ToastOptions {

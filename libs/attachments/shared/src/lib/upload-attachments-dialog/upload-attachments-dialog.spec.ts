@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DialogRef } from '@eam-js/components/dialog';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
+import { DialogRef } from '@vuestra/components/dialog';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { UploadAttachmentsDialog } from './upload-attachments-dialog';
 
 describe('UploadAttachmentsDialog', () => {

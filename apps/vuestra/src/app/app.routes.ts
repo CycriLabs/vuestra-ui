@@ -1,17 +1,17 @@
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthGuard, AuthService } from '@eam-js/core/auth';
-import { DataRoutes } from '@eam-js/core/common';
+import { AuthGuard, AuthService } from '@vuestra/core/auth';
+import { DataRoutes } from '@vuestra/core/common';
 
 export const appRoutes: DataRoutes = [
   {
     path: 'blog',
-    loadChildren: () => import('@eam-js/blog/feature-shell'),
+    loadChildren: () => import('@vuestra/blog/feature-shell'),
     title: 'blog',
   },
   {
     path: 'dashboard',
-    loadChildren: () => import('@eam-js/dashboard/feature-shell'),
+    loadChildren: () => import('@vuestra/dashboard/feature-shell'),
     title: 'dashboard',
     canActivate: [AuthGuard],
   },
@@ -29,43 +29,43 @@ export const appRoutes: DataRoutes = [
   },
   {
     path: 'documents',
-    loadChildren: () => import('@eam-js/documents/feature'),
+    loadChildren: () => import('@vuestra/documents/feature'),
     title: 'documents',
     canActivate: [AuthGuard],
   },
   {
     path: 'finances',
-    loadChildren: () => import('@eam-js/finances/feature'),
+    loadChildren: () => import('@vuestra/finances/feature'),
     title: 'finances',
     canActivate: [AuthGuard],
   },
   {
     path: 'notes',
-    loadChildren: () => import('@eam-js/notes/feature'),
+    loadChildren: () => import('@vuestra/notes/feature'),
     title: 'notes',
     canActivate: [AuthGuard],
   },
   {
     path: 'organizations',
-    loadChildren: () => import('@eam-js/persons/feature'),
+    loadChildren: () => import('@vuestra/persons/feature'),
     title: 'organizations',
     canActivate: [AuthGuard],
   },
   {
     path: 'projects',
-    loadChildren: () => import('@eam-js/projects/feature-shell'),
+    loadChildren: () => import('@vuestra/projects/feature-shell'),
     title: 'projects',
     canActivate: [AuthGuard],
   },
   {
     path: 'profile',
-    loadChildren: () => import('@eam-js/users/feature-shell'),
+    loadChildren: () => import('@vuestra/users/feature-shell'),
     title: 'settings',
     canActivate: [AuthGuard],
   },
   {
     path: 'users',
-    loadChildren: () => import('@eam-js/users/feature-shell'),
+    loadChildren: () => import('@vuestra/users/feature-shell'),
     title: 'users',
     canActivate: [AuthGuard],
   },

@@ -1,4 +1,4 @@
-import { WorkflowDto, WorkflowStateDto } from '@eam-js/projects/api';
+import { WorkflowDto, WorkflowStateDto } from '@vuestra/projects/api';
 import { Edge, Node } from 'ng-diagram';
 import { WorkflowStateNodeData } from './workflow-ui';
 

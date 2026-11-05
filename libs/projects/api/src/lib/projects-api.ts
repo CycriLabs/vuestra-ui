@@ -1,4 +1,4 @@
-import { CollectionRequestDto } from '@eam-js/backend/api';
+import { CollectionRequestDto } from '@vuestra/backend/api';
 
 export type ProjectType = 'SOFTWARE' | 'MARKETING' | 'BUSINESS';
 

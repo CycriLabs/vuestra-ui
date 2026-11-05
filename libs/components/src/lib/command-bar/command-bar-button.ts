@@ -1,5 +1,5 @@
 import { afterNextRender, Component, inject, signal } from '@angular/core';
-import { TranslocoPipe } from '@eam-js/core/i18n';
+import { TranslocoPipe } from '@vuestra/core/i18n';
 import { Icon } from '../icon';
 import { KbdComponent } from '../kbd';
 import { CommandBarService } from './command-bar.service';

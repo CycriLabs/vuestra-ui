@@ -10,8 +10,8 @@ import {
   MileageUnit,
   PropertyDetailsDto,
   VehicleDetailsDto,
-} from '@eam-js/finances/api';
-import { DEFAULT_CURRENCY } from '@eam-js/finances/ui';
+} from '@vuestra/finances/api';
+import { DEFAULT_CURRENCY } from '@vuestra/finances/ui';
 
 export interface CreditCardModel {
   availableCredit: number | null;

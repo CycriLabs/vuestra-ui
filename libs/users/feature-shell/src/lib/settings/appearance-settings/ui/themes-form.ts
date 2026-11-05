@@ -1,13 +1,13 @@
 import { Component, inject, input, output } from '@angular/core';
-import { Divider } from '@eam-js/components/divider';
-import { Icon } from '@eam-js/components/icon';
-import { Select } from '@eam-js/components/select';
+import { Divider } from '@vuestra/components/divider';
+import { Icon } from '@vuestra/components/icon';
+import { Select } from '@vuestra/components/select';
 import {
   SelectButton,
   SelectButtonOption,
-} from '@eam-js/components/select-button';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { type ColorSchemePreference, ThemeService } from '@eam-js/styles';
+} from '@vuestra/components/select-button';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { type ColorSchemePreference, ThemeService } from '@vuestra/styles';
 
 @Component({
   selector: 'themes-form',

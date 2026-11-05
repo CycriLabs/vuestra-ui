@@ -1,5 +1,5 @@
 import { Provider } from '@angular/core';
-import { injectEnvironmentConfig } from '@eam-js/core/environment-config';
+import { injectEnvironmentConfig } from '@vuestra/core/environment-config';
 import { Translation, TRANSLOCO_SCOPE } from '@jsverse/transloco';
 import { loaderFactory } from './inline-loader-factory';
 

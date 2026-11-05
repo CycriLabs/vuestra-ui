@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { API_GATEWAY, QueryClient } from '@eam-js/core/http';
+import { API_GATEWAY, QueryClient } from '@vuestra/core/http';
 import { provideHttpTesting } from './http-testing.provider';
 
 describe('provideHttpTesting', () => {

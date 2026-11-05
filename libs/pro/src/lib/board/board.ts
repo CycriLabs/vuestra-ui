@@ -12,7 +12,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { Icon } from '@eam-js/components/icon';
+import { Icon } from '@vuestra/components/icon';
 import { VpBoardCardDef } from './board-card-def';
 import {
   boardLanes,

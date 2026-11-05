@@ -1,4 +1,4 @@
-import { CategoryDto } from '@eam-js/finances/api';
+import { CategoryDto } from '@vuestra/finances/api';
 import { buildCategoryTree } from './category-tree';
 
 function category(

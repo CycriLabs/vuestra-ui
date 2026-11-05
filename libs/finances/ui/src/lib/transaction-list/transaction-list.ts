@@ -12,12 +12,12 @@ import {
   viewChildren,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Button } from '@eam-js/components/button';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { Icon } from '@eam-js/components/icon';
-import { PageEvent, Paginator } from '@eam-js/components/paginator';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { CategoryDto, TransactionDto } from '@eam-js/finances/api';
+import { Button } from '@vuestra/components/button';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { Icon } from '@vuestra/components/icon';
+import { PageEvent, Paginator } from '@vuestra/components/paginator';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { CategoryDto, TransactionDto } from '@vuestra/finances/api';
 import {
   TransactionCategoryChange,
   TransactionListItem,

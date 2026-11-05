@@ -1,15 +1,15 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   Dialog,
   DIALOG_DATA,
   DialogContainer,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { Input } from '@eam-js/components/input';
-import { Logger } from '@eam-js/core/logging';
+} from '@vuestra/components/dialog';
+import { Input } from '@vuestra/components/input';
+import { Logger } from '@vuestra/core/logging';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

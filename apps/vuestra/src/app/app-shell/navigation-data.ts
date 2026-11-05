@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { NavigationData } from '@eam-js/components/navigation';
-import { AuthService } from '@eam-js/core/auth';
+import { NavigationData } from '@vuestra/components/navigation';
+import { AuthService } from '@vuestra/core/auth';
 import { map, Observable } from 'rxjs';
 
 export function createNavigationData(): Observable<NavigationData> {

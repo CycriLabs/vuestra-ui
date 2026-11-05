@@ -12,7 +12,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { InkStroke } from '../ink/ink-types';
 import { createId } from '../ink/ink-geometry';
 import { InkTool } from '../ink/ink-preferences';

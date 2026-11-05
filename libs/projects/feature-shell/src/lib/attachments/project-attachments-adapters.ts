@@ -1,11 +1,11 @@
 import { inject, Service } from '@angular/core';
-import { AttachmentsAdapter } from '@eam-js/attachments/shared';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoService } from '@eam-js/core/i18n';
+import { AttachmentsAdapter } from '@vuestra/attachments/shared';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoService } from '@vuestra/core/i18n';
 import {
   PROJECT_ATTACHMENTS_KEYS,
   ProjectAttachmentsApiService,
-} from '@eam-js/projects/data-access';
+} from '@vuestra/projects/data-access';
 import { catchError, map, MonoTypeOperatorFunction, throwError } from 'rxjs';
 
 /** Translation keys of the errors explained to the user. */

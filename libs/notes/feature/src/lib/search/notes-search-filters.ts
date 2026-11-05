@@ -1,16 +1,16 @@
 import { Component, computed, inject, model } from '@angular/core';
-import { Checkbox } from '@eam-js/components/checkbox';
-import { Label } from '@eam-js/components/form-field';
+import { Checkbox } from '@vuestra/components/checkbox';
+import { Label } from '@vuestra/components/form-field';
 import {
   Select,
   SelectLabelDef,
   SelectOptionDef,
-} from '@eam-js/components/select';
-import { Tag } from '@eam-js/components/tag';
-import { injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NOTE_TYPES, NoteStatus, NoteType } from '@eam-js/notes/api';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
+} from '@vuestra/components/select';
+import { Tag } from '@vuestra/components/tag';
+import { injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { NOTE_TYPES, NoteStatus, NoteType } from '@vuestra/notes/api';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
 import { typeIcon, typeKey } from '../model/note-meta';
 import { injectNotebooks, notebookPath } from '../state/inject-notebooks';
 

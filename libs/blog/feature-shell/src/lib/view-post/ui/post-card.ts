@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
-import { PostDto } from '@eam-js/blog/api';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { Divider } from '@eam-js/components/divider';
-import { PersonAvatarLazy } from '@eam-js/persons/shared';
+import { PostDto } from '@vuestra/blog/api';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { Divider } from '@vuestra/components/divider';
+import { PersonAvatarLazy } from '@vuestra/persons/shared';
 
 @Component({
   selector: 'post-card',

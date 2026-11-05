@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { BudgetCategoryDto, BudgetDto } from '@eam-js/finances/api';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { BudgetCategoryDto, BudgetDto } from '@vuestra/finances/api';
 import en from '../../../i18n/en.json';
 import { BudgetSummary } from './budget-summary';
 

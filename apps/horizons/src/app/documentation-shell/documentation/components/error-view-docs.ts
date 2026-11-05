@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { ErrorView } from '@eam-js/components/error';
-import { ErrorService } from '@eam-js/core/common';
+import { Button } from '@vuestra/components/button';
+import { ErrorView } from '@vuestra/components/error';
+import { ErrorService } from '@vuestra/core/common';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({
@@ -26,7 +26,7 @@ import { DemoComponents } from '../../../../components/demo-components';
       <demo-section id="routes" title="Routes" [width]="960">
         <p class="mb-3 text-sm">
           <code>provideCore()</code> from
-          <code>@eam-js/core/common</code> installs an error handler that logs
+          <code>@vuestra/core/common</code> installs an error handler that logs
           uncaught errors (not HTTP errors) to the <code>ErrorService</code> and
           navigates to <code>/error</code>. Give the error page that route:
         </p>
@@ -67,7 +67,7 @@ export class ErrorViewDocs {
   {
     path: 'error',
     loadComponent: () =>
-      import('@eam-js/components/error').then(m => m.ErrorView),
+      import('@vuestra/components/error').then(m => m.ErrorView),
   },
 ];`;
 

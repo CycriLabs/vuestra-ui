@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { OrganizationDto } from '@eam-js/persons/api';
+import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { OrganizationDto } from '@vuestra/persons/api';
 import en from '../../../i18n/en.json';
 import { OrganizationDialog } from './organization-dialog';
 import { OrganizationDialogData } from './organization-model';

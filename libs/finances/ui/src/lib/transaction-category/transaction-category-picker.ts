@@ -6,10 +6,10 @@ import {
   input,
   output,
 } from '@angular/core';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { CategoryDto } from '@eam-js/finances/api';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { CategoryDto } from '@vuestra/finances/api';
 import { buildCategoryTree } from '../category-tree';
 import { TransactionCategory } from './transaction-category';
 

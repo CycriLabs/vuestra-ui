@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { Label } from '@eam-js/components/form-field';
-import { Textarea } from '@eam-js/components/textarea';
+import { Label } from '@vuestra/components/form-field';
+import { Textarea } from '@vuestra/components/textarea';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

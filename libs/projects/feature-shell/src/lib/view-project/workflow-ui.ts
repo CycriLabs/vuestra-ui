@@ -1,13 +1,13 @@
 import { Component, inject, input } from '@angular/core';
-import { CardImports } from '@eam-js/components/card';
-import { Input } from '@eam-js/components/input';
-import { Select } from '@eam-js/components/select';
-import { translate, TranslocoDirective } from '@eam-js/core/i18n';
+import { CardImports } from '@vuestra/components/card';
+import { Input } from '@vuestra/components/input';
+import { Select } from '@vuestra/components/select';
+import { translate, TranslocoDirective } from '@vuestra/core/i18n';
 import {
   WorkflowStateCategory,
   WorkflowStateCategoryMapping,
-} from '@eam-js/projects/api';
-import { WorkflowStateCategoryTag } from '@eam-js/projects/ui';
+} from '@vuestra/projects/api';
+import { WorkflowStateCategoryTag } from '@vuestra/projects/ui';
 import {
   NgDiagramModelService,
   NgDiagramNodeTemplate,

@@ -1,10 +1,10 @@
 import { inject, Service } from '@angular/core';
-import { RequestBuilder } from '@eam-js/core/http';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   AccountingAiApi,
   ChatRequestDto,
   ChatResponseDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import { Observable } from 'rxjs';
 
 @Service()

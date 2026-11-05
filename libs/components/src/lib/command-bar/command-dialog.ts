@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { TranslocoPipe } from '@eam-js/core/i18n';
+import { TranslocoPipe } from '@vuestra/core/i18n';
 import { from, switchMap, timer } from 'rxjs';
 import { Button } from '../button';
 import { DIALOG_DATA, DialogRef } from '../dialog';

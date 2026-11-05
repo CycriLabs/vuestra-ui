@@ -1,9 +1,9 @@
-import { AttachmentStatus } from '@eam-js/attachments/api';
+import { AttachmentStatus } from '@vuestra/attachments/api';
 import {
   DOCUMENT_TYPES,
   DocumentStatisticsDto,
   DocumentType,
-} from '@eam-js/documents/api';
+} from '@vuestra/documents/api';
 import { DocumentsView } from '../../model/documents-params';
 
 export interface TypeShare {

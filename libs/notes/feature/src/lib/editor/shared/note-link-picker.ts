@@ -6,10 +6,10 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { AutofocusDirective } from '@eam-js/components/autofocus';
-import { ClickOutside } from '@eam-js/components/click-outside';
-import { Icon } from '@eam-js/components/icon';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { AutofocusDirective } from '@vuestra/components/autofocus';
+import { ClickOutside } from '@vuestra/components/click-outside';
+import { Icon } from '@vuestra/components/icon';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { displayName } from '../../model/display-name';
 import { fuzzyScore } from '../../model/highlight';
 import { typeIcon } from '../../model/note-meta';

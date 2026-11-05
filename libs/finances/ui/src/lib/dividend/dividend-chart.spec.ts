@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { I18N_SCOPE, TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { DividendMonthDto, DividendMonthStatus } from '@eam-js/finances/api';
+import { I18N_SCOPE, TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { DividendMonthDto, DividendMonthStatus } from '@vuestra/finances/api';
 import { DividendChart } from './dividend-chart';
 
 function month(

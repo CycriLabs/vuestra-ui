@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TranslocoDatePipe, injectLocale } from '@eam-js/core/l10n';
-import { EarningsEventDto, EarningsEventStatus } from '@eam-js/finances/api';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDatePipe, injectLocale } from '@vuestra/core/l10n';
+import { EarningsEventDto, EarningsEventStatus } from '@vuestra/finances/api';
 import { EarningsEventItem } from './earnings-event-item';
 import {
   earningsEventView,

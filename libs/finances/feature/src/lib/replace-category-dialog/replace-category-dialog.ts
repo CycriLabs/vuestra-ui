@@ -1,21 +1,21 @@
 import { Component, inject, signal } from '@angular/core';
 import { form, FormField, minLength, submit } from '@angular/forms/signals';
-import { createPayload } from '@eam-js/backend/api';
-import { Button } from '@eam-js/components/button';
+import { createPayload } from '@vuestra/backend/api';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { Icon } from '@eam-js/components/icon';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { ApiErrorBox, NotificationBox } from '@eam-js/components/notification';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { CategoryDto, DeleteCategoryDto } from '@eam-js/finances/api';
-import { CategoriesApiService } from '@eam-js/finances/data-access';
-import { TransactionCategory } from '@eam-js/finances/ui';
-import { indicate } from '@eam-js/utilities/rxjs';
+} from '@vuestra/components/dialog';
+import { Icon } from '@vuestra/components/icon';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { CategoryDto, DeleteCategoryDto } from '@vuestra/finances/api';
+import { CategoriesApiService } from '@vuestra/finances/data-access';
+import { TransactionCategory } from '@vuestra/finances/ui';
+import { indicate } from '@vuestra/utilities/rxjs';
 import { lastValueFrom } from 'rxjs';
 import { TransactionCategorySelector } from '../transaction-category-selector';
 

@@ -1,12 +1,12 @@
 import { inject, Injector } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { ToastService } from '@eam-js/components/toast';
-import { ApiError } from '@eam-js/core/http';
-import { SprintDto } from '@eam-js/projects/api';
-import { ProjectSprintsApiService } from '@eam-js/projects/data-access';
-import { truthy } from '@eam-js/utilities/rxjs';
+import { createPayload } from '@vuestra/backend/api';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { ToastService } from '@vuestra/components/toast';
+import { ApiError } from '@vuestra/core/http';
+import { SprintDto } from '@vuestra/projects/api';
+import { ProjectSprintsApiService } from '@vuestra/projects/data-access';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { lastValueFrom } from 'rxjs';
 import {
   CompleteSprintDialog,

@@ -5,7 +5,7 @@ import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
 
 export default defineConfig(() => ({
   root: import.meta.dirname,
-  cacheDir: '../../node_modules/.vite/apps/eam-js',
+  cacheDir: '../../node_modules/.vite/apps/vuestra',
   resolve: { tsconfigPaths: true },
   plugins: [
     // the vite configs only run the tests; without it, the plugin looks for a
@@ -18,7 +18,7 @@ export default defineConfig(() => ({
   //  plugins: [],
   // },
   test: {
-    name: 'apps-eam-js',
+    name: 'apps-vuestra',
     watch: false,
     globals: true,
     environment: 'jsdom',
@@ -26,7 +26,7 @@ export default defineConfig(() => ({
     setupFiles: ['src/test-setup.ts'],
     reporters: ['default'],
     coverage: {
-      reportsDirectory: '../../coverage/apps/eam-js',
+      reportsDirectory: '../../coverage/apps/vuestra',
       provider: 'v8' as const,
     },
   },

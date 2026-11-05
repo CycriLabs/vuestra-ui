@@ -5,7 +5,7 @@ import {
   TestRequest,
 } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { QueryClient } from '@eam-js/core/http';
+import { QueryClient } from '@vuestra/core/http';
 import { vi } from 'vitest';
 
 /**

@@ -1,10 +1,10 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { Icon } from '@eam-js/components/icon';
-import { injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
+import { Button } from '@vuestra/components/button';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { Icon } from '@vuestra/components/icon';
+import { injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
 import { NoteRow } from '../../list/note-row';
 import { htmlToText } from '../../model/note-body';
 import { typeKey } from '../../model/note-meta';

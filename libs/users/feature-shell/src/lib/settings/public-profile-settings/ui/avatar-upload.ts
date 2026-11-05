@@ -1,10 +1,10 @@
 import { Component, inject, input } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Dialog } from '@eam-js/components/dialog';
-import { Icon } from '@eam-js/components/icon';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { UserDto } from '@eam-js/users/api';
-import { UserAvatar } from '@eam-js/users/ui';
+import { Button } from '@vuestra/components/button';
+import { Dialog } from '@vuestra/components/dialog';
+import { Icon } from '@vuestra/components/icon';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { UserDto } from '@vuestra/users/api';
+import { UserAvatar } from '@vuestra/users/ui';
 import { AvatarUploadDialog } from './avatar-upload-dialog';
 
 @Component({

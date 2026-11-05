@@ -1,9 +1,12 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CardImports } from '@eam-js/components/card';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { AccountDto } from '@eam-js/finances/api';
-import { TranslocoCurrencyPipe, TranslocoDecimalPipe } from '@eam-js/core/l10n';
+import { CardImports } from '@vuestra/components/card';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { AccountDto } from '@vuestra/finances/api';
+import {
+  TranslocoCurrencyPipe,
+  TranslocoDecimalPipe,
+} from '@vuestra/core/l10n';
 import { AccountStatus } from '../account-status';
 import { AccountAvatar } from '../account-type';
 

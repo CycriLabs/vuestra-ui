@@ -1,28 +1,28 @@
 import { Component, computed, inject, Injector, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   Dialog,
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { Tag } from '@eam-js/components/tag';
-import { injectQuery, keepPreviousData, QueryClient } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { SecurityDto } from '@eam-js/finances/api';
-import { SecurityAvatar } from '@eam-js/finances/ui';
+} from '@vuestra/components/dialog';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { Tag } from '@vuestra/components/tag';
+import { injectQuery, keepPreviousData, QueryClient } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { SecurityDto } from '@vuestra/finances/api';
+import { SecurityAvatar } from '@vuestra/finances/ui';
 import {
   SECURITIES_KEYS,
   SecuritiesApiService,
-} from '@eam-js/finances/data-access';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/finances/data-access';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { debounceTime, distinctUntilChanged, lastValueFrom, map } from 'rxjs';
 import { SecurityDialog, SecurityDialogData } from '../security-dialog';
 

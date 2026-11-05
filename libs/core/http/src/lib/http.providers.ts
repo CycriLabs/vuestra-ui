@@ -27,7 +27,7 @@ import { HttpNotFoundInterceptor } from './http-not-found.interceptor';
 import { createMutationCache } from './mutation-notifications';
 
 export const QUERY_CLIENT = new InjectionToken(
-  '[@eam-js/core/http] Query Client',
+  '[@vuestra/core/http] Query Client',
   {
     factory: () => new QueryClient({ mutationCache: createMutationCache() }),
   }

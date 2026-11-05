@@ -1,6 +1,6 @@
-import { AuthGuard } from '@eam-js/core/auth';
-import { DataRoutes } from '@eam-js/core/common';
-import { provideI18nFeatureScope } from '@eam-js/core/i18n';
+import { AuthGuard } from '@vuestra/core/auth';
+import { DataRoutes } from '@vuestra/core/common';
+import { provideI18nFeatureScope } from '@vuestra/core/i18n';
 
 export const routes = [
   {
@@ -18,9 +18,9 @@ export const routes = [
       {
         path: 'public-profile',
         loadComponent: () =>
-          import(
-            './settings/public-profile-settings/public-profile-settings'
-          ).then(m => m.PublicProfileSettings),
+          import('./settings/public-profile-settings/public-profile-settings').then(
+            m => m.PublicProfileSettings
+          ),
         title: 'settings.publicProfile',
       },
       {

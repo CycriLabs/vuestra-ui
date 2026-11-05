@@ -1,5 +1,5 @@
-import { FloorImageResolver } from '@eam-js/pro/floor-editor';
-import { FloorPlansApiService } from '@eam-js/persons/data-access';
+import { FloorImageResolver } from '@vuestra/pro/floor-editor';
+import { FloorPlansApiService } from '@vuestra/persons/data-access';
 import { lastValueFrom } from 'rxjs';
 
 /** Reference prefix of background images stored as attachments. */

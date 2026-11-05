@@ -1,19 +1,19 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { Dialog } from '@eam-js/components/dialog';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { RepeatPipe } from '@eam-js/components/repeat';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Button } from '@vuestra/components/button';
+import { Dialog } from '@vuestra/components/dialog';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { RepeatPipe } from '@vuestra/components/repeat';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import {
   AccountCardMini,
   AccountCardMiniSkeleton,
   groupAccounts,
-} from '@eam-js/finances/ui';
-import { truthy } from '@eam-js/utilities/rxjs';
-import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
+} from '@vuestra/finances/ui';
+import { truthy } from '@vuestra/utilities/rxjs';
+import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
 import { AccountsStore } from '../accounts.store';
 import { CreateAccountDialog } from '../create-account-dialog';
 

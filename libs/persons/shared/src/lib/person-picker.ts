@@ -7,14 +7,14 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { ClickOutside } from '@eam-js/components/click-outside';
+import { ClickOutside } from '@vuestra/components/click-outside';
 import {
   CollectionSelectComponent,
   DataLoader,
-} from '@eam-js/components/collection-select';
-import { injectQuery } from '@eam-js/core/http';
-import { PersonDto } from '@eam-js/persons/api';
-import { PersonsClient, PersonsRepository } from '@eam-js/persons/data-access';
+} from '@vuestra/components/collection-select';
+import { injectQuery } from '@vuestra/core/http';
+import { PersonDto } from '@vuestra/persons/api';
+import { PersonsClient, PersonsRepository } from '@vuestra/persons/data-access';
 import { PersonAvatar, PersonAvatarModel } from './person-avatar';
 import { PersonAvatarLazy } from './person-avatar-lazy';
 

@@ -8,10 +8,10 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { Avatar } from '@eam-js/components/avatar';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
-import { Tag } from '@eam-js/components/tag';
-import { CategoryDto, TransactionDto } from '@eam-js/finances/api';
+import { Avatar } from '@vuestra/components/avatar';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { Tag } from '@vuestra/components/tag';
+import { CategoryDto, TransactionDto } from '@vuestra/finances/api';
 import { TransactionAmountComponent } from '../transaction-amount/transaction-amount.component';
 import { TransactionCategory } from '../transaction-category/transaction-category';
 import { TransactionCategoryPicker } from '../transaction-category/transaction-category-picker';

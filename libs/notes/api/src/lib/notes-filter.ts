@@ -1,4 +1,4 @@
-import { CollectionRequestDto } from '@eam-js/backend/api';
+import { CollectionRequestDto } from '@vuestra/backend/api';
 import { NoteStatus } from './note-status';
 import { NoteType } from './note-type';
 

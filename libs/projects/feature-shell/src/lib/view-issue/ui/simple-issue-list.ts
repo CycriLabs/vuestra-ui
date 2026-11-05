@@ -1,9 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, contentChild, input, TemplateRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PersonAvatarLazy } from '@eam-js/persons/shared';
-import { IssueDto } from '@eam-js/projects/api';
-import { IssuePriorityTag, IssueTypeIcon } from '@eam-js/projects/ui';
+import { PersonAvatarLazy } from '@vuestra/persons/shared';
+import { IssueDto } from '@vuestra/projects/api';
+import { IssuePriorityTag, IssueTypeIcon } from '@vuestra/projects/ui';
 
 @Component({
   selector: 'simple-issue-list',

@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   CommandBarButton,
   CommandBarService,
-} from '@eam-js/components/command-bar';
+} from '@vuestra/components/command-bar';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

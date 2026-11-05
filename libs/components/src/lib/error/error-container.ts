@@ -5,8 +5,8 @@ import {
   linkedSignal,
   output,
 } from '@angular/core';
-import { ApplicationError } from '@eam-js/core/common';
-import { TranslocoDatePipe } from '@eam-js/core/l10n';
+import { ApplicationError } from '@vuestra/core/common';
+import { TranslocoDatePipe } from '@vuestra/core/l10n';
 import { Button } from '../button';
 import { Icon } from '../icon';
 

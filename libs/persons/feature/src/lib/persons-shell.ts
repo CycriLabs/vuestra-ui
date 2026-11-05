@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FeatureShellContainer } from '@eam-js/components/feature-shell-container';
+import { FeatureShellContainer } from '@vuestra/components/feature-shell-container';
 
 @Component({
   selector: 'persons-shell',

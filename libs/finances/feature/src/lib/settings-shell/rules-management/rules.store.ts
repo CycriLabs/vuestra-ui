@@ -1,15 +1,15 @@
 import { computed, inject } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { ToastService } from '@eam-js/components/toast';
+import { createPayload } from '@vuestra/backend/api';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
-} from '@eam-js/core/http';
-import { TranslocoService } from '@eam-js/core/i18n';
-import { RuleDto } from '@eam-js/finances/api';
-import { RULES_KEYS, RulesApiService } from '@eam-js/finances/data-access';
+} from '@vuestra/core/http';
+import { TranslocoService } from '@vuestra/core/i18n';
+import { RuleDto } from '@vuestra/finances/api';
+import { RULES_KEYS, RulesApiService } from '@vuestra/finances/data-access';
 import { lastValueFrom } from 'rxjs';
 import { toSaveRuleFromDto } from '../../rule-dialog';
 

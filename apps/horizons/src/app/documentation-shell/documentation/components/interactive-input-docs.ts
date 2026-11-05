@@ -2,8 +2,8 @@ import { Component, signal } from '@angular/core';
 import {
   AttributeComponent,
   AttributeListComponent,
-} from '@eam-js/components/attribute-list';
-import { InteractiveInput } from '@eam-js/components/interactive-input';
+} from '@vuestra/components/attribute-list';
+import { InteractiveInput } from '@vuestra/components/interactive-input';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

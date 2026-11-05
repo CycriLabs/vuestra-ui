@@ -1,16 +1,16 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Select } from '@eam-js/components/select';
-import { injectQuery } from '@eam-js/core/http';
-import { translateSignal, TranslocoDirective } from '@eam-js/core/i18n';
-import { DocumentsRepository } from '@eam-js/documents/data-access';
+} from '@vuestra/components/dialog';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Select } from '@vuestra/components/select';
+import { injectQuery } from '@vuestra/core/http';
+import { translateSignal, TranslocoDirective } from '@vuestra/core/i18n';
+import { DocumentsRepository } from '@vuestra/documents/data-access';
 import { UNFILED } from '../model/documents-params';
 import { folderOptions } from '../model/folder-tree';
 

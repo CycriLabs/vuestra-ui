@@ -1,4 +1,4 @@
-import { ApiError } from '@eam-js/core/http';
+import { ApiError } from '@vuestra/core/http';
 
 /**
  * The error as {@link ApiError}, e.g. to show it in an error box. Errors not

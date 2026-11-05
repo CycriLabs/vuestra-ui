@@ -1,12 +1,12 @@
 import { inject, Service } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { mutationOptions, QueryClient, queryOptions } from '@eam-js/core/http';
+import { createPayload } from '@vuestra/backend/api';
+import { mutationOptions, QueryClient, queryOptions } from '@vuestra/core/http';
 import {
   CreateNoteDto,
   NoteBusinessEntity,
   NoteDto,
   UpdateNoteDto,
-} from '@eam-js/notes/api';
+} from '@vuestra/notes/api';
 import { lastValueFrom } from 'rxjs';
 import { NOTES_KEYS, NotesApiService } from './notes-api.service';
 

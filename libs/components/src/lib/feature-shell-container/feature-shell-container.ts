@@ -1,8 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ROUTE_TITLE } from '@eam-js/core/common';
-import { TranslocoPipe } from '@eam-js/core/i18n';
+import { ROUTE_TITLE } from '@vuestra/core/common';
+import { TranslocoPipe } from '@vuestra/core/i18n';
 import { BreadcrumbComponent } from '../breadcrumb';
 import { HeadingModule } from '../heading';
 import { FeatureShellSlots } from './feature-shell-slots';

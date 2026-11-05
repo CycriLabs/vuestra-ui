@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
-import { Tag, TagVariant } from '@eam-js/components/tag';
-import { translate } from '@eam-js/core/i18n';
-import { IssuePriority, IssuePriorityMapping } from '@eam-js/projects/api';
+import { Tag, TagVariant } from '@vuestra/components/tag';
+import { translate } from '@vuestra/core/i18n';
+import { IssuePriority, IssuePriorityMapping } from '@vuestra/projects/api';
 
 const TAG_VARIANT_MAP: Record<IssuePriority, TagVariant> = {
   URGENT: 'error',

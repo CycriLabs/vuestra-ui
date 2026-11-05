@@ -1,16 +1,16 @@
 import { Component, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Dialog } from '@eam-js/components/dialog';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { NotificationBox } from '@eam-js/components/notification';
-import { PageEvent } from '@eam-js/components/paginator';
-import { SidePanel, SidePanelHeadless } from '@eam-js/components/side-panel';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { TransactionDto } from '@eam-js/finances/api';
-import { TransactionList } from '@eam-js/finances/ui';
-import { truthy } from '@eam-js/utilities/rxjs';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Dialog } from '@vuestra/components/dialog';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { NotificationBox } from '@vuestra/components/notification';
+import { PageEvent } from '@vuestra/components/paginator';
+import { SidePanel, SidePanelHeadless } from '@vuestra/components/side-panel';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TransactionDto } from '@vuestra/finances/api';
+import { TransactionList } from '@vuestra/finances/ui';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { AccountsStore } from '../../accounts.store';
 import {
   CreateReceiptTransactionDialog,

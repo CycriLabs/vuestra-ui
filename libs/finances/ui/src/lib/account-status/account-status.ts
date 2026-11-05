@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
-import { Tag } from '@eam-js/components/tag';
-import { AccountDto } from '@eam-js/finances/api';
+import { Tag } from '@vuestra/components/tag';
+import { AccountDto } from '@vuestra/finances/api';
 import { AccountStatusPipe } from './account-status.pipe';
 
 @Component({

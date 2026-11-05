@@ -1,6 +1,6 @@
-import { emptyPlan, FloorPlan } from '@eam-js/pro/floor-editor';
-import { DeskAvailabilityDto, DeskBookingSlot } from '@eam-js/persons/api';
-import { ApiError } from '@eam-js/core/http';
+import { emptyPlan, FloorPlan } from '@vuestra/pro/floor-editor';
+import { DeskAvailabilityDto, DeskBookingSlot } from '@vuestra/persons/api';
+import { ApiError } from '@vuestra/core/http';
 import {
   bookingErrorMessage,
   bookingPlan,

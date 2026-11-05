@@ -1,22 +1,22 @@
 import { Component, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AutofocusDirective } from '@eam-js/components/autofocus';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { EmptyState } from '@eam-js/components/empty-state';
+import { AutofocusDirective } from '@vuestra/components/autofocus';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { EmptyState } from '@vuestra/components/empty-state';
 import {
   FeatureShellActions,
   FeatureShellTitle,
-} from '@eam-js/components/feature-shell-container';
-import { isTypingInForm } from '@eam-js/components/hotkeys';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { PageEvent } from '@eam-js/components/paginator';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { ProjectDto } from '@eam-js/projects/api';
-import { ProjectList } from '@eam-js/projects/shared';
+} from '@vuestra/components/feature-shell-container';
+import { isTypingInForm } from '@vuestra/components/hotkeys';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { PageEvent } from '@vuestra/components/paginator';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { ProjectDto } from '@vuestra/projects/api';
+import { ProjectList } from '@vuestra/projects/shared';
 import { ProjectsOverviewStore } from './projects-overview-store';
 
 @Component({

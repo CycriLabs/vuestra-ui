@@ -1,6 +1,6 @@
 import { InjectionToken } from '@angular/core';
 
-export const WINDOW = new InjectionToken<Window>('[@eam-js/core] Window', {
+export const WINDOW = new InjectionToken<Window>('[@vuestra/core] Window', {
   providedIn: 'root',
   factory: () => window,
 });

@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorHandler, inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
-import { ApiError } from '@eam-js/core/http';
+import { ApiError } from '@vuestra/core/http';
 import { ErrorService } from './error.service';
 
 @Injectable()

@@ -1,12 +1,12 @@
 import { computed, inject, Injector } from '@angular/core';
-import { Dialog } from '@eam-js/components/dialog';
-import { composeMixins, Pagination } from '@eam-js/core/data-access';
+import { Dialog } from '@vuestra/components/dialog';
+import { composeMixins, Pagination } from '@vuestra/core/data-access';
 import {
   injectMutation,
   injectQuery,
   keepPreviousData,
-} from '@eam-js/core/http';
-import { PersonsRepository } from '@eam-js/persons/data-access';
+} from '@vuestra/core/http';
+import { PersonsRepository } from '@vuestra/persons/data-access';
 import { CreatePersonDialog } from '../dialogs/create-person-dialog';
 
 export class PersonsOverviewStore extends composeMixins(Pagination) {

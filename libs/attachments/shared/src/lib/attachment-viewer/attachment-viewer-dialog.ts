@@ -1,11 +1,14 @@
 import { Component, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { provideI18nFeatureScope, TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/components/dialog';
+import {
+  provideI18nFeatureScope,
+  TranslocoDirective,
+} from '@vuestra/core/i18n';
 import { fileIcon } from '../attachment-file';
 import {
   AttachmentLoader,

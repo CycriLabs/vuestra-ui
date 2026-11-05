@@ -10,7 +10,7 @@ import {
   output,
   TemplateRef,
 } from '@angular/core';
-import { injectLocale } from '@eam-js/core/l10n';
+import { injectLocale } from '@vuestra/core/l10n';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { calendarWeeks, firstDayOfWeek, isoDate, startOfMonth } from './utils';

@@ -4,7 +4,7 @@ import {
   NavigationData,
   NavMenu,
   provideNavigation,
-} from '@eam-js/components/navigation';
+} from '@vuestra/components/navigation';
 import { of } from 'rxjs';
 import { DemoComponents } from '../../../../components/demo-components';
 

@@ -1,7 +1,7 @@
 import { computed, inject } from '@angular/core';
-import { injectQuery } from '@eam-js/core/http';
-import { NotebookDto } from '@eam-js/notes/api';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
+import { injectQuery } from '@vuestra/core/http';
+import { NotebookDto } from '@vuestra/notes/api';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
 
 /**
  * Notebooks of the current user as list and lookup map. Must be called in an

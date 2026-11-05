@@ -1,4 +1,4 @@
-import { DatePicker } from '@eam-js/components/date-picker';
+import { DatePicker } from '@vuestra/components/date-picker';
 import { Component, computed, inject, signal } from '@angular/core';
 import {
   disabled,
@@ -8,26 +8,26 @@ import {
   required,
   validate,
 } from '@angular/forms/signals';
-import { createPayload } from '@eam-js/backend/api';
-import { Button } from '@eam-js/components/button';
+import { createPayload } from '@vuestra/backend/api';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
+} from '@vuestra/components/dialog';
 import {
   focusFirstInvalidField,
   FormFieldImports,
-} from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { NotificationBox } from '@eam-js/components/notification';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
-import { ExchangeRateDto } from '@eam-js/finances/api';
-import { ExchangeRatesApiService } from '@eam-js/finances/data-access';
-import { CurrencySelect } from '@eam-js/finances/ui';
+} from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { NotificationBox } from '@vuestra/components/notification';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { ExchangeRateDto } from '@vuestra/finances/api';
+import { ExchangeRatesApiService } from '@vuestra/finances/data-access';
+import { CurrencySelect } from '@vuestra/finances/ui';
 import { lastValueFrom } from 'rxjs';
 import {
   ExchangeRateDialogData,

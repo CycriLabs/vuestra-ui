@@ -1,6 +1,6 @@
 import { computed, inject } from '@angular/core';
-import { injectQuery } from '@eam-js/core/http';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
+import { injectQuery } from '@vuestra/core/http';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
 import { NoteEditorStore } from '../note-editor-store';
 
 /**

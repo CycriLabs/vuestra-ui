@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideL10n } from '@eam-js/core/l10n';
+import { provideL10n } from '@vuestra/core/l10n';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { ChartCenter } from './chart-center';
 import { ChartConfig, mergeWithDefault } from './chart-config';

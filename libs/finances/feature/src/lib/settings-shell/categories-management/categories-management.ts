@@ -1,21 +1,21 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, effect, inject, Injector } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { Divider } from '@eam-js/components/divider';
-import { EmptyState } from '@eam-js/components/empty-state';
-import { FeatureShellActions } from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { NotificationBox } from '@eam-js/components/notification';
-import { SkeletonComponent } from '@eam-js/components/skeleton';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { CategoryDto } from '@eam-js/finances/api';
-import { buildCategoryTree, TransactionCategory } from '@eam-js/finances/ui';
-import { truthy } from '@eam-js/utilities/rxjs';
+import { createPayload } from '@vuestra/backend/api';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { Divider } from '@vuestra/components/divider';
+import { EmptyState } from '@vuestra/components/empty-state';
+import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { NotificationBox } from '@vuestra/components/notification';
+import { SkeletonComponent } from '@vuestra/components/skeleton';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { CategoryDto } from '@vuestra/finances/api';
+import { buildCategoryTree, TransactionCategory } from '@vuestra/finances/ui';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { CategoriesStore } from '../../categories.store';
 import {
   CreateCategoryDialog,

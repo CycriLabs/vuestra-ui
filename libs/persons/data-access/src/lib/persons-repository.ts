@@ -4,10 +4,10 @@ import {
   CollectionRequestDto,
   createPayload,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { mutationOptions, QueryClient, queryOptions } from '@eam-js/core/http';
-import { milliseconds } from '@eam-js/core/time';
-import { CreatePersonDto, PersonDto } from '@eam-js/persons/api';
+} from '@vuestra/backend/api';
+import { mutationOptions, QueryClient, queryOptions } from '@vuestra/core/http';
+import { milliseconds } from '@vuestra/core/time';
+import { CreatePersonDto, PersonDto } from '@vuestra/persons/api';
 import { lastValueFrom } from 'rxjs';
 import { PERSONS_KEYS, PersonsClient } from './persons-client';
 

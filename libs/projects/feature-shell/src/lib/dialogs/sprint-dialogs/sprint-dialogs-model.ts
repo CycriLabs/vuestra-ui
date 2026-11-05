@@ -11,7 +11,7 @@ import {
   SprintDto,
   StartSprintDto,
   UpdateSprintDto,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 
 /** Days of a sprint started without planned end date, two weeks by default. */
 export const DEFAULT_SPRINT_DAYS = 14;

@@ -1,4 +1,4 @@
-import { WorkflowDto } from '@eam-js/projects/api';
+import { WorkflowDto } from '@vuestra/projects/api';
 import { findRoots, layoutWorkflow, rankNodes } from './workflow-layout';
 
 const base = { creator: 'me', created: '', updated: '' };

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { EmptyState } from '@eam-js/components/empty-state';
+import { EmptyState } from '@vuestra/components/empty-state';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

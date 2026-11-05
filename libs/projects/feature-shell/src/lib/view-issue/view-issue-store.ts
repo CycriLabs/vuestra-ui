@@ -1,22 +1,22 @@
 import { HttpContext } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { createPayload } from '@eam-js/backend/api';
-import { ToastService } from '@eam-js/components/toast';
-import { ViewState } from '@eam-js/components/view-container';
+import { createPayload } from '@vuestra/backend/api';
+import { ToastService } from '@vuestra/components/toast';
+import { ViewState } from '@vuestra/components/view-container';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   QueryClient,
   REDIRECT_ON_404,
-} from '@eam-js/core/http';
+} from '@vuestra/core/http';
 import {
   CreateIssueRelationshipDto,
   DeleteIssueRelationshipDto,
   IssueRevisionDto,
   UpdateIssueDto,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 import {
   ISSUE_ACTIVITY_KEYS,
   ISSUE_COMMENTS_KEYS,
@@ -30,9 +30,9 @@ import {
   PROJECT_ISSUES_KEYS,
   ProjectIssuesApiService,
   ProjectsRepository,
-} from '@eam-js/projects/data-access';
-import { TimeLogsRepository } from '@eam-js/time-logs/data-access';
-import { injectParams } from '@eam-js/utilities/inject';
+} from '@vuestra/projects/data-access';
+import { TimeLogsRepository } from '@vuestra/time-logs/data-access';
+import { injectParams } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_BUSINESS_ID, PATH_PARAM_PROJECT_SLUG } from '../routes';
 

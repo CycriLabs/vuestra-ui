@@ -1,21 +1,21 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { EntityAttachments } from '@eam-js/attachments/shared';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
+import { EntityAttachments } from '@vuestra/attachments/shared';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
 import {
   FeatureShellActions,
   FeatureShellTitle,
-} from '@eam-js/components/feature-shell-container';
-import { isTypingInForm } from '@eam-js/components/hotkeys';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { SkeletonDirective } from '@eam-js/components/skeleton';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { UpdateIssueDto } from '@eam-js/projects/api';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/components/feature-shell-container';
+import { isTypingInForm } from '@vuestra/components/hotkeys';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { UpdateIssueDto } from '@vuestra/projects/api';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { ProjectAttachmentsAdapters } from '../attachments/project-attachments-adapters';
 import {
   CreateTimeLogDialog,

@@ -1,4 +1,4 @@
-import { DataRoutes } from '@eam-js/core/common';
+import { DataRoutes } from '@vuestra/core/common';
 
 export interface ComponentGroup {
   readonly id: string;

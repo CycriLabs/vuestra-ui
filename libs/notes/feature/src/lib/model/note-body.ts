@@ -1,7 +1,7 @@
-import { NoteDto, NoteType } from '@eam-js/notes/api';
-import { CanvasDocument, canvasText } from '@eam-js/pro/canvas';
-import { createId } from '@eam-js/pro/ink';
-import { pdfAnnotationText } from '@eam-js/pro/pdf-annotator';
+import { NoteDto, NoteType } from '@vuestra/notes/api';
+import { CanvasDocument, canvasText } from '@vuestra/pro/canvas';
+import { createId } from '@vuestra/pro/ink';
+import { pdfAnnotationText } from '@vuestra/pro/pdf-annotator';
 import {
   CanvasBody,
   NOTE_BODY_VERSION,

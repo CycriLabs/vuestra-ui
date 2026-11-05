@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
+import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
 import en from '../../../i18n/en.json';
 import { AddEmployeeDialog } from './add-employee-dialog';
 import { EmploymentDialogData } from './employment-model';

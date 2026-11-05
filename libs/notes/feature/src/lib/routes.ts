@@ -1,5 +1,5 @@
-import { DataRoutes } from '@eam-js/core/common';
-import { provideI18nFeatureScope } from '@eam-js/core/i18n';
+import { DataRoutes } from '@vuestra/core/common';
+import { provideI18nFeatureScope } from '@vuestra/core/i18n';
 import { NotesShell } from './shell/notes-shell';
 import { NoteExporter } from './export/note-exporter';
 import { CaptureService } from './state/capture-service';

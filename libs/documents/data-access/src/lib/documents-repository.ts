@@ -1,11 +1,11 @@
 import { inject, Service } from '@angular/core';
-import { createPayload } from '@eam-js/backend/api';
+import { createPayload } from '@vuestra/backend/api';
 import {
   keepPreviousData,
   mutationOptions,
   QueryClient,
   queryOptions,
-} from '@eam-js/core/http';
+} from '@vuestra/core/http';
 import {
   CreateDocumentDto,
   CreateDocumentFolderDto,
@@ -13,7 +13,7 @@ import {
   DocumentsFilterParamDto,
   UpdateDocumentDto,
   UpdateDocumentFolderDto,
-} from '@eam-js/documents/api';
+} from '@vuestra/documents/api';
 import { lastValueFrom, Observable, tap } from 'rxjs';
 import {
   DOCUMENTS_KEYS,

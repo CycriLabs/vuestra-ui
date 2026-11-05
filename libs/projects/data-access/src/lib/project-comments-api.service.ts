@@ -1,7 +1,7 @@
 import { inject, Service } from '@angular/core';
-import { CollectionDto, CollectionRequestDto } from '@eam-js/backend/api';
-import { CommentDto, CommentsApi } from '@eam-js/comments/api';
-import { RequestBuilder } from '@eam-js/core/http';
+import { CollectionDto, CollectionRequestDto } from '@vuestra/backend/api';
+import { CommentDto, CommentsApi } from '@vuestra/comments/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import { Observable } from 'rxjs';
 
 /** Business type the backend relates every issue comment to. */

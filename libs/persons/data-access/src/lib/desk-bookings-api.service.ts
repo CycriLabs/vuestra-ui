@@ -3,15 +3,15 @@ import {
   CollectionDto,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   CreateDeskBookingDto,
   DeskBookingDto,
   FloorPlanAvailabilityDto,
   FloorPlansApi,
   MyDeskBookingsRequestParamDto,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 import { map, Observable } from 'rxjs';
 
 export const DESK_BOOKINGS_KEYS = {

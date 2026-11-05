@@ -3,8 +3,8 @@ import {
   CollectionDto,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { ApiError, RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/backend/api';
+import { ApiError, RequestBuilder } from '@vuestra/core/http';
 import {
   ExchangeRateDto,
   ExchangeRateQueryParams,
@@ -12,7 +12,7 @@ import {
   ExchangeRateSyncDto,
   SetExchangeRateDto,
   SyncExchangeRatesDto,
-} from '@eam-js/finances/api';
+} from '@vuestra/finances/api';
 import { catchError, map, Observable, of, throwError } from 'rxjs';
 
 export const EXCHANGE_RATES_KEYS = {

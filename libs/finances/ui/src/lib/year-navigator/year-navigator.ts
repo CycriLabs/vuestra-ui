@@ -1,8 +1,8 @@
 import { Component, computed, input, output } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { DatePicker } from '@eam-js/components/date-picker';
-import { Icon } from '@eam-js/components/icon';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Button } from '@vuestra/components/button';
+import { DatePicker } from '@vuestra/components/date-picker';
+import { Icon } from '@vuestra/components/icon';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 
 /**
  * Switches between years: previous and next year, a year picker, and back to

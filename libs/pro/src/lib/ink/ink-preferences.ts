@@ -54,7 +54,7 @@ interface StoredPreferences {
   stylusMode: StylusMode;
 }
 
-const STORAGE_KEY = 'eam-ink';
+const STORAGE_KEY = 'vuestra-ink';
 
 const DEFAULTS: StoredPreferences = {
   pen: { color: 'currentColor', width: 2.5 },

@@ -29,7 +29,7 @@ export const PRESET_SNIPPET = `import {
   definePreset,
   RADIUS_PRESETS,
   surfaceColors,
-} from '@eam-js/styles';
+} from '@vuestra/styles';
 
 export const MyPreset = definePreset(
   AzureBlue,
@@ -78,7 +78,7 @@ themeService.use('azure-blue');
 themeService.use(MyPreset);
 themeService.update({ semantic: { radius: '0' } });`;
 
-export const AUGMENTATION_SNIPPET = `declare module '@eam-js/styles' {
+export const AUGMENTATION_SNIPPET = `declare module '@vuestra/styles' {
   interface ComponentTokenMap {
     floorPlan: { gridColor: TokenValue };
   }

@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { FileUpload } from '@eam-js/components/file-upload';
-import { DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
-import { provideHttpTesting } from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { DocumentsApiService } from '@eam-js/documents/data-access';
+import { FileUpload } from '@vuestra/components/file-upload';
+import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
+import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { DocumentsApiService } from '@vuestra/documents/data-access';
 import { of } from 'rxjs';
 import { UploadVersionDialog } from './upload-version-dialog';
 

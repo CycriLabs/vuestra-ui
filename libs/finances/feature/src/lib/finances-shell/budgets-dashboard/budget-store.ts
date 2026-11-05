@@ -1,9 +1,9 @@
 import { computed, inject, Injectable } from '@angular/core';
-import { injectQuery, QueryClient } from '@eam-js/core/http';
-import { format, parse } from '@eam-js/core/time';
-import { BudgetDto } from '@eam-js/finances/api';
-import { BUDGETS_KEYS, BudgetsApiService } from '@eam-js/finances/data-access';
-import { linkedQueryParam } from '@eam-js/utilities/inject';
+import { injectQuery, QueryClient } from '@vuestra/core/http';
+import { format, parse } from '@vuestra/core/time';
+import { BudgetDto } from '@vuestra/finances/api';
+import { BUDGETS_KEYS, BudgetsApiService } from '@vuestra/finances/data-access';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 
 const MONTH_FORMAT = 'yyyy-MM';

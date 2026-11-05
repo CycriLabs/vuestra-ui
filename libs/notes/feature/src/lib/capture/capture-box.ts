@@ -9,28 +9,28 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { KbdComponent } from '@eam-js/components/kbd';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { KbdComponent } from '@vuestra/components/kbd';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
 import {
   Select,
   SelectLabelDef,
   SelectOptionDef,
-} from '@eam-js/components/select';
-import { SelectButtonImports } from '@eam-js/components/select-button';
-import { Textarea } from '@eam-js/components/textarea';
-import { injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NoteDto } from '@eam-js/notes/api';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
+} from '@vuestra/components/select';
+import { SelectButtonImports } from '@vuestra/components/select-button';
+import { Textarea } from '@vuestra/components/textarea';
+import { injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { NoteDto } from '@vuestra/notes/api';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
 import { displayName } from '../model/display-name';
 import { DEFAULT_SCRATCH_HOURS, EXPIRY_OPTIONS } from '../model/note-meta';
 import { CaptureService } from '../state/capture-service';
 
 type Destination = 'inbox' | 'scratch' | 'append';
 
-const DESTINATION_KEY = 'eam-notes.capture-destination';
+const DESTINATION_KEY = 'vuestra-notes.capture-destination';
 
 /**
  * Text box to jot something down in seconds. Enter saves, Ctrl+Enter saves

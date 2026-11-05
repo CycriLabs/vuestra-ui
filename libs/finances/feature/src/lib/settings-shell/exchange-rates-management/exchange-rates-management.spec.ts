@@ -3,21 +3,21 @@ import {
   TestRequest,
 } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
 import {
   provideFeatureShellSlotsTesting,
   renderFeatureShellSlot,
-} from '@eam-js/components/feature-shell-container/testing';
-import { ToastService } from '@eam-js/components/toast';
+} from '@vuestra/components/feature-shell-container/testing';
+import { ToastService } from '@vuestra/components/toast';
 import {
   expectRequest,
   provideHttpTesting,
   settleQueries,
-} from '@eam-js/core/http/testing';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { ExchangeRateDto, ExchangeRateSyncDto } from '@eam-js/finances/api';
+} from '@vuestra/core/http/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { ExchangeRateDto, ExchangeRateSyncDto } from '@vuestra/finances/api';
 import { of } from 'rxjs';
 import en from '../../../i18n/en.json';
 import { ExchangeRatesManagement } from './exchange-rates-management';

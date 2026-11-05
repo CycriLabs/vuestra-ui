@@ -1,8 +1,8 @@
 import { inject, Service, signal } from '@angular/core';
-import { ToastService } from '@eam-js/components/toast';
-import { injectMutation, QueryClient } from '@eam-js/core/http';
-import { NoteAssetDto } from '@eam-js/notes/api';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
+import { ToastService } from '@vuestra/components/toast';
+import { injectMutation, QueryClient } from '@vuestra/core/http';
+import { NoteAssetDto } from '@vuestra/notes/api';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
 import { NoteEditorStore } from './note-editor-store';
 
 /** Must match the backend limit. */

@@ -1,5 +1,8 @@
-import { OrganizationRole, OrganizationRoleMapping } from '@eam-js/persons/api';
-import { format, parse } from '@eam-js/core/time';
+import {
+  OrganizationRole,
+  OrganizationRoleMapping,
+} from '@vuestra/persons/api';
+import { format, parse } from '@vuestra/core/time';
 
 /** Format of employment dates, e.g. '2026-10-17'. */
 export const EMPLOYMENT_DATE_FORMAT = 'yyyy-MM-dd';

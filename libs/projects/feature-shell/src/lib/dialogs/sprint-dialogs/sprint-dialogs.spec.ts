@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DIALOG_DATA, DialogRef } from '@eam-js/components/dialog';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoTestingModule } from '@eam-js/core/i18n';
-import { SprintDto } from '@eam-js/projects/api';
+import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { SprintDto } from '@vuestra/projects/api';
 import en from '../../../i18n/en.json';
 import { CompleteSprintDialog } from './complete-sprint-dialog';
 import { SprintDialog } from './sprint-dialog';

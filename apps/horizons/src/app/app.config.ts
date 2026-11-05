@@ -10,11 +10,11 @@ import {
   withNoIncrementalHydration,
 } from '@angular/platform-browser';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
-import { provideToast } from '@eam-js/components/toast';
-import { I18nLoader, provideI18n } from '@eam-js/core/i18n';
-import { provideL10n } from '@eam-js/core/l10n';
-import { provideLogging } from '@eam-js/core/logging';
-import { BUILT_IN_THEMES, provideTheme } from '@eam-js/styles';
+import { provideToast } from '@vuestra/components/toast';
+import { I18nLoader, provideI18n } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+import { provideLogging } from '@vuestra/core/logging';
+import { BUILT_IN_THEMES, provideTheme } from '@vuestra/styles';
 import { appRoutes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {

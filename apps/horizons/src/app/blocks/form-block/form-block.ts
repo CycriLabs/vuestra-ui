@@ -1,24 +1,24 @@
 import { JsonPipe } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { form, FormField, FormRoot } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Checkbox } from '@eam-js/components/checkbox';
-import { CollectionSelectComponent } from '@eam-js/components/collection-select';
-import { DatePicker, DateRangePicker } from '@eam-js/components/date-picker';
-import { FileUpload } from '@eam-js/components/file-upload';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Checkbox } from '@vuestra/components/checkbox';
+import { CollectionSelectComponent } from '@vuestra/components/collection-select';
+import { DatePicker, DateRangePicker } from '@vuestra/components/date-picker';
+import { FileUpload } from '@vuestra/components/file-upload';
 import {
   focusFirstInvalidField,
   FormFieldImports,
-} from '@eam-js/components/form-field';
-import { Input } from '@eam-js/components/input';
-import { InteractiveDatepicker } from '@eam-js/components/interactive-datepicker';
-import { RadioGroupImports } from '@eam-js/components/radio-group';
-import { Select } from '@eam-js/components/select';
-import { SelectButton } from '@eam-js/components/select-button';
-import { Switch } from '@eam-js/components/switch';
-import { TagInput } from '@eam-js/components/tag-input';
-import { Textarea } from '@eam-js/components/textarea';
+} from '@vuestra/components/form-field';
+import { Input } from '@vuestra/components/input';
+import { InteractiveDatepicker } from '@vuestra/components/interactive-datepicker';
+import { RadioGroupImports } from '@vuestra/components/radio-group';
+import { Select } from '@vuestra/components/select';
+import { SelectButton } from '@vuestra/components/select-button';
+import { Switch } from '@vuestra/components/switch';
+import { TagInput } from '@vuestra/components/tag-input';
+import { Textarea } from '@vuestra/components/textarea';
 import {
   COUNTRIES,
   formBlockSchema,

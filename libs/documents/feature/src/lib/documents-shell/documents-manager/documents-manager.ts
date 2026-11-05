@@ -1,15 +1,15 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { EmptyState } from '@eam-js/components/empty-state';
+import { Button } from '@vuestra/components/button';
+import { EmptyState } from '@vuestra/components/empty-state';
 import {
   FeatureShellActions,
   FeatureShellTitle,
-} from '@eam-js/components/feature-shell-container';
-import { Icon } from '@eam-js/components/icon';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { SidePanel, SidePanelHeadless } from '@eam-js/components/side-panel';
-import { Tooltip } from '@eam-js/components/tooltip';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/components/feature-shell-container';
+import { Icon } from '@vuestra/components/icon';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { SidePanel, SidePanelHeadless } from '@vuestra/components/side-panel';
+import { Tooltip } from '@vuestra/components/tooltip';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { UNFILED } from '../../model/documents-params';
 import { DocumentsActions } from '../../state/documents-actions';
 import { DocumentDetails } from '../../document-details/document-details';

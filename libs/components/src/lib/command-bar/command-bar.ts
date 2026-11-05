@@ -11,7 +11,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { createGlobalPositionStrategy } from '@angular/cdk/overlay';
 import { NavigationStart, Router } from '@angular/router';
-import { TranslocoService } from '@eam-js/core/i18n';
+import { TranslocoService } from '@vuestra/core/i18n';
 import { filter } from 'rxjs';
 import { Dialog, DialogContainer, DialogRef } from '../dialog';
 import { CommandBarService } from './command-bar.service';

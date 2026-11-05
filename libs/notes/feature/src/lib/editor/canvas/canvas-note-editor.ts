@@ -1,17 +1,17 @@
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { Tooltip } from '@eam-js/components/tooltip';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { Tooltip } from '@vuestra/components/tooltip';
 import {
   CanvasChange,
   VpCanvasEditor,
   CanvasFileDrop,
   CanvasItem,
   CanvasViewport,
-} from '@eam-js/pro/canvas';
-import { createId } from '@eam-js/pro/ink';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+} from '@vuestra/pro/canvas';
+import { createId } from '@vuestra/pro/ink';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { canvasDocument, fromCanvasDocument } from '../../model/note-body';
 import { CanvasBody } from '../../model/note-body-format';
 import { AssetUploader } from '../asset-uploader';

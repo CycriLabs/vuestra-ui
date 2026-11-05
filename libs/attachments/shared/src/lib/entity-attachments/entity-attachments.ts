@@ -1,17 +1,20 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { ConfirmationService } from '@eam-js/components/confirmation-dialog';
-import { Dialog } from '@eam-js/components/dialog';
-import { Icon } from '@eam-js/components/icon';
-import { ToastService } from '@eam-js/components/toast';
+import { Button } from '@vuestra/components/button';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
+import { Icon } from '@vuestra/components/icon';
+import { ToastService } from '@vuestra/components/toast';
 import {
   injectMutation,
   injectQuery,
   QueryClient,
   QueryKey,
-} from '@eam-js/core/http';
-import { provideI18nFeatureScope, TranslocoDirective } from '@eam-js/core/i18n';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/core/http';
+import {
+  provideI18nFeatureScope,
+  TranslocoDirective,
+} from '@vuestra/core/i18n';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
 import { toApiError } from '../api-error';
 import { saveFile } from '../attachment-file';

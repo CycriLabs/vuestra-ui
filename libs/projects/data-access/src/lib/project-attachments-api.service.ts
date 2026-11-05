@@ -3,13 +3,13 @@ import {
   CollectionDto,
   createPayload,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   CreateProjectAttachmentDto,
   ProjectAttachmentDto,
   ProjectAttachmentsApi,
-} from '@eam-js/projects/api';
+} from '@vuestra/projects/api';
 import { map, Observable } from 'rxjs';
 
 export const PROJECT_ATTACHMENTS_KEYS = {

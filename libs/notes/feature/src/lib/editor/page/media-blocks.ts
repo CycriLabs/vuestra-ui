@@ -1,13 +1,13 @@
 import { Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Button } from '@eam-js/components/button';
-import { humanReadableFileSize } from '@eam-js/components/file-upload';
-import { Icon } from '@eam-js/components/icon';
-import { injectQuery } from '@eam-js/core/http';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { AudioMarker } from '@eam-js/components/audio';
-import { NotesWorkspaceRepository } from '@eam-js/notes/data-access';
-import { AudioPlayer } from '@eam-js/components/audio';
+import { Button } from '@vuestra/components/button';
+import { humanReadableFileSize } from '@vuestra/components/file-upload';
+import { Icon } from '@vuestra/components/icon';
+import { injectQuery } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { AudioMarker } from '@vuestra/components/audio';
+import { NotesWorkspaceRepository } from '@vuestra/notes/data-access';
+import { AudioPlayer } from '@vuestra/components/audio';
 import {
   AudioBlock,
   FileBlock,

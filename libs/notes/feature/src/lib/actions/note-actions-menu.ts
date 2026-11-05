@@ -6,11 +6,11 @@ import {
   input,
   output,
 } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { Icon } from '@eam-js/components/icon';
-import { MenuImports } from '@eam-js/components/menu';
-import { TranslocoDirective } from '@eam-js/core/i18n';
-import { NoteDto, NoteSummaryDto } from '@eam-js/notes/api';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { NoteDto, NoteSummaryDto } from '@vuestra/notes/api';
 import { NotesActions } from '../state/notes-actions';
 
 type Note = NoteDto | NoteSummaryDto;

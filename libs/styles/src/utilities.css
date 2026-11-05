@@ -13,7 +13,7 @@
  color utilities in tailwind like bg-primary, text-primary, etc.
  Simply remove the --color prefix and replace by bg-, text-, border-, etc.
  The values are set at runtime from the active theme preset, see
- provideTheme() in @eam-js/styles.
+ provideTheme() in @vuestra/styles.
 */
 @theme inline {
   --font-sans--font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';

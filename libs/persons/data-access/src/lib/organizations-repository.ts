@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
-import { queryOptions } from '@eam-js/core/http';
-import { PersonStatus } from '@eam-js/persons/api';
+import { queryOptions } from '@vuestra/core/http';
+import { PersonStatus } from '@vuestra/persons/api';
 import { lastValueFrom, map } from 'rxjs';
 import {
   ORGANIZATIONS_KEYS,

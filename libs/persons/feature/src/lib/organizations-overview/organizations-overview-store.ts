@@ -1,26 +1,26 @@
 import { inject, Injectable, Injector, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { createPayload } from '@eam-js/backend/api';
-import { Dialog } from '@eam-js/components/dialog';
-import { ToastService } from '@eam-js/components/toast';
+import { createPayload } from '@vuestra/backend/api';
+import { Dialog } from '@vuestra/components/dialog';
+import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
   injectMutation,
   injectQuery,
   keepPreviousData,
   QueryClient,
-} from '@eam-js/core/http';
+} from '@vuestra/core/http';
 import {
   CreateOrganizationDto,
   OrganizationDto,
   PersonStatus,
-} from '@eam-js/persons/api';
+} from '@vuestra/persons/api';
 import {
   ORGANIZATIONS_KEYS,
   OrganizationsApiService,
   OrganizationsRepository,
-} from '@eam-js/persons/data-access';
-import { truthy } from '@eam-js/utilities/rxjs';
+} from '@vuestra/persons/data-access';
+import { truthy } from '@vuestra/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
 import { OrganizationDialog } from '../dialogs/organization-dialog';
 

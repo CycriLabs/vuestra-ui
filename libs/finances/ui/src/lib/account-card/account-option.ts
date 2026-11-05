@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
-import { AccountDto } from '@eam-js/finances/api';
-import { TranslocoCurrencyPipe } from '@eam-js/core/l10n';
+import { AccountDto } from '@vuestra/finances/api';
+import { TranslocoCurrencyPipe } from '@vuestra/core/l10n';
 import { AccountAvatar } from '../account-type/account-avatar';
 
 /**

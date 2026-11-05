@@ -11,7 +11,7 @@ import {
   PropertyValue,
   PropertyValues,
   PropertyValueType,
-} from '@eam-js/properties/api';
+} from '@vuestra/properties/api';
 import { isNumericProperty, isTextProperty } from './properties-shared';
 
 /** A path to a single property field, irrespective of its concrete value type. */

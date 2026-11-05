@@ -1,21 +1,21 @@
 import { Component, inject } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { CardImports } from '@eam-js/components/card';
-import { Checkbox } from '@eam-js/components/checkbox';
+import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Checkbox } from '@vuestra/components/checkbox';
 import {
   Dialog,
   DialogContainer,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
-import { Label } from '@eam-js/components/form-field';
-import { Input } from '@eam-js/components/input';
-import { NotificationBox } from '@eam-js/components/notification';
-import { PopoverModule } from '@eam-js/components/popover';
-import { Select } from '@eam-js/components/select';
-import { Tag, TagVariant } from '@eam-js/components/tag';
-import { Textarea } from '@eam-js/components/textarea';
-import { Tooltip } from '@eam-js/components/tooltip';
+} from '@vuestra/components/dialog';
+import { Label } from '@vuestra/components/form-field';
+import { Input } from '@vuestra/components/input';
+import { NotificationBox } from '@vuestra/components/notification';
+import { PopoverModule } from '@vuestra/components/popover';
+import { Select } from '@vuestra/components/select';
+import { Tag, TagVariant } from '@vuestra/components/tag';
+import { Textarea } from '@vuestra/components/textarea';
+import { Tooltip } from '@vuestra/components/tooltip';
 
 @Component({
   selector: 'theme-preview-dialog',

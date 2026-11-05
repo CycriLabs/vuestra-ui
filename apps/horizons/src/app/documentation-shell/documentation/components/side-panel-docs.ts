@@ -4,8 +4,8 @@ import {
   SidePanel,
   SidePanelHeadless,
   SidePanelPosition,
-} from '@eam-js/components/side-panel';
-import { TranslocoDatePipe } from '@eam-js/core/l10n';
+} from '@vuestra/components/side-panel';
+import { TranslocoDatePipe } from '@vuestra/core/l10n';
 import { DemoComponents } from '../../../../components/demo-components';
 
 interface SidePanelOptions {

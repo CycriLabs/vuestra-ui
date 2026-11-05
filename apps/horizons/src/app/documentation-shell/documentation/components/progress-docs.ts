@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Progress } from '@eam-js/components/progress';
+import { Progress } from '@vuestra/components/progress';
 import { DemoComponents } from '../../../../components/demo-components';
 
 @Component({

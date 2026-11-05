@@ -1,13 +1,13 @@
 import { Component, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { History } from '@eam-js/components/history';
+import { Button } from '@vuestra/components/button';
+import { History } from '@vuestra/components/history';
 import {
   createId,
   InkStroke,
   VpInkSurface,
   InkTool,
   VpInkToolbar,
-} from '@eam-js/pro/ink';
+} from '@vuestra/pro/ink';
 import { DemoComponents } from '../../../../components/demo-components';
 
 /** A sine wave, so the surface isn't empty at first. */
@@ -93,7 +93,7 @@ function demoStroke(): InkStroke {
         <p class="text-sm">
           The surface emits the complete new stroke list on every change and
           leaves undo to its parent. <code>History&lt;T&gt;</code> from
-          <code>&#64;eam-js/components/history</code> is a small undo stack of
+          <code>&#64;vuestra/components/history</code> is a small undo stack of
           immutable snapshots: call <code>record(previous)</code> before each
           change and feed <code>canUndo</code>/<code>canRedo</code> to the
           toolbar, as this page does.

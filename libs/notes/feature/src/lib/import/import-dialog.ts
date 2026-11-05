@@ -1,10 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
-import { Button } from '@eam-js/components/button';
-import { DialogImports, DialogRef } from '@eam-js/components/dialog';
-import { FileUpload } from '@eam-js/components/file-upload';
-import { Icon } from '@eam-js/components/icon';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { TranslocoDirective } from '@eam-js/core/i18n';
+import { Button } from '@vuestra/components/button';
+import { DialogImports, DialogRef } from '@vuestra/components/dialog';
+import { FileUpload } from '@vuestra/components/file-upload';
+import { Icon } from '@vuestra/components/icon';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { NoteExporter } from '../export/note-exporter';
 import { NotesActions } from '../state/notes-actions';
 import { ImportResult, NoteImporter } from './note-importer';

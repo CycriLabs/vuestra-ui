@@ -2,9 +2,9 @@ import { Component, signal } from '@angular/core';
 import {
   CollectionSelectComponent,
   DataLoader,
-} from '@eam-js/components/collection-select';
-import { FormFieldImports } from '@eam-js/components/form-field';
-import { SelectOptionDef } from '@eam-js/components/select';
+} from '@vuestra/components/collection-select';
+import { FormFieldImports } from '@vuestra/components/form-field';
+import { SelectOptionDef } from '@vuestra/components/select';
 import { delay, of } from 'rxjs';
 import { DemoComponents } from '../../../../components/demo-components';
 

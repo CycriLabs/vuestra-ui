@@ -1,4 +1,4 @@
-import { DocumentStatisticsDto } from '@eam-js/documents/api';
+import { DocumentStatisticsDto } from '@vuestra/documents/api';
 import { typeShares } from './dashboard-model';
 
 describe('typeShares', () => {

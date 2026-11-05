@@ -1,11 +1,11 @@
 import { Component, computed, input } from '@angular/core';
-import { DateTimeDisplayComponent } from '@eam-js/components/date-time-display';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import {
   MultiSelectPropertyDefinition,
   PropertyDefinition,
   PropertyValue,
   SelectPropertyDefinition,
-} from '@eam-js/properties/api';
+} from '@vuestra/properties/api';
 
 @Component({
   selector: 'property-field',

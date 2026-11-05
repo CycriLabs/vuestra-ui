@@ -9,31 +9,31 @@ import {
   required,
   validate,
 } from '@angular/forms/signals';
-import { Button } from '@eam-js/components/button';
+import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
   DialogImports,
   DialogRef,
-} from '@eam-js/components/dialog';
+} from '@vuestra/components/dialog';
 import {
   focusFirstInvalidField,
   FormFieldImports,
-} from '@eam-js/components/form-field';
-import { Icon } from '@eam-js/components/icon';
-import { Input } from '@eam-js/components/input';
-import { LoadingButtonDirective } from '@eam-js/components/loading-button';
-import { ApiErrorBox } from '@eam-js/components/notification';
-import { Select } from '@eam-js/components/select';
-import { ToastService } from '@eam-js/components/toast';
-import { ApiError } from '@eam-js/core/http';
-import { TranslocoDirective, TranslocoService } from '@eam-js/core/i18n';
+} from '@vuestra/components/form-field';
+import { Icon } from '@vuestra/components/icon';
+import { Input } from '@vuestra/components/input';
+import { LoadingButtonDirective } from '@vuestra/components/loading-button';
+import { ApiErrorBox } from '@vuestra/components/notification';
+import { Select } from '@vuestra/components/select';
+import { ToastService } from '@vuestra/components/toast';
+import { ApiError } from '@vuestra/core/http';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import {
   AssetClasses,
   AssetSubClasses,
   SecurityDto,
-} from '@eam-js/finances/api';
-import { SecuritiesApiService } from '@eam-js/finances/data-access';
-import { CurrencySelect } from '@eam-js/finances/ui';
+} from '@vuestra/finances/api';
+import { SecuritiesApiService } from '@vuestra/finances/data-access';
+import { CurrencySelect } from '@vuestra/finances/ui';
 import { SecurityDialogData, toSecurityModel } from './security-model';
 import { SecurityLookup } from './security-lookup';
 import { saveSecurity } from './security-save';

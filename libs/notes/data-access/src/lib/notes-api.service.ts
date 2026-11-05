@@ -4,8 +4,8 @@ import {
   CollectionRequestDto,
   ProcessRequestDto,
   ProcessResponseDto,
-} from '@eam-js/backend/api';
-import { RequestBuilder } from '@eam-js/core/http';
+} from '@vuestra/backend/api';
+import { RequestBuilder } from '@vuestra/core/http';
 import {
   CreateNoteAssetDto,
   CreateNoteDto,
@@ -20,7 +20,7 @@ import {
   NoteVersionDto,
   NoteVersionSummaryDto,
   UpdateNoteDto,
-} from '@eam-js/notes/api';
+} from '@vuestra/notes/api';
 import { map, Observable } from 'rxjs';
 
 export const NOTES_KEYS = {

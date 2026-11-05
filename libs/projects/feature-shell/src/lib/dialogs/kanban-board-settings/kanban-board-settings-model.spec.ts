@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { form } from '@angular/forms/signals';
-import { KanbanBoardDto, WorkflowStateDto } from '@eam-js/projects/api';
+import { KanbanBoardDto, WorkflowStateDto } from '@vuestra/projects/api';
 import {
   KanbanBoardSettings,
   KanbanBoardSettingsModel,

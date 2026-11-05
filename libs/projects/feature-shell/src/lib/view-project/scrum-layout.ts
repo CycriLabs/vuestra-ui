@@ -1,4 +1,4 @@
-import { IssueDto, RankIssueDto, SprintDto } from '@eam-js/projects/api';
+import { IssueDto, RankIssueDto, SprintDto } from '@vuestra/projects/api';
 
 /** Issue as shown in the backlog and on the sprint board. */
 export type ScrumIssue = Pick<
