@@ -24,6 +24,13 @@ import {
   RADIUS_PRESETS,
   ThemeService,
 } from '@vuestra/styles';
+import {
+  COLORS_SECTIONS,
+  ColorsPanel,
+  ColorsScheme,
+  injectScopedPresetStyle,
+  renderScopedPreset,
+} from '../../components/colors-panel/colors-panel';
 import { DocsCodeBlock } from '../../components/docs-code-block/docs-code-block';
 import {
   BRAND_PALETTES,
@@ -53,6 +60,9 @@ const COMPONENTS = Object.entries(BasePreset.components).map(
   })
 );
 
+const DESIGN_SCOPE = 'theme-generator-design';
+const BASE_SCOPE = 'theme-generator-base';
+
 function kebabCase(name: string): string {
   return name.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
 }
@@ -65,6 +75,7 @@ function kebabCase(name: string): string {
   selector: 'theme-generator-view',
   imports: [
     Button,
+    ColorsPanel,
     DocsCodeBlock,
     Input,
     Label,
@@ -93,6 +104,17 @@ export class ThemeGeneratorView {
   protected readonly colorSchemeTokens = COLOR_SCHEME_TOKENS;
   protected readonly components = COMPONENTS;
   protected readonly kebabCase = kebabCase;
+  protected readonly designScope = DESIGN_SCOPE;
+  protected readonly baseScope = BASE_SCOPE;
+  protected readonly colorsSections = COLORS_SECTIONS;
+  protected readonly colorsSchemes: ColorsScheme[] = ['light', 'dark'];
+  protected readonly previewOptions = [
+    { label: 'Components', value: 'components' },
+    { label: 'Colors', value: 'colors' },
+  ];
+  protected readonly previewMode = signal<'components' | 'colors'>(
+    'components'
+  );
 
   protected readonly design = signal<ThemeDesign>(
     emptyDesign(
@@ -101,7 +123,7 @@ export class ThemeGeneratorView {
   );
   protected readonly error = signal<string | undefined>(undefined);
 
-  private readonly baseTheme = computed(
+  protected readonly baseTheme = computed(
     () =>
       this.themes.find(theme => theme.name === this.design().base) ??
       this.themes[0]
@@ -134,6 +156,20 @@ export class ThemeGeneratorView {
           this.error.set((error as Error).message);
         }
       });
+    });
+
+    // the colors preview shows the design and its base theme in both color
+    // schemes, rendered scoped next to the design applied to the page
+    const colorsStyle = injectScopedPresetStyle('theme-generator-colors');
+    effect(() => {
+      try {
+        colorsStyle.textContent = [
+          renderScopedPreset(this.preset(), DESIGN_SCOPE),
+          renderScopedPreset(this.baseTheme().preset, BASE_SCOPE),
+        ].join('\n');
+      } catch {
+        // keeps the last valid design, the error is shown by the effect above
+      }
     });
 
     // the design is a preview only, so the selected theme returns on leave
