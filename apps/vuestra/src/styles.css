@@ -1,3 +1,4 @@
+/* the app shell: the content fills the viewport below the top bar */
 html,
 body {
   height: 100vh;

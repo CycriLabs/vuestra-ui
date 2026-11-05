@@ -140,6 +140,16 @@ function kebabCase(name: string): string {
           <code>p-4</code> derive from the preset's <code>radius</code> and
           <code>spacing</code>.
         </p>
+        <p class="mb-4">
+          The stylesheet also sets a few base styles from the tokens: borders
+          default to <code>border</code>, focus outlines to <code>ring</code>,
+          the body uses <code>background</code> and <code>foreground</code>, and
+          links are shown in <code>primary</code> without underline.
+          <a class="text-primary underline" routerLink="../getting-started"
+            >Getting Started</a
+          >
+          shows how an app includes it.
+        </p>
         <div class="flex flex-wrap gap-3">
           <div class="bg-primary text-primary-foreground rounded-lg p-3">
             bg-primary text-primary-foreground
