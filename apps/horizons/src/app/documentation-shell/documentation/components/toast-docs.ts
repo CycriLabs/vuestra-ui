@@ -140,6 +140,15 @@ interface ToastOptions {
             <code>ToastConfig</code> to override the default duration.
           </li>
         </ul>
+        <p class="mt-2">
+          Component tokens (<code>toast</code>): <code>--toast-width</code>,
+          <code>--toast-gap</code>, <code>--toast-radius</code>,
+          <code>--toast-padding</code>, <code>--toast-shadow</code>, and per
+          type (<code>info</code>, <code>success</code>, <code>warning</code>,
+          <code>error</code>) a background, foreground and border, e.g.
+          <code>--toast-info-background</code>. In dark mode the types use a
+          faint, opaque tint of their color.
+        </p>
       </api-docs>
     </demo-container>
   `,

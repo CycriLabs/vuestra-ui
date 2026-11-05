@@ -53,7 +53,7 @@ describe('Tag', () => {
     host.selected.set(true);
     await fixture.whenStable();
 
-    expect(tag().classList).toContain('bg-primary-200');
+    expect(tag().classList).toContain('bg-(--tag-selected-background)');
   });
 
   it('should be interactive on links only', async () => {
@@ -72,7 +72,7 @@ describe('Tag', () => {
     await fixture.whenStable();
     const el: HTMLElement = fixture.nativeElement;
 
-    expect(el.classList).toContain('bg-success-50');
+    expect(el.classList).toContain('bg-(--tag-success-background)');
     expect(el.classList).toContain('border');
     expect(el.textContent?.trim()).toBe('check');
   });

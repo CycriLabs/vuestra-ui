@@ -28,10 +28,13 @@ export const toastVariants = cva(
   {
     variants: {
       type: {
-        info: 'bg-info-50 text-info-900 border-info-200',
-        success: 'bg-success-50 text-success-900 border-success-200',
-        warning: 'bg-warning-50 text-warning-900 border-warning-200',
-        error: 'bg-destructive-50 text-destructive-900 border-destructive-200',
+        info: 'border-(--toast-info-border) bg-(--toast-info-background) text-(--toast-info-foreground)',
+        success:
+          'border-(--toast-success-border) bg-(--toast-success-background) text-(--toast-success-foreground)',
+        warning:
+          'border-(--toast-warning-border) bg-(--toast-warning-background) text-(--toast-warning-foreground)',
+        error:
+          'border-(--toast-error-border) bg-(--toast-error-background) text-(--toast-error-foreground)',
       },
     },
   }

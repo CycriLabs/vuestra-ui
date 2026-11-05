@@ -16,12 +16,17 @@ const tagVariants = cva(
     variants: {
       variant: {
         default: 'text-foreground border-border',
-        primary: 'bg-primary-50 text-primary-900 border-primary-200',
-        secondary: 'bg-secondary-50 text-secondary-900 border-secondary-200',
-        info: 'bg-info-50 text-info-900 border-info-200',
-        success: 'bg-success-50 text-success-900 border-success-200',
-        warning: 'bg-warning-50 text-warning-900 border-warning-200',
-        error: 'bg-destructive-50 text-destructive-900 border-destructive-200',
+        primary:
+          'border-(--tag-primary-border) bg-(--tag-primary-background) text-(--tag-primary-foreground)',
+        secondary:
+          'border-(--tag-secondary-border) bg-(--tag-secondary-background) text-(--tag-secondary-foreground)',
+        info: 'border-(--tag-info-border) bg-(--tag-info-background) text-(--tag-info-foreground)',
+        success:
+          'border-(--tag-success-border) bg-(--tag-success-background) text-(--tag-success-foreground)',
+        warning:
+          'border-(--tag-warning-border) bg-(--tag-warning-background) text-(--tag-warning-foreground)',
+        error:
+          'border-(--tag-error-border) bg-(--tag-error-background) text-(--tag-error-foreground)',
       },
       selected: {
         true: '',
@@ -42,11 +47,15 @@ const tagVariants = cva(
     },
     compoundVariants: [
       { variant: 'default', selected: false, class: 'bg-muted' },
-      { variant: 'default', selected: true, class: 'bg-primary-200' },
+      {
+        variant: 'default',
+        selected: true,
+        class: 'bg-(--tag-selected-background)',
+      },
       {
         variant: 'default',
         interactive: true,
-        class: 'hover:bg-primary-200',
+        class: 'hover:bg-(--tag-selected-background)',
       },
       {
         variant: [
@@ -70,7 +79,8 @@ const tagVariants = cva(
           'error',
         ],
         interactive: true,
-        class: 'hover:brightness-95',
+        // a darker tint on a light page, a lighter one on a dark page
+        class: 'hover:brightness-95 dark:hover:brightness-125',
       },
     ],
     defaultVariants: {
