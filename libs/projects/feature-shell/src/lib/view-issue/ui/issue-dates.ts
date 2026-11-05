@@ -53,6 +53,7 @@ import { MilestonePicker } from '@vuestra/projects/shared';
             <vx-attribute [key]="t('estimation')">
               <vx-interactive-input
                 type="number"
+                [ariaLabel]="t('estimation')"
                 [value]="issue().estimation"
                 (valueChange)="onEstimationUpdate($event)"
               />

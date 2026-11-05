@@ -25,18 +25,23 @@ import { DemoComponents } from '../../../../components/demo-components';
       <demo-section id="basic-usage" title="Basic Usage">
         <vx-attribute-list class="max-w-md">
           <vx-attribute key="Name">
-            <vx-interactive-input [(value)]="name" />
+            <vx-interactive-input ariaLabel="Name" [(value)]="name" />
           </vx-attribute>
           <vx-attribute key="Hours">
-            <vx-interactive-input type="number" [(value)]="hours" />
+            <vx-interactive-input
+              ariaLabel="Hours"
+              type="number"
+              [(value)]="hours"
+            />
           </vx-attribute>
           <vx-attribute key="Owner">
-            <vx-interactive-input [(value)]="owner" />
+            <vx-interactive-input ariaLabel="Owner" [(value)]="owner" />
           </vx-attribute>
         </vx-attribute-list>
         <p class="vx-text-muted-sm mt-3">
           Click a value or press Enter on it, change it and press Enter to save.
-          Escape or a click outside cancels.
+          Escape or a click outside cancels. After Enter or Escape the focus
+          returns to the value.
         </p>
       </demo-section>
 
@@ -51,6 +56,10 @@ import { DemoComponents } from '../../../../components/demo-components';
             <code>-</code> is shown without one
           </li>
           <li>
+            <code>ariaLabel</code>: string - Accessible name of the input; the
+            value's button is named after it and the value
+          </li>
+          <li>
             <code>valueChange</code>: output - The saved value, only when it
             changed; with <code>[(value)]</code> for two-way binding
           </li>
@@ -58,13 +67,14 @@ import { DemoComponents } from '../../../../components/demo-components';
         <p class="mt-2">Accessibility:</p>
         <ul>
           <li>
-            The text is a focusable button that opens the input with Enter or
-            Space.
+            The text is a focusable button that opens and focuses the input with
+            Enter or Space. Enter and Escape return the focus to it.
           </li>
           <li>
-            The input has no label of its own. Put it next to a visible label,
-            e.g. in a <code>vx-attribute</code>, and don't rely on it in forms;
-            use a <code>vx-form-field</code> there.
+            Set <code>ariaLabel</code> to the visible label, e.g. the key of the
+            <code>vx-attribute</code>, so the input and the button are named on
+            their own. Don't rely on it in forms; use a
+            <code>vx-form-field</code> there.
           </li>
         </ul>
       </api-docs>
