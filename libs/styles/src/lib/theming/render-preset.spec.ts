@@ -122,6 +122,34 @@ describe('renderPreset', () => {
     );
   });
 
+  it('renders a preset scoped to a container', () => {
+    const preset: ThemePreset = definePreset(BasePreset, {
+      components: {
+        testButton: {
+          radius: '{radius.lg}',
+          background: '{primary}',
+          colorScheme: { dark: { background: '{primary.900}' } },
+        },
+      },
+    });
+    const rendered = renderPreset(preset, {
+      rootSelector: '.my-theme',
+      darkModeSelector: '.my-theme.dark',
+    });
+
+    expect(rendered).not.toContain(':root');
+    expect(ruleOf(rendered, '.my-theme')).toContain(
+      '--primary: var(--color-pink-700);'
+    );
+    expect(ruleOf(rendered, '.my-theme.dark')).toContain('color-scheme: dark;');
+    expect(ruleOf(rendered, '.my-theme :where(.vx-test-button)')).toContain(
+      '--test-button-background: var(--primary);'
+    );
+    expect(
+      ruleOf(rendered, '.my-theme.dark :where(.vx-test-button)')
+    ).toContain('--test-button-background: var(--primary-900);');
+  });
+
   it('renders the core component defaults', () => {
     expect(ruleOf(css, ':where(.vx-input)')).toContain(
       '--input-radius: var(--radius-md);'

@@ -11,6 +11,12 @@ import {
 export interface RenderOptions {
   /** Selector that activates the dark color scheme. */
   darkModeSelector: string;
+  /**
+   * Selector of the element the preset applies to; `:root` by default. Set
+   * it, and a `darkModeSelector` within it (e.g. `.my-theme.dark`), to show a
+   * preset inside a container, e.g. to compare themes on one page.
+   */
+  rootSelector?: string;
 }
 
 /** Tailwind's radius scale relative to its `--radius-lg` of 0.5rem. */
@@ -38,6 +44,10 @@ export function renderPreset(
   const resolve = createResolver(preset);
   const { semantic } = preset;
   const dark = options.darkModeSelector;
+  const rootSelector = options.rootSelector ?? ':root';
+  // component tokens apply within the root unless it's the whole document
+  const scoped = (host: string) =>
+    rootSelector === ':root' ? host : `${rootSelector} ${host}`;
 
   const root: Record<string, string> = {};
   for (const [name, value] of Object.entries(preset.primitive)) {
@@ -74,7 +84,7 @@ export function renderPreset(
 
   const light = colorSchemeProperties(semantic.colorScheme.light, resolve);
   const rules = [
-    rule(':root', { 'color-scheme': 'light', ...root, ...light }),
+    rule(rootSelector, { 'color-scheme': 'light', ...root, ...light }),
     rule(dark, {
       'color-scheme': 'dark',
       ...colorSchemeProperties(semantic.colorScheme.dark, resolve),
@@ -88,7 +98,7 @@ export function renderPreset(
       Record<string, TokenValue>
     >;
     rules.push(
-      rule(host, {
+      rule(scoped(host), {
         ...componentProperties(name, common, resolve, reserved),
         ...componentProperties(
           name,

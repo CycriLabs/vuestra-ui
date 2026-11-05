@@ -115,17 +115,11 @@ function kebabCase(name: string): string {
       </demo-section>
 
       <demo-section id="color-tokens" title="Color Tokens">
-        <div class="grid grid-cols-2 gap-3 md:grid-cols-3">
-          @for (token of colorTokens; track token) {
-            <div class="flex items-center gap-3">
-              <div
-                class="h-10 w-10 shrink-0 rounded-lg border"
-                [style.background-color]="'var(--' + token + ')'"
-              ></div>
-              <code class="text-sm">--{{ token }}</code>
-            </div>
-          }
-        </div>
+        <p>
+          <a class="text-primary underline" routerLink="../colors">Colors</a>
+          shows the color scales and tokens of all built-in themes side by side,
+          in light and dark mode.
+        </p>
       </demo-section>
 
       <demo-section id="tailwind" title="Tailwind Utilities">
@@ -274,27 +268,6 @@ export class ThemingDocs {
   protected readonly selectedTheme = this.appearance.theme;
   protected readonly darkModeIcon = this.appearance.darkModeIcon;
 
-  protected readonly colorTokens = [
-    'background',
-    'foreground',
-    'primary',
-    'primary-foreground',
-    'primary-50',
-    'primary-900',
-    'secondary',
-    'secondary-foreground',
-    'secondary-text',
-    'muted',
-    'muted-foreground',
-    'accent',
-    'border',
-    'card',
-    'popover',
-    'success',
-    'warning',
-    'destructive',
-    'info',
-  ];
   protected readonly componentTokens = Object.entries(
     BasePreset.components
   ).map(([name, tokens]) => ({

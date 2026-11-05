@@ -763,6 +763,16 @@ export const generalRoutes: DataRoutes = [
     },
   },
   {
+    path: 'colors',
+    loadComponent: () =>
+      import('./documentation/colors-docs').then(m => m.ColorsDocs),
+    title: 'Colors',
+    data: {
+      description:
+        'Compare the colors of the built-in themes in light and dark mode.',
+    },
+  },
+  {
     path: 'utilities',
     loadComponent: () =>
       import('./documentation/utilities-docs').then(m => m.UtilitiesDocs),
