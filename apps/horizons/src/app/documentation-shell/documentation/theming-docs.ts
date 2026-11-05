@@ -192,9 +192,10 @@ function kebabCase(name: string): string {
               order, so only the differing tokens are needed, for light and dark
               mode separately. <code>brandColors()</code> and
               <code>surfaceColors()</code> derive the brand and surface colors
-              from palettes, and <code>RADIUS_PRESETS</code>,
-              <code>DENSITY_PRESETS</code> and <code>FONT_PRESETS</code> provide
-              partial presets to merge in:
+              from palettes, <code>secondaryColors()</code> only the secondary
+              color (a light shade in light mode, a dark one in dark mode), and
+              <code>RADIUS_PRESETS</code>, <code>DENSITY_PRESETS</code> and
+              <code>FONT_PRESETS</code> provide partial presets to merge in:
             </p>
             <docs-code-block language="ts" [code]="presetSnippet" />
           </li>

@@ -11,6 +11,28 @@ describe('brandColors', () => {
     expect(semantic.colorScheme.dark.primary).toBe('{teal.700}');
     expect(semantic.colorScheme.light.secondary).toBe('{amber.200}');
   });
+
+  it('uses the light shade only in light mode', () => {
+    const { colorScheme } = definePreset(
+      BasePreset,
+      brandColors('sky', 'blue', 100)
+    ).semantic;
+
+    expect(colorScheme.light.secondary).toBe('{blue.100}');
+    expect(colorScheme.light.secondaryForeground).toBe('{blue.700}');
+    expect(colorScheme.dark.secondary).toBe('{blue.900}');
+    expect(colorScheme.dark.secondaryForeground).toBe('{blue.100}');
+  });
+});
+
+describe('BasePreset', () => {
+  it('has a dark secondary color in dark mode', () => {
+    const { colorScheme } = BasePreset.semantic;
+
+    expect(colorScheme.light.secondary).toBe('{pink.200}');
+    expect(colorScheme.dark.secondary).toBe('{pink.900}');
+    expect(colorScheme.dark.secondaryForeground).toBe('{pink.100}');
+  });
 });
 
 describe('surfaceColors', () => {

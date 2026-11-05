@@ -458,11 +458,8 @@ export const COMPONENT_TOKENS = {
     buttonForeground: '{foreground}',
     buttonShadow: 'var(--shadow-md)',
     colorScheme: {
-      // the light secondary color is too bright behind the light dark-mode text
-      dark: {
-        itemActiveBackground: '{primary.900}',
-        buttonBackground: '{muted}',
-      },
+      // the light primary shade is too bright behind the light dark-mode text
+      dark: { itemActiveBackground: '{primary.900}' },
     },
   },
   skeleton: {
