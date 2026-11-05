@@ -22,6 +22,8 @@ describe('brandColors', () => {
     expect(colorScheme.light.secondaryForeground).toBe('{blue.700}');
     expect(colorScheme.dark.secondary).toBe('{blue.900}');
     expect(colorScheme.dark.secondaryForeground).toBe('{blue.100}');
+    expect(colorScheme.light.secondaryText).toBe('{blue.700}');
+    expect(colorScheme.dark.secondaryText).toBe('{blue.300}');
   });
 });
 
@@ -32,6 +34,13 @@ describe('BasePreset', () => {
     expect(colorScheme.light.secondary).toBe('{pink.200}');
     expect(colorScheme.dark.secondary).toBe('{pink.900}');
     expect(colorScheme.dark.secondaryForeground).toBe('{pink.100}');
+  });
+
+  it('has a secondary text color that reads in both schemes', () => {
+    const { colorScheme } = BasePreset.semantic;
+
+    expect(colorScheme.light.secondaryText).toBe('{pink.700}');
+    expect(colorScheme.dark.secondaryText).toBe('{pink.300}');
   });
 });
 

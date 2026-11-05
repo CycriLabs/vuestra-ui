@@ -69,6 +69,11 @@ export interface ColorSchemeTokens {
   primaryForeground: TokenValue;
   secondary: TokenValue;
   secondaryForeground: TokenValue;
+  /**
+   * Text in the secondary color on the page (`text-secondary`); `secondary`
+   * itself is a background shade, too light or too dark for text.
+   */
+  secondaryText: TokenValue;
   muted: TokenValue;
   mutedForeground: TokenValue;
   accent: TokenValue;

@@ -47,6 +47,9 @@
   --color-secondary-800: var(--secondary-800);
   --color-secondary-900: var(--secondary-900);
   --color-secondary-950: var(--secondary-950);
+  /* text-secondary reads in both color schemes; bg-secondary is a light or
+     dark background shade */
+  --text-color-secondary: var(--secondary-text);
 
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);

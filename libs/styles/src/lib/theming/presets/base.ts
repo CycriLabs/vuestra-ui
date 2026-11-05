@@ -53,6 +53,7 @@ export const BasePreset: ThemePreset = {
         primaryForeground: '{white}',
         secondary: '{pink.200}',
         secondaryForeground: '{pink.700}',
+        secondaryText: '{pink.700}',
         muted: 'oklch(0.97 0 0)',
         mutedForeground: 'oklch(0.556 0 0)',
         accent: '{muted}',
@@ -74,6 +75,7 @@ export const BasePreset: ThemePreset = {
         // a dark shade with light text; the light one glares on a dark page
         secondary: '{pink.900}',
         secondaryForeground: '{pink.100}',
+        secondaryText: '{pink.300}',
         muted: 'oklch(0.269 0 0)',
         mutedForeground: 'oklch(0.708 0 0)',
         accent: '{muted}',
