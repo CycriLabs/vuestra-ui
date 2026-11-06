@@ -349,9 +349,25 @@
       "PERSON_ALREADY_BOOKED": "You have already booked another desk for this time.",
       "DESK_INACTIVE": "This desk cannot be booked currently.",
       "DATE_IN_PAST": "Bookings in the past cannot be made or cancelled.",
-      "OUTSIDE_BOOKING_WINDOW": "Desks cannot be booked that far ahead."
+      "OUTSIDE_BOOKING_WINDOW": "Desks cannot be booked that far ahead.",
+      "WEEKDAY_NOT_BOOKABLE": "Desks of this floor plan cannot be booked on this weekday.",
+      "FLOOR_PLAN_CLOSED": "The floor plan is closed on this day.",
+      "CAPACITY_REACHED": "The floor plan has no capacity left for this time.",
+      "MAX_UPCOMING_BOOKINGS_REACHED": "You have reached the maximum number of upcoming bookings.",
+      "CANCELLATION_CUTOFF_PASSED": "The booking can no longer be cancelled."
     },
-    "myBookings": "My bookings"
+    "myBookings": "My bookings",
+    "policies": "Booking limits",
+    "blocked": {
+      "weekday": "Desks of this floor plan cannot be booked on {{weekday}}.",
+      "closed": "The floor plan is closed on this day.",
+      "closedBecause": "The floor plan is closed on this day: {{reason}}",
+      "capacity": "All {{capacity}} desks of this floor plan that can be booked at the same time are taken for this time.",
+      "limit": "You have {{upcoming}} of {{max}} upcoming bookings. Cancel one to book another desk."
+    },
+    "capacityLeft": "{{free}} of {{capacity}} bookable desks left for this time",
+    "upcomingBookings": "{{upcoming}} of {{max}} upcoming bookings",
+    "cancelUntil": "Cancellation was possible until {{date}}"
   },
   "myDeskBookings": {
     "title": "My bookings",
@@ -394,6 +410,7 @@
       "slot": "Time",
       "allSlots": "All times",
       "clear": "Clear filters"
-    }
+    },
+    "cancelUntil": "Cancellation was possible until {{date}}"
   }
 }

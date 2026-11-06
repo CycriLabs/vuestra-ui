@@ -1,12 +1,16 @@
 import { FloorMarker, FloorPlan } from '@vuestra/pro/floor-editor';
 import {
   BookingPersonDto,
+  DAYS_OF_WEEK,
+  DayOfWeek,
   DeskAvailabilityBookingDto,
   DeskAvailabilityDto,
   DeskBookingErrorCode,
   DeskBookingSlot,
   FloorPlanAvailabilityDto,
+  FloorPlanClosureDto,
   readDeskMarker,
+  SlotCapacityDto,
 } from '@vuestra/persons/api';
 import { ApiError } from '@vuestra/core/http';
 import { addDays, format, parseISO, startOfDay } from 'date-fns';
@@ -201,6 +205,11 @@ const BOOKING_ERRORS: DeskBookingErrorCode[] = [
   'DESK_INACTIVE',
   'DATE_IN_PAST',
   'OUTSIDE_BOOKING_WINDOW',
+  'WEEKDAY_NOT_BOOKABLE',
+  'FLOOR_PLAN_CLOSED',
+  'CAPACITY_REACHED',
+  'MAX_UPCOMING_BOOKINGS_REACHED',
+  'CANCELLATION_CUTOFF_PASSED',
 ];
 
 /**
@@ -240,4 +249,112 @@ export function clampDate(date: string | null, windowDays: number): string {
   const last = lastBookableDate(windowDays);
   if (!date || Number.isNaN(parseISO(date).getTime())) return first;
   return date < first ? first : date > last ? last : date;
+}
+
+/** The day of the week of a date. */
+export function dayOfWeek(date: Date): DayOfWeek {
+  // getDay() counts from Sunday
+  return DAYS_OF_WEEK[(date.getDay() + 6) % 7];
+}
+
+/** The closure covering the ISO date, if any. */
+export function closureOn(
+  date: string,
+  closures: readonly FloorPlanClosureDto[] | undefined
+): FloorPlanClosureDto | null {
+  return (
+    closures?.find(closure => closure.from <= date && date <= closure.until) ??
+    null
+  );
+}
+
+/** Whether desks can be booked on the day: a bookable weekday, not closed. */
+export function isBookableDay(
+  date: Date,
+  weekdays: readonly DayOfWeek[] | undefined,
+  closures: readonly FloorPlanClosureDto[] | undefined
+): boolean {
+  return (
+    (!weekdays || weekdays.includes(dayOfWeek(date))) &&
+    !closureOn(isoDate(date), closures)
+  );
+}
+
+/** Why desks of a floor plan cannot be booked for a slot of a day. */
+export type BookingBlock =
+  | { reason: 'weekday'; weekday: DayOfWeek }
+  | { reason: 'closed'; closure: FloorPlanClosureDto }
+  | { reason: 'capacity'; capacity: SlotCapacityDto }
+  | { reason: 'limit'; max: number; upcoming: number };
+
+/** Capacity, booked and free desks of the slot, if reported. */
+export function slotCapacity(
+  availability: FloorPlanAvailabilityDto | undefined,
+  slot: DeskBookingSlot
+): SlotCapacityDto | null {
+  return (
+    availability?.capacity?.find(capacity => capacity.slot === slot) ?? null
+  );
+}
+
+/**
+ * Why no desk can be booked for the slot on the day of the availability, or
+ * `null` if the policies allow it. Bookings for someone else are not limited
+ * by the upcoming bookings of the current person.
+ */
+export function bookingBlock(
+  availability: FloorPlanAvailabilityDto | undefined,
+  slot: DeskBookingSlot,
+  options: { ignoreLimit?: boolean } = {}
+): BookingBlock | null {
+  if (!availability) return null;
+  const weekday = dayOfWeek(parseISO(availability.date));
+  if (
+    availability.bookableWeekdays &&
+    !availability.bookableWeekdays.includes(weekday)
+  ) {
+    return { reason: 'weekday', weekday };
+  }
+  const closure = closureOn(availability.date, availability.closures);
+  if (closure) return { reason: 'closed', closure };
+  const capacity = slotCapacity(availability, slot);
+  if (capacity && capacity.free <= 0) return { reason: 'capacity', capacity };
+  if (
+    !options.ignoreLimit &&
+    availability.maxUpcomingBookings > 0 &&
+    availability.upcomingBookings >= availability.maxUpcomingBookings
+  ) {
+    return {
+      reason: 'limit',
+      max: availability.maxUpcomingBookings,
+      upcoming: availability.upcomingBookings,
+    };
+  }
+  return null;
+}
+
+/**
+ * The slots that cannot be booked: all of them while the day is blocked by
+ * the weekdays, a closure or the limit, else those without free capacity.
+ */
+export function blockedSlots(
+  availability: FloorPlanAvailabilityDto | undefined,
+  options: { ignoreLimit?: boolean } = {}
+): DeskBookingSlot[] {
+  return DESK_BOOKING_SLOTS.filter(
+    slot => !!bookingBlock(availability, slot, options)
+  );
+}
+
+/**
+ * The last day a booking of the ISO date can be cancelled with a cutoff of
+ * days before it; the day itself without cutoff.
+ */
+export function lastCancellationDate(date: string, cutoffDays: number): string {
+  return isoDate(addDays(parseISO(date), -Math.max(0, cutoffDays)));
+}
+
+/** Whether a booking of the ISO date can still be cancelled today. */
+export function canCancel(date: string, cutoffDays: number): boolean {
+  return today() <= lastCancellationDate(date, cutoffDays);
 }

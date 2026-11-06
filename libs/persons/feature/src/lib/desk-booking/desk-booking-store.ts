@@ -29,10 +29,14 @@ import {
 import { lastValueFrom } from 'rxjs';
 import { floorPlanImageResolver } from '../floor-plans/floor-plan-images';
 import {
+  blockedSlots,
+  bookingBlock,
   bookingErrorMessage,
   clampDate,
   DESK_BOOKING_SLOTS,
+  isBookableDay,
   lastBookableDate,
+  slotCapacity,
   today,
 } from './desk-booking-model';
 
@@ -170,6 +174,31 @@ export class DeskBookingStore {
     };
   });
   readonly availability = computed(() => this.availabilityQuery.data());
+
+  /** Why the selected slot cannot be booked on the date, if so. */
+  readonly block = computed(() =>
+    bookingBlock(this.availability(), this.slot())
+  );
+  /** The slots the policies do not allow to book on the date. */
+  readonly blockedSlots = computed(() => blockedSlots(this.availability()));
+  /** Free capacity of the selected slot, if the floor plan has a cap. */
+  readonly capacity = computed(() =>
+    (this.floorPlanSummary()?.capacityPercent ?? 100) < 100
+      ? slotCapacity(this.availability(), this.slot())
+      : null
+  );
+  readonly cancellationCutoffDays = computed(
+    () => this.availability()?.cancellationCutoffDays ?? 0
+  );
+  /** Days of the date picker: bookable weekdays outside of closures. */
+  readonly bookableDay = (date: Date) => {
+    const floorPlan = this.floorPlanSummary();
+    return isBookableDay(
+      date,
+      floorPlan?.bookableWeekdays,
+      floorPlan?.closures
+    );
+  };
 
   constructor() {
     effect(() => {

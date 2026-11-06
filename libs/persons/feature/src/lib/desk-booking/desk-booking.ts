@@ -20,6 +20,7 @@ import {
   DeskState,
   isoDate,
 } from './desk-booking-model';
+import { DeskBookingPolicies } from './desk-booking-policies';
 import { DeskBookingStore } from './desk-booking-store';
 import { DeskDetails } from './desk-details';
 import { DeskList } from './desk-list';
@@ -42,6 +43,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
     TranslocoDirective,
     ApiErrorBox,
     Button,
+    DeskBookingPolicies,
     DeskDetails,
     DeskList,
     DeskStateIcon,
@@ -118,6 +120,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                 <div class="flex items-center gap-1">
                   <vx-date-picker
                     id="desk-booking-date"
+                    [dateFilter]="store.bookableDay"
                     [max]="lastDate()"
                     [min]="firstDate()"
                     [value]="date()"
@@ -176,6 +179,14 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
           } @else if (store.availabilityQuery.isError()) {
             <vx-api-error-box [query]="store.availabilityQuery" />
           } @else {
+            <desk-booking-policies
+              [block]="store.block()"
+              [capacity]="store.capacity()"
+              [maxUpcomingBookings]="
+                store.availability()?.maxUpcomingBookings ?? 0
+              "
+              [upcomingBookings]="store.availability()?.upcomingBookings ?? 0"
+            />
             <ul
               class="flex flex-wrap gap-x-4 gap-y-1 text-sm"
               [attr.aria-label]="t('legend')"
@@ -200,6 +211,9 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
               <div class="flex flex-col gap-3">
                 @if (selectedDesk(); as desk) {
                   <desk-booking-details
+                    [blockedSlots]="store.blockedSlots()"
+                    [cancellationCutoffDays]="store.cancellationCutoffDays()"
+                    [date]="store.date()"
                     [description]="description(desk.deskId)"
                     [desk]="desk"
                     [saving]="store.saving()"

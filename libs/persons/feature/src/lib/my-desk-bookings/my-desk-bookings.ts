@@ -14,6 +14,7 @@ import {
 } from '@vuestra/components/table';
 import { TabNavImports } from '@vuestra/components/tabs';
 import { Tag } from '@vuestra/components/tag';
+import { Tooltip } from '@vuestra/components/tooltip';
 import {
   TranslocoDirective,
   TranslocoPipe,
@@ -58,6 +59,7 @@ const I18N = 'persons.myDeskBookings';
     MyDeskBookingsFilterBar,
     TabNavImports,
     Tag,
+    Tooltip,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'persons.myDeskBookings'">
@@ -141,21 +143,36 @@ const I18N = 'persons.myDeskBookings';
                     >
                       <vx-icon>map</vx-icon> {{ t('openPlan') }}
                     </a>
-                    <button
-                      size="sm"
-                      variant="outline"
-                      vx-button
-                      [attr.aria-label]="
-                        t('cancelLabel', {
-                          desk: booking.deskNumber,
-                          date: date(booking),
-                        })
+                    <span
+                      [vxTooltip]="
+                        store.canCancel(booking)
+                          ? null
+                          : t('cancelUntil', {
+                              date: localDate(
+                                store.lastCancellationDate(booking)
+                              ),
+                            })
                       "
-                      [disabled]="store.cancelMutation.isPending()"
-                      (click)="onCancel(booking)"
                     >
-                      {{ t('cancel') }}
-                    </button>
+                      <button
+                        size="sm"
+                        variant="outline"
+                        vx-button
+                        [attr.aria-label]="
+                          t('cancelLabel', {
+                            desk: booking.deskNumber,
+                            date: date(booking),
+                          })
+                        "
+                        [disabled]="
+                          store.cancelMutation.isPending() ||
+                          !store.canCancel(booking)
+                        "
+                        (click)="onCancel(booking)"
+                      >
+                        {{ t('cancel') }}
+                      </button>
+                    </span>
                   </div>
                 }
               </ng-template>
@@ -215,6 +232,13 @@ export class MyDeskBookings {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
+    });
+  }
+
+  /** E.g. "Oct 19, 2026". */
+  protected localDate(date: string): string {
+    return this.localeService.localizeDate(parseISO(date), undefined, {
+      dateStyle: 'medium',
     });
   }
 

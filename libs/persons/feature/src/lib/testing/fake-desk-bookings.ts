@@ -68,6 +68,8 @@ export class FakeDeskBookings {
     seed('B-2', -3, 'FULL_DAY', ME),
   ];
   private nextId = 1;
+  /** Policies reported with the availability, e.g. closures or limits. */
+  policies: Partial<FloorPlanAvailabilityDto> = {};
 
   constructor(private readonly organizationId: string) {}
 
@@ -118,6 +120,7 @@ export class FakeDeskBookings {
             person: booking.person,
           })),
       })),
+      ...this.policies,
     });
   }
 

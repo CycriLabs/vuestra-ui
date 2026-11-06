@@ -9,6 +9,7 @@ import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { OrganizationDto } from '@vuestra/persons/api';
 import {
+  DeskBookingSettingsApiService,
   DeskBookingsApiService,
   OrganizationsApiService,
 } from '@vuestra/persons/data-access';
@@ -26,6 +27,7 @@ describe('MyDeskBookings', () => {
   let element: HTMLElement;
   let confirm: ReturnType<typeof vi.fn>;
   let organizations: OrganizationDto[];
+  let cutoffDays: number;
 
   const rows = () =>
     Array.from(element.querySelectorAll('tbody tr')).filter(
@@ -54,6 +56,7 @@ describe('MyDeskBookings', () => {
   beforeEach(async () => {
     confirm = vi.fn(() => of(true));
     organizations = [OWNED];
+    cutoffDays = 0;
     await TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
@@ -87,6 +90,18 @@ describe('MyDeskBookings', () => {
           useFactory: () => new FakeDeskBookings(OWNED.id),
         },
         {
+          provide: DeskBookingSettingsApiService,
+          useValue: {
+            read: (organizationId: string) =>
+              of({
+                organizationId,
+                windowDays: 14,
+                maxUpcomingBookings: 0,
+                cancellationCutoffDays: cutoffDays,
+              }),
+          },
+        },
+        {
           provide: OrganizationsApiService,
           useValue: {
             list: () =>
@@ -108,6 +123,19 @@ describe('MyDeskBookings', () => {
     expect(rows()[1].textContent).toContain('B-1');
     expect(text()).toContain(OWNED.name);
     expect(text()).toContain('HQ office');
+  });
+
+  it('does not cancel bookings after the cutoff of their organization', async () => {
+    cutoffDays = 1;
+    await open('/bookings/upcoming', 2);
+    const cancel = (row: Element) =>
+      Array.from(row.querySelectorAll('button')).find(
+        button => button.textContent?.trim() === 'Cancel'
+      )!;
+
+    // A-4 is booked for today, B-1 for tomorrow
+    await vi.waitFor(() => expect(cancel(rows()[0]).disabled).toBe(true));
+    expect(cancel(rows()[1]).disabled).toBe(false);
   });
 
   it('lists my completed bookings newest first and read-only', async () => {

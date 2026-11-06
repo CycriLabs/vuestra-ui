@@ -1,15 +1,25 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { Icon } from '@vuestra/components/icon';
 import { Tag } from '@vuestra/components/tag';
+import { Tooltip } from '@vuestra/components/tooltip';
 import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
+import { TranslocoLocaleService } from '@vuestra/core/l10n';
 import {
   DeskAvailabilityDto,
   DeskBookingSlot,
   DeskBookingSlotMapping,
 } from '@vuestra/persons/api';
-import { freeSlots, personName, sortedBookings } from './desk-booking-model';
+import { parseISO } from 'date-fns';
+import {
+  canCancel,
+  freeSlots,
+  lastCancellationDate,
+  personName,
+  sortedBookings,
+  today,
+} from './desk-booking-model';
 
 /**
  * The selected desk on the booking date: its bookings per slot with the
@@ -18,7 +28,15 @@ import { freeSlots, personName, sortedBookings } from './desk-booking-model';
  */
 @Component({
   selector: 'desk-booking-details',
-  imports: [Button, CardImports, Icon, Tag, TranslocoDirective, TranslocoPipe],
+  imports: [
+    Button,
+    CardImports,
+    Icon,
+    Tag,
+    Tooltip,
+    TranslocoDirective,
+    TranslocoPipe,
+  ],
   template: `
     <vx-card
       *transloco="let t; prefix: 'persons.deskBooking'"
@@ -52,15 +70,23 @@ import { freeSlots, personName, sortedBookings } from './desk-booking-model';
                   {{ booking.mine ? t('bookedByMe') : name(booking.person) }}
                 </span>
                 @if (booking.mine) {
-                  <button
-                    size="sm"
-                    variant="outline"
-                    vx-button
-                    [disabled]="saving()"
-                    (click)="cancelBooking.emit(booking.id)"
+                  <span
+                    [vxTooltip]="
+                      cancellable()
+                        ? null
+                        : t('cancelUntil', { date: lastCancellation() })
+                    "
                   >
-                    {{ t('cancel') }}
-                  </button>
+                    <button
+                      size="sm"
+                      variant="outline"
+                      vx-button
+                      [disabled]="saving() || !cancellable()"
+                      (click)="cancelBooking.emit(booking.id)"
+                    >
+                      {{ t('cancel') }}
+                    </button>
+                  </span>
                 }
               </li>
             }
@@ -75,7 +101,7 @@ import { freeSlots, personName, sortedBookings } from './desk-booking-model';
               <button
                 size="sm"
                 vx-button
-                [disabled]="saving()"
+                [disabled]="saving() || blockedSlots().includes(free)"
                 [variant]="free === slot() ? 'default' : 'outline'"
                 (click)="book.emit(free)"
               >
@@ -92,17 +118,36 @@ import { freeSlots, personName, sortedBookings } from './desk-booking-model';
   `,
 })
 export class DeskDetails {
+  private readonly localeService = inject(TranslocoLocaleService);
   readonly desk = input.required<DeskAvailabilityDto>();
   readonly description = input<string | null | undefined>();
   /** The slot selected on the page; its "Book" button is the primary one. */
   readonly slot = input<DeskBookingSlot>('FULL_DAY');
   readonly saving = input(false);
+  /** Free slots that the policies do not allow to book. */
+  readonly blockedSlots = input<DeskBookingSlot[]>([]);
+  /** The ISO date the bookings are shown for. */
+  readonly date = input<string>(today());
+  /** Days before the date until which own bookings can be cancelled. */
+  readonly cancellationCutoffDays = input(0);
 
   readonly book = output<DeskBookingSlot>();
   readonly cancelBooking = output<string>();
 
   protected readonly bookings = computed(() => sortedBookings(this.desk()));
   protected readonly free = computed(() => freeSlots(this.desk()));
+  protected readonly cancellable = computed(() =>
+    canCancel(this.date(), this.cancellationCutoffDays())
+  );
+  protected readonly lastCancellation = computed(() =>
+    this.localeService.localizeDate(
+      parseISO(
+        lastCancellationDate(this.date(), this.cancellationCutoffDays())
+      ),
+      undefined,
+      { dateStyle: 'medium' }
+    )
+  );
 
   protected slotLabel(slot: DeskBookingSlot): string {
     return DeskBookingSlotMapping[slot];

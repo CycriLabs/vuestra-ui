@@ -349,9 +349,25 @@
       "PERSON_ALREADY_BOOKED": "Du hast für diese Zeit bereits einen anderen Arbeitsplatz gebucht.",
       "DESK_INACTIVE": "Dieser Arbeitsplatz kann derzeit nicht gebucht werden.",
       "DATE_IN_PAST": "Buchungen in der Vergangenheit können nicht angelegt oder storniert werden.",
-      "OUTSIDE_BOOKING_WINDOW": "So weit im Voraus können keine Arbeitsplätze gebucht werden."
+      "OUTSIDE_BOOKING_WINDOW": "So weit im Voraus können keine Arbeitsplätze gebucht werden.",
+      "WEEKDAY_NOT_BOOKABLE": "Arbeitsplätze dieses Grundrisses können an diesem Wochentag nicht gebucht werden.",
+      "FLOOR_PLAN_CLOSED": "Der Grundriss ist an diesem Tag geschlossen.",
+      "CAPACITY_REACHED": "Der Grundriss hat für diese Zeit keine Kapazität mehr frei.",
+      "MAX_UPCOMING_BOOKINGS_REACHED": "Du hast die maximale Anzahl anstehender Buchungen erreicht.",
+      "CANCELLATION_CUTOFF_PASSED": "Die Buchung kann nicht mehr storniert werden."
     },
-    "myBookings": "Meine Buchungen"
+    "myBookings": "Meine Buchungen",
+    "policies": "Buchungsgrenzen",
+    "blocked": {
+      "weekday": "Arbeitsplätze dieses Grundrisses können am {{weekday}} nicht gebucht werden.",
+      "closed": "Der Grundriss ist an diesem Tag geschlossen.",
+      "closedBecause": "Der Grundriss ist an diesem Tag geschlossen: {{reason}}",
+      "capacity": "Alle {{capacity}} gleichzeitig buchbaren Arbeitsplätze dieses Grundrisses sind für diese Zeit vergeben.",
+      "limit": "Du hast {{upcoming}} von {{max}} anstehenden Buchungen. Storniere eine, um einen weiteren Arbeitsplatz zu buchen."
+    },
+    "capacityLeft": "{{free}} von {{capacity}} buchbaren Arbeitsplätzen für diese Zeit frei",
+    "upcomingBookings": "{{upcoming}} von {{max}} anstehenden Buchungen",
+    "cancelUntil": "Stornieren war bis {{date}} möglich"
   },
   "myDeskBookings": {
     "title": "Meine Buchungen",
@@ -394,6 +410,7 @@
       "slot": "Zeit",
       "allSlots": "Alle Zeiten",
       "clear": "Filter zurücksetzen"
-    }
+    },
+    "cancelUntil": "Stornieren war bis {{date}} möglich"
   }
 }
