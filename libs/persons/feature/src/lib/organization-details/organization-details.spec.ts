@@ -13,6 +13,7 @@ import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { EmployeesRequestParamDto } from '@vuestra/persons/api';
 import {
+  DeskBookingSettingsApiService,
   EmployeesApiService,
   FloorPlansApiService,
   OrganizationsApiService,
@@ -143,6 +144,18 @@ describe('OrganizationDetails', () => {
               of({
                 data: [],
                 meta: { count: 0, filterCount: 0, totalCount: 0 },
+              }),
+          },
+        },
+        {
+          provide: DeskBookingSettingsApiService,
+          useValue: {
+            read: (organizationId: string) =>
+              of({
+                organizationId,
+                windowDays: 14,
+                maxUpcomingBookings: 0,
+                cancellationCutoffDays: 0,
               }),
           },
         },

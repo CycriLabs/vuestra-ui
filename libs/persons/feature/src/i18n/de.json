@@ -176,6 +176,24 @@
       "delete": "Der Grundriss konnte nicht gelöscht werden"
     }
   },
+  "deskBookingSettings": {
+    "title": "Arbeitsplatzbuchung",
+    "subtitle": "Regeln für das Buchen von Arbeitsplätzen in den Grundrissen dieser Organisation.",
+    "windowDays": "Buchungszeitraum (Tage)",
+    "windowDaysHint": "Wie viele Tage im Voraus Arbeitsplätze gebucht werden können.",
+    "maxUpcomingBookings": "Anstehende Buchungen pro Person",
+    "maxUpcomingBookingsHint": "0 erlaubt beliebig viele.",
+    "cancellationCutoffDays": "Stornofrist (Tage)",
+    "cancellationCutoffDaysHint": "Buchungen können bis so viele Tage vorher storniert werden; 0 erlaubt das Stornieren am Tag selbst.",
+    "save": "Speichern",
+    "archivedHint": "Archivierte Organisationen können nicht geändert werden.",
+    "notifications": {
+      "saved": "Die Einstellungen zur Arbeitsplatzbuchung wurden gespeichert."
+    },
+    "errors": {
+      "save": "Die Einstellungen zur Arbeitsplatzbuchung konnten nicht gespeichert werden"
+    }
+  },
   "floorPlanEditor": {
     "back": "Organisation",
     "discard": "Verwerfen",

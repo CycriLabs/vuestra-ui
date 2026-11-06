@@ -32,6 +32,7 @@ import {
 } from '@vuestra/persons/api';
 import { parseEmploymentDate } from '../dialogs/employee-dialog/employment-model';
 import { FloorPlansSection } from '../floor-plans/floor-plans-section';
+import { DeskBookingSettingsCard } from './desk-booking-settings-card';
 import { OrganizationDetailsStore } from './organization-details-store';
 
 const I18N = 'persons.organizationDetails';
@@ -62,6 +63,7 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
     CardImports,
     CellDef,
     DataTable,
+    DeskBookingSettingsCard,
     EmptyState,
     FloorPlansSection,
     FeatureShellActions,
@@ -279,6 +281,8 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
           </vx-card>
 
           <organization-floor-plans [organization]="organization" />
+
+          <organization-desk-booking-settings [organization]="organization" />
         </div>
       }
     </ng-container>
