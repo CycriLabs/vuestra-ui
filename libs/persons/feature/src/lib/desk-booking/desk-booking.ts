@@ -1,27 +1,28 @@
-import { DatePicker } from '@vuestra/components/date-picker';
 import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@vuestra/components/button';
+import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { EmptyState } from '@vuestra/components/empty-state';
 import { VpFloorViewer } from '@vuestra/pro/floor-editor';
-import { FormFieldImports } from '@vuestra/components/form-field';
 import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
 import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox } from '@vuestra/components/notification';
-import { Select } from '@vuestra/components/select';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
-import { DeskBookingSlot, DeskBookingSlotMapping } from '@vuestra/persons/api';
-import { addDays, parseISO } from 'date-fns';
+import {
+  DeskAvailabilityBookingDto,
+  DeskBookingSlotMapping,
+} from '@vuestra/persons/api';
+import { truthy } from '@vuestra/utilities/rxjs';
 import {
   bookingPlan,
-  DESK_BOOKING_SLOTS,
   deskList,
   DeskState,
-  isoDate,
+  personName,
 } from './desk-booking-model';
 import { DeskBookingPolicies } from './desk-booking-policies';
 import { DeskBookingStore } from './desk-booking-store';
+import { DeskBookingToolbar } from './desk-booking-toolbar';
 import { DeskDetails } from './desk-details';
 import { DeskList } from './desk-list';
 import { DeskStateIcon } from './desk-state-icon';
@@ -38,21 +39,19 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
 @Component({
   selector: 'desk-booking',
   imports: [
-    DatePicker,
     RouterLink,
     TranslocoDirective,
     ApiErrorBox,
     Button,
     DeskBookingPolicies,
+    DeskBookingToolbar,
     DeskDetails,
     DeskList,
     DeskStateIcon,
     EmptyState,
     VpFloorViewer,
-    FormFieldImports,
     FeatureShellActions,
     Icon,
-    Select,
     SkeletonComponent,
   ],
   template: `
@@ -83,92 +82,13 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
         />
       } @else {
         <div class="flex flex-col gap-4">
-          <div class="flex flex-wrap items-end gap-3">
-            @if (organizationOptions().length > 1) {
-              <vx-form-field class="w-64">
-                <label for="desk-booking-organization" vxLabel>
-                  {{ t('organization') }}
-                </label>
-                <vx-select
-                  bindLabel="label"
-                  bindValue="value"
-                  id="desk-booking-organization"
-                  [clearable]="false"
-                  [items]="organizationOptions()"
-                  [value]="store.organization()?.id ?? null"
-                  (valueChange)="onOrganization($event)"
-                />
-              </vx-form-field>
-            }
-            @if (floorPlanOptions().length) {
-              <vx-form-field class="w-72">
-                <label for="desk-booking-floor-plan" vxLabel>
-                  {{ t('floorPlan') }}
-                </label>
-                <vx-select
-                  bindLabel="label"
-                  bindValue="value"
-                  id="desk-booking-floor-plan"
-                  [clearable]="false"
-                  [items]="floorPlanOptions()"
-                  [value]="store.floorPlanSummary()?.id ?? null"
-                  (valueChange)="onFloorPlan($event)"
-                />
-              </vx-form-field>
-              <vx-form-field class="w-56">
-                <label for="desk-booking-date" vxLabel>{{ t('date') }}</label>
-                <div class="flex items-center gap-1">
-                  <vx-date-picker
-                    id="desk-booking-date"
-                    [dateFilter]="store.bookableDay"
-                    [max]="lastDate()"
-                    [min]="firstDate()"
-                    [value]="date()"
-                    (valueChange)="onDate($event)"
-                  />
-                </div>
-              </vx-form-field>
-              <div class="flex gap-1 pb-0.5">
-                <button
-                  variant="outline"
-                  vx-button
-                  [attr.aria-label]="t('previousDay')"
-                  [disabled]="store.date() <= store.firstDate()"
-                  (click)="shiftDate(-1)"
-                >
-                  <vx-icon>chevron_left</vx-icon>
-                </button>
-                <button
-                  variant="outline"
-                  vx-button
-                  [attr.aria-label]="t('nextDay')"
-                  [disabled]="store.date() >= store.lastDate()"
-                  (click)="shiftDate(1)"
-                >
-                  <vx-icon>chevron_right</vx-icon>
-                </button>
-              </div>
-              <vx-form-field class="w-48">
-                <label for="desk-booking-slot" vxLabel>{{ t('slot') }}</label>
-                <vx-select
-                  bindLabel="label"
-                  bindValue="value"
-                  id="desk-booking-slot"
-                  [clearable]="false"
-                  [items]="slotOptions()"
-                  [searchable]="false"
-                  [value]="store.slot()"
-                  (valueChange)="onSlot($event)"
-                />
-              </vx-form-field>
-            }
-          </div>
+          <desk-booking-toolbar />
 
           @if (store.floorPlansQuery.isError()) {
             <vx-api-error-box [query]="store.floorPlansQuery" />
           } @else if (store.floorPlansQuery.isPending()) {
             <vx-skeleton height="480px" width="100%" />
-          } @else if (!floorPlanOptions().length) {
+          } @else if (!store.floorPlans().length) {
             <vx-empty-state
               icon="floor"
               [text]="t('noFloorPlansText')"
@@ -183,7 +103,9 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
               [block]="store.block()"
               [capacity]="store.capacity()"
               [maxUpcomingBookings]="
-                store.availability()?.maxUpcomingBookings ?? 0
+                store.bookingFor()
+                  ? 0
+                  : (store.availability()?.maxUpcomingBookings ?? 0)
               "
               [upcomingBookings]="store.availability()?.upcomingBookings ?? 0"
             />
@@ -194,7 +116,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
               @for (state of legend; track state) {
                 <li class="flex items-center gap-1.5">
                   <desk-state-icon [state]="state" />
-                  {{ t('states.' + state) }}
+                  {{ stateLabel(state) }}
                 </li>
               }
             </ul>
@@ -212,6 +134,8 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                 @if (selectedDesk(); as desk) {
                   <desk-booking-details
                     [blockedSlots]="store.blockedSlots()"
+                    [bookingFor]="bookingFor()"
+                    [canCancelAll]="store.isAdmin()"
                     [cancellationCutoffDays]="store.cancellationCutoffDays()"
                     [date]="store.date()"
                     [description]="description(desk.deskId)"
@@ -219,7 +143,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                     [saving]="store.saving()"
                     [slot]="store.slot()"
                     (book)="store.book(desk.deskId, $event)"
-                    (cancelBooking)="store.cancel($event)"
+                    (cancelBooking)="onCancel($event)"
                   />
                 } @else {
                   <p class="text-muted-foreground text-sm">
@@ -227,6 +151,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                   </p>
                 }
                 <desk-booking-list
+                  [bookingFor]="bookingFor()"
                   [floors]="desks()"
                   [(selectedMarker)]="selectedMarker"
                 />
@@ -241,34 +166,16 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
 })
 export class DeskBooking {
   private readonly transloco = inject(TranslocoService);
+  private readonly confirmationService = inject(ConfirmationService);
   protected readonly store = inject(DeskBookingStore);
 
   protected readonly legend = LEGEND;
 
-  protected readonly organizationOptions = computed(() =>
-    this.store.organizations().map(organization => ({
-      value: organization.id,
-      label: organization.name,
-    }))
-  );
-  protected readonly floorPlanOptions = computed(() =>
-    this.store.floorPlans().map(floorPlan => ({
-      value: floorPlan.id,
-      label: `${floorPlan.name} · ${floorPlan.building}`,
-    }))
-  );
-  protected readonly slotOptions = computed(() =>
-    DESK_BOOKING_SLOTS.map(slot => ({
-      value: slot,
-      label: this.transloco.translate(DeskBookingSlotMapping[slot]),
-    }))
-  );
-
-  protected readonly date = computed(() => parseISO(this.store.date()));
-  protected readonly firstDate = computed(() =>
-    parseISO(this.store.firstDate())
-  );
-  protected readonly lastDate = computed(() => parseISO(this.store.lastDate()));
+  /** Name of the employee an admin books for. */
+  protected readonly bookingFor = computed(() => {
+    const employee = this.store.bookingFor();
+    return employee ? personName(employee) : null;
+  });
 
   /** The selected desk marker; cleared when another floor plan is shown. */
   protected readonly selectedMarker = linkedSignal<string, string | null>({
@@ -279,12 +186,12 @@ export class DeskBooking {
   protected readonly plan = computed(() =>
     bookingPlan(
       this.store.layout(),
-      this.store.availability(),
+      this.store.viewedAvailability(),
       this.store.slot(),
       (number, state) =>
         this.transloco.translate(`${I18N}.deskState`, {
           number,
-          state: this.transloco.translate(`${I18N}.states.${state}`),
+          state: this.stateLabel(state),
         })
     )
   );
@@ -293,7 +200,7 @@ export class DeskBooking {
   protected readonly desks = computed(() =>
     deskList(
       this.store.layout(),
-      this.store.availability(),
+      this.store.viewedAvailability(),
       this.store.slot(),
       new Map(
         (this.store.floorPlanQuery.data()?.desks ?? []).map(desk => [
@@ -308,7 +215,7 @@ export class DeskBooking {
     const markerId = this.selectedMarker();
     return (
       this.store
-        .availability()
+        .viewedAvailability()
         ?.desks.find(desk => desk.markerId === markerId && desk.active) ?? null
     );
   });
@@ -319,23 +226,31 @@ export class DeskBooking {
       ?.desks?.find(desk => desk.id === deskId)?.description;
   }
 
-  protected onOrganization(organizationId: string | null) {
-    if (organizationId) this.store.selectOrganization(organizationId);
+  /** "Booked by me", or for whom an admin books. */
+  protected stateLabel(state: DeskState): string {
+    const name = this.bookingFor();
+    return state === 'mine' && name
+      ? this.transloco.translate(`${I18N}.states.bookedFor`, { name })
+      : this.transloco.translate(`${I18N}.states.${state}`);
   }
 
-  protected onFloorPlan(floorPlanId: string | null) {
-    if (floorPlanId) this.store.selectFloorPlan(floorPlanId);
-  }
-
-  protected onSlot(slot: DeskBookingSlot | null) {
-    if (slot) this.store.selectSlot(slot);
-  }
-
-  protected onDate(date: Date | null) {
-    if (date) this.store.selectDate(isoDate(date));
-  }
-
-  protected shiftDate(days: number) {
-    this.store.selectDate(isoDate(addDays(this.date(), days)));
+  /** Bookings of others are cancelled once confirmed, naming the person. */
+  protected onCancel(booking: DeskAvailabilityBookingDto) {
+    if (booking.mine && !this.bookingFor()) {
+      this.store.cancel(booking.id);
+      return;
+    }
+    this.confirmationService
+      .open({
+        title: `${I18N}.cancelConfirmation.title`,
+        message: `${I18N}.cancelConfirmation.message`,
+        params: {
+          person: personName(booking.person),
+          desk: this.selectedDesk()?.number,
+          slot: this.transloco.translate(DeskBookingSlotMapping[booking.slot]),
+        },
+      })
+      .pipe(truthy())
+      .subscribe(() => this.store.cancel(booking.id));
   }
 }

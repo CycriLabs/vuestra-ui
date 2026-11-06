@@ -77,7 +77,11 @@ import { DeskStateIcon } from './desk-state-icon';
                             entry.desk.number
                           }}</span>
                           <span class="text-muted-foreground shrink-0 text-sm">
-                            {{ t('states.' + entry.state) }}
+                            {{
+                              entry.state === 'mine' && bookingFor()
+                                ? t('states.bookedFor', { name: bookingFor() })
+                                : t('states.' + entry.state)
+                            }}
                           </span>
                         </span>
                         @if (entry.description) {
@@ -90,7 +94,7 @@ import { DeskStateIcon } from './desk-state-icon';
                             {{ slotLabel(booking.slot) | transloco }} ·
                             {{
                               booking.mine
-                                ? t('bookedByMe')
+                                ? (bookingFor() ?? t('bookedByMe'))
                                 : name(booking.person)
                             }}
                           </span>
@@ -117,6 +121,8 @@ import { DeskStateIcon } from './desk-state-icon';
 })
 export class DeskList {
   readonly floors = input.required<DeskListFloor[]>();
+  /** Name of the employee an admin books for, whose bookings are "mine". */
+  readonly bookingFor = input<string | null>(null);
   /** Id of the marker of the selected desk; shared with the plan. */
   readonly selectedMarker = model<string | null>(null);
 

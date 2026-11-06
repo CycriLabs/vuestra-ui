@@ -22,6 +22,8 @@ import { CreateDeskBookingDto, DeskBookingSlot } from '@vuestra/persons/api';
 import {
   DESK_BOOKINGS_KEYS,
   DeskBookingsApiService,
+  EMPLOYEES_KEYS,
+  EmployeesApiService,
   FLOOR_PLANS_KEYS,
   FloorPlansApiService,
   OrganizationsRepository,
@@ -38,6 +40,7 @@ import {
   lastBookableDate,
   slotCapacity,
   today,
+  viewedBy,
 } from './desk-booking-model';
 
 /** Query parameters of the desk booking page. */
@@ -46,15 +49,22 @@ export const DESK_BOOKING_PARAMS = {
   floorPlan: 'floorPlan',
   date: 'date',
   slot: 'slot',
+  /** The employee admins and owners book for; the current person without. */
+  person: 'person',
 } as const;
 
 const I18N = 'persons.deskBooking';
 const DEFAULT_WINDOW_DAYS = 14;
+/** How far ahead admins book for others; the upper bound of the backend. */
+const MAX_WINDOW_DAYS = 365;
+/** Employees offered to book for. */
+const MAX_EMPLOYEES = 500;
 
 /**
- * Desk booking for the current person: organization, floor plan, date and
- * slot live in the query parameters, so other pages link to a plan on a date.
- * Booking and cancelling refresh the plan and the own bookings.
+ * Desk booking for the current person, or by admins and owners for an
+ * employee: organization, floor plan, date, slot and employee live in the
+ * query parameters, so other pages link to a plan on a date. Booking and
+ * cancelling refresh the plan and the bookings.
  */
 @Injectable()
 export class DeskBookingStore {
@@ -66,6 +76,7 @@ export class DeskBookingStore {
   private readonly transloco = inject(TranslocoService);
   private readonly floorPlansService = inject(FloorPlansApiService);
   private readonly deskBookingsService = inject(DeskBookingsApiService);
+  private readonly employeesService = inject(EmployeesApiService);
 
   private readonly params = toSignal(this.route.queryParamMap, {
     initialValue: null,
@@ -88,6 +99,32 @@ export class DeskBookingStore {
   private readonly organizationId = computed(
     () => this.organization()?.id ?? ''
   );
+  /** Admins and owners book for employees and cancel every booking. */
+  readonly isAdmin = computed(() => {
+    const role = this.organization()?.myRole;
+    return !!role && role !== 'EMPLOYEE';
+  });
+
+  readonly employeesQuery = injectQuery(() => {
+    const organizationId = this.organizationId();
+    const params = { $top: MAX_EMPLOYEES };
+    return {
+      queryKey: EMPLOYEES_KEYS.list(organizationId, params),
+      queryFn: () =>
+        lastValueFrom(this.employeesService.list(organizationId, params)),
+      enabled: this.isAdmin(),
+    };
+  });
+  readonly employees = computed(() => this.employeesQuery.data()?.data ?? []);
+  /** The employee of the query parameter admins book for; else the current person. */
+  readonly bookingFor = computed(() => {
+    const personId = this.params()?.get(DESK_BOOKING_PARAMS.person);
+    return (
+      (personId &&
+        this.employees().find(employee => employee.personId === personId)) ||
+      null
+    );
+  });
 
   readonly floorPlansQuery = injectQuery(() => {
     const organizationId = this.organizationId();
@@ -135,14 +172,16 @@ export class DeskBookingStore {
    */
   readonly bookingWindowDays = signal(DEFAULT_WINDOW_DAYS);
   readonly firstDate = computed(() => today());
-  readonly lastDate = computed(() =>
-    lastBookableDate(this.bookingWindowDays())
+  /** Bookings for others are not limited by the booking window. */
+  private readonly windowDays = computed(() =>
+    this.bookingFor() ? MAX_WINDOW_DAYS : this.bookingWindowDays()
   );
+  readonly lastDate = computed(() => lastBookableDate(this.windowDays()));
   /** The date of the query parameter within the booking window, today by default. */
   readonly date = computed(() =>
     clampDate(
       this.params()?.get(DESK_BOOKING_PARAMS.date) ?? null,
-      this.bookingWindowDays()
+      this.windowDays()
     )
   );
   readonly slot = computed<DeskBookingSlot>(() => {
@@ -174,13 +213,26 @@ export class DeskBookingStore {
     };
   });
   readonly availability = computed(() => this.availabilityQuery.data());
+  /**
+   * The availability as seen by the person booked for: the bookings of the
+   * selected employee count as "mine".
+   */
+  readonly viewedAvailability = computed(() =>
+    viewedBy(this.availability(), this.bookingFor()?.personId)
+  );
 
+  /** Bookings for others are not limited by the own upcoming bookings. */
+  private readonly policyOptions = computed(() => ({
+    ignoreLimit: !!this.bookingFor(),
+  }));
   /** Why the selected slot cannot be booked on the date, if so. */
   readonly block = computed(() =>
-    bookingBlock(this.availability(), this.slot())
+    bookingBlock(this.availability(), this.slot(), this.policyOptions())
   );
   /** The slots the policies do not allow to book on the date. */
-  readonly blockedSlots = computed(() => blockedSlots(this.availability()));
+  readonly blockedSlots = computed(() =>
+    blockedSlots(this.availability(), this.policyOptions())
+  );
   /** Free capacity of the selected slot, if the floor plan has a cap. */
   readonly capacity = computed(() =>
     (this.floorPlanSummary()?.capacityPercent ?? 100) < 100
@@ -257,6 +309,7 @@ export class DeskBookingStore {
     this.navigate({
       [DESK_BOOKING_PARAMS.organization]: organizationId,
       [DESK_BOOKING_PARAMS.floorPlan]: null,
+      [DESK_BOOKING_PARAMS.person]: null,
     });
   }
 
@@ -272,8 +325,19 @@ export class DeskBookingStore {
     this.navigate({ [DESK_BOOKING_PARAMS.slot]: slot });
   }
 
+  /** Books for the employee, or for the current person with `null`. */
+  selectPerson(personId: string | null) {
+    this.navigate({ [DESK_BOOKING_PARAMS.person]: personId });
+  }
+
   book(deskId: string, slot: DeskBookingSlot) {
-    this.bookMutation.mutate({ deskId, date: this.date(), slot });
+    const personId = this.bookingFor()?.personId;
+    this.bookMutation.mutate({
+      deskId,
+      date: this.date(),
+      slot,
+      ...(personId ? { personId } : {}),
+    });
   }
 
   cancel(bookingId: string) {

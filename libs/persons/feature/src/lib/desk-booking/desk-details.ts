@@ -7,6 +7,7 @@ import { Tooltip } from '@vuestra/components/tooltip';
 import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
 import { TranslocoLocaleService } from '@vuestra/core/l10n';
 import {
+  DeskAvailabilityBookingDto,
   DeskAvailabilityDto,
   DeskBookingSlot,
   DeskBookingSlotMapping,
@@ -67,22 +68,26 @@ import {
                   {{ slotLabel(booking.slot) | transloco }}
                 </vx-tag>
                 <span class="grow text-sm">
-                  {{ booking.mine ? t('bookedByMe') : name(booking.person) }}
+                  {{
+                    booking.mine
+                      ? (bookingFor() ?? t('bookedByMe'))
+                      : name(booking.person)
+                  }}
                 </span>
-                @if (booking.mine) {
+                @if (booking.mine || canCancelAll()) {
                   <span
                     [vxTooltip]="
-                      cancellable()
-                        ? null
-                        : t('cancelUntil', { date: lastCancellation() })
+                      cutoffPassed(booking)
+                        ? t('cancelUntil', { date: lastCancellation() })
+                        : null
                     "
                   >
                     <button
                       size="sm"
                       variant="outline"
                       vx-button
-                      [disabled]="saving() || !cancellable()"
-                      (click)="cancelBooking.emit(booking.id)"
+                      [disabled]="saving() || cutoffPassed(booking)"
+                      (click)="cancelBooking.emit(booking)"
                     >
                       {{ t('cancel') }}
                     </button>
@@ -130,9 +135,16 @@ export class DeskDetails {
   readonly date = input<string>(today());
   /** Days before the date until which own bookings can be cancelled. */
   readonly cancellationCutoffDays = input(0);
+  /**
+   * Name of the employee an admin books for, whose bookings are "mine";
+   * the cutoff does not apply to them.
+   */
+  readonly bookingFor = input<string | null>(null);
+  /** Admins and owners cancel the bookings of everyone. */
+  readonly canCancelAll = input(false);
 
   readonly book = output<DeskBookingSlot>();
-  readonly cancelBooking = output<string>();
+  readonly cancelBooking = output<DeskAvailabilityBookingDto>();
 
   protected readonly bookings = computed(() => sortedBookings(this.desk()));
   protected readonly free = computed(() => freeSlots(this.desk()));
@@ -148,6 +160,11 @@ export class DeskDetails {
       { dateStyle: 'medium' }
     )
   );
+
+  /** Own bookings cannot be cancelled after the cutoff. */
+  protected cutoffPassed(booking: DeskAvailabilityBookingDto): boolean {
+    return booking.mine && !this.bookingFor() && !this.cancellable();
+  }
 
   protected slotLabel(slot: DeskBookingSlot): string {
     return DeskBookingSlotMapping[slot];

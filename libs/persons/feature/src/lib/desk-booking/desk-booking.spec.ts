@@ -16,6 +16,7 @@ import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import {
   DeskBookingsApiService,
+  EmployeesApiService,
   FloorPlansApiService,
   ORGANIZATIONS_KEYS,
   OrganizationsApiService,
@@ -45,6 +46,7 @@ describe('DeskBooking', () => {
   let downloadImage: ReturnType<typeof vi.fn>;
   /** Policies reported with the availability. */
   let policies: Partial<FloorPlanAvailabilityDto>;
+  let confirm: ReturnType<typeof vi.fn>;
 
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
   const marker = (label: string) =>
@@ -96,6 +98,7 @@ describe('DeskBooking', () => {
   beforeEach(async () => {
     floorImage = undefined;
     policies = {};
+    confirm = vi.fn(() => of(false));
     downloadImage = vi.fn(() => of(new Blob(['png'])));
     toast = { success: vi.fn(), error: vi.fn() };
     await TestBed.configureTestingModule({
@@ -119,7 +122,20 @@ describe('DeskBooking', () => {
         provideRouter([]),
         { provide: ActivatedRoute, useValue: {} },
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
-        { provide: ConfirmationService, useValue: { open: () => of(false) } },
+        { provide: ConfirmationService, useValue: { open: confirm } },
+        {
+          provide: EmployeesApiService,
+          useValue: {
+            list: () =>
+              of({
+                data: [
+                  { personId: 'me', firstName: 'Alice', lastName: 'Doe' },
+                  { personId: 'bob', firstName: 'Bob', lastName: 'Doe' },
+                ],
+                meta: { count: 2, filterCount: 2, totalCount: 2 },
+              }),
+          },
+        },
         { provide: ToastService, useValue: toast },
         {
           provide: DeskBookingsApiService,
@@ -402,6 +418,64 @@ describe('DeskBooking', () => {
       await select('A-4');
 
       expect(button('Cancel')!.disabled).toBe(true);
+    });
+  });
+
+  describe('booking for employees', () => {
+    it('books for the employee of the URL and shows their bookings as theirs', async () => {
+      await render({ person: 'bob', slot: 'AFTERNOON' });
+      const book = vi.spyOn(TestBed.inject(DeskBookingsApiService), 'book');
+
+      expect(text()).toContain('Desks are booked for Bob Doe.');
+      await select('A-1');
+      button('Book Afternoon')!.click();
+      await settle();
+
+      expect(book).toHaveBeenCalledWith(
+        ACTIVE[0].id,
+        expect.objectContaining({
+          data: expect.objectContaining({
+            deskId: expect.any(String),
+            personId: 'bob',
+          }),
+        })
+      );
+      expect(marker('A-1')!.getAttribute('aria-label')).toBe(
+        'A-1 — Booked for Bob Doe'
+      );
+    });
+
+    it('does not apply my limit of upcoming bookings', async () => {
+      policies = { maxUpcomingBookings: 1, upcomingBookings: 1 };
+      await render({ person: 'bob', slot: 'AFTERNOON' });
+      await select('A-1');
+
+      expect(element.querySelector('vx-notification-box')).toBeNull();
+      expect(button('Book Afternoon')!.disabled).toBe(false);
+    });
+
+    it('cancels bookings of others once confirmed, naming the person', async () => {
+      confirm.mockReturnValue(of(true));
+      await render({ slot: 'MORNING' });
+      await select('A-2');
+
+      button('Cancel')!.click();
+      await settle();
+
+      expect(confirm).toHaveBeenCalledWith(
+        expect.objectContaining({
+          params: expect.objectContaining({ person: 'Bob Doe', desk: 'A-2' }),
+        })
+      );
+      expect(marker('A-2')!.getAttribute('aria-label')).toBe('A-2 — Free');
+    });
+
+    it('is not offered to employees', async () => {
+      await render({ organization: ACTIVE[1].id });
+      await select('A-2');
+
+      expect(element.querySelector('#desk-booking-person')).toBeNull();
+      expect(button('Cancel')).toBeUndefined();
     });
   });
 });

@@ -360,3 +360,21 @@ export function lastCancellationDate(date: string, cutoffDays: number): string {
 export function canCancel(date: string, cutoffDays: number): boolean {
   return today() <= lastCancellationDate(date, cutoffDays);
 }
+
+/** Marks the bookings of the person as "mine", as they would see them. */
+export function viewedBy(
+  availability: FloorPlanAvailabilityDto | undefined,
+  personId: string | undefined
+): FloorPlanAvailabilityDto | undefined {
+  if (!availability || !personId) return availability;
+  return {
+    ...availability,
+    desks: availability.desks.map(desk => ({
+      ...desk,
+      bookings: desk.bookings.map(booking => ({
+        ...booking,
+        mine: booking.person.id === personId,
+      })),
+    })),
+  };
+}

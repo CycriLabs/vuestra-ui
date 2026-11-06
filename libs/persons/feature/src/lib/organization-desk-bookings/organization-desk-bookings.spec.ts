@@ -179,6 +179,11 @@ describe('OrganizationDeskBookings', () => {
 
     expect(rows()[0].textContent).toContain('A-2');
     expect(text()).toContain('Clear filters');
+    expect(
+      Array.from(actions.querySelectorAll('a'))
+        .find(link => link.textContent?.includes('New booking'))
+        ?.getAttribute('href')
+    ).toBe(`/desk-booking?organization=${OWNED.id}&person=bob`);
   });
 
   it('filters by the floor plan and desk of the URL', async () => {

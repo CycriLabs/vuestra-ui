@@ -27,6 +27,7 @@ import {
   slotsOverlap,
   sortedBookings,
   today,
+  viewedBy,
 } from './desk-booking-model';
 
 /** Availability without restricting policies. */
@@ -340,5 +341,22 @@ describe('desk booking model', () => {
       expect(canCancel(inDays(2), 2)).toBe(true);
       expect(canCancel(inDays(1), 2)).toBe(false);
     });
+  });
+
+  it('shows the bookings of the person booked for as theirs', () => {
+    const availability = {
+      date: '2099-06-01',
+      bookingWindowDays: 14,
+      ...NO_POLICIES,
+      desks: [desk([['MORNING', true]]), desk([['AFTERNOON', false]])],
+    };
+
+    expect(viewedBy(availability, undefined)).toBe(availability);
+    expect(
+      viewedBy(availability, 'p')!.desks.map(d => d.bookings[0].mine)
+    ).toEqual([true, true]);
+    expect(
+      viewedBy(availability, 'other')!.desks.map(d => d.bookings[0].mine)
+    ).toEqual([false, false]);
   });
 });

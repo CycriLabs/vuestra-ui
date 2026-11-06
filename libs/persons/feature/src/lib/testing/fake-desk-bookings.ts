@@ -134,6 +134,9 @@ export class FakeDeskBookings {
     payload: ProcessRequestDto<CreateDeskBookingDto>
   ): Observable<DeskBookingDto> {
     const booking = payload.data;
+    const person =
+      [ME, BOB, CARLA].find(candidate => candidate.id === booking.personId) ??
+      ME;
     const floorPlan = testFloorPlans(this.organizationId).find(candidate =>
       candidate.desks?.some(desk => desk.id === booking.deskId)
     );
@@ -157,7 +160,7 @@ export class FakeDeskBookings {
     ) {
       return rejected('DESK_ALREADY_BOOKED', 'The desk is already booked.');
     }
-    if (this.bookings.some(b => b.person === ME && overlaps(b))) {
+    if (this.bookings.some(b => b.person === person && overlaps(b))) {
       return rejected(
         'PERSON_ALREADY_BOOKED',
         'You have already booked a desk.'
@@ -169,7 +172,8 @@ export class FakeDeskBookings {
       deskNumber: desk.number,
       date: booking.date,
       slot: booking.slot,
-      person: ME,
+      person,
+      ...(person !== ME ? { createdBy: ME } : {}),
     };
     this.bookings = [...this.bookings, created];
     return of(this.toDto(created));
