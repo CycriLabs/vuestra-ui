@@ -312,7 +312,8 @@
       "partly": "Teilweise gebucht",
       "booked": "Gebucht",
       "mine": "Von mir gebucht",
-      "inactive": "Inaktiv"
+      "inactive": "Inaktiv",
+      "bookedFor": "Gebucht für {{name}}"
     },
     "deskState": "{{number}} — {{state}}",
     "selectDate": "Datum wählen",
@@ -369,7 +370,14 @@
     },
     "capacityLeft": "{{free}} von {{capacity}} buchbaren Arbeitsplätzen für diese Zeit frei",
     "upcomingBookings": "{{upcoming}} von {{max}} anstehenden Buchungen",
-    "cancelUntil": "Stornieren war bis {{date}} möglich"
+    "cancelUntil": "Stornieren war bis {{date}} möglich",
+    "bookFor": "Buchen für",
+    "bookForMe": "Mich",
+    "bookingForHint": "Arbeitsplätze werden für {{name}} gebucht. Buchungszeitraum und Limit anstehender Buchungen gelten nicht.",
+    "cancelConfirmation": {
+      "title": "Buchung stornieren?",
+      "message": "Die Buchung von Arbeitsplatz {{desk}} durch {{person}} ({{slot}}) wird storniert. {{person}} wird benachrichtigt."
+    }
   },
   "myDeskBookings": {
     "title": "Meine Buchungen",
@@ -463,6 +471,7 @@
       "slot": "Zeit",
       "allSlots": "Alle Zeiten",
       "clear": "Filter zurücksetzen"
-    }
+    },
+    "newBooking": "Neue Buchung"
   }
 }

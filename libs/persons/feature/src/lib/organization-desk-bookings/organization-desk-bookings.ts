@@ -71,6 +71,15 @@ const I18N = 'persons.organizationDeskBookings';
         <a routerLink="../.." variant="outline" vx-button>
           <vx-icon>arrow_back</vx-icon> {{ store.organization()?.name }}
         </a>
+        @if (store.organization()?.status === 'ACTIVE') {
+          <a
+            routerLink="../../../desk-booking"
+            vx-button
+            [queryParams]="newBookingParams()"
+          >
+            <vx-icon>add</vx-icon> {{ t('newBooking') }}
+          </a>
+        }
         <button
           variant="outline"
           vx-button
@@ -232,6 +241,12 @@ export class OrganizationDeskBookings {
   });
 
   protected readonly rowId = (booking: DeskBookingDto) => booking.id;
+
+  /** The booking page for the organization and the filtered person. */
+  protected readonly newBookingParams = computed(() => ({
+    [DESK_BOOKING_PARAMS.organization]: this.store.organizationId(),
+    [DESK_BOOKING_PARAMS.person]: this.store.person() || null,
+  }));
 
   constructor() {
     const router = inject(Router);

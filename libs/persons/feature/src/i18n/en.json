@@ -312,7 +312,8 @@
       "partly": "Partly booked",
       "booked": "Booked",
       "mine": "Booked by me",
-      "inactive": "Inactive"
+      "inactive": "Inactive",
+      "bookedFor": "Booked for {{name}}"
     },
     "deskState": "{{number}} — {{state}}",
     "selectDate": "Select a date",
@@ -369,7 +370,14 @@
     },
     "capacityLeft": "{{free}} of {{capacity}} bookable desks left for this time",
     "upcomingBookings": "{{upcoming}} of {{max}} upcoming bookings",
-    "cancelUntil": "Cancellation was possible until {{date}}"
+    "cancelUntil": "Cancellation was possible until {{date}}",
+    "bookFor": "Book for",
+    "bookForMe": "Me",
+    "bookingForHint": "Desks are booked for {{name}}. The booking window and the limit of upcoming bookings do not apply.",
+    "cancelConfirmation": {
+      "title": "Cancel booking?",
+      "message": "The booking of desk {{desk}} by {{person}} ({{slot}}) will be cancelled. {{person}} will be notified."
+    }
   },
   "myDeskBookings": {
     "title": "My bookings",
@@ -463,6 +471,7 @@
       "slot": "Time",
       "allSlots": "All times",
       "clear": "Clear filters"
-    }
+    },
+    "newBooking": "New booking"
   }
 }
