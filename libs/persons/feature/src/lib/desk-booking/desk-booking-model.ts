@@ -76,7 +76,9 @@ export function freeSlots(desk: DeskAvailabilityDto): DeskBookingSlot[] {
 }
 
 /** The full name of a person who booked a desk. */
-export function personName(person: BookingPersonDto): string {
+export function personName(
+  person: Pick<BookingPersonDto, 'firstName' | 'lastName'>
+): string {
   return [person.firstName, person.lastName].filter(Boolean).join(' ');
 }
 

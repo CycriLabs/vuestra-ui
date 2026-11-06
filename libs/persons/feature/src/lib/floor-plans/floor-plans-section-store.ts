@@ -60,6 +60,12 @@ export class FloorPlansSectionStore {
 
   readonly floorPlans = computed(() => this.floorPlansQuery.data()?.data ?? []);
 
+  /** Admins and owners see all bookings, of archived organizations too. */
+  readonly isAdmin = computed(() => {
+    const role = this.organization()?.myRole;
+    return !!role && role !== 'EMPLOYEE';
+  });
+
   /** Admins and owners edit the floor plans of active organizations. */
   readonly canManage = computed(() => {
     const organization = this.organization();

@@ -59,6 +59,19 @@ export const routes = [
         title: 'persons.bookings',
       },
       {
+        path: `:${PATH_PARAM_ORGANIZATION_ID}/desk-bookings`,
+        pathMatch: 'full',
+        redirectTo: `:${PATH_PARAM_ORGANIZATION_ID}/desk-bookings/${BOOKING_STATUS_PATHS.UPCOMING}`,
+      },
+      {
+        path: `:${PATH_PARAM_ORGANIZATION_ID}/desk-bookings/:${PATH_PARAM_BOOKING_STATUS}`,
+        loadComponent: () =>
+          import('./organization-desk-bookings/organization-desk-bookings').then(
+            m => m.OrganizationDeskBookings
+          ),
+        title: 'persons.organization-desk-bookings',
+      },
+      {
         path: `:${PATH_PARAM_ORGANIZATION_ID}/floor-plans/:${PATH_PARAM_FLOOR_PLAN_ID}/edit`,
         loadComponent: () =>
           import('./floor-plan-editor/floor-plan-editor').then(
