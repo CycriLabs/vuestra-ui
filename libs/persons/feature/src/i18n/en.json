@@ -176,6 +176,24 @@
       "delete": "The floor plan could not be deleted"
     }
   },
+  "deskBookingSettings": {
+    "title": "Desk booking",
+    "subtitle": "Rules for booking desks in the floor plans of this organization.",
+    "windowDays": "Booking window (days)",
+    "windowDaysHint": "How many days ahead desks can be booked.",
+    "maxUpcomingBookings": "Upcoming bookings per person",
+    "maxUpcomingBookingsHint": "0 allows any number.",
+    "cancellationCutoffDays": "Cancellation cutoff (days)",
+    "cancellationCutoffDaysHint": "Bookings can be cancelled until this many days before; 0 allows cancelling on the day itself.",
+    "save": "Save",
+    "archivedHint": "Archived organizations cannot be changed.",
+    "notifications": {
+      "saved": "The desk booking settings were saved."
+    },
+    "errors": {
+      "save": "The desk booking settings could not be saved"
+    }
+  },
   "floorPlanEditor": {
     "back": "Organization",
     "discard": "Discard",
