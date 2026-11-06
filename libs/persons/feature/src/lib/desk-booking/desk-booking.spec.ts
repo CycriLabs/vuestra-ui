@@ -21,10 +21,12 @@ import {
   OrganizationsApiService,
 } from '@vuestra/persons/data-access';
 import { BehaviorSubject, map, of } from 'rxjs';
+import { FloorPlanAvailabilityDto } from '@vuestra/persons/api';
 import en from '../../i18n/en.json';
 import { FakeDeskBookings } from '../testing/fake-desk-bookings';
 import { TEST_ORGANIZATIONS } from '../testing/test-data';
 import { testFloorPlanList, testFloorPlans } from '../testing/test-floor-plans';
+import { today } from './desk-booking-model';
 import { DeskBooking } from './desk-booking';
 
 const ACTIVE = TEST_ORGANIZATIONS.filter(o => o.status === 'ACTIVE');
@@ -41,6 +43,8 @@ describe('DeskBooking', () => {
   /** Background image of the first floor of each plan. */
   let floorImage: string | undefined;
   let downloadImage: ReturnType<typeof vi.fn>;
+  /** Policies reported with the availability. */
+  let policies: Partial<FloorPlanAvailabilityDto>;
 
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
   const marker = (label: string) =>
@@ -91,6 +95,7 @@ describe('DeskBooking', () => {
 
   beforeEach(async () => {
     floorImage = undefined;
+    policies = {};
     downloadImage = vi.fn(() => of(new Blob(['png'])));
     toast = { success: vi.fn(), error: vi.fn() };
     await TestBed.configureTestingModule({
@@ -118,7 +123,8 @@ describe('DeskBooking', () => {
         { provide: ToastService, useValue: toast },
         {
           provide: DeskBookingsApiService,
-          useFactory: () => new FakeDeskBookings(ACTIVE[0].id),
+          useFactory: () =>
+            Object.assign(new FakeDeskBookings(ACTIVE[0].id), { policies }),
         },
         {
           provide: FloorPlansApiService,
@@ -340,5 +346,62 @@ describe('DeskBooking', () => {
     await settle();
 
     expect(marker('A-4')!.getAttribute('aria-label')).toBe('A-4 — Free');
+  });
+
+  describe('booking policies', () => {
+    function withPolicies(changes: Partial<FloorPlanAvailabilityDto>) {
+      policies = changes;
+    }
+
+    it('explains closed days and does not offer to book', async () => {
+      withPolicies({
+        closures: [
+          {
+            id: 'c1',
+            floorPlanId: 'fp',
+            from: today(),
+            until: today(),
+            reason: 'Office move',
+          },
+        ],
+      });
+      await render();
+      await select('A-1');
+
+      expect(text()).toContain(
+        'The floor plan is closed on this day: Office move'
+      );
+      expect(button('Book Full day')!.disabled).toBe(true);
+    });
+
+    it('explains a reached limit with a link to my bookings', async () => {
+      withPolicies({ maxUpcomingBookings: 3, upcomingBookings: 3 });
+      await render();
+
+      expect(text()).toContain(
+        'You have 3 of 3 upcoming bookings. Cancel one to book another desk.'
+      );
+      expect(
+        element.querySelector('vx-notification-box a')?.textContent?.trim()
+      ).toBe('My bookings');
+    });
+
+    it('shows the upcoming bookings below the limit', async () => {
+      withPolicies({ maxUpcomingBookings: 5, upcomingBookings: 2 });
+      await render();
+      await select('A-1');
+
+      expect(text()).toContain('2 of 5 upcoming bookings');
+      expect(element.querySelector('vx-notification-box')).toBeNull();
+      expect(button('Book Full day')!.disabled).toBe(false);
+    });
+
+    it('does not cancel my booking after the cutoff', async () => {
+      withPolicies({ cancellationCutoffDays: 1 });
+      await render();
+      await select('A-4');
+
+      expect(button('Cancel')!.disabled).toBe(true);
+    });
   });
 });

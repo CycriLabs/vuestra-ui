@@ -3,17 +3,27 @@ import {
   DAYS_OF_WEEK,
   DeskAvailabilityDto,
   DeskBookingSlot,
+  FloorPlanAvailabilityDto,
 } from '@vuestra/persons/api';
+import { addDays, parseISO } from 'date-fns';
 import { ApiError } from '@vuestra/core/http';
 import {
+  blockedSlots,
+  bookingBlock,
   bookingErrorMessage,
   bookingPlan,
+  canCancel,
   clampDate,
+  closureOn,
+  dayOfWeek,
   DESK_STATE_COLORS,
   deskList,
   deskState,
   freeSlots,
+  isBookableDay,
+  isoDate,
   lastBookableDate,
+  lastCancellationDate,
   slotsOverlap,
   sortedBookings,
   today,
@@ -201,5 +211,134 @@ describe('desk booking model', () => {
     expect(bookingErrorMessage(new ApiError('Gone', 404), translate)).toBe(
       'Gone'
     );
+  });
+
+  describe('booking policies', () => {
+    // a Monday
+    const MONDAY = '2099-06-01';
+    const CLOSURE = {
+      id: 'c1',
+      floorPlanId: 'fp',
+      from: '2099-06-01',
+      until: '2099-06-02',
+      reason: 'Move',
+    };
+
+    function availability(
+      changes: Partial<FloorPlanAvailabilityDto> = {}
+    ): FloorPlanAvailabilityDto {
+      return {
+        date: MONDAY,
+        bookingWindowDays: 14,
+        desks: [],
+        ...NO_POLICIES,
+        capacity: (['FULL_DAY', 'MORNING', 'AFTERNOON'] as const).map(slot => ({
+          slot,
+          capacity: 4,
+          booked: 1,
+          free: 3,
+        })),
+        ...changes,
+      };
+    }
+
+    it('names the day of the week', () => {
+      expect(dayOfWeek(parseISO(MONDAY))).toBe('MONDAY');
+      expect(dayOfWeek(parseISO('2099-06-07'))).toBe('SUNDAY');
+    });
+
+    it('finds the closure covering a day', () => {
+      expect(closureOn('2099-06-02', [CLOSURE])).toBe(CLOSURE);
+      expect(closureOn('2099-06-03', [CLOSURE])).toBeNull();
+      expect(closureOn(MONDAY, undefined)).toBeNull();
+    });
+
+    it('allows bookable weekdays that are not closed', () => {
+      const weekdays = DAYS_OF_WEEK.slice(0, 5);
+      expect(isBookableDay(parseISO('2099-06-03'), weekdays, [CLOSURE])).toBe(
+        true
+      );
+      expect(isBookableDay(parseISO(MONDAY), weekdays, [CLOSURE])).toBe(false);
+      expect(isBookableDay(parseISO('2099-06-06'), weekdays, [])).toBe(false);
+      expect(isBookableDay(parseISO('2099-06-06'), undefined, undefined)).toBe(
+        true
+      );
+    });
+
+    it('allows booking without restricting policies', () => {
+      expect(bookingBlock(availability(), 'FULL_DAY')).toBeNull();
+      expect(bookingBlock(undefined, 'FULL_DAY')).toBeNull();
+      expect(blockedSlots(availability())).toEqual([]);
+    });
+
+    it('blocks days that are not bookable weekdays', () => {
+      const blocked = availability({ bookableWeekdays: ['TUESDAY'] });
+
+      expect(bookingBlock(blocked, 'MORNING')).toEqual({
+        reason: 'weekday',
+        weekday: 'MONDAY',
+      });
+      expect(blockedSlots(blocked)).toEqual([
+        'FULL_DAY',
+        'MORNING',
+        'AFTERNOON',
+      ]);
+    });
+
+    it('blocks closed days', () => {
+      expect(
+        bookingBlock(availability({ closures: [CLOSURE] }), 'FULL_DAY')
+      ).toEqual({ reason: 'closed', closure: CLOSURE });
+    });
+
+    it('blocks the slots without free capacity', () => {
+      const full = { capacity: 2, booked: 2, free: 0 };
+      const blocked = availability({
+        capacity: [
+          { slot: 'FULL_DAY', ...full },
+          { slot: 'MORNING', ...full },
+          { slot: 'AFTERNOON', capacity: 2, booked: 1, free: 1 },
+        ],
+      });
+
+      expect(bookingBlock(blocked, 'MORNING')).toEqual({
+        reason: 'capacity',
+        capacity: { slot: 'MORNING', ...full },
+      });
+      expect(blockedSlots(blocked)).toEqual(['FULL_DAY', 'MORNING']);
+    });
+
+    it('blocks booking once the upcoming bookings reach the limit', () => {
+      const blocked = availability({
+        maxUpcomingBookings: 2,
+        upcomingBookings: 2,
+      });
+
+      expect(bookingBlock(blocked, 'FULL_DAY')).toEqual({
+        reason: 'limit',
+        max: 2,
+        upcoming: 2,
+      });
+      expect(
+        bookingBlock(blocked, 'FULL_DAY', { ignoreLimit: true })
+      ).toBeNull();
+      expect(
+        bookingBlock(
+          availability({ maxUpcomingBookings: 2, upcomingBookings: 1 }),
+          'FULL_DAY'
+        )
+      ).toBeNull();
+    });
+
+    it('allows cancelling until the cutoff', () => {
+      const inDays = (days: number) =>
+        isoDate(addDays(parseISO(today()), days));
+
+      expect(lastCancellationDate(MONDAY, 2)).toBe('2099-05-30');
+      expect(lastCancellationDate(MONDAY, 0)).toBe(MONDAY);
+      expect(canCancel(today(), 0)).toBe(true);
+      expect(canCancel(inDays(2), 2)).toBe(true);
+      expect(canCancel(inDays(1), 2)).toBe(false);
+    });
   });
 });

@@ -18,7 +18,9 @@ import {
   MyDeskBookingsRequestParamDto,
 } from '@vuestra/persons/api';
 import {
+  DESK_BOOKING_SETTINGS_KEYS,
   DESK_BOOKINGS_KEYS,
+  DeskBookingSettingsApiService,
   DeskBookingsApiService,
   OrganizationsRepository,
 } from '@vuestra/persons/data-access';
@@ -27,7 +29,9 @@ import { truthy } from '@vuestra/utilities/rxjs';
 import { debounceTime, lastValueFrom, Observable, skip } from 'rxjs';
 import {
   bookingErrorMessage,
+  canCancel,
   DESK_BOOKING_SLOTS,
+  lastCancellationDate,
 } from '../desk-booking/desk-booking-model';
 
 export const PATH_PARAM_BOOKING_STATUS = 'status';
@@ -65,6 +69,7 @@ export class MyDeskBookingsStore {
   private readonly organizationsRepository = inject(OrganizationsRepository);
   private readonly transloco = inject(TranslocoService);
   private readonly deskBookingsService = inject(DeskBookingsApiService);
+  private readonly settingsService = inject(DeskBookingSettingsApiService);
 
   private readonly statusParam = injectParams(PATH_PARAM_BOOKING_STATUS);
   /** Completed for its path segment, upcoming otherwise. */
@@ -159,6 +164,55 @@ export class MyDeskBookingsStore {
   readonly total = computed(
     () => this.bookingsQuery.data()?.meta.totalCount ?? 0
   );
+
+  /** The organizations of the listed upcoming bookings, sorted. */
+  private readonly bookingOrganizations = computed(() =>
+    this.status() === 'UPCOMING'
+      ? [
+          ...new Set(this.bookings().map(booking => booking.organizationId)),
+        ].sort()
+      : []
+  );
+
+  /** Cancellation cutoff in days of the organizations of the bookings. */
+  readonly cutoffsQuery = injectQuery(() => {
+    const organizationIds = this.bookingOrganizations();
+    return {
+      queryKey: [
+        ...DESK_BOOKING_SETTINGS_KEYS.all(),
+        'cutoffs',
+        organizationIds,
+      ] as const,
+      queryFn: async () =>
+        new Map(
+          await Promise.all(
+            organizationIds.map(
+              async id =>
+                [
+                  id,
+                  (await lastValueFrom(this.settingsService.read(id)))
+                    .cancellationCutoffDays,
+                ] as const
+            )
+          )
+        ),
+      enabled: organizationIds.length > 0,
+    };
+  });
+
+  private cutoffDays(booking: DeskBookingDto): number {
+    return this.cutoffsQuery.data()?.get(booking.organizationId) ?? 0;
+  }
+
+  /** Whether the cancellation cutoff of the organization has not passed. */
+  canCancel(booking: DeskBookingDto): boolean {
+    return canCancel(booking.date, this.cutoffDays(booking));
+  }
+
+  /** The last day the booking could be cancelled (ISO date). */
+  lastCancellationDate(booking: DeskBookingDto): string {
+    return lastCancellationDate(booking.date, this.cutoffDays(booking));
+  }
 
   readonly cancelMutation = injectMutation(() => ({
     mutationFn: (bookingId: string) =>
