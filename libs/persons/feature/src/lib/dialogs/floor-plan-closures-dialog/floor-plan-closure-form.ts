@@ -18,6 +18,7 @@ import { Input } from '@vuestra/components/input';
 import { LoadingButtonDirective } from '@vuestra/components/loading-button';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import { CreateFloorPlanClosureDto } from '@vuestra/persons/api';
+import { startOfDay } from 'date-fns';
 import {
   endsBeforeStart,
   formatEmploymentDate,
@@ -63,8 +64,8 @@ const EMPTY_CLOSURE: ClosureModel = { from: null, until: null, reason: '' };
           </label>
           <vx-date-picker
             id="floor-plan-closure-from"
+            [dateFilter]="fromToday"
             [formField]="form.from"
-            [min]="today"
           />
         </vx-form-field>
         <vx-form-field>
@@ -73,8 +74,8 @@ const EMPTY_CLOSURE: ClosureModel = { from: null, until: null, reason: '' };
           </label>
           <vx-date-picker
             id="floor-plan-closure-until"
+            [dateFilter]="fromStart"
             [formField]="form.until"
-            [min]="model().from ?? today"
           />
         </vx-form-field>
       </div>
@@ -110,7 +111,13 @@ export class FloorPlanClosureForm {
   readonly save =
     input.required<(closure: CreateFloorPlanClosureDto) => Promise<unknown>>();
 
-  protected readonly today = new Date();
+  private readonly today = startOfDay(new Date());
+  // [min] is reserved for the field state of [formField]
+  /** Closures start today or later. */
+  protected readonly fromToday = (date: Date) => date >= this.today;
+  /** Closures end on or after their start. */
+  protected readonly fromStart = (date: Date) =>
+    date >= (this.model().from ?? this.today);
 
   protected readonly model = signal<ClosureModel>({ ...EMPTY_CLOSURE });
 
