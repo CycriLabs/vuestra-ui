@@ -8,6 +8,7 @@ import {
   DeskBookingErrorCode,
   FloorPlanAvailabilityDto,
   MyDeskBookingsRequestParamDto,
+  OrganizationDeskBookingsRequestParamDto,
 } from '@vuestra/persons/api';
 import { addDays, startOfDay } from 'date-fns';
 import { Observable, of, throwError } from 'rxjs';
@@ -31,7 +32,11 @@ interface FakeBooking {
   date: string;
   slot: DeskBookingDto['slot'];
   person: BookingPersonDto;
+  /** Who booked it, if not the person themselves. */
+  createdBy?: BookingPersonDto;
 }
+
+const SLOT_ORDER = ['FULL_DAY', 'MORNING', 'AFTERNOON'];
 
 function day(offset: number): string {
   return isoDate(addDays(startOfDay(new Date()), offset));
@@ -52,15 +57,15 @@ function rejected(code: DeskBookingErrorCode, message: string) {
 /**
  * A `DeskBookingsApiService` of the specs: the bookings of the test floor
  * plans of one organization, kept in memory with the rules of the backend.
- * Today, Bob booked A-2 in the morning, Carla A-3 for the full day and I A-4
- * in the afternoon; tomorrow I booked B-1, Carla B-2 in the morning. In the
+ * Today, Bob booked A-2 in the morning, I booked A-3 for Carla for the full
+ * day and A-4 for me in the afternoon; tomorrow I booked B-1, Carla B-2 in the morning. In the
  * past, I booked A-1 yesterday in the morning and B-2 three days ago for the
  * full day.
  */
 export class FakeDeskBookings {
   private bookings: FakeBooking[] = [
     seed('A-2', 0, 'MORNING', BOB),
-    seed('A-3', 0, 'FULL_DAY', CARLA),
+    { ...seed('A-3', 0, 'FULL_DAY', CARLA), createdBy: ME },
     seed('A-4', 0, 'AFTERNOON', ME),
     seed('B-1', 1, 'FULL_DAY', ME),
     seed('B-2', 1, 'MORNING', CARLA),
@@ -179,6 +184,53 @@ export class FakeDeskBookings {
   mine(
     filter: MyDeskBookingsRequestParamDto = {}
   ): Observable<CollectionDto<DeskBookingDto>> {
+    const search = filter.search?.toLowerCase();
+    return this.page(
+      filter,
+      booking =>
+        booking.person === ME &&
+        (!filter.organization?.length ||
+          filter.organization.includes(this.organizationId)) &&
+        (!search || booking.deskNumber.toLowerCase().includes(search))
+    );
+  }
+
+  /** All bookings of the organization as the backend selects and pages them. */
+  organizationBookings(
+    _organizationId: string,
+    filter: OrganizationDeskBookingsRequestParamDto = {}
+  ): Observable<CollectionDto<DeskBookingDto>> {
+    const search = filter.search?.toLowerCase();
+    return this.page(filter, booking => {
+      const dto = this.toDto(booking);
+      return (
+        (!filter.floorPlan?.length ||
+          filter.floorPlan.includes(booking.floorPlanId)) &&
+        (!filter.desk?.length || filter.desk.includes(dto.deskId)) &&
+        (!filter.person?.length || filter.person.includes(booking.person.id)) &&
+        (!search ||
+          [
+            booking.deskNumber,
+            dto.floorPlanName,
+            booking.person.firstName,
+            booking.person.lastName ?? '',
+          ].some(value => value.toLowerCase().includes(search)))
+      );
+    });
+  }
+
+  /** CSV of the filtered bookings; paging is ignored. */
+  export(
+    _organizationId: string,
+    _filter?: OrganizationDeskBookingsRequestParamDto
+  ): Observable<Blob> {
+    return of(new Blob(['\uFEFFDate'], { type: 'text/csv' }));
+  }
+
+  private page(
+    filter: MyDeskBookingsRequestParamDto,
+    matches: (booking: FakeBooking) => boolean
+  ): Observable<CollectionDto<DeskBookingDto>> {
     const today = day(0);
     const completed = filter.status === 'COMPLETED';
     const from =
@@ -186,35 +238,30 @@ export class FakeDeskBookings {
         ? today
         : (filter.from ?? (!filter.status && !filter.to ? today : ''));
     const to = completed && (filter.to ?? '9') >= today ? day(-1) : filter.to;
-    const search = filter.search?.toLowerCase();
-    const order = ['FULL_DAY', 'MORNING', 'AFTERNOON'];
-    const matches = this.bookings
+    const selected = this.bookings
       .filter(
         booking =>
-          booking.person === ME &&
           booking.date >= from &&
           (!to || booking.date <= to) &&
-          (!filter.organization?.length ||
-            filter.organization.includes(this.organizationId)) &&
           (!filter.slot?.length || filter.slot.includes(booking.slot)) &&
-          (!search || booking.deskNumber.toLowerCase().includes(search))
+          matches(booking)
       )
       .sort(
         (a, b) =>
           (a.date.localeCompare(b.date) ||
-            order.indexOf(a.slot) - order.indexOf(b.slot)) *
+            SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot)) *
           (completed ? -1 : 1)
       );
     const skip = filter.$skip ?? 0;
-    const data = matches
+    const data = selected
       .slice(skip, skip + (filter.$top ?? 100))
       .map(booking => this.toDto(booking));
     return of({
       data,
       meta: {
         count: data.length,
-        filterCount: matches.length,
-        totalCount: matches.length,
+        filterCount: selected.length,
+        totalCount: selected.length,
       },
     });
   }
@@ -233,6 +280,7 @@ export class FakeDeskBookings {
       date: booking.date,
       slot: booking.slot,
       person: booking.person,
+      createdBy: booking.createdBy ?? booking.person,
     };
   }
 

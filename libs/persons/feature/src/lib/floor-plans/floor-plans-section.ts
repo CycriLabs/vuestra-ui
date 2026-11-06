@@ -63,6 +63,11 @@ export function deskBookingLink(): string[] {
     >
       <vx-card-header class="gap-3 px-4">
         <vx-card-title>{{ t('title') }}</vx-card-title>
+        @if (store.isAdmin()) {
+          <a routerLink="desk-bookings" size="sm" variant="outline" vx-button>
+            <vx-icon>event_note</vx-icon> {{ t('allBookings') }}
+          </a>
+        }
         @if (store.canManage()) {
           <button
             size="sm"

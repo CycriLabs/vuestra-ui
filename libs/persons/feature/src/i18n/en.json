@@ -6,6 +6,7 @@
   "floor-plan-editor": "Floor Plan Editor",
   "desk-booking": "Desk Booking",
   "bookings": "Bookings",
+  "organization-desk-bookings": "Organization bookings",
   "sec-persons": {
     "add-person": "Add Person"
   },
@@ -227,7 +228,8 @@
     "closures": "Closures",
     "rules": "Booking rules",
     "closedToday": "Closed today",
-    "capacity": "Max. {{percent}} %"
+    "capacity": "Max. {{percent}} %",
+    "allBookings": "All bookings"
   },
   "deskBookingSettings": {
     "title": "Desk booking",
@@ -412,5 +414,55 @@
       "clear": "Clear filters"
     },
     "cancelUntil": "Cancellation was possible until {{date}}"
+  },
+  "organizationDeskBookings": {
+    "title": "Bookings of the organization",
+    "tabs": "Bookings",
+    "upcoming": "Upcoming",
+    "completed": "Completed",
+    "export": "Export CSV",
+    "refresh": "Refresh",
+    "date": "Date",
+    "slot": "Time",
+    "floorPlan": "Floor plan",
+    "desk": "Desk",
+    "person": "Person",
+    "createdBy": "Booked by",
+    "self": "Themselves",
+    "actions": "Actions",
+    "openPlan": "Show on plan",
+    "cancel": "Cancel",
+    "cancelLabel": "Cancel desk {{desk}} of {{person}} on {{date}}",
+    "emptyUpcoming": "There are no upcoming bookings.",
+    "emptyCompleted": "There are no completed bookings.",
+    "emptyFiltered": "No bookings match the filters.",
+    "loading": "Loading the bookings…",
+    "cancelConfirmation": {
+      "title": "Cancel booking?",
+      "message": "The booking of desk {{desk}} by {{person}} on {{date}} ({{slot}}) will be cancelled. {{person}} will be notified."
+    },
+    "notifications": {
+      "cancelled": "The booking was cancelled."
+    },
+    "errors": {
+      "cancel": "The booking could not be cancelled",
+      "export": "The bookings could not be exported"
+    },
+    "filter": {
+      "label": "Filter bookings",
+      "search": "Search",
+      "searchPlaceholder": "Desk, floor plan or person",
+      "person": "Person",
+      "allPersons": "All persons",
+      "floorPlan": "Floor plan",
+      "allFloorPlans": "All floor plans",
+      "desk": "Desk",
+      "allDesks": "All desks",
+      "from": "From",
+      "to": "To",
+      "slot": "Time",
+      "allSlots": "All times",
+      "clear": "Clear filters"
+    }
   }
 }

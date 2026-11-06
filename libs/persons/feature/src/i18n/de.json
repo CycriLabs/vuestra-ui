@@ -6,6 +6,7 @@
   "floor-plan-editor": "Grundriss-Editor",
   "desk-booking": "Arbeitsplatzbuchung",
   "bookings": "Buchungen",
+  "organization-desk-bookings": "Buchungen der Organisation",
   "sec-persons": {
     "add-person": "Person hinzufügen"
   },
@@ -227,7 +228,8 @@
     "closures": "Schließzeiten",
     "rules": "Buchungsregeln",
     "closedToday": "Heute geschlossen",
-    "capacity": "Max. {{percent}} %"
+    "capacity": "Max. {{percent}} %",
+    "allBookings": "Alle Buchungen"
   },
   "deskBookingSettings": {
     "title": "Arbeitsplatzbuchung",
@@ -412,5 +414,55 @@
       "clear": "Filter zurücksetzen"
     },
     "cancelUntil": "Stornieren war bis {{date}} möglich"
+  },
+  "organizationDeskBookings": {
+    "title": "Buchungen der Organisation",
+    "tabs": "Buchungen",
+    "upcoming": "Anstehend",
+    "completed": "Abgeschlossen",
+    "export": "CSV exportieren",
+    "refresh": "Aktualisieren",
+    "date": "Datum",
+    "slot": "Zeit",
+    "floorPlan": "Grundriss",
+    "desk": "Arbeitsplatz",
+    "person": "Person",
+    "createdBy": "Gebucht von",
+    "self": "Selbst",
+    "actions": "Aktionen",
+    "openPlan": "Im Grundriss zeigen",
+    "cancel": "Stornieren",
+    "cancelLabel": "Arbeitsplatz {{desk}} von {{person}} am {{date}} stornieren",
+    "emptyUpcoming": "Es gibt keine anstehenden Buchungen.",
+    "emptyCompleted": "Es gibt keine abgeschlossenen Buchungen.",
+    "emptyFiltered": "Keine Buchungen passen zu den Filtern.",
+    "loading": "Buchungen werden geladen…",
+    "cancelConfirmation": {
+      "title": "Buchung stornieren?",
+      "message": "Die Buchung von Arbeitsplatz {{desk}} durch {{person}} am {{date}} ({{slot}}) wird storniert. {{person}} wird benachrichtigt."
+    },
+    "notifications": {
+      "cancelled": "Die Buchung wurde storniert."
+    },
+    "errors": {
+      "cancel": "Die Buchung konnte nicht storniert werden",
+      "export": "Die Buchungen konnten nicht exportiert werden"
+    },
+    "filter": {
+      "label": "Buchungen filtern",
+      "search": "Suche",
+      "searchPlaceholder": "Arbeitsplatz, Grundriss oder Person",
+      "person": "Person",
+      "allPersons": "Alle Personen",
+      "floorPlan": "Grundriss",
+      "allFloorPlans": "Alle Grundrisse",
+      "desk": "Arbeitsplatz",
+      "allDesks": "Alle Arbeitsplätze",
+      "from": "Von",
+      "to": "Bis",
+      "slot": "Zeit",
+      "allSlots": "Alle Zeiten",
+      "clear": "Filter zurücksetzen"
+    }
   }
 }
