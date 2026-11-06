@@ -71,7 +71,7 @@ export const selectButtonOptionVariants = cva(
     <ng-content />
   `,
   host: {
-    role: 'radio',
+    '[attr.role]': 'group.multiple() ? "checkbox" : "radio"',
     '[attr.aria-checked]': 'checked()',
     '[attr.aria-disabled]': 'inactive() || null',
     '[attr.tabindex]': 'tabIndex()',
@@ -104,15 +104,20 @@ export class SelectButtonOption {
 }
 
 /**
- * A segmented control to pick one of a few options. Pass the options as
- * `items`, or project `vx-select-button-option`s for custom content. Label it
- * with `aria-label` or `aria-labelledby`.
+ * A segmented control to pick one of a few options, or with `multiple` any
+ * number of them. Pass the options as `items`, or project
+ * `vx-select-button-option`s for custom content. Label it with `aria-label` or
+ * `aria-labelledby`.
  *
  * It is a radio group: the arrow keys move the selection, and Tab moves focus
- * past the group.
+ * past the group. With `multiple`, it is a group of checkboxes: the value is an
+ * array in the order of the options, the arrow keys move the focus and Space
+ * or Enter toggles the focused option.
  *
  * @example
  * <vx-select-button aria-label="View" [items]="views" [(value)]="view" />
+ *
+ * <vx-select-button aria-label="Days" multiple [items]="days" [(value)]="selectedDays" />
  *
  * <vx-select-button aria-label="Destination" [(value)]="destination">
  *   <vx-select-button-option value="inbox" icon="inbox">Inbox</vx-select-button-option>
@@ -140,7 +145,7 @@ export class SelectButtonOption {
   `,
   providers: [{ provide: FormFieldControl, useExisting: SelectButton }],
   host: {
-    role: 'radiogroup',
+    '[attr.role]': 'multiple() ? "group" : "radiogroup"',
     '[attr.aria-disabled]': 'disabled() || null',
     '[attr.aria-readonly]': 'readonly() || null',
     '[attr.aria-required]': 'required() || null',
@@ -166,6 +171,11 @@ export class SelectButton<T>
   readonly compareWith = input<SelectCompareFn>(defaultSelectCompare);
   /** Shows only the icons of the `items`; their labels become tooltips. */
   readonly iconOnly = input(false, { transform: booleanAttribute });
+  /**
+   * Lets any number of options be selected; the value is then an array of the
+   * selected values, e.g. `vx-select-button<string[]>`.
+   */
+  readonly multiple = input(false, { transform: booleanAttribute });
   readonly size = input<ControlSize>('default');
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly readonly = input(false, { transform: booleanAttribute });
@@ -196,11 +206,31 @@ export class SelectButton<T>
   );
 
   isSelected(value: unknown): boolean {
+    if (this.multiple()) {
+      return this.selectedValues().some(selected =>
+        this.compareWith()(value, selected)
+      );
+    }
     return this.compareWith()(value, this.value());
   }
 
+  /** Selects the option; with `multiple`, toggles it instead. */
   select(option: SelectButtonOption) {
-    if (option.inactive() || this.readonly() || option.checked()) {
+    if (option.inactive() || this.readonly()) {
+      return;
+    }
+    if (this.multiple()) {
+      const checked = option.checked();
+      // keep the order of the options, e.g. of weekdays
+      const values = this.options()
+        .filter(candidate =>
+          candidate === option ? !checked : candidate.checked()
+        )
+        .map(candidate => candidate.value());
+      this.value.set(values as T);
+      return;
+    }
+    if (option.checked()) {
       return;
     }
     this.value.set(option.value() as T);
@@ -235,6 +265,11 @@ export class SelectButton<T>
     return (
       !!this.bindDisabled() && readProperty(item, this.bindDisabled()) === true
     );
+  }
+
+  private selectedValues(): unknown[] {
+    const value = this.value();
+    return Array.isArray(value) ? value : [];
   }
 
   protected onKeydown(event: KeyboardEvent) {
@@ -277,7 +312,10 @@ export class SelectButton<T>
     }
     event.preventDefault();
     target.element.focus();
-    this.select(target);
+    // with multiple options, only Space and Enter change the selection
+    if (!this.multiple() || event.key === ' ' || event.key === 'Enter') {
+      this.select(target);
+    }
   }
 
   protected onFocusout(event: FocusEvent) {
