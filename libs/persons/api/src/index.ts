@@ -11,7 +11,13 @@ export {
   type DeskBookingStatus,
   type FloorPlanAvailabilityDto,
   type MyDeskBookingsRequestParamDto,
+  type OrganizationDeskBookingsRequestParamDto,
+  type SlotCapacityDto,
 } from './lib/desk-booking';
+export {
+  type DeskBookingSettingsDto,
+  type UpdateDeskBookingSettingsDto,
+} from './lib/desk-booking-settings';
 export {
   isDeskMarker,
   readDeskMarker,
@@ -35,9 +41,14 @@ export {
   type UpdateOrganizationDto,
 } from './lib/organization';
 export {
+  DAYS_OF_WEEK,
+  type CreateFloorPlanClosureDto,
   type CreateFloorPlanDto,
+  type DayOfWeek,
   type DeskDto,
   type FloorDto,
+  type FloorPlanClosureDto,
+  type FloorPlanClosureErrorCode,
   type FloorPlanDto,
   type FloorPlanImageDto,
   type FloorPlanLayoutErrorCode,

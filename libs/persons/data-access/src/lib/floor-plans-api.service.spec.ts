@@ -136,4 +136,62 @@ describe('FloorPlansApiService', () => {
 
     expect(await result).toBeInstanceOf(Blob);
   });
+
+  it('should list the closures of a floor plan', async () => {
+    const closures = [
+      {
+        id: 'c-1',
+        floorPlanId: 'plan-1',
+        from: '2026-12-24',
+        until: '2026-12-31',
+      },
+    ];
+    const result = firstValueFrom(service.closures('org-1', 'plan-1'));
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `${API}/query/${PLANS}/plan-1/closures`,
+      })
+      .flush(closures);
+
+    expect(await result).toEqual(closures);
+  });
+
+  it('should add a closure', async () => {
+    const payload = {
+      data: { from: '2026-12-24', until: '2026-12-31', reason: 'Holidays' },
+      metadata: {},
+    };
+    const result = firstValueFrom(
+      service.addClosure('org-1', 'plan-1', payload)
+    );
+
+    const request = httpController.expectOne({
+      method: 'POST',
+      url: `${API}/command/${PLANS}/plan-1/closures`,
+    });
+    expect(request.request.body).toEqual(payload);
+    request.flush({ data: { id: 'c-1' } });
+
+    expect(await result).toEqual({ id: 'c-1' });
+  });
+
+  it('should remove a closure', async () => {
+    const result = firstValueFrom(
+      service.removeClosure('org-1', 'plan-1', 'c-1'),
+      {
+        defaultValue: undefined,
+      }
+    );
+
+    httpController
+      .expectOne({
+        method: 'DELETE',
+        url: `${API}/command/${PLANS}/plan-1/closures/c-1`,
+      })
+      .flush(null, { status: 204, statusText: 'No Content' });
+
+    await result;
+  });
 });

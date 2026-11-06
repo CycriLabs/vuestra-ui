@@ -3,6 +3,7 @@ import { ApiError } from '@vuestra/core/http';
 import {
   BookingPersonDto,
   CreateDeskBookingDto,
+  DAYS_OF_WEEK,
   DeskBookingDto,
   DeskBookingErrorCode,
   FloorPlanAvailabilityDto,
@@ -76,9 +77,28 @@ export class FakeDeskBookings {
     date: string
   ): Observable<FloorPlanAvailabilityDto> {
     const floorPlan = this.floorPlan(floorPlanId);
+    const activeDesks = (floorPlan?.desks ?? []).filter(desk => desk.active);
+    const onDay = this.bookings.filter(
+      booking => booking.floorPlanId === floorPlanId && booking.date === date
+    );
+    const taken = (slot: DeskBookingDto['slot']) =>
+      onDay.filter(booking => slotsOverlap(booking.slot, slot)).length;
     return of({
       date,
       bookingWindowDays: BOOKING_WINDOW_DAYS,
+      bookableWeekdays: [...DAYS_OF_WEEK],
+      closures: [],
+      capacity: (['FULL_DAY', 'MORNING', 'AFTERNOON'] as const).map(slot => ({
+        slot,
+        capacity: activeDesks.length,
+        booked: taken(slot),
+        free: Math.max(0, activeDesks.length - taken(slot)),
+      })),
+      maxUpcomingBookings: 0,
+      upcomingBookings: this.bookings.filter(
+        booking => booking.person === ME && booking.date >= day(0)
+      ).length,
+      cancellationCutoffDays: 0,
       desks: (floorPlan?.desks ?? []).map(desk => ({
         deskId: desk.id,
         markerId: desk.markerId,

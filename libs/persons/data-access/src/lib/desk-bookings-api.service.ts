@@ -11,6 +11,7 @@ import {
   FloorPlanAvailabilityDto,
   FloorPlansApi,
   MyDeskBookingsRequestParamDto,
+  OrganizationDeskBookingsRequestParamDto,
 } from '@vuestra/persons/api';
 import { map, Observable } from 'rxjs';
 
@@ -26,12 +27,23 @@ export const DESK_BOOKINGS_KEYS = {
     ] as const,
   mine: (filter?: MyDeskBookingsRequestParamDto) =>
     [...DESK_BOOKINGS_KEYS.all(), 'mine', filter] as const,
+  organization: (
+    organizationId: string,
+    filter?: OrganizationDeskBookingsRequestParamDto
+  ) =>
+    [
+      ...DESK_BOOKINGS_KEYS.all(),
+      'organization',
+      organizationId,
+      filter,
+    ] as const,
 };
 
 /**
- * Desk bookings of the current person. Violated booking rules answer 400 `VALIDATION_ERROR` with
- * one detail per rule (`DeskBookingErrorCode`); bookings of others and desks of other
- * organizations are not found.
+ * Desk bookings of the current person, and for admins and owners all bookings of their
+ * organization. Violated booking rules answer 400 `VALIDATION_ERROR` with one detail per rule
+ * (`DeskBookingErrorCode`); bookings of others and desks of other organizations are not found,
+ * the organization's bookings answer 403 to employees.
  */
 @Service()
 export class DeskBookingsApiService {
@@ -49,6 +61,7 @@ export class DeskBookingsApiService {
     );
   }
 
+  /** Books a desk for the current person, or for admins and owners for `data.personId`. */
   book(
     organizationId: string,
     payload: ProcessRequestDto<CreateDeskBookingDto>
@@ -74,7 +87,41 @@ export class DeskBookingsApiService {
     );
   }
 
-  /** Cancels an own booking that is not in the past. */
+  /**
+   * Bookings of the organization, one page of the filter; for admins and owners. Without
+   * `status`, `from` and `to`, the bookings of today and later.
+   */
+  organizationBookings(
+    organizationId: string,
+    filter?: OrganizationDeskBookingsRequestParamDto
+  ): Observable<CollectionDto<DeskBookingDto>> {
+    return this.rb.get<CollectionDto<DeskBookingDto>>(
+      FloorPlansApi.QUERY_ORGANIZATION_DESK_BOOKINGS,
+      { path: { id: organizationId }, query: filter }
+    );
+  }
+
+  /**
+   * All bookings of the organization matching the filter as CSV (UTF-8 with byte order mark);
+   * paging is ignored. For admins and owners.
+   */
+  export(
+    organizationId: string,
+    filter?: OrganizationDeskBookingsRequestParamDto
+  ): Observable<Blob> {
+    const query = { ...filter };
+    delete query.$top;
+    delete query.$skip;
+    return this.rb.get<Blob>(
+      FloorPlansApi.QUERY_ORGANIZATION_DESK_BOOKINGS_EXPORT,
+      { path: { id: organizationId }, query, responseType: 'blob' }
+    );
+  }
+
+  /**
+   * Cancels a booking that is not in the past: an own one before the organization's cutoff, or
+   * as admin or owner any booking of the organization.
+   */
   cancel(bookingId: string): Observable<void> {
     return this.rb.delete<void>(FloorPlansApi.COMMAND_DESK_BOOKING, {
       path: { bookingId },

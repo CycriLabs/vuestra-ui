@@ -1,5 +1,9 @@
 import { emptyPlan, FloorPlan } from '@vuestra/pro/floor-editor';
-import { DeskAvailabilityDto, DeskBookingSlot } from '@vuestra/persons/api';
+import {
+  DAYS_OF_WEEK,
+  DeskAvailabilityDto,
+  DeskBookingSlot,
+} from '@vuestra/persons/api';
 import { ApiError } from '@vuestra/core/http';
 import {
   bookingErrorMessage,
@@ -14,6 +18,16 @@ import {
   sortedBookings,
   today,
 } from './desk-booking-model';
+
+/** Availability without restricting policies. */
+const NO_POLICIES = {
+  bookableWeekdays: [...DAYS_OF_WEEK],
+  closures: [],
+  capacity: [],
+  maxUpcomingBookings: 0,
+  upcomingBookings: 0,
+  cancellationCutoffDays: 0,
+};
 
 function desk(
   bookings: [DeskBookingSlot, boolean][],
@@ -89,6 +103,7 @@ describe('desk booking model', () => {
       {
         date: today(),
         bookingWindowDays: 14,
+        ...NO_POLICIES,
         desks: [desk([['MORNING', false]])],
       },
       'AFTERNOON',
@@ -136,7 +151,12 @@ describe('desk booking model', () => {
 
     const floors = deskList(
       layout,
-      { date: today(), bookingWindowDays: 14, desks: [a10, a2] },
+      {
+        date: today(),
+        bookingWindowDays: 14,
+        ...NO_POLICIES,
+        desks: [a10, a2],
+      },
       'MORNING',
       new Map([['d2', 'Window seat']])
     );
