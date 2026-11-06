@@ -21,6 +21,10 @@ import {
 import { truthy } from '@vuestra/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
 import {
+  FloorPlanClosuresDialog,
+  FloorPlanClosuresDialogData,
+} from '../dialogs/floor-plan-closures-dialog';
+import {
   FloorPlanDialog,
   FloorPlanDialogData,
 } from '../dialogs/floor-plan-dialog';
@@ -117,6 +121,17 @@ export class FloorPlansSectionStore {
 
   openRenameDialog(floorPlan: FloorPlanDto): Observable<CreateFloorPlanDto> {
     return this.openDialog({ floorPlan });
+  }
+
+  /** Lists, adds and removes the closures of the floor plan. */
+  openClosuresDialog(floorPlan: FloorPlanDto): Observable<void> {
+    return this.dialogService.open<void, FloorPlanClosuresDialogData>(
+      FloorPlanClosuresDialog,
+      {
+        injector: this.injector,
+        data: { organizationId: this.organizationId(), floorPlan },
+      }
+    ).closed;
   }
 
   /** Asks to confirm deleting the floor plan with its desks and bookings. */

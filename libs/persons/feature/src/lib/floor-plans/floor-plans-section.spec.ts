@@ -11,6 +11,8 @@ import { OrganizationDto } from '@vuestra/persons/api';
 import { FloorPlansApiService } from '@vuestra/persons/data-access';
 import { of } from 'rxjs';
 import en from '../../i18n/en.json';
+import { today } from '../desk-booking/desk-booking-model';
+import { FloorPlanClosuresDialog } from '../dialogs/floor-plan-closures-dialog';
 import { FloorPlanDialog } from '../dialogs/floor-plan-dialog';
 import { TEST_ORGANIZATIONS } from '../testing/test-data';
 import { testFloorPlanList } from '../testing/test-floor-plans';
@@ -145,7 +147,7 @@ describe('FloorPlansSection', () => {
     );
   });
 
-  it('renames a floor plan', async () => {
+  it('edits a floor plan', async () => {
     openDialog.mockReturnValue({ closed: of({ name: 'HQ 2', building: 'B' }) });
     await render(OWNED);
 
@@ -153,7 +155,7 @@ describe('FloorPlansSection', () => {
       .querySelector<HTMLButtonElement>('[aria-label="Actions for HQ office"]')!
       .click();
     await fixture.whenStable();
-    button('Rename')!.click();
+    button('Edit')!.click();
     await vi.waitFor(() => expect(toast.success).toHaveBeenCalled());
 
     expect(floorPlans.update).toHaveBeenCalledWith(
@@ -161,6 +163,59 @@ describe('FloorPlansSection', () => {
       'b6f0d6f2-1c7e-4f4f-9d43-2f6a7c1e5a10',
       expect.objectContaining({ data: { name: 'HQ 2', building: 'B' } })
     );
+  });
+
+  it('opens the closures of a floor plan', async () => {
+    await render(OWNED);
+
+    element
+      .querySelector<HTMLButtonElement>('[aria-label="Actions for HQ office"]')!
+      .click();
+    await fixture.whenStable();
+    button('Closures')!.click();
+
+    expect(openDialog).toHaveBeenCalledWith(
+      FloorPlanClosuresDialog,
+      expect.objectContaining({
+        data: {
+          organizationId: OWNED.id,
+          floorPlan: expect.objectContaining({ name: 'HQ office' }),
+        },
+      })
+    );
+  });
+
+  it('tags the booking rules of the floor plans', async () => {
+    const [hq, annex] = testFloorPlanList(OWNED.id);
+    floorPlans.list.mockReturnValue(
+      of({
+        data: [
+          {
+            ...hq,
+            capacityPercent: 50,
+            bookableWeekdays: ['MONDAY', 'TUESDAY', 'FRIDAY'],
+            closures: [
+              {
+                id: 'c-1',
+                floorPlanId: hq.id,
+                from: today(),
+                until: today(),
+                reason: 'Office move',
+              },
+            ],
+          },
+          annex,
+        ],
+        meta: { count: 2, filterCount: 2, totalCount: 2 },
+      })
+    );
+    await render(OWNED);
+
+    expect(rows()[0].textContent).toContain('Closed today');
+    expect(rows()[0].textContent).toContain('Max. 50 %');
+    expect(rows()[0].textContent).toContain('Mon, Tue, Fri');
+    expect(rows()[1].textContent).not.toContain('Closed today');
+    expect(rows()[1].textContent).not.toContain('Max.');
   });
 
   it('deletes a floor plan once confirmed', async () => {
