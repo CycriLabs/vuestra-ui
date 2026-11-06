@@ -1,4 +1,5 @@
 import {
+  DAYS_OF_WEEK,
   DeskDto,
   FloorPlanDto,
   readDeskMarker,
@@ -128,6 +129,9 @@ function plan(
     floors: layout.floors.map(f => ({ id: f.id, name: f.name })),
     deskCount: desks.length,
     version,
+    bookableWeekdays: [...DAYS_OF_WEEK],
+    capacityPercent: 100,
+    closures: [],
     layout,
     desks,
     created: '2026-10-17T09:12:00',

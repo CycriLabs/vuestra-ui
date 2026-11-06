@@ -1,4 +1,5 @@
 import { CollectionRequestDto } from '@vuestra/backend/api';
+import { DayOfWeek, FloorPlanClosureDto } from './floor-plan';
 
 /** Part of the day a desk is booked for; a full day overlaps the morning and the afternoon. */
 export type DeskBookingSlot = 'FULL_DAY' | 'MORNING' | 'AFTERNOON';
@@ -31,6 +32,8 @@ export interface DeskBookingDto {
   date: string;
   slot: DeskBookingSlot;
   person: BookingPersonDto;
+  /** Who made the booking: the person themselves, or an admin booking on their behalf. */
+  createdBy?: BookingPersonDto | null;
   creator?: string;
   created?: string;
   updated?: string;
@@ -53,11 +56,31 @@ export interface MyDeskBookingsRequestParamDto extends CollectionRequestDto {
   search?: string;
 }
 
-/** Books a desk for the current person. */
+/**
+ * Filter and paging of the bookings of an organization, for its admins and owners. The search
+ * also matches the name of the booking person.
+ */
+export interface OrganizationDeskBookingsRequestParamDto extends Omit<
+  MyDeskBookingsRequestParamDto,
+  'organization'
+> {
+  /** Floor plan IDs. */
+  floorPlan?: string[];
+  /** Desk IDs. */
+  desk?: string[];
+  /** Person IDs. */
+  person?: string[];
+}
+
+/**
+ * Books a desk for the current person, or, for admins and owners, for the employee `personId`.
+ * Bookings for others are not limited by the booking window and the upcoming-booking limit.
+ */
 export interface CreateDeskBookingDto {
   deskId: string;
   date: string;
   slot: DeskBookingSlot;
+  personId?: string;
 }
 
 export interface DeskAvailabilityBookingDto {
@@ -76,11 +99,35 @@ export interface DeskAvailabilityDto {
   bookings: DeskAvailabilityBookingDto[];
 }
 
-/** The desks of a floor plan with their bookings on a date. */
+/** Desks of a floor plan that can be booked at the same time in a slot. */
+export interface SlotCapacityDto {
+  slot: DeskBookingSlot;
+  /** Bookable desks per half day: the capped share of the active desks. */
+  capacity: number;
+  /** Desks taken; a full day counts its more booked half. */
+  booked: number;
+  free: number;
+}
+
+/**
+ * The desks of a floor plan with their bookings on a date, and the booking policies of the floor
+ * plan and its organization.
+ */
 export interface FloorPlanAvailabilityDto {
   date: string;
   /** How many days ahead of today desks can be booked. */
   bookingWindowDays: number;
+  /** Weekdays on which desks of the floor plan can be booked. */
+  bookableWeekdays: DayOfWeek[];
+  /** Closures of the floor plan ending today or later. */
+  closures: FloorPlanClosureDto[];
+  capacity: SlotCapacityDto[];
+  /** How many upcoming bookings a person may have in the organization; 0 is unlimited. */
+  maxUpcomingBookings: number;
+  /** Upcoming bookings of the current person in the organization. */
+  upcomingBookings: number;
+  /** Days before the booking date until which a booking can be cancelled; 0 is off. */
+  cancellationCutoffDays: number;
   desks: DeskAvailabilityDto[];
 }
 
@@ -91,4 +138,9 @@ export type DeskBookingErrorCode =
   | 'PERSON_ALREADY_BOOKED'
   | 'DESK_INACTIVE'
   | 'DATE_IN_PAST'
-  | 'OUTSIDE_BOOKING_WINDOW';
+  | 'OUTSIDE_BOOKING_WINDOW'
+  | 'WEEKDAY_NOT_BOOKABLE'
+  | 'FLOOR_PLAN_CLOSED'
+  | 'CAPACITY_REACHED'
+  | 'MAX_UPCOMING_BOOKINGS_REACHED'
+  | 'CANCELLATION_CUTOFF_PASSED';

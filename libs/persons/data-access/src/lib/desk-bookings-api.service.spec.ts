@@ -108,4 +108,83 @@ describe('DeskBookingsApiService', () => {
 
     await result;
   });
+
+  it('should book a desk on behalf of an employee', async () => {
+    const payload = {
+      data: {
+        deskId: 'desk-1',
+        date: '2026-10-20',
+        slot: 'FULL_DAY' as const,
+        personId: 'person-2',
+      },
+      metadata: {},
+    };
+    const result = firstValueFrom(service.book('org-1', payload));
+
+    const request = httpController.expectOne({
+      method: 'POST',
+      url: `${API}/command/organizations/org-1/desk-bookings`,
+    });
+    expect(request.request.body).toEqual(payload);
+    request.flush({ data: { id: 'booking-2' } });
+
+    expect(await result).toEqual({ id: 'booking-2' });
+  });
+
+  it('should list the bookings of an organization by filter', async () => {
+    const result = firstValueFrom(
+      service.organizationBookings('org-1', {
+        status: 'UPCOMING',
+        floorPlan: ['plan-1'],
+        desk: ['desk-1', 'desk-2'],
+        person: ['person-2'],
+        search: 'Bob',
+        $top: 25,
+        $skip: 25,
+      })
+    );
+
+    httpController
+      .expectOne(
+        request =>
+          request.method === 'GET' &&
+          request.url === `${API}/query/organizations/org-1/desk-bookings` &&
+          request.params.get('status') === 'UPCOMING' &&
+          request.params.get('floorPlan') === 'plan-1' &&
+          request.params.getAll('desk')?.join() === 'desk-1,desk-2' &&
+          request.params.get('person') === 'person-2' &&
+          request.params.get('search') === 'Bob' &&
+          request.params.get('$top') === '25' &&
+          request.params.get('$skip') === '25'
+      )
+      .flush({ data: [] });
+
+    expect(await result).toEqual({ data: [] });
+  });
+
+  it('should export the bookings of an organization without paging', async () => {
+    const result = firstValueFrom(
+      service.export('org-1', {
+        from: '2026-11-01',
+        floorPlan: ['plan-1'],
+        $top: 25,
+        $skip: 50,
+      })
+    );
+
+    const request = httpController.expectOne(
+      request =>
+        request.method === 'GET' &&
+        request.url ===
+          `${API}/query/organizations/org-1/desk-bookings/export` &&
+        request.params.get('from') === '2026-11-01' &&
+        request.params.get('floorPlan') === 'plan-1' &&
+        !request.params.has('$top') &&
+        !request.params.has('$skip')
+    );
+    expect(request.request.responseType).toBe('blob');
+    request.flush(new Blob(['csv']));
+
+    expect(await result).toBeInstanceOf(Blob);
+  });
 });

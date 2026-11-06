@@ -1,4 +1,8 @@
 export {
+  DESK_BOOKING_SETTINGS_KEYS,
+  DeskBookingSettingsApiService,
+} from './lib/desk-booking-settings-api.service';
+export {
   DESK_BOOKINGS_KEYS,
   DeskBookingsApiService,
 } from './lib/desk-bookings-api.service';

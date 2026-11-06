@@ -6,7 +6,9 @@ import {
 } from '@vuestra/backend/api';
 import { RequestBuilder } from '@vuestra/core/http';
 import {
+  CreateFloorPlanClosureDto,
   CreateFloorPlanDto,
+  FloorPlanClosureDto,
   FloorPlanDto,
   FloorPlanImageDto,
   FloorPlansApi,
@@ -23,6 +25,11 @@ export const FLOOR_PLANS_KEYS = {
     [...FLOOR_PLANS_KEYS.organization(organizationId), 'list'] as const,
   floorPlan: (organizationId: string, floorPlanId: string) =>
     [...FLOOR_PLANS_KEYS.organization(organizationId), floorPlanId] as const,
+  closures: (organizationId: string, floorPlanId: string) =>
+    [
+      ...FLOOR_PLANS_KEYS.floorPlan(organizationId, floorPlanId),
+      'closures',
+    ] as const,
   image: (organizationId: string, floorPlanId: string, imageId: string) =>
     [
       ...FLOOR_PLANS_KEYS.floorPlan(organizationId, floorPlanId),
@@ -133,6 +140,40 @@ export class FloorPlansApiService {
     return this.rb.get<Blob>(FloorPlansApi.QUERY_IMAGE, {
       path: { id: organizationId, floorPlanId, imageId },
       responseType: 'blob',
+    });
+  }
+
+  /** Closures of the floor plan ending today or later, by start. */
+  closures(
+    organizationId: string,
+    floorPlanId: string
+  ): Observable<FloorPlanClosureDto[]> {
+    return this.rb.get<FloorPlanClosureDto[]>(FloorPlansApi.QUERY_CLOSURES, {
+      path: { id: organizationId, floorPlanId },
+    });
+  }
+
+  /** Closes the floor plan for a period; `until` before `from` answers 400. */
+  addClosure(
+    organizationId: string,
+    floorPlanId: string,
+    payload: ProcessRequestDto<CreateFloorPlanClosureDto>
+  ): Observable<FloorPlanClosureDto> {
+    return this.rb
+      .post<
+        ProcessResponseDto<FloorPlanClosureDto>,
+        ProcessRequestDto<CreateFloorPlanClosureDto>
+      >(FloorPlansApi.COMMAND_CLOSURES, { value: payload }, { path: { id: organizationId, floorPlanId } })
+      .pipe(map(response => response.data));
+  }
+
+  removeClosure(
+    organizationId: string,
+    floorPlanId: string,
+    closureId: string
+  ): Observable<void> {
+    return this.rb.delete<void>(FloorPlansApi.COMMAND_CLOSURE, {
+      path: { id: organizationId, floorPlanId, closureId },
     });
   }
 }
