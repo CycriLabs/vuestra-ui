@@ -50,6 +50,7 @@ import {
     <ng-container *transloco="let t; prefix: 'finances'">
       <ng-container *vxShellActions>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('actions.more')"
           [vxMenuTrigger]="generalMenu"
@@ -69,6 +70,7 @@ import {
         </button>
 
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('actions.refresh')"
           (click)="onRefresh()"

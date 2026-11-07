@@ -61,6 +61,7 @@ const RATE_FORMAT: Intl.NumberFormatOptions = {
           <vx-icon>add</vx-icon> {{ t('add-rate') }}
         </button>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('refresh')"
           [disabled]="store.rates.isFetching()"

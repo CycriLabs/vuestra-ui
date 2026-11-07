@@ -56,6 +56,7 @@ const DIMENSIONS: Dimension[] = ['categories', 'merchants', 'accounts', 'tags'];
     <ng-container *transloco="let t; prefix: 'finances.sec-reports'">
       <ng-container *vxShellActions>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('refresh')"
           (click)="store.reload()"

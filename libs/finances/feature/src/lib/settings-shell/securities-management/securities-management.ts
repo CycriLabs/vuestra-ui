@@ -56,7 +56,12 @@ import { WatchlistStore } from '../../watchlist.store';
         <button vx-button (click)="onCreate()">
           <vx-icon>add</vx-icon> {{ t('add-security') }}
         </button>
-        <button vx-button [attr.aria-label]="t('refresh')" (click)="reload()">
+        <button
+          variant="outline"
+          vx-button
+          [attr.aria-label]="t('refresh')"
+          (click)="reload()"
+        >
           <vx-icon>refresh</vx-icon>
         </button>
       </ng-container>

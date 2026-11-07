@@ -36,6 +36,7 @@ import { TagsStore } from './tags.store';
           <vx-icon>add</vx-icon> {{ t('sec-settings.add-tag') }}
         </button>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('actions.refresh')"
           (click)="onRefresh()"
