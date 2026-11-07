@@ -1,15 +1,37 @@
 .vx-nav-item {
   display: block;
 
+  /* group label: small uppercase text in the brand color */
+  .nav-group-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 18px 6px;
+    color: var(--primary-text);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    .vx-icon {
+      font-size: 14px;
+      width: 14px;
+      height: 14px;
+    }
+  }
+
   .nav-menu-item {
     box-sizing: border-box;
     display: block;
     overflow-wrap: break-word;
-    padding-left: 6px;
-    padding-top: 8px;
-    padding-bottom: 10px;
+    margin: 1px 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 20px;
     text-align: left;
-    width: 100%;
+    width: calc(100% - 16px);
     word-wrap: break-word;
     border: none;
     background-color: transparent;
@@ -78,21 +100,17 @@
   }
 
   .level-1 {
-    font-size: 14px;
     font-weight: 400;
-    padding-left: 14px;
     transition: background-color 0.2s;
   }
 
   .level-2 {
-    font-size: 14px;
     font-weight: 400;
-    padding-left: 24px;
+    padding-left: 22px;
     text-transform: none;
   }
 
   .level-3 {
-    font-size: 14px;
     padding-left: 34px;
   }
 

@@ -29,14 +29,13 @@ import { NavigationFacade } from '../navigation.facade';
         display: block;
       }
 
-      .vx-nav-menu > .vx-nav-item {
-        border-left: 4px solid transparent;
+      .vx-nav-menu {
+        padding-bottom: 12px;
+      }
 
-        &.expanded {
-          color: var(--primary-text);
-          background-color: var(--background);
-          border-left: 4px solid var(--primary);
-        }
+      /* an expanded group only colors its title; no band on the frame */
+      .vx-nav-menu > .vx-nav-item.expanded > div > .heading {
+        color: var(--primary-text);
       }
     `,
   ],

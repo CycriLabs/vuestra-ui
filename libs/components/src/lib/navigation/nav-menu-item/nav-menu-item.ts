@@ -19,14 +19,11 @@ let nextId = 0;
   template: `
     <ng-container *transloco="let t">
       @if (node().type === 'divider') {
-        <div class="nav-menu-item text-primary flex! items-center gap-2 pr-2">
+        <div class="nav-group-label">
           @if (node().icon) {
-            <vx-icon>{{ node().icon }}</vx-icon>
+            <vx-icon aria-hidden="true" size="xs">{{ node().icon }}</vx-icon>
           }
-          <span class="text-xs font-semibold uppercase">
-            {{ t(node().title!) }}
-          </span>
-          <div class="divider h-px grow"></div>
+          <span>{{ t(node().title!) }}</span>
         </div>
       } @else {
         @if (!node().children) {
