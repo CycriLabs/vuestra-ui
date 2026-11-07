@@ -211,6 +211,10 @@
     "morning": "Vormittag",
     "afternoon": "Nachmittag"
   },
+  "deskBookingFrequency": {
+    "daily": "Täglich",
+    "weekly": "Wöchentlich"
+  },
   "issueRelationships": {
     "blocks": "blockiert",
     "blockedBy": "wird blockiert von"

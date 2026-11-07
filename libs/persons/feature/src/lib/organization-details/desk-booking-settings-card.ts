@@ -53,7 +53,10 @@ const I18N = 'persons.deskBookingSettings';
 export const MAX_DAYS = 365;
 export const MAX_UPCOMING_BOOKINGS = 999;
 
-type SettingsField = keyof UpdateDeskBookingSettingsDto;
+type SettingsField =
+  | 'windowDays'
+  | 'maxUpcomingBookings'
+  | 'cancellationCutoffDays';
 const FIELDS: readonly SettingsField[] = [
   'windowDays',
   'maxUpcomingBookings',

@@ -227,4 +227,116 @@ describe('DeskBookingsApiService', () => {
 
     expect(await result).toBeInstanceOf(Blob);
   });
+
+  it('should move a booking', async () => {
+    const payload = {
+      data: {
+        deskId: 'desk-2',
+        date: '2026-11-20',
+        slot: 'AFTERNOON' as const,
+      },
+      metadata: {},
+    };
+    const change = { before: { id: 'b-1' }, after: { id: 'b-1' } };
+    const result = firstValueFrom(service.update('b-1', payload));
+
+    const request = httpController.expectOne({
+      method: 'PUT',
+      url: `${API}/command/desk-bookings/b-1`,
+    });
+    expect(request.request.body).toEqual(payload);
+    request.flush({ data: change });
+
+    expect(await result).toEqual(change);
+  });
+
+  it('should preview a series with repeated weekdays', async () => {
+    const occurrences = [{ date: '2026-11-16', violations: [] }];
+    const result = firstValueFrom(
+      service.previewSeries('org-1', {
+        deskId: 'desk-1',
+        slot: 'FULL_DAY',
+        startDate: '2026-11-16',
+        endDate: '2026-12-31',
+        frequency: 'WEEKLY',
+        interval: 2,
+        weekdays: ['MONDAY', 'FRIDAY'],
+      })
+    );
+
+    const request = httpController.expectOne(
+      req =>
+        req.method === 'GET' &&
+        req.url ===
+          `${API}/query/organizations/org-1/desk-booking-series/preview`
+    );
+    expect(request.request.params.get('frequency')).toBe('WEEKLY');
+    expect(request.request.params.get('interval')).toBe('2');
+    expect(request.request.params.getAll('weekdays')).toEqual([
+      'MONDAY',
+      'FRIDAY',
+    ]);
+    request.flush(occurrences);
+
+    expect(await result).toEqual(occurrences);
+  });
+
+  it('should create, read and cancel a series', async () => {
+    const payload = {
+      data: {
+        deskId: 'desk-1',
+        slot: 'MORNING' as const,
+        startDate: '2026-11-16',
+        endDate: '2026-11-30',
+        frequency: 'DAILY' as const,
+        interval: 1,
+      },
+      metadata: {},
+    };
+    const created = firstValueFrom(service.createSeries('org-1', payload));
+    httpController
+      .expectOne({
+        method: 'POST',
+        url: `${API}/command/organizations/org-1/desk-booking-series`,
+      })
+      .flush({ data: { id: 's-1' } });
+    expect(await created).toEqual({ id: 's-1' });
+
+    const read = firstValueFrom(service.readSeries('s-1'));
+    httpController
+      .expectOne({ method: 'GET', url: `${API}/query/desk-booking-series/s-1` })
+      .flush({ id: 's-1' });
+    expect(await read).toEqual({ id: 's-1' });
+
+    const cancelled = firstValueFrom(service.cancelSeries('s-1'), {
+      defaultValue: undefined,
+    });
+    httpController
+      .expectOne({
+        method: 'DELETE',
+        url: `${API}/command/desk-booking-series/s-1`,
+      })
+      .flush(null);
+    await cancelled;
+  });
+
+  it('should download a booking and a series as calendar', async () => {
+    const booking = firstValueFrom(service.bookingCalendar('b-1'));
+    const bookingRequest = httpController.expectOne({
+      method: 'GET',
+      url: `${API}/query/desk-bookings/b-1/calendar`,
+    });
+    expect(bookingRequest.request.responseType).toBe('blob');
+    bookingRequest.flush(new Blob(['BEGIN:VCALENDAR']));
+    expect(await booking).toBeInstanceOf(Blob);
+
+    const series = firstValueFrom(service.seriesCalendar('s-1'));
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `${API}/query/desk-booking-series/s-1/calendar`,
+      })
+      .flush(new Blob(['BEGIN:VCALENDAR']));
+    expect(await series).toBeInstanceOf(Blob);
+  });
 });

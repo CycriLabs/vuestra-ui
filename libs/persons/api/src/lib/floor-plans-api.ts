@@ -19,6 +19,17 @@ export class FloorPlansApi {
     '{api}/business/query/organizations/{id}/free-desks';
   static readonly QUERY_DESK_PROPERTIES =
     '{api}/business/query/organizations/{id}/properties/desk';
+  static readonly QUERY_DESK_BOOKING_CALENDAR =
+    '{api}/business/query/desk-bookings/{bookingId}/calendar';
+  static readonly QUERY_DESK_BOOKING_SERIES =
+    '{api}/business/query/desk-booking-series/{seriesId}';
+  static readonly QUERY_DESK_BOOKING_SERIES_CALENDAR =
+    '{api}/business/query/desk-booking-series/{seriesId}/calendar';
+  static readonly QUERY_DESK_BOOKING_SERIES_PREVIEW =
+    '{api}/business/query/organizations/{id}/desk-booking-series/preview';
+  static readonly QUERY_CALENDAR_FEED = '{api}/business/query/calendar-feed';
+  static readonly PUBLIC_CALENDAR_FEED =
+    '{api}/public/calendar/feeds/{token}.ics';
   static readonly QUERY_DESK_BOOKING_SETTINGS =
     '{api}/business/query/organizations/{id}/desk-booking-settings';
 
@@ -42,4 +53,10 @@ export class FloorPlansApi {
     '{api}/business/command/organizations/{id}/desk-bookings';
   static readonly COMMAND_DESK_BOOKING =
     '{api}/business/command/desk-bookings/{bookingId}';
+  static readonly COMMAND_DESK_BOOKING_SERIES_CREATE =
+    '{api}/business/command/organizations/{id}/desk-booking-series';
+  static readonly COMMAND_DESK_BOOKING_SERIES =
+    '{api}/business/command/desk-booking-series/{seriesId}';
+  static readonly COMMAND_CALENDAR_FEED =
+    '{api}/business/command/calendar-feed';
 }
