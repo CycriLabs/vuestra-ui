@@ -228,6 +228,65 @@
     "parse": "Please enter a valid value.",
     "invalid": "Please enter a valid value."
   },
+  "properties": {
+    "types": {
+      "TEXT": "Text",
+      "TEXTAREA": "Long text",
+      "NUMBER": "Number",
+      "RANGE": "Slider",
+      "DATE": "Date",
+      "CHECKBOX": "Yes/no",
+      "COLOR": "Color",
+      "SELECT": "Selection",
+      "MULTI_SELECT": "Multiple selection",
+      "URL": "Link"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "empty": "—",
+    "definitionForm": {
+      "name": "Name",
+      "namePlaceholder": "e.g. Monitor",
+      "type": "Type",
+      "typeHint": "The type cannot be changed once the property is saved.",
+      "description": "Description",
+      "required": "Required",
+      "min": "Minimum",
+      "max": "Maximum",
+      "step": "Step",
+      "unit": "Unit",
+      "unitPlaceholder": "e.g. inch",
+      "maxLength": "Maximum length",
+      "rows": "Rows",
+      "placeholder": "Placeholder",
+      "options": "Options",
+      "optionLabel": "Option",
+      "addOption": "Add option",
+      "removeOption": "Remove option",
+      "moveOption": "Move option",
+      "noOptions": "Add at least one option.",
+      "duplicateOption": "This option exists already.",
+      "defaultValue": "Default value",
+      "defaultHint": "Used for new entries.",
+      "defaultOptionHint": "Used for new entries. New options can be the default once they are saved."
+    },
+    "definitionsList": {
+      "required": "Required",
+      "move": "Move \"{{ name }}\"",
+      "edit": "Edit \"{{ name }}\"",
+      "remove": "Remove \"{{ name }}\""
+    },
+    "filter": {
+      "only": "Only with {{ name }}",
+      "from": "{{ name }} from",
+      "to": "{{ name }} to",
+      "fromPlaceholder": "From",
+      "toPlaceholder": "To",
+      "contains": "Contains …",
+      "any": "Any",
+      "reset": "Reset filters"
+    }
+  },
   "notes": "Notes",
   "notes-home": "My notes",
   "tagInput": {

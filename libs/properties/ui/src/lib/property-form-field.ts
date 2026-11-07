@@ -1,130 +1,165 @@
 import { Component, computed, input } from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
 import { Checkbox } from '@vuestra/components/checkbox';
+import { DatePicker } from '@vuestra/components/date-picker';
+import { FormFieldImports } from '@vuestra/components/form-field';
 import { Input } from '@vuestra/components/input';
-import { InteractiveDatepicker } from '@vuestra/components/interactive-datepicker';
 import { Select } from '@vuestra/components/select';
 import { Textarea } from '@vuestra/components/textarea';
 import {
-  MultiSelectPropertyDefinition,
-  NumberPropertyDefinition,
   PropertyDefinition,
   PropertyValueType,
-  RangePropertyDefinition,
   SelectOption,
-  SelectPropertyDefinition,
 } from '@vuestra/properties/api';
+import { format, isValid, parseISO } from 'date-fns';
+
+/** Settings of numeric and text definitions, which the union narrows away. */
+interface PropertySettings {
+  min?: number;
+  max?: number;
+  step?: number;
+  unit?: string;
+  rows?: number;
+  options?: SelectOption[];
+}
 
 /**
  * Renders a single dynamic property as a signal-forms control.
  *
  * The `field` input is the {@link FieldTree} for the property's value (a child
- * of the host form). Native inputs, the checkbox and the select bind to it
- * directly through the `[formField]` directive; the datepicker — which does not
- * implement the signal-forms control contract — is bridged via the field's
- * value signal.
+ * of the host form). Controls inside a `vx-form-field` show the generic
+ * translated message of the first validation error; the date picker is
+ * bridged via the field's value, which holds an ISO date (`yyyy-MM-dd`).
  */
 @Component({
   selector: 'property-form-field',
   imports: [
     Checkbox,
+    DatePicker,
     FormField,
+    FormFieldImports,
     Input,
-    InteractiveDatepicker,
     Select,
     Textarea,
   ],
   template: `
-    <span class="text-sm leading-none font-medium">
-      {{ definition().name }}
-
-      @if (definition().required) {
-        <span class="text-destructive">*</span>
+    @let def = definition();
+    @switch (def.type) {
+      @case ('CHECKBOX') {
+        <div class="flex items-center gap-2">
+          <vx-checkbox [formField]="boolField()" [id]="controlId()" />
+          <label class="text-sm font-medium" [attr.for]="controlId()">
+            {{ def.name }}
+          </label>
+        </div>
+        @if (def.description) {
+          <span class="text-muted-foreground text-xs">
+            {{ def.description }}
+          </span>
+        }
       }
-    </span>
-
-    @switch (definition().type) {
-      @case ('text') {
-        <input
-          type="text"
-          vxInput
-          [formField]="stringField()"
-          [placeholder]="definition().placeholder ?? ''"
-        />
-      }
-      @case ('textarea') {
-        <textarea
-          vxTextarea
-          [formField]="stringField()"
-          [placeholder]="definition().placeholder ?? ''"
-        ></textarea>
-      }
-      @case ('number') {
-        <input
-          type="number"
-          vxInput
-          [attr.step]="numericDef().step"
-          [formField]="numberField()"
-          [placeholder]="definition().placeholder ?? ''"
-        />
-      }
-      @case ('range') {
+      @case ('RANGE') {
+        <label class="text-sm font-medium" [attr.for]="controlId()">
+          {{ def.name }}
+        </label>
         <div class="flex items-center gap-3">
           <input
             class="w-full"
             type="range"
-            [attr.step]="numericDef().step"
+            [attr.step]="settings().step"
             [formField]="numberField()"
+            [id]="controlId()"
           />
           <span
-            class="text-muted-foreground w-10 text-right text-sm tabular-nums"
+            class="text-muted-foreground min-w-10 text-right text-sm tabular-nums"
           >
-            {{ state().value() }}
+            {{ state().value() }} {{ settings().unit ?? '' }}
           </span>
         </div>
       }
-      @case ('color') {
+      @case ('COLOR') {
+        <label class="text-sm font-medium" [attr.for]="controlId()">
+          {{ def.name }}
+        </label>
         <input
           class="border-input h-9 w-16 cursor-pointer rounded-md border bg-transparent p-1"
           type="color"
           [formField]="stringField()"
+          [id]="controlId()"
         />
       }
-      @case ('date') {
-        <vx-interactive-datepicker
-          [placeholder]="definition().placeholder ?? 'Select date'"
-          [value]="dateValue()"
-          (valueChange)="onDateChange($event)"
-        />
+      @default {
+        <vx-form-field>
+          <label vxLabel [attr.for]="controlId()">{{ def.name }}</label>
+          @switch (def.type) {
+            @case ('TEXTAREA') {
+              <textarea
+                vxTextarea
+                [formField]="stringField()"
+                [id]="controlId()"
+                [placeholder]="def.placeholder ?? ''"
+                [rows]="settings().rows ?? 3"
+              ></textarea>
+            }
+            @case ('NUMBER') {
+              <div class="flex items-center gap-2">
+                <input
+                  type="number"
+                  vxInput
+                  [attr.step]="settings().step"
+                  [formField]="numberField()"
+                  [id]="controlId()"
+                  [placeholder]="def.placeholder ?? ''"
+                />
+                @if (settings().unit; as unit) {
+                  <span class="text-muted-foreground text-sm">{{ unit }}</span>
+                }
+              </div>
+            }
+            @case ('DATE') {
+              <vx-date-picker
+                [id]="controlId()"
+                [placeholder]="def.placeholder"
+                [value]="dateValue()"
+                (valueChange)="onDateChange($event)"
+              />
+            }
+            @case ('SELECT') {
+              <vx-select
+                bindLabel="label"
+                bindValue="value"
+                [formField]="selectField()"
+                [id]="controlId()"
+                [items]="options()"
+                [placeholder]="def.placeholder ?? ''"
+              />
+            }
+            @case ('MULTI_SELECT') {
+              <vx-select
+                bindLabel="label"
+                bindValue="value"
+                [formField]="multiSelectField()"
+                [id]="controlId()"
+                [items]="options()"
+                [multiple]="true"
+                [placeholder]="def.placeholder ?? ''"
+              />
+            }
+            @default {
+              <input
+                vxInput
+                [formField]="stringField()"
+                [id]="controlId()"
+                [placeholder]="def.placeholder ?? ''"
+                [type]="def.type === 'URL' ? 'url' : 'text'"
+              />
+            }
+          }
+          @if (def.description) {
+            <vx-hint>{{ def.description }}</vx-hint>
+          }
+        </vx-form-field>
       }
-      @case ('checkbox') {
-        <vx-checkbox [formField]="boolField()" />
-      }
-      @case ('select') {
-        <vx-select
-          bindLabel="label"
-          bindValue="value"
-          [formField]="selectField()"
-          [items]="selectOptions()"
-          [placeholder]="definition().placeholder ?? ''"
-        />
-      }
-      @case ('multi-select') {
-        <vx-select
-          bindLabel="label"
-          bindValue="value"
-          [formField]="multiSelectField()"
-          [items]="selectOptions()"
-          [multiple]="true"
-          [placeholder]="definition().placeholder ?? ''"
-        />
-      }
-    }
-
-    @if (state().touched() && state().errors().length > 0) {
-      <span class="text-destructive text-xs">
-        {{ state().errors()[0].message }}
-      </span>
     }
   `,
   host: { class: 'flex flex-col gap-1.5' },
@@ -132,8 +167,17 @@ import {
 export class PropertyFormField {
   readonly definition = input.required<PropertyDefinition>();
   readonly field = input.required<FieldTree<PropertyValueType>>();
+  /** Prefix of the control's ID, to keep IDs unique across forms. */
+  readonly idPrefix = input('property');
 
+  protected readonly controlId = computed(
+    () => `${this.idPrefix()}-${this.definition().key}`
+  );
   protected readonly state = computed(() => this.field()());
+  protected readonly settings = computed(
+    () => this.definition() as PropertySettings
+  );
+  protected readonly options = computed(() => this.settings().options ?? []);
 
   // The model holds a value union; each control needs a concretely-typed field
   // tree, so we narrow the shared field accordingly per property type.
@@ -142,11 +186,6 @@ export class PropertyFormField {
   );
   protected readonly numberField = computed(
     () => this.field() as unknown as FieldTree<number | null>
-  );
-  // `number` and `range` share the numeric min/max/step attributes.
-  protected readonly numericDef = computed(
-    () =>
-      this.definition() as NumberPropertyDefinition | RangePropertyDefinition
   );
   protected readonly boolField = computed(
     () => this.field() as unknown as FieldTree<boolean>
@@ -160,20 +199,12 @@ export class PropertyFormField {
 
   protected readonly dateValue = computed(() => {
     const value = this.state().value();
-    const date = typeof value === 'string' ? new Date(value) : null;
-    return date && !Number.isNaN(date.getTime()) ? date : null;
+    const date = typeof value === 'string' ? parseISO(value) : null;
+    return date && isValid(date) ? date : null;
   });
 
-  protected readonly selectOptions = computed(
-    () =>
-      (
-        this.definition() as
-          | SelectPropertyDefinition
-          | MultiSelectPropertyDefinition
-      ).options ?? ([] as SelectOption[])
-  );
-
   protected onDateChange(date: Date | null): void {
-    this.state().value.set(date ? date.toISOString().slice(0, 10) : null);
+    this.state().value.set(date ? format(date, 'yyyy-MM-dd') : null);
+    this.state().markAsTouched();
   }
 }

@@ -2,20 +2,32 @@ import {
   max,
   maxLength,
   min,
+  pattern,
   required,
   SchemaFn,
   SchemaPath,
+  validate,
 } from '@angular/forms/signals';
 import {
+  isEmptyPropertyValue,
   PropertyDefinition,
   PropertyValue,
   PropertyValues,
   PropertyValueType,
 } from '@vuestra/properties/api';
-import { isNumericProperty, isTextProperty } from './properties-shared';
+import {
+  isCheckboxProperty,
+  isMultiSelectProperty,
+  isNumericProperty,
+  isTextProperty,
+  isUrlProperty,
+} from './properties-shared';
 
 /** A path to a single property field, irrespective of its concrete value type. */
 type PropertyPath = SchemaPath<PropertyValueType>;
+
+/** Web addresses with protocol, as accepted by the backend. */
+export const PROPERTY_URL_PATTERN = /^https?:\/\/\S+$/i;
 
 /**
  * Builds an Angular signal-forms schema from a list of property definitions.
@@ -30,34 +42,45 @@ type PropertyPath = SchemaPath<PropertyValueType>;
  * });
  * ```
  *
- * Validators are derived from each definition: `required`, numeric `min`/`max`
- * and text `maxLength` are wired automatically.
+ * Validators are derived from each definition: `required` (unless
+ * `ignoreRequired`), numeric `min`/`max`, text `maxLength` and the URL format
+ * are wired automatically. The errors carry no message; `vx-form-field` shows
+ * the generic translated message of their kind.
  */
 export function propertiesSchema(
-  definitions: PropertyDefinition[]
+  definitions: PropertyDefinition[],
+  options: { ignoreRequired?: boolean } = {}
 ): SchemaFn<PropertyValues> {
   return path => {
     for (const def of definitions) {
       const field = path[def.key] as PropertyPath;
 
-      if (def.required) {
-        required(field, { message: `${def.name} is required` });
+      if (def.required && !options.ignoreRequired) {
+        if (isMultiSelectProperty(def)) {
+          validate(field, ({ value }) =>
+            isEmptyPropertyValue(value()) ? { kind: 'required' } : undefined
+          );
+        } else if (!isCheckboxProperty(def)) {
+          required(field);
+        }
       }
 
       if (isNumericProperty(def)) {
         const numberField = field as SchemaPath<number | null>;
         if (def.min !== undefined) {
-          min(numberField, def.min, { message: `Minimum value is ${def.min}` });
+          min(numberField, def.min);
         }
         if (def.max !== undefined) {
-          max(numberField, def.max, { message: `Maximum value is ${def.max}` });
+          max(numberField, def.max);
         }
       }
 
       if (isTextProperty(def) && def.maxLength !== undefined) {
-        maxLength(field as SchemaPath<string>, def.maxLength, {
-          message: `Maximum length is ${def.maxLength} characters`,
-        });
+        maxLength(field as SchemaPath<string>, def.maxLength);
+      }
+
+      if (isUrlProperty(def)) {
+        pattern(field as SchemaPath<string>, PROPERTY_URL_PATTERN);
       }
     }
   };
@@ -75,11 +98,11 @@ export function defaultPropertyValue(
   }
 
   switch (def.type) {
-    case 'checkbox':
+    case 'CHECKBOX':
       return false;
-    case 'multi-select':
+    case 'MULTI_SELECT':
       return [];
-    case 'range':
+    case 'RANGE':
       // A range input always resolves to a concrete value; fall back to its
       // lower bound so the thumb has a defined starting position.
       return def.min ?? 0;

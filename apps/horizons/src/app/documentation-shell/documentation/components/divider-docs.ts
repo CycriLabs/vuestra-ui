@@ -10,12 +10,12 @@ import { PropertyForm } from '@vuestra/properties/ui';
 import { DemoComponents } from '../../../../components/demo-components';
 
 const DIVIDER_PROPERTIES: PropertyDefinition[] = [
-  { key: 'inset', name: 'Inset', type: 'checkbox', defaultValue: false },
-  { key: 'vertical', name: 'Vertical', type: 'checkbox', defaultValue: false },
+  { key: 'inset', name: 'Inset', type: 'CHECKBOX', defaultValue: false },
+  { key: 'vertical', name: 'Vertical', type: 'CHECKBOX', defaultValue: false },
   {
     key: 'thickness',
     name: 'Thickness',
-    type: 'number',
+    type: 'NUMBER',
     min: 1,
     max: 10,
     step: 0.5,
@@ -24,7 +24,7 @@ const DIVIDER_PROPERTIES: PropertyDefinition[] = [
   {
     key: 'opacity',
     name: 'Opacity',
-    type: 'range',
+    type: 'RANGE',
     min: 0,
     max: 1,
     step: 0.1,
@@ -33,7 +33,7 @@ const DIVIDER_PROPERTIES: PropertyDefinition[] = [
   {
     key: 'color',
     name: 'Color',
-    type: 'color',
+    type: 'COLOR',
     defaultValue: '#000000',
   },
 ];
