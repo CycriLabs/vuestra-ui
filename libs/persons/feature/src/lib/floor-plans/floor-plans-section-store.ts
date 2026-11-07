@@ -3,6 +3,7 @@ import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import { createPayload } from '@vuestra/backend/api';
 import { ToastService } from '@vuestra/components/toast';
+import { TranslocoService } from '@vuestra/core/i18n';
 import {
   ApiError,
   injectMutation,
@@ -13,10 +14,13 @@ import {
   CreateFloorPlanDto,
   FloorPlanDto,
   OrganizationDto,
+  UpdateFloorPlanDto,
 } from '@vuestra/persons/api';
 import {
   FLOOR_PLANS_KEYS,
   FloorPlansApiService,
+  TEAMS_KEYS,
+  TeamsApiService,
 } from '@vuestra/persons/data-access';
 import { truthy } from '@vuestra/utilities/rxjs';
 import { lastValueFrom, Observable } from 'rxjs';
@@ -43,6 +47,8 @@ export class FloorPlansSectionStore {
   private readonly toastService = inject(ToastService);
   private readonly queryClient = inject(QueryClient);
   private readonly floorPlansService = inject(FloorPlansApiService);
+  private readonly teamsService = inject(TeamsApiService);
+  private readonly transloco = inject(TranslocoService);
 
   readonly organization = signal<OrganizationDto | null>(null);
   private readonly organizationId = computed(
@@ -59,6 +65,18 @@ export class FloorPlansSectionStore {
   });
 
   readonly floorPlans = computed(() => this.floorPlansQuery.data()?.data ?? []);
+
+  /** The teams floor plans can be restricted to. */
+  readonly teamsQuery = injectQuery(() => {
+    const id = this.organizationId();
+    return {
+      queryKey: TEAMS_KEYS.list(id),
+      queryFn: () => lastValueFrom(this.teamsService.list(id)),
+      enabled: !!id,
+    };
+  });
+
+  readonly teams = computed(() => this.teamsQuery.data()?.data ?? []);
 
   /** Admins and owners see all bookings, of archived organizations too. */
   readonly isAdmin = computed(() => {
@@ -93,7 +111,7 @@ export class FloorPlansSectionStore {
       changes,
     }: {
       floorPlan: FloorPlanDto;
-      changes: CreateFloorPlanDto;
+      changes: UpdateFloorPlanDto;
     }) =>
       lastValueFrom(
         this.floorPlansService.update(
@@ -125,8 +143,17 @@ export class FloorPlansSectionStore {
     return this.openDialog({});
   }
 
-  openRenameDialog(floorPlan: FloorPlanDto): Observable<CreateFloorPlanDto> {
-    return this.openDialog({ floorPlan });
+  openRenameDialog(floorPlan: FloorPlanDto): Observable<UpdateFloorPlanDto> {
+    return this.openDialog({ floorPlan, teams: this.teams() });
+  }
+
+  /** The names of the teams the floor plan is restricted to, if any. */
+  teamNames(floorPlan: FloorPlanDto): string {
+    const teams = this.teams();
+    return (floorPlan.teamIds ?? [])
+      .map(id => teams.find(team => team.id === id)?.name)
+      .filter(Boolean)
+      .join(', ');
   }
 
   /** Lists, adds and removes the closures of the floor plan. */
@@ -153,10 +180,10 @@ export class FloorPlansSectionStore {
 
   private openDialog(
     data: FloorPlanDialogData
-  ): Observable<CreateFloorPlanDto> {
+  ): Observable<UpdateFloorPlanDto> {
     return this.dialogService
       .open<
-        CreateFloorPlanDto | null,
+        UpdateFloorPlanDto | null,
         FloorPlanDialogData
       >(FloorPlanDialog, { injector: this.injector, data })
       .closed.pipe(truthy());
@@ -177,7 +204,11 @@ export class FloorPlansSectionStore {
       onError: (error: ApiError) =>
         this.toastService.error({
           title: `${I18N}.errors.${failure}`,
-          message: error.message,
+          message: error.details.some(
+            detail => detail.code === 'FLOOR_PLAN_TEAM_INVALID'
+          )
+            ? this.transloco.translate(`${I18N}.errors.teamInvalid`)
+            : error.message,
         }),
     };
   }

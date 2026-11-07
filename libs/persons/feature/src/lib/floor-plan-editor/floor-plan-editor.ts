@@ -13,13 +13,14 @@ import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
 import { Tag } from '@vuestra/components/tag';
-import { ApiErrorDetail } from '@vuestra/core/http';
+import { ApiError, ApiErrorDetail } from '@vuestra/core/http';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import {
   DeskMarkerData,
   FloorPlanLayoutErrorCode,
   writeDeskMarker,
 } from '@vuestra/persons/api';
+import { propertyErrorMessages } from '@vuestra/properties/shared';
 import { Observable } from 'rxjs';
 import { DeskMarkerForm } from './desk-marker-form';
 import { FloorPlanEditorStore } from './floor-plan-editor-store';
@@ -35,6 +36,7 @@ const LAYOUT_ERRORS: FloorPlanLayoutErrorCode[] = [
   'DESK_DESCRIPTION_TOO_LONG',
   'DESK_MARKER_DUPLICATE',
   'DESK_HAS_UPCOMING_BOOKINGS',
+  'DESK_TEAM_INVALID',
 ];
 
 /** Markers added with the marker tool start as desks. */
@@ -187,8 +189,10 @@ const DESK_MARKER_DEFAULTS: FloorMarkerDefaults = { icon: 'chair', size: 28 };
           >
             <ng-template let-marker let-update="update" vpFloorMarkerProperties>
               <floor-plan-desk-form
+                [definitions]="store.definitions()"
                 [marker]="marker"
                 [otherNumbers]="store.otherNumbers(marker.id)"
+                [teams]="store.teams()"
                 (deskChange)="update(deskPatch(marker, $event), true)"
               />
             </ng-template>
@@ -221,14 +225,38 @@ export class FloorPlanEditor {
 
   /** A layout violation reported by the backend, by its code. */
   protected layoutError(error: ApiErrorDetail): string {
+    if (error.code?.startsWith('PROPERTY_')) return this.propertyError(error);
     const code = error.code as FloorPlanLayoutErrorCode | undefined;
     if (!code || !LAYOUT_ERRORS.includes(code)) return error.message;
-    const desk =
-      code === 'DESK_HAS_UPCOMING_BOOKINGS'
-        ? this.store.savedDeskNumber(String(error.value))
-        : error.value;
     return this.transloco.translate(`${I18N}.layoutErrors.${code}`, {
-      desk: desk ?? '–',
+      desk: this.deskOf(code, error) ?? '–',
+    });
+  }
+
+  private deskOf(code: string, error: ApiErrorDetail): unknown {
+    if (code === 'DESK_HAS_UPCOMING_BOOKINGS') {
+      return this.store.savedDeskNumber(String(error.value));
+    }
+    if (code === 'DESK_TEAM_INVALID') {
+      return this.store.deskNumberAt(error.source);
+    }
+    return error.value;
+  }
+
+  /** A rejected desk property value, with the desk and the property. */
+  private propertyError(error: ApiErrorDetail): string {
+    const [message] = propertyErrorMessages(
+      new ApiError(error.message, 400, [error]),
+      (key, params) => this.transloco.translate(key, params)
+    );
+    const key = /\.properties\.([^.[\]]+)$/.exec(String(error.source))?.[1];
+    const property = this.store
+      .definitions()
+      .find(definition => definition.key === key);
+    return this.transloco.translate(`${I18N}.layoutErrors.PROPERTY`, {
+      desk: this.store.deskNumberAt(error.source) ?? '–',
+      property: property?.name ?? key ?? '–',
+      message,
     });
   }
 

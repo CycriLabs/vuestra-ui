@@ -229,7 +229,12 @@
       "FRIDAY": "Fr",
       "SATURDAY": "Sa",
       "SUNDAY": "So"
-    }
+    },
+    "teams": "Buchbar für",
+    "everyone": "Alle",
+    "teamsHint": "Nur Mitglieder dieser Teams können Arbeitsplätze dieses Grundrisses buchen. Leer lassen für alle.",
+    "hiddenFromOthers": "Für andere ausblenden",
+    "hiddenFromOthersHint": "Mitarbeiter außerhalb der Teams sehen den Grundriss gar nicht. Admins und Inhaber sehen ihn immer."
   },
   "floorPlanClosuresDialog": {
     "title": "Schließzeiten von {{floorPlan}}",
@@ -283,13 +288,16 @@
     "errors": {
       "create": "Der Grundriss konnte nicht angelegt werden",
       "rename": "Der Grundriss konnte nicht gespeichert werden",
-      "delete": "Der Grundriss konnte nicht gelöscht werden"
+      "delete": "Der Grundriss konnte nicht gelöscht werden",
+      "teamInvalid": "Ein ausgewähltes Team gibt es nicht (mehr). Laden Sie neu und versuchen Sie es erneut."
     },
     "closures": "Schließzeiten",
     "rules": "Buchungsregeln",
     "closedToday": "Heute geschlossen",
     "capacity": "Max. {{percent}} %",
-    "allBookings": "Alle Buchungen"
+    "allBookings": "Alle Buchungen",
+    "only": "Nur {{teams}}",
+    "onlyHidden": "Nur {{teams}}, für andere ausgeblendet"
   },
   "deskBookingSettings": {
     "title": "Arbeitsplatzbuchung",
@@ -361,7 +369,9 @@
       "DESK_NUMBER_DUPLICATE": "Die Arbeitsplatznummer {{desk}} ist doppelt vergeben.",
       "DESK_DESCRIPTION_TOO_LONG": "Eine Arbeitsplatzbeschreibung ist zu lang.",
       "DESK_MARKER_DUPLICATE": "Zwei Arbeitsplätze nutzen dieselbe Markierung.",
-      "DESK_HAS_UPCOMING_BOOKINGS": "Arbeitsplatz {{desk}} hat anstehende Buchungen und kann nicht entfernt werden; deaktiviere ihn stattdessen."
+      "DESK_HAS_UPCOMING_BOOKINGS": "Arbeitsplatz {{desk}} hat anstehende Buchungen und kann nicht entfernt werden; deaktiviere ihn stattdessen.",
+      "DESK_TEAM_INVALID": "Arbeitsplatz {{desk}} ist für ein Team buchbar, das es nicht (mehr) gibt.",
+      "PROPERTY": "Arbeitsplatz {{desk}}, {{property}}: {{message}}"
     },
     "errors": {
       "save": "Der Grundriss konnte nicht gespeichert werden",
@@ -377,7 +387,12 @@
     "description": "Beschreibung",
     "descriptionPlaceholder": "Z. B. Fensterplatz, Stehtisch",
     "active": "Aktiv",
-    "activeHint": "Inaktive Arbeitsplätze können nicht gebucht werden, z. B. während einer Wartung."
+    "activeHint": "Inaktive Arbeitsplätze können nicht gebucht werden, z. B. während einer Wartung.",
+    "teams": "Buchbar für",
+    "everyone": "Alle",
+    "teamsHint": "Nur Mitglieder dieser Teams können den Arbeitsplatz buchen. Leer lassen für alle.",
+    "unknownTeam": "Gelöschtes Team",
+    "properties": "Eigenschaften"
   },
   "deskBooking": {
     "organization": "Organisation",

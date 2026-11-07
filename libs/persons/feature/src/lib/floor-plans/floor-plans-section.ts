@@ -125,6 +125,15 @@ export function deskBookingLink(): string[] {
               @if (weekdays(floorPlan); as days) {
                 <vx-tag>{{ days }}</vx-tag>
               }
+              @if (store.teamNames(floorPlan); as teams) {
+                <vx-tag variant="secondary">
+                  {{
+                    t(floorPlan.hiddenFromOthers ? 'onlyHidden' : 'only', {
+                      teams,
+                    })
+                  }}
+                </vx-tag>
+              }
             </div>
           </ng-template>
 
