@@ -7,6 +7,7 @@
   "desk-booking": "Desk Booking",
   "bookings": "Bookings",
   "organization-desk-bookings": "Organization bookings",
+  "find-desk": "Find a Desk",
   "sec-persons": {
     "add-person": "Add Person"
   },
@@ -482,7 +483,8 @@
     "filters": {
       "title": "Filter",
       "active": "Filter ({{count}})"
-    }
+    },
+    "findDesk": "Find a desk"
   },
   "myDeskBookings": {
     "title": "My bookings",
@@ -578,5 +580,19 @@
       "clear": "Clear filters"
     },
     "newBooking": "New booking"
+  },
+  "findDesk": {
+    "date": "Date",
+    "slot": "Time",
+    "searchFor": "Search for",
+    "searchForMe": "Me",
+    "searchForHint": "Desks are searched for {{name}}.",
+    "results": "Free desks",
+    "count": "{{count}} free desks",
+    "emptyTitle": "No free desk",
+    "emptyText": "No desk matches the date, time and filters. Try another day or fewer filters.",
+    "desk": "Desk {{number}}",
+    "open": "Book",
+    "openBooking": "Desk booking"
   }
 }

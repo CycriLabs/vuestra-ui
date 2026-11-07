@@ -55,6 +55,11 @@ export class DeskBookingFilters {
     countPropertyFilters(this.definitions(), this.filters())
   );
 
+  /** The filters as query parameters, e.g. to pass them on. */
+  readonly filterParams = computed(() =>
+    toPropertyFilterParams(this.filters())
+  );
+
   /** The availability with the desks matching the filters only. */
   readonly filter = (
     availability: FloorPlanAvailabilityDto | undefined

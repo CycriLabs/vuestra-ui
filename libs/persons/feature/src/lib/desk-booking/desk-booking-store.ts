@@ -51,6 +51,8 @@ export const DESK_BOOKING_PARAMS = {
   slot: 'slot',
   /** The employee admins and owners book for; the current person without. */
   person: 'person',
+  /** The marker of the desk to select, e.g. from the free desk search. */
+  desk: 'desk',
 } as const;
 
 const I18N = 'persons.deskBooking';
@@ -183,6 +185,10 @@ export class DeskBookingStore {
       this.params()?.get(DESK_BOOKING_PARAMS.date) ?? null,
       this.windowDays()
     )
+  );
+  /** The marker of the desk of the query parameter to select. */
+  readonly deskParam = computed(
+    () => this.params()?.get(DESK_BOOKING_PARAMS.desk) ?? null
   );
   readonly slot = computed<DeskBookingSlot>(() => {
     const slot = this.params()?.get(DESK_BOOKING_PARAMS.slot);
