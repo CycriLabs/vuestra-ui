@@ -285,6 +285,29 @@
       "contains": "Enthält …",
       "any": "Beliebig",
       "reset": "Filter zurücksetzen"
+    },
+    "definitionDialog": {
+      "createTitle": "Eigenschaft hinzufügen",
+      "editTitle": "Eigenschaft bearbeiten",
+      "cancel": "Abbrechen",
+      "save": "Speichern",
+      "create": "Hinzufügen"
+    },
+    "errors": {
+      "PROPERTY_NAME_BLANK": "Geben Sie einen Namen ein.",
+      "PROPERTY_NAME_DUPLICATE": "Eine Eigenschaft mit diesem Namen gibt es bereits.",
+      "PROPERTY_TYPE_CHANGED": "Der Typ einer Eigenschaft kann nicht geändert werden.",
+      "PROPERTY_TYPE_NOT_SUPPORTED": "Dieser Typ ist hier nicht verfügbar.",
+      "PROPERTY_OPTIONS_INVALID": "Geben Sie mindestens eine Option mit eindeutiger Bezeichnung ein.",
+      "PROPERTY_RANGE_INVALID": "Das Minimum darf nicht größer als das Maximum sein.",
+      "PROPERTY_DEFAULT_INVALID": "Der Standardwert passt nicht zur Eigenschaft.",
+      "PROPERTY_ORDER_INVALID": "Die Eigenschaften wurden zwischenzeitlich geändert. Laden Sie neu und versuchen Sie es erneut.",
+      "PROPERTY_VALUE_INVALID": "Der Wert {{ value }} passt nicht zur Eigenschaft.",
+      "PROPERTY_OPTION_UNKNOWN": "Die Option {{ value }} gibt es nicht (mehr).",
+      "PROPERTY_OUT_OF_RANGE": "Der Wert {{ value }} liegt außerhalb des erlaubten Bereichs.",
+      "PROPERTY_TOO_LONG": "Der Wert ist zu lang.",
+      "PROPERTY_REQUIRED": "Eine Pflichteigenschaft hat keinen Wert.",
+      "PROPERTY_FILTER_INVALID": "Der Filter {{ value }} ist ungültig."
     }
   },
   "notes": "Notizen",

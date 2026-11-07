@@ -1,4 +1,11 @@
-import { Component, computed, effect, input, untracked } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  effect,
+  input,
+  untracked,
+} from '@angular/core';
 import { FieldTree, FormField } from '@angular/forms/signals';
 import { FormFieldImports } from '@vuestra/components/form-field';
 import { Input } from '@vuestra/components/input';
@@ -100,12 +107,14 @@ function emptyDefault(type: PropertyType): PropertyValueType {
         ></textarea>
       </vx-form-field>
 
-      <div class="flex items-center justify-between gap-2">
-        <label class="text-sm font-medium" [attr.for]="id('required')">
-          {{ t('required') }}
-        </label>
-        <vx-switch [formField]="f.required" [id]="id('required')" />
-      </div>
+      @if (requirable()) {
+        <div class="flex items-center justify-between gap-2">
+          <label class="text-sm font-medium" [attr.for]="id('required')">
+            {{ t('required') }}
+          </label>
+          <vx-switch [formField]="f.required" [id]="id('required')" />
+        </div>
+      }
 
       @if (isNumeric()) {
         <div class="grid grid-cols-2 gap-3">
@@ -199,6 +208,8 @@ export class PropertyDefinitionForm {
   readonly field = input.required<FieldTree<PropertyDefinitionModel>>();
   /** The types to offer, e.g. the types an entity supports. */
   readonly types = input<readonly PropertyType[]>(PROPERTY_TYPES);
+  /** Whether values can be required; hides the switch if the entity does not enforce it. */
+  readonly requirable = input(true, { transform: booleanAttribute });
   /** Prefix of the controls' IDs, to keep IDs unique across forms. */
   readonly idPrefix = input('property-definition');
 
