@@ -92,12 +92,15 @@
     "addEmployee": "Mitarbeiter hinzufügen",
     "search": "Name oder E-Mail suchen",
     "showFormer": "Ehemalige Mitarbeiter anzeigen",
+    "teamFilter": "Nach Team filtern",
+    "allTeams": "Alle Teams",
     "noEmployees": "Keine Mitarbeiter gefunden.",
     "loading": "Mitarbeiter werden geladen…",
     "name": "Name",
     "email": "E-Mail",
     "jobTitle": "Position",
     "role": "Rolle",
+    "teams": "Teams",
     "period": "Anstellung",
     "loginStatus": "Anmeldung",
     "actions": "Aktionen",
@@ -136,6 +139,63 @@
       "addEmployee": "Der Mitarbeiter konnte nicht hinzugefügt werden",
       "updateEmployment": "Die Anstellung konnte nicht aktualisiert werden",
       "removeEmployee": "Der Mitarbeiter konnte nicht entfernt werden"
+    }
+  },
+  "teams": {
+    "title": "Teams",
+    "subtitle": "Gruppieren Sie Mitarbeiter, z. B. um Grundrisse und Arbeitsplätze für sie zu reservieren.",
+    "create": "Team anlegen",
+    "members": "Mitglieder",
+    "membersOf": "Mitglieder von {{team}}",
+    "memberCount": "{{count}} Mitglieder",
+    "edit": "{{team}} bearbeiten",
+    "delete": "{{team}} löschen",
+    "empty": "Noch keine Teams.",
+    "deleteConfirmation": {
+      "title": "Team löschen",
+      "message": "{{team}} löschen? Die Mitglieder bleiben angestellt."
+    },
+    "notifications": {
+      "created": "{{team}} wurde angelegt.",
+      "updated": "{{team}} wurde gespeichert.",
+      "deleted": "Das Team wurde gelöscht."
+    },
+    "errors": {
+      "create": "Das Team konnte nicht angelegt werden",
+      "update": "Das Team konnte nicht gespeichert werden",
+      "delete": "Das Team konnte nicht gelöscht werden",
+      "inUse": "Grundrisse oder Arbeitsplätze sind für das Team reserviert: {{uses}}. Entfernen Sie das Team zuerst dort.",
+      "nameDuplicate": "Es gibt bereits ein Team mit diesem Namen."
+    }
+  },
+  "teamDialog": {
+    "createTitle": "Team anlegen",
+    "editTitle": "Team bearbeiten",
+    "name": "Name",
+    "nameHint": "Eindeutig in der Organisation, z. B. „Marketing“",
+    "description": "Beschreibung",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "create": "Anlegen"
+  },
+  "teamMembersDialog": {
+    "title": "Mitglieder von {{team}}",
+    "add": "Mitarbeiter hinzufügen",
+    "addPlaceholder": "Mitarbeiter auswählen",
+    "addButton": "Hinzufügen",
+    "list": "Mitglieder",
+    "former": "Ehemalig",
+    "remove": "{{name}} entfernen",
+    "empty": "Das Team hat noch keine Mitglieder.",
+    "close": "Schließen",
+    "notifications": {
+      "added": "Die Mitglieder wurden zu {{team}} hinzugefügt.",
+      "removed": "Das Mitglied wurde aus {{team}} entfernt."
+    },
+    "errors": {
+      "add": "Die Mitglieder konnten nicht hinzugefügt werden",
+      "remove": "Das Mitglied konnte nicht entfernt werden",
+      "notEmployed": "Nur Mitarbeiter der Organisation können Mitglieder werden."
     }
   },
   "floorPlanDialog": {
