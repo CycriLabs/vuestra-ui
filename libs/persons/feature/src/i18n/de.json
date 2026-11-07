@@ -316,7 +316,7 @@
     "empty": "Noch keine Arbeitsplatz-Eigenschaften.",
     "deleteConfirmation": {
       "title": "Eigenschaft löschen",
-      "message": "{{name}} löschen? Die Werte der Arbeitsplätze werden beim nächsten Speichern ihres Grundrisses entfernt."
+      "message": "{{name}} löschen? Die Werte werden sofort bei allen Arbeitsplätzen entfernt."
     },
     "notifications": {
       "created": "{{name}} wurde hinzugefügt.",

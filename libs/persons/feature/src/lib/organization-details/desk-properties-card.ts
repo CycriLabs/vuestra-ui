@@ -199,7 +199,7 @@ export class DeskPropertiesCard {
     );
   }
 
-  /** Values of deleted properties are dropped once a layout is saved again. */
+  /** The backend removes the values of the property from all desks at once. */
   protected onDelete(definition: PropertyDefinition) {
     this.confirmationService
       .open({
