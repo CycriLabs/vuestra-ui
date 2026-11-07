@@ -7,6 +7,9 @@ import { roleColors, roleTheme } from './roles';
 /** Text on its background; each pair must reach WCAG 4.5:1. */
 const TEXT_PAIRS: [keyof ColorSchemeTokens, keyof ColorSchemeTokens][] = [
   ['foreground', 'background'],
+  ['foreground', 'canvas'],
+  ['mutedForeground', 'canvas'],
+  ['primaryText', 'canvas'],
   ['mutedForeground', 'background'],
   ['mutedForeground', 'muted'],
   ['primaryForeground', 'primary'],
@@ -80,6 +83,7 @@ describe('roleColors', () => {
         )
       ).size;
 
+    expect(lightness('canvas')).toBe(1);
     expect(lightness('background')).toBe(1);
     expect(lightness('primarySoft')).toBe(1);
     expect(lightness('selected')).toBe(1);

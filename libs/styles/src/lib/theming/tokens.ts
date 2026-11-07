@@ -63,6 +63,9 @@ export const COLOR_SCALES = [
 export type ColorScaleName = (typeof COLOR_SCALES)[number];
 
 export interface ColorSchemeTokens {
+  /** The page behind cards and panels; one step darker than `background`. */
+  canvas: TokenValue;
+  /** Surfaces: app chrome, panels, inputs. */
   background: TokenValue;
   foreground: TokenValue;
   primary: TokenValue;

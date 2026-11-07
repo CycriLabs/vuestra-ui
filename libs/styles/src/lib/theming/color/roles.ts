@@ -34,7 +34,8 @@ export const STATUS_HUES = {
 type Mode = keyof ColorScheme<unknown>;
 
 interface ModeTargets {
-  /** Fixed lightness of page, card, text, gray fill and lines. */
+  /** Fixed lightness of page canvas, surfaces, cards, text, fills, lines. */
+  readonly canvas: number;
   readonly background: number;
   readonly card: number;
   readonly foreground: number;
@@ -64,6 +65,7 @@ interface ModeTargets {
  */
 export const ROLE_TARGETS: ColorScheme<ModeTargets> = {
   light: {
+    canvas: 0.97,
     background: 1,
     card: 1,
     foreground: 0.2,
@@ -81,6 +83,7 @@ export const ROLE_TARGETS: ColorScheme<ModeTargets> = {
     textRange: [0.15, 0.75],
   },
   dark: {
+    canvas: 0.135,
     background: 0.165,
     card: 0.205,
     foreground: 0.965,
@@ -300,6 +303,7 @@ function scheme(options: RoleColorOptions, mode: Mode): ColorSchemeTokens {
   });
 
   return {
+    canvas: f(oklch(t.canvas, nc * 1.25, hue)),
     background: f(background),
     foreground: f(foreground),
     card: f(card),

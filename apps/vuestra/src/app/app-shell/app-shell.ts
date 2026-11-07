@@ -74,7 +74,9 @@ const mobileBreakpoint = 993;
         }
 
         @if (isSideBySide()) {
-          <a routerLink="/" variant="none" vx-button> Vuestra </a>
+          <a class="font-semibold" routerLink="/" variant="none" vx-button>
+            Vuestra
+          </a>
         }
 
         <div class="grow"></div>
@@ -120,9 +122,9 @@ const mobileBreakpoint = 993;
         display: flex;
         align-items: center;
         height: 64px;
-        color: var(--secondary-foreground);
-        background: var(--secondary);
-        box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.3);
+        color: var(--foreground);
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
         position: fixed;
         top: 0;
         right: 0;
@@ -138,11 +140,9 @@ const mobileBreakpoint = 993;
 
       .app-sidebar-provider {
         --sidebar-width: 260px;
-        --sidebar-border: transparent;
-        --sidebar-shadow:
+        --sidebar-mobile-shadow:
           0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 3px 1px -2px rgba(0, 0, 0, 0.2),
           0 1px 5px 0 rgba(0, 0, 0, 0.12);
-        --sidebar-mobile-shadow: var(--sidebar-shadow);
       }
     `,
   ],

@@ -405,7 +405,7 @@ export const COMPONENT_TOKENS = {
   },
   sidebar: {
     width: '16rem',
-    background: '{background}',
+    background: '{card}',
     foreground: '{foreground}',
     border: '{border}',
     shadow: 'none',
@@ -509,9 +509,9 @@ export const COMPONENT_TOKENS = {
     itemRadius: '{radius.sm}',
     itemActiveBackground: '{primarySoft}',
     buttonRadius: '{radius.sm}',
-    buttonBackground: '{secondary}',
+    buttonBackground: '{muted}',
     buttonForeground: '{foreground}',
-    buttonShadow: 'var(--shadow-md)',
+    buttonShadow: 'none',
   },
   skeleton: {
     radius: '{radius.sm}',
