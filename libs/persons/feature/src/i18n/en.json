@@ -523,6 +523,36 @@
       "book": "The series could not be booked"
     }
   },
+  "deskBookingChanges": {
+    "seriesOccurrence": "Part of a series",
+    "download": "Download (.ics)",
+    "downloadSeries": "Download series (.ics)",
+    "seriesCancelled": "The series was cancelled.",
+    "errors": {
+      "cancelSeries": "The series could not be cancelled",
+      "download": "The calendar file could not be downloaded"
+    },
+    "cancelScope": {
+      "title": "Cancel booking",
+      "message": "Desk {{desk}} on {{date}} belongs to a series. Cancel only this date or all upcoming dates of the series?",
+      "messageFor": "The booking of {{person}} for desk {{desk}} on {{date}} belongs to a series. Cancel only this date or all upcoming dates of the series?",
+      "back": "Back",
+      "occurrence": "This date",
+      "series": "All upcoming dates"
+    },
+    "change": {
+      "action": "Change booking",
+      "title": "Change booking of desk {{desk}}",
+      "date": "Date",
+      "slot": "Time",
+      "desk": "Desk",
+      "deskHint": "Free desks of all floor plans of the organization on this date and time.",
+      "currentDesk": "{{desk}} · {{floorPlan}} (current)",
+      "close": "Cancel",
+      "save": "Save",
+      "changed": "The booking was changed."
+    }
+  },
   "myDeskBookings": {
     "title": "My bookings",
     "tabs": "Bookings",
@@ -565,7 +595,8 @@
       "allSlots": "All times",
       "clear": "Clear filters"
     },
-    "cancelUntil": "Cancellation was possible until {{date}}"
+    "cancelUntil": "Cancellation was possible until {{date}}",
+    "moreLabel": "Actions for desk {{desk}} on {{date}}"
   },
   "organizationDeskBookings": {
     "title": "Bookings of the organization",
@@ -616,7 +647,8 @@
       "allSlots": "All times",
       "clear": "Clear filters"
     },
-    "newBooking": "New booking"
+    "newBooking": "New booking",
+    "moreLabel": "Actions for the booking of {{person}} for desk {{desk}} on {{date}}"
   },
   "findDesk": {
     "date": "Date",

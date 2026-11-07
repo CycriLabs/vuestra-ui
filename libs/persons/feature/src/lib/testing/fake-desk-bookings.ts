@@ -35,6 +35,7 @@ interface FakeBooking {
   person: BookingPersonDto;
   /** Who booked it, if not the person themselves. */
   createdBy?: BookingPersonDto;
+  seriesId?: string;
 }
 
 const SLOT_ORDER = ['FULL_DAY', 'MORNING', 'AFTERNOON'];
@@ -59,7 +60,8 @@ function rejected(code: DeskBookingErrorCode, message: string) {
  * A `DeskBookingsApiService` of the specs: the bookings of the test floor
  * plans of one organization, kept in memory with the rules of the backend.
  * Today, Bob booked A-2 in the morning, I booked A-3 for Carla for the full
- * day and A-4 for me in the afternoon; tomorrow I booked B-1, Carla B-2 in the morning. In the
+ * day and A-4 for me in the afternoon; tomorrow I booked B-1 as part of a
+ * series, Carla B-2 in the morning. In the
  * past, I booked A-1 yesterday in the morning and B-2 three days ago for the
  * full day.
  */
@@ -68,7 +70,7 @@ export class FakeDeskBookings {
     seed('A-2', 0, 'MORNING', BOB),
     { ...seed('A-3', 0, 'FULL_DAY', CARLA), createdBy: ME },
     seed('A-4', 0, 'AFTERNOON', ME),
-    seed('B-1', 1, 'FULL_DAY', ME),
+    { ...seed('B-1', 1, 'FULL_DAY', ME), seriesId: 'series-1' },
     seed('B-2', 1, 'MORNING', CARLA),
     seed('A-1', -1, 'MORNING', ME),
     seed('B-2', -3, 'FULL_DAY', ME),
@@ -192,6 +194,13 @@ export class FakeDeskBookings {
     return of(undefined);
   }
 
+  cancelSeries(seriesId: string): Observable<void> {
+    this.bookings = this.bookings.filter(
+      booking => booking.seriesId !== seriesId
+    );
+    return of(undefined);
+  }
+
   /** Own bookings as the backend selects, orders and pages them. */
   mine(
     filter: MyDeskBookingsRequestParamDto = {}
@@ -293,6 +302,7 @@ export class FakeDeskBookings {
       slot: booking.slot,
       person: booking.person,
       createdBy: booking.createdBy ?? booking.person,
+      seriesId: booking.seriesId ?? null,
     };
   }
 

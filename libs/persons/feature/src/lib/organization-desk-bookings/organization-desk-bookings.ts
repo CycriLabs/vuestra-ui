@@ -4,6 +4,7 @@ import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
 import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
 import { LoadingButtonDirective } from '@vuestra/components/loading-button';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import {
@@ -15,6 +16,7 @@ import {
 } from '@vuestra/components/table';
 import { TabNavImports } from '@vuestra/components/tabs';
 import { Tag } from '@vuestra/components/tag';
+import { Tooltip } from '@vuestra/components/tooltip';
 import {
   TranslocoDirective,
   TranslocoPipe,
@@ -27,6 +29,7 @@ import {
   DeskBookingSlotMapping,
 } from '@vuestra/persons/api';
 import { parseISO } from 'date-fns';
+import { DeskBookingActions } from '../desk-booking-changes/desk-booking-actions';
 import { personName } from '../desk-booking/desk-booking-model';
 import { DESK_BOOKING_PARAMS } from '../desk-booking/desk-booking-store';
 import { BOOKING_STATUS_PATHS } from '../my-desk-bookings/my-desk-bookings-store';
@@ -56,10 +59,12 @@ const I18N = 'persons.organizationDeskBookings';
     FeatureShellActions,
     Icon,
     LoadingButtonDirective,
+    MenuImports,
     OrganizationDeskBookingsFilterBar,
     RouterLink,
     TabNavImports,
     Tag,
+    Tooltip,
     TranslocoDirective,
     TranslocoPipe,
   ],
@@ -141,8 +146,26 @@ const I18N = 'persons.organizationDeskBookings';
               (stateChange)="store.setTableState($event)"
             >
               <ng-template let-booking vxCellDef="date">
-                <span class="whitespace-nowrap tabular-nums">
+                <span
+                  class="flex items-center gap-1 whitespace-nowrap tabular-nums"
+                >
                   {{ date(booking) }}
+                  @if (booking.seriesId) {
+                    <vx-icon
+                      data-test="series-occurrence"
+                      size="s"
+                      [attr.aria-label]="
+                        'persons.deskBookingChanges.seriesOccurrence'
+                          | transloco
+                      "
+                      [vxTooltip]="
+                        'persons.deskBookingChanges.seriesOccurrence'
+                          | transloco
+                      "
+                    >
+                      event_repeat
+                    </vx-icon>
+                  }
                 </span>
               </ng-template>
 
@@ -184,11 +207,66 @@ const I18N = 'persons.organizationDeskBookings';
                         date: date(booking),
                       })
                     "
-                    [disabled]="store.cancelMutation.isPending()"
+                    [disabled]="
+                      store.cancelMutation.isPending() ||
+                      actions.cancelSeriesMutation.isPending()
+                    "
                     (click)="onCancel(booking)"
                   >
                     {{ t('cancel') }}
                   </button>
+                  <button
+                    size="sm"
+                    variant="outline"
+                    vx-button
+                    [attr.aria-label]="
+                      t('moreLabel', {
+                        person: name(booking.person),
+                        desk: booking.deskNumber,
+                        date: date(booking),
+                      })
+                    "
+                    [vxMenuTrigger]="bookingMenu"
+                  >
+                    <vx-icon>more_horiz</vx-icon>
+                  </button>
+                  <vx-menu #bookingMenu="ngMenu">
+                    <ng-template ngMenuContent>
+                      <button
+                        value="change"
+                        vxMenuItem
+                        (click)="onChange(booking)"
+                      >
+                        <vx-icon>edit_calendar</vx-icon>
+                        <span>{{
+                          'persons.deskBookingChanges.change.action' | transloco
+                        }}</span>
+                      </button>
+                      <button
+                        value="download"
+                        vxMenuItem
+                        (click)="actions.download(booking)"
+                      >
+                        <vx-icon>download</vx-icon>
+                        <span>{{
+                          'persons.deskBookingChanges.download' | transloco
+                        }}</span>
+                      </button>
+                      @if (booking.seriesId) {
+                        <button
+                          value="download-series"
+                          vxMenuItem
+                          (click)="actions.download(booking, true)"
+                        >
+                          <vx-icon>event_repeat</vx-icon>
+                          <span>{{
+                            'persons.deskBookingChanges.downloadSeries'
+                              | transloco
+                          }}</span>
+                        </button>
+                      }
+                    </ng-template>
+                  </vx-menu>
                 </div>
               </ng-template>
             </vx-data-table>
@@ -197,12 +275,13 @@ const I18N = 'persons.organizationDeskBookings';
       </div>
     </ng-container>
   `,
-  providers: [OrganizationDeskBookingsStore],
+  providers: [OrganizationDeskBookingsStore, DeskBookingActions],
 })
 export class OrganizationDeskBookings {
   private readonly transloco = inject(TranslocoService);
   private readonly localeService = inject(TranslocoLocaleService);
   protected readonly store = inject(OrganizationDeskBookingsStore);
+  protected readonly actions = inject(DeskBookingActions);
 
   protected readonly I18N = I18N;
   protected readonly paths = BOOKING_STATUS_PATHS;
@@ -292,7 +371,25 @@ export class OrganizationDeskBookings {
     };
   }
 
+  /** A booking of a series asks whether to cancel the whole series. */
   protected onCancel(booking: DeskBookingDto) {
+    const seriesId = booking.seriesId;
+    if (seriesId) {
+      this.actions
+        .chooseCancelScope({
+          desk: booking.deskNumber,
+          date: this.date(booking),
+          person: personName(booking.person),
+        })
+        .subscribe(scope => {
+          if (scope === 'series') {
+            this.actions.cancelSeries(seriesId);
+          } else if (scope === 'occurrence') {
+            this.store.cancel(booking);
+          }
+        });
+      return;
+    }
     this.store
       .confirmCancel(booking, {
         person: personName(booking.person),
@@ -300,5 +397,9 @@ export class OrganizationDeskBookings {
         slot: this.transloco.translate(this.slotLabel(booking.slot)),
       })
       .subscribe(() => this.store.cancel(booking));
+  }
+
+  protected onChange(booking: DeskBookingDto) {
+    this.actions.change(booking, true).subscribe();
   }
 }

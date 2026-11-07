@@ -30,6 +30,7 @@ import {
 import { injectParams, linkedQueryParam } from '@vuestra/utilities/inject';
 import { truthy } from '@vuestra/utilities/rxjs';
 import { debounceTime, lastValueFrom, map, Observable, skip } from 'rxjs';
+import { saveFile } from '../desk-booking-changes/save-file';
 import {
   bookingErrorMessage,
   DESK_BOOKING_SLOTS,
@@ -58,16 +59,6 @@ const SEARCH_DEBOUNCE = 300;
 const DEFAULT_PAGE_SIZE = 25;
 /** Employees offered by the person filter. */
 const MAX_EMPLOYEES = 500;
-
-/** Saves the blob as a file with the name via the browser. */
-function saveFile(blob: Blob, fileName: string) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = fileName;
-  link.click();
-  URL.revokeObjectURL(url);
-}
 
 /**
  * All desk bookings of an organization for its admins and owners, upcoming or
