@@ -206,6 +206,40 @@ describe('MyDeskBookings', () => {
     expect(link.getAttribute('href')).toContain('slot=FULL_DAY');
   });
 
+  it('marks the bookings of a series', async () => {
+    await open('/bookings/upcoming', 2);
+
+    expect(
+      rows()[0].querySelector('[data-test="series-occurrence"]')
+    ).toBeNull();
+    expect(
+      rows()[1].querySelector('[data-test="series-occurrence"]')
+    ).not.toBeNull();
+  });
+
+  it('cancels all upcoming dates of a series on request', async () => {
+    await open('/bookings/upcoming', 2);
+
+    rows()[1].querySelector<HTMLButtonElement>('button')!.click();
+    await settle();
+    const all = await vi.waitFor(() => {
+      const button = Array.from(document.querySelectorAll('button')).find(
+        candidate => candidate.textContent?.trim() === 'All upcoming dates'
+      );
+      expect(button).toBeDefined();
+      return button!;
+    });
+    expect(document.body.textContent).toContain('belongs to a series');
+    all.click();
+
+    expect(confirm).not.toHaveBeenCalled();
+    await vi.waitFor(async () => {
+      await settle();
+      expect(rows()).toHaveLength(1);
+    });
+    expect(rows()[0].textContent).toContain('A-4');
+  });
+
   it('cancels a booking after confirmation', async () => {
     await open('/bookings/upcoming', 2);
 

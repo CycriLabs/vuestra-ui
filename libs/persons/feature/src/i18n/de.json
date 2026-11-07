@@ -523,6 +523,36 @@
       "book": "Die Serie konnte nicht gebucht werden"
     }
   },
+  "deskBookingChanges": {
+    "seriesOccurrence": "Teil einer Serie",
+    "download": "Herunterladen (.ics)",
+    "downloadSeries": "Serie herunterladen (.ics)",
+    "seriesCancelled": "Die Serie wurde storniert.",
+    "errors": {
+      "cancelSeries": "Die Serie konnte nicht storniert werden",
+      "download": "Die Kalenderdatei konnte nicht heruntergeladen werden"
+    },
+    "cancelScope": {
+      "title": "Buchung stornieren",
+      "message": "Arbeitsplatz {{desk}} am {{date}} gehört zu einer Serie. Nur diesen Termin oder alle anstehenden Termine der Serie stornieren?",
+      "messageFor": "Die Buchung von {{person}} für Arbeitsplatz {{desk}} am {{date}} gehört zu einer Serie. Nur diesen Termin oder alle anstehenden Termine der Serie stornieren?",
+      "back": "Zurück",
+      "occurrence": "Diesen Termin",
+      "series": "Alle anstehenden Termine"
+    },
+    "change": {
+      "action": "Buchung ändern",
+      "title": "Buchung von Arbeitsplatz {{desk}} ändern",
+      "date": "Datum",
+      "slot": "Zeit",
+      "desk": "Arbeitsplatz",
+      "deskHint": "Freie Arbeitsplätze aller Grundrisse der Organisation an diesem Datum und zu dieser Zeit.",
+      "currentDesk": "{{desk}} · {{floorPlan}} (aktuell)",
+      "close": "Abbrechen",
+      "save": "Speichern",
+      "changed": "Die Buchung wurde geändert."
+    }
+  },
   "myDeskBookings": {
     "title": "Meine Buchungen",
     "tabs": "Buchungen",
@@ -565,7 +595,8 @@
       "allSlots": "Alle Zeiten",
       "clear": "Filter zurücksetzen"
     },
-    "cancelUntil": "Stornieren war bis {{date}} möglich"
+    "cancelUntil": "Stornieren war bis {{date}} möglich",
+    "moreLabel": "Aktionen für Arbeitsplatz {{desk}} am {{date}}"
   },
   "organizationDeskBookings": {
     "title": "Buchungen der Organisation",
@@ -616,7 +647,8 @@
       "allSlots": "Alle Zeiten",
       "clear": "Filter zurücksetzen"
     },
-    "newBooking": "Neue Buchung"
+    "newBooking": "Neue Buchung",
+    "moreLabel": "Aktionen für die Buchung von {{person}} für Arbeitsplatz {{desk}} am {{date}}"
   },
   "findDesk": {
     "date": "Datum",
