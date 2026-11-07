@@ -228,10 +228,25 @@ function kebabCase(name: string): string {
         </p>
         <docs-code-block class="mb-4" language="ts" [code]="serviceSnippet" />
         <p class="mb-4">
-          In the apps, <code>AppearanceService.setTheme()</code> switches the
-          theme and stores the selection in local storage:
+          In the apps, <code>AppearanceService</code> switches the theme and
+          merges the chosen radius and density presets into it. It keeps the
+          choice in local storage, and an unset option keeps the value of the
+          theme:
         </p>
-        <docs-code-block language="ts" [code]="appearanceSnippet" />
+        <docs-code-block
+          class="mb-4"
+          language="ts"
+          [code]="appearanceSnippet"
+        />
+        <p>
+          The
+          <a
+            class="underline"
+            routerLink="/documentation/components/appearance-menu"
+            >appearance menu</a
+          >
+          offers these choices in the top bar.
+        </p>
       </demo-section>
 
       <demo-section id="dark-mode" title="Dark Mode">
