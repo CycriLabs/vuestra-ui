@@ -68,6 +68,12 @@ export interface CardTokens {
   padding: TokenValue;
 }
 
+export interface StatTokens {
+  radius: TokenValue;
+  background: TokenValue;
+  border: TokenValue;
+}
+
 /**
  * The colors are per variant: primary, secondary, info, success, warning and
  * error. The default variant uses the muted color and `selectedBackground`.
@@ -340,8 +346,20 @@ export const COMPONENT_TOKENS = {
   },
   card: {
     radius: '{radius.xl}',
-    shadow: 'var(--shadow-sm)',
-    padding: '1.5rem',
+    shadow: 'var(--shadow-xs)',
+    padding: '1.25rem',
+  },
+  // KPI cards with a light brand tint
+  stat: {
+    radius: 'calc({radius.lg} + 2px)',
+    background: '{primary.50}',
+    border: '{primary.200}',
+    colorScheme: {
+      dark: {
+        background: 'color-mix(in oklab, {primary} 12%, {card})',
+        border: 'color-mix(in oklab, {primary} 35%, transparent)',
+      },
+    },
   },
   tag: {
     radius: '9999px',

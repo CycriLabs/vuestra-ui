@@ -3,6 +3,7 @@ import type {
   ButtonTokens,
   CalendarTokens,
   CardTokens,
+  StatTokens,
   ChatTokens,
   CheckboxTokens,
   CommandBarTokens,
@@ -147,6 +148,7 @@ export interface ComponentTokenMap {
   popover: PopoverTokens;
   tooltip: TooltipTokens;
   card: CardTokens;
+  stat: StatTokens;
   tag: TagTokens;
   switch: SwitchTokens;
   radio: RadioTokens;
