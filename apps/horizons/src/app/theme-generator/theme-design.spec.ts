@@ -37,7 +37,6 @@ describe('theme design', () => {
     expect(override.semantic?.secondary).toBe('{teal}');
     expect(override.semantic?.radius).toBe('0.75rem');
     expect(override.semantic?.colorScheme?.light).toMatchObject({
-      primary: '{teal.700}',
       background: '{white}',
       foreground: '{slate.950}',
       ring: '{teal.500}',
@@ -55,10 +54,10 @@ describe('theme design', () => {
 
     expect(override.semantic?.primary).toBeUndefined();
     expect(override.semantic?.secondary).toBe('{amber}');
+    // the shades come from the secondary scale of the base preset
     expect(override.semantic?.colorScheme?.light?.secondary).toBe(
-      '{amber.200}'
+      '{secondary.100}'
     );
-    expect(override.semantic?.colorScheme?.dark?.secondary).toBe('{amber.900}');
   });
 
   it('renders a valid preset', () => {

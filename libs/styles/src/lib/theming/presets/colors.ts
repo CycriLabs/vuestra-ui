@@ -3,58 +3,34 @@ import { PaletteName } from '../palettes';
 import { PresetOverride } from '../tokens';
 
 /**
- * Colors a preset with a primary palette (its 700 shade as primary color)
- * and a secondary palette.
+ * Colors a preset with a primary palette and a secondary palette. The base
+ * preset picks the shades from the scales: the 700 shade as primary fill,
+ * the 400 shade as primary text and the 500 shade as focus ring in dark mode.
  */
 export function brandColors(
   primary: PaletteName,
   secondary: PaletteName,
-  secondaryShade: 100 | 200 = 200
+  secondaryShade: 100 | 200 = 100
 ): PresetOverride {
-  const shade = (value: number) => `{${primary}.${value}}`;
   return mergeOverrides(secondaryColors(secondary, secondaryShade), {
-    semantic: {
-      primary: `{${primary}}`,
-      colorScheme: {
-        light: { primary: shade(700), primaryText: shade(700) },
-        // the 700 fill reads too dark as text and focus ring on the dark page
-        dark: {
-          primary: shade(700),
-          primaryText: shade(400),
-          ring: shade(500),
-        },
-      },
-    },
+    semantic: { primary: `{${primary}}` },
   });
 }
 
 /**
- * Colors a preset's secondary color with a palette: a light shade with its
- * 800 shade as text in light mode, its 900 shade with its 100 shade as text
- * in dark mode, so it doesn't glare on the dark page. Secondary text on the
- * page (`text-secondary`) uses the 700 shade in light and the 300 shade in
- * dark mode.
+ * Colors a preset's secondary color with a palette. The base preset uses a
+ * light shade with its 800 shade as text in light mode and its 900 shade
+ * with its 100 shade as text in dark mode, so it doesn't glare on the dark
+ * page; `lightShade` picks the light shade.
  */
 export function secondaryColors(
   secondary: PaletteName,
-  lightShade: 100 | 200 = 200
+  lightShade: 100 | 200 = 100
 ): PresetOverride {
-  const shade = (value: number) => `{${secondary}.${value}}`;
   return {
     semantic: {
       secondary: `{${secondary}}`,
-      colorScheme: {
-        light: {
-          secondary: shade(lightShade),
-          secondaryForeground: shade(800),
-          secondaryText: shade(700),
-        },
-        dark: {
-          secondary: shade(900),
-          secondaryForeground: shade(100),
-          secondaryText: shade(300),
-        },
-      },
+      colorScheme: { light: { secondary: `{secondary.${lightShade}}` } },
     },
   };
 }
@@ -71,12 +47,14 @@ export function surfaceColors(palette: PaletteName): PresetOverride {
         light: {
           background: '{white}',
           foreground: shade(950),
-          muted: shade(50),
-          mutedForeground: shade(500),
+          muted: shade(100),
+          // a bit darker than the 500 shade, so it reaches 4.5:1 on muted
+          mutedForeground: `color-mix(in oklab, ${shade(500)} 70%, ${shade(600)})`,
           card: '{white}',
           cardForeground: shade(950),
           border: shade(200),
-          input: shade(300),
+          // 3:1 against the page, cards and muted areas
+          input: `color-mix(in oklab, ${shade(400)}, ${shade(500)})`,
         },
         dark: {
           background: shade(950),
@@ -86,7 +64,7 @@ export function surfaceColors(palette: PaletteName): PresetOverride {
           card: shade(900),
           cardForeground: shade(50),
           border: 'oklch(1 0 0 / 10%)',
-          input: 'oklch(1 0 0 / 25%)',
+          input: 'oklch(1 0 0 / 40%)',
         },
       },
     },

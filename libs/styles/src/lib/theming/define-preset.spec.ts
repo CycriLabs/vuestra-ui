@@ -8,7 +8,7 @@ describe('definePreset', () => {
     });
 
     expect(preset.semantic.colorScheme.dark.primary).toBe('{sky.700}');
-    expect(preset.semantic.colorScheme.light.primary).toBe('{pink.700}');
+    expect(preset.semantic.colorScheme.light.primary).toBe('{primary.700}');
     expect(preset.semantic.colorScheme.dark.background).toBe(
       BasePreset.semantic.colorScheme.dark.background
     );
