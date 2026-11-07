@@ -132,15 +132,19 @@ function kebabCase(name: string): string {
           <code>bg-success-50</code> or <code>text-primary-900</code>. Radius
           and spacing utilities such as <code>rounded-md</code> or
           <code>p-4</code> derive from the preset's <code>radius</code> and
-          <code>spacing</code>. <code>text-secondary</code> is the exception: it
-          uses <code>secondary-text</code>, as <code>secondary</code> is a
-          background shade that is too light or too dark for text.
+          <code>spacing</code>. Text colors are the exception:
+          <code>text-primary</code>, <code>text-secondary</code>,
+          <code>text-success</code>, <code>text-warning</code>,
+          <code>text-destructive</code> and <code>text-info</code> use the
+          <code>*-text</code> tokens (e.g. <code>primary-text</code>), as the
+          fills are too light or too dark for text on the page. The fills stay
+          available as backgrounds and borders.
         </p>
         <p class="mb-4">
           The stylesheet also sets a few base styles from the tokens: borders
           default to <code>border</code>, focus outlines to <code>ring</code>,
           the body uses <code>background</code> and <code>foreground</code>, and
-          links are shown in <code>primary</code> without underline.
+          links are shown in <code>primary-text</code> without underline.
           <a class="text-primary underline" routerLink="../getting-started"
             >Getting Started</a
           >
@@ -199,9 +203,13 @@ function kebabCase(name: string): string {
               mode separately. <code>brandColors()</code> and
               <code>surfaceColors()</code> derive the brand and surface colors
               from palettes, <code>secondaryColors()</code> only the secondary
-              color (a light shade in light mode, a dark one in dark mode), and
-              <code>RADIUS_PRESETS</code>, <code>DENSITY_PRESETS</code> and
-              <code>FONT_PRESETS</code> provide partial presets to merge in:
+              color (a light shade in light mode, a dark one in dark mode). The
+              base preset takes the shades from the scales, e.g.
+              <code>{{ '{primary.400}' }}</code> as primary text in dark mode,
+              so a new palette carries over to text, focus ring and status
+              colors, and <code>RADIUS_PRESETS</code>,
+              <code>DENSITY_PRESETS</code> and <code>FONT_PRESETS</code> provide
+              partial presets to merge in:
             </p>
             <docs-code-block language="ts" [code]="presetSnippet" />
           </li>
