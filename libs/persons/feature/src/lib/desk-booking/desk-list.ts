@@ -3,12 +3,15 @@ import { CardImports } from '@vuestra/components/card';
 import { Switch } from '@vuestra/components/switch';
 import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
 import { DeskBookingSlot, DeskBookingSlotMapping } from '@vuestra/persons/api';
+import { PropertyDefinition } from '@vuestra/properties/api';
+import { PropertyList } from '@vuestra/properties/ui';
 import { DeskListFloor, isAvailable, personName } from './desk-booking-model';
 import { DeskStateIcon } from './desk-state-icon';
 
 /**
- * All desks of the floor plan per floor with their state and who booked them
- * on the booking date. Selecting a desk selects it on the plan as well, and
+ * All desks of the floor plan per floor with their state, properties and who
+ * booked them on the booking date; projected content, e.g. filters, goes next
+ * to "Only available desks". Selecting a desk selects it on the plan as well, and
  * the other way round.
  */
 @Component({
@@ -16,6 +19,7 @@ import { DeskStateIcon } from './desk-state-icon';
   imports: [
     CardImports,
     DeskStateIcon,
+    PropertyList,
     Switch,
     TranslocoDirective,
     TranslocoPipe,
@@ -39,16 +43,19 @@ import { DeskStateIcon } from './desk-state-icon';
         </vx-card-subtitle>
       </vx-card-header>
       <vx-card-content class="flex flex-col gap-3 px-4">
-        <label
-          class="flex items-center gap-2 text-sm"
-          for="desk-list-only-available"
-        >
-          <vx-switch
-            id="desk-list-only-available"
-            [(checked)]="onlyAvailable"
-          />
-          {{ t('deskList.onlyAvailable') }}
-        </label>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label
+            class="flex items-center gap-2 text-sm"
+            for="desk-list-only-available"
+          >
+            <vx-switch
+              id="desk-list-only-available"
+              [(checked)]="onlyAvailable"
+            />
+            {{ t('deskList.onlyAvailable') }}
+          </label>
+          <ng-content />
+        </div>
 
         <div class="flex max-h-[28rem] flex-col gap-3 overflow-y-auto">
           @for (floor of shownFloors(); track floor.id) {
@@ -78,9 +85,13 @@ import { DeskStateIcon } from './desk-state-icon';
                           }}</span>
                           <span class="text-muted-foreground shrink-0 text-sm">
                             {{
-                              entry.state === 'mine' && bookingFor()
+                              bookingFor() && entry.state === 'mine'
                                 ? t('states.bookedFor', { name: bookingFor() })
-                                : t('states.' + entry.state)
+                                : bookingFor() && entry.state === 'restricted'
+                                  ? t('states.restrictedFor', {
+                                      name: bookingFor(),
+                                    })
+                                  : t('states.' + entry.state)
                             }}
                           </span>
                         </span>
@@ -89,6 +100,12 @@ import { DeskStateIcon } from './desk-state-icon';
                             {{ entry.description }}
                           </span>
                         }
+                        <property-list
+                          class="my-0.5 gap-0.5 text-xs"
+                          hideEmpty
+                          [definitions]="definitions()"
+                          [values]="entry.desk.properties"
+                        />
                         @for (booking of entry.bookings; track booking.id) {
                           <span class="text-sm">
                             {{ slotLabel(booking.slot) | transloco }} ·
@@ -123,6 +140,8 @@ export class DeskList {
   readonly floors = input.required<DeskListFloor[]>();
   /** Name of the employee an admin books for, whose bookings are "mine". */
   readonly bookingFor = input<string | null>(null);
+  /** The desk properties of the organization. */
+  readonly definitions = input<readonly PropertyDefinition[]>([]);
   /** Id of the marker of the selected desk; shared with the plan. */
   readonly selectedMarker = model<string | null>(null);
 

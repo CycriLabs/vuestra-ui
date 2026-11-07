@@ -1,6 +1,7 @@
 import { CollectionDto, ProcessRequestDto } from '@vuestra/backend/api';
 import { ApiError } from '@vuestra/core/http';
 import {
+  DeskAvailabilityDto,
   BookingPersonDto,
   CreateDeskBookingDto,
   DAYS_OF_WEEK,
@@ -75,14 +76,20 @@ export class FakeDeskBookings {
   private nextId = 1;
   /** Policies reported with the availability, e.g. closures or limits. */
   policies: Partial<FloorPlanAvailabilityDto> = {};
+  /** Restrictions and properties of desks, by number. */
+  deskExtras: Record<string, Partial<DeskAvailabilityDto>> = {};
+  /** The person the availability was last read for, if not the current one. */
+  availabilityFor: string | null | undefined;
 
   constructor(private readonly organizationId: string) {}
 
   availability(
     _organizationId: string,
     floorPlanId: string,
-    date: string
+    date: string,
+    personId?: string | null
   ): Observable<FloorPlanAvailabilityDto> {
+    this.availabilityFor = personId;
     const floorPlan = this.floorPlan(floorPlanId);
     const activeDesks = (floorPlan?.desks ?? []).filter(desk => desk.active);
     const onDay = this.bookings.filter(
@@ -124,6 +131,7 @@ export class FakeDeskBookings {
             mine: booking.person === ME,
             person: booking.person,
           })),
+        ...this.deskExtras[desk.number],
       })),
       ...this.policies,
     });

@@ -409,7 +409,9 @@
       "booked": "Gebucht",
       "mine": "Von mir gebucht",
       "inactive": "Inaktiv",
-      "bookedFor": "Gebucht für {{name}}"
+      "bookedFor": "Gebucht für {{name}}",
+      "restricted": "Für Sie nicht buchbar",
+      "restrictedFor": "Für {{name}} nicht buchbar"
     },
     "deskState": "{{number}} — {{state}}",
     "selectDate": "Datum wählen",
@@ -453,7 +455,8 @@
       "FLOOR_PLAN_CLOSED": "Der Grundriss ist an diesem Tag geschlossen.",
       "CAPACITY_REACHED": "Der Grundriss hat für diese Zeit keine Kapazität mehr frei.",
       "MAX_UPCOMING_BOOKINGS_REACHED": "Du hast die maximale Anzahl anstehender Buchungen erreicht.",
-      "CANCELLATION_CUTOFF_PASSED": "Die Buchung kann nicht mehr storniert werden."
+      "CANCELLATION_CUTOFF_PASSED": "Die Buchung kann nicht mehr storniert werden.",
+      "DESK_RESTRICTED": "Der Arbeitsplatz ist für andere Teams reserviert."
     },
     "myBookings": "Meine Buchungen",
     "policies": "Buchungsgrenzen",
@@ -473,6 +476,12 @@
     "cancelConfirmation": {
       "title": "Buchung stornieren?",
       "message": "Die Buchung von Arbeitsplatz {{desk}} durch {{person}} ({{slot}}) wird storniert. {{person}} wird benachrichtigt."
+    },
+    "restrictedText": "Dieser Arbeitsplatz ist für Teams reserviert, in denen Sie nicht Mitglied sind.",
+    "restrictedForText": "Dieser Arbeitsplatz ist für Teams reserviert, in denen {{name}} nicht Mitglied ist.",
+    "filters": {
+      "title": "Filter",
+      "active": "Filter ({{count}})"
     }
   },
   "myDeskBookings": {

@@ -84,6 +84,16 @@ describe('desk booking model', () => {
     expect(deskState(desk([], false), 'MORNING')).toBe('inactive');
   });
 
+  it('shows desks reserved for other teams as restricted, unless booked by me', () => {
+    const restricted = { ...desk([]), restricted: true };
+
+    expect(deskState(restricted, 'FULL_DAY')).toBe('restricted');
+    expect(freeSlots(restricted)).toEqual([]);
+    expect(
+      deskState({ ...desk([['MORNING', true]]), restricted: true }, 'MORNING')
+    ).toBe('mine');
+  });
+
   it('lists the slots that are still free', () => {
     expect(freeSlots(desk([]))).toEqual(['FULL_DAY', 'MORNING', 'AFTERNOON']);
     expect(freeSlots(desk([['MORNING', false]]))).toEqual(['AFTERNOON']);
@@ -204,10 +214,11 @@ describe('desk booking model', () => {
     const error = new ApiError('Validation failed.', 400, [
       { code: 'DESK_ALREADY_BOOKED', message: 'already booked' },
       { code: 'SOMETHING_ELSE', message: 'Something else.' },
+      { code: 'DESK_RESTRICTED', message: 'restricted' },
     ]);
 
     expect(bookingErrorMessage(error, translate)).toBe(
-      '<DESK_ALREADY_BOOKED> Something else.'
+      '<DESK_ALREADY_BOOKED> Something else. <DESK_RESTRICTED>'
     );
     expect(bookingErrorMessage(new ApiError('Gone', 404), translate)).toBe(
       'Gone'

@@ -195,18 +195,22 @@ export class DeskBookingStore {
     const organizationId = this.organizationId();
     const floorPlanId = this.floorPlanId();
     const date = this.date();
+    // restrictions apply to the person booked for
+    const personId = this.bookingFor()?.personId;
     return {
       queryKey: DESK_BOOKINGS_KEYS.availability(
         organizationId,
         floorPlanId,
-        date
+        date,
+        personId
       ),
       queryFn: () =>
         lastValueFrom(
           this.deskBookingsService.availability(
             organizationId,
             floorPlanId,
-            date
+            date,
+            personId
           )
         ),
       enabled: !!organizationId && !!floorPlanId,

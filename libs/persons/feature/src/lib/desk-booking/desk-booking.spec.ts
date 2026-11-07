@@ -16,6 +16,7 @@ import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import {
   DeskBookingsApiService,
+  DeskPropertiesRepository,
   EmployeesApiService,
   FloorPlansApiService,
   ORGANIZATIONS_KEYS,
@@ -23,6 +24,8 @@ import {
 } from '@vuestra/persons/data-access';
 import { BehaviorSubject, map, of } from 'rxjs';
 import { FloorPlanAvailabilityDto } from '@vuestra/persons/api';
+import { PropertyDefinition } from '@vuestra/properties/api';
+import { PROPERTIES_TEST_TRANSLATIONS } from '@vuestra/properties/ui';
 import en from '../../i18n/en.json';
 import { FakeDeskBookings } from '../testing/fake-desk-bookings';
 import { TEST_ORGANIZATIONS } from '../testing/test-data';
@@ -31,6 +34,13 @@ import { today } from './desk-booking-model';
 import { DeskBooking } from './desk-booking';
 
 const ACTIVE = TEST_ORGANIZATIONS.filter(o => o.status === 'ACTIVE');
+const MONITOR: PropertyDefinition = {
+  key: 'monitor',
+  name: 'Monitor',
+  type: 'CHECKBOX',
+  required: false,
+  position: 0,
+};
 
 describe('DeskBooking', () => {
   let fixture: ComponentFixture<DeskBooking>;
@@ -47,6 +57,9 @@ describe('DeskBooking', () => {
   /** Policies reported with the availability. */
   let policies: Partial<FloorPlanAvailabilityDto>;
   let confirm: ReturnType<typeof vi.fn>;
+  /** Restrictions and properties of desks, by number. */
+  let deskExtras: FakeDeskBookings['deskExtras'];
+  let definitions: PropertyDefinition[];
 
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
   const marker = (label: string) =>
@@ -73,6 +86,9 @@ describe('DeskBooking', () => {
         snapshot: {},
       },
     });
+    vi.spyOn(TestBed.inject(DeskPropertiesRepository), 'list').mockReturnValue(
+      of(definitions)
+    );
     fixture = TestBed.createComponent(DeskBooking);
     portal = renderFeatureShellSlot('actions');
     element = fixture.nativeElement;
@@ -98,6 +114,8 @@ describe('DeskBooking', () => {
   beforeEach(async () => {
     floorImage = undefined;
     policies = {};
+    deskExtras = {};
+    definitions = [];
     confirm = vi.fn(() => of(false));
     downloadImage = vi.fn(() => of(new Blob(['png'])));
     toast = { success: vi.fn(), error: vi.fn() };
@@ -108,6 +126,7 @@ describe('DeskBooking', () => {
           langs: {
             en: {
               persons: en,
+              ...PROPERTIES_TEST_TRANSLATIONS,
               'deskBookingSlot.fullDay': 'Full day',
               'deskBookingSlot.morning': 'Morning',
               'deskBookingSlot.afternoon': 'Afternoon',
@@ -140,7 +159,10 @@ describe('DeskBooking', () => {
         {
           provide: DeskBookingsApiService,
           useFactory: () =>
-            Object.assign(new FakeDeskBookings(ACTIVE[0].id), { policies }),
+            Object.assign(new FakeDeskBookings(ACTIVE[0].id), {
+              policies,
+              deskExtras,
+            }),
         },
         {
           provide: FloorPlansApiService,
@@ -194,6 +216,49 @@ describe('DeskBooking', () => {
       'A-4 — Booked by me'
     );
     expect(marker('B-4')!.getAttribute('aria-disabled')).toBe('true');
+  });
+
+  it('shows desks reserved for other teams as not bookable', async () => {
+    deskExtras['A-1'] = { restricted: true };
+    await render();
+
+    expect(marker('A-1')!.getAttribute('aria-label')).toBe(
+      'A-1 — Not bookable for you'
+    );
+    expect(
+      element.querySelector('[aria-label="Legend"]')?.textContent
+    ).toContain('Not bookable for you');
+    await select('A-1');
+
+    expect(text()).toContain('reserved for teams you are not a member of');
+    expect(button('Book Full day')).toBeUndefined();
+  });
+
+  it('shows the properties of desks and filters by them', async () => {
+    definitions = [MONITOR];
+    deskExtras['A-1'] = { properties: { monitor: true } };
+    await render();
+    await select('A-1');
+
+    const details = element.querySelector('desk-booking-details');
+    expect(details?.textContent).toContain('Monitor');
+    expect(details?.textContent).toContain('Yes');
+    button('Filter')?.click();
+    await fixture.whenStable();
+    expect(document.querySelector('property-filter')?.textContent).toContain(
+      'Only with Monitor'
+    );
+    (document.querySelector('.cdk-overlay-backdrop') as HTMLElement)?.click();
+
+    queryParams.next({ 'prop.monitor': 'true' });
+    await settle();
+
+    expect(button('Filter (1)')).toBeDefined();
+    expect(marker('A-1')!.getAttribute('aria-label')).toBe('A-1 — Free');
+    expect(marker('A-2')!.getAttribute('aria-disabled')).toBe('true');
+    const list = element.querySelector('desk-booking-list')?.textContent;
+    expect(list).toContain('A-1');
+    expect(list).not.toContain('A-2');
   });
 
   it('caches the active organizations as the overview does', async () => {
@@ -427,6 +492,10 @@ describe('DeskBooking', () => {
       const book = vi.spyOn(TestBed.inject(DeskBookingsApiService), 'book');
 
       expect(text()).toContain('Desks are booked for Bob Doe.');
+      expect(
+        (TestBed.inject(DeskBookingsApiService) as unknown as FakeDeskBookings)
+          .availabilityFor
+      ).toBe('bob');
       await select('A-1');
       button('Book Afternoon')!.click();
       await settle();
