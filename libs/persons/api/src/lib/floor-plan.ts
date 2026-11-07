@@ -1,3 +1,9 @@
+import {
+  PropertyType,
+  PropertyValueErrorCode,
+  PropertyValues,
+} from '@vuestra/properties/api';
+
 /** Day of the week, as named by the backend. */
 export type DayOfWeek =
   | 'MONDAY'
@@ -34,6 +40,10 @@ export interface DeskDto {
   number: string;
   description?: string | null;
   active: boolean;
+  /** Values of the organization's desk properties, by key. */
+  properties?: PropertyValues;
+  /** Teams the desk is restricted to; empty for everyone. */
+  teamIds?: string[];
 }
 
 /**
@@ -56,6 +66,10 @@ export interface FloorPlanDto {
   capacityPercent: number;
   /** Closures ending today or later. */
   closures: FloorPlanClosureDto[];
+  /** Teams the floor plan is restricted to; empty for everyone. */
+  teamIds?: string[];
+  /** Whether employees outside the teams don't see the floor plan at all. */
+  hiddenFromOthers?: boolean;
   layout?: unknown;
   desks?: DeskDto[];
   creator?: string;
@@ -73,7 +87,11 @@ export interface CreateFloorPlanDto {
   capacityPercent?: number;
 }
 
-export type UpdateFloorPlanDto = CreateFloorPlanDto;
+/** Without `teamIds` and `hiddenFromOthers`, an update keeps the current values. */
+export interface UpdateFloorPlanDto extends CreateFloorPlanDto {
+  teamIds?: string[];
+  hiddenFromOthers?: boolean;
+}
 
 export interface SaveFloorPlanLayoutDto {
   layout: unknown;
@@ -113,7 +131,18 @@ export type FloorPlanLayoutErrorCode =
   | 'DESK_NUMBER_DUPLICATE'
   | 'DESK_DESCRIPTION_TOO_LONG'
   | 'DESK_MARKER_DUPLICATE'
-  | 'DESK_HAS_UPCOMING_BOOKINGS';
+  | 'DESK_HAS_UPCOMING_BOOKINGS'
+  | 'DESK_TEAM_INVALID'
+  | PropertyValueErrorCode;
 
 /** Code of a rejected closure (400 `VALIDATION_ERROR`). */
 export type FloorPlanClosureErrorCode = 'CLOSURE_ENDS_BEFORE_START';
+
+/** The property types desks support; the free desk search filters by them. */
+export const DESK_PROPERTY_TYPES: readonly PropertyType[] = [
+  'CHECKBOX',
+  'NUMBER',
+  'TEXT',
+  'SELECT',
+  'MULTI_SELECT',
+];

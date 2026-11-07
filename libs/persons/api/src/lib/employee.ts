@@ -1,5 +1,6 @@
 import { CollectionRequestDto } from '@vuestra/backend/api';
 import { OrganizationRole } from './organization';
+import { TeamRefDto } from './team';
 
 export type LoginStatus = 'CONNECTED' | 'NOT_CONNECTED' | 'NO_EMAIL';
 
@@ -24,6 +25,8 @@ export interface EmployeeDto {
   startDate?: string | null;
   endDate?: string | null;
   loginStatus: LoginStatus;
+  /** The teams of the employee in the organization, by name. */
+  teams?: TeamRefDto[];
 }
 
 /**
@@ -55,4 +58,6 @@ export interface EmployeesRequestParamDto extends CollectionRequestDto {
   role?: OrganizationRole;
   /** Include employments that ended before today. */
   includeFormer?: boolean;
+  /** Only members of this team. */
+  teamId?: string;
 }

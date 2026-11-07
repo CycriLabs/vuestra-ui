@@ -1,9 +1,15 @@
+import { PropertyValues } from '@vuestra/properties/api';
+
 /** Bookable desk stored in the layout as `FloorMarker.data.desk`. */
 export interface DeskMarkerData {
   number: string;
   description?: string;
   /** Inactive desks (e.g. under maintenance) cannot be booked; default true. */
   active?: boolean;
+  /** Values of the organization's desk properties, by key. */
+  properties?: PropertyValues;
+  /** IDs of the teams the desk is restricted to; none for everyone. */
+  teams?: string[];
 }
 
 /**
@@ -11,6 +17,10 @@ export interface DeskMarkerData {
  * would be a weak type, which markers without `data` would not satisfy.
  */
 type MarkerWithData = object;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
 
 function dataOf(marker: MarkerWithData): Record<string, unknown> | null {
   const data = (marker as { data?: unknown }).data;
@@ -23,11 +33,21 @@ function dataOf(marker: MarkerWithData): Record<string, unknown> | null {
 export function readDeskMarker(marker: MarkerWithData): DeskMarkerData | null {
   const desk = dataOf(marker)?.['desk'];
   if (!desk || typeof desk !== 'object' || Array.isArray(desk)) return null;
-  const { number, description, active } = desk as Record<string, unknown>;
+  const { number, description, active, properties, teams } = desk as Record<
+    string,
+    unknown
+  >;
+  const teamIds = Array.isArray(teams)
+    ? teams.filter((team): team is string => typeof team === 'string')
+    : [];
   return {
     number: typeof number === 'string' ? number : '',
     ...(typeof description === 'string' && { description }),
     ...(typeof active === 'boolean' && { active }),
+    ...(isRecord(properties) && {
+      properties: properties as PropertyValues,
+    }),
+    ...(teamIds.length > 0 && { teams: teamIds }),
   };
 }
 

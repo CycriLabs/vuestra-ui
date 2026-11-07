@@ -4,6 +4,9 @@ export class OrganizationsApi {
     '{api}/business/query/organizations/{id}';
   static readonly QUERY_EMPLOYEES =
     '{api}/business/query/organizations/{id}/employees';
+  static readonly QUERY_TEAMS = '{api}/business/query/organizations/{id}/teams';
+  static readonly QUERY_TEAM =
+    '{api}/business/query/organizations/{id}/teams/{teamId}';
 
   static readonly COMMAND_ORGANIZATIONS =
     '{api}/business/command/organizations';
@@ -17,4 +20,12 @@ export class OrganizationsApi {
     '{api}/business/command/organizations/{id}/employees';
   static readonly COMMAND_EMPLOYEE =
     '{api}/business/command/organizations/{id}/employees/{employmentId}';
+  static readonly COMMAND_TEAMS =
+    '{api}/business/command/organizations/{id}/teams';
+  static readonly COMMAND_TEAM =
+    '{api}/business/command/organizations/{id}/teams/{teamId}';
+  static readonly COMMAND_TEAM_MEMBERS =
+    '{api}/business/command/organizations/{id}/teams/{teamId}/members';
+  static readonly COMMAND_TEAM_MEMBER =
+    '{api}/business/command/organizations/{id}/teams/{teamId}/members/{employmentId}';
 }

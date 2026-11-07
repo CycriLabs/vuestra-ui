@@ -21,3 +21,5 @@ export {
 export { OrganizationsRepository } from './lib/organizations-repository';
 export { PERSONS_KEYS, PersonsClient } from './lib/persons-client';
 export { PersonsRepository } from './lib/persons-repository';
+export { DeskPropertiesRepository } from './lib/desk-properties-repository';
+export { TEAMS_KEYS, TeamsApiService } from './lib/teams-api.service';
