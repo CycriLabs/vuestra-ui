@@ -6,6 +6,11 @@ import en from '../../../i18n/en.json';
 import { testFloorPlans } from '../../testing/test-floor-plans';
 import { FloorPlanDialog, FloorPlanDialogData } from './floor-plan-dialog';
 
+const TEAMS = [
+  { id: 'team-marketing', name: 'Marketing' },
+  { id: 'team-sales', name: 'Sales' },
+];
+
 describe('FloorPlanDialog', () => {
   let fixture: ComponentFixture<FloorPlanDialog>;
   let element: HTMLElement;
@@ -149,7 +154,57 @@ describe('FloorPlanDialog', () => {
       building: testFloorPlans('org-1')[0].building,
       bookableWeekdays: ['MONDAY', 'FRIDAY'],
       capacityPercent: 40,
+      teamIds: [],
+      hiddenFromOthers: false,
     });
+  });
+
+  it('offers no team restriction for new floor plans', async () => {
+    await create({ teams: TEAMS });
+
+    expect(element.querySelector('#floor-plan-teams')).toBeNull();
+    expect(element.querySelector('#floor-plan-hidden')).toBeNull();
+  });
+
+  it('restricts a floor plan to teams and hides it from others', async () => {
+    await create({
+      floorPlan: {
+        ...testFloorPlans('org-1')[0],
+        teamIds: ['team-marketing'],
+        hiddenFromOthers: false,
+      },
+      teams: TEAMS,
+    });
+    expect(text()).toContain('Bookable for');
+    expect(text()).toContain('Marketing');
+
+    element
+      .querySelector<HTMLElement>(
+        '#floor-plan-hidden button, #floor-plan-hidden'
+      )
+      ?.click();
+    await fixture.whenStable();
+    await submit();
+
+    expect(close).toHaveBeenCalledWith(
+      expect.objectContaining({
+        teamIds: ['team-marketing'],
+        hiddenFromOthers: true,
+      })
+    );
+  });
+
+  it('only hides floor plans restricted to teams', async () => {
+    await create({
+      floorPlan: { ...testFloorPlans('org-1')[0], hiddenFromOthers: true },
+      teams: TEAMS,
+    });
+
+    await submit();
+
+    expect(close).toHaveBeenCalledWith(
+      expect.objectContaining({ teamIds: [], hiddenFromOthers: false })
+    );
   });
 
   it('closes with null on cancel', async () => {

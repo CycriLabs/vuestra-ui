@@ -8,13 +8,16 @@ import { QueryClient } from '@vuestra/core/http';
 import { provideHttpTesting } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { OrganizationDto } from '@vuestra/persons/api';
-import { FloorPlansApiService } from '@vuestra/persons/data-access';
+import {
+  FloorPlansApiService,
+  TeamsApiService,
+} from '@vuestra/persons/data-access';
 import { of } from 'rxjs';
 import en from '../../i18n/en.json';
 import { today } from '../desk-booking/desk-booking-model';
 import { FloorPlanClosuresDialog } from '../dialogs/floor-plan-closures-dialog';
 import { FloorPlanDialog } from '../dialogs/floor-plan-dialog';
-import { TEST_ORGANIZATIONS } from '../testing/test-data';
+import { TEST_ORGANIZATIONS, TEST_TEAMS } from '../testing/test-data';
 import { testFloorPlanList } from '../testing/test-floor-plans';
 import { FloorPlansSection } from './floor-plans-section';
 
@@ -90,6 +93,13 @@ describe('FloorPlansSection', () => {
         { provide: Dialog, useValue: { open: openDialog } },
         { provide: ConfirmationService, useValue: { open: confirm } },
         { provide: FloorPlansApiService, useValue: floorPlans },
+        {
+          provide: TeamsApiService,
+          useValue: {
+            list: () =>
+              of({ data: TEST_TEAMS, meta: { count: 2, filterCount: 2 } }),
+          },
+        },
         { provide: ToastService, useValue: toast },
       ],
     }).compileComponents();
@@ -158,6 +168,12 @@ describe('FloorPlansSection', () => {
     button('Edit')!.click();
     await vi.waitFor(() => expect(toast.success).toHaveBeenCalled());
 
+    expect(openDialog).toHaveBeenCalledWith(
+      FloorPlanDialog,
+      expect.objectContaining({
+        data: expect.objectContaining({ teams: TEST_TEAMS }),
+      })
+    );
     expect(floorPlans.update).toHaveBeenCalledWith(
       OWNED.id,
       'b6f0d6f2-1c7e-4f4f-9d43-2f6a7c1e5a10',
@@ -204,13 +220,17 @@ describe('FloorPlansSection', () => {
               },
             ],
           },
-          annex,
+          { ...annex, teamIds: ['team-marketing'], hiddenFromOthers: true },
         ],
         meta: { count: 2, filterCount: 2, totalCount: 2 },
       })
     );
     await render(OWNED);
 
+    expect(rows()[1].textContent).toContain(
+      'Only Marketing, hidden from others'
+    );
+    expect(rows()[0].textContent).not.toContain('Only');
     expect(rows()[0].textContent).toContain('Closed today');
     expect(rows()[0].textContent).toContain('Max. 50 %');
     expect(rows()[0].textContent).toContain('Mon, Tue, Fri');

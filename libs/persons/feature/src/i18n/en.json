@@ -229,7 +229,12 @@
       "FRIDAY": "Fri",
       "SATURDAY": "Sat",
       "SUNDAY": "Sun"
-    }
+    },
+    "teams": "Bookable for",
+    "everyone": "Everyone",
+    "teamsHint": "Only members of these teams can book desks of this floor plan. Leave empty for everyone.",
+    "hiddenFromOthers": "Hide from others",
+    "hiddenFromOthersHint": "Employees outside the teams do not see the floor plan at all. Admins and owners always see it."
   },
   "floorPlanClosuresDialog": {
     "title": "Closures of {{floorPlan}}",
@@ -283,13 +288,16 @@
     "errors": {
       "create": "The floor plan could not be created",
       "rename": "The floor plan could not be saved",
-      "delete": "The floor plan could not be deleted"
+      "delete": "The floor plan could not be deleted",
+      "teamInvalid": "A selected team does not exist (anymore). Reload and try again."
     },
     "closures": "Closures",
     "rules": "Booking rules",
     "closedToday": "Closed today",
     "capacity": "Max. {{percent}} %",
-    "allBookings": "All bookings"
+    "allBookings": "All bookings",
+    "only": "Only {{teams}}",
+    "onlyHidden": "Only {{teams}}, hidden from others"
   },
   "deskBookingSettings": {
     "title": "Desk booking",
@@ -361,7 +369,9 @@
       "DESK_NUMBER_DUPLICATE": "The desk number {{desk}} is used twice.",
       "DESK_DESCRIPTION_TOO_LONG": "A desk description is too long.",
       "DESK_MARKER_DUPLICATE": "Two desks use the same marker.",
-      "DESK_HAS_UPCOMING_BOOKINGS": "Desk {{desk}} has upcoming bookings and cannot be removed; deactivate it instead."
+      "DESK_HAS_UPCOMING_BOOKINGS": "Desk {{desk}} has upcoming bookings and cannot be removed; deactivate it instead.",
+      "DESK_TEAM_INVALID": "Desk {{desk}} is bookable for a team that does not exist (anymore).",
+      "PROPERTY": "Desk {{desk}}, {{property}}: {{message}}"
     },
     "errors": {
       "save": "The floor plan could not be saved",
@@ -377,7 +387,12 @@
     "description": "Description",
     "descriptionPlaceholder": "E.g. window seat, standing desk",
     "active": "Active",
-    "activeHint": "Inactive desks cannot be booked, e.g. during maintenance."
+    "activeHint": "Inactive desks cannot be booked, e.g. during maintenance.",
+    "teams": "Bookable for",
+    "everyone": "Everyone",
+    "teamsHint": "Only members of these teams can book the desk. Leave empty for everyone.",
+    "unknownTeam": "Deleted team",
+    "properties": "Properties"
   },
   "deskBooking": {
     "organization": "Organization",

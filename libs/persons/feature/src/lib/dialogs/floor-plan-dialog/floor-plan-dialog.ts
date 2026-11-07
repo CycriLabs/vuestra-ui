@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import {
+  disabled,
   form,
   FormField,
   FormRoot,
@@ -20,18 +21,23 @@ import {
 } from '@vuestra/components/form-field';
 import { Icon } from '@vuestra/components/icon';
 import { Input } from '@vuestra/components/input';
+import { Select } from '@vuestra/components/select';
 import { SelectButtonImports } from '@vuestra/components/select-button';
+import { Switch } from '@vuestra/components/switch';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import {
-  CreateFloorPlanDto,
   DAYS_OF_WEEK,
   DayOfWeek,
   FloorPlanDto,
+  TeamRefDto,
+  UpdateFloorPlanDto,
 } from '@vuestra/persons/api';
 
 export interface FloorPlanDialogData {
   /** The floor plan to edit; creates a new one if not given. */
   floorPlan?: FloorPlanDto;
+  /** The teams of the organization, to restrict an existing floor plan to. */
+  teams?: readonly TeamRefDto[];
 }
 
 interface FloorPlanModel {
@@ -40,6 +46,8 @@ interface FloorPlanModel {
   bookableWeekdays: DayOfWeek[];
   /** Empty for no cap. */
   capacityPercent: number | null;
+  teamIds: string[];
+  hiddenFromOthers: boolean;
 }
 
 /** Capacity of floor plans without cap. */
@@ -48,8 +56,9 @@ const NO_CAP = 100;
 /**
  * Creates a floor plan or edits one: name, building and its booking rules,
  * i.e. the bookable weekdays and an optional cap on the share of desks booked
- * at the same time. Closes with the values to save, or `null` on cancel;
- * saving is up to the caller.
+ * at the same time. Existing floor plans can be restricted to teams and then
+ * hidden from everybody else. Closes with the values to save, or `null` on
+ * cancel; saving is up to the caller.
  */
 @Component({
   selector: 'floor-plan-dialog',
@@ -61,7 +70,9 @@ const NO_CAP = 100;
     FormFieldImports,
     Icon,
     Input,
+    Select,
     SelectButtonImports,
+    Switch,
     TranslocoDirective,
   ],
   template: `
@@ -134,6 +145,37 @@ const NO_CAP = 100;
             />
             <vx-hint>{{ t('capacityPercentHint') }}</vx-hint>
           </vx-form-field>
+
+          @if (isEdit) {
+            <vx-form-field>
+              <label for="floor-plan-teams" vxLabel>{{ t('teams') }}</label>
+              <vx-select
+                bindLabel="name"
+                bindValue="id"
+                id="floor-plan-teams"
+                [formField]="form.teamIds"
+                [items]="teams"
+                [multiple]="true"
+                [placeholder]="t('everyone')"
+              />
+              <vx-hint>{{ t('teamsHint') }}</vx-hint>
+            </vx-form-field>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-sm font-medium" for="floor-plan-hidden">
+                  {{ t('hiddenFromOthers') }}
+                </label>
+                <vx-switch
+                  id="floor-plan-hidden"
+                  [formField]="form.hiddenFromOthers"
+                />
+              </div>
+              <p class="text-muted-foreground text-xs">
+                {{ t('hiddenFromOthersHint') }}
+              </p>
+            </div>
+          }
         </div>
       </div>
 
@@ -157,13 +199,14 @@ const NO_CAP = 100;
 export class FloorPlanDialog {
   private readonly transloco = inject(TranslocoService);
   protected readonly dialogRef =
-    inject<DialogRef<CreateFloorPlanDto | null>>(DialogRef);
+    inject<DialogRef<UpdateFloorPlanDto | null>>(DialogRef);
   private readonly data = inject<FloorPlanDialogData | null>(DIALOG_DATA, {
     optional: true,
   });
 
   protected readonly isEdit = !!this.data?.floorPlan;
   protected readonly days = DAYS_OF_WEEK;
+  protected readonly teams = [...(this.data?.teams ?? [])];
 
   protected readonly model = signal<FloorPlanModel>(
     toModel(this.data?.floorPlan)
@@ -186,17 +229,32 @@ export class FloorPlanDialog {
       );
       min(schemaPath.capacityPercent, 1);
       max(schemaPath.capacityPercent, NO_CAP);
+      // only floor plans restricted to teams can be hidden from others
+      disabled(
+        schemaPath.hiddenFromOthers,
+        ({ valueOf }) => valueOf(schemaPath.teamIds).length === 0
+      );
     },
     {
       submission: {
         action: async f => {
-          const { name, building, bookableWeekdays, capacityPercent } =
-            f().value();
+          const {
+            name,
+            building,
+            bookableWeekdays,
+            capacityPercent,
+            teamIds,
+            hiddenFromOthers,
+          } = f().value();
           this.dialogRef.close({
             name: name.trim(),
             building: building.trim(),
             bookableWeekdays,
             capacityPercent: capacityPercent || NO_CAP,
+            ...(this.isEdit && {
+              teamIds,
+              hiddenFromOthers: teamIds.length > 0 && hiddenFromOthers,
+            }),
           });
           return undefined;
         },
@@ -215,5 +273,7 @@ function toModel(floorPlan?: FloorPlanDto): FloorPlanModel {
       ? [...floorPlan.bookableWeekdays]
       : [...DAYS_OF_WEEK],
     capacityPercent: capacity < NO_CAP ? capacity : null,
+    teamIds: [...(floorPlan?.teamIds ?? [])],
+    hiddenFromOthers: floorPlan?.hiddenFromOthers ?? false,
   };
 }

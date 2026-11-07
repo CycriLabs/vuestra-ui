@@ -26,10 +26,13 @@ import {
 } from '@vuestra/core/http';
 import { FloorPlanDto, readDeskMarker } from '@vuestra/persons/api';
 import {
+  DeskPropertiesRepository,
   FLOOR_PLANS_KEYS,
   FloorPlansApiService,
   ORGANIZATIONS_KEYS,
   OrganizationsApiService,
+  TEAMS_KEYS,
+  TeamsApiService,
 } from '@vuestra/persons/data-access';
 import { lastValueFrom, Observable, of } from 'rxjs';
 import { floorPlanImageResolver } from '../floor-plans/floor-plan-images';
@@ -59,6 +62,8 @@ export class FloorPlanEditorStore {
   private readonly queryClient = inject(QueryClient);
   private readonly organizationsService = inject(OrganizationsApiService);
   private readonly floorPlansService = inject(FloorPlansApiService);
+  private readonly deskProperties = inject(DeskPropertiesRepository);
+  private readonly teamsService = inject(TeamsApiService);
 
   private readonly params = toSignal(inject(ActivatedRoute).paramMap, {
     initialValue: null,
@@ -91,6 +96,27 @@ export class FloorPlanEditorStore {
       retry: false,
     };
   });
+
+  readonly propertiesQuery = injectQuery(() => ({
+    ...this.deskProperties.definitions(
+      DeskPropertiesRepository.path(this.organizationId())
+    ),
+    enabled: !!this.organizationId(),
+  }));
+
+  readonly teamsQuery = injectQuery(() => {
+    const id = this.organizationId();
+    return {
+      queryKey: TEAMS_KEYS.list(id),
+      queryFn: () => lastValueFrom(this.teamsService.list(id)),
+      enabled: !!id,
+    };
+  });
+
+  /** The desk properties of the organization, values are set per desk. */
+  readonly definitions = computed(() => this.propertiesQuery.data() ?? []);
+  /** The teams of the organization, desks can be restricted to. */
+  readonly teams = computed(() => this.teamsQuery.data()?.data ?? []);
 
   readonly organization = computed(() => this.organizationQuery.data());
   readonly floorPlan = computed(() => this.floorPlanQuery.data());
@@ -207,6 +233,18 @@ export class FloorPlanEditorStore {
         this.reset(normalizePlan(floorPlan.layout as Partial<FloorPlan>));
       });
     });
+  }
+
+  /**
+   * The desk number of the marker at a path of the layout, e.g.
+   * `layout.floors[0].markers[3].data.desk.properties.monitor`.
+   */
+  deskNumberAt(source: unknown): string | null {
+    const match = /floors\[(\d+)\]\.markers\[(\d+)\]/.exec(String(source));
+    if (!match) return null;
+    const marker =
+      this.plan().floors[Number(match[1])]?.markers[Number(match[2])];
+    return marker ? (readDeskMarker(marker)?.number ?? null) : null;
   }
 
   /** The desk number of a marker as last saved, e.g. of a desk that was removed since. */

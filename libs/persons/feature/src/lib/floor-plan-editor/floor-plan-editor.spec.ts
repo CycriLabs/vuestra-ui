@@ -16,14 +16,17 @@ import { provideHttpTesting } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { writeDeskMarker } from '@vuestra/persons/api';
 import {
+  DeskPropertiesRepository,
   FloorPlansApiService,
   OrganizationsApiService,
+  TeamsApiService,
 } from '@vuestra/persons/data-access';
+import { PROPERTIES_TEST_TRANSLATIONS } from '@vuestra/properties/ui';
 import { firstValueFrom, of, throwError } from 'rxjs';
 import en from '../../i18n/en.json';
 import { testFloorPlans } from '../testing/test-floor-plans';
 import { PATH_PARAM_ORGANIZATION_ID } from '../organization-details/organization-details-store';
-import { TEST_ORGANIZATIONS } from '../testing/test-data';
+import { TEST_ORGANIZATIONS, TEST_TEAMS } from '../testing/test-data';
 import { FloorPlanEditor } from './floor-plan-editor';
 import {
   FloorPlanEditorStore,
@@ -60,6 +63,17 @@ describe('FloorPlanEditor', () => {
         ),
       },
     });
+    vi.spyOn(TestBed.inject(DeskPropertiesRepository), 'list').mockReturnValue(
+      of([
+        {
+          key: 'monitor',
+          name: 'Monitor',
+          type: 'CHECKBOX',
+          required: false,
+          position: 0,
+        },
+      ])
+    );
     fixture = TestBed.createComponent(FloorPlanEditor);
     portal = renderFeatureShellSlot('actions');
     element = fixture.nativeElement;
@@ -115,7 +129,7 @@ describe('FloorPlanEditor', () => {
       imports: [
         FloorPlanEditor,
         TranslocoTestingModule.forRoot({
-          langs: { en: { persons: en } },
+          langs: { en: { persons: en, ...PROPERTIES_TEST_TRANSLATIONS } },
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
         }),
       ],
@@ -127,6 +141,13 @@ describe('FloorPlanEditor', () => {
         { provide: ConfirmationService, useValue: { open: confirm } },
         { provide: ToastService, useValue: toast },
         { provide: FloorPlansApiService, useValue: floorPlans },
+        {
+          provide: TeamsApiService,
+          useValue: {
+            list: () =>
+              of({ data: TEST_TEAMS, meta: { count: 2, filterCount: 2 } }),
+          },
+        },
         {
           provide: OrganizationsApiService,
           useValue: {
@@ -238,6 +259,43 @@ describe('FloorPlanEditor', () => {
 
     expect(text()).toContain(
       'Desk A-1 has upcoming bookings and cannot be removed'
+    );
+  });
+
+  it('names the desk and property of rejected values and teams', async () => {
+    floorPlans.saveLayout.mockReturnValue(
+      throwError(
+        () =>
+          new ApiError('Validation failed.', 400, [
+            {
+              code: 'PROPERTY_VALUE_INVALID',
+              message: 'invalid',
+              source:
+                'layout.floors[0].markers[0].data.desk.properties.monitor',
+              value: 'yes',
+            },
+            {
+              code: 'DESK_TEAM_INVALID',
+              message: 'unknown team',
+              source: 'layout.floors[0].markers[0].data.desk.teams[0]',
+              value: 'team-gone',
+            },
+          ])
+      )
+    );
+    await render(OWNED.id, HQ().id);
+    store.plan.set(renameFirstDesk(store.plan(), 'A-100'));
+    fixture.detectChanges();
+
+    button('Save')!.click();
+    await vi.waitFor(() => expect(store.layoutErrors()).toHaveLength(2));
+    fixture.detectChanges();
+
+    expect(text()).toContain(
+      'Desk A-100, Monitor: The value yes does not fit the property.'
+    );
+    expect(text()).toContain(
+      'Desk A-100 is bookable for a team that does not exist (anymore).'
     );
   });
 
