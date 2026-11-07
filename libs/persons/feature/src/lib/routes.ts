@@ -72,6 +72,12 @@ export const routes = [
         title: 'persons.organization-desk-bookings',
       },
       {
+        path: `:${PATH_PARAM_ORGANIZATION_ID}/find-desk`,
+        loadComponent: () =>
+          import('./find-desk/find-desk').then(m => m.FindDesk),
+        title: 'persons.find-desk',
+      },
+      {
         path: `:${PATH_PARAM_ORGANIZATION_ID}/floor-plans/:${PATH_PARAM_FLOOR_PLAN_ID}/edit`,
         loadComponent: () =>
           import('./floor-plan-editor/floor-plan-editor').then(

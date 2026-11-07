@@ -7,6 +7,7 @@
   "desk-booking": "Arbeitsplatzbuchung",
   "bookings": "Buchungen",
   "organization-desk-bookings": "Buchungen der Organisation",
+  "find-desk": "Arbeitsplatz finden",
   "sec-persons": {
     "add-person": "Person hinzufügen"
   },
@@ -482,7 +483,8 @@
     "filters": {
       "title": "Filter",
       "active": "Filter ({{count}})"
-    }
+    },
+    "findDesk": "Arbeitsplatz finden"
   },
   "myDeskBookings": {
     "title": "Meine Buchungen",
@@ -578,5 +580,19 @@
       "clear": "Filter zurücksetzen"
     },
     "newBooking": "Neue Buchung"
+  },
+  "findDesk": {
+    "date": "Datum",
+    "slot": "Zeit",
+    "searchFor": "Suchen für",
+    "searchForMe": "Mich",
+    "searchForHint": "Es wird für {{name}} gesucht.",
+    "results": "Freie Arbeitsplätze",
+    "count": "{{count}} freie Arbeitsplätze",
+    "emptyTitle": "Kein freier Arbeitsplatz",
+    "emptyText": "Kein Arbeitsplatz passt zu Datum, Zeit und Filtern. Versuchen Sie einen anderen Tag oder weniger Filter.",
+    "desk": "Arbeitsplatz {{number}}",
+    "open": "Buchen",
+    "openBooking": "Arbeitsplatzbuchung"
   }
 }

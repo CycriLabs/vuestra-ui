@@ -377,6 +377,24 @@ describe('DeskBooking', () => {
       expect(marker('C-1')!.classList).toContain('selected');
     });
 
+    it('selects the desk of the URL, e.g. from the free desk search', async () => {
+      await render({ desk: 'floor-2-marker-A-2' });
+
+      expect(text()).toContain('Desk A-2');
+      expect(marker('A-2')!.classList).toContain('selected');
+    });
+
+    it('opens the free desk search on the same date and slot', async () => {
+      await render({ slot: 'MORNING' });
+
+      const link = Array.from(
+        portal.querySelectorAll<HTMLAnchorElement>('a')
+      ).find(candidate => candidate.textContent?.includes('Find a desk'));
+      const href = decodeURIComponent(link?.getAttribute('href') ?? '');
+      expect(href).toContain(`date=${today()}`);
+      expect(href).toContain('slot=MORNING');
+    });
+
     it('shows only the available desks on request', async () => {
       await render();
 

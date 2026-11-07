@@ -1,4 +1,10 @@
-import { Component, computed, inject, linkedSignal } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  linkedSignal,
+  untracked,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@vuestra/components/button';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
@@ -7,15 +13,12 @@ import { VpFloorViewer } from '@vuestra/pro/floor-editor';
 import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
 import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox } from '@vuestra/components/notification';
-import { PopoverModule } from '@vuestra/components/popover';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import {
   DeskAvailabilityBookingDto,
   DeskBookingSlotMapping,
 } from '@vuestra/persons/api';
-import { isFilterableProperty } from '@vuestra/properties/api';
-import { PropertyFilter } from '@vuestra/properties/ui';
 import { truthy } from '@vuestra/utilities/rxjs';
 import {
   bookingPlan,
@@ -23,6 +26,7 @@ import {
   DeskState,
   personName,
 } from './desk-booking-model';
+import { DeskBookingFilterButton } from './desk-booking-filter-button';
 import { DeskBookingFilters } from './desk-booking-filters';
 import { DeskBookingPolicies } from './desk-booking-policies';
 import { DeskBookingStore } from './desk-booking-store';
@@ -47,6 +51,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
     TranslocoDirective,
     ApiErrorBox,
     Button,
+    DeskBookingFilterButton,
     DeskBookingPolicies,
     DeskBookingToolbar,
     DeskDetails,
@@ -56,13 +61,21 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
     VpFloorViewer,
     FeatureShellActions,
     Icon,
-    PopoverModule,
-    PropertyFilter,
     SkeletonComponent,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'persons.deskBooking'">
       <ng-container *vxShellActions>
+        @if (store.organization(); as organization) {
+          <a
+            variant="outline"
+            vx-button
+            [queryParams]="findDeskParams()"
+            [routerLink]="['..', organization.id, 'find-desk']"
+          >
+            <vx-icon>search</vx-icon> {{ t('findDesk') }}
+          </a>
+        }
         <a routerLink="../bookings" variant="outline" vx-button>
           <vx-icon>event_note</vx-icon> {{ t('myBookings') }}
         </a>
@@ -163,32 +176,8 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                   [floors]="desks()"
                   [(selectedMarker)]="selectedMarker"
                 >
-                  @if (filterable()) {
-                    <button
-                      data-test="desk-property-filters"
-                      size="sm"
-                      variant="outline"
-                      vx-button
-                      vxPopoverWidth="18rem"
-                      [vxPopoverTriggerFor]="propertyFilters"
-                    >
-                      <vx-icon>filter_list</vx-icon>
-                      {{
-                        filters.count()
-                          ? t('filters.active', { count: filters.count() })
-                          : t('filters.title')
-                      }}
-                    </button>
-                  }
+                  <desk-booking-filter-button />
                 </desk-booking-list>
-                <ng-template #propertyFilters>
-                  <property-filter
-                    idPrefix="desk-booking-filter"
-                    [definitions]="filters.definitions()"
-                    [filters]="filters.filters()"
-                    (filtersChange)="filters.setFilters($event)"
-                  />
-                </ng-template>
               </div>
             </div>
           }
@@ -209,11 +198,6 @@ export class DeskBooking {
     this.filters.filter(this.store.viewedAvailability())
   );
 
-  /** Whether any desk property can be filtered by. */
-  protected readonly filterable = computed(() =>
-    this.filters.definitions().some(isFilterableProperty)
-  );
-
   /** "Not bookable for you" only once a desk of the plan is restricted. */
   protected readonly legend = computed(() =>
     this.store.availability()?.desks.some(desk => desk.restricted)
@@ -221,16 +205,30 @@ export class DeskBooking {
       : LEGEND
   );
 
+  /** The free desk search on the date and slot, for the same person. */
+  protected readonly findDeskParams = computed(() => ({
+    date: this.store.date(),
+    slot: this.store.slot(),
+    ...this.filters.filterParams(),
+    ...(this.store.bookingFor()
+      ? { person: this.store.bookingFor()?.personId }
+      : {}),
+  }));
+
   /** Name of the employee an admin books for. */
   protected readonly bookingFor = computed(() => {
     const employee = this.store.bookingFor();
     return employee ? personName(employee) : null;
   });
 
-  /** The selected desk marker; cleared when another floor plan is shown. */
+  /**
+   * The selected desk marker: the desk of the query parameter at first,
+   * cleared when another floor plan is shown.
+   */
   protected readonly selectedMarker = linkedSignal<string, string | null>({
     source: () => this.store.floorPlanSummary()?.id ?? '',
-    computation: () => null,
+    computation: (_, previous) =>
+      !previous || !previous.source ? untracked(this.store.deskParam) : null,
   });
 
   protected readonly plan = computed(() =>
