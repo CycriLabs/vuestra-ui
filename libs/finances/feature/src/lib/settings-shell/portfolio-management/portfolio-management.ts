@@ -41,6 +41,7 @@ import {
           <vx-icon>add</vx-icon> {{ t('sec-settings.add-account') }}
         </button>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('actions.refresh')"
           (click)="onRefresh()"

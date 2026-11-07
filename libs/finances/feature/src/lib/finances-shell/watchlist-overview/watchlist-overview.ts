@@ -69,10 +69,11 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-watchlist'">
       <ng-container *vxShellActions>
-        <button variant="outline" vx-button (click)="onAdd()">
+        <button vx-button (click)="onAdd()">
           <vx-icon>add</vx-icon> {{ t('add-security') }}
         </button>
         <button
+          variant="outline"
           vx-button
           [disabled]="!canSynchronize()"
           [loading]="synchronizing()"

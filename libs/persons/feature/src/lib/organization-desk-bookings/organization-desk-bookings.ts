@@ -90,6 +90,7 @@ const I18N = 'persons.organizationDeskBookings';
           <vx-icon>download</vx-icon> {{ t('export') }}
         </button>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('refresh')"
           [disabled]="store.bookingsQuery.isFetching()"

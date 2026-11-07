@@ -96,6 +96,7 @@ import { OrganizationTeamsStore } from './organization-teams-store';
             }
           }
           <button
+            variant="outline"
             vx-button
             [attr.aria-label]="t('refresh')"
             [disabled]="organizationQuery.isFetching()"

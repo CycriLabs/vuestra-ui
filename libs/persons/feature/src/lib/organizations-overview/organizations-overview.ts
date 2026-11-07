@@ -40,6 +40,7 @@ import { OrganizationsOverviewStore } from './organizations-overview-store';
           <vx-icon>add</vx-icon> {{ t('create') }}
         </button>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('refresh')"
           [disabled]="organizationsQuery.isFetching()"

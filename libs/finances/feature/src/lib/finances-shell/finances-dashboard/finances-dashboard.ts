@@ -70,6 +70,7 @@ export class AiNexusCommandService implements AiCommandService {
     <ng-container *transloco="let t; prefix: 'finances'">
       <ng-container *vxShellActions>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('sec-dashboard.refresh')"
           (click)="store.reload()"

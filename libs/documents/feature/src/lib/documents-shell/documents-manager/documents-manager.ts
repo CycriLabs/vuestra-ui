@@ -49,6 +49,7 @@ import { DocumentsStore } from './documents.store';
 
       <ng-container *vxShellActions>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('actions.refresh')"
           [disabled]="store.documentsQuery.isFetching()"

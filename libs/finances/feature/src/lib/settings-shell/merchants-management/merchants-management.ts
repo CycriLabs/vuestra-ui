@@ -39,6 +39,7 @@ import { MerchantsStore } from './merchants.store';
           <vx-icon>add</vx-icon> {{ t('sec-settings.add-merchant') }}
         </button>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('actions.refresh')"
           (click)="onRefresh()"
