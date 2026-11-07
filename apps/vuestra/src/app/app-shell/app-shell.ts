@@ -7,6 +7,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { BreadcrumbComponent } from '@vuestra/components/breadcrumb';
 import { Button } from '@vuestra/components/button';
 import {
   COMMAND_CLIENT,
@@ -40,6 +41,7 @@ const mobileBreakpoint = 993;
   selector: 'app-shell',
   imports: [
     RouterModule,
+    BreadcrumbComponent,
     Button,
     CommandBar,
     CommandBarButton,
@@ -62,53 +64,63 @@ const mobileBreakpoint = 993;
       [mobileBreakpoint]="mobileBreakpoint"
       [(open)]="isSidenavOpen"
     >
-      <header class="app-toolbar gap-2" id="app-header" tabindex="-1">
-        @if (isAuthenticated()) {
-          <button
-            aria-label="Toggle navigation"
-            class="h-full w-12 cursor-pointer"
-            vxSidebarTrigger
-          >
-            <vx-icon size="s">menu</vx-icon>
-          </button>
-        }
-
-        @if (isSideBySide()) {
-          <a routerLink="/" variant="none" vx-button> Vuestra </a>
-        }
-
-        <div class="grow"></div>
-
-        @defer (on immediate) {
-          <vx-command-bar>
-            <ng-template #quickLinks>
-              <app-command-bar-links />
-            </ng-template>
-          </vx-command-bar>
-          <vx-command-bar-button />
-        } @placeholder (minimum 1s) {
-          <vx-skeleton width="250px" />
-        }
-
-        <a routerLink="blog" variant="none" vx-button>Blog</a>
-
-        @defer (on immediate) {
-          <logged-in-user-menu />
-        } @placeholder (minimum 1s) {
-          <vx-skeleton size="28px" type="circle" />
-        }
-      </header>
-
       @if (isAuthenticated()) {
         <vx-sidebar>
+          <div class="app-brand">
+            <a class="app-brand-link" routerLink="/">
+              <span aria-hidden="true" class="app-brand-mark">V</span>
+              <span class="text-sm font-bold">Vuestra</span>
+            </a>
+          </div>
           <nav aria-label="Primary" id="app-navigation" tabindex="-1">
             <vx-nav-menu class="overflow-hidden" />
           </nav>
         </vx-sidebar>
       }
 
-      <vx-sidebar-inset>
-        <main class="block h-full" id="main-content" tabindex="-1">
+      <vx-sidebar-inset class="flex flex-col">
+        <header class="app-topbar" id="app-header" tabindex="-1">
+          @if (isAuthenticated()) {
+            <button
+              aria-label="Toggle navigation"
+              size="icon-s"
+              variant="outline"
+              vx-button
+              vxSidebarTrigger
+            >
+              <vx-icon size="s">menu</vx-icon>
+            </button>
+            <vx-breadcrumb class="min-w-0" />
+          } @else {
+            <a class="app-brand-link" routerLink="/">
+              <span aria-hidden="true" class="app-brand-mark">V</span>
+              <span class="text-sm font-bold">Vuestra</span>
+            </a>
+          }
+
+          <div class="grow"></div>
+
+          @defer (on immediate) {
+            <vx-command-bar>
+              <ng-template #quickLinks>
+                <app-command-bar-links />
+              </ng-template>
+            </vx-command-bar>
+            <vx-command-bar-button />
+          } @placeholder (minimum 1s) {
+            <vx-skeleton width="250px" />
+          }
+
+          <a routerLink="blog" size="sm" variant="none" vx-button>Blog</a>
+
+          @defer (on immediate) {
+            <logged-in-user-menu />
+          } @placeholder (minimum 1s) {
+            <vx-skeleton size="28px" type="circle" />
+          }
+        </header>
+
+        <main class="min-h-0 flex-1" id="main-content" tabindex="-1">
           <router-outlet class="root-router-outlet" />
         </main>
       </vx-sidebar-inset>
@@ -116,20 +128,42 @@ const mobileBreakpoint = 993;
   `,
   styles: [
     `
-      .app-toolbar {
+      /* the side menu and the top bar share one light gray frame */
+      .app-topbar {
         display: flex;
+        flex-wrap: wrap;
+        flex-shrink: 0;
         align-items: center;
-        height: 64px;
-        /* one light gray frame with the side menu around the page */
+        gap: 8px;
+        min-height: 52px;
+        padding: 6px 16px;
         color: var(--foreground);
         background: var(--sidebar-background);
-        border-bottom: 1px solid var(--border);
-        position: fixed;
-        top: 0;
-        right: 0;
-        left: 0;
-        padding: 0 16px 0 0;
-        z-index: 10;
+        border-bottom: 1px solid var(--sidebar-border);
+      }
+
+      .app-brand {
+        padding: 14px 12px;
+        border-bottom: 1px solid var(--sidebar-border);
+      }
+
+      .app-brand-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--foreground);
+      }
+
+      .app-brand-mark {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: var(--radius-lg);
+        background: var(--primary);
+        color: var(--primary-foreground);
+        font-size: 0.875rem;
+        font-weight: 700;
       }
 
       /* landmarks only receive focus programmatically via the skip links */
@@ -139,9 +173,6 @@ const mobileBreakpoint = 993;
 
       .app-sidebar-provider {
         --sidebar-width: 260px;
-        --sidebar-mobile-shadow:
-          0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 3px 1px -2px rgba(0, 0, 0, 0.2),
-          0 1px 5px 0 rgba(0, 0, 0, 0.12);
       }
     `,
   ],
@@ -159,7 +190,6 @@ export class AppShell {
   protected readonly mobileBreakpoint = mobileBreakpoint;
   protected readonly isAuthenticated = inject(AuthService).isAuthenticated;
   protected readonly isSidenavOpen = inject(IS_SIDENAV_OPEN);
-  protected readonly isSideBySide = computed(() => !this.sidebar()?.isMobile());
   protected readonly skipLinks = computed<SkipLink[]>(() => [
     { target: 'main-content', label: 'Skip to main content' },
     ...(this.isAuthenticated() && this.sidebar()?.expanded()

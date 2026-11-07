@@ -1,4 +1,4 @@
-/* the app shell: the content fills the viewport below the top bar */
+/* the app shell fills the viewport */
 html,
 body {
   height: 100vh;
@@ -8,7 +8,7 @@ body {
   display: flex;
   flex-direction: column;
   position: absolute;
-  top: 64px;
+  top: 0;
   bottom: 0;
   left: 0;
   right: 0;

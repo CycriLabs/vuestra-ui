@@ -6,7 +6,7 @@ import {
   Router,
   RouterLink,
 } from '@angular/router';
-import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoService } from '@vuestra/core/i18n';
 import { filter, map } from 'rxjs';
 
 interface Breadcrumb {
@@ -16,20 +16,24 @@ interface Breadcrumb {
 
 @Component({
   selector: 'vx-breadcrumb',
-  imports: [RouterLink, TranslocoDirective],
+  imports: [RouterLink],
   template: `
-    <ng-container *transloco="let t">
-      <ol class="vx-breadcrumb text-xs">
+    <nav aria-label="Breadcrumb">
+      <ol class="vx-breadcrumb text-sm">
         @for (breadcrumb of breadcrumbs(); track $index) {
           <li
             class="vx-breadcrumb-item"
             [class]="{ 'vx-breadcrumb-active': $last }"
           >
-            <a [routerLink]="breadcrumb.url">{{ t(breadcrumb.label) }}</a>
+            <a
+              [attr.aria-current]="$last ? 'page' : null"
+              [routerLink]="breadcrumb.url"
+              >{{ breadcrumb.label }}</a
+            >
           </li>
         }
       </ol>
-    </ng-container>
+    </nav>
   `,
   styles: [
     `
@@ -39,6 +43,10 @@ interface Breadcrumb {
         list-style: none;
         margin: 0;
         padding: 0;
+
+        & > li {
+          color: var(--muted-foreground);
+        }
 
         & > li a {
           color: inherit;
@@ -54,8 +62,9 @@ interface Breadcrumb {
           content: '/';
         }
 
-        .vx-breadcrumb-active > a {
-          font-weight: 600;
+        .vx-breadcrumb-active {
+          color: var(--foreground);
+          font-weight: 500;
         }
       }
     `,
@@ -66,6 +75,21 @@ export class BreadcrumbComponent {
 
   private readonly router = inject(Router);
   private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly transloco = inject(TranslocoService);
+  /**
+   * Changes when a language or a lazy scope is loaded, since the labels of a
+   * feature come from its scope and the breadcrumb lives outside of it.
+   */
+  private readonly translations = toSignal(
+    this.transloco.events$.pipe(
+      filter(
+        event =>
+          event.type === 'translationLoadSuccess' ||
+          event.type === 'langChanged'
+      )
+    ),
+    { equal: () => false }
+  );
 
   private readonly rootRoute = toSignal(
     this.router.events.pipe(
@@ -84,9 +108,13 @@ export class BreadcrumbComponent {
     }
   );
 
-  protected readonly breadcrumbs = computed(() =>
-    this.setupBreadcrumbs(this.rootRoute().root)
-  );
+  protected readonly breadcrumbs = computed(() => {
+    this.translations();
+    return this.setupBreadcrumbs(this.rootRoute().root).map(breadcrumb => ({
+      ...breadcrumb,
+      label: this.transloco.translate(breadcrumb.label),
+    }));
+  });
 
   private setupBreadcrumbs(activatedRoute: ActivatedRoute): Breadcrumb[] {
     const rootBreadcrumb = this.getRootBreadcrumb();

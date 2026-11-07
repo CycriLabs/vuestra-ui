@@ -12,7 +12,7 @@ import { COMMAND_BAR_KEY, isApplePlatform } from './keys';
   template: `
     <button
       aria-haspopup="dialog"
-      class="flex min-w-62 cursor-pointer items-center gap-2 rounded-(--command-bar-button-radius) bg-(--command-bar-button-background) p-2 text-sm text-(--command-bar-button-foreground) shadow-(--command-bar-button-shadow)"
+      class="flex h-8 min-w-62 cursor-pointer items-center gap-2 rounded-(--command-bar-button-radius) border border-(--command-bar-button-border) bg-(--command-bar-button-background) px-2 text-sm text-(--command-bar-button-foreground) shadow-(--command-bar-button-shadow)"
       type="button"
       [attr.aria-expanded]="service.isOpen()"
       [attr.aria-keyshortcuts]="keyShortcuts()"

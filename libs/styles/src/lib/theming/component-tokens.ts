@@ -283,6 +283,7 @@ export interface CommandBarTokens {
   buttonRadius: TokenValue;
   buttonBackground: TokenValue;
   buttonForeground: TokenValue;
+  buttonBorder: TokenValue;
   buttonShadow: TokenValue;
 }
 
@@ -593,9 +594,11 @@ export const COMPONENT_TOKENS = {
     itemRadius: '{radius.sm}',
     itemActiveBackground: '{primary.200}',
     buttonRadius: '{radius.sm}',
-    buttonBackground: '{secondary}',
-    buttonForeground: '{foreground}',
-    buttonShadow: 'var(--shadow-md)',
+    // an outlined field in the top bar, brand color is kept for emphasis
+    buttonBackground: '{background}',
+    buttonForeground: '{mutedForeground}',
+    buttonBorder: '{border}',
+    buttonShadow: 'none',
     colorScheme: {
       // the light primary shade is too bright behind the light dark-mode text
       dark: { itemActiveBackground: '{primary.900}' },
