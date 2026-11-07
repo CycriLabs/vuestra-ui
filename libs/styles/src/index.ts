@@ -16,6 +16,9 @@ export {
   DENSITY_PRESETS,
   FONT_PRESETS,
   RADIUS_PRESETS,
+  type DensityPreset,
+  type FontPreset,
+  type RadiusPreset,
 } from './lib/theming/presets/partials';
 export {
   AzureBlue,
@@ -25,6 +28,7 @@ export {
   RoseRed,
 } from './lib/theming/presets/themes';
 export { provideTheme } from './lib/theming/provide-theme';
+export { scaleColor } from './lib/theming/scale-color';
 export { renderPreset, type RenderOptions } from './lib/theming/render-preset';
 export {
   THEME_CONFIG,

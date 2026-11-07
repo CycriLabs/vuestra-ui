@@ -9,7 +9,14 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import {
+  DENSITY_PRESETS,
+  DensityPreset,
+  RADIUS_PRESETS,
+  RadiusPreset,
+} from './presets/partials';
 import { ThemeService } from './theme.service';
+import { ThemePreset } from './tokens';
 
 export const CLASS_DARK_MODE = 'dark';
 /** Also read by the inline script in the `index.html` of the apps. */
@@ -19,15 +26,19 @@ const DARK_SCHEME_QUERY = '(prefers-color-scheme: dark)';
 /** `auto` follows the color scheme preferred by the operating system. */
 export type ColorSchemePreference = 'light' | 'dark' | 'auto';
 
+/** Unset options keep the values of the theme. */
 export interface AppearanceState {
   colorScheme?: ColorSchemePreference;
   theme?: string;
+  radius?: RadiusPreset;
+  density?: DensityPreset;
 }
 
 /**
- * The theme and color scheme chosen by the user. Persists them in the local
- * storage, applies the theme through the `ThemeService` and toggles the
- * `.dark` class on the document element.
+ * The theme, color scheme, radius and density chosen by the user. Persists
+ * them in the local storage, applies the theme with the radius and density
+ * through the `ThemeService` and toggles the `.dark` class on the document
+ * element.
  */
 @Service()
 export class AppearanceService {
@@ -49,6 +60,23 @@ export class AppearanceService {
     this.isDarkMode() ? 'light_mode' : 'dark_mode'
   );
   readonly theme = computed(() => this.state().theme);
+  /** The chosen radius, or the preset matching the radius of the theme. */
+  readonly radius = computed(
+    () =>
+      this.state().radius ??
+      matchingPreset(RADIUS_PRESETS, this.themePreset().semantic.radius)
+  );
+  /** The chosen density, or the preset matching the spacing of the theme. */
+  readonly density = computed(
+    () =>
+      this.state().density ??
+      matchingPreset(DENSITY_PRESETS, this.themePreset().semantic.spacing)
+  );
+  private readonly themePreset = computed<ThemePreset>(
+    () =>
+      this.themes.find(({ name }) => name === this.theme())?.preset ??
+      this.themeService.preset()
+  );
 
   constructor() {
     this.state.set({ ...this.loadState() });
@@ -59,8 +87,8 @@ export class AppearanceService {
     });
 
     effect(() => {
-      const theme = this.theme();
-      untracked(() => this.handleThemeTransition(theme));
+      const { theme, radius, density } = this.state();
+      untracked(() => this.applyTheme(theme, radius, density));
     });
 
     let initial = true;
@@ -94,10 +122,35 @@ export class AppearanceService {
     }));
   }
 
-  private handleThemeTransition(themeName: string | undefined): void {
+  setRadius(radius: RadiusPreset) {
+    this.state.update(state => ({ ...state, radius }));
+  }
+
+  setDensity(density: DensityPreset) {
+    this.state.update(state => ({ ...state, density }));
+  }
+
+  /**
+   * Applies the chosen theme, radius and density again, e.g. after a page
+   * previewed another preset.
+   */
+  restore(): void {
+    const { theme, radius, density } = this.state();
+    this.applyTheme(theme, radius, density);
+  }
+
+  private applyTheme(
+    themeName: string | undefined,
+    radius: RadiusPreset | undefined,
+    density: DensityPreset | undefined
+  ): void {
     const theme = this.themes.find(({ name }) => name === themeName);
     if (theme) {
-      this.themeService.use(theme.name);
+      this.themeService.use(
+        theme.name,
+        radius ? RADIUS_PRESETS[radius] : {},
+        density ? DENSITY_PRESETS[density] : {}
+      );
     }
   }
 
@@ -159,4 +212,14 @@ export class AppearanceService {
       );
     }
   }
+}
+
+/** Key of the partial preset that sets the given value, if any. */
+function matchingPreset<K extends string>(
+  presets: Record<K, { semantic: Record<string, unknown> }>,
+  value: unknown
+): K | undefined {
+  return (Object.keys(presets) as K[]).find(key =>
+    Object.values(presets[key].semantic).includes(value)
+  );
 }

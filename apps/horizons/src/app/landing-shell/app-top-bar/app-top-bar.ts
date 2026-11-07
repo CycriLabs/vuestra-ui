@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AppearanceMenu } from '@vuestra/components/appearance-menu';
 import { Button } from '@vuestra/components/button';
 import {
   COMMAND_CLIENT,
@@ -8,8 +9,6 @@ import {
   CommandBarService,
 } from '@vuestra/components/command-bar';
 import { Icon } from '@vuestra/components/icon';
-import { PopoverModule } from '@vuestra/components/popover';
-import { RadioGroupImports } from '@vuestra/components/radio-group';
 import { AppearanceService } from '@vuestra/styles';
 import { DocsCommandClient } from './docs-command-client';
 
@@ -17,12 +16,11 @@ import { DocsCommandClient } from './docs-command-client';
   selector: 'app-top-bar',
   imports: [
     RouterLink,
+    AppearanceMenu,
     Button,
     CommandBar,
     CommandBarButton,
     Icon,
-    PopoverModule,
-    RadioGroupImports,
   ],
   template: `
     <div class="layout-top-bar">
@@ -71,7 +69,7 @@ import { DocsCommandClient } from './docs-command-client';
       </button>
 
       <button
-        aria-label="darkMode"
+        aria-label="Toggle dark mode"
         class="mr-2"
         size="icon-s"
         variant="outline"
@@ -81,29 +79,8 @@ import { DocsCommandClient } from './docs-command-client';
         <vx-icon size="s">{{ darkModeIcon() }}</vx-icon>
       </button>
 
-      <button
-        aria-label="theme"
-        size="icon-s"
-        variant="outline"
-        vx-button
-        [vxPopoverTriggerFor]="themePopover"
-      >
-        <vx-icon size="s">palette</vx-icon>
-      </button>
+      <vx-appearance-menu />
     </div>
-
-    <ng-template #themePopover>
-      <vx-radio-group
-        [value]="selectedTheme()"
-        (valueChange)="selectTheme($event)"
-      >
-        @for (theme of themes; track theme.name) {
-          <vx-radio-button [value]="theme.name">
-            {{ theme.displayName }}
-          </vx-radio-button>
-        }
-      </vx-radio-group>
-    </ng-template>
   `,
   providers: [{ provide: COMMAND_CLIENT, useClass: DocsCommandClient }],
 })
@@ -127,16 +104,9 @@ export class AppTopBar {
     { title: 'Blocks', url: '/blocks', icon: 'web' },
   ];
 
-  protected readonly isDarkMode = this.appearance.isDarkMode;
   protected readonly darkModeIcon = this.appearance.darkModeIcon;
-  protected readonly themes = this.appearance.themes;
-  protected readonly selectedTheme = this.appearance.theme;
 
   protected toggleDarkMode() {
     this.appearance.toggleDarkMode();
-  }
-
-  protected selectTheme(themeName: string | null | undefined) {
-    this.appearance.setTheme(themeName);
   }
 }
