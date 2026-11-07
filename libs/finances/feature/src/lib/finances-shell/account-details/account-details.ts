@@ -4,17 +4,21 @@ import { ChartComponent, ChartConfig, ChartData } from '@vuestra/charts';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { Dialog } from '@vuestra/components/dialog';
-import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import {
+  FeatureShellActions,
+  FeatureShellBadge,
+  FeatureShellDescription,
+  FeatureShellTitle,
+} from '@vuestra/components/feature-shell-container';
 import { Icon } from '@vuestra/components/icon';
 import { PageEvent } from '@vuestra/components/paginator';
 import { ResizeObserverDirective } from '@vuestra/components/resize-observer';
 import { SidePanel, SidePanelHeadless } from '@vuestra/components/side-panel';
-import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import { TranslocoDatePipe } from '@vuestra/core/l10n';
 import { TransactionDto } from '@vuestra/finances/api';
 import { AccountBalancesApiService } from '@vuestra/finances/data-access';
 import {
-  AccountCardMini,
-  AccountCardMiniSkeleton,
   DateRange,
   DateRangeFilterComponent,
   TransactionList,
@@ -36,6 +40,8 @@ import {
 import { TransactionDetailsComponent } from '../../transaction-details';
 import { injectTransactionCategoryUpdate } from '../../transaction-category-update';
 import { AccountInvestments } from './account-investments';
+import { AccountSummary } from './account-summary';
+import { injectAccountValuations } from './account-valuations.query';
 import { AccountValuations } from './account-valuations';
 import { AccountDetailsStore } from './account-details.store';
 
@@ -47,16 +53,19 @@ import { AccountDetailsStore } from './account-details.store';
     ChartComponent,
     Button,
     FeatureShellActions,
+    FeatureShellBadge,
+    FeatureShellDescription,
+    FeatureShellTitle,
     Icon,
+    TranslocoDatePipe,
     SidePanel,
     SidePanelHeadless,
     ResizeObserverDirective,
     DateRangeFilterComponent,
     TransactionDetailsComponent,
     TransactionList,
-    AccountCardMini,
-    AccountCardMiniSkeleton,
     AccountInvestments,
+    AccountSummary,
     AccountValuations,
   ],
   template: `
@@ -82,25 +91,31 @@ import { AccountDetailsStore } from './account-details.store';
         </button>
       </ng-container>
 
-      <div class="mb-3 flex gap-2">
-        <div [style.width.px]="300">
-          @if (accountsQuery.isLoading()) {
-            <account-card-mini-skeleton />
-          } @else if (entity()) {
-            <account-card-mini [account]="entity()!" />
-          }
-        </div>
+      @if (entity(); as account) {
+        <span *vxShellTitle>{{ account.name }}</span>
+        <span *vxShellBadge>{{ t('account-types.' + account.type) }}</span>
+        <span *vxShellDescription>{{ description() }}</span>
 
-        <div class="grow"></div>
-
-        <date-range-filter
-          [end]="range().end"
-          [start]="range().start"
-          (dateRangeChanged)="setDateRange($event)"
+        <account-summary
+          class="mb-4"
+          [account]="account"
+          [valuations]="valuations()"
         />
-      </div>
+      }
 
-      <vx-card class="mb-3">
+      <vx-card class="mb-4">
+        <vx-card-header class="flex-wrap">
+          <vx-card-title>{{ t('sec-account-details.balance') }}</vx-card-title>
+          <vx-card-subtitle>
+            {{ range().start | translocoDate: { dateStyle: 'medium' } }} –
+            {{ range().end | translocoDate: { dateStyle: 'medium' } }}
+          </vx-card-subtitle>
+          <date-range-filter
+            [end]="range().end"
+            [start]="range().start"
+            (dateRangeChanged)="setDateRange($event)"
+          />
+        </vx-card-header>
         <vx-card-content class="flex flex-col">
           @if (data.hasValue()) {
             <vc-chart
@@ -118,13 +133,13 @@ import { AccountDetailsStore } from './account-details.store';
       @if (entity(); as account) {
         @if (account.balanceType === 'INVESTMENT') {
           <account-investments
-            class="mb-3 block"
+            class="mb-4 block"
             [account]="account"
             (changed)="onValuationsChanged()"
           />
         }
         <account-valuations
-          class="mb-3 block"
+          class="mb-4 block"
           [account]="account"
           (changed)="onValuationsChanged()"
         />
@@ -171,8 +186,8 @@ export class AccountDetails {
   private readonly accountsStore = inject(AccountsStore);
   private readonly store = inject(AccountDetailsStore);
   private readonly service = inject(AccountBalancesApiService);
+  private readonly transloco = inject(TranslocoService);
 
-  protected readonly accountsQuery = this.accountsStore.accountsQuery;
   protected readonly accounts = this.accountsStore.entities;
   protected readonly entity = this.accountsStore.selectedEntity;
   protected readonly selectedAccountId = this.accountsStore.selectedEntityId;
@@ -188,6 +203,32 @@ export class AccountDetails {
   protected readonly selectedTransaction = this.store.selectedEntity;
   protected readonly transactionUpdater = () => this.store.reload();
   protected readonly categoryUpdate = injectTransactionCategoryUpdate();
+
+  private readonly valuationsQuery = injectAccountValuations(() =>
+    this.entity()
+  );
+  protected readonly valuations = computed(() =>
+    this.entity() ? (this.valuationsQuery.data()?.data ?? []) : []
+  );
+
+  /** e.g. "Bank account at ING in EUR", from the fields the account has. */
+  protected readonly description = computed(() => {
+    const account = this.entity();
+    if (!account) {
+      return '';
+    }
+    const params = {
+      type: this.transloco.translate('finances.account-types.' + account.type),
+      institution: account.institution?.name,
+      currency: account.currency,
+    };
+    return this.transloco.translate(
+      account.institution
+        ? 'finances.sec-account-details.description'
+        : 'finances.sec-account-details.description-no-institution',
+      params
+    );
+  });
 
   protected readonly data = rxResource({
     params: () =>
@@ -215,6 +256,9 @@ export class AccountDetails {
 
   readonly chartData = computed<ChartData[]>(() => [
     {
+      // the text shade of primary reads as a line in both color schemes
+      color: 'var(--primary-text)',
+      area: 0.08,
       data: (this.data.value()?.data || []).map(d => ({
         x: new Date(d.date).getTime(),
         y: d.value,

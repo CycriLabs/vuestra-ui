@@ -8,12 +8,7 @@ import { Icon } from '@vuestra/components/icon';
 import { NotificationBox } from '@vuestra/components/notification';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
 import { ToastService } from '@vuestra/components/toast';
-import {
-  ApiError,
-  injectMutation,
-  injectQuery,
-  QueryClient,
-} from '@vuestra/core/http';
+import { ApiError, injectMutation, QueryClient } from '@vuestra/core/http';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import { TranslocoLocaleService } from '@vuestra/core/l10n';
 import {
@@ -34,6 +29,7 @@ import {
   ValuationDialog,
   ValuationDialogData,
 } from '../../valuation-dialog';
+import { injectAccountValuations } from './account-valuations.query';
 
 /**
  * Valuations of an account. Cash accounts are reconciled against a
@@ -107,10 +103,7 @@ export class AccountValuations {
     () => AccountTypeTraits[this.account().type].balanceType === 'CASH'
   );
 
-  protected readonly query = injectQuery(() => ({
-    queryKey: VALUATIONS_KEYS.account(this.account().id),
-    queryFn: () => lastValueFrom(this.service.read(this.account().id)),
-  }));
+  protected readonly query = injectAccountValuations(() => this.account());
   protected readonly valuations = computed(() => this.query.data()?.data ?? []);
 
   private readonly deleteMutation = injectMutation(() => ({
