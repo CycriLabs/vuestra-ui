@@ -3,6 +3,16 @@ import { FormField, form } from '@angular/forms/signals';
 import { ChartComponent, ChartConfig, ChartData } from '@vuestra/charts';
 import { DemoComponents } from '../../../../components/demo-components';
 
+const AREA_EXAMPLE = `readonly data = computed<ChartData[]>(() => [
+  {
+    label: 'Balance',
+    color: 'var(--primary-text)',
+    // opacity of the area below the line, in the color of the series
+    area: 0.08,
+    data: this.balances().map(({ date, value }) => ({ x: date, y: value })),
+  },
+]);`;
+
 interface LineChartOptions {
   background: boolean;
   backgroundColor: string;
@@ -82,6 +92,29 @@ interface LineChartOptions {
           </form>
         </ng-template>
       </demo-section>
+
+      <demo-section
+        id="area"
+        title="Area"
+        (widthChanged)="areaWidth.set($event - 42)"
+      >
+        <p class="mb-3 text-sm">
+          Set <code>area</code> on a data set to fill the space below its line
+          down to the bottom of the plot, in the color of the series. The value
+          is the opacity of the area; a low value such as
+          <code>0.08</code> keeps the line in front. Points with a
+          <code>null</code> value split the line and its area into segments.
+          Only line charts use it.
+        </p>
+        <vc-chart
+          class="mb-3"
+          [config]="areaConfig"
+          [data]="areaData"
+          [height]="chartHeight()"
+          [width]="areaWidth()"
+        />
+        <docs-code-block language="ts" [code]="areaExample" />
+      </demo-section>
     </demo-container>
   `,
 })
@@ -115,6 +148,26 @@ export class LineChartDocs {
     enableXAxisTicks: this.optionsModel().xAxisTicks,
     enableYAxisTicks: this.optionsModel().yAxisTicks,
   }));
+  protected readonly areaWidth = signal<number>(800);
+  protected readonly areaExample = AREA_EXAMPLE;
+  protected readonly areaConfig: ChartConfig = {
+    type: 'line',
+    xAxisFormat: { month: 'short', day: 'numeric' },
+    tooltipFormat: { dateStyle: 'medium' },
+    padding: { top: 20, right: 20, bottom: 20, left: 60 },
+  };
+  protected readonly areaData: ChartData[] = [
+    {
+      label: 'Balance',
+      color: 'var(--primary-text)',
+      area: 0.08,
+      data: Array.from({ length: 60 }, (_, i) => ({
+        x: new Date(2026, 0, 1).getTime() + i * 86_400_000,
+        // a gap of a few days without values splits the area
+        y: i >= 38 && i < 42 ? null : 2_000 + i * 25 + Math.sin(i / 4) * 300,
+      })),
+    },
+  ];
   protected readonly chartData = computed<ChartData[]>(() => [
     {
       label: 'Measured',
