@@ -309,6 +309,27 @@
       "save": "The desk booking settings could not be saved"
     }
   },
+  "deskProperties": {
+    "title": "Desk Properties",
+    "subtitle": "Equipment and features of desks, e.g. a monitor or a standing desk. Set them per desk in the floor plan editor; bookings can filter by them.",
+    "add": "Add Property",
+    "empty": "No desk properties yet.",
+    "deleteConfirmation": {
+      "title": "Delete Property",
+      "message": "Delete {{name}}? The values of the desks are dropped the next time their floor plan is saved."
+    },
+    "notifications": {
+      "created": "{{name}} was added.",
+      "updated": "{{name}} was saved.",
+      "deleted": "The property was deleted."
+    },
+    "errors": {
+      "create": "The property could not be added",
+      "update": "The property could not be saved",
+      "delete": "The property could not be deleted",
+      "reorder": "The order could not be saved"
+    }
+  },
   "floorPlanEditor": {
     "back": "Organization",
     "discard": "Discard",

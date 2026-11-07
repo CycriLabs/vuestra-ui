@@ -71,6 +71,32 @@ const PROPERTIES = {
     any: 'Any',
     reset: 'Reset filters',
   },
+  definitionDialog: {
+    createTitle: 'Add Property',
+    editTitle: 'Edit Property',
+    cancel: 'Cancel',
+    save: 'Save',
+    create: 'Add',
+  },
+  errors: {
+    PROPERTY_NAME_BLANK: 'Enter a name.',
+    PROPERTY_NAME_DUPLICATE: 'A property with this name exists already.',
+    PROPERTY_TYPE_CHANGED: 'The type of a property cannot be changed.',
+    PROPERTY_TYPE_NOT_SUPPORTED: 'This type is not available here.',
+    PROPERTY_OPTIONS_INVALID:
+      'Enter at least one option, each with a distinct label.',
+    PROPERTY_RANGE_INVALID: 'The minimum must not be greater than the maximum.',
+    PROPERTY_DEFAULT_INVALID: 'The default value does not fit the property.',
+    PROPERTY_ORDER_INVALID:
+      'The properties were changed in the meantime. Reload and try again.',
+    PROPERTY_VALUE_INVALID: 'The value {{ value }} does not fit the property.',
+    PROPERTY_OPTION_UNKNOWN: 'The option {{ value }} does not exist (anymore).',
+    PROPERTY_OUT_OF_RANGE:
+      'The value {{ value }} is outside the allowed range.',
+    PROPERTY_TOO_LONG: 'The value is too long.',
+    PROPERTY_REQUIRED: 'A required property has no value.',
+    PROPERTY_FILTER_INVALID: 'The filter {{ value }} is invalid.',
+  },
 };
 
 const FORM_ERRORS = {

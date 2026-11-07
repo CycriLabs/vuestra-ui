@@ -309,6 +309,27 @@
       "save": "Die Einstellungen zur Arbeitsplatzbuchung konnten nicht gespeichert werden"
     }
   },
+  "deskProperties": {
+    "title": "Arbeitsplatz-Eigenschaften",
+    "subtitle": "Ausstattung und Merkmale von Arbeitsplätzen, z. B. ein Monitor oder ein Stehtisch. Legen Sie sie je Arbeitsplatz im Grundriss-Editor fest; bei der Buchung kann danach gefiltert werden.",
+    "add": "Eigenschaft hinzufügen",
+    "empty": "Noch keine Arbeitsplatz-Eigenschaften.",
+    "deleteConfirmation": {
+      "title": "Eigenschaft löschen",
+      "message": "{{name}} löschen? Die Werte der Arbeitsplätze werden beim nächsten Speichern ihres Grundrisses entfernt."
+    },
+    "notifications": {
+      "created": "{{name}} wurde hinzugefügt.",
+      "updated": "{{name}} wurde gespeichert.",
+      "deleted": "Die Eigenschaft wurde gelöscht."
+    },
+    "errors": {
+      "create": "Die Eigenschaft konnte nicht hinzugefügt werden",
+      "update": "Die Eigenschaft konnte nicht gespeichert werden",
+      "delete": "Die Eigenschaft konnte nicht gelöscht werden",
+      "reorder": "Die Reihenfolge konnte nicht gespeichert werden"
+    }
+  },
   "floorPlanEditor": {
     "back": "Organisation",
     "discard": "Verwerfen",

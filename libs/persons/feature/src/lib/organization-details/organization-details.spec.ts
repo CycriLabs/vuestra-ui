@@ -14,12 +14,14 @@ import { provideL10n } from '@vuestra/core/l10n';
 import { EmployeesRequestParamDto } from '@vuestra/persons/api';
 import {
   DeskBookingSettingsApiService,
+  DeskPropertiesRepository,
   EmployeesApiService,
   FloorPlansApiService,
   OrganizationsApiService,
   TeamsApiService,
 } from '@vuestra/persons/data-access';
 import { By } from '@angular/platform-browser';
+import { PROPERTIES_TEST_TRANSLATIONS } from '@vuestra/properties/ui';
 import { of, throwError } from 'rxjs';
 import en from '../../i18n/en.json';
 import { AddEmployeeDialog } from '../dialogs/employee-dialog';
@@ -89,6 +91,9 @@ describe('OrganizationDetails', () => {
         ),
       },
     });
+    vi.spyOn(TestBed.inject(DeskPropertiesRepository), 'list').mockReturnValue(
+      of([])
+    );
     fixture = TestBed.createComponent(OrganizationDetails);
     portal = renderFeatureShellSlot('actions');
     element = fixture.nativeElement;
@@ -126,6 +131,7 @@ describe('OrganizationDetails', () => {
           langs: {
             en: {
               persons: en,
+              ...PROPERTIES_TEST_TRANSLATIONS,
               'organizationRole.owner': 'Owner',
               'organizationRole.admin': 'Admin',
               'organizationRole.employee': 'Employee',
@@ -197,6 +203,7 @@ describe('OrganizationDetails', () => {
     expect(text()).toContain('Not yet logged in');
     expect(text()).toContain('No email');
     expect(text()).not.toContain('Dave Former');
+    expect(text()).toContain('Desk Properties');
   });
 
   it('offers the owner to edit, archive and manage employees', async () => {
@@ -227,6 +234,7 @@ describe('OrganizationDetails', () => {
     expect(button('Archive')).toBeUndefined();
     expect(button('Add Employee')).toBeUndefined();
     expect(text()).not.toContain('Actions');
+    expect(text()).not.toContain('Desk Properties');
   });
 
   it('shows former employees on request and searches', async () => {

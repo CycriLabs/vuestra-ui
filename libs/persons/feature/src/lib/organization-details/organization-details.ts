@@ -14,6 +14,7 @@ import {
 } from '@vuestra/persons/api';
 import { FloorPlansSection } from '../floor-plans/floor-plans-section';
 import { DeskBookingSettingsCard } from './desk-booking-settings-card';
+import { DeskPropertiesCard } from './desk-properties-card';
 import { OrganizationDetailsStore } from './organization-details-store';
 import { ROLE_VARIANTS } from './employee-tags';
 import { OrganizationEmployeesCard } from './organization-employees-card';
@@ -34,6 +35,7 @@ import { OrganizationTeamsStore } from './organization-teams-store';
     Button,
     CardImports,
     DeskBookingSettingsCard,
+    DeskPropertiesCard,
     EmptyState,
     FloorPlansSection,
     FeatureShellActions,
@@ -136,6 +138,10 @@ import { OrganizationTeamsStore } from './organization-teams-store';
           <organization-teams />
 
           <organization-floor-plans [organization]="organization" />
+
+          @if (organization.myRole !== 'EMPLOYEE') {
+            <organization-desk-properties [organization]="organization" />
+          }
 
           <organization-desk-booking-settings [organization]="organization" />
         </div>
