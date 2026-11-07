@@ -59,14 +59,15 @@
       }
 
       a {
-        color: var(--primary);
+        color: var(--primary-text);
         text-decoration: underline;
         text-underline-offset: 2px;
       }
 
       a.note-link {
         text-decoration: none;
-        background: var(--primary-200);
+        background: var(--secondary);
+        color: var(--secondary-foreground);
         border-radius: 0.25rem;
         padding: 0 0.2rem;
         cursor: pointer;

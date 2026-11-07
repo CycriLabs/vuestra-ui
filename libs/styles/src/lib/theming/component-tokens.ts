@@ -170,6 +170,8 @@ export interface TableTokens {
   headerForeground: TokenValue;
   rowHoverBackground: TokenValue;
   rowSelectedBackground: TokenValue;
+  /** Edge on the start of a selected row. */
+  rowSelectedAccent: TokenValue;
   detailBackground: TokenValue;
   footerBackground: TokenValue;
 }
@@ -435,8 +437,9 @@ export const COMPONENT_TOKENS = {
   },
   sidebar: {
     width: '16rem',
-    // the side menu and app header share a light gray frame around the page
-    background: '{muted}',
+    // the side menu and app header share a light gray frame around the page,
+    // lighter than muted, so hover and active fills stay visible on it
+    background: 'color-mix(in oklab, {muted} 50%, {background})',
     foreground: '{foreground}',
     border: '{border}',
     shadow: 'none',
@@ -456,16 +459,12 @@ export const COMPONENT_TOKENS = {
     headerBackground: '{muted}',
     headerForeground: '{mutedForeground}',
     rowHoverBackground: 'color-mix(in oklab, {muted} 50%, transparent)',
-    rowSelectedBackground: '{primary.50}',
+    // the soft selected style of nav items and lists: the secondary tint
+    // with a primary edge, since the tint alone is close to the card
+    rowSelectedBackground: '{secondary}',
+    rowSelectedAccent: '{primary}',
     detailBackground: 'color-mix(in oklab, {muted} 30%, transparent)',
     footerBackground: '{card}',
-    colorScheme: {
-      // the light primary shade is too bright behind the light dark-mode text
-      dark: {
-        rowSelectedBackground:
-          'color-mix(in oklab, {primary} 15%, transparent)',
-      },
-    },
   },
   paginator: {
     gap: '0.5rem',

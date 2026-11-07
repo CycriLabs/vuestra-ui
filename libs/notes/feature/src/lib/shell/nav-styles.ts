@@ -16,7 +16,10 @@ export const NAV_STYLES = `
     background: var(--muted);
   }
   .notes-nav-link-active {
-    background: var(--primary-200);
+    /* the soft selected style of the main navigation */
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent);
     font-weight: 500;
   }
   .notes-nav-heading {

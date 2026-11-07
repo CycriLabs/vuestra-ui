@@ -10,8 +10,9 @@ export const LAYERS_SNIPPET = `export const BasePreset: ThemePreset = {
     spacing: '0.25rem',
     font: { sans: 'InterVariable, sans-serif' },
     colorScheme: {
-      light: { background: 'oklch(100% 0 0)', primary: '{pink.700}', ... },
-      dark: { background: 'oklch(14.5% 0 0)', primary: '{pink.700}', ... },
+      // shades come from the scales, so a new palette carries over
+      light: { background: 'oklch(100% 0 0)', primary: '{primary.700}', ... },
+      dark: { primary: '{primary.700}', primaryText: '{primary.400}', ... },
     },
   },
   components: {
@@ -39,7 +40,7 @@ export const MyPreset = definePreset(
   {
     semantic: {
       colorScheme: {
-        dark: { primary: '{teal.500}' },
+        dark: { primary: '{primary.600}' },
       },
     },
     components: {

@@ -10,27 +10,19 @@ import { brandColors, surfaceColors } from './colors';
 export const RoseRed = definePreset(BasePreset, surfaceColors('taupe'));
 export const AzureBlue = definePreset(
   BasePreset,
-  brandColors('blue', 'blue', 100),
+  brandColors('blue', 'blue'),
   surfaceColors('slate'),
   // the default info blue would look exactly like primary
-  {
-    semantic: {
-      info: '{cyan}',
-      colorScheme: {
-        light: { info: '{cyan.700}', infoText: '{cyan.700}' },
-        dark: { info: '{cyan.700}', infoText: '{cyan.400}' },
-      },
-    },
-  }
+  { semantic: { info: '{cyan}' } }
 );
 export const CyanOrange = definePreset(
   BasePreset,
-  brandColors('teal', 'teal', 100),
+  brandColors('teal', 'teal'),
   surfaceColors('stone')
 );
 export const MagentaViolet = definePreset(
   BasePreset,
-  brandColors('violet', 'violet', 100),
+  brandColors('violet', 'violet'),
   surfaceColors('mauve')
 );
 
