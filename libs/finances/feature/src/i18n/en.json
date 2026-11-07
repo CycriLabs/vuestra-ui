@@ -160,7 +160,12 @@
     "delete-title": "Delete valuation",
     "delete-message": "Do you want to delete the valuation of {{date}}? The balances are recalculated without it.",
     "cancel": "Cancel",
-    "save": "Save"
+    "save": "Save",
+    "type": "Type",
+    "note": "Note",
+    "balance": "Balance",
+    "change": "Change",
+    "actions": "Actions"
   },
   "sec-transactions": {
     "import": "Import",
@@ -977,5 +982,16 @@
     "close": "Close",
     "discard-draft": "Discard draft",
     "apply-draft": "Apply draft"
+  },
+  "sec-account-summary": {
+    "balance": "Balance",
+    "last-reconciliation": "Last reconciliation",
+    "opening-balance": "Opening balance",
+    "valuations": "Valuations"
+  },
+  "sec-account-details": {
+    "description": "{{type}} at {{institution}} in {{currency}}",
+    "description-no-institution": "{{type}} in {{currency}}",
+    "balance": "Balance"
   }
 }

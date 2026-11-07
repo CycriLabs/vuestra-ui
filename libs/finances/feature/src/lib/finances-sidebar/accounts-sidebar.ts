@@ -32,28 +32,25 @@ import { CreateAccountDialog } from '../create-account-dialog';
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
-      <div class="flex items-center justify-end gap-2">
+      <div class="flex items-center gap-2">
+        <h2 class="grow text-base font-bold">{{ t('accounts') }}</h2>
         <button
+          size="icon-s"
           variant="outline"
           vx-button
           [attr.aria-label]="t('actions.settings')"
           (click)="settings()"
         >
-          <vx-icon>settings</vx-icon>
+          <vx-icon size="s">settings</vx-icon>
         </button>
         <button
-          vx-button
-          [attr.aria-label]="t('actions.refresh')"
-          (click)="refresh()"
-        >
-          <vx-icon>refresh</vx-icon>
-        </button>
-        <button
+          size="icon-s"
+          variant="outline"
           vx-button
           [attr.aria-label]="t('sec-accounts.add-account')"
           (click)="addAccount()"
         >
-          <vx-icon>add</vx-icon>
+          <vx-icon size="s">add</vx-icon>
         </button>
       </div>
 
@@ -69,12 +66,14 @@ import { CreateAccountDialog } from '../create-account-dialog';
         } @else {
           @for (group of groups(); track group.classification) {
             <section class="flex flex-col gap-1">
-              <header class="flex items-center gap-2 px-2">
-                <span class="text-muted-foreground grow text-xs uppercase">
+              <header
+                class="text-muted-foreground flex items-center gap-2 px-2 pt-2 text-[11px]/4 font-semibold tracking-[0.08em] uppercase"
+              >
+                <span class="grow">
                   {{ t('account-classifications.' + group.classification) }}
                 </span>
                 @if (group.currency) {
-                  <span class="text-muted-foreground text-xs tabular-nums">
+                  <span class="tabular-nums">
                     {{
                       group.total
                         | translocoCurrency: 'symbol' : {} : group.currency
@@ -118,10 +117,6 @@ export class AccountsSidebar {
   protected readonly groups = computed(() =>
     groupAccounts(this.store.entities())
   );
-
-  refresh() {
-    this.store.reload();
-  }
 
   addAccount() {
     this.dialogService
