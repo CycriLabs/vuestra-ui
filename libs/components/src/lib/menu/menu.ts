@@ -151,7 +151,9 @@ export class UIMenuTrigger {}
 
 /**
  * An entry of an `vx-menu`. Set `submenu` to a nested `vx-menu` to make
- * it open that menu instead of being selectable.
+ * it open that menu instead of being selectable. Set `role` to
+ * `menuitemradio` or `menuitemcheckbox` together with `aria-checked` for
+ * items that show a choice.
  */
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -172,7 +174,7 @@ export class UIMenuTrigger {}
   hostDirectives: [
     {
       directive: MenuItem,
-      inputs: ['value', 'disabled', 'searchTerm', 'submenu'],
+      inputs: ['value', 'disabled', 'searchTerm', 'submenu', 'role'],
     },
   ],
   host: {

@@ -7,6 +7,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { AppearanceMenu } from '@vuestra/components/appearance-menu';
 import { Button } from '@vuestra/components/button';
 import {
   COMMAND_CLIENT,
@@ -40,6 +41,7 @@ const mobileBreakpoint = 993;
   selector: 'app-shell',
   imports: [
     RouterModule,
+    AppearanceMenu,
     Button,
     CommandBar,
     CommandBarButton,
@@ -91,6 +93,8 @@ const mobileBreakpoint = 993;
         }
 
         <a routerLink="blog" variant="none" vx-button>Blog</a>
+
+        <vx-appearance-menu />
 
         @defer (on immediate) {
           <logged-in-user-menu />

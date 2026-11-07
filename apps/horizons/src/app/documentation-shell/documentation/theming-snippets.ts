@@ -57,20 +57,16 @@ export const PROVIDE_SNIPPET = `provideTheme({
   defaultTheme: 'rose-red',
 });`;
 
-export const APPEARANCE_SNIPPET = `export class AppTopBar {
-  private readonly appearance = inject(AppearanceService);
+export const APPEARANCE_SNIPPET = `const appearance = inject(AppearanceService);
 
-  protected readonly themes = this.appearance.themes;
-  protected readonly selectedTheme = this.appearance.theme;
+appearance.setTheme('azure-blue');
+appearance.setColorScheme('dark');
+// partial presets merged into every theme
+appearance.setRadius('lg');
+appearance.setDensity('compact');
 
-  protected toggleDarkMode() {
-    this.appearance.toggleDarkMode();
-  }
-
-  protected selectTheme(themeName: string) {
-    this.appearance.setTheme(themeName);
-  }
-}`;
+// after previewing another preset, e.g. in a theme designer
+appearance.restore();`;
 
 export const SERVICE_SNIPPET = `const themeService = inject(ThemeService);
 
