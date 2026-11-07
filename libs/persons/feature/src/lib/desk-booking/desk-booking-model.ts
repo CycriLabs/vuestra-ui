@@ -22,7 +22,13 @@ export const DESK_BOOKING_SLOTS: DeskBookingSlot[] = [
 ];
 
 /** How a desk is shown for the selected slot. */
-export type DeskState = 'free' | 'partly' | 'booked' | 'mine' | 'inactive';
+export type DeskState =
+  | 'free'
+  | 'partly'
+  | 'booked'
+  | 'mine'
+  | 'restricted'
+  | 'inactive';
 
 export const DESK_STATE_COLORS: Record<DeskState, string> = {
   free: '#16a34a',
@@ -30,6 +36,8 @@ export const DESK_STATE_COLORS: Record<DeskState, string> = {
   booked: '#dc2626',
   // distinct from the red of booked desks, whatever the theme's primary color
   mine: '#2563eb',
+  // reserved for teams the person is no member of
+  restricted: '#a21caf',
   inactive: '#9ca3af',
 };
 
@@ -60,6 +68,7 @@ export function deskState(
     slotsOverlap(booking.slot, slot)
   );
   if (overlapping.some(booking => booking.mine)) return 'mine';
+  if (desk.restricted) return 'restricted';
   const booked = halfDays(slot).every(half =>
     overlapping.some(booking => slotsOverlap(booking.slot, half))
   );
@@ -69,7 +78,7 @@ export function deskState(
 
 /** The slots the desk can still be booked for on the day. */
 export function freeSlots(desk: DeskAvailabilityDto): DeskBookingSlot[] {
-  if (!desk.active) return [];
+  if (!desk.active || desk.restricted) return [];
   return DESK_BOOKING_SLOTS.filter(
     slot => !desk.bookings.some(booking => slotsOverlap(booking.slot, slot))
   );
@@ -212,6 +221,7 @@ const BOOKING_ERRORS: DeskBookingErrorCode[] = [
   'CAPACITY_REACHED',
   'MAX_UPCOMING_BOOKINGS_REACHED',
   'CANCELLATION_CUTOFF_PASSED',
+  'DESK_RESTRICTED',
 ];
 
 /**

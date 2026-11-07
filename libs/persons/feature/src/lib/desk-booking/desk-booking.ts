@@ -7,12 +7,15 @@ import { VpFloorViewer } from '@vuestra/pro/floor-editor';
 import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
 import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox } from '@vuestra/components/notification';
+import { PopoverModule } from '@vuestra/components/popover';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import {
   DeskAvailabilityBookingDto,
   DeskBookingSlotMapping,
 } from '@vuestra/persons/api';
+import { isFilterableProperty } from '@vuestra/properties/api';
+import { PropertyFilter } from '@vuestra/properties/ui';
 import { truthy } from '@vuestra/utilities/rxjs';
 import {
   bookingPlan,
@@ -20,6 +23,7 @@ import {
   DeskState,
   personName,
 } from './desk-booking-model';
+import { DeskBookingFilters } from './desk-booking-filters';
 import { DeskBookingPolicies } from './desk-booking-policies';
 import { DeskBookingStore } from './desk-booking-store';
 import { DeskBookingToolbar } from './desk-booking-toolbar';
@@ -52,6 +56,8 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
     VpFloorViewer,
     FeatureShellActions,
     Icon,
+    PopoverModule,
+    PropertyFilter,
     SkeletonComponent,
   ],
   template: `
@@ -113,7 +119,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
               class="flex flex-wrap gap-x-4 gap-y-1 text-sm"
               [attr.aria-label]="t('legend')"
             >
-              @for (state of legend; track state) {
+              @for (state of legend(); track state) {
                 <li class="flex items-center gap-1.5">
                   <desk-state-icon [state]="state" />
                   {{ stateLabel(state) }}
@@ -138,6 +144,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                     [canCancelAll]="store.isAdmin()"
                     [cancellationCutoffDays]="store.cancellationCutoffDays()"
                     [date]="store.date()"
+                    [definitions]="filters.definitions()"
                     [description]="description(desk.deskId)"
                     [desk]="desk"
                     [saving]="store.saving()"
@@ -152,9 +159,36 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                 }
                 <desk-booking-list
                   [bookingFor]="bookingFor()"
+                  [definitions]="filters.definitions()"
                   [floors]="desks()"
                   [(selectedMarker)]="selectedMarker"
-                />
+                >
+                  @if (filterable()) {
+                    <button
+                      data-test="desk-property-filters"
+                      size="sm"
+                      variant="outline"
+                      vx-button
+                      vxPopoverWidth="18rem"
+                      [vxPopoverTriggerFor]="propertyFilters"
+                    >
+                      <vx-icon>filter_list</vx-icon>
+                      {{
+                        filters.count()
+                          ? t('filters.active', { count: filters.count() })
+                          : t('filters.title')
+                      }}
+                    </button>
+                  }
+                </desk-booking-list>
+                <ng-template #propertyFilters>
+                  <property-filter
+                    idPrefix="desk-booking-filter"
+                    [definitions]="filters.definitions()"
+                    [filters]="filters.filters()"
+                    (filtersChange)="filters.setFilters($event)"
+                  />
+                </ng-template>
               </div>
             </div>
           }
@@ -162,14 +196,30 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
       }
     </ng-container>
   `,
-  providers: [DeskBookingStore],
+  providers: [DeskBookingStore, DeskBookingFilters],
 })
 export class DeskBooking {
   private readonly transloco = inject(TranslocoService);
   private readonly confirmationService = inject(ConfirmationService);
   protected readonly store = inject(DeskBookingStore);
+  protected readonly filters = inject(DeskBookingFilters);
 
-  protected readonly legend = LEGEND;
+  /** The desks of the plan that match the property filters. */
+  private readonly availability = computed(() =>
+    this.filters.filter(this.store.viewedAvailability())
+  );
+
+  /** Whether any desk property can be filtered by. */
+  protected readonly filterable = computed(() =>
+    this.filters.definitions().some(isFilterableProperty)
+  );
+
+  /** "Not bookable for you" only once a desk of the plan is restricted. */
+  protected readonly legend = computed(() =>
+    this.store.availability()?.desks.some(desk => desk.restricted)
+      ? [...LEGEND.slice(0, 4), 'restricted' as const, ...LEGEND.slice(4)]
+      : LEGEND
+  );
 
   /** Name of the employee an admin books for. */
   protected readonly bookingFor = computed(() => {
@@ -186,7 +236,7 @@ export class DeskBooking {
   protected readonly plan = computed(() =>
     bookingPlan(
       this.store.layout(),
-      this.store.viewedAvailability(),
+      this.availability(),
       this.store.slot(),
       (number, state) =>
         this.transloco.translate(`${I18N}.deskState`, {
@@ -200,7 +250,7 @@ export class DeskBooking {
   protected readonly desks = computed(() =>
     deskList(
       this.store.layout(),
-      this.store.viewedAvailability(),
+      this.availability(),
       this.store.slot(),
       new Map(
         (this.store.floorPlanQuery.data()?.desks ?? []).map(desk => [
@@ -214,9 +264,9 @@ export class DeskBooking {
   protected readonly selectedDesk = computed(() => {
     const markerId = this.selectedMarker();
     return (
-      this.store
-        .viewedAvailability()
-        ?.desks.find(desk => desk.markerId === markerId && desk.active) ?? null
+      this.availability()?.desks.find(
+        desk => desk.markerId === markerId && desk.active
+      ) ?? null
     );
   });
 
@@ -226,12 +276,14 @@ export class DeskBooking {
       ?.desks?.find(desk => desk.id === deskId)?.description;
   }
 
-  /** "Booked by me", or for whom an admin books. */
+  /** "Booked by me" and "Not bookable for you", or for whom an admin books. */
   protected stateLabel(state: DeskState): string {
     const name = this.bookingFor();
-    return state === 'mine' && name
-      ? this.transloco.translate(`${I18N}.states.bookedFor`, { name })
-      : this.transloco.translate(`${I18N}.states.${state}`);
+    if (name && (state === 'mine' || state === 'restricted')) {
+      const key = state === 'mine' ? 'bookedFor' : 'restrictedFor';
+      return this.transloco.translate(`${I18N}.states.${key}`, { name });
+    }
+    return this.transloco.translate(`${I18N}.states.${state}`);
   }
 
   /** Bookings of others are cancelled once confirmed, naming the person. */

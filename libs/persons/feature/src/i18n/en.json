@@ -409,7 +409,9 @@
       "booked": "Booked",
       "mine": "Booked by me",
       "inactive": "Inactive",
-      "bookedFor": "Booked for {{name}}"
+      "bookedFor": "Booked for {{name}}",
+      "restricted": "Not bookable for you",
+      "restrictedFor": "Not bookable for {{name}}"
     },
     "deskState": "{{number}} — {{state}}",
     "selectDate": "Select a date",
@@ -453,7 +455,8 @@
       "FLOOR_PLAN_CLOSED": "The floor plan is closed on this day.",
       "CAPACITY_REACHED": "The floor plan has no capacity left for this time.",
       "MAX_UPCOMING_BOOKINGS_REACHED": "You have reached the maximum number of upcoming bookings.",
-      "CANCELLATION_CUTOFF_PASSED": "The booking can no longer be cancelled."
+      "CANCELLATION_CUTOFF_PASSED": "The booking can no longer be cancelled.",
+      "DESK_RESTRICTED": "The desk is reserved for other teams."
     },
     "myBookings": "My bookings",
     "policies": "Booking limits",
@@ -473,6 +476,12 @@
     "cancelConfirmation": {
       "title": "Cancel booking?",
       "message": "The booking of desk {{desk}} by {{person}} ({{slot}}) will be cancelled. {{person}} will be notified."
+    },
+    "restrictedText": "This desk is reserved for teams you are not a member of.",
+    "restrictedForText": "This desk is reserved for teams {{name}} is not a member of.",
+    "filters": {
+      "title": "Filter",
+      "active": "Filter ({{count}})"
     }
   },
   "myDeskBookings": {

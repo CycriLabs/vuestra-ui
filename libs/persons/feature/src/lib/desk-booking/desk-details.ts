@@ -4,6 +4,8 @@ import { CardImports } from '@vuestra/components/card';
 import { Icon } from '@vuestra/components/icon';
 import { Tag } from '@vuestra/components/tag';
 import { Tooltip } from '@vuestra/components/tooltip';
+import { PropertyDefinition } from '@vuestra/properties/api';
+import { PropertyList } from '@vuestra/properties/ui';
 import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
 import { TranslocoLocaleService } from '@vuestra/core/l10n';
 import {
@@ -24,8 +26,9 @@ import {
 
 /**
  * The selected desk on the booking date: its bookings per slot with the
- * persons who booked them, "Book" for each free slot and "Cancel" for own
- * bookings.
+ * persons who booked them, its properties, "Book" for each free slot and
+ * "Cancel" for own bookings. Desks restricted to teams the person is no
+ * member of cannot be booked.
  */
 @Component({
   selector: 'desk-booking-details',
@@ -33,6 +36,7 @@ import {
     Button,
     CardImports,
     Icon,
+    PropertyList,
     Tag,
     Tooltip,
     TranslocoDirective,
@@ -58,7 +62,22 @@ import {
         @if (!desk().active) {
           <vx-tag variant="warning">{{ t('inactive') }}</vx-tag>
           <p class="text-muted-foreground text-sm">{{ t('inactiveText') }}</p>
+        } @else if (desk().restricted) {
+          <p class="text-muted-foreground text-sm" data-test="desk-restricted">
+            {{
+              bookingFor()
+                ? t('restrictedForText', { name: bookingFor() })
+                : t('restrictedText')
+            }}
+          </p>
         }
+
+        <property-list
+          class="gap-2"
+          hideEmpty
+          [definitions]="definitions()"
+          [values]="desk().properties"
+        />
 
         @if (bookings().length) {
           <ul class="flex flex-col gap-2" [attr.aria-label]="t('bookings')">
@@ -115,7 +134,7 @@ import {
               </button>
             }
           </div>
-        } @else if (desk().active) {
+        } @else if (desk().active && !desk().restricted) {
           <p class="text-muted-foreground text-sm">{{ t('fullyBooked') }}</p>
         }
       </vx-card-content>
@@ -126,6 +145,8 @@ export class DeskDetails {
   private readonly localeService = inject(TranslocoLocaleService);
   readonly desk = input.required<DeskAvailabilityDto>();
   readonly description = input<string | null | undefined>();
+  /** The desk properties of the organization. */
+  readonly definitions = input<readonly PropertyDefinition[]>([]);
   /** The slot selected on the page; its "Book" button is the primary one. */
   readonly slot = input<DeskBookingSlot>('FULL_DAY');
   readonly saving = input(false);
