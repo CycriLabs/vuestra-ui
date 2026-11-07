@@ -120,7 +120,7 @@ const mobileBreakpoint = 993;
         display: flex;
         align-items: center;
         height: 64px;
-        color: var(--primary);
+        color: var(--secondary-foreground);
         background: var(--secondary);
         box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.3);
         position: fixed;
