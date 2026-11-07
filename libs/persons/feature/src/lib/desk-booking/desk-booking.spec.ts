@@ -15,6 +15,7 @@ import { provideHttpTesting } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import {
+  DeskBookingSettingsApiService,
   DeskBookingsApiService,
   DeskPropertiesRepository,
   EmployeesApiService,
@@ -60,6 +61,7 @@ describe('DeskBooking', () => {
   /** Restrictions and properties of desks, by number. */
   let deskExtras: FakeDeskBookings['deskExtras'];
   let definitions: PropertyDefinition[];
+  let recurringBookingsEnabled: boolean;
 
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
   const marker = (label: string) =>
@@ -116,6 +118,7 @@ describe('DeskBooking', () => {
     policies = {};
     deskExtras = {};
     definitions = [];
+    recurringBookingsEnabled = true;
     confirm = vi.fn(() => of(false));
     downloadImage = vi.fn(() => of(new Blob(['png'])));
     toast = { success: vi.fn(), error: vi.fn() };
@@ -156,6 +159,20 @@ describe('DeskBooking', () => {
           },
         },
         { provide: ToastService, useValue: toast },
+        {
+          provide: DeskBookingSettingsApiService,
+          useValue: {
+            read: (organizationId: string) =>
+              of({
+                organizationId,
+                windowDays: 14,
+                maxUpcomingBookings: 0,
+                cancellationCutoffDays: 0,
+                recurringBookingsEnabled,
+                seriesHorizonDays: 90,
+              }),
+          },
+        },
         {
           provide: DeskBookingsApiService,
           useFactory: () =>
@@ -319,6 +336,19 @@ describe('DeskBooking', () => {
     expect(text()).toContain('Bob Doe');
     expect(button('Book Afternoon')).toBeDefined();
     expect(button('Book Full day')).toBeUndefined();
+  });
+
+  it('offers to book a desk as a series if the organization allows it', async () => {
+    await render();
+    await select('A-2');
+    expect(button('Repeat…')).toBeDefined();
+  });
+
+  it('does not offer series if the organization does not allow them', async () => {
+    recurringBookingsEnabled = false;
+    await render();
+    await select('A-2');
+    expect(button('Repeat…')).toBeUndefined();
   });
 
   describe('desk list', () => {

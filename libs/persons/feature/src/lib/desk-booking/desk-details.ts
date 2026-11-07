@@ -26,8 +26,8 @@ import {
 
 /**
  * The selected desk on the booking date: its bookings per slot with the
- * persons who booked them, its properties, "Book" for each free slot and
- * "Cancel" for own bookings. Desks restricted to teams the person is no
+ * persons who booked them, its properties, "Book" for each free slot,
+ * "Repeat" to book it as a series and "Cancel" for own bookings. Desks restricted to teams the person is no
  * member of cannot be booked.
  */
 @Component({
@@ -133,6 +133,18 @@ import {
                 {{ t('book', { slot: (slotLabel(free) | transloco) }) }}
               </button>
             }
+            @if (canRepeat()) {
+              <button
+                data-test="book-series"
+                size="sm"
+                variant="outline"
+                vx-button
+                [disabled]="saving()"
+                (click)="repeat.emit(slot())"
+              >
+                <vx-icon>event_repeat</vx-icon> {{ t('repeat') }}
+              </button>
+            }
           </div>
         } @else if (desk().active && !desk().restricted) {
           <p class="text-muted-foreground text-sm">{{ t('fullyBooked') }}</p>
@@ -163,12 +175,21 @@ export class DeskDetails {
   readonly bookingFor = input<string | null>(null);
   /** Admins and owners cancel the bookings of everyone. */
   readonly canCancelAll = input(false);
+  /** Whether the organization allows booking the desk as a series. */
+  readonly recurringEnabled = input(false);
 
   readonly book = output<DeskBookingSlot>();
   readonly cancelBooking = output<DeskAvailabilityBookingDto>();
+  /** Book the desk as a series, starting with the slot of the page. */
+  readonly repeat = output<DeskBookingSlot>();
 
   protected readonly bookings = computed(() => sortedBookings(this.desk()));
   protected readonly free = computed(() => freeSlots(this.desk()));
+  /** Offered next to the free slots; the series dialog checks every date. */
+  protected readonly canRepeat = computed(
+    () =>
+      this.recurringEnabled() && this.desk().active && !this.desk().restricted
+  );
   protected readonly cancellable = computed(() =>
     canCancel(this.date(), this.cancellationCutoffDays())
   );

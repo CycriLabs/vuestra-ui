@@ -3,6 +3,7 @@ import {
   effect,
   inject,
   Injectable,
+  Injector,
   signal,
   untracked,
 } from '@angular/core';
@@ -10,6 +11,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { emptyPlan, FloorPlan, normalizePlan } from '@vuestra/pro/floor-editor';
 import { createPayload } from '@vuestra/backend/api';
+import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
@@ -18,9 +20,16 @@ import {
   QueryClient,
 } from '@vuestra/core/http';
 import { TranslocoService } from '@vuestra/core/i18n';
-import { CreateDeskBookingDto, DeskBookingSlot } from '@vuestra/persons/api';
 import {
+  CreateDeskBookingDto,
+  DeskAvailabilityDto,
+  DeskBookingSeriesDto,
+  DeskBookingSlot,
+} from '@vuestra/persons/api';
+import {
+  DESK_BOOKING_SETTINGS_KEYS,
   DESK_BOOKINGS_KEYS,
+  DeskBookingSettingsApiService,
   DeskBookingsApiService,
   EMPLOYEES_KEYS,
   EmployeesApiService,
@@ -28,7 +37,7 @@ import {
   FloorPlansApiService,
   OrganizationsRepository,
 } from '@vuestra/persons/data-access';
-import { lastValueFrom } from 'rxjs';
+import { lastValueFrom, Observable } from 'rxjs';
 import { floorPlanImageResolver } from '../floor-plans/floor-plan-images';
 import {
   blockedSlots,
@@ -40,8 +49,13 @@ import {
   lastBookableDate,
   slotCapacity,
   today,
+  personName,
   viewedBy,
 } from './desk-booking-model';
+import {
+  DeskBookingSeriesDialog,
+  DeskBookingSeriesDialogData,
+} from './desk-booking-series-dialog';
 
 /** Query parameters of the desk booking page. */
 export const DESK_BOOKING_PARAMS = {
@@ -79,6 +93,9 @@ export class DeskBookingStore {
   private readonly floorPlansService = inject(FloorPlansApiService);
   private readonly deskBookingsService = inject(DeskBookingsApiService);
   private readonly employeesService = inject(EmployeesApiService);
+  private readonly settingsService = inject(DeskBookingSettingsApiService);
+  private readonly dialogService = inject(Dialog);
+  private readonly injector = inject(Injector);
 
   private readonly params = toSignal(this.route.queryParamMap, {
     initialValue: null,
@@ -118,6 +135,19 @@ export class DeskBookingStore {
     };
   });
   readonly employees = computed(() => this.employeesQuery.data()?.data ?? []);
+
+  readonly settingsQuery = injectQuery(() => {
+    const organizationId = this.organizationId();
+    return {
+      queryKey: DESK_BOOKING_SETTINGS_KEYS.organization(organizationId),
+      queryFn: () => lastValueFrom(this.settingsService.read(organizationId)),
+      enabled: !!organizationId,
+    };
+  });
+  /** Whether the organization allows booking desks as series. */
+  readonly recurringEnabled = computed(
+    () => this.settingsQuery.data()?.recurringBookingsEnabled ?? false
+  );
   /** The employee of the query parameter admins book for; else the current person. */
   readonly bookingFor = computed(() => {
     const personId = this.params()?.get(DESK_BOOKING_PARAMS.person);
@@ -352,6 +382,34 @@ export class DeskBookingStore {
 
   cancel(bookingId: string) {
     this.cancelMutation.mutate(bookingId);
+  }
+
+  /**
+   * Books the desk as a series from the shown date on, for the employee an
+   * admin books for or the current person.
+   */
+  openSeriesDialog(
+    desk: DeskAvailabilityDto,
+    slot: DeskBookingSlot
+  ): Observable<DeskBookingSeriesDto | undefined> {
+    const employee = this.bookingFor();
+    return this.dialogService.open<
+      DeskBookingSeriesDto | undefined,
+      DeskBookingSeriesDialogData
+    >(DeskBookingSeriesDialog, {
+      injector: this.injector,
+      data: {
+        organizationId: this.organizationId(),
+        deskId: desk.deskId,
+        deskNumber: desk.number,
+        floorPlanName: this.floorPlanSummary()?.name ?? '',
+        startDate: this.date(),
+        slot,
+        horizonDays: this.settingsQuery.data()?.seriesHorizonDays ?? 90,
+        personId: employee?.personId ?? null,
+        personName: employee ? personName(employee) : null,
+      },
+    }).closed;
   }
 
   reload() {
