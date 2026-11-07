@@ -68,65 +68,76 @@ const mobileBreakpoint = 993;
     >
       @if (isAuthenticated()) {
         <vx-sidebar>
-          <div class="app-brand">
-            <a class="app-brand-link" routerLink="/">
-              <span aria-hidden="true" class="app-brand-mark">V</span>
-              <span class="text-sm font-bold">Vuestra</span>
-            </a>
+          <!-- only the navigation scrolls, the brand stays -->
+          <div class="flex h-full flex-col">
+            <div class="app-brand shrink-0">
+              <a class="app-brand-link" routerLink="/">
+                <span aria-hidden="true" class="app-brand-mark">V</span>
+                <span class="text-sm font-bold">Vuestra</span>
+              </a>
+            </div>
+            <nav
+              aria-label="Primary"
+              class="min-h-0 flex-1 overflow-y-auto"
+              id="app-navigation"
+              tabindex="-1"
+            >
+              <vx-nav-menu class="overflow-hidden" />
+            </nav>
           </div>
-          <nav aria-label="Primary" id="app-navigation" tabindex="-1">
-            <vx-nav-menu class="overflow-hidden" />
-          </nav>
         </vx-sidebar>
       }
 
-      <vx-sidebar-inset class="flex flex-col">
-        <header class="app-topbar" id="app-header" tabindex="-1">
-          @if (isAuthenticated()) {
-            <button
-              aria-label="Toggle navigation"
-              size="icon-s"
-              variant="outline"
-              vx-button
-              vxSidebarTrigger
-            >
-              <vx-icon size="s">menu</vx-icon>
-            </button>
-            <vx-breadcrumb class="min-w-0" />
-          } @else {
-            <a class="app-brand-link" routerLink="/">
-              <span aria-hidden="true" class="app-brand-mark">V</span>
-              <span class="text-sm font-bold">Vuestra</span>
-            </a>
-          }
+      <vx-sidebar-inset>
+        <!-- only the page scrolls, the top bar stays -->
+        <div class="flex h-full flex-col">
+          <header class="app-topbar" id="app-header" tabindex="-1">
+            @if (isAuthenticated()) {
+              <button
+                aria-label="Toggle navigation"
+                size="icon-s"
+                variant="outline"
+                vx-button
+                vxSidebarTrigger
+              >
+                <vx-icon size="s">menu</vx-icon>
+              </button>
+              <vx-breadcrumb class="min-w-0" />
+            } @else {
+              <a class="app-brand-link" routerLink="/">
+                <span aria-hidden="true" class="app-brand-mark">V</span>
+                <span class="text-sm font-bold">Vuestra</span>
+              </a>
+            }
 
-          <div class="grow"></div>
+            <div class="grow"></div>
 
-          @defer (on immediate) {
-            <vx-command-bar>
-              <ng-template #quickLinks>
-                <app-command-bar-links />
-              </ng-template>
-            </vx-command-bar>
-            <vx-command-bar-button />
-          } @placeholder (minimum 1s) {
-            <vx-skeleton width="250px" />
-          }
+            @defer (on immediate) {
+              <vx-command-bar>
+                <ng-template #quickLinks>
+                  <app-command-bar-links />
+                </ng-template>
+              </vx-command-bar>
+              <vx-command-bar-button />
+            } @placeholder (minimum 1s) {
+              <vx-skeleton width="250px" />
+            }
 
-          <a routerLink="blog" size="sm" variant="none" vx-button>Blog</a>
+            <a routerLink="blog" size="sm" variant="none" vx-button>Blog</a>
 
-          <vx-appearance-menu />
+            <vx-appearance-menu />
 
-          @defer (on immediate) {
-            <logged-in-user-menu />
-          } @placeholder (minimum 1s) {
-            <vx-skeleton size="28px" type="circle" />
-          }
-        </header>
+            @defer (on immediate) {
+              <logged-in-user-menu />
+            } @placeholder (minimum 1s) {
+              <vx-skeleton size="28px" type="circle" />
+            }
+          </header>
 
-        <main class="min-h-0 flex-1" id="main-content" tabindex="-1">
-          <router-outlet class="root-router-outlet" />
-        </main>
+          <main class="min-h-0 flex-1" id="main-content" tabindex="-1">
+            <router-outlet class="root-router-outlet" />
+          </main>
+        </div>
       </vx-sidebar-inset>
     </vx-sidebar-provider>
   `,
