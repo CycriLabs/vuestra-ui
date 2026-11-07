@@ -31,16 +31,15 @@ export class ThemeService {
     this.use(this.config.defaultTheme);
   }
 
-  /** Applies a registered theme by name, or a preset directly. */
-  use(theme: string | ThemePreset): void {
-    if (typeof theme === 'string') {
-      const definition = this.findTheme(theme);
-      this.activeTheme.set(definition.name);
-      this.apply(definition.preset);
-    } else {
-      this.activeTheme.set(undefined);
-      this.apply(theme);
-    }
+  /**
+   * Applies a registered theme by name, or a preset directly. Overrides, e.g.
+   * a radius or density preset, are merged into it and keep the theme name.
+   */
+  use(theme: string | ThemePreset, ...overrides: PresetOverride[]): void {
+    const preset =
+      typeof theme === 'string' ? this.findTheme(theme).preset : theme;
+    this.activeTheme.set(typeof theme === 'string' ? theme : undefined);
+    this.apply(overrides.length ? definePreset(preset, ...overrides) : preset);
   }
 
   /** Merges a partial preset into the active preset and applies it. */

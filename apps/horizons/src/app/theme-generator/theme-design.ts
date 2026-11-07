@@ -3,12 +3,15 @@ import {
   ColorSchemeTokens,
   ComponentTokenMap,
   DENSITY_PRESETS,
+  DensityPreset,
   FONT_PRESETS,
+  FontPreset,
   mergeOverrides,
   PALETTES,
   PaletteName,
   PresetOverride,
   RADIUS_PRESETS,
+  RadiusPreset,
   secondaryColors,
   surfaceColors,
   ThemeDefinition,
@@ -17,9 +20,6 @@ import {
 export type ColorSchemeName = 'light' | 'dark';
 export type ColorSchemeTokenName = keyof ColorSchemeTokens;
 export type ComponentName = keyof ComponentTokenMap;
-export type RadiusPreset = keyof typeof RADIUS_PRESETS;
-export type DensityPreset = keyof typeof DENSITY_PRESETS;
-export type FontPreset = keyof typeof FONT_PRESETS;
 
 const GRAY_PALETTES: PaletteName[] = [
   'slate',
