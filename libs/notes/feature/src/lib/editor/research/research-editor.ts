@@ -109,7 +109,8 @@ const KINDS: ResearchItemKind[] = ['link', 'quote', 'image', 'file', 'note'];
                 <button
                   class="flex items-center gap-1 rounded-full border px-2 py-0.5"
                   type="button"
-                  [class.bg-primary-200]="filter() === kind"
+                  [class.bg-secondary]="filter() === kind"
+                  [class.text-secondary-foreground]="filter() === kind"
                   (click)="filter.set(filter() === kind ? null : kind)"
                 >
                   <vx-icon size="xs">{{ icons[kind] }}</vx-icon>

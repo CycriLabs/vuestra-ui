@@ -15,11 +15,8 @@ import {
   styles: [
     `
       .vx-stats {
-        --stat-divider-width: 1px;
-        --radius-box: 0.5rem;
-        border: 1px solid
-          color-mix(in oklab, currentColor 10%, rgba(0, 0, 0, 0));
-        border-radius: var(--radius-box);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
         grid-auto-flow: column;
         display: inline-grid;
         position: relative;
@@ -34,8 +31,7 @@ import {
           overflow-x: auto;
 
           .vx-stat:not(:last-child) {
-            border-inline-end: var(--stat-divider-width) dashed
-              color-mix(in oklab, currentColor 10%, #0000);
+            border-inline-end: 1px dashed var(--border);
             border-block-end: none;
           }
         }
@@ -46,8 +42,7 @@ import {
 
           .vx-stat:not(:last-child) {
             border-inline-end: none;
-            border-block-end: var(--stat-divider-width) dashed
-              color-mix(in oklab, currentColor 10%, #0000);
+            border-block-end: 1px dashed var(--border);
           }
         }
       }
@@ -84,17 +79,14 @@ export class StatActions {}
   styles: [
     `
       .vx-stat {
-        --stat-divider-width: 1px;
-        --radius-box: 0.5rem;
         grid-template-columns: repeat(1, 1fr);
         column-gap: 1rem;
         width: 100%;
         padding-block: 1rem;
         padding-inline: 1.5rem;
         display: inline-grid;
-        border-radius: var(--radius-box);
-        border: 1px solid
-          color-mix(in oklab, currentColor 10%, rgba(0, 0, 0, 0));
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
 
         .stat-title {
           white-space: nowrap;

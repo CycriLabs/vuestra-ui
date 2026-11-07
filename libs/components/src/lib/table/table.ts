@@ -48,7 +48,7 @@ export class HeaderRow {}
   selector: 'tr[cdk-row]',
   host: {
     class:
-      'hover:bg-(--table-row-hover-background) data-[selected=true]:bg-(--table-row-selected-background) transition-colors',
+      'hover:bg-(--table-row-hover-background) data-[selected=true]:bg-(--table-row-selected-background) data-[selected=true]:[&>td:first-child]:shadow-[inset_3px_0_0_var(--table-row-selected-accent)] transition-colors',
   },
 })
 export class Row {}

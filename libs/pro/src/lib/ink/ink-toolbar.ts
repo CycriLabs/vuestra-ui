@@ -50,7 +50,8 @@ const STYLUS_MODES: StylusMode[] = ['auto', 'on', 'off'];
             vxButton
             [attr.aria-label]="t(option)"
             [attr.aria-pressed]="tool() === option"
-            [class.bg-primary-200]="tool() === option"
+            [class.bg-secondary]="tool() === option"
+            [class.text-secondary-foreground]="tool() === option"
             [variant]="tool() === option ? 'secondary' : 'none'"
             [vxPopoverTriggerData]="option"
             [vxPopoverTriggerFor]="tool() === option ? penOptions : null"

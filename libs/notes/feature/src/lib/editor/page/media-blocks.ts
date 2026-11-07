@@ -50,7 +50,8 @@ const IMAGE_WIDTHS = [33, 50, 75, 100];
           <button
             class="rounded px-1.5 text-xs"
             type="button"
-            [class.bg-primary-200]="block().width === width"
+            [class.bg-secondary]="block().width === width"
+            [class.text-secondary-foreground]="block().width === width"
             (click)="changed.emit({ width })"
           >
             {{ width }}%
