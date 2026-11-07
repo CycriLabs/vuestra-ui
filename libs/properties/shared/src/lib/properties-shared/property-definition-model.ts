@@ -18,7 +18,7 @@ import {
 /** Maximum lengths of the backend. */
 export const PROPERTY_NAME_MAX_LENGTH = 100;
 export const PROPERTY_TEXT_MAX_LENGTH = 255;
-export const PROPERTY_UNIT_MAX_LENGTH = 50;
+export const PROPERTY_UNIT_MAX_LENGTH = 20;
 
 const NUMERIC_TYPES: readonly PropertyType[] = ['NUMBER', 'RANGE'];
 const OPTION_TYPES: readonly PropertyType[] = ['SELECT', 'MULTI_SELECT'];

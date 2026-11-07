@@ -6,6 +6,7 @@ import {
   PropertyDefinitionModel,
 } from '@vuestra/properties/api';
 import {
+  PROPERTY_UNIT_MAX_LENGTH,
   propertyDefinitionSchema,
   toPropertyDefinitionModel,
   toSavePropertyDefinition,
@@ -127,6 +128,19 @@ describe('property definition model', () => {
       });
 
       expect(f.max().errors()[0]?.kind).toBe('min');
+    });
+
+    it('limits the unit to the length of the backend', () => {
+      const f = createForm({
+        ...toPropertyDefinitionModel(null, 'NUMBER'),
+        name: 'Size',
+        unit: 'x'.repeat(PROPERTY_UNIT_MAX_LENGTH),
+      });
+      expect(f.unit().errors()).toEqual([]);
+
+      f.unit().value.set('x'.repeat(PROPERTY_UNIT_MAX_LENGTH + 1));
+      expect(f.unit().errors()[0]?.kind).toBe('maxLength');
+      expect(PROPERTY_UNIT_MAX_LENGTH).toBe(20);
     });
 
     it('fixes the type of existing definitions', () => {
