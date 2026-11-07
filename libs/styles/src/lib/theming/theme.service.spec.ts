@@ -24,7 +24,7 @@ describe('ThemeService', () => {
 
   it('applies the default theme', () => {
     expect(service.theme()).toBe('rose-red');
-    expect(themeCss()).toContain('--primary: var(--color-pink-700);');
+    expect(themeCss()).toContain('--primary-700: var(--color-pink-700);');
   });
 
   it('switches to a registered theme', () => {
@@ -32,7 +32,7 @@ describe('ThemeService', () => {
 
     expect(service.theme()).toBe('azure-blue');
     expect(service.preset()).toBe(AzureBlue);
-    expect(themeCss()).toContain('--primary: var(--color-sky-700);');
+    expect(themeCss()).toContain('--primary-700: var(--color-blue-700);');
     expect(document.querySelectorAll(`#${THEME_STYLE_ID}`)).toHaveLength(1);
   });
 
@@ -44,7 +44,7 @@ describe('ThemeService', () => {
     service.use(AzureBlue);
 
     expect(service.theme()).toBeUndefined();
-    expect(themeCss()).toContain('--primary: var(--color-sky-700);');
+    expect(themeCss()).toContain('--primary-700: var(--color-blue-700);');
   });
 
   it('merges overrides into a theme and keeps its name', () => {
@@ -60,6 +60,6 @@ describe('ThemeService', () => {
     service.update({ semantic: { radius: '0' } });
 
     expect(themeCss()).toContain('--radius: 0;');
-    expect(themeCss()).toContain('--primary: var(--color-sky-700);');
+    expect(themeCss()).toContain('--primary-700: var(--color-blue-700);');
   });
 });

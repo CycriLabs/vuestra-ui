@@ -35,6 +35,7 @@ const TOKENS = [
   'foreground',
   'primary',
   'primary-foreground',
+  'primary-text',
   'secondary',
   'secondary-foreground',
   'secondary-text',
@@ -47,9 +48,13 @@ const TOKENS = [
   'input',
   'ring',
   'success',
+  'success-text',
   'warning',
+  'warning-text',
   'destructive',
+  'destructive-text',
   'info',
+  'info-text',
 ];
 const TEXT = [
   'text-foreground',

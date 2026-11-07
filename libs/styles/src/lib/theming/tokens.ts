@@ -67,6 +67,11 @@ export interface ColorSchemeTokens {
   foreground: TokenValue;
   primary: TokenValue;
   primaryForeground: TokenValue;
+  /**
+   * Text in the primary color on the page (`text-primary`, links); the
+   * primary fill is too dark for text on the dark page.
+   */
+  primaryText: TokenValue;
   secondary: TokenValue;
   secondaryForeground: TokenValue;
   /**
@@ -87,12 +92,20 @@ export interface ColorSchemeTokens {
   ring: TokenValue;
   success: TokenValue;
   successForeground: TokenValue;
+  /** Text in the success color on the page (`text-success`). */
+  successText: TokenValue;
   warning: TokenValue;
   warningForeground: TokenValue;
+  /** Text in the warning color on the page (`text-warning`). */
+  warningText: TokenValue;
   destructive: TokenValue;
   destructiveForeground: TokenValue;
+  /** Text in the destructive color on the page (`text-destructive`). */
+  destructiveText: TokenValue;
   info: TokenValue;
   infoForeground: TokenValue;
+  /** Text in the info color on the page (`text-info`). */
+  infoText: TokenValue;
 }
 
 export interface ColorScheme<T> {

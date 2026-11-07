@@ -155,7 +155,9 @@ export const RIGHT_ARROW = 39;
   styles: [
     `
       .project-grid-row.active {
-        background-color: light-dark(var(--primary-200), var(--primary-900));
+        background-color: var(--secondary);
+        box-shadow: inset 0 0 0 1px
+          color-mix(in oklab, var(--primary) 35%, transparent);
       }
     `,
   ],

@@ -31,10 +31,12 @@ describe('renderPreset', () => {
     expect(root).toContain('--color-white: #fff;');
     expect(root).toContain('--primary-200: var(--color-pink-200);');
     expect(root).toContain('--success-50: var(--color-emerald-50);');
-    expect(root).toContain('--primary: var(--color-pink-700);');
-    expect(root).toContain('--muted-foreground: oklch(0.556 0 0);');
+    expect(root).toContain('--primary: var(--primary-700);');
+    expect(root).toContain(
+      '--muted-foreground: color-mix(in oklab, var(--color-neutral-500) 70%, var(--color-neutral-600));'
+    );
     expect(root).toContain('--accent: var(--muted);');
-    expect(root).toContain('--secondary-text: var(--color-pink-700);');
+    expect(root).toContain('--secondary-text: var(--secondary-700);');
     expect(root).toContain('color-scheme: light;');
   });
 
@@ -55,7 +57,7 @@ describe('renderPreset', () => {
     );
 
     expect(dark).toContain('color-scheme: dark;');
-    expect(dark).toContain('--destructive: var(--color-red-600);');
+    expect(dark).toContain('--destructive: var(--destructive-600);');
     expect(dark).not.toContain('--color-pink-700:');
   });
 
@@ -139,7 +141,7 @@ describe('renderPreset', () => {
 
     expect(rendered).not.toContain(':root');
     expect(ruleOf(rendered, '.my-theme')).toContain(
-      '--primary: var(--color-pink-700);'
+      '--primary-700: var(--color-pink-700);'
     );
     expect(ruleOf(rendered, '.my-theme.dark')).toContain('color-scheme: dark;');
     expect(ruleOf(rendered, '.my-theme :where(.vx-test-button)')).toContain(
@@ -170,7 +172,7 @@ describe('renderPreset', () => {
       '--date-picker-calendar-range-background: color-mix(in oklab, var(--primary) 15%, transparent);'
     );
     expect(ruleOf(css, ':where(.vx-table)')).toContain(
-      '--table-row-selected-background: var(--primary-200);'
+      '--table-row-selected-background: var(--secondary);'
     );
     expect(ruleOf(css, ':where(.vx-sidebar)')).toContain(
       '--sidebar-width: 16rem;'

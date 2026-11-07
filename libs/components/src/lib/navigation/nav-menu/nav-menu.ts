@@ -33,7 +33,7 @@ import { NavigationFacade } from '../navigation.facade';
         border-left: 4px solid transparent;
 
         &.expanded {
-          color: var(--primary);
+          color: var(--primary-text);
           background-color: var(--background);
           border-left: 4px solid var(--primary);
         }

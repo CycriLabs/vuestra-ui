@@ -14,7 +14,7 @@ import { DocumentsStore } from './documents.store';
   template: `
     <div
       *transloco="let t; prefix: 'documents.bulk'"
-      class="bg-primary-200 flex flex-wrap items-center gap-2 rounded-md px-3 py-2"
+      class="bg-secondary text-secondary-foreground flex flex-wrap items-center gap-2 rounded-md px-3 py-2"
       role="toolbar"
       [attr.aria-label]="t('label')"
     >

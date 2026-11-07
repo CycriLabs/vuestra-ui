@@ -1,29 +1,39 @@
 import { definePreset } from '../define-preset';
 import type { ThemeDefinition } from '../theme.config';
 import { BasePreset } from './base';
-import { brandColors } from './colors';
+import { brandColors, surfaceColors } from './colors';
 
-export const RoseRed = BasePreset;
+/**
+ * Each theme uses one brand palette (primary, and its light shades as
+ * secondary) and one gray palette for the surfaces.
+ */
+export const RoseRed = definePreset(BasePreset, surfaceColors('taupe'));
 export const AzureBlue = definePreset(
   BasePreset,
-  brandColors('sky', 'blue', 100)
+  brandColors('blue', 'blue'),
+  surfaceColors('slate'),
+  // the default info blue would look exactly like primary
+  { semantic: { info: '{cyan}' } }
 );
 export const CyanOrange = definePreset(
   BasePreset,
-  brandColors('cyan', 'orange', 200)
+  brandColors('teal', 'teal'),
+  surfaceColors('stone')
 );
 export const MagentaViolet = definePreset(
   BasePreset,
-  brandColors('fuchsia', 'violet', 200)
+  brandColors('violet', 'violet'),
+  surfaceColors('mauve')
 );
 
+/** The names (ids) are kept, since apps store them. */
 export const BUILT_IN_THEMES: ThemeDefinition[] = [
-  { name: 'azure-blue', displayName: 'Azure & Blue', preset: AzureBlue },
-  { name: 'cyan-orange', displayName: 'Cyan & Orange', preset: CyanOrange },
+  { name: 'azure-blue', displayName: 'Blue & Slate', preset: AzureBlue },
+  { name: 'cyan-orange', displayName: 'Teal & Stone', preset: CyanOrange },
   {
     name: 'magenta-violet',
-    displayName: 'Magenta & Violet',
+    displayName: 'Violet & Mauve',
     preset: MagentaViolet,
   },
-  { name: 'rose-red', displayName: 'Rose & Red', preset: RoseRed },
+  { name: 'rose-red', displayName: 'Pink & Taupe', preset: RoseRed },
 ];

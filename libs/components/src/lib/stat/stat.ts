@@ -15,12 +15,8 @@ import {
   styles: [
     `
       .vx-stats {
-        --border: 1px;
-        --radius-box: 0.5rem;
-        --color-base-content: oklch(21% 0.006 285.885);
-        border: 1px solid
-          color-mix(in oklab, currentColor 10%, rgba(0, 0, 0, 0));
-        border-radius: var(--radius-box);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
         grid-auto-flow: column;
         display: inline-grid;
         position: relative;
@@ -35,8 +31,7 @@ import {
           overflow-x: auto;
 
           .vx-stat:not(:last-child) {
-            border-inline-end: var(--border) dashed
-              color-mix(in oklab, currentColor 10%, #0000);
+            border-inline-end: 1px dashed var(--border);
             border-block-end: none;
           }
         }
@@ -47,8 +42,7 @@ import {
 
           .vx-stat:not(:last-child) {
             border-inline-end: none;
-            border-block-end: var(--border) dashed
-              color-mix(in oklab, currentColor 10%, #0000);
+            border-block-end: 1px dashed var(--border);
           }
         }
       }
@@ -85,22 +79,18 @@ export class StatActions {}
   styles: [
     `
       .vx-stat {
-        --border: 1px;
-        --radius-box: 0.5rem;
-        --color-base-content: oklch(21% 0.006 285.885);
         grid-template-columns: repeat(1, 1fr);
         column-gap: 1rem;
         width: 100%;
         padding-block: 1rem;
         padding-inline: 1.5rem;
         display: inline-grid;
-        border-radius: var(--radius-box);
-        border: 1px solid
-          color-mix(in oklab, currentColor 10%, rgba(0, 0, 0, 0));
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
 
         .stat-title {
           white-space: nowrap;
-          color: color-mix(in srgb, var(--color-base-content) 60%, transparent);
+          color: var(--muted-foreground);
           grid-column-start: 1;
           font-size: 0.75rem;
         }
@@ -114,7 +104,7 @@ export class StatActions {}
 
         .stat-description {
           white-space: nowrap;
-          color: color-mix(in srgb, var(--color-base-content) 60%, transparent);
+          color: var(--muted-foreground);
           grid-column-start: 1;
           font-size: 0.75rem;
         }

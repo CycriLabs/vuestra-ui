@@ -37,12 +37,15 @@
     cursor: pointer;
 
     &:hover {
-      color: var(--primary);
+      color: var(--primary-text);
     }
 
     &.selected {
-      background-color: light-dark(var(--primary-200), var(--primary-900));
-      color: light-dark(var(--primary), var(--primary-200));
+      /* a soft tint with an outline; color marks only the active item */
+      background-color: var(--secondary);
+      color: var(--secondary-foreground);
+      box-shadow: inset 0 0 0 1px
+        color-mix(in oklab, var(--primary) 35%, transparent);
       font-weight: 600;
     }
   }
