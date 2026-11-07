@@ -18,10 +18,13 @@ import {
   AppearanceService,
   BasePreset,
   DENSITY_PRESETS,
+  DensityPreset,
   definePreset,
   FONT_PRESETS,
+  FontPreset,
   PaletteName,
   RADIUS_PRESETS,
+  RadiusPreset,
   ThemeService,
 } from '@vuestra/styles';
 import {
@@ -38,12 +41,9 @@ import {
   ColorSchemeTokenName,
   ComponentName,
   designOverride,
-  DensityPreset,
   emptyDesign,
   exportJson,
   exportTypeScript,
-  FontPreset,
-  RadiusPreset,
   SURFACE_PALETTES,
   ThemeDesign,
 } from './theme-design';
@@ -146,6 +146,18 @@ export class ThemeGeneratorView {
       untracked(() => this.setBase(theme ?? null));
     });
 
+    // so do a radius and density picked there
+    effect(() => {
+      const { radius, density } = this.appearance.state();
+      untracked(() =>
+        this.design.update(design => ({
+          ...design,
+          radius: radius ?? design.radius,
+          density: density ?? design.density,
+        }))
+      );
+    });
+
     effect(() => {
       const preset = this.preset();
       untracked(() => {
@@ -173,12 +185,7 @@ export class ThemeGeneratorView {
     });
 
     // the design is a preview only, so the selected theme returns on leave
-    inject(DestroyRef).onDestroy(() => {
-      const theme = this.appearance.theme();
-      if (theme) {
-        this.themeService.use(theme);
-      }
-    });
+    inject(DestroyRef).onDestroy(() => this.appearance.restore());
   }
 
   protected setBase(base: string | null): void {

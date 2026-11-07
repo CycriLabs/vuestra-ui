@@ -24,3 +24,7 @@ export const FONT_PRESETS = {
     },
   },
 } satisfies Record<string, PresetOverride>;
+
+export type RadiusPreset = keyof typeof RADIUS_PRESETS;
+export type DensityPreset = keyof typeof DENSITY_PRESETS;
+export type FontPreset = keyof typeof FONT_PRESETS;

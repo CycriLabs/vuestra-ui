@@ -90,6 +90,18 @@ export const componentGroups: ComponentGroup[] = [
             'Popup list of actions with submenus, built on Angular Aria.',
         },
       },
+      {
+        path: 'appearance-menu',
+        loadComponent: () =>
+          import('./documentation/components/appearance-menu-docs').then(
+            m => m.AppearanceMenuDocs
+          ),
+        title: 'Appearance Menu',
+        data: {
+          description:
+            'Switch the theme, color scheme, radius and density from the top bar.',
+        },
+      },
     ],
   },
   {
