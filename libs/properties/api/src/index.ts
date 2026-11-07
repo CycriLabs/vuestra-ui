@@ -15,6 +15,11 @@ export type {
   UrlPropertyDefinition,
 } from './lib/property-definition';
 export type { PropertyDefinitionModel } from './lib/property-definition-model';
+export type {
+  PropertyDefinitionErrorCode,
+  PropertyFilterErrorCode,
+  PropertyValueErrorCode,
+} from './lib/property-error-code';
 export {
   countPropertyFilters,
   decodeOptionsFilter,
