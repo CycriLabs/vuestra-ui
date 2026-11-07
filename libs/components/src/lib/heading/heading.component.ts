@@ -12,6 +12,21 @@ import { Component, Directive, ViewEncapsulation } from '@angular/core';
 })
 export class HeadingTitleComponent {}
 
+/** Small pill next to the title, e.g. the type of the shown record. */
+@Directive({
+  selector: 'vx-heading-badge, [vx-heading-badge], [vxHeadingBadge]',
+  host: { class: 'vx-heading-badge' },
+})
+export class HeadingBadgeDirective {}
+
+/** One line below the title. */
+@Directive({
+  selector:
+    'vx-heading-description, [vx-heading-description], [vxHeadingDescription]',
+  host: { class: 'vx-heading-description' },
+})
+export class HeadingDescriptionDirective {}
+
 @Directive({
   selector: 'vx-heading-actions, [vx-heading-actions], [vxHeadingActions]',
   host: { class: 'vx-heading-actions' },
@@ -28,7 +43,16 @@ export class HeadingMenubarDirective {}
 @Component({
   selector: 'vx-heading',
   template: `
-    <div>
+    <div class="vx-heading-main">
+      <div class="vx-heading-title-row">
+        <ng-content select="vx-heading-title" />
+        <ng-content
+          select="vx-heading-badge, [vx-heading-badge], [vxHeadingBadge]"
+        />
+      </div>
+      <ng-content
+        select="vx-heading-description, [vx-heading-description], [vxHeadingDescription]"
+      />
       <ng-content />
     </div>
     <ng-content select="vx-heading-actions" />

@@ -1,6 +1,8 @@
 export { FeatureShellContainer } from './feature-shell-container';
 export {
   FeatureShellActions,
+  FeatureShellBadge,
+  FeatureShellDescription,
   FeatureShellMenubar,
   FeatureShellSidebar,
   FeatureShellSlotImports,

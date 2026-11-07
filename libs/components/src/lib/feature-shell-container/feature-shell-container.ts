@@ -3,26 +3,19 @@ import { Component, inject, input } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ROUTE_TITLE } from '@vuestra/core/common';
 import { TranslocoPipe } from '@vuestra/core/i18n';
-import { BreadcrumbComponent } from '../breadcrumb';
 import { HeadingModule } from '../heading';
 import { FeatureShellSlots } from './feature-shell-slots';
 
 /**
- * Layout of a feature: a heading with title, breadcrumb and actions, an
- * optional menubar and sidebar, and the routed content. Pages and the shell
- * itself fill title, actions, menubar and sidebar through the slot
- * directives, e.g. `*vxShellActions`; without a registered title, the route
- * title is shown.
+ * Layout of a feature: a heading with title, badge, description and
+ * actions, an optional menubar and sidebar, and the routed content. Pages
+ * and the shell itself fill these slots through the slot directives, e.g.
+ * `*vxShellActions`; without a registered title, the route title is shown.
+ * The breadcrumb is part of the app's top bar.
  */
 @Component({
   selector: 'vx-feature-shell-container',
-  imports: [
-    NgTemplateOutlet,
-    RouterOutlet,
-    TranslocoPipe,
-    BreadcrumbComponent,
-    HeadingModule,
-  ],
+  imports: [NgTemplateOutlet, RouterOutlet, TranslocoPipe, HeadingModule],
   template: `
     <vx-heading class="shrink-0">
       @if (slots.title(); as titleTemplate) {
@@ -34,7 +27,16 @@ import { FeatureShellSlots } from './feature-shell-slots';
           {{ title() || fallbackTitle() | transloco }}
         </vx-heading-title>
       }
-      <vx-breadcrumb />
+      @if (slots.badge(); as badgeTemplate) {
+        <vx-heading-badge>
+          <ng-container [ngTemplateOutlet]="badgeTemplate" />
+        </vx-heading-badge>
+      }
+      @if (slots.description(); as descriptionTemplate) {
+        <vx-heading-description>
+          <ng-container [ngTemplateOutlet]="descriptionTemplate" />
+        </vx-heading-description>
+      }
 
       @if (slots.actions(); as actionsTemplate) {
         <vx-heading-actions>
@@ -51,12 +53,12 @@ import { FeatureShellSlots } from './feature-shell-slots';
 
     <div class="flex min-h-0 flex-1">
       @if (slots.sidebar(); as sidebarTemplate) {
-        <div class="w-[300px] shrink-0 overflow-auto p-3">
+        <div class="w-[300px] shrink-0 overflow-auto py-6 pl-7">
           <ng-container [ngTemplateOutlet]="sidebarTemplate" />
         </div>
       }
 
-      <div class="flex min-w-0 flex-1 flex-col overflow-auto p-3">
+      <div class="flex min-w-0 flex-1 flex-col overflow-auto px-7 py-6">
         <div class="flex-auto">
           <router-outlet />
         </div>
