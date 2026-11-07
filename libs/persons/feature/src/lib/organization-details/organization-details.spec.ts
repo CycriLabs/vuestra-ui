@@ -256,11 +256,15 @@ describe('OrganizationDetails', () => {
     await render(OWNED.id);
 
     expect(text()).toContain('Teams');
-    const alice = Array.from(element.querySelectorAll('tr')).find(row =>
-      row.textContent?.includes('Alice Doe')
-    );
-    expect(alice?.textContent).toContain('Marketing');
-    expect(text()).toContain('Sales');
+    // the teams load next to the employees, which can take longer on CI
+    await vi.waitFor(async () => {
+      await fixture.whenStable();
+      const alice = Array.from(element.querySelectorAll('tr')).find(row =>
+        row.textContent?.includes('Alice Doe')
+      );
+      expect(alice?.textContent ?? '').toContain('Marketing');
+      expect(text()).toContain('Sales');
+    });
 
     (
       fixture.debugElement.query(By.directive(OrganizationEmployeesCard))
