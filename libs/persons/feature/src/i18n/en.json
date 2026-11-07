@@ -92,12 +92,15 @@
     "addEmployee": "Add Employee",
     "search": "Search name or email",
     "showFormer": "Show former employees",
+    "teamFilter": "Filter by team",
+    "allTeams": "All teams",
     "noEmployees": "No employees found.",
     "loading": "Loading employees…",
     "name": "Name",
     "email": "Email",
     "jobTitle": "Job Title",
     "role": "Role",
+    "teams": "Teams",
     "period": "Employment",
     "loginStatus": "Login",
     "actions": "Actions",
@@ -136,6 +139,63 @@
       "addEmployee": "The employee could not be added",
       "updateEmployment": "The employment could not be updated",
       "removeEmployee": "The employee could not be removed"
+    }
+  },
+  "teams": {
+    "title": "Teams",
+    "subtitle": "Group employees, e.g. to reserve floor plans and desks for them.",
+    "create": "Create Team",
+    "members": "Members",
+    "membersOf": "Members of {{team}}",
+    "memberCount": "{{count}} members",
+    "edit": "Edit {{team}}",
+    "delete": "Delete {{team}}",
+    "empty": "No teams yet.",
+    "deleteConfirmation": {
+      "title": "Delete Team",
+      "message": "Delete {{team}}? Its members stay employed."
+    },
+    "notifications": {
+      "created": "{{team}} was created.",
+      "updated": "{{team}} was saved.",
+      "deleted": "The team was deleted."
+    },
+    "errors": {
+      "create": "The team could not be created",
+      "update": "The team could not be saved",
+      "delete": "The team could not be deleted",
+      "inUse": "Floor plans or desks are reserved for the team: {{uses}}. Remove the team from them first.",
+      "nameDuplicate": "A team with this name already exists."
+    }
+  },
+  "teamDialog": {
+    "createTitle": "Create Team",
+    "editTitle": "Edit Team",
+    "name": "Name",
+    "nameHint": "Unique in the organization, e.g. \"Marketing\"",
+    "description": "Description",
+    "cancel": "Cancel",
+    "save": "Save",
+    "create": "Create"
+  },
+  "teamMembersDialog": {
+    "title": "Members of {{team}}",
+    "add": "Add employees",
+    "addPlaceholder": "Select employees",
+    "addButton": "Add",
+    "list": "Members",
+    "former": "Former",
+    "remove": "Remove {{name}}",
+    "empty": "The team has no members yet.",
+    "close": "Close",
+    "notifications": {
+      "added": "The members of {{team}} were added.",
+      "removed": "The member was removed from {{team}}."
+    },
+    "errors": {
+      "add": "The members could not be added",
+      "remove": "The member could not be removed",
+      "notEmployed": "Only employees of the organization can become members."
     }
   },
   "floorPlanDialog": {

@@ -4,54 +4,26 @@ import { CardImports } from '@vuestra/components/card';
 import { EmptyState } from '@vuestra/components/empty-state';
 import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
 import { Icon } from '@vuestra/components/icon';
-import { Input } from '@vuestra/components/input';
-import { MenuImports } from '@vuestra/components/menu';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
-import { Switch } from '@vuestra/components/switch';
-import {
-  CellDef,
-  DataTable,
-  TableColumn,
-  templateColumn,
-  textColumn,
-} from '@vuestra/components/table';
 import { Tag, TagVariant } from '@vuestra/components/tag';
+import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
 import {
-  TranslocoDirective,
-  TranslocoPipe,
-  TranslocoService,
-} from '@vuestra/core/i18n';
-import { TranslocoLocaleService } from '@vuestra/core/l10n';
-import {
-  EmployeeDto,
-  LoginStatus,
-  LoginStatusMapping,
   OrganizationRole,
   OrganizationRoleMapping,
 } from '@vuestra/persons/api';
-import { parseEmploymentDate } from '../dialogs/employee-dialog/employment-model';
 import { FloorPlansSection } from '../floor-plans/floor-plans-section';
 import { DeskBookingSettingsCard } from './desk-booking-settings-card';
 import { OrganizationDetailsStore } from './organization-details-store';
-
-const I18N = 'persons.organizationDetails';
-
-const ROLE_VARIANTS: Record<OrganizationRole, TagVariant> = {
-  OWNER: 'primary',
-  ADMIN: 'info',
-  EMPLOYEE: 'default',
-};
-
-const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
-  CONNECTED: 'success',
-  NOT_CONNECTED: 'warning',
-  NO_EMAIL: 'default',
-};
+import { ROLE_VARIANTS } from './employee-tags';
+import { OrganizationEmployeesCard } from './organization-employees-card';
+import { OrganizationTeamsCard } from './organization-teams-card';
+import { OrganizationTeamsStore } from './organization-teams-store';
 
 /**
- * An organization with its employees. Admins and owners edit the organization
- * and manage the employees, owners archive and restore it.
+ * An organization with its employees, teams, floor plans and desk booking
+ * settings. Admins and owners edit the organization and manage the employees
+ * and teams, owners archive and restore it.
  */
 @Component({
   selector: 'organization-details',
@@ -61,17 +33,14 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
     ApiErrorBox,
     Button,
     CardImports,
-    CellDef,
-    DataTable,
     DeskBookingSettingsCard,
     EmptyState,
     FloorPlansSection,
     FeatureShellActions,
     Icon,
-    Input,
-    MenuImports,
+    OrganizationEmployeesCard,
+    OrganizationTeamsCard,
     SkeletonComponent,
-    Switch,
     Tag,
   ],
   template: `
@@ -162,123 +131,9 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
             </vx-card-content>
           </vx-card>
 
-          <vx-card
-            class="gap-4 py-4"
-            role="region"
-            [attr.aria-label]="t('employees')"
-          >
-            <vx-card-header class="gap-3 px-4">
-              <vx-card-title>{{ t('employees') }}</vx-card-title>
-              @if (store.canManage()) {
-                <button
-                  size="sm"
-                  vx-button
-                  [disabled]="store.saving()"
-                  (click)="onAddEmployee()"
-                >
-                  <vx-icon>person_add</vx-icon> {{ t('addEmployee') }}
-                </button>
-              }
-            </vx-card-header>
-            <vx-card-content
-              class="flex flex-wrap items-center justify-between gap-3 px-4"
-            >
-              <input
-                class="max-w-xs"
-                id="organization-employees-search"
-                type="search"
-                vxInput
-                [attr.aria-label]="t('search')"
-                [placeholder]="t('search')"
-                [value]="store.search()"
-                (input)="onSearch($event)"
-              />
-              <div class="flex items-center gap-2">
-                <label class="text-sm" for="organization-employees-former">
-                  {{ t('showFormer') }}
-                </label>
-                <vx-switch
-                  id="organization-employees-former"
-                  [checked]="store.includeFormer()"
-                  (checkedChange)="store.setIncludeFormer($event)"
-                />
-              </div>
-            </vx-card-content>
+          <organization-employees />
 
-            @if (employeesQuery.isError()) {
-              <vx-card-content class="px-4">
-                <vx-api-error-box [query]="employeesQuery" />
-              </vx-card-content>
-            } @else {
-              <vx-data-table
-                [columns]="columns()"
-                [data]="store.employees()"
-                [emptyLabel]="I18N + '.noEmployees'"
-                [loading]="employeesQuery.isFetching()"
-                [loadingLabel]="I18N + '.loading'"
-                [pageIndex]="store.tableState().pageIndex"
-                [pageSize]="store.tableState().pageSize"
-                [rowId]="rowId"
-                [totalItems]="store.totalEmployees()"
-                (stateChange)="store.setTableState($event)"
-              >
-                <ng-template let-employee vxCellDef="name">
-                  <span class="font-medium">{{ name(employee) }}</span>
-                </ng-template>
-
-                <ng-template let-employee vxCellDef="role">
-                  <vx-tag [variant]="roleVariant(employee.role)">
-                    {{ roleLabel(employee.role) | transloco }}
-                  </vx-tag>
-                </ng-template>
-
-                <ng-template let-employee vxCellDef="period">
-                  <span class="whitespace-nowrap tabular-nums">
-                    {{ period(employee) }}
-                  </span>
-                </ng-template>
-
-                <ng-template let-employee vxCellDef="loginStatus">
-                  <vx-tag [variant]="loginStatusVariant(employee.loginStatus)">
-                    {{ loginStatusLabel(employee.loginStatus) | transloco }}
-                  </vx-tag>
-                </ng-template>
-
-                <ng-template let-employee vxCellDef="actions">
-                  <button
-                    variant="none"
-                    vx-button
-                    [attr.aria-label]="
-                      t('employeeActions', { name: name(employee) })
-                    "
-                    [vxMenuTrigger]="employeeMenu"
-                  >
-                    <vx-icon>more_horiz</vx-icon>
-                  </button>
-                  <vx-menu #employeeMenu="ngMenu">
-                    <ng-template ngMenuContent>
-                      <button
-                        value="edit"
-                        vxMenuItem
-                        (click)="onEditEmployment(employee)"
-                      >
-                        <vx-icon>edit</vx-icon>
-                        <span>{{ t('editEmployment') }}</span>
-                      </button>
-                      <button
-                        value="remove"
-                        vxMenuItem
-                        (click)="onRemoveEmployee(employee)"
-                      >
-                        <vx-icon>person_remove</vx-icon>
-                        <span>{{ t('removeEmployee') }}</span>
-                      </button>
-                    </ng-template>
-                  </vx-menu>
-                </ng-template>
-              </vx-data-table>
-            }
-          </vx-card>
+          <organization-teams />
 
           <organization-floor-plans [organization]="organization" />
 
@@ -287,16 +142,12 @@ const LOGIN_STATUS_VARIANTS: Record<LoginStatus, TagVariant> = {
       }
     </ng-container>
   `,
-  providers: [OrganizationDetailsStore],
+  providers: [OrganizationDetailsStore, OrganizationTeamsStore],
 })
 export class OrganizationDetails {
-  private readonly transloco = inject(TranslocoService);
-  private readonly localeService = inject(TranslocoLocaleService);
   protected readonly store = inject(OrganizationDetailsStore);
 
-  protected readonly I18N = I18N;
   protected readonly organizationQuery = this.store.organizationQuery;
-  protected readonly employeesQuery = this.store.employeesQuery;
   protected readonly organization = this.store.organization;
 
   protected readonly address = computed(() => {
@@ -313,69 +164,12 @@ export class OrganizationDetails {
       .join(', ');
   });
 
-  protected readonly columns = computed<TableColumn<EmployeeDto>[]>(() => [
-    templateColumn<EmployeeDto>('name', `${I18N}.name`),
-    textColumn<EmployeeDto, 'email'>('email', `${I18N}.email`, {
-      sortable: false,
-      format: value => (value as string | null) ?? '–',
-    }),
-    textColumn<EmployeeDto, 'jobTitle'>('jobTitle', `${I18N}.jobTitle`, {
-      sortable: false,
-      format: value => (value as string | null) ?? '–',
-    }),
-    templateColumn<EmployeeDto>('role', `${I18N}.role`),
-    templateColumn<EmployeeDto>('period', `${I18N}.period`),
-    templateColumn<EmployeeDto>('loginStatus', `${I18N}.loginStatus`),
-    ...(this.store.canManage()
-      ? [
-          templateColumn<EmployeeDto>('actions', `${I18N}.actions`, {
-            align: 'end',
-            width: '4rem',
-          }),
-        ]
-      : []),
-  ]);
-
-  protected readonly rowId = (employee: EmployeeDto) => employee.employmentId;
-
-  protected name(employee: EmployeeDto): string {
-    return [employee.firstName, employee.lastName].filter(Boolean).join(' ');
-  }
-
-  /** E.g. "Jan 1, 2026 – Dec 31, 2026", "since Jan 1, 2026" or "–". */
-  protected period(employee: EmployeeDto): string {
-    const start = this.date(employee.startDate);
-    const end = this.date(employee.endDate);
-    if (start && end) {
-      return `${start} – ${end}`;
-    }
-    if (start) {
-      return this.transloco.translate(`${I18N}.since`, { date: start });
-    }
-    if (end) {
-      return this.transloco.translate(`${I18N}.until`, { date: end });
-    }
-    return '–';
-  }
-
   protected roleLabel(role: OrganizationRole): string {
     return OrganizationRoleMapping[role];
   }
 
   protected roleVariant(role: OrganizationRole): TagVariant {
     return ROLE_VARIANTS[role];
-  }
-
-  protected loginStatusLabel(status: LoginStatus): string {
-    return LoginStatusMapping[status];
-  }
-
-  protected loginStatusVariant(status: LoginStatus): TagVariant {
-    return LOGIN_STATUS_VARIANTS[status];
-  }
-
-  onSearch(event: Event) {
-    this.store.setSearch((event.target as HTMLInputElement).value);
   }
 
   onEdit() {
@@ -399,39 +193,7 @@ export class OrganizationDetails {
       .subscribe(() => this.store.restoreMutation.mutate());
   }
 
-  onAddEmployee() {
-    this.store
-      .openAddEmployeeDialog()
-      .subscribe(employee => this.store.addEmployeeMutation.mutate(employee));
-  }
-
-  onEditEmployment(employee: EmployeeDto) {
-    this.store.openEditEmploymentDialog(employee).subscribe(employment =>
-      this.store.updateEmploymentMutation.mutate({
-        employmentId: employee.employmentId,
-        employment,
-      })
-    );
-  }
-
-  onRemoveEmployee(employee: EmployeeDto) {
-    this.store
-      .confirm('removeEmployeeConfirmation', { name: this.name(employee) })
-      .subscribe(() =>
-        this.store.removeEmployeeMutation.mutate(employee.employmentId)
-      );
-  }
-
   refresh() {
     this.store.reload();
-  }
-
-  private date(value?: string | null): string {
-    const date = parseEmploymentDate(value);
-    return date
-      ? this.localeService.localizeDate(date, undefined, {
-          dateStyle: 'medium',
-        })
-      : '';
   }
 }

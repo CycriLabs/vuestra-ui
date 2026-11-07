@@ -1,4 +1,4 @@
-import { EmployeeDto, OrganizationDto } from '@vuestra/persons/api';
+import { EmployeeDto, OrganizationDto, TeamDto } from '@vuestra/persons/api';
 
 /** Organizations of the specs: owned, employed and archived. */
 export const TEST_ORGANIZATIONS: OrganizationDto[] = [
@@ -92,6 +92,7 @@ export const TEST_EMPLOYEES: EmployeeDto[] = [
     startDate: '2026-01-01',
     endDate: null,
     loginStatus: 'NOT_CONNECTED',
+    teams: [{ id: 'team-marketing', name: 'Marketing' }],
   },
   {
     employmentId: 'emp-carol',
@@ -116,5 +117,22 @@ export const TEST_EMPLOYEES: EmployeeDto[] = [
     startDate: '2022-01-01',
     endDate: '2025-06-30',
     loginStatus: 'CONNECTED',
+  },
+];
+
+/** Teams of the owned organization; Alice is in marketing. */
+export const TEST_TEAMS: TeamDto[] = [
+  {
+    id: 'team-marketing',
+    organizationId: TEST_ORGANIZATIONS[0].id,
+    name: 'Marketing',
+    description: 'Campaigns and events',
+    memberCount: 1,
+  },
+  {
+    id: 'team-sales',
+    organizationId: TEST_ORGANIZATIONS[0].id,
+    name: 'Sales',
+    memberCount: 0,
   },
 ];

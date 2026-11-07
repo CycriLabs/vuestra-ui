@@ -17,11 +17,18 @@ import {
   EmployeesApiService,
   FloorPlansApiService,
   OrganizationsApiService,
+  TeamsApiService,
 } from '@vuestra/persons/data-access';
+import { By } from '@angular/platform-browser';
 import { of, throwError } from 'rxjs';
 import en from '../../i18n/en.json';
 import { AddEmployeeDialog } from '../dialogs/employee-dialog';
-import { TEST_EMPLOYEES, TEST_ORGANIZATIONS } from '../testing/test-data';
+import {
+  TEST_EMPLOYEES,
+  TEST_ORGANIZATIONS,
+  TEST_TEAMS,
+} from '../testing/test-data';
+import { OrganizationEmployeesCard } from './organization-employees-card';
 import { OrganizationDetails } from './organization-details';
 import { PATH_PARAM_ORGANIZATION_ID } from './organization-details-store';
 
@@ -44,6 +51,8 @@ describe('OrganizationDetails', () => {
     const data = TEST_EMPLOYEES.filter(
       employee =>
         (params.includeFormer || employee.employmentId !== 'emp-dave') &&
+        (!params.teamId ||
+          employee.teams?.some(team => team.id === params.teamId)) &&
         (!search ||
           `${employee.firstName} ${employee.lastName}`
             .toLowerCase()
@@ -159,6 +168,16 @@ describe('OrganizationDetails', () => {
               }),
           },
         },
+        {
+          provide: TeamsApiService,
+          useValue: {
+            list: () =>
+              of({
+                data: TEST_TEAMS,
+                meta: { count: 2, filterCount: 2, totalCount: 2 },
+              }),
+          },
+        },
         { provide: ToastService, useValue: toast },
       ],
     }).compileComponents();
@@ -233,6 +252,31 @@ describe('OrganizationDetails', () => {
     expect(text()).toContain('Carol Carter');
   });
 
+  it('shows the teams of employees and filters by team', async () => {
+    await render(OWNED.id);
+
+    expect(text()).toContain('Teams');
+    const alice = Array.from(element.querySelectorAll('tr')).find(row =>
+      row.textContent?.includes('Alice Doe')
+    );
+    expect(alice?.textContent).toContain('Marketing');
+    expect(text()).toContain('Sales');
+
+    (
+      fixture.debugElement.query(By.directive(OrganizationEmployeesCard))
+        .componentInstance as { store: { setTeamId(id: string): void } }
+    ).store.setTeamId('team-marketing');
+    await vi.waitFor(async () => {
+      await fixture.whenStable();
+      expect(text()).not.toContain('Olivia Owner');
+    });
+    expect(employees.list).toHaveBeenLastCalledWith(
+      OWNED.id,
+      expect.objectContaining({ teamId: 'team-marketing' })
+    );
+    expect(text()).toContain('Alice Doe');
+  });
+
   it('reports unknown organizations as not found', async () => {
     await render('unknown');
 
@@ -291,7 +335,8 @@ describe('OrganizationDetails', () => {
     await render(OWNED.id);
 
     (
-      fixture.componentInstance as unknown as {
+      fixture.debugElement.query(By.directive(OrganizationEmployeesCard))
+        .componentInstance as {
         onRemoveEmployee(employee: unknown): void;
       }
     ).onRemoveEmployee(TEST_EMPLOYEES[2]);

@@ -90,6 +90,8 @@ export class OrganizationDetailsStore {
 
   readonly search = signal('');
   readonly includeFormer = signal(false);
+  /** Only the members of this team. */
+  readonly teamId = signal<string | null>(null);
   /** Page of the employees table; the first page is 1. */
   readonly tableState = signal<TableState>({
     pageIndex: 1,
@@ -107,6 +109,7 @@ export class OrganizationDetailsStore {
     return {
       search: this.debouncedSearch() || undefined,
       includeFormer: this.includeFormer() || undefined,
+      teamId: this.teamId() ?? undefined,
       $top: pageSize,
       $skip: (pageIndex - 1) * pageSize,
     };
@@ -217,6 +220,11 @@ export class OrganizationDetailsStore {
 
   setIncludeFormer(includeFormer: boolean) {
     this.includeFormer.set(includeFormer);
+    this.resetPage();
+  }
+
+  setTeamId(teamId: string | null) {
+    this.teamId.set(teamId);
     this.resetPage();
   }
 
