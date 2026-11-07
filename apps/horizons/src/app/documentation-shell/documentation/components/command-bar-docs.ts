@@ -90,7 +90,8 @@ import { DemoComponents } from '../../../../components/demo-components';
           <code>--command-bar-item-active-background</code>,
           <code>--command-bar-button-radius</code>,
           <code>--command-bar-button-background</code>,
-          <code>--command-bar-button-foreground</code> and
+          <code>--command-bar-button-foreground</code>,
+          <code>--command-bar-button-border</code> and
           <code>--command-bar-button-shadow</code>.
         </p>
         <p class="mt-2">Accessibility:</p>

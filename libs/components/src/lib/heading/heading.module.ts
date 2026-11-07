@@ -1,7 +1,9 @@
 import { NgModule } from '@angular/core';
 import {
   HeadingActionsDirective,
+  HeadingBadgeDirective,
   HeadingComponent,
+  HeadingDescriptionDirective,
   HeadingMenubarDirective,
   HeadingTitleComponent,
 } from './heading.component';
@@ -10,12 +12,16 @@ import {
   imports: [
     HeadingComponent,
     HeadingTitleComponent,
+    HeadingBadgeDirective,
+    HeadingDescriptionDirective,
     HeadingActionsDirective,
     HeadingMenubarDirective,
   ],
   exports: [
     HeadingComponent,
     HeadingTitleComponent,
+    HeadingBadgeDirective,
+    HeadingDescriptionDirective,
     HeadingActionsDirective,
     HeadingMenubarDirective,
   ],

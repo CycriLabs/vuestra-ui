@@ -20,13 +20,18 @@ import { DemoComponents } from '../../../../components/demo-components';
       <demo-title>Heading Component</demo-title>
       <demo-description>
         The <code>vx-heading</code> component is the header of a page: the title
-        on the left, actions on the right and an optional menu bar below, e.g.
-        tabs. It sits above the content with a shadow.
+        with an optional badge and description on the left, actions on the right
+        and an optional menu bar below, e.g. tabs. It sits on the page without a
+        background, border or shadow.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
         <vx-heading>
           <vx-heading-title>Projects</vx-heading-title>
+          <vx-heading-badge>12 active</vx-heading-badge>
+          <vx-heading-description>
+            Projects of all organizations
+          </vx-heading-description>
           <vx-heading-actions>
             <button variant="outline" vxButton>Export</button>
             <button vxButton>
@@ -71,8 +76,17 @@ import { DemoComponents } from '../../../../components/demo-components';
             <code>h1</code>
           </li>
           <li>
+            <code>vx-heading-badge</code>: Small pill next to the title, e.g.
+            the type of the shown record
+          </li>
+          <li>
+            <code>vx-heading-description</code>: One line below the title, from
+            data of the page
+          </li>
+          <li>
             <code>vx-heading-actions</code>: Actions on the right, aligned with
-            the title
+            the bottom of the title block; one primary action, the others
+            outline
           </li>
           <li>
             <code>vx-heading-menubar</code>: Full-width row below, e.g. tabs;

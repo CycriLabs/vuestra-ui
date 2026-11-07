@@ -6,7 +6,6 @@ import {
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { BreadcrumbComponent } from '@vuestra/components/breadcrumb';
 import { Button } from '@vuestra/components/button';
 import { EmptyState } from '@vuestra/components/empty-state';
 import { Label } from '@vuestra/components/form-field';
@@ -25,7 +24,6 @@ import { DashboardStore } from './dashboard.store';
   imports: [
     TranslocoDirective,
     ApiErrorBox,
-    BreadcrumbComponent,
     Button,
     EmptyState,
     HeadingModule,
@@ -39,7 +37,6 @@ import { DashboardStore } from './dashboard.store';
     <ng-container *transloco="let t">
       <vx-heading>
         <vx-heading-title>{{ t('dashboard') }}</vx-heading-title>
-        <vx-breadcrumb />
 
         <vx-heading-actions>
           @if (editMode()) {

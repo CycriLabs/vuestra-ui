@@ -1,5 +1,4 @@
 import { Component, inject } from '@angular/core';
-import { BreadcrumbComponent } from '@vuestra/components/breadcrumb';
 import { Button } from '@vuestra/components/button';
 import { HeadingModule } from '@vuestra/components/heading';
 import { NotificationBox } from '@vuestra/components/notification';
@@ -14,7 +13,6 @@ import { UsersRepository } from '@vuestra/users/data-access';
   selector: 'view-profile',
   imports: [
     TranslocoDirective,
-    BreadcrumbComponent,
     Button,
     HeadingModule,
     PersonAvatar,
@@ -24,10 +22,9 @@ import { UsersRepository } from '@vuestra/users/data-access';
     <ng-container *transloco="let t; prefix: 'settings.profile'">
       <vx-heading>
         <vx-heading-title>{{ t('viewProfile') }}</vx-heading-title>
-        <vx-breadcrumb />
       </vx-heading>
 
-      <div class="flex p-3">
+      <div class="flex px-7 py-6">
         @if (user.isError()) {
           <vx-notification-box type="error">
             <div class="flex flex-col gap-3">

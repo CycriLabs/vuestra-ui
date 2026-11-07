@@ -28,10 +28,10 @@ import { DemoComponents } from '../../../../components/demo-components';
       <demo-title>Feature Shell Container Component</demo-title>
       <demo-description>
         The <code>vx-feature-shell-container</code> component is the layout of a
-        feature, e.g. projects: a <code>vx-heading</code> with the title, a
-        breadcrumb and actions, an optional menu bar and sidebar, and the routed
-        page below. The shell and its pages fill these slots with structural
-        directives such as <code>*vxShellActions</code>.
+        feature, e.g. projects: a <code>vx-heading</code> with the title, an
+        optional badge and description and actions, an optional menu bar and
+        sidebar, and the routed page below. The shell and its pages fill these
+        slots with structural directives such as <code>*vxShellActions</code>.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage" [width]="960">
@@ -105,6 +105,8 @@ import { DemoComponents } from '../../../../components/demo-components';
             <code>*vxShellTitle</code> - The title, inside the <code>h1</code>;
             without it, the route title is shown
           </li>
+          <li><code>*vxShellBadge</code> - A small pill next to the title</li>
+          <li><code>*vxShellDescription</code> - One line below the title</li>
           <li>
             <code>*vxShellActions</code> - Actions on the right of the heading
           </li>

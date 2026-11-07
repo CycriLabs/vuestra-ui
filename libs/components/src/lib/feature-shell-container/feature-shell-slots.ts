@@ -9,7 +9,13 @@ import {
   untracked,
 } from '@angular/core';
 
-export type FeatureShellSlot = 'title' | 'actions' | 'menubar' | 'sidebar';
+export type FeatureShellSlot =
+  | 'title'
+  | 'badge'
+  | 'description'
+  | 'actions'
+  | 'menubar'
+  | 'sidebar';
 
 /**
  * Templates that fill the slots of the surrounding `vx-feature-shell-container`.
@@ -24,6 +30,8 @@ export class FeatureShellSlots {
   private readonly entries = signal<SlotEntry[]>([]);
 
   readonly title = this.slot('title');
+  readonly badge = this.slot('badge');
+  readonly description = this.slot('description');
   readonly actions = this.slot('actions');
   readonly menubar = this.slot('menubar');
   readonly sidebar = this.slot('sidebar');
@@ -85,6 +93,33 @@ export class FeatureShellTitle {
 }
 
 /**
+ * Renders its template as small pill next to the title, e.g. a type.
+ *
+ * @example
+ * <span *vxShellBadge>{{ account.type }}</span>
+ */
+@Directive({ selector: '[vxShellBadge]' })
+export class FeatureShellBadge {
+  constructor() {
+    registerSlot('badge');
+  }
+}
+
+/**
+ * Renders its template as one line below the title. Use data of the page,
+ * not invented copy.
+ *
+ * @example
+ * <span *vxShellDescription>{{ account.institution }}</span>
+ */
+@Directive({ selector: '[vxShellDescription]' })
+export class FeatureShellDescription {
+  constructor() {
+    registerSlot('description');
+  }
+}
+
+/**
  * Renders its template in the actions area of the feature shell heading.
  *
  * @example
@@ -123,6 +158,8 @@ export class FeatureShellSidebar {
 
 export const FeatureShellSlotImports = [
   FeatureShellTitle,
+  FeatureShellBadge,
+  FeatureShellDescription,
   FeatureShellActions,
   FeatureShellMenubar,
   FeatureShellSidebar,
