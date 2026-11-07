@@ -98,6 +98,12 @@ describe('FindDesk', () => {
     element = fixture.nativeElement;
     fixture.detectChanges();
     await settle();
+    // the search starts once the organization is read
+    await vi.waitFor(async () => {
+      await settle();
+      expect(freeDesks).toHaveBeenCalled();
+    });
+    await settle();
   }
 
   async function settle() {
@@ -234,7 +240,10 @@ describe('FindDesk', () => {
     freeDesks.mockReturnValue(of([]));
     await render(EMPLOYED.id);
 
-    expect(text()).toContain('No free desk');
+    await vi.waitFor(async () => {
+      await fixture.whenStable();
+      expect(text()).toContain('No free desk');
+    });
   });
 
   it('explains rejected searches by their codes', async () => {
@@ -252,6 +261,9 @@ describe('FindDesk', () => {
     );
     await render(EMPLOYED.id);
 
-    expect(text()).toContain('The filter prop.size=abc is invalid.');
+    await vi.waitFor(async () => {
+      await fixture.whenStable();
+      expect(text()).toContain('The filter prop.size=abc is invalid.');
+    });
   });
 });
