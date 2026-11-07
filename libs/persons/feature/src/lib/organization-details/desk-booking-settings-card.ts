@@ -27,6 +27,7 @@ import { Icon } from '@vuestra/components/icon';
 import { Input } from '@vuestra/components/input';
 import { LoadingButtonDirective } from '@vuestra/components/loading-button';
 import { ApiErrorBox } from '@vuestra/components/notification';
+import { Switch } from '@vuestra/components/switch';
 import { ToastService } from '@vuestra/components/toast';
 import {
   ApiError,
@@ -53,30 +54,37 @@ const I18N = 'persons.deskBookingSettings';
 export const MAX_DAYS = 365;
 export const MAX_UPCOMING_BOOKINGS = 999;
 
-type SettingsField =
+type SettingsModel = Required<UpdateDeskBookingSettingsDto>;
+type NumberField =
   | 'windowDays'
   | 'maxUpcomingBookings'
-  | 'cancellationCutoffDays';
-const FIELDS: readonly SettingsField[] = [
+  | 'cancellationCutoffDays'
+  | 'seriesHorizonDays';
+const NUMBER_FIELDS: readonly NumberField[] = [
   'windowDays',
   'maxUpcomingBookings',
   'cancellationCutoffDays',
+  'seriesHorizonDays',
+];
+const FIELDS: readonly (keyof SettingsModel)[] = [
+  ...NUMBER_FIELDS,
+  'recurringBookingsEnabled',
 ];
 
-function toModel(
-  settings: DeskBookingSettingsDto | undefined
-): UpdateDeskBookingSettingsDto {
+function toModel(settings: DeskBookingSettingsDto | undefined): SettingsModel {
   return {
     windowDays: settings?.windowDays ?? 14,
     maxUpcomingBookings: settings?.maxUpcomingBookings ?? 0,
     cancellationCutoffDays: settings?.cancellationCutoffDays ?? 0,
+    recurringBookingsEnabled: settings?.recurringBookingsEnabled ?? true,
+    seriesHorizonDays: settings?.seriesHorizonDays ?? 90,
   };
 }
 
 /**
  * The desk booking policies of an organization: how far ahead desks can be
- * booked, how many upcoming bookings a person may have and until when they can
- * be cancelled. Admins and owners of an active organization edit them, everyone
+ * booked, how many upcoming bookings a person may have, until when they can
+ * be cancelled, and whether and how far ahead desks can be booked as series. Admins and owners of an active organization edit them, everyone
  * else sees them read-only.
  */
 @Component({
@@ -91,6 +99,7 @@ function toModel(
     Icon,
     Input,
     LoadingButtonDirective,
+    Switch,
     TranslocoDirective,
   ],
   template: `
@@ -155,6 +164,35 @@ function toModel(
             </vx-form-field>
           </vx-card-content>
 
+          <vx-card-content class="grid gap-3 px-4 md:grid-cols-3">
+            <vx-form-field class="md:col-span-2">
+              <div class="flex items-center gap-2">
+                <vx-switch
+                  id="desk-booking-recurring"
+                  [formField]="form.recurringBookingsEnabled"
+                />
+                <label for="desk-booking-recurring" vxLabel>
+                  {{ t('recurringBookingsEnabled') }}
+                </label>
+              </div>
+              <vx-hint>{{ t('recurringBookingsEnabledHint') }}</vx-hint>
+            </vx-form-field>
+
+            <vx-form-field>
+              <label for="desk-booking-series-horizon" vxLabel>
+                {{ t('seriesHorizonDays') }}
+              </label>
+              <input
+                id="desk-booking-series-horizon"
+                step="1"
+                type="number"
+                vxInput
+                [formField]="form.seriesHorizonDays"
+              />
+              <vx-hint>{{ t('seriesHorizonDaysHint') }}</vx-hint>
+            </vx-form-field>
+          </vx-card-content>
+
           @if (canManage()) {
             <vx-card-footer class="justify-end px-4">
               <button
@@ -203,7 +241,7 @@ export class DeskBookingSettingsCard {
   });
 
   private readonly updateMutation = injectMutation(() => ({
-    mutationFn: (settings: UpdateDeskBookingSettingsDto) =>
+    mutationFn: (settings: SettingsModel) =>
       lastValueFrom(
         this.settingsService.update(
           this.organizationId(),
@@ -231,11 +269,19 @@ export class DeskBookingSettingsCard {
   protected readonly form = form(
     this.model,
     schemaPath => {
-      for (const field of FIELDS) {
+      for (const field of NUMBER_FIELDS) {
         required(schemaPath[field]);
-        min(schemaPath[field], 0);
+        min(schemaPath[field], field === 'seriesHorizonDays' ? 1 : 0);
         readonly(schemaPath[field], () => !this.canManage());
       }
+      readonly(schemaPath.recurringBookingsEnabled, () => !this.canManage());
+      // the horizon only matters while recurring bookings are allowed
+      readonly(
+        schemaPath.seriesHorizonDays,
+        ({ valueOf }) =>
+          !this.canManage() || !valueOf(schemaPath.recurringBookingsEnabled)
+      );
+      max(schemaPath.seriesHorizonDays, MAX_DAYS);
       max(schemaPath.windowDays, MAX_DAYS);
       max(schemaPath.cancellationCutoffDays, MAX_DAYS);
       max(schemaPath.maxUpcomingBookings, MAX_UPCOMING_BOOKINGS);
@@ -243,7 +289,7 @@ export class DeskBookingSettingsCard {
     {
       submission: {
         action: async (
-          fields: FieldTree<UpdateDeskBookingSettingsDto>
+          fields: FieldTree<SettingsModel>
         ): Promise<ValidationError.WithOptionalFieldTree[] | undefined> => {
           try {
             await this.updateMutation.mutateAsync(fields().value());
@@ -262,15 +308,15 @@ export class DeskBookingSettingsCard {
    */
   private fieldErrors(
     error: unknown,
-    fields: FieldTree<UpdateDeskBookingSettingsDto>
+    fields: FieldTree<SettingsModel>
   ): ValidationError.WithOptionalFieldTree[] | undefined {
     const details = error instanceof ApiError ? error.details : [];
     const errors = details
-      .filter(detail => FIELDS.includes(detail.source as SettingsField))
+      .filter(detail => FIELDS.includes(detail.source as keyof SettingsModel))
       .map(detail => ({
         kind: 'server',
         message: detail.message,
-        fieldTree: fields[detail.source as SettingsField],
+        fieldTree: fields[detail.source as keyof SettingsModel],
       }));
     if (!errors.length) {
       this.toastService.error({

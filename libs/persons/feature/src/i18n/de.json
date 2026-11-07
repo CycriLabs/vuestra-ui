@@ -309,6 +309,10 @@
     "maxUpcomingBookingsHint": "0 erlaubt beliebig viele.",
     "cancellationCutoffDays": "Stornofrist (Tage)",
     "cancellationCutoffDaysHint": "Buchungen können bis so viele Tage vorher storniert werden; 0 erlaubt das Stornieren am Tag selbst.",
+    "recurringBookingsEnabled": "Serienbuchungen",
+    "recurringBookingsEnabledHint": "Mitarbeitende können einen Arbeitsplatz als Serie buchen, z. B. jeden Montag.",
+    "seriesHorizonDays": "Serienzeitraum (Tage)",
+    "seriesHorizonDaysHint": "Wie viele Tage im Voraus eine Serie reichen darf.",
     "save": "Speichern",
     "archivedHint": "Archivierte Organisationen können nicht geändert werden.",
     "notifications": {
@@ -430,6 +434,7 @@
     "noBookings": "Niemand hat diesen Arbeitsplatz an diesem Tag gebucht.",
     "book": "{{slot}} buchen",
     "cancel": "Stornieren",
+    "repeat": "Wiederholen…",
     "fullyBooked": "Dieser Arbeitsplatz ist an diesem Tag ausgebucht.",
     "inactive": "Inaktiv",
     "inactiveText": "Dieser Arbeitsplatz kann derzeit nicht gebucht werden, z. B. während einer Wartung.",
@@ -491,6 +496,32 @@
       "active": "Filter ({{count}})"
     },
     "findDesk": "Arbeitsplatz finden"
+  },
+  "deskBookingSeries": {
+    "title": "Arbeitsplatz {{number}} als Serie buchen",
+    "intro": "Wiederholt die Buchung in {{floorPlan}} ab {{start}}.",
+    "introFor": "Wiederholt die Buchung für {{name}} in {{floorPlan}} ab {{start}}.",
+    "slot": "Zeit",
+    "frequency": "Wiederholung",
+    "intervalWeeks": "Alle … Wochen",
+    "intervalDays": "Alle … Tage",
+    "weekdays": "An",
+    "endDate": "Bis",
+    "endDateHint": "Höchstens {{days}} Tage im Voraus.",
+    "endDateOutside": "Das Enddatum muss zwischen dem Start und dem Serienzeitraum liegen.",
+    "preview": "Termine der Serie",
+    "previewSummary": "{{bookable}} von {{total}} Terminen können gebucht werden",
+    "bookable": "Buchbar",
+    "notBookable": "Nicht buchbar",
+    "check": "Termine prüfen",
+    "book": "{{count}} Termine buchen",
+    "close": "Abbrechen",
+    "booked": "{{booked}} Termine wurden gebucht.",
+    "bookedWithSkipped": "{{booked}} Termine wurden gebucht, {{skipped}} übersprungen.",
+    "errors": {
+      "check": "Die Termine konnten nicht geprüft werden",
+      "book": "Die Serie konnte nicht gebucht werden"
+    }
   },
   "myDeskBookings": {
     "title": "Meine Buchungen",

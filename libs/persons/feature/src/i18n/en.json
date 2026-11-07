@@ -309,6 +309,10 @@
     "maxUpcomingBookingsHint": "0 allows any number.",
     "cancellationCutoffDays": "Cancellation cutoff (days)",
     "cancellationCutoffDaysHint": "Bookings can be cancelled until this many days before; 0 allows cancelling on the day itself.",
+    "recurringBookingsEnabled": "Recurring bookings",
+    "recurringBookingsEnabledHint": "Employees can book a desk as a series, e.g. every Monday.",
+    "seriesHorizonDays": "Series horizon (days)",
+    "seriesHorizonDaysHint": "How many days ahead a series may reach.",
     "save": "Save",
     "archivedHint": "Archived organizations cannot be changed.",
     "notifications": {
@@ -430,6 +434,7 @@
     "noBookings": "Nobody booked this desk on this day.",
     "book": "Book {{slot}}",
     "cancel": "Cancel",
+    "repeat": "Repeat…",
     "fullyBooked": "This desk is fully booked on this day.",
     "inactive": "Inactive",
     "inactiveText": "This desk cannot be booked currently, e.g. during maintenance.",
@@ -491,6 +496,32 @@
       "active": "Filter ({{count}})"
     },
     "findDesk": "Find a desk"
+  },
+  "deskBookingSeries": {
+    "title": "Book desk {{number}} as a series",
+    "intro": "Repeats the booking in {{floorPlan}} from {{start}} on.",
+    "introFor": "Repeats the booking for {{name}} in {{floorPlan}} from {{start}} on.",
+    "slot": "Time",
+    "frequency": "Repeat",
+    "intervalWeeks": "Every … weeks",
+    "intervalDays": "Every … days",
+    "weekdays": "On",
+    "endDate": "Until",
+    "endDateHint": "At most {{days}} days ahead.",
+    "endDateOutside": "The end date must be between the start and the series horizon.",
+    "preview": "Dates of the series",
+    "previewSummary": "{{bookable}} of {{total}} dates can be booked",
+    "bookable": "Bookable",
+    "notBookable": "Not bookable",
+    "check": "Check dates",
+    "book": "Book {{count}} dates",
+    "close": "Cancel",
+    "booked": "{{booked}} dates were booked.",
+    "bookedWithSkipped": "{{booked}} dates were booked, {{skipped}} were skipped.",
+    "errors": {
+      "check": "The dates could not be checked",
+      "book": "The series could not be booked"
+    }
   },
   "myDeskBookings": {
     "title": "My bookings",

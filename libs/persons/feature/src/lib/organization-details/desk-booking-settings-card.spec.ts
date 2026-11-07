@@ -69,6 +69,8 @@ describe('DeskBookingSettingsCard', () => {
           windowDays: 14,
           maxUpcomingBookings: 5,
           cancellationCutoffDays: 1,
+          recurringBookingsEnabled: true,
+          seriesHorizonDays: 60,
         })
       ),
       update: vi.fn((organizationId: string, payload) =>
@@ -101,6 +103,27 @@ describe('DeskBookingSettingsCard', () => {
     expect(input('desk-booking-cancellation-cutoff').value).toBe('1');
   });
 
+  it('turns recurring bookings off and keeps the horizon read-only then', async () => {
+    await render(OWNED);
+    expect(input('desk-booking-series-horizon').value).toBe('60');
+    expect(input('desk-booking-series-horizon').readOnly).toBe(false);
+
+    element
+      .querySelector<HTMLButtonElement>('#desk-booking-recurring')!
+      .click();
+    await fixture.whenStable();
+    expect(input('desk-booking-series-horizon').readOnly).toBe(true);
+    await save();
+
+    expect(settings.update).toHaveBeenCalledWith(OWNED.id, {
+      data: expect.objectContaining({
+        recurringBookingsEnabled: false,
+        seriesHorizonDays: 60,
+      }),
+      metadata: {},
+    });
+  });
+
   it('lets admins and owners save changed settings', async () => {
     await render(OWNED);
 
@@ -113,6 +136,8 @@ describe('DeskBookingSettingsCard', () => {
         windowDays: 30,
         maxUpcomingBookings: 0,
         cancellationCutoffDays: 1,
+        recurringBookingsEnabled: true,
+        seriesHorizonDays: 60,
       },
       metadata: {},
     });

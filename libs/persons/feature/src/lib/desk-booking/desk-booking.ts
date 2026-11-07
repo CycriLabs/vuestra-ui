@@ -17,6 +17,8 @@ import { SkeletonComponent } from '@vuestra/components/skeleton';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import {
   DeskAvailabilityBookingDto,
+  DeskAvailabilityDto,
+  DeskBookingSlot,
   DeskBookingSlotMapping,
 } from '@vuestra/persons/api';
 import { truthy } from '@vuestra/utilities/rxjs';
@@ -161,10 +163,12 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                     [definitions]="filters.definitions()"
                     [description]="description(desk.deskId)"
                     [desk]="desk"
+                    [recurringEnabled]="store.recurringEnabled()"
                     [saving]="store.saving()"
                     [slot]="store.slot()"
                     (book)="store.book(desk.deskId, $event)"
                     (cancelBooking)="onCancel($event)"
+                    (repeat)="onRepeat(desk, $event)"
                   />
                 } @else {
                   <p class="text-muted-foreground text-sm">
@@ -283,6 +287,10 @@ export class DeskBooking {
       return this.transloco.translate(`${I18N}.states.${key}`, { name });
     }
     return this.transloco.translate(`${I18N}.states.${state}`);
+  }
+
+  protected onRepeat(desk: DeskAvailabilityDto, slot: DeskBookingSlot) {
+    this.store.openSeriesDialog(desk, slot).subscribe();
   }
 
   /** Bookings of others are cancelled once confirmed, naming the person. */

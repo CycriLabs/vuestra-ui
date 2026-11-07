@@ -235,6 +235,20 @@ const BOOKING_ERRORS: DeskBookingErrorCode[] = [
  * rules by their codes (`persons.deskBooking.bookingErrors.<code>`), else the
  * message of the error.
  */
+/**
+ * The message of a violated booking rule, e.g. of an occurrence in a series
+ * preview: by its code, else the message of the backend.
+ */
+export function violationMessage(
+  violation: { errorCode?: string | null; message?: string | null },
+  translate: (key: string) => string
+): string {
+  const code = violation.errorCode as DeskBookingErrorCode | undefined;
+  return code && BOOKING_ERRORS.includes(code)
+    ? translate(`persons.deskBooking.bookingErrors.${code}`)
+    : (violation.message ?? '');
+}
+
 export function bookingErrorMessage(
   error: ApiError,
   translate: (key: string) => string
