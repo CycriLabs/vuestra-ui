@@ -23,13 +23,13 @@ export class Card {}
 
 @Directive({
   selector: `vx-card-title, [vx-card-title], [vxCardTitle]`,
-  host: { class: 'block leading-none font-semibold' },
+  host: { class: 'block text-base leading-6 font-bold' },
 })
 export class CardTitle {}
 
 @Directive({
   selector: `vx-card-subtitle, [vx-card-subtitle], [vxCardSubtitle]`,
-  host: { class: 'block text-muted-foreground text-sm' },
+  host: { class: 'block text-muted-foreground text-sm leading-5' },
 })
 export class CardSubtitle {}
 
@@ -45,7 +45,7 @@ export class CardSubtitle {}
     </div>
     <ng-content />
   `,
-  host: { class: 'flex items-center px-(--card-padding) gap-1.5' },
+  host: { class: 'flex items-center px-(--card-padding) gap-2' },
 })
 export class CardHeader {}
 
