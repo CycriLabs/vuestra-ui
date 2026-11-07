@@ -132,6 +132,15 @@
   @if (config().type === 'line') {
     <g [attr.clip-path]="'url(#' + clipPathId + ')'">
       @for (line of series(); track $index) {
+        @if (line.areaPath) {
+          <path
+            stroke="none"
+            [attr.d]="line.areaPath"
+            [attr.fill]="line.color"
+            [attr.fill-opacity]="line.areaOpacity"
+          />
+        }
+
         <!-- Data line -->
         <path
           fill="none"
