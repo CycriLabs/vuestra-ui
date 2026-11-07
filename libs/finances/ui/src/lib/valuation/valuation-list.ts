@@ -1,4 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
+import { TableImports } from '@vuestra/components/table';
 import { Tag } from '@vuestra/components/tag';
 import { Button } from '@vuestra/components/button';
 import { Icon } from '@vuestra/components/icon';
@@ -13,71 +14,112 @@ const KIND_ICONS: Record<ValuationKind, string> = {
 };
 
 /**
- * Valuations of an account, newest first, with the change to the previous
- * valuation. The opening balance can be edited but not deleted.
+ * Valuations of an account as a table, newest first, with the change to the
+ * previous valuation. The opening balance can be edited but not deleted.
  */
 @Component({
   selector: 'valuation-list',
   imports: [
     TranslocoCurrencyPipe,
     TranslocoDatePipe,
+    TableImports,
     Tag,
     Button,
     Icon,
     TranslocoDirective,
   ],
   template: `
-    <ul *transloco="let t; prefix: 'finances.sec-valuations'" class="divide-y">
-      @for (entry of entries(); track entry.valuation.id) {
-        <li class="flex items-center gap-3 py-2.5">
-          <vx-icon class="text-muted-foreground">{{ entry.icon }}</vx-icon>
-
-          <div class="flex min-w-0 grow flex-col">
-            <span class="flex items-center gap-2 text-sm">
-              <span class="font-medium">
-                {{
-                  entry.valuation.date | translocoDate: { dateStyle: 'medium' }
-                }}
-              </span>
-              <vx-tag>{{ t('kinds.' + entry.valuation.kind) }}</vx-tag>
-            </span>
-            @if (entry.valuation.name || entry.valuation.notes) {
-              <span class="text-muted-foreground truncate text-xs">
-                {{ entry.valuation.name }}
-                @if (entry.valuation.name && entry.valuation.notes) {
-                  ·
-                }
-                {{ entry.valuation.notes }}
-              </span>
-            }
-          </div>
-
-          <div class="flex shrink-0 flex-col items-end">
-            <span class="text-sm font-medium tabular-nums">
+    <div
+      *transloco="let t; prefix: 'finances.sec-valuations'"
+      class="overflow-x-auto rounded-lg border"
+    >
+      <table cdk-table [dataSource]="entries()">
+        <ng-container cdkColumnDef="date">
+          <th *cdkHeaderCellDef cdk-header-cell>{{ t('date') }}</th>
+          <td *cdkCellDef="let entry" cdk-cell>
+            <span class="flex items-center gap-2 font-medium whitespace-nowrap">
+              <vx-icon
+                aria-hidden="true"
+                class="text-muted-foreground"
+                size="s"
+              >
+                {{ entry.icon }}
+              </vx-icon>
               {{
-                entry.valuation.amount
-                  | translocoCurrency: 'symbol' : {} : entry.valuation.currency
+                entry.valuation.date | translocoDate: { dateStyle: 'medium' }
               }}
             </span>
-            @if (entry.change) {
-              <span
-                class="text-xs tabular-nums"
-                [class.text-destructive]="entry.change < 0"
-                [class.text-success]="entry.change > 0"
-              >
-                {{ entry.change > 0 ? '+' : ''
-                }}{{
-                  entry.change
-                    | translocoCurrency
-                      : 'symbol'
-                      : {}
-                      : entry.valuation.currency
-                }}
-              </span>
-            }
-          </div>
+          </td>
+        </ng-container>
 
-          <div class="flex shrink-0">
+        <ng-container cdkColumnDef="type">
+          <th *cdkHeaderCellDef cdk-header-cell>{{ t('type') }}</th>
+          <td *cdkCellDef="let entry" cdk-cell>
+            <vx-tag
+              [outline]="entry.valuation.kind !== 'OPENING_ANCHOR'"
+              [variant]="
+                entry.valuation.kind === 'OPENING_ANCHOR'
+                  ? 'secondary'
+                  : 'default'
+              "
+            >
+              {{ t('kinds.' + entry.valuation.kind) }}
+            </vx-tag>
+          </td>
+        </ng-container>
+
+        <ng-container cdkColumnDef="note">
+          <th *cdkHeaderCellDef cdk-header-cell>{{ t('note') }}</th>
+          <td *cdkCellDef="let entry" cdk-cell class="text-muted-foreground">
+            {{ entry.note || '—' }}
+          </td>
+        </ng-container>
+
+        <ng-container cdkColumnDef="balance">
+          <th *cdkHeaderCellDef align="end" cdk-header-cell>
+            {{ t('balance') }}
+          </th>
+          <td
+            *cdkCellDef="let entry"
+            cdk-cell
+            class="text-end font-medium whitespace-nowrap"
+          >
+            {{
+              entry.valuation.amount
+                | translocoCurrency: 'symbol' : {} : entry.valuation.currency
+            }}
+          </td>
+        </ng-container>
+
+        <ng-container cdkColumnDef="change">
+          <th *cdkHeaderCellDef align="end" cdk-header-cell>
+            {{ t('change') }}
+          </th>
+          <td
+            *cdkCellDef="let entry"
+            cdk-cell
+            class="text-end whitespace-nowrap"
+            [class.text-destructive]="entry.change < 0"
+            [class.text-muted-foreground]="!entry.change"
+            [class.text-success]="entry.change > 0"
+          >
+            @if (entry.change) {
+              {{ entry.change > 0 ? '+' : ''
+              }}{{
+                entry.change
+                  | translocoCurrency: 'symbol' : {} : entry.valuation.currency
+              }}
+            } @else {
+              —
+            }
+          </td>
+        </ng-container>
+
+        <ng-container cdkColumnDef="actions">
+          <th *cdkHeaderCellDef cdk-header-cell>
+            <span class="sr-only">{{ t('actions') }}</span>
+          </th>
+          <td *cdkCellDef="let entry" cdk-cell class="w-0 whitespace-nowrap">
             <button
               size="icon-s"
               variant="none"
@@ -98,14 +140,21 @@ const KIND_ICONS: Record<ValuationKind, string> = {
             >
               <vx-icon>delete</vx-icon>
             </button>
-          </div>
-        </li>
-      } @empty {
-        <li class="text-muted-foreground py-4 text-center text-xs">
-          {{ t('empty') }}
-        </li>
-      }
-    </ul>
+          </td>
+        </ng-container>
+
+        <tr *cdkHeaderRowDef="columns" cdk-header-row></tr>
+        <tr *cdkRowDef="let row; columns: columns" cdk-row></tr>
+        <tr *cdkNoDataRow>
+          <td
+            class="text-muted-foreground px-4 py-6 text-center text-xs"
+            [attr.colspan]="columns.length"
+          >
+            {{ t('empty') }}
+          </td>
+        </tr>
+      </table>
+    </div>
   `,
 })
 export class ValuationList {
@@ -113,6 +162,15 @@ export class ValuationList {
 
   readonly edit = output<ValuationDto>();
   readonly delete = output<ValuationDto>();
+
+  protected readonly columns = [
+    'date',
+    'type',
+    'note',
+    'balance',
+    'change',
+    'actions',
+  ];
 
   protected readonly entries = computed(() => {
     const sorted = [...this.valuations()].sort((a, b) =>
@@ -123,6 +181,7 @@ export class ValuationList {
       return {
         valuation,
         icon: KIND_ICONS[valuation.kind],
+        note: [valuation.name, valuation.notes].filter(Boolean).join(' · '),
         change: previous ? valuation.amount - previous.amount : 0,
       };
     });

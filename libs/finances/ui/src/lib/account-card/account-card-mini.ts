@@ -25,11 +25,15 @@ import { AccountAvatar } from '../account-type';
       [class.opacity-60]="inactive()"
       [routerLink]="['/finances/accounts', account().id]"
     >
-      <account-avatar [account]="account()" />
+      <span
+        class="bg-card grid size-8 shrink-0 place-items-center rounded-lg border"
+      >
+        <account-avatar size="s" [account]="account()" />
+      </span>
 
       <div class="flex min-w-0 grow flex-col">
         <div class="flex items-center gap-2">
-          <span class="grow truncate font-bold">{{ account().name }}</span>
+          <span class="grow truncate font-semibold">{{ account().name }}</span>
           <span class="font-semibold whitespace-nowrap tabular-nums">
             {{
               account().balance

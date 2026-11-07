@@ -160,7 +160,12 @@
     "delete-title": "Bewertung löschen",
     "delete-message": "Möchten Sie die Bewertung vom {{date}} löschen? Die Salden werden ohne sie neu berechnet.",
     "cancel": "Abbrechen",
-    "save": "Speichern"
+    "save": "Speichern",
+    "type": "Art",
+    "note": "Notiz",
+    "balance": "Saldo",
+    "change": "Änderung",
+    "actions": "Aktionen"
   },
   "sec-transactions": {
     "import": "Importieren",
@@ -977,5 +982,16 @@
     "close": "Schließen",
     "discard-draft": "Entwurf verwerfen",
     "apply-draft": "Entwurf übernehmen"
+  },
+  "sec-account-summary": {
+    "balance": "Saldo",
+    "last-reconciliation": "Letzter Abgleich",
+    "opening-balance": "Eröffnungssaldo",
+    "valuations": "Bewertungen"
+  },
+  "sec-account-details": {
+    "description": "{{type}} bei {{institution}} in {{currency}}",
+    "description-no-institution": "{{type}} in {{currency}}",
+    "balance": "Saldo"
   }
 }
