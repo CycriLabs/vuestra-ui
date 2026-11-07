@@ -157,7 +157,7 @@ describe('renderPreset', () => {
       '--input-radius: var(--radius-md);'
     );
     expect(ruleOf(css, ':where(.vx-card)')).toContain(
-      '--card-padding: 1.5rem;'
+      '--card-padding: 1.25rem;'
     );
     expect(ruleOf(css, '.dark :where(.vx-input)')).toContain(
       '--input-background: color-mix(in oklab, var(--input) 30%, transparent);'

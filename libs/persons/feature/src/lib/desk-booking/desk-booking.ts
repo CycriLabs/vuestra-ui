@@ -80,6 +80,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
           <vx-icon>event_note</vx-icon> {{ t('myBookings') }}
         </a>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('refresh')"
           [disabled]="store.availabilityQuery.isFetching()"

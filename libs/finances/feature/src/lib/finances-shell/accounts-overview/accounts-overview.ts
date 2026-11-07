@@ -39,6 +39,7 @@ import { CreateAccountDialog } from '../../create-account-dialog';
         </button>
 
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('actions.refresh')"
           (click)="refresh()"

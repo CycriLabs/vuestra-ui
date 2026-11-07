@@ -14,36 +14,17 @@ import {
   encapsulation: ViewEncapsulation.None,
   styles: [
     `
+      /* each stat is its own card, up to four per row */
       .vx-stats {
-        border: 1px solid var(--border);
-        border-radius: var(--radius-lg);
-        grid-auto-flow: column;
-        display: inline-grid;
-        position: relative;
-        overflow-x: auto;
-
-        .vx-stat {
-          border: 0;
-        }
-
-        &.stats--horizontal {
-          grid-auto-flow: column;
-          overflow-x: auto;
-
-          .vx-stat:not(:last-child) {
-            border-inline-end: 1px dashed var(--border);
-            border-block-end: none;
-          }
-        }
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(max(11rem, calc((100% - 3 * 12px) / 4)), 1fr)
+        );
 
         &.stats--vertical {
-          grid-auto-flow: row;
-          overflow-y: auto;
-
-          .vx-stat:not(:last-child) {
-            border-inline-end: none;
-            border-block-end: 1px dashed var(--border);
-          }
+          grid-template-columns: minmax(0, 1fr);
         }
       }
     `,
@@ -79,39 +60,42 @@ export class StatActions {}
   styles: [
     `
       .vx-stat {
-        grid-template-columns: repeat(1, 1fr);
-        column-gap: 1rem;
-        width: 100%;
-        padding-block: 1rem;
-        padding-inline: 1.5rem;
-        display: inline-grid;
-        border-radius: var(--radius-lg);
-        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+        padding: 14px 16px;
+        border: 1px solid var(--stat-border);
+        border-radius: var(--stat-radius);
+        background: var(--stat-background);
 
         .stat-title {
-          white-space: nowrap;
           color: var(--muted-foreground);
-          grid-column-start: 1;
-          font-size: 0.75rem;
+          font-size: 11px;
+          line-height: 16px;
+          font-weight: 500;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
         }
 
         .stat-value {
+          font-size: 1.5rem;
+          line-height: 2rem;
+          font-weight: 700;
+          font-variant-numeric: tabular-nums;
           white-space: nowrap;
-          grid-column-start: 1;
-          font-size: 2rem;
-          font-weight: 800;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         .stat-description {
-          white-space: nowrap;
           color: var(--muted-foreground);
-          grid-column-start: 1;
           font-size: 0.75rem;
+          line-height: 1rem;
         }
 
         .stat-actions {
-          white-space: nowrap;
-          grid-column-start: 1;
+          margin-top: 4px;
         }
       }
     `,

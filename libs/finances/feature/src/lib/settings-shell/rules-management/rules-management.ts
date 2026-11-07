@@ -51,6 +51,7 @@ import { RulesStore } from './rules.store';
           <vx-icon>add</vx-icon> {{ t('sec-settings.add-rule') }}
         </button>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('actions.refresh')"
           (click)="store.reload()"

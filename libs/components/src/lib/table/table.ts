@@ -33,7 +33,7 @@ import { CellAlign } from './column';
   // native tables.
   host: {
     class:
-      'vx-table w-full caption-bottom border-separate border-spacing-0 text-sm',
+      'vx-table w-full caption-bottom border-separate border-spacing-0 text-sm tabular-nums',
   },
 })
 export class Table {}
@@ -60,7 +60,7 @@ export class Row {}
   // the order of the rules in the generated CSS.
   host: {
     class:
-      'sticky top-0 z-10 border-b border-(--table-border) bg-(--table-header-background) px-3 text-(--table-header-foreground) align-middle font-medium whitespace-nowrap',
+      'sticky top-0 z-10 border-b border-(--table-border) bg-(--table-header-background) px-4 text-xs text-(--table-header-foreground) align-middle font-semibold whitespace-nowrap',
     '[class.text-start]': "align() === 'start'",
     '[class.text-center]': "align() === 'center'",
     '[class.text-end]': "align() === 'end'",
@@ -73,7 +73,7 @@ export class HeaderCell {
 
 @Directive({
   selector: 'td[cdk-cell]',
-  host: { class: 'border-b border-(--table-border) px-3 py-2 align-middle' },
+  host: { class: 'border-b border-(--table-border) px-4 py-3 align-middle' },
 })
 export class Cell {}
 
@@ -85,7 +85,7 @@ export class FooterRow {}
 
 @Directive({
   selector: 'td[cdk-footer-cell]',
-  host: { class: 'text-muted-foreground px-3 py-2 align-middle font-medium' },
+  host: { class: 'text-muted-foreground px-4 py-3 align-middle font-medium' },
 })
 export class FooterCell {}
 

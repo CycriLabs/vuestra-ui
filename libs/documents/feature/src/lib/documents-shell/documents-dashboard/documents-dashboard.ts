@@ -56,6 +56,7 @@ const RECENT_COUNT = 8;
     <ng-container *transloco="let t; prefix: 'documents'">
       <ng-container *vxShellActions>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('actions.refresh')"
           [disabled]="statisticsQuery.isFetching()"

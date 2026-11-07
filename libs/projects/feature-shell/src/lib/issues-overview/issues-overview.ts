@@ -29,7 +29,7 @@ import { IssuesOverviewStore } from './issues-overview-store';
       <ng-container *vxShellTitle>{{ t('issues') }}</ng-container>
 
       <ng-container *vxShellActions>
-        <button variant="outline" vx-button (click)="onCreateIssue($event)">
+        <button vx-button (click)="onCreateIssue($event)">
           <vx-icon>create</vx-icon> {{ t('createIssue') }}
         </button>
         <button

@@ -68,6 +68,7 @@ const I18N = 'persons.myDeskBookings';
           <vx-icon>event_seat</vx-icon> {{ t('bookDesk') }}
         </a>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('refresh')"
           [disabled]="store.bookingsQuery.isFetching()"

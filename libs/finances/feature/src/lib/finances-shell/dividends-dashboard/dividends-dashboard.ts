@@ -55,6 +55,7 @@ const SYNC_STATUS_VARIANTS: Record<DividendSyncStatus, TagVariant> = {
     <ng-container *transloco="let t; prefix: 'finances.sec-dividends'">
       <ng-container *vxShellActions>
         <button
+          variant="outline"
           vx-button
           [attr.aria-label]="t('refresh')"
           (click)="store.reload()"
