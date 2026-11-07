@@ -457,7 +457,13 @@
       "CAPACITY_REACHED": "The floor plan has no capacity left for this time.",
       "MAX_UPCOMING_BOOKINGS_REACHED": "You have reached the maximum number of upcoming bookings.",
       "CANCELLATION_CUTOFF_PASSED": "The booking can no longer be cancelled.",
-      "DESK_RESTRICTED": "The desk is reserved for other teams."
+      "DESK_RESTRICTED": "The desk is reserved for other teams.",
+      "DESK_BOOKING_NOT_UPCOMING": "Past bookings cannot be changed.",
+      "RECURRING_BOOKINGS_DISABLED": "The organization does not allow recurring bookings.",
+      "SERIES_END_BEFORE_START": "The end date must not be before the start date.",
+      "SERIES_OUTSIDE_HORIZON": "The series reaches further ahead than the organization allows.",
+      "SERIES_WEEKDAYS_REQUIRED": "Select at least one weekday.",
+      "SERIES_HAS_NO_VALID_OCCURRENCE": "None of the dates of the series can be booked."
     },
     "myBookings": "My bookings",
     "policies": "Booking limits",

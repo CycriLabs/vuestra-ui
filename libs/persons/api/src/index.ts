@@ -1,12 +1,20 @@
+export { type CalendarFeedDto } from './lib/calendar-feed';
 export { type CreatePersonDto } from './lib/create-person';
 export {
+  DeskBookingFrequencyMapping,
   DeskBookingSlotMapping,
   type BookingPersonDto,
   type CreateDeskBookingDto,
+  type CreateDeskBookingSeriesDto,
   type DeskAvailabilityBookingDto,
   type DeskAvailabilityDto,
+  type DeskBookingChangeDto,
   type DeskBookingDto,
   type DeskBookingErrorCode,
+  type DeskBookingFrequency,
+  type DeskBookingOccurrenceDto,
+  type DeskBookingRecurrenceDto,
+  type DeskBookingSeriesDto,
   type DeskBookingSlot,
   type DeskBookingStatus,
   type FloorPlanAvailabilityDto,
@@ -15,6 +23,8 @@ export {
   type MyDeskBookingsRequestParamDto,
   type OrganizationDeskBookingsRequestParamDto,
   type SlotCapacityDto,
+  type UpdateDeskBookingDto,
+  type DeskBookingViolationDto,
 } from './lib/desk-booking';
 export {
   type DeskBookingSettingsDto,

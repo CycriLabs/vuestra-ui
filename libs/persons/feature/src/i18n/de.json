@@ -457,7 +457,13 @@
       "CAPACITY_REACHED": "Der Grundriss hat für diese Zeit keine Kapazität mehr frei.",
       "MAX_UPCOMING_BOOKINGS_REACHED": "Du hast die maximale Anzahl anstehender Buchungen erreicht.",
       "CANCELLATION_CUTOFF_PASSED": "Die Buchung kann nicht mehr storniert werden.",
-      "DESK_RESTRICTED": "Der Arbeitsplatz ist für andere Teams reserviert."
+      "DESK_RESTRICTED": "Der Arbeitsplatz ist für andere Teams reserviert.",
+      "DESK_BOOKING_NOT_UPCOMING": "Vergangene Buchungen können nicht geändert werden.",
+      "RECURRING_BOOKINGS_DISABLED": "Die Organisation erlaubt keine Serienbuchungen.",
+      "SERIES_END_BEFORE_START": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+      "SERIES_OUTSIDE_HORIZON": "Die Serie reicht weiter in die Zukunft, als die Organisation erlaubt.",
+      "SERIES_WEEKDAYS_REQUIRED": "Wähle mindestens einen Wochentag aus.",
+      "SERIES_HAS_NO_VALID_OCCURRENCE": "Keiner der Termine der Serie kann gebucht werden."
     },
     "myBookings": "Meine Buchungen",
     "policies": "Buchungsgrenzen",

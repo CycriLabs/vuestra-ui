@@ -25,6 +25,7 @@ export interface BookingPersonDto {
 export interface DeskBookingDto {
   id: string;
   organizationId: string;
+  organizationName?: string | null;
   floorPlanId: string;
   floorPlanName: string;
   floorId: string;
@@ -35,6 +36,10 @@ export interface DeskBookingDto {
   person: BookingPersonDto;
   /** Who made the booking: the person themselves, or an admin booking on their behalf. */
   createdBy?: BookingPersonDto | null;
+  /** The series the booking is an occurrence of, if any. */
+  seriesId?: string | null;
+  /** Revision of the booking, incremented on every change. */
+  sequence?: number;
   creator?: string;
   created?: string;
   updated?: string;
@@ -149,7 +154,13 @@ export type DeskBookingErrorCode =
   | 'CAPACITY_REACHED'
   | 'MAX_UPCOMING_BOOKINGS_REACHED'
   | 'CANCELLATION_CUTOFF_PASSED'
-  | 'DESK_RESTRICTED';
+  | 'DESK_RESTRICTED'
+  | 'DESK_BOOKING_NOT_UPCOMING'
+  | 'RECURRING_BOOKINGS_DISABLED'
+  | 'SERIES_END_BEFORE_START'
+  | 'SERIES_OUTSIDE_HORIZON'
+  | 'SERIES_WEEKDAYS_REQUIRED'
+  | 'SERIES_HAS_NO_VALID_OCCURRENCE';
 
 /** A desk that is free on a date and slot, with its floor plan and floor. */
 export interface FreeDeskDto {
@@ -179,4 +190,85 @@ export interface FreeDesksRequestDto {
   personId?: string;
   /** Property filters, sent as `prop.<key>` parameters. */
   filters?: PropertyFilters;
+}
+
+/** Repeats a series every N days, or every N weeks on selected weekdays. */
+export type DeskBookingFrequency = 'DAILY' | 'WEEKLY';
+
+export const DeskBookingFrequencyMapping: Record<DeskBookingFrequency, string> =
+  {
+    ['DAILY']: 'deskBookingFrequency.daily',
+    ['WEEKLY']: 'deskBookingFrequency.weekly',
+  };
+
+/**
+ * A recurring booking of a desk for the same slot, from the start to the end date (ISO dates,
+ * inclusive). Weeks start on Monday and are counted from the week of the start date.
+ */
+export interface DeskBookingRecurrenceDto {
+  deskId: string;
+  slot: DeskBookingSlot;
+  startDate: string;
+  endDate: string;
+  frequency: DeskBookingFrequency;
+  /** Every how many days or weeks, 1 to 52. */
+  interval: number;
+  /** The weekdays of a weekly series. */
+  weekdays?: DayOfWeek[];
+  /** Book for another employee; admins and owners only. */
+  personId?: string;
+}
+
+/** Creates a series; only the occurrences without violations are booked. */
+export type CreateDeskBookingSeriesDto = DeskBookingRecurrenceDto;
+
+/** A violated booking rule of an occurrence. */
+export interface DeskBookingViolationDto {
+  errorCode: DeskBookingErrorCode | string;
+  message?: string | null;
+}
+
+/** A date of a series and the booking rules it violates; without violations it can be booked. */
+export interface DeskBookingOccurrenceDto {
+  date: string;
+  violations: DeskBookingViolationDto[];
+}
+
+/**
+ * A recurring booking of a desk. Its occurrences are regular desk bookings; dates of the
+ * recurrence without an occurrence were skipped, cancelled or moved.
+ */
+export interface DeskBookingSeriesDto {
+  id: string;
+  organizationId: string;
+  floorPlanId: string;
+  floorPlanName: string;
+  deskId: string;
+  deskNumber: string;
+  slot: DeskBookingSlot;
+  startDate: string;
+  endDate: string;
+  frequency: DeskBookingFrequency;
+  interval: number;
+  weekdays?: DayOfWeek[] | null;
+  person: BookingPersonDto;
+  createdBy?: BookingPersonDto | null;
+  sequence: number;
+  /** The upcoming occurrences, ordered by date. */
+  occurrences: DeskBookingDto[];
+  /** The dates that could not be booked, only in the result of creating a series. */
+  skipped?: DeskBookingOccurrenceDto[] | null;
+}
+
+/** Moves a booking to another desk, date or slot; the person stays the same. */
+export interface UpdateDeskBookingDto {
+  deskId: string;
+  date: string;
+  slot: DeskBookingSlot;
+}
+
+/** A booking before and after a change. */
+export interface DeskBookingChangeDto {
+  before: DeskBookingDto;
+  after: DeskBookingDto;
 }

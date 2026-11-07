@@ -1,4 +1,8 @@
 export {
+  CALENDAR_FEED_KEYS,
+  CalendarFeedApiService,
+} from './lib/calendar-feed-api.service';
+export {
   DESK_BOOKING_SETTINGS_KEYS,
   DeskBookingSettingsApiService,
 } from './lib/desk-booking-settings-api.service';
