@@ -1,5 +1,8 @@
 export {
-  PROPERTIES_KEYS,
-  PropertiesClient,
-} from './lib/properties-client';
-export { PropertiesRepository } from './lib/properties-repository';
+  PROPERTY_DEFINITIONS_KEYS,
+  PropertyDefinitionsRepository,
+} from './lib/property-definitions-repository';
+export type {
+  PropertyDefinitionsEndpoints,
+  PropertyDefinitionsPath,
+} from './lib/property-definitions-repository';

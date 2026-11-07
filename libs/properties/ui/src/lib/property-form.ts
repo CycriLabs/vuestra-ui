@@ -8,7 +8,8 @@ import {
 import { PropertyFormField } from './property-form-field';
 
 /**
- * Renders a set of dynamic property definitions as signal-forms controls.
+ * Renders a set of dynamic property definitions as signal-forms controls,
+ * nothing without definitions.
  *
  * `PropertyForm` is bound to the {@link FieldTree} of a host form sub-field that
  * holds the property values (a {@link PropertyValues} record). Each definition
@@ -30,9 +31,11 @@ import { PropertyFormField } from './property-form-field';
   imports: [PropertyFormField],
   template: `
     @for (def of definitions(); track def.key) {
-      <property-form-field [definition]="def" [field]="fieldFor(def.key)" />
-    } @empty {
-      <span class="text-muted-foreground text-sm">No properties defined.</span>
+      <property-form-field
+        [definition]="def"
+        [field]="fieldFor(def.key)"
+        [idPrefix]="idPrefix()"
+      />
     }
   `,
   host: { class: 'flex flex-col gap-4' },
@@ -40,6 +43,8 @@ import { PropertyFormField } from './property-form-field';
 export class PropertyForm {
   readonly definitions = input.required<PropertyDefinition[]>();
   readonly field = input.required<FieldTree<PropertyValues>>();
+  /** Prefix of the controls' IDs, to keep IDs unique across forms. */
+  readonly idPrefix = input('property');
 
   protected fieldFor(key: string): FieldTree<PropertyValueType> {
     return (

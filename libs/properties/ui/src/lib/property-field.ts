@@ -1,78 +1,102 @@
 import { Component, computed, input } from '@angular/core';
 import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import {
-  MultiSelectPropertyDefinition,
+  isEmptyPropertyValue,
   PropertyDefinition,
-  PropertyValue,
-  SelectPropertyDefinition,
+  PropertyValueType,
+  SelectOption,
 } from '@vuestra/properties/api';
 
+/**
+ * A property with its value, read-only: yes/no for checkboxes, option labels
+ * for selections, the unit after numbers and links for URLs. Empty values show
+ * a dash.
+ */
 @Component({
   selector: 'property-field',
-  imports: [DateTimeDisplayComponent],
+  imports: [DateTimeDisplayComponent, TranslocoDirective],
   template: `
-    <span class="text-sm font-medium">{{ definition().name }}</span>
+    <ng-container *transloco="let t; prefix: 'properties'">
+      <span class="text-sm font-medium">{{ definition().name }}</span>
 
-    <span class="text-muted-foreground text-sm">
-      @switch (definition().type) {
-        @case ('date') {
-          <vx-date-time
-            [date]="asString(value()?.value ?? null)"
-            [options]="{ dateStyle: 'medium' }"
-          />
-        }
-        @case ('checkbox') {
-          {{ value()?.value ? 'Yes' : 'No' }}
-        }
-        @case ('color') {
-          @if (asString(value()?.value ?? null); as color) {
-            <span class="inline-flex items-center gap-1.5">
-              <span
-                class="border-input inline-block size-3.5 rounded-sm border"
-                [style.background-color]="color"
-              ></span>
-              {{ color }}
-            </span>
-          } @else {
-            —
+      <span class="text-muted-foreground text-sm" data-test="property-value">
+        @if (empty()) {
+          {{ t('empty') }}
+        } @else {
+          @switch (definition().type) {
+            @case ('DATE') {
+              <vx-date-time
+                [date]="text()"
+                [options]="{ dateStyle: 'medium' }"
+              />
+            }
+            @case ('CHECKBOX') {
+              {{ value() === true ? t('yes') : t('no') }}
+            }
+            @case ('COLOR') {
+              <span class="inline-flex items-center gap-1.5">
+                <span
+                  class="border-input inline-block size-3.5 rounded-sm border"
+                  [style.background-color]="text()"
+                ></span>
+                {{ text() }}
+              </span>
+            }
+            @case ('URL') {
+              <a
+                class="text-primary break-all underline-offset-4 hover:underline"
+                rel="noopener noreferrer"
+                target="_blank"
+                [href]="text()"
+              >
+                {{ text() }}
+              </a>
+            }
+            @case ('SELECT') {
+              {{ optionLabels() }}
+            }
+            @case ('MULTI_SELECT') {
+              {{ optionLabels() }}
+            }
+            @default {
+              {{ value() }} {{ unit() }}
+            }
           }
         }
-        @case ('select') {
-          {{ selectLabel() }}
-        }
-        @case ('multi-select') {
-          {{ multiSelectLabels() }}
-        }
-        @default {
-          {{ value()?.value ?? '—' }}
-        }
-      }
-    </span>
+      </span>
+    </ng-container>
   `,
   host: { class: 'flex flex-col gap-0.5' },
 })
 export class PropertyField {
   readonly definition = input.required<PropertyDefinition>();
-  readonly value = input<PropertyValue | null>(null);
+  readonly value = input<PropertyValueType | undefined>(null);
 
-  protected readonly selectLabel = computed(() => {
-    const def = this.definition() as SelectPropertyDefinition;
-    const val = this.value()?.value as string | null;
-    return def.options?.find(o => o.value === val)?.label ?? '—';
+  /** Checkboxes are never empty: no value is "no". */
+  protected readonly empty = computed(
+    () =>
+      this.definition().type !== 'CHECKBOX' &&
+      isEmptyPropertyValue(this.value())
+  );
+
+  protected readonly text = computed(() => {
+    const value = this.value();
+    return typeof value === 'string' ? value : '';
   });
 
-  protected readonly multiSelectLabels = computed(() => {
-    const def = this.definition() as MultiSelectPropertyDefinition;
-    const vals = (this.value()?.value as string[] | null) ?? [];
-    return (
-      def.options
-        ?.filter(o => vals.includes(o.value))
-        .map(o => o.label)
-        .join(', ') || '—'
-    );
-  });
+  protected readonly unit = computed(
+    () => (this.definition() as { unit?: string }).unit ?? ''
+  );
 
-  protected asString(v: PropertyValue['value']): string | null {
-    return typeof v === 'string' ? v : null;
-  }
+  protected readonly optionLabels = computed(() => {
+    const options =
+      (this.definition() as { options?: SelectOption[] }).options ?? [];
+    const value = this.value();
+    const selected = Array.isArray(value) ? value : [value];
+    return options
+      .filter(option => selected.includes(option.value))
+      .map(option => option.label)
+      .join(', ');
+  });
 }

@@ -228,6 +228,65 @@
     "parse": "Bitte geben Sie einen gültigen Wert ein.",
     "invalid": "Bitte geben Sie einen gültigen Wert ein."
   },
+  "properties": {
+    "types": {
+      "TEXT": "Text",
+      "TEXTAREA": "Langer Text",
+      "NUMBER": "Zahl",
+      "RANGE": "Schieberegler",
+      "DATE": "Datum",
+      "CHECKBOX": "Ja/Nein",
+      "COLOR": "Farbe",
+      "SELECT": "Auswahl",
+      "MULTI_SELECT": "Mehrfachauswahl",
+      "URL": "Link"
+    },
+    "yes": "Ja",
+    "no": "Nein",
+    "empty": "—",
+    "definitionForm": {
+      "name": "Name",
+      "namePlaceholder": "z. B. Monitor",
+      "type": "Typ",
+      "typeHint": "Der Typ kann nach dem Speichern nicht mehr geändert werden.",
+      "description": "Beschreibung",
+      "required": "Pflichtfeld",
+      "min": "Minimum",
+      "max": "Maximum",
+      "step": "Schrittweite",
+      "unit": "Einheit",
+      "unitPlaceholder": "z. B. Zoll",
+      "maxLength": "Maximale Länge",
+      "rows": "Zeilen",
+      "placeholder": "Platzhalter",
+      "options": "Optionen",
+      "optionLabel": "Option",
+      "addOption": "Option hinzufügen",
+      "removeOption": "Option entfernen",
+      "moveOption": "Option verschieben",
+      "noOptions": "Fügen Sie mindestens eine Option hinzu.",
+      "duplicateOption": "Diese Option gibt es bereits.",
+      "defaultValue": "Standardwert",
+      "defaultHint": "Wird für neue Einträge verwendet.",
+      "defaultOptionHint": "Wird für neue Einträge verwendet. Neue Optionen können nach dem Speichern Standardwert sein."
+    },
+    "definitionsList": {
+      "required": "Pflichtfeld",
+      "move": "„{{ name }}“ verschieben",
+      "edit": "„{{ name }}“ bearbeiten",
+      "remove": "„{{ name }}“ entfernen"
+    },
+    "filter": {
+      "only": "Nur mit {{ name }}",
+      "from": "{{ name }} von",
+      "to": "{{ name }} bis",
+      "fromPlaceholder": "Von",
+      "toPlaceholder": "Bis",
+      "contains": "Enthält …",
+      "any": "Beliebig",
+      "reset": "Filter zurücksetzen"
+    }
+  },
   "notes": "Notizen",
   "notes-home": "Meine Notizen",
   "tagInput": {
