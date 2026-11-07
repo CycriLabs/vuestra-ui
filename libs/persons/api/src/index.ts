@@ -10,6 +10,8 @@ export {
   type DeskBookingSlot,
   type DeskBookingStatus,
   type FloorPlanAvailabilityDto,
+  type FreeDeskDto,
+  type FreeDesksRequestDto,
   type MyDeskBookingsRequestParamDto,
   type OrganizationDeskBookingsRequestParamDto,
   type SlotCapacityDto,
@@ -42,6 +44,7 @@ export {
 } from './lib/organization';
 export {
   DAYS_OF_WEEK,
+  DESK_PROPERTY_TYPES,
   type CreateFloorPlanClosureDto,
   type CreateFloorPlanDto,
   type DayOfWeek,
@@ -66,3 +69,11 @@ export {
   type SettingsDto,
 } from './lib/person';
 export { PersonsApi } from './lib/persons-api';
+export {
+  type AddTeamMembersDto,
+  type SaveTeamDto,
+  type TeamDto,
+  type TeamErrorCode,
+  type TeamMemberDto,
+  type TeamRefDto,
+} from './lib/team';

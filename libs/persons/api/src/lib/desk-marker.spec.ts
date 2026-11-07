@@ -16,6 +16,29 @@ describe('desk markers', () => {
     });
   });
 
+  it('reads the properties and teams of a desk', () => {
+    expect(
+      readDeskMarker({
+        data: {
+          desk: {
+            number: 'A-1',
+            properties: { monitor: true, size: 27 },
+            teams: ['team-1', 7],
+          },
+        },
+      })
+    ).toEqual({
+      number: 'A-1',
+      properties: { monitor: true, size: 27 },
+      teams: ['team-1'],
+    });
+    expect(
+      readDeskMarker({
+        data: { desk: { number: 'A-1', properties: [true], teams: [] } },
+      })
+    ).toEqual({ number: 'A-1' });
+  });
+
   it('treats markers without data.desk as no desk', () => {
     expect(readDeskMarker(marker)).toBeNull();
     expect(readDeskMarker({ data: 'sensor' })).toBeNull();

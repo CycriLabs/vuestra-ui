@@ -1,4 +1,5 @@
 import { CollectionRequestDto } from '@vuestra/backend/api';
+import { PropertyFilters, PropertyValues } from '@vuestra/properties/api';
 import { DayOfWeek, FloorPlanClosureDto } from './floor-plan';
 
 /** Part of the day a desk is booked for; a full day overlaps the morning and the afternoon. */
@@ -96,6 +97,10 @@ export interface DeskAvailabilityDto {
   markerId: string;
   number: string;
   active: boolean;
+  /** Not bookable for the person the availability was read for (team restrictions). */
+  restricted?: boolean;
+  /** Values of the organization's desk properties, by key. */
+  properties?: PropertyValues;
   bookings: DeskAvailabilityBookingDto[];
 }
 
@@ -143,4 +148,35 @@ export type DeskBookingErrorCode =
   | 'FLOOR_PLAN_CLOSED'
   | 'CAPACITY_REACHED'
   | 'MAX_UPCOMING_BOOKINGS_REACHED'
-  | 'CANCELLATION_CUTOFF_PASSED';
+  | 'CANCELLATION_CUTOFF_PASSED'
+  | 'DESK_RESTRICTED';
+
+/** A desk that is free on a date and slot, with its floor plan and floor. */
+export interface FreeDeskDto {
+  floorPlanId: string;
+  floorPlanName: string;
+  building: string;
+  floorId: string;
+  floorName?: string | null;
+  deskId: string;
+  markerId: string;
+  number: string;
+  description?: string | null;
+  properties?: PropertyValues;
+}
+
+/**
+ * Search for free desks across the floor plans of an organization. Desks that
+ * are inactive, booked in an overlapping slot or restricted for the person are
+ * left out, as are floor plans that are hidden, closed, not bookable on the
+ * weekday or at capacity.
+ */
+export interface FreeDesksRequestDto {
+  /** ISO date within the booking window. */
+  date: string;
+  slot: DeskBookingSlot;
+  /** Search for another employee; admins and owners only. */
+  personId?: string;
+  /** Property filters, sent as `prop.<key>` parameters. */
+  filters?: PropertyFilters;
+}

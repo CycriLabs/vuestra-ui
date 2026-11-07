@@ -10,20 +10,36 @@ import {
   DeskBookingDto,
   FloorPlanAvailabilityDto,
   FloorPlansApi,
+  FreeDeskDto,
+  FreeDesksRequestDto,
   MyDeskBookingsRequestParamDto,
   OrganizationDeskBookingsRequestParamDto,
 } from '@vuestra/persons/api';
+import { toPropertyFilterParams } from '@vuestra/properties/api';
 import { map, Observable } from 'rxjs';
 
 export const DESK_BOOKINGS_KEYS = {
   all: () => ['desk-bookings'] as const,
-  availability: (organizationId: string, floorPlanId: string, date: string) =>
+  availability: (
+    organizationId: string,
+    floorPlanId: string,
+    date: string,
+    personId?: string | null
+  ) =>
     [
       ...DESK_BOOKINGS_KEYS.all(),
       'availability',
       organizationId,
       floorPlanId,
       date,
+      ...(personId ? [personId] : []),
+    ] as const,
+  freeDesks: (organizationId: string, request: FreeDesksRequestDto) =>
+    [
+      ...DESK_BOOKINGS_KEYS.all(),
+      'free-desks',
+      organizationId,
+      request,
     ] as const,
   mine: (filter?: MyDeskBookingsRequestParamDto) =>
     [...DESK_BOOKINGS_KEYS.all(), 'mine', filter] as const,
@@ -49,16 +65,43 @@ export const DESK_BOOKINGS_KEYS = {
 export class DeskBookingsApiService {
   private readonly rb = inject(RequestBuilder);
 
-  /** The desks of the floor plan with their bookings on the date (`yyyy-MM-dd`). */
+  /**
+   * The desks of the floor plan with their bookings on the date (`yyyy-MM-dd`).
+   * With `personId` (admins and owners), restrictions are evaluated for that
+   * employee instead of the current person.
+   */
   availability(
     organizationId: string,
     floorPlanId: string,
-    date: string
+    date: string,
+    personId?: string | null
   ): Observable<FloorPlanAvailabilityDto> {
     return this.rb.get<FloorPlanAvailabilityDto>(
       FloorPlansApi.QUERY_AVAILABILITY,
-      { path: { id: organizationId, floorPlanId }, query: { date } }
+      {
+        path: { id: organizationId, floorPlanId },
+        query: personId ? { date, personId } : { date },
+      }
     );
+  }
+
+  /**
+   * Free desks across the floor plans of the organization on a date and slot,
+   * by floor plan, floor and desk number.
+   */
+  freeDesks(
+    organizationId: string,
+    request: FreeDesksRequestDto
+  ): Observable<FreeDeskDto[]> {
+    const { filters, personId, ...params } = request;
+    return this.rb.get<FreeDeskDto[]>(FloorPlansApi.QUERY_FREE_DESKS, {
+      path: { id: organizationId },
+      query: {
+        ...params,
+        ...(personId ? { personId } : {}),
+        ...toPropertyFilterParams(filters),
+      },
+    });
   }
 
   /** Books a desk for the current person, or for admins and owners for `data.personId`. */

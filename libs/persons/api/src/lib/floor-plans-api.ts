@@ -15,6 +15,10 @@ export class FloorPlansApi {
     '{api}/business/query/organizations/{id}/desk-bookings';
   static readonly QUERY_ORGANIZATION_DESK_BOOKINGS_EXPORT =
     '{api}/business/query/organizations/{id}/desk-bookings/export';
+  static readonly QUERY_FREE_DESKS =
+    '{api}/business/query/organizations/{id}/free-desks';
+  static readonly QUERY_DESK_PROPERTIES =
+    '{api}/business/query/organizations/{id}/properties/desk';
   static readonly QUERY_DESK_BOOKING_SETTINGS =
     '{api}/business/query/organizations/{id}/desk-booking-settings';
 
@@ -30,6 +34,8 @@ export class FloorPlansApi {
     '{api}/business/command/organizations/{id}/floor-plans/{floorPlanId}/closures';
   static readonly COMMAND_CLOSURE =
     '{api}/business/command/organizations/{id}/floor-plans/{floorPlanId}/closures/{closureId}';
+  static readonly COMMAND_DESK_PROPERTIES =
+    '{api}/business/command/organizations/{id}/properties/desk';
   static readonly COMMAND_DESK_BOOKING_SETTINGS =
     '{api}/business/command/organizations/{id}/desk-booking-settings';
   static readonly COMMAND_DESK_BOOKINGS =

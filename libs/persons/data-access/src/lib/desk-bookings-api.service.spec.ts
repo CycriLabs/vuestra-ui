@@ -34,6 +34,46 @@ describe('DeskBookingsApiService', () => {
     expect(await result).toEqual(response);
   });
 
+  it('should read the availability for another person', async () => {
+    const result = firstValueFrom(
+      service.availability('org-1', 'plan-1', '2026-10-20', 'person-2')
+    );
+
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `${API}/query/organizations/org-1/floor-plans/plan-1/availability?date=2026-10-20&personId=person-2`,
+      })
+      .flush({ desks: [] });
+
+    expect(await result).toEqual({ desks: [] });
+  });
+
+  it('should search free desks with property filters', async () => {
+    const desks = [{ deskId: 'desk-1', number: 'A-1' }];
+    const result = firstValueFrom(
+      service.freeDesks('org-1', {
+        date: '2026-10-20',
+        slot: 'MORNING',
+        filters: { monitor: 'true', size: '24..' },
+      })
+    );
+
+    const request = httpController.expectOne(
+      req =>
+        req.method === 'GET' &&
+        req.url === `${API}/query/organizations/org-1/free-desks`
+    );
+    expect(request.request.params.get('date')).toBe('2026-10-20');
+    expect(request.request.params.get('slot')).toBe('MORNING');
+    expect(request.request.params.get('prop.monitor')).toBe('true');
+    expect(request.request.params.get('prop.size')).toBe('24..');
+    expect(request.request.params.has('personId')).toBe(false);
+    request.flush(desks);
+
+    expect(await result).toEqual(desks);
+  });
+
   it('should book a desk', async () => {
     const payload = {
       data: { deskId: 'desk-1', date: '2026-10-20', slot: 'MORNING' as const },
