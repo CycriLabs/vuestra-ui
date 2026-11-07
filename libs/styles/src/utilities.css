@@ -68,6 +68,7 @@
 
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --text-color-success: var(--success-text);
   --color-success-50: var(--success-50);
   --color-success-100: var(--success-100);
   --color-success-200: var(--success-200);
@@ -82,6 +83,7 @@
 
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
+  --text-color-warning: var(--warning-text);
   --color-warning-50: var(--warning-50);
   --color-warning-100: var(--warning-100);
   --color-warning-200: var(--warning-200);
@@ -96,6 +98,7 @@
 
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --text-color-destructive: var(--destructive-text);
   --color-destructive-50: var(--destructive-50);
   --color-destructive-100: var(--destructive-100);
   --color-destructive-200: var(--destructive-200);
@@ -110,6 +113,7 @@
 
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
+  --text-color-info: var(--info-text);
   --color-info-50: var(--info-50);
   --color-info-100: var(--info-100);
   --color-info-200: var(--info-200);

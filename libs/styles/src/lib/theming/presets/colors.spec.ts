@@ -62,6 +62,8 @@ describe('status colors', () => {
     expect(colorScheme.light.warningForeground).toBe('{orange.950}');
     expect(colorScheme.light.destructive).toBe('{red.700}');
     expect(colorScheme.dark.destructive).toBe('{red.600}');
+    expect(colorScheme.light.warningText).toBe('{orange.700}');
+    expect(colorScheme.dark.successText).toBe('{emerald.400}');
   });
 });
 

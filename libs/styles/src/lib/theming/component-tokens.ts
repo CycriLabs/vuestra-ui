@@ -453,7 +453,7 @@ export const COMPONENT_TOKENS = {
   },
   table: {
     border: '{border}',
-    headerBackground: '{card}',
+    headerBackground: '{muted}',
     headerForeground: '{mutedForeground}',
     rowHoverBackground: 'color-mix(in oklab, {muted} 50%, transparent)',
     rowSelectedBackground: '{primary.50}',

@@ -12,6 +12,10 @@ const STATUS: Pick<
   | 'destructiveForeground'
   | 'info'
   | 'infoForeground'
+  | 'successText'
+  | 'warningText'
+  | 'destructiveText'
+  | 'infoText'
 > = {
   success: '{emerald.700}',
   successForeground: '{white}',
@@ -22,6 +26,22 @@ const STATUS: Pick<
   destructiveForeground: '{white}',
   info: '{blue.700}',
   infoForeground: '{white}',
+  // text on the page; the fills (500/700) are too light or too dark for it
+  successText: '{emerald.700}',
+  warningText: '{orange.700}',
+  destructiveText: '{red.700}',
+  infoText: '{blue.700}',
+};
+
+/** Status text on the dark page. */
+const STATUS_TEXT_DARK: Pick<
+  ColorSchemeTokens,
+  'successText' | 'warningText' | 'destructiveText' | 'infoText'
+> = {
+  successText: '{emerald.400}',
+  warningText: '{orange.400}',
+  destructiveText: '{red.400}',
+  infoText: '{blue.400}',
 };
 
 /**
@@ -93,6 +113,7 @@ export const BasePreset: ThemePreset = {
         input: 'oklch(1 0 0 / 25%)',
         ring: '{pink.500}',
         ...STATUS,
+        ...STATUS_TEXT_DARK,
         destructive: '{red.600}',
       },
     },

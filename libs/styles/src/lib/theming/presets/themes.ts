@@ -17,8 +17,8 @@ export const AzureBlue = definePreset(
     semantic: {
       info: '{cyan}',
       colorScheme: {
-        light: { info: '{cyan.700}' },
-        dark: { info: '{cyan.700}' },
+        light: { info: '{cyan.700}', infoText: '{cyan.700}' },
+        dark: { info: '{cyan.700}', infoText: '{cyan.400}' },
       },
     },
   }
