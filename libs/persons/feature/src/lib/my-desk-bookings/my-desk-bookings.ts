@@ -4,6 +4,7 @@ import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
 import { Icon } from '@vuestra/components/icon';
+import { Dialog } from '@vuestra/components/dialog';
 import { MenuImports } from '@vuestra/components/menu';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import {
@@ -29,6 +30,7 @@ import {
 } from '@vuestra/persons/api';
 import { parseISO } from 'date-fns';
 import { DESK_BOOKING_PARAMS } from '../desk-booking/desk-booking-store';
+import { CalendarFeedDialog } from '../calendar-feed/calendar-feed-dialog';
 import { DeskBookingActions } from '../desk-booking-changes/desk-booking-actions';
 import { MyDeskBookingsFilterBar } from './my-desk-bookings-filter-bar';
 import {
@@ -71,6 +73,14 @@ const I18N = 'persons.myDeskBookings';
         <a routerLink="../../desk-booking" vx-button>
           <vx-icon>event_seat</vx-icon> {{ t('bookDesk') }}
         </a>
+        <button
+          data-test="calendar-feed"
+          variant="outline"
+          vx-button
+          (click)="openCalendarFeed()"
+        >
+          <vx-icon>calendar_month</vx-icon> {{ t('calendarFeed') }}
+        </button>
         <button
           variant="outline"
           vx-button
@@ -266,6 +276,7 @@ export class MyDeskBookings {
   private readonly localeService = inject(TranslocoLocaleService);
   protected readonly store = inject(MyDeskBookingsStore);
   protected readonly actions = inject(DeskBookingActions);
+  private readonly dialogService = inject(Dialog);
 
   protected readonly I18N = I18N;
   protected readonly paths = BOOKING_STATUS_PATHS;
@@ -358,6 +369,11 @@ export class MyDeskBookings {
         slot: this.transloco.translate(this.slotLabel(booking.slot)),
       })
       .subscribe(() => this.store.cancel(booking));
+  }
+
+  /** The personal calendar subscription with the bookings of all organizations. */
+  protected openCalendarFeed() {
+    this.dialogService.open<void>(CalendarFeedDialog);
   }
 
   protected onChange(booking: DeskBookingDto) {
