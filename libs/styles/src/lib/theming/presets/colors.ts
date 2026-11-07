@@ -4,8 +4,7 @@ import { PresetOverride } from '../tokens';
 
 /**
  * Colors a preset with a primary palette (its 700 shade as primary color)
- * and a secondary palette, mapping the role tokens to fixed shades. For
- * colors tuned to the readability targets, use `roleTheme()` instead.
+ * and a secondary palette.
  */
 export function brandColors(
   primary: PaletteName,
@@ -17,22 +16,12 @@ export function brandColors(
     semantic: {
       primary: `{${primary}}`,
       colorScheme: {
-        light: {
-          primary: shade(700),
-          primaryText: shade(700),
-          primarySoft: shade(50),
-          primarySoftForeground: shade(900),
-          primarySoftBorder: shade(200),
-          selected: shade(50),
-        },
+        light: { primary: shade(700), primaryText: shade(700) },
+        // the 700 fill reads too dark as text and focus ring on the dark page
         dark: {
           primary: shade(700),
-          // the 700 fill reads too dark as text on the dark page
-          primaryText: shade(300),
-          primarySoft: shade(900),
-          primarySoftForeground: shade(100),
-          primarySoftBorder: shade(800),
-          selected: shade(950),
+          primaryText: shade(400),
+          ring: shade(500),
         },
       },
     },
@@ -41,7 +30,7 @@ export function brandColors(
 
 /**
  * Colors a preset's secondary color with a palette: a light shade with its
- * 700 shade as text in light mode, its 900 shade with its 100 shade as text
+ * 800 shade as text in light mode, its 900 shade with its 100 shade as text
  * in dark mode, so it doesn't glare on the dark page. Secondary text on the
  * page (`text-secondary`) uses the 700 shade in light and the 300 shade in
  * dark mode.
@@ -57,15 +46,13 @@ export function secondaryColors(
       colorScheme: {
         light: {
           secondary: shade(lightShade),
-          secondaryForeground: shade(700),
+          secondaryForeground: shade(800),
           secondaryText: shade(700),
-          secondarySoftBorder: shade(300),
         },
         dark: {
           secondary: shade(900),
           secondaryForeground: shade(100),
           secondaryText: shade(300),
-          secondarySoftBorder: shade(800),
         },
       },
     },
@@ -84,12 +71,12 @@ export function surfaceColors(palette: PaletteName): PresetOverride {
         light: {
           background: '{white}',
           foreground: shade(950),
-          muted: shade(100),
+          muted: shade(50),
           mutedForeground: shade(500),
           card: '{white}',
           cardForeground: shade(950),
           border: shade(200),
-          input: shade(200),
+          input: shade(300),
         },
         dark: {
           background: shade(950),
@@ -99,7 +86,7 @@ export function surfaceColors(palette: PaletteName): PresetOverride {
           card: shade(900),
           cardForeground: shade(50),
           border: 'oklch(1 0 0 / 10%)',
-          input: 'oklch(1 0 0 / 15%)',
+          input: 'oklch(1 0 0 / 25%)',
         },
       },
     },

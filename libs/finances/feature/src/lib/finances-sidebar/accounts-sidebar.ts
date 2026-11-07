@@ -42,7 +42,6 @@ import { CreateAccountDialog } from '../create-account-dialog';
           <vx-icon>settings</vx-icon>
         </button>
         <button
-          variant="outline"
           vx-button
           [attr.aria-label]="t('actions.refresh')"
           (click)="refresh()"
@@ -50,7 +49,6 @@ import { CreateAccountDialog } from '../create-account-dialog';
           <vx-icon>refresh</vx-icon>
         </button>
         <button
-          variant="outline"
           vx-button
           [attr.aria-label]="t('sec-accounts.add-account')"
           (click)="addAccount()"

@@ -10,9 +10,10 @@ $vx-heading-padding: 16px !default;
   padding-top: 0;
   position: relative;
 
-  /* sits on the page canvas; a hairline separates it from the content */
-  border-bottom: 1px solid var(--border);
-  background-color: transparent;
+  box-shadow:
+    0px 1px 1px -1px rgba(0, 0, 0, 0.2),
+    0px 1px 1px 0px rgba(0, 0, 0, 0.14);
+  background-color: var(--background);
   color: var(--foreground);
 
   z-index: 1000;

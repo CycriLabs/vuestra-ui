@@ -18,7 +18,6 @@
 @theme inline {
   --font-sans--font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 
-  --color-canvas: var(--canvas);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
@@ -51,17 +50,8 @@
   /* text-secondary reads in both color schemes; bg-secondary is a light or
      dark background shade */
   --text-color-secondary: var(--secondary-text);
-  --color-secondary-soft-border: var(--secondary-soft-border);
-
-  /* Role colors (see roleColors() in @vuestra/styles): text-<color> uses the
-     text role, which reads on the page in both schemes; bg-<color>-soft with
-     text-<color>-soft-foreground and border-<color>-soft-border make the soft
-     style of tags, notices and toasts. */
+  /* text-primary reads in both color schemes, like text-secondary */
   --text-color-primary: var(--primary-text);
-  --color-primary-soft: var(--primary-soft);
-  --color-primary-soft-foreground: var(--primary-soft-foreground);
-  --color-primary-soft-border: var(--primary-soft-border);
-  --color-selected: var(--selected);
 
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -78,10 +68,6 @@
 
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
-  --text-color-success: var(--success-text);
-  --color-success-soft: var(--success-soft);
-  --color-success-soft-foreground: var(--success-soft-foreground);
-  --color-success-soft-border: var(--success-soft-border);
   --color-success-50: var(--success-50);
   --color-success-100: var(--success-100);
   --color-success-200: var(--success-200);
@@ -96,10 +82,6 @@
 
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
-  --text-color-warning: var(--warning-text);
-  --color-warning-soft: var(--warning-soft);
-  --color-warning-soft-foreground: var(--warning-soft-foreground);
-  --color-warning-soft-border: var(--warning-soft-border);
   --color-warning-50: var(--warning-50);
   --color-warning-100: var(--warning-100);
   --color-warning-200: var(--warning-200);
@@ -114,10 +96,6 @@
 
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
-  --text-color-destructive: var(--destructive-text);
-  --color-destructive-soft: var(--destructive-soft);
-  --color-destructive-soft-foreground: var(--destructive-soft-foreground);
-  --color-destructive-soft-border: var(--destructive-soft-border);
   --color-destructive-50: var(--destructive-50);
   --color-destructive-100: var(--destructive-100);
   --color-destructive-200: var(--destructive-200);
@@ -132,10 +110,6 @@
 
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
-  --text-color-info: var(--info-text);
-  --color-info-soft: var(--info-soft);
-  --color-info-soft-foreground: var(--info-soft-foreground);
-  --color-info-soft-border: var(--info-soft-border);
   --color-info-50: var(--info-50);
   --color-info-100: var(--info-100);
   --color-info-200: var(--info-200);
@@ -155,7 +129,7 @@
   }
 
   body {
-    @apply bg-canvas text-foreground;
+    @apply bg-background text-foreground;
   }
 }
 

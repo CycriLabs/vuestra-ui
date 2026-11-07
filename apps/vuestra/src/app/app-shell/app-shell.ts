@@ -74,9 +74,7 @@ const mobileBreakpoint = 993;
         }
 
         @if (isSideBySide()) {
-          <a class="font-semibold" routerLink="/" variant="none" vx-button>
-            Vuestra
-          </a>
+          <a routerLink="/" variant="none" vx-button> Vuestra </a>
         }
 
         <div class="grow"></div>
@@ -122,8 +120,9 @@ const mobileBreakpoint = 993;
         display: flex;
         align-items: center;
         height: 64px;
+        /* one light gray frame with the side menu around the page */
         color: var(--foreground);
-        background: var(--card);
+        background: var(--sidebar-background);
         border-bottom: 1px solid var(--border);
         position: fixed;
         top: 0;

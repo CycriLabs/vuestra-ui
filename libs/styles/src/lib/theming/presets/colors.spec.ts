@@ -1,6 +1,5 @@
 import { definePreset } from '../define-preset';
-import { roleColors } from '../color/roles';
-import { BasePreset, BERRY_PLUM } from './base';
+import { BasePreset } from './base';
 import { brandColors, surfaceColors } from './colors';
 
 describe('brandColors', () => {
@@ -13,6 +12,17 @@ describe('brandColors', () => {
     expect(semantic.colorScheme.light.secondary).toBe('{amber.200}');
   });
 
+  it('sets a primary text color that reads on the dark page', () => {
+    const { colorScheme } = definePreset(
+      BasePreset,
+      brandColors('blue', 'blue', 100)
+    ).semantic;
+
+    expect(colorScheme.light.primaryText).toBe('{blue.700}');
+    expect(colorScheme.dark.primaryText).toBe('{blue.400}');
+    expect(colorScheme.dark.ring).toBe('{blue.500}');
+  });
+
   it('uses the light shade only in light mode', () => {
     const { colorScheme } = definePreset(
       BasePreset,
@@ -20,7 +30,7 @@ describe('brandColors', () => {
     ).semantic;
 
     expect(colorScheme.light.secondary).toBe('{blue.100}');
-    expect(colorScheme.light.secondaryForeground).toBe('{blue.700}');
+    expect(colorScheme.light.secondaryForeground).toBe('{blue.800}');
     expect(colorScheme.dark.secondary).toBe('{blue.900}');
     expect(colorScheme.dark.secondaryForeground).toBe('{blue.100}');
     expect(colorScheme.light.secondaryText).toBe('{blue.700}');
@@ -29,19 +39,29 @@ describe('brandColors', () => {
 });
 
 describe('BasePreset', () => {
-  it('builds its colors from the Berry & Plum hues', () => {
-    const { scales, colorScheme } = roleColors(BERRY_PLUM);
-
-    expect(BasePreset.semantic.colorScheme).toEqual(colorScheme);
-    expect(BasePreset.semantic.primary).toEqual(scales.primary);
-  });
-
-  it('uses a deep secondary shade in dark mode and a light one in light', () => {
+  it('has a dark secondary color in dark mode', () => {
     const { colorScheme } = BasePreset.semantic;
 
-    expect(lightness(colorScheme.light.secondary)).toBeGreaterThan(0.9);
-    expect(lightness(colorScheme.dark.secondary)).toBeLessThan(0.35);
-    expect(lightness(colorScheme.dark.secondaryText)).toBeGreaterThan(0.6);
+    expect(colorScheme.light.secondary).toBe('{pink.100}');
+    expect(colorScheme.dark.secondary).toBe('{pink.900}');
+    expect(colorScheme.dark.secondaryForeground).toBe('{pink.100}');
+  });
+
+  it('has a secondary text color that reads in both schemes', () => {
+    const { colorScheme } = BasePreset.semantic;
+
+    expect(colorScheme.light.secondaryText).toBe('{pink.700}');
+    expect(colorScheme.dark.secondaryText).toBe('{pink.300}');
+  });
+});
+
+describe('status colors', () => {
+  it('use dark text on the warning fill and one red in both schemes', () => {
+    const { colorScheme } = BasePreset.semantic;
+
+    expect(colorScheme.light.warningForeground).toBe('{orange.950}');
+    expect(colorScheme.light.destructive).toBe('{red.700}');
+    expect(colorScheme.dark.destructive).toBe('{red.600}');
   });
 });
 
@@ -61,7 +81,3 @@ describe('surfaceColors', () => {
     );
   });
 });
-
-function lightness(value: string): number {
-  return Number(/^oklch\(([\d.]+)%/.exec(value)?.[1]) / 100;
-}

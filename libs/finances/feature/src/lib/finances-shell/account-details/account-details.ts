@@ -65,15 +65,14 @@ import { AccountDetailsStore } from './account-details.store';
         <button vx-button (click)="addTransaction()">
           <vx-icon>add</vx-icon> {{ t('sec-transactions.add-transaction') }}
         </button>
-        <button variant="outline" vx-button (click)="addTransfer()">
+        <button vx-button (click)="addTransfer()">
           <vx-icon>swap_horiz</vx-icon>
           {{ t('sec-transactions.add-transfer') }}
         </button>
-        <button variant="outline" vx-button (click)="addReceipt()">
+        <button vx-button (click)="addReceipt()">
           <vx-icon>add</vx-icon> {{ t('sec-transactions.add-receipt') }}
         </button>
         <button
-          variant="outline"
           vx-button
           [attr.aria-label]="t('actions.refresh')"
           (click)="refresh()"

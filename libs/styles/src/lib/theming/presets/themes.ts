@@ -1,60 +1,47 @@
-import { RoleColorOptions, roleTheme } from '../color/roles';
 import { definePreset } from '../define-preset';
 import type { ThemeDefinition } from '../theme.config';
-import { BasePreset, BERRY_PLUM } from './base';
+import { BasePreset } from './base';
+import { brandColors, surfaceColors } from './colors';
 
 /**
- * The hues of the built-in themes. Each pairs two colors of one family and
- * keeps clear of the status hues (green 152, amber 72, red 25); info moves
- * per theme so it never looks like primary.
+ * Each theme uses one brand palette (primary, and its light shades as
+ * secondary) and one gray palette for the surfaces.
  */
-export const THEME_HUES = {
-  azureIndigo: {
-    primary: { hue: 248, chroma: 0.17 },
-    secondary: { hue: 272, chroma: 0.14 },
-    neutralHue: 250,
-    info: { hue: 205, chroma: 0.14 },
-  },
-  tealOcean: {
-    primary: { hue: 200, chroma: 0.13 },
-    secondary: { hue: 228, chroma: 0.12 },
-    neutralHue: 210,
-    info: { hue: 268, chroma: 0.14 },
-  },
-  violetOrchid: {
-    primary: { hue: 295, chroma: 0.2 },
-    secondary: { hue: 322, chroma: 0.15 },
-    neutralHue: 300,
-    info: { hue: 232, chroma: 0.14 },
-  },
-  berryPlum: BERRY_PLUM,
-} satisfies Record<string, RoleColorOptions>;
-
-export const RoseRed = BasePreset;
+export const RoseRed = definePreset(BasePreset, surfaceColors('taupe'));
 export const AzureBlue = definePreset(
   BasePreset,
-  roleTheme(THEME_HUES.azureIndigo)
+  brandColors('blue', 'blue', 100),
+  surfaceColors('slate'),
+  // the default info blue would look exactly like primary
+  {
+    semantic: {
+      info: '{cyan}',
+      colorScheme: {
+        light: { info: '{cyan.700}' },
+        dark: { info: '{cyan.700}' },
+      },
+    },
+  }
 );
 export const CyanOrange = definePreset(
   BasePreset,
-  roleTheme(THEME_HUES.tealOcean)
+  brandColors('teal', 'teal', 100),
+  surfaceColors('stone')
 );
 export const MagentaViolet = definePreset(
   BasePreset,
-  roleTheme(THEME_HUES.violetOrchid)
+  brandColors('violet', 'violet', 100),
+  surfaceColors('mauve')
 );
 
-/**
- * The theme names (ids) are kept from the earlier palettes, since apps
- * store them; only the display names follow the new colors.
- */
+/** The names (ids) are kept, since apps store them. */
 export const BUILT_IN_THEMES: ThemeDefinition[] = [
-  { name: 'azure-blue', displayName: 'Azure & Indigo', preset: AzureBlue },
-  { name: 'cyan-orange', displayName: 'Teal & Ocean', preset: CyanOrange },
+  { name: 'azure-blue', displayName: 'Blue & Slate', preset: AzureBlue },
+  { name: 'cyan-orange', displayName: 'Teal & Stone', preset: CyanOrange },
   {
     name: 'magenta-violet',
-    displayName: 'Violet & Orchid',
+    displayName: 'Violet & Mauve',
     preset: MagentaViolet,
   },
-  { name: 'rose-red', displayName: 'Berry & Plum', preset: RoseRed },
+  { name: 'rose-red', displayName: 'Pink & Taupe', preset: RoseRed },
 ];

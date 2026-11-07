@@ -1,12 +1,7 @@
 import { definePreset } from './define-preset';
 import { BasePreset } from './presets/base';
 import { renderPreset } from './render-preset';
-import { ColorScale, ThemePreset } from './tokens';
-
-const { light: lightScheme, dark: darkScheme } =
-  BasePreset.semantic.colorScheme;
-const scale = (name: 'primary' | 'success') =>
-  BasePreset.semantic[name] as ColorScale;
+import { ThemePreset } from './tokens';
 
 declare module './tokens' {
   interface ComponentTokenMap {
@@ -34,15 +29,12 @@ describe('renderPreset', () => {
 
     expect(root).toContain('--color-pink-700: oklch(52.5% 0.223 3.958);');
     expect(root).toContain('--color-white: #fff;');
-    expect(root).toContain(`--primary-200: ${scale('primary')[200]};`);
-    expect(root).toContain(`--success-50: ${scale('success')[50]};`);
-    expect(root).toContain(`--primary: ${lightScheme.primary};`);
-    expect(root).toContain(
-      `--muted-foreground: ${lightScheme.mutedForeground};`
-    );
+    expect(root).toContain('--primary-200: var(--color-pink-200);');
+    expect(root).toContain('--success-50: var(--color-emerald-50);');
+    expect(root).toContain('--primary: var(--color-pink-700);');
+    expect(root).toContain('--muted-foreground: oklch(0.556 0 0);');
     expect(root).toContain('--accent: var(--muted);');
-    expect(root).toContain(`--secondary-text: ${lightScheme.secondaryText};`);
-    expect(root).toContain('--card-foreground: var(--foreground);');
+    expect(root).toContain('--secondary-text: var(--color-pink-700);');
     expect(root).toContain('color-scheme: light;');
   });
 
@@ -63,7 +55,7 @@ describe('renderPreset', () => {
     );
 
     expect(dark).toContain('color-scheme: dark;');
-    expect(dark).toContain(`--destructive: ${darkScheme.destructive};`);
+    expect(dark).toContain('--destructive: var(--color-red-600);');
     expect(dark).not.toContain('--color-pink-700:');
   });
 
@@ -147,7 +139,7 @@ describe('renderPreset', () => {
 
     expect(rendered).not.toContain(':root');
     expect(ruleOf(rendered, '.my-theme')).toContain(
-      `--primary: ${lightScheme.primary};`
+      '--primary: var(--color-pink-700);'
     );
     expect(ruleOf(rendered, '.my-theme.dark')).toContain('color-scheme: dark;');
     expect(ruleOf(rendered, '.my-theme :where(.vx-test-button)')).toContain(
@@ -166,7 +158,7 @@ describe('renderPreset', () => {
       '--card-padding: 1.5rem;'
     );
     expect(ruleOf(css, '.dark :where(.vx-input)')).toContain(
-      '--input-background: var(--card);'
+      '--input-background: color-mix(in oklab, var(--input) 30%, transparent);'
     );
   });
 
@@ -178,7 +170,7 @@ describe('renderPreset', () => {
       '--date-picker-calendar-range-background: color-mix(in oklab, var(--primary) 15%, transparent);'
     );
     expect(ruleOf(css, ':where(.vx-table)')).toContain(
-      '--table-row-selected-background: var(--selected);'
+      '--table-row-selected-background: var(--primary-50);'
     );
     expect(ruleOf(css, ':where(.vx-sidebar)')).toContain(
       '--sidebar-width: 16rem;'

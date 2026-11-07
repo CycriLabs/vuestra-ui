@@ -41,8 +41,8 @@
     }
 
     &.selected {
-      background-color: var(--primary-soft);
-      color: var(--primary-soft-foreground);
+      background-color: light-dark(var(--primary-200), var(--primary-900));
+      color: light-dark(var(--primary), var(--primary-200));
       font-weight: 600;
     }
   }

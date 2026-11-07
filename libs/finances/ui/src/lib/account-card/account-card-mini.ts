@@ -19,8 +19,8 @@ import { AccountAvatar } from '../account-type';
   template: `
     <a
       *transloco="let t; prefix: 'finances'"
-      class="hover:bg-card text-foreground flex items-center gap-2 rounded-md px-2 py-1.5"
-      routerLinkActive="bg-card ring-border shadow-xs ring-1"
+      class="hover:bg-muted text-foreground flex items-center gap-2 rounded-md px-2 py-1.5"
+      routerLinkActive="bg-muted"
       [class.opacity-60]="inactive()"
       [routerLink]="['/finances/accounts', account().id]"
     >
