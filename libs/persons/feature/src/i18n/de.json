@@ -553,6 +553,38 @@
       "changed": "Die Buchung wurde geändert."
     }
   },
+  "calendarFeed": {
+    "title": "Kalenderabonnement",
+    "intro": "Abonniere deine anstehenden Arbeitsplatzbuchungen aller Organisationen in Outlook, Google Kalender oder Apple Kalender. Jeder mit der URL kann sie sehen, halte sie also privat.",
+    "inactive": "Du hast noch kein Kalenderabonnement.",
+    "activeSince": "Dein Kalenderabonnement besteht seit {{date}}. Die URL wird nur beim Erstellen angezeigt; erzeuge sie neu, um eine neue URL zu erhalten.",
+    "url": "Abonnement-URL",
+    "copy": "URL kopieren",
+    "copied": "Die URL wurde kopiert.",
+    "urlOnce": "Kopiere die URL jetzt: Sie wird nicht erneut angezeigt.",
+    "howTo": {
+      "outlook": "Outlook: Kalender hinzufügen → Aus dem Internet abonnieren, URL einfügen.",
+      "google": "Google Kalender: Weitere Kalender → Per URL, URL einfügen.",
+      "apple": "Apple Kalender: Ablage → Neues Kalenderabonnement, URL einfügen."
+    },
+    "create": "Abonnement erstellen",
+    "regenerate": "Neu erzeugen",
+    "revoke": "Widerrufen",
+    "close": "Schließen",
+    "revoked": "Das Kalenderabonnement wurde widerrufen.",
+    "regenerateConfirmation": {
+      "title": "Abonnement neu erzeugen",
+      "message": "Kalender, die die aktuelle URL abonniert haben, erhalten deine Buchungen nicht mehr. URL neu erzeugen?"
+    },
+    "revokeConfirmation": {
+      "title": "Abonnement widerrufen",
+      "message": "Kalender, die die URL abonniert haben, erhalten deine Buchungen nicht mehr. Abonnement widerrufen?"
+    },
+    "errors": {
+      "regenerate": "Das Kalenderabonnement konnte nicht erstellt werden",
+      "revoke": "Das Kalenderabonnement konnte nicht widerrufen werden"
+    }
+  },
   "myDeskBookings": {
     "title": "Meine Buchungen",
     "tabs": "Buchungen",
@@ -596,7 +628,8 @@
       "clear": "Filter zurücksetzen"
     },
     "cancelUntil": "Stornieren war bis {{date}} möglich",
-    "moreLabel": "Aktionen für Arbeitsplatz {{desk}} am {{date}}"
+    "moreLabel": "Aktionen für Arbeitsplatz {{desk}} am {{date}}",
+    "calendarFeed": "Kalenderabonnement"
   },
   "organizationDeskBookings": {
     "title": "Buchungen der Organisation",

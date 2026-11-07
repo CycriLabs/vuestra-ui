@@ -553,6 +553,38 @@
       "changed": "The booking was changed."
     }
   },
+  "calendarFeed": {
+    "title": "Calendar subscription",
+    "intro": "Subscribe to your upcoming desk bookings of all organizations in Outlook, Google Calendar or Apple Calendar. Anyone with the URL can see them, so keep it private.",
+    "inactive": "You have no calendar subscription yet.",
+    "activeSince": "Your calendar subscription exists since {{date}}. Its URL is only shown when it is created; regenerate it to get a new URL.",
+    "url": "Subscription URL",
+    "copy": "Copy URL",
+    "copied": "The URL was copied.",
+    "urlOnce": "Copy the URL now: it is not shown again.",
+    "howTo": {
+      "outlook": "Outlook: Add calendar → Subscribe from web, paste the URL.",
+      "google": "Google Calendar: Other calendars → From URL, paste the URL.",
+      "apple": "Apple Calendar: File → New Calendar Subscription, paste the URL."
+    },
+    "create": "Create subscription",
+    "regenerate": "Regenerate",
+    "revoke": "Revoke",
+    "close": "Close",
+    "revoked": "The calendar subscription was revoked.",
+    "regenerateConfirmation": {
+      "title": "Regenerate subscription",
+      "message": "Calendars subscribed to the current URL stop receiving your bookings. Regenerate the URL?"
+    },
+    "revokeConfirmation": {
+      "title": "Revoke subscription",
+      "message": "Calendars subscribed to the URL stop receiving your bookings. Revoke the subscription?"
+    },
+    "errors": {
+      "regenerate": "The calendar subscription could not be created",
+      "revoke": "The calendar subscription could not be revoked"
+    }
+  },
   "myDeskBookings": {
     "title": "My bookings",
     "tabs": "Bookings",
@@ -596,7 +628,8 @@
       "clear": "Clear filters"
     },
     "cancelUntil": "Cancellation was possible until {{date}}",
-    "moreLabel": "Actions for desk {{desk}} on {{date}}"
+    "moreLabel": "Actions for desk {{desk}} on {{date}}",
+    "calendarFeed": "Calendar subscription"
   },
   "organizationDeskBookings": {
     "title": "Bookings of the organization",
