@@ -182,7 +182,8 @@ export class ChartService {
         series,
         this.seriesStyles()[index],
         this.xScale(),
-        this.yScale()
+        this.yScale(),
+        this.plot().bottom
       )
     )
   );

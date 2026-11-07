@@ -41,6 +41,11 @@ export interface ChartData {
    */
   fill?: 'solid' | 'hatched';
   /**
+   * Opacity of an area below the line in the color of the series, e.g. `0.08`;
+   * no area if not set. Only used by line charts.
+   */
+  area?: number;
+  /**
    * Data points that should be rendered on the chart.
    */
   data: DataPoint[];
@@ -128,6 +133,10 @@ export interface ScaledSeries {
   points: ScaledDataPoint[];
   /** SVG path connecting all points, interrupted at `null` values. */
   path: string;
+  /** SVG path of the area below the line, if the series has one. */
+  areaPath?: string;
+  /** Opacity of the area. */
+  areaOpacity?: number;
 }
 
 /**
