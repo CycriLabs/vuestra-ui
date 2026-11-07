@@ -4,18 +4,37 @@ import { PresetOverride } from '../tokens';
 
 /**
  * Colors a preset with a primary palette (its 700 shade as primary color)
- * and a secondary palette.
+ * and a secondary palette, mapping the role tokens to fixed shades. For
+ * colors tuned to the readability targets, use `roleTheme()` instead.
  */
 export function brandColors(
   primary: PaletteName,
   secondary: PaletteName,
   secondaryShade: 100 | 200 = 200
 ): PresetOverride {
-  const scheme = { primary: `{${primary}.700}` };
+  const shade = (value: number) => `{${primary}.${value}}`;
   return mergeOverrides(secondaryColors(secondary, secondaryShade), {
     semantic: {
       primary: `{${primary}}`,
-      colorScheme: { light: scheme, dark: scheme },
+      colorScheme: {
+        light: {
+          primary: shade(700),
+          primaryText: shade(700),
+          primarySoft: shade(50),
+          primarySoftForeground: shade(900),
+          primarySoftBorder: shade(200),
+          selected: shade(50),
+        },
+        dark: {
+          primary: shade(700),
+          // the 700 fill reads too dark as text on the dark page
+          primaryText: shade(300),
+          primarySoft: shade(900),
+          primarySoftForeground: shade(100),
+          primarySoftBorder: shade(800),
+          selected: shade(950),
+        },
+      },
     },
   });
 }
@@ -40,11 +59,13 @@ export function secondaryColors(
           secondary: shade(lightShade),
           secondaryForeground: shade(700),
           secondaryText: shade(700),
+          secondarySoftBorder: shade(300),
         },
         dark: {
           secondary: shade(900),
           secondaryForeground: shade(100),
           secondaryText: shade(300),
+          secondarySoftBorder: shade(800),
         },
       },
     },

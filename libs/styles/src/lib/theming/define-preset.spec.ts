@@ -8,7 +8,9 @@ describe('definePreset', () => {
     });
 
     expect(preset.semantic.colorScheme.dark.primary).toBe('{sky.700}');
-    expect(preset.semantic.colorScheme.light.primary).toBe('{pink.700}');
+    expect(preset.semantic.colorScheme.light.primary).toBe(
+      BasePreset.semantic.colorScheme.light.primary
+    );
     expect(preset.semantic.colorScheme.dark.background).toBe(
       BasePreset.semantic.colorScheme.dark.background
     );
@@ -27,11 +29,23 @@ describe('definePreset', () => {
   });
 
   it('replaces a scale given as palette reference with an explicit scale', () => {
-    const preset = definePreset(BasePreset, {
+    const base = definePreset(BasePreset, { semantic: { primary: '{pink}' } });
+    const preset = definePreset(base, {
       semantic: { primary: { 500: 'red' } },
     });
 
     expect(preset.semantic.primary).toEqual({ 500: 'red' });
+  });
+
+  it('merges single shades into an explicit scale', () => {
+    const preset = definePreset(BasePreset, {
+      semantic: { primary: { 500: 'red' } },
+    });
+
+    expect(preset.semantic.primary).toEqual({
+      ...(BasePreset.semantic.primary as object),
+      500: 'red',
+    });
   });
 
   it('does not change the base preset', () => {

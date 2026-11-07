@@ -6,7 +6,23 @@ export {
 } from './lib/theming/appearance.service';
 export { definePreset, mergeOverrides } from './lib/theming/define-preset';
 export { PALETTES, type PaletteName } from './lib/theming/palettes';
-export { BasePreset } from './lib/theming/presets/base';
+export { apcaContrast, wcagContrast } from './lib/theming/color/contrast';
+export {
+  formatOklch,
+  maxChroma,
+  oklch,
+  type Oklch,
+} from './lib/theming/color/oklch';
+export {
+  ROLE_TARGETS,
+  roleColors,
+  roleTheme,
+  STATUS_HUES,
+  type HueSpec,
+  type RoleColorOptions,
+  type RoleColors,
+} from './lib/theming/color/roles';
+export { BasePreset, BERRY_PLUM } from './lib/theming/presets/base';
 export {
   brandColors,
   secondaryColors,
@@ -23,6 +39,7 @@ export {
   CyanOrange,
   MagentaViolet,
   RoseRed,
+  THEME_HUES,
 } from './lib/theming/presets/themes';
 export { provideTheme } from './lib/theming/provide-theme';
 export { renderPreset, type RenderOptions } from './lib/theming/render-preset';

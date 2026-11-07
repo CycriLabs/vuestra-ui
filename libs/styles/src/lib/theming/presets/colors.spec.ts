@@ -1,5 +1,6 @@
 import { definePreset } from '../define-preset';
-import { BasePreset } from './base';
+import { roleColors } from '../color/roles';
+import { BasePreset, BERRY_PLUM } from './base';
 import { brandColors, surfaceColors } from './colors';
 
 describe('brandColors', () => {
@@ -28,19 +29,19 @@ describe('brandColors', () => {
 });
 
 describe('BasePreset', () => {
-  it('has a dark secondary color in dark mode', () => {
-    const { colorScheme } = BasePreset.semantic;
+  it('builds its colors from the Berry & Plum hues', () => {
+    const { scales, colorScheme } = roleColors(BERRY_PLUM);
 
-    expect(colorScheme.light.secondary).toBe('{pink.200}');
-    expect(colorScheme.dark.secondary).toBe('{pink.900}');
-    expect(colorScheme.dark.secondaryForeground).toBe('{pink.100}');
+    expect(BasePreset.semantic.colorScheme).toEqual(colorScheme);
+    expect(BasePreset.semantic.primary).toEqual(scales.primary);
   });
 
-  it('has a secondary text color that reads in both schemes', () => {
+  it('uses a deep secondary shade in dark mode and a light one in light', () => {
     const { colorScheme } = BasePreset.semantic;
 
-    expect(colorScheme.light.secondaryText).toBe('{pink.700}');
-    expect(colorScheme.dark.secondaryText).toBe('{pink.300}');
+    expect(lightness(colorScheme.light.secondary)).toBeGreaterThan(0.9);
+    expect(lightness(colorScheme.dark.secondary)).toBeLessThan(0.35);
+    expect(lightness(colorScheme.dark.secondaryText)).toBeGreaterThan(0.6);
   });
 });
 
@@ -60,3 +61,7 @@ describe('surfaceColors', () => {
     );
   });
 });
+
+function lightness(value: string): number {
+  return Number(/^oklch\(([\d.]+)%/.exec(value)?.[1]) / 100;
+}

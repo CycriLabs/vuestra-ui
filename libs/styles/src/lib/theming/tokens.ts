@@ -67,6 +67,13 @@ export interface ColorSchemeTokens {
   foreground: TokenValue;
   primary: TokenValue;
   primaryForeground: TokenValue;
+  /** Text in the primary color on the page: links, `text-primary`. */
+  primaryText: TokenValue;
+  /** A light tint of primary (dark: a deep one) for highlights and tags. */
+  primarySoft: TokenValue;
+  /** Text on `primarySoft`. */
+  primarySoftForeground: TokenValue;
+  primarySoftBorder: TokenValue;
   secondary: TokenValue;
   secondaryForeground: TokenValue;
   /**
@@ -74,6 +81,7 @@ export interface ColorSchemeTokens {
    * itself is a background shade, too light or too dark for text.
    */
   secondaryText: TokenValue;
+  secondarySoftBorder: TokenValue;
   muted: TokenValue;
   mutedForeground: TokenValue;
   accent: TokenValue;
@@ -85,14 +93,32 @@ export interface ColorSchemeTokens {
   border: TokenValue;
   input: TokenValue;
   ring: TokenValue;
+  /** Background of selected rows, days and list items. */
+  selected: TokenValue;
   success: TokenValue;
   successForeground: TokenValue;
+  successText: TokenValue;
+  successSoft: TokenValue;
+  successSoftForeground: TokenValue;
+  successSoftBorder: TokenValue;
   warning: TokenValue;
   warningForeground: TokenValue;
+  warningText: TokenValue;
+  warningSoft: TokenValue;
+  warningSoftForeground: TokenValue;
+  warningSoftBorder: TokenValue;
   destructive: TokenValue;
   destructiveForeground: TokenValue;
+  destructiveText: TokenValue;
+  destructiveSoft: TokenValue;
+  destructiveSoftForeground: TokenValue;
+  destructiveSoftBorder: TokenValue;
   info: TokenValue;
   infoForeground: TokenValue;
+  infoText: TokenValue;
+  infoSoft: TokenValue;
+  infoSoftForeground: TokenValue;
+  infoSoftBorder: TokenValue;
 }
 
 export interface ColorScheme<T> {
