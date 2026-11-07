@@ -30,9 +30,8 @@ import { DemoComponents } from '../../../../components/demo-components';
         The <code>vx-feature-shell-container</code> component is the layout of a
         feature, e.g. projects: a <code>vx-heading</code> with the title, an
         optional badge and description and actions, an optional menu bar and
-        sidebar, and the routed page below. The breadcrumb is part of the app's
-        top bar. The shell and its pages fill these slots with structural
-        directives such as <code>*vxShellActions</code>.
+        sidebar, and the routed page below. The shell and its pages fill these
+        slots with structural directives such as <code>*vxShellActions</code>.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage" [width]="960">

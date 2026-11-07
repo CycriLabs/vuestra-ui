@@ -11,7 +11,6 @@ import { FeatureShellSlots } from './feature-shell-slots';
  * actions, an optional menubar and sidebar, and the routed content. Pages
  * and the shell itself fill these slots through the slot directives, e.g.
  * `*vxShellActions`; without a registered title, the route title is shown.
- * The breadcrumb is part of the app's top bar.
  */
 @Component({
   selector: 'vx-feature-shell-container',
