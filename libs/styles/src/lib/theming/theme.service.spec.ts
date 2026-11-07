@@ -47,6 +47,14 @@ describe('ThemeService', () => {
     expect(themeCss()).toContain('--primary: var(--color-sky-700);');
   });
 
+  it('merges overrides into a theme and keeps its name', () => {
+    service.use('azure-blue', { semantic: { radius: '0' } });
+
+    expect(service.theme()).toBe('azure-blue');
+    expect(service.preset().semantic.primary).toBe(AzureBlue.semantic.primary);
+    expect(themeCss()).toContain('--radius: 0;');
+  });
+
   it('merges partial updates into the active preset', () => {
     service.use('azure-blue');
     service.update({ semantic: { radius: '0' } });

@@ -9,7 +9,7 @@ import {
 } from './appearance.service';
 import { BUILT_IN_THEMES } from './presets/themes';
 import { provideTheme } from './provide-theme';
-import { ThemeService } from './theme.service';
+import { THEME_STYLE_ID, ThemeService } from './theme.service';
 
 const originalLocalStorage = window.localStorage;
 
@@ -125,6 +125,50 @@ describe('AppearanceService', () => {
     service.setTheme('unknown');
 
     expect(service.theme()).toBe(theme);
+  });
+
+  describe('radius and density', () => {
+    const rootStyle = () =>
+      document.getElementById(THEME_STYLE_ID)?.textContent ?? '';
+
+    it('should report the presets matching the theme while none is chosen', () => {
+      expect(service.radius()).toBe('md');
+      expect(service.density()).toBe('default');
+    });
+
+    it('should apply, persist and keep them across theme changes', () => {
+      TestBed.tick();
+      service.setRadius('full');
+      service.setDensity('compact');
+      service.setTheme('azure-blue');
+      TestBed.tick();
+
+      expect(service.radius()).toBe('full');
+      expect(service.density()).toBe('compact');
+      expect(TestBed.inject(ThemeService).theme()).toBe('azure-blue');
+      expect(rootStyle()).toContain('--radius: 9999px;');
+      expect(rootStyle()).toContain('--spacing: 0.2rem;');
+      expect(
+        JSON.parse(mockLocalStorage.getItem(APPEARANCE_STORAGE_KEY))
+      ).toMatchObject({
+        theme: 'azure-blue',
+        radius: 'full',
+        density: 'compact',
+      });
+    });
+
+    it('should apply them again on restore', () => {
+      TestBed.tick();
+      service.setTheme('rose-red');
+      service.setRadius('none');
+      TestBed.tick();
+      TestBed.inject(ThemeService).use('cyan-orange');
+
+      service.restore();
+
+      expect(TestBed.inject(ThemeService).theme()).toBe('rose-red');
+      expect(rootStyle()).toContain('--radius: 0;');
+    });
   });
 
   describe('view transitions', () => {
