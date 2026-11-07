@@ -1,5 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
-import { form, FormField, FormRoot, required } from '@angular/forms/signals';
+import {
+  form,
+  FormField,
+  FormRoot,
+  max,
+  min,
+  required,
+  validate,
+} from '@angular/forms/signals';
 import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
@@ -12,17 +20,36 @@ import {
 } from '@vuestra/components/form-field';
 import { Icon } from '@vuestra/components/icon';
 import { Input } from '@vuestra/components/input';
-import { TranslocoDirective } from '@vuestra/core/i18n';
-import { CreateFloorPlanDto, FloorPlanDto } from '@vuestra/persons/api';
+import { SelectButtonImports } from '@vuestra/components/select-button';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import {
+  CreateFloorPlanDto,
+  DAYS_OF_WEEK,
+  DayOfWeek,
+  FloorPlanDto,
+} from '@vuestra/persons/api';
 
 export interface FloorPlanDialogData {
-  /** The floor plan to rename; creates a new one if not given. */
+  /** The floor plan to edit; creates a new one if not given. */
   floorPlan?: FloorPlanDto;
 }
 
+interface FloorPlanModel {
+  name: string;
+  building: string;
+  bookableWeekdays: DayOfWeek[];
+  /** Empty for no cap. */
+  capacityPercent: number | null;
+}
+
+/** Capacity of floor plans without cap. */
+const NO_CAP = 100;
+
 /**
- * Creates a floor plan or renames one (name and building). Closes with the
- * values to save, or `null` on cancel; saving is up to the caller.
+ * Creates a floor plan or edits one: name, building and its booking rules,
+ * i.e. the bookable weekdays and an optional cap on the share of desks booked
+ * at the same time. Closes with the values to save, or `null` on cancel;
+ * saving is up to the caller.
  */
 @Component({
   selector: 'floor-plan-dialog',
@@ -34,6 +61,7 @@ export interface FloorPlanDialogData {
     FormFieldImports,
     Icon,
     Input,
+    SelectButtonImports,
     TranslocoDirective,
   ],
   template: `
@@ -69,6 +97,43 @@ export interface FloorPlanDialogData {
               [formField]="form.building"
             />
           </vx-form-field>
+
+          <vx-form-field>
+            <span id="floor-plan-weekdays-label" vxLabel>
+              {{ t('bookableWeekdays') }}
+            </span>
+            <vx-select-button
+              aria-labelledby="floor-plan-weekdays-label"
+              class="flex-wrap"
+              id="floor-plan-weekdays"
+              multiple
+              [formField]="form.bookableWeekdays"
+            >
+              @for (day of days; track day) {
+                <vx-select-button-option
+                  [attr.aria-label]="t('weekdays.' + day)"
+                  [value]="day"
+                >
+                  {{ t('weekdaysShort.' + day) }}
+                </vx-select-button-option>
+              }
+            </vx-select-button>
+          </vx-form-field>
+
+          <vx-form-field>
+            <label for="floor-plan-capacity" vxLabel>
+              {{ t('capacityPercent') }}
+            </label>
+            <input
+              id="floor-plan-capacity"
+              step="1"
+              type="number"
+              vxInput
+              [formField]="form.capacityPercent"
+              [placeholder]="t('noCap')"
+            />
+            <vx-hint>{{ t('capacityPercentHint') }}</vx-hint>
+          </vx-form-field>
         </div>
       </div>
 
@@ -90,6 +155,7 @@ export interface FloorPlanDialogData {
   `,
 })
 export class FloorPlanDialog {
+  private readonly transloco = inject(TranslocoService);
   protected readonly dialogRef =
     inject<DialogRef<CreateFloorPlanDto | null>>(DialogRef);
   private readonly data = inject<FloorPlanDialogData | null>(DIALOG_DATA, {
@@ -97,25 +163,40 @@ export class FloorPlanDialog {
   });
 
   protected readonly isEdit = !!this.data?.floorPlan;
+  protected readonly days = DAYS_OF_WEEK;
 
-  protected readonly model = signal<CreateFloorPlanDto>({
-    name: this.data?.floorPlan?.name ?? '',
-    building: this.data?.floorPlan?.building ?? '',
-  });
+  protected readonly model = signal<FloorPlanModel>(
+    toModel(this.data?.floorPlan)
+  );
 
   protected readonly form = form(
     this.model,
     schemaPath => {
       required(schemaPath.name);
       required(schemaPath.building);
+      validate(schemaPath.bookableWeekdays, ({ value }) =>
+        value().length
+          ? undefined
+          : {
+              kind: 'no-weekday',
+              message: this.transloco.translate(
+                'persons.floorPlanDialog.noWeekday'
+              ),
+            }
+      );
+      min(schemaPath.capacityPercent, 1);
+      max(schemaPath.capacityPercent, NO_CAP);
     },
     {
       submission: {
         action: async f => {
-          const { name, building } = f().value();
+          const { name, building, bookableWeekdays, capacityPercent } =
+            f().value();
           this.dialogRef.close({
             name: name.trim(),
             building: building.trim(),
+            bookableWeekdays,
+            capacityPercent: capacityPercent || NO_CAP,
           });
           return undefined;
         },
@@ -123,4 +204,16 @@ export class FloorPlanDialog {
       },
     }
   );
+}
+
+function toModel(floorPlan?: FloorPlanDto): FloorPlanModel {
+  const capacity = floorPlan?.capacityPercent ?? NO_CAP;
+  return {
+    name: floorPlan?.name ?? '',
+    building: floorPlan?.building ?? '',
+    bookableWeekdays: floorPlan?.bookableWeekdays?.length
+      ? [...floorPlan.bookableWeekdays]
+      : [...DAYS_OF_WEEK],
+    capacityPercent: capacity < NO_CAP ? capacity : null,
+  };
 }

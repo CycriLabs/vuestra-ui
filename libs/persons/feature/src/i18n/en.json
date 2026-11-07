@@ -139,13 +139,62 @@
   },
   "floorPlanDialog": {
     "createTitle": "Create Floor Plan",
-    "editTitle": "Rename Floor Plan",
+    "editTitle": "Edit Floor Plan",
     "name": "Name",
     "nameHint": "E.g. the office or the floor, like \"HQ 2nd floor\"",
     "building": "Building",
     "create": "Create",
     "save": "Save",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "bookableWeekdays": "Bookable weekdays",
+    "capacityPercent": "Capacity (%)",
+    "capacityPercentHint": "Share of the active desks that can be booked at the same time, e.g. 50. Leave empty for no cap.",
+    "noCap": "No cap",
+    "noWeekday": "Select at least one weekday.",
+    "weekdays": {
+      "MONDAY": "Monday",
+      "TUESDAY": "Tuesday",
+      "WEDNESDAY": "Wednesday",
+      "THURSDAY": "Thursday",
+      "FRIDAY": "Friday",
+      "SATURDAY": "Saturday",
+      "SUNDAY": "Sunday"
+    },
+    "weekdaysShort": {
+      "MONDAY": "Mon",
+      "TUESDAY": "Tue",
+      "WEDNESDAY": "Wed",
+      "THURSDAY": "Thu",
+      "FRIDAY": "Fri",
+      "SATURDAY": "Sat",
+      "SUNDAY": "Sun"
+    }
+  },
+  "floorPlanClosuresDialog": {
+    "title": "Closures of {{floorPlan}}",
+    "list": "Upcoming closures",
+    "empty": "No upcoming closures.",
+    "remove": "Remove closure {{period}}",
+    "add": "Add closure",
+    "from": "From",
+    "until": "Until",
+    "reason": "Reason",
+    "reasonHint": "Optional; shown on the booking page, e.g. \"Office move\".",
+    "addButton": "Add",
+    "close": "Close",
+    "untilBeforeFrom": "The end must not be before the start.",
+    "removeConfirmation": {
+      "title": "Remove closure?",
+      "message": "The closure {{period}} will be removed, and its desks can be booked again."
+    },
+    "notifications": {
+      "added": "The closure was added.",
+      "removed": "The closure was removed."
+    },
+    "errors": {
+      "add": "The closure could not be added",
+      "remove": "The closure could not be removed"
+    }
   },
   "floorPlans": {
     "title": "Floor plans",
@@ -157,7 +206,7 @@
     "actionsColumn": "Actions",
     "actions": "Actions for {{floorPlan}}",
     "editLayout": "Edit layout",
-    "rename": "Rename",
+    "rename": "Edit",
     "delete": "Delete",
     "empty": "No floor plans yet.",
     "loading": "Loading floor plans…",
@@ -167,14 +216,18 @@
     },
     "notifications": {
       "created": "{{floorPlan}} was created.",
-      "renamed": "{{floorPlan}} was renamed.",
+      "renamed": "{{floorPlan}} was saved.",
       "deleted": "The floor plan was deleted."
     },
     "errors": {
       "create": "The floor plan could not be created",
-      "rename": "The floor plan could not be renamed",
+      "rename": "The floor plan could not be saved",
       "delete": "The floor plan could not be deleted"
-    }
+    },
+    "closures": "Closures",
+    "rules": "Booking rules",
+    "closedToday": "Closed today",
+    "capacity": "Max. {{percent}} %"
   },
   "deskBookingSettings": {
     "title": "Desk booking",

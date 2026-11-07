@@ -11,8 +11,9 @@ import { DemoComponents } from '../../../../components/demo-components';
       <demo-title>Select Button Component</demo-title>
       <demo-description>
         The <code>vx-select-button</code> component is a segmented control to
-        pick one of a few options, e.g. a view or a destination. For many
-        options, use <code>vx-select</code> instead.
+        pick one of a few options, e.g. a view or a destination, or with
+        <code>multiple</code> any number of them. For many options, use
+        <code>vx-select</code> instead.
       </demo-description>
 
       <demo-section id="basic-usage" title="Basic Usage">
@@ -57,6 +58,20 @@ import { DemoComponents } from '../../../../components/demo-components';
           [items]="views"
           [(value)]="view"
         />
+      </demo-section>
+
+      <demo-section id="multiple" title="Multiple">
+        <p>
+          With <code>multiple</code>, any number of options can be selected. The
+          value is an array in the order of the options.
+        </p>
+        <vx-select-button
+          aria-label="Weekdays"
+          multiple
+          [items]="weekdays"
+          [(value)]="selectedWeekdays"
+        />
+        <p>Selected: {{ selectedWeekdays()?.join(', ') }}</p>
       </demo-section>
 
       <demo-section id="projected" title="Projected Options">
@@ -119,11 +134,23 @@ import { DemoComponents } from '../../../../components/demo-components';
           options are skipped. Label the group with <code>aria-label</code> or
           <code>aria-labelledby</code>.
         </p>
+        <p>
+          With <code>multiple</code>, it is a <code>group</code> of
+          <code>checkbox</code>es: the arrow keys only move the focus, and Space
+          or Enter toggle the focused option.
+        </p>
       </demo-section>
 
       <api-docs>
         <ul>
-          <li><code>value</code>: model - The selected value</li>
+          <li>
+            <code>value</code>: model - The selected value, or with
+            <code>multiple</code> the array of selected values
+          </li>
+          <li>
+            <code>multiple</code>: boolean - Lets any number of options be
+            selected
+          </li>
           <li>
             <code>items</code>: unknown[] - The options; strings or objects
           </li>
@@ -161,6 +188,22 @@ import { DemoComponents } from '../../../../components/demo-components';
 export class SelectButtonDocs {
   protected readonly seasons = ['Winter', 'Spring', 'Summer', 'Autumn'];
   protected readonly season = signal('Spring');
+  protected readonly weekdays = [
+    'Mon',
+    'Tue',
+    'Wed',
+    'Thu',
+    'Fri',
+    'Sat',
+    'Sun',
+  ];
+  protected readonly selectedWeekdays = signal<string[] | null>([
+    'Mon',
+    'Tue',
+    'Wed',
+    'Thu',
+    'Fri',
+  ]);
 
   protected readonly views = [
     { id: 'list', label: 'List', icon: 'view_list' },

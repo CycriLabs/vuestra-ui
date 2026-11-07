@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { DAYS_OF_WEEK } from '@vuestra/persons/api';
 import en from '../../../i18n/en.json';
 import { testFloorPlans } from '../../testing/test-floor-plans';
 import { FloorPlanDialog, FloorPlanDialogData } from './floor-plan-dialog';
@@ -13,6 +14,10 @@ describe('FloorPlanDialog', () => {
   const input = (id: string) =>
     element.querySelector<HTMLInputElement>(`#floor-plan-${id}`)!;
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
+  const weekday = (label: string) =>
+    element.querySelector<HTMLElement>(
+      `#floor-plan-weekdays [aria-label="${label}"]`
+    )!;
 
   async function create(data: FloorPlanDialogData | null) {
     close = vi.fn();
@@ -59,7 +64,57 @@ describe('FloorPlanDialog', () => {
     expect(close).toHaveBeenCalledWith({
       name: 'HQ 2nd floor',
       building: 'Main building',
+      bookableWeekdays: [...DAYS_OF_WEEK],
+      capacityPercent: 100,
     });
+  });
+
+  it('limits the bookable weekdays and caps the capacity', async () => {
+    await create(null);
+
+    await enter('name', 'HQ');
+    await enter('building', 'Main building');
+    weekday('Saturday').click();
+    weekday('Sunday').click();
+    await enter('capacity', '50');
+    await submit();
+
+    expect(close).toHaveBeenCalledWith({
+      name: 'HQ',
+      building: 'Main building',
+      bookableWeekdays: [
+        'MONDAY',
+        'TUESDAY',
+        'WEDNESDAY',
+        'THURSDAY',
+        'FRIDAY',
+      ],
+      capacityPercent: 50,
+    });
+  });
+
+  it('requires a weekday and a capacity between 1 and 100', async () => {
+    await create(null);
+
+    await enter('name', 'HQ');
+    await enter('building', 'Main building');
+    for (const day of [
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday',
+    ]) {
+      weekday(day).click();
+    }
+    await enter('capacity', '120');
+    await submit();
+
+    expect(close).not.toHaveBeenCalled();
+    expect(text()).toContain('Select at least one weekday.');
+    expect(input('capacity').getAttribute('aria-invalid')).toBe('true');
   });
 
   it('requires name and building', async () => {
@@ -72,9 +127,18 @@ describe('FloorPlanDialog', () => {
     expect(input('building').getAttribute('aria-invalid')).toBe('true');
   });
 
-  it('prefills a floor plan to rename', async () => {
-    await create({ floorPlan: testFloorPlans('org-1')[0] });
-    expect(text()).toContain('Rename Floor Plan');
+  it('prefills a floor plan to edit', async () => {
+    await create({
+      floorPlan: {
+        ...testFloorPlans('org-1')[0],
+        bookableWeekdays: ['MONDAY', 'FRIDAY'],
+        capacityPercent: 40,
+      },
+    });
+    expect(text()).toContain('Edit Floor Plan');
+    expect(input('capacity').value).toBe('40');
+    expect(weekday('Monday').getAttribute('aria-checked')).toBe('true');
+    expect(weekday('Tuesday').getAttribute('aria-checked')).toBe('false');
     expect(input('name').value).toBe(testFloorPlans('org-1')[0].name);
 
     await enter('name', 'HQ second floor');
@@ -83,6 +147,8 @@ describe('FloorPlanDialog', () => {
     expect(close).toHaveBeenCalledWith({
       name: 'HQ second floor',
       building: testFloorPlans('org-1')[0].building,
+      bookableWeekdays: ['MONDAY', 'FRIDAY'],
+      capacityPercent: 40,
     });
   });
 

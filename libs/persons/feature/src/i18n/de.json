@@ -139,13 +139,62 @@
   },
   "floorPlanDialog": {
     "createTitle": "Grundriss anlegen",
-    "editTitle": "Grundriss umbenennen",
+    "editTitle": "Grundriss bearbeiten",
     "name": "Name",
     "nameHint": "Z. B. das Büro oder die Etage, wie „HQ 2. OG“",
     "building": "Gebäude",
     "create": "Anlegen",
     "save": "Speichern",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "bookableWeekdays": "Buchbare Wochentage",
+    "capacityPercent": "Kapazität (%)",
+    "capacityPercentHint": "Anteil der aktiven Arbeitsplätze, die gleichzeitig gebucht werden können, z. B. 50. Leer lassen für keine Begrenzung.",
+    "noCap": "Keine Begrenzung",
+    "noWeekday": "Wähle mindestens einen Wochentag.",
+    "weekdays": {
+      "MONDAY": "Montag",
+      "TUESDAY": "Dienstag",
+      "WEDNESDAY": "Mittwoch",
+      "THURSDAY": "Donnerstag",
+      "FRIDAY": "Freitag",
+      "SATURDAY": "Samstag",
+      "SUNDAY": "Sonntag"
+    },
+    "weekdaysShort": {
+      "MONDAY": "Mo",
+      "TUESDAY": "Di",
+      "WEDNESDAY": "Mi",
+      "THURSDAY": "Do",
+      "FRIDAY": "Fr",
+      "SATURDAY": "Sa",
+      "SUNDAY": "So"
+    }
+  },
+  "floorPlanClosuresDialog": {
+    "title": "Schließzeiten von {{floorPlan}}",
+    "list": "Anstehende Schließzeiten",
+    "empty": "Keine anstehenden Schließzeiten.",
+    "remove": "Schließzeit {{period}} entfernen",
+    "add": "Schließzeit hinzufügen",
+    "from": "Von",
+    "until": "Bis",
+    "reason": "Grund",
+    "reasonHint": "Optional; wird bei der Buchung angezeigt, z. B. „Umzug“.",
+    "addButton": "Hinzufügen",
+    "close": "Schließen",
+    "untilBeforeFrom": "Das Ende darf nicht vor dem Beginn liegen.",
+    "removeConfirmation": {
+      "title": "Schließzeit entfernen?",
+      "message": "Die Schließzeit {{period}} wird entfernt, und ihre Arbeitsplätze können wieder gebucht werden."
+    },
+    "notifications": {
+      "added": "Die Schließzeit wurde hinzugefügt.",
+      "removed": "Die Schließzeit wurde entfernt."
+    },
+    "errors": {
+      "add": "Die Schließzeit konnte nicht hinzugefügt werden",
+      "remove": "Die Schließzeit konnte nicht entfernt werden"
+    }
   },
   "floorPlans": {
     "title": "Grundrisse",
@@ -157,7 +206,7 @@
     "actionsColumn": "Aktionen",
     "actions": "Aktionen für {{floorPlan}}",
     "editLayout": "Grundriss bearbeiten",
-    "rename": "Umbenennen",
+    "rename": "Bearbeiten",
     "delete": "Löschen",
     "empty": "Noch keine Grundrisse.",
     "loading": "Grundrisse werden geladen…",
@@ -167,14 +216,18 @@
     },
     "notifications": {
       "created": "{{floorPlan}} wurde angelegt.",
-      "renamed": "{{floorPlan}} wurde umbenannt.",
+      "renamed": "{{floorPlan}} wurde gespeichert.",
       "deleted": "Der Grundriss wurde gelöscht."
     },
     "errors": {
       "create": "Der Grundriss konnte nicht angelegt werden",
-      "rename": "Der Grundriss konnte nicht umbenannt werden",
+      "rename": "Der Grundriss konnte nicht gespeichert werden",
       "delete": "Der Grundriss konnte nicht gelöscht werden"
-    }
+    },
+    "closures": "Schließzeiten",
+    "rules": "Buchungsregeln",
+    "closedToday": "Heute geschlossen",
+    "capacity": "Max. {{percent}} %"
   },
   "deskBookingSettings": {
     "title": "Arbeitsplatzbuchung",

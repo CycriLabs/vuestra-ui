@@ -12,8 +12,15 @@ import {
   templateColumn,
   textColumn,
 } from '@vuestra/components/table';
-import { TranslocoDirective } from '@vuestra/core/i18n';
-import { FloorPlanDto, OrganizationDto } from '@vuestra/persons/api';
+import { Tag } from '@vuestra/components/tag';
+import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import {
+  DAYS_OF_WEEK,
+  FloorPlanClosureDto,
+  FloorPlanDto,
+  OrganizationDto,
+} from '@vuestra/persons/api';
+import { today } from '../desk-booking/desk-booking-model';
 import { FloorPlansSectionStore } from './floor-plans-section-store';
 
 const I18N = 'persons.floorPlans';
@@ -45,6 +52,7 @@ export function deskBookingLink(): string[] {
     DataTable,
     Icon,
     MenuImports,
+    Tag,
   ],
   template: `
     <vx-card
@@ -97,6 +105,24 @@ export function deskBookingLink(): string[] {
             {{ floorNames(floorPlan) }}
           </ng-template>
 
+          <ng-template let-floorPlan vxCellDef="rules">
+            <div class="flex flex-wrap gap-1">
+              @if (closedToday(floorPlan); as closure) {
+                <vx-tag variant="warning" [attr.title]="closure.reason || null">
+                  {{ t('closedToday') }}
+                </vx-tag>
+              }
+              @if (floorPlan.capacityPercent < 100) {
+                <vx-tag variant="info">
+                  {{ t('capacity', { percent: floorPlan.capacityPercent }) }}
+                </vx-tag>
+              }
+              @if (weekdays(floorPlan); as days) {
+                <vx-tag>{{ days }}</vx-tag>
+              }
+            </div>
+          </ng-template>
+
           <ng-template let-floorPlan vxCellDef="actions">
             <button
               variant="none"
@@ -117,6 +143,14 @@ export function deskBookingLink(): string[] {
                   <vx-icon>edit</vx-icon>
                   <span>{{ t('rename') }}</span>
                 </button>
+                <button
+                  value="closures"
+                  vxMenuItem
+                  (click)="onClosures(floorPlan)"
+                >
+                  <vx-icon>event_busy</vx-icon>
+                  <span>{{ t('closures') }}</span>
+                </button>
                 <button value="delete" vxMenuItem (click)="onDelete(floorPlan)">
                   <vx-icon>delete</vx-icon>
                   <span>{{ t('delete') }}</span>
@@ -133,6 +167,7 @@ export function deskBookingLink(): string[] {
 export class FloorPlansSection {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly transloco = inject(TranslocoService);
   protected readonly store = inject(FloorPlansSectionStore);
 
   /** The organization whose floor plans are shown. */
@@ -150,6 +185,7 @@ export class FloorPlansSection {
     textColumn<FloorPlanDto, 'deskCount'>('deskCount', `${I18N}.desks`, {
       sortable: false,
     }),
+    templateColumn<FloorPlanDto>('rules', `${I18N}.rules`),
     ...(this.store.canManage()
       ? [
           templateColumn<FloorPlanDto>('actions', `${I18N}.actionsColumn`, {
@@ -173,6 +209,29 @@ export class FloorPlansSection {
         .filter(Boolean)
         .join(', ') || '–'
     );
+  }
+
+  /** The closure covering today, if any. */
+  protected closedToday(floorPlan: FloorPlanDto): FloorPlanClosureDto | null {
+    const day = today();
+    return (
+      floorPlan.closures?.find(
+        closure => closure.from <= day && day <= closure.until
+      ) ?? null
+    );
+  }
+
+  /** The short names of the bookable weekdays, unless every day is. */
+  protected weekdays(floorPlan: FloorPlanDto): string {
+    const days = floorPlan.bookableWeekdays ?? DAYS_OF_WEEK;
+    if (days.length === DAYS_OF_WEEK.length) {
+      return '';
+    }
+    return DAYS_OF_WEEK.filter(day => days.includes(day))
+      .map(day =>
+        this.transloco.translate(`persons.floorPlanDialog.weekdaysShort.${day}`)
+      )
+      .join(', ');
   }
 
   /** Admins and owners open the editor, everybody else the desk booking. */
@@ -213,6 +272,10 @@ export class FloorPlansSection {
       .subscribe(changes =>
         this.store.renameMutation.mutate({ floorPlan, changes })
       );
+  }
+
+  protected onClosures(floorPlan: FloorPlanDto) {
+    this.store.openClosuresDialog(floorPlan).subscribe();
   }
 
   protected onDelete(floorPlan: FloorPlanDto) {

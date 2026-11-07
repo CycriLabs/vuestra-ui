@@ -232,3 +232,95 @@ describe('SelectButton', () => {
     expect(options('form')[0].getAttribute('aria-checked')).toBe('true');
   });
 });
+
+@Component({
+  imports: [FormField, SelectButton],
+  template: `
+    <vx-select-button
+      aria-label="Days"
+      id="days"
+      multiple
+      [items]="days"
+      [(value)]="selected"
+    />
+    <vx-select-button
+      aria-label="Form days"
+      id="form-days"
+      multiple
+      [formField]="form.days"
+      [items]="days"
+    />
+  `,
+})
+class MultipleHost {
+  readonly days = ['Mon', 'Tue', 'Wed'];
+  readonly selected = signal<string[] | null>(['Wed']);
+  readonly model = signal({ days: ['Mon'] });
+  readonly form = form(this.model);
+}
+
+describe('SelectButton multiple', () => {
+  async function create() {
+    const fixture = TestBed.createComponent(MultipleHost);
+    const element: HTMLElement = fixture.nativeElement;
+    document.body.appendChild(element);
+    await fixture.whenStable();
+    const options = (group: string): HTMLElement[] =>
+      Array.from(element.querySelectorAll(`#${group} [role="checkbox"]`));
+    const press = async (target: HTMLElement, key: string) => {
+      target.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+      );
+      await fixture.whenStable();
+    };
+    return {
+      fixture,
+      host: fixture.componentInstance,
+      element,
+      options,
+      press,
+    };
+  }
+
+  it('should render the items as a group of checkboxes', async () => {
+    const { element, options } = await create();
+
+    expect(element.querySelector('#days')?.getAttribute('role')).toBe('group');
+    expect(
+      options('days').map(option => option.getAttribute('aria-checked'))
+    ).toEqual(['false', 'false', 'true']);
+  });
+
+  it('should toggle options on click, in the order of the options', async () => {
+    const { fixture, host, options } = await create();
+
+    options('days')[0].click();
+    await fixture.whenStable();
+    expect(host.selected()).toEqual(['Mon', 'Wed']);
+
+    options('days')[2].click();
+    await fixture.whenStable();
+    expect(host.selected()).toEqual(['Mon']);
+  });
+
+  it('should move the focus with the arrow keys and toggle with Space', async () => {
+    const { host, options, press } = await create();
+
+    await press(options('days')[2], 'ArrowRight');
+    expect(document.activeElement).toBe(options('days')[0]);
+    expect(host.selected()).toEqual(['Wed']);
+
+    await press(options('days')[0], ' ');
+    expect(host.selected()).toEqual(['Mon', 'Wed']);
+  });
+
+  it('should work with signal forms', async () => {
+    const { fixture, host, options } = await create();
+
+    expect(options('form-days')[0].getAttribute('aria-checked')).toBe('true');
+    options('form-days')[1].click();
+    await fixture.whenStable();
+
+    expect(host.model().days).toEqual(['Mon', 'Tue']);
+  });
+});
