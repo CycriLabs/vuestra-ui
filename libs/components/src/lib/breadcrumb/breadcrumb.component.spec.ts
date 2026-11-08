@@ -1,19 +1,71 @@
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router, RouterOutlet } from '@angular/router';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { injectBreadcrumbLabel } from './breadcrumb-labels';
 import { BreadcrumbComponent } from './breadcrumb.component';
+
+const name = signal<string | undefined>('Mobile App');
+
+@Component({ template: '' })
+class ProjectPage {
+  constructor() {
+    injectBreadcrumbLabel(() => name());
+  }
+}
+
+@Component({
+  imports: [BreadcrumbComponent, RouterOutlet],
+  template: `<vx-breadcrumb /><router-outlet />`,
+})
+class TestHost {}
 
 describe('BreadcrumbComponent', () => {
   beforeEach(() => {
+    name.set('Mobile App');
     TestBed.configureTestingModule({
-      imports: [BreadcrumbComponent, TranslocoTestingModule.forRoot({})],
-      providers: [provideRouter([])],
+      imports: [
+        TestHost,
+        TranslocoTestingModule.forRoot({
+          langs: { en: { home: 'Home', projects: 'Projects', view: 'View' } },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+          preloadLangs: true,
+        }),
+      ],
+      providers: [
+        provideRouter([
+          {
+            path: 'projects',
+            title: 'projects',
+            children: [
+              { path: ':slug', title: 'view', component: ProjectPage },
+            ],
+          },
+        ]),
+      ],
     });
   });
 
-  it('should create', () => {
-    const fixture = TestBed.createComponent(BreadcrumbComponent);
-    const component = fixture.componentInstance;
-    expect(component).toBeDefined();
+  async function labels() {
+    const fixture = TestBed.createComponent(TestHost);
+    await TestBed.inject(Router).navigateByUrl('/projects/mobile-app');
+    await fixture.whenStable();
+    return () =>
+      Array.from(
+        fixture.nativeElement.querySelectorAll('li') as NodeListOf<HTMLElement>
+      ).map(item => item.textContent?.trim());
+  }
+
+  it('shows the label a page sets instead of its route title', async () => {
+    const read = await labels();
+
+    expect(read()).toEqual(['Home', 'Projects', 'Mobile App']);
+  });
+
+  it('falls back to the route title without a label', async () => {
+    name.set(undefined);
+    const read = await labels();
+
+    expect(read()).toEqual(['Home', 'Projects', 'View']);
   });
 });

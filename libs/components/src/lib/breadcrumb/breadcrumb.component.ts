@@ -8,10 +8,13 @@ import {
 } from '@angular/router';
 import { TranslocoService } from '@vuestra/core/i18n';
 import { filter, map } from 'rxjs';
+import { BreadcrumbLabels } from './breadcrumb-labels';
 
 interface Breadcrumb {
   label: string;
   url: string;
+  /** Shown as given instead of being translated. */
+  raw?: boolean;
 }
 
 @Component({
@@ -76,6 +79,7 @@ export class BreadcrumbComponent {
   private readonly router = inject(Router);
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly transloco = inject(TranslocoService);
+  private readonly labels = inject(BreadcrumbLabels);
   /**
    * Changes when a language or a lazy scope is loaded, since the labels of a
    * feature come from its scope and the breadcrumb lives outside of it.
@@ -112,7 +116,9 @@ export class BreadcrumbComponent {
     this.translations();
     return this.setupBreadcrumbs(this.rootRoute().root).map(breadcrumb => ({
       ...breadcrumb,
-      label: this.transloco.translate(breadcrumb.label),
+      label: breadcrumb.raw
+        ? breadcrumb.label
+        : this.transloco.translate(breadcrumb.label),
     }));
   });
 
@@ -135,14 +141,17 @@ export class BreadcrumbComponent {
     url = '',
     breadcrumbs: Breadcrumb[] = []
   ): Breadcrumb[] {
+    const override = this.labels.labelOf(route.routeConfig);
     const label =
-      typeof route.routeConfig?.title === 'string'
+      override ??
+      (typeof route.routeConfig?.title === 'string'
         ? route.routeConfig.title
-        : '';
+        : '');
     const path = route.routeConfig ? route.routeConfig.path : '';
-    const breadcrumb = {
+    const breadcrumb: Breadcrumb = {
       label,
       url: `${url}${path}/`,
+      raw: override !== undefined,
     };
     const newBreadcrumbs = label ? [...breadcrumbs, breadcrumb] : breadcrumbs;
     // TODO: handle route parameters, perhaps this can be improved

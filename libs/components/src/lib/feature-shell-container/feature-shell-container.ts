@@ -7,7 +7,7 @@ import { HeadingModule } from '../heading';
 import { FeatureShellSlots } from './feature-shell-slots';
 
 /**
- * Layout of a feature: a heading with title, badge, description and
+ * Layout of a feature: a heading with title, badge or tags, description and
  * actions, an optional menubar and sidebar, and the routed content. Pages
  * and the shell itself fill these slots through the slot directives, e.g.
  * `*vxShellActions`; without a registered title, the route title is shown.
@@ -30,6 +30,11 @@ import { FeatureShellSlots } from './feature-shell-slots';
         <vx-heading-badge>
           <ng-container [ngTemplateOutlet]="badgeTemplate" />
         </vx-heading-badge>
+      }
+      @if (slots.tags(); as tagsTemplate) {
+        <vx-heading-tags>
+          <ng-container [ngTemplateOutlet]="tagsTemplate" />
+        </vx-heading-tags>
       }
       @if (slots.description(); as descriptionTemplate) {
         <vx-heading-description>

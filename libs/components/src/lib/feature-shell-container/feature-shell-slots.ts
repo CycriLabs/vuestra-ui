@@ -12,6 +12,7 @@ import {
 export type FeatureShellSlot =
   | 'title'
   | 'badge'
+  | 'tags'
   | 'description'
   | 'actions'
   | 'menubar'
@@ -31,6 +32,7 @@ export class FeatureShellSlots {
 
   readonly title = this.slot('title');
   readonly badge = this.slot('badge');
+  readonly tags = this.slot('tags');
   readonly description = this.slot('description');
   readonly actions = this.slot('actions');
   readonly menubar = this.slot('menubar');
@@ -106,6 +108,23 @@ export class FeatureShellBadge {
 }
 
 /**
+ * Renders its template next to the title without a pill of its own, for one
+ * or more `vx-tag`s, e.g. type and status of the shown record.
+ *
+ * @example
+ * <ng-container *vxShellTags>
+ *   <vx-tag variant="primary">Software</vx-tag>
+ *   <vx-tag outline>Scrum</vx-tag>
+ * </ng-container>
+ */
+@Directive({ selector: '[vxShellTags]' })
+export class FeatureShellTags {
+  constructor() {
+    registerSlot('tags');
+  }
+}
+
+/**
  * Renders its template as one line below the title. Use data of the page,
  * not invented copy.
  *
@@ -159,6 +178,7 @@ export class FeatureShellSidebar {
 export const FeatureShellSlotImports = [
   FeatureShellTitle,
   FeatureShellBadge,
+  FeatureShellTags,
   FeatureShellDescription,
   FeatureShellActions,
   FeatureShellMenubar,

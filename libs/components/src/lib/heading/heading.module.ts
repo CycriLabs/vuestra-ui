@@ -5,6 +5,7 @@ import {
   HeadingComponent,
   HeadingDescriptionDirective,
   HeadingMenubarDirective,
+  HeadingTagsDirective,
   HeadingTitleComponent,
 } from './heading.component';
 
@@ -14,6 +15,7 @@ import {
     HeadingTitleComponent,
     HeadingBadgeDirective,
     HeadingDescriptionDirective,
+    HeadingTagsDirective,
     HeadingActionsDirective,
     HeadingMenubarDirective,
   ],
@@ -22,6 +24,7 @@ import {
     HeadingTitleComponent,
     HeadingBadgeDirective,
     HeadingDescriptionDirective,
+    HeadingTagsDirective,
     HeadingActionsDirective,
     HeadingMenubarDirective,
   ],
