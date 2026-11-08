@@ -200,7 +200,13 @@
     "overdue": "overdue",
     "unassigned": "Unassigned",
     "clearFilter": "Clear filter",
-    "noOptions": "Nothing to choose"
+    "noOptions": "Nothing to choose",
+    "sprintEnd": {
+      "daysLeft": "{{ days }} days left",
+      "lastDay": "Last day",
+      "endedYesterday": "Ended yesterday",
+      "endedDaysAgo": "Ended {{ ago }} days ago"
+    }
   },
   "personType": {
     "natural": "Natural Person",

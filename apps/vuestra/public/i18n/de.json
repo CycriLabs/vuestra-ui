@@ -200,7 +200,13 @@
     "overdue": "überfällig",
     "unassigned": "Nicht zugewiesen",
     "clearFilter": "Filter entfernen",
-    "noOptions": "Keine Auswahl möglich"
+    "noOptions": "Keine Auswahl möglich",
+    "sprintEnd": {
+      "daysLeft": "Noch {{ days }} Tage",
+      "lastDay": "Letzter Tag",
+      "endedYesterday": "Gestern beendet",
+      "endedDaysAgo": "Vor {{ ago }} Tagen beendet"
+    }
   },
   "personType": {
     "natural": "Natürliche Person",

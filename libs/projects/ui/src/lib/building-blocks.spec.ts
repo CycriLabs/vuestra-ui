@@ -12,6 +12,7 @@ import { IssuePriorityLabel } from './issue-priority-label';
 import { PersonInitialAvatar } from './person-initial-avatar';
 import { ProjectStatusTag } from './project-status-tag';
 import { RelativeDate } from './relative-date';
+import { SprintEndTag } from './sprint-end-tag';
 import { provideUiTesting, text } from './testing';
 import { WorkflowStateLabel } from './workflow-state-label';
 
@@ -23,6 +24,7 @@ import { WorkflowStateLabel } from './workflow-state-label';
     PersonInitialAvatar,
     ProjectStatusTag,
     RelativeDate,
+    SprintEndTag,
     WorkflowStateLabel,
   ],
   template: `
@@ -33,6 +35,7 @@ import { WorkflowStateLabel } from './workflow-state-label';
     <person-initial-avatar [name]="name()" />
     <project-status-tag [state]="projectState()" />
     <relative-date [date]="updated()" [now]="now" />
+    <sprint-end-tag [remainingDays]="daysLeft()" />
   `,
 })
 class TestHost {
@@ -51,6 +54,7 @@ class TestHost {
   readonly name = signal<string | undefined>('Alice Smith');
   readonly projectState = signal<ProjectState>('ACTIVE');
   readonly updated = signal<string>('2026-11-08T10:00:00');
+  readonly daysLeft = signal<number | null>(5);
 }
 
 describe('projects UI blocks', () => {
@@ -164,5 +168,21 @@ describe('projects UI blocks', () => {
     host.updated.set('2025-10-25T10:00:00');
     await fixture.whenStable();
     expect(text(query('relative-date'))).toBe('Oct 25, 2025');
+  });
+
+  it.each([
+    [5, '5 days left', false],
+    [1, 'Last day', false],
+    [0, 'Ended yesterday', true],
+    [-2, 'Ended 3 days ago', true],
+  ] as const)('tells %s days left as "%s"', async (days, label, error) => {
+    const { fixture, host, query } = await create();
+
+    host.daysLeft.set(days);
+    await fixture.whenStable();
+
+    const tag = query('sprint-end-tag vx-tag');
+    expect(text(tag)).toBe(label);
+    expect(tag?.className.includes('tag-error')).toBe(error);
   });
 });

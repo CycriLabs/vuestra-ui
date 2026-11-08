@@ -13,6 +13,12 @@ export function provideUiTesting() {
               yesterday: 'Yesterday',
               overdue: 'overdue',
               unassigned: 'Unassigned',
+              sprintEnd: {
+                daysLeft: '{{ days }} days left',
+                lastDay: 'Last day',
+                endedYesterday: 'Ended yesterday',
+                endedDaysAgo: 'Ended {{ ago }} days ago',
+              },
             },
             projectState: { active: 'Active', archived: 'Archived' },
             issuePriority: {

@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EntityAttachments } from '@vuestra/attachments/shared';
+import { injectBreadcrumbLabel } from '@vuestra/components/breadcrumb';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
@@ -171,6 +172,10 @@ export class ViewIssue {
   protected readonly issueParentQuery = this.store.issueParentQuery;
   protected readonly timeLogsSummaryQuery = this.store.timeLogsSummaryQuery;
   protected readonly workflowQuery = this.store.workflowQuery;
+
+  constructor() {
+    injectBreadcrumbLabel(() => this.issueQuery.data()?.businessId);
+  }
 
   protected readonly attachmentsAdapter = computed(() => {
     const issue = this.issueQuery.data();

@@ -1,0 +1,131 @@
+import { Component, inject, input } from '@angular/core';
+import { CardImports } from '@vuestra/components/card';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { FilterChip } from '@vuestra/components/filter-chip';
+import { Switch } from '@vuestra/components/switch';
+import { injectMutation } from '@vuestra/core/http';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import { DateFormatOptions } from '@vuestra/core/l10n';
+import { ProjectDto } from '@vuestra/projects/api';
+import { ProjectsRepository } from '@vuestra/projects/data-access';
+import { PersonAvatarById } from '@vuestra/projects/shared';
+import { ProjectDescription, RelativeDate } from '@vuestra/projects/ui';
+import { ViewProjectStore } from './view-project-store';
+
+/**
+ * Description, people, dates and planning of a project. Without a manager,
+ * "Set manager" opens the edit dialog.
+ */
+@Component({
+  selector: 'project-about-card',
+  imports: [
+    TranslocoDirective,
+    CardImports,
+    DateTimeDisplayComponent,
+    FilterChip,
+    Switch,
+    PersonAvatarById,
+    ProjectDescription,
+    RelativeDate,
+  ],
+  template: `
+    <ng-container *transloco="let t; prefix: 'projects.secViewProject'">
+      @let p = project();
+      <vx-card>
+        <vx-card-header>
+          <vx-card-title>{{ t('about') }}</vx-card-title>
+        </vx-card-header>
+        <vx-card-content class="flex flex-col gap-4">
+          <project-description
+            class="text-sm"
+            [description]="p.description || t('noProjectDescription')"
+            (update)="onDescriptionUpdate(p.slug, $event)"
+          />
+
+          <dl class="about-list">
+            <dt>{{ t('manager') }}</dt>
+            <dd>
+              @if (p.manager) {
+                <person-avatar-by-id showName [personId]="p.manager" />
+              } @else {
+                <button vx-filter-chip (click)="onEditProject(p)">
+                  {{ t('setManager') }}
+                </button>
+              }
+            </dd>
+            <dt>{{ t('creator') }}</dt>
+            <dd>
+              <person-avatar-by-id showName [personId]="p.creator" />
+            </dd>
+            <dt>{{ t('created') }}</dt>
+            <dd>
+              <vx-date-time [date]="p.created" [options]="dateOptions" />
+            </dd>
+            <dt>{{ t('updated') }}</dt>
+            <dd><relative-date [date]="p.updated" /></dd>
+            <dt>{{ t('planning') }}</dt>
+            <dd>
+              <vx-switch
+                showLabels
+                [ariaLabel]="t('scrum')"
+                [checked]="p.scrumEnabled"
+                [disabled]="updateProjectMutation.isPending()"
+                [offLabel]="t('scrumOff')"
+                [onLabel]="t('scrumOn')"
+                (checkedChange)="onScrumChange(p.slug, $event)"
+              />
+            </dd>
+          </dl>
+        </vx-card-content>
+      </vx-card>
+    </ng-container>
+  `,
+  styles: `
+    .about-list {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 10px 12px;
+      align-items: center;
+      font-size: 0.875rem;
+
+      dt {
+        color: var(--muted-foreground);
+      }
+
+      dd {
+        min-width: 0;
+      }
+    }
+  `,
+})
+export class ProjectAboutCard {
+  readonly project = input.required<ProjectDto>();
+
+  private readonly repository = inject(ProjectsRepository);
+  private readonly store = inject(ViewProjectStore);
+
+  protected readonly dateOptions: DateFormatOptions = { dateStyle: 'medium' };
+
+  readonly updateProjectMutation = injectMutation(() =>
+    this.repository.updateProject()
+  );
+
+  onEditProject(project: ProjectDto) {
+    this.store.openEditProjectDialog(project);
+  }
+
+  /** Plans the project in sprints (Scrum), which shows the Scrum views. */
+  onScrumChange(projectSlug: string, scrumEnabled: boolean) {
+    this.updateProjectMutation.mutate({
+      projectSlug,
+      payload: { scrumEnabled },
+    });
+  }
+
+  onDescriptionUpdate(projectSlug: string, description: string) {
+    this.updateProjectMutation.mutate({
+      projectSlug,
+      payload: { description },
+    });
+  }
+}
