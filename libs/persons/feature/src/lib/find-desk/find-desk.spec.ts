@@ -9,8 +9,8 @@ import {
   provideFeatureShellSlotsTesting,
   renderFeatureShellSlot,
 } from '@vuestra/components/feature-shell-container/testing';
-import { ApiError, QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { ApiError } from '@vuestra/core/http';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { FreeDeskDto, FreeDesksRequestDto } from '@vuestra/persons/api';
@@ -102,21 +102,9 @@ describe('FindDesk', () => {
     portal = renderFeatureShellSlot('actions');
     element = fixture.nativeElement;
     fixture.detectChanges();
-    await settle();
-    // the search starts once the organization is read
-    await vi.waitFor(async () => {
-      await settle();
-      expect(freeDesks).toHaveBeenCalled();
-    });
-    await settle();
-  }
-
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    // query results reach the component on the next macrotask
-    await new Promise(resolve => setTimeout(resolve));
-    await fixture.whenStable();
+    // the search starts once the organization is read, and searches again
+    // once the settings, floor plans and employees are loaded
+    await settleFixture(fixture);
   }
 
   beforeEach(async () => {
@@ -339,10 +327,7 @@ describe('FindDesk', () => {
     freeDesks.mockReturnValue(of([]));
     await render(EMPLOYED.id);
 
-    await vi.waitFor(async () => {
-      await fixture.whenStable();
-      expect(text()).toContain('No free desk');
-    });
+    expect(text()).toContain('No free desk');
   });
 
   it('explains rejected searches by their codes', async () => {
@@ -360,9 +345,6 @@ describe('FindDesk', () => {
     );
     await render(EMPLOYED.id);
 
-    await vi.waitFor(async () => {
-      await fixture.whenStable();
-      expect(text()).toContain('The filter prop.size=abc is invalid.');
-    });
+    expect(text()).toContain('The filter prop.size=abc is invalid.');
   });
 });

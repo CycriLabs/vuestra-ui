@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
-import { provideHttpTesting, settleQueries } from '@vuestra/core/http/testing';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { PersonAvatarLazy } from '@vuestra/persons/shared';
@@ -104,23 +104,8 @@ describe('EntityAttachments', () => {
 
     fixture = TestBed.createComponent(EntityAttachments);
     fixture.componentRef.setInput('adapter', adapter);
-    await loaded();
+    await settleFixture(fixture);
   });
-
-  /** Waits until the query has fetched the attachments and re-renders. */
-  async function loaded() {
-    await vi.waitFor(async () => {
-      await fixture.whenStable();
-      expect(query('vx-skeleton')).toHaveLength(0);
-    });
-  }
-
-  /** Waits for TanStack Query to process all changes and re-renders. */
-  async function settle() {
-    await fixture.whenStable();
-    await settleQueries();
-    await fixture.whenStable();
-  }
 
   function query<T extends Element = HTMLElement>(selector: string): T[] {
     return Array.from(fixture.nativeElement.querySelectorAll(selector));
@@ -134,14 +119,6 @@ describe('EntityAttachments', () => {
     return query('li .truncate').map(name => name.textContent?.trim() ?? '');
   }
 
-  /** Waits until the list shows the given attachments, e.g. after a refresh. */
-  async function expectNames(expected: string[]) {
-    await vi.waitFor(async () => {
-      await fixture.whenStable();
-      expect(names()).toEqual(expected);
-    });
-  }
-
   it('should list the attachments of the adapter', () => {
     expect(names()).toEqual(['File 1']);
   });
@@ -150,7 +127,7 @@ describe('EntityAttachments', () => {
     openDialog.mockReturnValue({ closed: of({ files: [report, notes] }) });
 
     query<HTMLButtonElement>('button')[0].click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(openDialog).toHaveBeenCalledWith(
       UploadAttachmentsDialog,
@@ -161,7 +138,7 @@ describe('EntityAttachments', () => {
     expect(toast.success).toHaveBeenCalledWith({
       message: 'attachments.notify.uploaded',
     });
-    await expectNames(['File 1', 'report.pdf', 'notes.txt']);
+    expect(names()).toEqual(['File 1', 'report.pdf', 'notes.txt']);
   });
 
   it('should upload a single file with its display name', async () => {
@@ -170,15 +147,15 @@ describe('EntityAttachments', () => {
     });
 
     query<HTMLButtonElement>('button')[0].click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(adapter.upload).toHaveBeenCalledWith(report, 'Report');
-    await expectNames(['File 1', 'Report']);
+    expect(names()).toEqual(['File 1', 'Report']);
   });
 
   it('should not upload when the dialog is cancelled', async () => {
     query<HTMLButtonElement>('button')[0].click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(adapter.upload).not.toHaveBeenCalled();
   });
@@ -188,7 +165,7 @@ describe('EntityAttachments', () => {
     openDialog.mockReturnValue({ closed: of({ files: [report] }) });
 
     query<HTMLButtonElement>('button')[0].click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(toast.error).toHaveBeenCalledWith({
       title: 'attachments.notify.upload-failed',
@@ -244,7 +221,7 @@ describe('EntityAttachments', () => {
 
   it('should remove an attachment after confirmation', async () => {
     rowButtons(0)[2].click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(confirm).toHaveBeenCalledWith(
       expect.objectContaining({ params: { name: 'File 1' } })
@@ -253,7 +230,7 @@ describe('EntityAttachments', () => {
     expect(toast.success).toHaveBeenCalledWith({
       message: 'attachments.notify.removed',
     });
-    await expectNames([]);
+    expect(names()).toEqual([]);
     expect(query('vx-empty-state')).toHaveLength(1);
   });
 
@@ -261,7 +238,7 @@ describe('EntityAttachments', () => {
     confirm.mockReturnValue(of(false));
 
     rowButtons(0)[2].click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(adapter.remove).not.toHaveBeenCalled();
     expect(names()).toEqual(['File 1']);
@@ -273,7 +250,7 @@ describe('EntityAttachments', () => {
       ...adapter,
       queryKey: ['attachments', 'failing'],
     });
-    await loaded();
+    await settleFixture(fixture);
 
     expect(query('vx-api-error-box')).toHaveLength(1);
   });

@@ -1,8 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ToastService } from '@vuestra/components/toast';
-import { QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { FavouriteColleagueDto } from '@vuestra/persons/api';
@@ -31,19 +30,12 @@ describe('MyColleagues', () => {
 
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
 
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await vi.waitFor(() => expect(queryClient.isMutating()).toBe(0));
-    fixture.detectChanges();
-    await fixture.whenStable();
-  }
-
   async function render() {
     fixture = TestBed.createComponent(MyColleagues);
     element = fixture.nativeElement;
     fixture.detectChanges();
-    await settle();
+    // the employees to add load once the organizations are loaded
+    await settleFixture(fixture);
   }
 
   beforeEach(async () => {
@@ -158,15 +150,10 @@ describe('MyColleagues', () => {
     element
       .querySelector<HTMLButtonElement>('[data-test="add-colleague"]')!
       .click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(colleagues.add).toHaveBeenCalledWith(SECOND.personId);
-    await vi.waitFor(async () => {
-      await settle();
-      expect(element.querySelectorAll('[data-test="colleague"]')).toHaveLength(
-        2
-      );
-    });
+    expect(element.querySelectorAll('[data-test="colleague"]')).toHaveLength(2);
   });
 
   it('removes a favourite', async () => {
@@ -175,12 +162,9 @@ describe('MyColleagues', () => {
     element
       .querySelector<HTMLButtonElement>('[data-test="colleague"] button')!
       .click();
-    await vi.waitFor(async () => {
-      await settle();
-      expect(
-        element.querySelector('[data-test="no-colleagues"]')
-      ).not.toBeNull();
-    });
+    await settleFixture(fixture);
+
+    expect(element.querySelector('[data-test="no-colleagues"]')).not.toBeNull();
     expect(colleagues.remove).toHaveBeenCalledWith(FIRST.personId);
   });
 });
