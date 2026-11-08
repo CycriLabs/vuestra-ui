@@ -6,9 +6,8 @@ import {
   ApiError,
   HttpConfiguration,
   MODULE_CONFIGS,
-  QueryClient,
 } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import {
@@ -136,19 +135,11 @@ describe('DividendsDashboard', () => {
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
   const url = () => TestBed.inject(Router).url;
 
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await vi.waitFor(() => expect(queryClient.isMutating()).toBe(0));
-    harness.detectChanges();
-    await harness.fixture.whenStable();
-  }
-
   async function open(path: string) {
     harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(path, DividendsDashboard);
     element = harness.routeNativeElement as HTMLElement;
-    await settle();
+    await settleFixture(harness.fixture);
   }
 
   beforeAll(() => {
@@ -210,7 +201,7 @@ describe('DividendsDashboard', () => {
     await open('/dividends');
 
     query('previous')?.click();
-    await settle();
+    await settleFixture(harness.fixture);
 
     expect(url()).toBe(`/dividends?year=${CURRENT_YEAR - 1}`);
     expect(reports.requests.at(-1)).toEqual({ year: CURRENT_YEAR - 1 });
@@ -230,7 +221,7 @@ describe('DividendsDashboard', () => {
     await open('/dividends');
 
     element.querySelectorAll<HTMLElement>('vx-select-button-option')[1].click();
-    await settle();
+    await settleFixture(harness.fixture);
 
     expect(query('total')?.textContent).toContain('€36.00');
   });
@@ -296,7 +287,7 @@ describe('DividendsDashboard', () => {
     await open('/dividends');
 
     query('synchronize')?.click();
-    await settle();
+    await settleFixture(harness.fixture);
 
     expect(toast.error).toHaveBeenCalledWith(
       expect.objectContaining({

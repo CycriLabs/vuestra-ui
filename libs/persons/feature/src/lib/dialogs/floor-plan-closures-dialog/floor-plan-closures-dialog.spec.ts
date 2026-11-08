@@ -2,8 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
-import { QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { FloorPlanClosureDto } from '@vuestra/persons/api';
@@ -69,9 +68,7 @@ describe('FloorPlanClosuresDialog', () => {
     fixture = TestBed.createComponent(FloorPlanClosuresDialog);
     element = fixture.nativeElement;
     fixture.detectChanges();
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await fixture.whenStable();
+    await settleFixture(fixture);
   }
 
   async function enter(id: string, value: string) {
@@ -109,7 +106,8 @@ describe('FloorPlanClosuresDialog', () => {
     await enter('until', '12/26/2099');
     await enter('reason', ' Office move ');
     await submit();
-    await vi.waitFor(() => expect(toast.success).toHaveBeenCalled());
+    await settleFixture(fixture);
+    expect(toast.success).toHaveBeenCalled();
 
     expect(floorPlans.addClosure).toHaveBeenCalledWith(
       ORGANIZATION,
@@ -145,12 +143,11 @@ describe('FloorPlanClosuresDialog', () => {
         '[aria-label="Remove closure Dec 24, 2099 – Dec 31, 2099"]'
       )!
       .click();
-    await vi.waitFor(() =>
-      expect(floorPlans.removeClosure).toHaveBeenCalledWith(
-        ORGANIZATION,
-        FLOOR_PLAN.id,
-        CLOSURE.id
-      )
+    await settleFixture(fixture);
+    expect(floorPlans.removeClosure).toHaveBeenCalledWith(
+      ORGANIZATION,
+      FLOOR_PLAN.id,
+      CLOSURE.id
     );
 
     expect(confirm).toHaveBeenCalledWith(

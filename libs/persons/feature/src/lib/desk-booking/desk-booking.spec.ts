@@ -13,7 +13,7 @@ import {
 } from '@vuestra/components/feature-shell-container/testing';
 import { ToastService } from '@vuestra/components/toast';
 import { QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import {
@@ -116,13 +116,6 @@ describe('DeskBooking', () => {
       candidate.textContent?.trim().endsWith(label)
     );
 
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await vi.waitFor(() => expect(queryClient.isMutating()).toBe(0));
-    await fixture.whenStable();
-  }
-
   /** Renders the page once the marker labelled `ready` is shown. */
   async function render(params: Record<string, string> = {}, ready = 'A-1') {
     queryParams = new BehaviorSubject(params);
@@ -139,15 +132,9 @@ describe('DeskBooking', () => {
     portal = renderFeatureShellSlot('actions');
     element = fixture.nativeElement;
     fixture.detectChanges();
-    // organizations, floor plans, the plan and its availability load in
-    // turn; the first render of the file takes longer on slow CI runners
-    await vi.waitFor(
-      async () => {
-        await settle();
-        expect(marker(ready)?.getAttribute('aria-label')).toBeTruthy();
-      },
-      { timeout: 5000 }
-    );
+    // organizations, floor plans, the plan and its availability load in turn
+    await settleFixture(fixture);
+    expect(marker(ready)?.getAttribute('aria-label')).toBeTruthy();
   }
 
   async function select(label: string) {
@@ -381,10 +368,8 @@ describe('DeskBooking', () => {
         floorPlan: ANNEX,
         desk: 'annex-1-marker-D-1',
       });
-      await vi.waitFor(async () => {
-        await settle();
-        expect(text()).toContain('Desk D-1');
-      });
+      await settleFixture(fixture);
+      expect(text()).toContain('Desk D-1');
     });
 
     it('suggests nothing when booking for an employee', async () => {
@@ -413,7 +398,7 @@ describe('DeskBooking', () => {
     (document.querySelector('.cdk-overlay-backdrop') as HTMLElement)?.click();
 
     queryParams.next({ 'prop.monitor': 'true' });
-    await settle();
+    await settleFixture(fixture);
 
     expect(button('Filter (1)')).toBeDefined();
     expect(marker('A-1')!.getAttribute('aria-label')).toBe('A-1 — Free');
@@ -446,10 +431,9 @@ describe('DeskBooking', () => {
       testFloorPlans(ACTIVE[0].id)[0].id,
       'image-1'
     );
-    await vi.waitFor(() =>
-      expect(element.querySelector('image')?.getAttribute('href')).toBe(
-        'blob:floor-image'
-      )
+    await settleFixture(fixture);
+    expect(element.querySelector('image')?.getAttribute('href')).toBe(
+      'blob:floor-image'
     );
   });
 
@@ -589,7 +573,7 @@ describe('DeskBooking', () => {
     await select('A-1');
 
     button('Book Morning')!.click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(toast.success).toHaveBeenCalled();
     expect(marker('A-1')!.getAttribute('aria-label')).toBe(
@@ -644,7 +628,7 @@ describe('DeskBooking', () => {
       expect(text()).toContain('Parking space P-1');
 
       button('Book Morning')!.click();
-      await settle();
+      await settleFixture(fixture);
 
       expect(toast.success).toHaveBeenCalledWith({
         message: 'persons.deskBooking.types.PARKING_SPACE.notifications.booked',
@@ -661,7 +645,7 @@ describe('DeskBooking', () => {
       await select('A-1');
 
       button('Book Morning')!.click();
-      await settle();
+      await settleFixture(fixture);
 
       expect(offer()!.textContent).toContain(
         'Parking space P-1 in Annex is free at the same time.'
@@ -669,7 +653,7 @@ describe('DeskBooking', () => {
       offer()!
         .querySelector<HTMLButtonElement>('[data-test="book-parking-offer"]')!
         .click();
-      await settle();
+      await settleFixture(fixture);
 
       expect(toast.success).toHaveBeenLastCalledWith({
         message: 'persons.deskBooking.types.PARKING_SPACE.notifications.booked',
@@ -681,7 +665,7 @@ describe('DeskBooking', () => {
       await render({ slot: 'MORNING' });
       await select('A-1');
       button('Book Morning')!.click();
-      await settle();
+      await settleFixture(fixture);
 
       const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
       offer()!
@@ -706,7 +690,7 @@ describe('DeskBooking', () => {
       await render({ slot: 'MORNING' });
       await select('A-1');
       button('Book Morning')!.click();
-      await settle();
+      await settleFixture(fixture);
 
       offer()!
         .querySelector<HTMLButtonElement>(
@@ -728,7 +712,7 @@ describe('DeskBooking', () => {
 
     async function renderRooms() {
       await render({ type: 'MEETING_ROOM' }, 'R-1');
-      await vi.waitFor(() => expect(rows()).toHaveLength(1));
+      expect(rows()).toHaveLength(1);
       open = vi
         .spyOn(TestBed.inject(Dialog), 'open')
         .mockReturnValue({ closed: of(undefined) } as never);
@@ -818,7 +802,7 @@ describe('DeskBooking', () => {
     await select('A-1');
 
     button('Book Afternoon')!.click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(toast.error).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -832,7 +816,7 @@ describe('DeskBooking', () => {
     await select('A-4');
 
     button('Cancel')!.click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(marker('A-4')!.getAttribute('aria-label')).toBe('A-4 — Free');
   });
@@ -906,7 +890,7 @@ describe('DeskBooking', () => {
       ).toBe('bob');
       await select('A-1');
       button('Book Afternoon')!.click();
-      await settle();
+      await settleFixture(fixture);
 
       expect(book).toHaveBeenCalledWith(
         ACTIVE[0].id,
@@ -937,7 +921,7 @@ describe('DeskBooking', () => {
       await select('A-2');
 
       button('Cancel')!.click();
-      await settle();
+      await settleFixture(fixture);
 
       expect(confirm).toHaveBeenCalledWith(
         expect.objectContaining({

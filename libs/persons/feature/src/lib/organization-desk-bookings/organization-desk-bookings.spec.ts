@@ -8,8 +8,7 @@ import {
   renderFeatureShellSlot,
 } from '@vuestra/components/feature-shell-container/testing';
 import { ToastService } from '@vuestra/components/toast';
-import { QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { EmployeeDto } from '@vuestra/persons/api';
@@ -64,22 +63,13 @@ describe('OrganizationDeskBookings', () => {
       button => button.textContent?.trim() === 'Cancel'
     ) as HTMLButtonElement[];
 
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await vi.waitFor(() => expect(queryClient.isMutating()).toBe(0));
-    harness.detectChanges();
-  }
-
   async function open(path: string, expectedRows: number) {
     harness = await RouterTestingHarness.create();
     actions = renderFeatureShellSlot('actions');
     await harness.navigateByUrl(path, OrganizationDeskBookings);
     element = harness.routeNativeElement!;
-    await vi.waitFor(async () => {
-      await settle();
-      expect(rows()).toHaveLength(expectedRows);
-    });
+    await settleFixture(harness.fixture);
+    expect(rows()).toHaveLength(expectedRows);
   }
 
   beforeEach(async () => {
@@ -209,10 +199,8 @@ describe('OrganizationDeskBookings', () => {
     await open(`/${OWNED.id}/desk-bookings/upcoming`, 5);
 
     cancelButtons()[1].click();
-    await vi.waitFor(async () => {
-      await settle();
-      expect(rows()).toHaveLength(4);
-    });
+    await settleFixture(harness.fixture);
+    expect(rows()).toHaveLength(4);
 
     expect(confirm).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -233,7 +221,7 @@ describe('OrganizationDeskBookings', () => {
     Array.from(actions.querySelectorAll('button'))
       .find(button => button.textContent?.includes('Export CSV'))!
       .click();
-    await settle();
+    await settleFixture(harness.fixture);
 
     expect(exported).toHaveBeenCalledWith(
       OWNED.id,
@@ -255,6 +243,7 @@ describe('OrganizationDeskBookings', () => {
     actions = renderFeatureShellSlot('actions');
     await harness.navigateByUrl(`/${EMPLOYED.id}/desk-bookings/upcoming`);
 
-    await vi.waitFor(() => expect(url()).toBe(`/${EMPLOYED.id}`));
+    await settleFixture(harness.fixture);
+    expect(url()).toBe(`/${EMPLOYED.id}`);
   });
 });

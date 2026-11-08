@@ -3,8 +3,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
-import { ApiError, QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { ApiError } from '@vuestra/core/http';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { TeamsApiService } from '@vuestra/persons/data-access';
 import { of, throwError } from 'rxjs';
@@ -39,9 +39,7 @@ describe('OrganizationTeamsCard', () => {
     fixture = TestBed.createComponent(OrganizationTeamsCard);
     element = fixture.nativeElement;
     fixture.detectChanges();
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await fixture.whenStable();
+    await settleFixture(fixture);
   }
 
   beforeEach(async () => {
@@ -100,18 +98,16 @@ describe('OrganizationTeamsCard', () => {
       TeamDialog,
       expect.objectContaining({ data: {} })
     );
-    await vi.waitFor(() =>
-      expect(teams.create).toHaveBeenCalledWith(OWNED.id, {
-        data: { name: 'Sales' },
-        metadata: {},
-      })
-    );
-    await vi.waitFor(() =>
-      expect(toast.success).toHaveBeenCalledWith({
-        message: 'persons.teams.notifications.created',
-        params: { team: 'Sales' },
-      })
-    );
+    await settleFixture(fixture);
+    expect(teams.create).toHaveBeenCalledWith(OWNED.id, {
+      data: { name: 'Sales' },
+      metadata: {},
+    });
+    await settleFixture(fixture);
+    expect(toast.success).toHaveBeenCalledWith({
+      message: 'persons.teams.notifications.created',
+      params: { team: 'Sales' },
+    });
   });
 
   it('renames a team', async () => {
@@ -121,12 +117,11 @@ describe('OrganizationTeamsCard', () => {
 
     button('Edit Marketing')?.click();
 
-    await vi.waitFor(() =>
-      expect(teams.update).toHaveBeenCalledWith(OWNED.id, 'team-marketing', {
-        data: changes,
-        metadata: {},
-      })
-    );
+    await settleFixture(fixture);
+    expect(teams.update).toHaveBeenCalledWith(OWNED.id, 'team-marketing', {
+      data: changes,
+      metadata: {},
+    });
   });
 
   it('opens the members of a team', async () => {
@@ -173,13 +168,12 @@ describe('OrganizationTeamsCard', () => {
     expect(confirm).toHaveBeenCalledWith(
       expect.objectContaining({ params: { team: 'Marketing' } })
     );
-    await vi.waitFor(() =>
-      expect(toast.error).toHaveBeenCalledWith({
-        title: 'persons.teams.errors.delete',
-        message:
-          'Floor plans or desks are reserved for the team: HQ, Annex / 12. Remove the team from them first.',
-      })
-    );
+    await settleFixture(fixture);
+    expect(toast.error).toHaveBeenCalledWith({
+      title: 'persons.teams.errors.delete',
+      message:
+        'Floor plans or desks are reserved for the team: HQ, Annex / 12. Remove the team from them first.',
+    });
   });
 
   it('shows employees the members only', async () => {

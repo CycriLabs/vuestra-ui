@@ -6,8 +6,8 @@ import {
   renderFeatureShellSlot,
 } from '@vuestra/components/feature-shell-container/testing';
 import { ToastService } from '@vuestra/components/toast';
-import { ApiError, QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { ApiError } from '@vuestra/core/http';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { PersonStatus } from '@vuestra/persons/api';
 import { OrganizationsApiService } from '@vuestra/persons/data-access';
@@ -35,18 +35,12 @@ describe('OrganizationsOverview', () => {
     `${portal.textContent} ${element.textContent}`.replace(/\s+/g, ' ');
   const cards = () => Array.from(element.querySelectorAll('organization-card'));
 
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await fixture.whenStable();
-  }
-
   async function render() {
     fixture = TestBed.createComponent(OrganizationsOverview);
     portal = renderFeatureShellSlot('actions');
     element = fixture.nativeElement;
     fixture.detectChanges();
-    await settle();
+    await settleFixture(fixture);
   }
 
   beforeEach(async () => {
@@ -114,10 +108,8 @@ describe('OrganizationsOverview', () => {
     element
       .querySelector<HTMLButtonElement>('#organizations-show-archived')!
       .click();
-    await vi.waitFor(async () => {
-      await fixture.whenStable();
-      expect(cards()).toHaveLength(3);
-    });
+    await settleFixture(fixture);
+    expect(cards()).toHaveLength(3);
     expect(service.list).toHaveBeenLastCalledWith(undefined);
     expect(text()).toContain('Old Ventures KG');
     expect(text()).toContain('Archived');
@@ -148,12 +140,11 @@ describe('OrganizationsOverview', () => {
       .find(button => button.textContent?.includes('Create Organization'))!
       .click();
 
-    await vi.waitFor(() =>
-      expect(navigate).toHaveBeenCalledWith([
-        '/organizations',
-        TEST_ORGANIZATIONS[0].id,
-      ])
-    );
+    await settleFixture(fixture);
+    expect(navigate).toHaveBeenCalledWith([
+      '/organizations',
+      TEST_ORGANIZATIONS[0].id,
+    ]);
     expect(service.create).toHaveBeenCalledWith({
       data: organization,
       metadata: {},
@@ -172,12 +163,11 @@ describe('OrganizationsOverview', () => {
       .find(button => button.textContent?.includes('Create Organization'))!
       .click();
 
-    await vi.waitFor(() =>
-      expect(toast.error).toHaveBeenCalledWith({
-        title: 'persons.organizationsOverview.errors.create',
-        message: 'Person with email exists.',
-      })
-    );
+    await settleFixture(fixture);
+    expect(toast.error).toHaveBeenCalledWith({
+      title: 'persons.organizationsOverview.errors.create',
+      message: 'Person with email exists.',
+    });
   });
 
   it('shows the error of a failed request', async () => {

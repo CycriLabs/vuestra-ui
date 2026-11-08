@@ -11,7 +11,7 @@ import { ToastService } from '@vuestra/components/toast';
 import {
   expectRequest,
   provideHttpTesting,
-  settleQueries,
+  settleFixture,
 } from '@vuestra/core/http/testing';
 import { I18N_SCOPE, TranslocoTestingModule } from '@vuestra/core/i18n';
 import {
@@ -182,12 +182,6 @@ describe('ProjectBoards', () => {
       b.textContent?.trim().endsWith(label)
     ) as HTMLButtonElement;
 
-  /** Waits for TanStack Query to process all responses and re-renders. */
-  async function settle() {
-    await settleQueries();
-    await fixture.whenStable();
-  }
-
   async function flush(
     method: string,
     url: string,
@@ -213,7 +207,7 @@ describe('ProjectBoards', () => {
       meta: {},
     });
     await flush('GET', issuesUrl('board-1'), TEAM_ISSUES);
-    await settle();
+    await settleFixture(fixture);
   }
 
   const move = (
@@ -368,7 +362,7 @@ describe('ProjectBoards', () => {
 
       await flushBoards();
       await flush('GET', issuesUrl('board-1'), TEAM_ISSUES);
-      await settle();
+      await settleFixture(fixture);
 
       expect(revert).not.toHaveBeenCalled();
       expect(toastError).not.toHaveBeenCalled();
@@ -389,7 +383,7 @@ describe('ProjectBoards', () => {
       // the board is reloaded to show the actual state of the issue
       await flushBoards();
       await flush('GET', issuesUrl('board-1'), TEAM_ISSUES);
-      await settle();
+      await settleFixture(fixture);
 
       expect(revert).toHaveBeenCalled();
       expect(toastError).toHaveBeenCalledWith(
@@ -401,7 +395,7 @@ describe('ProjectBoards', () => {
 
     it('does not save moves within a column', async () => {
       component().onMoved(move('EAM-3', 'doing'));
-      await settle();
+      await settleFixture(fixture);
 
       httpController.expectNone({ method: 'POST' });
     });
@@ -422,7 +416,7 @@ describe('ProjectBoards', () => {
           },
         ],
       });
-      await settle();
+      await settleFixture(fixture);
 
       expect(columnTitles()).toEqual([
         'Backlog 1',
@@ -469,7 +463,7 @@ describe('ProjectBoards', () => {
       await flush('GET', issuesUrl('board-1'), TEAM_ISSUES);
       await saved;
       await flush('GET', issuesUrl('board-3'), { swimlanes: [] });
-      await settle();
+      await settleFixture(fixture);
 
       expect(component().selectedBoardId()).toBe('board-3');
     });
@@ -515,7 +509,7 @@ describe('ProjectBoards', () => {
       await flushBoards();
       await flush('GET', issuesUrl('board-1'), TEAM_ISSUES);
       await saved;
-      await settle();
+      await settleFixture(fixture);
     });
 
     it('rejects saving settings the API refuses', async () => {
@@ -541,7 +535,7 @@ describe('ProjectBoards', () => {
   it('asks for a workflow if the project has none', async () => {
     project.set({ slug: 'eam' });
     await create();
-    await settle();
+    await settleFixture(fixture);
 
     expect(element.textContent).toContain('No workflow');
     expect(element.querySelector('vp-board')).toBeNull();
@@ -552,7 +546,7 @@ describe('ProjectBoards', () => {
     await flushBoards([]);
     await flush('GET', WORKFLOW_URL, WORKFLOW);
     await flush('GET', ASSIGNEES_URL, { data: [], meta: {} });
-    await settle();
+    await settleFixture(fixture);
 
     expect(element.textContent).toContain('No boards');
     expect(button('Create board')).toBeDefined();
@@ -569,7 +563,7 @@ describe('ProjectBoards', () => {
       { message: 'Invalid swimlane filter' },
       { status: 400, statusText: 'Bad Request' }
     );
-    await settle();
+    await settleFixture(fixture);
 
     expect(element.querySelector('vx-api-error-box')).not.toBeNull();
     expect(element.querySelector('vp-board')).toBeNull();

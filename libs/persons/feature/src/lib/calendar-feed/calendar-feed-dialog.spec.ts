@@ -2,8 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { DialogRef } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
-import { QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { CalendarFeedApiService } from '@vuestra/persons/data-access';
@@ -25,14 +24,6 @@ describe('CalendarFeedDialog', () => {
     );
   const urlInput = () =>
     element.querySelector<HTMLInputElement>('#calendar-feed-url');
-
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await vi.waitFor(() => expect(queryClient.isMutating()).toBe(0));
-    fixture.detectChanges();
-    await fixture.whenStable();
-  }
 
   async function create(active: boolean) {
     confirm = vi.fn(() => of(true));
@@ -72,8 +63,9 @@ describe('CalendarFeedDialog', () => {
     fixture = TestBed.createComponent(CalendarFeedDialog);
     element = fixture.nativeElement;
     fixture.detectChanges();
-    await vi.waitFor(() => expect(feed.read).toHaveBeenCalled());
-    await settle();
+    await settleFixture(fixture);
+    expect(feed.read).toHaveBeenCalled();
+    await settleFixture(fixture);
   }
 
   it('creates a subscription and shows its URL once', async () => {
@@ -82,7 +74,7 @@ describe('CalendarFeedDialog', () => {
     expect(button('Revoke')).toBeUndefined();
 
     button('Create subscription')!.click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(confirm).not.toHaveBeenCalled();
     expect(urlInput()!.value).toBe('https://api.example.com/feeds/secret.ics');
@@ -103,7 +95,7 @@ describe('CalendarFeedDialog', () => {
     await create(true);
 
     button('Regenerate')!.click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(confirm).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -118,7 +110,7 @@ describe('CalendarFeedDialog', () => {
     await create(true);
 
     button('Revoke')!.click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(feed.revoke).toHaveBeenCalled();
     expect(text()).toContain('You have no calendar subscription yet.');

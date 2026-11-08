@@ -11,8 +11,8 @@ import {
 } from '@vuestra/components/feature-shell-container/testing';
 import { FloorPlan } from '@vuestra/pro/floor-editor';
 import { ToastService } from '@vuestra/components/toast';
-import { ApiError, QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { ApiError } from '@vuestra/core/http';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { writeDeskMarker } from '@vuestra/persons/api';
 import {
@@ -78,9 +78,7 @@ describe('FloorPlanEditor', () => {
     portal = renderFeatureShellSlot('actions');
     element = fixture.nativeElement;
     fixture.detectChanges();
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await fixture.whenStable();
+    await settleFixture(fixture);
     store = fixture.debugElement.injector.get(FloorPlanEditorStore);
   }
 
@@ -205,7 +203,8 @@ describe('FloorPlanEditor', () => {
     fixture.detectChanges();
 
     button('Save')!.click();
-    await vi.waitFor(() => expect(toast.success).toHaveBeenCalled());
+    await settleFixture(fixture);
+    expect(toast.success).toHaveBeenCalled();
     fixture.detectChanges();
 
     expect(floorPlans.saveLayout).toHaveBeenCalledWith(
@@ -227,12 +226,14 @@ describe('FloorPlanEditor', () => {
     fixture.detectChanges();
 
     button('Save')!.click();
-    await vi.waitFor(() => expect(store.conflict()).toBe(true));
+    await settleFixture(fixture);
+    expect(store.conflict()).toBe(true);
     fixture.detectChanges();
     expect(text()).toContain('Someone else changed this floor plan');
 
     button('Reload')!.click();
-    await vi.waitFor(() => expect(floorPlans.read).toHaveBeenCalledTimes(2));
+    await settleFixture(fixture);
+    expect(floorPlans.read).toHaveBeenCalledTimes(2);
     expect(store.dirty()).toBe(false);
   });
 
@@ -254,7 +255,8 @@ describe('FloorPlanEditor', () => {
     fixture.detectChanges();
 
     button('Save')!.click();
-    await vi.waitFor(() => expect(store.layoutErrors()).toHaveLength(1));
+    await settleFixture(fixture);
+    expect(store.layoutErrors()).toHaveLength(1);
     fixture.detectChanges();
 
     expect(text()).toContain(
@@ -288,7 +290,8 @@ describe('FloorPlanEditor', () => {
     fixture.detectChanges();
 
     button('Save')!.click();
-    await vi.waitFor(() => expect(store.layoutErrors()).toHaveLength(2));
+    await settleFixture(fixture);
+    expect(store.layoutErrors()).toHaveLength(2);
     fixture.detectChanges();
 
     expect(text()).toContain(

@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
-import { ApiError, QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { ApiError } from '@vuestra/core/http';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { TeamDto } from '@vuestra/persons/api';
 import {
@@ -86,13 +86,7 @@ describe('TeamMembersDialog', () => {
     fixture = TestBed.createComponent(TeamMembersDialog);
     element = fixture.nativeElement;
     fixture.detectChanges();
-    await settle();
-  }
-
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await fixture.whenStable();
+    await settleFixture(fixture);
   }
 
   beforeEach(() => {
@@ -136,19 +130,16 @@ describe('TeamMembersDialog', () => {
     component().selected.set(['emp-olivia', 'emp-adam']);
     component().onAdd();
 
-    await vi.waitFor(() =>
-      expect(teams.addMembers).toHaveBeenCalledWith(
-        OWNED.id,
-        'team-marketing',
-        { data: { employmentIds: ['emp-olivia', 'emp-adam'] }, metadata: {} }
-      )
-    );
-    await vi.waitFor(() =>
-      expect(toast.success).toHaveBeenCalledWith({
-        message: 'persons.teamMembersDialog.notifications.added',
-        params: { team: 'Marketing' },
-      })
-    );
+    await settleFixture(fixture);
+    expect(teams.addMembers).toHaveBeenCalledWith(OWNED.id, 'team-marketing', {
+      data: { employmentIds: ['emp-olivia', 'emp-adam'] },
+      metadata: {},
+    });
+    await settleFixture(fixture);
+    expect(toast.success).toHaveBeenCalledWith({
+      message: 'persons.teamMembersDialog.notifications.added',
+      params: { team: 'Marketing' },
+    });
   });
 
   it('removes a member', async () => {
@@ -158,12 +149,11 @@ describe('TeamMembersDialog', () => {
       .querySelector<HTMLButtonElement>('[aria-label="Remove Alice Doe"]')
       ?.click();
 
-    await vi.waitFor(() =>
-      expect(teams.removeMember).toHaveBeenCalledWith(
-        OWNED.id,
-        'team-marketing',
-        'emp-alice'
-      )
+    await settleFixture(fixture);
+    expect(teams.removeMember).toHaveBeenCalledWith(
+      OWNED.id,
+      'team-marketing',
+      'emp-alice'
     );
   });
 
@@ -181,12 +171,11 @@ describe('TeamMembersDialog', () => {
     component().selected.set(['emp-other']);
     component().onAdd();
 
-    await vi.waitFor(() =>
-      expect(toast.error).toHaveBeenCalledWith({
-        title: 'persons.teamMembersDialog.errors.add',
-        message: 'Only employees of the organization can become members.',
-      })
-    );
+    await settleFixture(fixture);
+    expect(toast.error).toHaveBeenCalledWith({
+      title: 'persons.teamMembersDialog.errors.add',
+      message: 'Only employees of the organization can become members.',
+    });
   });
 
   it('shows employees the members only', async () => {

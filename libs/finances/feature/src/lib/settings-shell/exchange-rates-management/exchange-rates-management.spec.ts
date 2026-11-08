@@ -13,7 +13,7 @@ import { ToastService } from '@vuestra/components/toast';
 import {
   expectRequest,
   provideHttpTesting,
-  settleQueries,
+  settleFixture,
 } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
@@ -84,11 +84,6 @@ describe('ExchangeRatesManagement', () => {
         candidate.getAttribute('aria-label') === label
     ) as HTMLButtonElement;
 
-  async function settle() {
-    await settleQueries();
-    await fixture.whenStable();
-  }
-
   async function flush(
     url: string,
     body: Parameters<TestRequest['flush']>[0],
@@ -147,7 +142,7 @@ describe('ExchangeRatesManagement', () => {
   it('shows the rates with their direction and source', async () => {
     await flushRates();
     await flush(SYNC_URL, null, { status: 404, statusText: 'Not Found' });
-    await settle();
+    await settleFixture(fixture);
 
     expect(text()).toContain('1 EUR = 1.0850 USD');
     expect(text()).toContain('1 EUR = 177.8200 JPY');
@@ -161,14 +156,14 @@ describe('ExchangeRatesManagement', () => {
   it('shows an error with a retry when the rates cannot be loaded', async () => {
     await flush(FIRST_PAGE, null, { status: 500, statusText: 'Server Error' });
     await flush(SYNC_URL, null, { status: 404, statusText: 'Not Found' });
-    await settle();
+    await settleFixture(fixture);
 
     expect(text()).toContain('The exchange rates could not be loaded');
 
     button('Retry').click();
     await flushRates();
     await flush(SYNC_URL, null, { status: 404, statusText: 'Not Found' });
-    await settle();
+    await settleFixture(fixture);
 
     expect(text()).toContain('1 EUR = 1.0850 USD');
   });
@@ -176,7 +171,7 @@ describe('ExchangeRatesManagement', () => {
   it('blocks a new synchronization while one runs and reloads the rates once it finished', async () => {
     await flushRates();
     await flush(SYNC_URL, run({ status: 'RUNNING' }));
-    await settle();
+    await settleFixture(fixture);
 
     expect(text()).toContain('Running');
     expect(button('Synchronize exchange rates').disabled).toBe(true);
@@ -195,7 +190,7 @@ describe('ExchangeRatesManagement', () => {
     );
     // the finished run reloads the rates
     await flushRates();
-    await settle();
+    await settleFixture(fixture);
 
     expect(button('Synchronize exchange rates').disabled).toBe(false);
     expect(text()).toContain('Synchronization succeeded');
@@ -217,7 +212,7 @@ describe('ExchangeRatesManagement', () => {
         errors: ['The rates of frankfurter are stale since 2026-10-09'],
       })
     );
-    await settle();
+    await settleFixture(fixture);
 
     expect(text()).toContain('Synchronization failed');
     expect(text()).toContain(
@@ -230,7 +225,7 @@ describe('ExchangeRatesManagement', () => {
   it('follows a started synchronization and reloads the rates once it finished', async () => {
     await flushRates();
     await flush(SYNC_URL, null, { status: 404, statusText: 'Not Found' });
-    await settle();
+    await settleFixture(fixture);
 
     openDialog.mockReturnValue({ closed: of(run({ status: 'RUNNING' })) });
     button('Synchronize exchange rates').click();
@@ -243,7 +238,7 @@ describe('ExchangeRatesManagement', () => {
       })
     );
     await flushRates();
-    await settle();
+    await settleFixture(fixture);
 
     expect(toast.success).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -258,7 +253,7 @@ describe('ExchangeRatesManagement', () => {
       SYNC_URL,
       run({ status: 'SUCCEEDED', finishedAt: '2026-10-17T16:31:02' })
     );
-    await settle();
+    await settleFixture(fixture);
 
     button('Refresh').click();
     await flushRates();
@@ -271,7 +266,7 @@ describe('ExchangeRatesManagement', () => {
         finishedAt: '2026-10-18T06:00:02',
       })
     );
-    await settle();
+    await settleFixture(fixture);
 
     expect(text()).toContain('Scheduled');
     expect(toast.success).not.toHaveBeenCalled();
@@ -280,7 +275,7 @@ describe('ExchangeRatesManagement', () => {
   it('deletes a rate after confirmation and reloads the rates', async () => {
     await flushRates();
     await flush(SYNC_URL, null, { status: 404, statusText: 'Not Found' });
-    await settle();
+    await settleFixture(fixture);
 
     (
       fixture.componentInstance as unknown as {
@@ -300,7 +295,7 @@ describe('ExchangeRatesManagement', () => {
     );
     expect(request.request.method).toBe('POST');
     await flushRates([RATES[1]]);
-    await settle();
+    await settleFixture(fixture);
 
     expect(text()).not.toContain('1 EUR = 1.0850 USD');
   });

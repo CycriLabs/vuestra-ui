@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ToastService } from '@vuestra/components/toast';
-import { ApiError, QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { ApiError } from '@vuestra/core/http';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { OrganizationDto } from '@vuestra/persons/api';
 import { DeskBookingSettingsApiService } from '@vuestra/persons/data-access';
@@ -43,9 +43,7 @@ describe('DeskBookingSettingsCard', () => {
     fixture.componentInstance.organization.set(organization);
     element = fixture.nativeElement;
     fixture.detectChanges();
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await fixture.whenStable();
+    await settleFixture(fixture);
   }
 
   async function type(id: string, value: string) {
@@ -57,7 +55,8 @@ describe('DeskBookingSettingsCard', () => {
 
   async function save() {
     saveButton()!.click();
-    await vi.waitFor(() => expect(saveButton()!.disabled).toBe(false));
+    await settleFixture(fixture);
+    expect(saveButton()!.disabled).toBe(false);
     await fixture.whenStable();
   }
 
