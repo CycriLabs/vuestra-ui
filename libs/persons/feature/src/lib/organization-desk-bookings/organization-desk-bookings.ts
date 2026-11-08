@@ -31,6 +31,7 @@ import {
   DeskTypeMapping,
 } from '@vuestra/persons/api';
 import { parseISO } from 'date-fns';
+import { rangeLabel } from '../desk-booking/room-timeline-model';
 import { DeskBookingActions } from '../desk-booking-changes/desk-booking-actions';
 import { personName } from '../desk-booking/desk-booking-model';
 import { DESK_BOOKING_PARAMS } from '../desk-booking/desk-booking-store';
@@ -180,11 +181,22 @@ const I18N = 'persons.organizationDeskBookings';
                     >{{ typeIcon(booking) }}</vx-icon
                   >
                   {{ booking.deskNumber }}
+                  @if (booking.title) {
+                    <span class="text-muted-foreground truncate">
+                      · {{ booking.title }}
+                    </span>
+                  }
                 </span>
               </ng-template>
 
               <ng-template let-booking vxCellDef="slot">
-                <vx-tag>{{ slotLabel(booking.slot) | transloco }}</vx-tag>
+                @if (booking.startTime) {
+                  <vx-tag data-test="room-time">{{
+                    timeRange(booking)
+                  }}</vx-tag>
+                } @else {
+                  <vx-tag>{{ slotLabel(booking.slot) | transloco }}</vx-tag>
+                }
               </ng-template>
 
               <ng-template let-booking vxCellDef="person">
@@ -334,6 +346,11 @@ export class OrganizationDeskBookings {
 
   protected readonly rowId = (booking: DeskBookingDto) => booking.id;
 
+  /** E.g. "09:00–10:30". */
+  protected timeRange(booking: DeskBookingDto): string {
+    return rangeLabel(booking.startTime, booking.endTime);
+  }
+
   protected typeIcon(booking: DeskBookingDto): string {
     return DeskTypeIcons[booking.deskType ?? 'DESK'];
   }
@@ -388,6 +405,9 @@ export class OrganizationDeskBookings {
       [DESK_BOOKING_PARAMS.floorPlan]: booking.floorPlanId,
       [DESK_BOOKING_PARAMS.date]: booking.date,
       [DESK_BOOKING_PARAMS.slot]: booking.slot,
+      ...(booking.deskType && booking.deskType !== 'DESK'
+        ? { [DESK_BOOKING_PARAMS.type]: booking.deskType }
+        : {}),
     };
   }
 

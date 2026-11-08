@@ -6,6 +6,7 @@ import { DatePicker } from '@vuestra/components/date-picker';
 import { EmptyState } from '@vuestra/components/empty-state';
 import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
 import { FormFieldImports } from '@vuestra/components/form-field';
+import { Input } from '@vuestra/components/input';
 import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
 import { Select } from '@vuestra/components/select';
@@ -23,6 +24,10 @@ import {
   DeskTypeIcons,
   DeskTypeMapping,
   FreeDeskDto,
+  minutesOf,
+  ROOM_BOOKING_STEP_MINUTES,
+  timeOf,
+  timeOptions,
 } from '@vuestra/persons/api';
 import { PropertyFilter, PropertyList } from '@vuestra/properties/ui';
 import { parseISO } from 'date-fns';
@@ -32,7 +37,7 @@ import {
   personName,
 } from '../desk-booking/desk-booking-model';
 import { bookingParams } from './find-desk-model';
-import { FindDeskStore } from './find-desk-store';
+import { FindDeskStore, START_TIMES } from './find-desk-store';
 
 /**
  * "Find a desk": the desks of all floor plans of an organization that are
@@ -51,6 +56,7 @@ import { FindDeskStore } from './find-desk-store';
     FeatureShellActions,
     FormFieldImports,
     Icon,
+    Input,
     NotificationBox,
     PropertyFilter,
     PropertyList,
@@ -113,19 +119,61 @@ import { FindDeskStore } from './find-desk-store';
                   (valueChange)="onDate($event)"
                 />
               </vx-form-field>
-              <vx-form-field>
-                <label for="find-desk-slot" vxLabel>{{ t('slot') }}</label>
-                <vx-select
-                  bindLabel="label"
-                  bindValue="value"
-                  id="find-desk-slot"
-                  [clearable]="false"
-                  [items]="slotOptions()"
-                  [searchable]="false"
-                  [value]="store.slot()"
-                  (valueChange)="onSlot($any($event))"
-                />
-              </vx-form-field>
+              @if (store.isRoom()) {
+                <div class="grid grid-cols-2 gap-3">
+                  <vx-form-field>
+                    <label for="find-room-start" vxLabel>{{
+                      t('start')
+                    }}</label>
+                    <vx-select
+                      id="find-room-start"
+                      [clearable]="false"
+                      [items]="startTimes"
+                      [value]="store.startTime()"
+                      (valueChange)="onStart($any($event))"
+                    />
+                  </vx-form-field>
+                  <vx-form-field>
+                    <label for="find-room-end" vxLabel>{{ t('end') }}</label>
+                    <vx-select
+                      id="find-room-end"
+                      [clearable]="false"
+                      [items]="endTimes()"
+                      [value]="store.endTime()"
+                      (valueChange)="onEnd($any($event))"
+                    />
+                  </vx-form-field>
+                </div>
+                <vx-form-field>
+                  <label for="find-room-capacity" vxLabel>
+                    {{ t('minCapacity') }}
+                  </label>
+                  <input
+                    id="find-room-capacity"
+                    min="1"
+                    step="1"
+                    type="number"
+                    vxInput
+                    [placeholder]="t('anyCapacity')"
+                    [value]="store.minCapacity() ?? ''"
+                    (change)="onCapacity($event)"
+                  />
+                </vx-form-field>
+              } @else {
+                <vx-form-field>
+                  <label for="find-desk-slot" vxLabel>{{ t('slot') }}</label>
+                  <vx-select
+                    bindLabel="label"
+                    bindValue="value"
+                    id="find-desk-slot"
+                    [clearable]="false"
+                    [items]="slotOptions()"
+                    [searchable]="false"
+                    [value]="store.slot()"
+                    (valueChange)="onSlot($any($event))"
+                  />
+                </vx-form-field>
+              }
               @if (store.isAdmin()) {
                 <vx-form-field>
                   <label for="find-desk-person" vxLabel>
@@ -201,6 +249,13 @@ import { FindDeskStore } from './find-desk-store';
                                 <span class="font-medium">
                                   {{ t(key('desk'), { number: desk.number }) }}
                                 </span>
+                                @if (desk.capacity) {
+                                  <span class="text-muted-foreground text-sm">
+                                    {{
+                                      t('seats', { capacity: desk.capacity })
+                                    }}
+                                  </span>
+                                }
                                 @if (desk.description) {
                                   <span class="text-muted-foreground text-sm">
                                     {{ desk.description }}
@@ -242,6 +297,13 @@ export class FindDesk {
   protected readonly store = inject(FindDeskStore);
   protected readonly typeIcons = DeskTypeIcons;
   protected readonly typeLabels = DeskTypeMapping;
+  protected readonly startTimes = START_TIMES;
+  /** The ends after the start. */
+  protected readonly endTimes = computed(() =>
+    timeOptions(
+      timeOf(minutesOf(this.store.startTime()) + ROOM_BOOKING_STEP_MINUTES)
+    )
+  );
 
   protected readonly date = computed(() => parseISO(this.store.date()));
   protected readonly firstDate = computed(() =>
@@ -297,6 +359,29 @@ export class FindDesk {
 
   protected onType(type: DeskType | null) {
     if (type) this.store.selectType(type);
+  }
+
+  /** A new start keeps the duration of the meeting, up to the last end. */
+  protected onStart(startTime: string | null) {
+    if (!startTime) return;
+    const duration =
+      minutesOf(this.store.endTime()) - minutesOf(this.store.startTime());
+    const lastEnd =
+      minutesOf(START_TIMES[START_TIMES.length - 1]) +
+      ROOM_BOOKING_STEP_MINUTES;
+    this.store.selectTimes(
+      startTime,
+      timeOf(Math.min(minutesOf(startTime) + duration, lastEnd))
+    );
+  }
+
+  protected onEnd(endTime: string | null) {
+    if (endTime) this.store.selectTimes(this.store.startTime(), endTime);
+  }
+
+  protected onCapacity(event: Event) {
+    const value = (event.target as HTMLInputElement).valueAsNumber;
+    this.store.selectMinCapacity(Number.isNaN(value) ? null : value);
   }
 
   protected onDate(date: Date | null) {

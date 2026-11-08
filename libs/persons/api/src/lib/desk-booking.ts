@@ -43,6 +43,8 @@ export interface DeskBookingDto {
   title?: string | null;
   /** The invited attendees of a meeting room booking, by name. */
   attendees?: BookingPersonDto[];
+  /** In the own bookings: whether the person attends the booking of someone else. */
+  attending?: boolean;
   person: BookingPersonDto;
   /** Who made the booking: the person themselves, or an admin booking on their behalf. */
   createdBy?: BookingPersonDto | null;
@@ -123,8 +125,10 @@ export interface DeskAvailabilityBookingDto {
   mine: boolean;
   /** Whether the current person is invited to the meeting room booking. */
   attending?: boolean;
-  /** The title of a meeting room booking, hidden like the person. */
+  /** The title of a meeting room booking, for its booker, attendees and admins. */
   title?: string | null;
+  /** The attendees of a meeting room booking, shown like the title. */
+  attendees?: BookingPersonDto[];
   /** Missing for bookings of others when the organization hides booker names. */
   person?: BookingPersonDto | null;
 }

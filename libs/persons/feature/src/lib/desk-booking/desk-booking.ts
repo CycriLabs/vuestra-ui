@@ -39,6 +39,8 @@ import { DeskDetails } from './desk-details';
 import { DeskList } from './desk-list';
 import { DeskStateIcon } from './desk-state-icon';
 import { DeskSuggestions } from './desk-suggestions';
+import { RoomTimeline, TimelineOpen, TimelinePick } from './room-timeline';
+import { timelineRows, timelineTicks } from './room-timeline-model';
 
 const I18N = 'persons.deskBooking';
 
@@ -65,6 +67,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
     DeskStateIcon,
     DeskSuggestions,
     EmptyState,
+    RoomTimeline,
     VpFloorViewer,
     FeatureShellActions,
     Icon,
@@ -134,6 +137,22 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
             <vx-api-error-box [query]="store.floorPlanQuery" />
           } @else if (store.availabilityQuery.isError()) {
             <vx-api-error-box [query]="store.availabilityQuery" />
+          } @else if (store.isRoom()) {
+            <desk-booking-policies [block]="store.roomBlock()" />
+            <room-timeline
+              [canOpenAll]="store.isAdmin()"
+              [rows]="roomRows()"
+              [ticks]="roomTicks()"
+              [(selectedMarker)]="selectedMarker"
+              (open)="onOpenRoom($event)"
+              (pick)="onPickRoom($event)"
+            />
+            <vp-floor-viewer
+              class="min-h-[24rem]"
+              [imageResolver]="store.resolveImage"
+              [plan]="plan()"
+              [(selectedMarker)]="selectedMarker"
+            />
           } @else {
             <desk-booking-policies
               [block]="store.block()"
@@ -349,6 +368,23 @@ export class DeskBooking {
     typeKey(this.store.type(), 'selectDesk')
   );
 
+  /** The rooms of the plan over its opening hours; none bookable when closed. */
+  protected readonly roomRows = computed(() => {
+    const { opensAt, closesAt } = this.store.roomHours();
+    const rows = timelineRows(
+      this.availability()?.desks ?? [],
+      opensAt,
+      closesAt
+    );
+    return this.store.roomBlock()
+      ? rows.map(row => ({ ...row, cells: [] }))
+      : rows;
+  });
+  protected readonly roomTicks = computed(() => {
+    const { opensAt, closesAt } = this.store.roomHours();
+    return timelineTicks(opensAt, closesAt);
+  });
+
   /** The desks per floor for the list next to the plan. */
   protected readonly desks = computed(() =>
     deskList(
@@ -397,6 +433,16 @@ export class DeskBooking {
     } else {
       this.store.selectDesk(desk.floorPlanId, desk.markerId);
     }
+  }
+
+  protected onPickRoom({ room, startTime }: TimelinePick) {
+    this.selectedMarker.set(room.markerId);
+    this.store.openRoomDialog(room, startTime).subscribe();
+  }
+
+  protected onOpenRoom({ room, booking }: TimelineOpen) {
+    this.selectedMarker.set(room.markerId);
+    this.store.openRoomBooking(room, booking).subscribe();
   }
 
   protected onRepeat(desk: DeskAvailabilityDto, slot: DeskBookingSlot) {

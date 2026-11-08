@@ -11,7 +11,10 @@ export type NotificationType =
   | 'DESK_BOOKING_SERIES_CREATED_BY_OTHER'
   | 'DESK_BOOKING_SERIES_CANCELLED'
   | 'DESK_BOOKING_SERIES_CANCELLED_BY_OTHER'
-  | 'DESK_BOOKING_REMINDER';
+  | 'DESK_BOOKING_REMINDER'
+  | 'ROOM_BOOKING_INVITATION'
+  | 'ROOM_BOOKING_INVITATION_CHANGED'
+  | 'ROOM_BOOKING_INVITATION_CANCELLED';
 
 /** Translation keys of the notification types, relative to `settings.secNotifications.types`. */
 export const NotificationTypeMapping: Record<NotificationType, string> = {
@@ -28,6 +31,9 @@ export const NotificationTypeMapping: Record<NotificationType, string> = {
   ['DESK_BOOKING_SERIES_CANCELLED_BY_OTHER']:
     'deskBookingSeriesCancelledByOther',
   ['DESK_BOOKING_REMINDER']: 'deskBookingReminder',
+  ['ROOM_BOOKING_INVITATION']: 'roomBookingInvitation',
+  ['ROOM_BOOKING_INVITATION_CHANGED']: 'roomBookingInvitationChanged',
+  ['ROOM_BOOKING_INVITATION_CANCELLED']: 'roomBookingInvitationCancelled',
 };
 
 /** Translation keys of the known channels, relative to `settings.secNotifications.channels`. */

@@ -10,7 +10,7 @@ import {
 
 /**
  * Floor plans of the specs; every organization gets the same two plans. The
- * annex has two parking spaces next to its desks.
+ * annex has two parking spaces and a meeting room for six next to its desks.
  */
 
 interface MockDesk {
@@ -20,6 +20,7 @@ interface MockDesk {
   description?: string;
   active?: boolean;
   type?: DeskType;
+  capacity?: number;
 }
 
 function wallsOf(x1: number, y1: number, x2: number, y2: number) {
@@ -63,6 +64,7 @@ function floor(id: string, name: string, desks: MockDesk[]) {
           ...(desk.description ? { description: desk.description } : {}),
           ...(desk.active === false ? { active: false } : {}),
           ...(desk.type ? { type: desk.type } : {}),
+          ...(desk.capacity ? { capacity: desk.capacity } : {}),
         }
       )
     ),
@@ -102,6 +104,7 @@ const ANNEX_LAYOUT = {
       ...row('D', 300).slice(0, 3),
       { number: 'P-1', x: 220, y: 500, type: 'PARKING_SPACE' },
       { number: 'P-2', x: 400, y: 500, type: 'PARKING_SPACE' },
+      { number: 'R-1', x: 760, y: 500, type: 'MEETING_ROOM', capacity: 6 },
     ]),
   ],
 };

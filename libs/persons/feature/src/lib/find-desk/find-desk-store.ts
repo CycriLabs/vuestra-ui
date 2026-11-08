@@ -3,7 +3,14 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiError, injectQuery } from '@vuestra/core/http';
 import { TranslocoService } from '@vuestra/core/i18n';
-import { DeskBookingSlot, DeskType } from '@vuestra/persons/api';
+import {
+  DESK_TYPES,
+  DeskBookingSlot,
+  DeskType,
+  minutesOf,
+  timeOf,
+  timeOptions,
+} from '@vuestra/persons/api';
 import {
   DESK_BOOKING_SETTINGS_KEYS,
   DESK_BOOKINGS_KEYS,
@@ -45,6 +52,21 @@ const DEFAULT_WINDOW_DAYS = 14;
 const MAX_WINDOW_DAYS = 365;
 /** Employees offered to search for. */
 const MAX_EMPLOYEES = 500;
+/** The meeting searched for without times in the URL. */
+const DEFAULT_START = '09:00';
+/** The last end of a meeting on a day. */
+const LAST_END = '23:45';
+
+/** Query parameters of the room search, besides those of the booking page. */
+export const FIND_ROOM_PARAMS = {
+  start: 'start',
+  end: 'end',
+  capacity: 'capacity',
+} as const;
+
+const TIMES = timeOptions();
+/** Meetings start before the last end. */
+export const START_TIMES = TIMES.slice(0, -1);
 
 /**
  * The free desk search of an organization: desk type, date, slot, the
@@ -134,7 +156,7 @@ export class FindDeskStore {
   });
   /** The desk types the floor plans of the organization have. */
   readonly types = computed(() =>
-    typesOf(this.floorPlansQuery.data()?.data ?? [])
+    typesOf(this.floorPlansQuery.data()?.data ?? [], DESK_TYPES)
   );
   readonly type = computed<DeskType>(() =>
     typeOf(this.params()[DESK_BOOKING_PARAMS.type], this.types())
@@ -168,14 +190,39 @@ export class FindDeskStore {
       : 'FULL_DAY';
   });
   readonly filters = computed(() => fromPropertyFilterParams(this.params()));
+  /** Meeting rooms are searched for a time range and a minimum capacity. */
+  readonly isRoom = computed(() => this.type() === 'MEETING_ROOM');
+  readonly startTime = computed(() => {
+    const start = this.params()[FIND_ROOM_PARAMS.start];
+    return start && START_TIMES.includes(start) ? start : DEFAULT_START;
+  });
+  /** The end of the URL if after the start, else an hour after the start. */
+  readonly endTime = computed(() => {
+    const start = minutesOf(this.startTime());
+    const end = this.params()[FIND_ROOM_PARAMS.end];
+    return end && TIMES.includes(end) && minutesOf(end) > start
+      ? end
+      : timeOf(Math.min(start + 60, minutesOf(LAST_END)));
+  });
+  readonly minCapacity = computed(() => {
+    const capacity = Number(this.params()[FIND_ROOM_PARAMS.capacity]);
+    return Number.isInteger(capacity) && capacity > 0 ? capacity : null;
+  });
 
   readonly freeDesksQuery = injectQuery(() => {
     const id = this.organizationId();
     const personId = this.searchFor()?.personId;
     const type = this.type();
+    const minCapacity = this.minCapacity();
     const request = {
       date: this.date(),
-      slot: this.slot(),
+      ...(this.isRoom()
+        ? {
+            startTime: this.startTime(),
+            endTime: this.endTime(),
+            ...(minCapacity ? { minCapacity } : {}),
+          }
+        : { slot: this.slot() }),
       ...(type !== 'DESK' ? { type } : {}),
       filters: this.filters(),
       ...(personId ? { personId } : {}),
@@ -220,6 +267,21 @@ export class FindDeskStore {
     this.navigate({
       ...removed,
       [DESK_BOOKING_PARAMS.type]: type === 'DESK' ? null : type,
+    });
+  }
+
+  /** The time range of the meeting; an end before the start moves along. */
+  selectTimes(startTime: string, endTime: string) {
+    this.navigate({
+      [FIND_ROOM_PARAMS.start]: startTime,
+      [FIND_ROOM_PARAMS.end]: endTime,
+    });
+  }
+
+  selectMinCapacity(capacity: number | null) {
+    this.navigate({
+      [FIND_ROOM_PARAMS.capacity]:
+        capacity && capacity > 0 ? String(capacity) : null,
     });
   }
 

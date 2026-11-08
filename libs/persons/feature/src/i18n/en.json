@@ -504,7 +504,20 @@
       "SERIES_HAS_NO_VALID_OCCURRENCE": "None of the dates of the series can be booked.",
       "COLLEAGUE_SELF": "You cannot add yourself as a colleague.",
       "ANALYTICS_RANGE_INVALID": "The period has to start before it ends and must not be too long.",
-      "PRESENCE_REPORT_DISABLED": "The organization turned the presence report off."
+      "PRESENCE_REPORT_DISABLED": "The organization turned the presence report off.",
+      "DESK_TYPE_MISMATCH": "This booking cannot be moved to another kind of desk.",
+      "DESK_BOOKING_SLOT_REQUIRED": "Select a time.",
+      "TIME_RANGE_NOT_SUPPORTED": "Only meeting rooms are booked for a time range.",
+      "ROOM_TIME_REQUIRED": "Select the start and end of the meeting.",
+      "ROOM_TIME_INVALID": "The meeting must end after it starts, in steps of 15 minutes.",
+      "ROOM_TIME_IN_PAST": "The meeting has already started.",
+      "OUTSIDE_OPENING_HOURS": "The meeting must lie within the opening hours of the floor plan.",
+      "ROOM_MAX_DURATION_EXCEEDED": "The meeting is longer than allowed.",
+      "ROOM_ALREADY_BOOKED": "The room is already booked at this time.",
+      "ROOM_CAPACITY_EXCEEDED": "The room has fewer seats than attendees.",
+      "ROOM_TITLE_REQUIRED": "Enter a title.",
+      "ATTENDEE_NOT_EMPLOYED": "Attendees must be employees of the organization.",
+      "ROOM_SERIES_NOT_SUPPORTED": "Meeting rooms cannot be booked as a series."
     },
     "myBookings": "My bookings",
     "policies": "Booking limits",
@@ -567,6 +580,13 @@
           "booked": "The parking space was booked."
         }
       }
+    },
+    "timeline": {
+      "label": "Meeting rooms",
+      "empty": "This floor plan has no meeting rooms yet.",
+      "seats": "{{capacity}} seats",
+      "bookAt": "Book room {{number}} at {{time}}",
+      "booked": "Booked"
     }
   },
   "deskBookingSeries": {
@@ -704,7 +724,8 @@
     "cancelUntil": "Cancellation was possible until {{date}}",
     "moreLabel": "Actions for desk {{desk}} on {{date}}",
     "calendarFeed": "Calendar subscription",
-    "colleagues": "My colleagues"
+    "colleagues": "My colleagues",
+    "attending": "Invited by {{name}}"
   },
   "organizationDeskBookings": {
     "title": "Bookings of the organization",
@@ -781,8 +802,20 @@
         "emptyTitle": "No free parking space",
         "emptyText": "No parking space matches the date, time and filters. Try another day or fewer filters.",
         "desk": "Parking space {{number}}"
+      },
+      "MEETING_ROOM": {
+        "results": "Free meeting rooms",
+        "count": "{{count}} free meeting rooms",
+        "emptyTitle": "No free meeting room",
+        "emptyText": "No meeting room matches the date, time, seats and filters. Try another time or fewer filters.",
+        "desk": "Room {{number}}"
       }
-    }
+    },
+    "start": "Start",
+    "end": "End",
+    "minCapacity": "Minimum seats",
+    "anyCapacity": "Any",
+    "seats": "{{capacity}} seats"
   },
   "colleagues-page": "My colleagues",
   "office-page": "Who is in the office",
@@ -861,6 +894,42 @@
     },
     "errors": {
       "export": "Export failed"
+    }
+  },
+  "roomBooking": {
+    "title": "Book room {{number}}",
+    "changeTitle": "Change booking of room {{number}}",
+    "capacity": "{{capacity}} seats",
+    "hours": "open {{from}}–{{to}}",
+    "bookingFor": "The room is booked for {{name}}.",
+    "meeting": "Title",
+    "meetingPlaceholder": "e.g. Team meeting",
+    "date": "Date",
+    "start": "Start",
+    "end": "End",
+    "maxDuration": "At most {{duration}}",
+    "attendees": "Attendees",
+    "noAttendees": "No attendees",
+    "attendeesHint": "Attendees are invited by email.",
+    "cancelBooking": "Cancel booking",
+    "close": "Close",
+    "save": "Save",
+    "book": "Book",
+    "problems": {
+      "order": "The meeting must end after it starts.",
+      "duration": "A meeting lasts at most {{duration}}.",
+      "overlap": "The room is already booked at this time.",
+      "capacity": "The room has {{capacity}} seats, including yours."
+    },
+    "notifications": {
+      "booked": "The room was booked.",
+      "changed": "The booking was changed.",
+      "cancelled": "The booking was cancelled."
+    },
+    "errors": {
+      "book": "The room could not be booked",
+      "change": "The booking could not be changed",
+      "cancel": "The booking could not be cancelled"
     }
   }
 }

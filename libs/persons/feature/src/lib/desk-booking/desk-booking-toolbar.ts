@@ -125,19 +125,21 @@ import { DeskBookingStore } from './desk-booking-store';
               <vx-icon>chevron_right</vx-icon>
             </button>
           </div>
-          <vx-form-field class="w-48">
-            <label for="desk-booking-slot" vxLabel>{{ t('slot') }}</label>
-            <vx-select
-              bindLabel="label"
-              bindValue="value"
-              id="desk-booking-slot"
-              [clearable]="false"
-              [items]="slotOptions()"
-              [searchable]="false"
-              [value]="store.slot()"
-              (valueChange)="onSlot($event)"
-            />
-          </vx-form-field>
+          @if (!store.isRoom()) {
+            <vx-form-field class="w-48">
+              <label for="desk-booking-slot" vxLabel>{{ t('slot') }}</label>
+              <vx-select
+                bindLabel="label"
+                bindValue="value"
+                id="desk-booking-slot"
+                [clearable]="false"
+                [items]="slotOptions()"
+                [searchable]="false"
+                [value]="store.slot()"
+                (valueChange)="onSlot($event)"
+              />
+            </vx-form-field>
+          }
         }
         @if (store.isAdmin()) {
           <vx-form-field class="w-56">

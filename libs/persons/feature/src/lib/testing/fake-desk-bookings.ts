@@ -5,6 +5,7 @@ import {
   BookingPersonDto,
   CreateDeskBookingDto,
   DAYS_OF_WEEK,
+  DeskBookingChangeDto,
   DeskBookingDto,
   DeskBookingErrorCode,
   DeskType,
@@ -13,6 +14,7 @@ import {
   FreeDesksRequestDto,
   MyDeskBookingsRequestParamDto,
   OrganizationDeskBookingsRequestParamDto,
+  UpdateDeskBookingDto,
 } from '@vuestra/persons/api';
 import { addDays, startOfDay } from 'date-fns';
 import { Observable, of, throwError } from 'rxjs';
@@ -20,14 +22,23 @@ import { isoDate, slotsOverlap } from '../desk-booking/desk-booking-model';
 import { testFloorPlans } from './test-floor-plans';
 
 const BOOKING_WINDOW_DAYS = 14;
-const ME: BookingPersonDto = { id: 'me', firstName: 'Alice', lastName: 'Doe' };
-const BOB: BookingPersonDto = { id: 'bob', firstName: 'Bob', lastName: 'Doe' };
+export const ME: BookingPersonDto = {
+  id: 'me',
+  firstName: 'Alice',
+  lastName: 'Doe',
+};
+export const BOB: BookingPersonDto = {
+  id: 'bob',
+  firstName: 'Bob',
+  lastName: 'Doe',
+};
 const CARLA: BookingPersonDto = {
   id: 'carla',
   firstName: 'Carla',
   lastName: 'Diaz',
 };
 const HQ = 'b6f0d6f2-1c7e-4f4f-9d43-2f6a7c1e5a10';
+export const ANNEX = '0c4e2a7b-8d55-4c3e-b1f9-6a2d9e8f7c31';
 
 interface FakeBooking {
   id: string;
@@ -39,6 +50,22 @@ interface FakeBooking {
   /** Who booked it, if not the person themselves. */
   createdBy?: BookingPersonDto;
   seriesId?: string;
+  /** Time range (`HH:mm`), title and attendees of a meeting room booking. */
+  startTime?: string;
+  endTime?: string;
+  title?: string;
+  attendees?: BookingPersonDto[];
+}
+
+/** Whether two bookings on a day overlap: by time for rooms, else by slot. */
+function overlapping(
+  a: Pick<FakeBooking, 'slot' | 'startTime' | 'endTime'>,
+  b: Pick<FakeBooking, 'slot' | 'startTime' | 'endTime'>
+): boolean {
+  if (a.startTime && a.endTime && b.startTime && b.endTime) {
+    return a.startTime < b.endTime && b.startTime < a.endTime;
+  }
+  return slotsOverlap(a.slot, b.slot);
 }
 
 const SLOT_ORDER = ['FULL_DAY', 'MORNING', 'AFTERNOON'];
@@ -135,6 +162,7 @@ export class FakeDeskBookings {
         markerId: desk.markerId,
         number: desk.number,
         type: desk.type,
+        capacity: desk.capacity,
         active: desk.active,
         bookings: this.bookings
           .filter(
@@ -148,6 +176,15 @@ export class FakeDeskBookings {
             slot: booking.slot,
             mine: booking.person === ME,
             person: booking.person,
+            ...(booking.startTime
+              ? {
+                  startTime: `${booking.startTime}:00`,
+                  endTime: `${booking.endTime}:00`,
+                  title: booking.title ?? null,
+                  attendees: booking.attendees ?? [],
+                  attending: !!booking.attendees?.includes(ME),
+                }
+              : {}),
           })),
         ...this.deskExtras[desk.number],
       })),
@@ -207,8 +244,7 @@ export class FakeDeskBookings {
       return throwError(() => new ApiError('Desk not found', 404));
     }
     const overlaps = (candidate: FakeBooking) =>
-      candidate.date === booking.date &&
-      slotsOverlap(candidate.slot, booking.slot);
+      candidate.date === booking.date && overlapping(candidate, booking);
     if (!desk.active) {
       return rejected('DESK_INACTIVE', 'The desk cannot be booked currently.');
     }
@@ -220,13 +256,16 @@ export class FakeDeskBookings {
           overlaps(b)
       )
     ) {
-      return rejected('DESK_ALREADY_BOOKED', 'The desk is already booked.');
+      return desk.type === 'MEETING_ROOM'
+        ? rejected('ROOM_ALREADY_BOOKED', 'The room is already booked.')
+        : rejected('DESK_ALREADY_BOOKED', 'The desk is already booked.');
     }
     // a person books one desk of each type at a time
     const typeOf = (b: FakeBooking) =>
       this.floorPlan(b.floorPlanId)?.desks?.find(d => d.number === b.deskNumber)
         ?.type;
     if (
+      desk.type !== 'MEETING_ROOM' &&
       this.bookings.some(
         b => b.person === person && overlaps(b) && typeOf(b) === desk.type
       )
@@ -244,9 +283,65 @@ export class FakeDeskBookings {
       slot: booking.slot,
       person,
       ...(person !== ME ? { createdBy: ME } : {}),
+      ...(booking.startTime
+        ? {
+            startTime: booking.startTime,
+            endTime: booking.endTime,
+            title: booking.title,
+            attendees: [ME, BOB, CARLA].filter(candidate =>
+              booking.attendeeIds?.includes(candidate.id)
+            ),
+          }
+        : {}),
     };
     this.bookings = [...this.bookings, created];
     return of(this.toDto(created));
+  }
+
+  /** Changes the time, title and attendees of a meeting room booking. */
+  update(
+    bookingId: string,
+    payload: ProcessRequestDto<UpdateDeskBookingDto>
+  ): Observable<DeskBookingChangeDto> {
+    const change = payload.data;
+    const booking = this.bookings.find(candidate => candidate.id === bookingId);
+    if (!booking) {
+      return throwError(() => new ApiError('Booking not found', 404));
+    }
+    const changed: FakeBooking = {
+      ...booking,
+      date: change.date,
+      ...(change.slot ? { slot: change.slot } : {}),
+      startTime: change.startTime ?? booking.startTime,
+      endTime: change.endTime ?? booking.endTime,
+      title: change.title ?? booking.title,
+      attendees: [ME, BOB, CARLA].filter(candidate =>
+        change.attendeeIds?.includes(candidate.id)
+      ),
+    };
+    if (
+      this.bookings.some(
+        other =>
+          other.id !== bookingId &&
+          other.floorPlanId === changed.floorPlanId &&
+          other.deskNumber === changed.deskNumber &&
+          other.date === changed.date &&
+          overlapping(other, changed)
+      )
+    ) {
+      return rejected('ROOM_ALREADY_BOOKED', 'The room is already booked.');
+    }
+    this.bookings = this.bookings.map(candidate =>
+      candidate.id === bookingId ? changed : candidate
+    );
+    return of({ before: this.toDto(booking), after: this.toDto(changed) });
+  }
+
+  /** Adds a booking as if someone else made it, e.g. a meeting I attend. */
+  add(booking: Omit<FakeBooking, 'id'>): string {
+    const id = `booking-${this.nextId++}`;
+    this.bookings = [...this.bookings, { ...booking, id }];
+    return id;
   }
 
   cancel(bookingId: string): Observable<void> {
@@ -269,7 +364,7 @@ export class FakeDeskBookings {
     return this.page(
       filter,
       booking =>
-        booking.person === ME &&
+        (booking.person === ME || !!booking.attendees?.includes(ME)) &&
         (!filter.organization?.length ||
           filter.organization.includes(this.organizationId)) &&
         (!search || booking.deskNumber.toLowerCase().includes(search))
@@ -363,6 +458,16 @@ export class FakeDeskBookings {
       deskType: desk?.type ?? 'DESK',
       date: booking.date,
       slot: booking.slot,
+      ...(booking.startTime
+        ? {
+            startTime: `${booking.startTime}:00`,
+            endTime: `${booking.endTime}:00`,
+            title: booking.title ?? null,
+            attendees: booking.attendees ?? [],
+            attending:
+              booking.person !== ME && !!booking.attendees?.includes(ME),
+          }
+        : {}),
       person: booking.person,
       createdBy: booking.createdBy ?? booking.person,
       seriesId: booking.seriesId ?? null,

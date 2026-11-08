@@ -221,11 +221,13 @@ const TYPE_KEYS = new Set([
 ]);
 
 /**
- * The key of the booking page for the desk type, `types.<TYPE>.<key>` where a
- * type words it differently than desks.
+ * The key of the booking page for the desk type, `types.<TYPE>.<key>` where
+ * parking spaces are worded differently than desks.
  */
 export function typeKey(type: DeskType, key: string): string {
-  return type !== 'DESK' && TYPE_KEYS.has(key) ? `types.${type}.${key}` : key;
+  return type === 'PARKING_SPACE' && TYPE_KEYS.has(key)
+    ? `types.${type}.${key}`
+    : key;
 }
 
 /** A desk in the list of the booking page. */
@@ -313,6 +315,19 @@ const BOOKING_ERRORS: DeskBookingErrorCode[] = [
   'COLLEAGUE_SELF',
   'ANALYTICS_RANGE_INVALID',
   'PRESENCE_REPORT_DISABLED',
+  'DESK_TYPE_MISMATCH',
+  'DESK_BOOKING_SLOT_REQUIRED',
+  'TIME_RANGE_NOT_SUPPORTED',
+  'ROOM_TIME_REQUIRED',
+  'ROOM_TIME_INVALID',
+  'ROOM_TIME_IN_PAST',
+  'OUTSIDE_OPENING_HOURS',
+  'ROOM_MAX_DURATION_EXCEEDED',
+  'ROOM_ALREADY_BOOKED',
+  'ROOM_CAPACITY_EXCEEDED',
+  'ROOM_TITLE_REQUIRED',
+  'ATTENDEE_NOT_EMPLOYED',
+  'ROOM_SERIES_NOT_SUPPORTED',
 ];
 
 /**
