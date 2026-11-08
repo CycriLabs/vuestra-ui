@@ -25,6 +25,12 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
           </a>
         </vx-list-item>
         <vx-list-item>
+          <vx-icon>notifications</vx-icon>
+          <a [routerLink]="['notifications']">
+            {{ t('notifications') }}
+          </a>
+        </vx-list-item>
+        <vx-list-item>
           <vx-icon>style</vx-icon>
           <a [routerLink]="['appearance']">
             {{ t('appearance') }}

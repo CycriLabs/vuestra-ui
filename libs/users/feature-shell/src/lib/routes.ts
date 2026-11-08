@@ -32,6 +32,14 @@ export const routes = [
         title: 'settings.preferences',
       },
       {
+        path: 'notifications',
+        loadComponent: () =>
+          import('./settings/notifications-settings/notifications-settings').then(
+            m => m.NotificationsSettings
+          ),
+        title: 'settings.notifications',
+      },
+      {
         path: 'appearance',
         loadComponent: () =>
           import('./settings/appearance-settings/appearance-settings').then(

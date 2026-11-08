@@ -8,6 +8,7 @@
   "goToYourPersonalProfile": "Go to your personal profile",
   "publicProfile": "Public Profile",
   "preferences": "Preferences",
+  "notifications": "Notifications",
   "appearance": "Appearance",
   "english": "English",
   "german": "German",
@@ -15,6 +16,7 @@
     "general": "General",
     "publicProfile": "Public Profile",
     "preferences": "Preferences",
+    "notifications": "Notifications",
     "appearance": "Appearance",
     "access": "Access",
     "organizations": "Organizations",
@@ -44,5 +46,28 @@
     "colorSchemeAuto": "Automatic",
     "layout": "Layout",
     "rightToLeft": "Right to Left (RTL)"
+  },
+  "secNotifications": {
+    "notifications": "Notifications",
+    "description": "Choose which notifications you receive and through which channel. Changes are saved right away.",
+    "type": "Notification",
+    "toggle": "{{type}} via {{channel}}",
+    "channels": {
+      "email": "Email"
+    },
+    "types": {
+      "deskBookingCreated": "You booked a desk",
+      "deskBookingCancelled": "You cancelled a desk booking",
+      "deskBookingCreatedByOther": "Someone else booked a desk for you",
+      "deskBookingCancelledByOther": "Someone else cancelled your desk booking",
+      "deskBookingRemovedWithFloorPlan": "Your desk booking was removed because its floor plan was deleted",
+      "deskBookingChanged": "You changed a desk booking",
+      "deskBookingChangedByOther": "Someone else changed your desk booking",
+      "deskBookingSeriesCreated": "You booked a desk as a recurring series",
+      "deskBookingSeriesCreatedByOther": "Someone else booked a desk for you as a recurring series",
+      "deskBookingSeriesCancelled": "You cancelled a recurring booking",
+      "deskBookingSeriesCancelledByOther": "Someone else cancelled your recurring booking",
+      "deskBookingReminder": "Reminder the day before a desk booking"
+    }
   }
 }
