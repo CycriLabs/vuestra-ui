@@ -55,7 +55,9 @@
     "tooltip-list-customers": "Liste aller Kunden",
     "tooltip-notes": "Ihre Notizen, Notizbücher, PDFs und Recherchen",
     "tooltip-desk-booking": "Einen Arbeitsplatz buchen",
-    "tooltip-bookings": "Deine anstehenden und abgeschlossenen Arbeitsplatzbuchungen"
+    "tooltip-bookings": "Deine anstehenden und abgeschlossenen Arbeitsplatzbuchungen",
+    "tooltip-office-presence": "Wer an einem Tag in Ihrer Organisation einen Arbeitsplatz gebucht hat",
+    "tooltip-colleagues": "Ihre bevorzugten Kolleg:innen und wo sie als Nächstes sitzen"
   },
   "confirmationService": {
     "confirm": "Bestätigen",
@@ -333,5 +335,7 @@
     "select": "zum Auswählen",
     "navigate": "zum Navigieren",
     "close": "zum Schließen"
-  }
+  },
+  "office-presence": "Wer ist im Büro",
+  "colleagues": "Meine Kolleg:innen"
 }

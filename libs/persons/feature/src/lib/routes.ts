@@ -46,6 +46,20 @@ export const routes = [
         title: 'persons.desk-booking',
       },
       {
+        path: 'colleagues',
+        loadComponent: () =>
+          import('./colleagues/my-colleagues').then(m => m.MyColleagues),
+        title: 'persons.colleagues-page',
+      },
+      {
+        path: 'office',
+        loadComponent: () =>
+          import('./office-presence/office-presence').then(
+            m => m.OfficePresence
+          ),
+        title: 'persons.office-page',
+      },
+      {
         path: 'bookings',
         pathMatch: 'full',
         redirectTo: `bookings/${BOOKING_STATUS_PATHS.UPCOMING}`,

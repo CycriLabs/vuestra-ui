@@ -73,6 +73,9 @@ const I18N = 'persons.myDeskBookings';
         <a routerLink="../../desk-booking" vx-button>
           <vx-icon>event_seat</vx-icon> {{ t('bookDesk') }}
         </a>
+        <a routerLink="../../colleagues" variant="outline" vx-button>
+          <vx-icon>star</vx-icon> {{ t('colleagues') }}
+        </a>
         <button
           data-test="calendar-feed"
           variant="outline"

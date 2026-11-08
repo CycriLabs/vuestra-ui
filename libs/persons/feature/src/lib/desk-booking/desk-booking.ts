@@ -81,6 +81,15 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
         <a routerLink="../bookings" variant="outline" vx-button>
           <vx-icon>event_note</vx-icon> {{ t('myBookings') }}
         </a>
+        <a
+          data-test="office-presence"
+          routerLink="../office"
+          variant="outline"
+          vx-button
+          [queryParams]="officeParams()"
+        >
+          <vx-icon>groups</vx-icon> {{ t('office') }}
+        </a>
         <button
           variant="outline"
           vx-button
@@ -218,6 +227,12 @@ export class DeskBooking {
     ...(this.store.bookingFor()
       ? { person: this.store.bookingFor()?.personId }
       : {}),
+  }));
+
+  /** Who is in the office of the organization on the shown day. */
+  protected readonly officeParams = computed(() => ({
+    organization: this.store.organization()?.id ?? null,
+    date: this.store.date(),
   }));
 
   /** Name of the employee an admin books for. */
