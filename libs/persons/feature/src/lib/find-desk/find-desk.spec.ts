@@ -134,6 +134,7 @@ describe('FindDesk', () => {
               'deskBookingSlot.afternoon': 'Afternoon',
               'deskType.desk': 'Desk',
               'deskType.parkingSpace': 'Parking space',
+              'deskType.meetingRoom': 'Meeting room',
             },
           },
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
@@ -257,7 +258,7 @@ describe('FindDesk', () => {
     const options = element.querySelectorAll<HTMLElement>(
       '#find-desk-type [role="radio"]'
     );
-    expect(options).toHaveLength(2);
+    expect(options).toHaveLength(3);
     options[1].click();
 
     expect(navigate).toHaveBeenCalledWith(
@@ -265,6 +266,47 @@ describe('FindDesk', () => {
       expect.objectContaining({
         queryParams: { 'prop.monitor': null, type: 'PARKING_SPACE' },
       })
+    );
+  });
+
+  it('searches rooms for a time range and a minimum of seats', async () => {
+    freeDesks.mockReturnValue(
+      of([{ ...FREE[0], number: 'R-1', type: 'MEETING_ROOM', capacity: 8 }])
+    );
+    const date = today();
+    await render(EMPLOYED.id, {
+      type: 'MEETING_ROOM',
+      date,
+      start: '14:00',
+      end: '15:30',
+      capacity: '6',
+    });
+
+    expect(freeDesks).toHaveBeenLastCalledWith(EMPLOYED.id, {
+      date,
+      startTime: '14:00',
+      endTime: '15:30',
+      minCapacity: 6,
+      type: 'MEETING_ROOM',
+      filters: {},
+    });
+    expect(element.querySelector('#find-desk-slot')).toBeNull();
+    expect(text()).toContain('Room R-1');
+    expect(text()).toContain('8 seats');
+    const href = decodeURIComponent(
+      element
+        .querySelector('[data-test="free-desk"] a')
+        ?.getAttribute('href') ?? ''
+    );
+    expect(href).toContain('type=MEETING_ROOM');
+  });
+
+  it('searches rooms for an hour from 9 without times in the URL', async () => {
+    await render(EMPLOYED.id, { type: 'MEETING_ROOM', end: '08:00' });
+
+    expect(freeDesks).toHaveBeenLastCalledWith(
+      EMPLOYED.id,
+      expect.objectContaining({ startTime: '09:00', endTime: '10:00' })
     );
   });
 

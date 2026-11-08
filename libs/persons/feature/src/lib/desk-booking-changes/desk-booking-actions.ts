@@ -3,13 +3,26 @@ import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
 import { ApiError, injectMutation, QueryClient } from '@vuestra/core/http';
 import { TranslocoService } from '@vuestra/core/i18n';
-import { DeskBookingChangeDto, DeskBookingDto } from '@vuestra/persons/api';
+import {
+  DeskBookingChangeDto,
+  DeskBookingDto,
+  toHourMinute,
+} from '@vuestra/persons/api';
 import {
   DESK_BOOKINGS_KEYS,
   DeskBookingsApiService,
+  EmployeesApiService,
 } from '@vuestra/persons/data-access';
-import { lastValueFrom, Observable } from 'rxjs';
-import { bookingErrorMessage } from '../desk-booking/desk-booking-model';
+import { forkJoin, lastValueFrom, Observable, switchMap } from 'rxjs';
+import {
+  bookingErrorMessage,
+  personName,
+} from '../desk-booking/desk-booking-model';
+import {
+  RoomBookingDialog,
+  RoomBookingDialogData,
+  RoomBookingResult,
+} from '../desk-booking/room-booking-dialog';
 import {
   CancelScope,
   CancelScopeDialog,
@@ -22,6 +35,8 @@ import {
 import { saveFile } from './save-file';
 
 const I18N = 'persons.deskBookingChanges';
+/** Employees offered as attendees. */
+const MAX_EMPLOYEES = 500;
 
 /**
  * Actions on listed bookings shared by "My bookings" and the organization's
@@ -33,6 +48,7 @@ export class DeskBookingActions {
   private readonly dialogService = inject(Dialog);
   private readonly injector = inject(Injector);
   private readonly deskBookingsService = inject(DeskBookingsApiService);
+  private readonly employeesService = inject(EmployeesApiService);
   private readonly queryClient = inject(QueryClient);
   private readonly toastService = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
@@ -58,7 +74,13 @@ export class DeskBookingActions {
   }));
 
   readonly downloadMutation = injectMutation(() => ({
-    mutationFn: ({ booking, series }: { booking: DeskBookingDto; series: boolean }) =>
+    mutationFn: ({
+      booking,
+      series,
+    }: {
+      booking: DeskBookingDto;
+      series: boolean;
+    }) =>
       lastValueFrom(
         series && booking.seriesId
           ? this.deskBookingsService.seriesCalendar(booking.seriesId)
@@ -78,11 +100,17 @@ export class DeskBookingActions {
       }),
   }));
 
-  /** Moves the booking to another date, slot or desk. */
+  /**
+   * Moves the booking to another date, slot or desk; a meeting room booking
+   * opens the room dialog.
+   */
   change(
     booking: DeskBookingDto,
     asAdmin: boolean
-  ): Observable<DeskBookingChangeDto | undefined> {
+  ): Observable<DeskBookingChangeDto | RoomBookingResult | undefined> {
+    if (booking.deskType === 'MEETING_ROOM') {
+      return this.changeRoom(booking);
+    }
     return this.dialogService.open<
       DeskBookingChangeDto | undefined,
       ChangeDeskBookingDialogData
@@ -90,6 +118,70 @@ export class DeskBookingActions {
       injector: this.injector,
       data: { booking, asAdmin },
     }).closed;
+  }
+
+  /**
+   * Changes the time, title and attendees of a meeting room booking, with
+   * the opening hours and the other bookings of the room on its day.
+   */
+  changeRoom(
+    booking: DeskBookingDto
+  ): Observable<RoomBookingResult | undefined> {
+    return forkJoin({
+      availability: this.deskBookingsService.availability(
+        booking.organizationId,
+        booking.floorPlanId,
+        booking.date,
+        null,
+        'MEETING_ROOM'
+      ),
+      employees: this.employeesService.list(booking.organizationId, {
+        $top: MAX_EMPLOYEES,
+      }),
+    }).pipe(
+      switchMap(({ availability, employees }) => {
+        const room = availability.desks.find(
+          desk => desk.deskId === booking.deskId
+        );
+        const range = {
+          startTime: toHourMinute(booking.startTime),
+          endTime: toHourMinute(booking.endTime),
+        };
+        return this.dialogService.open<
+          RoomBookingResult | undefined,
+          RoomBookingDialogData
+        >(RoomBookingDialog, {
+          injector: this.injector,
+          data: {
+            organizationId: booking.organizationId,
+            room: room ?? {
+              deskId: booking.deskId,
+              number: booking.deskNumber,
+            },
+            floorPlanName: booking.floorPlanName,
+            date: booking.date,
+            opensAt: availability.opensAt,
+            closesAt: availability.closesAt,
+            maxMinutes: availability.roomMaxDurationMinutes,
+            range,
+            employees: employees.data
+              .filter(employee => employee.personId !== booking.person.id)
+              .map(employee => ({
+                personId: employee.personId,
+                name: personName(employee),
+              })),
+            booking: {
+              id: booking.id,
+              title: booking.title ?? '',
+              ...range,
+              attendeeIds: (booking.attendees ?? []).map(
+                attendee => attendee.id
+              ),
+            },
+          },
+        }).closed;
+      })
+    );
   }
 
   /** Asks whether to cancel only the booking or its whole series. */

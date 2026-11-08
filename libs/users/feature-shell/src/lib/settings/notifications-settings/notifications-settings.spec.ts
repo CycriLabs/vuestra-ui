@@ -42,6 +42,7 @@ describe('NotificationsSettings', () => {
     stored = [
       { type: 'DESK_BOOKING_CREATED', channel: 'email', enabled: true },
       { type: 'DESK_BOOKING_REMINDER', channel: 'email', enabled: false },
+      { type: 'ROOM_BOOKING_INVITATION', channel: 'email', enabled: true },
     ];
     client = {
       mine: vi.fn(() => of(stored.map(preference => ({ ...preference })))),
@@ -79,6 +80,7 @@ describe('NotificationsSettings', () => {
     expect(text()).toContain('Email');
     expect(text()).toContain('You booked a desk');
     expect(text()).toContain('Reminder the day before a desk booking');
+    expect(text()).toContain('Someone invited you to a meeting room booking');
     expect(toggle('DESK_BOOKING_CREATED').getAttribute('aria-checked')).toBe(
       'true'
     );

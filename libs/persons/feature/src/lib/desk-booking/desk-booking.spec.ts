@@ -6,6 +6,7 @@ import {
   Router,
 } from '@angular/router';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import { Dialog } from '@vuestra/components/dialog';
 import {
   provideFeatureShellSlotsTesting,
   renderFeatureShellSlot,
@@ -34,11 +35,12 @@ import {
 import { PropertyDefinition } from '@vuestra/properties/api';
 import { PROPERTIES_TEST_TRANSLATIONS } from '@vuestra/properties/ui';
 import en from '../../i18n/en.json';
-import { FakeDeskBookings } from '../testing/fake-desk-bookings';
+import { FakeDeskBookings, ME } from '../testing/fake-desk-bookings';
 import { TEST_ORGANIZATIONS } from '../testing/test-data';
 import { testFloorPlanList, testFloorPlans } from '../testing/test-floor-plans';
 import { today } from './desk-booking-model';
 import { DeskBooking } from './desk-booking';
+import { RoomBookingDialog } from './room-booking-dialog';
 
 const ACTIVE = TEST_ORGANIZATIONS.filter(o => o.status === 'ACTIVE');
 const ANNEX = '0c4e2a7b-8d55-4c3e-b1f9-6a2d9e8f7c31';
@@ -96,6 +98,8 @@ describe('DeskBooking', () => {
   let confirm: ReturnType<typeof vi.fn>;
   /** Restrictions and properties of desks, by number. */
   let deskExtras: FakeDeskBookings['deskExtras'];
+  /** Bookings others made, e.g. of meeting rooms. */
+  let added: Parameters<FakeDeskBookings['add']>[0][];
   let definitions: PropertyDefinition[];
   let recurringBookingsEnabled: boolean;
   let favourites: FavouriteColleagueDto[];
@@ -157,6 +161,7 @@ describe('DeskBooking', () => {
     floorImage = undefined;
     policies = {};
     deskExtras = {};
+    added = [];
     definitions = [];
     recurringBookingsEnabled = true;
     favourites = [];
@@ -178,6 +183,7 @@ describe('DeskBooking', () => {
               'deskBookingSlot.afternoon': 'Afternoon',
               'deskType.desk': 'Desk',
               'deskType.parkingSpace': 'Parking space',
+              'deskType.meetingRoom': 'Meeting room',
             },
           },
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
@@ -224,11 +230,14 @@ describe('DeskBooking', () => {
         },
         {
           provide: DeskBookingsApiService,
-          useFactory: () =>
-            Object.assign(new FakeDeskBookings(ACTIVE[0].id), {
+          useFactory: () => {
+            const fake = Object.assign(new FakeDeskBookings(ACTIVE[0].id), {
               policies,
               deskExtras,
-            }),
+            });
+            added.forEach(booking => fake.add(booking));
+            return fake;
+          },
         },
         {
           provide: FloorPlansApiService,
@@ -604,6 +613,7 @@ describe('DeskBooking', () => {
       expect(types().map(type => type.textContent?.trim())).toEqual([
         'chair Desk',
         'local_parking Parking space',
+        'meeting_room Meeting room',
       ]);
       // parking spaces are no desks of the plan
       expect(marker('P-1')).toBeUndefined();
@@ -706,6 +716,99 @@ describe('DeskBooking', () => {
       await fixture.whenStable();
 
       expect(offer()).toBeNull();
+    });
+  });
+
+  describe('meeting rooms', () => {
+    const rows = () =>
+      Array.from(
+        element.querySelectorAll<HTMLElement>('[data-test="timeline-row"]')
+      );
+    let open: ReturnType<typeof vi.spyOn>;
+
+    async function renderRooms() {
+      await render({ type: 'MEETING_ROOM' }, 'R-1');
+      await vi.waitFor(() => expect(rows()).toHaveLength(1));
+      open = vi
+        .spyOn(TestBed.inject(Dialog), 'open')
+        .mockReturnValue({ closed: of(undefined) } as never);
+    }
+
+    it('shows the rooms of the plan on a timeline of the opening hours', async () => {
+      await renderRooms();
+
+      expect(rows()[0].textContent).toContain('R-1');
+      expect(rows()[0].textContent).toContain('6 seats');
+      // rooms are booked for a time range, not a slot
+      expect(element.querySelector('#desk-booking-slot')).toBeNull();
+      expect(element.querySelector('desk-booking-list')).toBeNull();
+      // the plan stays to locate the room
+      expect(marker('R-1')).toBeTruthy();
+      expect(
+        rows()[0].querySelectorAll('[data-test="free-time"]')
+      ).toHaveLength(10);
+    });
+
+    it('opens the booking dialog from a free hour', async () => {
+      await renderRooms();
+
+      rows()[0]
+        .querySelector<HTMLButtonElement>('[data-test="free-time"]')!
+        .click();
+
+      expect(open).toHaveBeenCalledWith(
+        RoomBookingDialog,
+        expect.objectContaining({
+          data: expect.objectContaining({
+            date: today(),
+            opensAt: '08:00',
+            closesAt: '18:00',
+            range: { startTime: '08:00', endTime: '09:00' },
+            booking: null,
+          }),
+        })
+      );
+    });
+
+    it('shows booked ranges and opens own bookings to change them', async () => {
+      added.push({
+        floorPlanId: ANNEX,
+        deskNumber: 'R-1',
+        date: today(),
+        slot: 'MORNING',
+        startTime: '10:00',
+        endTime: '11:00',
+        title: 'Weekly sync',
+        person: ME,
+        attendees: [],
+      });
+      await renderRooms();
+
+      const booking = rows()[0].querySelector<HTMLButtonElement>(
+        '[data-test="room-booking"]'
+      )!;
+      expect(booking.getAttribute('aria-label')).toBe(
+        '10:00–11:00 · Weekly sync'
+      );
+      // the booked hour is not offered
+      expect(
+        rows()[0].querySelectorAll('[data-test="free-time"]')
+      ).toHaveLength(9);
+
+      booking.click();
+
+      expect(open).toHaveBeenCalledWith(
+        RoomBookingDialog,
+        expect.objectContaining({
+          data: expect.objectContaining({
+            booking: expect.objectContaining({
+              title: 'Weekly sync',
+              startTime: '10:00',
+              endTime: '11:00',
+            }),
+          }),
+        })
+      );
     });
   });
 

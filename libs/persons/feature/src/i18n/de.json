@@ -504,7 +504,20 @@
       "SERIES_HAS_NO_VALID_OCCURRENCE": "Keiner der Termine der Serie kann gebucht werden.",
       "COLLEAGUE_SELF": "Sie können sich nicht selbst als Kollegin oder Kollege hinzufügen.",
       "ANALYTICS_RANGE_INVALID": "Der Zeitraum muss vor seinem Ende beginnen und darf nicht zu lang sein.",
-      "PRESENCE_REPORT_DISABLED": "Die Organisation hat den Anwesenheitsbericht ausgeschaltet."
+      "PRESENCE_REPORT_DISABLED": "Die Organisation hat den Anwesenheitsbericht ausgeschaltet.",
+      "DESK_TYPE_MISMATCH": "Diese Buchung kann nicht auf eine andere Art von Arbeitsplatz verschoben werden.",
+      "DESK_BOOKING_SLOT_REQUIRED": "Wählen Sie eine Zeit.",
+      "TIME_RANGE_NOT_SUPPORTED": "Nur Besprechungsräume werden für einen Zeitraum gebucht.",
+      "ROOM_TIME_REQUIRED": "Wählen Sie Beginn und Ende des Termins.",
+      "ROOM_TIME_INVALID": "Der Termin muss nach seinem Beginn enden, in Schritten von 15 Minuten.",
+      "ROOM_TIME_IN_PAST": "Der Termin hat bereits begonnen.",
+      "OUTSIDE_OPENING_HOURS": "Der Termin muss innerhalb der Öffnungszeiten des Grundrisses liegen.",
+      "ROOM_MAX_DURATION_EXCEEDED": "Der Termin ist länger als erlaubt.",
+      "ROOM_ALREADY_BOOKED": "Der Raum ist zu dieser Zeit bereits gebucht.",
+      "ROOM_CAPACITY_EXCEEDED": "Der Raum hat weniger Plätze als Teilnehmende.",
+      "ROOM_TITLE_REQUIRED": "Geben Sie einen Titel ein.",
+      "ATTENDEE_NOT_EMPLOYED": "Teilnehmende müssen in der Organisation beschäftigt sein.",
+      "ROOM_SERIES_NOT_SUPPORTED": "Besprechungsräume können nicht als Serie gebucht werden."
     },
     "myBookings": "Meine Buchungen",
     "policies": "Buchungsgrenzen",
@@ -567,6 +580,13 @@
           "booked": "Der Parkplatz wurde gebucht."
         }
       }
+    },
+    "timeline": {
+      "label": "Besprechungsräume",
+      "empty": "Dieser Grundriss hat noch keine Besprechungsräume.",
+      "seats": "{{capacity}} Plätze",
+      "bookAt": "Raum {{number}} um {{time}} Uhr buchen",
+      "booked": "Gebucht"
     }
   },
   "deskBookingSeries": {
@@ -704,7 +724,8 @@
     "cancelUntil": "Stornieren war bis {{date}} möglich",
     "moreLabel": "Aktionen für Arbeitsplatz {{desk}} am {{date}}",
     "calendarFeed": "Kalenderabonnement",
-    "colleagues": "Meine Kolleg:innen"
+    "colleagues": "Meine Kolleg:innen",
+    "attending": "Eingeladen von {{name}}"
   },
   "organizationDeskBookings": {
     "title": "Buchungen der Organisation",
@@ -781,8 +802,20 @@
         "emptyTitle": "Kein freier Parkplatz",
         "emptyText": "Kein Parkplatz passt zu Datum, Zeit und Filtern. Versuchen Sie einen anderen Tag oder weniger Filter.",
         "desk": "Parkplatz {{number}}"
+      },
+      "MEETING_ROOM": {
+        "results": "Freie Besprechungsräume",
+        "count": "{{count}} freie Besprechungsräume",
+        "emptyTitle": "Kein freier Besprechungsraum",
+        "emptyText": "Kein Besprechungsraum passt zu Datum, Zeit, Plätzen und Filtern. Versuchen Sie eine andere Zeit oder weniger Filter.",
+        "desk": "Raum {{number}}"
       }
-    }
+    },
+    "start": "Beginn",
+    "end": "Ende",
+    "minCapacity": "Mindestens Plätze",
+    "anyCapacity": "Beliebig",
+    "seats": "{{capacity}} Plätze"
   },
   "colleagues-page": "Meine Kolleg:innen",
   "office-page": "Wer ist im Büro",
@@ -861,6 +894,42 @@
     },
     "errors": {
       "export": "Export fehlgeschlagen"
+    }
+  },
+  "roomBooking": {
+    "title": "Raum {{number}} buchen",
+    "changeTitle": "Buchung von Raum {{number}} ändern",
+    "capacity": "{{capacity}} Plätze",
+    "hours": "geöffnet {{from}}–{{to}} Uhr",
+    "bookingFor": "Der Raum wird für {{name}} gebucht.",
+    "meeting": "Titel",
+    "meetingPlaceholder": "z. B. Teammeeting",
+    "date": "Datum",
+    "start": "Beginn",
+    "end": "Ende",
+    "maxDuration": "Höchstens {{duration}}",
+    "attendees": "Teilnehmende",
+    "noAttendees": "Keine Teilnehmenden",
+    "attendeesHint": "Teilnehmende werden per E-Mail eingeladen.",
+    "cancelBooking": "Buchung stornieren",
+    "close": "Schließen",
+    "save": "Speichern",
+    "book": "Buchen",
+    "problems": {
+      "order": "Der Termin muss nach seinem Beginn enden.",
+      "duration": "Ein Termin dauert höchstens {{duration}}.",
+      "overlap": "Der Raum ist zu dieser Zeit bereits gebucht.",
+      "capacity": "Der Raum hat {{capacity}} Plätze, Ihren eingeschlossen."
+    },
+    "notifications": {
+      "booked": "Der Raum wurde gebucht.",
+      "changed": "Die Buchung wurde geändert.",
+      "cancelled": "Die Buchung wurde storniert."
+    },
+    "errors": {
+      "book": "Der Raum konnte nicht gebucht werden",
+      "change": "Die Buchung konnte nicht geändert werden",
+      "cancel": "Die Buchung konnte nicht storniert werden"
     }
   }
 }

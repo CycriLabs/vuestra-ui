@@ -260,8 +260,10 @@ export class MyDeskBookingsStore {
    * Upcoming bookings of active organizations can be shown on the plan and
    * cancelled; archived organizations are read-only.
    */
+  /** Upcoming own bookings; attended meeting rooms belong to their booker. */
   isEditable(booking: DeskBookingDto): boolean {
     return (
+      !booking.attending &&
       this.status() === 'UPCOMING' &&
       this.organizationsById().get(booking.organizationId)?.status === 'ACTIVE'
     );

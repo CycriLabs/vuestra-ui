@@ -22,12 +22,15 @@ import {
 import { TranslocoService } from '@vuestra/core/i18n';
 import {
   CreateDeskBookingDto,
+  DESK_TYPES,
+  DeskAvailabilityBookingDto,
   DeskAvailabilityDto,
   DeskBookingDto,
   DeskBookingSeriesDto,
   DeskBookingSlot,
   DeskType,
   FloorPlanDto,
+  toHourMinute,
 } from '@vuestra/persons/api';
 import {
   COLLEAGUES_KEYS,
@@ -58,6 +61,12 @@ import {
   viewedBy,
 } from './desk-booking-model';
 import {
+  RoomBookingDialog,
+  RoomBookingDialogData,
+  RoomBookingResult,
+} from './room-booking-dialog';
+import { proposedRange } from './room-timeline-model';
+import {
   DeskBookingSeriesDialog,
   DeskBookingSeriesDialogData,
 } from './desk-booking-series-dialog';
@@ -76,11 +85,16 @@ export const DESK_BOOKING_PARAMS = {
   type: 'type',
 } as const;
 
-/** The desk types the booking page books for a slot. */
+/** The desk types booked for a slot; meeting rooms are booked for a time range. */
 export const SLOT_BOOKING_TYPES: readonly DeskType[] = [
   'DESK',
   'PARKING_SPACE',
 ];
+
+/** Opening hours of floor plans that report none. */
+const DEFAULT_OPENS_AT = '07:00';
+const DEFAULT_CLOSES_AT = '20:00';
+const DEFAULT_ROOM_MAX_MINUTES = 480;
 
 /** How many desks of the type the floor plan has. */
 export function countOf(floorPlan: FloorPlanDto, type: DeskType): number {
@@ -173,7 +187,9 @@ export class DeskBookingStore {
       queryKey: EMPLOYEES_KEYS.list(organizationId, params),
       queryFn: () =>
         lastValueFrom(this.employeesService.list(organizationId, params)),
-      enabled: this.isAdmin(),
+      // attendees of meeting rooms are employees as well
+      enabled:
+        !!organizationId && (this.isAdmin() || this.type() === 'MEETING_ROOM'),
     };
   });
   readonly employees = computed(() => this.employeesQuery.data()?.data ?? []);
@@ -212,7 +228,9 @@ export class DeskBookingStore {
     () => this.floorPlansQuery.data()?.data ?? []
   );
   /** The desk types the floor plans of the organization have; desks without any. */
-  readonly types = computed(() => typesOf(this.allFloorPlans()));
+  readonly types = computed(() => typesOf(this.allFloorPlans(), DESK_TYPES));
+  /** Meeting rooms are shown on a timeline instead of the plan. */
+  readonly isRoom = computed(() => this.type() === 'MEETING_ROOM');
   /** The desk type of the query parameter, if the floor plans have it. */
   readonly type = computed(() =>
     typeOf(this.params()?.get(DESK_BOOKING_PARAMS.type), this.types())
@@ -403,6 +421,13 @@ export class DeskBookingStore {
   readonly block = computed(() =>
     bookingBlock(this.availability(), this.slot(), this.policyOptions())
   );
+  /** Rooms are blocked by the weekdays and closures, not by slot limits. */
+  readonly roomBlock = computed(() => {
+    const block = this.block();
+    return block?.reason === 'weekday' || block?.reason === 'closed'
+      ? block
+      : null;
+  });
   /** The slots the policies do not allow to book on the date. */
   readonly blockedSlots = computed(() =>
     blockedSlots(this.availability(), this.policyOptions())
@@ -609,6 +634,86 @@ export class DeskBookingStore {
         horizonDays: this.settingsQuery.data()?.seriesHorizonDays ?? 90,
         personId: employee?.personId ?? null,
         personName: employee ? personName(employee) : null,
+      },
+    }).closed;
+  }
+
+  /** Opening hours (`HH:mm`) and longest meeting of the shown floor plan. */
+  readonly roomHours = computed(() => {
+    const availability = this.availability();
+    const floorPlan = this.floorPlanSummary();
+    return {
+      opensAt: toHourMinute(
+        availability?.opensAt ?? floorPlan?.opensAt ?? DEFAULT_OPENS_AT
+      ),
+      closesAt: toHourMinute(
+        availability?.closesAt ?? floorPlan?.closesAt ?? DEFAULT_CLOSES_AT
+      ),
+      maxMinutes:
+        availability?.roomMaxDurationMinutes ?? DEFAULT_ROOM_MAX_MINUTES,
+    };
+  });
+
+  /** Books the room from the picked time, for the person booked for. */
+  openRoomDialog(
+    room: DeskAvailabilityDto,
+    startTime: string
+  ): Observable<RoomBookingResult | undefined> {
+    const { closesAt, maxMinutes } = this.roomHours();
+    return this.openRoom(
+      room,
+      proposedRange(room, startTime, closesAt, maxMinutes)
+    );
+  }
+
+  /** Changes or cancels a booking of the room. */
+  openRoomBooking(
+    room: DeskAvailabilityDto,
+    booking: DeskAvailabilityBookingDto
+  ): Observable<RoomBookingResult | undefined> {
+    const range = {
+      startTime: toHourMinute(booking.startTime),
+      endTime: toHourMinute(booking.endTime),
+    };
+    return this.openRoom(room, range, {
+      id: booking.id,
+      title: booking.title ?? '',
+      ...range,
+      attendeeIds: (booking.attendees ?? []).map(attendee => attendee.id),
+    });
+  }
+
+  private openRoom(
+    room: DeskAvailabilityDto,
+    range: RoomBookingDialogData['range'],
+    booking?: RoomBookingDialogData['booking']
+  ): Observable<RoomBookingResult | undefined> {
+    const employee = booking ? null : this.bookingFor();
+    const { opensAt, closesAt, maxMinutes } = this.roomHours();
+    return this.dialogService.open<
+      RoomBookingResult | undefined,
+      RoomBookingDialogData
+    >(RoomBookingDialog, {
+      injector: this.injector,
+      data: {
+        organizationId: this.organizationId(),
+        room,
+        floorPlanName: this.floorPlanSummary()?.name ?? '',
+        date: this.date(),
+        opensAt,
+        closesAt,
+        maxMinutes,
+        range,
+        employees: this.employees()
+          .filter(candidate => candidate.personId !== employee?.personId)
+          .map(candidate => ({
+            personId: candidate.personId,
+            name: personName(candidate),
+          })),
+        booking: booking ?? null,
+        personId: employee?.personId ?? null,
+        personName: employee ? personName(employee) : null,
+        dateFilter: this.bookableDay,
       },
     }).closed;
   }

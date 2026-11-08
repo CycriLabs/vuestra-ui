@@ -67,7 +67,10 @@
       "deskBookingSeriesCreatedByOther": "Someone else booked a desk for you as a recurring series",
       "deskBookingSeriesCancelled": "You cancelled a recurring booking",
       "deskBookingSeriesCancelledByOther": "Someone else cancelled your recurring booking",
-      "deskBookingReminder": "Reminder the day before a desk booking"
+      "deskBookingReminder": "Reminder the day before a desk booking",
+      "roomBookingInvitation": "Someone invited you to a meeting room booking",
+      "roomBookingInvitationChanged": "A meeting room booking you are invited to was changed",
+      "roomBookingInvitationCancelled": "A meeting room booking you are invited to was cancelled"
     }
   }
 }

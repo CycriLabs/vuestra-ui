@@ -67,7 +67,10 @@
       "deskBookingSeriesCreatedByOther": "Jemand anderes hat einen Arbeitsplatz als Serie für Sie gebucht",
       "deskBookingSeriesCancelled": "Sie haben eine Serienbuchung storniert",
       "deskBookingSeriesCancelledByOther": "Jemand anderes hat Ihre Serienbuchung storniert",
-      "deskBookingReminder": "Erinnerung am Tag vor einer Arbeitsplatzbuchung"
+      "deskBookingReminder": "Erinnerung am Tag vor einer Arbeitsplatzbuchung",
+      "roomBookingInvitation": "Jemand hat Sie zu einer Raumbuchung eingeladen",
+      "roomBookingInvitationChanged": "Eine Raumbuchung, zu der Sie eingeladen sind, wurde geändert",
+      "roomBookingInvitationCancelled": "Eine Raumbuchung, zu der Sie eingeladen sind, wurde storniert"
     }
   }
 }
