@@ -162,6 +162,20 @@ describe('MyDeskBookings', () => {
     expect(text()).toContain('Clear filters');
   });
 
+  it('filters by the desk type of the URL and names the type', async () => {
+    await open('/bookings/upcoming', 2);
+    expect(
+      rows()[0].querySelector('vx-icon')?.getAttribute('aria-label')
+    ).toBeTruthy();
+    harness.navigateByUrl('/bookings/upcoming?type=PARKING_SPACE');
+    await vi.waitFor(async () => {
+      await settle();
+      expect(rows()).toHaveLength(0);
+    });
+
+    expect(text()).toContain('Clear filters');
+  });
+
   it('pages by the URL', async () => {
     await open('/bookings/completed?pageSize=1&page=2', 1);
 

@@ -61,6 +61,7 @@ describe('MyColleagues', () => {
           floorId: 'f-1',
           deskId: 'd-1',
           deskNumber: 'A-4',
+          deskType: 'DESK',
           date: '2026-11-09',
           slot: 'MORNING',
           person: { id: FIRST.personId, firstName: FIRST.firstName },

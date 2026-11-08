@@ -6,7 +6,13 @@ import { Icon } from '@vuestra/components/icon';
 import { Input } from '@vuestra/components/input';
 import { Select } from '@vuestra/components/select';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
-import { DeskBookingSlot, DeskBookingSlotMapping } from '@vuestra/persons/api';
+import {
+  DESK_TYPES,
+  DeskBookingSlot,
+  DeskBookingSlotMapping,
+  DeskType,
+  DeskTypeMapping,
+} from '@vuestra/persons/api';
 import { parseISO } from 'date-fns';
 import {
   DESK_BOOKING_SLOTS,
@@ -17,7 +23,7 @@ import { OrganizationDeskBookingsStore } from './organization-desk-bookings-stor
 
 /**
  * Filters of the bookings of an organization: search for desk, floor plan or
- * person, floor plan and its desks, person, date range and slot.
+ * person, floor plan and its desks, person, date range, slot and desk type.
  */
 @Component({
   selector: 'organization-desk-bookings-filter-bar',
@@ -138,6 +144,22 @@ import { OrganizationDeskBookingsStore } from './organization-desk-bookings-stor
         />
       </vx-form-field>
 
+      <vx-form-field class="w-44">
+        <label for="organization-desk-bookings-type" vxLabel>{{
+          t('type')
+        }}</label>
+        <vx-select
+          bindLabel="label"
+          bindValue="value"
+          id="organization-desk-bookings-type"
+          [items]="typeOptions()"
+          [placeholder]="t('allTypes')"
+          [searchable]="false"
+          [value]="store.type()"
+          (valueChange)="onType($event)"
+        />
+      </vx-form-field>
+
       @if (store.hasFilters()) {
         <button
           class="mb-0.5"
@@ -176,6 +198,12 @@ export class OrganizationDeskBookingsFilterBar {
       label: this.transloco.translate(DeskBookingSlotMapping[slot]),
     }))
   );
+  protected readonly typeOptions = computed(() =>
+    DESK_TYPES.map(type => ({
+      value: type,
+      label: this.transloco.translate(DeskTypeMapping[type]),
+    }))
+  );
 
   protected readonly from = computed(() => toDate(this.store.from()));
   protected readonly to = computed(() => toDate(this.store.to()));
@@ -194,6 +222,10 @@ export class OrganizationDeskBookingsFilterBar {
 
   protected onDesk(desk: string | null) {
     this.store.setDesk(desk);
+  }
+
+  protected onType(type: DeskType | null) {
+    this.store.setType(type);
   }
 
   protected onSlot(slot: DeskBookingSlot | null) {

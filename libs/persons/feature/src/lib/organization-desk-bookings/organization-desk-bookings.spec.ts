@@ -186,6 +186,12 @@ describe('OrganizationDeskBookings', () => {
     ).toBe(`/desk-booking?organization=${OWNED.id}&person=bob`);
   });
 
+  it('filters by the desk type of the URL', async () => {
+    await open(`/${OWNED.id}/desk-bookings/upcoming?type=PARKING_SPACE`, 0);
+
+    expect(text()).toContain('Clear filters');
+  });
+
   it('filters by the floor plan and desk of the URL', async () => {
     const desk = HQ.desks!.find(candidate => candidate.number === 'B-1')!;
     await open(

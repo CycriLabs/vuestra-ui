@@ -538,6 +538,35 @@
     "suggestions": {
       "title": "Near your colleagues",
       "near": "Next to {{name}} ({{desk}})"
+    },
+    "type": "Type",
+    "parkingOffer": {
+      "title": "Need a parking space?",
+      "text": "Parking space {{number}} in {{floorPlan}} is free at the same time.",
+      "none": "No parking space is free at the same time.",
+      "book": "Book it",
+      "choose": "Choose another",
+      "dismiss": "No, thanks"
+    },
+    "types": {
+      "PARKING_SPACE": {
+        "selectDesk": "Select a parking space on the plan or in the list to see its bookings and book it.",
+        "deskTitle": "Parking space {{number}}",
+        "noBookings": "Nobody booked this parking space on this day.",
+        "fullyBooked": "This parking space is fully booked on this day.",
+        "inactiveText": "This parking space cannot be booked currently.",
+        "restrictedText": "This parking space is reserved for teams you are not a member of.",
+        "restrictedForText": "This parking space is reserved for teams {{name}} is not a member of.",
+        "deskList": {
+          "title": "Parking spaces",
+          "onlyAvailable": "Only available parking spaces",
+          "empty": "This floor plan has no parking spaces yet.",
+          "noneAvailable": "No parking space is available for this time."
+        },
+        "notifications": {
+          "booked": "The parking space was booked."
+        }
+      }
     }
   },
   "deskBookingSeries": {
@@ -668,7 +697,9 @@
       "to": "To",
       "slot": "Time",
       "allSlots": "All times",
-      "clear": "Clear filters"
+      "clear": "Clear filters",
+      "type": "Type",
+      "allTypes": "All types"
     },
     "cancelUntil": "Cancellation was possible until {{date}}",
     "moreLabel": "Actions for desk {{desk}} on {{date}}",
@@ -722,7 +753,9 @@
       "to": "To",
       "slot": "Time",
       "allSlots": "All times",
-      "clear": "Clear filters"
+      "clear": "Clear filters",
+      "type": "Type",
+      "allTypes": "All types"
     },
     "newBooking": "New booking",
     "moreLabel": "Actions for the booking of {{person}} for desk {{desk}} on {{date}}"
@@ -739,7 +772,17 @@
     "emptyText": "No desk matches the date, time and filters. Try another day or fewer filters.",
     "desk": "Desk {{number}}",
     "open": "Book",
-    "openBooking": "Desk booking"
+    "openBooking": "Desk booking",
+    "type": "Type",
+    "types": {
+      "PARKING_SPACE": {
+        "results": "Free parking spaces",
+        "count": "{{count}} free parking spaces",
+        "emptyTitle": "No free parking space",
+        "emptyText": "No parking space matches the date, time and filters. Try another day or fewer filters.",
+        "desk": "Parking space {{number}}"
+      }
+    }
   },
   "colleagues-page": "My colleagues",
   "office-page": "Who is in the office",

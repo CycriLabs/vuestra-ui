@@ -16,7 +16,7 @@ import { map } from 'rxjs';
 import { DeskBookingStore } from './desk-booking-store';
 
 /**
- * The desk properties of the organization of the booking page and the
+ * The properties of the booked desk type of the organization and the
  * filters by them, kept in the `prop.<key>` query parameters like those of
  * the free desk search. Desks that do not match are left out of the map and
  * the list.
@@ -43,7 +43,7 @@ export class DeskBookingFilters {
 
   readonly definitionsQuery = injectQuery(() => ({
     ...this.repository.definitions(
-      DeskPropertiesRepository.path(this.organizationId())
+      DeskPropertiesRepository.path(this.organizationId(), this.store.type())
     ),
     enabled: !!this.organizationId(),
   }));

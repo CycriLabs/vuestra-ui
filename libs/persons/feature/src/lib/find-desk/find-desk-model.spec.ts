@@ -15,6 +15,7 @@ function desk(
     deskId: `${floorPlanId}-${number}`,
     markerId: `marker-${number}`,
     number,
+    type: 'DESK',
   };
 }
 

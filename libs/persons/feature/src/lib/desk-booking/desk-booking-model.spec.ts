@@ -39,6 +39,9 @@ const NO_POLICIES = {
   maxUpcomingBookings: 0,
   upcomingBookings: 0,
   cancellationCutoffDays: 0,
+  opensAt: '08:00:00',
+  closesAt: '18:00:00',
+  roomMaxDurationMinutes: 480,
 };
 
 function desk(
@@ -49,6 +52,7 @@ function desk(
     deskId: 'd1',
     markerId: 'm1',
     number: 'A-1',
+    type: 'DESK',
     active,
     bookings: bookings.map(([slot, mine], i) => ({
       id: `b${i}`,

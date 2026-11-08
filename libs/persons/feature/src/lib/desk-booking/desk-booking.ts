@@ -28,6 +28,7 @@ import {
   deskList,
   DeskState,
   personName,
+  typeKey,
 } from './desk-booking-model';
 import { DeskBookingFilterButton } from './desk-booking-filter-button';
 import { DeskBookingFilters } from './desk-booking-filters';
@@ -166,6 +167,63 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                 [(selectedMarker)]="selectedMarker"
               />
               <div class="flex flex-col gap-3">
+                @if (store.parkingOffer()) {
+                  <div
+                    class="bg-muted/40 flex flex-col gap-2 rounded-md border p-3 text-sm"
+                    data-test="parking-offer"
+                    role="status"
+                  >
+                    <p class="flex items-center gap-2 font-medium">
+                      <vx-icon>local_parking</vx-icon>
+                      {{ t('parkingOffer.title') }}
+                    </p>
+                    @if (store.parkingOfferQuery.isPending()) {
+                      <vx-skeleton height="1.25rem" width="100%" />
+                    } @else if (store.offeredParkingSpace(); as space) {
+                      <p>
+                        {{
+                          t('parkingOffer.text', {
+                            number: space.number,
+                            floorPlan: space.floorPlanName,
+                          })
+                        }}
+                      </p>
+                    } @else {
+                      <p>{{ t('parkingOffer.none') }}</p>
+                    }
+                    <div class="flex flex-wrap gap-2">
+                      @if (store.offeredParkingSpace()) {
+                        <button
+                          data-test="book-parking-offer"
+                          size="sm"
+                          vx-button
+                          [disabled]="store.saving()"
+                          (click)="store.bookOfferedParkingSpace()"
+                        >
+                          {{ t('parkingOffer.book') }}
+                        </button>
+                        <button
+                          data-test="choose-parking-space"
+                          size="sm"
+                          variant="outline"
+                          vx-button
+                          (click)="store.chooseParkingSpace()"
+                        >
+                          {{ t('parkingOffer.choose') }}
+                        </button>
+                      }
+                      <button
+                        data-test="dismiss-parking-offer"
+                        size="sm"
+                        variant="link"
+                        vx-button
+                        (click)="store.parkingOffer.set(null)"
+                      >
+                        {{ t('parkingOffer.dismiss') }}
+                      </button>
+                    </div>
+                  </div>
+                }
                 @if (selectedDesk(); as desk) {
                   <desk-booking-details
                     [blockedSlots]="store.blockedSlots()"
@@ -180,13 +238,14 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                     [recurringEnabled]="store.recurringEnabled()"
                     [saving]="store.saving()"
                     [slot]="store.slot()"
+                    [type]="store.type()"
                     (book)="store.book(desk.deskId, $event)"
                     (cancelBooking)="onCancel($event)"
                     (repeat)="onRepeat(desk, $event)"
                   />
                 } @else {
                   <p class="text-muted-foreground text-sm">
-                    {{ t('selectDesk') }}
+                    {{ t(selectDeskKey()) }}
                   </p>
                 }
                 @if (store.suggestions().length) {
@@ -200,6 +259,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                   [definitions]="filters.definitions()"
                   [favourites]="store.favourites()"
                   [floors]="desks()"
+                  [type]="store.type()"
                   [(selectedMarker)]="selectedMarker"
                 >
                   <desk-booking-filter-button />
@@ -241,6 +301,7 @@ export class DeskBooking {
   protected readonly findDeskParams = computed(() => ({
     date: this.store.date(),
     slot: this.store.slot(),
+    ...(this.store.type() !== 'DESK' ? { type: this.store.type() } : {}),
     ...this.filters.filterParams(),
     ...(this.store.bookingFor()
       ? { person: this.store.bookingFor()?.personId }
@@ -279,8 +340,13 @@ export class DeskBooking {
           number,
           state: this.stateLabel(state),
         }),
-      this.store.favourites()
+      this.store.favourites(),
+      this.store.type()
     )
+  );
+
+  protected readonly selectDeskKey = computed(() =>
+    typeKey(this.store.type(), 'selectDesk')
   );
 
   /** The desks per floor for the list next to the plan. */

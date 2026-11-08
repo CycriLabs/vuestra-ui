@@ -22,6 +22,7 @@ function presence(namesVisible: boolean): OfficePresenceDto {
     bookingId: 'b-1',
     deskId: 'd-1',
     deskNumber: 'A-1',
+    deskType: 'DESK' as const,
     floorId: 'f-1',
     slot: 'FULL_DAY' as const,
     person: { id: 'p-anna', firstName: 'Anna', lastName: 'Schmidt' },
@@ -31,7 +32,8 @@ function presence(namesVisible: boolean): OfficePresenceDto {
   const me = {
     ...anna,
     bookingId: 'b-2',
-    deskNumber: 'A-2',
+    deskNumber: 'P-2',
+    deskType: 'PARKING_SPACE' as const,
     slot: 'MORNING' as const,
     person: { id: 'p-me', firstName: 'Me' },
     favourite: false,
@@ -131,6 +133,11 @@ describe('OfficePresence', () => {
     expect(rows[0].textContent).toContain('Anna Schmidt');
     expect(rows[0].querySelector('[data-test="favourite"]')).not.toBeNull();
     expect(rows[1].textContent).toContain('You');
+    // a parking space is named by its icon
+    expect(rows[0].querySelector('[data-test="desk-type"]')).toBeNull();
+    expect(
+      rows[1].querySelector('[data-test="desk-type"]')?.textContent
+    ).toContain('local_parking');
   });
 
   it('only shows counts and own bookings when names are hidden', async () => {

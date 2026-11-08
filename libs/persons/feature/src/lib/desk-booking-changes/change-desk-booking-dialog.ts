@@ -222,6 +222,10 @@ export class ChangeDeskBookingDialog {
     const request = {
       date: date ? isoDate(date) : '',
       slot,
+      // a booking moves to a desk of its own type only
+      ...(this.booking.deskType && this.booking.deskType !== 'DESK'
+        ? { type: this.booking.deskType }
+        : {}),
       ...(this.data.asAdmin ? { personId: this.booking.person.id } : {}),
     };
     return {

@@ -39,7 +39,7 @@ describe('ChangeDeskBookingDialog', () => {
 
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
 
-  async function create(asAdmin: boolean) {
+  async function create(asAdmin: boolean, booking = BOOKING) {
     close = vi.fn();
     toast = { success: vi.fn(), error: vi.fn() };
     service = {
@@ -80,7 +80,7 @@ describe('ChangeDeskBookingDialog', () => {
         provideHttpTesting(),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: DialogRef, useValue: { close } },
-        { provide: DIALOG_DATA, useValue: { booking: BOOKING, asAdmin } },
+        { provide: DIALOG_DATA, useValue: { booking, asAdmin } },
         { provide: DeskBookingsApiService, useValue: service },
         {
           provide: DeskBookingSettingsApiService,
@@ -121,6 +121,16 @@ describe('ChangeDeskBookingDialog', () => {
     expect(service.freeDesks).toHaveBeenCalledWith('org-1', {
       date: DATE,
       slot: 'MORNING',
+    });
+  });
+
+  it('offers only parking spaces for a parking booking', async () => {
+    await create(false, { ...BOOKING, deskType: 'PARKING_SPACE' });
+
+    expect(service.freeDesks).toHaveBeenCalledWith('org-1', {
+      date: DATE,
+      slot: 'MORNING',
+      type: 'PARKING_SPACE',
     });
   });
 

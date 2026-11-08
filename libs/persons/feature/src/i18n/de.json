@@ -538,6 +538,35 @@
     "suggestions": {
       "title": "In der Nähe Ihrer Kollegen",
       "near": "Neben {{name}} ({{desk}})"
+    },
+    "type": "Art",
+    "parkingOffer": {
+      "title": "Parkplatz benötigt?",
+      "text": "Parkplatz {{number}} in {{floorPlan}} ist zur gleichen Zeit frei.",
+      "none": "Zur gleichen Zeit ist kein Parkplatz frei.",
+      "book": "Buchen",
+      "choose": "Anderen wählen",
+      "dismiss": "Nein, danke"
+    },
+    "types": {
+      "PARKING_SPACE": {
+        "selectDesk": "Wählen Sie einen Parkplatz im Grundriss oder in der Liste, um seine Buchungen zu sehen und ihn zu buchen.",
+        "deskTitle": "Parkplatz {{number}}",
+        "noBookings": "Niemand hat diesen Parkplatz an diesem Tag gebucht.",
+        "fullyBooked": "Dieser Parkplatz ist an diesem Tag ausgebucht.",
+        "inactiveText": "Dieser Parkplatz kann derzeit nicht gebucht werden.",
+        "restrictedText": "Dieser Parkplatz ist für Teams reserviert, in denen Sie nicht Mitglied sind.",
+        "restrictedForText": "Dieser Parkplatz ist für Teams reserviert, in denen {{name}} nicht Mitglied ist.",
+        "deskList": {
+          "title": "Parkplätze",
+          "onlyAvailable": "Nur verfügbare Parkplätze",
+          "empty": "Dieser Grundriss hat noch keine Parkplätze.",
+          "noneAvailable": "Für diese Zeit ist kein Parkplatz verfügbar."
+        },
+        "notifications": {
+          "booked": "Der Parkplatz wurde gebucht."
+        }
+      }
     }
   },
   "deskBookingSeries": {
@@ -668,7 +697,9 @@
       "to": "Bis",
       "slot": "Zeit",
       "allSlots": "Alle Zeiten",
-      "clear": "Filter zurücksetzen"
+      "clear": "Filter zurücksetzen",
+      "type": "Art",
+      "allTypes": "Alle Arten"
     },
     "cancelUntil": "Stornieren war bis {{date}} möglich",
     "moreLabel": "Aktionen für Arbeitsplatz {{desk}} am {{date}}",
@@ -722,7 +753,9 @@
       "to": "Bis",
       "slot": "Zeit",
       "allSlots": "Alle Zeiten",
-      "clear": "Filter zurücksetzen"
+      "clear": "Filter zurücksetzen",
+      "type": "Art",
+      "allTypes": "Alle Arten"
     },
     "newBooking": "Neue Buchung",
     "moreLabel": "Aktionen für die Buchung von {{person}} für Arbeitsplatz {{desk}} am {{date}}"
@@ -739,7 +772,17 @@
     "emptyText": "Kein Arbeitsplatz passt zu Datum, Zeit und Filtern. Versuchen Sie einen anderen Tag oder weniger Filter.",
     "desk": "Arbeitsplatz {{number}}",
     "open": "Buchen",
-    "openBooking": "Arbeitsplatzbuchung"
+    "openBooking": "Arbeitsplatzbuchung",
+    "type": "Art",
+    "types": {
+      "PARKING_SPACE": {
+        "results": "Freie Parkplätze",
+        "count": "{{count}} freie Parkplätze",
+        "emptyTitle": "Kein freier Parkplatz",
+        "emptyText": "Kein Parkplatz passt zu Datum, Zeit und Filtern. Versuchen Sie einen anderen Tag oder weniger Filter.",
+        "desk": "Parkplatz {{number}}"
+      }
+    }
   },
   "colleagues-page": "Meine Kolleg:innen",
   "office-page": "Wer ist im Büro",

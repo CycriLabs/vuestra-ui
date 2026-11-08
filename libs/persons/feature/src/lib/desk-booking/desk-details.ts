@@ -13,6 +13,7 @@ import {
   DeskAvailabilityDto,
   DeskBookingSlot,
   DeskBookingSlotMapping,
+  DeskType,
 } from '@vuestra/persons/api';
 import { parseISO } from 'date-fns';
 import {
@@ -23,6 +24,7 @@ import {
   personName,
   sortedBookings,
   today,
+  typeKey,
 } from './desk-booking-model';
 
 /**
@@ -48,12 +50,12 @@ import {
       *transloco="let t; prefix: 'persons.deskBooking'"
       class="gap-3 py-4"
       role="region"
-      [attr.aria-label]="t('deskTitle', { number: desk().number })"
+      [attr.aria-label]="t(key('deskTitle'), { number: desk().number })"
     >
       <vx-card-header class="gap-1 px-4">
         <vx-card-title class="flex items-center gap-2">
           <vx-icon>chair</vx-icon>
-          {{ t('deskTitle', { number: desk().number }) }}
+          {{ t(key('deskTitle'), { number: desk().number }) }}
         </vx-card-title>
         @if (description()) {
           <vx-card-subtitle>{{ description() }}</vx-card-subtitle>
@@ -62,13 +64,15 @@ import {
       <vx-card-content class="flex flex-col gap-3 px-4">
         @if (!desk().active) {
           <vx-tag variant="warning">{{ t('inactive') }}</vx-tag>
-          <p class="text-muted-foreground text-sm">{{ t('inactiveText') }}</p>
+          <p class="text-muted-foreground text-sm">
+            {{ t(key('inactiveText')) }}
+          </p>
         } @else if (desk().restricted) {
           <p class="text-muted-foreground text-sm" data-test="desk-restricted">
             {{
               bookingFor()
-                ? t('restrictedForText', { name: bookingFor() })
-                : t('restrictedText')
+                ? t(key('restrictedForText'), { name: bookingFor() })
+                : t(key('restrictedText'))
             }}
           </p>
         }
@@ -129,7 +133,9 @@ import {
             }
           </ul>
         } @else if (desk().active) {
-          <p class="text-muted-foreground text-sm">{{ t('noBookings') }}</p>
+          <p class="text-muted-foreground text-sm">
+            {{ t(key('noBookings')) }}
+          </p>
         }
 
         @if (free().length) {
@@ -160,7 +166,9 @@ import {
             }
           </div>
         } @else if (desk().active && !desk().restricted) {
-          <p class="text-muted-foreground text-sm">{{ t('fullyBooked') }}</p>
+          <p class="text-muted-foreground text-sm">
+            {{ t(key('fullyBooked')) }}
+          </p>
         }
       </vx-card-content>
     </vx-card>
@@ -169,6 +177,8 @@ import {
 export class DeskDetails {
   private readonly localeService = inject(TranslocoLocaleService);
   readonly desk = input.required<DeskAvailabilityDto>();
+  /** The type of the desk, for its wording. */
+  readonly type = input<DeskType>('DESK');
   readonly description = input<string | null | undefined>();
   /** The desk properties of the organization. */
   readonly definitions = input<readonly PropertyDefinition[]>([]);
@@ -192,6 +202,11 @@ export class DeskDetails {
   readonly recurringEnabled = input(false);
   /** Person ids of the favourite colleagues of the current person. */
   readonly favourites = input<ReadonlySet<string>>(new Set());
+
+  /** The key of the wording for the type. */
+  protected key(key: string): string {
+    return typeKey(this.type(), key);
+  }
 
   readonly book = output<DeskBookingSlot>();
   readonly cancelBooking = output<DeskAvailabilityBookingDto>();

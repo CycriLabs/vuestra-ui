@@ -27,6 +27,8 @@ import {
   DeskBookingDto,
   DeskBookingSlot,
   DeskBookingSlotMapping,
+  DeskTypeIcons,
+  DeskTypeMapping,
 } from '@vuestra/persons/api';
 import { parseISO } from 'date-fns';
 import { DESK_BOOKING_PARAMS } from '../desk-booking/desk-booking-store';
@@ -156,6 +158,18 @@ const I18N = 'persons.myDeskBookings';
                       event_repeat
                     </vx-icon>
                   }
+                </span>
+              </ng-template>
+
+              <ng-template let-booking vxCellDef="desk">
+                <span class="inline-flex items-center gap-1.5">
+                  <vx-icon
+                    class="text-muted-foreground"
+                    size="s"
+                    [label]="typeLabel(booking) | transloco"
+                    >{{ typeIcon(booking) }}</vx-icon
+                  >
+                  {{ booking.deskNumber }}
                 </span>
               </ng-template>
 
@@ -295,9 +309,7 @@ export class MyDeskBookings {
       `${I18N}.floorPlan`,
       { sortable: false }
     ),
-    textColumn<DeskBookingDto, 'deskNumber'>('deskNumber', `${I18N}.desk`, {
-      sortable: false,
-    }),
+    templateColumn<DeskBookingDto>('desk', `${I18N}.desk`),
   ];
   /** Completed bookings are read-only, so they have no actions. */
   protected readonly columns = computed(() =>
@@ -316,6 +328,14 @@ export class MyDeskBookings {
   });
 
   protected readonly rowId = (booking: DeskBookingDto) => booking.id;
+
+  protected typeIcon(booking: DeskBookingDto): string {
+    return DeskTypeIcons[booking.deskType ?? 'DESK'];
+  }
+
+  protected typeLabel(booking: DeskBookingDto): string {
+    return DeskTypeMapping[booking.deskType ?? 'DESK'];
+  }
 
   /** E.g. "Tue, Oct 20, 2026". */
   protected date(booking: DeskBookingDto): string {

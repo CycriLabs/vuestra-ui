@@ -14,6 +14,8 @@ import { TranslocoService } from '@vuestra/core/i18n';
 import {
   DeskBookingDto,
   DeskBookingSlot,
+  DESK_TYPES,
+  DeskType,
   DeskBookingStatus,
   MyDeskBookingsRequestParamDto,
 } from '@vuestra/persons/api';
@@ -48,6 +50,7 @@ export const MY_DESK_BOOKINGS_PARAMS = {
   from: 'from',
   to: 'to',
   slot: 'slot',
+  type: 'type',
   search: 'search',
   page: 'page',
   pageSize: 'pageSize',
@@ -95,6 +98,13 @@ export class MyDeskBookingsStore {
           : null,
     }
   );
+  readonly type = linkedQueryParam<DeskType | null>(
+    MY_DESK_BOOKINGS_PARAMS.type,
+    {
+      parse: value =>
+        DESK_TYPES.includes(value as DeskType) ? (value as DeskType) : null,
+    }
+  );
   readonly search = linkedQueryParam<string>(MY_DESK_BOOKINGS_PARAMS.search);
   // set(null) removes the parameter, but leaves null in the signal
   private readonly pageParam = linkedQueryParam<number>(
@@ -118,6 +128,7 @@ export class MyDeskBookingsStore {
       !!this.from() ||
       !!this.to() ||
       !!this.slot() ||
+      !!this.type() ||
       !!this.search()
   );
 
@@ -146,6 +157,7 @@ export class MyDeskBookingsStore {
       to: this.to() || undefined,
       organization: organization ? [organization] : undefined,
       slot: slot ? [slot] : undefined,
+      type: this.type() ? [this.type() as DeskType] : undefined,
       search: this.search() || undefined,
       $top: pageSize,
       $skip: (this.page() - 1) * pageSize,
@@ -271,11 +283,16 @@ export class MyDeskBookingsStore {
     this.setFilter(this.slot, slot);
   }
 
+  setType(type: DeskType | null) {
+    this.setFilter(this.type, type);
+  }
+
   clearFilters() {
     this.organization.set(null);
     this.from.set(null);
     this.to.set(null);
     this.slot.set(null);
+    this.type.set(null);
     this.search.set(null);
     this.searchInput.set('');
     this.pageParam.set(null);
