@@ -78,6 +78,18 @@ export function createNavigationData(): Observable<NavigationData> {
           hidden: !user,
         },
         {
+          title: 'office-presence',
+          tooltip: 'sec-nav.tooltip-office-presence',
+          url: 'organizations/office',
+          hidden: !user,
+        },
+        {
+          title: 'colleagues',
+          tooltip: 'sec-nav.tooltip-colleagues',
+          url: 'organizations/colleagues',
+          hidden: !user,
+        },
+        {
           title: 'finances',
           icon: 'bar_chart',
           type: 'divider',

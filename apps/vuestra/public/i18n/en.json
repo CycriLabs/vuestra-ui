@@ -55,7 +55,9 @@
     "tooltip-list-customers": "List of all customers",
     "tooltip-notes": "Your notes, notebooks, PDFs and research",
     "tooltip-desk-booking": "Book a desk",
-    "tooltip-bookings": "Your upcoming and completed desk bookings"
+    "tooltip-bookings": "Your upcoming and completed desk bookings",
+    "tooltip-office-presence": "Who booked a desk in your organization on a day",
+    "tooltip-colleagues": "Your favourite colleagues and where they sit next"
   },
   "confirmationService": {
     "confirm": "Confirm",
@@ -333,5 +335,7 @@
     "select": "to select",
     "navigate": "to navigate",
     "close": "to close"
-  }
+  },
+  "office-presence": "Who is in the office",
+  "colleagues": "My colleagues"
 }

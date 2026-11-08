@@ -69,6 +69,8 @@ const NUMBER_FIELDS: readonly NumberField[] = [
 const FIELDS: readonly (keyof SettingsModel)[] = [
   ...NUMBER_FIELDS,
   'recurringBookingsEnabled',
+  'bookerNamesVisible',
+  'presenceReportEnabled',
 ];
 
 function toModel(settings: DeskBookingSettingsDto | undefined): SettingsModel {
@@ -195,6 +197,34 @@ function toModel(settings: DeskBookingSettingsDto | undefined): SettingsModel {
             </vx-form-field>
           </vx-card-content>
 
+          <vx-card-content class="grid gap-3 px-4 md:grid-cols-2">
+            <vx-form-field>
+              <div class="flex items-center gap-2">
+                <vx-switch
+                  id="desk-booking-booker-names"
+                  [formField]="form.bookerNamesVisible"
+                />
+                <label for="desk-booking-booker-names" vxLabel>
+                  {{ t('bookerNamesVisible') }}
+                </label>
+              </div>
+              <vx-hint>{{ t('bookerNamesVisibleHint') }}</vx-hint>
+            </vx-form-field>
+
+            <vx-form-field>
+              <div class="flex items-center gap-2">
+                <vx-switch
+                  id="desk-booking-presence-report"
+                  [formField]="form.presenceReportEnabled"
+                />
+                <label for="desk-booking-presence-report" vxLabel>
+                  {{ t('presenceReportEnabled') }}
+                </label>
+              </div>
+              <vx-hint>{{ t('presenceReportEnabledHint') }}</vx-hint>
+            </vx-form-field>
+          </vx-card-content>
+
           @if (canManage()) {
             <vx-card-footer class="justify-end px-4">
               <button
@@ -277,6 +307,8 @@ export class DeskBookingSettingsCard {
         readonly(schemaPath[field], () => !this.canManage());
       }
       readonly(schemaPath.recurringBookingsEnabled, () => !this.canManage());
+      readonly(schemaPath.bookerNamesVisible, () => !this.canManage());
+      readonly(schemaPath.presenceReportEnabled, () => !this.canManage());
       // the horizon only matters while recurring bookings are allowed
       readonly(
         schemaPath.seriesHorizonDays,

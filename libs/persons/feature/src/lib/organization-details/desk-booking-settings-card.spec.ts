@@ -124,6 +124,27 @@ describe('DeskBookingSettingsCard', () => {
     });
   });
 
+  it('hides booker names and turns the presence report off', async () => {
+    await render(OWNED);
+
+    element
+      .querySelector<HTMLButtonElement>('#desk-booking-booker-names')!
+      .click();
+    element
+      .querySelector<HTMLButtonElement>('#desk-booking-presence-report')!
+      .click();
+    await fixture.whenStable();
+    await save();
+
+    expect(settings.update).toHaveBeenCalledWith(OWNED.id, {
+      data: expect.objectContaining({
+        bookerNamesVisible: false,
+        presenceReportEnabled: false,
+      }),
+      metadata: {},
+    });
+  });
+
   it('lets admins and owners save changed settings', async () => {
     await render(OWNED);
 

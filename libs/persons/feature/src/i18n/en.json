@@ -320,7 +320,11 @@
     },
     "errors": {
       "save": "The desk booking settings could not be saved"
-    }
+    },
+    "bookerNamesVisible": "Show who booked a desk",
+    "bookerNamesVisibleHint": "Employees see the names of others on the plan and in \"Who is in the office\". Admins and owners always do.",
+    "presenceReportEnabled": "Presence report",
+    "presenceReportEnabledHint": "Admins and owners can see who booked a desk on which days."
   },
   "deskProperties": {
     "title": "Desk Properties",
@@ -499,7 +503,8 @@
       "active": "Filter ({{count}})"
     },
     "findDesk": "Find a desk",
-    "bookedHidden": "Booked"
+    "bookedHidden": "Booked",
+    "office": "Who is in the office"
   },
   "deskBookingSeries": {
     "title": "Book desk {{number}} as a series",
@@ -633,7 +638,8 @@
     },
     "cancelUntil": "Cancellation was possible until {{date}}",
     "moreLabel": "Actions for desk {{desk}} on {{date}}",
-    "calendarFeed": "Calendar subscription"
+    "calendarFeed": "Calendar subscription",
+    "colleagues": "My colleagues"
   },
   "organizationDeskBookings": {
     "title": "Bookings of the organization",
@@ -700,5 +706,39 @@
     "desk": "Desk {{number}}",
     "open": "Book",
     "openBooking": "Desk booking"
+  },
+  "colleagues-page": "My colleagues",
+  "office-page": "Who is in the office",
+  "colleagues": {
+    "office": "Who is in the office",
+    "bookDesk": "Book a desk",
+    "organization": "Organization",
+    "colleague": "Colleague",
+    "colleaguePlaceholder": "Choose an employee",
+    "add": "Add",
+    "empty": "You have no favourite colleagues yet. Add employees of your organizations to see where they sit next.",
+    "remove": "Remove {{name}}",
+    "nextBooking": "Next: {{date}}, {{slot}} · desk {{desk}}, {{floorPlan}}",
+    "showOnPlan": "Show on plan",
+    "noBooking": "No upcoming booking",
+    "added": "{{name}} is now one of your colleagues.",
+    "errors": {
+      "add": "The colleague could not be added",
+      "remove": "The colleague could not be removed"
+    }
+  },
+  "officePresence": {
+    "bookDesk": "Book a desk",
+    "colleagues": "My colleagues",
+    "organization": "Organization",
+    "date": "Date",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "namesHidden": "Your organization does not show who booked a desk, so only the number of booked desks is shown.",
+    "noFloorPlans": "This organization has no floor plans yet.",
+    "closed": "Closed",
+    "summary": "Morning {{morning}} · afternoon {{afternoon}} of {{desks}} desks",
+    "favourite": "Favourite colleague",
+    "you": "You"
   }
 }

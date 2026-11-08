@@ -320,7 +320,11 @@
     },
     "errors": {
       "save": "Die Einstellungen zur Arbeitsplatzbuchung konnten nicht gespeichert werden"
-    }
+    },
+    "bookerNamesVisible": "Anzeigen, wer einen Arbeitsplatz gebucht hat",
+    "bookerNamesVisibleHint": "Beschäftigte sehen die Namen anderer im Plan und unter „Wer ist im Büro“. Admins und Inhaber sehen sie immer.",
+    "presenceReportEnabled": "Anwesenheitsbericht",
+    "presenceReportEnabledHint": "Admins und Inhaber sehen, wer an welchen Tagen einen Arbeitsplatz gebucht hat."
   },
   "deskProperties": {
     "title": "Arbeitsplatz-Eigenschaften",
@@ -499,7 +503,8 @@
       "active": "Filter ({{count}})"
     },
     "findDesk": "Arbeitsplatz finden",
-    "bookedHidden": "Gebucht"
+    "bookedHidden": "Gebucht",
+    "office": "Wer ist im Büro"
   },
   "deskBookingSeries": {
     "title": "Arbeitsplatz {{number}} als Serie buchen",
@@ -633,7 +638,8 @@
     },
     "cancelUntil": "Stornieren war bis {{date}} möglich",
     "moreLabel": "Aktionen für Arbeitsplatz {{desk}} am {{date}}",
-    "calendarFeed": "Kalenderabonnement"
+    "calendarFeed": "Kalenderabonnement",
+    "colleagues": "Meine Kolleg:innen"
   },
   "organizationDeskBookings": {
     "title": "Buchungen der Organisation",
@@ -700,5 +706,39 @@
     "desk": "Arbeitsplatz {{number}}",
     "open": "Buchen",
     "openBooking": "Arbeitsplatzbuchung"
+  },
+  "colleagues-page": "Meine Kolleg:innen",
+  "office-page": "Wer ist im Büro",
+  "colleagues": {
+    "office": "Wer ist im Büro",
+    "bookDesk": "Arbeitsplatz buchen",
+    "organization": "Organisation",
+    "colleague": "Kolleg:in",
+    "colleaguePlaceholder": "Beschäftigte auswählen",
+    "add": "Hinzufügen",
+    "empty": "Sie haben noch keine bevorzugten Kolleg:innen. Fügen Sie Beschäftigte Ihrer Organisationen hinzu, um zu sehen, wo sie als Nächstes sitzen.",
+    "remove": "{{name}} entfernen",
+    "nextBooking": "Nächste: {{date}}, {{slot}} · Arbeitsplatz {{desk}}, {{floorPlan}}",
+    "showOnPlan": "Im Plan anzeigen",
+    "noBooking": "Keine anstehende Buchung",
+    "added": "{{name}} gehört jetzt zu Ihren Kolleg:innen.",
+    "errors": {
+      "add": "Die Kolleg:in konnte nicht hinzugefügt werden",
+      "remove": "Die Kolleg:in konnte nicht entfernt werden"
+    }
+  },
+  "officePresence": {
+    "bookDesk": "Arbeitsplatz buchen",
+    "colleagues": "Meine Kolleg:innen",
+    "organization": "Organisation",
+    "date": "Datum",
+    "previousDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "namesHidden": "Ihre Organisation zeigt nicht an, wer einen Arbeitsplatz gebucht hat, daher wird nur die Zahl der gebuchten Arbeitsplätze angezeigt.",
+    "noFloorPlans": "Diese Organisation hat noch keine Grundrisse.",
+    "closed": "Geschlossen",
+    "summary": "Vormittag {{morning}} · Nachmittag {{afternoon}} von {{desks}} Arbeitsplätzen",
+    "favourite": "Bevorzugte Kolleg:in",
+    "you": "Sie"
   }
 }
