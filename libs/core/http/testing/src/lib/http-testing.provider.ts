@@ -11,6 +11,9 @@ const DEFAULT_OPTIONS: HttpConfigOptions = {
   apiUrl: 'https://api.cycrilabs.com',
   batchesUrl: 'https://batches.cycrilabs.com',
   queryClient: { retry: false },
+  // mounting the devtools into jsdom blocks the event loop for seconds on a
+  // busy CI runner, at whatever point of a test their import resolves
+  devtools: false,
 };
 
 /**
