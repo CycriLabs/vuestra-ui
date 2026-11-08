@@ -17,6 +17,7 @@ import {
   closureOn,
   dayOfWeek,
   DESK_STATE_COLORS,
+  deskAvailable,
   deskList,
   deskState,
   freeSlots,
@@ -82,6 +83,43 @@ describe('desk booking model', () => {
     ).toBe('booked');
     expect(deskState(desk([['MORNING', true]]), 'MORNING')).toBe('mine');
     expect(deskState(desk([], false), 'MORNING')).toBe('inactive');
+  });
+
+  it('shows desks of favourite colleagues as theirs while a half day is free', () => {
+    const bob = new Set(['p']);
+    const morning = desk([['MORNING', false]]);
+
+    expect(deskState(morning, 'FULL_DAY', bob)).toBe('colleague');
+    expect(deskAvailable(morning, 'FULL_DAY', 'colleague')).toBe(true);
+    expect(deskState(morning, 'MORNING', bob)).toBe('colleague');
+    expect(deskAvailable(morning, 'MORNING', 'colleague')).toBe(false);
+    // the afternoon does not overlap the booking of the colleague
+    expect(deskState(morning, 'AFTERNOON', bob)).toBe('partly');
+    expect(deskState(desk([['MORNING', true]]), 'MORNING', bob)).toBe('mine');
+    expect(deskState(morning, 'MORNING', new Set(['other']))).toBe('booked');
+  });
+
+  it('marks partly booked desks of colleagues with a badge', () => {
+    const layout: FloorPlan = emptyPlan();
+    layout.floors[0].markers = [
+      { id: 'm1', x: 0, y: 0, data: { desk: { number: 'A-1' } } },
+    ];
+    const [marker] = bookingPlan(
+      layout,
+      {
+        date: today(),
+        bookingWindowDays: 14,
+        ...NO_POLICIES,
+        desks: [desk([['MORNING', false]])],
+      },
+      'FULL_DAY',
+      (number, state) => `${number} ${state}`,
+      new Set(['p'])
+    ).floors[0].markers;
+
+    expect(marker.color).toBe(DESK_STATE_COLORS.colleague);
+    expect(marker.title).toBe('A-1 colleague');
+    expect(marker.badge?.text).toBe('½');
   });
 
   it('shows desks reserved for other teams as restricted, unless booked by me', () => {

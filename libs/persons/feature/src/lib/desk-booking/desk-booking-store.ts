@@ -27,6 +27,8 @@ import {
   DeskBookingSlot,
 } from '@vuestra/persons/api';
 import {
+  COLLEAGUES_KEYS,
+  ColleaguesApiService,
   DESK_BOOKING_SETTINGS_KEYS,
   DESK_BOOKINGS_KEYS,
   DeskBookingSettingsApiService,
@@ -94,6 +96,7 @@ export class DeskBookingStore {
   private readonly deskBookingsService = inject(DeskBookingsApiService);
   private readonly employeesService = inject(EmployeesApiService);
   private readonly settingsService = inject(DeskBookingSettingsApiService);
+  private readonly colleaguesService = inject(ColleaguesApiService);
   private readonly dialogService = inject(Dialog);
   private readonly injector = inject(Injector);
 
@@ -261,6 +264,42 @@ export class DeskBookingStore {
     viewedBy(this.availability(), this.bookingFor()?.personId)
   );
 
+  readonly favouritesQuery = injectQuery(() => ({
+    queryKey: COLLEAGUES_KEYS.favourites(),
+    queryFn: () => lastValueFrom(this.colleaguesService.list()),
+  }));
+  /** Person ids of the favourite colleagues of the current person. */
+  readonly favourites = computed<ReadonlySet<string>>(
+    () =>
+      new Set(
+        (this.favouritesQuery.data() ?? []).map(colleague => colleague.personId)
+      )
+  );
+
+  /**
+   * Free desks near favourite colleagues on the date, for the own bookings
+   * only: an admin booking for an employee has other colleagues.
+   */
+  readonly suggestionsQuery = injectQuery(() => {
+    const organizationId = this.organizationId();
+    const date = this.date();
+    const slot = this.slot();
+    return {
+      queryKey: COLLEAGUES_KEYS.suggestions(organizationId, date, slot),
+      queryFn: () =>
+        lastValueFrom(
+          this.colleaguesService.suggestions(organizationId, date, slot)
+        ),
+      enabled:
+        !!organizationId && !this.bookingFor() && this.favourites().size > 0,
+    };
+  });
+  readonly suggestions = computed(() =>
+    !this.bookingFor() && this.favourites().size
+      ? (this.suggestionsQuery.data() ?? [])
+      : []
+  );
+
   /** Bookings for others are not limited by the own upcoming bookings. */
   private readonly policyOptions = computed(() => ({
     ignoreLimit: !!this.bookingFor(),
@@ -350,11 +389,23 @@ export class DeskBookingStore {
       [DESK_BOOKING_PARAMS.organization]: organizationId,
       [DESK_BOOKING_PARAMS.floorPlan]: null,
       [DESK_BOOKING_PARAMS.person]: null,
+      [DESK_BOOKING_PARAMS.desk]: null,
     });
   }
 
   selectFloorPlan(floorPlanId: string) {
-    this.navigate({ [DESK_BOOKING_PARAMS.floorPlan]: floorPlanId });
+    this.navigate({
+      [DESK_BOOKING_PARAMS.floorPlan]: floorPlanId,
+      [DESK_BOOKING_PARAMS.desk]: null,
+    });
+  }
+
+  /** Shows the floor plan with the desk of the marker selected. */
+  selectDesk(floorPlanId: string, markerId: string) {
+    this.navigate({
+      [DESK_BOOKING_PARAMS.floorPlan]: floorPlanId,
+      [DESK_BOOKING_PARAMS.desk]: markerId,
+    });
   }
 
   selectDate(date: string) {
@@ -419,6 +470,8 @@ export class DeskBookingStore {
 
   private invalidateBookings() {
     this.queryClient.invalidateQueries({ queryKey: DESK_BOOKINGS_KEYS.all() });
+    // suggestions and next bookings of colleagues
+    this.queryClient.invalidateQueries({ queryKey: COLLEAGUES_KEYS.all() });
   }
 
   private navigate(queryParams: Record<string, string | null>) {

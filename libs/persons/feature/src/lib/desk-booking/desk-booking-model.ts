@@ -27,6 +27,7 @@ export type DeskState =
   | 'partly'
   | 'booked'
   | 'mine'
+  | 'colleague'
   | 'restricted'
   | 'inactive';
 
@@ -36,6 +37,8 @@ export const DESK_STATE_COLORS: Record<DeskState, string> = {
   booked: '#dc2626',
   // distinct from the red of booked desks, whatever the theme's primary color
   mine: '#2563eb',
+  // booked by a favourite colleague
+  colleague: '#ea580c',
   // reserved for teams the person is no member of
   restricted: '#a21caf',
   inactive: '#9ca3af',
@@ -54,26 +57,59 @@ function halfDays(slot: DeskBookingSlot): DeskBookingSlot[] {
   return slot === 'FULL_DAY' ? ['MORNING', 'AFTERNOON'] : [slot];
 }
 
+const NO_FAVOURITES: ReadonlySet<string> = new Set();
+
+/** Whether a favourite colleague, by person id, made the booking. */
+export function isFavouriteBooking(
+  booking: DeskAvailabilityBookingDto,
+  favourites: ReadonlySet<string>
+): boolean {
+  return !booking.mine && !!booking.person && favourites.has(booking.person.id);
+}
+
+/** Whether no half day of the slot is free any more. */
+function fullyBooked(desk: DeskAvailabilityDto, slot: DeskBookingSlot) {
+  return halfDays(slot).every(half =>
+    desk.bookings.some(booking => slotsOverlap(booking.slot, half))
+  );
+}
+
 /**
  * The state of a desk for the slot, from its bookings on the day: booked when
  * no half day of the slot is free, partly booked when it has bookings but a
- * half day of the slot (or the other half day) is still free.
+ * half day of the slot (or the other half day) is still free. Desks a
+ * favourite colleague booked in an overlapping slot are shown as theirs.
  */
 export function deskState(
   desk: DeskAvailabilityDto,
-  slot: DeskBookingSlot
+  slot: DeskBookingSlot,
+  favourites: ReadonlySet<string> = NO_FAVOURITES
 ): DeskState {
   if (!desk.active) return 'inactive';
   const overlapping = desk.bookings.filter(booking =>
     slotsOverlap(booking.slot, slot)
   );
   if (overlapping.some(booking => booking.mine)) return 'mine';
+  if (overlapping.some(booking => isFavouriteBooking(booking, favourites)))
+    return 'colleague';
   if (desk.restricted) return 'restricted';
-  const booked = halfDays(slot).every(half =>
-    overlapping.some(booking => slotsOverlap(booking.slot, half))
-  );
-  if (booked) return 'booked';
+  if (fullyBooked(desk, slot)) return 'booked';
   return desk.bookings.length ? 'partly' : 'free';
+}
+
+/**
+ * Whether a desk can still be booked for (part of) the slot; a desk of a
+ * colleague as long as a half day of the slot is free.
+ */
+export function deskAvailable(
+  desk: DeskAvailabilityDto,
+  slot: DeskBookingSlot,
+  state: DeskState
+): boolean {
+  if (state === 'colleague') {
+    return !desk.restricted && !fullyBooked(desk, slot);
+  }
+  return isAvailable(state);
 }
 
 /** The slots the desk can still be booked for on the day. */
@@ -111,7 +147,8 @@ export function bookingPlan(
   layout: FloorPlan,
   availability: FloorPlanAvailabilityDto | undefined,
   slot: DeskBookingSlot,
-  titleOf: (number: string, state: DeskState) => string
+  titleOf: (number: string, state: DeskState) => string,
+  favourites: ReadonlySet<string> = NO_FAVOURITES
 ): FloorPlan {
   const desks = new Map(
     (availability?.desks ?? []).map(desk => [desk.markerId, desk])
@@ -121,7 +158,7 @@ export function bookingPlan(
     floors: layout.floors.map(floor => ({
       ...floor,
       markers: floor.markers.map(marker =>
-        bookingMarker(marker, desks.get(marker.id), slot, titleOf)
+        bookingMarker(marker, desks.get(marker.id), slot, titleOf, favourites)
       ),
     })),
   };
@@ -131,7 +168,8 @@ function bookingMarker(
   marker: FloorMarker,
   desk: DeskAvailabilityDto | undefined,
   slot: DeskBookingSlot,
-  titleOf: (number: string, state: DeskState) => string
+  titleOf: (number: string, state: DeskState) => string,
+  favourites: ReadonlySet<string>
 ): FloorMarker {
   if (!desk) {
     // a marker that is no (saved) desk only decorates the plan
@@ -139,17 +177,17 @@ function bookingMarker(
       ? { ...marker, disabled: true, color: DESK_STATE_COLORS.inactive }
       : { ...marker, disabled: true };
   }
-  const state = deskState(desk, slot);
+  const state = deskState(desk, slot, favourites);
+  const partly =
+    state === 'partly' ||
+    (state === 'colleague' && deskAvailable(desk, slot, state));
   return {
     ...marker,
     label: desk.number,
     color: DESK_STATE_COLORS[state],
     title: titleOf(desk.number, state),
     disabled: state === 'inactive' || undefined,
-    badge:
-      state === 'partly'
-        ? { color: PARTLY_BOOKED_BADGE_COLOR, text: '½' }
-        : undefined,
+    badge: partly ? { color: PARTLY_BOOKED_BADGE_COLOR, text: '½' } : undefined,
   };
 }
 
@@ -158,6 +196,8 @@ export interface DeskListEntry {
   desk: DeskAvailabilityDto;
   description: string | null;
   state: DeskState;
+  /** Whether the desk can still be booked for (part of) the slot. */
+  available: boolean;
   /** The bookings in slot order. */
   bookings: DeskAvailabilityBookingDto[];
 }
@@ -183,7 +223,8 @@ export function deskList(
   layout: FloorPlan,
   availability: FloorPlanAvailabilityDto | undefined,
   slot: DeskBookingSlot,
-  descriptions: ReadonlyMap<string, string | null | undefined> = new Map()
+  descriptions: ReadonlyMap<string, string | null | undefined> = new Map(),
+  favourites: ReadonlySet<string> = NO_FAVOURITES
 ): DeskListFloor[] {
   const desks = new Map(
     (availability?.desks ?? []).map(desk => [desk.markerId, desk])
@@ -198,12 +239,16 @@ export function deskList(
         .sort((a, b) =>
           a.number.localeCompare(b.number, undefined, { numeric: true })
         )
-        .map(desk => ({
-          desk,
-          description: descriptions.get(desk.deskId) ?? null,
-          state: deskState(desk, slot),
-          bookings: sortedBookings(desk),
-        })),
+        .map(desk => {
+          const state = deskState(desk, slot, favourites);
+          return {
+            desk,
+            description: descriptions.get(desk.deskId) ?? null,
+            state,
+            available: deskAvailable(desk, slot, state),
+            bookings: sortedBookings(desk),
+          };
+        }),
     }))
     .filter(floor => floor.desks.length);
 }
