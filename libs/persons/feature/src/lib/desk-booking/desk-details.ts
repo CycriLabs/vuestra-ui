@@ -18,6 +18,7 @@ import { parseISO } from 'date-fns';
 import {
   canCancel,
   freeSlots,
+  isFavouriteBooking,
   lastCancellationDate,
   personName,
   sortedBookings,
@@ -86,7 +87,17 @@ import {
                 <vx-tag [variant]="booking.mine ? 'primary' : 'default'">
                   {{ slotLabel(booking.slot) | transloco }}
                 </vx-tag>
-                <span class="grow text-sm">
+                <span class="flex grow items-center gap-1 text-sm">
+                  @if (isFavourite(booking)) {
+                    <vx-icon
+                      class="text-amber-500"
+                      data-test="favourite"
+                      size="s"
+                      [label]="t('favourite')"
+                    >
+                      star
+                    </vx-icon>
+                  }
                   {{
                     booking.mine
                       ? (bookingFor() ?? t('bookedByMe'))
@@ -179,6 +190,8 @@ export class DeskDetails {
   readonly canCancelAll = input(false);
   /** Whether the organization allows booking the desk as a series. */
   readonly recurringEnabled = input(false);
+  /** Person ids of the favourite colleagues of the current person. */
+  readonly favourites = input<ReadonlySet<string>>(new Set());
 
   readonly book = output<DeskBookingSlot>();
   readonly cancelBooking = output<DeskAvailabilityBookingDto>();
@@ -215,4 +228,8 @@ export class DeskDetails {
   }
 
   protected readonly name = personName;
+
+  protected isFavourite(booking: DeskAvailabilityBookingDto): boolean {
+    return isFavouriteBooking(booking, this.favourites());
+  }
 }

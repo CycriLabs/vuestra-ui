@@ -2,10 +2,19 @@ import { Component, computed, input, model, signal } from '@angular/core';
 import { CardImports } from '@vuestra/components/card';
 import { Switch } from '@vuestra/components/switch';
 import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
-import { DeskBookingSlot, DeskBookingSlotMapping } from '@vuestra/persons/api';
+import {
+  DeskAvailabilityBookingDto,
+  DeskBookingSlot,
+  DeskBookingSlotMapping,
+} from '@vuestra/persons/api';
+import { Icon } from '@vuestra/components/icon';
 import { PropertyDefinition } from '@vuestra/properties/api';
 import { PropertyList } from '@vuestra/properties/ui';
-import { DeskListFloor, isAvailable, personName } from './desk-booking-model';
+import {
+  DeskListFloor,
+  isFavouriteBooking,
+  personName,
+} from './desk-booking-model';
 import { DeskStateIcon } from './desk-state-icon';
 
 /**
@@ -19,6 +28,7 @@ import { DeskStateIcon } from './desk-state-icon';
   imports: [
     CardImports,
     DeskStateIcon,
+    Icon,
     PropertyList,
     Switch,
     TranslocoDirective,
@@ -107,7 +117,17 @@ import { DeskStateIcon } from './desk-state-icon';
                           [values]="entry.desk.properties"
                         />
                         @for (booking of entry.bookings; track booking.id) {
-                          <span class="text-sm">
+                          <span class="flex items-center gap-1 text-sm">
+                            @if (isFavourite(booking)) {
+                              <vx-icon
+                                class="text-amber-500"
+                                data-test="favourite"
+                                size="s"
+                                [label]="t('favourite')"
+                              >
+                                star
+                              </vx-icon>
+                            }
                             {{ slotLabel(booking.slot) | transloco }} ·
                             {{
                               booking.mine
@@ -144,6 +164,8 @@ export class DeskList {
   readonly bookingFor = input<string | null>(null);
   /** The desk properties of the organization. */
   readonly definitions = input<readonly PropertyDefinition[]>([]);
+  /** Person ids of the favourite colleagues of the current person. */
+  readonly favourites = input<ReadonlySet<string>>(new Set());
   /** Id of the marker of the selected desk; shared with the plan. */
   readonly selectedMarker = model<string | null>(null);
 
@@ -155,7 +177,7 @@ export class DeskList {
       ? this.floors()
           .map(floor => ({
             ...floor,
-            desks: floor.desks.filter(entry => isAvailable(entry.state)),
+            desks: floor.desks.filter(entry => entry.available),
           }))
           .filter(floor => floor.desks.length)
       : this.floors()
@@ -166,12 +188,16 @@ export class DeskList {
   protected readonly availableCount = computed(() =>
     this.floors().reduce(
       (count, floor) =>
-        count + floor.desks.filter(entry => isAvailable(entry.state)).length,
+        count + floor.desks.filter(entry => entry.available).length,
       0
     )
   );
 
   protected readonly name = personName;
+
+  protected isFavourite(booking: DeskAvailabilityBookingDto): boolean {
+    return isFavouriteBooking(booking, this.favourites());
+  }
 
   protected slotLabel(slot: DeskBookingSlot): string {
     return DeskBookingSlotMapping[slot];

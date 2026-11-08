@@ -417,6 +417,7 @@
       "partly": "Teilweise gebucht",
       "booked": "Gebucht",
       "mine": "Von mir gebucht",
+      "colleague": "Von einem Kollegen gebucht",
       "inactive": "Inaktiv",
       "bookedFor": "Gebucht für {{name}}",
       "restricted": "Für Sie nicht buchbar",
@@ -504,7 +505,12 @@
     },
     "findDesk": "Arbeitsplatz finden",
     "bookedHidden": "Gebucht",
-    "office": "Wer ist im Büro"
+    "office": "Wer ist im Büro",
+    "favourite": "Favorisierter Kollege",
+    "suggestions": {
+      "title": "In der Nähe Ihrer Kollegen",
+      "near": "Neben {{name}} ({{desk}})"
+    }
   },
   "deskBookingSeries": {
     "title": "Arbeitsplatz {{number}} als Serie buchen",

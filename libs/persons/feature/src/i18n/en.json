@@ -417,6 +417,7 @@
       "partly": "Partly booked",
       "booked": "Booked",
       "mine": "Booked by me",
+      "colleague": "Booked by a colleague",
       "inactive": "Inactive",
       "bookedFor": "Booked for {{name}}",
       "restricted": "Not bookable for you",
@@ -504,7 +505,12 @@
     },
     "findDesk": "Find a desk",
     "bookedHidden": "Booked",
-    "office": "Who is in the office"
+    "office": "Who is in the office",
+    "favourite": "Favourite colleague",
+    "suggestions": {
+      "title": "Near your colleagues",
+      "near": "Next to {{name}} ({{desk}})"
+    }
   },
   "deskBookingSeries": {
     "title": "Book desk {{number}} as a series",

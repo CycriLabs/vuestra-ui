@@ -3,6 +3,7 @@ import {
   ActivatedRoute,
   convertToParamMap,
   provideRouter,
+  Router,
 } from '@angular/router';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import {
@@ -15,6 +16,7 @@ import { provideHttpTesting } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import {
+  ColleaguesApiService,
   DeskBookingSettingsApiService,
   DeskBookingsApiService,
   DeskPropertiesRepository,
@@ -24,7 +26,11 @@ import {
   OrganizationsApiService,
 } from '@vuestra/persons/data-access';
 import { BehaviorSubject, map, of } from 'rxjs';
-import { FloorPlanAvailabilityDto } from '@vuestra/persons/api';
+import {
+  DeskSuggestionDto,
+  FavouriteColleagueDto,
+  FloorPlanAvailabilityDto,
+} from '@vuestra/persons/api';
 import { PropertyDefinition } from '@vuestra/properties/api';
 import { PROPERTIES_TEST_TRANSLATIONS } from '@vuestra/properties/ui';
 import en from '../../i18n/en.json';
@@ -35,6 +41,35 @@ import { today } from './desk-booking-model';
 import { DeskBooking } from './desk-booking';
 
 const ACTIVE = TEST_ORGANIZATIONS.filter(o => o.status === 'ACTIVE');
+const ANNEX = '0c4e2a7b-8d55-4c3e-b1f9-6a2d9e8f7c31';
+const BOB: FavouriteColleagueDto = {
+  personId: 'bob',
+  firstName: 'Bob',
+  lastName: 'Doe',
+  organizations: [],
+};
+
+function suggestion(
+  floorPlanId: string,
+  floorPlanName: string,
+  floorId: string,
+  number: string
+): DeskSuggestionDto {
+  return {
+    desk: {
+      floorPlanId,
+      floorPlanName,
+      building: '',
+      floorId,
+      deskId: `${floorPlanId}-${number}`,
+      markerId: `${floorId}-marker-${number}`,
+      number,
+    },
+    colleague: { id: 'bob', firstName: 'Bob', lastName: 'Doe' },
+    colleagueDeskNumber: 'A-2',
+    distance: 120,
+  };
+}
 const MONITOR: PropertyDefinition = {
   key: 'monitor',
   name: 'Monitor',
@@ -62,6 +97,9 @@ describe('DeskBooking', () => {
   let deskExtras: FakeDeskBookings['deskExtras'];
   let definitions: PropertyDefinition[];
   let recurringBookingsEnabled: boolean;
+  let favourites: FavouriteColleagueDto[];
+  let suggestions: DeskSuggestionDto[];
+  let suggest: ReturnType<typeof vi.fn>;
 
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
   const marker = (label: string) =>
@@ -119,6 +157,9 @@ describe('DeskBooking', () => {
     deskExtras = {};
     definitions = [];
     recurringBookingsEnabled = true;
+    favourites = [];
+    suggestions = [];
+    suggest = vi.fn(() => of(suggestions));
     confirm = vi.fn(() => of(false));
     downloadImage = vi.fn(() => of(new Blob(['png'])));
     toast = { success: vi.fn(), error: vi.fn() };
@@ -159,6 +200,10 @@ describe('DeskBooking', () => {
           },
         },
         { provide: ToastService, useValue: toast },
+        {
+          provide: ColleaguesApiService,
+          useValue: { list: () => of(favourites), suggestions: suggest },
+        },
         {
           provide: DeskBookingSettingsApiService,
           useValue: {
@@ -249,6 +294,93 @@ describe('DeskBooking', () => {
 
     expect(text()).toContain('reserved for teams you are not a member of');
     expect(button('Book Full day')).toBeUndefined();
+  });
+
+  describe('favourite colleagues', () => {
+    const suggested = () =>
+      Array.from(
+        element.querySelectorAll<HTMLButtonElement>('[data-test="suggestion"]')
+      );
+
+    it('highlights the desks they booked', async () => {
+      favourites = [BOB];
+      await render();
+
+      expect(marker('A-2')!.getAttribute('aria-label')).toBe(
+        'A-2 — Booked by a colleague'
+      );
+      // the afternoon is still free
+      expect(marker('A-2')!.querySelector('.mbadge')).not.toBeNull();
+      expect(
+        element.querySelector('[aria-label="Legend"]')?.textContent
+      ).toContain('Booked by a colleague');
+      expect(element.querySelector('desk-booking-list')!.textContent).toContain(
+        '9 of 12 available'
+      );
+      await select('A-2');
+
+      const details = element.querySelector('desk-booking-details')!;
+      expect(details.textContent).toContain('Bob Doe');
+      expect(details.querySelector('[data-test="favourite"]')).not.toBeNull();
+    });
+
+    it('shows no colleague state without favourites', async () => {
+      await render();
+
+      expect(
+        element.querySelector('[aria-label="Legend"]')?.textContent
+      ).not.toContain('Booked by a colleague');
+      expect(suggest).not.toHaveBeenCalled();
+      expect(suggested()).toHaveLength(0);
+    });
+
+    it('suggests desks near them and shows a suggestion on its plan', async () => {
+      favourites = [BOB];
+      suggestions = [
+        suggestion(
+          testFloorPlanList(ACTIVE[0].id)[0].id,
+          'HQ office',
+          'floor-2',
+          'A-1'
+        ),
+        suggestion(ANNEX, 'Annex', 'annex-1', 'D-1'),
+      ];
+      await render({ slot: 'AFTERNOON' });
+
+      expect(suggest).toHaveBeenCalledWith(ACTIVE[0].id, today(), 'AFTERNOON');
+      expect(suggested()).toHaveLength(2);
+      expect(suggested()[0].textContent).toContain('Next to Bob Doe (A-2)');
+
+      suggested()[0].click();
+      await fixture.whenStable();
+      expect(text()).toContain('Desk A-1');
+
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
+      suggested()[1].click();
+      expect(navigate).toHaveBeenCalledWith(
+        [],
+        expect.objectContaining({
+          queryParams: { floorPlan: ANNEX, desk: 'annex-1-marker-D-1' },
+        })
+      );
+      queryParams.next({
+        slot: 'AFTERNOON',
+        floorPlan: ANNEX,
+        desk: 'annex-1-marker-D-1',
+      });
+      await vi.waitFor(async () => {
+        await settle();
+        expect(text()).toContain('Desk D-1');
+      });
+    });
+
+    it('suggests nothing when booking for an employee', async () => {
+      favourites = [BOB];
+      suggestions = [suggestion(ANNEX, 'Annex', 'annex-1', 'D-1')];
+      await render({ person: 'bob' });
+
+      expect(suggested()).toHaveLength(0);
+    });
   });
 
   it('shows the properties of desks and filters by them', async () => {

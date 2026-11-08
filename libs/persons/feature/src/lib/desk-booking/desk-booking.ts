@@ -20,6 +20,7 @@ import {
   DeskAvailabilityDto,
   DeskBookingSlot,
   DeskBookingSlotMapping,
+  DeskSuggestionDto,
 } from '@vuestra/persons/api';
 import { truthy } from '@vuestra/utilities/rxjs';
 import {
@@ -36,6 +37,7 @@ import { DeskBookingToolbar } from './desk-booking-toolbar';
 import { DeskDetails } from './desk-details';
 import { DeskList } from './desk-list';
 import { DeskStateIcon } from './desk-state-icon';
+import { DeskSuggestions } from './desk-suggestions';
 
 const I18N = 'persons.deskBooking';
 
@@ -43,8 +45,9 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
 
 /**
  * Desk booking: pick organization, floor plan, date and slot, see the desks
- * on the plan colored as free, partly booked, booked by others, booked by me
- * or inactive, select one to see who booked it and book or cancel.
+ * on the plan colored as free, partly booked, booked by others, booked by me,
+ * booked by a favourite colleague or inactive, select one to see who booked
+ * it and book or cancel. Free desks near favourite colleagues are suggested.
  */
 @Component({
   selector: 'desk-booking',
@@ -59,6 +62,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
     DeskDetails,
     DeskList,
     DeskStateIcon,
+    DeskSuggestions,
     EmptyState,
     VpFloorViewer,
     FeatureShellActions,
@@ -172,6 +176,7 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                     [definitions]="filters.definitions()"
                     [description]="description(desk.deskId)"
                     [desk]="desk"
+                    [favourites]="store.favourites()"
                     [recurringEnabled]="store.recurringEnabled()"
                     [saving]="store.saving()"
                     [slot]="store.slot()"
@@ -184,9 +189,16 @@ const LEGEND: DeskState[] = ['free', 'partly', 'booked', 'mine', 'inactive'];
                     {{ t('selectDesk') }}
                   </p>
                 }
+                @if (store.suggestions().length) {
+                  <desk-booking-suggestions
+                    [suggestions]="store.suggestions()"
+                    (selectDesk)="onSuggestion($event)"
+                  />
+                }
                 <desk-booking-list
                   [bookingFor]="bookingFor()"
                   [definitions]="filters.definitions()"
+                  [favourites]="store.favourites()"
                   [floors]="desks()"
                   [(selectedMarker)]="selectedMarker"
                 >
@@ -212,12 +224,18 @@ export class DeskBooking {
     this.filters.filter(this.store.viewedAvailability())
   );
 
-  /** "Not bookable for you" only once a desk of the plan is restricted. */
-  protected readonly legend = computed(() =>
-    this.store.availability()?.desks.some(desk => desk.restricted)
-      ? [...LEGEND.slice(0, 4), 'restricted' as const, ...LEGEND.slice(4)]
-      : LEGEND
-  );
+  /**
+   * "Booked by a colleague" once the person has favourites, "Not bookable
+   * for you" once a desk of the plan is restricted.
+   */
+  protected readonly legend = computed<DeskState[]>(() => [
+    ...LEGEND.slice(0, 4),
+    ...(this.store.favourites().size ? ['colleague' as const] : []),
+    ...(this.store.availability()?.desks.some(desk => desk.restricted)
+      ? ['restricted' as const]
+      : []),
+    ...LEGEND.slice(4),
+  ]);
 
   /** The free desk search on the date and slot, for the same person. */
   protected readonly findDeskParams = computed(() => ({
@@ -242,13 +260,13 @@ export class DeskBooking {
   });
 
   /**
-   * The selected desk marker: the desk of the query parameter at first,
-   * cleared when another floor plan is shown.
+   * The selected desk marker: the desk of the query parameter whenever
+   * another floor plan is shown; switching plans clears the parameter.
    */
   protected readonly selectedMarker = linkedSignal<string, string | null>({
     source: () => this.store.floorPlanSummary()?.id ?? '',
-    computation: (_, previous) =>
-      !previous || !previous.source ? untracked(this.store.deskParam) : null,
+    // the desk of the parameter belongs to the floor plan it came with
+    computation: () => untracked(this.store.deskParam),
   });
 
   protected readonly plan = computed(() =>
@@ -260,7 +278,8 @@ export class DeskBooking {
         this.transloco.translate(`${I18N}.deskState`, {
           number,
           state: this.stateLabel(state),
-        })
+        }),
+      this.store.favourites()
     )
   );
 
@@ -275,7 +294,8 @@ export class DeskBooking {
           desk.id,
           desk.description,
         ])
-      )
+      ),
+      this.store.favourites()
     )
   );
 
@@ -302,6 +322,15 @@ export class DeskBooking {
       return this.transloco.translate(`${I18N}.states.${key}`, { name });
     }
     return this.transloco.translate(`${I18N}.states.${state}`);
+  }
+
+  /** Shows the suggested desk selected, on its plan. */
+  protected onSuggestion({ desk }: DeskSuggestionDto) {
+    if (desk.floorPlanId === this.store.floorPlanSummary()?.id) {
+      this.selectedMarker.set(desk.markerId);
+    } else {
+      this.store.selectDesk(desk.floorPlanId, desk.markerId);
+    }
   }
 
   protected onRepeat(desk: DeskAvailabilityDto, slot: DeskBookingSlot) {
