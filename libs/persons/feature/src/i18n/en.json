@@ -468,7 +468,10 @@
       "SERIES_END_BEFORE_START": "The end date must not be before the start date.",
       "SERIES_OUTSIDE_HORIZON": "The series reaches further ahead than the organization allows.",
       "SERIES_WEEKDAYS_REQUIRED": "Select at least one weekday.",
-      "SERIES_HAS_NO_VALID_OCCURRENCE": "None of the dates of the series can be booked."
+      "SERIES_HAS_NO_VALID_OCCURRENCE": "None of the dates of the series can be booked.",
+      "COLLEAGUE_SELF": "You cannot add yourself as a colleague.",
+      "ANALYTICS_RANGE_INVALID": "The period has to start before it ends and must not be too long.",
+      "PRESENCE_REPORT_DISABLED": "The organization turned the presence report off."
     },
     "myBookings": "My bookings",
     "policies": "Booking limits",
@@ -495,7 +498,8 @@
       "title": "Filter",
       "active": "Filter ({{count}})"
     },
-    "findDesk": "Find a desk"
+    "findDesk": "Find a desk",
+    "bookedHidden": "Booked"
   },
   "deskBookingSeries": {
     "title": "Book desk {{number}} as a series",

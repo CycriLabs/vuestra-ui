@@ -468,7 +468,10 @@
       "SERIES_END_BEFORE_START": "Das Enddatum darf nicht vor dem Startdatum liegen.",
       "SERIES_OUTSIDE_HORIZON": "Die Serie reicht weiter in die Zukunft, als die Organisation erlaubt.",
       "SERIES_WEEKDAYS_REQUIRED": "Wähle mindestens einen Wochentag aus.",
-      "SERIES_HAS_NO_VALID_OCCURRENCE": "Keiner der Termine der Serie kann gebucht werden."
+      "SERIES_HAS_NO_VALID_OCCURRENCE": "Keiner der Termine der Serie kann gebucht werden.",
+      "COLLEAGUE_SELF": "Sie können sich nicht selbst als Kollegin oder Kollege hinzufügen.",
+      "ANALYTICS_RANGE_INVALID": "Der Zeitraum muss vor seinem Ende beginnen und darf nicht zu lang sein.",
+      "PRESENCE_REPORT_DISABLED": "Die Organisation hat den Anwesenheitsbericht ausgeschaltet."
     },
     "myBookings": "Meine Buchungen",
     "policies": "Buchungsgrenzen",
@@ -495,7 +498,8 @@
       "title": "Filter",
       "active": "Filter ({{count}})"
     },
-    "findDesk": "Arbeitsplatz finden"
+    "findDesk": "Arbeitsplatz finden",
+    "bookedHidden": "Gebucht"
   },
   "deskBookingSeries": {
     "title": "Arbeitsplatz {{number}} als Serie buchen",

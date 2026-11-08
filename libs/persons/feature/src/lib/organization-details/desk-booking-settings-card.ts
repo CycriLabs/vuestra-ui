@@ -78,6 +78,8 @@ function toModel(settings: DeskBookingSettingsDto | undefined): SettingsModel {
     cancellationCutoffDays: settings?.cancellationCutoffDays ?? 0,
     recurringBookingsEnabled: settings?.recurringBookingsEnabled ?? true,
     seriesHorizonDays: settings?.seriesHorizonDays ?? 90,
+    bookerNamesVisible: settings?.bookerNamesVisible ?? true,
+    presenceReportEnabled: settings?.presenceReportEnabled ?? true,
   };
 }
 

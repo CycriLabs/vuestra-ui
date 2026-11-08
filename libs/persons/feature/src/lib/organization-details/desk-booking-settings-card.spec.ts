@@ -138,6 +138,8 @@ describe('DeskBookingSettingsCard', () => {
         cancellationCutoffDays: 1,
         recurringBookingsEnabled: true,
         seriesHorizonDays: 60,
+        bookerNamesVisible: true,
+        presenceReportEnabled: true,
       },
       metadata: {},
     });

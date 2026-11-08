@@ -304,7 +304,7 @@ export class DeskBooking {
         title: `${I18N}.cancelConfirmation.title`,
         message: `${I18N}.cancelConfirmation.message`,
         params: {
-          person: personName(booking.person),
+          person: booking.person ? personName(booking.person) : '',
           desk: this.selectedDesk()?.number,
           slot: this.transloco.translate(DeskBookingSlotMapping[booking.slot]),
         },

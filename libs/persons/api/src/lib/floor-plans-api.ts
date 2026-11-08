@@ -30,6 +30,19 @@ export class FloorPlansApi {
   static readonly QUERY_CALENDAR_FEED = '{api}/business/query/calendar-feed';
   static readonly PUBLIC_CALENDAR_FEED =
     '{api}/public/calendar/feeds/{token}.ics';
+  static readonly QUERY_COLLEAGUES = '{api}/business/query/colleagues';
+  static readonly QUERY_OFFICE_PRESENCE =
+    '{api}/business/query/organizations/{id}/office-presence';
+  static readonly QUERY_DESK_SUGGESTIONS =
+    '{api}/business/query/organizations/{id}/desk-suggestions';
+  static readonly QUERY_OCCUPANCY =
+    '{api}/business/query/organizations/{id}/desk-analytics/occupancy';
+  static readonly QUERY_OCCUPANCY_EXPORT =
+    '{api}/business/query/organizations/{id}/desk-analytics/occupancy/export';
+  static readonly QUERY_PRESENCE_REPORT =
+    '{api}/business/query/organizations/{id}/desk-analytics/presence';
+  static readonly QUERY_PRESENCE_REPORT_EXPORT =
+    '{api}/business/query/organizations/{id}/desk-analytics/presence/export';
   static readonly QUERY_DESK_BOOKING_SETTINGS =
     '{api}/business/query/organizations/{id}/desk-booking-settings';
 
@@ -59,4 +72,6 @@ export class FloorPlansApi {
     '{api}/business/command/desk-booking-series/{seriesId}';
   static readonly COMMAND_CALENDAR_FEED =
     '{api}/business/command/calendar-feed';
+  static readonly COMMAND_COLLEAGUE =
+    '{api}/business/command/colleagues/{colleagueId}';
 }

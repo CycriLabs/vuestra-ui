@@ -3,6 +3,14 @@ export {
   CalendarFeedApiService,
 } from './lib/calendar-feed-api.service';
 export {
+  COLLEAGUES_KEYS,
+  ColleaguesApiService,
+} from './lib/colleagues-api.service';
+export {
+  DESK_ANALYTICS_KEYS,
+  DeskAnalyticsApiService,
+} from './lib/desk-analytics-api.service';
+export {
   DESK_BOOKING_SETTINGS_KEYS,
   DeskBookingSettingsApiService,
 } from './lib/desk-booking-settings-api.service';
