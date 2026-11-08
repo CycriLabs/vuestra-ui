@@ -8,6 +8,7 @@
   "goToYourPersonalProfile": "Zu Ihrem persönlichen Profil wechseln",
   "publicProfile": "Öffentliches Profil",
   "preferences": "Präferenzen",
+  "notifications": "Benachrichtigungen",
   "appearance": "Darstellung",
   "english": "Englisch",
   "german": "Deutsch",
@@ -15,6 +16,7 @@
     "general": "Allgemein",
     "publicProfile": "Öffentliches Profil",
     "preferences": "Präferenzen",
+    "notifications": "Benachrichtigungen",
     "appearance": "Darstellung",
     "access": "Zugriff",
     "organizations": "Organisationen",
@@ -44,5 +46,28 @@
     "colorSchemeAuto": "Automatisch",
     "layout": "Layout",
     "rightToLeft": "Rechts-nach-Links (RTL)"
+  },
+  "secNotifications": {
+    "notifications": "Benachrichtigungen",
+    "description": "Wählen Sie, welche Benachrichtigungen Sie über welchen Kanal erhalten. Änderungen werden sofort gespeichert.",
+    "type": "Benachrichtigung",
+    "toggle": "{{type}} per {{channel}}",
+    "channels": {
+      "email": "E-Mail"
+    },
+    "types": {
+      "deskBookingCreated": "Sie haben einen Arbeitsplatz gebucht",
+      "deskBookingCancelled": "Sie haben eine Arbeitsplatzbuchung storniert",
+      "deskBookingCreatedByOther": "Jemand anderes hat einen Arbeitsplatz für Sie gebucht",
+      "deskBookingCancelledByOther": "Jemand anderes hat Ihre Arbeitsplatzbuchung storniert",
+      "deskBookingRemovedWithFloorPlan": "Ihre Arbeitsplatzbuchung wurde entfernt, weil ihr Grundriss gelöscht wurde",
+      "deskBookingChanged": "Sie haben eine Arbeitsplatzbuchung geändert",
+      "deskBookingChangedByOther": "Jemand anderes hat Ihre Arbeitsplatzbuchung geändert",
+      "deskBookingSeriesCreated": "Sie haben einen Arbeitsplatz als Serie gebucht",
+      "deskBookingSeriesCreatedByOther": "Jemand anderes hat einen Arbeitsplatz als Serie für Sie gebucht",
+      "deskBookingSeriesCancelled": "Sie haben eine Serienbuchung storniert",
+      "deskBookingSeriesCancelledByOther": "Jemand anderes hat Ihre Serienbuchung storniert",
+      "deskBookingReminder": "Erinnerung am Tag vor einer Arbeitsplatzbuchung"
+    }
   }
 }
