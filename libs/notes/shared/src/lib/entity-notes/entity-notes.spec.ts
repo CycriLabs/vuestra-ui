@@ -4,7 +4,7 @@ import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import {
   expectRequest,
   provideHttpTesting,
-  settleQueries,
+  settleFixture,
 } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
@@ -67,13 +67,7 @@ describe('EntityNotes', () => {
   async function flushNotes(notes: NoteDto[]) {
     const request = await expectRequest({ method: 'GET', url: QUERY_URL });
     request.flush({ data: notes, meta: {} });
-    await settle();
-  }
-
-  /** Waits for TanStack Query to process all responses and re-renders. */
-  async function settle() {
-    await settleQueries();
-    await fixture.whenStable();
+    await settleFixture(fixture);
   }
 
   function query<T extends Element = HTMLElement>(selector: string): T[] {
@@ -98,7 +92,7 @@ describe('EntityNotes', () => {
     await flushNotes([note('1', 0), note('2', 3)]);
 
     query<HTMLButtonElement>('button')[0].click();
-    await fixture.whenStable();
+    await settleFixture(fixture);
 
     const nameInput = query<HTMLInputElement>('note-form #note-name')[0];
     nameInput.value = 'Created';
@@ -131,16 +125,7 @@ describe('EntityNotes', () => {
   it('should delete a note after confirmation', async () => {
     await flushNotes([note('1', 0)]);
 
-    // the card's actions can render after the list under load, e.g. in CI
-    const deleteButton = await vi.waitFor(
-      () => {
-        const button = query<HTMLButtonElement>('note-card button')[1];
-        expect(button).toBeDefined();
-        return button;
-      },
-      { timeout: 5000 }
-    );
-    deleteButton.click();
+    query<HTMLButtonElement>('note-card button')[1].click();
 
     expect(confirm).toHaveBeenCalledWith(
       expect.objectContaining({ params: { name: 'Note 1' } })

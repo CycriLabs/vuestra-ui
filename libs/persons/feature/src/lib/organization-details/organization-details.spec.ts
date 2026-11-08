@@ -7,8 +7,12 @@ import {
   renderFeatureShellSlot,
 } from '@vuestra/components/feature-shell-container/testing';
 import { ToastService } from '@vuestra/components/toast';
-import { ApiError, QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { ApiError } from '@vuestra/core/http';
+import {
+  provideHttpTesting,
+  QUERY_TIMEOUT,
+  settleFixture,
+} from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { EmployeesRequestParamDto } from '@vuestra/persons/api';
@@ -77,12 +81,6 @@ describe('OrganizationDetails', () => {
       candidate.textContent?.trim().endsWith(label)
     );
 
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await fixture.whenStable();
-  }
-
   async function render(organizationId: string) {
     TestBed.overrideProvider(ActivatedRoute, {
       useValue: {
@@ -98,8 +96,7 @@ describe('OrganizationDetails', () => {
     portal = renderFeatureShellSlot('actions');
     element = fixture.nativeElement;
     fixture.detectChanges();
-    await settle();
-    await settle();
+    await settleFixture(fixture);
   }
 
   beforeEach(async () => {
@@ -243,20 +240,22 @@ describe('OrganizationDetails', () => {
     element
       .querySelector<HTMLButtonElement>('#organization-employees-former')!
       .click();
-    await vi.waitFor(async () => {
-      await fixture.whenStable();
-      expect(text()).toContain('Dave Former');
-    });
+    await settleFixture(fixture);
+    expect(text()).toContain('Dave Former');
 
     const search = element.querySelector<HTMLInputElement>(
       '#organization-employees-search'
     )!;
     search.value = 'carter';
     search.dispatchEvent(new Event('input'));
-    await vi.waitFor(async () => {
-      await fixture.whenStable();
-      expect(text()).not.toContain('Olivia Owner');
-    });
+    // the search is debounced, which no pending task reflects
+    await vi.waitFor(
+      async () => {
+        await settleFixture(fixture);
+        expect(text()).not.toContain('Olivia Owner');
+      },
+      { timeout: QUERY_TIMEOUT }
+    );
     expect(text()).toContain('Carol Carter');
   });
 
@@ -264,24 +263,18 @@ describe('OrganizationDetails', () => {
     await render(OWNED.id);
 
     expect(text()).toContain('Teams');
-    // the teams load next to the employees, which can take longer on CI
-    await vi.waitFor(async () => {
-      await fixture.whenStable();
-      const alice = Array.from(element.querySelectorAll('tr')).find(row =>
-        row.textContent?.includes('Alice Doe')
-      );
-      expect(alice?.textContent ?? '').toContain('Marketing');
-      expect(text()).toContain('Sales');
-    });
+    const alice = Array.from(element.querySelectorAll('tr')).find(row =>
+      row.textContent?.includes('Alice Doe')
+    );
+    expect(alice?.textContent ?? '').toContain('Marketing');
+    expect(text()).toContain('Sales');
 
     (
       fixture.debugElement.query(By.directive(OrganizationEmployeesCard))
         .componentInstance as { store: { setTeamId(id: string): void } }
     ).store.setTeamId('team-marketing');
-    await vi.waitFor(async () => {
-      await fixture.whenStable();
-      expect(text()).not.toContain('Olivia Owner');
-    });
+    await settleFixture(fixture);
+    expect(text()).not.toContain('Olivia Owner');
     expect(employees.list).toHaveBeenLastCalledWith(
       OWNED.id,
       expect.objectContaining({ teamId: 'team-marketing' })
@@ -301,14 +294,13 @@ describe('OrganizationDetails', () => {
     await render(OWNED.id);
 
     button('Edit')!.click();
+    await settleFixture(fixture);
 
-    await vi.waitFor(() =>
-      expect(organizations.update).toHaveBeenCalledWith(OWNED.id, {
-        data: changes,
-        metadata: {},
-      })
-    );
-    await vi.waitFor(() => expect(toast.success).toHaveBeenCalled());
+    expect(organizations.update).toHaveBeenCalledWith(OWNED.id, {
+      data: changes,
+      metadata: {},
+    });
+    expect(toast.success).toHaveBeenCalled();
   });
 
   it('archives the organization once confirmed', async () => {
@@ -316,10 +308,9 @@ describe('OrganizationDetails', () => {
     await render(OWNED.id);
 
     button('Archive')!.click();
+    await settleFixture(fixture);
 
-    await vi.waitFor(() =>
-      expect(organizations.archive).toHaveBeenCalledWith(OWNED.id)
-    );
+    expect(organizations.archive).toHaveBeenCalledWith(OWNED.id);
   });
 
   it('reports a rejected change, e.g. of the owner role, as toast', async () => {
@@ -333,13 +324,12 @@ describe('OrganizationDetails', () => {
     await render(OWNED.id);
 
     button('Add Employee')!.click();
+    await settleFixture(fixture);
 
-    await vi.waitFor(() =>
-      expect(toast.error).toHaveBeenCalledWith({
-        title: 'persons.organizationDetails.errors.addEmployee',
-        message: 'Only owners may grant or revoke the role owner.',
-      })
-    );
+    expect(toast.error).toHaveBeenCalledWith({
+      title: 'persons.organizationDetails.errors.addEmployee',
+      message: 'Only owners may grant or revoke the role owner.',
+    });
   });
 
   it('removes an employee once confirmed', async () => {
@@ -352,10 +342,9 @@ describe('OrganizationDetails', () => {
         onRemoveEmployee(employee: unknown): void;
       }
     ).onRemoveEmployee(TEST_EMPLOYEES[2]);
+    await settleFixture(fixture);
 
-    await vi.waitFor(() =>
-      expect(employees.remove).toHaveBeenCalledWith(OWNED.id, 'emp-alice')
-    );
+    expect(employees.remove).toHaveBeenCalledWith(OWNED.id, 'emp-alice');
     expect(confirm).toHaveBeenCalledWith(
       expect.objectContaining({
         params: { organization: 'CycriLabs GmbH', name: 'Alice Doe' },
