@@ -194,6 +194,14 @@
     "archived": "Archived",
     "unknown": "Unknown"
   },
+  "projectLabels": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "overdue": "overdue",
+    "unassigned": "Unassigned",
+    "clearFilter": "Clear filter",
+    "noOptions": "Nothing to choose"
+  },
   "personType": {
     "natural": "Natural Person",
     "juristic": "Juristic Person"

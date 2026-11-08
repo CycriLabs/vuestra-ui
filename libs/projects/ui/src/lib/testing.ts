@@ -1,0 +1,36 @@
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
+
+/** Transloco with the global labels the UI blocks use, for specs. */
+export function provideUiTesting() {
+  return {
+    imports: [
+      TranslocoTestingModule.forRoot({
+        langs: {
+          en: {
+            projectLabels: {
+              today: 'Today',
+              yesterday: 'Yesterday',
+              overdue: 'overdue',
+              unassigned: 'Unassigned',
+            },
+            projectState: { active: 'Active', archived: 'Archived' },
+            issuePriority: {
+              urgent: 'Urgent',
+              high: 'High',
+              normal: 'Normal',
+              low: 'Low',
+            },
+          },
+        },
+        translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+        preloadLangs: true,
+      }),
+    ],
+    providers: [provideL10n({ langToLocaleMapping: { en: 'en-US' } })],
+  };
+}
+
+export function text(element: Element | null): string {
+  return element?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+}
