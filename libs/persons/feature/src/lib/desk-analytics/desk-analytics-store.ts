@@ -9,7 +9,11 @@ import {
   keepPreviousData,
   QueryClient,
 } from '@vuestra/core/http';
-import { DeskAnalyticsRequestDto } from '@vuestra/persons/api';
+import {
+  DESK_TYPES,
+  DeskAnalyticsRequestDto,
+  DeskType,
+} from '@vuestra/persons/api';
 import {
   DESK_ANALYTICS_KEYS,
   DESK_BOOKING_SETTINGS_KEYS,
@@ -22,6 +26,7 @@ import {
 import { injectParams, linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom, map } from 'rxjs';
 import { saveFile } from '../desk-booking-changes/save-file';
+import { countOf, typesOf } from '../desk-booking/desk-types';
 import { PATH_PARAM_ORGANIZATION_ID } from '../organization-details/organization-details-store';
 import {
   defaultRange,
@@ -45,6 +50,7 @@ export const DESK_ANALYTICS_PARAMS = {
   from: 'from',
   to: 'to',
   floorPlan: 'floorPlan',
+  type: 'type',
 } as const;
 
 const I18N = 'persons.deskAnalytics';
@@ -52,7 +58,7 @@ const I18N = 'persons.deskAnalytics';
 /**
  * Occupancy and presence report of an organization for its admins and
  * owners: the tab by the path, the date range (the last four weeks by
- * default) and the floor plan by the query parameters. Both export as CSV;
+ * default), the floor plan and the desk type by the query parameters. Both export as CSV;
  * the presence report only if the organization did not turn it off.
  */
 @Injectable()
@@ -83,6 +89,13 @@ export class DeskAnalyticsStore {
   readonly floorPlan = linkedQueryParam<string>(
     DESK_ANALYTICS_PARAMS.floorPlan
   );
+  private readonly typeParam = linkedQueryParam<DeskType | null>(
+    DESK_ANALYTICS_PARAMS.type,
+    {
+      parse: value =>
+        DESK_TYPES.includes(value as DeskType) ? (value as DeskType) : null,
+    }
+  );
 
   /** The range of the parameters; the last four weeks without them. */
   readonly from = computed(() => this.fromParam() || defaultRange().from);
@@ -101,6 +114,7 @@ export class DeskAnalyticsStore {
     from: this.from(),
     to: this.to(),
     floorPlan: this.floorPlan() || null,
+    ...(this.type() !== 'DESK' ? { type: this.type() } : {}),
   }));
 
   readonly organizationsQuery = injectQuery(() => ({
@@ -125,7 +139,24 @@ export class DeskAnalyticsStore {
       enabled: this.isAdmin(),
     };
   });
-  readonly floorPlans = computed(() => this.floorPlansQuery.data()?.data ?? []);
+  private readonly allFloorPlans = computed(
+    () => this.floorPlansQuery.data()?.data ?? []
+  );
+  /** The desk types the floor plans have; desks without any. */
+  readonly types = computed(() => typesOf(this.allFloorPlans(), DESK_TYPES));
+  /** Desks unless the parameter names a type the floor plans have. */
+  readonly type = computed<DeskType>(() => {
+    const type = this.typeParam();
+    // the parameter is trusted until the floor plans are known
+    if (this.floorPlansQuery.isPending()) return type ?? 'DESK';
+    return type && this.types().includes(type) ? type : 'DESK';
+  });
+  /** Meeting rooms are measured in hours. */
+  readonly isRoom = computed(() => this.type() === 'MEETING_ROOM');
+  /** The floor plans with desks of the type. */
+  readonly floorPlans = computed(() =>
+    this.allFloorPlans().filter(plan => countOf(plan, this.type()) > 0)
+  );
 
   readonly settingsQuery = injectQuery(() => {
     const id = this.organizationId();
@@ -211,6 +242,17 @@ export class DeskAnalyticsStore {
 
   setTo(to: string | null) {
     this.toParam.set(to || null);
+  }
+
+  /** Another type keeps the floor plan only if it has desks of the type. */
+  setType(type: DeskType) {
+    this.typeParam.set(type === 'DESK' ? null : type);
+    const floorPlan = this.allFloorPlans().find(
+      plan => plan.id === this.floorPlan()
+    );
+    if (floorPlan && countOf(floorPlan, type) === 0) {
+      this.floorPlan.set(null);
+    }
   }
 
   setFloorPlan(floorPlan: string | null) {

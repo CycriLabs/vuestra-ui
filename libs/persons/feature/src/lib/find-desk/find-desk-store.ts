@@ -39,11 +39,8 @@ import {
   lastBookableDate,
   today,
 } from '../desk-booking/desk-booking-model';
-import {
-  DESK_BOOKING_PARAMS,
-  typeOf,
-  typesOf,
-} from '../desk-booking/desk-booking-store';
+import { DESK_BOOKING_PARAMS } from '../desk-booking/desk-booking-store';
+import { typeOf, typesOf } from '../desk-booking/desk-types';
 import { PATH_PARAM_ORGANIZATION_ID } from '../organization-details/organization-details-store';
 import { groupFreeDesks } from './find-desk-model';
 

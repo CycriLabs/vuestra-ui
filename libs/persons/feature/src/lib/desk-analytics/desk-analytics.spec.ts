@@ -241,6 +241,55 @@ describe('DeskAnalytics', () => {
     );
   });
 
+  it('filters by the desk type of the URL and counts rooms in hours', async () => {
+    await open(
+      `/${OWNED.id}/desk-analytics/occupancy?from=2026-11-09&to=2026-11-10&type=MEETING_ROOM`,
+      () => expect(element.querySelector('desk-occupancy')).not.toBeNull()
+    );
+
+    expect(analytics['occupancy']).toHaveBeenLastCalledWith(OWNED.id, {
+      from: '2026-11-09',
+      to: '2026-11-10',
+      floorPlan: null,
+      type: 'MEETING_ROOM',
+    });
+    expect(text()).toContain('Booked hours in the range');
+    // only the annex has meeting rooms
+    expect(
+      element.querySelectorAll('#desk-analytics-type [role="radio"]')
+    ).toHaveLength(3);
+  });
+
+  it('shows the time ranges of rooms in the presence report', async () => {
+    analytics['presence'].mockReturnValue(
+      of({
+        ...REPORT,
+        persons: REPORT.persons.map(person => ({
+          ...person,
+          entries: person.entries.map(entry => ({
+            ...entry,
+            startTime: '09:00:00',
+            endTime: '10:30:00',
+          })),
+        })),
+      })
+    );
+    await open(
+      `/${OWNED.id}/desk-analytics/presence?from=2026-11-09&to=2026-11-10&type=MEETING_ROOM`,
+      () =>
+        expect(
+          element.querySelectorAll('[data-test="presence-row"]')
+        ).toHaveLength(1)
+    );
+
+    const row = element.querySelector('[data-test="presence-row"]')!;
+    expect(
+      row.querySelector('[data-test="presence-entry"]')?.textContent?.trim()
+    ).toBe('09:00–10:30');
+    expect(row.textContent).toContain('1.5');
+    expect(text()).toContain('Hours');
+  });
+
   it('does not request ranges the backend rejects', async () => {
     await open(
       `/${OWNED.id}/desk-analytics/presence?from=2026-01-01&to=2026-12-31`,

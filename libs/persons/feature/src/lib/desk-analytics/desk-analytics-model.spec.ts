@@ -5,11 +5,13 @@ import {
   defaultRange,
   FLOOR_PLAN_COLORS,
   floorPlanOccupancy,
+  hoursOf,
   occupancy,
   occupancySeries,
   presenceRows,
   rangeDays,
   totalOccupancy,
+  weekdaySeries,
 } from './desk-analytics-model';
 
 function day(
@@ -132,5 +134,53 @@ describe('desk analytics model', () => {
     expect(
       row.byDate.get('2026-11-09')?.map(entry => entry.deskNumber)
     ).toEqual(['A-1', 'A-2']);
+  });
+});
+
+describe('room analytics', () => {
+  it('counts quarter hours as hours', () => {
+    expect(hoursOf(6)).toBe(1.5);
+    const [series] = weekdaySeries(
+      [{ weekday: 'MONDAY', bookedSlots: 8, bookableSlots: 40 }],
+      'Booked hours',
+      true
+    );
+    expect(series.data[0]).toEqual({ x: 0, y: 2 });
+  });
+
+  it('sums the hours of room bookings per person', () => {
+    const [row] = presenceRows(
+      {
+        from: '2026-11-09',
+        to: '2026-11-10',
+        persons: [
+          {
+            person: { id: 'anna', firstName: 'Anna' },
+            entries: [
+              {
+                date: '2026-11-09',
+                slot: 'MORNING',
+                startTime: '09:00:00',
+                endTime: '10:30:00',
+                floorPlanName: 'Annex',
+                deskNumber: 'R-1',
+              },
+              {
+                date: '2026-11-10',
+                slot: 'AFTERNOON',
+                startTime: '14:00:00',
+                endTime: '15:00:00',
+                floorPlanName: 'Annex',
+                deskNumber: 'R-1',
+              },
+            ],
+          },
+        ],
+      },
+      person => person.firstName
+    );
+
+    expect(row.hours).toBe(2.5);
+    expect(row.slots).toBe(2);
   });
 });
