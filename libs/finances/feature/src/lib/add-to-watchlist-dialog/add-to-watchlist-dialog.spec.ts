@@ -4,7 +4,7 @@ import { Dialog, DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
 import {
   expectRequest,
   provideHttpTesting,
-  settleQueries,
+  settleFixture,
 } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { SecurityDto } from '@vuestra/finances/api';
@@ -53,11 +53,6 @@ describe('AddToWatchlistDialog', () => {
       .find(label => label.textContent?.includes(ticker))
       ?.querySelector('input[type=radio]') as HTMLInputElement;
 
-  async function settle() {
-    await settleQueries();
-    await fixture.whenStable();
-  }
-
   async function flushSecurities(url: string, securities: SecurityDto[]) {
     const request = await expectRequest(url);
     request.flush({
@@ -68,7 +63,7 @@ describe('AddToWatchlistDialog', () => {
         totalCount: securities.length,
       },
     });
-    await settle();
+    await settleFixture(fixture);
   }
 
   beforeEach(async () => {

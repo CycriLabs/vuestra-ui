@@ -4,7 +4,7 @@ import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
 import {
   expectRequest,
   provideHttpTesting,
-  settleQueries,
+  settleFixture,
 } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { MilestoneDto, ProjectDto } from '@vuestra/projects/api';
@@ -96,8 +96,7 @@ describe('MilestoneDialog', () => {
       dueDate: '2026-12-24',
     });
     request.flush({ data: { ...MILESTONE, version: '2.0' } });
-    await settleQueries();
-    await fixture.whenStable();
+    await settleFixture(fixture);
 
     expect(close).toHaveBeenCalledWith(true);
   });
@@ -125,8 +124,7 @@ describe('MilestoneDialog', () => {
       closed: true,
     });
     request.flush({ data: '200' });
-    await settleQueries();
-    await fixture.whenStable();
+    await settleFixture(fixture);
 
     expect(close).toHaveBeenCalledWith(true);
   });
@@ -139,8 +137,7 @@ describe('MilestoneDialog', () => {
       null,
       { status: 400, statusText: 'Bad Request' }
     );
-    await settleQueries();
-    await fixture.whenStable();
+    await settleFixture(fixture);
 
     expect(close).not.toHaveBeenCalled();
     expect(text()).toContain('code 400');

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ApiError, QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { ApiError } from '@vuestra/core/http';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { NotificationPreferenceDto } from '@vuestra/users/api';
 import { NotificationPreferencesApiService } from '@vuestra/users/data-access';
@@ -23,19 +23,11 @@ describe('NotificationsSettings', () => {
       `[data-test="toggle-${type}-${channel}"] button[role="switch"]`
     ) as HTMLButtonElement;
 
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await vi.waitFor(() => expect(queryClient.isMutating()).toBe(0));
-    fixture.detectChanges();
-    await fixture.whenStable();
-  }
-
   async function render() {
     fixture = TestBed.createComponent(NotificationsSettings);
     element = fixture.nativeElement;
     fixture.detectChanges();
-    await settle();
+    await settleFixture(fixture);
   }
 
   beforeEach(async () => {
@@ -96,7 +88,7 @@ describe('NotificationsSettings', () => {
     await render();
 
     toggle('DESK_BOOKING_CREATED').click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(client.updateMine).toHaveBeenCalledWith([
       { type: 'DESK_BOOKING_CREATED', channel: 'email', enabled: false },
@@ -121,7 +113,7 @@ describe('NotificationsSettings', () => {
     await render();
 
     toggle('DESK_BOOKING_REMINDER').click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(
       element.querySelector('[data-test="update-error"]')?.textContent

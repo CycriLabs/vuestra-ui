@@ -6,8 +6,8 @@ import {
   renderFeatureShellSlot,
 } from '@vuestra/components/feature-shell-container/testing';
 import { ToastService } from '@vuestra/components/toast';
-import { ApiError, QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { ApiError } from '@vuestra/core/http';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import {
@@ -232,21 +232,13 @@ describe('WatchlistOverview', () => {
         candidate.getAttribute('aria-label') === label
     ) as HTMLButtonElement;
 
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => {
-      expect(queryClient.isFetching() + queryClient.isMutating()).toBe(0);
-    });
-    await fixture.whenStable();
-  }
-
   async function render(read: () => Observable<WatchlistDto>) {
     watchlistService.read.mockImplementation(read);
     fixture = TestBed.createComponent(WatchlistOverview);
     element = fixture.nativeElement;
     fixture.detectChanges();
     portal = renderFeatureShellSlot('actions');
-    await settle();
+    await settleFixture(fixture);
   }
 
   beforeEach(async () => {
@@ -366,7 +358,7 @@ describe('WatchlistOverview', () => {
 
     pending.next(page());
     pending.complete();
-    await settle();
+    await settleFixture(fixture);
 
     expect(text()).toContain('SAP SE');
   });
@@ -389,7 +381,7 @@ describe('WatchlistOverview', () => {
 
     watchlistService.read.mockImplementation(() => of(page()));
     button('Retry').click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(text()).toContain('SAP SE');
   });
@@ -399,7 +391,7 @@ describe('WatchlistOverview', () => {
     securitiesService.priceSyncStatus.mockReturnValue(of(run({})));
 
     button('Synchronize prices').click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(securitiesService.syncPrices).toHaveBeenCalledWith();
     expect(text()).toContain('Synchronizing prices…');
@@ -421,7 +413,7 @@ describe('WatchlistOverview', () => {
     await vi.waitFor(() => expect(toast.success).toHaveBeenCalled(), {
       timeout: PRICE_SYNC_RUNNING_INTERVAL * 2,
     });
-    await settle();
+    await settleFixture(fixture);
 
     expect(toast.success).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -463,7 +455,7 @@ describe('WatchlistOverview', () => {
     );
 
     button('Synchronize prices').click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(toast.error).toHaveBeenCalledWith({
       title: 'finances.sec-watchlist.sync-statuses.COMPLETED_WITH_ERRORS',
@@ -486,7 +478,7 @@ describe('WatchlistOverview', () => {
     );
 
     button('Synchronize prices').click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(toast.error).toHaveBeenCalledWith({
       title: 'finances.sec-watchlist.errors.sync-start',
@@ -519,7 +511,7 @@ describe('WatchlistOverview', () => {
     );
 
     button('Synchronize prices').click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(toast.error).toHaveBeenCalledTimes(1);
     expect(toast.error).toHaveBeenCalledWith({
@@ -555,7 +547,7 @@ describe('WatchlistOverview', () => {
     watchlistService.read.mockImplementation(() => of(page(ENTRIES.slice(1))));
 
     button('Remove SAP from the watchlist').click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(confirm).toHaveBeenCalledWith({
       title: 'finances.sec-watchlist.remove-title',
@@ -572,7 +564,7 @@ describe('WatchlistOverview', () => {
     confirm.mockReturnValue(of(false));
 
     button('Remove SAP from the watchlist').click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(watchlistService.remove).not.toHaveBeenCalled();
     expect(text()).toContain('SAP SE');
@@ -585,7 +577,7 @@ describe('WatchlistOverview', () => {
     );
 
     button('Remove SAP from the watchlist').click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(toast.error).toHaveBeenCalledWith({
       title: 'finances.sec-watchlist.errors.remove',
@@ -600,7 +592,7 @@ describe('WatchlistOverview', () => {
     watchlistService.read.mockImplementation(() => of(page()));
 
     button('Add security').click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(openDialog).toHaveBeenCalledWith(
       AddToWatchlistDialog,
@@ -622,7 +614,7 @@ describe('WatchlistOverview', () => {
     openDialog.mockReturnValue({ closed: of(null) });
 
     button('Add security').click();
-    await settle();
+    await settleFixture(fixture);
 
     expect(watchlistService.add).not.toHaveBeenCalled();
   });

@@ -3,8 +3,11 @@ import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { ToastService } from '@vuestra/components/toast';
-import { QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import {
+  provideHttpTesting,
+  QUERY_TIMEOUT,
+  settleFixture,
+} from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { OrganizationDto } from '@vuestra/persons/api';
@@ -44,21 +47,12 @@ describe('MyDeskBookings', () => {
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
   const url = () => TestBed.inject(Router).url;
 
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await vi.waitFor(() => expect(queryClient.isMutating()).toBe(0));
-    harness.detectChanges();
-  }
-
   async function open(path: string, expectedRows: number) {
     harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(path, MyDeskBookings);
     element = harness.routeNativeElement!;
-    await vi.waitFor(async () => {
-      await settle();
-      expect(rows()).toHaveLength(expectedRows);
-    });
+    await settleFixture(harness.fixture);
+    expect(rows()).toHaveLength(expectedRows);
   }
 
   beforeEach(async () => {
@@ -147,7 +141,8 @@ describe('MyDeskBookings', () => {
       )!;
 
     // A-4 is booked for today, B-1 for tomorrow
-    await vi.waitFor(() => expect(cancel(rows()[0]).disabled).toBe(true));
+    await settleFixture(harness.fixture);
+    expect(cancel(rows()[0]).disabled).toBe(true);
     expect(cancel(rows()[1]).disabled).toBe(false);
   });
 
@@ -204,10 +199,8 @@ describe('MyDeskBookings', () => {
       rows()[0].querySelector('vx-icon')?.getAttribute('aria-label')
     ).toBeTruthy();
     harness.navigateByUrl('/bookings/upcoming?type=PARKING_SPACE');
-    await vi.waitFor(async () => {
-      await settle();
-      expect(rows()).toHaveLength(0);
-    });
+    await settleFixture(harness.fixture);
+    expect(rows()).toHaveLength(0);
 
     expect(text()).toContain('Clear filters');
   });
@@ -227,10 +220,14 @@ describe('MyDeskBookings', () => {
     search.value = 'b-1';
     search.dispatchEvent(new Event('input'));
 
-    await vi.waitFor(async () => {
-      await settle();
-      expect(rows()).toHaveLength(1);
-    });
+    // the search is debounced, which no pending task reflects
+    await vi.waitFor(
+      async () => {
+        await settleFixture(harness.fixture);
+        expect(rows()).toHaveLength(1);
+      },
+      { timeout: QUERY_TIMEOUT }
+    );
     expect(rows()[0].textContent).toContain('B-1');
     expect(url()).toContain('search=b-1');
   });
@@ -271,22 +268,17 @@ describe('MyDeskBookings', () => {
     await open('/bookings/upcoming', 2);
 
     rows()[1].querySelector<HTMLButtonElement>('button')!.click();
-    await settle();
-    const all = await vi.waitFor(() => {
-      const button = Array.from(document.querySelectorAll('button')).find(
-        candidate => candidate.textContent?.trim() === 'All upcoming dates'
-      );
-      expect(button).toBeDefined();
-      return button!;
-    });
+    await settleFixture(harness.fixture);
+    const all = Array.from(document.querySelectorAll('button')).find(
+      candidate => candidate.textContent?.trim() === 'All upcoming dates'
+    );
+    expect(all).toBeDefined();
     expect(document.body.textContent).toContain('belongs to a series');
-    all.click();
+    all!.click();
 
     expect(confirm).not.toHaveBeenCalled();
-    await vi.waitFor(async () => {
-      await settle();
-      expect(rows()).toHaveLength(1);
-    });
+    await settleFixture(harness.fixture);
+    expect(rows()).toHaveLength(1);
     expect(rows()[0].textContent).toContain('A-4');
   });
 
@@ -294,16 +286,14 @@ describe('MyDeskBookings', () => {
     await open('/bookings/upcoming', 2);
 
     rows()[0].querySelector<HTMLButtonElement>('button')!.click();
-    await settle();
+    await settleFixture(harness.fixture);
 
     expect(confirm).toHaveBeenCalledWith(
       expect.objectContaining({
         params: expect.objectContaining({ desk: 'A-4', slot: 'Afternoon' }),
       })
     );
-    await vi.waitFor(async () => {
-      await settle();
-      expect(rows()).toHaveLength(1);
-    });
+    await settleFixture(harness.fixture);
+    expect(rows()).toHaveLength(1);
   });
 });

@@ -6,7 +6,7 @@ import { QueryClient } from '@vuestra/core/http';
 import {
   expectRequest,
   provideHttpTesting,
-  settleQueries,
+  settleFixture,
 } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { DashboardDto } from '@vuestra/dashboard/api';
@@ -60,7 +60,7 @@ describe('DashboardDisplay', () => {
 
     await respond(`${QUERY_URL}/d1`, DASHBOARD);
     await respond(QUERY_URL, { data: [DASHBOARD], meta: {} });
-    await settle();
+    await settleFixture(harness.fixture);
   });
 
   afterEach(() => {
@@ -70,12 +70,6 @@ describe('DashboardDisplay', () => {
   async function respond(url: string, body: object) {
     const request = await expectRequest(req => req.url === url);
     request.flush(body);
-  }
-
-  /** Waits for TanStack Query to process all responses and re-renders. */
-  async function settle() {
-    await settleQueries();
-    await harness.fixture.whenStable();
   }
 
   function button(label: string) {
@@ -141,7 +135,7 @@ describe('DashboardDisplay', () => {
     ]);
     request.flush({});
     await respond(`${QUERY_URL}/d1`, DASHBOARD);
-    await settle();
+    await settleFixture(harness.fixture);
   });
 
   it('should discard the moved widget', async () => {
@@ -150,7 +144,7 @@ describe('DashboardDisplay', () => {
 
     button('Discard')?.click();
     await respond(`${QUERY_URL}/d1`, DASHBOARD);
-    await settle();
+    await settleFixture(harness.fixture);
 
     expect(button('Save')?.disabled).toBe(true);
   });

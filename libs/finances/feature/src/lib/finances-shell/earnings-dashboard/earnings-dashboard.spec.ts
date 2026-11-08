@@ -7,9 +7,8 @@ import {
   ApiError,
   HttpConfiguration,
   MODULE_CONFIGS,
-  QueryClient,
 } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import {
@@ -175,19 +174,11 @@ describe('EarningsDashboard', () => {
     queryAll('ticker').map(ticker => ticker.textContent?.trim());
   const url = () => TestBed.inject(Router).url;
 
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await vi.waitFor(() => expect(queryClient.isMutating()).toBe(0));
-    harness.detectChanges();
-    await harness.fixture.whenStable();
-  }
-
   async function open(path: string) {
     harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(path, EarningsDashboard);
     element = harness.routeNativeElement as HTMLElement;
-    await settle();
+    await settleFixture(harness.fixture);
   }
 
   beforeAll(() => {
@@ -269,7 +260,7 @@ describe('EarningsDashboard', () => {
     await open('/earnings');
 
     element.querySelectorAll<HTMLElement>('vx-select-button-option')[1].click();
-    await settle();
+    await settleFixture(harness.fixture);
 
     expect(url()).toBe('/earnings?view=month');
     expect(earnings.requests.at(-1)).toEqual({
@@ -295,7 +286,7 @@ describe('EarningsDashboard', () => {
     element
       .querySelector<HTMLElement>(`[data-date="${isoDate(TODAY)}"] button`)
       ?.click();
-    await settle();
+    await settleFixture(harness.fixture);
 
     expect(query('day-filter')).not.toBeNull();
     expect(tickers()).toEqual(['SAP']);
@@ -359,7 +350,7 @@ describe('EarningsDashboard', () => {
     await open('/earnings');
 
     query('synchronize')?.click();
-    await settle();
+    await settleFixture(harness.fixture);
 
     expect(toast.error).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -375,7 +366,7 @@ describe('EarningsDashboard', () => {
     await open('/earnings');
 
     query('synchronize')?.click();
-    await settle();
+    await settleFixture(harness.fixture);
 
     expect(toast.error).toHaveBeenCalledWith(
       expect.objectContaining({

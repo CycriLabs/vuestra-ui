@@ -7,8 +7,7 @@ import {
   renderFeatureShellSlot,
 } from '@vuestra/components/feature-shell-container/testing';
 import { ToastService } from '@vuestra/components/toast';
-import { QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { OccupancyDto, PresenceReportDto } from '@vuestra/persons/api';
@@ -108,12 +107,8 @@ describe('DeskAnalytics', () => {
     actions = renderFeatureShellSlot('actions');
     await harness.navigateByUrl(path);
     element = harness.routeNativeElement!;
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(async () => {
-      await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-      harness.detectChanges();
-      ready();
-    });
+    await settleFixture(harness.fixture);
+    ready();
   }
 
   beforeAll(() => {
@@ -233,11 +228,10 @@ describe('DeskAnalytics', () => {
     URL.revokeObjectURL = vi.fn();
     actions.querySelector<HTMLButtonElement>('[data-test="export"]')!.click();
 
-    await vi.waitFor(() =>
-      expect(analytics['exportOccupancy']).toHaveBeenCalledWith(
-        OWNED.id,
-        request
-      )
+    await settleFixture(harness.fixture);
+    expect(analytics['exportOccupancy']).toHaveBeenCalledWith(
+      OWNED.id,
+      request
     );
   });
 
@@ -338,7 +332,8 @@ describe('DeskAnalytics', () => {
     actions = renderFeatureShellSlot('actions');
     await harness.navigateByUrl(`/${EMPLOYED.id}/desk-analytics/occupancy`);
 
-    await vi.waitFor(() => expect(url()).toBe(`/${EMPLOYED.id}`));
+    await settleFixture(harness.fixture);
+    expect(url()).toBe(`/${EMPLOYED.id}`);
     expect(analytics['occupancy']).not.toHaveBeenCalled();
   });
 });

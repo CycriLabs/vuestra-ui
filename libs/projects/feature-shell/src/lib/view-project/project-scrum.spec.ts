@@ -14,7 +14,7 @@ import {
   expectRequest,
   provideHttpTesting,
   QUERY_TIMEOUT,
-  settleQueries,
+  settleFixture,
 } from '@vuestra/core/http/testing';
 import { I18N_SCOPE, TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
@@ -142,11 +142,6 @@ describe('Scrum views', () => {
     ) as HTMLButtonElement;
   const dialogData = <T>() => openDialog.mock.calls.at(-1)?.[1].data as T;
 
-  async function settle() {
-    await settleQueries();
-    await fixture.whenStable();
-  }
-
   async function flush(
     method: string,
     url: string,
@@ -174,7 +169,7 @@ describe('Scrum views', () => {
     });
     await flush('GET', BACKLOG_URL, collection(BACKLOG_ISSUES));
     await flush('GET', SPRINT_ISSUES_URL, collection(SPRINT_ISSUES));
-    await settle();
+    await settleFixture(fixture);
   }
 
   /**
@@ -439,7 +434,7 @@ describe('Scrum views', () => {
         `${API}/query/projects/eam/issues?$sort=rank,asc&$top=1000&sprint=s-planned`,
         collection([SPRINT_ISSUES[2]])
       );
-      await settle();
+      await settleFixture(fixture);
 
       button('Start').click();
       const data = dialogData<StartSprintDialogData>();

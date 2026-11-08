@@ -4,8 +4,7 @@ import { provideRouter, Router } from '@angular/router';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
-import { QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { OrganizationDto } from '@vuestra/persons/api';
 import {
@@ -52,9 +51,7 @@ describe('FloorPlansSection', () => {
     fixture.componentInstance.organization.set(organization);
     element = fixture.nativeElement;
     fixture.detectChanges();
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await fixture.whenStable();
+    await settleFixture(fixture);
   }
 
   beforeEach(async () => {
@@ -145,7 +142,8 @@ describe('FloorPlansSection', () => {
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
 
     button('Create floor plan')!.click();
-    await vi.waitFor(() => expect(navigate).toHaveBeenCalled());
+    await settleFixture(fixture);
+    expect(navigate).toHaveBeenCalled();
 
     expect(floorPlans.create).toHaveBeenCalledWith(
       OWNED.id,
@@ -166,7 +164,8 @@ describe('FloorPlansSection', () => {
       .click();
     await fixture.whenStable();
     button('Edit')!.click();
-    await vi.waitFor(() => expect(toast.success).toHaveBeenCalled());
+    await settleFixture(fixture);
+    expect(toast.success).toHaveBeenCalled();
 
     expect(openDialog).toHaveBeenCalledWith(
       FloorPlanDialog,
@@ -247,7 +246,8 @@ describe('FloorPlansSection', () => {
       .click();
     await fixture.whenStable();
     button('Delete')!.click();
-    await vi.waitFor(() => expect(floorPlans.delete).toHaveBeenCalled());
+    await settleFixture(fixture);
+    expect(floorPlans.delete).toHaveBeenCalled();
 
     expect(floorPlans.delete).toHaveBeenCalledWith(
       OWNED.id,

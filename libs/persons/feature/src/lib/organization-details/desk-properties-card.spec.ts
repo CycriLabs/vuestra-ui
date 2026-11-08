@@ -3,8 +3,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
-import { ApiError, QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { ApiError } from '@vuestra/core/http';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { DESK_PROPERTY_TYPES, OrganizationDto } from '@vuestra/persons/api';
 import { DeskPropertiesRepository } from '@vuestra/persons/data-access';
@@ -68,13 +68,7 @@ describe('DeskPropertiesCard', () => {
     fixture.componentInstance.organization.set(organization);
     element = fixture.nativeElement;
     fixture.detectChanges();
-    await settle();
-  }
-
-  async function settle() {
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-    await fixture.whenStable();
+    await settleFixture(fixture);
   }
 
   beforeEach(async () => {
@@ -143,18 +137,16 @@ describe('DeskPropertiesCard', () => {
         data: { types: DESK_PROPERTY_TYPES, requirable: false },
       })
     );
-    await vi.waitFor(() =>
-      expect(repository.create).toHaveBeenCalledWith(
-        { id: OWNED.id, type: 'DESK' },
-        definition
-      )
+    await settleFixture(fixture);
+    expect(repository.create).toHaveBeenCalledWith(
+      { id: OWNED.id, type: 'DESK' },
+      definition
     );
-    await vi.waitFor(() =>
-      expect(toast.success).toHaveBeenCalledWith({
-        message: 'persons.deskProperties.notifications.created',
-        params: { name: 'Size' },
-      })
-    );
+    await settleFixture(fixture);
+    expect(toast.success).toHaveBeenCalledWith({
+      message: 'persons.deskProperties.notifications.created',
+      params: { name: 'Size' },
+    });
   });
 
   it('edits a property by its key', async () => {
@@ -170,12 +162,11 @@ describe('DeskPropertiesCard', () => {
         data: expect.objectContaining({ definition: MONITOR }),
       })
     );
-    await vi.waitFor(() =>
-      expect(repository.update).toHaveBeenCalledWith(
-        { id: OWNED.id, type: 'DESK' },
-        'monitor',
-        definition
-      )
+    await settleFixture(fixture);
+    expect(repository.update).toHaveBeenCalledWith(
+      { id: OWNED.id, type: 'DESK' },
+      'monitor',
+      definition
     );
   });
 
@@ -187,11 +178,10 @@ describe('DeskPropertiesCard', () => {
     expect(confirm).toHaveBeenCalledWith(
       expect.objectContaining({ params: { name: 'Monitor' } })
     );
-    await vi.waitFor(() =>
-      expect(repository.delete).toHaveBeenCalledWith(
-        { id: OWNED.id, type: 'DESK' },
-        'monitor'
-      )
+    await settleFixture(fixture);
+    expect(repository.delete).toHaveBeenCalledWith(
+      { id: OWNED.id, type: 'DESK' },
+      'monitor'
     );
   });
 
@@ -208,13 +198,12 @@ describe('DeskPropertiesCard', () => {
 
     list().triggerEventHandler('reorder', ['size', 'monitor']);
 
-    await vi.waitFor(() =>
-      expect(toast.error).toHaveBeenCalledWith({
-        title: 'persons.deskProperties.errors.reorder',
-        message:
-          'The properties were changed in the meantime. Reload and try again.',
-      })
-    );
+    await settleFixture(fixture);
+    expect(toast.error).toHaveBeenCalledWith({
+      title: 'persons.deskProperties.errors.reorder',
+      message:
+        'The properties were changed in the meantime. Reload and try again.',
+    });
     expect(repository.reorder).toHaveBeenCalledWith(
       { id: OWNED.id, type: 'DESK' },
       ['size', 'monitor']
@@ -239,12 +228,11 @@ describe('DeskPropertiesCard', () => {
 
     button('Add Property')?.click();
 
-    await vi.waitFor(() =>
-      expect(toast.error).toHaveBeenCalledWith({
-        title: 'persons.deskProperties.errors.create',
-        message: 'A property with this name exists already.',
-      })
-    );
+    await settleFixture(fixture);
+    expect(toast.error).toHaveBeenCalledWith({
+      title: 'persons.deskProperties.errors.create',
+      message: 'A property with this name exists already.',
+    });
   });
 
   it('shows the properties of archived organizations read-only', async () => {

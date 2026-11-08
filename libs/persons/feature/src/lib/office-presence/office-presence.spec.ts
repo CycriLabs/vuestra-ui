@@ -1,8 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { QueryClient } from '@vuestra/core/http';
-import { provideHttpTesting } from '@vuestra/core/http/testing';
+import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 import { OfficePresenceDto } from '@vuestra/persons/api';
@@ -77,14 +76,10 @@ describe('OfficePresence', () => {
     harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(path, OfficePresence);
     element = harness.routeNativeElement!;
-    const queryClient = TestBed.inject(QueryClient);
-    await vi.waitFor(async () => {
-      await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
-      harness.detectChanges();
-      expect(element.querySelectorAll('[data-test="floor-plan"]')).toHaveLength(
-        2
-      );
-    });
+    await settleFixture(harness.fixture);
+    expect(element.querySelectorAll('[data-test="floor-plan"]')).toHaveLength(
+      2
+    );
   }
 
   beforeEach(async () => {
@@ -156,11 +151,9 @@ describe('OfficePresence', () => {
       .querySelector<HTMLButtonElement>('button[aria-label="Next day"]')!
       .click();
 
-    await vi.waitFor(() =>
-      expect(TestBed.inject(Router).url).toContain('date=2026-11-10')
-    );
-    await vi.waitFor(() =>
-      expect(officePresence).toHaveBeenCalledWith(OWNED.id, '2026-11-10')
-    );
+    await settleFixture(harness.fixture);
+    expect(TestBed.inject(Router).url).toContain('date=2026-11-10');
+    await settleFixture(harness.fixture);
+    expect(officePresence).toHaveBeenCalledWith(OWNED.id, '2026-11-10');
   });
 });
