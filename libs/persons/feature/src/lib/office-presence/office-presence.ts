@@ -15,6 +15,8 @@ import { injectQuery } from '@vuestra/core/http';
 import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
 import {
   DeskBookingSlotMapping,
+  DeskTypeIcons,
+  DeskTypeMapping,
   OfficePresenceBookingDto,
   OfficePresenceFloorPlanDto,
 } from '@vuestra/persons/api';
@@ -173,7 +175,20 @@ interface Option {
                         <span class="grow">
                           {{ booking.mine ? t('you') : name(booking) }}
                         </span>
-                        <span class="text-muted-foreground">
+                        <span
+                          class="text-muted-foreground inline-flex items-center gap-1"
+                        >
+                          @if (
+                            booking.deskType && booking.deskType !== 'DESK'
+                          ) {
+                            <vx-icon
+                              data-test="desk-type"
+                              size="s"
+                              [label]="typeLabels[booking.deskType] | transloco"
+                            >
+                              {{ typeIcons[booking.deskType] }}
+                            </vx-icon>
+                          }
                           {{ deskLabel(plan, booking) }}
                         </span>
                         <vx-tag>{{ slotLabel(booking) | transloco }}</vx-tag>
@@ -196,6 +211,8 @@ export class OfficePresence {
   private readonly organizationsRepository = inject(OrganizationsRepository);
 
   private readonly params = toSignal(this.route.queryParamMap);
+  protected readonly typeIcons = DeskTypeIcons;
+  protected readonly typeLabels = DeskTypeMapping;
 
   private readonly organizationsQuery = injectQuery(() =>
     this.organizationsRepository.organizations('ACTIVE')

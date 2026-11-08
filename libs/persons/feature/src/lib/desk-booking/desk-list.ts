@@ -6,6 +6,7 @@ import {
   DeskAvailabilityBookingDto,
   DeskBookingSlot,
   DeskBookingSlotMapping,
+  DeskType,
 } from '@vuestra/persons/api';
 import { Icon } from '@vuestra/components/icon';
 import { PropertyDefinition } from '@vuestra/properties/api';
@@ -14,6 +15,7 @@ import {
   DeskListFloor,
   isFavouriteBooking,
   personName,
+  typeKey,
 } from './desk-booking-model';
 import { DeskStateIcon } from './desk-state-icon';
 
@@ -39,10 +41,10 @@ import { DeskStateIcon } from './desk-state-icon';
       *transloco="let t; prefix: 'persons.deskBooking'"
       class="gap-3 py-4"
       role="region"
-      [attr.aria-label]="t('deskList.title')"
+      [attr.aria-label]="t(key('deskList.title'))"
     >
       <vx-card-header class="gap-1 px-4">
-        <vx-card-title>{{ t('deskList.title') }}</vx-card-title>
+        <vx-card-title>{{ t(key('deskList.title')) }}</vx-card-title>
         <vx-card-subtitle>
           {{
             t('deskList.summary', {
@@ -62,7 +64,7 @@ import { DeskStateIcon } from './desk-state-icon';
               id="desk-list-only-available"
               [(checked)]="onlyAvailable"
             />
-            {{ t('deskList.onlyAvailable') }}
+            {{ t(key('deskList.onlyAvailable')) }}
           </label>
           <ng-content />
         </div>
@@ -148,8 +150,8 @@ import { DeskStateIcon } from './desk-state-icon';
             <p class="text-muted-foreground text-sm">
               {{
                 onlyAvailable()
-                  ? t('deskList.noneAvailable')
-                  : t('deskList.empty')
+                  ? t(key('deskList.noneAvailable'))
+                  : t(key('deskList.empty'))
               }}
             </p>
           }
@@ -160,6 +162,8 @@ import { DeskStateIcon } from './desk-state-icon';
 })
 export class DeskList {
   readonly floors = input.required<DeskListFloor[]>();
+  /** The type of the desks, for their wording. */
+  readonly type = input<DeskType>('DESK');
   /** Name of the employee an admin books for, whose bookings are "mine". */
   readonly bookingFor = input<string | null>(null);
   /** The desk properties of the organization. */
@@ -194,6 +198,11 @@ export class DeskList {
   );
 
   protected readonly name = personName;
+
+  /** The key of the wording for the type. */
+  protected key(key: string): string {
+    return typeKey(this.type(), key);
+  }
 
   protected isFavourite(booking: DeskAvailabilityBookingDto): boolean {
     return isFavouriteBooking(booking, this.favourites());

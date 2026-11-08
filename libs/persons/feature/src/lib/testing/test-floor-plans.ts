@@ -1,13 +1,16 @@
 import {
   DAYS_OF_WEEK,
   DeskDto,
+  DeskType,
+  DeskTypeIcons,
   FloorPlanDto,
   readDeskMarker,
   writeDeskMarker,
 } from '@vuestra/persons/api';
 
 /**
- * Floor plans of the specs; every organization gets the same two plans.
+ * Floor plans of the specs; every organization gets the same two plans. The
+ * annex has two parking spaces next to its desks.
  */
 
 interface MockDesk {
@@ -16,6 +19,7 @@ interface MockDesk {
   y: number;
   description?: string;
   active?: boolean;
+  type?: DeskType;
 }
 
 function wallsOf(x1: number, y1: number, x2: number, y2: number) {
@@ -50,7 +54,7 @@ function floor(id: string, name: string, desks: MockDesk[]) {
           id: `${id}-marker-${desk.number}`,
           x: desk.x,
           y: desk.y,
-          icon: 'chair',
+          icon: DeskTypeIcons[desk.type ?? 'DESK'],
           size: 28,
           label: desk.number,
         },
@@ -58,6 +62,7 @@ function floor(id: string, name: string, desks: MockDesk[]) {
           number: desk.number,
           ...(desk.description ? { description: desk.description } : {}),
           ...(desk.active === false ? { active: false } : {}),
+          ...(desk.type ? { type: desk.type } : {}),
         }
       )
     ),
@@ -92,7 +97,13 @@ const HQ_LAYOUT = {
 const ANNEX_LAYOUT = {
   width: 1000,
   height: 600,
-  floors: [floor('annex-1', 'Ground floor', row('D', 300).slice(0, 3))],
+  floors: [
+    floor('annex-1', 'Ground floor', [
+      ...row('D', 300).slice(0, 3),
+      { number: 'P-1', x: 220, y: 500, type: 'PARKING_SPACE' },
+      { number: 'P-2', x: 400, y: 500, type: 'PARKING_SPACE' },
+    ]),
+  ],
 };
 
 function desksOf(floorPlanId: string, layout: typeof HQ_LAYOUT): DeskDto[] {
@@ -114,6 +125,10 @@ function desksOf(floorPlanId: string, layout: typeof HQ_LAYOUT): DeskDto[] {
   );
 }
 
+function countOf(desks: DeskDto[], type: DeskType): number {
+  return desks.filter(desk => desk.type === type).length;
+}
+
 function plan(
   organizationId: string,
   id: string,
@@ -129,9 +144,9 @@ function plan(
     name,
     building,
     floors: layout.floors.map(f => ({ id: f.id, name: f.name })),
-    deskCount: desks.length,
-    parkingSpaceCount: 0,
-    meetingRoomCount: 0,
+    deskCount: countOf(desks, 'DESK'),
+    parkingSpaceCount: countOf(desks, 'PARKING_SPACE'),
+    meetingRoomCount: countOf(desks, 'MEETING_ROOM'),
     version,
     bookableWeekdays: [...DAYS_OF_WEEK],
     capacityPercent: 100,

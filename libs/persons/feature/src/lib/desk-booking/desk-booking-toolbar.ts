@@ -4,15 +4,26 @@ import { DatePicker } from '@vuestra/components/date-picker';
 import { FormFieldImports } from '@vuestra/components/form-field';
 import { Icon } from '@vuestra/components/icon';
 import { Select } from '@vuestra/components/select';
-import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
-import { DeskBookingSlot, DeskBookingSlotMapping } from '@vuestra/persons/api';
+import { SelectButtonImports } from '@vuestra/components/select-button';
+import {
+  TranslocoDirective,
+  TranslocoPipe,
+  TranslocoService,
+} from '@vuestra/core/i18n';
+import {
+  DeskBookingSlot,
+  DeskBookingSlotMapping,
+  DeskType,
+  DeskTypeIcons,
+  DeskTypeMapping,
+} from '@vuestra/persons/api';
 import { addDays, parseISO } from 'date-fns';
 import { DESK_BOOKING_SLOTS, isoDate, personName } from './desk-booking-model';
 import { DeskBookingStore } from './desk-booking-store';
 
 /**
- * What the desk booking page shows: organization, floor plan, date and slot,
- * and for admins and owners the employee to book for.
+ * What the desk booking page shows: organization, desk type, floor plan, date
+ * and slot, and for admins and owners the employee to book for.
  */
 @Component({
   selector: 'desk-booking-toolbar',
@@ -22,7 +33,9 @@ import { DeskBookingStore } from './desk-booking-store';
     FormFieldImports,
     Icon,
     Select,
+    SelectButtonImports,
     TranslocoDirective,
+    TranslocoPipe,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'persons.deskBooking'">
@@ -41,6 +54,27 @@ import { DeskBookingStore } from './desk-booking-store';
               [value]="store.organization()?.id ?? null"
               (valueChange)="onOrganization($event)"
             />
+          </vx-form-field>
+        }
+        @if (store.types().length > 1) {
+          <vx-form-field>
+            <span id="desk-booking-type-label" vxLabel>{{ t('type') }}</span>
+            <vx-select-button
+              aria-labelledby="desk-booking-type-label"
+              class="flex-wrap"
+              id="desk-booking-type"
+              [value]="store.type()"
+              (valueChange)="onType($any($event))"
+            >
+              @for (type of store.types(); track type) {
+                <vx-select-button-option
+                  [icon]="typeIcons[type]"
+                  [value]="type"
+                >
+                  {{ typeLabels[type] | transloco }}
+                </vx-select-button-option>
+              }
+            </vx-select-button>
           </vx-form-field>
         }
         @if (floorPlanOptions().length) {
@@ -134,6 +168,8 @@ import { DeskBookingStore } from './desk-booking-store';
 export class DeskBookingToolbar {
   private readonly transloco = inject(TranslocoService);
   protected readonly store = inject(DeskBookingStore);
+  protected readonly typeIcons = DeskTypeIcons;
+  protected readonly typeLabels = DeskTypeMapping;
 
   protected readonly organizationOptions = computed(() =>
     this.store.organizations().map(organization => ({
@@ -173,6 +209,10 @@ export class DeskBookingToolbar {
 
   protected onOrganization(organizationId: string | null) {
     if (organizationId) this.store.selectOrganization(organizationId);
+  }
+
+  protected onType(type: DeskType | null) {
+    if (type) this.store.selectType(type);
   }
 
   protected onFloorPlan(floorPlanId: string | null) {

@@ -3,6 +3,7 @@ import {
   ActivatedRoute,
   convertToParamMap,
   provideRouter,
+  Router,
 } from '@angular/router';
 import {
   provideFeatureShellSlotsTesting,
@@ -18,6 +19,7 @@ import {
   DeskBookingsApiService,
   DeskPropertiesRepository,
   EmployeesApiService,
+  FloorPlansApiService,
   OrganizationsApiService,
 } from '@vuestra/persons/data-access';
 import { PropertyDefinition } from '@vuestra/properties/api';
@@ -27,6 +29,7 @@ import en from '../../i18n/en.json';
 import { today } from '../desk-booking/desk-booking-model';
 import { PATH_PARAM_ORGANIZATION_ID } from '../organization-details/organization-details-store';
 import { TEST_ORGANIZATIONS } from '../testing/test-data';
+import { testFloorPlanList } from '../testing/test-floor-plans';
 import { FindDesk } from './find-desk';
 
 const [OWNED, EMPLOYED] = TEST_ORGANIZATIONS;
@@ -49,6 +52,7 @@ const FREE: FreeDeskDto[] = [
     floorName: 'Ground floor',
     deskId: 'hq-a1',
     markerId: 'marker-a1',
+    type: 'DESK',
     number: 'A-1',
     description: 'Window seat',
     properties: { monitor: true },
@@ -61,6 +65,7 @@ const FREE: FreeDeskDto[] = [
     floorName: 'First floor',
     deskId: 'annex-c1',
     markerId: 'marker-c1',
+    type: 'DESK',
     number: 'C-1',
     properties: {},
   },
@@ -127,6 +132,8 @@ describe('FindDesk', () => {
               'deskBookingSlot.fullDay': 'Full day',
               'deskBookingSlot.morning': 'Morning',
               'deskBookingSlot.afternoon': 'Afternoon',
+              'deskType.desk': 'Desk',
+              'deskType.parkingSpace': 'Parking space',
             },
           },
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
@@ -170,6 +177,18 @@ describe('FindDesk', () => {
           },
         },
         { provide: DeskBookingsApiService, useValue: { freeDesks } },
+        {
+          provide: FloorPlansApiService,
+          useValue: {
+            list: (organizationId: string) => {
+              const data = testFloorPlanList(organizationId);
+              return of({
+                data,
+                meta: { count: 2, filterCount: 2, totalCount: 2 },
+              });
+            },
+          },
+        },
       ],
     }).compileComponents();
   });
@@ -211,6 +230,42 @@ describe('FindDesk', () => {
       slot: 'MORNING',
       filters: { monitor: 'true' },
     });
+  });
+
+  it('searches parking spaces with their properties and wording', async () => {
+    await render(EMPLOYED.id, {
+      type: 'PARKING_SPACE',
+      'prop.monitor': 'true',
+    });
+    const list = vi.mocked(TestBed.inject(DeskPropertiesRepository).list);
+
+    expect(freeDesks).toHaveBeenLastCalledWith(
+      EMPLOYED.id,
+      expect.objectContaining({ type: 'PARKING_SPACE' })
+    );
+    expect(list).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'PARKING_SPACE' })
+    );
+    expect(text()).toContain('2 free parking spaces');
+    expect(text()).toContain('Parking space A-1');
+  });
+
+  it('switches the type and drops the filters of the previous one', async () => {
+    await render(EMPLOYED.id, { 'prop.monitor': 'true' });
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
+
+    const options = element.querySelectorAll<HTMLElement>(
+      '#find-desk-type [role="radio"]'
+    );
+    expect(options).toHaveLength(2);
+    options[1].click();
+
+    expect(navigate).toHaveBeenCalledWith(
+      [],
+      expect.objectContaining({
+        queryParams: { 'prop.monitor': null, type: 'PARKING_SPACE' },
+      })
+    );
   });
 
   it('links a result to the desk on the booking page', async () => {

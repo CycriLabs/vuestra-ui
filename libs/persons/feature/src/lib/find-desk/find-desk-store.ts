@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiError, injectQuery } from '@vuestra/core/http';
 import { TranslocoService } from '@vuestra/core/i18n';
-import { DeskBookingSlot } from '@vuestra/persons/api';
+import { DeskBookingSlot, DeskType } from '@vuestra/persons/api';
 import {
   DESK_BOOKING_SETTINGS_KEYS,
   DESK_BOOKINGS_KEYS,
@@ -12,6 +12,8 @@ import {
   DeskPropertiesRepository,
   EMPLOYEES_KEYS,
   EmployeesApiService,
+  FLOOR_PLANS_KEYS,
+  FloorPlansApiService,
   ORGANIZATIONS_KEYS,
   OrganizationsApiService,
 } from '@vuestra/persons/data-access';
@@ -30,7 +32,11 @@ import {
   lastBookableDate,
   today,
 } from '../desk-booking/desk-booking-model';
-import { DESK_BOOKING_PARAMS } from '../desk-booking/desk-booking-store';
+import {
+  DESK_BOOKING_PARAMS,
+  typeOf,
+  typesOf,
+} from '../desk-booking/desk-booking-store';
 import { PATH_PARAM_ORGANIZATION_ID } from '../organization-details/organization-details-store';
 import { groupFreeDesks } from './find-desk-model';
 
@@ -41,9 +47,9 @@ const MAX_WINDOW_DAYS = 365;
 const MAX_EMPLOYEES = 500;
 
 /**
- * The free desk search of an organization: date, slot, the employee admins
- * search for and the property filters live in the query parameters, the same
- * ones the booking page uses.
+ * The free desk search of an organization: desk type, date, slot, the
+ * employee admins search for and the property filters live in the query
+ * parameters, the same ones the booking page uses.
  */
 @Injectable()
 export class FindDeskStore {
@@ -55,6 +61,7 @@ export class FindDeskStore {
   private readonly employeesService = inject(EmployeesApiService);
   private readonly deskBookingsService = inject(DeskBookingsApiService);
   private readonly deskProperties = inject(DeskPropertiesRepository);
+  private readonly floorPlansService = inject(FloorPlansApiService);
 
   readonly organizationId = toSignal(
     this.route.paramMap.pipe(
@@ -117,9 +124,25 @@ export class FindDeskStore {
     );
   });
 
+  readonly floorPlansQuery = injectQuery(() => {
+    const id = this.organizationId();
+    return {
+      queryKey: FLOOR_PLANS_KEYS.list(id),
+      queryFn: () => lastValueFrom(this.floorPlansService.list(id)),
+      enabled: !!id,
+    };
+  });
+  /** The desk types the floor plans of the organization have. */
+  readonly types = computed(() =>
+    typesOf(this.floorPlansQuery.data()?.data ?? [])
+  );
+  readonly type = computed<DeskType>(() =>
+    typeOf(this.params()[DESK_BOOKING_PARAMS.type], this.types())
+  );
+
   readonly definitionsQuery = injectQuery(() => ({
     ...this.deskProperties.definitions(
-      DeskPropertiesRepository.path(this.organizationId())
+      DeskPropertiesRepository.path(this.organizationId(), this.type())
     ),
     enabled: !!this.organizationId(),
   }));
@@ -149,9 +172,11 @@ export class FindDeskStore {
   readonly freeDesksQuery = injectQuery(() => {
     const id = this.organizationId();
     const personId = this.searchFor()?.personId;
+    const type = this.type();
     const request = {
       date: this.date(),
       slot: this.slot(),
+      ...(type !== 'DESK' ? { type } : {}),
       filters: this.filters(),
       ...(personId ? { personId } : {}),
     };
@@ -184,6 +209,19 @@ export class FindDeskStore {
       ? property.join(' ')
       : bookingErrorMessage(error, translate);
   });
+
+  /** Searches desks of another type; the filters belong to the previous one. */
+  selectType(type: DeskType) {
+    const removed = Object.fromEntries(
+      Object.keys(this.params())
+        .filter(name => name.startsWith(PROPERTY_FILTER_PARAM_PREFIX))
+        .map(name => [name, null])
+    );
+    this.navigate({
+      ...removed,
+      [DESK_BOOKING_PARAMS.type]: type === 'DESK' ? null : type,
+    });
+  }
 
   selectDate(date: string) {
     this.navigate({ [DESK_BOOKING_PARAMS.date]: date });

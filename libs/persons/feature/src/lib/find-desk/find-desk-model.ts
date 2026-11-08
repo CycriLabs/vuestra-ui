@@ -60,6 +60,9 @@ export function bookingParams(
     [DESK_BOOKING_PARAMS.date]: date,
     [DESK_BOOKING_PARAMS.slot]: slot,
     [DESK_BOOKING_PARAMS.desk]: desk.markerId,
+    ...(desk.type && desk.type !== 'DESK'
+      ? { [DESK_BOOKING_PARAMS.type]: desk.type }
+      : {}),
     ...(personId ? { [DESK_BOOKING_PARAMS.person]: personId } : {}),
   };
 }

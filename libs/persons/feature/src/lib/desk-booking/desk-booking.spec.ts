@@ -60,6 +60,7 @@ function suggestion(
       floorPlanId,
       floorPlanName,
       building: '',
+      type: 'DESK',
       floorId,
       deskId: `${floorPlanId}-${number}`,
       markerId: `${floorId}-marker-${number}`,
@@ -118,7 +119,8 @@ describe('DeskBooking', () => {
     await fixture.whenStable();
   }
 
-  async function render(params: Record<string, string> = {}) {
+  /** Renders the page once the marker labelled `ready` is shown. */
+  async function render(params: Record<string, string> = {}, ready = 'A-1') {
     queryParams = new BehaviorSubject(params);
     TestBed.overrideProvider(ActivatedRoute, {
       useValue: {
@@ -138,7 +140,7 @@ describe('DeskBooking', () => {
     await vi.waitFor(
       async () => {
         await settle();
-        expect(marker('A-1')?.getAttribute('aria-label')).toBeTruthy();
+        expect(marker(ready)?.getAttribute('aria-label')).toBeTruthy();
       },
       { timeout: 5000 }
     );
@@ -174,6 +176,8 @@ describe('DeskBooking', () => {
               'deskBookingSlot.fullDay': 'Full day',
               'deskBookingSlot.morning': 'Morning',
               'deskBookingSlot.afternoon': 'Afternoon',
+              'deskType.desk': 'Desk',
+              'deskType.parkingSpace': 'Parking space',
             },
           },
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
@@ -582,6 +586,127 @@ describe('DeskBooking', () => {
     expect(marker('A-1')!.getAttribute('aria-label')).toBe(
       'A-1 — Booked by me'
     );
+  });
+
+  describe('parking spaces', () => {
+    const types = () =>
+      Array.from(
+        element.querySelectorAll<HTMLElement>(
+          '#desk-booking-type [role="radio"]'
+        )
+      );
+    const offer = () =>
+      element.querySelector<HTMLElement>('[data-test="parking-offer"]');
+
+    it('switches to the parking spaces of the floor plans that have them', async () => {
+      await render();
+
+      expect(types().map(type => type.textContent?.trim())).toEqual([
+        'chair Desk',
+        'local_parking Parking space',
+      ]);
+      // parking spaces are no desks of the plan
+      expect(marker('P-1')).toBeUndefined();
+
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
+      types()[1].click();
+      expect(navigate).toHaveBeenCalledWith(
+        [],
+        expect.objectContaining({
+          queryParams: { type: 'PARKING_SPACE', floorPlan: null, desk: null },
+        })
+      );
+    });
+
+    it('books parking spaces with their own wording', async () => {
+      await render({ type: 'PARKING_SPACE', slot: 'MORNING' }, 'P-1');
+      const bookings = TestBed.inject(
+        DeskBookingsApiService
+      ) as unknown as FakeDeskBookings;
+
+      expect(bookings.availabilityType).toBe('PARKING_SPACE');
+      // only the annex has parking spaces; its desks only decorate the plan
+      expect(marker('D-1')!.getAttribute('aria-disabled')).toBe('true');
+      expect(element.querySelector('desk-booking-list')!.textContent).toContain(
+        'Parking spaces'
+      );
+      await select('P-1');
+      expect(text()).toContain('Parking space P-1');
+
+      button('Book Morning')!.click();
+      await settle();
+
+      expect(toast.success).toHaveBeenCalledWith({
+        message: 'persons.deskBooking.types.PARKING_SPACE.notifications.booked',
+      });
+      expect(marker('P-1')!.getAttribute('aria-label')).toBe(
+        'P-1 — Booked by me'
+      );
+      // no parking space is offered for a parking space
+      expect(offer()).toBeNull();
+    });
+
+    it('offers a free parking space after booking a desk', async () => {
+      await render({ slot: 'MORNING' });
+      await select('A-1');
+
+      button('Book Morning')!.click();
+      await settle();
+
+      expect(offer()!.textContent).toContain(
+        'Parking space P-1 in Annex is free at the same time.'
+      );
+      offer()!
+        .querySelector<HTMLButtonElement>('[data-test="book-parking-offer"]')!
+        .click();
+      await settle();
+
+      expect(toast.success).toHaveBeenLastCalledWith({
+        message: 'persons.deskBooking.types.PARKING_SPACE.notifications.booked',
+      });
+      expect(offer()).toBeNull();
+    });
+
+    it('opens the parking spaces at the time of the desk on request', async () => {
+      await render({ slot: 'MORNING' });
+      await select('A-1');
+      button('Book Morning')!.click();
+      await settle();
+
+      const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
+      offer()!
+        .querySelector<HTMLButtonElement>('[data-test="choose-parking-space"]')!
+        .click();
+
+      expect(navigate).toHaveBeenCalledWith(
+        [],
+        expect.objectContaining({
+          queryParams: {
+            type: 'PARKING_SPACE',
+            floorPlan: null,
+            desk: null,
+            date: today(),
+            slot: 'MORNING',
+          },
+        })
+      );
+    });
+
+    it('can dismiss the offer', async () => {
+      await render({ slot: 'MORNING' });
+      await select('A-1');
+      button('Book Morning')!.click();
+      await settle();
+
+      offer()!
+        .querySelector<HTMLButtonElement>(
+          '[data-test="dismiss-parking-offer"]'
+        )!
+        .click();
+      await fixture.whenStable();
+
+      expect(offer()).toBeNull();
+    });
   });
 
   it('reports rejected bookings', async () => {

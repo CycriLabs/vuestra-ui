@@ -15,6 +15,8 @@ import { TranslocoService } from '@vuestra/core/i18n';
 import {
   DeskBookingDto,
   DeskBookingSlot,
+  DESK_TYPES,
+  DeskType,
   DeskBookingStatus,
   OrganizationDeskBookingsRequestParamDto,
 } from '@vuestra/persons/api';
@@ -49,6 +51,7 @@ export const ORGANIZATION_DESK_BOOKINGS_PARAMS = {
   from: 'from',
   to: 'to',
   slot: 'slot',
+  type: 'type',
   search: 'search',
   page: 'page',
   pageSize: 'pageSize',
@@ -116,6 +119,13 @@ export class OrganizationDeskBookingsStore {
           : null,
     }
   );
+  readonly type = linkedQueryParam<DeskType | null>(
+    ORGANIZATION_DESK_BOOKINGS_PARAMS.type,
+    {
+      parse: value =>
+        DESK_TYPES.includes(value as DeskType) ? (value as DeskType) : null,
+    }
+  );
   readonly search = linkedQueryParam<string>(
     ORGANIZATION_DESK_BOOKINGS_PARAMS.search
   );
@@ -143,6 +153,7 @@ export class OrganizationDeskBookingsStore {
       !!this.from() ||
       !!this.to() ||
       !!this.slot() ||
+      !!this.type() ||
       !!this.search()
   );
 
@@ -206,6 +217,7 @@ export class OrganizationDeskBookingsStore {
       desk: list(this.desk()),
       person: list(this.person()),
       slot: list(this.slot()),
+      type: list(this.type()),
       search: this.search() || undefined,
       $top: pageSize,
       $skip: (this.page() - 1) * pageSize,
@@ -299,6 +311,10 @@ export class OrganizationDeskBookingsStore {
     this.setFilter(this.slot, slot);
   }
 
+  setType(type: DeskType | null) {
+    this.setFilter(this.type, type);
+  }
+
   clearFilters() {
     for (const param of [
       this.floorPlan,
@@ -311,6 +327,7 @@ export class OrganizationDeskBookingsStore {
       param.set(null);
     }
     this.slot.set(null);
+    this.type.set(null);
     this.searchInput.set('');
     this.pageParam.set(null);
   }

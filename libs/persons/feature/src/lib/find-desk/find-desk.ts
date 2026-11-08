@@ -9,11 +9,19 @@ import { FormFieldImports } from '@vuestra/components/form-field';
 import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
 import { Select } from '@vuestra/components/select';
+import { SelectButtonImports } from '@vuestra/components/select-button';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
-import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
+import {
+  TranslocoDirective,
+  TranslocoPipe,
+  TranslocoService,
+} from '@vuestra/core/i18n';
 import {
   DeskBookingSlot,
   DeskBookingSlotMapping,
+  DeskType,
+  DeskTypeIcons,
+  DeskTypeMapping,
   FreeDeskDto,
 } from '@vuestra/persons/api';
 import { PropertyFilter, PropertyList } from '@vuestra/properties/ui';
@@ -48,8 +56,10 @@ import { FindDeskStore } from './find-desk-store';
     PropertyList,
     RouterLink,
     Select,
+    SelectButtonImports,
     SkeletonComponent,
     TranslocoDirective,
+    TranslocoPipe,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'persons.findDesk'">
@@ -70,6 +80,29 @@ import { FindDeskStore } from './find-desk-store';
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <vx-card class="gap-4 self-start py-4">
             <vx-card-content class="flex flex-col gap-3 px-4">
+              @if (store.types().length > 1) {
+                <vx-form-field>
+                  <span id="find-desk-type-label" vxLabel>
+                    {{ t('type') }}
+                  </span>
+                  <vx-select-button
+                    aria-labelledby="find-desk-type-label"
+                    class="flex-wrap"
+                    id="find-desk-type"
+                    [value]="store.type()"
+                    (valueChange)="onType($any($event))"
+                  >
+                    @for (type of store.types(); track type) {
+                      <vx-select-button-option
+                        [icon]="typeIcons[type]"
+                        [value]="type"
+                      >
+                        {{ typeLabels[type] | transloco }}
+                      </vx-select-button-option>
+                    }
+                  </vx-select-button>
+                </vx-form-field>
+              }
               <vx-form-field>
                 <label for="find-desk-date" vxLabel>{{ t('date') }}</label>
                 <vx-date-picker
@@ -119,7 +152,10 @@ import { FindDeskStore } from './find-desk-store';
             </vx-card-content>
           </vx-card>
 
-          <section class="flex flex-col gap-4" [attr.aria-label]="t('results')">
+          <section
+            class="flex flex-col gap-4"
+            [attr.aria-label]="t(key('results'))"
+          >
             @if (searchFor(); as name) {
               <p class="text-muted-foreground text-sm">
                 {{ t('searchForHint', { name }) }}
@@ -134,12 +170,12 @@ import { FindDeskStore } from './find-desk-store';
             } @else if (!store.resultCount()) {
               <vx-empty-state
                 icon="event_busy"
-                [text]="t('emptyText')"
-                [title]="t('emptyTitle')"
+                [text]="t(key('emptyText'))"
+                [title]="t(key('emptyTitle'))"
               />
             } @else {
               <p class="text-muted-foreground text-sm">
-                {{ t('count', { count: store.resultCount() }) }}
+                {{ t(key('count'), { count: store.resultCount() }) }}
               </p>
               @for (plan of store.results(); track plan.id) {
                 <vx-card class="gap-3 py-4" data-test="free-desk-plan">
@@ -163,7 +199,7 @@ import { FindDeskStore } from './find-desk-store';
                             >
                               <div class="flex min-w-0 flex-col gap-1">
                                 <span class="font-medium">
-                                  {{ t('desk', { number: desk.number }) }}
+                                  {{ t(key('desk'), { number: desk.number }) }}
                                 </span>
                                 @if (desk.description) {
                                   <span class="text-muted-foreground text-sm">
@@ -204,6 +240,8 @@ import { FindDeskStore } from './find-desk-store';
 export class FindDesk {
   private readonly transloco = inject(TranslocoService);
   protected readonly store = inject(FindDeskStore);
+  protected readonly typeIcons = DeskTypeIcons;
+  protected readonly typeLabels = DeskTypeMapping;
 
   protected readonly date = computed(() => parseISO(this.store.date()));
   protected readonly firstDate = computed(() =>
@@ -234,6 +272,7 @@ export class FindDesk {
     organization: this.store.organizationId(),
     date: this.store.date(),
     slot: this.store.slot(),
+    ...(this.store.type() !== 'DESK' ? { type: this.store.type() } : {}),
     ...(this.store.searchFor()
       ? { person: this.store.searchFor()?.personId }
       : {}),
@@ -247,6 +286,17 @@ export class FindDesk {
       this.store.slot(),
       this.store.searchFor()?.personId ?? null
     );
+  }
+
+  /** The key of the wording for the searched type. */
+  protected key(key: string): string {
+    return this.store.type() === 'DESK'
+      ? key
+      : `types.${this.store.type()}.${key}`;
+  }
+
+  protected onType(type: DeskType | null) {
+    if (type) this.store.selectType(type);
   }
 
   protected onDate(date: Date | null) {

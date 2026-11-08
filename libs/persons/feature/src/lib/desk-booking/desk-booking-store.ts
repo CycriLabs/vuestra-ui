@@ -23,8 +23,11 @@ import { TranslocoService } from '@vuestra/core/i18n';
 import {
   CreateDeskBookingDto,
   DeskAvailabilityDto,
+  DeskBookingDto,
   DeskBookingSeriesDto,
   DeskBookingSlot,
+  DeskType,
+  FloorPlanDto,
 } from '@vuestra/persons/api';
 import {
   COLLEAGUES_KEYS,
@@ -69,7 +72,43 @@ export const DESK_BOOKING_PARAMS = {
   person: 'person',
   /** The marker of the desk to select, e.g. from the free desk search. */
   desk: 'desk',
+  /** The desk type to book, desks by default. */
+  type: 'type',
 } as const;
+
+/** The desk types the booking page books for a slot. */
+export const SLOT_BOOKING_TYPES: readonly DeskType[] = [
+  'DESK',
+  'PARKING_SPACE',
+];
+
+/** How many desks of the type the floor plan has. */
+export function countOf(floorPlan: FloorPlanDto, type: DeskType): number {
+  switch (type) {
+    case 'PARKING_SPACE':
+      return floorPlan.parkingSpaceCount ?? 0;
+    case 'MEETING_ROOM':
+      return floorPlan.meetingRoomCount ?? 0;
+    default:
+      return floorPlan.deskCount ?? 0;
+  }
+}
+
+/** The types the floor plans have desks of, desks without any. */
+export function typesOf(
+  floorPlans: readonly FloorPlanDto[],
+  candidates: readonly DeskType[] = SLOT_BOOKING_TYPES
+): DeskType[] {
+  const types = candidates.filter(type =>
+    floorPlans.some(plan => countOf(plan, type) > 0)
+  );
+  return types.length ? types : ['DESK'];
+}
+
+/** The type of the query parameter if it is one of the types, else the first. */
+export function typeOf(param: string | null | undefined, types: DeskType[]) {
+  return types.includes(param as DeskType) ? (param as DeskType) : types[0];
+}
 
 const I18N = 'persons.deskBooking';
 const DEFAULT_WINDOW_DAYS = 14;
@@ -169,13 +208,32 @@ export class DeskBookingStore {
       enabled: !!organizationId,
     };
   });
-  readonly floorPlans = computed(() => this.floorPlansQuery.data()?.data ?? []);
+  private readonly allFloorPlans = computed(
+    () => this.floorPlansQuery.data()?.data ?? []
+  );
+  /** The desk types the floor plans of the organization have; desks without any. */
+  readonly types = computed(() => typesOf(this.allFloorPlans()));
+  /** The desk type of the query parameter, if the floor plans have it. */
+  readonly type = computed(() =>
+    typeOf(this.params()?.get(DESK_BOOKING_PARAMS.type), this.types())
+  );
+  /** The floor plans with desks of the type; all if none has any. */
+  readonly floorPlans = computed(() => {
+    const type = this.type();
+    const floorPlans = this.allFloorPlans();
+    const ofType = floorPlans.filter(plan => countOf(plan, type) > 0);
+    return ofType.length ? ofType : floorPlans;
+  });
   /** The floor plan of the query parameter, or the first one. */
   readonly floorPlanSummary = computed(() => {
     const id = this.params()?.get(DESK_BOOKING_PARAMS.floorPlan);
     const floorPlans = this.floorPlans();
     return floorPlans.find(plan => plan.id === id) ?? floorPlans[0] ?? null;
   });
+  /** Whether the organization has parking spaces to offer with a desk. */
+  readonly hasParking = computed(() =>
+    this.allFloorPlans().some(plan => countOf(plan, 'PARKING_SPACE') > 0)
+  );
   private readonly floorPlanId = computed(
     () => this.floorPlanSummary()?.id ?? ''
   );
@@ -236,12 +294,14 @@ export class DeskBookingStore {
     const date = this.date();
     // restrictions apply to the person booked for
     const personId = this.bookingFor()?.personId;
+    const type = this.type();
     return {
       queryKey: DESK_BOOKINGS_KEYS.availability(
         organizationId,
         floorPlanId,
         date,
-        personId
+        personId,
+        type
       ),
       queryFn: () =>
         lastValueFrom(
@@ -249,7 +309,8 @@ export class DeskBookingStore {
             organizationId,
             floorPlanId,
             date,
-            personId
+            personId,
+            type
           )
         ),
       enabled: !!organizationId && !!floorPlanId,
@@ -291,13 +352,47 @@ export class DeskBookingStore {
           this.colleaguesService.suggestions(organizationId, date, slot)
         ),
       enabled:
-        !!organizationId && !this.bookingFor() && this.favourites().size > 0,
+        !!organizationId &&
+        !this.bookingFor() &&
+        this.favourites().size > 0 &&
+        this.type() === 'DESK',
     };
   });
+  /** Suggestions are desks; parking spaces are not near colleagues. */
   readonly suggestions = computed(() =>
-    !this.bookingFor() && this.favourites().size
+    !this.bookingFor() && this.favourites().size && this.type() === 'DESK'
       ? (this.suggestionsQuery.data() ?? [])
       : []
+  );
+
+  /**
+   * After the own booking of a desk: the date and slot to offer a parking
+   * space for, until it is booked or dismissed.
+   */
+  readonly parkingOffer = signal<{
+    date: string;
+    slot: DeskBookingSlot;
+  } | null>(null);
+  readonly parkingOfferQuery = injectQuery(() => {
+    const organizationId = this.organizationId();
+    const offer = this.parkingOffer();
+    const request = {
+      date: offer?.date ?? '',
+      slot: offer?.slot,
+      type: 'PARKING_SPACE' as const,
+    };
+    return {
+      queryKey: DESK_BOOKINGS_KEYS.freeDesks(organizationId, request),
+      queryFn: () =>
+        lastValueFrom(
+          this.deskBookingsService.freeDesks(organizationId, request)
+        ),
+      enabled: !!organizationId && !!offer,
+    };
+  });
+  /** The first free parking space for the offer, if any. */
+  readonly offeredParkingSpace = computed(() =>
+    this.parkingOffer() ? (this.parkingOfferQuery.data()?.[0] ?? null) : null
   );
 
   /** Bookings for others are not limited by the own upcoming bookings. */
@@ -348,8 +443,22 @@ export class DeskBookingStore {
           createPayload(booking)
         )
       ),
-    onSuccess: () => {
-      this.toastService.success({ message: `${I18N}.notifications.booked` });
+    onSuccess: (booking: DeskBookingDto) => {
+      const parking = booking.deskType === 'PARKING_SPACE';
+      this.toastService.success({
+        message: parking
+          ? `${I18N}.types.PARKING_SPACE.notifications.booked`
+          : `${I18N}.notifications.booked`,
+      });
+      // a booked desk comes with the offer of a parking space, once
+      this.parkingOffer.set(
+        !parking &&
+          booking.deskType !== 'MEETING_ROOM' &&
+          !this.bookingFor() &&
+          this.hasParking()
+          ? { date: booking.date, slot: booking.slot }
+          : null
+      );
       this.invalidateBookings();
     },
     onError: (error: ApiError) =>
@@ -390,6 +499,47 @@ export class DeskBookingStore {
       [DESK_BOOKING_PARAMS.floorPlan]: null,
       [DESK_BOOKING_PARAMS.person]: null,
       [DESK_BOOKING_PARAMS.desk]: null,
+    });
+  }
+
+  /** Books another desk type; keeps the floor plan if it has desks of the type. */
+  selectType(type: DeskType) {
+    const floorPlan = this.floorPlanSummary();
+    this.parkingOffer.set(null);
+    this.navigate({
+      [DESK_BOOKING_PARAMS.type]: type === 'DESK' ? null : type,
+      [DESK_BOOKING_PARAMS.floorPlan]:
+        floorPlan && countOf(floorPlan, type) > 0 ? floorPlan.id : null,
+      [DESK_BOOKING_PARAMS.desk]: null,
+    });
+  }
+
+  /** Books the offered parking space for the date and slot of the desk. */
+  bookOfferedParkingSpace() {
+    const offer = this.parkingOffer();
+    const space = this.offeredParkingSpace();
+    if (!offer || !space) return;
+    this.bookMutation.mutate({
+      deskId: space.deskId,
+      date: offer.date,
+      slot: offer.slot,
+    });
+  }
+
+  /** Shows the parking spaces on the date and slot of the offer. */
+  chooseParkingSpace() {
+    const offer = this.parkingOffer();
+    this.parkingOffer.set(null);
+    this.navigate({
+      [DESK_BOOKING_PARAMS.type]: 'PARKING_SPACE',
+      [DESK_BOOKING_PARAMS.floorPlan]: null,
+      [DESK_BOOKING_PARAMS.desk]: null,
+      ...(offer
+        ? {
+            [DESK_BOOKING_PARAMS.date]: offer.date,
+            [DESK_BOOKING_PARAMS.slot]: offer.slot,
+          }
+        : {}),
     });
   }
 

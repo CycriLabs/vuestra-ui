@@ -7,7 +7,10 @@ import {
   DAYS_OF_WEEK,
   DeskBookingDto,
   DeskBookingErrorCode,
+  DeskType,
   FloorPlanAvailabilityDto,
+  FreeDeskDto,
+  FreeDesksRequestDto,
   MyDeskBookingsRequestParamDto,
   OrganizationDeskBookingsRequestParamDto,
 } from '@vuestra/persons/api';
@@ -66,6 +69,8 @@ function rejected(code: DeskBookingErrorCode, message: string) {
  * full day.
  */
 export class FakeDeskBookings {
+  /** The type the availability was last read for. */
+  availabilityType: DeskType = 'DESK';
   private bookings: FakeBooking[] = [
     seed('A-2', 0, 'MORNING', BOB),
     { ...seed('A-3', 0, 'FULL_DAY', CARLA), createdBy: ME },
@@ -89,13 +94,20 @@ export class FakeDeskBookings {
     _organizationId: string,
     floorPlanId: string,
     date: string,
-    personId?: string | null
+    personId?: string | null,
+    type: DeskType = 'DESK'
   ): Observable<FloorPlanAvailabilityDto> {
     this.availabilityFor = personId;
+    this.availabilityType = type;
     const floorPlan = this.floorPlan(floorPlanId);
-    const activeDesks = (floorPlan?.desks ?? []).filter(desk => desk.active);
+    const desks = (floorPlan?.desks ?? []).filter(desk => desk.type === type);
+    const activeDesks = desks.filter(desk => desk.active);
+    const numbers = new Set(desks.map(desk => desk.number));
     const onDay = this.bookings.filter(
-      booking => booking.floorPlanId === floorPlanId && booking.date === date
+      booking =>
+        booking.floorPlanId === floorPlanId &&
+        booking.date === date &&
+        numbers.has(booking.deskNumber)
     );
     const taken = (slot: DeskBookingDto['slot']) =>
       onDay.filter(booking => slotsOverlap(booking.slot, slot)).length;
@@ -115,10 +127,14 @@ export class FakeDeskBookings {
         booking => booking.person === ME && booking.date >= day(0)
       ).length,
       cancellationCutoffDays: 0,
-      desks: (floorPlan?.desks ?? []).map(desk => ({
+      opensAt: floorPlan?.opensAt ?? '08:00:00',
+      closesAt: floorPlan?.closesAt ?? '18:00:00',
+      roomMaxDurationMinutes: 480,
+      desks: desks.map(desk => ({
         deskId: desk.id,
         markerId: desk.markerId,
         number: desk.number,
+        type: desk.type,
         active: desk.active,
         bookings: this.bookings
           .filter(
@@ -139,11 +155,47 @@ export class FakeDeskBookings {
     });
   }
 
+  /** Active desks of the type without an overlapping booking on the date. */
+  freeDesks(
+    _organizationId: string,
+    request: FreeDesksRequestDto
+  ): Observable<FreeDeskDto[]> {
+    const type = request.type ?? 'DESK';
+    const slot = request.slot ?? 'FULL_DAY';
+    return of(
+      testFloorPlans(this.organizationId).flatMap(floorPlan =>
+        (floorPlan.desks ?? [])
+          .filter(
+            desk =>
+              desk.active &&
+              desk.type === type &&
+              !this.bookings.some(
+                booking =>
+                  booking.floorPlanId === floorPlan.id &&
+                  booking.deskNumber === desk.number &&
+                  booking.date === request.date &&
+                  slotsOverlap(booking.slot, slot)
+              )
+          )
+          .map(desk => ({
+            floorPlanId: floorPlan.id,
+            floorPlanName: floorPlan.name,
+            building: floorPlan.building,
+            floorId: desk.floorId,
+            deskId: desk.id,
+            markerId: desk.markerId,
+            number: desk.number,
+            type: desk.type,
+          }))
+      )
+    );
+  }
+
   book(
     _organizationId: string,
     payload: ProcessRequestDto<CreateDeskBookingDto>
   ): Observable<DeskBookingDto> {
-    const booking = payload.data;
+    const booking = { ...payload.data, slot: payload.data.slot ?? 'FULL_DAY' };
     const person =
       [ME, BOB, CARLA].find(candidate => candidate.id === booking.personId) ??
       ME;
@@ -170,7 +222,15 @@ export class FakeDeskBookings {
     ) {
       return rejected('DESK_ALREADY_BOOKED', 'The desk is already booked.');
     }
-    if (this.bookings.some(b => b.person === person && overlaps(b))) {
+    // a person books one desk of each type at a time
+    const typeOf = (b: FakeBooking) =>
+      this.floorPlan(b.floorPlanId)?.desks?.find(d => d.number === b.deskNumber)
+        ?.type;
+    if (
+      this.bookings.some(
+        b => b.person === person && overlaps(b) && typeOf(b) === desk.type
+      )
+    ) {
       return rejected(
         'PERSON_ALREADY_BOOKED',
         'You have already booked a desk.'
@@ -265,6 +325,8 @@ export class FakeDeskBookings {
           booking.date >= from &&
           (!to || booking.date <= to) &&
           (!filter.slot?.length || filter.slot.includes(booking.slot)) &&
+          (!filter.type?.length ||
+            filter.type.includes(this.toDto(booking).deskType)) &&
           matches(booking)
       )
       .sort(
@@ -298,6 +360,7 @@ export class FakeDeskBookings {
       floorId: desk?.floorId ?? '',
       deskId: desk?.id ?? '',
       deskNumber: booking.deskNumber,
+      deskType: desk?.type ?? 'DESK',
       date: booking.date,
       slot: booking.slot,
       person: booking.person,

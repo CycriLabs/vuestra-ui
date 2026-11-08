@@ -7,6 +7,8 @@ import {
   DeskAvailabilityDto,
   DeskBookingErrorCode,
   DeskBookingSlot,
+  DeskType,
+  deskTypeOf,
   FloorPlanAvailabilityDto,
   FloorPlanClosureDto,
   readDeskMarker,
@@ -140,15 +142,17 @@ export function sortedBookings(
 /**
  * The layout for `vp-floor-viewer`: desks are colored by their state for the
  * slot, inactive desks disabled, partly booked desks get a badge; markers that
- * are no desks are left out of the selection. `titleOf` names a desk in its
- * state for tooltips and screen readers.
+ * are no desks, or desks of another type than the one booked, are left out of
+ * the selection. `titleOf` names a desk in its state for tooltips and screen
+ * readers.
  */
 export function bookingPlan(
   layout: FloorPlan,
   availability: FloorPlanAvailabilityDto | undefined,
   slot: DeskBookingSlot,
   titleOf: (number: string, state: DeskState) => string,
-  favourites: ReadonlySet<string> = NO_FAVOURITES
+  favourites: ReadonlySet<string> = NO_FAVOURITES,
+  type: DeskType = 'DESK'
 ): FloorPlan {
   const desks = new Map(
     (availability?.desks ?? []).map(desk => [desk.markerId, desk])
@@ -158,7 +162,14 @@ export function bookingPlan(
     floors: layout.floors.map(floor => ({
       ...floor,
       markers: floor.markers.map(marker =>
-        bookingMarker(marker, desks.get(marker.id), slot, titleOf, favourites)
+        bookingMarker(
+          marker,
+          desks.get(marker.id),
+          slot,
+          titleOf,
+          favourites,
+          type
+        )
       ),
     })),
   };
@@ -169,11 +180,13 @@ function bookingMarker(
   desk: DeskAvailabilityDto | undefined,
   slot: DeskBookingSlot,
   titleOf: (number: string, state: DeskState) => string,
-  favourites: ReadonlySet<string>
+  favourites: ReadonlySet<string>,
+  type: DeskType
 ): FloorMarker {
   if (!desk) {
-    // a marker that is no (saved) desk only decorates the plan
-    return readDeskMarker(marker)
+    // a marker that is no (saved) desk of the type only decorates the plan
+    const data = readDeskMarker(marker);
+    return data && deskTypeOf(data) === type
       ? { ...marker, disabled: true, color: DESK_STATE_COLORS.inactive }
       : { ...marker, disabled: true };
   }
@@ -189,6 +202,30 @@ function bookingMarker(
     disabled: state === 'inactive' || undefined,
     badge: partly ? { color: PARTLY_BOOKED_BADGE_COLOR, text: '½' } : undefined,
   };
+}
+
+/** Keys of the booking page with own wording for parking spaces. */
+const TYPE_KEYS = new Set([
+  'selectDesk',
+  'deskTitle',
+  'noBookings',
+  'fullyBooked',
+  'inactiveText',
+  'restrictedText',
+  'restrictedForText',
+  'deskList.title',
+  'deskList.onlyAvailable',
+  'deskList.empty',
+  'deskList.noneAvailable',
+  'notifications.booked',
+]);
+
+/**
+ * The key of the booking page for the desk type, `types.<TYPE>.<key>` where a
+ * type words it differently than desks.
+ */
+export function typeKey(type: DeskType, key: string): string {
+  return type !== 'DESK' && TYPE_KEYS.has(key) ? `types.${type}.${key}` : key;
 }
 
 /** A desk in the list of the booking page. */

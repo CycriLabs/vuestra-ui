@@ -27,6 +27,8 @@ import {
   DeskBookingDto,
   DeskBookingSlot,
   DeskBookingSlotMapping,
+  DeskTypeIcons,
+  DeskTypeMapping,
 } from '@vuestra/persons/api';
 import { parseISO } from 'date-fns';
 import { DeskBookingActions } from '../desk-booking-changes/desk-booking-actions';
@@ -169,6 +171,18 @@ const I18N = 'persons.organizationDeskBookings';
                 </span>
               </ng-template>
 
+              <ng-template let-booking vxCellDef="desk">
+                <span class="inline-flex items-center gap-1.5">
+                  <vx-icon
+                    class="text-muted-foreground"
+                    size="s"
+                    [label]="typeLabel(booking) | transloco"
+                    >{{ typeIcon(booking) }}</vx-icon
+                  >
+                  {{ booking.deskNumber }}
+                </span>
+              </ng-template>
+
               <ng-template let-booking vxCellDef="slot">
                 <vx-tag>{{ slotLabel(booking.slot) | transloco }}</vx-tag>
               </ng-template>
@@ -298,9 +312,7 @@ export class OrganizationDeskBookings {
       `${I18N}.floorPlan`,
       { sortable: false }
     ),
-    textColumn<DeskBookingDto, 'deskNumber'>('deskNumber', `${I18N}.desk`, {
-      sortable: false,
-    }),
+    templateColumn<DeskBookingDto>('desk', `${I18N}.desk`),
     templateColumn<DeskBookingDto>('person', `${I18N}.person`),
     templateColumn<DeskBookingDto>('createdBy', `${I18N}.createdBy`),
   ];
@@ -321,6 +333,14 @@ export class OrganizationDeskBookings {
   });
 
   protected readonly rowId = (booking: DeskBookingDto) => booking.id;
+
+  protected typeIcon(booking: DeskBookingDto): string {
+    return DeskTypeIcons[booking.deskType ?? 'DESK'];
+  }
+
+  protected typeLabel(booking: DeskBookingDto): string {
+    return DeskTypeMapping[booking.deskType ?? 'DESK'];
+  }
 
   /** The booking page for the organization and the filtered person. */
   protected readonly newBookingParams = computed(() => ({
