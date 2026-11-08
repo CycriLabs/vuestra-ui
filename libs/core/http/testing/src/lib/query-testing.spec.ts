@@ -101,6 +101,19 @@ describe('query testing', () => {
     expect(fixture.nativeElement.textContent).toBe('details of item-1');
   });
 
+  it('should settle while timers are faked', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'setInterval', 'Date'] });
+    try {
+      const fixture = TestBed.createComponent(ItemDetails);
+
+      await settleFixture(fixture);
+
+      expect(fixture.nativeElement.textContent).toBe('details of item-1');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('should fail while the component keeps changing', async () => {
     const fixture = TestBed.createComponent(ItemDetails);
     const interval = setInterval(

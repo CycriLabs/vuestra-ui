@@ -23,6 +23,26 @@ export const QUERY_TIMEOUT = 5000;
 const IDLE_ROUNDS = 2;
 
 /**
+ * The real timers, taken before a spec fakes them, like `vi.waitFor` does.
+ * Settling waits for macrotasks, which never run with faked timers.
+ */
+const realSetTimeout = globalThis.setTimeout;
+const realNow = Date.now.bind(Date);
+
+/**
+ * Runs the macrotasks that are due, e.g. TanStack Query notifying its
+ * observers. With faked timers, it advances them by a millisecond: a timer of
+ * 0ms that is set while timers run is due 1ms later. Later timers, e.g. of
+ * polling, are left to the spec.
+ */
+async function nextMacrotask(): Promise<void> {
+  if (vi.isFakeTimers()) {
+    await vi.advanceTimersByTimeAsync(1);
+  }
+  await new Promise(resolve => realSetTimeout(resolve));
+}
+
+/**
  * Waits for exactly one request matching the given criteria.
  *
  * @param match URL, criteria or predicate of the request.
@@ -74,13 +94,13 @@ async function settle(
   timeout: number
 ): Promise<void> {
   const queryClient = TestBed.inject(QueryClient);
-  const deadline = Date.now() + timeout;
+  const deadline = realNow() + timeout;
   let previous: string | undefined;
   let idleRounds = 0;
   for (;;) {
     // TanStack Query notifies its observers, i.e. the components, on the next
     // macrotask, the change detection that follows runs on another one
-    await new Promise(resolve => setTimeout(resolve));
+    await nextMacrotask();
     const rendered = await render();
     const running = queryClient.isFetching() + queryClient.isMutating();
     const current = JSON.stringify([snapshot(queryClient), rendered]);
@@ -88,7 +108,7 @@ async function settle(
     if (idleRounds >= IDLE_ROUNDS) {
       return;
     }
-    if (Date.now() > deadline) {
+    if (realNow() > deadline) {
       throw new Error(
         running > 0
           ? `${running} queries or mutations are still running`
