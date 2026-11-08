@@ -46,7 +46,13 @@ const tagVariants = cva(
       },
     },
     compoundVariants: [
-      { variant: 'default', selected: false, class: 'bg-muted' },
+      // an outlined default tag is only a border, e.g. for a quiet status
+      {
+        variant: 'default',
+        selected: false,
+        outline: false,
+        class: 'bg-muted',
+      },
       {
         variant: 'default',
         selected: true,

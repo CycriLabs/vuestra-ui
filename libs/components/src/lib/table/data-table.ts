@@ -50,6 +50,9 @@ let nextId = 0;
  *
  * Rows become expandable when a `<ng-template vxRowDetailDef>` is given; it
  * renders the details below an expanded row.
+ *
+ * Content marked with `vxTableFooter` is shown at the start of the footer, in
+ * front of the paginator, e.g. a summary or a columns menu.
  */
 @Component({
   selector: 'vx-data-table',
@@ -225,17 +228,22 @@ let nextId = 0;
     </div>
 
     @if (showPaginator()) {
-      <vx-paginator
-        align="end"
-        class="border-t px-3 py-2"
-        showPageSizeSelector
-        [currentPage]="currentPage()"
-        [disabled]="loading()"
-        [pageSize]="currentPageSize()"
-        [pageSizeOptions]="pageSizeOptions()"
-        [totalItems]="total()"
-        (page)="onPage($event)"
-      />
+      <div
+        class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t px-3 py-2"
+      >
+        <ng-content select="[vxTableFooter]" />
+        <vx-paginator
+          align="end"
+          class="ms-auto"
+          showPageSizeSelector
+          [currentPage]="currentPage()"
+          [disabled]="loading()"
+          [pageSize]="currentPageSize()"
+          [pageSizeOptions]="pageSizeOptions()"
+          [totalItems]="total()"
+          (page)="onPage($event)"
+        />
+      </div>
     }
   `,
   host: { class: 'flex min-h-0 flex-col' },
