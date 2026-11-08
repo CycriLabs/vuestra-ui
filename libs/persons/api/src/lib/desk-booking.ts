@@ -94,7 +94,8 @@ export interface DeskAvailabilityBookingDto {
   slot: DeskBookingSlot;
   /** Whether the current person booked it. */
   mine: boolean;
-  person: BookingPersonDto;
+  /** Missing for bookings of others when the organization hides booker names. */
+  person?: BookingPersonDto | null;
 }
 
 export interface DeskAvailabilityDto {
@@ -160,7 +161,10 @@ export type DeskBookingErrorCode =
   | 'SERIES_END_BEFORE_START'
   | 'SERIES_OUTSIDE_HORIZON'
   | 'SERIES_WEEKDAYS_REQUIRED'
-  | 'SERIES_HAS_NO_VALID_OCCURRENCE';
+  | 'SERIES_HAS_NO_VALID_OCCURRENCE'
+  | 'COLLEAGUE_SELF'
+  | 'ANALYTICS_RANGE_INVALID'
+  | 'PRESENCE_REPORT_DISABLED';
 
 /** A desk that is free on a date and slot, with its floor plan and floor. */
 export interface FreeDeskDto {

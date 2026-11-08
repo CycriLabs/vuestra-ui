@@ -112,7 +112,9 @@ import { DeskStateIcon } from './desk-state-icon';
                             {{
                               booking.mine
                                 ? (bookingFor() ?? t('bookedByMe'))
-                                : name(booking.person)
+                                : booking.person
+                                  ? name(booking.person)
+                                  : t('bookedHidden')
                             }}
                           </span>
                         }

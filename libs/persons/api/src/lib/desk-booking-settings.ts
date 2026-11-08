@@ -11,19 +11,25 @@ export interface DeskBookingSettingsDto {
   recurringBookingsEnabled: boolean;
   /** How many days ahead of today a series may reach, 1 to 365. */
   seriesHorizonDays: number;
+  /** Whether employees see who booked a desk; admins and owners always do. */
+  bookerNamesVisible: boolean;
+  /** Whether admins and owners can open the presence report. */
+  presenceReportEnabled: boolean;
 }
 
+/** Settings that keep their stored value when left out of an update. */
+type OptionalSettings =
+  | 'recurringBookingsEnabled'
+  | 'seriesHorizonDays'
+  | 'bookerNamesVisible'
+  | 'presenceReportEnabled';
+
 /**
- * Day fields 0 to 365, the upcoming-booking limit 0 to 999. Without the recurring-booking fields,
- * their stored values are kept.
+ * Day fields 0 to 365, the upcoming-booking limit 0 to 999. Without the recurring-booking and
+ * privacy fields, their stored values are kept.
  */
 export type UpdateDeskBookingSettingsDto = Omit<
   DeskBookingSettingsDto,
-  'organizationId' | 'recurringBookingsEnabled' | 'seriesHorizonDays'
+  'organizationId' | OptionalSettings
 > &
-  Partial<
-    Pick<
-      DeskBookingSettingsDto,
-      'recurringBookingsEnabled' | 'seriesHorizonDays'
-    >
-  >;
+  Partial<Pick<DeskBookingSettingsDto, OptionalSettings>>;

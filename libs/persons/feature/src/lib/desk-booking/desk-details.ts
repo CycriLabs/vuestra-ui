@@ -90,7 +90,9 @@ import {
                   {{
                     booking.mine
                       ? (bookingFor() ?? t('bookedByMe'))
-                      : name(booking.person)
+                      : booking.person
+                        ? name(booking.person)
+                        : t('bookedHidden')
                   }}
                 </span>
                 @if (booking.mine || canCancelAll()) {

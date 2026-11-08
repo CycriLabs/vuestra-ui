@@ -228,6 +228,9 @@ const BOOKING_ERRORS: DeskBookingErrorCode[] = [
   'SERIES_OUTSIDE_HORIZON',
   'SERIES_WEEKDAYS_REQUIRED',
   'SERIES_HAS_NO_VALID_OCCURRENCE',
+  'COLLEAGUE_SELF',
+  'ANALYTICS_RANGE_INVALID',
+  'PRESENCE_REPORT_DISABLED',
 ];
 
 /**
@@ -403,7 +406,8 @@ export function viewedBy(
       ...desk,
       bookings: desk.bookings.map(booking => ({
         ...booking,
-        mine: booking.person.id === personId,
+        // without a person, the booking is not the viewed person's
+        mine: booking.person ? booking.person.id === personId : booking.mine,
       })),
     })),
   };

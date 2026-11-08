@@ -1,4 +1,12 @@
 export { type CalendarFeedDto } from './lib/calendar-feed';
+export {
+  type ColleagueOrganizationDto,
+  type DeskSuggestionDto,
+  type FavouriteColleagueDto,
+  type OfficePresenceBookingDto,
+  type OfficePresenceDto,
+  type OfficePresenceFloorPlanDto,
+} from './lib/colleagues';
 export { type CreatePersonDto } from './lib/create-person';
 export {
   DeskBookingFrequencyMapping,
@@ -26,6 +34,15 @@ export {
   type UpdateDeskBookingDto,
   type DeskBookingViolationDto,
 } from './lib/desk-booking';
+export {
+  type DeskAnalyticsRequestDto,
+  type OccupancyDayDto,
+  type OccupancyDto,
+  type PresenceReportDto,
+  type PresenceReportEntryDto,
+  type PresenceReportPersonDto,
+  type WeekdayBookingsDto,
+} from './lib/desk-analytics';
 export {
   type DeskBookingSettingsDto,
   type UpdateDeskBookingSettingsDto,
