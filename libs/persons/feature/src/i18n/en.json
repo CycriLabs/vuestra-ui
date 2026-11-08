@@ -864,7 +864,8 @@
       "floorPlan": "Floor plan",
       "allFloorPlans": "All floor plans",
       "from": "From",
-      "to": "To"
+      "to": "To",
+      "type": "Type"
     },
     "occupancy": {
       "today": "Bookings today",
@@ -877,7 +878,13 @@
       "perWeekdayHint": "Booked half days per day of the week in the range.",
       "bookedSlots": "Booked half days",
       "noBookableSlots": "Not bookable",
-      "noData": "No bookable days in the range."
+      "noData": "No bookable days in the range.",
+      "rooms": {
+        "rangeBookedSlots": "Booked hours in the range",
+        "perDayHint": "Booked hours against the opening hours of the rooms per floor plan, in percent.",
+        "perWeekdayHint": "Booked hours per day of the week in the range.",
+        "bookedSlots": "Booked hours"
+      }
     },
     "presence": {
       "title": "Presence report",
@@ -890,7 +897,8 @@
       },
       "empty": "Nobody booked a desk in the range.",
       "disabled": "The presence report is turned off for this organization.",
-      "toSettings": "Change it in the desk booking settings."
+      "toSettings": "Change it in the desk booking settings.",
+      "hours": "Hours"
     },
     "errors": {
       "export": "Export failed"

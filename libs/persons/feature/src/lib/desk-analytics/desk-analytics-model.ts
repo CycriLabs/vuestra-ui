@@ -2,6 +2,7 @@ import { ChartData } from '@vuestra/charts';
 import {
   DayOfWeek,
   DeskBookingSlot,
+  minutesOf,
   OccupancyDayDto,
   PresenceReportDto,
   PresenceReportEntryDto,
@@ -121,10 +122,22 @@ export function occupancySeries(
   }));
 }
 
-/** Booked slots per day of the week as one series of bars, Monday first. */
+/** Meeting rooms count quarter hours as slots. */
+export const ROOM_SLOTS_PER_HOUR = 4;
+
+/** Booked hours of rooms from their booked quarter hours. */
+export function hoursOf(quarterHours: number): number {
+  return quarterHours / ROOM_SLOTS_PER_HOUR;
+}
+
+/**
+ * Booked slots per day of the week as one series of bars, Monday first; in
+ * hours with `rooms`.
+ */
 export function weekdaySeries(
   weekdays: WeekdayBookingsDto[],
-  label: string
+  label: string,
+  rooms = false
 ): ChartData[] {
   return [
     {
@@ -132,7 +145,7 @@ export function weekdaySeries(
       color: FLOOR_PLAN_COLORS[0],
       data: weekdays.map((weekday, index) => ({
         x: index,
-        y: weekday.bookedSlots,
+        y: rooms ? hoursOf(weekday.bookedSlots) : weekday.bookedSlots,
       })),
     },
   ];
@@ -151,6 +164,8 @@ export interface PresenceRow {
   name: string;
   /** Booked half days in the range; a full day counts twice. */
   slots: number;
+  /** Booked hours of meeting rooms in the range. */
+  hours: number;
   byDate: Map<string, PresenceReportEntryDto[]>;
 }
 
@@ -174,7 +189,15 @@ export function presenceRows(
       personId: person.id,
       name: nameOf(person),
       slots: entries.reduce((sum, entry) => sum + SLOT_WEIGHT[entry.slot], 0),
+      hours: entries.reduce((sum, entry) => sum + entryMinutes(entry), 0) / 60,
       byDate,
     };
   });
+}
+
+/** Minutes of a meeting room booking; 0 for desks and parking spaces. */
+function entryMinutes(entry: PresenceReportEntryDto): number {
+  return entry.startTime && entry.endTime
+    ? minutesOf(entry.endTime) - minutesOf(entry.startTime)
+    : 0;
 }

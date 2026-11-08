@@ -8,9 +8,11 @@ import { Icon } from '@vuestra/components/icon';
 import { LoadingButtonDirective } from '@vuestra/components/loading-button';
 import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
 import { Select } from '@vuestra/components/select';
+import { SelectButtonImports } from '@vuestra/components/select-button';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
 import { TabNavImports } from '@vuestra/components/tabs';
-import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
+import { DeskTypeIcons, DeskTypeMapping } from '@vuestra/persons/api';
 import { parseISO } from 'date-fns';
 import { isoDate } from '../desk-booking/desk-booking-model';
 import { DeskOccupancy } from './desk-occupancy';
@@ -41,9 +43,11 @@ import {
     NotificationBox,
     RouterLink,
     Select,
+    SelectButtonImports,
     SkeletonComponent,
     TabNavImports,
     TranslocoDirective,
+    TranslocoPipe,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'persons.deskAnalytics'">
@@ -94,6 +98,29 @@ import {
           role="search"
           [attr.aria-label]="t('filter.label')"
         >
+          @if (store.types().length > 1) {
+            <vx-form-field>
+              <span id="desk-analytics-type-label" vxLabel>
+                {{ t('filter.type') }}
+              </span>
+              <vx-select-button
+                aria-labelledby="desk-analytics-type-label"
+                class="flex-wrap"
+                id="desk-analytics-type"
+                [value]="store.type()"
+                (valueChange)="store.setType($any($event))"
+              >
+                @for (type of store.types(); track type) {
+                  <vx-select-button-option
+                    [icon]="typeIcons[type]"
+                    [value]="type"
+                  >
+                    {{ typeLabels[type] | transloco }}
+                  </vx-select-button-option>
+                }
+              </vx-select-button>
+            </vx-form-field>
+          }
           <vx-form-field class="w-56">
             <label for="desk-analytics-floor-plan" vxLabel>
               {{ t('filter.floorPlan') }}
@@ -140,7 +167,7 @@ import {
           @if (store.occupancyQuery.isError()) {
             <vx-api-error-box [query]="store.occupancyQuery" />
           } @else if (store.occupancyQuery.data(); as occupancy) {
-            <desk-occupancy [occupancy]="occupancy" />
+            <desk-occupancy [occupancy]="occupancy" [rooms]="store.isRoom()" />
           } @else {
             <vx-skeleton height="480px" width="100%" />
           }
@@ -156,7 +183,7 @@ import {
         } @else if (store.presenceQuery.isError()) {
           <vx-api-error-box [query]="store.presenceQuery" />
         } @else if (store.presenceQuery.data(); as report) {
-          <desk-presence-report [report]="report" />
+          <desk-presence-report [report]="report" [rooms]="store.isRoom()" />
         } @else {
           <vx-skeleton height="320px" width="100%" />
         }
@@ -167,6 +194,8 @@ import {
 })
 export class DeskAnalytics {
   protected readonly store = inject(DeskAnalyticsStore);
+  protected readonly typeIcons = DeskTypeIcons;
+  protected readonly typeLabels = DeskTypeMapping;
   protected readonly paths = ANALYTICS_TAB_PATHS;
 
   protected readonly from = computed(() => parseISO(this.store.from()));

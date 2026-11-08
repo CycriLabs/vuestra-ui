@@ -14,11 +14,19 @@ import { injectLocale, TranslocoLocaleService } from '@vuestra/core/l10n';
 import { DAYS_OF_WEEK, OccupancyDto } from '@vuestra/persons/api';
 import {
   floorPlanOccupancy,
+  hoursOf,
   occupancySeries,
   totalOccupancy,
   unavailableWeekday,
   weekdaySeries,
 } from './desk-analytics-model';
+
+const ROOM_KEYS = new Set([
+  'rangeBookedSlots',
+  'perDayHint',
+  'perWeekdayHint',
+  'bookedSlots',
+]);
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -43,7 +51,7 @@ const DAY = 24 * 60 * 60 * 1000;
       <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
         @for (kpi of kpis(); track kpi.key) {
           <vx-card class="gap-1 px-4 py-3" [attr.data-test]="'kpi-' + kpi.key">
-            <dt class="text-muted-foreground text-xs">{{ t(kpi.key) }}</dt>
+            <dt class="text-muted-foreground text-xs">{{ t(key(kpi.key)) }}</dt>
             <dd class="text-2xl font-semibold tabular-nums">
               {{ kpi.value }}
             </dd>
@@ -54,7 +62,7 @@ const DAY = 24 * 60 * 60 * 1000;
       <vx-card class="gap-3 py-4">
         <vx-card-header class="px-4">
           <vx-card-title>{{ t('perDay') }}</vx-card-title>
-          <vx-card-subtitle>{{ t('perDayHint') }}</vx-card-subtitle>
+          <vx-card-subtitle>{{ t(key('perDayHint')) }}</vx-card-subtitle>
         </vx-card-header>
         <vx-card-content class="flex flex-col gap-3 px-4">
           @if (plans().length) {
@@ -96,7 +104,7 @@ const DAY = 24 * 60 * 60 * 1000;
       <vx-card class="gap-3 py-4">
         <vx-card-header class="px-4">
           <vx-card-title>{{ t('perWeekday') }}</vx-card-title>
-          <vx-card-subtitle>{{ t('perWeekdayHint') }}</vx-card-subtitle>
+          <vx-card-subtitle>{{ t(key('perWeekdayHint')) }}</vx-card-subtitle>
         </vx-card-header>
         <vx-card-content class="px-4">
           <vc-chart
@@ -119,6 +127,8 @@ export class DeskOccupancy {
   private readonly locale = injectLocale();
 
   readonly occupancy = input.required<OccupancyDto>();
+  /** Meeting rooms are booked in quarter hours, shown as hours. */
+  readonly rooms = input(false);
 
   protected readonly lineWidth = signal(800);
   protected readonly barWidth = signal(800);
@@ -129,7 +139,7 @@ export class DeskOccupancy {
   private readonly labels = computed(() => {
     this.lang();
     return [
-      'persons.deskAnalytics.occupancy.bookedSlots',
+      `persons.deskAnalytics.occupancy.${this.key('bookedSlots')}`,
       'persons.deskAnalytics.occupancy.noBookableSlots',
       ...DAYS_OF_WEEK.map(
         day => `persons.floorPlanDialog.weekdaysShort.${day}`
@@ -144,7 +154,7 @@ export class DeskOccupancy {
     occupancySeries(this.occupancy().days, this.plans())
   );
   protected readonly bars = computed<ChartData[]>(() =>
-    weekdaySeries(this.occupancy().weekdays, this.labels()[0])
+    weekdaySeries(this.occupancy().weekdays, this.labels()[0], this.rooms())
   );
   protected readonly weekdayCategories = computed<ChartCategory[]>(() =>
     this.occupancy().weekdays.map(weekday => ({
@@ -160,7 +170,10 @@ export class DeskOccupancy {
       { key: 'today', value: this.decimal(bookingsToday) },
       { key: 'thisWeek', value: this.decimal(bookingsThisWeek) },
       { key: 'rangeOccupancy', value: this.percent(totalOccupancy(days)) },
-      { key: 'rangeBookedSlots', value: this.decimal(booked) },
+      {
+        key: 'rangeBookedSlots',
+        value: this.decimal(this.rooms() ? hoursOf(booked) : booked),
+      },
     ];
   });
 
@@ -195,6 +208,11 @@ export class DeskOccupancy {
             maximumFractionDigits: 1,
           }
         );
+  }
+
+  /** Rooms word slots as hours: `rooms.<key>` for the keys about slots. */
+  protected key(key: string): string {
+    return this.rooms() && ROOM_KEYS.has(key) ? `rooms.${key}` : key;
   }
 
   private decimal(value: number): string {

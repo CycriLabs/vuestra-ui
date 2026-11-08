@@ -864,7 +864,8 @@
       "floorPlan": "Grundriss",
       "allFloorPlans": "Alle Grundrisse",
       "from": "Von",
-      "to": "Bis"
+      "to": "Bis",
+      "type": "Art"
     },
     "occupancy": {
       "today": "Buchungen heute",
@@ -877,7 +878,13 @@
       "perWeekdayHint": "Gebuchte Halbtage je Wochentag im Zeitraum.",
       "bookedSlots": "Gebuchte Halbtage",
       "noBookableSlots": "Nicht buchbar",
-      "noData": "Keine buchbaren Tage im Zeitraum."
+      "noData": "Keine buchbaren Tage im Zeitraum.",
+      "rooms": {
+        "rangeBookedSlots": "Gebuchte Stunden im Zeitraum",
+        "perDayHint": "Gebuchte Stunden gegenüber den Öffnungszeiten der Räume je Grundriss, in Prozent.",
+        "perWeekdayHint": "Gebuchte Stunden je Wochentag im Zeitraum.",
+        "bookedSlots": "Gebuchte Stunden"
+      }
     },
     "presence": {
       "title": "Anwesenheitsbericht",
@@ -890,7 +897,8 @@
       },
       "empty": "Im Zeitraum hat niemand einen Arbeitsplatz gebucht.",
       "disabled": "Der Anwesenheitsbericht ist für diese Organisation ausgeschaltet.",
-      "toSettings": "Ändern Sie das in den Einstellungen der Arbeitsplatzbuchung."
+      "toSettings": "Ändern Sie das in den Einstellungen der Arbeitsplatzbuchung.",
+      "hours": "Stunden"
     },
     "errors": {
       "export": "Export fehlgeschlagen"

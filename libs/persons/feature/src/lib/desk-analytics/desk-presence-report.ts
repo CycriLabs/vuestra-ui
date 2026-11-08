@@ -8,6 +8,7 @@ import {
 } from '@vuestra/persons/api';
 import { isWeekend, parseISO } from 'date-fns';
 import { personName } from '../desk-booking/desk-booking-model';
+import { rangeLabel } from '../desk-booking/room-timeline-model';
 import { datesOf, presenceRows } from './desk-analytics-model';
 
 /**
@@ -37,7 +38,7 @@ import { datesOf, presenceRows } from './desk-analytics-model';
                   {{ t('person') }}
                 </th>
                 <th class="px-2 py-2 text-end font-medium" scope="col">
-                  {{ t('halfDays') }}
+                  {{ rooms() ? t('hours') : t('halfDays') }}
                 </th>
                 @for (day of days(); track day.date) {
                   <th
@@ -61,23 +62,24 @@ import { datesOf, presenceRows } from './desk-analytics-model';
                     {{ row.name }}
                   </th>
                   <td class="px-2 py-1.5 text-end tabular-nums">
-                    {{ row.slots }}
+                    {{ rooms() ? hours(row.hours) : row.slots }}
                   </td>
                   @for (day of days(); track day.date) {
                     <td
                       class="px-1 py-1.5 text-center text-xs"
                       [class.bg-muted]="day.weekend"
                     >
-                      @for (
-                        entry of row.byDate.get(day.date);
-                        track entry.slot
-                      ) {
+                      @for (entry of row.byDate.get(day.date); track $index) {
                         <span
                           class="bg-primary/15 text-primary block rounded px-1"
                           data-test="presence-entry"
                           [attr.title]="describe(entry)"
                         >
-                          {{ t('slotShort.' + entry.slot) }}
+                          {{
+                            entry.startTime
+                              ? range(entry)
+                              : t('slotShort.' + entry.slot)
+                          }}
                         </span>
                       }
                     </td>
@@ -100,6 +102,8 @@ export class DeskPresenceReport {
   private readonly locale = injectLocale();
 
   readonly report = input.required<PresenceReportDto>();
+  /** Meeting room bookings show their time range and count hours. */
+  readonly rooms = input(false);
 
   protected readonly rows = computed(() =>
     presenceRows(this.report(), personName)
@@ -120,6 +124,18 @@ export class DeskPresenceReport {
       };
     })
   );
+
+  /** E.g. "09:00–10:30". */
+  protected range(entry: PresenceReportEntryDto): string {
+    return rangeLabel(entry.startTime, entry.endTime);
+  }
+
+  /** E.g. "2.5". */
+  protected hours(hours: number): string {
+    return this.localeService.localizeNumber(hours, 'decimal', this.locale(), {
+      maximumFractionDigits: 2,
+    });
+  }
 
   /** E.g. "HQ office · A-1". */
   protected describe(entry: PresenceReportEntryDto): string {
