@@ -298,7 +298,8 @@
     "capacity": "Max. {{percent}} %",
     "allBookings": "All bookings",
     "only": "Only {{teams}}",
-    "onlyHidden": "Only {{teams}}, hidden from others"
+    "onlyHidden": "Only {{teams}}, hidden from others",
+    "analytics": "Analytics"
   },
   "deskBookingSettings": {
     "title": "Desk booking",
@@ -715,6 +716,7 @@
   },
   "colleagues-page": "My colleagues",
   "office-page": "Who is in the office",
+  "desk-analytics": "Desk analytics",
   "colleagues": {
     "office": "Who is in the office",
     "bookDesk": "Book a desk",
@@ -746,5 +748,49 @@
     "summary": "Morning {{morning}} · afternoon {{afternoon}} of {{desks}} desks",
     "favourite": "Favourite colleague",
     "you": "You"
+  },
+  "deskAnalytics": {
+    "tabs": "Analytics views",
+    "occupancyTab": "Occupancy",
+    "presenceTab": "Presence report",
+    "export": "Export CSV",
+    "refresh": "Refresh",
+    "rangeInvalid": "Select a range of at most {{days}} days.",
+    "filter": {
+      "label": "Filter",
+      "floorPlan": "Floor plan",
+      "allFloorPlans": "All floor plans",
+      "from": "From",
+      "to": "To"
+    },
+    "occupancy": {
+      "today": "Bookings today",
+      "thisWeek": "Bookings this week",
+      "rangeOccupancy": "Occupancy in the range",
+      "rangeBookedSlots": "Booked half days in the range",
+      "perDay": "Occupancy per day",
+      "perDayHint": "Booked against bookable half days per floor plan, in percent.",
+      "perWeekday": "Bookings by weekday",
+      "perWeekdayHint": "Booked half days per day of the week in the range.",
+      "bookedSlots": "Booked half days",
+      "noBookableSlots": "Not bookable",
+      "noData": "No bookable days in the range."
+    },
+    "presence": {
+      "title": "Presence report",
+      "person": "Person",
+      "halfDays": "Half days",
+      "slotShort": {
+        "FULL_DAY": "Day",
+        "MORNING": "AM",
+        "AFTERNOON": "PM"
+      },
+      "empty": "Nobody booked a desk in the range.",
+      "disabled": "The presence report is turned off for this organization.",
+      "toSettings": "Change it in the desk booking settings."
+    },
+    "errors": {
+      "export": "Export failed"
+    }
   }
 }

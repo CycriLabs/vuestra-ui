@@ -1,6 +1,10 @@
 import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@vuestra/components/dialog';
 import { DataRoutes } from '@vuestra/core/common';
 import { provideI18nFeatureScope } from '@vuestra/core/i18n';
+import {
+  ANALYTICS_TAB_PATHS,
+  PATH_PARAM_ANALYTICS_TAB,
+} from './desk-analytics/desk-analytics-store';
 import type { FloorPlanEditor } from './floor-plan-editor/floor-plan-editor';
 import { PATH_PARAM_FLOOR_PLAN_ID } from './floor-plan-editor/floor-plan-editor-store';
 import {
@@ -84,6 +88,17 @@ export const routes = [
             m => m.OrganizationDeskBookings
           ),
         title: 'persons.organization-desk-bookings',
+      },
+      {
+        path: `:${PATH_PARAM_ORGANIZATION_ID}/desk-analytics`,
+        pathMatch: 'full',
+        redirectTo: `:${PATH_PARAM_ORGANIZATION_ID}/desk-analytics/${ANALYTICS_TAB_PATHS.OCCUPANCY}`,
+      },
+      {
+        path: `:${PATH_PARAM_ORGANIZATION_ID}/desk-analytics/:${PATH_PARAM_ANALYTICS_TAB}`,
+        loadComponent: () =>
+          import('./desk-analytics/desk-analytics').then(m => m.DeskAnalytics),
+        title: 'persons.desk-analytics',
       },
       {
         path: `:${PATH_PARAM_ORGANIZATION_ID}/find-desk`,

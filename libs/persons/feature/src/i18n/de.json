@@ -298,7 +298,8 @@
     "capacity": "Max. {{percent}} %",
     "allBookings": "Alle Buchungen",
     "only": "Nur {{teams}}",
-    "onlyHidden": "Nur {{teams}}, für andere ausgeblendet"
+    "onlyHidden": "Nur {{teams}}, für andere ausgeblendet",
+    "analytics": "Auswertung"
   },
   "deskBookingSettings": {
     "title": "Arbeitsplatzbuchung",
@@ -715,6 +716,7 @@
   },
   "colleagues-page": "Meine Kolleg:innen",
   "office-page": "Wer ist im Büro",
+  "desk-analytics": "Arbeitsplatz-Auswertung",
   "colleagues": {
     "office": "Wer ist im Büro",
     "bookDesk": "Arbeitsplatz buchen",
@@ -746,5 +748,49 @@
     "summary": "Vormittag {{morning}} · Nachmittag {{afternoon}} von {{desks}} Arbeitsplätzen",
     "favourite": "Bevorzugte Kolleg:in",
     "you": "Sie"
+  },
+  "deskAnalytics": {
+    "tabs": "Auswertungen",
+    "occupancyTab": "Auslastung",
+    "presenceTab": "Anwesenheitsbericht",
+    "export": "CSV exportieren",
+    "refresh": "Aktualisieren",
+    "rangeInvalid": "Wählen Sie einen Zeitraum von höchstens {{days}} Tagen.",
+    "filter": {
+      "label": "Filter",
+      "floorPlan": "Grundriss",
+      "allFloorPlans": "Alle Grundrisse",
+      "from": "Von",
+      "to": "Bis"
+    },
+    "occupancy": {
+      "today": "Buchungen heute",
+      "thisWeek": "Buchungen diese Woche",
+      "rangeOccupancy": "Auslastung im Zeitraum",
+      "rangeBookedSlots": "Gebuchte Halbtage im Zeitraum",
+      "perDay": "Auslastung pro Tag",
+      "perDayHint": "Gebuchte gegenüber buchbaren Halbtagen je Grundriss, in Prozent.",
+      "perWeekday": "Buchungen nach Wochentag",
+      "perWeekdayHint": "Gebuchte Halbtage je Wochentag im Zeitraum.",
+      "bookedSlots": "Gebuchte Halbtage",
+      "noBookableSlots": "Nicht buchbar",
+      "noData": "Keine buchbaren Tage im Zeitraum."
+    },
+    "presence": {
+      "title": "Anwesenheitsbericht",
+      "person": "Person",
+      "halfDays": "Halbtage",
+      "slotShort": {
+        "FULL_DAY": "Tag",
+        "MORNING": "Vm.",
+        "AFTERNOON": "Nm."
+      },
+      "empty": "Im Zeitraum hat niemand einen Arbeitsplatz gebucht.",
+      "disabled": "Der Anwesenheitsbericht ist für diese Organisation ausgeschaltet.",
+      "toSettings": "Ändern Sie das in den Einstellungen der Arbeitsplatzbuchung."
+    },
+    "errors": {
+      "export": "Export fehlgeschlagen"
+    }
   }
 }

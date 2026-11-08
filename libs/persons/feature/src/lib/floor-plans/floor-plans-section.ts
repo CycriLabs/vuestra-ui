@@ -67,6 +67,9 @@ export function deskBookingLink(): string[] {
           <a routerLink="desk-bookings" size="sm" variant="outline" vx-button>
             <vx-icon>event_note</vx-icon> {{ t('allBookings') }}
           </a>
+          <a routerLink="desk-analytics" size="sm" variant="outline" vx-button>
+            <vx-icon>monitoring</vx-icon> {{ t('analytics') }}
+          </a>
         }
         @if (store.canManage()) {
           <button

@@ -104,6 +104,15 @@ describe('chart scale', () => {
       expect(ticks).toEqual([2, 3, 4, 5].map(d => local(2026, 0, d)));
     });
 
+    it('keeps ticks at least the minimum interval apart', () => {
+      const ticks = timeTicks(
+        { min: local(2026, 0, 1), max: local(2026, 0, 3) },
+        8,
+        24 * 60 * 60 * 1000
+      );
+      expect(ticks).toEqual([1, 2, 3].map(d => local(2026, 0, d)));
+    });
+
     it('aligns monthly ticks to the first day of the month', () => {
       const ticks = timeTicks(
         { min: local(2026, 0, 15), max: local(2026, 11, 31) },

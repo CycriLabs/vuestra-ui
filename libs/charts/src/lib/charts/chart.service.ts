@@ -159,7 +159,11 @@ export class ChartService {
       return [];
     }
     const { scale } = this.xScale();
-    return timeTicks(this.xDomain(), this.xTickCount()).map(value => ({
+    return timeTicks(
+      this.xDomain(),
+      this.xTickCount(),
+      this.config().xAxisMinTickInterval
+    ).map(value => ({
       value,
       x: scale(value),
       y,
