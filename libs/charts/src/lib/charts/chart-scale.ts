@@ -150,11 +150,16 @@ const TIME_INTERVALS: { approx: number; interval: TimeInterval }[] = [
 
 /**
  * Roughly `count` ticks for a domain of timestamps, aligned to calendar
- * boundaries in local time (full minutes, hours, days, months or years).
+ * boundaries in local time (full minutes, hours, days, months or years),
+ * at least `minInterval` milliseconds apart.
  */
-export function timeTicks(domain: Domain, count: number): number[] {
+export function timeTicks(
+  domain: Domain,
+  count: number,
+  minInterval = 0
+): number[] {
   const span = domain.max - domain.min;
-  const target = span / Math.max(1, count);
+  const target = Math.max(span / Math.max(1, count), minInterval);
   if (!(span > 0) || target < SECOND) {
     return linearTicks(domain, count);
   }
@@ -165,11 +170,15 @@ export function timeTicks(domain: Domain, count: number): number[] {
   }
 
   // The interval closest to the target on a logarithmic scale
-  const { interval } = TIME_INTERVALS.reduce((best, candidate) =>
-    Math.abs(Math.log(candidate.approx / target)) <
-    Math.abs(Math.log(best.approx / target))
-      ? candidate
-      : best
+  const candidates = TIME_INTERVALS.filter(
+    candidate => candidate.approx >= minInterval
+  );
+  const { interval } = (candidates.length ? candidates : TIME_INTERVALS).reduce(
+    (best, candidate) =>
+      Math.abs(Math.log(candidate.approx / target)) <
+      Math.abs(Math.log(best.approx / target))
+        ? candidate
+        : best
   );
 
   switch (interval.unit) {

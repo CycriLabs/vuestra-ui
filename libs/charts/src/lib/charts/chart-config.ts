@@ -20,6 +20,11 @@ export interface ChartConfig {
   enableYAxisTicks?: boolean;
   /** Date format of the x-axis ticks, e.g. `{ month: 'short', day: 'numeric' }` for daily data. */
   xAxisFormat?: DateFormatOptions;
+  /**
+   * Smallest distance of the x-axis ticks of line charts in milliseconds,
+   * e.g. a day for daily data, so short ranges do not repeat a day; none if 0.
+   */
+  xAxisMinTickInterval?: number;
   /** Number format of the y-axis ticks and the tooltip values. */
   yAxisFormat?: NumberFormatOptions;
   /** Date format of the x value in the tooltip, e.g. `{ dateStyle: 'medium' }` for daily data. */
@@ -48,6 +53,7 @@ export const DEFAULT_CONFIG: Required<ChartConfig> = {
   enableXAxisTicks: true,
   enableYAxisTicks: true,
   xAxisFormat: { hour: '2-digit', minute: '2-digit' },
+  xAxisMinTickInterval: 0,
   yAxisFormat: {},
   tooltipFormat: { dateStyle: 'medium', timeStyle: 'short' },
   centerLabel: '',
