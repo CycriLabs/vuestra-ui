@@ -17,7 +17,10 @@ import { ApiError, ApiErrorDetail } from '@vuestra/core/http';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import {
   DeskMarkerData,
+  DeskTypeIcons,
+  deskTypeOf,
   FloorPlanLayoutErrorCode,
+  readDeskMarker,
   writeDeskMarker,
 } from '@vuestra/persons/api';
 import { propertyErrorMessages } from '@vuestra/properties/shared';
@@ -37,6 +40,8 @@ const LAYOUT_ERRORS: FloorPlanLayoutErrorCode[] = [
   'DESK_MARKER_DUPLICATE',
   'DESK_HAS_UPCOMING_BOOKINGS',
   'DESK_TEAM_INVALID',
+  'DESK_TYPE_INVALID',
+  'ROOM_CAPACITY_INVALID',
 ];
 
 /** Markers added with the marker tool start as desks. */
@@ -220,7 +225,13 @@ export class FloorPlanEditor {
     desk: DeskMarkerData | null
   ): Partial<FloorMarker> {
     const { data } = writeDeskMarker(marker, desk) as FloorMarker;
-    return desk ? { data, label: desk.number } : { data };
+    if (!desk) return { data };
+    // a marker that changes its type shows the icon of the new type
+    const type = deskTypeOf(desk);
+    const previous = readDeskMarker(marker);
+    return previous && deskTypeOf(previous) === type
+      ? { data, label: desk.number }
+      : { data, label: desk.number, icon: DeskTypeIcons[type] };
   }
 
   /** A layout violation reported by the backend, by its code. */
@@ -250,8 +261,8 @@ export class FloorPlanEditor {
       (key, params) => this.transloco.translate(key, params)
     );
     const key = /\.properties\.([^.[\]]+)$/.exec(String(error.source))?.[1];
-    const property = this.store
-      .definitions()
+    const property = Object.values(this.store.definitions())
+      .flat()
       .find(definition => definition.key === key);
     return this.transloco.translate(`${I18N}.layoutErrors.PROPERTY`, {
       desk: this.store.deskNumberAt(error.source) ?? '–',

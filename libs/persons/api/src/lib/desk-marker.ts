@@ -1,12 +1,17 @@
 import { PropertyValues } from '@vuestra/properties/api';
+import { DESK_TYPES, DeskType } from './floor-plan';
 
 /** Bookable desk stored in the layout as `FloorMarker.data.desk`. */
 export interface DeskMarkerData {
   number: string;
+  /** Desk if missing. */
+  type?: DeskType;
+  /** How many people a meeting room holds, 1 to `MAX_ROOM_CAPACITY`; rooms only. */
+  capacity?: number;
   description?: string;
   /** Inactive desks (e.g. under maintenance) cannot be booked; default true. */
   active?: boolean;
-  /** Values of the organization's desk properties, by key. */
+  /** Values of the organization's properties of the desk type, by key. */
   properties?: PropertyValues;
   /** IDs of the teams the desk is restricted to; none for everyone. */
   teams?: string[];
@@ -33,15 +38,16 @@ function dataOf(marker: MarkerWithData): Record<string, unknown> | null {
 export function readDeskMarker(marker: MarkerWithData): DeskMarkerData | null {
   const desk = dataOf(marker)?.['desk'];
   if (!desk || typeof desk !== 'object' || Array.isArray(desk)) return null;
-  const { number, description, active, properties, teams } = desk as Record<
-    string,
-    unknown
-  >;
+  const { number, type, capacity, description, active, properties, teams } =
+    desk as Record<string, unknown>;
   const teamIds = Array.isArray(teams)
     ? teams.filter((team): team is string => typeof team === 'string')
     : [];
   return {
     number: typeof number === 'string' ? number : '',
+    ...(DESK_TYPES.includes(type as DeskType) &&
+      type !== 'DESK' && { type: type as DeskType }),
+    ...(typeof capacity === 'number' && { capacity }),
     ...(typeof description === 'string' && { description }),
     ...(typeof active === 'boolean' && { active }),
     ...(isRecord(properties) && {
@@ -49,6 +55,11 @@ export function readDeskMarker(marker: MarkerWithData): DeskMarkerData | null {
     }),
     ...(teamIds.length > 0 && { teams: teamIds }),
   };
+}
+
+/** The type of the desk of a marker; desk if not set. */
+export function deskTypeOf(desk: DeskMarkerData): DeskType {
+  return desk.type ?? 'DESK';
 }
 
 /** Whether the marker is a bookable desk. */

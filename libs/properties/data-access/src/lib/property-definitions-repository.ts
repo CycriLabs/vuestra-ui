@@ -58,6 +58,16 @@ export abstract class PropertyDefinitionsRepository {
   protected abstract readonly scope: string;
   protected abstract readonly endpoints: PropertyDefinitionsEndpoints;
 
+  /**
+   * Query parameters of all requests, e.g. a kind of entity that is no path
+   * segment; none by default.
+   */
+  protected queryOf(
+    _path: PropertyDefinitionsPath
+  ): Record<string, string> | undefined {
+    return undefined;
+  }
+
   /** The query key of the definitions of an owner. */
   queryKey(path: PropertyDefinitionsPath) {
     return PROPERTY_DEFINITIONS_KEYS.owner(this.scope, path);
@@ -72,7 +82,10 @@ export abstract class PropertyDefinitionsRepository {
   }
 
   list(path: PropertyDefinitionsPath): Observable<PropertyDefinition[]> {
-    return this.rb.get<PropertyDefinition[]>(this.endpoints.query, { path });
+    return this.rb.get<PropertyDefinition[]>(this.endpoints.query, {
+      path,
+      query: this.queryOf(path),
+    });
   }
 
   /** Creates a definition; its key is created from the name. */
@@ -84,7 +97,7 @@ export abstract class PropertyDefinitionsRepository {
       .post<
         ProcessResponseDto<PropertyDefinition>,
         ProcessRequestDto<SavePropertyDefinition>
-      >(this.endpoints.command, { value: createPayload(definition) }, { path })
+      >(this.endpoints.command, { value: createPayload(definition) }, { path, query: this.queryOf(path) })
       .pipe(map(response => response.data));
   }
 
@@ -98,13 +111,14 @@ export abstract class PropertyDefinitionsRepository {
       .put<
         ProcessResponseDto<PropertyDefinition>,
         ProcessRequestDto<SavePropertyDefinition>
-      >(this.definitionUrl(), { value: createPayload(definition) }, { path: { ...path, key } })
+      >(this.definitionUrl(), { value: createPayload(definition) }, { path: { ...path, key }, query: this.queryOf(path) })
       .pipe(map(response => response.data));
   }
 
   delete(path: PropertyDefinitionsPath, key: string): Observable<void> {
     return this.rb.delete<void>(this.definitionUrl(), {
       path: { ...path, key },
+      query: this.queryOf(path),
     });
   }
 
@@ -117,7 +131,7 @@ export abstract class PropertyDefinitionsRepository {
       .put<
         ProcessResponseDto<PropertyDefinition[]>,
         ProcessRequestDto<{ keys: string[] }>
-      >(this.endpoints.command, { value: createPayload({ keys }) }, { path })
+      >(this.endpoints.command, { value: createPayload({ keys }) }, { path, query: this.queryOf(path) })
       .pipe(map(response => response.data));
   }
 

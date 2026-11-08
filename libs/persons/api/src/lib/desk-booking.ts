@@ -1,6 +1,6 @@
 import { CollectionRequestDto } from '@vuestra/backend/api';
 import { PropertyFilters, PropertyValues } from '@vuestra/properties/api';
-import { DayOfWeek, FloorPlanClosureDto } from './floor-plan';
+import { DayOfWeek, DeskType, FloorPlanClosureDto } from './floor-plan';
 
 /** Part of the day a desk is booked for; a full day overlaps the morning and the afternoon. */
 export type DeskBookingSlot = 'FULL_DAY' | 'MORNING' | 'AFTERNOON';
@@ -21,7 +21,11 @@ export interface BookingPersonDto {
   lastName?: string | null;
 }
 
-/** Booking of a desk, with the floor plan and desk it belongs to. Dates are ISO dates. */
+/**
+ * Booking of a desk, with the floor plan and desk it belongs to. Dates are ISO dates, times
+ * `HH:mm:ss`. Meeting room bookings have a time range, a title and attendees; their slot is the
+ * half day the range lies in, or the full day.
+ */
 export interface DeskBookingDto {
   id: string;
   organizationId: string;
@@ -31,8 +35,14 @@ export interface DeskBookingDto {
   floorId: string;
   deskId: string;
   deskNumber: string;
+  deskType: DeskType;
   date: string;
   slot: DeskBookingSlot;
+  startTime?: string | null;
+  endTime?: string | null;
+  title?: string | null;
+  /** The invited attendees of a meeting room booking, by name. */
+  attendees?: BookingPersonDto[];
   person: BookingPersonDto;
   /** Who made the booking: the person themselves, or an admin booking on their behalf. */
   createdBy?: BookingPersonDto | null;
@@ -58,6 +68,8 @@ export interface MyDeskBookingsRequestParamDto extends CollectionRequestDto {
   /** Organization IDs. */
   organization?: string[];
   slot?: DeskBookingSlot[];
+  /** Desk types; all if missing. */
+  type?: DeskType[];
   /** Case-insensitive search in the desk number and the floor plan name. */
   search?: string;
 }
@@ -78,22 +90,41 @@ export interface OrganizationDeskBookingsRequestParamDto extends Omit<
   person?: string[];
 }
 
+/** The longest title of a meeting room booking. */
+export const ROOM_BOOKING_TITLE_MAX_LENGTH = 200;
+
+/** Meeting rooms are booked in steps of this many minutes. */
+export const ROOM_BOOKING_STEP_MINUTES = 15;
+
 /**
  * Books a desk for the current person, or, for admins and owners, for the employee `personId`.
  * Bookings for others are not limited by the booking window and the upcoming-booking limit.
+ * Desks and parking spaces are booked for a slot; meeting rooms for a time range (`HH:mm`, in
+ * steps of 15 minutes) with a title and optionally attendees, who must be employees.
  */
 export interface CreateDeskBookingDto {
   deskId: string;
   date: string;
-  slot: DeskBookingSlot;
+  slot?: DeskBookingSlot;
+  startTime?: string;
+  endTime?: string;
+  title?: string;
+  attendeeIds?: string[];
   personId?: string;
 }
 
 export interface DeskAvailabilityBookingDto {
   id: string;
   slot: DeskBookingSlot;
+  /** The time range of a meeting room booking. */
+  startTime?: string | null;
+  endTime?: string | null;
   /** Whether the current person booked it. */
   mine: boolean;
+  /** Whether the current person is invited to the meeting room booking. */
+  attending?: boolean;
+  /** The title of a meeting room booking, hidden like the person. */
+  title?: string | null;
   /** Missing for bookings of others when the organization hides booker names. */
   person?: BookingPersonDto | null;
 }
@@ -102,6 +133,9 @@ export interface DeskAvailabilityDto {
   deskId: string;
   markerId: string;
   number: string;
+  type: DeskType;
+  /** How many people a meeting room holds. */
+  capacity?: number | null;
   active: boolean;
   /** Not bookable for the person the availability was read for (team restrictions). */
   restricted?: boolean;
@@ -139,6 +173,12 @@ export interface FloorPlanAvailabilityDto {
   upcomingBookings: number;
   /** Days before the booking date until which a booking can be cancelled; 0 is off. */
   cancellationCutoffDays: number;
+  /** Opening hours (`HH:mm:ss`) within which meeting rooms can be booked. */
+  opensAt: string;
+  closesAt: string;
+  /** The longest meeting room booking in minutes. */
+  roomMaxDurationMinutes: number;
+  /** The desks of the requested type. */
   desks: DeskAvailabilityDto[];
 }
 
@@ -164,7 +204,20 @@ export type DeskBookingErrorCode =
   | 'SERIES_HAS_NO_VALID_OCCURRENCE'
   | 'COLLEAGUE_SELF'
   | 'ANALYTICS_RANGE_INVALID'
-  | 'PRESENCE_REPORT_DISABLED';
+  | 'PRESENCE_REPORT_DISABLED'
+  | 'DESK_TYPE_MISMATCH'
+  | 'DESK_BOOKING_SLOT_REQUIRED'
+  | 'TIME_RANGE_NOT_SUPPORTED'
+  | 'ROOM_TIME_REQUIRED'
+  | 'ROOM_TIME_INVALID'
+  | 'ROOM_TIME_IN_PAST'
+  | 'OUTSIDE_OPENING_HOURS'
+  | 'ROOM_MAX_DURATION_EXCEEDED'
+  | 'ROOM_ALREADY_BOOKED'
+  | 'ROOM_CAPACITY_EXCEEDED'
+  | 'ROOM_TITLE_REQUIRED'
+  | 'ATTENDEE_NOT_EMPLOYED'
+  | 'ROOM_SERIES_NOT_SUPPORTED';
 
 /** A desk that is free on a date and slot, with its floor plan and floor. */
 export interface FreeDeskDto {
@@ -176,6 +229,8 @@ export interface FreeDeskDto {
   deskId: string;
   markerId: string;
   number: string;
+  type: DeskType;
+  capacity?: number | null;
   description?: string | null;
   properties?: PropertyValues;
 }
@@ -189,7 +244,15 @@ export interface FreeDeskDto {
 export interface FreeDesksRequestDto {
   /** ISO date within the booking window. */
   date: string;
-  slot: DeskBookingSlot;
+  /** Required for desks and parking spaces. */
+  slot?: DeskBookingSlot;
+  /** Desks if missing. */
+  type?: DeskType;
+  /** The time range (`HH:mm`) meeting rooms must be free in, within the opening hours. */
+  startTime?: string;
+  endTime?: string;
+  /** The minimal capacity of meeting rooms. */
+  minCapacity?: number;
   /** Search for another employee; admins and owners only. */
   personId?: string;
   /** Property filters, sent as `prop.<key>` parameters. */
@@ -249,6 +312,7 @@ export interface DeskBookingSeriesDto {
   floorPlanName: string;
   deskId: string;
   deskNumber: string;
+  deskType: DeskType;
   slot: DeskBookingSlot;
   startDate: string;
   endDate: string;
@@ -264,11 +328,18 @@ export interface DeskBookingSeriesDto {
   skipped?: DeskBookingOccurrenceDto[] | null;
 }
 
-/** Moves a booking to another desk, date or slot; the person stays the same. */
+/**
+ * Moves a booking to another desk of the same type, date or slot; the person stays the same.
+ * Meeting room bookings change their time range, title and attendees instead of the slot.
+ */
 export interface UpdateDeskBookingDto {
   deskId: string;
   date: string;
-  slot: DeskBookingSlot;
+  slot?: DeskBookingSlot;
+  startTime?: string;
+  endTime?: string;
+  title?: string;
+  attendeeIds?: string[];
 }
 
 /** A booking before and after a change. */

@@ -109,6 +109,8 @@ describe('FindDesk', () => {
   async function settle() {
     const queryClient = TestBed.inject(QueryClient);
     await vi.waitFor(() => expect(queryClient.isFetching()).toBe(0));
+    // query results reach the component on the next macrotask
+    await new Promise(resolve => setTimeout(resolve));
     await fixture.whenStable();
   }
 

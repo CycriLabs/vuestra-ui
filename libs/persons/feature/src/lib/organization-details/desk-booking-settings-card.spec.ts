@@ -68,6 +68,8 @@ describe('DeskBookingSettingsCard', () => {
           organizationId,
           windowDays: 14,
           maxUpcomingBookings: 5,
+          maxUpcomingParkingBookings: 2,
+          roomMaxDurationMinutes: 120,
           cancellationCutoffDays: 1,
           recurringBookingsEnabled: true,
           seriesHorizonDays: 60,
@@ -150,12 +152,16 @@ describe('DeskBookingSettingsCard', () => {
 
     await type('desk-booking-window-days', '30');
     await type('desk-booking-max-upcoming', '0');
+    await type('desk-booking-max-upcoming-parking', '3');
+    await type('desk-booking-room-max-duration', '90');
     await save();
 
     expect(settings.update).toHaveBeenCalledWith(OWNED.id, {
       data: {
         windowDays: 30,
         maxUpcomingBookings: 0,
+        maxUpcomingParkingBookings: 3,
+        roomMaxDurationMinutes: 90,
         cancellationCutoffDays: 1,
         recurringBookingsEnabled: true,
         seriesHorizonDays: 60,
@@ -167,6 +173,16 @@ describe('DeskBookingSettingsCard', () => {
     expect(toast.success).toHaveBeenCalledWith({
       message: 'persons.deskBookingSettings.notifications.saved',
     });
+  });
+
+  it('does not save rooms booked shorter than 15 minutes', async () => {
+    await render(OWNED);
+
+    await type('desk-booking-room-max-duration', '10');
+    saveButton()!.click();
+    await fixture.whenStable();
+
+    expect(settings.update).not.toHaveBeenCalled();
   });
 
   it('does not save values out of range', async () => {

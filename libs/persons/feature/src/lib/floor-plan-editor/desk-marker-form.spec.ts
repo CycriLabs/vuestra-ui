@@ -6,7 +6,11 @@ import { DeskMarkerData } from '@vuestra/persons/api';
 import { PropertyDefinition } from '@vuestra/properties/api';
 import { PROPERTIES_TEST_TRANSLATIONS } from '@vuestra/properties/ui';
 import en from '../../i18n/en.json';
-import { toDeskFormModel, toDeskMarkerData } from './desk-form-model';
+import {
+  DefinitionsByType,
+  toDeskFormModel,
+  toDeskMarkerData,
+} from './desk-form-model';
 import { DeskMarkerForm } from './desk-marker-form';
 
 const PLAIN: FloorMarker = { id: 'm1', x: 0, y: 0, icon: 'chair' };
@@ -47,7 +51,7 @@ const SIZE: PropertyDefinition = {
 class Host {
   readonly marker = signal<FloorMarker>(PLAIN);
   readonly otherNumbers = new Set(['B-1']);
-  definitions: PropertyDefinition[] = [];
+  definitions: DefinitionsByType = {};
   readonly teams = [{ id: 'team-marketing', name: 'Marketing' }];
   readonly changes: (DeskMarkerData | null)[] = [];
 }
@@ -145,7 +149,7 @@ describe('DeskMarkerForm', () => {
     fixture.destroy();
     fixture = TestBed.createComponent(Host);
     host = fixture.componentInstance;
-    host.definitions = [MONITOR, SIZE];
+    host.definitions = { DESK: [MONITOR, SIZE] };
     host.marker.set(DESK);
     element = fixture.nativeElement;
     await fixture.whenStable();
@@ -160,6 +164,36 @@ describe('DeskMarkerForm', () => {
       number: 'A-1',
       description: 'Window seat',
       properties: { monitor: true, size: 27 },
+    });
+  });
+
+  it('makes a desk a meeting room with a capacity and its properties', async () => {
+    fixture.destroy();
+    fixture = TestBed.createComponent(Host);
+    host = fixture.componentInstance;
+    host.definitions = {
+      DESK: [MONITOR],
+      MEETING_ROOM: [{ ...SIZE, key: 'screen', name: 'Screen' }],
+    };
+    host.marker.set(DESK);
+    element = fixture.nativeElement;
+    await fixture.whenStable();
+
+    const roomOption = [
+      ...element.querySelectorAll<HTMLElement>('#desk-type [role="radio"]'),
+    ].find(option => option.textContent?.includes('Room'));
+    roomOption!.click();
+    await fixture.whenStable();
+
+    expect(input('capacity')!.value).toBe('6');
+    expect(element.querySelector('#desk-property-screen')).not.toBeNull();
+    expect(element.querySelector('#desk-property-monitor')).toBeNull();
+    await enter('capacity', '10');
+    expect(host.changes.at(-1)).toEqual({
+      number: 'A-1',
+      type: 'MEETING_ROOM',
+      capacity: 10,
+      description: 'Window seat',
     });
   });
 
@@ -192,6 +226,19 @@ describe('DeskMarkerForm', () => {
       properties: { monitor: false, size: 24 },
       teams: ['team-marketing'],
     });
+  });
+
+  it('keeps the type and capacity of rooms only', () => {
+    expect(
+      toDeskMarkerData(
+        toDeskFormModel({ number: 'R-1', type: 'MEETING_ROOM', capacity: 8 })
+      )
+    ).toEqual({ number: 'R-1', type: 'MEETING_ROOM', capacity: 8 });
+    expect(
+      toDeskMarkerData(
+        toDeskFormModel({ number: 'P-1', type: 'PARKING_SPACE', capacity: 8 })
+      )
+    ).toEqual({ number: 'P-1', type: 'PARKING_SPACE' });
   });
 
   it('starts new desks with the default values', () => {

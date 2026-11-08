@@ -39,6 +39,20 @@ describe('desk markers', () => {
     ).toEqual({ number: 'A-1' });
   });
 
+  it('reads the type and capacity of a desk, desks without type', () => {
+    expect(
+      readDeskMarker({
+        data: { desk: { number: 'R-1', type: 'MEETING_ROOM', capacity: 8 } },
+      })
+    ).toEqual({ number: 'R-1', type: 'MEETING_ROOM', capacity: 8 });
+    expect(
+      readDeskMarker({ data: { desk: { number: 'A-1', type: 'DESK' } } })
+    ).toEqual({ number: 'A-1' });
+    expect(
+      readDeskMarker({ data: { desk: { number: 'A-1', type: 'SOFA' } } })
+    ).toEqual({ number: 'A-1' });
+  });
+
   it('treats markers without data.desk as no desk', () => {
     expect(readDeskMarker(marker)).toBeNull();
     expect(readDeskMarker({ data: 'sensor' })).toBeNull();

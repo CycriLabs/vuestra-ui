@@ -33,8 +33,24 @@ describe('DeskPropertiesRepository', () => {
     expect(await result).toEqual([]);
     expect(repository.queryKey(path)).toEqual([
       ...PROPERTY_DEFINITIONS_KEYS.scope('desk'),
-      { id: 'org-1' },
+      { id: 'org-1', type: 'DESK' },
     ]);
+  });
+
+  it('should read the properties of parking spaces by their type', async () => {
+    const result = firstValueFrom(
+      repository.list(DeskPropertiesRepository.path('org-1', 'PARKING_SPACE'))
+    );
+
+    httpController
+      .expectOne(
+        req =>
+          req.url === `${API}/query/organizations/org-1/properties/desk` &&
+          req.params.get('type') === 'PARKING_SPACE'
+      )
+      .flush([]);
+
+    expect(await result).toEqual([]);
   });
 
   it('should update a desk property by its key', async () => {

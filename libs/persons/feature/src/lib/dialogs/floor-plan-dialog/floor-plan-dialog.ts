@@ -30,6 +30,8 @@ import {
   DayOfWeek,
   FloorPlanDto,
   TeamRefDto,
+  timeOptions,
+  toHourMinute,
   UpdateFloorPlanDto,
 } from '@vuestra/persons/api';
 
@@ -46,17 +48,24 @@ interface FloorPlanModel {
   bookableWeekdays: DayOfWeek[];
   /** Empty for no cap. */
   capacityPercent: number | null;
+  /** `HH:mm` */
+  opensAt: string;
+  closesAt: string;
   teamIds: string[];
   hiddenFromOthers: boolean;
 }
 
 /** Capacity of floor plans without cap. */
 const NO_CAP = 100;
+/** Opening hours of new floor plans. */
+const DEFAULT_OPENS_AT = '07:00';
+const DEFAULT_CLOSES_AT = '20:00';
 
 /**
  * Creates a floor plan or edits one: name, building and its booking rules,
  * i.e. the bookable weekdays and an optional cap on the share of desks booked
- * at the same time. Existing floor plans can be restricted to teams and then
+ * at the same time, and the opening hours within which meeting rooms can be
+ * booked. Existing floor plans can be restricted to teams and then
  * hidden from everybody else. Closes with the values to save, or `null` on
  * cancel; saving is up to the caller.
  */
@@ -146,6 +155,32 @@ const NO_CAP = 100;
             <vx-hint>{{ t('capacityPercentHint') }}</vx-hint>
           </vx-form-field>
 
+          <div class="grid grid-cols-2 gap-3">
+            <vx-form-field>
+              <label for="floor-plan-opens-at" vxLabel>{{
+                t('opensAt')
+              }}</label>
+              <vx-select
+                id="floor-plan-opens-at"
+                [clearable]="false"
+                [formField]="form.opensAt"
+                [items]="times"
+              />
+            </vx-form-field>
+            <vx-form-field>
+              <label for="floor-plan-closes-at" vxLabel>
+                {{ t('closesAt') }}
+              </label>
+              <vx-select
+                id="floor-plan-closes-at"
+                [clearable]="false"
+                [formField]="form.closesAt"
+                [items]="times"
+              />
+            </vx-form-field>
+            <vx-hint class="col-span-2">{{ t('openingHoursHint') }}</vx-hint>
+          </div>
+
           @if (isEdit) {
             <vx-form-field>
               <label for="floor-plan-teams" vxLabel>{{ t('teams') }}</label>
@@ -206,6 +241,7 @@ export class FloorPlanDialog {
 
   protected readonly isEdit = !!this.data?.floorPlan;
   protected readonly days = DAYS_OF_WEEK;
+  protected readonly times = timeOptions();
   protected readonly teams = [...(this.data?.teams ?? [])];
 
   protected readonly model = signal<FloorPlanModel>(
@@ -227,6 +263,16 @@ export class FloorPlanDialog {
               ),
             }
       );
+      validate(schemaPath.closesAt, ({ value, valueOf }) =>
+        value() > valueOf(schemaPath.opensAt)
+          ? undefined
+          : {
+              kind: 'opening-hours',
+              message: this.transloco.translate(
+                'persons.floorPlanDialog.openingHoursInvalid'
+              ),
+            }
+      );
       min(schemaPath.capacityPercent, 1);
       max(schemaPath.capacityPercent, NO_CAP);
       // only floor plans restricted to teams can be hidden from others
@@ -243,6 +289,8 @@ export class FloorPlanDialog {
             building,
             bookableWeekdays,
             capacityPercent,
+            opensAt,
+            closesAt,
             teamIds,
             hiddenFromOthers,
           } = f().value();
@@ -251,6 +299,8 @@ export class FloorPlanDialog {
             building: building.trim(),
             bookableWeekdays,
             capacityPercent: capacityPercent || NO_CAP,
+            opensAt,
+            closesAt,
             ...(this.isEdit && {
               teamIds,
               hiddenFromOthers: teamIds.length > 0 && hiddenFromOthers,
@@ -273,6 +323,8 @@ function toModel(floorPlan?: FloorPlanDto): FloorPlanModel {
       ? [...floorPlan.bookableWeekdays]
       : [...DAYS_OF_WEEK],
     capacityPercent: capacity < NO_CAP ? capacity : null,
+    opensAt: toHourMinute(floorPlan?.opensAt) || DEFAULT_OPENS_AT,
+    closesAt: toHourMinute(floorPlan?.closesAt) || DEFAULT_CLOSES_AT,
     teamIds: [...(floorPlan?.teamIds ?? [])],
     hiddenFromOthers: floorPlan?.hiddenFromOthers ?? false,
   };

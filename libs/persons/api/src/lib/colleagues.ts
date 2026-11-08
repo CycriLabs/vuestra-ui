@@ -1,3 +1,4 @@
+import { DeskType } from './floor-plan';
 import {
   BookingPersonDto,
   DeskBookingDto,
@@ -29,6 +30,7 @@ export interface OfficePresenceBookingDto {
   bookingId: string;
   deskId: string;
   deskNumber: string;
+  deskType: DeskType;
   floorId: string;
   floorName?: string | null;
   slot: DeskBookingSlot;

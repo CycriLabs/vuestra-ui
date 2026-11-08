@@ -82,6 +82,11 @@ export class DeskAnalyticsApiService {
   }
 }
 
-function query({ from, to, floorPlan }: DeskAnalyticsRequestDto) {
-  return floorPlan ? { from, to, floorPlan } : { from, to };
+function query({ from, to, floorPlan, type }: DeskAnalyticsRequestDto) {
+  return {
+    from,
+    to,
+    ...(floorPlan ? { floorPlan } : {}),
+    ...(type && type !== 'DESK' ? { type } : {}),
+  };
 }

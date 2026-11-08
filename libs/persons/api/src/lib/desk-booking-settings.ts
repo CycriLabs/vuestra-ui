@@ -3,8 +3,12 @@ export interface DeskBookingSettingsDto {
   organizationId: string;
   /** How many days ahead of today desks can be booked. */
   windowDays: number;
-  /** How many upcoming bookings a person may have; 0 is unlimited. */
+  /** How many upcoming desk bookings a person may have; 0 is unlimited. */
   maxUpcomingBookings: number;
+  /** How many upcoming parking space bookings a person may have; 0 is unlimited. */
+  maxUpcomingParkingBookings: number;
+  /** The longest meeting room booking in minutes, 15 to 1440. */
+  roomMaxDurationMinutes: number;
   /** Days before the booking date until which a booking can be cancelled; 0 is off. */
   cancellationCutoffDays: number;
   /** Whether desks can be booked as recurring series. */
@@ -19,14 +23,16 @@ export interface DeskBookingSettingsDto {
 
 /** Settings that keep their stored value when left out of an update. */
 type OptionalSettings =
+  | 'maxUpcomingParkingBookings'
+  | 'roomMaxDurationMinutes'
   | 'recurringBookingsEnabled'
   | 'seriesHorizonDays'
   | 'bookerNamesVisible'
   | 'presenceReportEnabled';
 
 /**
- * Day fields 0 to 365, the upcoming-booking limit 0 to 999. Without the recurring-booking and
- * privacy fields, their stored values are kept.
+ * Day fields 0 to 365, the upcoming-booking limits 0 to 999. Without the parking, room,
+ * recurring-booking and privacy fields, their stored values are kept.
  */
 export type UpdateDeskBookingSettingsDto = Omit<
   DeskBookingSettingsDto,
