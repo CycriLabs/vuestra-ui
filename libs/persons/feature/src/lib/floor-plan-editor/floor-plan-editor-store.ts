@@ -37,6 +37,7 @@ import {
 import { lastValueFrom, Observable, of } from 'rxjs';
 import { floorPlanImageResolver } from '../floor-plans/floor-plan-images';
 import { PATH_PARAM_ORGANIZATION_ID } from '../organization-details/organization-details-store';
+import { DefinitionsByType } from './desk-form-model';
 
 export const PATH_PARAM_FLOOR_PLAN_ID = 'floorPlanId';
 
@@ -99,7 +100,21 @@ export class FloorPlanEditorStore {
 
   readonly propertiesQuery = injectQuery(() => ({
     ...this.deskProperties.definitions(
-      DeskPropertiesRepository.path(this.organizationId())
+      DeskPropertiesRepository.path(this.organizationId(), 'DESK')
+    ),
+    enabled: !!this.organizationId(),
+  }));
+
+  readonly parkingPropertiesQuery = injectQuery(() => ({
+    ...this.deskProperties.definitions(
+      DeskPropertiesRepository.path(this.organizationId(), 'PARKING_SPACE')
+    ),
+    enabled: !!this.organizationId(),
+  }));
+
+  readonly roomPropertiesQuery = injectQuery(() => ({
+    ...this.deskProperties.definitions(
+      DeskPropertiesRepository.path(this.organizationId(), 'MEETING_ROOM')
     ),
     enabled: !!this.organizationId(),
   }));
@@ -113,8 +128,12 @@ export class FloorPlanEditorStore {
     };
   });
 
-  /** The desk properties of the organization, values are set per desk. */
-  readonly definitions = computed(() => this.propertiesQuery.data() ?? []);
+  /** The properties of the organization per desk type, values are set per desk. */
+  readonly definitions = computed<DefinitionsByType>(() => ({
+    DESK: this.propertiesQuery.data() ?? [],
+    PARKING_SPACE: this.parkingPropertiesQuery.data() ?? [],
+    MEETING_ROOM: this.roomPropertiesQuery.data() ?? [],
+  }));
   /** The teams of the organization, desks can be restricted to. */
   readonly teams = computed(() => this.teamsQuery.data()?.data ?? []);
 

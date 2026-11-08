@@ -107,10 +107,27 @@ describe('DeskPropertiesCard', () => {
   it('lists the desk properties', async () => {
     await render();
 
-    expect(repository.list).toHaveBeenCalledWith({ id: OWNED.id });
+    expect(repository.list).toHaveBeenCalledWith({
+      id: OWNED.id,
+      type: 'DESK',
+    });
     expect(text()).toContain('Monitor');
     expect(text()).toContain('Size');
     expect(text()).toContain('inch');
+  });
+
+  it('switches to the properties of parking spaces', async () => {
+    await render();
+
+    Array.from(element.querySelectorAll<HTMLElement>('[role="radio"]'))
+      .find(option => option.textContent?.includes('Parking spaces'))
+      ?.click();
+    await fixture.whenStable();
+
+    expect(repository.list).toHaveBeenCalledWith({
+      id: OWNED.id,
+      type: 'PARKING_SPACE',
+    });
   });
 
   it('adds a property of a desk type, without required values', async () => {
@@ -128,7 +145,7 @@ describe('DeskPropertiesCard', () => {
     );
     await vi.waitFor(() =>
       expect(repository.create).toHaveBeenCalledWith(
-        { id: OWNED.id },
+        { id: OWNED.id, type: 'DESK' },
         definition
       )
     );
@@ -155,7 +172,7 @@ describe('DeskPropertiesCard', () => {
     );
     await vi.waitFor(() =>
       expect(repository.update).toHaveBeenCalledWith(
-        { id: OWNED.id },
+        { id: OWNED.id, type: 'DESK' },
         'monitor',
         definition
       )
@@ -172,7 +189,7 @@ describe('DeskPropertiesCard', () => {
     );
     await vi.waitFor(() =>
       expect(repository.delete).toHaveBeenCalledWith(
-        { id: OWNED.id },
+        { id: OWNED.id, type: 'DESK' },
         'monitor'
       )
     );
@@ -198,10 +215,10 @@ describe('DeskPropertiesCard', () => {
           'The properties were changed in the meantime. Reload and try again.',
       })
     );
-    expect(repository.reorder).toHaveBeenCalledWith({ id: OWNED.id }, [
-      'size',
-      'monitor',
-    ]);
+    expect(repository.reorder).toHaveBeenCalledWith(
+      { id: OWNED.id, type: 'DESK' },
+      ['size', 'monitor']
+    );
   });
 
   it('translates rejected definitions', async () => {

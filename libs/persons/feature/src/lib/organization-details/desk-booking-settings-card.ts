@@ -53,16 +53,22 @@ const I18N = 'persons.deskBookingSettings';
 /** Upper bounds of the backend. */
 export const MAX_DAYS = 365;
 export const MAX_UPCOMING_BOOKINGS = 999;
+export const MIN_ROOM_DURATION_MINUTES = 15;
+export const MAX_ROOM_DURATION_MINUTES = 1440;
 
 type SettingsModel = Required<UpdateDeskBookingSettingsDto>;
 type NumberField =
   | 'windowDays'
   | 'maxUpcomingBookings'
+  | 'maxUpcomingParkingBookings'
+  | 'roomMaxDurationMinutes'
   | 'cancellationCutoffDays'
   | 'seriesHorizonDays';
 const NUMBER_FIELDS: readonly NumberField[] = [
   'windowDays',
   'maxUpcomingBookings',
+  'maxUpcomingParkingBookings',
+  'roomMaxDurationMinutes',
   'cancellationCutoffDays',
   'seriesHorizonDays',
 ];
@@ -73,10 +79,18 @@ const FIELDS: readonly (keyof SettingsModel)[] = [
   'presenceReportEnabled',
 ];
 
+function minimumOf(field: NumberField): number {
+  if (field === 'seriesHorizonDays') return 1;
+  if (field === 'roomMaxDurationMinutes') return MIN_ROOM_DURATION_MINUTES;
+  return 0;
+}
+
 function toModel(settings: DeskBookingSettingsDto | undefined): SettingsModel {
   return {
     windowDays: settings?.windowDays ?? 14,
     maxUpcomingBookings: settings?.maxUpcomingBookings ?? 0,
+    maxUpcomingParkingBookings: settings?.maxUpcomingParkingBookings ?? 0,
+    roomMaxDurationMinutes: settings?.roomMaxDurationMinutes ?? 240,
     cancellationCutoffDays: settings?.cancellationCutoffDays ?? 0,
     recurringBookingsEnabled: settings?.recurringBookingsEnabled ?? true,
     seriesHorizonDays: settings?.seriesHorizonDays ?? 90,
@@ -87,8 +101,10 @@ function toModel(settings: DeskBookingSettingsDto | undefined): SettingsModel {
 
 /**
  * The desk booking policies of an organization: how far ahead desks can be
- * booked, how many upcoming bookings a person may have, until when they can
- * be cancelled, and whether and how far ahead desks can be booked as series. Admins and owners of an active organization edit them, everyone
+ * booked, how many upcoming desk and parking space bookings a person may
+ * have, how long meeting rooms can be booked, until when bookings can be
+ * cancelled, and whether and how far ahead desks can be booked as series.
+ * Admins and owners of an active organization edit them, everyone
  * else sees them read-only.
  */
 @Component({
@@ -151,6 +167,34 @@ function toModel(settings: DeskBookingSettingsDto | undefined): SettingsModel {
                 [formField]="form.maxUpcomingBookings"
               />
               <vx-hint>{{ t('maxUpcomingBookingsHint') }}</vx-hint>
+            </vx-form-field>
+
+            <vx-form-field>
+              <label for="desk-booking-max-upcoming-parking" vxLabel>
+                {{ t('maxUpcomingParkingBookings') }}
+              </label>
+              <input
+                id="desk-booking-max-upcoming-parking"
+                step="1"
+                type="number"
+                vxInput
+                [formField]="form.maxUpcomingParkingBookings"
+              />
+              <vx-hint>{{ t('maxUpcomingParkingBookingsHint') }}</vx-hint>
+            </vx-form-field>
+
+            <vx-form-field>
+              <label for="desk-booking-room-max-duration" vxLabel>
+                {{ t('roomMaxDurationMinutes') }}
+              </label>
+              <input
+                id="desk-booking-room-max-duration"
+                step="15"
+                type="number"
+                vxInput
+                [formField]="form.roomMaxDurationMinutes"
+              />
+              <vx-hint>{{ t('roomMaxDurationMinutesHint') }}</vx-hint>
             </vx-form-field>
 
             <vx-form-field>
@@ -303,7 +347,7 @@ export class DeskBookingSettingsCard {
     schemaPath => {
       for (const field of NUMBER_FIELDS) {
         required(schemaPath[field]);
-        min(schemaPath[field], field === 'seriesHorizonDays' ? 1 : 0);
+        min(schemaPath[field], minimumOf(field));
         readonly(schemaPath[field], () => !this.canManage());
       }
       readonly(schemaPath.recurringBookingsEnabled, () => !this.canManage());
@@ -319,6 +363,8 @@ export class DeskBookingSettingsCard {
       max(schemaPath.windowDays, MAX_DAYS);
       max(schemaPath.cancellationCutoffDays, MAX_DAYS);
       max(schemaPath.maxUpcomingBookings, MAX_UPCOMING_BOOKINGS);
+      max(schemaPath.maxUpcomingParkingBookings, MAX_UPCOMING_BOOKINGS);
+      max(schemaPath.roomMaxDurationMinutes, MAX_ROOM_DURATION_MINUTES);
     },
     {
       submission: {

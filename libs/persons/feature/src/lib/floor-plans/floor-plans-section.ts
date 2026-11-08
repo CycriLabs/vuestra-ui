@@ -113,6 +113,36 @@ export function deskBookingLink(): string[] {
             {{ floorNames(floorPlan) }}
           </ng-template>
 
+          <ng-template let-floorPlan vxCellDef="desks">
+            <span class="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+              <span>{{ floorPlan.deskCount }}</span>
+              @if (floorPlan.parkingSpaceCount) {
+                <span
+                  class="inline-flex items-center gap-1"
+                  data-test="parking-space-count"
+                  [attr.title]="
+                    t('parkingSpaces', { count: floorPlan.parkingSpaceCount })
+                  "
+                >
+                  <vx-icon class="text-base">local_parking</vx-icon>
+                  {{ floorPlan.parkingSpaceCount }}
+                </span>
+              }
+              @if (floorPlan.meetingRoomCount) {
+                <span
+                  class="inline-flex items-center gap-1"
+                  data-test="meeting-room-count"
+                  [attr.title]="
+                    t('meetingRooms', { count: floorPlan.meetingRoomCount })
+                  "
+                >
+                  <vx-icon class="text-base">meeting_room</vx-icon>
+                  {{ floorPlan.meetingRoomCount }}
+                </span>
+              }
+            </span>
+          </ng-template>
+
           <ng-template let-floorPlan vxCellDef="rules">
             <div class="flex flex-wrap gap-1">
               @if (closedToday(floorPlan); as closure) {
@@ -199,9 +229,7 @@ export class FloorPlansSection {
       sortable: false,
     }),
     templateColumn<FloorPlanDto>('floors', `${I18N}.floors`),
-    textColumn<FloorPlanDto, 'deskCount'>('deskCount', `${I18N}.desks`, {
-      sortable: false,
-    }),
+    templateColumn<FloorPlanDto>('desks', `${I18N}.desks`),
     templateColumn<FloorPlanDto>('rules', `${I18N}.rules`),
     ...(this.store.canManage()
       ? [

@@ -337,5 +337,10 @@
     "close": "zum Schließen"
   },
   "office-presence": "Wer ist im Büro",
-  "colleagues": "Meine Kolleg:innen"
+  "colleagues": "Meine Kolleg:innen",
+  "deskType": {
+    "desk": "Arbeitsplatz",
+    "parkingSpace": "Parkplatz",
+    "meetingRoom": "Besprechungsraum"
+  }
 }

@@ -235,7 +235,11 @@
     "everyone": "Alle",
     "teamsHint": "Nur Mitglieder dieser Teams können Arbeitsplätze dieses Grundrisses buchen. Leer lassen für alle.",
     "hiddenFromOthers": "Für andere ausblenden",
-    "hiddenFromOthersHint": "Mitarbeiter außerhalb der Teams sehen den Grundriss gar nicht. Admins und Inhaber sehen ihn immer."
+    "hiddenFromOthersHint": "Mitarbeiter außerhalb der Teams sehen den Grundriss gar nicht. Admins und Inhaber sehen ihn immer.",
+    "opensAt": "Geöffnet ab",
+    "closesAt": "Geöffnet bis",
+    "openingHoursHint": "Besprechungsräume können innerhalb dieser Zeiten gebucht werden.",
+    "openingHoursInvalid": "Das Ende muss nach dem Beginn liegen."
   },
   "floorPlanClosuresDialog": {
     "title": "Schließzeiten von {{floorPlan}}",
@@ -299,7 +303,9 @@
     "allBookings": "Alle Buchungen",
     "only": "Nur {{teams}}",
     "onlyHidden": "Nur {{teams}}, für andere ausgeblendet",
-    "analytics": "Auswertung"
+    "analytics": "Auswertung",
+    "parkingSpaces": "{{count}} Parkplätze",
+    "meetingRooms": "{{count}} Besprechungsräume"
   },
   "deskBookingSettings": {
     "title": "Arbeitsplatzbuchung",
@@ -325,7 +331,11 @@
     "bookerNamesVisible": "Anzeigen, wer einen Arbeitsplatz gebucht hat",
     "bookerNamesVisibleHint": "Beschäftigte sehen die Namen anderer im Plan und unter „Wer ist im Büro“. Admins und Inhaber sehen sie immer.",
     "presenceReportEnabled": "Anwesenheitsbericht",
-    "presenceReportEnabledHint": "Admins und Inhaber sehen, wer an welchen Tagen einen Arbeitsplatz gebucht hat."
+    "presenceReportEnabledHint": "Admins und Inhaber sehen, wer an welchen Tagen einen Arbeitsplatz gebucht hat.",
+    "maxUpcomingParkingBookings": "Anstehende Parkplatzbuchungen pro Person",
+    "maxUpcomingParkingBookingsHint": "0 erlaubt beliebig viele; Parkplätze zählen nicht zu den Arbeitsplatzbuchungen.",
+    "roomMaxDurationMinutes": "Maximale Raumbuchung (Minuten)",
+    "roomMaxDurationMinutesHint": "Wie lange ein Besprechungsraum am Stück gebucht werden kann, 15 bis 1440 Minuten."
   },
   "deskProperties": {
     "title": "Arbeitsplatz-Eigenschaften",
@@ -346,6 +356,12 @@
       "update": "Die Eigenschaft konnte nicht gespeichert werden",
       "delete": "Die Eigenschaft konnte nicht gelöscht werden",
       "reorder": "Die Reihenfolge konnte nicht gespeichert werden"
+    },
+    "type": "Eigenschaften für",
+    "types": {
+      "DESK": "Arbeitsplätze",
+      "PARKING_SPACE": "Parkplätze",
+      "MEETING_ROOM": "Räume"
     }
   },
   "floorPlanEditor": {
@@ -381,7 +397,9 @@
       "DESK_MARKER_DUPLICATE": "Zwei Arbeitsplätze nutzen dieselbe Markierung.",
       "DESK_HAS_UPCOMING_BOOKINGS": "Arbeitsplatz {{desk}} hat anstehende Buchungen und kann nicht entfernt werden; deaktiviere ihn stattdessen.",
       "DESK_TEAM_INVALID": "Arbeitsplatz {{desk}} ist für ein Team buchbar, das es nicht (mehr) gibt.",
-      "PROPERTY": "Arbeitsplatz {{desk}}, {{property}}: {{message}}"
+      "PROPERTY": "Arbeitsplatz {{desk}}, {{property}}: {{message}}",
+      "DESK_TYPE_INVALID": "Arbeitsplatz {{desk}} hat eine unbekannte Art.",
+      "ROOM_CAPACITY_INVALID": "Raum {{desk}} braucht eine Kapazität von 1 bis 999 Personen."
     },
     "errors": {
       "save": "Der Grundriss konnte nicht gespeichert werden",
@@ -402,7 +420,16 @@
     "everyone": "Alle",
     "teamsHint": "Nur Mitglieder dieser Teams können den Arbeitsplatz buchen. Leer lassen für alle.",
     "unknownTeam": "Gelöschtes Team",
-    "properties": "Eigenschaften"
+    "properties": "Eigenschaften",
+    "type": "Art",
+    "types": {
+      "DESK": "Arbeitsplatz",
+      "PARKING_SPACE": "Parkplatz",
+      "MEETING_ROOM": "Raum"
+    },
+    "capacity": "Kapazität (Personen)",
+    "capacityHint": "Wie viele Personen der Raum fasst; Raumbuchungen mit mehr Teilnehmenden werden abgelehnt.",
+    "capacityRequired": "Die Kapazität muss mindestens 1 sein."
   },
   "deskBooking": {
     "organization": "Organisation",

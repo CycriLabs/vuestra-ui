@@ -1,10 +1,18 @@
-import { Component, computed, inject, Injector, input } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  Injector,
+  input,
+  signal,
+} from '@angular/core';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox } from '@vuestra/components/notification';
+import { SelectButtonImports } from '@vuestra/components/select-button';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
 import { ToastService } from '@vuestra/components/toast';
 import {
@@ -14,7 +22,13 @@ import {
   QueryClient,
 } from '@vuestra/core/http';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
-import { DESK_PROPERTY_TYPES, OrganizationDto } from '@vuestra/persons/api';
+import {
+  DESK_PROPERTY_TYPES,
+  DESK_TYPES,
+  DeskType,
+  DeskTypeIcons,
+  OrganizationDto,
+} from '@vuestra/persons/api';
 import {
   DESK_BOOKINGS_KEYS,
   DeskPropertiesRepository,
@@ -36,9 +50,9 @@ import { lastValueFrom, Observable } from 'rxjs';
 const I18N = 'persons.deskProperties';
 
 /**
- * The properties of the desks of an organization, e.g. a monitor or a
- * standing desk, which desks get values for in the floor plan editor and
- * bookings filter by. Admins and owners of an active organization add, edit,
+ * The properties of the desks of an organization per desk type, e.g. a
+ * monitor for desks or a charging station for parking spaces, which desks get
+ * values for in the floor plan editor and bookings filter by. Admins and owners of an active organization add, edit,
  * reorder and delete them; admins and owners of archived ones see them.
  */
 @Component({
@@ -49,6 +63,7 @@ const I18N = 'persons.deskProperties';
     CardImports,
     Icon,
     PropertyDefinitionsList,
+    SelectButtonImports,
     SkeletonComponent,
     TranslocoDirective,
   ],
@@ -62,6 +77,23 @@ const I18N = 'persons.deskProperties';
       <vx-card-header class="gap-1 px-4">
         <vx-card-title>{{ t('title') }}</vx-card-title>
         <vx-card-subtitle>{{ t('subtitle') }}</vx-card-subtitle>
+        <vx-select-button
+          class="mt-2 flex-wrap self-start"
+          data-test="desk-property-type"
+          size="sm"
+          [attr.aria-label]="t('type')"
+          [value]="type()"
+          (valueChange)="setType($any($event))"
+        >
+          @for (deskType of types; track deskType) {
+            <vx-select-button-option
+              [icon]="typeIcons[deskType]"
+              [value]="deskType"
+            >
+              {{ t('types.' + deskType) }}
+            </vx-select-button-option>
+          }
+        </vx-select-button>
         @if (canManage()) {
           <button
             class="self-start"
@@ -106,8 +138,13 @@ export class DeskPropertiesCard {
   private readonly repository = inject(DeskPropertiesRepository);
 
   readonly organization = input.required<OrganizationDto>();
+
+  protected readonly types = DESK_TYPES;
+  protected readonly typeIcons = DeskTypeIcons;
+  /** The desk type whose properties are shown. */
+  protected readonly type = signal<DeskType>('DESK');
   private readonly path = computed(() =>
-    DeskPropertiesRepository.path(this.organization().id)
+    DeskPropertiesRepository.path(this.organization().id, this.type())
   );
 
   /** Admins and owners change the properties of active organizations. */
@@ -186,6 +223,10 @@ export class DeskPropertiesCard {
       this.deleteMutation.isPending() ||
       this.reorderMutation.isPending()
   );
+
+  protected setType(type: DeskType | null) {
+    if (type) this.type.set(type);
+  }
 
   protected onAdd() {
     this.openDialog({}).subscribe(definition =>

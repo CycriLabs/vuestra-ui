@@ -11,6 +11,8 @@ export { type CreatePersonDto } from './lib/create-person';
 export {
   DeskBookingFrequencyMapping,
   DeskBookingSlotMapping,
+  ROOM_BOOKING_STEP_MINUTES,
+  ROOM_BOOKING_TITLE_MAX_LENGTH,
   type BookingPersonDto,
   type CreateDeskBookingDto,
   type CreateDeskBookingSeriesDto,
@@ -48,6 +50,7 @@ export {
   type UpdateDeskBookingSettingsDto,
 } from './lib/desk-booking-settings';
 export {
+  deskTypeOf,
   isDeskMarker,
   readDeskMarker,
   writeDeskMarker,
@@ -72,10 +75,15 @@ export {
 export {
   DAYS_OF_WEEK,
   DESK_PROPERTY_TYPES,
+  DESK_TYPES,
+  DeskTypeIcons,
+  DeskTypeMapping,
+  MAX_ROOM_CAPACITY,
   type CreateFloorPlanClosureDto,
   type CreateFloorPlanDto,
   type DayOfWeek,
   type DeskDto,
+  type DeskType,
   type FloorDto,
   type FloorPlanClosureDto,
   type FloorPlanClosureErrorCode,
@@ -96,6 +104,7 @@ export {
   type SettingsDto,
 } from './lib/person';
 export { PersonsApi } from './lib/persons-api';
+export { minutesOf, timeOf, timeOptions, toHourMinute } from './lib/room-times';
 export {
   type AddTeamMembersDto,
   type SaveTeamDto,

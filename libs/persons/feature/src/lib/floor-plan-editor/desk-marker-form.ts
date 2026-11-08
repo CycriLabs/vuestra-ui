@@ -13,36 +13,49 @@ import {
   apply,
   form,
   FormField,
+  max,
   maxLength,
+  min,
   validate,
 } from '@angular/forms/signals';
 import { FormFieldImports } from '@vuestra/components/form-field';
 import { Input } from '@vuestra/components/input';
 import { Select } from '@vuestra/components/select';
+import { SelectButtonImports } from '@vuestra/components/select-button';
 import { Switch } from '@vuestra/components/switch';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import {
+  DESK_TYPES,
   DeskMarkerData,
+  DeskType,
+  DeskTypeIcons,
+  MAX_ROOM_CAPACITY,
   readDeskMarker,
   TeamRefDto,
 } from '@vuestra/persons/api';
 import { FloorMarker } from '@vuestra/pro/floor-editor';
-import { PropertyDefinition } from '@vuestra/properties/api';
 import { propertiesSchema } from '@vuestra/properties/shared';
 import { PropertyForm } from '@vuestra/properties/ui';
-import { sameDesk, toDeskFormModel, toDeskMarkerData } from './desk-form-model';
+import {
+  DefinitionsByType,
+  definitionsOf,
+  sameDesk,
+  toDeskFormModel,
+  toDeskMarkerData,
+  withType,
+} from './desk-form-model';
 
 const I18N = 'persons.deskForm';
 /** Maximum length of desk numbers and descriptions, as stored by the backend. */
 const MAX_LENGTH = 255;
 
 /**
- * Desk settings of the selected floor editor marker: whether it is a
- * bookable desk, its number (required, unique within the floor plan), a
- * description, whether it is active (e.g. not during maintenance), the values
- * of the organization's desk properties (never required for desks) and the
- * teams it is bookable for. Emits every change of the desk, null if the
- * marker is no desk anymore.
+ * Desk settings of the selected floor editor marker: whether it is bookable
+ * and as what (desk, parking space or meeting room with its capacity), its
+ * number (required, unique within the floor plan), a description, whether it
+ * is active (e.g. not during maintenance), the values of the organization's
+ * properties of its type (never required) and the teams it is bookable for.
+ * Emits every change of the desk, null if the marker is no desk anymore.
  */
 @Component({
   selector: 'floor-plan-desk-form',
@@ -52,6 +65,7 @@ const MAX_LENGTH = 255;
     Input,
     PropertyForm,
     Select,
+    SelectButtonImports,
     Switch,
     TranslocoDirective,
   ],
@@ -73,6 +87,38 @@ const MAX_LENGTH = 255;
 
       @if (model().bookable) {
         @let f = form();
+        <vx-form-field>
+          <span id="desk-type-label" vxLabel>{{ t('type') }}</span>
+          <vx-select-button
+            aria-labelledby="desk-type-label"
+            class="flex-wrap"
+            data-test="desk-type"
+            id="desk-type"
+            size="sm"
+            [value]="model().type"
+            (valueChange)="setType($any($event))"
+          >
+            @for (type of types; track type) {
+              <vx-select-button-option [icon]="typeIcons[type]" [value]="type">
+                {{ t('types.' + type) }}
+              </vx-select-button-option>
+            }
+          </vx-select-button>
+        </vx-form-field>
+
+        @if (model().type === 'MEETING_ROOM') {
+          <vx-form-field>
+            <label for="desk-capacity" vxLabel>{{ t('capacity') }}</label>
+            <input
+              id="desk-capacity"
+              type="number"
+              vxInput
+              [formField]="$any(f.capacity)"
+            />
+            <vx-hint>{{ t('capacityHint') }}</vx-hint>
+          </vx-form-field>
+        }
+
         <vx-form-field>
           <label for="desk-number" vxLabel>{{ t('number') }}</label>
           <input
@@ -146,8 +192,8 @@ export class DeskMarkerForm {
   readonly marker = input.required<FloorMarker>();
   /** Desk numbers of the other desks of the floor plan, trimmed. */
   readonly otherNumbers = input<ReadonlySet<string>>(new Set());
-  /** The desk properties of the organization. */
-  readonly definitions = input<readonly PropertyDefinition[]>([]);
+  /** The properties of the organization per desk type. */
+  readonly definitions = input<DefinitionsByType>({});
   /** The teams of the organization. */
   readonly teams = input<readonly TeamRefDto[]>([]);
 
@@ -156,8 +202,15 @@ export class DeskMarkerForm {
 
   private readonly injector = inject(Injector);
 
+  protected readonly types = DESK_TYPES;
+  protected readonly typeIcons = DeskTypeIcons;
+
+  /** Changes only with the type, so the form is not built again on every edit. */
+  private readonly type = computed(() => this.model().type);
+
+  /** The properties of the type of the desk. */
   protected readonly propertyDefinitions = computed(() => [
-    ...this.definitions(),
+    ...definitionsOf(this.definitions(), this.type()),
   ]);
 
   /** The teams, and teams the desk is restricted to that no longer exist. */
@@ -170,9 +223,13 @@ export class DeskMarkerForm {
   });
 
   /** Reset whenever another marker is selected or the marker changes, e.g. by undo. */
-  protected readonly model = linkedSignal(() =>
-    toDeskFormModel(readDeskMarker(this.marker()), this.definitions())
-  );
+  protected readonly model = linkedSignal(() => {
+    const desk = readDeskMarker(this.marker());
+    return toDeskFormModel(
+      desk,
+      definitionsOf(this.definitions(), desk?.type ?? 'DESK')
+    );
+  });
 
   /** Built again for other desk properties, as they are fields of the form. */
   protected readonly form = computed(() => {
@@ -194,6 +251,13 @@ export class DeskMarkerForm {
               ? { kind: 'duplicate', message: this.message('numberDuplicate') }
               : undefined;
           });
+          validate(schemaPath.capacity, ({ value, valueOf }) =>
+            valueOf(schemaPath.type) === 'MEETING_ROOM' && !value()
+              ? { kind: 'required', message: this.message('capacityRequired') }
+              : undefined
+          );
+          min(schemaPath.capacity, 1);
+          max(schemaPath.capacity, MAX_ROOM_CAPACITY);
           maxLength(schemaPath.number, MAX_LENGTH);
           maxLength(schemaPath.description, MAX_LENGTH);
           apply(
@@ -211,7 +275,11 @@ export class DeskMarkerForm {
       const desk = toDeskMarkerData(this.model());
       untracked(() => {
         const stored = readDeskMarker(this.marker());
-        if (!sameDesk(desk, stored, this.definitions())) {
+        const definitions = definitionsOf(
+          this.definitions(),
+          stored?.type ?? 'DESK'
+        );
+        if (!sameDesk(desk, stored, definitions)) {
           this.deskChange.emit(desk);
         }
       });
@@ -220,6 +288,13 @@ export class DeskMarkerForm {
 
   protected setBookable(bookable: boolean) {
     this.model.update(model => ({ ...model, bookable }));
+  }
+
+  protected setType(type: DeskType | null) {
+    if (!type) return;
+    this.model.update(model =>
+      withType(model, type, definitionsOf(this.definitions(), type))
+    );
   }
 
   protected setActive(active: boolean) {

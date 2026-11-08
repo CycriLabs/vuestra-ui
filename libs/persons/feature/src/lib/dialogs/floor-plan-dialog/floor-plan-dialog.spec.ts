@@ -71,6 +71,8 @@ describe('FloorPlanDialog', () => {
       building: 'Main building',
       bookableWeekdays: [...DAYS_OF_WEEK],
       capacityPercent: 100,
+      opensAt: '07:00',
+      closesAt: '20:00',
     });
   });
 
@@ -95,6 +97,8 @@ describe('FloorPlanDialog', () => {
         'FRIDAY',
       ],
       capacityPercent: 50,
+      opensAt: '07:00',
+      closesAt: '20:00',
     });
   });
 
@@ -154,6 +158,8 @@ describe('FloorPlanDialog', () => {
       building: testFloorPlans('org-1')[0].building,
       bookableWeekdays: ['MONDAY', 'FRIDAY'],
       capacityPercent: 40,
+      opensAt: '08:00',
+      closesAt: '18:00',
       teamIds: [],
       hiddenFromOthers: false,
     });

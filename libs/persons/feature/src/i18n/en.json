@@ -235,7 +235,11 @@
     "everyone": "Everyone",
     "teamsHint": "Only members of these teams can book desks of this floor plan. Leave empty for everyone.",
     "hiddenFromOthers": "Hide from others",
-    "hiddenFromOthersHint": "Employees outside the teams do not see the floor plan at all. Admins and owners always see it."
+    "hiddenFromOthersHint": "Employees outside the teams do not see the floor plan at all. Admins and owners always see it.",
+    "opensAt": "Opens at",
+    "closesAt": "Closes at",
+    "openingHoursHint": "Meeting rooms can be booked within these hours.",
+    "openingHoursInvalid": "The end must be after the start."
   },
   "floorPlanClosuresDialog": {
     "title": "Closures of {{floorPlan}}",
@@ -299,7 +303,9 @@
     "allBookings": "All bookings",
     "only": "Only {{teams}}",
     "onlyHidden": "Only {{teams}}, hidden from others",
-    "analytics": "Analytics"
+    "analytics": "Analytics",
+    "parkingSpaces": "{{count}} parking spaces",
+    "meetingRooms": "{{count}} meeting rooms"
   },
   "deskBookingSettings": {
     "title": "Desk booking",
@@ -325,7 +331,11 @@
     "bookerNamesVisible": "Show who booked a desk",
     "bookerNamesVisibleHint": "Employees see the names of others on the plan and in \"Who is in the office\". Admins and owners always do.",
     "presenceReportEnabled": "Presence report",
-    "presenceReportEnabledHint": "Admins and owners can see who booked a desk on which days."
+    "presenceReportEnabledHint": "Admins and owners can see who booked a desk on which days.",
+    "maxUpcomingParkingBookings": "Upcoming parking bookings per person",
+    "maxUpcomingParkingBookingsHint": "0 allows any number; parking spaces do not count as desk bookings.",
+    "roomMaxDurationMinutes": "Longest room booking (minutes)",
+    "roomMaxDurationMinutesHint": "How long a meeting room can be booked at a time, 15 to 1440 minutes."
   },
   "deskProperties": {
     "title": "Desk Properties",
@@ -346,6 +356,12 @@
       "update": "The property could not be saved",
       "delete": "The property could not be deleted",
       "reorder": "The order could not be saved"
+    },
+    "type": "Properties for",
+    "types": {
+      "DESK": "Desks",
+      "PARKING_SPACE": "Parking spaces",
+      "MEETING_ROOM": "Rooms"
     }
   },
   "floorPlanEditor": {
@@ -381,7 +397,9 @@
       "DESK_MARKER_DUPLICATE": "Two desks use the same marker.",
       "DESK_HAS_UPCOMING_BOOKINGS": "Desk {{desk}} has upcoming bookings and cannot be removed; deactivate it instead.",
       "DESK_TEAM_INVALID": "Desk {{desk}} is bookable for a team that does not exist (anymore).",
-      "PROPERTY": "Desk {{desk}}, {{property}}: {{message}}"
+      "PROPERTY": "Desk {{desk}}, {{property}}: {{message}}",
+      "DESK_TYPE_INVALID": "Desk {{desk}} has an unknown type.",
+      "ROOM_CAPACITY_INVALID": "Room {{desk}} needs a capacity of 1 to 999 people."
     },
     "errors": {
       "save": "The floor plan could not be saved",
@@ -402,7 +420,16 @@
     "everyone": "Everyone",
     "teamsHint": "Only members of these teams can book the desk. Leave empty for everyone.",
     "unknownTeam": "Deleted team",
-    "properties": "Properties"
+    "properties": "Properties",
+    "type": "Type",
+    "types": {
+      "DESK": "Desk",
+      "PARKING_SPACE": "Parking space",
+      "MEETING_ROOM": "Room"
+    },
+    "capacity": "Capacity (people)",
+    "capacityHint": "How many people the room holds; room bookings with more attendees are rejected.",
+    "capacityRequired": "The capacity must be at least 1."
   },
   "deskBooking": {
     "organization": "Organization",

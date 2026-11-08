@@ -1,16 +1,19 @@
-import { DayOfWeek } from './floor-plan';
+import { DayOfWeek, DeskType } from './floor-plan';
 import { BookingPersonDto, DeskBookingSlot } from './desk-booking';
 
-/** Date range (inclusive, ISO dates) and optionally one floor plan. */
+/** Date range (inclusive, ISO dates), optionally one floor plan, and the desk type. */
 export interface DeskAnalyticsRequestDto {
   from: string;
   to: string;
   floorPlan?: string | null;
+  /** Desks if missing. */
+  type?: DeskType;
 }
 
 /**
  * Booked against bookable desk slots of a floor plan on a day: a half day is one slot, a full
- * day two. Bookable are two slots per active desk on bookable weekdays outside closures.
+ * day two. Bookable are two slots per active desk on bookable weekdays outside closures. Meeting
+ * rooms count quarter hours within the opening hours instead.
  */
 export interface OccupancyDayDto {
   date: string;
@@ -43,6 +46,9 @@ export interface OccupancyDto {
 export interface PresenceReportEntryDto {
   date: string;
   slot: DeskBookingSlot;
+  /** The time range (`HH:mm:ss`) of meeting room bookings. */
+  startTime?: string | null;
+  endTime?: string | null;
   floorPlanName: string;
   deskNumber: string;
 }

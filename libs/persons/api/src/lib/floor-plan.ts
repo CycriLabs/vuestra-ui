@@ -25,6 +25,35 @@ export const DAYS_OF_WEEK: readonly DayOfWeek[] = [
   'SUNDAY',
 ];
 
+/**
+ * What a desk of a floor plan is: a desk booked per half day, a parking space booked like a desk
+ * with its own upcoming-booking limit, or a meeting room booked for a time range with attendees.
+ */
+export type DeskType = 'DESK' | 'PARKING_SPACE' | 'MEETING_ROOM';
+
+/** All desk types, desks first. */
+export const DESK_TYPES: readonly DeskType[] = [
+  'DESK',
+  'PARKING_SPACE',
+  'MEETING_ROOM',
+];
+
+export const DeskTypeMapping: Record<DeskType, string> = {
+  ['DESK']: 'deskType.desk',
+  ['PARKING_SPACE']: 'deskType.parkingSpace',
+  ['MEETING_ROOM']: 'deskType.meetingRoom',
+};
+
+/** The icon of a desk type. */
+export const DeskTypeIcons: Record<DeskType, string> = {
+  ['DESK']: 'chair',
+  ['PARKING_SPACE']: 'local_parking',
+  ['MEETING_ROOM']: 'meeting_room',
+};
+
+/** The most people a meeting room holds. */
+export const MAX_ROOM_CAPACITY = 999;
+
 /** A floor of a floor plan layout. */
 export interface FloorDto {
   id: string;
@@ -38,9 +67,12 @@ export interface DeskDto {
   markerId: string;
   floorId: string;
   number: string;
+  type: DeskType;
+  /** How many people a meeting room holds; null for desks and parking spaces. */
+  capacity?: number | null;
   description?: string | null;
   active: boolean;
-  /** Values of the organization's desk properties, by key. */
+  /** Values of the organization's properties of the desk type, by key. */
   properties?: PropertyValues;
   /** Teams the desk is restricted to; empty for everyone. */
   teamIds?: string[];
@@ -58,12 +90,17 @@ export interface FloorPlanDto {
   building: string;
   floors: FloorDto[];
   deskCount: number;
+  parkingSpaceCount: number;
+  meetingRoomCount: number;
   /** Version the next layout save is based on; a stale version answers 409. */
   version: number;
   /** Weekdays on which desks can be booked. */
   bookableWeekdays: DayOfWeek[];
   /** Share of the active desks that can be booked per half day; 100 is no cap. */
   capacityPercent: number;
+  /** Opening hours (`HH:mm:ss`) within which meeting rooms can be booked. */
+  opensAt: string;
+  closesAt: string;
   /** Closures ending today or later. */
   closures: FloorPlanClosureDto[];
   /** Teams the floor plan is restricted to; empty for everyone. */
@@ -85,6 +122,9 @@ export interface CreateFloorPlanDto {
   bookableWeekdays?: DayOfWeek[];
   /** 1 to 100; new floor plans default to 100 (no cap). */
   capacityPercent?: number;
+  /** `HH:mm`, before `closesAt`; new floor plans default to 07:00 to 20:00. */
+  opensAt?: string;
+  closesAt?: string;
 }
 
 /** Without `teamIds` and `hiddenFromOthers`, an update keeps the current values. */
@@ -133,12 +173,15 @@ export type FloorPlanLayoutErrorCode =
   | 'DESK_MARKER_DUPLICATE'
   | 'DESK_HAS_UPCOMING_BOOKINGS'
   | 'DESK_TEAM_INVALID'
+  | 'DESK_TYPE_INVALID'
+  | 'ROOM_CAPACITY_INVALID'
+  | 'OPENING_HOURS_INVALID'
   | PropertyValueErrorCode;
 
 /** Code of a rejected closure (400 `VALIDATION_ERROR`). */
 export type FloorPlanClosureErrorCode = 'CLOSURE_ENDS_BEFORE_START';
 
-/** The property types desks support; the free desk search filters by them. */
+/** The property types desks of all types support; the free desk search filters by them. */
 export const DESK_PROPERTY_TYPES: readonly PropertyType[] = [
   'CHECKBOX',
   'NUMBER',

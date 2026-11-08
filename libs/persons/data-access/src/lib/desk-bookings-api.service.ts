@@ -16,6 +16,7 @@ import {
   FloorPlanAvailabilityDto,
   FloorPlansApi,
   FreeDeskDto,
+  DeskType,
   FreeDesksRequestDto,
   MyDeskBookingsRequestParamDto,
   OrganizationDeskBookingsRequestParamDto,
@@ -30,7 +31,8 @@ export const DESK_BOOKINGS_KEYS = {
     organizationId: string,
     floorPlanId: string,
     date: string,
-    personId?: string | null
+    personId?: string | null,
+    type: DeskType = 'DESK'
   ) =>
     [
       ...DESK_BOOKINGS_KEYS.all(),
@@ -38,6 +40,7 @@ export const DESK_BOOKINGS_KEYS = {
       organizationId,
       floorPlanId,
       date,
+      type,
       ...(personId ? [personId] : []),
     ] as const,
   freeDesks: (organizationId: string, request: FreeDesksRequestDto) =>
@@ -84,21 +87,26 @@ export class DeskBookingsApiService {
   private readonly rb = inject(RequestBuilder);
 
   /**
-   * The desks of the floor plan with their bookings on the date (`yyyy-MM-dd`).
-   * With `personId` (admins and owners), restrictions are evaluated for that
-   * employee instead of the current person.
+   * The desks of a type of the floor plan with their bookings on the date
+   * (`yyyy-MM-dd`). With `personId` (admins and owners), restrictions are
+   * evaluated for that employee instead of the current person.
    */
   availability(
     organizationId: string,
     floorPlanId: string,
     date: string,
-    personId?: string | null
+    personId?: string | null,
+    type: DeskType = 'DESK'
   ): Observable<FloorPlanAvailabilityDto> {
     return this.rb.get<FloorPlanAvailabilityDto>(
       FloorPlansApi.QUERY_AVAILABILITY,
       {
         path: { id: organizationId, floorPlanId },
-        query: personId ? { date, personId } : { date },
+        query: {
+          date,
+          ...(personId ? { personId } : {}),
+          ...(type !== 'DESK' ? { type } : {}),
+        },
       }
     );
   }
@@ -111,12 +119,15 @@ export class DeskBookingsApiService {
     organizationId: string,
     request: FreeDesksRequestDto
   ): Observable<FreeDeskDto[]> {
-    const { filters, personId, ...params } = request;
+    const { filters, ...params } = request;
     return this.rb.get<FreeDeskDto[]>(FloorPlansApi.QUERY_FREE_DESKS, {
       path: { id: organizationId },
       query: {
-        ...params,
-        ...(personId ? { personId } : {}),
+        ...Object.fromEntries(
+          Object.entries(params).filter(
+            ([, value]) => value !== undefined && value !== null && value !== ''
+          )
+        ),
         ...toPropertyFilterParams(filters),
       },
     });
