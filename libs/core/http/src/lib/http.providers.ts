@@ -78,7 +78,10 @@ export function provideHttp(config: HttpConfigOptions): EnvironmentProviders {
         }),
     },
     provideHttpClient(withInterceptorsFromDi()),
-    provideTanStackQuery(QUERY_CLIENT, withDevtools()),
+    provideTanStackQuery(
+      QUERY_CLIENT,
+      withDevtools(() => ({ loadDevtools: config.devtools ?? 'auto' }))
+    ),
     HttpConfiguration,
     HttpErrorHandler,
     {
