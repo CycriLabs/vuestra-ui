@@ -16,151 +16,182 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CollectionDto } from '@vuestra/backend/api';
 import { Button } from '@vuestra/components/button';
 import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { isTypingInForm } from '@vuestra/components/hotkeys';
 import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
 import { PageEvent, Paginator } from '@vuestra/components/paginator';
+import { TableImports } from '@vuestra/components/table';
 import { WINDOW } from '@vuestra/core/common';
-import { TranslocoDirective } from '@vuestra/core/i18n';
-import { PersonAvatarLazy } from '@vuestra/persons/shared';
-import { ProjectDto } from '@vuestra/projects/api';
-import { ProjectStatusTag, ProjectTypeTag } from '@vuestra/projects/ui';
+import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
+import { DateFormatOptions } from '@vuestra/core/l10n';
+import { ProjectDto, ProjectTypeMapping } from '@vuestra/projects/api';
+import { DueDate, ProjectStatusTag } from '@vuestra/projects/ui';
 import { fromEvent } from 'rxjs';
+import { PersonAvatarById } from './person-avatar-by-id';
 import { ProjectListItem } from './project-list-item';
-import { ProjectTeam } from './project-team';
 
 export const LEFT_ARROW = 37;
 export const RIGHT_ARROW = 39;
 
+const COLUMNS = ['project', 'type', 'status', 'manager', 'due', 'actions'];
+
+/** Up to two initials of a project title, e.g. "MW" for "Mobile Web". */
+export function projectInitials(title: string): string {
+  return title
+    .split(/[\s\-_]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(word => word.charAt(0).toLocaleUpperCase())
+    .join('');
+}
+
+/**
+ * Table of projects with a footer to page through them. The arrow keys move
+ * the selection (left/right change the page), Enter opens the project.
+ */
 @Component({
   selector: 'project-list',
   imports: [
     RouterLink,
     TranslocoDirective,
+    TranslocoPipe,
     Button,
     DateTimeDisplayComponent,
     Icon,
+    MenuImports,
     Paginator,
-    PersonAvatarLazy,
-    ProjectTeam,
+    TableImports,
+    DueDate,
+    PersonAvatarById,
     ProjectStatusTag,
-    ProjectTypeTag,
     ProjectListItem,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secOverview.table'">
-      <div class="mb-2 overflow-auto" role="table">
-        <div role="rowgroup">
-          <div
-            class="grid min-w-300 grid-cols-[110px_minmax(320px,1fr)_110px_300px_300px_300px] items-center gap-x-4 border-b p-2"
-            role="row"
-          >
-            <div
-              class="text-muted-foreground text-center text-xs"
-              role="columnheader"
-            >
-              {{ t('status') }}
-            </div>
-            <div class="text-muted-foreground text-xs" role="columnheader">
-              {{ t('title') }}
-            </div>
-            <div
-              class="text-muted-foreground text-center text-xs"
-              role="columnheader"
-            >
-              {{ t('type') }}
-            </div>
-            <div class="text-muted-foreground text-xs" role="columnheader">
-              {{ t('manager') }}
-            </div>
-            <div class="text-muted-foreground text-xs" role="columnheader">
-              {{ t('team') }}
-            </div>
-            <div
-              class="text-muted-foreground text-right text-xs"
-              role="columnheader"
-            >
-              {{ t('actions') }}
-            </div>
-          </div>
-        </div>
-
-        <div role="rowgroup">
-          @for (project of projects().data; track project.slug) {
-            <div
-              class="project-grid-row grid min-w-300 grid-cols-[110px_minmax(320px,1fr)_110px_300px_300px_300px] items-center gap-x-4 border-b p-2"
-              role="row"
-              [projectListItem]="project"
-            >
-              <div class="text-center" role="cell">
-                <project-status-tag [state]="project.state" />
-              </div>
-
-              <div role="cell">
-                <a class="text-sm font-bold" [routerLink]="project.slug">
-                  {{ project.title }}
-                </a>
-                <small class="text-muted-foreground flex gap-1 text-xs">
-                  {{ t('createdOn') }}
-                  <vx-date-time [date]="project.created" />
-                </small>
-              </div>
-
-              <div class="text-center" role="cell">
-                <project-type-tag [type]="project.type" />
-              </div>
-
-              <div role="cell">
-                @if (project.manager) {
-                  <person-avatar-lazy
-                    showInfo="true"
-                    [personId]="project.manager"
-                  />
-                }
-              </div>
-
-              <div role="cell">
-                <project-team [projectSlug]="project.slug" />
-              </div>
-
-              <div role="cell">
-                <div class="flex justify-end gap-2">
-                  <a variant="outline" vx-button [routerLink]="project.slug">
-                    <vx-icon>pageview</vx-icon>
-                    {{ t('view') }}
+      <div class="overflow-auto">
+        <table cdk-table [dataSource]="projects().data" [trackBy]="trackBySlug">
+          <ng-container cdkColumnDef="project">
+            <th *cdkHeaderCellDef cdk-header-cell>{{ t('project') }}</th>
+            <td *cdkCellDef="let project" cdk-cell>
+              <div class="flex min-w-60 items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  class="bg-muted text-muted-foreground flex size-[30px] shrink-0 items-center justify-center rounded-md text-xs font-semibold"
+                >
+                  {{ initials(project.title) }}
+                </span>
+                <div class="flex min-w-0 flex-col">
+                  <a
+                    class="text-foreground truncate font-semibold hover:underline"
+                    [routerLink]="project.slug"
+                  >
+                    {{ project.title }}
                   </a>
-                  <button vx-button (click)="onDeleteProject(project)">
-                    <vx-icon>delete</vx-icon>
-                    {{ t('delete') }}
-                  </button>
+                  <span class="text-muted-foreground flex gap-1 text-xs">
+                    {{ t('created') }}
+                    <vx-date-time
+                      class="inline"
+                      [date]="project.created"
+                      [options]="dateOptions"
+                    />
+                  </span>
                 </div>
               </div>
-            </div>
-          }
-        </div>
+            </td>
+          </ng-container>
+
+          <ng-container cdkColumnDef="type">
+            <th *cdkHeaderCellDef cdk-header-cell>{{ t('type') }}</th>
+            <td *cdkCellDef="let project" cdk-cell class="whitespace-nowrap">
+              {{ typeLabel(project) | transloco }}
+            </td>
+          </ng-container>
+
+          <ng-container cdkColumnDef="status">
+            <th *cdkHeaderCellDef cdk-header-cell>{{ t('status') }}</th>
+            <td *cdkCellDef="let project" cdk-cell>
+              <project-status-tag [state]="project.state" />
+            </td>
+          </ng-container>
+
+          <ng-container cdkColumnDef="manager">
+            <th *cdkHeaderCellDef cdk-header-cell>{{ t('manager') }}</th>
+            <td *cdkCellDef="let project" cdk-cell>
+              @if (project.manager) {
+                <person-avatar-by-id showName [personId]="project.manager" />
+              } @else {
+                <span class="text-muted-foreground">{{ t('notSet') }}</span>
+              }
+            </td>
+          </ng-container>
+
+          <ng-container cdkColumnDef="due">
+            <th *cdkHeaderCellDef cdk-header-cell>{{ t('due') }}</th>
+            <td *cdkCellDef="let project" cdk-cell>
+              <due-date
+                [date]="project.dueDate"
+                [done]="project.state !== 'ACTIVE'"
+              />
+            </td>
+          </ng-container>
+
+          <ng-container cdkColumnDef="actions">
+            <th *cdkHeaderCellDef cdk-header-cell class="w-12">
+              <span class="sr-only">{{ t('actions') }}</span>
+            </th>
+            <td *cdkCellDef="let project" cdk-cell class="w-12 text-end">
+              <button
+                size="icon-s"
+                variant="none"
+                vx-button
+                [attr.aria-label]="t('moreActions', { project: project.title })"
+                [vxMenuTrigger]="menu"
+              >
+                <vx-icon size="s">more_horiz</vx-icon>
+              </button>
+              <vx-menu #menu="ngMenu">
+                <ng-template ngMenuContent>
+                  <button value="edit" vxMenuItem (click)="edit.emit(project)">
+                    <vx-icon size="s">edit</vx-icon>
+                    <span>{{ t('edit') }}</span>
+                  </button>
+                  <button
+                    value="delete"
+                    variant="destructive"
+                    vxMenuItem
+                    (click)="delete.emit(project)"
+                  >
+                    <vx-icon size="s">delete</vx-icon>
+                    <span>{{ t('delete') }}</span>
+                  </button>
+                </ng-template>
+              </vx-menu>
+            </td>
+          </ng-container>
+
+          <tr *cdkHeaderRowDef="columns" cdk-header-row></tr>
+          <tr
+            *cdkRowDef="let project; columns: columns"
+            cdk-row
+            [projectListItem]="project"
+          ></tr>
+        </table>
       </div>
 
       <vx-paginator
         #paginator
         align="end"
+        class="border-t px-3 py-2"
+        showPageSizeSelector
         [currentPage]="pageIndex()"
         [pageSize]="pageSize()"
-        [showFirstLastButtons]="true"
-        [showPageInfo]="true"
-        [showPageNumbers]="true"
-        [showPageSizeSelector]="true"
+        [pageSizeOptions]="pageSizeOptions"
         [totalItems]="total()"
         (page)="onPage($event)"
       />
     </ng-container>
   `,
-  styles: [
-    `
-      .project-grid-row.active {
-        background-color: var(--secondary);
-        box-shadow: inset 0 0 0 1px
-          color-mix(in oklab, var(--primary) 35%, transparent);
-      }
-    `,
-  ],
+  host: { class: 'flex flex-col' },
 })
 export class ProjectList {
   readonly projects = input.required<CollectionDto<ProjectDto>>();
@@ -168,6 +199,7 @@ export class ProjectList {
   readonly pageSize = input.required<number>();
   readonly pageIndex = input.required<number>();
 
+  readonly edit = output<ProjectDto>();
   readonly delete = output<ProjectDto>();
   readonly pageChange = output<PageEvent>();
 
@@ -182,6 +214,12 @@ export class ProjectList {
     this.injector
   ).withWrap();
   protected readonly selectedItem = signal<ProjectDto | null>(null);
+
+  protected readonly columns = COLUMNS;
+  protected readonly pageSizeOptions = [10, 25, 50, 100];
+  protected readonly dateOptions: DateFormatOptions = { dateStyle: 'medium' };
+  protected readonly trackBySlug = (_index: number, project: ProjectDto) =>
+    project.slug;
 
   constructor() {
     effect(() => {
@@ -202,13 +240,20 @@ export class ProjectList {
     fromEvent<KeyboardEvent>(this.window, 'keydown')
       .pipe(takeUntilDestroyed())
       .subscribe(event => {
+        // buttons and links (e.g. the row menu) handle their own keys
+        const target = event.target as HTMLElement | null;
+        if (target?.closest?.('button, a, [role=menu]')) {
+          return;
+        }
+
         if (event.key === 'Enter') {
           this.navigateToTheActiveItem();
         } else {
           this.keyManager.onKeydown(event);
         }
 
-        if (!event.defaultPrevented) {
+        // left and right move the caret while typing in the search
+        if (!event.defaultPrevented && !isTypingInForm(event)) {
           const keyCode = event.keyCode;
           switch (keyCode) {
             case RIGHT_ARROW:
@@ -226,12 +271,16 @@ export class ProjectList {
       });
   }
 
-  onPage(event: PageEvent) {
-    this.pageChange.emit(event);
+  protected initials(title: string): string {
+    return projectInitials(title);
   }
 
-  onDeleteProject(project: ProjectDto) {
-    this.delete.emit(project);
+  protected typeLabel(project: ProjectDto): string {
+    return ProjectTypeMapping[project.type] ?? project.type;
+  }
+
+  onPage(event: PageEvent) {
+    this.pageChange.emit(event);
   }
 
   private navigateToTheActiveItem() {

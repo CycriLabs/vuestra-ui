@@ -5,7 +5,7 @@ import { ProjectDto } from '@vuestra/projects/api';
 @Directive({
   selector: '[projectListItem]',
   host: {
-    '[class.active]': 'isActive()',
+    '[attr.data-selected]': 'isActive()',
   },
 })
 export class ProjectListItem implements Highlightable {

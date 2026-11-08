@@ -91,6 +91,18 @@
     "cancel": "Cancel",
     "create": "Create"
   },
+  "editProjectDialog": {
+    "dialogTitle": "Edit project",
+    "title": "Title",
+    "type": "Type",
+    "state": "Status",
+    "manager": "Manager",
+    "managerPlaceholder": "Pick a person",
+    "startDate": "Start date",
+    "dueDate": "Due date",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
   "createIssueDialog": {
     "dialogTitleChild": "Create Child Issue of {{parent}}",
     "dialogTitle": "Create New Issue",
@@ -187,18 +199,27 @@
   },
   "secOverview": {
     "projects": "Projects",
-    "create": "Create",
-    "noProjectsTitle": "No Projects Available",
-    "noProjectsDescription": "There are currently no projects matching your criteria. Add a new one.",
+    "description": "All projects of your organization, their type, status and manager.",
+    "newProject": "New project",
+    "search": "Search projects",
+    "statusFilter": "Status",
+    "all": "All",
+    "active": "Active",
+    "archived": "Archived",
+    "type": "Type",
+    "noProjectsTitle": "No projects",
+    "noProjectsDescription": "No project matches the search and filters.",
     "table": {
-      "status": "Status",
-      "title": "Title",
+      "project": "Project",
+      "created": "Created",
       "type": "Type",
+      "status": "Status",
       "manager": "Manager",
-      "team": "Team",
+      "due": "Due",
+      "notSet": "Not set",
       "actions": "Actions",
-      "createdOn": "Created on",
-      "view": "View",
+      "moreActions": "More actions for {{project}}",
+      "edit": "Edit",
       "delete": "Delete"
     }
   },
@@ -293,9 +314,9 @@
     "finished": "Finished"
   },
   "secIssuesOverview": {
-    "issues": "Issue Overview",
-    "createIssue": "Create Issue",
-    "deleteIssue": "Delete Issue",
+    "issues": "Issues",
+    "description": "Issues across all projects.",
+    "newIssue": "New issue",
     "type": "Type",
     "key": "Key",
     "title": "Title",
@@ -303,11 +324,43 @@
     "priority": "Priority",
     "created": "Created",
     "updated": "Updated",
-    "startDate": "Start Date",
-    "dueDate": "Due Date",
+    "startDate": "Start date",
+    "dueDate": "Due",
     "creator": "Creator",
     "assignee": "Assignee",
-    "project": "Project"
+    "project": "Project",
+    "count": "{{count}} issues",
+    "countOne": "1 issue",
+    "columns": "Columns",
+    "deleteDialog": {
+      "title": "Delete issues",
+      "message": "Delete the selected issues ({{count}})? This can't be undone."
+    },
+    "bulk": {
+      "label": "Selected issues",
+      "selected": "{{count}} selected",
+      "oneProject": "Select issues of one project",
+      "clear": "Clear selection",
+      "move": {
+        "action": "Move to state",
+        "title": "Move issues",
+        "success": "Issues moved: {{count}}",
+        "partial": "Moved {{count}} of {{total}} issues; the others could not be changed."
+      },
+      "assign": {
+        "action": "Assign",
+        "unassign": "Unassigned",
+        "title": "Assign issues",
+        "success": "Issues assigned: {{count}}",
+        "partial": "Assigned {{count}} of {{total}} issues; the others could not be changed."
+      },
+      "delete": {
+        "action": "Delete",
+        "title": "Delete issues",
+        "success": "Issues deleted: {{count}}",
+        "error": "Deleting the issues failed. {{message}}"
+      }
+    }
   },
   "secViewIssue": {
     "deleteIssue": "Delete Issue",
