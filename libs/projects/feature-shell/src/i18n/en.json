@@ -296,42 +296,43 @@
     "noMilestones": "No milestones yet."
   },
   "secViewBoards": {
-    "board": "Board",
     "selectBoard": "Select board",
     "defaultSwimlane": "Other issues",
-    "createBoard": "Create board",
+    "createBoard": "New board",
     "editBoard": "Edit board",
     "noBoards": "The project has no boards yet.",
-    "noWorkflow": "Assign a workflow to the project to use boards."
+    "noWorkflow": "Assign a workflow to the project to use boards.",
+    "swimlanes": "Swimlanes: {{ names }}",
+    "noSwimlanes": "None"
   },
   "secViewBacklog": {
     "backlog": "Backlog",
     "active": "Active",
-    "issueCount": "Issues",
-    "estimation": "Estimation",
+    "issueCount": "{{ count }} issues",
+    "openIssues": "{{ count }} open issues · {{ estimation }}",
+    "progress": "Sprint progress",
+    "done": "{{ done }} / {{ committed }} done",
     "noIssues": "No issues, drag issues here to plan them.",
+    "addIssue": "Add issue to backlog",
     "scrumDisabled": "Scrum is not enabled for the project. Enable it in the project details to plan work in sprints.",
     "createSprint": "Create sprint",
     "start": "Start",
-    "complete": "Complete",
+    "completeSprint": "Complete sprint",
     "otherSprintActive": "Complete the active sprint first.",
-    "editSprint": "Edit {{ sprint }}",
-    "deleteSprint": "Delete {{ sprint }}"
+    "sprintActions": "Actions of {{ sprint }}",
+    "edit": "Edit",
+    "delete": "Delete"
   },
   "secViewSprint": {
+    "active": "Active",
+    "noGoal": "No goal set",
     "done": "Done",
-    "daysLeft": "{{ days }} days left",
-    "lastDay": "Last day",
-    "ended": "Ended",
-    "noEndDate": "No end date",
-    "assignees": "Assignees",
-    "allAssignees": "All assignees",
-    "types": "Types",
-    "allTypes": "All types",
+    "issuesDone": "{{ done }} of {{ total }} issues done",
+    "planInBacklog": "Plan in backlog",
+    "complete": "Complete sprint",
     "noActiveSprint": "There is no active sprint. Start a sprint in the backlog.",
     "scrumDisabled": "Scrum is not enabled for the project. Enable it in the project details to plan work in sprints.",
-    "noWorkflow": "Assign a workflow to the project to use the sprint board.",
-    "complete": "Complete sprint"
+    "noWorkflow": "Assign a workflow to the project to use the sprint board."
   },
   "secViewMilestones": {
     "addMilestone": "Add Milestone",
@@ -435,5 +436,13 @@
     "remaining": "Remaining",
     "removeRelationship": "Remove relationship",
     "addTimeLog": "Log time"
+  },
+  "board": {
+    "filterCards": "Filter cards",
+    "assignee": "Assignee",
+    "type": "Type",
+    "noIssues": "No issues",
+    "otherStates": "Not in this workflow",
+    "newIssue": "New issue"
   }
 }

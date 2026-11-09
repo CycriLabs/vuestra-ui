@@ -1,7 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { BoardMove } from '@vuestra/pro/board';
-import { Button } from '@vuestra/components/button';
-import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { TranslocoDirective } from '@vuestra/core/i18n';
@@ -20,8 +18,6 @@ import { SprintBoard } from './sprint-board';
   imports: [
     TranslocoDirective,
     ApiErrorBox,
-    Button,
-    Icon,
     NotificationBox,
     SkeletonDirective,
     SprintBoard,
@@ -47,15 +43,6 @@ import { SprintBoard } from './sprint-board';
       } @else if (store.loading() || !workflowQuery.isSuccess()) {
         <div *vxSkeleton="true; height: '300px'"></div>
       } @else if (store.activeSprint(); as sprint) {
-        <div class="mb-2 flex items-center justify-end gap-2">
-          <button
-            variant="outline"
-            vx-button
-            (click)="actions.openCompleteDialog(sprint)"
-          >
-            <vx-icon>flag</vx-icon> {{ t('complete') }}
-          </button>
-        </div>
         <sprint-board
           class="min-h-0 flex-1"
           [assigneeNames]="store.assigneeNames()"
@@ -64,6 +51,7 @@ import { SprintBoard } from './sprint-board';
           [projectSlug]="store.projectSlug()"
           [sprint]="sprint"
           [workflow]="workflowQuery.data()"
+          (completeSprint)="actions.openCompleteDialog($event)"
           (moved)="onMoved($event)"
         />
       } @else {

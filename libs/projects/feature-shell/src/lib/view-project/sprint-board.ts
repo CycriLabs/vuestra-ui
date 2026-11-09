@@ -6,28 +6,34 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Button } from '@vuestra/components/button';
+import { Icon } from '@vuestra/components/icon';
+import { Progress } from '@vuestra/components/progress';
+import { Tag } from '@vuestra/components/tag';
+import { translateSignal, TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDatePipe } from '@vuestra/core/l10n';
 import {
-  VpBoard,
-  VpBoardCardDef,
   BoardCell,
   BoardMove,
+  VpBoard,
+  VpBoardCardDef,
 } from '@vuestra/pro/board';
-import { CardImports } from '@vuestra/components/card';
-import { Progress } from '@vuestra/components/progress';
-import { Select } from '@vuestra/components/select';
-import { translate, TranslocoDirective } from '@vuestra/core/i18n';
-import {
-  IssueType,
-  IssueTypeMapping,
-  SprintDto,
-  WorkflowDto,
-} from '@vuestra/projects/api';
+import { IssueType, SprintDto, WorkflowDto } from '@vuestra/projects/api';
 import {
   formatEstimation,
   IssueCard,
   IssueCardModel,
+  parseDate,
+  SprintEndTag,
 } from '@vuestra/projects/ui';
-import { isKanbanTransition, kanbanColumns } from './kanban-board-layout';
+import { assigneeOptions, BoardFilterBar } from './board-filter-bar';
+import {
+  isKanbanTransition,
+  kanbanColumnOf,
+  kanbanColumns,
+  withOtherStatesColumn,
+} from './kanban-board-layout';
 import {
   filterIssues,
   remainingDays,
@@ -37,81 +43,91 @@ import {
 
 /**
  * The issues of the active sprint on a board whose columns are the workflow
- * states. Shows the sprint's goal, remaining days and done vs. committed
- * estimation, and filters the issues by assignee and type. Cards can only be
- * moved along a transition of the workflow; a move is emitted as `moved`.
+ * states. The sprint card on top shows the dates, the goal and done vs.
+ * committed estimation with "Complete sprint" as the view's primary action.
+ * Cards can be filtered and only moved along a transition of the workflow; a
+ * move is emitted as `moved`.
  */
 @Component({
   selector: 'sprint-board',
   imports: [
+    RouterLink,
     TranslocoDirective,
+    TranslocoDatePipe,
     VpBoard,
     VpBoardCardDef,
-    CardImports,
+    Button,
+    Icon,
     IssueCard,
     Progress,
-    Select,
+    SprintEndTag,
+    Tag,
+    BoardFilterBar,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewSprint'">
-      <vx-card class="mb-3">
-        <vx-card-content class="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <div class="flex min-w-0 flex-col">
-            <span class="font-bold">{{ sprint().name }}</span>
-            @if (sprint().goal) {
-              <span class="text-muted-foreground text-xs">{{
-                sprint().goal
-              }}</span>
+      <div
+        class="bg-card text-card-foreground mb-4 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-(--card-radius) border px-5 py-4 shadow-(--card-shadow)"
+      >
+        <div class="flex min-w-0 flex-1 flex-col gap-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-semibold">{{ sprint().name }}</span>
+            <vx-tag variant="success">{{ t('active') }}</vx-tag>
+            <sprint-end-tag [remainingDays]="remaining()" />
+            @let start = sprint().startDate;
+            @let end = sprint().endDate;
+            @if (start && end) {
+              <span class="text-muted-foreground text-xs">
+                {{ date(start) | translocoDate: dateFormat }} –
+                {{ date(end) | translocoDate: dateFormat }}
+              </span>
             }
           </div>
-
-          <span class="text-sm" data-testid="remaining">
-            @let days = remaining();
-            @if (days === null) {
-              {{ t('noEndDate') }}
-            } @else if (days > 1) {
-              {{ t('daysLeft', { days }) }}
-            } @else if (days === 1) {
-              {{ t('lastDay') }}
-            } @else {
-              {{ t('ended') }}
-            }
+          <span
+            class="text-sm"
+            data-testid="goal"
+            [class.text-muted-foreground]="!sprint().goal"
+          >
+            {{ sprint().goal || t('noGoal') }}
           </span>
+        </div>
 
+        <div class="flex w-64 flex-col gap-1" data-testid="progress">
+          <div class="flex items-baseline justify-between text-sm">
+            <span class="text-muted-foreground">{{ t('done') }}</span>
+            <span class="font-medium tabular-nums">{{ progressLabel() }}</span>
+          </div>
           <vx-progress
-            class="ml-auto w-72"
             size="s"
             type="success"
-            [label]="t('done')"
+            [attr.aria-label]="t('done')"
             [percentage]="progressPercentage()"
-            [valueLabel]="progressLabel()"
           />
-        </vx-card-content>
-      </vx-card>
+          <span class="text-muted-foreground text-xs">
+            {{ t('issuesDone', issueProgress()) }}
+          </span>
+        </div>
 
-      <div class="mb-2 flex items-center justify-end gap-2">
-        <vx-select
-          bindLabel="label"
-          bindValue="value"
-          class="w-64"
-          multiple
-          [ariaLabel]="t('assignees')"
-          [items]="assigneeOptions()"
-          [placeholder]="t('allAssignees')"
-          [(value)]="assignees"
-        />
-        <vx-select
-          bindLabel="label"
-          bindValue="value"
-          class="w-48"
-          multiple
-          [ariaLabel]="t('types')"
-          [items]="typeOptions"
-          [placeholder]="t('allTypes')"
-          [searchable]="false"
-          [(value)]="types"
-        />
+        <button vx-button (click)="completeSprint.emit(sprint())">
+          {{ t('complete') }}
+        </button>
       </div>
+
+      <board-filter-bar
+        class="mb-3"
+        [assigneeOptions]="assigneeOptions()"
+        [(assignees)]="assignees"
+        [(query)]="query"
+        [(types)]="types"
+      >
+        <a
+          class="text-primary ms-auto flex items-center gap-1 text-sm hover:underline"
+          [routerLink]="backlogLink()"
+        >
+          {{ t('planInBacklog') }}
+          <vx-icon size="s">arrow_forward</vx-icon>
+        </a>
+      </board-filter-bar>
 
       <vp-board
         class="min-h-0 flex-1"
@@ -119,6 +135,7 @@ import {
         [columnOf]="stateOf"
         [columns]="columns()"
         [disabled]="disabled()"
+        [emptyLabel]="noIssues()"
         [items]="filteredIssues()"
         [trackBy]="idOf"
         (moved)="moved.emit($event)"
@@ -147,45 +164,49 @@ export class SprintBoard {
   readonly today = input<Date>(new Date());
 
   readonly moved = output<BoardMove<ScrumIssue>>();
+  readonly completeSprint = output<SprintDto>();
 
+  protected readonly dateFormat = { dateStyle: 'medium' } as const;
+
+  protected readonly query = signal('');
   protected readonly assignees = signal<string[]>([]);
   protected readonly types = signal<IssueType[]>([]);
 
-  protected readonly typeOptions = Object.entries(IssueTypeMapping).map(
-    ([value, label]) => ({ value, label: translate(label) })
-  );
+  // Resolved within the `projects` scope of the routes.
+  protected readonly noIssues = translateSignal('board.noIssues');
+  private readonly otherStates = translateSignal('board.otherStates');
 
-  /** The assignees of the sprint's issues. */
   protected readonly assigneeOptions = computed(() =>
-    [
-      ...new Set(
-        this.issues().flatMap(issue => (issue.assignee ? [issue.assignee] : []))
-      ),
-    ]
-      .map(id => ({ value: id, label: this.assigneeNames().get(id) ?? id }))
-      .sort((a, b) => a.label.localeCompare(b.label))
+    assigneeOptions(this.issues(), this.assigneeNames())
   );
 
   protected readonly columns = computed(() =>
-    kanbanColumns({}, this.workflow())
+    withOtherStatesColumn(
+      kanbanColumns({}, this.workflow()),
+      this.workflow(),
+      this.issues().map(issue => issue.workflowStateId),
+      this.otherStates()
+    )
   );
 
   protected readonly filteredIssues = computed(() =>
     filterIssues(this.issues(), {
       assignees: this.assignees(),
       types: this.types(),
+      query: this.query(),
     })
   );
 
-  private readonly progress = computed(() =>
-    sprintProgress(
-      this.issues(),
+  private readonly doneStateIds = computed(
+    () =>
       new Set(
         this.workflow()
           .states.filter(state => state.category === 'DONE')
           .map(state => state.id)
       )
-    )
+  );
+  private readonly progress = computed(() =>
+    sprintProgress(this.issues(), this.doneStateIds())
   );
   protected readonly progressPercentage = computed(() => {
     const { committed, done } = this.progress();
@@ -195,20 +216,39 @@ export class SprintBoard {
     const { committed, done } = this.progress();
     return `${formatEstimation(done)} / ${formatEstimation(committed)}`;
   });
+  protected readonly issueProgress = computed(() => {
+    const done = this.doneStateIds();
+    return {
+      done: this.issues().filter(
+        issue => !!issue.workflowStateId && done.has(issue.workflowStateId)
+      ).length,
+      total: this.issues().length,
+    };
+  });
 
   protected readonly remaining = computed(() =>
     remainingDays(this.sprint(), this.today())
   );
 
+  protected readonly backlogLink = computed(() => [
+    '/projects',
+    this.projectSlug(),
+    'backlog',
+  ]);
+
   private readonly project = computed(() => ({ slug: this.projectSlug() }));
 
   protected readonly stateOf = (issue: ScrumIssue) =>
-    issue.workflowStateId ?? '';
+    kanbanColumnOf(this.workflow(), issue.workflowStateId);
   protected readonly idOf = (issue: ScrumIssue) => issue.id;
 
   protected readonly canDrop = (issue: ScrumIssue, to: BoardCell) =>
     !!issue.workflowStateId &&
     isKanbanTransition(this.workflow(), issue.workflowStateId, to.columnId);
+
+  protected date(value: string): Date {
+    return parseDate(value);
+  }
 
   protected card(issue: ScrumIssue): IssueCardModel {
     const assignee = issue.assignee

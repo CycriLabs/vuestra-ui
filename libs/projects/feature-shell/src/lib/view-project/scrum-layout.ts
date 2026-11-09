@@ -189,16 +189,22 @@ export function remainingDays(
 export interface ScrumIssueFilter {
   readonly assignees: readonly string[];
   readonly types: readonly ScrumIssue['type'][];
+  /** Text matched against the title and the business ID, ignoring case. */
+  readonly query?: string;
 }
 
-export function filterIssues(
-  issues: readonly ScrumIssue[],
-  filter: ScrumIssueFilter
-): ScrumIssue[] {
+/** The issues matching all parts of the filter; empty parts match all. */
+export function filterIssues<
+  T extends Pick<ScrumIssue, 'title' | 'businessId' | 'assignee' | 'type'>,
+>(issues: readonly T[], filter: ScrumIssueFilter): T[] {
+  const query = filter.query?.trim().toLowerCase() ?? '';
   return issues.filter(
     issue =>
       (filter.assignees.length === 0 ||
         (!!issue.assignee && filter.assignees.includes(issue.assignee))) &&
-      (filter.types.length === 0 || filter.types.includes(issue.type))
+      (filter.types.length === 0 || filter.types.includes(issue.type)) &&
+      (!query ||
+        issue.title.toLowerCase().includes(query) ||
+        issue.businessId.toLowerCase().includes(query))
   );
 }

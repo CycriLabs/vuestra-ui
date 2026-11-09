@@ -1,0 +1,78 @@
+import { Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Icon } from '@vuestra/components/icon';
+import {
+  formatEstimation,
+  IssueKey,
+  IssuePriorityLabel,
+  PersonInitialAvatar,
+  WorkflowStateLabel,
+  WorkflowStateLabelModel,
+} from '@vuestra/projects/ui';
+import { ScrumIssue } from './scrum-layout';
+
+/**
+ * One line of the backlog: drag grip, key, title, state, priority, estimate
+ * and assignee.
+ */
+@Component({
+  selector: 'backlog-issue-row',
+  imports: [
+    RouterLink,
+    Icon,
+    IssueKey,
+    IssuePriorityLabel,
+    PersonInitialAvatar,
+    WorkflowStateLabel,
+  ],
+  template: `
+    <vx-icon aria-hidden="true" class="text-muted-foreground" size="s">
+      drag_indicator
+    </vx-icon>
+    <issue-key [issue]="key()" />
+    <a
+      class="text-foreground min-w-0 truncate text-sm hover:underline"
+      [routerLink]="link()"
+    >
+      {{ issue().title }}
+    </a>
+    <workflow-state-label class="text-sm max-md:hidden" [state]="state()" />
+    <issue-priority-label
+      class="text-sm max-md:hidden"
+      [priority]="issue().priority"
+    />
+    <span
+      class="text-end text-sm tabular-nums"
+      [class.text-muted-foreground]="!estimation()"
+    >
+      {{ estimation() || '—' }}
+    </span>
+    <person-initial-avatar [name]="assigneeName()" />
+  `,
+  host: {
+    class:
+      'grid grid-cols-[16px_7rem_minmax(0,1fr)_9rem_6rem_4rem_24px] max-md:grid-cols-[16px_7rem_minmax(0,1fr)_4rem_24px] items-center gap-3 px-3 py-2',
+  },
+})
+export class BacklogIssueRow {
+  readonly issue = input.required<ScrumIssue>();
+  readonly projectSlug = input.required<string>();
+  readonly state = input<WorkflowStateLabelModel>();
+  readonly assigneeName = input<string>();
+
+  protected readonly key = computed(() => ({
+    businessId: this.issue().businessId,
+    type: this.issue().type,
+    project: { slug: this.projectSlug() },
+  }));
+  protected readonly link = computed(() => [
+    '/projects',
+    this.projectSlug(),
+    'issues',
+    this.issue().businessId,
+  ]);
+  protected readonly estimation = computed(() => {
+    const estimation = this.issue().estimation;
+    return estimation ? formatEstimation(estimation) : '';
+  });
+}

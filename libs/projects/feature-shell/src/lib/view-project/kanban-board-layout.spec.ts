@@ -2,9 +2,12 @@ import { KanbanBoardSwimlaneDto, WorkflowDto } from '@vuestra/projects/api';
 import {
   DEFAULT_SWIMLANE_ID,
   isKanbanTransition,
+  kanbanColumnOf,
   kanbanColumns,
   kanbanSwimlaneOf,
   kanbanSwimlanes,
+  OTHER_STATES_COLUMN_ID,
+  withOtherStatesColumn,
 } from './kanban-board-layout';
 
 const base = { creator: 'me', created: '', updated: '' };
@@ -43,9 +46,19 @@ describe('kanbanColumns', () => {
   it('shows all states in workflow order without visible states', () => {
     expect(kanbanColumns({ visibleStateIds: null }, WORKFLOW)).toEqual([
       { id: 'todo', title: 'To Do', color: '#3b82f6', wipLimit: null },
-      { id: 'doing', title: 'Doing', color: undefined, wipLimit: null },
-      { id: 'done', title: 'Done', color: undefined, wipLimit: null },
-      { id: 'later', title: 'Later', color: undefined, wipLimit: null },
+      {
+        id: 'doing',
+        title: 'Doing',
+        color: 'var(--info)',
+        wipLimit: null,
+      },
+      { id: 'done', title: 'Done', color: 'var(--success)', wipLimit: null },
+      {
+        id: 'later',
+        title: 'Later',
+        color: 'var(--muted-foreground)',
+        wipLimit: null,
+      },
     ]);
     expect(
       kanbanColumns({ visibleStateIds: [] }, WORKFLOW).map(column => column.id)
@@ -73,6 +86,45 @@ describe('kanbanColumns', () => {
         WORKFLOW
       ).map(column => column.wipLimit)
     ).toEqual([null, 3, null, null]);
+  });
+});
+
+describe('kanbanColumnOf', () => {
+  it('is the state of the issue if the workflow has it', () => {
+    expect(kanbanColumnOf(WORKFLOW, 'doing')).toBe('doing');
+  });
+
+  it('is the column of other states for a state outside the workflow', () => {
+    expect(kanbanColumnOf(WORKFLOW, 'state-of-another-workflow')).toBe(
+      OTHER_STATES_COLUMN_ID
+    );
+    expect(kanbanColumnOf(WORKFLOW, undefined)).toBe(OTHER_STATES_COLUMN_ID);
+  });
+});
+
+describe('withOtherStatesColumn', () => {
+  const columns = kanbanColumns({}, WORKFLOW);
+
+  it('keeps the columns if all issues are in states of the workflow', () => {
+    expect(
+      withOtherStatesColumn(columns, WORKFLOW, ['todo', 'done'], 'Other')
+    ).toBe(columns);
+  });
+
+  // An issue of a sprint kept the state of the project's former workflow and
+  // was missing on the sprint board.
+  it('adds the column of other states for issues outside the workflow', () => {
+    expect(
+      withOtherStatesColumn(columns, WORKFLOW, ['todo', 'former'], 'Other').map(
+        column => [column.id, column.title]
+      )
+    ).toEqual([
+      ['todo', 'To Do'],
+      ['doing', 'Doing'],
+      ['done', 'Done'],
+      ['later', 'Later'],
+      [OTHER_STATES_COLUMN_ID, 'Other'],
+    ]);
   });
 });
 

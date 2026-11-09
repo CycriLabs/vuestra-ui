@@ -7,26 +7,18 @@ import {
 import {
   booleanAttribute,
   Component,
-  computed,
   input,
   output,
   signal,
 } from '@angular/core';
-import { Button } from '@vuestra/components/button';
 import { Icon } from '@vuestra/components/icon';
-import { Tag } from '@vuestra/components/tag';
 import { TranslocoDirective } from '@vuestra/core/i18n';
-import { TranslocoDatePipe } from '@vuestra/core/l10n';
-import { SprintDto } from '@vuestra/projects/api';
-import {
-  formatEstimation,
-  IssueCard,
-  IssueCardModel,
-} from '@vuestra/projects/ui';
+import { SprintDto, WorkflowStateDto } from '@vuestra/projects/api';
+import { BacklogIssueRow } from './backlog-issue-row';
+import { BacklogSectionHeader } from './backlog-section-header';
 import {
   BacklogMove,
   BacklogSection,
-  parseLocalDate,
   rankRelativeTo,
   ScrumIssue,
 } from './scrum-layout';
@@ -35,10 +27,11 @@ import {
 const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
 
 /**
- * The sprints and the backlog as collapsible sections of issue cards. Issues
+ * The sprints and the backlog as collapsible cards with one row per issue. Issues
  * can be reordered and moved between the sections by drag & drop; a drop is
  * only emitted as `moved`, the consumer updates the sections. With `actions`,
- * the sprints can be started, completed, edited and deleted.
+ * the sprints can be created, started, completed, edited and deleted and
+ * issues added to the backlog.
  */
 @Component({
   selector: 'backlog-sections',
@@ -47,126 +40,41 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
     CdkDropList,
     CdkDropListGroup,
     TranslocoDirective,
-    TranslocoDatePipe,
-    Button,
     Icon,
-    IssueCard,
-    Tag,
+    BacklogIssueRow,
+    BacklogSectionHeader,
   ],
   template: `
     <div
       *transloco="let t; prefix: 'projects.secViewBacklog'"
       cdkDropListGroup
-      class="flex flex-col gap-3"
+      class="flex flex-col gap-4"
     >
       @for (section of sections(); track trackSection(section)) {
         @let collapsed = isCollapsed(section);
         <section
-          class="bg-muted rounded-lg"
+          class="bg-card text-card-foreground overflow-hidden rounded-(--card-radius) border shadow-(--card-shadow)"
           [attr.aria-label]="section.sprint?.name ?? t('backlog')"
         >
-          <header class="flex flex-wrap items-center gap-x-3 gap-y-1 px-2 py-2">
-            <button
-              class="hover:bg-background flex cursor-pointer items-center gap-1 rounded-lg px-1 py-1 text-left text-sm font-medium"
-              type="button"
-              [attr.aria-expanded]="!collapsed"
-              (click)="toggle(section)"
-            >
-              <vx-icon size="s">
-                {{ collapsed ? 'chevron_right' : 'expand_more' }}
-              </vx-icon>
-              {{ section.sprint?.name ?? t('backlog') }}
-            </button>
-
-            @if (section.sprint; as sprint) {
-              @if (sprint.state === 'ACTIVE') {
-                <vx-tag variant="info">{{ t('active') }}</vx-tag>
-              }
-              @if (sprint.startDate && sprint.endDate) {
-                <span class="text-muted-foreground text-xs">
-                  {{ date(sprint.startDate) | translocoDate: dateFormat }} –
-                  {{ date(sprint.endDate) | translocoDate: dateFormat }}
-                </span>
-              }
-              @if (sprint.goal) {
-                <span class="text-muted-foreground truncate text-xs">{{
-                  sprint.goal
-                }}</span>
-              }
-            }
-
-            <span
-              class="text-muted-foreground ml-auto flex items-center gap-3 text-xs tabular-nums"
-            >
-              <span class="flex items-center gap-1" [title]="t('issueCount')">
-                <vx-icon size="xs">assignment</vx-icon>
-                {{ section.issues.length }}
-              </span>
-              <span class="flex items-center gap-1" [title]="t('estimation')">
-                <vx-icon size="xs">schedule</vx-icon>
-                {{ estimation(section) }}
-              </span>
-            </span>
-
-            @if (section.sprint; as sprint) {
-              @if (actions()) {
-                <span class="flex items-center gap-1">
-                  @if (sprint.state === 'ACTIVE') {
-                    <button
-                      size="sm"
-                      type="button"
-                      variant="outline"
-                      vx-button
-                      (click)="completeSprint.emit(sprint)"
-                    >
-                      <vx-icon size="s">flag</vx-icon> {{ t('complete') }}
-                    </button>
-                  } @else {
-                    <button
-                      size="sm"
-                      type="button"
-                      variant="outline"
-                      vx-button
-                      [disabled]="!canStart()"
-                      [title]="canStart() ? '' : t('otherSprintActive')"
-                      (click)="startSprint.emit(sprint)"
-                    >
-                      <vx-icon size="s">play_arrow</vx-icon> {{ t('start') }}
-                    </button>
-                  }
-                  <button
-                    size="icon"
-                    type="button"
-                    variant="none"
-                    vx-button
-                    [attr.aria-label]="t('editSprint', { sprint: sprint.name })"
-                    (click)="editSprint.emit(sprint)"
-                  >
-                    <vx-icon size="s">edit</vx-icon>
-                  </button>
-                  @if (sprint.state === 'PLANNED') {
-                    <button
-                      size="icon"
-                      type="button"
-                      variant="none"
-                      vx-button
-                      [attr.aria-label]="
-                        t('deleteSprint', { sprint: sprint.name })
-                      "
-                      (click)="deleteSprint.emit(sprint)"
-                    >
-                      <vx-icon size="s">delete</vx-icon>
-                    </button>
-                  }
-                </span>
-              }
-            }
-          </header>
+          <backlog-section-header
+            [actions]="actions()"
+            [canStart]="canStart()"
+            [collapsed]="collapsed"
+            [doneStateIds]="doneStateIds()"
+            [section]="section"
+            [today]="today()"
+            (completeSprint)="completeSprint.emit($event)"
+            (createSprint)="createSprint.emit()"
+            (deleteSprint)="deleteSprint.emit($event)"
+            (editSprint)="editSprint.emit($event)"
+            (startSprint)="startSprint.emit($event)"
+            (toggleSection)="toggle(section)"
+          />
 
           @if (!collapsed) {
             <div
               cdkDropList
-              class="flex min-h-14 flex-col gap-2 px-2 pb-2"
+              class="flex min-h-12 flex-col"
               role="list"
               [attr.aria-label]="section.sprint?.name ?? t('backlog')"
               [cdkDropListData]="section"
@@ -174,22 +82,34 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
               (cdkDropListDropped)="onDrop($event)"
             >
               @for (issue of section.issues; track issue.id) {
-                <div
+                <backlog-issue-row
                   cdkDrag
+                  class="bg-card hover:bg-muted/50 border-b last:border-b-0"
                   role="listitem"
+                  [assigneeName]="assigneeName(issue)"
                   [cdkDragData]="issue"
                   [class.cursor-grab]="!disabled()"
-                >
-                  <issue-card [issue]="card(issue)" />
-                </div>
+                  [issue]="issue"
+                  [projectSlug]="projectSlug()"
+                  [state]="stateOf(issue)"
+                />
               } @empty {
                 <p
-                  class="text-muted-foreground flex min-h-12 items-center justify-center rounded-lg border border-dashed text-xs"
+                  class="text-muted-foreground m-3 flex min-h-12 items-center justify-center rounded-lg border border-dashed text-sm"
                 >
                   {{ t('noIssues') }}
                 </p>
               }
             </div>
+            @if (!section.sprint && actions()) {
+              <button
+                class="text-muted-foreground hover:bg-muted/50 hover:text-foreground flex w-full cursor-pointer items-center gap-2 border-t px-3 py-2 text-start text-sm"
+                type="button"
+                (click)="addIssue.emit()"
+              >
+                <vx-icon size="s">add</vx-icon> {{ t('addIssue') }}
+              </button>
+            }
           }
         </section>
       }
@@ -225,18 +145,22 @@ export class BacklogSections {
   readonly actions = input(false, { transform: booleanAttribute });
   /** Whether a planned sprint can be started, i.e. no sprint is active. */
   readonly canStart = input(true, { transform: booleanAttribute });
+  /** Workflow states by ID, to show the state of each issue. */
+  readonly states = input<ReadonlyMap<string, WorkflowStateDto>>(new Map());
+  /** IDs of the workflow states of the `DONE` category, for the progress. */
+  readonly doneStateIds = input<ReadonlySet<string>>(new Set());
+  /** Reference day for the days left of the active sprint. */
+  readonly today = input<Date>(new Date());
 
   readonly moved = output<BacklogMove>();
   readonly editSprint = output<SprintDto>();
   readonly deleteSprint = output<SprintDto>();
   readonly startSprint = output<SprintDto>();
   readonly completeSprint = output<SprintDto>();
-
-  protected readonly dateFormat = { dateStyle: 'medium' } as const;
+  readonly createSprint = output<void>();
+  readonly addIssue = output<void>();
 
   private readonly collapsedKeys = signal<ReadonlySet<string>>(new Set());
-
-  protected readonly project = computed(() => ({ slug: this.projectSlug() }));
 
   protected trackSection(section: BacklogSection): string {
     return sectionKey(section);
@@ -257,27 +181,16 @@ export class BacklogSections {
     });
   }
 
-  protected estimation(section: BacklogSection): string {
-    return formatEstimation(section.estimation);
-  }
-
-  protected date(date: string): Date {
-    return parseLocalDate(date);
-  }
-
-  protected card(issue: ScrumIssue): IssueCardModel {
-    const assignee = issue.assignee
+  protected assigneeName(issue: ScrumIssue): string | undefined {
+    return issue.assignee
       ? this.assigneeNames().get(issue.assignee)
       : undefined;
-    return {
-      businessId: issue.businessId,
-      title: issue.title,
-      type: issue.type,
-      priority: issue.priority,
-      estimation: issue.estimation,
-      project: this.project(),
-      assignee: assignee ? { name: assignee } : undefined,
-    };
+  }
+
+  protected stateOf(issue: ScrumIssue): WorkflowStateDto | undefined {
+    return issue.workflowStateId
+      ? this.states().get(issue.workflowStateId)
+      : undefined;
   }
 
   protected onDrop(

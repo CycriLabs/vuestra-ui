@@ -1,28 +1,36 @@
-import { Component, computed, inject, Signal } from '@angular/core';
+import { Component, computed, inject, Signal, signal } from '@angular/core';
 import {
   VpBoard,
   VpBoardCardDef,
   BoardCell,
+  BoardColumn,
   BoardMove,
 } from '@vuestra/pro/board';
 import { Button } from '@vuestra/components/button';
 import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
-import { Select } from '@vuestra/components/select';
+import { MenuImports } from '@vuestra/components/menu';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { translateSignal, TranslocoDirective } from '@vuestra/core/i18n';
+import { IssueType } from '@vuestra/projects/api';
 import { IssueCard, IssueCardModel } from '@vuestra/projects/ui';
+import { assigneeOptions, BoardFilterBar } from './board-filter-bar';
 import {
   isKanbanTransition,
+  kanbanColumnOf,
   kanbanColumns,
   kanbanSwimlaneOf,
   kanbanSwimlanes,
+  withOtherStatesColumn,
 } from './kanban-board-layout';
 import { ProjectBoardsStore } from './project-boards-store';
+import { filterIssues } from './scrum-layout';
+import { ViewProjectStore } from './view-project-store';
 
 interface KanbanCard {
   readonly id: string;
   readonly stateId: string;
+  readonly assignee?: string;
   readonly swimlaneId: string | null;
   readonly issue: IssueCardModel;
 }
@@ -40,10 +48,11 @@ interface KanbanCard {
     VpBoardCardDef,
     Button,
     Icon,
+    MenuImports,
     NotificationBox,
-    Select,
     SkeletonDirective,
     IssueCard,
+    BoardFilterBar,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewBoards'">
@@ -60,34 +69,66 @@ interface KanbanCard {
       } @else if (workflowQuery.isError()) {
         <vx-api-error-box [query]="workflowQuery" />
       } @else if (boardsQuery.isSuccess() && workflowQuery.isSuccess()) {
-        <div class="mb-2 flex items-center justify-end gap-2">
-          @if (boards().length > 0) {
-            <vx-select
-              bindLabel="name"
-              bindValue="id"
-              class="w-64"
-              [ariaLabel]="t('board')"
-              [clearable]="false"
-              [items]="boards()"
-              [placeholder]="t('selectBoard')"
-              [(value)]="selectedBoardId"
-            />
-          }
+        <div class="mb-3 flex flex-wrap items-center gap-2">
           @if (board(); as board) {
+            <button
+              variant="outline"
+              vx-button
+              [attr.aria-label]="t('selectBoard')"
+              [vxMenuTrigger]="boardMenu"
+            >
+              <vx-icon size="s">view_kanban</vx-icon>
+              {{ board.name }}
+              <vx-icon size="s">expand_more</vx-icon>
+            </button>
+            <vx-menu #boardMenu="ngMenu" (itemSelected)="selectBoard($event)">
+              @for (option of boards(); track option.id) {
+                <div
+                  role="menuitemradio"
+                  vxMenuItem
+                  [attr.aria-checked]="option.id === board.id"
+                  [value]="option.id"
+                >
+                  <span class="grow truncate">{{ option.name }}</span>
+                  <vx-icon
+                    aria-hidden="true"
+                    size="s"
+                    [class.invisible]="option.id !== board.id"
+                  >
+                    check
+                  </vx-icon>
+                </div>
+              }
+            </vx-menu>
+
+            <board-filter-bar
+              class="min-w-0 flex-1"
+              [assigneeOptions]="assigneeOptions()"
+              [(assignees)]="assignees"
+              [(query)]="query"
+              [(types)]="types"
+            />
+
+            <span class="text-muted-foreground text-sm">
+              {{
+                t('swimlanes', { names: swimlaneNames() || t('noSwimlanes') })
+              }}
+            </span>
             <button
               variant="outline"
               vx-button
               (click)="store.openSettingsDialog(board)"
             >
-              <vx-icon>settings</vx-icon> {{ t('editBoard') }}
+              <vx-icon size="s">settings</vx-icon> {{ t('editBoard') }}
             </button>
           }
           <button
             variant="outline"
             vx-button
+            [class.ms-auto]="!board()"
             (click)="store.openSettingsDialog()"
           >
-            <vx-icon>add</vx-icon> {{ t('createBoard') }}
+            <vx-icon size="s">add</vx-icon> {{ t('createBoard') }}
           </button>
         </div>
 
@@ -102,14 +143,18 @@ interface KanbanCard {
         } @else if (board()) {
           <vp-board
             class="min-h-0 flex-1"
+            [addLabel]="newIssue()"
+            [canAdd]="isInitialColumn"
             [canDrop]="canDrop"
             [columnOf]="stateOf"
             [columns]="columns()"
             [disabled]="moving()"
-            [items]="cards()"
+            [emptyLabel]="noIssues()"
+            [items]="filteredCards()"
             [swimlaneOf]="swimlaneOf"
             [swimlanes]="swimlanes()"
             [trackBy]="idOf"
+            (add)="createIssue()"
             (moved)="onMoved($event)"
           >
             <ng-template let-card vpBoardCard>
@@ -129,6 +174,7 @@ interface KanbanCard {
 })
 export class ProjectBoards {
   protected readonly store = inject(ProjectBoardsStore);
+  private readonly projectStore = inject(ViewProjectStore);
 
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly boardsQuery = this.store.boardsQuery;
@@ -143,15 +189,37 @@ export class ProjectBoards {
   protected readonly moving: Signal<boolean> =
     this.store.moveIssueMutation.isPending;
 
-  protected readonly columns = computed(() => {
-    const board = this.board();
-    const workflow = this.workflowQuery.data();
-    return board && workflow ? kanbanColumns(board, workflow) : [];
-  });
+  protected readonly query = signal('');
+  protected readonly assignees = signal<string[]>([]);
+  protected readonly types = signal<IssueType[]>([]);
 
   // Resolved within the `projects` scope of the routes.
   private readonly defaultSwimlaneTitle = translateSignal(
     'secViewBoards.defaultSwimlane'
+  );
+  protected readonly noIssues = translateSignal('board.noIssues');
+  protected readonly newIssue = translateSignal('board.newIssue');
+  private readonly otherStates = translateSignal('board.otherStates');
+
+  protected readonly columns = computed(() => {
+    const board = this.board();
+    const workflow = this.workflowQuery.data();
+    return board && workflow
+      ? withOtherStatesColumn(
+          kanbanColumns(board, workflow),
+          workflow,
+          this.cards().map(card => card.stateId),
+          this.otherStates()
+        )
+      : [];
+  });
+
+  /** Names of the board's swimlanes, empty without swimlanes. */
+  protected readonly swimlaneNames = computed(() =>
+    this.swimlanes()
+      .slice(0, -1)
+      .map(swimlane => swimlane.title)
+      .join(', ')
   );
 
   protected readonly swimlanes = computed(() => {
@@ -175,6 +243,7 @@ export class ProjectBoards {
           return {
             id: issue.id,
             stateId: state.workflowStateId,
+            assignee: issue.assignee ?? undefined,
             swimlaneId: kanbanSwimlaneOf(board, swimlane.swimlaneId),
             issue: {
               businessId: issue.businessId,
@@ -191,7 +260,31 @@ export class ProjectBoards {
     );
   });
 
-  protected readonly stateOf = (card: KanbanCard) => card.stateId;
+  protected readonly assigneeOptions = computed(() =>
+    assigneeOptions(this.cards(), this.store.assigneeNames())
+  );
+
+  protected readonly filteredCards = computed(() =>
+    filterIssues(
+      this.cards().map(card => ({
+        ...card,
+        title: card.issue.title,
+        businessId: card.issue.businessId,
+        type: card.issue.type,
+      })),
+      {
+        assignees: this.assignees(),
+        types: this.types(),
+        query: this.query(),
+      }
+    )
+  );
+
+  protected readonly stateOf = (card: KanbanCard) =>
+    kanbanColumnOf(this.workflowQuery.data() ?? { states: [] }, card.stateId);
+  /** Only the first column offers creating an issue, new issues start there. */
+  protected readonly isInitialColumn = (column: BoardColumn) =>
+    column.id === this.columns()[0]?.id;
   protected readonly swimlaneOf = (card: KanbanCard) => card.swimlaneId;
   protected readonly idOf = (card: KanbanCard) => card.id;
 
@@ -201,6 +294,19 @@ export class ProjectBoards {
       !!workflow && isKanbanTransition(workflow, card.stateId, to.columnId)
     );
   };
+
+  protected selectBoard(id: unknown) {
+    if (typeof id === 'string') {
+      this.selectedBoardId.set(id);
+    }
+  }
+
+  protected createIssue() {
+    const project = this.projectQuery.data();
+    if (project) {
+      this.projectStore.openCreateIssueDialog(project);
+    }
+  }
 
   protected onMoved(move: BoardMove<KanbanCard>) {
     // Cards are ordered by the board; only the workflow state is saved.

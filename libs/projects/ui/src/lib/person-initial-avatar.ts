@@ -47,6 +47,7 @@ import { TranslocoPipe } from '@vuestra/core/i18n';
       width: 24px;
       height: 24px;
       border-radius: 9999px;
+      border: 1px solid var(--border);
       background-color: var(--avatar-background);
       color: var(--foreground);
       font-size: 11px;
@@ -56,7 +57,8 @@ import { TranslocoPipe } from '@vuestra/core/i18n';
 
     .person-initial-avatar-empty {
       background-color: transparent;
-      border: 1px dashed var(--muted-foreground);
+      border-style: dashed;
+      border-color: var(--muted-foreground);
     }
   `,
   host: { class: 'inline-flex min-w-0 items-center gap-2 align-middle' },

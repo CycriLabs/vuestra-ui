@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { BoardCell, BoardMove } from '@vuestra/pro/board';
-import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { I18N_SCOPE, TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
 import { IssueType, SprintDto, WorkflowDto } from '@vuestra/projects/api';
 import en from '../../i18n/en.json';
 import { ScrumIssue } from './scrum-layout';
@@ -89,6 +90,7 @@ describe('SprintBoard', () => {
     fixture.componentInstance as unknown as {
       canDrop: (issue: ScrumIssue, to: BoardCell) => boolean;
       assignees: { set(ids: string[]): void };
+      query: { set(query: string): void };
       types: { set(types: IssueType[]): void };
     };
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
@@ -96,6 +98,15 @@ describe('SprintBoard', () => {
     Array.from(element.querySelectorAll('[role="columnheader"]')).map(header =>
       header.textContent?.replace(/\s+/g, ' ').trim()
     );
+  const byTestId = (id: string) =>
+    element
+      .querySelector(`[data-testid="${id}"]`)
+      ?.textContent?.replace(/\s+/g, ' ')
+      .trim();
+  const goal = () => byTestId('goal');
+  const progress = () => byTestId('progress');
+  const remaining = () =>
+    element.querySelector('sprint-end-tag')?.textContent?.trim();
   const cardIds = () =>
     Array.from(element.querySelectorAll('issue-card a')).map(link =>
       link.getAttribute('href')?.split('/').pop()
@@ -106,12 +117,29 @@ describe('SprintBoard', () => {
       imports: [
         SprintBoard,
         TranslocoTestingModule.forRoot({
-          langs: { en: { projects: en } },
+          langs: {
+            en: {
+              projectLabels: {
+                sprintEnd: {
+                  daysLeft: '{{ days }} days left',
+                  lastDay: 'Last day',
+                  endedYesterday: 'Ended yesterday',
+                  endedDaysAgo: 'Ended {{ ago }} days ago',
+                },
+              },
+              projects: en,
+            },
+          },
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
           preloadLangs: true,
         }),
       ],
-      providers: [provideRouter([])],
+      providers: [
+        provideRouter([]),
+        provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
+        // The project routes provide the `projects` scope.
+        { provide: I18N_SCOPE, useValue: 'projects', multi: true },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SprintBoard);
@@ -137,22 +165,49 @@ describe('SprintBoard', () => {
     await setup(new Date(2026, 9, 24));
 
     expect(text()).toContain('Sprint 1');
-    expect(text()).toContain('Plan work in sprints');
-    expect(
-      element.querySelector('[data-testid="remaining"]')?.textContent?.trim()
-    ).toBe('7 days left');
-    expect(text()).toContain('1h 30m / 3h');
+    expect(text()).toContain('Oct 19, 2026 – Oct 30, 2026');
+    expect(goal()).toBe('Plan work in sprints');
+    expect(remaining()).toBe('7 days left');
+    expect(progress()).toContain('1h 30m / 3h');
+    expect(progress()).toContain('1 of 3 issues done');
   });
 
   it.each([
     [new Date(2026, 9, 30), 'Last day'],
-    [new Date(2026, 9, 31), 'Ended'],
+    [new Date(2026, 9, 31), 'Ended yesterday'],
   ])('shows the remaining days on %s', async (today, label) => {
     await setup(today);
 
-    expect(
-      element.querySelector('[data-testid="remaining"]')?.textContent?.trim()
-    ).toBe(label);
+    expect(remaining()).toBe(label);
+  });
+
+  it('says when the sprint has no goal', async () => {
+    await setup(new Date(2026, 9, 24), { ...SPRINT, goal: null });
+
+    expect(goal()).toBe('No goal set');
+  });
+
+  it('emits complete for the sprint', async () => {
+    await setup(new Date(2026, 9, 24));
+    const completed: unknown[] = [];
+    fixture.componentInstance.completeSprint.subscribe(sprint =>
+      completed.push(sprint)
+    );
+
+    Array.from(element.querySelectorAll<HTMLButtonElement>('button'))
+      .find(button => button.textContent?.includes('Complete sprint'))
+      ?.click();
+
+    expect(completed).toEqual([SPRINT]);
+  });
+
+  it('links to the backlog', async () => {
+    await setup(new Date(2026, 9, 24));
+
+    const link = Array.from(element.querySelectorAll('a')).find(anchor =>
+      anchor.textContent?.includes('Plan in backlog')
+    );
+    expect(link?.getAttribute('href')).toBe('/projects/eam/backlog');
   });
 
   it('shows the workflow states as columns with the issues', async () => {
@@ -167,6 +222,30 @@ describe('SprintBoard', () => {
     expect(cardIds()).toEqual(['EAM-1', 'EAM-2', 'EAM-3']);
   });
 
+  it('shows issues in a state outside the workflow in an extra column', async () => {
+    await setup(new Date(2026, 9, 24));
+    fixture.componentRef.setInput('issues', [
+      ...ISSUES,
+      issue('EAM-4', 'state-of-another-workflow'),
+    ]);
+    await fixture.whenStable();
+
+    expect(columnTitles()).toEqual([
+      'To Do 1',
+      'In Progress 1',
+      'Review 0',
+      'Done 1',
+      'Not in this workflow 1',
+    ]);
+    expect(cardIds()).toContain('EAM-4');
+    expect(
+      component().canDrop(issue('EAM-4', 'state-of-another-workflow'), {
+        columnId: 'todo',
+        swimlaneId: null,
+      })
+    ).toBe(false);
+  });
+
   it('filters the issues by assignee and type', async () => {
     await setup(new Date(2026, 9, 24));
 
@@ -177,6 +256,15 @@ describe('SprintBoard', () => {
     component().types.set(['BUG']);
     await fixture.whenStable();
     expect(cardIds()).toEqual(['EAM-1']);
+  });
+
+  it('filters the cards by text', async () => {
+    await setup(new Date(2026, 9, 24));
+
+    component().query.set('eam-2');
+    await fixture.whenStable();
+
+    expect(cardIds()).toEqual(['EAM-2']);
   });
 
   it('allows moves along the workflow transitions only', async () => {

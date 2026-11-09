@@ -166,12 +166,16 @@ describe('ProjectBoards', () => {
       .find(c => c.issue.businessId === businessId) as Card;
 
   const columnTitles = () =>
-    Array.from(element.querySelectorAll('[role="columnheader"]')).map(header =>
-      header.textContent?.replace(/\s+/g, ' ').trim()
+    Array.from(element.querySelectorAll('[role="columnheader"]')).map(
+      header => {
+        const title = header.cloneNode(true) as Element;
+        title.querySelectorAll('button').forEach(button => button.remove());
+        return title.textContent?.replace(/\s+/g, ' ').trim();
+      }
     );
   const laneTitles = () =>
-    Array.from(element.querySelectorAll('vp-board button')).map(button =>
-      button.textContent?.replace(/\s+/g, ' ').trim()
+    Array.from(element.querySelectorAll('vp-board button[aria-expanded]')).map(
+      button => button.textContent?.replace(/\s+/g, ' ').trim()
     );
   const cardIds = (cell: Element) =>
     Array.from(cell.querySelectorAll('issue-card a')).map(link =>
@@ -244,6 +248,14 @@ describe('ProjectBoards', () => {
                 editBoard: 'Edit board',
                 noBoards: 'No boards',
                 noWorkflow: 'No workflow',
+                selectBoard: 'Select board',
+                swimlanes: 'Swimlanes: {{ names }}',
+                noSwimlanes: 'None',
+              },
+              board: {
+                newIssue: 'New issue',
+                noIssues: 'No issues',
+                otherStates: 'Not in this workflow',
               },
             },
           },
@@ -283,9 +295,20 @@ describe('ProjectBoards', () => {
     beforeEach(load);
 
     it('selects the first board', () => {
-      expect(element.querySelector('vx-select')?.textContent).toContain(
-        'Team Board'
+      expect(
+        element.querySelector('[aria-label="Select board"]')?.textContent
+      ).toContain('Team Board');
+    });
+
+    it('offers creating an issue in the first column only', () => {
+      const add = Array.from(
+        element.querySelectorAll<HTMLButtonElement>(
+          '[role="columnheader"] button'
+        )
       );
+      expect(add.map(button => button.getAttribute('aria-label'))).toEqual([
+        'New issue, To Do',
+      ]);
     });
 
     it('shows the visible workflow states in order with their WIP limits', () => {
