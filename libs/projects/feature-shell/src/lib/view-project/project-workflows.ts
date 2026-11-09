@@ -1,15 +1,18 @@
 import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { Button } from '@vuestra/components/button';
 import { Icon } from '@vuestra/components/icon';
-import { ApiErrorBox } from '@vuestra/components/notification';
+import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
 import { Select } from '@vuestra/components/select';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { Tag } from '@vuestra/components/tag';
 import { injectQuery } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { CreateWorkflowDto, ProjectDto } from '@vuestra/projects/api';
 import { ProjectsRepository } from '@vuestra/projects/data-access';
 import { CreateProjectWorkflow } from './create-project-workflow';
 import { ProjectWorkflow } from './project-workflow';
+import { hasDoneState } from './workflow-overview';
+import { WorkflowStatesTable } from './workflow-states-table';
 import { ViewProjectStore } from './view-project-store';
 
 @Component({
@@ -17,74 +20,122 @@ import { ViewProjectStore } from './view-project-store';
   imports: [
     TranslocoDirective,
     ApiErrorBox,
+    NotificationBox,
     Button,
     Icon,
     Select,
     SkeletonDirective,
+    Tag,
     CreateProjectWorkflow,
     ProjectWorkflow,
+    WorkflowStatesTable,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewProject'">
-      @if (projectQuery.isSuccess()) {
-        @let project = projectQuery.data();
+      <ng-container *transloco="let w; prefix: 'projects.secViewWorkflow'">
+        @if (projectQuery.isSuccess()) {
+          @let project = projectQuery.data();
 
-        @if (creating()) {
-          <create-project-workflow
-            class="min-h-0 flex-1"
-            [pending]="pending()"
-            [saveLabel]="t('create-and-attach')"
-            (create)="onCreateAndAttach(project, $event)"
-          >
-            @if (workflows().length > 0) {
-              <button
-                class="me-auto"
-                variant="outline"
-                vx-button
-                (click)="creating.set(false)"
-              >
-                {{ t('select-existing-workflow') }}
-              </button>
-            }
-          </create-project-workflow>
-        } @else {
-          <div class="mb-2 flex items-center justify-end gap-2">
-            @if (workflowsQuery.isError()) {
-              <vx-api-error-box [query]="workflowsQuery" />
-            } @else {
-              <vx-select
-                bindLabel="name"
-                bindValue="id"
-                class="w-64"
-                [items]="workflows()"
-                [placeholder]="t('select-workflow')"
-                [(value)]="selectedWorkflowId"
-              />
-            }
-            <button
-              vx-button
-              [disabled]="!canAttach()"
-              (click)="onAttach(project)"
+          @if (creating()) {
+            <create-project-workflow
+              class="min-h-0 flex-1"
+              [pending]="pending()"
+              [saveLabel]="t('create-and-attach')"
+              (create)="onCreateAndAttach(project, $event)"
             >
-              {{ t('attach') }}
-            </button>
-            <button variant="outline" vx-button (click)="creating.set(true)">
-              <vx-icon>add</vx-icon> {{ t('new-workflow') }}
-            </button>
-          </div>
-
-          @if (workflowQuery.isError()) {
-            <vx-api-error-box [query]="workflowQuery" />
-          } @else if (workflowQuery.isLoading()) {
-            <div *vxSkeleton="true; height: '300px'"></div>
-          } @else if (workflowQuery.isSuccess()) {
-            <!-- re-create the diagram per workflow, its model is initialized once -->
-            @for (workflow of [workflowQuery.data()]; track workflow.id) {
-              <project-workflow class="min-h-0 flex-1" [workflow]="workflow" />
+              @if (workflows().length > 0) {
+                <button
+                  class="me-auto"
+                  variant="outline"
+                  vx-button
+                  (click)="creating.set(false)"
+                >
+                  {{ t('select-existing-workflow') }}
+                </button>
+              }
+            </create-project-workflow>
+          } @else {
+            @if (showDoneWarning()) {
+              <vx-notification-box class="mb-4" type="warning">
+                <span class="font-medium">{{ w('noDoneTitle') }}</span>
+                {{ w('noDoneText') }}
+              </vx-notification-box>
             }
+
+            <div
+              class="bg-card text-card-foreground flex min-h-0 flex-1 flex-col overflow-hidden rounded-(--card-radius) border shadow-(--card-shadow)"
+            >
+              <div
+                class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b px-4 py-3"
+              >
+                @if (workflowQuery.data(); as workflow) {
+                  <div class="flex min-w-0 flex-col">
+                    <span class="flex items-center gap-2 font-semibold">
+                      {{ workflow.name }}
+                      @if (workflow.id === attachedWorkflowId()) {
+                        <vx-tag outline>{{ w('attached') }}</vx-tag>
+                      }
+                    </span>
+                    <span class="text-muted-foreground text-xs">
+                      {{ w('stateCount', { count: workflow.states.length }) }}
+                    </span>
+                  </div>
+                }
+                <div class="ms-auto flex flex-wrap items-center gap-2">
+                  @if (workflowsQuery.isError()) {
+                    <vx-api-error-box [query]="workflowsQuery" />
+                  } @else {
+                    <vx-select
+                      bindLabel="name"
+                      bindValue="id"
+                      class="w-56"
+                      [ariaLabel]="w('changeWorkflow')"
+                      [clearable]="false"
+                      [items]="workflows()"
+                      [placeholder]="t('select-workflow')"
+                      [(value)]="selectedWorkflowId"
+                    />
+                  }
+                  @if (canAttach()) {
+                    <button
+                      variant="outline"
+                      vx-button
+                      (click)="onAttach(project)"
+                    >
+                      {{ t('attach') }}
+                    </button>
+                  }
+                  <button
+                    variant="outline"
+                    vx-button
+                    (click)="creating.set(true)"
+                  >
+                    <vx-icon size="s">add</vx-icon> {{ t('new-workflow') }}
+                  </button>
+                </div>
+              </div>
+
+              @if (workflowQuery.isError()) {
+                <vx-api-error-box [query]="workflowQuery" />
+              } @else if (workflowQuery.isLoading()) {
+                <div *vxSkeleton="true; height: '300px'"></div>
+              } @else if (workflowQuery.isSuccess()) {
+                <!-- re-create the diagram per workflow, its model is initialized once -->
+                @for (workflow of [workflowQuery.data()]; track workflow.id) {
+                  <project-workflow
+                    class="min-h-80 flex-1"
+                    [workflow]="workflow"
+                  />
+                  <workflow-states-table
+                    class="border-t"
+                    [workflow]="workflow"
+                  />
+                }
+              }
+            </div>
           }
         }
-      }
+      </ng-container>
     </ng-container>
   `,
   host: {
@@ -98,7 +149,7 @@ export class ProjectWorkflows {
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly workflowsQuery = this.store.workflowsQuery;
 
-  private readonly attachedWorkflowId = computed(
+  protected readonly attachedWorkflowId = computed(
     () => this.projectQuery.data()?.workflowId ?? null
   );
 
@@ -113,6 +164,12 @@ export class ProjectWorkflows {
   protected readonly workflowQuery = injectQuery(() =>
     this.repository.workflow(this.selectedWorkflowId() ?? '')
   );
+
+  /** Warns when the shown workflow has no state in the category Done. */
+  protected readonly showDoneWarning = computed(() => {
+    const workflow = this.workflowQuery.data();
+    return !!workflow && workflow.states.length > 0 && !hasDoneState(workflow);
+  });
 
   protected readonly workflows = computed(
     () => this.workflowsQuery.data()?.data ?? []

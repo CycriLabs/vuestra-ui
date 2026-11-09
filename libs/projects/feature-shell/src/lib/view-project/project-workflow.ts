@@ -8,6 +8,7 @@ import {
   provideNgDiagram,
 } from 'ng-diagram';
 import { layoutWorkflow } from './workflow-layout';
+import { initialStateId } from './workflow-overview';
 import {
   WorkflowEndNode,
   WorkflowStartNode,
@@ -19,10 +20,19 @@ import {
   imports: [NgDiagramComponent],
   template: `
     <ng-diagram
+      class="min-h-0 flex-1"
       [config]="config"
       [model]="model()"
       [nodeTemplateMap]="nodeTemplates"
     />
+  `,
+  styles: `
+    /* a dot grid behind the diagram */
+    :host {
+      --ngd-diagram-background-color: transparent;
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
   `,
   providers: [provideNgDiagram()],
   host: {
@@ -47,7 +57,19 @@ export class ProjectWorkflow {
 
   private readonly injector = inject(Injector);
 
-  protected readonly model = computed(() =>
-    initializeModel(layoutWorkflow(this.workflow()), this.injector)
-  );
+  protected readonly model = computed(() => {
+    const layout = layoutWorkflow(this.workflow());
+    const initial = initialStateId(this.workflow());
+    return initializeModel(
+      {
+        ...layout,
+        nodes: layout.nodes.map(node =>
+          node.id === initial
+            ? { ...node, data: { ...node.data, initial: true } }
+            : node
+        ),
+      },
+      this.injector
+    );
+  });
 }

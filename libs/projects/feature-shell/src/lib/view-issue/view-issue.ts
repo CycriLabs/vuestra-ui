@@ -8,28 +8,40 @@ import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import {
   FeatureShellActions,
+  FeatureShellDescription,
+  FeatureShellTags,
   FeatureShellTitle,
 } from '@vuestra/components/feature-shell-container';
+import { MenuImports } from '@vuestra/components/menu';
+import { Tag } from '@vuestra/components/tag';
+import { ToastService } from '@vuestra/components/toast';
+import { injectLocale } from '@vuestra/core/l10n';
+import { IssueTypeIcon } from '@vuestra/projects/ui';
 import { isTypingInForm } from '@vuestra/components/hotkeys';
 import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
-import { TranslocoDirective } from '@vuestra/core/i18n';
-import { UpdateIssueDto } from '@vuestra/projects/api';
+import {
+  translate,
+  TranslocoDirective,
+  TranslocoPipe,
+} from '@vuestra/core/i18n';
+import { IssueTypeMapping, UpdateIssueDto } from '@vuestra/projects/api';
 import { truthy } from '@vuestra/utilities/rxjs';
 import { ProjectAttachmentsAdapters } from '../attachments/project-attachments-adapters';
 import {
   CreateTimeLogDialog,
   CreateTimeLogDialogData,
 } from '../dialogs/create-time-log-dialog';
+import {
+  EditIssueDialog,
+  EditIssueDialogData,
+} from '../dialogs/edit-issue-dialog';
 import { IssueActivity } from './ui/issue-activity';
 import { IssueChildren } from './ui/issue-children';
-import { IssueDates } from './ui/issue-dates';
 import { IssueDescription } from './ui/issue-description';
-import { IssueDetails } from './ui/issue-details';
-import { IssuePersons } from './ui/issue-persons';
+import { IssueDetailsPanel } from './ui/issue-details-panel';
 import { IssueRelationships } from './ui/issue-relationships';
-import { IssueTimeLogs } from './ui/issue-time-logs';
 import { ViewIssueSkeleton } from './ui/view-issue-skeleton';
 import { ViewIssueStore } from './view-issue-store';
 
@@ -38,62 +50,106 @@ import { ViewIssueStore } from './view-issue-store';
   imports: [
     RouterLink,
     TranslocoDirective,
+    TranslocoPipe,
     ApiErrorBox,
     Button,
     CardImports,
     EntityAttachments,
     FeatureShellActions,
+    FeatureShellDescription,
+    FeatureShellTags,
     FeatureShellTitle,
     Icon,
+    MenuImports,
     SkeletonDirective,
+    Tag,
     IssueActivity,
-    IssueDescription,
-    IssueDetails,
-    ViewIssueSkeleton,
-    IssuePersons,
-    IssueDates,
-    IssueRelationships,
     IssueChildren,
-    IssueTimeLogs,
+    IssueDescription,
+    IssueDetailsPanel,
+    IssueRelationships,
+    IssueTypeIcon,
+    ViewIssueSkeleton,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <span *vxShellTitle class="flex gap-2">
-        <a
-          *vxSkeleton="issueQuery.isLoading(); width: '200px'"
-          [routerLink]="['/projects', issueQuery.data()?.project?.slug]"
-        >
-          {{ issueQuery.data()?.project?.title }}
-        </a>
-        @if (issueQuery.data()?.parentId) {
-          <span>/</span>
-          <a
-            *vxSkeleton="issueParentQuery.isLoading(); width: '200px'"
-            [routerLink]="[
-              '/projects',
-              issueParentQuery.data()?.project?.slug,
-              'issues',
-              issueParentQuery.data()?.businessId,
-            ]"
-          >
-            {{ issueParentQuery.data()?.businessId }}
-          </a>
+      <span *vxShellTitle class="flex min-w-0 items-baseline gap-3">
+        @if (issueQuery.data(); as issue) {
+          <span class="text-muted-foreground font-mono text-[20px] font-normal">
+            {{ issue.businessId }}
+          </span>
+          <span class="truncate">{{ issue.title }}</span>
+        } @else {
+          <span *vxSkeleton="true; width: '300px'"></span>
         }
-        <span>/</span>
-        <span *vxSkeleton="issueQuery.isLoading(); width: '200px'">
-          {{ issueQuery.data()?.businessId }}: {{ issueQuery.data()?.title }}
-        </span>
+      </span>
+
+      <ng-container *vxShellTags>
+        @if (issueQuery.data(); as issue) {
+          <vx-tag>
+            <issue-type-icon size="s" [type]="issue.type" />
+            {{ typeLabel() | transloco }}
+          </vx-tag>
+          @if (issue.workflowState; as state) {
+            <vx-tag [variant]="stateVariant()">{{ state.name }}</vx-tag>
+          }
+        }
+      </ng-container>
+
+      <span *vxShellDescription>
+        @if (issueQuery.data(); as issue) {
+          {{ t('projectLabel') }}
+          <a class="text-primary hover:underline" [routerLink]="projectLink()">
+            {{ issue.project.title }}
+          </a>
+          @if (issueParentQuery.data(); as parent) {
+            · {{ t('parentLabel') }}
+            <a class="text-primary hover:underline" [routerLink]="parentLink()">
+              {{ parent.businessId }}
+            </a>
+          }
+          ·
+          {{
+            t('createdBy', {
+              creator: store.creatorName(),
+              date: date(issue.created),
+            })
+          }}
+          · {{ t('updatedOn', { date: date(issue.updated) }) }}
+        }
       </span>
 
       <ng-container *vxShellActions>
-        <button
-          *vxSkeleton="issueQuery.isLoading(); type: 'vx-btn'"
-          variant="outline"
-          vx-button
-          (click)="onDeleteIssue($event)"
-        >
-          <vx-icon>delete</vx-icon> {{ t('deleteIssue') }}
-        </button>
+        @if (issueQuery.isSuccess()) {
+          <button
+            size="icon"
+            variant="outline"
+            vx-button
+            [attr.aria-label]="t('moreActions')"
+            [vxMenuTrigger]="actionsMenu"
+          >
+            <vx-icon size="s">more_horiz</vx-icon>
+          </button>
+          <vx-menu #actionsMenu="ngMenu">
+            <ng-template ngMenuContent>
+              <button
+                value="delete"
+                variant="destructive"
+                vxMenuItem
+                (click)="onDeleteIssue($event)"
+              >
+                <vx-icon size="s">delete</vx-icon>
+                <span>{{ t('delete') }}</span>
+              </button>
+            </ng-template>
+          </vx-menu>
+          <button variant="outline" vx-button (click)="onCopyLink()">
+            <vx-icon size="s">link</vx-icon> {{ t('copyLink') }}
+          </button>
+          <button vx-button (click)="onEdit()">
+            <vx-icon size="s">edit</vx-icon> {{ t('edit') }}
+          </button>
+        }
       </ng-container>
 
       @if (issueQuery.isError()) {
@@ -102,45 +158,16 @@ import { ViewIssueStore } from './view-issue-store';
         <view-issue-skeleton />
       } @else if (issueQuery.isSuccess()) {
         @let issue = issueQuery.data();
-        <div class="grid grid-cols-12 gap-4">
-          <div class="col-span-9 flex flex-col gap-4">
+        <div
+          class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_330px]"
+        >
+          <div class="flex min-w-0 flex-col gap-4">
             <issue-description
               [issue]="issue"
               (updateDescription)="onUpdateDescription($event)"
             />
 
             <issue-children />
-
-            <issue-relationships />
-
-            <issue-activity />
-          </div>
-
-          <div class="col-span-3 flex flex-col gap-4">
-            <issue-details
-              [issue]="issue"
-              [workflow]="workflowQuery.data()"
-              (update)="onIssueUpdate($event)"
-            />
-
-            <issue-persons
-              [issue]="issue"
-              (updateAssignee)="onUpdateAssignee($event)"
-            />
-
-            <issue-dates
-              [issue]="issue"
-              (updateDueDate)="onUpdateDueDate($event)"
-              (updateEstimation)="onUpdateEstimation($event)"
-              (updateMilestone)="onUpdateMilestone($event)"
-              (updateStartDate)="onUpdateStartDate($event)"
-            />
-
-            <issue-time-logs
-              [estimated]="issue.estimation"
-              [logged]="timeLogsSummaryQuery.data()?.data ?? []"
-              (addTimeLog)="onAddTimeLog()"
-            />
 
             @if (attachmentsAdapter(); as adapter) {
               <vx-card>
@@ -152,7 +179,21 @@ import { ViewIssueStore } from './view-issue-store';
                 </vx-card-content>
               </vx-card>
             }
+
+            <issue-relationships />
+
+            <issue-activity />
           </div>
+
+          <issue-details-panel
+            [issue]="issue"
+            [loggedMinutes]="loggedMinutes()"
+            [sprintName]="sprintQuery.data()?.name"
+            [workflow]="workflowQuery.data()"
+            (addTimeLog)="onAddTimeLog()"
+            (update)="onIssueUpdate($event)"
+            (updateAssignee)="onUpdateAssignee($event)"
+          />
         </div>
       }
     </ng-container>
@@ -163,7 +204,9 @@ import { ViewIssueStore } from './view-issue-store';
   },
 })
 export class ViewIssue {
-  private readonly store = inject(ViewIssueStore);
+  protected readonly store = inject(ViewIssueStore);
+  private readonly toastService = inject(ToastService);
+  private readonly locale = injectLocale();
   private readonly confirmationSvc = inject(ConfirmationService);
   private readonly dialogService = inject(Dialog);
   private readonly attachmentsAdapters = inject(ProjectAttachmentsAdapters);
@@ -172,6 +215,36 @@ export class ViewIssue {
   protected readonly issueParentQuery = this.store.issueParentQuery;
   protected readonly timeLogsSummaryQuery = this.store.timeLogsSummaryQuery;
   protected readonly workflowQuery = this.store.workflowQuery;
+  protected readonly sprintQuery = this.store.sprintQuery;
+
+  protected readonly typeLabel = computed(() => {
+    const type = this.issueQuery.data()?.type;
+    return type ? IssueTypeMapping[type] : '';
+  });
+  protected readonly stateVariant = computed(() => {
+    switch (this.issueQuery.data()?.workflowState?.category) {
+      case 'IN_PROGRESS':
+        return 'info';
+      case 'DONE':
+        return 'success';
+      default:
+        return 'default';
+    }
+  });
+  protected readonly projectLink = computed(() => [
+    '/projects',
+    this.issueQuery.data()?.project.slug,
+  ]);
+  protected readonly parentLink = computed(() => {
+    const parent = this.issueParentQuery.data();
+    return ['/projects', parent?.project?.slug, 'issues', parent?.businessId];
+  });
+  protected readonly loggedMinutes = computed(() =>
+    (this.timeLogsSummaryQuery.data()?.data ?? []).reduce(
+      (sum, log) => sum + log.totalDurationMinutes,
+      0
+    )
+  );
 
   constructor() {
     injectBreadcrumbLabel(() => this.issueQuery.data()?.businessId);
@@ -188,32 +261,39 @@ export class ViewIssue {
     this.store.updateIssueMutation.mutate({ payload: { assignee: id } });
   }
 
-  onUpdateStartDate(date: Date | null) {
-    this.store.updateIssueMutation.mutate({
-      payload: { startDate: date ? date.toISOString() : null },
-    });
-  }
-
-  onUpdateDueDate(date: Date | null) {
-    this.store.updateIssueMutation.mutate({
-      payload: { dueDate: date ? date.toISOString() : null },
-    });
-  }
-
-  onUpdateMilestone(id: string | undefined) {
-    this.store.updateIssueMutation.mutate({ payload: { milestoneId: id } });
-  }
-
-  onUpdateEstimation(estimation: number | undefined) {
-    this.store.updateIssueMutation.mutate({ payload: { estimation } });
-  }
-
   onUpdateDescription(description: string) {
     this.store.updateIssueMutation.mutate({ payload: { description } });
   }
 
   onIssueUpdate(update: UpdateIssueDto) {
     this.store.updateIssueMutation.mutate({ payload: update });
+  }
+
+  protected date(value: string): string {
+    return new Intl.DateTimeFormat(this.locale(), {
+      dateStyle: 'medium',
+    }).format(new Date(value));
+  }
+
+  protected onCopyLink() {
+    navigator.clipboard
+      .writeText(window.location.href)
+      .then(() =>
+        this.toastService.success(translate('projects.secViewIssue.linkCopied'))
+      );
+  }
+
+  protected onEdit() {
+    const issue = this.issueQuery.data();
+    if (!issue || this.dialogService.openDialogs.length > 0) {
+      return;
+    }
+    this.dialogService
+      .open<UpdateIssueDto, EditIssueDialogData>(EditIssueDialog, {
+        data: { issue },
+      })
+      .closed.pipe(truthy())
+      .subscribe(payload => this.store.updateIssueMutation.mutate({ payload }));
   }
 
   onAddTimeLog() {

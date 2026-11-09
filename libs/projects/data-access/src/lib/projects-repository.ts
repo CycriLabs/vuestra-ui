@@ -111,7 +111,7 @@ export class ProjectsRepository {
       queryFn: () =>
         lastValueFrom(
           this.projectMilestonesApiService.read(projectSlug, {
-            $top: 5,
+            $top: 100,
             $sort: ['created,desc'],
           })
         ),

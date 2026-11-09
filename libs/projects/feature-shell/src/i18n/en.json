@@ -335,15 +335,26 @@
     "noWorkflow": "Assign a workflow to the project to use the sprint board."
   },
   "secViewMilestones": {
-    "addMilestone": "Add Milestone",
-    "noMilestones": "No Milestones",
+    "newMilestone": "New milestone",
+    "statusFilter": "Milestone status",
+    "all": "All",
+    "open": "Open",
+    "finished": "Finished",
+    "milestone": "Milestone",
+    "status": "Status",
+    "issues": "Issues",
+    "start": "Start",
+    "due": "Due",
+    "noDescription": "No description",
+    "noMilestones": "No milestones",
     "noMilestonesDescription": "There are currently no milestones for this project.",
+    "noMatches": "No milestones with this status.",
+    "actions": "Actions",
+    "actionsOf": "Actions of {{ milestone }}",
     "editMilestone": "Edit",
     "finishMilestone": "Finish",
     "reopenMilestone": "Reopen",
-    "deleteMilestone": "Delete",
-    "actions": "Milestone actions",
-    "finished": "Finished"
+    "deleteMilestone": "Delete"
   },
   "secIssuesOverview": {
     "issues": "Issues",
@@ -395,11 +406,8 @@
     }
   },
   "secViewIssue": {
-    "deleteIssue": "Delete Issue",
-    "people": "People",
     "assignee": "Assignee",
     "creator": "Creator",
-    "dates": "Dates",
     "created": "Created",
     "updated": "Updated",
     "startDate": "Start Date",
@@ -431,11 +439,22 @@
     "title": "Title",
     "attachments": "Attachments",
     "timeLogs": "Time Logs",
-    "estimated": "Estimated",
-    "logged": "Logged",
-    "remaining": "Remaining",
     "removeRelationship": "Remove relationship",
-    "addTimeLog": "Log time"
+    "addTimeLog": "Log time",
+    "description": "Description",
+    "projectLabel": "Project",
+    "parentLabel": "parent",
+    "createdBy": "created by {{ creator }} on {{ date }}",
+    "updatedOn": "updated {{ date }}",
+    "moreActions": "More issue actions",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "edit": "Edit",
+    "delete": "Delete",
+    "sprint": "Sprint",
+    "noSprint": "Not in a sprint",
+    "estimate": "Estimate",
+    "timeLogged": "Time logged"
   },
   "board": {
     "filterCards": "Filter cards",
@@ -444,5 +463,23 @@
     "noIssues": "No issues",
     "otherStates": "Not in this workflow",
     "newIssue": "New issue"
+  },
+  "secViewWorkflow": {
+    "noDoneTitle": "No state of this workflow is in the category Done.",
+    "noDoneText": "Sprint progress and the backlog treat every issue as open.",
+    "attached": "Attached",
+    "stateCount": "{{ count }} states, in board order",
+    "changeWorkflow": "Change workflow",
+    "start": "Start",
+    "state": "State",
+    "category": "Category",
+    "canMoveTo": "Can move to",
+    "initialState": "Initial state"
+  },
+  "editIssueDialog": {
+    "dialogTitle": "Edit issue",
+    "title": "Title",
+    "cancel": "Cancel",
+    "save": "Save"
   }
 }

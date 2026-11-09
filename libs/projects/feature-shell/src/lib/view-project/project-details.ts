@@ -132,7 +132,7 @@ import { ViewProjectStore } from './view-project-store';
               </vx-card-header>
               <vx-card-content>
                 <ul class="flex flex-col gap-2 text-sm">
-                  @for (milestone of milestones(); track milestone.id) {
+                  @for (milestone of recentMilestones(); track milestone.id) {
                     <li class="flex items-center justify-between gap-2">
                       <span class="truncate font-medium">
                         {{ milestone.version }}
@@ -214,6 +214,9 @@ export class ProjectDetails {
   );
   protected readonly milestoneCount = computed(
     () => this.store.milestonesQuery.data()?.meta.totalCount ?? null
+  );
+  protected readonly recentMilestones = computed(() =>
+    this.milestones().slice(0, 5)
   );
   protected readonly milestoneDescription = computed(() => {
     const { finished, open } = milestoneSummary(this.milestones());

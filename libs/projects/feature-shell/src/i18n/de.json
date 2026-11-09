@@ -335,15 +335,26 @@
     "noWorkflow": "Weisen Sie dem Projekt einen Workflow zu, um das Sprint-Board zu nutzen."
   },
   "secViewMilestones": {
-    "addMilestone": "Meilenstein hinzufügen",
+    "newMilestone": "Neuer Meilenstein",
+    "statusFilter": "Status des Meilensteins",
+    "all": "Alle",
+    "open": "Offen",
+    "finished": "Abgeschlossen",
+    "milestone": "Meilenstein",
+    "status": "Status",
+    "issues": "Aufgaben",
+    "start": "Start",
+    "due": "Fällig",
+    "noDescription": "Keine Beschreibung",
     "noMilestones": "Keine Meilensteine",
     "noMilestonesDescription": "Derzeit gibt es keine Meilensteine für dieses Projekt.",
+    "noMatches": "Keine Meilensteine mit diesem Status.",
+    "actions": "Aktionen",
+    "actionsOf": "Aktionen für {{ milestone }}",
     "editMilestone": "Bearbeiten",
     "finishMilestone": "Abschließen",
     "reopenMilestone": "Wiedereröffnen",
-    "deleteMilestone": "Löschen",
-    "actions": "Meilenstein-Aktionen",
-    "finished": "Abgeschlossen"
+    "deleteMilestone": "Löschen"
   },
   "secIssuesOverview": {
     "issues": "Issues",
@@ -395,11 +406,8 @@
     }
   },
   "secViewIssue": {
-    "deleteIssue": "Aufgabe löschen",
-    "people": "Personen",
     "assignee": "Zugewiesener",
     "creator": "Ersteller",
-    "dates": "Daten",
     "created": "Erstellt am",
     "updated": "Aktualisiert am",
     "startDate": "Startdatum",
@@ -431,11 +439,22 @@
     "title": "Titel",
     "attachments": "Anhänge",
     "timeLogs": "Zeitprotokolle",
-    "estimated": "Geschätzt",
-    "logged": "Protokolliert",
-    "remaining": "Verbleibend",
     "removeRelationship": "Verknüpfung entfernen",
-    "addTimeLog": "Zeit erfassen"
+    "addTimeLog": "Zeit erfassen",
+    "description": "Beschreibung",
+    "projectLabel": "Projekt",
+    "parentLabel": "übergeordnet",
+    "createdBy": "erstellt von {{ creator }} am {{ date }}",
+    "updatedOn": "aktualisiert {{ date }}",
+    "moreActions": "Weitere Aktionen der Aufgabe",
+    "copyLink": "Link kopieren",
+    "linkCopied": "Link kopiert",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "sprint": "Sprint",
+    "noSprint": "In keinem Sprint",
+    "estimate": "Schätzung",
+    "timeLogged": "Erfasste Zeit"
   },
   "board": {
     "filterCards": "Karten filtern",
@@ -444,5 +463,23 @@
     "noIssues": "Keine Aufgaben",
     "otherStates": "Nicht in diesem Ablauf",
     "newIssue": "Neue Aufgabe"
+  },
+  "secViewWorkflow": {
+    "noDoneTitle": "Kein Status dieses Ablaufs ist in der Kategorie Erledigt.",
+    "noDoneText": "Sprint-Fortschritt und Backlog behandeln jede Aufgabe als offen.",
+    "attached": "Zugewiesen",
+    "stateCount": "{{ count }} Status, in Board-Reihenfolge",
+    "changeWorkflow": "Ablauf wechseln",
+    "start": "Start",
+    "state": "Status",
+    "category": "Kategorie",
+    "canMoveTo": "Kann wechseln zu",
+    "initialState": "Anfangsstatus"
+  },
+  "editIssueDialog": {
+    "dialogTitle": "Aufgabe bearbeiten",
+    "title": "Titel",
+    "cancel": "Abbrechen",
+    "save": "Speichern"
   }
 }
