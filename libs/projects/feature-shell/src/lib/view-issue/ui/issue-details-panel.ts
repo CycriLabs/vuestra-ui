@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Button } from '@vuestra/components/button';
+import { Card } from '@vuestra/components/card';
 import { InteractiveDatepicker } from '@vuestra/components/interactive-datepicker';
 import { InteractiveInput } from '@vuestra/components/interactive-input';
 import { TranslocoDirective } from '@vuestra/core/i18n';
@@ -20,6 +21,7 @@ import {
   MilestonePicker,
 } from '@vuestra/projects/shared';
 import { formatEstimation } from '@vuestra/projects/ui';
+import { format, isValid, parseISO, startOfDay } from 'date-fns';
 
 /**
  * The details of an issue as one list with a fixed label column: state,
@@ -29,6 +31,7 @@ import { formatEstimation } from '@vuestra/projects/ui';
 @Component({
   selector: 'issue-details-panel',
   imports: [
+    Card,
     TranslocoDirective,
     Button,
     InteractiveDatepicker,
@@ -41,118 +44,116 @@ import { formatEstimation } from '@vuestra/projects/ui';
     MilestonePicker,
   ],
   template: `
-    <section
-      *transloco="let t; prefix: 'projects.secViewIssue'"
-      class="bg-card text-card-foreground rounded-(--card-radius) border shadow-(--card-shadow)"
-      [attr.aria-label]="t('details')"
-    >
-      <h2 class="border-b px-4 py-3 text-base font-semibold">
-        {{ t('details') }}
-      </h2>
-      <dl
-        class="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 py-3 text-sm"
-      >
-        <dt class="text-muted-foreground">{{ t('state') }}</dt>
-        <dd>
-          <issue-state-picker
-            [state]="issue().workflowState"
-            [stateId]="issue().workflowStateId"
-            [workflow]="workflow()"
-            (selected)="update.emit({ workflowStateId: $event })"
-          />
-        </dd>
+    <vx-card *transloco="let t; prefix: 'projects.secViewIssue'" flush>
+      <section [attr.aria-label]="t('details')">
+        <h2 class="border-b px-4 py-3 text-base font-semibold">
+          {{ t('details') }}
+        </h2>
+        <dl
+          class="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 py-3 text-sm"
+        >
+          <dt class="text-muted-foreground">{{ t('state') }}</dt>
+          <dd>
+            <issue-state-picker
+              [state]="issue().workflowState"
+              [stateId]="issue().workflowStateId"
+              [workflow]="workflow()"
+              (selected)="update.emit({ workflowStateId: $event })"
+            />
+          </dd>
 
-        <dt class="text-muted-foreground">{{ t('priority') }}</dt>
-        <dd>
-          <issue-priority-picker
-            [priority]="issue().priority"
-            (selected)="onPriority($event)"
-          />
-        </dd>
+          <dt class="text-muted-foreground">{{ t('priority') }}</dt>
+          <dd>
+            <issue-priority-picker
+              [priority]="issue().priority"
+              (selected)="onPriority($event)"
+            />
+          </dd>
 
-        <dt class="text-muted-foreground">{{ t('type') }}</dt>
-        <dd>
-          <issue-type-picker
-            [type]="issue().type"
-            (selected)="onType($event)"
-          />
-        </dd>
+          <dt class="text-muted-foreground">{{ t('type') }}</dt>
+          <dd>
+            <issue-type-picker
+              [type]="issue().type"
+              (selected)="onType($event)"
+            />
+          </dd>
 
-        <dt class="text-muted-foreground">{{ t('assignee') }}</dt>
-        <dd>
-          <person-picker
-            showInfo="true"
-            [personId]="issue().assignee"
-            (selected)="onAssignee($event)"
-          />
-        </dd>
+          <dt class="text-muted-foreground">{{ t('assignee') }}</dt>
+          <dd>
+            <person-picker
+              showInfo="true"
+              [personId]="issue().assignee"
+              (selected)="onAssignee($event)"
+            />
+          </dd>
 
-        <dt class="text-muted-foreground">{{ t('creator') }}</dt>
-        <dd>
-          <person-avatar-lazy
-            cardTrigger="hover"
-            showInfo="true"
-            [personId]="issue().creator"
-          />
-        </dd>
+          <dt class="text-muted-foreground">{{ t('creator') }}</dt>
+          <dd>
+            <person-avatar-lazy
+              cardTrigger="hover"
+              showInfo="true"
+              [personId]="issue().creator"
+            />
+          </dd>
 
-        <dt class="text-muted-foreground">{{ t('milestone') }}</dt>
-        <dd>
-          <milestone-picker
-            [emptyLabel]="t('noMilestone')"
-            [milestone]="issue().milestone"
-            [placeholder]="t('selectMilestone')"
-            [projectSlug]="issue().project.slug"
-            (selected)="onMilestone($event)"
-          />
-        </dd>
+          <dt class="text-muted-foreground">{{ t('milestone') }}</dt>
+          <dd>
+            <milestone-picker
+              [emptyLabel]="t('noMilestone')"
+              [milestone]="issue().milestone"
+              [placeholder]="t('selectMilestone')"
+              [projectSlug]="issue().project.slug"
+              (selected)="onMilestone($event)"
+            />
+          </dd>
 
-        <dt class="text-muted-foreground">{{ t('sprint') }}</dt>
-        <dd [class.text-muted-foreground]="!sprintName()">
-          {{ sprintName() || t('noSprint') }}
-        </dd>
+          <dt class="text-muted-foreground">{{ t('sprint') }}</dt>
+          <dd [class.text-muted-foreground]="!sprintName()">
+            {{ sprintName() || t('noSprint') }}
+          </dd>
 
-        <dt class="text-muted-foreground">{{ t('startDate') }}</dt>
-        <dd>
-          <vx-interactive-datepicker
-            [value]="startDate()"
-            (valueChange)="onStartDate($event)"
-          />
-        </dd>
+          <dt class="text-muted-foreground">{{ t('startDate') }}</dt>
+          <dd>
+            <vx-interactive-datepicker
+              [value]="startDate()"
+              (valueChange)="onStartDate($event)"
+            />
+          </dd>
 
-        <dt class="text-muted-foreground">{{ t('dueDate') }}</dt>
-        <dd>
-          <vx-interactive-datepicker
-            [value]="dueDate()"
-            (valueChange)="onDueDate($event)"
-          />
-        </dd>
+          <dt class="text-muted-foreground">{{ t('dueDate') }}</dt>
+          <dd>
+            <vx-interactive-datepicker
+              [value]="dueDate()"
+              (valueChange)="onDueDate($event)"
+            />
+          </dd>
 
-        <dt class="text-muted-foreground">{{ t('estimate') }}</dt>
-        <dd>
-          <vx-interactive-input
-            type="number"
-            [ariaLabel]="t('estimation')"
-            [value]="issue().estimation"
-            (valueChange)="onEstimation($event)"
-          />
-        </dd>
+          <dt class="text-muted-foreground">{{ t('estimate') }}</dt>
+          <dd>
+            <vx-interactive-input
+              type="number"
+              [ariaLabel]="t('estimation')"
+              [value]="issue().estimation"
+              (valueChange)="onEstimation($event)"
+            />
+          </dd>
 
-        <dt class="text-muted-foreground">{{ t('timeLogged') }}</dt>
-        <dd class="flex items-center gap-2">
-          <span class="tabular-nums">{{ logged() }}</span>
-          <button
-            class="ms-auto"
-            size="sm"
-            variant="none"
-            vx-button
-            (click)="addTimeLog.emit()"
-          >
-            {{ t('addTimeLog') }}
-          </button>
-        </dd>
-      </dl>
-    </section>
+          <dt class="text-muted-foreground">{{ t('timeLogged') }}</dt>
+          <dd class="flex items-center gap-2">
+            <span class="tabular-nums">{{ logged() }}</span>
+            <button
+              class="ms-auto"
+              size="sm"
+              variant="none"
+              vx-button
+              (click)="addTimeLog.emit()"
+            >
+              {{ t('addTimeLog') }}
+            </button>
+          </dd>
+        </dl>
+      </section>
+    </vx-card>
   `,
 })
 export class IssueDetailsPanel {
@@ -192,11 +193,11 @@ export class IssueDetailsPanel {
   }
 
   protected onStartDate(date: Date | null) {
-    this.update.emit({ startDate: date ? date.toISOString() : null });
+    this.update.emit({ startDate: toLocalDateTime(date) });
   }
 
   protected onDueDate(date: Date | null) {
-    this.update.emit({ dueDate: date ? date.toISOString() : null });
+    this.update.emit({ dueDate: toLocalDateTime(date) });
   }
 
   protected onEstimation(estimation: string | number | undefined) {
@@ -207,8 +208,16 @@ export class IssueDetailsPanel {
   }
 }
 
-/** The ISO date of the API as a `Date`, `null` if missing or invalid. */
+/** The format of the backend's `LocalDateTime` issue dates. */
+const DATE_TIME_FORMAT = "yyyy-MM-dd'T'HH:mm:ss";
+
+/** A picked day as the start of that day in the backend's format. */
+function toLocalDateTime(date: Date | null): string | null {
+  return date ? format(startOfDay(date), DATE_TIME_FORMAT) : null;
+}
+
+/** The date of the API as a `Date`, `null` if missing or invalid. */
 function toDate(value: string | undefined): Date | null {
-  const date = value ? new Date(value) : null;
-  return date && !Number.isNaN(date.getTime()) ? date : null;
+  const date = value ? parseISO(value) : null;
+  return date && isValid(date) ? date : null;
 }
