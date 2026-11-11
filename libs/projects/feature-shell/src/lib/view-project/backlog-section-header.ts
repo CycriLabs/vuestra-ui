@@ -82,7 +82,7 @@ import {
           @if (sprint.state === 'ACTIVE') {
             <span class="flex items-center gap-2 text-xs tabular-nums">
               <vx-progress
-                class="w-[120px]"
+                class="w-30"
                 size="s"
                 type="success"
                 [attr.aria-label]="t('progress')"

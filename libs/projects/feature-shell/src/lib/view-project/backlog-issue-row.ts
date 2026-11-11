@@ -66,7 +66,7 @@ import { ScrumIssue } from './scrum-layout';
   `,
   host: {
     class:
-      'grid grid-cols-[16px_7rem_minmax(0,1fr)_9rem_6rem_4rem_24px] max-md:grid-cols-[16px_7rem_minmax(0,1fr)_4rem_24px] items-center gap-3 px-3 py-2',
+      'grid grid-cols-[--spacing(4)_--spacing(28)_minmax(0,1fr)_--spacing(36)_--spacing(24)_--spacing(16)_--spacing(6)] max-md:grid-cols-[--spacing(4)_--spacing(28)_minmax(0,1fr)_--spacing(16)_--spacing(6)] items-center gap-3 px-3 py-2',
   },
 })
 export class BacklogIssueRow {

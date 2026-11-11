@@ -42,13 +42,15 @@ import { ViewProjectStore } from './view-project-store';
         </vx-card-header>
         <vx-card-content class="flex flex-col gap-4">
           <project-description
-            class="block [&_.ql-container]:font-[inherit] [&_.ql-editor]:p-0 [&_.ql-editor]:text-sm"
+            class="block [&_.ql-container]:[font-family:inherit] [&_.ql-editor]:p-0 [&_.ql-editor]:text-sm"
             [class.text-muted-foreground]="!p.description"
             [description]="p.description || t('noProjectDescription')"
             (update)="onDescriptionUpdate(p.slug, $event)"
           />
 
-          <dl class="about-list">
+          <dl
+            class="[&_dt]:text-muted-foreground grid grid-cols-[--spacing(24)_minmax(0,1fr)] items-center gap-x-3 gap-y-2.5 text-sm [&_dd]:min-w-0"
+          >
             <dt>{{ t('manager') }}</dt>
             <dd>
               @if (p.manager) {
@@ -87,23 +89,6 @@ import { ViewProjectStore } from './view-project-store';
         </vx-card-content>
       </vx-card>
     </ng-container>
-  `,
-  styles: `
-    .about-list {
-      display: grid;
-      grid-template-columns: 6rem minmax(0, 1fr);
-      gap: 10px 12px;
-      align-items: center;
-      font-size: 0.875rem;
-
-      dt {
-        color: var(--muted-foreground);
-      }
-
-      dd {
-        min-width: 0;
-      }
-    }
   `,
 })
 export class ProjectAboutCard {
