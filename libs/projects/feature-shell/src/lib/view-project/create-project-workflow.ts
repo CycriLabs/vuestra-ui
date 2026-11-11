@@ -72,11 +72,16 @@ import {
         </vx-notification-box>
       }
 
-      <ng-diagram
-        [config]="config"
-        [model]="model"
-        [nodeTemplateMap]="nodeTemplates"
-      />
+      <!-- ng-diagram fills its box and replaces its own classes -->
+      <div
+        class="relative min-h-96 flex-1 overflow-hidden rounded-lg border [&>ng-diagram]:absolute [&>ng-diagram]:inset-0"
+      >
+        <ng-diagram
+          [config]="config"
+          [model]="model"
+          [nodeTemplateMap]="nodeTemplates"
+        />
+      </div>
     </ng-container>
   `,
   providers: [provideNgDiagram()],
