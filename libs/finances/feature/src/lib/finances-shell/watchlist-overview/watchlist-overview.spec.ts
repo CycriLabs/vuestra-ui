@@ -28,6 +28,7 @@ import { AddToWatchlistDialog } from '../../add-to-watchlist-dialog';
 import { priceState } from './watchlist-model';
 import { WatchlistOverview } from './watchlist-overview';
 import { WatchlistEntryGroupsDialog } from './watchlist-entry-groups-dialog';
+import { WatchlistEntryNotesDialog } from './watchlist-entry-notes-dialog';
 import { WatchlistGroupsDialog } from './watchlist-groups-dialog';
 import { PRICE_SYNC_RUNNING_INTERVAL, WatchlistStore } from './watchlist.store';
 
@@ -244,6 +245,9 @@ describe('WatchlistOverview', () => {
     updateEntryGroups: ReturnType<
       typeof vi.fn<(id: string, payload: unknown) => Observable<unknown>>
     >;
+    updateNotes: ReturnType<
+      typeof vi.fn<(id: string, payload: unknown) => Observable<unknown>>
+    >;
     add: ReturnType<typeof vi.fn<(payload: unknown) => Observable<void>>>;
     remove: ReturnType<typeof vi.fn<(id: string) => Observable<void>>>;
   };
@@ -309,6 +313,7 @@ describe('WatchlistOverview', () => {
       remove: vi.fn(() => of(undefined)),
       deleteGroup: vi.fn(() => of(undefined)),
       updateEntryGroups: vi.fn(() => of({})),
+      updateNotes: vi.fn(() => of({})),
     };
     securitiesService = {
       priceSyncStatus: vi.fn(() => of(null)),
@@ -899,6 +904,140 @@ describe('WatchlistOverview', () => {
           data: expect.objectContaining({ groupIds: [] }),
         })
       );
+    });
+  });
+
+  describe('notes', () => {
+    const NOTE = 'Buy below 200 €.\nWait for the Q3 earnings.';
+    const withNote = () =>
+      page(
+        ENTRIES.map(entry =>
+          entry.id === 'entry-sap'
+            ? { ...entry, notes: NOTE, notesUpdatedAt: '2026-11-10T18:30:00' }
+            : entry
+        )
+      );
+    const indicators = () =>
+      element.querySelectorAll<HTMLElement>('[data-test="note-indicator"]');
+
+    it('shows which securities have a note with its beginning', async () => {
+      await render(() => of(withNote()));
+
+      expect(indicators()).toHaveLength(1);
+      expect(indicators()[0].getAttribute('aria-label')).toBe(
+        'Note: Buy below 200 €. Wait for the Q3 earnings.'
+      );
+    });
+
+    it('shortens long notes in the table', async () => {
+      const long = `${'Long story. '.repeat(20)}End`;
+      await render(() =>
+        of(page([{ ...ENTRIES[0], notes: long, notesUpdatedAt: null }]))
+      );
+
+      const label = indicators()[0].getAttribute('aria-label') ?? '';
+      expect(label.endsWith('…')).toBe(true);
+      expect(label).not.toContain('End');
+    });
+
+    it('shows the full note and when it changed in the details', async () => {
+      await render(() => of(withNote()));
+      const toggles = element.querySelectorAll<HTMLButtonElement>(
+        'button[aria-expanded]'
+      );
+
+      toggles[0].click();
+      toggles[1].click();
+      await fixture.whenStable();
+
+      const notes = element.querySelectorAll('[data-test="note"]');
+      expect(notes[0].querySelector('p')?.textContent?.trim()).toBe(NOTE);
+      expect(notes[0].querySelector('p')?.className).toContain(
+        'whitespace-pre-line'
+      );
+      expect(notes[0].textContent).toContain('Changed Nov 10, 2026');
+      expect(notes[1].textContent).toContain('No note yet.');
+    });
+
+    it('saves a changed note', async () => {
+      await render(() => of(withNote()));
+      openDialog.mockReturnValue({
+        closed: of({ notes: 'Buy below 180 €' }),
+      });
+
+      button('Edit the note of SAP').click();
+      await settleFixture(fixture);
+
+      expect(openDialog).toHaveBeenCalledWith(
+        WatchlistEntryNotesDialog,
+        expect.objectContaining({
+          data: { name: 'SAP SE', ticker: 'SAP', notes: NOTE },
+        })
+      );
+      expect(watchlistService.updateNotes).toHaveBeenCalledWith(
+        'security-sap',
+        expect.objectContaining({ data: { notes: 'Buy below 180 €' } })
+      );
+      expect(toast.success).toHaveBeenCalledWith({
+        message: 'finances.sec-watchlist.notes.saved',
+      });
+    });
+
+    it('adds a note to a security without one', async () => {
+      await render(() => of(withNote()));
+      openDialog.mockReturnValue({ closed: of({ notes: 'Watch the yield' }) });
+
+      button('Add a note to AAPL').click();
+      await settleFixture(fixture);
+
+      expect(watchlistService.updateNotes).toHaveBeenCalledWith(
+        'security-aapl',
+        expect.objectContaining({ data: { notes: 'Watch the yield' } })
+      );
+    });
+
+    it('clears a note', async () => {
+      await render(() => of(withNote()));
+      openDialog.mockReturnValue({ closed: of({ notes: null }) });
+
+      button('Edit the note of SAP').click();
+      await settleFixture(fixture);
+
+      expect(watchlistService.updateNotes).toHaveBeenCalledWith(
+        'security-sap',
+        expect.objectContaining({ data: { notes: null } })
+      );
+      expect(toast.success).toHaveBeenCalledWith({
+        message: 'finances.sec-watchlist.notes.cleared',
+      });
+    });
+
+    it('saves nothing for an unchanged or cancelled note', async () => {
+      await render(() => of(withNote()));
+      openDialog.mockReturnValueOnce({ closed: of({ notes: NOTE }) });
+      openDialog.mockReturnValueOnce({ closed: of(null) });
+
+      button('Edit the note of SAP').click();
+      button('Add a note to AAPL').click();
+      await settleFixture(fixture);
+
+      expect(watchlistService.updateNotes).not.toHaveBeenCalled();
+    });
+
+    it('shows a note that could not be saved as toast', async () => {
+      await render(() => of(withNote()));
+      openDialog.mockReturnValue({ closed: of({ notes: 'x' }) });
+      watchlistService.updateNotes.mockReturnValue(
+        throwError(() => new ApiError('Bad Request', 400))
+      );
+
+      button('Edit the note of SAP').click();
+      await settleFixture(fixture);
+
+      expect(toast.error).toHaveBeenCalledWith({
+        title: 'finances.sec-watchlist.notes.errors.save',
+        message: 'Bad Request',
+      });
     });
   });
 });

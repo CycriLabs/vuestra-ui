@@ -545,7 +545,10 @@
     "add": "Hinzufügen",
     "groups": "Gruppen",
     "no-groups": "Keine Gruppe",
-    "groups-hint": "Optional. Ein Wertpapier kann zu mehreren Gruppen gehören."
+    "groups-hint": "Optional. Ein Wertpapier kann zu mehreren Gruppen gehören.",
+    "notes": "Notiz",
+    "notes-placeholder": "Warum beobachten Sie dieses Wertpapier? Z. B. Kaufen unter 80 €",
+    "notes-hint": "Optional, {{length}} von {{max}} Zeichen."
   },
   "sec-exchange-rates": {
     "rates": "Wechselkurse",
@@ -754,6 +757,26 @@
       "cancel": "Abbrechen",
       "save": "Speichern",
       "assigned": "Die Gruppen des Wertpapiers wurden gespeichert."
+    },
+    "notes": {
+      "title": "Notiz",
+      "none": "Noch keine Notiz.",
+      "changed": "Geändert {{time}}",
+      "indicator": "Notiz: {{note}}",
+      "add": "Notiz zu {{ticker}} hinzufügen",
+      "edit": "Notiz zu {{ticker}} bearbeiten",
+      "dialog-title": "Notiz zu {{ticker}}",
+      "label": "Warum beobachten Sie {{name}}?",
+      "placeholder": "Z. B. Kaufen unter 80 €, Zahlen zum dritten Quartal abwarten",
+      "hint": "Reiner Text; Zeilenumbrüche bleiben erhalten.",
+      "clear": "Leeren",
+      "cancel": "Abbrechen",
+      "save": "Speichern",
+      "saved": "Die Notiz wurde gespeichert.",
+      "cleared": "Die Notiz wurde entfernt.",
+      "errors": {
+        "save": "Die Notiz konnte nicht gespeichert werden"
+      }
     }
   },
   "dialog": {

@@ -8,6 +8,7 @@ import { FeatureShellActions } from '@vuestra/components/feature-shell-container
 import { Icon } from '@vuestra/components/icon';
 import { LoadingButtonDirective } from '@vuestra/components/loading-button';
 import { NotificationBox } from '@vuestra/components/notification';
+import { Tooltip } from '@vuestra/components/tooltip';
 import {
   CellDef,
   DataTable,
@@ -22,23 +23,32 @@ import {
   SecurityPriceSyncStatus,
   WatchlistEntryDto,
 } from '@vuestra/finances/api';
-import { SecurityAvatar, SecurityKeyFigures } from '@vuestra/finances/ui';
+import { SecurityAvatar } from '@vuestra/finances/ui';
 import { truthy } from '@vuestra/utilities/rxjs';
 import {
   AddToWatchlistDialog,
   AddToWatchlistDialogData,
 } from '../../add-to-watchlist-dialog';
 import { parseRateDate } from '../../exchange-rate-dialog';
+import { WatchlistEntryDetails } from './watchlist-entry-details';
 import {
   WatchlistEntryGroupsDialog,
   WatchlistEntryGroupsDialogData,
 } from './watchlist-entry-groups-dialog';
+import {
+  WatchlistEntryNotesDialog,
+  WatchlistEntryNotesDialogData,
+  WatchlistEntryNotesDialogResult,
+} from './watchlist-entry-notes-dialog';
 import { WatchlistGroupsDialog } from './watchlist-groups-dialog';
 import { priceState } from './watchlist-model';
 import { WatchlistGroupFilter } from './watchlist-group-filter';
 import { UNGROUPED, WatchlistStore } from './watchlist.store';
 
 const I18N = 'finances.sec-watchlist';
+
+/** Number of characters of a note shown in the table. */
+const NOTE_PREVIEW_LENGTH = 120;
 
 const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
   RUNNING: 'info',
@@ -67,12 +77,13 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
     NotificationBox,
     RowDetailDef,
     SecurityAvatar,
-    SecurityKeyFigures,
     WatchlistGroupFilter,
     Tag,
     TranslocoCurrencyPipe,
     TranslocoDatePipe,
     TranslocoDirective,
+    Tooltip,
+    WatchlistEntryDetails,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances.sec-watchlist'">
@@ -220,6 +231,17 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
                   [ticker]="entry.security.ticker"
                 />
                 <span class="font-medium">{{ entry.security.name }}</span>
+                @if (entry.notes; as notes) {
+                  <vx-icon
+                    class="text-muted-foreground"
+                    data-test="note-indicator"
+                    size="s"
+                    tabindex="0"
+                    [label]="t('notes.indicator', { note: notePreview(notes) })"
+                    [vxTooltip]="notePreview(notes)"
+                    >sticky_note_2</vx-icon
+                  >
+                }
               </span>
             </ng-template>
 
@@ -302,6 +324,19 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
                   variant="none"
                   vx-button
                   [attr.aria-label]="
+                    t(entry.notes ? 'notes.edit' : 'notes.add', {
+                      ticker: entry.security.ticker,
+                    })
+                  "
+                  [loading]="savingNote(entry)"
+                  (click)="onEditNote(entry)"
+                >
+                  <vx-icon>edit_note</vx-icon>
+                </button>
+                <button
+                  variant="none"
+                  vx-button
+                  [attr.aria-label]="
                     t('remove', { ticker: entry.security.ticker })
                   "
                   [disabled]="store.removeMutation.isPending()"
@@ -314,20 +349,7 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
             </ng-template>
 
             <ng-template let-entry vxRowDetailDef>
-              <div class="flex flex-col gap-3 py-2">
-                @if (entry.keyFigures; as keyFigures) {
-                  <security-key-figures [fundamentals]="keyFigures" />
-                } @else {
-                  <span class="text-muted-foreground text-xs">
-                    {{ t('no-key-figures') }}
-                  </span>
-                }
-                @if (entry.lastSyncError; as error) {
-                  <vx-notification-box type="error">
-                    {{ t('last-sync-error', { error }) }}
-                  </vx-notification-box>
-                }
-              </div>
+              <watchlist-entry-details [entry]="entry" />
             </ng-template>
           </vx-data-table>
         }
@@ -395,7 +417,7 @@ export class WatchlistOverview {
       header: `${I18N}.actions`,
       template: 'actions',
       align: 'end',
-      width: '6rem',
+      width: '8rem',
     },
   ];
 
@@ -426,6 +448,21 @@ export class WatchlistOverview {
     );
   }
 
+  /** The beginning of a note, for the indicator in the table. */
+  protected notePreview(notes: string): string {
+    const flat = notes.replace(/\s+/g, ' ');
+    return flat.length > NOTE_PREVIEW_LENGTH
+      ? `${flat.slice(0, NOTE_PREVIEW_LENGTH).trimEnd()}…`
+      : flat;
+  }
+
+  protected savingNote(entry: WatchlistEntryDto): boolean {
+    return (
+      this.store.updateNotesMutation.isPending() &&
+      this.store.updateNotesMutation.variables()?.entry.id === entry.id
+    );
+  }
+
   protected assigning(entry: WatchlistEntryDto): boolean {
     return (
       this.store.updateEntryGroupsMutation.isPending() &&
@@ -450,6 +487,27 @@ export class WatchlistOverview {
       )
       .closed.pipe(truthy())
       .subscribe(entry => this.store.addMutation.mutate(entry));
+  }
+
+  onEditNote(entry: WatchlistEntryDto) {
+    this.dialogService
+      .open<
+        WatchlistEntryNotesDialogResult | null,
+        WatchlistEntryNotesDialogData
+      >(WatchlistEntryNotesDialog, {
+        data: {
+          name: entry.security.name,
+          ticker: entry.security.ticker,
+          notes: entry.notes ?? null,
+        },
+        width: '560px',
+      })
+      .closed.pipe(truthy())
+      .subscribe(({ notes }) => {
+        if (notes !== (entry.notes ?? null)) {
+          this.store.updateNotesMutation.mutate({ entry, notes });
+        }
+      });
   }
 
   onEditGroups(entry: WatchlistEntryDto) {

@@ -222,4 +222,50 @@ describe('AddToWatchlistDialog', () => {
       expect(close).toHaveBeenCalledWith({ securityId: 'sec-1', groupIds: [] });
     });
   });
+
+  describe('note', () => {
+    const notes = () =>
+      element.querySelector('#add-to-watchlist-notes') as HTMLTextAreaElement;
+    const type = async (value: string) => {
+      notes().value = value;
+      notes().dispatchEvent(new Event('input'));
+      await fixture.whenStable();
+    };
+
+    it('closes with the trimmed note', async () => {
+      open();
+      await flushSecurities(SECURITIES_URL, SECURITIES);
+      radio('AAPL').click();
+      await type('  Buy below 200 $\nafter the split ');
+
+      button('Add').click();
+
+      expect(close).toHaveBeenCalledWith({
+        securityId: 'sec-1',
+        groupIds: [],
+        notes: 'Buy below 200 $\nafter the split',
+      });
+    });
+
+    it('closes without a blank note', async () => {
+      open();
+      await flushSecurities(SECURITIES_URL, SECURITIES);
+      radio('AAPL').click();
+      await type('   ');
+
+      button('Add').click();
+
+      expect(close).toHaveBeenCalledWith({ securityId: 'sec-1', groupIds: [] });
+    });
+
+    it('does not add with a note longer than 2,000 characters', async () => {
+      open();
+      await flushSecurities(SECURITIES_URL, SECURITIES);
+      radio('AAPL').click();
+      await type('a'.repeat(2001));
+
+      expect(button('Add').disabled).toBe(true);
+      expect(element.textContent).toContain('2001 of 2000 characters');
+    });
+  });
 });
