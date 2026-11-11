@@ -1,5 +1,4 @@
-import { Component, inject, input } from '@angular/core';
-import { CardImports } from '@vuestra/components/card';
+import { Component, computed, inject, input } from '@angular/core';
 import { Input } from '@vuestra/components/input';
 import { Select } from '@vuestra/components/select';
 import { translate, TranslocoDirective } from '@vuestra/core/i18n';
@@ -7,7 +6,7 @@ import {
   WorkflowStateCategory,
   WorkflowStateCategoryMapping,
 } from '@vuestra/projects/api';
-import { WorkflowStateCategoryTag } from '@vuestra/projects/ui';
+import { WorkflowStateLabel } from '@vuestra/projects/ui';
 import {
   NgDiagramModelService,
   NgDiagramNodeTemplate,
@@ -18,6 +17,8 @@ import {
 export interface WorkflowStateNodeData {
   label: string;
   category: WorkflowStateCategory;
+  /** Whether new issues start in the state; shown in the diagram. */
+  initial?: boolean;
 }
 
 @Component({
@@ -42,38 +43,31 @@ export class WorkflowStartNode implements NgDiagramNodeTemplate {
 
 @Component({
   selector: 'workflow-state-node',
-  imports: [
-    TranslocoDirective,
-    CardImports,
-    Input,
-    NgDiagramPortComponent,
-    Select,
-  ],
+  imports: [TranslocoDirective, Input, NgDiagramPortComponent, Select],
   template: `
-    <vx-card
+    <!-- styled like the read-only state node -->
+    <div
       *transloco="let t; prefix: 'projects.secViewProject'"
-      class="w-62.5"
+      class="bg-card text-card-foreground flex w-62.5 flex-col gap-2 rounded-lg border p-3 shadow-xs"
     >
-      <vx-card-content class="flex flex-col gap-2">
-        <input
-          type="text"
-          vxInput
-          [attr.aria-label]="t('state-name')"
-          [value]="node().data.label"
-          (input)="onLabelChange($event)"
-        />
-        <vx-select
-          bindLabel="label"
-          bindValue="value"
-          [ariaLabel]="t('state-category')"
-          [clearable]="false"
-          [items]="categories"
-          [searchable]="false"
-          [value]="node().data.category"
-          (valueChange)="onCategoryChange($event)"
-        />
-      </vx-card-content>
-    </vx-card>
+      <input
+        type="text"
+        vxInput
+        [attr.aria-label]="t('state-name')"
+        [value]="node().data.label"
+        (input)="onLabelChange($event)"
+      />
+      <vx-select
+        bindLabel="label"
+        bindValue="value"
+        [ariaLabel]="t('state-category')"
+        [clearable]="false"
+        [items]="categories"
+        [searchable]="false"
+        [value]="node().data.category"
+        (valueChange)="onCategoryChange($event)"
+      />
+    </div>
 
     <ng-diagram-port id="port-left" side="left" type="target" />
     <ng-diagram-port id="port-right" side="right" type="source" />
@@ -107,14 +101,23 @@ export class WorkflowStateNode implements NgDiagramNodeTemplate<WorkflowStateNod
 
 @Component({
   selector: 'workflow-state-view-node',
-  imports: [CardImports, NgDiagramPortComponent, WorkflowStateCategoryTag],
+  imports: [TranslocoDirective, NgDiagramPortComponent, WorkflowStateLabel],
   template: `
-    <vx-card class="w-62.5">
-      <vx-card-content class="flex items-center justify-between gap-2">
-        <span class="truncate">{{ node().data.label }}</span>
-        <workflow-state-category-tag [category]="node().data.category" />
-      </vx-card-content>
-    </vx-card>
+    <div
+      *transloco="let t"
+      class="bg-card text-card-foreground flex w-62.5 flex-col gap-0.5 rounded-lg border px-3 py-2 text-sm shadow-xs"
+    >
+      <workflow-state-label
+        class="font-medium"
+        [state]="{ name: node().data.label, category: node().data.category }"
+      />
+      <span class="text-muted-foreground ps-4 text-xs">
+        @if (node().data.initial) {
+          {{ t('projects.secViewWorkflow.start') }} ·
+        }
+        {{ t(categoryLabel()) }}
+      </span>
+    </div>
 
     <ng-diagram-port id="port-left" side="left" type="target" />
     <ng-diagram-port id="port-right" side="right" type="source" />
@@ -122,6 +125,10 @@ export class WorkflowStateNode implements NgDiagramNodeTemplate<WorkflowStateNod
 })
 export class WorkflowStateViewNode implements NgDiagramNodeTemplate<WorkflowStateNodeData> {
   readonly node = input.required<Node<WorkflowStateNodeData>>();
+
+  protected readonly categoryLabel = computed(
+    () => WorkflowStateCategoryMapping[this.node().data.category]
+  );
 }
 
 @Component({

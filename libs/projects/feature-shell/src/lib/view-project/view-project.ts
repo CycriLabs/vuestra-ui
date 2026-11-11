@@ -33,9 +33,9 @@ import { ViewProjectStore } from './view-project-store';
 
 /**
  * Tabs with a primary action of their own, e.g. "Complete sprint"; "New
- * issue" is outline there. On the board, "New issue" stays the primary.
+ * issue" is outline there. Elsewhere, "New issue" stays the primary.
  */
-const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones', 'workflow'];
+const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
 
 @Component({
   selector: 'view-project',
@@ -194,7 +194,10 @@ export class ViewProject {
   protected readonly projectQuery = this.store.projectQuery;
 
   constructor() {
-    injectBreadcrumbLabel(() => this.projectQuery.data()?.title);
+    // the project route groups its views and issues, see the routes
+    injectBreadcrumbLabel(() => this.projectQuery.data()?.title, {
+      parent: true,
+    });
   }
 
   private readonly url = toSignal(

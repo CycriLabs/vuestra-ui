@@ -1,47 +1,64 @@
 import { Component, ElementRef, input, viewChild } from '@angular/core';
 import { CommentDto } from '@vuestra/comments/api';
 import { Button } from '@vuestra/components/button';
-import { FormFieldImports } from '@vuestra/components/form-field';
 import { LoadingButtonDirective } from '@vuestra/components/loading-button';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import { Textarea } from '@vuestra/components/textarea';
 import { ApiError, CreateMutationResult } from '@vuestra/core/http';
+import {
+  provideI18nFeatureScope,
+  TranslocoDirective,
+} from '@vuestra/core/i18n';
 
+/**
+ * A textarea to write a comment; Ctrl + Enter or the button sends it with the
+ * given mutation.
+ */
 @Component({
   selector: 'create-comment',
   imports: [
+    TranslocoDirective,
     ApiErrorBox,
     Button,
-    FormFieldImports,
     LoadingButtonDirective,
     Textarea,
   ],
   template: `
-    @if (mutation().isError()) {
-      <vx-api-error-box class="mb-3" [mutation]="mutation()" />
-    }
+    <ng-container *transloco="let t; prefix: 'comments'">
+      @if (mutation().isError()) {
+        <vx-api-error-box class="mb-3" [mutation]="mutation()" />
+      }
 
-    <vx-form-field class="w-full">
       <textarea
         #content
+        class="bg-background w-full"
         vxTextarea
+        [attr.aria-label]="t('label')"
         [disabled]="mutation().isPending()"
         (keydown.control.enter)="onCreateComment(content.value)"
       ></textarea>
-      <vx-hint>Use Ctrl + Enter for confirmation.</vx-hint>
-    </vx-form-field>
 
-    <div class="text-end">
-      <button
-        vx-button
-        [disabled]="mutation().isPending()"
-        [loading]="mutation().isPending()"
-        (click)="onCreateComment(content.value)"
-      >
-        Comment
-      </button>
-    </div>
+      <div class="mt-2 flex items-center justify-between gap-3">
+        <span class="text-muted-foreground text-xs">{{ t('hint') }}</span>
+        <button
+          size="sm"
+          variant="outline"
+          vx-button
+          [disabled]="mutation().isPending()"
+          [loading]="mutation().isPending()"
+          (click)="onCreateComment(content.value)"
+        >
+          {{ t('send') }}
+        </button>
+      </div>
+    </ng-container>
   `,
+  providers: [
+    provideI18nFeatureScope(
+      'comments',
+      lang => import(`../../i18n/${lang}.json`)
+    ),
+  ],
 })
 export class CreateComment {
   readonly mutation =

@@ -1,56 +1,73 @@
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { IssuePriority } from '@vuestra/projects/api';
 import { IssuePriorityPicker } from './issue-priority-picker';
 
+@Component({
+  imports: [IssuePriorityPicker],
+  template: `
+    <issue-priority-picker
+      [priority]="priority()"
+      (selected)="selected.push($event)"
+    />
+  `,
+})
+class TestHost {
+  readonly priority = signal<IssuePriority>('NORMAL');
+  readonly selected: IssuePriority[] = [];
+}
+
+// jsdom lacks the popover API, without which the CDK skips inline overlays.
+HTMLElement.prototype.showPopover ??= () => undefined;
+HTMLElement.prototype.hidePopover ??= () => undefined;
+
 describe('IssuePriorityPicker', () => {
-  beforeEach(() => {
+  async function create() {
     TestBed.configureTestingModule({
-      imports: [IssuePriorityPicker],
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: {
+            en: {
+              projects: { labels: { changePriority: 'Change priority' } },
+              issuePriority: {
+                urgent: 'Urgent',
+                high: 'High',
+                normal: 'Normal',
+                low: 'Low',
+              },
+            },
+          },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+          preloadLangs: true,
+        }),
+      ],
     });
+    const fixture = TestBed.createComponent(TestHost);
+    await fixture.whenStable();
+    const trigger: HTMLButtonElement =
+      fixture.nativeElement.querySelector('button');
+    return { fixture, trigger };
+  }
+
+  it('shows the priority as muted label', async () => {
+    const { trigger } = await create();
+
+    const label = trigger.querySelector('issue-priority-label');
+    expect(label?.textContent?.trim()).toBe('Normal');
+    expect(label?.classList).toContain('text-muted-foreground');
+    expect(trigger.getAttribute('aria-label')).toBe('Change priority');
   });
 
-  it('should create', () => {
-    const fixture = TestBed.createComponent(IssuePriorityPicker);
-    fixture.componentRef.setInput('priority', 'NORMAL');
-    const component = fixture.componentInstance;
-    expect(component).toBeDefined();
-  });
+  it('emits the priority chosen in the menu', async () => {
+    const { fixture, trigger } = await create();
 
-  it('should emit selected event when priority is chosen', () => {
-    const fixture = TestBed.createComponent(IssuePriorityPicker);
-    fixture.componentRef.setInput('priority', 'NORMAL');
-    const component = fixture.componentInstance;
+    trigger.click();
+    await fixture.whenStable();
+    Array.from(document.querySelectorAll<HTMLElement>('[vxmenuitem]'))
+      .find(item => item.textContent?.includes('High'))
+      ?.click();
 
-    let selectedPriority: string | undefined;
-    component.selected.subscribe(priority => {
-      selectedPriority = priority;
-    });
-
-    component.onSelect('HIGH');
-
-    expect(selectedPriority).toBe('HIGH');
-  });
-
-  it('should toggle select mode when clicking to select', () => {
-    const fixture = TestBed.createComponent(IssuePriorityPicker);
-    fixture.componentRef.setInput('priority', 'NORMAL');
-    const component = fixture.componentInstance;
-
-    expect(component['selectMode']()).toBe(false);
-
-    component.onSelectMode();
-
-    expect(component['selectMode']()).toBe(true);
-  });
-
-  it('should close select mode after selection', () => {
-    const fixture = TestBed.createComponent(IssuePriorityPicker);
-    fixture.componentRef.setInput('priority', 'NORMAL');
-    const component = fixture.componentInstance;
-
-    component.onSelectMode();
-    expect(component['selectMode']()).toBe(true);
-
-    component.onSelect('HIGH');
-    expect(component['selectMode']()).toBe(false);
+    expect(fixture.componentInstance.selected).toEqual(['HIGH']);
   });
 });

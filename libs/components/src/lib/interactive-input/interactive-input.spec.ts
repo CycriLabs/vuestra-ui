@@ -9,6 +9,7 @@ import { InteractiveInput } from './interactive-input';
   template: `
     <vx-interactive-input
       [ariaLabel]="label()"
+      [format]="format()"
       [(value)]="value"
       (valueChange)="saved.push($event)"
     />
@@ -18,6 +19,9 @@ import { InteractiveInput } from './interactive-input';
 class Host {
   readonly label = signal<string | undefined>('Name');
   readonly value = signal<string | number | undefined>('Website relaunch');
+  readonly format = signal<((value: string | number) => string) | undefined>(
+    undefined
+  );
   readonly saved: (string | number)[] = [];
 }
 
@@ -129,5 +133,17 @@ describe('InteractiveInput', () => {
     await fixture.whenStable();
 
     expect(display().hasAttribute('aria-labelledby')).toBe(false);
+  });
+
+  it('shows the formatted value and edits the raw value', async () => {
+    const { host, fixture, display, editor, key } = await create();
+
+    host.value.set(123);
+    host.format.set(value => `${Number(value) / 60}h`);
+    await fixture.whenStable();
+    expect(display().textContent?.trim()).toBe('2.05h');
+
+    await key(display(), 'Enter');
+    expect(editor()?.value).toBe('123');
   });
 });

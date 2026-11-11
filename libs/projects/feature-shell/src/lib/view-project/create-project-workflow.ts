@@ -8,6 +8,8 @@ import {
 } from '@angular/core';
 import { form, FormField, required } from '@angular/forms/signals';
 import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
+import { Icon } from '@vuestra/components/icon';
 import { Input } from '@vuestra/components/input';
 import { NotificationBox } from '@vuestra/components/notification';
 import { TranslocoDirective } from '@vuestra/core/i18n';
@@ -35,49 +37,73 @@ import {
     FormField,
     TranslocoDirective,
     Button,
+    CardImports,
+    Icon,
     NgDiagramComponent,
     Input,
     NotificationBox,
   ],
   template: `
-    <ng-container *transloco="let t; prefix: 'projects.secViewProject'">
-      <div class="mb-2 flex justify-end gap-2">
+    <vx-card
+      *transloco="let t; prefix: 'projects.secViewProject'"
+      class="min-h-0 flex-1"
+      flush
+    >
+      <div
+        class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b px-4 py-3"
+      >
         <ng-content />
-
-        <input
-          class="w-64"
-          type="text"
-          vxInput
-          [formField]="detailsForm.name"
-          [placeholder]="t('workflow-name')"
-        />
-
-        <button variant="outline" vxButton (click)="onAddState()">
-          {{ t('add-state') }}
-        </button>
-        <button
-          vxButton
-          [disabled]="
-            pending() || detailsForm().invalid() || !stateNamesValid()
-          "
-          (click)="onSave()"
-        >
-          {{ saveLabel() }}
-        </button>
+        <!-- vxInput is full width, the box limits it -->
+        <div class="w-64">
+          <input
+            type="text"
+            vxInput
+            [attr.aria-label]="t('workflow-name')"
+            [formField]="detailsForm.name"
+            [placeholder]="t('workflow-name')"
+          />
+        </div>
+        <div class="ms-auto flex flex-wrap items-center gap-2">
+          <button variant="outline" vx-button (click)="onAddState()">
+            <vx-icon size="s">add</vx-icon> {{ t('add-state') }}
+          </button>
+          <button
+            vx-button
+            [disabled]="
+              pending() || detailsForm().invalid() || !stateNamesValid()
+            "
+            (click)="onSave()"
+          >
+            {{ saveLabel() }}
+          </button>
+        </div>
       </div>
 
       @if (!stateNamesValid()) {
-        <vx-notification-box class="mb-2" type="error">
+        <vx-notification-box class="m-4 mb-0" type="error">
           {{ t('state-names-invalid') }}
         </vx-notification-box>
       }
 
-      <ng-diagram
-        [config]="config"
-        [model]="model"
-        [nodeTemplateMap]="nodeTemplates"
-      />
-    </ng-container>
+      <!-- ng-diagram fills its box and replaces its own classes -->
+      <div
+        class="workflow-canvas relative min-h-96 flex-1 [&>ng-diagram]:absolute [&>ng-diagram]:inset-0"
+      >
+        <ng-diagram
+          [config]="config"
+          [model]="model"
+          [nodeTemplateMap]="nodeTemplates"
+        />
+      </div>
+    </vx-card>
+  `,
+  styles: `
+    /* a dot grid behind the diagram, like the read-only workflow */
+    .workflow-canvas {
+      --ngd-diagram-background-color: transparent;
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: calc(var(--spacing) * 4) calc(var(--spacing) * 4);
+    }
   `,
   providers: [provideNgDiagram()],
   host: {

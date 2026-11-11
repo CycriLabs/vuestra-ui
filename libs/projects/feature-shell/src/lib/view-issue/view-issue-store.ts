@@ -28,9 +28,13 @@ import {
   IssuesApiService,
   PROJECT_COMMENTS_KEYS,
   PROJECT_ISSUES_KEYS,
+  PROJECT_SPRINTS_KEYS,
   ProjectIssuesApiService,
+  ProjectSprintsApiService,
   ProjectsRepository,
 } from '@vuestra/projects/data-access';
+import { PersonsRepository } from '@vuestra/persons/data-access';
+import { personName } from '@vuestra/projects/shared';
 import { TimeLogsRepository } from '@vuestra/time-logs/data-access';
 import { injectParams } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
@@ -50,10 +54,14 @@ export class ViewIssueStore {
   private readonly issueCommentsApiService = inject(IssueCommentsApiService);
   private readonly timeLogsRepository = inject(TimeLogsRepository);
   private readonly projectsRepository = inject(ProjectsRepository);
+  private readonly sprintsApiService = inject(ProjectSprintsApiService);
+  private readonly personsRepository = inject(PersonsRepository);
 
-  private readonly projectSlug = injectParams<string>(PATH_PARAM_PROJECT_SLUG, {
-    required: true,
-  });
+  // the slug is a param of the parent route, which groups the project views
+  private readonly projectSlug = injectParams.global<string>(
+    PATH_PARAM_PROJECT_SLUG,
+    { required: true }
+  );
   private readonly businessId = injectParams<string>(PATH_PARAM_BUSINESS_ID, {
     required: true,
   });
@@ -71,6 +79,29 @@ export class ViewIssueStore {
         )
       ),
   }));
+
+  private readonly creatorQuery = injectQuery(() => {
+    const creator = this.issueQuery.data()?.creator ?? '';
+    return { ...this.personsRepository.person(creator), enabled: !!creator };
+  });
+  /** Full name of the creator, or the ID while it's unknown. */
+  readonly creatorName = computed(() => {
+    const person = this.creatorQuery.data();
+    return person ? personName(person) : this.issueQuery.data()?.creator;
+  });
+
+  /** The sprint of the issue, shown read-only in the details. */
+  readonly sprintQuery = injectQuery(() => {
+    const sprintId = this.issueQuery.data()?.sprintId ?? '';
+    return {
+      queryKey: PROJECT_SPRINTS_KEYS.sprint(this.projectSlug(), sprintId),
+      queryFn: () =>
+        lastValueFrom(
+          this.sprintsApiService.readOne(this.projectSlug(), sprintId)
+        ),
+      enabled: !!sprintId,
+    };
+  });
 
   private readonly id = computed(() => this.issueQuery.data()?.id);
   private readonly parentId = computed(() => this.issueQuery.data()?.parentId);

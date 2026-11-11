@@ -1,52 +1,42 @@
-import { Component, computed, input, output } from '@angular/core';
-import { Button } from '@vuestra/components/button';
+import { Component, computed, input } from '@angular/core';
 import { CardImports } from '@vuestra/components/card';
-import { Icon } from '@vuestra/components/icon';
 import { Progress } from '@vuestra/components/progress';
 import { TranslocoDirective } from '@vuestra/core/i18n';
+import { formatEstimation } from '@vuestra/projects/ui';
 import { TimeLogSummaryDto } from '@vuestra/time-logs/api';
 
+/**
+ * Estimated, logged and remaining time of an issue as bars, e.g. "2h 30m".
+ * Time is logged from the details panel.
+ */
 @Component({
   selector: 'issue-time-logs',
-  imports: [TranslocoDirective, Button, CardImports, Icon, Progress],
+  imports: [TranslocoDirective, CardImports, Progress],
   template: `
-    <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <vx-card>
-        <vx-card-header>
-          <vx-card-title>{{ t('timeLogs') }}</vx-card-title>
-          <button
-            size="icon-s"
-            variant="none"
-            vxButton
-            [attr.aria-label]="t('addTimeLog')"
-            (click)="onAddTimeLog()"
-          >
-            <vx-icon size="s">add</vx-icon>
-          </button>
-        </vx-card-header>
-        <vx-card-content>
-          <div class="flex flex-col gap-2">
-            <vx-progress
-              [label]="t('estimated')"
-              [percentage]="estimatedPercentage()"
-              [valueLabel]="estimatedHours() + 'h'"
-            />
-            <vx-progress
-              [label]="t('logged')"
-              [percentage]="loggedPercentage()"
-              [type]="estimatedType()"
-              [valueLabel]="loggedHours() + 'h'"
-            />
-            <vx-progress
-              inverted
-              [label]="t('remaining')"
-              [percentage]="remainingPercentage()"
-              [valueLabel]="remainingHours() + 'h'"
-            />
-          </div>
-        </vx-card-content>
-      </vx-card>
-    </ng-container>
+    <vx-card *transloco="let t; prefix: 'projects.secViewIssue'">
+      <vx-card-header>
+        <vx-card-title>{{ t('timeLogs') }}</vx-card-title>
+      </vx-card-header>
+      <vx-card-content class="flex flex-col gap-2">
+        <vx-progress
+          [label]="t('estimated')"
+          [percentage]="estimatedPercentage()"
+          [valueLabel]="estimatedLabel()"
+        />
+        <vx-progress
+          [label]="t('logged')"
+          [percentage]="loggedPercentage()"
+          [type]="estimatedType()"
+          [valueLabel]="loggedLabel()"
+        />
+        <vx-progress
+          inverted
+          [label]="t('remaining')"
+          [percentage]="remainingPercentage()"
+          [valueLabel]="remainingLabel()"
+        />
+      </vx-card-content>
+    </vx-card>
   `,
 })
 export class IssueTimeLogs {
@@ -55,8 +45,6 @@ export class IssueTimeLogs {
    */
   readonly estimated = input<number>();
   readonly logged = input<TimeLogSummaryDto[]>();
-
-  readonly addTimeLog = output<void>();
 
   private readonly estimatedMinutes = computed(() => this.estimated() || 0);
   private readonly loggedMinutes = computed(
@@ -69,14 +57,14 @@ export class IssueTimeLogs {
   private readonly remainingMinutes = computed(() =>
     Math.max(this.estimatedMinutes() - this.loggedMinutes(), 0)
   );
-  protected readonly estimatedHours = computed(() =>
-    Number.parseFloat((this.estimatedMinutes() / 60).toFixed(2))
+  protected readonly estimatedLabel = computed(() =>
+    formatEstimation(this.estimatedMinutes())
   );
-  protected readonly loggedHours = computed(() =>
-    Number.parseFloat((this.loggedMinutes() / 60).toFixed(2))
+  protected readonly loggedLabel = computed(() =>
+    formatEstimation(this.loggedMinutes())
   );
-  protected readonly remainingHours = computed(() =>
-    Number.parseFloat((this.remainingMinutes() / 60).toFixed(2))
+  protected readonly remainingLabel = computed(() =>
+    formatEstimation(this.remainingMinutes())
   );
   protected readonly estimatedType = computed(() =>
     this.estimatedMinutes() >= this.loggedMinutes() ? 'success' : 'error'
@@ -114,8 +102,4 @@ export class IssueTimeLogs {
       Math.round((this.remainingMinutes() / this.estimatedMinutes()) * 100)
     );
   });
-
-  onAddTimeLog() {
-    this.addTimeLog.emit();
-  }
 }

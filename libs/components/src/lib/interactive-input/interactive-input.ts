@@ -22,6 +22,7 @@ let nextId = 0;
  * @example
  * ```html
  * <vx-interactive-input ariaLabel="Name" [(value)]="name" />
+ * <vx-interactive-input type="number" [format]="formatMinutes" [value]="60" />
  * ```
  */
 @Component({
@@ -57,6 +58,8 @@ let nextId = 0;
         @let currentValue = value();
         @if (currentValue === undefined || currentValue === null) {
           -
+        } @else if (format(); as format) {
+          {{ format(currentValue) }}
         } @else if (type() === 'number') {
           {{ currentValue | translocoDecimal }}
         } @else {
@@ -77,6 +80,8 @@ export class InteractiveInput {
    * and the value, e.g. "Name Website relaunch".
    */
   readonly ariaLabel = input<string>();
+  /** Formats the shown value, e.g. minutes as "2h 3m"; edited is the raw value. */
+  readonly format = input<(value: string | number) => string>();
 
   readonly valueChange = output<string | number>();
 
