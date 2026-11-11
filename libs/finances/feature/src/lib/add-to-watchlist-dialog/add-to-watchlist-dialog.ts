@@ -9,14 +9,20 @@ import {
   DialogRef,
 } from '@vuestra/components/dialog';
 import { EmptyState } from '@vuestra/components/empty-state';
+import { FormFieldImports } from '@vuestra/components/form-field';
 import { Icon } from '@vuestra/components/icon';
 import { Input } from '@vuestra/components/input';
 import { NotificationBox } from '@vuestra/components/notification';
+import { Select } from '@vuestra/components/select';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
 import { Tag } from '@vuestra/components/tag';
 import { injectQuery, keepPreviousData, QueryClient } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
-import { SecurityDto } from '@vuestra/finances/api';
+import {
+  AddWatchlistEntryDto,
+  SecurityDto,
+  WatchlistGroupDto,
+} from '@vuestra/finances/api';
 import { SecurityAvatar } from '@vuestra/finances/ui';
 import {
   SECURITIES_KEYS,
@@ -29,14 +35,18 @@ import { SecurityDialog, SecurityDialogData } from '../security-dialog';
 export interface AddToWatchlistDialogData {
   /** Ids of the securities already on the watchlist; they can't be added. */
   watchedIds: string[];
+  /** The groups of the watchlist in their order; none if not given. */
+  groups?: WatchlistGroupDto[];
+  /** Ids of the groups chosen in advance, e.g. the group of the filter. */
+  groupIds?: string[];
 }
 
 /**
- * Selects a security to add to the watchlist. Existing securities are
- * searched by ticker, ISIN or name; those already on the watchlist are shown,
- * but can't be selected. A security that doesn't exist yet can be created
- * and is selected right away. Closes with the id of the selected security;
- * adding it to the watchlist is up to the caller.
+ * Selects a security to add to the watchlist, optionally with groups.
+ * Existing securities are searched by ticker, ISIN or name; those already on
+ * the watchlist are shown, but can't be selected. A security that doesn't
+ * exist yet can be created and is selected right away. Closes with the
+ * security and its groups; adding it to the watchlist is up to the caller.
  */
 @Component({
   selector: 'add-to-watchlist-dialog',
@@ -44,11 +54,13 @@ export interface AddToWatchlistDialogData {
     Button,
     DialogImports,
     EmptyState,
+    FormFieldImports,
     FormsModule,
     Icon,
     Input,
     NotificationBox,
     SecurityAvatar,
+    Select,
     SkeletonComponent,
     Tag,
     TranslocoDirective,
@@ -146,6 +158,26 @@ export interface AddToWatchlistDialogData {
               }
             </div>
           }
+
+          @if (groups.length > 0) {
+            <vx-form-field>
+              <label for="add-to-watchlist-groups" vxLabel>
+                {{ t('groups') }}
+              </label>
+              <vx-select
+                bindLabel="name"
+                bindValue="id"
+                id="add-to-watchlist-groups"
+                multiple
+                [items]="groups"
+                [placeholder]="t('no-groups')"
+                [searchable]="false"
+                [value]="groupIds()"
+                (valueChange)="groupIds.set($event ?? [])"
+              />
+              <vx-hint>{{ t('groups-hint') }}</vx-hint>
+            </vx-form-field>
+          }
         </div>
       </div>
 
@@ -162,7 +194,7 @@ export interface AddToWatchlistDialogData {
           type="button"
           vx-button
           [disabled]="!selected()"
-          (click)="dialogRef.close(selected())"
+          (click)="add()"
         >
           <vx-icon>visibility</vx-icon>
           {{ t('add') }}
@@ -176,8 +208,17 @@ export class AddToWatchlistDialog {
   private readonly dialogService = inject(Dialog);
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(SecuritiesApiService);
-  protected readonly dialogRef = inject<DialogRef<string | null>>(DialogRef);
+  protected readonly dialogRef =
+    inject<DialogRef<AddWatchlistEntryDto | null>>(DialogRef);
   private readonly data = inject<AddToWatchlistDialogData>(DIALOG_DATA);
+
+  protected readonly groups = this.data.groups ?? [];
+  /** Ids of the chosen groups; those that don't exist are dropped. */
+  protected readonly groupIds = signal<string[]>(
+    (this.data.groupIds ?? []).filter(id =>
+      this.groups.some(group => group.id === id)
+    )
+  );
 
   private readonly watchedIds = new Set(this.data.watchedIds);
 
@@ -216,6 +257,13 @@ export class AddToWatchlistDialog {
 
   protected isWatched(security: SecurityDto): boolean {
     return this.watchedIds.has(security.id);
+  }
+
+  add() {
+    const securityId = this.selected();
+    if (securityId) {
+      this.dialogRef.close({ securityId, groupIds: this.groupIds() });
+    }
   }
 
   create() {

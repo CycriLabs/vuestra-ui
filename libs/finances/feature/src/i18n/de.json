@@ -542,7 +542,10 @@
     "no-securities": "Keine Wertpapiere gefunden",
     "no-securities-description": "Legen Sie das Wertpapier an, um es zur Watchlist hinzuzufügen.",
     "cancel": "Abbrechen",
-    "add": "Hinzufügen"
+    "add": "Hinzufügen",
+    "groups": "Gruppen",
+    "no-groups": "Keine Gruppe",
+    "groups-hint": "Optional. Ein Wertpapier kann zu mehreren Gruppen gehören."
   },
   "sec-exchange-rates": {
     "rates": "Wechselkurse",
@@ -742,8 +745,15 @@
         "create": "Die Gruppe konnte nicht angelegt werden",
         "rename": "Die Gruppe konnte nicht umbenannt werden",
         "delete": "Die Gruppe konnte nicht gelöscht werden",
-        "reorder": "Die Reihenfolge der Gruppen konnte nicht gespeichert werden"
-      }
+        "reorder": "Die Reihenfolge der Gruppen konnte nicht gespeichert werden",
+        "assign": "Die Gruppen des Wertpapiers konnten nicht gespeichert werden"
+      },
+      "assign": "Gruppen von {{ticker}} bearbeiten",
+      "assign-title": "Gruppen von {{ticker}}",
+      "assign-description": "Wählen Sie die Gruppen, in denen {{name}} erscheint. Ohne Gruppe erscheint das Wertpapier unter „Ohne Gruppe“.",
+      "cancel": "Abbrechen",
+      "save": "Speichern",
+      "assigned": "Die Gruppen des Wertpapiers wurden gespeichert."
     }
   },
   "dialog": {
