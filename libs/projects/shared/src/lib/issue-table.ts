@@ -16,14 +16,18 @@ import { CellDef, DataTable, TableState } from '@vuestra/components/table';
 import { Tag } from '@vuestra/components/tag';
 import { injectQuery, keepPreviousData } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
-import { DateFormatOptions } from '@vuestra/core/l10n';
+import {
+  DateFormatOptions,
+  TimeAgoPipe,
+  TranslocoDatePipe,
+} from '@vuestra/core/l10n';
+import { PersonAvatarLazy } from '@vuestra/persons/shared';
 import { IssueDto, IssuesRequestParamDto } from '@vuestra/projects/api';
 import { ISSUES_KEYS, IssuesApiService } from '@vuestra/projects/data-access';
 import {
   DueDate,
   IssueKey,
   IssuePriorityLabel,
-  RelativeDate,
   WorkflowStateLabel,
 } from '@vuestra/projects/ui';
 import { lastValueFrom } from 'rxjs';
@@ -33,7 +37,6 @@ import {
   IssueColumnId,
   OPTIONAL_ISSUE_COLUMNS,
 } from './issue-columns';
-import { PersonAvatarById } from './person-avatar-by-id';
 
 /**
  * Issues matching `filter` as a paged table with selectable rows. The footer
@@ -54,8 +57,9 @@ import { PersonAvatarById } from './person-avatar-by-id';
     DueDate,
     IssueKey,
     IssuePriorityLabel,
-    PersonAvatarById,
-    RelativeDate,
+    PersonAvatarLazy,
+    TimeAgoPipe,
+    TranslocoDatePipe,
     WorkflowStateLabel,
   ],
   template: `
@@ -95,7 +99,11 @@ import { PersonAvatarById } from './person-avatar-by-id';
       </ng-template>
 
       <ng-template let-issue vxCellDef="assignee">
-        <person-avatar-by-id [personId]="issue.assignee" />
+        @if (issue.assignee) {
+          <person-avatar-lazy [personId]="issue.assignee" />
+        } @else {
+          <span class="text-muted-foreground">—</span>
+        }
       </ng-template>
 
       <ng-template let-issue vxCellDef="dueDate">
@@ -114,7 +122,12 @@ import { PersonAvatarById } from './person-avatar-by-id';
       </ng-template>
 
       <ng-template let-issue vxCellDef="updated">
-        <relative-date class="text-muted-foreground" [date]="issue.updated" />
+        <span
+          class="text-muted-foreground whitespace-nowrap"
+          [title]="issue.updated | translocoDate: dateTimeOptions"
+        >
+          {{ issue.updated | timeAgo }}
+        </span>
       </ng-template>
 
       <ng-template let-issue vxCellDef="created">
@@ -138,7 +151,9 @@ import { PersonAvatarById } from './person-avatar-by-id';
       </ng-template>
 
       <ng-template let-issue vxCellDef="creator">
-        <person-avatar-by-id [personId]="issue.creator" />
+        @if (issue.creator) {
+          <person-avatar-lazy [personId]="issue.creator" />
+        }
       </ng-template>
 
       <div
@@ -198,6 +213,10 @@ export class IssueTable {
 
   protected readonly optionalColumns = OPTIONAL_ISSUE_COLUMNS;
   protected readonly dateOptions: DateFormatOptions = { dateStyle: 'medium' };
+  protected readonly dateTimeOptions: DateFormatOptions = {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  };
   protected readonly state = signal<TableState>({
     pageIndex: 1,
     pageSize: 25,

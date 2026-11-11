@@ -2,7 +2,7 @@ import { booleanAttribute, Component, computed, input } from '@angular/core';
 import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { TranslocoPipe } from '@vuestra/core/i18n';
 import { DateFormatOptions } from '@vuestra/core/l10n';
-import { localIsoDate, parseDate } from './dates';
+import { isBefore, parseISO, startOfDay } from 'date-fns';
 
 const DATE_OPTIONS: DateFormatOptions = { dateStyle: 'medium' };
 
@@ -13,7 +13,9 @@ export function isOverdue(
   today: Date = new Date()
 ): boolean {
   return (
-    !!dueDate && !done && localIsoDate(parseDate(dueDate)) < localIsoDate(today)
+    !!dueDate &&
+    !done &&
+    isBefore(startOfDay(parseISO(dueDate)), startOfDay(today))
   );
 }
 
@@ -28,7 +30,7 @@ export function isOverdue(
     @if (parsed(); as parsed) {
       <vx-date-time class="inline" [date]="parsed" [options]="options" />
       @if (overdue()) {
-        · {{ 'projectLabels.overdue' | transloco }}
+        · {{ 'projects.labels.overdue' | transloco }}
       }
     } @else {
       <span class="text-muted-foreground">—</span>
@@ -49,7 +51,7 @@ export class DueDate {
   protected readonly options = DATE_OPTIONS;
   protected readonly parsed = computed(() => {
     const date = this.date();
-    return date ? parseDate(date) : null;
+    return date ? parseISO(date) : null;
   });
   protected readonly overdue = computed(() =>
     isOverdue(this.date(), this.done(), this.today())

@@ -1,10 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
 import { Button } from '@vuestra/components/button';
-import {
-  FeatureShellActions,
-  FeatureShellDescription,
-  FeatureShellTitle,
-} from '@vuestra/components/feature-shell-container';
+import { Card } from '@vuestra/components/card';
+import { FeatureShellSlotImports } from '@vuestra/components/feature-shell-container';
+import { FilterChipMenu, FilterOption } from '@vuestra/components/filter-chip';
 import { isTypingInForm } from '@vuestra/components/hotkeys';
 import { Icon } from '@vuestra/components/icon';
 import { MenuImports } from '@vuestra/components/menu';
@@ -17,12 +15,7 @@ import {
   IssueTypeMapping,
 } from '@vuestra/projects/api';
 import { ISSUES_KEYS } from '@vuestra/projects/data-access';
-import {
-  FilterChipMenu,
-  FilterOption,
-  IssueTable,
-  personName,
-} from '@vuestra/projects/shared';
+import { IssueTable, personName } from '@vuestra/projects/shared';
 import { WorkflowStateLabel } from '@vuestra/projects/ui';
 import { defined } from '@vuestra/utilities/rxjs';
 import { IssueFilter, IssuesOverviewStore } from './issues-overview-store';
@@ -44,12 +37,11 @@ function options<T extends string>(
   imports: [
     TranslocoDirective,
     Button,
-    FeatureShellActions,
-    FeatureShellDescription,
-    FeatureShellTitle,
+    Card,
+    FeatureShellSlotImports,
+    FilterChipMenu,
     Icon,
     MenuImports,
-    FilterChipMenu,
     IssueTable,
     WorkflowStateLabel,
   ],
@@ -65,31 +57,31 @@ function options<T extends string>(
       </ng-container>
 
       <div class="mb-4 flex flex-wrap items-center gap-2">
-        <filter-chip-menu
+        <vx-filter-chip-menu
           [label]="t('project')"
           [options]="projectOptions()"
           [selected]="filter().project"
           (selectedChange)="onFilterChange('project', $event)"
         />
-        <filter-chip-menu
+        <vx-filter-chip-menu
           [label]="t('state')"
           [options]="stateOptions()"
           [selected]="filter().state"
           (selectedChange)="onFilterChange('state', $event)"
         />
-        <filter-chip-menu
+        <vx-filter-chip-menu
           [label]="t('assignee')"
           [options]="assigneeOptions()"
           [selected]="filter().assignee"
           (selectedChange)="onFilterChange('assignee', $event)"
         />
-        <filter-chip-menu
+        <vx-filter-chip-menu
           [label]="t('priority')"
           [options]="priorityOptions"
           [selected]="filter().priority"
           (selectedChange)="onFilterChange('priority', $event)"
         />
-        <filter-chip-menu
+        <vx-filter-chip-menu
           [label]="t('type')"
           [options]="typeOptions"
           [selected]="filter().type"
@@ -99,7 +91,7 @@ function options<T extends string>(
 
       @if (selection().length > 0) {
         <div
-          class="border-primary bg-secondary text-secondary-foreground mb-3 flex flex-wrap items-center gap-1 rounded-(--card-radius) border px-3 py-1.5 text-sm"
+          class="border-primary bg-secondary text-secondary-foreground mb-3 flex flex-wrap items-center gap-1 rounded-lg border px-3 py-1.5 text-sm"
           role="toolbar"
           [attr.aria-label]="t('bulk.label')"
         >
@@ -177,11 +169,13 @@ function options<T extends string>(
         </div>
       }
 
-      <issue-table
-        class="bg-card text-card-foreground min-h-0 flex-1 overflow-hidden rounded-(--card-radius) border shadow-(--card-shadow)"
-        [filter]="requestParams()"
-        [(selected)]="selection"
-      />
+      <vx-card class="min-h-0 flex-1" flush>
+        <issue-table
+          class="min-h-0 flex-1"
+          [filter]="requestParams()"
+          [(selected)]="selection"
+        />
+      </vx-card>
     </ng-container>
   `,
   providers: [IssuesOverviewStore],

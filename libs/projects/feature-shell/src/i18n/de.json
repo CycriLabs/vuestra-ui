@@ -1,4 +1,7 @@
 {
+  "labels": {
+    "overdue": "überfällig"
+  },
   "overview": "Projektübersicht",
   "issues": "Aufgabenübersicht",
   "viewProject": "Projekt anzeigen",
@@ -215,6 +218,7 @@
       "type": "Typ",
       "status": "Status",
       "manager": "Leitung",
+      "team": "Team",
       "due": "Fällig",
       "notSet": "Nicht gesetzt",
       "actions": "Aktionen",
