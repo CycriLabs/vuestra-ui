@@ -27,13 +27,13 @@ export class SprintEndTag {
   protected readonly key = computed(() => {
     const days = this.remainingDays() ?? 0;
     if (days > 1) {
-      return 'projectLabels.sprintEnd.daysLeft';
+      return 'projects.labels.sprintEnd.daysLeft';
     }
     if (days === 1) {
-      return 'projectLabels.sprintEnd.lastDay';
+      return 'projects.labels.sprintEnd.lastDay';
     }
     return days === 0
-      ? 'projectLabels.sprintEnd.endedYesterday'
-      : 'projectLabels.sprintEnd.endedDaysAgo';
+      ? 'projects.labels.sprintEnd.endedYesterday'
+      : 'projects.labels.sprintEnd.endedDaysAgo';
   });
 }

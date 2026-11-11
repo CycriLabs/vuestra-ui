@@ -1,25 +1,43 @@
-import { Component, Directive, input } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  Directive,
+  input,
+} from '@angular/core';
 import { cva, type VariantProps } from '../core';
 
 export const cardVariants = cva(
-  'vx-card bg-card text-card-foreground flex flex-col gap-6 rounded-(--card-radius) border py-(--card-padding) shadow-(--card-shadow)',
+  'vx-card bg-card text-card-foreground flex flex-col rounded-(--card-radius) border shadow-(--card-shadow)',
   {
-    variants: {},
-    defaultVariants: {},
+    variants: {
+      flush: {
+        false: 'gap-6 py-(--card-padding)',
+        true: 'overflow-hidden',
+      },
+    },
+    defaultVariants: { flush: false },
   }
 );
 export type CardVariants = VariantProps<typeof cardVariants>;
 
+/**
+ * A card. With `flush`, the content goes up to the border without padding or
+ * gaps, e.g. for a table that fills the card.
+ */
 @Component({
   selector: 'vx-card',
   imports: [],
   template: ` <ng-content /> `,
-  host: {
-    class:
-      'vx-card bg-card text-card-foreground flex flex-col gap-6 rounded-(--card-radius) border py-(--card-padding) shadow-(--card-shadow)',
-  },
+  host: { '[class]': 'computedClass()' },
 })
-export class Card {}
+export class Card {
+  readonly flush = input(false, { transform: booleanAttribute });
+
+  protected readonly computedClass = computed(() =>
+    cardVariants({ flush: this.flush() })
+  );
+}
 
 @Directive({
   selector: `vx-card-title, [vx-card-title], [vxCardTitle]`,

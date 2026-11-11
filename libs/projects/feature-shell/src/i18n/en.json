@@ -1,4 +1,13 @@
 {
+  "labels": {
+    "overdue": "overdue",
+    "sprintEnd": {
+      "daysLeft": "{{ days }} days left",
+      "lastDay": "Last day",
+      "endedYesterday": "Ended yesterday",
+      "endedDaysAgo": "Ended {{ ago }} days ago"
+    }
+  },
   "overview": "Projects Overview",
   "issues": "Issue Overview",
   "viewProject": "View Project",
@@ -215,6 +224,7 @@
       "type": "Type",
       "status": "Status",
       "manager": "Manager",
+      "team": "Team",
       "due": "Due",
       "notSet": "Not set",
       "actions": "Actions",

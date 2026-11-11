@@ -1,9 +1,9 @@
 import { Component, computed, input, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { FilterChipMenu, FilterOption } from '@vuestra/components/filter-chip';
 import { Input } from '@vuestra/components/input';
 import { translate, TranslocoDirective } from '@vuestra/core/i18n';
 import { IssueType, IssueTypeMapping } from '@vuestra/projects/api';
-import { FilterChipMenu, FilterOption } from '@vuestra/projects/shared';
 
 /**
  * Toolbar of a board: a card filter and the Assignee and Type chips. Content
@@ -22,12 +22,12 @@ import { FilterChipMenu, FilterOption } from '@vuestra/projects/shared';
         [placeholder]="t('filterCards')"
         [(ngModel)]="query"
       />
-      <filter-chip-menu
+      <vx-filter-chip-menu
         [label]="t('assignee')"
         [options]="assigneeOptions()"
         [(selected)]="assignees"
       />
-      <filter-chip-menu
+      <vx-filter-chip-menu
         [label]="t('type')"
         [options]="typeOptions()"
         [(selected)]="types"

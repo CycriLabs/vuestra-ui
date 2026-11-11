@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@vuestra/components/button';
+import { Card } from '@vuestra/components/card';
 import { Icon } from '@vuestra/components/icon';
 import { Progress } from '@vuestra/components/progress';
 import { Tag } from '@vuestra/components/tag';
@@ -24,9 +25,9 @@ import {
   formatEstimation,
   IssueCard,
   IssueCardModel,
-  parseDate,
   SprintEndTag,
 } from '@vuestra/projects/ui';
+import { parseISO } from 'date-fns';
 import { assigneeOptions, BoardFilterBar } from './board-filter-bar';
 import {
   isKanbanTransition,
@@ -57,6 +58,7 @@ import {
     VpBoard,
     VpBoardCardDef,
     Button,
+    Card,
     Icon,
     IssueCard,
     Progress,
@@ -66,52 +68,54 @@ import {
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewSprint'">
-      <div
-        class="bg-card text-card-foreground mb-4 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-(--card-radius) border px-5 py-4 shadow-(--card-shadow)"
-      >
-        <div class="flex min-w-0 flex-1 flex-col gap-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-semibold">{{ sprint().name }}</span>
-            <vx-tag variant="success">{{ t('active') }}</vx-tag>
-            <sprint-end-tag [remainingDays]="remaining()" />
-            @let start = sprint().startDate;
-            @let end = sprint().endDate;
-            @if (start && end) {
-              <span class="text-muted-foreground text-xs">
-                {{ date(start) | translocoDate: dateFormat }} –
-                {{ date(end) | translocoDate: dateFormat }}
-              </span>
-            }
+      <vx-card class="mb-4" flush>
+        <div class="flex flex-wrap items-center gap-x-8 gap-y-3 px-5 py-4">
+          <div class="flex min-w-0 flex-1 flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold">{{ sprint().name }}</span>
+              <vx-tag variant="success">{{ t('active') }}</vx-tag>
+              <sprint-end-tag [remainingDays]="remaining()" />
+              @let start = sprint().startDate;
+              @let end = sprint().endDate;
+              @if (start && end) {
+                <span class="text-muted-foreground text-xs">
+                  {{ date(start) | translocoDate: dateFormat }} –
+                  {{ date(end) | translocoDate: dateFormat }}
+                </span>
+              }
+            </div>
+            <span
+              class="text-sm"
+              data-testid="goal"
+              [class.text-muted-foreground]="!sprint().goal"
+            >
+              {{ sprint().goal || t('noGoal') }}
+            </span>
           </div>
-          <span
-            class="text-sm"
-            data-testid="goal"
-            [class.text-muted-foreground]="!sprint().goal"
-          >
-            {{ sprint().goal || t('noGoal') }}
-          </span>
-        </div>
 
-        <div class="flex w-64 flex-col gap-1" data-testid="progress">
-          <div class="flex items-baseline justify-between text-sm">
-            <span class="text-muted-foreground">{{ t('done') }}</span>
-            <span class="font-medium tabular-nums">{{ progressLabel() }}</span>
+          <div class="flex w-64 flex-col gap-1" data-testid="progress">
+            <div class="flex items-baseline justify-between text-sm">
+              <span class="text-muted-foreground">{{ t('done') }}</span>
+              <span class="font-medium tabular-nums">{{
+                progressLabel()
+              }}</span>
+            </div>
+            <vx-progress
+              size="s"
+              type="success"
+              [attr.aria-label]="t('done')"
+              [percentage]="progressPercentage()"
+            />
+            <span class="text-muted-foreground text-xs">
+              {{ t('issuesDone', issueProgress()) }}
+            </span>
           </div>
-          <vx-progress
-            size="s"
-            type="success"
-            [attr.aria-label]="t('done')"
-            [percentage]="progressPercentage()"
-          />
-          <span class="text-muted-foreground text-xs">
-            {{ t('issuesDone', issueProgress()) }}
-          </span>
-        </div>
 
-        <button vx-button (click)="completeSprint.emit(sprint())">
-          {{ t('complete') }}
-        </button>
-      </div>
+          <button vx-button (click)="completeSprint.emit(sprint())">
+            {{ t('complete') }}
+          </button>
+        </div>
+      </vx-card>
 
       <board-filter-bar
         class="mb-3"
@@ -247,7 +251,7 @@ export class SprintBoard {
     isKanbanTransition(this.workflow(), issue.workflowStateId, to.columnId);
 
   protected date(value: string): Date {
-    return parseDate(value);
+    return parseISO(value);
   }
 
   protected card(issue: ScrumIssue): IssueCardModel {

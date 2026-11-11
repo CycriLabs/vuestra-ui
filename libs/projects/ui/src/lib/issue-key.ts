@@ -16,23 +16,22 @@ export type IssueKeyModel = Pick<IssueDto, 'businessId' | 'type'> & {
   imports: [RouterLink, IssueTypeIcon],
   template: `
     @if (plain()) {
-      <span
-        class="text-muted-foreground inline-flex items-center gap-1.5 whitespace-nowrap"
-      >
+      <span class="text-muted-foreground flex items-center gap-1.5">
         <issue-type-icon size="s" [type]="issue().type" />
-        <span class="font-mono text-[12.5px]">{{ issue().businessId }}</span>
+        <span class="leading-none">{{ issue().businessId }}</span>
       </span>
     } @else {
       <a
-        class="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 whitespace-nowrap"
+        class="text-muted-foreground hover:text-foreground flex items-center gap-1.5"
         [routerLink]="link()"
       >
         <issue-type-icon size="s" [type]="issue().type" />
-        <span class="font-mono text-[12.5px]">{{ issue().businessId }}</span>
+        <span class="leading-none">{{ issue().businessId }}</span>
       </a>
     }
   `,
-  host: { class: 'inline-flex' },
+  // a block, so the cell centers it instead of aligning it at the baseline
+  host: { class: 'flex whitespace-nowrap tabular-nums' },
 })
 export class IssueKey {
   readonly issue = input.required<IssueKeyModel>();

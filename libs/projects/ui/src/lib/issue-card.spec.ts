@@ -71,7 +71,7 @@ describe('IssueCard', () => {
   });
 
   it('shows the assignee initial as avatar', () => {
-    const avatar = element.querySelector('person-initial-avatar [role=img]');
+    const avatar = element.querySelector('vx-avatar[role=img]');
 
     expect(avatar?.getAttribute('aria-label')).toBe('Marc Scheib');
     expect(avatar?.textContent?.trim()).toBe('M');
@@ -81,7 +81,7 @@ describe('IssueCard', () => {
     fixture.componentInstance.issue.set({ ...ISSUE, assignee: undefined });
     await fixture.whenStable();
 
-    expect(element.querySelector('person-initial-avatar')).toBeNull();
+    expect(element.querySelector('vx-avatar')).toBeNull();
   });
 
   it('hides the estimation when the issue is not estimated', async () => {

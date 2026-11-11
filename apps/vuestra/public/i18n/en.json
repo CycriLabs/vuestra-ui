@@ -68,6 +68,10 @@
     "loading": "Loading…",
     "expand": "Show details"
   },
+  "filterChip": {
+    "clear": "Clear filter",
+    "noOptions": "Nothing to choose"
+  },
   "datePicker": {
     "chooseMonth": "Choose month and year",
     "chooseYear": "Choose year",
@@ -193,20 +197,6 @@
     "inactive": "Inactive",
     "archived": "Archived",
     "unknown": "Unknown"
-  },
-  "projectLabels": {
-    "today": "Today",
-    "yesterday": "Yesterday",
-    "overdue": "overdue",
-    "unassigned": "Unassigned",
-    "clearFilter": "Clear filter",
-    "noOptions": "Nothing to choose",
-    "sprintEnd": {
-      "daysLeft": "{{ days }} days left",
-      "lastDay": "Last day",
-      "endedYesterday": "Ended yesterday",
-      "endedDaysAgo": "Ended {{ ago }} days ago"
-    }
   },
   "personType": {
     "natural": "Natural Person",

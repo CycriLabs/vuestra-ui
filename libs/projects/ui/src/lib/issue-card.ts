@@ -1,10 +1,10 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Avatar } from '@vuestra/components/avatar';
 import { Icon } from '@vuestra/components/icon';
 import { IssueDto, ProjectDto } from '@vuestra/projects/api';
 import { IssueKey } from './issue-key';
 import { IssuePriorityLabel } from './issue-priority-label';
-import { PersonInitialAvatar } from './person-initial-avatar';
 
 export type IssueCardModel = Pick<
   IssueDto,
@@ -42,16 +42,10 @@ export function formatEstimation(minutes: number): string {
  */
 @Component({
   selector: 'issue-card',
-  imports: [
-    RouterLink,
-    Icon,
-    IssueKey,
-    IssuePriorityLabel,
-    PersonInitialAvatar,
-  ],
+  imports: [RouterLink, Avatar, Icon, IssueKey, IssuePriorityLabel],
   template: `
     <a
-      class="bg-card text-card-foreground hover:border-ring/50 flex flex-col gap-2 rounded-[10px] border px-3 py-2.5 shadow-(--card-shadow)"
+      class="bg-card text-card-foreground hover:border-ring/50 flex flex-col gap-2 rounded-lg border px-3 py-2.5 shadow-xs"
       [routerLink]="link()"
     >
       <span class="line-clamp-2 text-sm font-medium break-words">
@@ -75,7 +69,16 @@ export function formatEstimation(minutes: number): string {
           <issue-priority-label class="text-xs" [priority]="issue().priority" />
         }
         @if (issue().assignee; as assignee) {
-          <person-initial-avatar [name]="assignee.name" />
+          <vx-avatar
+            class="text-primary"
+            role="img"
+            shape="circle"
+            shortLabel
+            size="s"
+            [attr.aria-label]="assignee.name"
+            [attr.title]="assignee.name"
+            [label]="assignee.name"
+          />
         }
       </div>
     </a>
