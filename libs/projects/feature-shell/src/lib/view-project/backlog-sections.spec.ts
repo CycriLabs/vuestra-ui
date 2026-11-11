@@ -151,9 +151,7 @@ describe('BacklogSections', () => {
       '/projects/eam/issues/EAM-3',
     ]);
     expect(
-      sprint
-        .querySelector('person-initial-avatar [role=img]')
-        ?.getAttribute('aria-label')
+      sprint.querySelector('vx-avatar[role=img]')?.getAttribute('aria-label')
     ).toBe('Alice Wagner');
   });
 

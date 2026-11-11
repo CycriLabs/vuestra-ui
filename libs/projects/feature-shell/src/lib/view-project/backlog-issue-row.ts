@@ -1,11 +1,11 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Avatar } from '@vuestra/components/avatar';
 import { Icon } from '@vuestra/components/icon';
 import {
   formatEstimation,
   IssueKey,
   IssuePriorityLabel,
-  PersonInitialAvatar,
   WorkflowStateLabel,
   WorkflowStateLabelModel,
 } from '@vuestra/projects/ui';
@@ -19,10 +19,10 @@ import { ScrumIssue } from './scrum-layout';
   selector: 'backlog-issue-row',
   imports: [
     RouterLink,
+    Avatar,
     Icon,
     IssueKey,
     IssuePriorityLabel,
-    PersonInitialAvatar,
     WorkflowStateLabel,
   ],
   template: `
@@ -47,7 +47,18 @@ import { ScrumIssue } from './scrum-layout';
     >
       {{ estimation() || '—' }}
     </span>
-    <person-initial-avatar [name]="assigneeName()" />
+    @if (assigneeName(); as name) {
+      <vx-avatar
+        class="text-primary"
+        role="img"
+        shape="circle"
+        shortLabel
+        size="s"
+        [attr.aria-label]="name"
+        [attr.title]="name"
+        [label]="name"
+      />
+    }
   `,
   host: {
     class:

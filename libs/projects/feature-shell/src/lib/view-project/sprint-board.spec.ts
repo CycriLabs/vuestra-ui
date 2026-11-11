@@ -119,14 +119,6 @@ describe('SprintBoard', () => {
         TranslocoTestingModule.forRoot({
           langs: {
             en: {
-              projectLabels: {
-                sprintEnd: {
-                  daysLeft: '{{ days }} days left',
-                  lastDay: 'Last day',
-                  endedYesterday: 'Ended yesterday',
-                  endedDaysAgo: 'Ended {{ ago }} days ago',
-                },
-              },
               projects: en,
             },
           },

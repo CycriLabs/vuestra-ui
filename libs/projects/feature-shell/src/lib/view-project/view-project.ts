@@ -26,11 +26,8 @@ import { Tag } from '@vuestra/components/tag';
 import { translate, TranslocoDirective } from '@vuestra/core/i18n';
 import { injectLocale } from '@vuestra/core/l10n';
 import { ProjectTypeMapping } from '@vuestra/projects/api';
-import {
-  parseDate,
-  ProjectStatusTag,
-  ProjectTypeTag,
-} from '@vuestra/projects/ui';
+import { ProjectStatusTag, ProjectTypeTag } from '@vuestra/projects/ui';
+import { parseISO } from 'date-fns';
 import { filter, map } from 'rxjs';
 import { ViewProjectStore } from './view-project-store';
 
@@ -234,7 +231,7 @@ export class ViewProject {
     }
     const date = new Intl.DateTimeFormat(this.locale(), {
       dateStyle: 'medium',
-    }).format(parseDate(project.created));
+    }).format(parseISO(project.created));
     return translate(
       project.scrumEnabled
         ? 'projects.secViewProject.descriptionScrum'

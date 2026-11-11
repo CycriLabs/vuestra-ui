@@ -11,6 +11,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { Card } from '@vuestra/components/card';
 import { Icon } from '@vuestra/components/icon';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { SprintDto, WorkflowStateDto } from '@vuestra/projects/api';
@@ -40,6 +41,7 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
     CdkDropList,
     CdkDropListGroup,
     TranslocoDirective,
+    Card,
     Icon,
     BacklogIssueRow,
     BacklogSectionHeader,
@@ -52,66 +54,65 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
     >
       @for (section of sections(); track trackSection(section)) {
         @let collapsed = isCollapsed(section);
-        <section
-          class="bg-card text-card-foreground overflow-hidden rounded-(--card-radius) border shadow-(--card-shadow)"
-          [attr.aria-label]="section.sprint?.name ?? t('backlog')"
-        >
-          <backlog-section-header
-            [actions]="actions()"
-            [canStart]="canStart()"
-            [collapsed]="collapsed"
-            [doneStateIds]="doneStateIds()"
-            [section]="section"
-            [today]="today()"
-            (completeSprint)="completeSprint.emit($event)"
-            (createSprint)="createSprint.emit()"
-            (deleteSprint)="deleteSprint.emit($event)"
-            (editSprint)="editSprint.emit($event)"
-            (startSprint)="startSprint.emit($event)"
-            (toggleSection)="toggle(section)"
-          />
+        <vx-card flush>
+          <section [attr.aria-label]="section.sprint?.name ?? t('backlog')">
+            <backlog-section-header
+              [actions]="actions()"
+              [canStart]="canStart()"
+              [collapsed]="collapsed"
+              [doneStateIds]="doneStateIds()"
+              [section]="section"
+              [today]="today()"
+              (completeSprint)="completeSprint.emit($event)"
+              (createSprint)="createSprint.emit()"
+              (deleteSprint)="deleteSprint.emit($event)"
+              (editSprint)="editSprint.emit($event)"
+              (startSprint)="startSprint.emit($event)"
+              (toggleSection)="toggle(section)"
+            />
 
-          @if (!collapsed) {
-            <div
-              cdkDropList
-              class="flex min-h-12 flex-col"
-              role="list"
-              [attr.aria-label]="section.sprint?.name ?? t('backlog')"
-              [cdkDropListData]="section"
-              [cdkDropListDisabled]="disabled()"
-              (cdkDropListDropped)="onDrop($event)"
-            >
-              @for (issue of section.issues; track issue.id) {
-                <backlog-issue-row
-                  cdkDrag
-                  class="bg-card hover:bg-muted/50 border-b last:border-b-0"
-                  role="listitem"
-                  [assigneeName]="assigneeName(issue)"
-                  [cdkDragData]="issue"
-                  [class.cursor-grab]="!disabled()"
-                  [issue]="issue"
-                  [projectSlug]="projectSlug()"
-                  [state]="stateOf(issue)"
-                />
-              } @empty {
-                <p
-                  class="text-muted-foreground m-3 flex min-h-12 items-center justify-center rounded-lg border border-dashed text-sm"
-                >
-                  {{ t('noIssues') }}
-                </p>
-              }
-            </div>
-            @if (!section.sprint && actions()) {
-              <button
-                class="text-muted-foreground hover:bg-muted/50 hover:text-foreground flex w-full cursor-pointer items-center gap-2 border-t px-3 py-2 text-start text-sm"
-                type="button"
-                (click)="addIssue.emit()"
+            @if (!collapsed) {
+              <div
+                cdkDropList
+                class="flex min-h-12 flex-col"
+                role="list"
+                [attr.aria-label]="section.sprint?.name ?? t('backlog')"
+                [cdkDropListData]="section"
+                [cdkDropListDisabled]="disabled()"
+                (cdkDropListDropped)="onDrop($event)"
               >
-                <vx-icon size="s">add</vx-icon> {{ t('addIssue') }}
-              </button>
+                @for (issue of section.issues; track issue.id) {
+                  <backlog-issue-row
+                    cdkDrag
+                    class="bg-card hover:bg-muted/50 border-b last:border-b-0"
+                    role="listitem"
+                    [assigneeName]="assigneeName(issue)"
+                    [cdkDragData]="issue"
+                    [class.cursor-grab]="!disabled()"
+                    [issue]="issue"
+                    [projectSlug]="projectSlug()"
+                    [state]="stateOf(issue)"
+                  />
+                } @empty {
+                  <p
+                    class="text-muted-foreground m-3 flex min-h-12 items-center justify-center rounded-lg border border-dashed text-sm"
+                  >
+                    {{ t('noIssues') }}
+                  </p>
+                }
+              </div>
+              @if (!section.sprint && actions()) {
+                <button
+                  class="text-muted-foreground hover:bg-muted/50 hover:text-foreground flex w-full cursor-pointer items-center gap-2 border-t px-3 py-2 text-start text-sm"
+                  type="button"
+                  (click)="addIssue.emit()"
+                >
+                  <vx-icon size="s">add</vx-icon> {{ t('addIssue') }}
+                </button>
+              }
             }
-          }
-        </section>
+          </section>
+        </vx-card>
       }
     </div>
   `,
