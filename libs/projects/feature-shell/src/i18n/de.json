@@ -1,6 +1,7 @@
 {
   "labels": {
-    "overdue": "überfällig"
+    "overdue": "überfällig",
+    "unassigned": "Nicht zugewiesen"
   },
   "overview": "Projektübersicht",
   "issues": "Aufgabenübersicht",

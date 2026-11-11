@@ -8,7 +8,9 @@ export function provideUiTesting() {
       TranslocoTestingModule.forRoot({
         langs: {
           en: {
-            projects: { labels: { overdue: 'overdue' } },
+            projects: {
+              labels: { overdue: 'overdue', unassigned: 'Unassigned' },
+            },
             projectState: { active: 'Active', archived: 'Archived' },
             issuePriority: {
               urgent: 'Urgent',

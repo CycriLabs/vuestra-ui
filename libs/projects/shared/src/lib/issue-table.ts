@@ -28,6 +28,7 @@ import {
   DueDate,
   IssueKey,
   IssuePriorityLabel,
+  UnassignedAvatar,
   WorkflowStateLabel,
 } from '@vuestra/projects/ui';
 import { lastValueFrom } from 'rxjs';
@@ -60,6 +61,7 @@ import {
     PersonAvatarLazy,
     TimeAgoPipe,
     TranslocoDatePipe,
+    UnassignedAvatar,
     WorkflowStateLabel,
   ],
   template: `
@@ -102,7 +104,7 @@ import {
         @if (issue.assignee) {
           <person-avatar-lazy [personId]="issue.assignee" />
         } @else {
-          <span class="text-muted-foreground">—</span>
+          <unassigned-avatar />
         }
       </ng-template>
 

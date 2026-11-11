@@ -1,6 +1,7 @@
 {
   "labels": {
-    "overdue": "overdue"
+    "overdue": "overdue",
+    "unassigned": "Unassigned"
   },
   "overview": "Projects Overview",
   "issues": "Issue Overview",
