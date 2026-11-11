@@ -1,9 +1,10 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Button } from '@vuestra/components/button';
-import { Card } from '@vuestra/components/card';
+import { CardImports } from '@vuestra/components/card';
+import { Icon } from '@vuestra/components/icon';
 import { InteractiveDatepicker } from '@vuestra/components/interactive-datepicker';
 import { InteractiveInput } from '@vuestra/components/interactive-input';
-import { TranslocoDirective } from '@vuestra/core/i18n';
+import { TranslocoDirective, TranslocoPipe } from '@vuestra/core/i18n';
 import { PersonDto } from '@vuestra/persons/api';
 import { PersonAvatarLazy, PersonPicker } from '@vuestra/persons/shared';
 import {
@@ -20,7 +21,7 @@ import {
   IssueTypePicker,
   MilestonePicker,
 } from '@vuestra/projects/shared';
-import { formatEstimation } from '@vuestra/projects/ui';
+import { formatEstimation, UnassignedAvatar } from '@vuestra/projects/ui';
 import { format, isValid, parseISO, startOfDay } from 'date-fns';
 
 /**
@@ -31,8 +32,10 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
 @Component({
   selector: 'issue-details-panel',
   imports: [
-    Card,
+    CardImports,
+    Icon,
     TranslocoDirective,
+    TranslocoPipe,
     Button,
     InteractiveDatepicker,
     InteractiveInput,
@@ -42,17 +45,19 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
     IssueStatePicker,
     IssueTypePicker,
     MilestonePicker,
+    UnassignedAvatar,
   ],
   template: `
-    <vx-card *transloco="let t; prefix: 'projects.secViewIssue'" flush>
-      <section [attr.aria-label]="t('details')">
-        <h2 class="border-b px-4 py-3 text-base font-semibold">
-          {{ t('details') }}
-        </h2>
+    <vx-card *transloco="let t; prefix: 'projects.secViewIssue'">
+      <vx-card-header>
+        <vx-card-title>{{ t('details') }}</vx-card-title>
+      </vx-card-header>
+      <vx-card-content>
+        <!-- each value is at least as high as a small button, so the rows are even -->
         <dl
-          class="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-x-3 gap-y-2 px-4 py-3 text-sm"
+          class="[&_dt]:text-muted-foreground grid grid-cols-[--spacing(24)_minmax(0,1fr)] items-center gap-x-3 gap-y-1 text-sm [&_dd]:flex [&_dd]:min-h-8 [&_dd]:min-w-0 [&_dd]:items-center"
         >
-          <dt class="text-muted-foreground">{{ t('state') }}</dt>
+          <dt>{{ t('state') }}</dt>
           <dd>
             <issue-state-picker
               [state]="issue().workflowState"
@@ -62,7 +67,7 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
             />
           </dd>
 
-          <dt class="text-muted-foreground">{{ t('priority') }}</dt>
+          <dt>{{ t('priority') }}</dt>
           <dd>
             <issue-priority-picker
               [priority]="issue().priority"
@@ -70,7 +75,7 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
             />
           </dd>
 
-          <dt class="text-muted-foreground">{{ t('type') }}</dt>
+          <dt>{{ t('type') }}</dt>
           <dd>
             <issue-type-picker
               [type]="issue().type"
@@ -78,25 +83,33 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
             />
           </dd>
 
-          <dt class="text-muted-foreground">{{ t('assignee') }}</dt>
+          <dt>{{ t('assignee') }}</dt>
           <dd>
             <person-picker
-              showInfo="true"
+              showName
               [personId]="issue().assignee"
               (selected)="onAssignee($event)"
-            />
+            >
+              <span
+                class="text-muted-foreground flex items-center gap-2"
+                personPickerEmpty
+              >
+                <unassigned-avatar />
+                {{ 'projects.labels.unassigned' | transloco }}
+              </span>
+            </person-picker>
           </dd>
 
-          <dt class="text-muted-foreground">{{ t('creator') }}</dt>
+          <dt>{{ t('creator') }}</dt>
           <dd>
             <person-avatar-lazy
               cardTrigger="hover"
-              showInfo="true"
+              showName
               [personId]="issue().creator"
             />
           </dd>
 
-          <dt class="text-muted-foreground">{{ t('milestone') }}</dt>
+          <dt>{{ t('milestone') }}</dt>
           <dd>
             <milestone-picker
               [emptyLabel]="t('noMilestone')"
@@ -107,12 +120,12 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
             />
           </dd>
 
-          <dt class="text-muted-foreground">{{ t('sprint') }}</dt>
+          <dt>{{ t('sprint') }}</dt>
           <dd [class.text-muted-foreground]="!sprintName()">
             {{ sprintName() || t('noSprint') }}
           </dd>
 
-          <dt class="text-muted-foreground">{{ t('startDate') }}</dt>
+          <dt>{{ t('startDate') }}</dt>
           <dd>
             <vx-interactive-datepicker
               [value]="startDate()"
@@ -120,7 +133,7 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
             />
           </dd>
 
-          <dt class="text-muted-foreground">{{ t('dueDate') }}</dt>
+          <dt>{{ t('dueDate') }}</dt>
           <dd>
             <vx-interactive-datepicker
               [value]="dueDate()"
@@ -128,31 +141,32 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
             />
           </dd>
 
-          <dt class="text-muted-foreground">{{ t('estimate') }}</dt>
+          <dt>{{ t('estimate') }}</dt>
           <dd>
             <vx-interactive-input
               type="number"
               [ariaLabel]="t('estimation')"
+              [format]="formatMinutes"
               [value]="issue().estimation"
               (valueChange)="onEstimation($event)"
             />
           </dd>
 
-          <dt class="text-muted-foreground">{{ t('timeLogged') }}</dt>
-          <dd class="flex items-center gap-2">
+          <dt>{{ t('timeLogged') }}</dt>
+          <dd class="gap-2">
             <span class="tabular-nums">{{ logged() }}</span>
             <button
-              class="ms-auto"
               size="sm"
               variant="none"
               vx-button
               (click)="addTimeLog.emit()"
             >
+              <vx-icon size="s">add</vx-icon>
               {{ t('addTimeLog') }}
             </button>
           </dd>
         </dl>
-      </section>
+      </vx-card-content>
     </vx-card>
   `,
 })
@@ -172,6 +186,9 @@ export class IssueDetailsPanel {
 
   protected readonly startDate = computed(() => toDate(this.issue().startDate));
   protected readonly dueDate = computed(() => toDate(this.issue().dueDate));
+  /** The estimate in minutes as e.g. "2h 3m". */
+  protected readonly formatMinutes = (minutes: string | number) =>
+    formatEstimation(Number(minutes));
   protected readonly logged = computed(() =>
     formatEstimation(this.loggedMinutes())
   );

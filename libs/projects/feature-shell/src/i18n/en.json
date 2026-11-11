@@ -7,7 +7,8 @@
       "lastDay": "Last day",
       "endedYesterday": "Ended yesterday",
       "endedDaysAgo": "Ended {{ ago }} days ago"
-    }
+    },
+    "changePriority": "Change priority"
   },
   "overview": "Projects Overview",
   "issues": "Issue Overview",

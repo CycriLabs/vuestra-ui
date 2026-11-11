@@ -7,7 +7,8 @@
       "lastDay": "Letzter Tag",
       "endedYesterday": "Gestern beendet",
       "endedDaysAgo": "Vor {{ ago }} Tagen beendet"
-    }
+    },
+    "changePriority": "Priorität ändern"
   },
   "overview": "Projektübersicht",
   "issues": "Aufgabenübersicht",
