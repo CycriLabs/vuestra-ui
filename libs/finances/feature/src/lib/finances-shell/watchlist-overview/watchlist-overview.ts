@@ -29,7 +29,8 @@ import {
 } from '../../add-to-watchlist-dialog';
 import { parseRateDate } from '../../exchange-rate-dialog';
 import { priceState } from './watchlist-model';
-import { WatchlistStore } from './watchlist.store';
+import { WatchlistGroupFilter } from './watchlist-group-filter';
+import { UNGROUPED, WatchlistStore } from './watchlist.store';
 
 const I18N = 'finances.sec-watchlist';
 
@@ -61,6 +62,7 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
     RowDetailDef,
     SecurityAvatar,
     SecurityKeyFigures,
+    WatchlistGroupFilter,
     Tag,
     TranslocoCurrencyPipe,
     TranslocoDatePipe,
@@ -82,6 +84,10 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
           <vx-icon>sync</vx-icon> {{ t('sync-action') }}
         </button>
       </ng-container>
+
+      @if (store.watchlist.isSuccess() && store.groups().length > 0) {
+        <watchlist-group-filter class="mb-3" data-test="group-filter" />
+      }
 
       <vx-card role="region" [attr.aria-label]="t('title')">
         <vx-card-header class="flex-wrap gap-3">
@@ -154,10 +160,37 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
               </div>
             </vx-empty-state>
           </vx-card-content>
+        } @else if (
+          store.watchlist.isSuccess() && store.filteredEntries().length === 0
+        ) {
+          <vx-card-content>
+            <vx-empty-state
+              icon="filter_list_off"
+              size="small"
+              [text]="t('groups.empty-description')"
+              [title]="
+                t(
+                  store.selectedGroup() === UNGROUPED
+                    ? 'groups.empty-ungrouped'
+                    : 'groups.empty-group'
+                )
+              "
+            >
+              <div slot="actions">
+                <button
+                  variant="outline"
+                  vx-button
+                  (click)="store.selectGroup(null)"
+                >
+                  {{ t('groups.show-all') }}
+                </button>
+              </div>
+            </vx-empty-state>
+          </vx-card-content>
         } @else {
           <vx-data-table
-            [columns]="columns"
-            [data]="store.entries()"
+            [columns]="columns()"
+            [data]="store.filteredEntries()"
             [loading]="store.watchlist.isFetching()"
             [loadingLabel]="I18N + '.loading'"
             [paginate]="false"
@@ -173,6 +206,16 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
                   [ticker]="entry.security.ticker"
                 />
                 <span class="font-medium">{{ entry.security.name }}</span>
+              </span>
+            </ng-template>
+
+            <ng-template let-entry vxCellDef="groups">
+              <span class="flex flex-wrap gap-1">
+                @for (groupId of entry.groupIds; track groupId) {
+                  @if (store.groupsById().get(groupId); as group) {
+                    <vx-tag>{{ group.name }}</vx-tag>
+                  }
+                }
               </span>
             </ng-template>
 
@@ -273,8 +316,9 @@ export class WatchlistOverview {
   protected readonly priceState = priceState;
   protected readonly parseDate = parseRateDate;
   protected readonly syncStatusVariants = SYNC_STATUS_VARIANTS;
+  protected readonly UNGROUPED = UNGROUPED;
 
-  protected readonly columns: TableColumn<WatchlistEntryDto>[] = [
+  private readonly allColumns: TableColumn<WatchlistEntryDto>[] = [
     {
       id: 'name',
       header: `${I18N}.name`,
@@ -292,6 +336,11 @@ export class WatchlistOverview {
       id: 'isin',
       header: `${I18N}.isin`,
       value: entry => entry.security.isin,
+    },
+    {
+      id: 'groups',
+      header: `${I18N}.groups.column`,
+      template: 'groups',
     },
     {
       id: 'price',
@@ -319,6 +368,13 @@ export class WatchlistOverview {
       width: '4rem',
     },
   ];
+
+  /** The columns; the groups only while there are groups. */
+  protected readonly columns = computed(() =>
+    this.store.groups().length > 0
+      ? this.allColumns
+      : this.allColumns.filter(column => column.id !== 'groups')
+  );
 
   protected readonly synchronizing = computed(
     () => this.store.syncMutation.isPending() || this.store.syncRunning()

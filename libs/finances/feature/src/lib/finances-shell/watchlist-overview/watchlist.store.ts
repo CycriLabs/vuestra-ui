@@ -11,6 +11,7 @@ import {
   AddWatchlistEntryDto,
   SecurityPriceSyncDto,
   WatchlistEntryDto,
+  WatchlistGroupDto,
 } from '@vuestra/finances/api';
 import {
   INVESTMENTS_KEYS,
@@ -19,12 +20,19 @@ import {
   WATCHLIST_KEYS,
   WatchlistApiService,
 } from '@vuestra/finances/data-access';
+import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 
 const I18N = 'finances.sec-watchlist';
 
 /** Interval to read the status of a running price synchronization. */
 export const PRICE_SYNC_RUNNING_INTERVAL = 2_000;
+
+/** Filter value of the securities that belong to no group. */
+export const UNGROUPED = 'ungrouped';
+
+/** A group id, {@link UNGROUPED}, or `null` for all securities. */
+export type GroupSelection = string | null;
 
 export class WatchlistStore {
   private readonly toastService = inject(ToastService);
@@ -38,6 +46,45 @@ export class WatchlistStore {
   }));
 
   readonly entries = computed(() => this.watchlist.data()?.data ?? []);
+  /** All groups in their order. */
+  readonly groups = computed(() => this.watchlist.data()?.groups ?? []);
+  readonly groupsById = computed(
+    () =>
+      new Map<string, WatchlistGroupDto>(
+        this.groups().map(group => [group.id, group])
+      )
+  );
+  readonly ungroupedCount = computed(
+    () => this.entries().filter(entry => entry.groupIds.length === 0).length
+  );
+
+  /** The group in the URL, e.g. `?group=<id>` or `?group=ungrouped`. */
+  private readonly groupParam = linkedQueryParam<string | null>('group');
+
+  /**
+   * The selected group, {@link UNGROUPED} or `null` for all securities. A
+   * group that doesn't exist (anymore) selects all securities.
+   */
+  readonly selectedGroup = computed<GroupSelection>(() => {
+    const group = this.groupParam();
+    if (!group || group === UNGROUPED || !this.watchlist.isSuccess()) {
+      return group || null;
+    }
+    return this.groupsById().has(group) ? group : null;
+  });
+
+  /** The entries of the selected group. */
+  readonly filteredEntries = computed(() => {
+    const group = this.selectedGroup();
+    const entries = this.entries();
+    if (group === null) {
+      return entries;
+    }
+    if (group === UNGROUPED) {
+      return entries.filter(entry => entry.groupIds.length === 0);
+    }
+    return entries.filter(entry => entry.groupIds.includes(group));
+  });
   readonly lastSuccessfulSyncAt = computed(
     () => this.watchlist.data()?.lastSuccessfulSyncAt ?? null
   );
@@ -139,6 +186,11 @@ export class WatchlistStore {
 
   reload() {
     this.queryClient.invalidateQueries({ queryKey: WATCHLIST_KEYS.all() });
+  }
+
+  /** Shows the securities of the group; `null` shows all. */
+  selectGroup(group: GroupSelection) {
+    this.groupParam.set(group);
   }
 
   /** Shows a just started run and reads its status again. */

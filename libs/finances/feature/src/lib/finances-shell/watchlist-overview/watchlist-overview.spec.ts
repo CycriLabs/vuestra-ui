@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import {
@@ -14,6 +16,7 @@ import {
   SecurityPriceSyncDto,
   WatchlistDto,
   WatchlistEntryDto,
+  WatchlistGroupDto,
 } from '@vuestra/finances/api';
 import {
   SecuritiesApiService,
@@ -185,6 +188,30 @@ const page = (
   ...extra,
 });
 
+const GROUPS: WatchlistGroupDto[] = [
+  {
+    id: 'group-dividends',
+    name: 'Dividend stocks',
+    position: 0,
+    entryCount: 2,
+  },
+  { id: 'group-growth', name: 'Growth', position: 1, entryCount: 1 },
+  { id: 'group-turnaround', name: 'Turnaround', position: 2, entryCount: 0 },
+];
+
+/** SAP and Apple pay dividends, Apple is a growth stock as well. */
+const GROUPED_ENTRIES: WatchlistEntryDto[] = ENTRIES.map(entry => ({
+  ...entry,
+  groupIds:
+    entry.id === 'entry-sap'
+      ? ['group-dividends']
+      : entry.id === 'entry-aapl'
+        ? ['group-dividends', 'group-growth']
+        : [],
+}));
+
+const groupedPage = () => page(GROUPED_ENTRIES, { groups: GROUPS });
+
 const run = (extra: Partial<SecurityPriceSyncDto>): SecurityPriceSyncDto => ({
   status: 'RUNNING',
   trigger: 'MANUAL',
@@ -206,7 +233,7 @@ describe('priceState', () => {
 });
 
 describe('WatchlistOverview', () => {
-  let fixture: ComponentFixture<WatchlistOverview>;
+  let fixture: ComponentFixture<unknown>;
   let element: HTMLElement;
   let watchlistService: {
     read: ReturnType<typeof vi.fn<() => Observable<WatchlistDto>>>;
@@ -238,12 +265,33 @@ describe('WatchlistOverview', () => {
         candidate.getAttribute('aria-label') === label
     ) as HTMLButtonElement;
 
-  async function render(read: () => Observable<WatchlistDto>) {
-    watchlistService.read.mockImplementation(read);
-    fixture = TestBed.createComponent(WatchlistOverview);
-    element = fixture.nativeElement;
-    fixture.detectChanges();
+  const url = () => TestBed.inject(Router).url;
+  const groupFilter = () =>
+    element.querySelector<HTMLElement>('[data-test="group-filter"]');
+  const groupOption = (label: string) =>
+    Array.from(
+      groupFilter()?.querySelectorAll<HTMLElement>('[role="radio"]') ?? []
+    ).find(option => option.textContent?.trim().startsWith(label));
+  const rowNames = () =>
+    Array.from(element.querySelectorAll('tbody tr td:nth-child(2)'))
+      .map(cell => cell.textContent?.trim())
+      .filter(Boolean);
+
+  /** Opens the overview without waiting for the watchlist. */
+  async function open(path = '/watchlist') {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(path, WatchlistOverview);
+    fixture = harness.fixture;
+    element = harness.routeNativeElement as HTMLElement;
     portal = renderFeatureShellSlot('actions');
+  }
+
+  async function render(
+    read: () => Observable<WatchlistDto>,
+    path = '/watchlist'
+  ) {
+    watchlistService.read.mockImplementation(read);
+    await open(path);
     await settleFixture(fixture);
   }
 
@@ -271,6 +319,7 @@ describe('WatchlistOverview', () => {
       ],
       providers: [
         provideHttpTesting(),
+        provideRouter([{ path: 'watchlist', component: WatchlistOverview }]),
         provideFeatureShellSlotsTesting(),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: ToastService, useValue: toast },
@@ -353,10 +402,7 @@ describe('WatchlistOverview', () => {
   it('shows the loading state', async () => {
     const pending = new Subject<WatchlistDto>();
     watchlistService.read.mockReturnValue(pending);
-    fixture = TestBed.createComponent(WatchlistOverview);
-    element = fixture.nativeElement;
-    fixture.detectChanges();
-    portal = renderFeatureShellSlot('actions');
+    await open();
     await fixture.whenStable();
 
     expect(text()).toContain('Loading the watchlist…');
@@ -623,5 +669,89 @@ describe('WatchlistOverview', () => {
     await settleFixture(fixture);
 
     expect(watchlistService.add).not.toHaveBeenCalled();
+  });
+
+  describe('groups', () => {
+    it('shows the groups with their number of securities and as column', async () => {
+      await render(() => of(groupedPage()));
+
+      expect(groupFilter()?.textContent?.replace(/\s+/g, ' ').trim()).toBe(
+        'All 5 Dividend stocks 2 Growth 1 Turnaround 0 Ungrouped 3'
+      );
+      expect(groupOption('All')?.getAttribute('aria-checked')).toBe('true');
+      expect(text()).toContain('Groups');
+      const appleRow = Array.from(element.querySelectorAll('tbody tr')).find(
+        row => row.textContent?.includes('Apple Inc.')
+      );
+      expect(
+        Array.from(appleRow?.querySelectorAll('vx-tag') ?? []).map(tag =>
+          tag.textContent?.trim()
+        )
+      ).toEqual(['Dividend stocks', 'Growth']);
+    });
+
+    it('hides the filter and the column while there are no groups', async () => {
+      await render(() => of(page()));
+
+      expect(groupFilter()).toBeNull();
+      expect(text()).not.toContain('Groups');
+    });
+
+    it('shows the securities of the selected group and keeps it in the URL', async () => {
+      await render(() => of(groupedPage()));
+
+      groupOption('Growth')?.click();
+      await settleFixture(fixture);
+
+      expect(url()).toBe('/watchlist?group=group-growth');
+      expect(rowNames()).toEqual(['Apple Inc.']);
+
+      groupOption('All')?.click();
+      await settleFixture(fixture);
+
+      expect(url()).toBe('/watchlist');
+      expect(rowNames()).toHaveLength(5);
+    });
+
+    it('opens the group in the URL', async () => {
+      await render(() => of(groupedPage()), '/watchlist?group=group-dividends');
+
+      expect(groupOption('Dividend stocks')?.getAttribute('aria-checked')).toBe(
+        'true'
+      );
+      expect(rowNames()).toEqual(['SAP SE', 'Apple Inc.']);
+    });
+
+    it('shows the ungrouped securities', async () => {
+      await render(() => of(groupedPage()), '/watchlist?group=ungrouped');
+
+      expect(rowNames()).toEqual([
+        'Vanguard FTSE All-World UCITS ETF',
+        'Allianz SE',
+        'Nestlé S.A.',
+      ]);
+    });
+
+    it('shows all securities for a group that does not exist', async () => {
+      await render(() => of(groupedPage()), '/watchlist?group=group-deleted');
+
+      expect(groupOption('All')?.getAttribute('aria-checked')).toBe('true');
+      expect(rowNames()).toHaveLength(5);
+    });
+
+    it('shows an empty group with a way back to all securities', async () => {
+      await render(
+        () => of(groupedPage()),
+        '/watchlist?group=group-turnaround'
+      );
+
+      expect(text()).toContain('No securities in this group');
+
+      button('Show all securities').click();
+      await settleFixture(fixture);
+
+      expect(url()).toBe('/watchlist');
+      expect(rowNames()).toHaveLength(5);
+    });
   });
 });
