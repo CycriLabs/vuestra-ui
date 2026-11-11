@@ -6,6 +6,7 @@ import {
   formatEstimation,
   IssueKey,
   IssuePriorityLabel,
+  UnassignedAvatar,
   WorkflowStateLabel,
   WorkflowStateLabelModel,
 } from '@vuestra/projects/ui';
@@ -23,6 +24,7 @@ import { ScrumIssue } from './scrum-layout';
     Icon,
     IssueKey,
     IssuePriorityLabel,
+    UnassignedAvatar,
     WorkflowStateLabel,
   ],
   template: `
@@ -58,6 +60,8 @@ import { ScrumIssue } from './scrum-layout';
         [attr.title]="name"
         [label]="name"
       />
+    } @else {
+      <unassigned-avatar size="s" />
     }
   `,
   host: {

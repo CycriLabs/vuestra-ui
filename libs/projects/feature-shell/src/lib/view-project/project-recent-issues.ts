@@ -16,7 +16,11 @@ import {
 } from '@vuestra/core/l10n';
 import { PersonAvatarLazy } from '@vuestra/persons/shared';
 import { IssueDto } from '@vuestra/projects/api';
-import { IssueKey, WorkflowStateLabel } from '@vuestra/projects/ui';
+import {
+  IssueKey,
+  UnassignedAvatar,
+  WorkflowStateLabel,
+} from '@vuestra/projects/ui';
 import { ViewProjectStore } from './view-project-store';
 
 const I18N = 'projects.secViewProject';
@@ -43,6 +47,7 @@ const RECENT_COLUMNS: TableColumn<IssueDto>[] = [
     TranslocoDatePipe,
     PersonAvatarLazy,
     IssueKey,
+    UnassignedAvatar,
     WorkflowStateLabel,
   ],
   template: `
@@ -90,7 +95,7 @@ const RECENT_COLUMNS: TableColumn<IssueDto>[] = [
               @if (issue.assignee) {
                 <person-avatar-lazy [personId]="issue.assignee" />
               } @else {
-                <span class="text-muted-foreground">—</span>
+                <unassigned-avatar />
               }
             </ng-template>
             <ng-template let-issue vxCellDef="updated">

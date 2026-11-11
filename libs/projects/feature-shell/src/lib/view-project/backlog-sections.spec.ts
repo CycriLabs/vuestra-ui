@@ -153,6 +153,8 @@ describe('BacklogSections', () => {
     expect(
       sprint.querySelector('vx-avatar[role=img]')?.getAttribute('aria-label')
     ).toBe('Alice Wagner');
+    // unassigned issues get the dashed avatar
+    expect(backlog.querySelector('unassigned-avatar')).not.toBeNull();
   });
 
   it('offers adding an issue to the backlog with actions', async () => {
