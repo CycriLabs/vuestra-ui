@@ -56,6 +56,7 @@ const ENTRIES: WatchlistEntryDto[] = [
       retrievedAt: '2026-10-17T05:00:00Z',
     },
     lastSyncError: null,
+    groupIds: [],
   },
   {
     id: 'entry-aapl',
@@ -86,6 +87,7 @@ const ENTRIES: WatchlistEntryDto[] = [
       retrievedAt: '2026-10-17T05:00:00Z',
     },
     lastSyncError: null,
+    groupIds: [],
   },
   {
     id: 'entry-vwrl',
@@ -117,6 +119,7 @@ const ENTRIES: WatchlistEntryDto[] = [
       retrievedAt: '2026-10-17T05:00:00Z',
     },
     lastSyncError: null,
+    groupIds: [],
   },
   {
     id: 'entry-alv',
@@ -147,6 +150,7 @@ const ENTRIES: WatchlistEntryDto[] = [
       retrievedAt: '2026-10-02T05:00:00Z',
     },
     lastSyncError: 'No price received for ALV since 2026-10-02.',
+    groupIds: [],
   },
   {
     id: 'entry-nestle',
@@ -162,6 +166,7 @@ const ENTRIES: WatchlistEntryDto[] = [
     price: null,
     keyFigures: null,
     lastSyncError: 'The market data provider does not know NESN.',
+    groupIds: [],
   },
 ];
 
@@ -176,6 +181,7 @@ const page = (
     totalCount: data.length,
   },
   lastSuccessfulSyncAt: '2026-10-17T05:00:00Z',
+  groups: [],
   ...extra,
 });
 

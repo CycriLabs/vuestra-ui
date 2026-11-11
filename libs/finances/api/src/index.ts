@@ -250,8 +250,13 @@ export {
 export { ValuationsApi } from './lib/valuations-api';
 export type {
   AddWatchlistEntryDto,
+  CreateWatchlistGroupDto,
+  ReorderWatchlistGroupsDto,
+  UpdateWatchlistEntryGroupsDto,
+  UpdateWatchlistGroupDto,
   WatchlistDto,
   WatchlistEntryDto,
+  WatchlistGroupDto,
   WatchlistKeyFiguresDto,
   WatchlistPriceDto,
   WatchlistSecurityDto,

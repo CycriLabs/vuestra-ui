@@ -32,10 +32,14 @@ describe('WatchlistApiService', () => {
           price: null,
           keyFigures: { marketCap: 2.81e11, currency: 'EUR' },
           lastSyncError: null,
+          groupIds: ['group-1'],
         },
       ],
       meta: { count: 1, filterCount: 1, totalCount: 1 },
       lastSuccessfulSyncAt: '2026-10-17T05:00:00Z',
+      groups: [
+        { id: 'group-1', name: 'Dividend stocks', position: 0, entryCount: 1 },
+      ],
     };
 
     const result$ = service.read();
@@ -79,5 +83,94 @@ describe('WatchlistApiService', () => {
       .flush(null);
 
     expect(await result).toBeNull();
+  });
+
+  describe('groups', () => {
+    const BASE =
+      'https://api.cycrilabs.com/api/business/command/accounting/watchlist';
+    const group = {
+      id: 'group-1',
+      name: 'Dividend stocks',
+      position: 0,
+      entryCount: 0,
+    };
+
+    it('should create a group', async () => {
+      const payload = { metadata: {}, data: { name: 'Dividend stocks' } };
+
+      const result = firstValueFrom(service.createGroup(payload));
+
+      const request = httpController.expectOne({
+        method: 'POST',
+        url: `${BASE}/groups`,
+      });
+      expect(request.request.body).toEqual(payload);
+      request.flush({ metadata: {}, data: group });
+
+      expect(await result).toEqual(group);
+    });
+
+    it('should rename a group', async () => {
+      const payload = { metadata: {}, data: { name: 'Dividends' } };
+
+      const result = firstValueFrom(service.updateGroup('group-1', payload));
+
+      const request = httpController.expectOne({
+        method: 'PUT',
+        url: `${BASE}/groups/group-1`,
+      });
+      expect(request.request.body).toEqual(payload);
+      request.flush({ metadata: {}, data: { ...group, name: 'Dividends' } });
+
+      expect(await result).toEqual({ ...group, name: 'Dividends' });
+    });
+
+    it('should delete a group', async () => {
+      const result = firstValueFrom(service.deleteGroup('group-1'));
+
+      httpController
+        .expectOne({ method: 'DELETE', url: `${BASE}/groups/group-1` })
+        .flush(null);
+
+      expect(await result).toBeNull();
+    });
+
+    it('should reorder the groups', async () => {
+      const payload = {
+        metadata: {},
+        data: { groupIds: ['group-2', 'group-1'] },
+      };
+      const reordered = [
+        { ...group, id: 'group-2', name: 'Growth', position: 0 },
+        { ...group, position: 1 },
+      ];
+
+      const result = firstValueFrom(service.reorderGroups(payload));
+
+      const request = httpController.expectOne({
+        method: 'PUT',
+        url: `${BASE}/groups/order`,
+      });
+      expect(request.request.body).toEqual(payload);
+      request.flush({ metadata: {}, data: reordered });
+
+      expect(await result).toEqual(reordered);
+    });
+
+    it('should replace the groups of an entry', async () => {
+      const payload = { metadata: {}, data: { groupIds: ['group-1'] } };
+      const entry = { id: '1', securityId: '123', groupIds: ['group-1'] };
+
+      const result = firstValueFrom(service.updateEntryGroups('123', payload));
+
+      const request = httpController.expectOne({
+        method: 'PUT',
+        url: `${BASE}/123/groups`,
+      });
+      expect(request.request.body).toEqual(payload);
+      request.flush({ metadata: {}, data: entry });
+
+      expect(await result).toEqual(entry);
+    });
   });
 });

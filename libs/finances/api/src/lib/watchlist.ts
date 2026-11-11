@@ -51,13 +51,47 @@ export interface WatchlistEntryDto {
   keyFigures?: WatchlistKeyFiguresDto | null;
   /** The error of the last failed market data sync of the entry, if any. */
   lastSyncError?: string | null;
+  /** Ids of the groups of the entry in the order of the groups; empty if none. */
+  groupIds: string[];
+}
+
+/** A named group that organizes the watchlist, e.g. "Dividend stocks". */
+export interface WatchlistGroupDto {
+  id: string;
+  name: string;
+  /** Position of the group among all groups, starting at 0. */
+  position: number;
+  /** Number of watched securities in the group. */
+  entryCount: number;
 }
 
 export interface WatchlistDto extends CollectionDto<WatchlistEntryDto> {
   /** ISO instant of the last successful market data sync, if any. */
   lastSuccessfulSyncAt?: string | null;
+  /** All groups, ordered by their position. */
+  groups: WatchlistGroupDto[];
 }
 
 export interface AddWatchlistEntryDto {
   securityId: string;
+  /** Groups of a newly watched security; ignored if it is already watched. */
+  groupIds?: string[];
+}
+
+export interface CreateWatchlistGroupDto {
+  name: string;
+}
+
+export interface UpdateWatchlistGroupDto {
+  name: string;
+}
+
+export interface ReorderWatchlistGroupsDto {
+  /** Ids of all groups in their new order. */
+  groupIds: string[];
+}
+
+export interface UpdateWatchlistEntryGroupsDto {
+  /** The new groups of the entry; empty to leave it ungrouped. */
+  groupIds: string[];
 }

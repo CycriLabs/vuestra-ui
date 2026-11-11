@@ -24,12 +24,14 @@ const watchlist = (...securityIds: string[]): WatchlistDto => ({
     securityId,
     security: { name: securityId, ticker: securityId, currency: 'USD' },
     createdAt: '2026-10-16T17:00:00Z',
+    groupIds: [],
   })),
   meta: {
     count: securityIds.length,
     filterCount: securityIds.length,
     totalCount: securityIds.length,
   },
+  groups: [],
 });
 
 describe('WatchlistStore', () => {
