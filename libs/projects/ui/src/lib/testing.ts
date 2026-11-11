@@ -21,6 +21,7 @@ export function provideUiTesting() {
               },
             },
             projectState: { active: 'Active', archived: 'Archived' },
+            projectType: { marketing: 'Marketing' },
             issuePriority: {
               urgent: 'Urgent',
               high: 'High',

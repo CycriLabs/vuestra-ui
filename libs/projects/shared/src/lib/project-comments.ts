@@ -4,7 +4,6 @@ import { CollectionDto } from '@vuestra/backend/api';
 import { CommentDto } from '@vuestra/comments/api';
 import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { Divider } from '@vuestra/components/divider';
-import { EmptyState } from '@vuestra/components/empty-state';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { PersonAvatarLazy } from '@vuestra/persons/shared';
 
@@ -24,7 +23,6 @@ export function issueBusinessId(comment: CommentDto): string {
     TranslocoDirective,
     DateTimeDisplayComponent,
     Divider,
-    EmptyState,
     PersonAvatarLazy,
   ],
   template: `
@@ -65,11 +63,9 @@ export function issueBusinessId(comment: CommentDto): string {
           <vx-divider />
         }
       } @empty {
-        <vx-empty-state
-          icon="comment"
-          [text]="t('noCommentsDescription')"
-          [title]="t('noCommentsTitle')"
-        />
+        <p class="text-muted-foreground text-sm">
+          {{ t('noCommentsDescription') }}
+        </p>
       }
     </ng-container>
   `,

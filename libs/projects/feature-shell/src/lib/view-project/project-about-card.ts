@@ -42,7 +42,8 @@ import { ViewProjectStore } from './view-project-store';
         </vx-card-header>
         <vx-card-content class="flex flex-col gap-4">
           <project-description
-            class="text-sm"
+            class="block [&_.ql-container]:font-[inherit] [&_.ql-editor]:p-0 [&_.ql-editor]:text-sm"
+            [class.text-muted-foreground]="!p.description"
             [description]="p.description || t('noProjectDescription')"
             (update)="onDescriptionUpdate(p.slug, $event)"
           />
@@ -51,7 +52,7 @@ import { ViewProjectStore } from './view-project-store';
             <dt>{{ t('manager') }}</dt>
             <dd>
               @if (p.manager) {
-                <person-avatar-lazy showInfo [personId]="p.manager" />
+                <person-avatar-lazy showName [personId]="p.manager" />
               } @else {
                 <button vx-filter-chip (click)="onEditProject(p)">
                   {{ t('setManager') }}
@@ -60,7 +61,7 @@ import { ViewProjectStore } from './view-project-store';
             </dd>
             <dt>{{ t('creator') }}</dt>
             <dd>
-              <person-avatar-lazy showInfo [personId]="p.creator" />
+              <person-avatar-lazy showName [personId]="p.creator" />
             </dd>
             <dt>{{ t('created') }}</dt>
             <dd>
@@ -90,7 +91,7 @@ import { ViewProjectStore } from './view-project-store';
   styles: `
     .about-list {
       display: grid;
-      grid-template-columns: 96px minmax(0, 1fr);
+      grid-template-columns: 6rem minmax(0, 1fr);
       gap: 10px 12px;
       align-items: center;
       font-size: 0.875rem;

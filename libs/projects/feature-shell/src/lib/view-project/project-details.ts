@@ -1,7 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EntityAttachments } from '@vuestra/attachments/shared';
+import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
+import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { Stat, Stats } from '@vuestra/components/stat';
@@ -28,7 +30,9 @@ import { ViewProjectStore } from './view-project-store';
     RouterLink,
     TranslocoDirective,
     ApiErrorBox,
+    Button,
     CardImports,
+    Icon,
     EntityAttachments,
     SkeletonDirective,
     Stat,
@@ -48,7 +52,7 @@ import { ViewProjectStore } from './view-project-store';
       @let project = projectQuery.data();
       <div
         *transloco="let t; prefix: 'projects.secViewProject'"
-        class="flex flex-col gap-4"
+        class="flex flex-col gap-3"
       >
         <vx-stats>
           <vx-stat
@@ -74,8 +78,9 @@ import { ViewProjectStore } from './view-project-store';
           />
         </vx-stats>
 
-        <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <div class="flex min-w-0 flex-col gap-4">
+        <!-- the side column is as wide as one stat, so both rows align -->
+        <div class="grid items-start gap-3 lg:grid-cols-4">
+          <div class="flex min-w-0 flex-col gap-3 lg:col-span-3">
             <project-sprint-card />
 
             <project-recent-issues />
@@ -106,16 +111,30 @@ import { ViewProjectStore } from './view-project-store';
             </vx-card>
           </div>
 
-          <div class="flex min-w-0 flex-col gap-4">
+          <div class="flex min-w-0 flex-col gap-3">
             <project-about-card [project]="project" />
 
             @if (attachmentsAdapter(); as adapter) {
               <vx-card>
                 <vx-card-header>
                   <vx-card-title>{{ t('attachments') }}</vx-card-title>
+                  <button
+                    size="sm"
+                    variant="outline"
+                    vx-button
+                    [disabled]="attachments.uploading()"
+                    (click)="attachments.add()"
+                  >
+                    <vx-icon size="s">add</vx-icon>
+                    {{ t('addAttachment') }}
+                  </button>
                 </vx-card-header>
                 <vx-card-content>
-                  <entity-attachments [adapter]="adapter" />
+                  <entity-attachments
+                    #attachments="entityAttachments"
+                    [adapter]="adapter"
+                    [addButton]="false"
+                  />
                 </vx-card-content>
               </vx-card>
             }

@@ -1,4 +1,10 @@
-import { Component, computed, inject, input } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { Button } from '@vuestra/components/button';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
@@ -51,13 +57,18 @@ export interface AttachmentsAdapter {
  *
  * @example
  * <entity-attachments [adapter]="adapter()" />
+ *
+ * Without `addButton`, the parent shows the add button, e.g. in a card header:
+ * <button vx-button (click)="attachments.add()">Add</button>
+ * <entity-attachments #attachments="entityAttachments" [addButton]="false" />
  */
 @Component({
   selector: 'entity-attachments',
+  exportAs: 'entityAttachments',
   imports: [TranslocoDirective, AttachmentList, Button, Icon],
   template: `
     <div *transloco="let t; prefix: 'attachments'" class="flex flex-col gap-3">
-      @if (attachments().length !== 0) {
+      @if (addButton() && attachments().length !== 0) {
         <div class="flex justify-end">
           <button
             size="sm"
@@ -73,6 +84,7 @@ export interface AttachmentsAdapter {
       }
 
       <attachment-list
+        [addable]="addButton()"
         [attachments]="attachments()"
         [error]="error()"
         [loading]="query.isPending()"
@@ -92,6 +104,8 @@ export interface AttachmentsAdapter {
 })
 export class EntityAttachments {
   readonly adapter = input.required<AttachmentsAdapter>();
+  /** Shows the add button above the list and in the empty state. */
+  readonly addButton = input(true, { transform: booleanAttribute });
 
   private readonly queryClient = inject(QueryClient);
   private readonly dialog = inject(Dialog);
@@ -105,27 +119,30 @@ export class EntityAttachments {
       queryFn: () => lastValueFrom(adapter.list()),
     };
   });
+  /** Whether files are being uploaded, e.g. to disable an add button. */
+  readonly uploading = computed(() => this.uploadMutation.isPending());
   protected readonly attachments = computed(() => this.query.data() ?? []);
   protected readonly error = computed(() => toApiError(this.query.error()));
 
-  protected readonly uploadMutation = injectMutation(() => {
-    const adapter = this.adapter();
-    return {
-      mutationFn: ({ files, displayName }: UploadAttachmentsResult) =>
-        Promise.all(
-          files.map(file => lastValueFrom(adapter.upload(file, displayName)))
-        ),
-      onSuccess: () =>
-        this.toastService.success({ message: 'attachments.notify.uploaded' }),
-      onError: (error: Error) =>
-        this.toastService.error({
-          title: 'attachments.notify.upload-failed',
-          message: error.message,
-        }),
-      // some files may have been uploaded even if others failed
-      onSettled: () => this.invalidate(adapter),
-    };
-  });
+  // reads the adapter only when uploading: a parent may ask for `uploading`
+  // before the adapter input is set, e.g. for a button in a card header
+  protected readonly uploadMutation = injectMutation(() => ({
+    mutationFn: ({ files, displayName }: UploadAttachmentsResult) =>
+      Promise.all(
+        files.map(file =>
+          lastValueFrom(this.adapter().upload(file, displayName))
+        )
+      ),
+    onSuccess: () =>
+      this.toastService.success({ message: 'attachments.notify.uploaded' }),
+    onError: (error: Error) =>
+      this.toastService.error({
+        title: 'attachments.notify.upload-failed',
+        message: error.message,
+      }),
+    // some files may have been uploaded even if others failed
+    onSettled: () => this.invalidate(this.adapter()),
+  }));
 
   protected readonly removeMutation = injectMutation(() => {
     const adapter = this.adapter();
