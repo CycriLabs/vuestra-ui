@@ -42,6 +42,7 @@ import { IssueChildren } from './ui/issue-children';
 import { IssueDescription } from './ui/issue-description';
 import { IssueDetailsPanel } from './ui/issue-details-panel';
 import { IssueRelationships } from './ui/issue-relationships';
+import { IssueTimeLogs } from './ui/issue-time-logs';
 import { ViewIssueSkeleton } from './ui/view-issue-skeleton';
 import { ViewIssueStore } from './view-issue-store';
 
@@ -68,6 +69,7 @@ import { ViewIssueStore } from './view-issue-store';
     IssueDescription,
     IssueDetailsPanel,
     IssueRelationships,
+    IssueTimeLogs,
     IssueTypeIcon,
     ViewIssueSkeleton,
   ],
@@ -75,7 +77,7 @@ import { ViewIssueStore } from './view-issue-store';
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
       <span *vxShellTitle class="flex min-w-0 items-baseline gap-3">
         @if (issueQuery.data(); as issue) {
-          <span class="text-muted-foreground font-mono text-[20px] font-normal">
+          <span class="text-muted-foreground font-mono text-xl font-normal">
             {{ issue.businessId }}
           </span>
           <span class="truncate">{{ issue.title }}</span>
@@ -159,7 +161,7 @@ import { ViewIssueStore } from './view-issue-store';
       } @else if (issueQuery.isSuccess()) {
         @let issue = issueQuery.data();
         <div
-          class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_330px]"
+          class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_--spacing(80)]"
         >
           <div class="flex min-w-0 flex-col gap-4">
             <issue-description
@@ -199,15 +201,22 @@ import { ViewIssueStore } from './view-issue-store';
             <issue-activity />
           </div>
 
-          <issue-details-panel
-            [issue]="issue"
-            [loggedMinutes]="loggedMinutes()"
-            [sprintName]="sprintQuery.data()?.name"
-            [workflow]="workflowQuery.data()"
-            (addTimeLog)="onAddTimeLog()"
-            (update)="onIssueUpdate($event)"
-            (updateAssignee)="onUpdateAssignee($event)"
-          />
+          <div class="flex min-w-0 flex-col gap-4">
+            <issue-details-panel
+              [issue]="issue"
+              [loggedMinutes]="loggedMinutes()"
+              [sprintName]="sprintQuery.data()?.name"
+              [workflow]="workflowQuery.data()"
+              (addTimeLog)="onAddTimeLog()"
+              (update)="onIssueUpdate($event)"
+              (updateAssignee)="onUpdateAssignee($event)"
+            />
+
+            <issue-time-logs
+              [estimated]="issue.estimation"
+              [logged]="timeLogsSummaryQuery.data()?.data ?? []"
+            />
+          </div>
         </div>
       }
     </ng-container>

@@ -472,7 +472,10 @@
     "linkIssue": "Aufgabe verknüpfen",
     "relation": "Beziehung",
     "key": "Schlüssel",
-    "moreRowActions": "Weitere Aktionen für {{ key }}"
+    "moreRowActions": "Weitere Aktionen für {{ key }}",
+    "estimated": "Geschätzt",
+    "logged": "Protokolliert",
+    "remaining": "Verbleibend"
   },
   "board": {
     "filterCards": "Karten filtern",

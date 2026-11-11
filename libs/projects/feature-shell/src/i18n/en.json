@@ -472,7 +472,10 @@
     "linkIssue": "Link issue",
     "relation": "Relation",
     "key": "Key",
-    "moreRowActions": "More actions for {{ key }}"
+    "moreRowActions": "More actions for {{ key }}",
+    "estimated": "Estimated",
+    "logged": "Logged",
+    "remaining": "Remaining"
   },
   "board": {
     "filterCards": "Filter cards",
