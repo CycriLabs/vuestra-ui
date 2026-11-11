@@ -18,6 +18,16 @@ import { PersonsClient, PersonsRepository } from '@vuestra/persons/data-access';
 import { PersonAvatar, PersonAvatarModel } from './person-avatar';
 import { PersonAvatarLazy } from './person-avatar-lazy';
 
+/**
+ * A person that a click turns into a search to pick another one. Without a
+ * person, the projected `[personPickerEmpty]` content is shown, e.g. an
+ * "Unassigned" placeholder.
+ *
+ * @example
+ * <person-picker showName [personId]="assignee" (selected)="assign($event)">
+ *   <span personPickerEmpty>Unassigned</span>
+ * </person-picker>
+ */
 @Component({
   selector: 'person-picker',
   imports: [
@@ -27,21 +37,7 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
     PersonAvatar,
   ],
   template: `
-    @if (!selectMode() && personId(); as personId) {
-      <person-avatar-lazy
-        cardTrigger="hover"
-        [personId]="personId"
-        [showInfo]="showInfo()"
-        (click)="onSelectMode()"
-      />
-    } @else if (!selectMode()) {
-      <person-avatar
-        class="cursor-pointer"
-        [person]="unknown()"
-        [showInfo]="showInfo()"
-        (click)="onSelectMode()"
-      />
-    } @else if (selectMode()) {
+    @if (selectMode()) {
       <vx-collection-select
         bindLabel="email"
         filterProperty="email"
@@ -52,12 +48,38 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
         (clickOutside)="selectMode.set(false)"
         (selectedItems)="onSelect($event)"
       />
+    } @else if (personId(); as personId) {
+      <person-avatar-lazy
+        cardTrigger="hover"
+        [personId]="personId"
+        [showInfo]="showInfo()"
+        [showName]="showName()"
+        (click)="onSelectMode()"
+      />
+    } @else {
+      <button
+        class="flex max-w-full cursor-pointer items-center"
+        type="button"
+        (click)="onSelectMode()"
+      >
+        <ng-content select="[personPickerEmpty]">
+          <person-avatar
+            [person]="unknown()"
+            [showInfo]="showInfo()"
+            [showName]="showName()"
+          />
+        </ng-content>
+      </button>
     }
   `,
+  host: { class: 'block min-w-0' },
 })
 export class PersonPicker {
   readonly personId = input<string>();
+  /** Shows name and email next to the avatar. */
   readonly showInfo = input(false, { transform: booleanAttribute });
+  /** Shows the name next to the avatar, with the email as tooltip. */
+  readonly showName = input(false, { transform: booleanAttribute });
 
   readonly selected = output<PersonDto | undefined>();
 
