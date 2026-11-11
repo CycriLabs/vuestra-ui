@@ -68,6 +68,10 @@
     "loading": "Wird geladen…",
     "expand": "Details anzeigen"
   },
+  "filterChip": {
+    "clear": "Filter entfernen",
+    "noOptions": "Keine Auswahl möglich"
+  },
   "datePicker": {
     "chooseMonth": "Monat und Jahr wählen",
     "chooseYear": "Jahr wählen",

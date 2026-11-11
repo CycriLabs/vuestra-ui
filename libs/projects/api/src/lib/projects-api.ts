@@ -39,8 +39,10 @@ export interface CreateProjectPayloadDto {
 
 export interface ProjectRequestParamDto extends CollectionRequestDto {
   title?: string;
-  states?: ProjectState[];
-  types?: ProjectType[];
+  /** Projects in one of the states. */
+  state?: ProjectState[];
+  /** Projects of one of the types. */
+  type?: ProjectType[];
 }
 
 export interface ProjectDto {

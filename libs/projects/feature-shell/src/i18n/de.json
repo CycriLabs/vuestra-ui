@@ -1,4 +1,8 @@
 {
+  "labels": {
+    "overdue": "überfällig",
+    "unassigned": "Nicht zugewiesen"
+  },
   "overview": "Projektübersicht",
   "issues": "Aufgabenübersicht",
   "viewProject": "Projekt anzeigen",
@@ -90,6 +94,18 @@
     "description": "Beschreiben Sie das Projekt...",
     "cancel": "Abbrechen",
     "create": "Erstellen"
+  },
+  "editProjectDialog": {
+    "dialogTitle": "Projekt bearbeiten",
+    "title": "Titel",
+    "type": "Typ",
+    "state": "Status",
+    "manager": "Leitung",
+    "managerPlaceholder": "Person auswählen",
+    "startDate": "Startdatum",
+    "dueDate": "Fälligkeitsdatum",
+    "cancel": "Abbrechen",
+    "save": "Speichern"
   },
   "createIssueDialog": {
     "dialogTitleChild": "Unteraufgabe zu {{parent}} erstellen",
@@ -187,18 +203,28 @@
   },
   "secOverview": {
     "projects": "Projekte",
-    "create": "Erstellen",
-    "noProjectsTitle": "Keine Projekte verfügbar",
-    "noProjectsDescription": "Derzeit gibt es keine Projekte, die Ihren Kriterien entsprechen. Fügen Sie ein neues hinzu.",
+    "description": "Alle Projekte Ihrer Organisation mit Typ, Status und Leitung.",
+    "newProject": "Neues Projekt",
+    "search": "Projekte suchen",
+    "statusFilter": "Status",
+    "all": "Alle",
+    "active": "Aktiv",
+    "archived": "Archiviert",
+    "type": "Typ",
+    "noProjectsTitle": "Keine Projekte",
+    "noProjectsDescription": "Kein Projekt passt zur Suche und zu den Filtern.",
     "table": {
-      "status": "Status",
-      "title": "Titel",
+      "project": "Projekt",
+      "created": "Erstellt",
       "type": "Typ",
-      "manager": "Manager",
+      "status": "Status",
+      "manager": "Leitung",
       "team": "Team",
+      "due": "Fällig",
+      "notSet": "Nicht gesetzt",
       "actions": "Aktionen",
-      "createdOn": "Erstellt am",
-      "view": "Anzeigen",
+      "moreActions": "Weitere Aktionen für {{project}}",
+      "edit": "Bearbeiten",
       "delete": "Löschen"
     }
   },
@@ -293,21 +319,53 @@
     "finished": "Abgeschlossen"
   },
   "secIssuesOverview": {
-    "issues": "Aufgabenübersicht",
-    "createIssue": "Aufgabe erstellen",
-    "deleteIssue": "Aufgabe löschen",
+    "issues": "Issues",
+    "description": "Issues aller Projekte.",
+    "newIssue": "Neues Issue",
     "type": "Typ",
     "key": "Schlüssel",
     "title": "Titel",
     "state": "Status",
     "priority": "Priorität",
-    "created": "Erstellt am",
-    "updated": "Aktualisiert am",
+    "created": "Erstellt",
+    "updated": "Aktualisiert",
     "startDate": "Startdatum",
-    "dueDate": "Fälligkeitsdatum",
+    "dueDate": "Fällig",
     "creator": "Ersteller",
-    "assignee": "Zugewiesener",
-    "project": "Projekt"
+    "assignee": "Zugewiesen",
+    "project": "Projekt",
+    "count": "{{count}} Issues",
+    "countOne": "1 Issue",
+    "columns": "Spalten",
+    "deleteDialog": {
+      "title": "Issues löschen",
+      "message": "Die ausgewählten Issues ({{count}}) löschen? Das lässt sich nicht rückgängig machen."
+    },
+    "bulk": {
+      "label": "Ausgewählte Issues",
+      "selected": "{{count}} ausgewählt",
+      "oneProject": "Issues eines Projekts auswählen",
+      "clear": "Auswahl aufheben",
+      "move": {
+        "action": "Status ändern",
+        "title": "Issues verschieben",
+        "success": "Verschobene Issues: {{count}}",
+        "partial": "{{count}} von {{total}} Issues verschoben; die übrigen konnten nicht geändert werden."
+      },
+      "assign": {
+        "action": "Zuweisen",
+        "unassign": "Nicht zugewiesen",
+        "title": "Issues zuweisen",
+        "success": "Zugewiesene Issues: {{count}}",
+        "partial": "{{count}} von {{total}} Issues zugewiesen; die übrigen konnten nicht geändert werden."
+      },
+      "delete": {
+        "action": "Löschen",
+        "title": "Issues löschen",
+        "success": "Gelöschte Issues: {{count}}",
+        "error": "Das Löschen der Issues ist fehlgeschlagen. {{message}}"
+      }
+    }
   },
   "secViewIssue": {
     "deleteIssue": "Aufgabe löschen",

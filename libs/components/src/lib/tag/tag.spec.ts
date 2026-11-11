@@ -77,6 +77,16 @@ describe('Tag', () => {
     expect(el.textContent?.trim()).toBe('check');
   });
 
+  it('should draw an outlined default tag without a fill', async () => {
+    const fixture = TestBed.createComponent(Tag);
+    fixture.componentRef.setInput('outline', true);
+    await fixture.whenStable();
+    const el: HTMLElement = fixture.nativeElement;
+
+    expect(el.classList).toContain('border');
+    expect(el.classList).not.toContain('bg-muted');
+  });
+
   it('should prefer a custom color over the variant', async () => {
     const fixture = TestBed.createComponent(Tag);
     fixture.componentRef.setInput('color', 'rgb(255, 0, 0)');

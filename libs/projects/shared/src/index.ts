@@ -3,9 +3,10 @@ export {
   IssueStatePicker,
   type IssueStateTransitionOption,
 } from './lib/issue-state-picker';
+export { DEFAULT_ISSUE_COLUMNS, type IssueColumnId } from './lib/issue-columns';
 export { IssueTable } from './lib/issue-table';
 export { IssueTypePicker } from './lib/issue-type-picker';
 export { MilestonePicker } from './lib/milestone-picker';
 export { issueBusinessId, ProjectComments } from './lib/project-comments';
-export { ProjectList } from './lib/project-list';
-export { ProjectTeam } from './lib/project-team';
+export { personName } from './lib/person-name';
+export { projectInitials, ProjectTable } from './lib/project-table';

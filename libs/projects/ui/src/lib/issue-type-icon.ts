@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { Icon } from '@vuestra/components/icon';
+import { Icon, IconSize } from '@vuestra/components/icon';
 import { translate } from '@vuestra/core/i18n';
 import { IssueType, IssueTypeMapping } from '@vuestra/projects/api';
 
@@ -18,7 +18,7 @@ function deriveIcon(type: IssueType): string {
   selector: 'issue-type-icon',
   imports: [Icon],
   template: `
-    <vx-icon [attr.title]="label()" [label]="label()">
+    <vx-icon [attr.title]="label()" [label]="label()" [size]="size()">
       {{ icon() }}
     </vx-icon>
   `,
@@ -28,6 +28,7 @@ function deriveIcon(type: IssueType): string {
 })
 export class IssueTypeIcon {
   readonly type = input.required<IssueType>();
+  readonly size = input<IconSize>('m');
 
   protected readonly icon = computed(() => deriveIcon(this.type()));
   protected readonly label = computed(() =>

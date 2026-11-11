@@ -11,3 +11,4 @@ export {
 } from './number-pipes';
 export { injectLocale } from './inject-locale';
 export { provideL10n } from './providers';
+export { formatTimeAgo, TimeAgoPipe } from './time-ago';
