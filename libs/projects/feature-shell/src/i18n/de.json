@@ -449,6 +449,7 @@
     "state": "Status",
     "title": "Titel",
     "attachments": "Anhänge",
+    "addAttachment": "Anhang hinzufügen",
     "timeLogs": "Zeitprotokolle",
     "removeRelationship": "Verknüpfung entfernen",
     "addTimeLog": "Zeit erfassen",

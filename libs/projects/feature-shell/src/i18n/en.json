@@ -449,6 +449,7 @@
     "state": "State",
     "title": "Title",
     "attachments": "Attachments",
+    "addAttachment": "Add attachment",
     "timeLogs": "Time Logs",
     "removeRelationship": "Remove relationship",
     "addTimeLog": "Log time",

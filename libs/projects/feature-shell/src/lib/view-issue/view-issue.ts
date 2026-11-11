@@ -173,9 +173,23 @@ import { ViewIssueStore } from './view-issue-store';
               <vx-card>
                 <vx-card-header>
                   <vx-card-title>{{ t('attachments') }}</vx-card-title>
+                  <button
+                    size="sm"
+                    variant="outline"
+                    vx-button
+                    [disabled]="attachments.uploading()"
+                    (click)="attachments.add()"
+                  >
+                    <vx-icon size="s">add</vx-icon>
+                    {{ t('addAttachment') }}
+                  </button>
                 </vx-card-header>
                 <vx-card-content>
-                  <entity-attachments [adapter]="adapter" />
+                  <entity-attachments
+                    #attachments="entityAttachments"
+                    [adapter]="adapter"
+                    [addButton]="false"
+                  />
                 </vx-card-content>
               </vx-card>
             }
