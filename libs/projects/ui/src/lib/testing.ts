@@ -11,6 +11,7 @@ export function provideUiTesting() {
             projects: {
               labels: {
                 overdue: 'overdue',
+                unassigned: 'Unassigned',
                 sprintEnd: {
                   daysLeft: '{{ days }} days left',
                   lastDay: 'Last day',

@@ -1,6 +1,7 @@
 {
   "labels": {
     "overdue": "überfällig",
+    "unassigned": "Nicht zugewiesen",
     "sprintEnd": {
       "daysLeft": "Noch {{ days }} Tage",
       "lastDay": "Letzter Tag",
