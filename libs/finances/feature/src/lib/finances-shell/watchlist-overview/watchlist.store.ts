@@ -13,6 +13,7 @@ import {
   ReorderWatchlistGroupsDto,
   SecurityPriceSyncDto,
   UpdateWatchlistEntryGroupsDto,
+  UpdateWatchlistEntryNotesDto,
   UpdateWatchlistGroupDto,
   WatchlistDto,
   WatchlistEntryDto,
@@ -156,6 +157,37 @@ export class WatchlistStore {
     onError: (error: ApiError) =>
       this.toastService.error({
         title: `${I18N}.errors.sync-start`,
+        message: error.message,
+      }),
+  }));
+
+  /** Replaces or clears the note of a watched security. */
+  readonly updateNotesMutation = injectMutation(() => ({
+    mutationFn: ({
+      entry,
+      notes,
+    }: {
+      entry: WatchlistEntryDto;
+      notes: string | null;
+    }) =>
+      lastValueFrom(
+        this.service.updateNotes(
+          entry.securityId,
+          createPayload<UpdateWatchlistEntryNotesDto>({ notes })
+        )
+      ),
+    onSuccess: (
+      _: WatchlistEntryDto,
+      { notes }: { entry: WatchlistEntryDto; notes: string | null }
+    ) => {
+      this.toastService.success({
+        message: `${I18N}.notes.${notes ? 'saved' : 'cleared'}`,
+      });
+      this.reload();
+    },
+    onError: (error: ApiError) =>
+      this.toastService.error({
+        title: `${I18N}.notes.errors.save`,
         message: error.message,
       }),
   }));

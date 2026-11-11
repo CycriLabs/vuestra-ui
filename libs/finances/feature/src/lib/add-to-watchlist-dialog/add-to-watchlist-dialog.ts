@@ -1,6 +1,7 @@
 import { Component, computed, inject, Injector, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { form, FormField, maxLength } from '@angular/forms/signals';
 import { Button } from '@vuestra/components/button';
 import {
   Dialog,
@@ -16,11 +17,13 @@ import { NotificationBox } from '@vuestra/components/notification';
 import { Select } from '@vuestra/components/select';
 import { SkeletonComponent } from '@vuestra/components/skeleton';
 import { Tag } from '@vuestra/components/tag';
+import { Textarea } from '@vuestra/components/textarea';
 import { injectQuery, keepPreviousData, QueryClient } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import {
   AddWatchlistEntryDto,
   SecurityDto,
+  WATCHLIST_NOTES_MAX_LENGTH,
   WatchlistGroupDto,
 } from '@vuestra/finances/api';
 import { SecurityAvatar } from '@vuestra/finances/ui';
@@ -42,7 +45,8 @@ export interface AddToWatchlistDialogData {
 }
 
 /**
- * Selects a security to add to the watchlist, optionally with groups.
+ * Selects a security to add to the watchlist, optionally with groups and a
+ * note.
  * Existing securities are searched by ticker, ISIN or name; those already on
  * the watchlist are shown, but can't be selected. A security that doesn't
  * exist yet can be created and is selected right away. Closes with the
@@ -54,6 +58,7 @@ export interface AddToWatchlistDialogData {
     Button,
     DialogImports,
     EmptyState,
+    FormField,
     FormFieldImports,
     FormsModule,
     Icon,
@@ -63,6 +68,7 @@ export interface AddToWatchlistDialogData {
     Select,
     SkeletonComponent,
     Tag,
+    Textarea,
     TranslocoDirective,
   ],
   template: `
@@ -178,6 +184,27 @@ export interface AddToWatchlistDialogData {
               <vx-hint>{{ t('groups-hint') }}</vx-hint>
             </vx-form-field>
           }
+
+          <vx-form-field>
+            <label for="add-to-watchlist-notes" vxLabel>
+              {{ t('notes') }}
+            </label>
+            <textarea
+              id="add-to-watchlist-notes"
+              rows="3"
+              vxTextarea
+              [formField]="notesForm.notes"
+              [placeholder]="t('notes-placeholder')"
+            ></textarea>
+            <vx-hint>
+              {{
+                t('notes-hint', {
+                  length: notesModel().notes.length,
+                  max: notesMaxLength,
+                })
+              }}
+            </vx-hint>
+          </vx-form-field>
         </div>
       </div>
 
@@ -193,7 +220,7 @@ export interface AddToWatchlistDialogData {
         <button
           type="button"
           vx-button
-          [disabled]="!selected()"
+          [disabled]="!selected() || notesForm().invalid()"
           (click)="add()"
         >
           <vx-icon>visibility</vx-icon>
@@ -211,6 +238,12 @@ export class AddToWatchlistDialog {
   protected readonly dialogRef =
     inject<DialogRef<AddWatchlistEntryDto | null>>(DialogRef);
   private readonly data = inject<AddToWatchlistDialogData>(DIALOG_DATA);
+
+  protected readonly notesMaxLength = WATCHLIST_NOTES_MAX_LENGTH;
+  protected readonly notesModel = signal({ notes: '' });
+  protected readonly notesForm = form(this.notesModel, path => {
+    maxLength(path.notes, WATCHLIST_NOTES_MAX_LENGTH);
+  });
 
   protected readonly groups = this.data.groups ?? [];
   /** Ids of the chosen groups; those that don't exist are dropped. */
@@ -261,9 +294,15 @@ export class AddToWatchlistDialog {
 
   add() {
     const securityId = this.selected();
-    if (securityId) {
-      this.dialogRef.close({ securityId, groupIds: this.groupIds() });
+    if (!securityId || this.notesForm().invalid()) {
+      return;
     }
+    const notes = this.notesModel().notes.trim();
+    this.dialogRef.close({
+      securityId,
+      groupIds: this.groupIds(),
+      ...(notes ? { notes } : {}),
+    });
   }
 
   create() {

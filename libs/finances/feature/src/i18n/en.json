@@ -545,7 +545,10 @@
     "add": "Add",
     "groups": "Groups",
     "no-groups": "No group",
-    "groups-hint": "Optional. A security can belong to several groups."
+    "groups-hint": "Optional. A security can belong to several groups.",
+    "notes": "Note",
+    "notes-placeholder": "Why do you watch this security? E.g. Buy below 80 €",
+    "notes-hint": "Optional, {{length}} of {{max}} characters."
   },
   "sec-exchange-rates": {
     "rates": "Exchange rates",
@@ -754,6 +757,26 @@
       "cancel": "Cancel",
       "save": "Save",
       "assigned": "The groups of the security were saved."
+    },
+    "notes": {
+      "title": "Note",
+      "none": "No note yet.",
+      "changed": "Changed {{time}}",
+      "indicator": "Note: {{note}}",
+      "add": "Add a note to {{ticker}}",
+      "edit": "Edit the note of {{ticker}}",
+      "dialog-title": "Note on {{ticker}}",
+      "label": "Why do you watch {{name}}?",
+      "placeholder": "E.g. Buy below 80 €, wait for the Q3 earnings",
+      "hint": "Plain text; line breaks are kept.",
+      "clear": "Clear",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "The note was saved.",
+      "cleared": "The note was removed.",
+      "errors": {
+        "save": "The note could not be saved"
+      }
     }
   },
   "dialog": {
