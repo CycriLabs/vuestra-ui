@@ -47,7 +47,6 @@ import { ViewProjectStore } from './view-project-store';
             >
               @if (workflows().length > 0) {
                 <button
-                  class="me-auto"
                   variant="outline"
                   vx-button
                   (click)="creating.set(false)"
