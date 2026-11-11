@@ -1,5 +1,5 @@
 {
-  "add": "Add Attachment",
+  "add": "Add attachment",
   "open": "Open \"{{ name }}\"",
   "download": "Download \"{{ name }}\"",
   "remove": "Remove \"{{ name }}\"",
@@ -9,10 +9,10 @@
     "download": "Download",
     "remove": "Remove"
   },
-  "no-attachments": "No Attachments",
+  "no-attachments": "No attachments yet",
   "no-attachments-description": "There are no attachments yet. Add a file to keep it together with this entry.",
   "upload-dialog": {
-    "title": "Upload Attachments",
+    "title": "Upload attachments",
     "display-name": "Display Name",
     "display-name-hint": "Defaults to the file name.",
     "cancel": "Cancel",
@@ -24,7 +24,7 @@
     "close": "Close"
   },
   "remove-dialog": {
-    "title": "Remove Attachment",
+    "title": "Remove attachment",
     "message": "Do you really want to remove the attachment \"{{ name }}\"?"
   },
   "notify": {
