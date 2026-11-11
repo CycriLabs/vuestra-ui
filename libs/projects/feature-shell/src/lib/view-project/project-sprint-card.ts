@@ -78,6 +78,8 @@ import { remainingDays, sprintProgress } from './scrum-layout';
       }
     </ng-container>
   `,
+  // without an active sprint, the empty host would add a gap in the column
+  host: { class: 'contents' },
 })
 export class ProjectSprintCard {
   private readonly scrumStore = inject(ProjectScrumStore);

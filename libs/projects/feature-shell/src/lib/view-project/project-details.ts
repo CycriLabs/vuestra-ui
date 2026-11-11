@@ -48,7 +48,7 @@ import { ViewProjectStore } from './view-project-store';
       @let project = projectQuery.data();
       <div
         *transloco="let t; prefix: 'projects.secViewProject'"
-        class="flex flex-col gap-4"
+        class="flex flex-col gap-3"
       >
         <vx-stats>
           <vx-stat
@@ -74,8 +74,9 @@ import { ViewProjectStore } from './view-project-store';
           />
         </vx-stats>
 
-        <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <div class="flex min-w-0 flex-col gap-4">
+        <!-- the side column is as wide as one stat, so both rows align -->
+        <div class="grid items-start gap-3 lg:grid-cols-4">
+          <div class="flex min-w-0 flex-col gap-3 lg:col-span-3">
             <project-sprint-card />
 
             <project-recent-issues />
@@ -106,7 +107,7 @@ import { ViewProjectStore } from './view-project-store';
             </vx-card>
           </div>
 
-          <div class="flex min-w-0 flex-col gap-4">
+          <div class="flex min-w-0 flex-col gap-3">
             <project-about-card [project]="project" />
 
             @if (attachmentsAdapter(); as adapter) {
