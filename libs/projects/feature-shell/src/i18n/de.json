@@ -428,13 +428,13 @@
     "noMilestone": "Keiner",
     "selectMilestone": "Meilenstein auswählen",
     "children": "Unteraufgaben",
-    "noChildren": "Keine Unteraufgaben verfügbar",
+    "noChildren": "Noch keine Unteraufgaben",
     "addChild": "Unteraufgabe hinzufügen",
     "relationships": "Verknüpfungen",
-    "noRelationships": "Keine Verknüpfungen verfügbar",
+    "noRelationships": "Noch keine Verknüpfungen",
     "relationshipTypes": {
-      "BLOCKS": "blockiert",
-      "BLOCKED_BY": "wird blockiert von"
+      "BLOCKS": "Blockiert",
+      "BLOCKED_BY": "Wird blockiert von"
     },
     "selectIssue": "Aufgabe auswählen",
     "cancel": "Abbrechen",
@@ -466,7 +466,12 @@
     "sprint": "Sprint",
     "noSprint": "In keinem Sprint",
     "estimate": "Schätzung",
-    "timeLogged": "Erfasste Zeit"
+    "timeLogged": "Erfasste Zeit",
+    "add": "Hinzufügen",
+    "linkIssue": "Aufgabe verknüpfen",
+    "relation": "Beziehung",
+    "key": "Schlüssel",
+    "moreRowActions": "Weitere Aktionen für {{ key }}"
   },
   "board": {
     "filterCards": "Karten filtern",

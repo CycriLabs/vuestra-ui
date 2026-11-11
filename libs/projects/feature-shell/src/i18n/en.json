@@ -428,13 +428,13 @@
     "noMilestone": "None",
     "selectMilestone": "Select milestone",
     "children": "Child Issues",
-    "noChildren": "No child issues available",
+    "noChildren": "No child issues yet",
     "addChild": "Add Child Issue",
     "relationships": "Relationships",
-    "noRelationships": "No relationships available",
+    "noRelationships": "No relationships yet",
     "relationshipTypes": {
-      "BLOCKS": "blocks",
-      "BLOCKED_BY": "is blocked by"
+      "BLOCKS": "Blocks",
+      "BLOCKED_BY": "Is blocked by"
     },
     "selectIssue": "Select Issue",
     "cancel": "Cancel",
@@ -466,7 +466,12 @@
     "sprint": "Sprint",
     "noSprint": "Not in a sprint",
     "estimate": "Estimate",
-    "timeLogged": "Time logged"
+    "timeLogged": "Time logged",
+    "add": "Add",
+    "linkIssue": "Link issue",
+    "relation": "Relation",
+    "key": "Key",
+    "moreRowActions": "More actions for {{ key }}"
   },
   "board": {
     "filterCards": "Filter cards",

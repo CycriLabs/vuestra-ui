@@ -1,5 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Button } from '@vuestra/components/button';
+import { CardImports } from '@vuestra/components/card';
 import { Dialog } from '@vuestra/components/dialog';
 import { Icon } from '@vuestra/components/icon';
 import { TranslocoDirective } from '@vuestra/core/i18n';
@@ -9,36 +10,29 @@ import {
   CreateIssueDialogData,
 } from '../../dialogs/create-issue-dialog';
 import { ViewIssueStore } from '../view-issue-store';
-import { SimpleIssueList } from './simple-issue-list';
+import { RelatedIssueRow, RelatedIssueTable } from './related-issue-table';
 
+/** The child issues of the shown issue as a card with an add button. */
 @Component({
   selector: 'issue-children',
-  imports: [TranslocoDirective, Button, Icon, SimpleIssueList],
+  imports: [TranslocoDirective, Button, CardImports, Icon, RelatedIssueTable],
   template: `
-    <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
-      <div class="flex items-center justify-between">
-        <h3 class="text-xl font-bold">{{ t('children') }}</h3>
-
-        <button
-          variant="none"
-          vx-button
-          [attr.aria-label]="t('addChild')"
-          (click)="onAddChild()"
-        >
-          <vx-icon>add</vx-icon>
+    <vx-card *transloco="let t; prefix: 'projects.secViewIssue'">
+      <vx-card-header>
+        <vx-card-title>{{ t('children') }}</vx-card-title>
+        <button size="sm" variant="outline" vx-button (click)="onAddChild()">
+          <vx-icon size="s">add</vx-icon>
+          {{ t('add') }}
         </button>
-      </div>
-
-      @if (childrenQuery.isSuccess()) {
-        @if (childrenQuery.data().data.length > 0) {
-          <simple-issue-list [issues]="childrenQuery.data().data" />
-        } @else {
-          <button variant="none" vx-button (click)="onAddChild()">
-            {{ t('noChildren') }}
-          </button>
-        }
+      </vx-card-header>
+      @if (rows().length > 0) {
+        <related-issue-table [rows]="rows()" />
+      } @else if (childrenQuery.isSuccess()) {
+        <vx-card-content class="text-muted-foreground text-sm">
+          {{ t('noChildren') }}
+        </vx-card-content>
       }
-    </ng-container>
+    </vx-card>
   `,
 })
 export class IssueChildren {
@@ -46,6 +40,12 @@ export class IssueChildren {
   private readonly dialogService = inject(Dialog);
 
   protected readonly childrenQuery = this.store.issueChildrenQuery;
+  protected readonly rows = computed<RelatedIssueRow[]>(() =>
+    (this.childrenQuery.data()?.data ?? []).map(issue => ({
+      id: issue.id,
+      issue,
+    }))
+  );
 
   protected onAddChild() {
     const issue = this.store.issueQuery.data();

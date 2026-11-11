@@ -14,7 +14,9 @@ import { IssueDto } from '@vuestra/projects/api';
       </vx-card-header>
 
       <vx-card-content>
+        <!-- the text of the description, without the padding of the editor -->
         <vp-interactive-editor
+          class="block [&_.ql-container]:[font-family:inherit] [&_vp-editor-view_.ql-editor]:p-0 [&_vp-editor-view_.ql-editor]:text-base"
           [content]="issue().description || ''"
           (edited)="updateDescription.emit($event)"
         />
