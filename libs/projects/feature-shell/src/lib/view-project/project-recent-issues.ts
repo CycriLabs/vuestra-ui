@@ -2,18 +2,32 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CardImports } from '@vuestra/components/card';
 import { ApiErrorBox } from '@vuestra/components/notification';
-import { TableImports } from '@vuestra/components/table';
-import { TranslocoDirective } from '@vuestra/core/i18n';
-import { IssueDto } from '@vuestra/projects/api';
-import { PersonAvatarById } from '@vuestra/projects/shared';
 import {
-  IssueKey,
-  RelativeDate,
-  WorkflowStateLabel,
-} from '@vuestra/projects/ui';
+  CellDef,
+  DataTable,
+  TableColumn,
+  templateColumn,
+} from '@vuestra/components/table';
+import { TranslocoDirective } from '@vuestra/core/i18n';
+import {
+  DateFormatOptions,
+  TimeAgoPipe,
+  TranslocoDatePipe,
+} from '@vuestra/core/l10n';
+import { PersonAvatarLazy } from '@vuestra/persons/shared';
+import { IssueDto } from '@vuestra/projects/api';
+import { IssueKey, WorkflowStateLabel } from '@vuestra/projects/ui';
 import { ViewProjectStore } from './view-project-store';
 
-const RECENT_COLUMNS = ['key', 'title', 'state', 'assignee', 'updated'];
+const I18N = 'projects.secViewProject';
+
+const RECENT_COLUMNS: TableColumn<IssueDto>[] = [
+  templateColumn('key', `${I18N}.key`, { width: '8rem' }),
+  templateColumn('title', `${I18N}.title`),
+  templateColumn('state', `${I18N}.state`),
+  templateColumn('assignee', `${I18N}.assignee`),
+  templateColumn('updated', `${I18N}.updated`),
+];
 
 /** The five most recently updated issues of the project, as a table. */
 @Component({
@@ -23,10 +37,12 @@ const RECENT_COLUMNS = ['key', 'title', 'state', 'assignee', 'updated'];
     TranslocoDirective,
     ApiErrorBox,
     CardImports,
-    TableImports,
+    CellDef,
+    DataTable,
+    TimeAgoPipe,
+    TranslocoDatePipe,
+    PersonAvatarLazy,
     IssueKey,
-    PersonAvatarById,
-    RelativeDate,
     WorkflowStateLabel,
   ],
   template: `
@@ -50,58 +66,42 @@ const RECENT_COLUMNS = ['key', 'title', 'state', 'assignee', 'updated'];
             {{ t('noIssuesDescription') }}
           </vx-card-content>
         } @else {
-          <div class="overflow-x-auto">
-            <table cdk-table [dataSource]="recentIssues()">
-              <ng-container cdkColumnDef="key">
-                <th *cdkHeaderCellDef cdk-header-cell>{{ t('key') }}</th>
-                <td *cdkCellDef="let issue" cdk-cell>
-                  <issue-key [issue]="issue" />
-                </td>
-              </ng-container>
-              <ng-container cdkColumnDef="title">
-                <th *cdkHeaderCellDef cdk-header-cell>
-                  {{ t('title') }}
-                </th>
-                <td *cdkCellDef="let issue" cdk-cell>
-                  <a
-                    class="text-foreground font-medium hover:underline"
-                    [routerLink]="issueLink(issue)"
-                  >
-                    {{ issue.title }}
-                  </a>
-                </td>
-              </ng-container>
-              <ng-container cdkColumnDef="state">
-                <th *cdkHeaderCellDef cdk-header-cell>
-                  {{ t('state') }}
-                </th>
-                <td *cdkCellDef="let issue" cdk-cell>
-                  <workflow-state-label [state]="issue.workflowState" />
-                </td>
-              </ng-container>
-              <ng-container cdkColumnDef="assignee">
-                <th *cdkHeaderCellDef cdk-header-cell>
-                  {{ t('assignee') }}
-                </th>
-                <td *cdkCellDef="let issue" cdk-cell>
-                  <person-avatar-by-id [personId]="issue.assignee" />
-                </td>
-              </ng-container>
-              <ng-container cdkColumnDef="updated">
-                <th *cdkHeaderCellDef cdk-header-cell>
-                  {{ t('updated') }}
-                </th>
-                <td *cdkCellDef="let issue" cdk-cell>
-                  <relative-date
-                    class="text-muted-foreground"
-                    [date]="issue.updated"
-                  />
-                </td>
-              </ng-container>
-              <tr *cdkHeaderRowDef="recentColumns" cdk-header-row></tr>
-              <tr *cdkRowDef="let issue; columns: recentColumns" cdk-row></tr>
-            </table>
-          </div>
+          <vx-data-table
+            [columns]="columns"
+            [data]="recentIssues()"
+            [paginate]="false"
+            [rowId]="rowId"
+          >
+            <ng-template let-issue vxCellDef="key">
+              <issue-key [issue]="issue" />
+            </ng-template>
+            <ng-template let-issue vxCellDef="title">
+              <a
+                class="text-foreground font-medium hover:underline"
+                [routerLink]="issueLink(issue)"
+              >
+                {{ issue.title }}
+              </a>
+            </ng-template>
+            <ng-template let-issue vxCellDef="state">
+              <workflow-state-label [state]="issue.workflowState" />
+            </ng-template>
+            <ng-template let-issue vxCellDef="assignee">
+              @if (issue.assignee) {
+                <person-avatar-lazy [personId]="issue.assignee" />
+              } @else {
+                <span class="text-muted-foreground">—</span>
+              }
+            </ng-template>
+            <ng-template let-issue vxCellDef="updated">
+              <span
+                class="text-muted-foreground whitespace-nowrap"
+                [title]="issue.updated | translocoDate: dateTimeOptions"
+              >
+                {{ issue.updated | timeAgo }}
+              </span>
+            </ng-template>
+          </vx-data-table>
         }
       </vx-card>
     </ng-container>
@@ -109,7 +109,12 @@ const RECENT_COLUMNS = ['key', 'title', 'state', 'assignee', 'updated'];
 })
 export class ProjectRecentIssues {
   protected readonly issuesQuery = inject(ViewProjectStore).issuesQuery;
-  protected readonly recentColumns = RECENT_COLUMNS;
+  protected readonly columns = RECENT_COLUMNS;
+  protected readonly dateTimeOptions: DateFormatOptions = {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  };
+  protected readonly rowId = (issue: IssueDto) => issue.businessId;
 
   protected readonly recentIssues = computed(
     () => this.issuesQuery.data()?.data ?? []

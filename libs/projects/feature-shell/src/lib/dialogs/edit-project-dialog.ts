@@ -5,6 +5,7 @@ import {
   CollectionSelectComponent,
   DataLoader,
 } from '@vuestra/components/collection-select';
+import { DatePicker } from '@vuestra/components/date-picker';
 import {
   DIALOG_DATA,
   DialogImports,
@@ -32,19 +33,22 @@ import {
   UpdateProjectDto,
 } from '@vuestra/projects/api';
 import { ProjectsRepository } from '@vuestra/projects/data-access';
+import { format, parseISO, startOfDay } from 'date-fns';
 
 export interface EditProjectDialogData {
   project: ProjectDto;
 }
 
-/** The date of a date input (UTC midnight) as `yyyy-MM-dd`. */
-function toLocalDate(date: Date | null): string | undefined {
-  return date ? date.toISOString().slice(0, 10) : undefined;
+/** The format of the backend's `LocalDateTime` project dates. */
+const DATE_TIME_FORMAT = "yyyy-MM-dd'T'HH:mm:ss";
+
+/** A picked day as the start of that day in the backend's format. */
+function toLocalDateTime(date: Date | null): string | undefined {
+  return date ? format(startOfDay(date), DATE_TIME_FORMAT) : undefined;
 }
 
-/** A `yyyy-MM-dd` date as the UTC midnight a date input expects. */
-function fromLocalDate(date: string | null | undefined): Date | null {
-  return date ? new Date(date.slice(0, 10)) : null;
+function fromLocalDateTime(date: string | null | undefined): Date | null {
+  return date ? parseISO(date) : null;
 }
 
 /**
@@ -61,6 +65,7 @@ function fromLocalDate(date: string | null | undefined): Date | null {
     ApiErrorBox,
     Button,
     CollectionSelectComponent,
+    DatePicker,
     DialogImports,
     FormFieldImports,
     Icon,
@@ -127,22 +132,12 @@ function fromLocalDate(date: string | null | undefined): Date | null {
         <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
           <vx-form-field>
             <label for="startDate" vxLabel>{{ t('startDate') }}</label>
-            <input
-              id="startDate"
-              type="date"
-              vxInput
-              [formField]="form.startDate"
-            />
+            <vx-date-picker id="startDate" [formField]="form.startDate" />
           </vx-form-field>
 
           <vx-form-field>
             <label for="dueDate" vxLabel>{{ t('dueDate') }}</label>
-            <input
-              id="dueDate"
-              type="date"
-              vxInput
-              [formField]="form.dueDate"
-            />
+            <vx-date-picker id="dueDate" [formField]="form.dueDate" />
           </vx-form-field>
         </div>
       </div>
@@ -183,8 +178,8 @@ export class EditProjectDialog {
     type: this.data.project.type as ProjectType,
     state: this.data.project.state as ProjectState,
     manager: null as PersonDto | null,
-    startDate: fromLocalDate(this.data.project.startDate),
-    dueDate: fromLocalDate(this.data.project.dueDate),
+    startDate: fromLocalDateTime(this.data.project.startDate),
+    dueDate: fromLocalDateTime(this.data.project.dueDate),
   });
 
   protected readonly form = form(
@@ -204,8 +199,8 @@ export class EditProjectDialog {
             type,
             state,
             manager: manager?.id,
-            startDate: toLocalDate(startDate),
-            dueDate: toLocalDate(dueDate),
+            startDate: toLocalDateTime(startDate),
+            dueDate: toLocalDateTime(dueDate),
           };
 
           this.mutation.mutate(
@@ -236,7 +231,7 @@ export class EditProjectDialog {
     const managerId = this.data.project.manager;
     if (managerId) {
       this.queryClient
-        .fetchQuery(this.personsRepository.person(managerId))
+        .query(this.personsRepository.person(managerId))
         .then(manager =>
           this.model.update(model =>
             model.manager ? model : { ...model, manager }

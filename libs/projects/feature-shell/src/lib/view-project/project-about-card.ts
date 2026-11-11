@@ -5,11 +5,15 @@ import { FilterChip } from '@vuestra/components/filter-chip';
 import { Switch } from '@vuestra/components/switch';
 import { injectMutation } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
-import { DateFormatOptions } from '@vuestra/core/l10n';
+import {
+  DateFormatOptions,
+  TimeAgoPipe,
+  TranslocoDatePipe,
+} from '@vuestra/core/l10n';
+import { PersonAvatarLazy } from '@vuestra/persons/shared';
 import { ProjectDto } from '@vuestra/projects/api';
 import { ProjectsRepository } from '@vuestra/projects/data-access';
-import { PersonAvatarById } from '@vuestra/projects/shared';
-import { ProjectDescription, RelativeDate } from '@vuestra/projects/ui';
+import { ProjectDescription } from '@vuestra/projects/ui';
 import { ViewProjectStore } from './view-project-store';
 
 /**
@@ -24,9 +28,10 @@ import { ViewProjectStore } from './view-project-store';
     DateTimeDisplayComponent,
     FilterChip,
     Switch,
-    PersonAvatarById,
+    TimeAgoPipe,
+    TranslocoDatePipe,
+    PersonAvatarLazy,
     ProjectDescription,
-    RelativeDate,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewProject'">
@@ -46,7 +51,7 @@ import { ViewProjectStore } from './view-project-store';
             <dt>{{ t('manager') }}</dt>
             <dd>
               @if (p.manager) {
-                <person-avatar-by-id showName [personId]="p.manager" />
+                <person-avatar-lazy showInfo [personId]="p.manager" />
               } @else {
                 <button vx-filter-chip (click)="onEditProject(p)">
                   {{ t('setManager') }}
@@ -55,14 +60,16 @@ import { ViewProjectStore } from './view-project-store';
             </dd>
             <dt>{{ t('creator') }}</dt>
             <dd>
-              <person-avatar-by-id showName [personId]="p.creator" />
+              <person-avatar-lazy showInfo [personId]="p.creator" />
             </dd>
             <dt>{{ t('created') }}</dt>
             <dd>
               <vx-date-time [date]="p.created" [options]="dateOptions" />
             </dd>
             <dt>{{ t('updated') }}</dt>
-            <dd><relative-date [date]="p.updated" /></dd>
+            <dd [title]="p.updated | translocoDate: dateTimeOptions">
+              {{ p.updated | timeAgo }}
+            </dd>
             <dt>{{ t('planning') }}</dt>
             <dd>
               <vx-switch
@@ -105,6 +112,10 @@ export class ProjectAboutCard {
   private readonly store = inject(ViewProjectStore);
 
   protected readonly dateOptions: DateFormatOptions = { dateStyle: 'medium' };
+  protected readonly dateTimeOptions: DateFormatOptions = {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  };
 
   readonly updateProjectMutation = injectMutation(() =>
     this.repository.updateProject()

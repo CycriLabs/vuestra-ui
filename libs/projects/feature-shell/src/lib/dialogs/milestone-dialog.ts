@@ -7,6 +7,7 @@ import {
   required,
 } from '@angular/forms/signals';
 import { Button } from '@vuestra/components/button';
+import { DatePicker } from '@vuestra/components/date-picker';
 import {
   DIALOG_DATA,
   DialogImports,
@@ -26,6 +27,7 @@ import { injectMutation } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { MilestoneDto, ProjectDto } from '@vuestra/projects/api';
 import { ProjectsRepository } from '@vuestra/projects/data-access';
+import { format, parseISO } from 'date-fns';
 
 export interface MilestoneDialogData {
   project: ProjectDto;
@@ -33,14 +35,15 @@ export interface MilestoneDialogData {
   milestone?: MilestoneDto | null;
 }
 
-/** The date of a date input (UTC midnight) as `yyyy-MM-dd`. */
+/** The format of the backend's `LocalDate` milestone dates. */
+const DATE_FORMAT = 'yyyy-MM-dd';
+
 function toLocalDate(date: Date | null): string | null {
-  return date ? date.toISOString().slice(0, 10) : null;
+  return date ? format(date, DATE_FORMAT) : null;
 }
 
-/** A `yyyy-MM-dd` date as the UTC midnight a date input expects. */
 function fromLocalDate(date: string | null | undefined): Date | null {
-  return date ? new Date(date) : null;
+  return date ? parseISO(date) : null;
 }
 
 /**
@@ -58,6 +61,7 @@ function fromLocalDate(date: string | null | undefined): Date | null {
     DialogImports,
     FormFieldImports,
     Icon,
+    DatePicker,
     Input,
     LoadingButtonDirective,
     Select,
@@ -96,17 +100,12 @@ function fromLocalDate(date: string | null | undefined): Date | null {
 
         <vx-form-field>
           <label for="startDate" vxLabel>{{ t('startDate') }}</label>
-          <input
-            id="startDate"
-            type="date"
-            vxInput
-            [formField]="form.startDate"
-          />
+          <vx-date-picker id="startDate" [formField]="form.startDate" />
         </vx-form-field>
 
         <vx-form-field>
           <label for="dueDate" vxLabel>{{ t('dueDate') }}</label>
-          <input id="dueDate" type="date" vxInput [formField]="form.dueDate" />
+          <vx-date-picker id="dueDate" [formField]="form.dueDate" />
         </vx-form-field>
 
         <vp-text-editor

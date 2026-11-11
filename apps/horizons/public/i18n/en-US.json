@@ -127,5 +127,9 @@
     "empty": "No data",
     "loading": "Loading…",
     "expand": "Show details"
+  },
+  "filterChip": {
+    "clear": "Clear filter",
+    "noOptions": "Nothing to choose"
   }
 }

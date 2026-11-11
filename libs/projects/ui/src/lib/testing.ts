@@ -1,23 +1,22 @@
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
 
-/** Transloco with the global labels the UI blocks use, for specs. */
+/** Transloco with the labels the UI blocks use, for specs. */
 export function provideUiTesting() {
   return {
     imports: [
       TranslocoTestingModule.forRoot({
         langs: {
           en: {
-            projectLabels: {
-              today: 'Today',
-              yesterday: 'Yesterday',
-              overdue: 'overdue',
-              unassigned: 'Unassigned',
-              sprintEnd: {
-                daysLeft: '{{ days }} days left',
-                lastDay: 'Last day',
-                endedYesterday: 'Ended yesterday',
-                endedDaysAgo: 'Ended {{ ago }} days ago',
+            projects: {
+              labels: {
+                overdue: 'overdue',
+                sprintEnd: {
+                  daysLeft: '{{ days }} days left',
+                  lastDay: 'Last day',
+                  endedYesterday: 'Ended yesterday',
+                  endedDaysAgo: 'Ended {{ ago }} days ago',
+                },
               },
             },
             projectState: { active: 'Active', archived: 'Archived' },

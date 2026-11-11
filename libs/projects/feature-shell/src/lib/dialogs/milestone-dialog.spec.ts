@@ -7,6 +7,7 @@ import {
   settleFixture,
 } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { provideL10n } from '@vuestra/core/l10n';
 import { MilestoneDto, ProjectDto } from '@vuestra/projects/api';
 import en from '../../i18n/en.json';
 import { MilestoneDialog, MilestoneDialogData } from './milestone-dialog';
@@ -61,6 +62,7 @@ describe('MilestoneDialog', () => {
       ],
       providers: [
         provideHttpTesting(),
+        provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: DialogRef, useValue: { close } },
         { provide: DIALOG_DATA, useValue: data },
       ],
@@ -106,8 +108,8 @@ describe('MilestoneDialog', () => {
 
     expect(text()).toContain('Edit Milestone');
     expect(query<HTMLInputElement>('#version').value).toBe('1.0');
-    expect(query<HTMLInputElement>('#startDate').value).toBe('2026-10-01');
-    expect(query<HTMLInputElement>('#dueDate').value).toBe('2026-10-31');
+    expect(query<HTMLInputElement>('#startDate').value).toBe('10/01/2026');
+    expect(query<HTMLInputElement>('#dueDate').value).toBe('10/31/2026');
 
     type('#version', '1.0.1');
     type('#startDate', '');

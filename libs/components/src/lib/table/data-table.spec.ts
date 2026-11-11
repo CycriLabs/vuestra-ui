@@ -27,11 +27,13 @@ const ROWS: Row[] = [
     <vx-data-table
       [columns]="columns"
       [data]="data()"
+      [navigable]="navigable()"
       [pageSize]="pageSize()"
       [rowId]="rowId"
       [selectable]="selectable()"
       [selected]="selected()"
       [totalItems]="totalItems()"
+      (rowActivate)="activated.set($event)"
       (selectedChange)="selected.set($event)"
       (stateChange)="state.set($event)"
     >
@@ -53,6 +55,8 @@ class TestHostComponent {
   readonly selected = signal<readonly Row[]>([]);
   readonly totalItems = signal<number | undefined>(undefined);
   readonly state = signal<TableState | null>(null);
+  readonly navigable = signal(false);
+  readonly activated = signal<Row | null>(null);
 
   readonly rowId = (row: Row) => row.id;
 }
@@ -205,6 +209,80 @@ describe('DataTable', () => {
     fixture.detectChanges();
 
     expect(checkbox.nativeElement.checked).toBe(true);
+  });
+
+  describe('navigable', () => {
+    function press(key: string, target: EventTarget = document.body) {
+      target.dispatchEvent(
+        new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
+      );
+      fixture.detectChanges();
+    }
+
+    function activeRow(): string | undefined {
+      return fixture.nativeElement
+        .querySelector('tr[data-active]')
+        ?.querySelector('td')
+        ?.textContent.trim();
+    }
+
+    beforeEach(() => {
+      host.navigable.set(true);
+      fixture.detectChanges();
+    });
+
+    it('moves the active row with the arrow keys and wraps', () => {
+      expect(activeRow()).toBe('Charlie');
+
+      press('ArrowDown');
+      expect(activeRow()).toBe('Alice');
+
+      press('ArrowUp');
+      press('ArrowUp');
+      expect(activeRow()).toBe('Bob');
+    });
+
+    it('emits the active row on Enter', () => {
+      press('ArrowDown');
+      press('Enter');
+
+      expect(host.activated()?.id).toBe('a');
+    });
+
+    it('changes the page with left and right, but not while typing', () => {
+      host.pageSize.set(2);
+      fixture.detectChanges();
+
+      const input = document.createElement('input');
+      document.body.appendChild(input);
+      press('ArrowRight', input);
+      expect(cellTexts(0)).toEqual(['Charlie', 'Alice']);
+      input.remove();
+
+      press('ArrowRight');
+      expect(cellTexts(0)).toEqual(['Bob']);
+      expect(activeRow()).toBe('Bob');
+
+      press('ArrowLeft');
+      expect(cellTexts(0)).toEqual(['Charlie', 'Alice']);
+    });
+
+    it('leaves the keys to buttons', () => {
+      const button = document.createElement('button');
+      document.body.appendChild(button);
+      press('ArrowDown', button);
+      button.remove();
+
+      expect(activeRow()).toBe('Charlie');
+    });
+
+    it('has no active row unless navigable', () => {
+      host.navigable.set(false);
+      fixture.detectChanges();
+      press('ArrowDown');
+
+      expect(activeRow()).toBeUndefined();
+    });
   });
 
   it('shows the empty row when there is no data', () => {

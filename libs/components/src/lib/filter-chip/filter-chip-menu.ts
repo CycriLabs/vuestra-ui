@@ -1,8 +1,8 @@
 import { Component, computed, input, model } from '@angular/core';
-import { FilterChip } from '@vuestra/components/filter-chip';
-import { Icon } from '@vuestra/components/icon';
-import { MenuImports } from '@vuestra/components/menu';
 import { TranslocoPipe } from '@vuestra/core/i18n';
+import { Icon } from '../icon';
+import { MenuImports } from '../menu';
+import { FilterChip } from './filter-chip';
 
 /** An option of a {@link FilterChipMenu}, with a translated label. */
 export interface FilterOption<T> {
@@ -16,11 +16,15 @@ export interface FilterOption<T> {
 const CLEAR = { clear: true } as const;
 
 /**
- * A filter chip that opens a menu to pick any number of options. Shows the
- * selected option, or the first one and how many more, in the chip.
+ * A filter chip that opens a menu to pick any number of options, optionally
+ * grouped. Shows the selected option, or the first one and how many more, in
+ * the chip.
+ *
+ * @example
+ * <vx-filter-chip-menu label="Type" [options]="types" [(selected)]="selectedTypes" />
  */
 @Component({
-  selector: 'filter-chip-menu',
+  selector: 'vx-filter-chip-menu',
   imports: [FilterChip, Icon, MenuImports, TranslocoPipe],
   template: `
     <button
@@ -60,14 +64,12 @@ const CLEAR = { clear: true } as const;
           </div>
         }
       } @empty {
-        <vx-menu-label>{{
-          'projectLabels.noOptions' | transloco
-        }}</vx-menu-label>
+        <vx-menu-label>{{ 'filterChip.noOptions' | transloco }}</vx-menu-label>
       }
       @if (selected().length > 0) {
         <vx-menu-separator />
         <div vxMenuItem [value]="clear">
-          {{ 'projectLabels.clearFilter' | transloco }}
+          {{ 'filterChip.clear' | transloco }}
         </div>
       }
     </vx-menu>

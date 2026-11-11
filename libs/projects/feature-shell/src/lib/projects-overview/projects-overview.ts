@@ -2,30 +2,24 @@ import { Component, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AutofocusDirective } from '@vuestra/components/autofocus';
 import { Button } from '@vuestra/components/button';
+import { Card } from '@vuestra/components/card';
 import { EmptyState } from '@vuestra/components/empty-state';
-import {
-  FeatureShellActions,
-  FeatureShellDescription,
-  FeatureShellTitle,
-} from '@vuestra/components/feature-shell-container';
+import { FeatureShellSlotImports } from '@vuestra/components/feature-shell-container';
+import { FilterChipMenu, FilterOption } from '@vuestra/components/filter-chip';
 import { isTypingInForm } from '@vuestra/components/hotkeys';
 import { Icon } from '@vuestra/components/icon';
 import { Input } from '@vuestra/components/input';
 import { ApiErrorBox } from '@vuestra/components/notification';
-import { PageEvent } from '@vuestra/components/paginator';
 import { SelectButtonImports } from '@vuestra/components/select-button';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
+import { TableState } from '@vuestra/components/table';
 import { translate, TranslocoDirective } from '@vuestra/core/i18n';
 import {
   ProjectDto,
   ProjectType,
   ProjectTypeMapping,
 } from '@vuestra/projects/api';
-import {
-  FilterChipMenu,
-  FilterOption,
-  ProjectList,
-} from '@vuestra/projects/shared';
+import { ProjectTable } from '@vuestra/projects/shared';
 import {
   ProjectsOverviewStore,
   ProjectStatusFilter,
@@ -39,16 +33,15 @@ import {
     ApiErrorBox,
     AutofocusDirective,
     Button,
+    Card,
     EmptyState,
+    FeatureShellSlotImports,
+    FilterChipMenu,
     Icon,
     Input,
-    FeatureShellActions,
-    FeatureShellDescription,
-    FeatureShellTitle,
     SelectButtonImports,
     SkeletonDirective,
-    FilterChipMenu,
-    ProjectList,
+    ProjectTable,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secOverview'">
@@ -63,7 +56,7 @@ import {
 
       <div class="mb-4 flex flex-wrap items-center gap-2">
         <input
-          class="max-w-[420px] min-w-48 flex-1"
+          class="max-w-105 min-w-48 flex-1"
           type="search"
           vxAutofocus
           vxInput
@@ -88,7 +81,7 @@ import {
           </vx-select-button-option>
         </vx-select-button>
 
-        <filter-chip-menu
+        <vx-filter-chip-menu
           [label]="t('type')"
           [options]="typeOptions"
           [selected]="types()"
@@ -108,18 +101,27 @@ import {
             icon="work"
             [text]="t('noProjectsDescription')"
             [title]="t('noProjectsTitle')"
-          />
+          >
+            <div class="flex gap-2" slot="actions">
+              <button vx-button (click)="onCreateProject($event)">
+                <vx-icon>add</vx-icon>
+                {{ t('newProject') }}
+              </button>
+            </div>
+          </vx-empty-state>
         } @else {
-          <project-list
-            class="bg-card text-card-foreground overflow-hidden rounded-(--card-radius) border shadow-(--card-shadow)"
-            [pageIndex]="pageIndex()"
-            [pageSize]="pageSize()"
-            [projects]="projectsQuery.data()"
-            [total]="totalCount()"
-            (delete)="onDeleteProject($event)"
-            (edit)="onEditProject($event)"
-            (pageChange)="onPageChange($event)"
-          />
+          <vx-card flush>
+            <project-table
+              [loading]="projectsQuery.isFetching()"
+              [pageIndex]="pageIndex()"
+              [pageSize]="pageSize()"
+              [projects]="projectsQuery.data().data"
+              [total]="totalCount()"
+              (delete)="onDeleteProject($event)"
+              (edit)="onEditProject($event)"
+              (pageChange)="onPageChange($event)"
+            />
+          </vx-card>
         }
       }
     </ng-container>
@@ -147,8 +149,8 @@ export class ProjectsOverview {
     Object.entries(ProjectTypeMapping) as [ProjectType, string][]
   ).map(([value, label]) => ({ value, label: translate(label) }));
 
-  protected onPageChange($event: PageEvent) {
-    this.store.setPage($event);
+  protected onPageChange({ pageIndex, pageSize }: TableState) {
+    this.store.setPage({ pageIndex, pageSize, length: this.totalCount() });
   }
 
   protected onStatusChange(status: unknown) {
