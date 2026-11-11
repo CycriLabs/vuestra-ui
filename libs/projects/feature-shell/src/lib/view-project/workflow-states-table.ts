@@ -1,5 +1,10 @@
 import { Component, computed, input } from '@angular/core';
-import { TableImports } from '@vuestra/components/table';
+import {
+  CellDef,
+  DataTable,
+  TableColumn,
+  templateColumn,
+} from '@vuestra/components/table';
 import { Tag } from '@vuestra/components/tag';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { WorkflowDto } from '@vuestra/projects/api';
@@ -9,7 +14,13 @@ import {
 } from '@vuestra/projects/ui';
 import { WorkflowStateRow, workflowStateRows } from './workflow-overview';
 
-const COLUMNS = ['state', 'category', 'targets'];
+const I18N = 'projects.secViewWorkflow';
+
+const COLUMNS: TableColumn<WorkflowStateRow>[] = [
+  templateColumn('state', `${I18N}.state`),
+  templateColumn('category', `${I18N}.category`),
+  templateColumn('targets', `${I18N}.canMoveTo`),
+];
 
 /**
  * The states of a workflow in board order with their category and the states
@@ -19,52 +30,43 @@ const COLUMNS = ['state', 'category', 'targets'];
   selector: 'workflow-states-table',
   imports: [
     TranslocoDirective,
-    TableImports,
+    CellDef,
+    DataTable,
     Tag,
     WorkflowStateCategoryTag,
     WorkflowStateLabel,
   ],
   template: `
-    <div
+    <vx-data-table
       *transloco="let t; prefix: 'projects.secViewWorkflow'"
-      class="overflow-auto"
+      [columns]="columns"
+      [data]="rows()"
+      [paginate]="false"
+      [rowId]="rowId"
     >
-      <table cdk-table [dataSource]="rows()" [trackBy]="trackById">
-        <ng-container cdkColumnDef="state">
-          <th *cdkHeaderCellDef cdk-header-cell>{{ t('state') }}</th>
-          <td *cdkCellDef="let row" cdk-cell>
-            <span class="flex items-center gap-2 whitespace-nowrap">
-              <workflow-state-label [state]="row.state" />
-              @if (row.initial) {
-                <vx-tag outline>{{ t('initialState') }}</vx-tag>
-              }
-            </span>
-          </td>
-        </ng-container>
+      <ng-template let-row vxCellDef="state">
+        <span class="flex items-center gap-2 whitespace-nowrap">
+          <workflow-state-label [state]="row.state" />
+          @if (row.initial) {
+            <vx-tag outline>{{ t('initialState') }}</vx-tag>
+          }
+        </span>
+      </ng-template>
 
-        <ng-container cdkColumnDef="category">
-          <th *cdkHeaderCellDef cdk-header-cell>{{ t('category') }}</th>
-          <td *cdkCellDef="let row" cdk-cell>
-            <workflow-state-category-tag [category]="row.state.category" />
-          </td>
-        </ng-container>
+      <ng-template let-row vxCellDef="category">
+        <workflow-state-category-tag [category]="row.state.category" />
+      </ng-template>
 
-        <ng-container cdkColumnDef="targets">
-          <th *cdkHeaderCellDef cdk-header-cell>{{ t('canMoveTo') }}</th>
-          <td *cdkCellDef="let row" cdk-cell>
-            @if (row.targets.length) {
-              {{ row.targets.join(', ') }}
-            } @else {
-              <span class="text-muted-foreground">—</span>
-            }
-          </td>
-        </ng-container>
-
-        <tr *cdkHeaderRowDef="columns" cdk-header-row></tr>
-        <tr *cdkRowDef="let row; columns: columns" cdk-row></tr>
-      </table>
-    </div>
+      <ng-template let-row vxCellDef="targets">
+        @if (row.targets.length) {
+          {{ row.targets.join(', ') }}
+        } @else {
+          <span class="text-muted-foreground">—</span>
+        }
+      </ng-template>
+    </vx-data-table>
   `,
+  host: { class: 'flex flex-col' },
 })
 export class WorkflowStatesTable {
   readonly workflow =
@@ -73,6 +75,5 @@ export class WorkflowStatesTable {
   protected readonly columns = COLUMNS;
   protected readonly rows = computed(() => workflowStateRows(this.workflow()));
 
-  protected readonly trackById = (_index: number, row: WorkflowStateRow) =>
-    row.state.id;
+  protected readonly rowId = (row: WorkflowStateRow) => row.state.id;
 }
