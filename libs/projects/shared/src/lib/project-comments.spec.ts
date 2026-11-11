@@ -68,16 +68,16 @@ describe('ProjectComments', () => {
       '/projects/my-project/issues/PRJ-2',
     ]);
     expect(fixture.nativeElement.textContent).toContain('Second comment');
-    expect(query('vx-empty-state')).toHaveLength(0);
+    expect(query('p.text-muted-foreground')).toHaveLength(0);
   });
 
-  it('should show an empty state without comments', async () => {
+  it('should show a muted line without comments', async () => {
     fixture.componentRef.setInput('comments', {
       data: [],
       meta: { count: 0, filterCount: 0, totalCount: 0 },
     });
     await fixture.whenStable();
 
-    expect(query('vx-empty-state')).toHaveLength(1);
+    expect(query('p.text-muted-foreground')).toHaveLength(1);
   });
 });
