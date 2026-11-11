@@ -6,7 +6,6 @@ import { ToastService } from '@vuestra/components/toast';
 import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
-import { PersonAvatarLazy } from '@vuestra/persons/shared';
 import { defer, of, throwError } from 'rxjs';
 import {
   AttachmentList,
@@ -16,10 +15,31 @@ import { AttachmentViewerDialog } from '../attachment-viewer/attachment-viewer-d
 import { UploadAttachmentsDialog } from '../upload-attachments-dialog/upload-attachments-dialog';
 import { AttachmentsAdapter, EntityAttachments } from './entity-attachments';
 
-@Component({ selector: 'person-avatar-lazy', template: '' })
-class PersonAvatarStub {
-  readonly personId = input.required<string>();
+/** A card header with the add button, which comes before the list. */
+@Component({
+  imports: [EntityAttachments],
+  template: `
+    <button
+      type="button"
+      [disabled]="attachments.uploading()"
+      (click)="attachments.add()"
+    >
+      Add
+    </button>
+    <entity-attachments
+      #attachments="entityAttachments"
+      [adapter]="adapter()"
+      [addButton]="false"
+    />
+  `,
+})
+class HeaderButtonHost {
+  readonly adapter = input.required<AttachmentsAdapter>();
 }
+
+// jsdom lacks the popover API, without which the CDK skips inline overlays.
+HTMLElement.prototype.showPopover ??= () => undefined;
+HTMLElement.prototype.hidePopover ??= () => undefined;
 
 function attachment(id: string): AttachmentListItem {
   return {
@@ -96,11 +116,6 @@ describe('EntityAttachments', () => {
     // the i18n scope requires the environment config, which is not needed here
     TestBed.overrideComponent(EntityAttachments, { set: { providers: [] } });
     TestBed.overrideComponent(AttachmentList, { set: { providers: [] } });
-    // the avatar loads the person, which is not needed here
-    TestBed.overrideComponent(AttachmentList, {
-      remove: { imports: [PersonAvatarLazy] },
-      add: { imports: [PersonAvatarStub] },
-    });
 
     fixture = TestBed.createComponent(EntityAttachments);
     fixture.componentRef.setInput('adapter', adapter);
@@ -111,12 +126,19 @@ describe('EntityAttachments', () => {
     return Array.from(fixture.nativeElement.querySelectorAll(selector));
   }
 
-  function rowButtons(row: number): HTMLButtonElement[] {
-    return Array.from(query('li')[row].querySelectorAll('button'));
+  /** Chooses an action in the ⋯ menu of a row. */
+  async function action(row: number, value: string) {
+    query<HTMLButtonElement>('li button[aria-haspopup]')[row].click();
+    await fixture.whenStable();
+    document
+      .querySelector<HTMLElement>(`[vxmenuitem][value="${value}"]`)
+      ?.click();
   }
 
   function names(): string[] {
-    return query('li .truncate').map(name => name.textContent?.trim() ?? '');
+    return query('li button[title]').map(
+      name => name.textContent?.trim() ?? ''
+    );
   }
 
   it('should list the attachments of the adapter', () => {
@@ -175,7 +197,7 @@ describe('EntityAttachments', () => {
   });
 
   it('should open an attachment in the viewer', async () => {
-    rowButtons(0)[0].click();
+    await action(0, 'open');
 
     expect(openDialog).toHaveBeenCalledWith(
       AttachmentViewerDialog,
@@ -185,7 +207,7 @@ describe('EntityAttachments', () => {
     );
   });
 
-  it('should save a downloaded attachment with its original name', () => {
+  it('should save a downloaded attachment with its original name', async () => {
     const createObjectURL = URL.createObjectURL;
     const revokeObjectURL = URL.revokeObjectURL;
     URL.createObjectURL = () => 'blob:content';
@@ -197,7 +219,7 @@ describe('EntityAttachments', () => {
         expect(this.getAttribute('href')).toBe('blob:content');
       });
 
-    rowButtons(0)[1].click();
+    await action(0, 'download');
 
     expect(adapter.download).toHaveBeenCalledWith(adapter.attachments[0]);
     expect(click).toHaveBeenCalled();
@@ -208,10 +230,10 @@ describe('EntityAttachments', () => {
     URL.revokeObjectURL = revokeObjectURL;
   });
 
-  it('should report a failed download', () => {
+  it('should report a failed download', async () => {
     adapter.download.mockReturnValue(throwError(() => new Error('Not found')));
 
-    rowButtons(0)[1].click();
+    await action(0, 'download');
 
     expect(toast.error).toHaveBeenCalledWith({
       title: 'attachments.notify.download-failed',
@@ -220,7 +242,7 @@ describe('EntityAttachments', () => {
   });
 
   it('should remove an attachment after confirmation', async () => {
-    rowButtons(0)[2].click();
+    await action(0, 'remove');
     await settleFixture(fixture);
 
     expect(confirm).toHaveBeenCalledWith(
@@ -237,7 +259,7 @@ describe('EntityAttachments', () => {
   it('should keep an attachment when the removal is not confirmed', async () => {
     confirm.mockReturnValue(of(false));
 
-    rowButtons(0)[2].click();
+    await action(0, 'remove');
     await settleFixture(fixture);
 
     expect(adapter.remove).not.toHaveBeenCalled();
@@ -253,5 +275,27 @@ describe('EntityAttachments', () => {
     await settleFixture(fixture);
 
     expect(query('vx-api-error-box')).toHaveLength(1);
+  });
+
+  it('should leave the add button to the parent', async () => {
+    fixture.componentRef.setInput('addButton', false);
+    await settleFixture(fixture);
+
+    expect(query('button').map(button => button.textContent?.trim())).toEqual([
+      'File 1',
+      'more_horiz',
+    ]);
+  });
+
+  it('should add from a button of the parent before the list', async () => {
+    openDialog.mockReturnValue({ closed: of({ files: [report] }) });
+    const host = TestBed.createComponent(HeaderButtonHost);
+    host.componentRef.setInput('adapter', adapter);
+    await settleFixture(host);
+
+    host.nativeElement.querySelector('button').click();
+    await settleFixture(host);
+
+    expect(adapter.upload).toHaveBeenCalledWith(report, undefined);
   });
 });

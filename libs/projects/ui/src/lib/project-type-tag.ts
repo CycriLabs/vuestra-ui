@@ -6,7 +6,9 @@ import { ProjectType, ProjectTypeMapping } from '@vuestra/projects/api';
 @Component({
   selector: 'project-type-tag',
   imports: [Tag],
-  template: `<vx-tag variant="primary">{{ label() }}</vx-tag>`,
+  template: `<vx-tag outline variant="primary">{{ label() }}</vx-tag>`,
+  // centered like the other tags instead of sitting on the text baseline
+  host: { class: 'inline-flex' },
 })
 export class ProjectTypeTag {
   readonly type = input.required<ProjectType>();

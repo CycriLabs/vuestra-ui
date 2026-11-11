@@ -23,6 +23,8 @@ describe('ProjectStatusTag', () => {
       );
 
     expect(tag()?.className).toContain('tag-success');
+    // as high as the outline tags next to it
+    expect(tag()?.classList).toContain('border');
 
     fixture.componentInstance.state.set('ARCHIVED');
     await fixture.whenStable();

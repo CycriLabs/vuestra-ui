@@ -3,6 +3,12 @@
   "open": "\"{{ name }}\" öffnen",
   "download": "\"{{ name }}\" herunterladen",
   "remove": "\"{{ name }}\" entfernen",
+  "actions": "Aktionen für \"{{ name }}\"",
+  "menu": {
+    "open": "Öffnen",
+    "download": "Herunterladen",
+    "remove": "Entfernen"
+  },
   "no-attachments": "Keine Anhänge",
   "no-attachments-description": "Es sind noch keine Anhänge vorhanden. Fügen Sie eine Datei hinzu, um sie zusammen mit diesem Eintrag abzulegen.",
   "upload-dialog": {

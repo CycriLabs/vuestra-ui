@@ -6,9 +6,9 @@ import {
   output,
 } from '@angular/core';
 import { Button } from '@vuestra/components/button';
-import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { EmptyState } from '@vuestra/components/empty-state';
 import { Icon } from '@vuestra/components/icon';
+import { MenuImports } from '@vuestra/components/menu';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { ApiError } from '@vuestra/core/http';
@@ -16,8 +16,18 @@ import {
   provideI18nFeatureScope,
   TranslocoDirective,
 } from '@vuestra/core/i18n';
-import { PersonAvatarLazy } from '@vuestra/persons/shared';
+import { DateFormatOptions, TranslocoDatePipe } from '@vuestra/core/l10n';
 import { fileIcon, fileSize } from '../attachment-file';
+
+/** Colors of the file type tile: PDFs red, images blue, others muted. */
+function fileTile(mimeType: string): string {
+  if (mimeType === 'application/pdf') {
+    return 'bg-destructive/10 text-destructive';
+  }
+  return mimeType.startsWith('image/')
+    ? 'bg-info/10 text-info'
+    : 'bg-muted text-muted-foreground';
+}
 
 /** An attachment as shown by {@link AttachmentList}. */
 export interface AttachmentListItem {
@@ -52,11 +62,11 @@ export interface AttachmentListItem {
     TranslocoDirective,
     ApiErrorBox,
     Button,
-    DateTimeDisplayComponent,
     EmptyState,
     Icon,
-    PersonAvatarLazy,
+    MenuImports,
     SkeletonDirective,
+    TranslocoDatePipe,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'attachments'">
@@ -67,61 +77,88 @@ export interface AttachmentListItem {
           *vxSkeleton="true; repeat: 3; className: 'mb-2'; height: '48px'"
         ></div>
       } @else if (entries().length === 0) {
-        <vx-empty-state
-          size="small"
-          [actionText]="t('add')"
-          [text]="t('no-attachments-description')"
-          [title]="t('no-attachments')"
-          (actionClick)="add.emit()"
-        />
+        @if (addable()) {
+          <vx-empty-state
+            size="small"
+            [actionText]="t('add')"
+            [text]="t('no-attachments-description')"
+            [title]="t('no-attachments')"
+            (actionClick)="add.emit()"
+          />
+        } @else {
+          <p class="text-muted-foreground text-sm">
+            {{ t('no-attachments') }}
+          </p>
+        }
       } @else {
-        <ul class="flex flex-col divide-y">
+        <ul class="flex flex-col">
           @for (entry of entries(); track entry.attachment.id) {
             @let attachment = entry.attachment;
             @let name = { name: attachment.displayName };
-            <li class="flex items-center gap-3 py-2">
-              <vx-icon class="text-muted-foreground">{{ entry.icon }}</vx-icon>
+            <li class="flex items-center gap-3 py-1.5">
+              <span
+                aria-hidden="true"
+                class="grid size-8 shrink-0 place-items-center rounded-md"
+                [class]="entry.tile"
+              >
+                <vx-icon size="s">{{ entry.icon }}</vx-icon>
+              </span>
               <div class="flex min-w-0 grow flex-col">
-                <span class="truncate text-sm">
-                  {{ attachment.displayName }}
-                </span>
-                <span
-                  class="text-muted-foreground flex items-center gap-1 text-xs"
+                <button
+                  class="truncate text-left text-sm font-medium hover:underline"
+                  type="button"
+                  [attr.aria-label]="t('open', name)"
+                  [title]="attachment.displayName"
+                  (click)="open.emit(attachment)"
                 >
+                  {{ attachment.displayName }}
+                </button>
+                <span class="text-muted-foreground truncate text-xs">
                   {{ entry.size }} ·
-                  <vx-date-time [date]="attachment.created" />
+                  {{ attachment.created | translocoDate: dateOptions }}
                 </span>
               </div>
-              <person-avatar-lazy [personId]="attachment.creator" />
               <button
-                size="icon-s"
+                class="shrink-0"
+                size="icon-xs"
                 variant="none"
                 vx-button
-                [attr.aria-label]="t('open', name)"
-                (click)="open.emit(attachment)"
+                [attr.aria-label]="t('actions', name)"
+                [vxMenuTrigger]="menu"
               >
-                <vx-icon>open_in_new</vx-icon>
+                <vx-icon size="s">more_horiz</vx-icon>
               </button>
-              <button
-                size="icon-s"
-                variant="none"
-                vx-button
-                [attr.aria-label]="t('download', name)"
-                (click)="download.emit(attachment)"
-              >
-                <vx-icon>download</vx-icon>
-              </button>
-              @if (removable()) {
-                <button
-                  size="icon-s"
-                  variant="none"
-                  vx-button
-                  [attr.aria-label]="t('remove', name)"
-                  (click)="remove.emit(attachment)"
-                >
-                  <vx-icon>delete</vx-icon>
-                </button>
-              }
+              <vx-menu #menu="ngMenu">
+                <ng-template ngMenuContent>
+                  <button
+                    value="open"
+                    vxMenuItem
+                    (click)="open.emit(attachment)"
+                  >
+                    <vx-icon size="s">open_in_new</vx-icon>
+                    <span>{{ t('menu.open') }}</span>
+                  </button>
+                  <button
+                    value="download"
+                    vxMenuItem
+                    (click)="download.emit(attachment)"
+                  >
+                    <vx-icon size="s">download</vx-icon>
+                    <span>{{ t('menu.download') }}</span>
+                  </button>
+                  @if (removable()) {
+                    <button
+                      value="remove"
+                      variant="destructive"
+                      vxMenuItem
+                      (click)="remove.emit(attachment)"
+                    >
+                      <vx-icon size="s">delete</vx-icon>
+                      <span>{{ t('menu.remove') }}</span>
+                    </button>
+                  }
+                </ng-template>
+              </vx-menu>
             </li>
           }
         </ul>
@@ -140,16 +177,24 @@ export class AttachmentList {
   readonly loading = input(false, { transform: booleanAttribute });
   readonly error = input<ApiError | null>(null);
   readonly removable = input(true, { transform: booleanAttribute });
+  /**
+   * Shows an empty state with an add action; without it, e.g. when the card
+   * header has the add button, a single line.
+   */
+  readonly addable = input(true, { transform: booleanAttribute });
 
   readonly open = output<AttachmentListItem>();
   readonly download = output<AttachmentListItem>();
   readonly remove = output<AttachmentListItem>();
   readonly add = output<void>();
 
+  protected readonly dateOptions: DateFormatOptions = { dateStyle: 'medium' };
+
   protected readonly entries = computed(() =>
     this.attachments().map(attachment => ({
       attachment,
       icon: fileIcon(attachment.mimeType),
+      tile: fileTile(attachment.mimeType),
       size: fileSize(attachment.size),
     }))
   );

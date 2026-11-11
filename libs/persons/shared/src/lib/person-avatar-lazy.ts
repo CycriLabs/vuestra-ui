@@ -21,7 +21,9 @@ import { PersonCard } from './person-card';
       <div class="flex items-center gap-2">
         <vx-skeleton size="2rem" type="circle" />
 
-        @if (showInfo()) {
+        @if (showName()) {
+          <vx-skeleton height="20px" type="rect" width="120px" />
+        } @else if (showInfo()) {
           <div class="flex flex-col gap-1">
             <vx-skeleton height="20px" type="rect" width="120px" />
             <vx-skeleton height="16px" type="rect" width="80px" />
@@ -36,6 +38,7 @@ import { PersonCard } from './person-card';
         size="m"
         [person]="personQuery.data()"
         [showInfo]="showInfo()"
+        [showName]="showName()"
         [vxPopoverHideDelay]="1000"
         [vxPopoverShowDelay]="1000"
         [vxPopoverTriggerFor]="personPopover"
@@ -47,11 +50,15 @@ import { PersonCard } from './person-card';
       </ng-template>
     }
   `,
+  host: { class: 'block min-w-0' },
 })
 export class PersonAvatarLazy {
   readonly personId = input.required<string>();
   readonly cardTrigger = input<'hover' | 'click'>('click');
+  /** Shows name and email next to the avatar. */
   readonly showInfo = input(false, { transform: booleanAttribute });
+  /** Shows the name next to the avatar, with the email as tooltip. */
+  readonly showName = input(false, { transform: booleanAttribute });
 
   private readonly repository = inject(PersonsRepository);
 
