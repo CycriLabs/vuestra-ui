@@ -12,6 +12,7 @@ import { FeatureShellSlotImports } from './feature-shell-slots';
   template: `
     <span *vxShellTitle>Page title</span>
     <span *vxShellBadge>Page badge</span>
+    <span *vxShellTags>Page tags</span>
     <span *vxShellDescription>Page description</span>
     <button *vxShellActions>Page action</button>
     <nav *vxShellMenubar>Page menubar</nav>
@@ -79,6 +80,7 @@ describe('FeatureShellContainer', () => {
 
     expect(text(fixture, 'vx-heading-title h1')).toBe('Page title');
     expect(text(fixture, 'vx-heading-badge')).toBe('Page badge');
+    expect(text(fixture, 'vx-heading-tags')).toBe('Page tags');
     expect(text(fixture, 'vx-heading-description')).toBe('Page description');
     expect(text(fixture, 'vx-heading-actions')).toBe('Page action');
     expect(text(fixture, 'vx-heading-menubar')).toBe('Page menubar');

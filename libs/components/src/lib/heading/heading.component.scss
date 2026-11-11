@@ -37,6 +37,13 @@
     white-space: nowrap;
   }
 
+  .vx-heading-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
   .vx-heading-description {
     color: var(--muted-foreground);
     font-size: 0.875rem;

@@ -1,46 +1,47 @@
 import { Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { EntityAttachments } from '@vuestra/attachments/shared';
-import {
-  AttributeComponent,
-  AttributeListComponent,
-} from '@vuestra/components/attribute-list';
+import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
-import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
+import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
-import { Switch } from '@vuestra/components/switch';
-import { injectMutation } from '@vuestra/core/http';
-import { TranslocoDirective } from '@vuestra/core/i18n';
-import { PersonDto } from '@vuestra/persons/api';
-import { PersonAvatarLazy, PersonPicker } from '@vuestra/persons/shared';
-import { ProjectsRepository } from '@vuestra/projects/data-access';
+import { Stat, Stats } from '@vuestra/components/stat';
+import { Tag } from '@vuestra/components/tag';
+import { translate, TranslocoDirective } from '@vuestra/core/i18n';
 import { ProjectComments } from '@vuestra/projects/shared';
-import {
-  ProjectDescription,
-  ProjectStatusTag,
-  ProjectTypeTag,
-} from '@vuestra/projects/ui';
 import { ProjectAttachmentsAdapters } from '../attachments/project-attachments-adapters';
+import { ProjectAboutCard } from './project-about-card';
+import { ProjectScrumStore } from './project-scrum-store';
+import { ProjectRecentIssues } from './project-recent-issues';
+import { ProjectSprintActions } from './project-sprint-actions';
+import { ProjectSprintCard } from './project-sprint-card';
+import {
+  countByState,
+  milestoneSummary,
+  overdueIssues,
+} from './project-overview-stats';
 import { ViewProjectStore } from './view-project-store';
 
+/** Overview of a project: numbers, current sprint, recent work and facts. */
 @Component({
   selector: 'project-details',
   imports: [
+    RouterLink,
     TranslocoDirective,
-    AttributeListComponent,
-    AttributeComponent,
-    CardImports,
-    DateTimeDisplayComponent,
-    SkeletonDirective,
-    Switch,
-    PersonAvatarLazy,
-    PersonPicker,
-    ProjectStatusTag,
-    ProjectDescription,
-    ProjectTypeTag,
     ApiErrorBox,
-    ProjectComments,
+    Button,
+    CardImports,
+    Icon,
     EntityAttachments,
+    SkeletonDirective,
+    Stat,
+    Stats,
+    Tag,
+    ProjectAboutCard,
+    ProjectComments,
+    ProjectRecentIssues,
+    ProjectSprintCard,
   ],
   template: `
     @if (projectQuery.isError()) {
@@ -49,142 +50,206 @@ import { ViewProjectStore } from './view-project-store';
       <div *vxSkeleton="true; height: '200px'"></div>
     } @else if (projectQuery.isSuccess()) {
       @let project = projectQuery.data();
-      <vx-card *transloco="let t; prefix: 'projects.secViewProject'">
-        <vx-card-header>
-          <vx-card-title>{{ t('details') }}</vx-card-title>
-        </vx-card-header>
+      <div
+        *transloco="let t; prefix: 'projects.secViewProject'"
+        class="flex flex-col gap-3"
+      >
+        <vx-stats>
+          <vx-stat
+            [description]="openDescription()"
+            [title]="t('openIssues')"
+            [value]="openCount()"
+          />
+          <vx-stat
+            [description]="t('ofIssues', { total: totalCount() ?? '—' })"
+            [title]="t('done')"
+            [value]="doneCount()"
+          />
+          <vx-stat
+            [class]="overdueClass()"
+            [description]="overdueDescription()"
+            [title]="t('overdue')"
+            [value]="overdueCount()"
+          />
+          <vx-stat
+            [description]="milestoneDescription()"
+            [title]="t('milestones')"
+            [value]="milestoneCount()"
+          />
+        </vx-stats>
 
-        <vx-card-content>
-          <div class="flex">
-            <vx-attribute-list class="w-1/2">
-              <vx-attribute [key]="t('manager')">
-                <person-picker
-                  showInfo="true"
-                  [personId]="project.manager"
-                  (selected)="onManagerSelected(project.slug, $event)"
-                />
-              </vx-attribute>
-              <vx-attribute [key]="t('type')">
-                <project-type-tag [type]="project.type" />
-              </vx-attribute>
-              <vx-attribute [key]="t('status')">
-                <project-status-tag [state]="project.state" />
-              </vx-attribute>
-              <vx-attribute [key]="t('scrum')">
-                <vx-switch
-                  showLabels
-                  [ariaLabel]="t('scrum')"
-                  [checked]="project.scrumEnabled"
-                  [disabled]="updateProjectMutation.isPending()"
-                  [offLabel]="t('scrumOff')"
-                  [onLabel]="t('scrumOn')"
-                  (checkedChange)="onScrumChange(project.slug, $event)"
-                />
-              </vx-attribute>
-            </vx-attribute-list>
+        <!-- the side column is as wide as one stat, so both rows align -->
+        <div class="grid items-start gap-3 lg:grid-cols-4">
+          <div class="flex min-w-0 flex-col gap-3 lg:col-span-3">
+            <project-sprint-card />
 
-            <vx-attribute-list class="w-1/2">
-              <vx-attribute [key]="t('creator')">
-                <person-avatar-lazy
-                  cardTrigger="hover"
-                  showInfo="true"
-                  [personId]="project.creator"
-                />
-              </vx-attribute>
-              <vx-attribute [key]="t('created')">
-                <vx-date-time [date]="project.created" />
-              </vx-attribute>
-              <vx-attribute [key]="t('updated')">
-                <vx-date-time [date]="project.updated" />
-              </vx-attribute>
-            </vx-attribute-list>
+            <project-recent-issues />
+
+            <vx-card>
+              <vx-card-header>
+                <vx-card-title>{{ t('recentComments') }}</vx-card-title>
+              </vx-card-header>
+              <vx-card-content>
+                @if (commentsQuery.isError()) {
+                  <vx-api-error-box [query]="commentsQuery" />
+                } @else if (commentsQuery.isLoading()) {
+                  <div
+                    *vxSkeleton="
+                      true;
+                      repeat: 3;
+                      className: 'mb-2';
+                      height: '48px'
+                    "
+                  ></div>
+                } @else if (commentsQuery.isSuccess()) {
+                  <project-comments
+                    [comments]="commentsQuery.data()"
+                    [projectSlug]="project.slug"
+                  />
+                }
+              </vx-card-content>
+            </vx-card>
           </div>
 
-          <project-description
-            class="p-3"
-            [description]="project.description || t('noProjectDescription')"
-            (update)="onDescriptionUpdate(project.slug, $event)"
-          />
-        </vx-card-content>
-      </vx-card>
+          <div class="flex min-w-0 flex-col gap-3">
+            <project-about-card [project]="project" />
 
-      <vx-card
-        *transloco="let t; prefix: 'projects.secViewProject'"
-        class="mt-4"
-      >
-        <vx-card-header>
-          <vx-card-title>{{ t('recentComments') }}</vx-card-title>
-        </vx-card-header>
+            @if (attachmentsAdapter(); as adapter) {
+              <vx-card>
+                <vx-card-header>
+                  <vx-card-title>{{ t('attachments') }}</vx-card-title>
+                  <button
+                    size="sm"
+                    variant="outline"
+                    vx-button
+                    [disabled]="attachments.uploading()"
+                    (click)="attachments.add()"
+                  >
+                    <vx-icon size="s">add</vx-icon>
+                    {{ t('addAttachment') }}
+                  </button>
+                </vx-card-header>
+                <vx-card-content>
+                  <entity-attachments
+                    #attachments="entityAttachments"
+                    [adapter]="adapter"
+                    [addButton]="false"
+                  />
+                </vx-card-content>
+              </vx-card>
+            }
 
-        <vx-card-content>
-          @if (commentsQuery.isError()) {
-            <vx-api-error-box [query]="commentsQuery" />
-          } @else if (commentsQuery.isLoading()) {
-            <div
-              *vxSkeleton="true; repeat: 3; className: 'mb-2'; height: '48px'"
-            ></div>
-          } @else if (commentsQuery.isSuccess()) {
-            <project-comments
-              [comments]="commentsQuery.data()"
-              [projectSlug]="project.slug"
-            />
-          }
-        </vx-card-content>
-      </vx-card>
-
-      @if (attachmentsAdapter(); as adapter) {
-        <vx-card
-          *transloco="let t; prefix: 'projects.secViewProject'"
-          class="mt-4"
-        >
-          <vx-card-header>
-            <vx-card-title>{{ t('attachments') }}</vx-card-title>
-          </vx-card-header>
-
-          <vx-card-content>
-            <entity-attachments [adapter]="adapter" />
-          </vx-card-content>
-        </vx-card>
-      }
+            <vx-card>
+              <vx-card-header>
+                <vx-card-title>{{ t('milestones') }}</vx-card-title>
+                <a
+                  class="text-primary text-sm hover:underline"
+                  routerLink="../milestones"
+                >
+                  {{ t('all') }}
+                </a>
+              </vx-card-header>
+              <vx-card-content>
+                <ul class="flex flex-col gap-2 text-sm">
+                  @for (milestone of milestones(); track milestone.id) {
+                    <li class="flex items-center justify-between gap-2">
+                      <span class="truncate font-medium">
+                        {{ milestone.version }}
+                      </span>
+                      @if (milestone.closed) {
+                        <vx-tag prependIcon="check" variant="success">
+                          {{ t('finished') }}
+                        </vx-tag>
+                      } @else {
+                        <vx-tag outline>{{ t('open') }}</vx-tag>
+                      }
+                    </li>
+                  } @empty {
+                    <li class="text-muted-foreground">
+                      {{ t('noMilestones') }}
+                    </li>
+                  }
+                </ul>
+              </vx-card-content>
+            </vx-card>
+          </div>
+        </div>
+      </div>
     }
   `,
+  providers: [ProjectScrumStore, ProjectSprintActions],
 })
 export class ProjectDetails {
-  private readonly repository = inject(ProjectsRepository);
   private readonly store = inject(ViewProjectStore);
   private readonly attachmentsAdapters = inject(ProjectAttachmentsAdapters);
 
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly commentsQuery = this.store.commentsQuery;
 
+  private readonly today = new Date();
+
+  private readonly openIssues = computed(
+    () => this.store.openIssuesQuery.data()?.data ?? []
+  );
+  protected readonly openCount = computed(
+    () => this.store.openIssuesQuery.data()?.meta.totalCount ?? null
+  );
+  protected readonly doneCount = computed(
+    () => this.store.doneIssuesQuery.data()?.meta.totalCount ?? null
+  );
+  protected readonly totalCount = computed(() => {
+    const open = this.openCount();
+    const done = this.doneCount();
+    return open === null || done === null ? null : open + done;
+  });
+  protected readonly openDescription = computed(() =>
+    countByState(this.openIssues())
+      .slice(0, 3)
+      .map(({ name, count }) => `${count} ${name}`)
+      .join(' · ')
+  );
+
+  private readonly overdue = computed(() =>
+    overdueIssues(this.openIssues(), this.today)
+  );
+  protected readonly overdueCount = computed(() =>
+    this.store.openIssuesQuery.isSuccess() ? this.overdue().length : null
+  );
+  protected readonly overdueClass = computed(() =>
+    this.overdue().length > 0 ? '[&_.stat-value]:text-destructive' : ''
+  );
+  protected readonly overdueDescription = computed(() => {
+    const first = this.overdue()[0];
+    return first
+      ? translate('projects.secViewProject.overdueFirst', {
+          key: first.businessId,
+          title: first.title,
+        })
+      : translate('projects.secViewProject.nothingOverdue');
+  });
+
+  protected readonly milestones = computed(
+    () => this.store.milestonesQuery.data()?.data ?? []
+  );
+  protected readonly milestoneCount = computed(
+    () => this.store.milestonesQuery.data()?.meta.totalCount ?? null
+  );
+  protected readonly milestoneDescription = computed(() => {
+    const { finished, open } = milestoneSummary(this.milestones());
+    return [
+      finished &&
+        translate('projects.secViewProject.milestoneFinished', {
+          version: finished,
+        }),
+      open &&
+        translate('projects.secViewProject.milestoneOpen', { version: open }),
+    ]
+      .filter(Boolean)
+      .join(' · ');
+  });
+
   protected readonly attachmentsAdapter = computed(() => {
     const slug = this.projectQuery.data()?.slug;
     return slug ? this.attachmentsAdapters.project(slug) : null;
   });
-
-  readonly updateProjectMutation = injectMutation(() =>
-    this.repository.updateProject()
-  );
-
-  onManagerSelected(projectSlug: string, person: PersonDto | undefined) {
-    this.updateProjectMutation.mutate({
-      projectSlug,
-      payload: { manager: person?.id },
-    });
-  }
-
-  /** Plans the project in sprints (Scrum), which shows the Scrum views. */
-  onScrumChange(projectSlug: string, scrumEnabled: boolean) {
-    this.updateProjectMutation.mutate({
-      projectSlug,
-      payload: { scrumEnabled },
-    });
-  }
-
-  onDescriptionUpdate(projectSlug: string, description: string) {
-    this.updateProjectMutation.mutate({
-      projectSlug,
-      payload: { description },
-    });
-  }
 }

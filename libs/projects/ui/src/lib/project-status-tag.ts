@@ -5,14 +5,15 @@ import { ProjectState, ProjectStateMapping } from '@vuestra/projects/api';
 
 /**
  * Status of a project: active is a soft success tag with a dot, every other
- * state a quiet outline tag.
+ * state a quiet outline tag. Both have a border, so they are as high as the
+ * other tags next to them.
  */
 @Component({
   selector: 'project-status-tag',
   imports: [Tag, TranslocoPipe],
   template: `
     @if (state() === 'ACTIVE') {
-      <vx-tag variant="success">
+      <vx-tag outline variant="success">
         <span
           aria-hidden="true"
           class="size-1.5 rounded-full bg-current"

@@ -1,19 +1,44 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import {
+  ActivatedRoute,
+  NavigationEnd,
+  Router,
+  RouterLink,
+  RouterOutlet,
+} from '@angular/router';
+import { injectBreadcrumbLabel } from '@vuestra/components/breadcrumb';
 import { Button } from '@vuestra/components/button';
 import {
   FeatureShellActions,
+  FeatureShellDescription,
   FeatureShellMenubar,
+  FeatureShellTags,
   FeatureShellTitle,
 } from '@vuestra/components/feature-shell-container';
 import { isTypingInForm } from '@vuestra/components/hotkeys';
 import { Icon } from '@vuestra/components/icon';
-import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
+import { MenuImports } from '@vuestra/components/menu';
+import { NotificationBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { TabNavImports } from '@vuestra/components/tabs';
-import { TranslocoDirective } from '@vuestra/core/i18n';
-import { ProjectIssues } from '@vuestra/projects/ui';
+import { Tag } from '@vuestra/components/tag';
+import { translate, TranslocoDirective } from '@vuestra/core/i18n';
+import { injectLocale } from '@vuestra/core/l10n';
+import { ProjectTypeMapping } from '@vuestra/projects/api';
+import { ProjectStatusTag, ProjectTypeTag } from '@vuestra/projects/ui';
+import { parseISO } from 'date-fns';
+import { filter, map } from 'rxjs';
 import { ViewProjectStore } from './view-project-store';
+
+/** Tabs with a primary action of their own; "New issue" is outline there. */
+const TABS_WITH_PRIMARY = [
+  'backlog',
+  'sprint',
+  'boards',
+  'milestones',
+  'workflow',
+];
 
 @Component({
   selector: 'view-project',
@@ -21,16 +46,20 @@ import { ViewProjectStore } from './view-project-store';
     RouterLink,
     RouterOutlet,
     TranslocoDirective,
-    ApiErrorBox,
     Button,
     FeatureShellActions,
+    FeatureShellDescription,
     FeatureShellMenubar,
+    FeatureShellTags,
     FeatureShellTitle,
     Icon,
+    MenuImports,
+    NotificationBox,
     SkeletonDirective,
     TabNavImports,
-    ProjectIssues,
-    NotificationBox,
+    Tag,
+    ProjectStatusTag,
+    ProjectTypeTag,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewProject'">
@@ -40,34 +69,61 @@ import { ViewProjectStore } from './view-project-store';
         </span>
       </ng-container>
 
+      @if (projectQuery.data(); as project) {
+        <ng-container *vxShellTags>
+          <project-type-tag [type]="project.type" />
+          <project-status-tag [state]="project.state" />
+          @if (project.scrumEnabled) {
+            <vx-tag outline>{{ t('scrum') }}</vx-tag>
+          }
+        </ng-container>
+        <span *vxShellDescription>{{ description() }}</span>
+      }
+
       <ng-container *vxShellActions>
         @let loading = projectQuery.isLoading();
+        @let unavailable = !projectQuery.isSuccess();
         <button
           *vxSkeleton="loading; type: 'vx-btn'"
-          disabled
+          size="icon"
           variant="outline"
           vx-button
-          [routerLink]="['edit']"
+          [attr.aria-label]="t('moreActions')"
+          [vxMenuTrigger]="projectMenu"
+          [vxMenuTriggerDisabled]="unavailable"
+        >
+          <vx-icon size="s">more_horiz</vx-icon>
+        </button>
+        <vx-menu #projectMenu="ngMenu">
+          <ng-template ngMenuContent>
+            <button
+              value="delete"
+              variant="destructive"
+              vxMenuItem
+              (click)="onDeleteProject($event)"
+            >
+              <vx-icon size="s">delete</vx-icon>
+              <span>{{ t('delete') }}</span>
+            </button>
+          </ng-template>
+        </vx-menu>
+        <button
+          *vxSkeleton="loading; type: 'vx-btn'"
+          variant="outline"
+          vx-button
+          [disabled]="unavailable"
+          (click)="onEditProject()"
         >
           <vx-icon>edit</vx-icon> {{ t('edit') }}
         </button>
         <button
           *vxSkeleton="loading; type: 'vx-btn'"
-          variant="outline"
           vx-button
-          [disabled]="projectQuery.isError()"
-          (click)="onDeleteProject($event)"
-        >
-          <vx-icon>delete</vx-icon> {{ t('delete') }}
-        </button>
-        <button
-          *vxSkeleton="loading; type: 'vx-btn'"
-          variant="outline"
-          vx-button
-          [disabled]="projectQuery.isError()"
+          [disabled]="unavailable"
+          [variant]="newIssueVariant()"
           (click)="onCreateIssue($event)"
         >
-          <vx-icon>add</vx-icon> {{ t('issue') }}
+          <vx-icon>add</vx-icon> {{ t('newIssue') }}
         </button>
       </ng-container>
 
@@ -78,56 +134,125 @@ import { ViewProjectStore } from './view-project-store';
         vx-tab-nav-bar
         [attr.aria-label]="projectQuery.data()?.title"
       >
-        <a routerLink="details" vxTabLink>{{ t('details') }}</a>
-        <a routerLink="milestones" vxTabLink>{{ t('milestones') }}</a>
-        <a routerLink="workflow" vxTabLink>{{ t('workflow') }}</a>
-        <a routerLink="issues" vxTabLink>{{ t('issues') }}</a>
-        <a routerLink="boards" vxTabLink>{{ t('boards') }}</a>
+        <a routerLink="details" vxTabLink>{{ t('overview') }}</a>
+        <a routerLink="issues" vxTabLink>
+          {{ t('issues') }}
+          @if (issueCount() !== null) {
+            <span class="tab-count">{{ issueCount() }}</span>
+          }
+        </a>
+        <a routerLink="boards" vxTabLink>{{ t('board') }}</a>
         @if (projectQuery.data()?.scrumEnabled) {
-          <a routerLink="backlog" vxTabLink>{{ t('backlog') }}</a>
+          <a routerLink="backlog" vxTabLink>
+            {{ t('backlog') }}
+            @if (backlogCount() !== null) {
+              <span class="tab-count">{{ backlogCount() }}</span>
+            }
+          </a>
           <a routerLink="sprint" vxTabLink>{{ t('sprint') }}</a>
         }
+        <a routerLink="milestones" vxTabLink>
+          {{ t('milestones') }}
+          @if (milestoneCount() !== null) {
+            <span class="tab-count">{{ milestoneCount() }}</span>
+          }
+        </a>
+        <a routerLink="workflow" vxTabLink>{{ t('workflow') }}</a>
       </nav>
 
-      <div class="grid h-full grid-cols-12 gap-4">
-        <div class="col-span-9">
-          @if (projectQuery.isSuccess() && !projectQuery.data().workflowId) {
-            <vx-notification-box class="mb-4" type="info">
-              {{ t('no-workflow-assigned') }}
-            </vx-notification-box>
-          }
+      @if (projectQuery.isSuccess() && !projectQuery.data().workflowId) {
+        <vx-notification-box class="mb-4" type="info">
+          {{ t('no-workflow-assigned') }}
+        </vx-notification-box>
+      }
 
-          <router-outlet />
-        </div>
-
-        <div class="col-span-3">
-          @if (issuesQuery.isError()) {
-            <vx-api-error-box [query]="issuesQuery" />
-          } @else if (issuesQuery.isLoading()) {
-            <div
-              *vxSkeleton="true; repeat: 4; className: 'mb-2'; height: '36px'"
-            ></div>
-          } @else if (issuesQuery.isSuccess()) {
-            <project-issues
-              [issues]="issuesQuery.data()"
-              (create)="onCreateIssue($event)"
-            />
-          }
-        </div>
-      </div>
+      <router-outlet />
     </ng-container>
+  `,
+  styles: `
+    .tab-count {
+      margin-inline-start: 6px;
+      padding: 0 6px;
+      border-radius: 9999px;
+      background: var(--muted);
+      color: var(--muted-foreground);
+      font-size: 0.75rem;
+      line-height: 1.125rem;
+      font-variant-numeric: tabular-nums;
+    }
   `,
   providers: [ViewProjectStore],
   host: {
+    class: 'block',
     '(document:keydown.c)': 'onCreateIssue($event)',
     '(document:keydown.d)': 'onDeleteProject($event)',
   },
 })
 export class ViewProject {
   private readonly store = inject(ViewProjectStore);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly locale = injectLocale();
 
   protected readonly projectQuery = this.store.projectQuery;
-  protected readonly issuesQuery = this.store.issuesQuery;
+
+  constructor() {
+    injectBreadcrumbLabel(() => this.projectQuery.data()?.title);
+  }
+
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd),
+      map(event => event.urlAfterRedirects)
+    ),
+    { initialValue: this.router.url }
+  );
+  /** Path of the open tab, e.g. `details`. */
+  protected readonly activeTab = computed(() => {
+    this.url();
+    return this.route.firstChild?.snapshot.url[0]?.path ?? 'details';
+  });
+  protected readonly newIssueVariant = computed(() =>
+    TABS_WITH_PRIMARY.includes(this.activeTab()) ? 'outline' : 'default'
+  );
+
+  protected readonly issueCount = computed(
+    () => this.store.issuesQuery.data()?.meta.totalCount ?? null
+  );
+  protected readonly backlogCount = computed(
+    () => this.store.backlogIssuesQuery.data()?.meta.totalCount ?? null
+  );
+  protected readonly milestoneCount = computed(
+    () => this.store.milestonesQuery.data()?.meta.totalCount ?? null
+  );
+
+  /** "{Type} project in sprints. Created by {creator} on {date}." */
+  protected readonly description = computed(() => {
+    const project = this.projectQuery.data();
+    if (!project) {
+      return '';
+    }
+    const date = new Intl.DateTimeFormat(this.locale(), {
+      dateStyle: 'medium',
+    }).format(parseISO(project.created));
+    return translate(
+      project.scrumEnabled
+        ? 'projects.secViewProject.descriptionScrum'
+        : 'projects.secViewProject.description',
+      {
+        type: translate(ProjectTypeMapping[project.type]),
+        creator: this.store.creatorName(),
+        date,
+      }
+    );
+  });
+
+  onEditProject() {
+    const project = this.projectQuery.data();
+    if (project) {
+      this.store.openEditProjectDialog(project);
+    }
+  }
 
   onDeleteProject($event: Event) {
     if (isTypingInForm($event)) {

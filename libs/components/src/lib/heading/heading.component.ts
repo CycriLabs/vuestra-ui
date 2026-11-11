@@ -19,6 +19,13 @@ export class HeadingTitleComponent {}
 })
 export class HeadingBadgeDirective {}
 
+/** One or more tags next to the title, each bringing its own look. */
+@Directive({
+  selector: 'vx-heading-tags, [vx-heading-tags], [vxHeadingTags]',
+  host: { class: 'vx-heading-tags' },
+})
+export class HeadingTagsDirective {}
+
 /** One line below the title. */
 @Directive({
   selector:
@@ -48,6 +55,9 @@ export class HeadingMenubarDirective {}
         <ng-content select="vx-heading-title" />
         <ng-content
           select="vx-heading-badge, [vx-heading-badge], [vxHeadingBadge]"
+        />
+        <ng-content
+          select="vx-heading-tags, [vx-heading-tags], [vxHeadingTags]"
         />
       </div>
       <ng-content

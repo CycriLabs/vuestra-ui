@@ -9,9 +9,19 @@ export function provideUiTesting() {
         langs: {
           en: {
             projects: {
-              labels: { overdue: 'overdue', unassigned: 'Unassigned' },
+              labels: {
+                overdue: 'overdue',
+                unassigned: 'Unassigned',
+                sprintEnd: {
+                  daysLeft: '{{ days }} days left',
+                  lastDay: 'Last day',
+                  endedYesterday: 'Ended yesterday',
+                  endedDaysAgo: 'Ended {{ ago }} days ago',
+                },
+              },
             },
             projectState: { active: 'Active', archived: 'Archived' },
+            projectType: { marketing: 'Marketing' },
             issuePriority: {
               urgent: 'Urgent',
               high: 'High',

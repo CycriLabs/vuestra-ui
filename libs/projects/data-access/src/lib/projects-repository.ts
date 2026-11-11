@@ -78,6 +78,7 @@ export class ProjectsRepository {
     });
   }
 
+  /** The five most recently updated issues of the project. */
   issues(projectSlug: string) {
     return queryOptions({
       queryKey: PROJECT_ISSUES_KEYS.issues(projectSlug),
@@ -85,7 +86,7 @@ export class ProjectsRepository {
         lastValueFrom(
           this.projectIssuesApiService.read(projectSlug, {
             $top: 5,
-            $sort: ['created,desc'],
+            $sort: ['updated,desc'],
           })
         ),
     });

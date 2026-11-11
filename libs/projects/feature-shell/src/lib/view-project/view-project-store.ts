@@ -1,4 +1,4 @@
-import { inject, Injector } from '@angular/core';
+import { computed, inject, Injector } from '@angular/core';
 import { Router } from '@angular/router';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
@@ -8,10 +8,21 @@ import {
   MilestoneDto,
   ProjectDto,
 } from '@vuestra/projects/api';
-import { ProjectsRepository } from '@vuestra/projects/data-access';
+import { PersonsRepository } from '@vuestra/persons/data-access';
+import {
+  PROJECT_ISSUES_KEYS,
+  ProjectIssuesApiService,
+  ProjectsRepository,
+} from '@vuestra/projects/data-access';
+import { personName } from '@vuestra/projects/shared';
 import { injectParams } from '@vuestra/utilities/inject';
 import { truthy } from '@vuestra/utilities/rxjs';
+import { lastValueFrom } from 'rxjs';
 import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
+import {
+  EditProjectDialog,
+  EditProjectDialogData,
+} from '../dialogs/edit-project-dialog';
 import {
   MilestoneDialog,
   MilestoneDialogData,
@@ -24,6 +35,8 @@ export class ViewProjectStore {
   private readonly dialogService = inject(Dialog);
   private readonly confirmationService = inject(ConfirmationService);
   private readonly projectsRepository = inject(ProjectsRepository);
+  private readonly personsRepository = inject(PersonsRepository);
+  private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
 
   private readonly projectSlug = injectParams<string>(PATH_PARAM_PROJECT_SLUG, {
     required: true,
@@ -33,9 +46,62 @@ export class ViewProjectStore {
     this.projectsRepository.project(this.projectSlug())
   );
 
+  /** The most recently updated issues; its total counts all issues. */
   readonly issuesQuery = injectQuery(() =>
     this.projectsRepository.issues(this.projectSlug())
   );
+
+  /** Open issues (to do and in progress) for the counts of the overview. */
+  readonly openIssuesQuery = injectQuery(() => ({
+    queryKey: [...PROJECT_ISSUES_KEYS.issues(this.projectSlug()), 'open'],
+    queryFn: () =>
+      lastValueFrom(
+        this.projectIssuesApiService.read(this.projectSlug(), {
+          category: ['TODO', 'IN_PROGRESS'],
+          $top: 1000,
+        })
+      ),
+  }));
+
+  /** Done issues; only the total is used. */
+  readonly doneIssuesQuery = injectQuery(() => ({
+    queryKey: [...PROJECT_ISSUES_KEYS.issues(this.projectSlug()), 'done'],
+    queryFn: () =>
+      lastValueFrom(
+        this.projectIssuesApiService.read(this.projectSlug(), {
+          category: ['DONE'],
+          $top: 1,
+        })
+      ),
+  }));
+
+  /** Open issues in the backlog of a Scrum project; only the total is used. */
+  readonly backlogIssuesQuery = injectQuery(() => ({
+    queryKey: [
+      ...PROJECT_ISSUES_KEYS.issues(this.projectSlug()),
+      'backlog',
+      'count',
+    ],
+    queryFn: () =>
+      lastValueFrom(
+        this.projectIssuesApiService.read(this.projectSlug(), {
+          backlog: true,
+          category: ['TODO', 'IN_PROGRESS'],
+          $top: 1,
+        })
+      ),
+    enabled: !!this.projectQuery.data()?.scrumEnabled,
+  }));
+
+  private readonly creatorQuery = injectQuery(() => {
+    const creator = this.projectQuery.data()?.creator ?? '';
+    return { ...this.personsRepository.person(creator), enabled: !!creator };
+  });
+  /** Full name of the creator, or the ID while it's unknown. */
+  readonly creatorName = computed(() => {
+    const person = this.creatorQuery.data();
+    return person ? personName(person) : this.projectQuery.data()?.creator;
+  });
 
   readonly commentsQuery = injectQuery(() =>
     this.projectsRepository.comments(this.projectSlug())
@@ -92,6 +158,17 @@ export class ViewProjectStore {
           onSuccess: () => this.router.navigate(['/projects']),
         })
       );
+  }
+
+  openEditProjectDialog(project: ProjectDto) {
+    if (this.dialogService.openDialogs.length > 0) {
+      return;
+    }
+
+    this.dialogService.open<boolean, EditProjectDialogData>(EditProjectDialog, {
+      injector: this.injector,
+      data: { project },
+    });
   }
 
   openCreateIssueDialog(project: ProjectDto) {
