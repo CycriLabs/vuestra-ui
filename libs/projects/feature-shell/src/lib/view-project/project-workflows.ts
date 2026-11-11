@@ -1,5 +1,6 @@
 import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { Button } from '@vuestra/components/button';
+import { Card } from '@vuestra/components/card';
 import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
 import { Select } from '@vuestra/components/select';
@@ -18,6 +19,7 @@ import { ViewProjectStore } from './view-project-store';
 @Component({
   selector: 'project-workflows',
   imports: [
+    Card,
     TranslocoDirective,
     ApiErrorBox,
     NotificationBox,
@@ -62,9 +64,7 @@ import { ViewProjectStore } from './view-project-store';
               </vx-notification-box>
             }
 
-            <div
-              class="bg-card text-card-foreground flex min-h-0 flex-1 flex-col overflow-hidden rounded-(--card-radius) border shadow-(--card-shadow)"
-            >
+            <vx-card class="min-h-0 flex-1" flush>
               <div
                 class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b px-4 py-3"
               >
@@ -132,7 +132,7 @@ import { ViewProjectStore } from './view-project-store';
                   />
                 }
               }
-            </div>
+            </vx-card>
           }
         }
       </ng-container>

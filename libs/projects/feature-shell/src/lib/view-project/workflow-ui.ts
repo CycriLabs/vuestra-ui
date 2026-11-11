@@ -113,7 +113,7 @@ export class WorkflowStateNode implements NgDiagramNodeTemplate<WorkflowStateNod
   template: `
     <div
       *transloco="let t"
-      class="bg-card text-card-foreground flex w-62.5 flex-col gap-0.5 rounded-[10px] border px-3 py-2 text-sm shadow-(--card-shadow)"
+      class="bg-card text-card-foreground flex w-62.5 flex-col gap-0.5 rounded-lg border px-3 py-2 text-sm shadow-xs"
     >
       <workflow-state-label
         class="font-medium"

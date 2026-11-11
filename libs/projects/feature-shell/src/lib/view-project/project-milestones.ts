@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Button } from '@vuestra/components/button';
+import { Card } from '@vuestra/components/card';
 import { EmptyState } from '@vuestra/components/empty-state';
 import { isTypingInForm } from '@vuestra/components/hotkeys';
 import { Icon } from '@vuestra/components/icon';
@@ -51,6 +52,7 @@ export function countIssuesByMilestone(
 @Component({
   selector: 'project-milestones',
   imports: [
+    Card,
     TranslocoDirective,
     ApiErrorBox,
     Button,
@@ -91,9 +93,7 @@ export function countIssuesByMilestone(
           </button>
         </div>
 
-        <div
-          class="bg-card text-card-foreground overflow-hidden rounded-(--card-radius) border shadow-(--card-shadow)"
-        >
+        <vx-card flush>
           @if (milestonesQuery.isLoading()) {
             <div *vxSkeleton="true; height: '150px'"></div>
           } @else if (milestonesQuery.isError()) {
@@ -117,7 +117,7 @@ export function countIssuesByMilestone(
               (toggleFinished)="onToggleMilestoneFinished($event)"
             />
           }
-        </div>
+        </vx-card>
       }
     </ng-container>
   `,
