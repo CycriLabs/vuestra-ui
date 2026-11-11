@@ -253,6 +253,7 @@ export type {
   CreateWatchlistGroupDto,
   ReorderWatchlistGroupsDto,
   UpdateWatchlistEntryGroupsDto,
+  UpdateWatchlistEntryNotesDto,
   UpdateWatchlistGroupDto,
   WatchlistDto,
   WatchlistEntryDto,
@@ -261,4 +262,5 @@ export type {
   WatchlistPriceDto,
   WatchlistSecurityDto,
 } from './lib/watchlist';
+export { WATCHLIST_NOTES_MAX_LENGTH } from './lib/watchlist';
 export { WatchlistApi } from './lib/watchlist-api';

@@ -53,7 +53,14 @@ export interface WatchlistEntryDto {
   lastSyncError?: string | null;
   /** Ids of the groups of the entry in the order of the groups; empty if none. */
   groupIds: string[];
+  /** Free-text note, e.g. why the security is watched; `null` if none. */
+  notes?: string | null;
+  /** ISO date-time the note was last changed; `null` if there is no note. */
+  notesUpdatedAt?: string | null;
 }
+
+/** Maximum length of the note of a watchlist entry. */
+export const WATCHLIST_NOTES_MAX_LENGTH = 2000;
 
 /** A named group that organizes the watchlist, e.g. "Dividend stocks". */
 export interface WatchlistGroupDto {
@@ -76,6 +83,13 @@ export interface AddWatchlistEntryDto {
   securityId: string;
   /** Groups of a newly watched security; ignored if it is already watched. */
   groupIds?: string[];
+  /** Note of a newly watched security; ignored if it is already watched. */
+  notes?: string | null;
+}
+
+export interface UpdateWatchlistEntryNotesDto {
+  /** The new note; it is trimmed, and `null` or a blank note clears it. */
+  notes: string | null;
 }
 
 export interface CreateWatchlistGroupDto {
