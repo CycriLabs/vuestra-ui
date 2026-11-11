@@ -42,7 +42,7 @@ let nextId = 0;
  *
  * Each item is placed into the column returned by `columnOf` and, with
  * `swimlanes`, into the lane returned by `swimlaneOf`; items matching no column
- * or lane aren't shown. A drop moves the card right away and emits `moved`;
+ * or lane aren't shown. The column color is shown as a dot in its header. A drop moves the card right away and emits `moved`;
  * set `items` to a new array to persist the move, or call its `revert` to undo
  * it, e.g. when saving it fails.
  *
@@ -69,14 +69,20 @@ let nextId = 0;
           [class.opacity-40]="blockedColumns().has(column.id)"
         >
           <div
-            class="vp-board-header flex items-center gap-2 rounded-lg border-t-4 px-3 py-2 text-sm font-medium"
+            class="vp-board-header flex h-9 items-center gap-2 rounded-[12px] px-[10px] text-sm font-medium"
             [class.bg-muted]="!isOverLimit(column)"
             [class.vp-board-over-limit]="isOverLimit(column)"
-            [style.border-top-color]="column.color ?? 'transparent'"
           >
+            @if (column.color) {
+              <span
+                aria-hidden="true"
+                class="vp-board-dot size-2 shrink-0 rounded-full"
+                [style.background-color]="column.color"
+              ></span>
+            }
             <span class="truncate">{{ column.title }}</span>
             <span
-              class="ml-auto shrink-0 text-xs tabular-nums"
+              class="shrink-0 text-xs tabular-nums"
               [class.font-semibold]="isOverLimit(column)"
               [class.text-muted-foreground]="!isOverLimit(column)"
             >
@@ -85,6 +91,17 @@ let nextId = 0;
                 / {{ column.wipLimit }}
               }
             </span>
+            @if (addLabel() && canAdd()(column)) {
+              <button
+                class="text-muted-foreground hover:bg-background hover:text-foreground ms-auto flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md"
+                type="button"
+                [attr.aria-label]="addLabel() + ', ' + column.title"
+                [title]="addLabel()"
+                (click)="add.emit(column)"
+              >
+                <vx-icon size="s">add</vx-icon>
+              </button>
+            }
           </div>
         </div>
       }
@@ -111,7 +128,7 @@ let nextId = 0;
           @for (view of lane.cells; track view.id) {
             <div
               cdkDropList
-              class="vp-board-cell mb-2 flex min-h-20 flex-col gap-2 rounded-lg p-2 transition-opacity"
+              class="vp-board-cell mb-2 flex min-h-20 flex-col gap-2 rounded-[12px] p-[10px] transition-opacity"
               role="list"
               [attr.aria-label]="view.label"
               [cdkDropListConnectedTo]="lane.connectedTo"
@@ -124,6 +141,13 @@ let nextId = 0;
               [id]="view.id"
               (cdkDropListDropped)="onDrop($event)"
             >
+              @if (emptyLabel() && !cells().get(view.id)?.length) {
+                <div
+                  class="vp-board-empty text-muted-foreground flex min-h-14 items-center justify-center rounded-[10px] border border-dashed text-xs"
+                >
+                  {{ emptyLabel() }}
+                </div>
+              }
               @for (item of cells().get(view.id); track trackItem(item)) {
                 <div
                   cdkDrag
@@ -181,6 +205,12 @@ let nextId = 0;
       );
     }
 
+    /* the placeholder of the dragged card takes its place */
+    .vp-board-cell.cdk-drop-list-dragging .vp-board-empty,
+    .vp-board-cell.cdk-drop-list-receiving .vp-board-empty {
+      display: none;
+    }
+
     .cdk-drag-placeholder {
       opacity: 0.4;
     }
@@ -219,10 +249,21 @@ export class VpBoard<T> {
   readonly swimlaneChange = input(false, { transform: booleanAttribute });
   /** Disables drag & drop, e.g. for a read-only board. */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Shown in a cell without cards, e.g. "No issues". */
+  readonly emptyLabel = input<string>();
+  /**
+   * Accessible name of a button in the column header emitting `add`, e.g. to
+   * create a card in the column. Without it, no button is shown.
+   */
+  readonly addLabel = input<string>();
+  /** Columns that get the button of `addLabel`; all by default. */
+  readonly canAdd = input<(column: BoardColumn) => boolean>(() => true);
   /** Ids of the collapsed swimlanes. */
   readonly collapsedSwimlanes = model<readonly string[]>([]);
 
   readonly moved = output<BoardMove<T>>();
+  /** The column whose button of `addLabel` was clicked. */
+  readonly add = output<BoardColumn>();
 
   protected readonly card = contentChild(VpBoardCardDef);
 

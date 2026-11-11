@@ -130,8 +130,8 @@ describe('Scrum views', () => {
   const sectionCards = () =>
     Array.from(element.querySelectorAll('backlog-sections section')).map(
       section =>
-        Array.from(section.querySelectorAll('issue-card a')).map(link =>
-          link.getAttribute('href')?.split('/').pop()
+        Array.from(section.querySelectorAll('backlog-issue-row > a')).map(
+          link => link.getAttribute('href')?.split('/').pop()
         )
     );
   const button = (label: string) =>
@@ -140,6 +140,14 @@ describe('Scrum views', () => {
         b.textContent?.trim().endsWith(label) ||
         b.getAttribute('aria-label') === label
     ) as HTMLButtonElement;
+  /** Opens the menu of the trigger and returns its item with the label. */
+  async function menuItem(trigger: string, label: string) {
+    button(trigger).click();
+    await fixture.whenStable();
+    return Array.from(
+      document.querySelectorAll<HTMLElement>('[vxmenuitem]')
+    ).find(item => item.textContent?.trim().endsWith(label)) as HTMLElement;
+  }
   const dialogData = <T>() => openDialog.mock.calls.at(-1)?.[1].data as T;
 
   async function flush(
@@ -259,9 +267,11 @@ describe('Scrum views', () => {
 
       it('shows the active and planned sprints above the open backlog issues', () => {
         expect(
-          Array.from(element.querySelectorAll('section header button')).map(
-            header => header.textContent?.replace(/\s+/g, ' ').trim()
-          )
+          Array.from(
+            element.querySelectorAll(
+              'backlog-section-header button[aria-expanded]'
+            )
+          ).map(header => header.textContent?.replace(/\s+/g, ' ').trim())
         ).toContain('expand_more Sprint 1');
         expect(sectionCards()).toEqual([
           ['EAM-1', 'EAM-2'],
@@ -363,7 +373,7 @@ describe('Scrum views', () => {
       });
 
       it('edits a sprint with the sprint dialog', async () => {
-        button('Edit Sprint 2').click();
+        (await menuItem('Actions of Sprint 2', 'Edit')).click();
         expect(dialogData<SprintDialogData>().sprint).toEqual(PLANNED);
         const saved = dialogData<SprintDialogData>().save({
           name: 'Sprint 2b',
@@ -394,7 +404,7 @@ describe('Scrum views', () => {
       });
 
       it('completes the active sprint with its done and unfinished issues', async () => {
-        button('Complete').click();
+        button('Complete sprint').click();
         const data = dialogData<CompleteSprintDialogData>();
 
         expect(data.done).toEqual({ issues: 1, estimation: 60 });
@@ -415,7 +425,7 @@ describe('Scrum views', () => {
       });
 
       it('deletes a planned sprint after confirmation', async () => {
-        button('Delete Sprint 2').click();
+        (await menuItem('Actions of Sprint 2', 'Delete')).click();
 
         await flush('DELETE', `${SPRINTS_COMMAND_URL}/s-planned`, null);
         expect(confirm).toHaveBeenCalled();

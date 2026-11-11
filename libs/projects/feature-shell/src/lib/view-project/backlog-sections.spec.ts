@@ -57,11 +57,11 @@ describe('BacklogSections', () => {
       ) => void;
     };
   const headers = () =>
-    Array.from(element.querySelectorAll('section header')).map(header =>
+    Array.from(element.querySelectorAll('backlog-section-header')).map(header =>
       header.textContent?.replace(/\s+/g, ' ').trim()
     );
-  const cards = (section: Element) =>
-    Array.from(section.querySelectorAll('issue-card a')).map(link =>
+  const rows = (section: Element) =>
+    Array.from(section.querySelectorAll('backlog-issue-row a')).map(link =>
       link.getAttribute('href')
     );
   const drop = (
@@ -89,7 +89,15 @@ describe('BacklogSections', () => {
           langs: {
             en: {
               projects: {
-                secViewBacklog: { backlog: 'Backlog', active: 'Active' },
+                secViewBacklog: {
+                  backlog: 'Backlog',
+                  active: 'Active',
+                  issueCount: '{{ count }} issues',
+                  openIssues: '{{ count }} open issues · {{ estimation }}',
+                  done: '{{ done }} / {{ committed }} done',
+                  addIssue: 'Add issue to backlog',
+                  noIssues: 'No issues',
+                },
               },
             },
           },
@@ -116,46 +124,70 @@ describe('BacklogSections', () => {
     await fixture.whenStable();
   });
 
-  it('shows each sprint and the backlog with issue count and estimation', () => {
+  it('shows each sprint and the backlog with dates, issue count and progress', () => {
     const [sprint, backlog] = headers();
 
     expect(sprint).toContain('Sprint 1');
     expect(sprint).toContain('Active');
     expect(sprint).toContain('Oct 26, 2026 – Nov 6, 2026');
-    expect(sprint).toContain('Plan work in sprints');
-    expect(sprint).toContain('2 schedule 1h 30m');
+    expect(sprint).toContain('2 issues');
+    expect(sprint).toContain('0m / 1h 30m done');
     expect(backlog).toContain('Backlog');
-    expect(backlog).toContain('1 schedule 15m');
+    expect(backlog).toContain('1 open issues · 15m');
   });
 
-  it('shows the issues of each section as cards', () => {
+  it('shows the issues of each section as rows', () => {
     const [sprint, backlog] = Array.from(element.querySelectorAll('section'));
 
-    expect(cards(sprint)).toEqual([
+    // the key and the title both link to the issue
+    expect(rows(sprint)).toEqual([
+      '/projects/eam/issues/EAM-1',
       '/projects/eam/issues/EAM-1',
       '/projects/eam/issues/EAM-2',
+      '/projects/eam/issues/EAM-2',
     ]);
-    expect(cards(backlog)).toEqual(['/projects/eam/issues/EAM-3']);
-    expect(sprint.querySelector('vx-avatar')?.getAttribute('title')).toBe(
-      'Alice Wagner'
+    expect(rows(backlog)).toEqual([
+      '/projects/eam/issues/EAM-3',
+      '/projects/eam/issues/EAM-3',
+    ]);
+    expect(
+      sprint.querySelector('vx-avatar[role=img]')?.getAttribute('aria-label')
+    ).toBe('Alice Wagner');
+    // unassigned issues get the dashed avatar
+    expect(backlog.querySelector('unassigned-avatar')).not.toBeNull();
+  });
+
+  it('offers adding an issue to the backlog with actions', async () => {
+    const added: unknown[] = [];
+    fixture.componentInstance.addIssue.subscribe(() => added.push(true));
+    fixture.componentRef.setInput('actions', true);
+    await fixture.whenStable();
+
+    const button = Array.from(
+      element.querySelectorAll<HTMLButtonElement>('button')
+    ).find(candidate =>
+      candidate.textContent?.includes('Add issue to backlog')
     );
+    button?.click();
+
+    expect(added).toHaveLength(1);
   });
 
   it('collapses and expands a section', async () => {
     const toggle = element.querySelector<HTMLButtonElement>(
-      'section header button'
+      'backlog-section-header button'
     ) as HTMLButtonElement;
 
     toggle.click();
     await fixture.whenStable();
 
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
-    expect(element.querySelectorAll('issue-card')).toHaveLength(1);
+    expect(element.querySelectorAll('backlog-issue-row')).toHaveLength(1);
 
     toggle.click();
     await fixture.whenStable();
 
-    expect(element.querySelectorAll('issue-card')).toHaveLength(3);
+    expect(element.querySelectorAll('backlog-issue-row')).toHaveLength(3);
   });
 
   it('emits a reorder within a section relative to the new neighbor', () => {

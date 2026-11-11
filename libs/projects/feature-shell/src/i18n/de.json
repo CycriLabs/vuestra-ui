@@ -307,42 +307,43 @@
     "noMilestones": "Noch keine Meilensteine."
   },
   "secViewBoards": {
-    "board": "Board",
     "selectBoard": "Board auswählen",
     "defaultSwimlane": "Weitere Aufgaben",
-    "createBoard": "Board erstellen",
+    "createBoard": "Neues Board",
     "editBoard": "Board bearbeiten",
     "noBoards": "Das Projekt hat noch keine Boards.",
-    "noWorkflow": "Weise dem Projekt einen Workflow zu, um Boards zu verwenden."
+    "noWorkflow": "Weise dem Projekt einen Workflow zu, um Boards zu verwenden.",
+    "swimlanes": "Swimlanes: {{ names }}",
+    "noSwimlanes": "Keine"
   },
   "secViewBacklog": {
     "backlog": "Backlog",
     "active": "Aktiv",
-    "issueCount": "Aufgaben",
-    "estimation": "Schätzung",
+    "issueCount": "{{ count }} Aufgaben",
+    "openIssues": "{{ count }} offene Aufgaben · {{ estimation }}",
+    "progress": "Sprint-Fortschritt",
+    "done": "{{ done }} / {{ committed }} erledigt",
     "noIssues": "Keine Aufgaben, ziehen Sie Aufgaben hierher, um sie einzuplanen.",
+    "addIssue": "Aufgabe zum Backlog hinzufügen",
     "scrumDisabled": "Scrum ist für das Projekt nicht aktiviert. Aktivieren Sie es in den Projektdetails, um Arbeit in Sprints zu planen.",
     "createSprint": "Sprint erstellen",
     "start": "Starten",
-    "complete": "Abschließen",
+    "completeSprint": "Sprint abschließen",
     "otherSprintActive": "Schließen Sie zuerst den aktiven Sprint ab.",
-    "editSprint": "{{ sprint }} bearbeiten",
-    "deleteSprint": "{{ sprint }} löschen"
+    "sprintActions": "Aktionen für {{ sprint }}",
+    "edit": "Bearbeiten",
+    "delete": "Löschen"
   },
   "secViewSprint": {
+    "active": "Aktiv",
+    "noGoal": "Kein Ziel festgelegt",
     "done": "Erledigt",
-    "daysLeft": "Noch {{ days }} Tage",
-    "lastDay": "Letzter Tag",
-    "ended": "Beendet",
-    "noEndDate": "Kein Enddatum",
-    "assignees": "Bearbeiter",
-    "allAssignees": "Alle Bearbeiter",
-    "types": "Typen",
-    "allTypes": "Alle Typen",
+    "issuesDone": "{{ done }} von {{ total }} Aufgaben erledigt",
+    "planInBacklog": "Im Backlog planen",
+    "complete": "Sprint abschließen",
     "noActiveSprint": "Es gibt keinen aktiven Sprint. Starten Sie einen Sprint im Backlog.",
     "scrumDisabled": "Scrum ist für das Projekt nicht aktiviert. Aktivieren Sie es in den Projektdetails, um Arbeit in Sprints zu planen.",
-    "noWorkflow": "Weisen Sie dem Projekt einen Workflow zu, um das Sprint-Board zu nutzen.",
-    "complete": "Sprint abschließen"
+    "noWorkflow": "Weisen Sie dem Projekt einen Workflow zu, um das Sprint-Board zu nutzen."
   },
   "secViewMilestones": {
     "addMilestone": "Meilenstein hinzufügen",
@@ -446,5 +447,13 @@
     "remaining": "Verbleibend",
     "removeRelationship": "Verknüpfung entfernen",
     "addTimeLog": "Zeit erfassen"
+  },
+  "board": {
+    "filterCards": "Karten filtern",
+    "assignee": "Bearbeiter",
+    "type": "Typ",
+    "noIssues": "Keine Aufgaben",
+    "otherStates": "Nicht in diesem Ablauf",
+    "newIssue": "Neue Aufgabe"
   }
 }

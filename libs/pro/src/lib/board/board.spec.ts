@@ -35,15 +35,19 @@ const TASKS: Task[] = [
   imports: [VpBoard, VpBoardCardDef],
   template: `
     <vp-board
+      [addLabel]="addLabel()"
+      [canAdd]="canAdd"
       [canDrop]="canDrop()"
       [columnOf]="stateOf"
       [columns]="columns()"
+      [emptyLabel]="emptyLabel()"
       [items]="items()"
       [swimlaneChange]="swimlaneChange()"
       [swimlaneOf]="laneOf"
       [swimlanes]="swimlanes()"
       [trackBy]="idOf"
       [(collapsedSwimlanes)]="collapsed"
+      (add)="added.push($event.id)"
       (moved)="moves.push($event)"
     >
       <ng-template let-task vpBoardCard>
@@ -58,8 +62,13 @@ class Host {
   readonly swimlanes = signal<BoardSwimlane[]>([]);
   readonly swimlaneChange = signal(false);
   readonly canDrop = signal<BoardDropPredicate<Task>>(() => true);
+  readonly emptyLabel = signal<string | undefined>(undefined);
+  readonly addLabel = signal<string | undefined>(undefined);
   collapsed: readonly string[] = [];
   readonly moves: BoardMove<Task>[] = [];
+  readonly added: string[] = [];
+
+  readonly canAdd = (column: BoardColumn) => column.id !== 'done';
 
   readonly stateOf = (task: Task) => task.state;
   readonly laneOf = (task: Task) => task.lane;
@@ -117,10 +126,35 @@ describe('VpBoard', () => {
     expect(cellElements().map(cards)).toEqual([['t1', 't2'], ['t3'], []]);
   });
 
-  it('should show the column color', () => {
-    const bar = headers()[0].firstElementChild as HTMLElement;
+  it('should show the column color as a dot', () => {
+    const dot = headers()[0].querySelector<HTMLElement>('.vp-board-dot');
 
-    expect(bar.style.borderTopColor).toBe('rgb(255, 0, 0)');
+    expect(dot?.style.backgroundColor).toBe('rgb(255, 0, 0)');
+  });
+
+  it('should show the empty label in cells without cards', async () => {
+    host.emptyLabel.set('No issues');
+    await fixture.whenStable();
+
+    const empty = Array.from(el().querySelectorAll('.vp-board-empty'));
+    expect(empty.map(element => text(element))).toEqual(['No issues']);
+  });
+
+  it('should emit add for the columns allowing it', async () => {
+    expect(el().querySelector('[role="columnheader"] button')).toBeNull();
+
+    host.addLabel.set('Add issue');
+    await fixture.whenStable();
+    const buttons = Array.from(
+      el().querySelectorAll<HTMLButtonElement>('[role="columnheader"] button')
+    );
+    buttons[1].click();
+
+    expect(buttons.map(button => button.getAttribute('aria-label'))).toEqual([
+      'Add issue, To do',
+      'Add issue, Doing',
+    ]);
+    expect(host.added).toEqual(['doing']);
   });
 
   it('should mark a column exceeding its WIP limit', async () => {

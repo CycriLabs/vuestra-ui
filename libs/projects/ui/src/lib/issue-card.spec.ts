@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { formatEstimation, IssueCard, IssueCardModel } from './issue-card';
+import { provideUiTesting } from './testing';
 
 const ISSUE: IssueCardModel = {
   businessId: 'EAM-42',
@@ -40,9 +40,10 @@ describe('IssueCard', () => {
   let element: HTMLElement;
 
   beforeEach(async () => {
+    const testing = provideUiTesting();
     await TestBed.configureTestingModule({
-      imports: [TestHost, TranslocoTestingModule.forRoot({})],
-      providers: [provideRouter([])],
+      imports: [TestHost, ...testing.imports],
+      providers: [provideRouter([]), ...testing.providers],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestHost);
@@ -59,27 +60,21 @@ describe('IssueCard', () => {
     expect(element.querySelector('issue-type-icon')?.textContent).toContain(
       'bug_report'
     );
-    expect(element.querySelector('issue-priority-tag vx-tag')).not.toBeNull();
+    expect(element.querySelector('issue-priority-label')).not.toBeNull();
+  });
+
+  it('hides the priority when it is Normal', async () => {
+    fixture.componentInstance.issue.set({ ...ISSUE, priority: 'NORMAL' });
+    await fixture.whenStable();
+
+    expect(element.querySelector('issue-priority-label')).toBeNull();
   });
 
   it('shows the assignee initial as avatar', () => {
-    const avatar = element.querySelector('vx-avatar');
+    const avatar = element.querySelector('vx-avatar[role=img]');
 
-    expect(avatar?.getAttribute('title')).toBe('Marc Scheib');
+    expect(avatar?.getAttribute('aria-label')).toBe('Marc Scheib');
     expect(avatar?.textContent?.trim()).toBe('M');
-  });
-
-  it('shows the assignee image as avatar', async () => {
-    fixture.componentInstance.issue.set({
-      ...ISSUE,
-      assignee: { name: 'Marc Scheib', image: 'https://example.com/ms.png' },
-    });
-    await fixture.whenStable();
-
-    const image = element.querySelector('vx-avatar img');
-
-    expect(image?.getAttribute('src')).toBe('https://example.com/ms.png');
-    expect(image?.getAttribute('alt')).toBe('Marc Scheib');
   });
 
   it('hides the avatar when the issue is not assigned', async () => {
@@ -97,9 +92,10 @@ describe('IssueCard', () => {
   });
 
   it('links to the issue', () => {
-    const link = element.querySelector('a');
+    const links = element.querySelectorAll('a');
 
-    expect(link?.getAttribute('href')).toBe('/projects/eam/issues/EAM-42');
+    expect(links).toHaveLength(1);
+    expect(links[0].getAttribute('href')).toBe('/projects/eam/issues/EAM-42');
   });
 
   it('opens the issue on click', async () => {

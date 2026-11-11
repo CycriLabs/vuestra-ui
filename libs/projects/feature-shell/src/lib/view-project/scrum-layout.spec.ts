@@ -221,4 +221,17 @@ describe('filterIssues', () => {
       ids(filterIssues(issues, { assignees: ['bob'], types: ['BUG'] }))
     ).toEqual([]);
   });
+
+  it('filters by text in the title or the business ID', () => {
+    const titled = [
+      issue('EAM-1', 'a0', { title: 'Fix the login' }),
+      issue('EAM-12', 'a1', { title: 'Add a report' }),
+    ];
+    const filter = (query: string) =>
+      ids(filterIssues(titled, { assignees: [], types: [], query }));
+
+    expect(filter('LOGIN')).toEqual(['EAM-1']);
+    expect(filter('eam-12')).toEqual(['EAM-12']);
+    expect(filter('  ')).toEqual(['EAM-1', 'EAM-12']);
+  });
 });

@@ -1,9 +1,10 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Avatar } from '@vuestra/components/avatar';
+import { Icon } from '@vuestra/components/icon';
 import { IssueDto, ProjectDto } from '@vuestra/projects/api';
-import { IssuePriorityTag } from './issue-priority-tag';
-import { IssueTypeIcon } from './issue-type-icon';
+import { IssueKey } from './issue-key';
+import { IssuePriorityLabel } from './issue-priority-label';
 
 export type IssueCardModel = Pick<
   IssueDto,
@@ -18,7 +19,6 @@ export type IssueCardModel = Pick<
  */
 export interface IssueCardAssignee {
   name: string;
-  image?: string;
 }
 
 /**
@@ -35,42 +35,49 @@ export function formatEstimation(minutes: number): string {
 }
 
 /**
- * Compact issue card for boards and the backlog. Clicking the card opens the
- * issue. The assignee has to be resolved by the consumer.
+ * Compact issue card for boards: the title first, then the type, key,
+ * estimate, the priority unless it's Normal and the assignee if there is one.
+ * Clicking the card opens the issue. The assignee has to be resolved by the
+ * consumer.
  */
 @Component({
   selector: 'issue-card',
-  imports: [RouterLink, Avatar, IssuePriorityTag, IssueTypeIcon],
+  imports: [RouterLink, Avatar, Icon, IssueKey, IssuePriorityLabel],
   template: `
     <a
-      class="bg-card text-card-foreground hover:bg-muted flex flex-col gap-2 rounded-lg border p-3 shadow-sm"
+      class="bg-card text-card-foreground hover:border-ring/50 flex flex-col gap-2 rounded-lg border px-3 py-2.5 shadow-xs"
       [routerLink]="link()"
     >
-      <span class="line-clamp-2 text-sm font-bold break-words">
+      <span class="line-clamp-2 text-sm font-medium break-words">
         {{ issue().title }}
       </span>
 
-      <div class="flex items-center gap-2">
-        <issue-type-icon [type]="issue().type" />
-        <span class="text-muted-foreground text-xs">{{
-          issue().businessId
-        }}</span>
+      <div class="flex min-w-0 items-center gap-2">
+        <issue-key plain [issue]="issue()" />
 
         <div class="grow"></div>
 
         @if (estimation(); as estimation) {
-          <span class="text-muted-foreground text-xs">{{ estimation }}</span>
+          <span
+            class="text-muted-foreground flex items-center gap-0.5 text-xs tabular-nums"
+          >
+            <vx-icon aria-hidden="true" size="xs"> schedule </vx-icon>
+            {{ estimation }}
+          </span>
         }
-        <issue-priority-tag [priority]="issue().priority" />
+        @if (issue().priority !== 'NORMAL') {
+          <issue-priority-label class="text-xs" [priority]="issue().priority" />
+        }
         @if (issue().assignee; as assignee) {
           <vx-avatar
+            class="text-primary"
+            role="img"
             shape="circle"
             shortLabel
             size="s"
-            [ariaLabel]="assignee.name"
+            [attr.aria-label]="assignee.name"
             [attr.title]="assignee.name"
-            [image]="assignee.image"
-            [label]="assignee.image ? undefined : assignee.name"
+            [label]="assignee.name"
           />
         }
       </div>
