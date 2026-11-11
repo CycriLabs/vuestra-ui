@@ -717,7 +717,33 @@
       "empty-group": "Keine Wertpapiere in dieser Gruppe",
       "empty-ungrouped": "Keine Wertpapiere ohne Gruppe",
       "empty-description": "Wählen Sie eine andere Gruppe oder zeigen Sie alle Wertpapiere an.",
-      "show-all": "Alle Wertpapiere anzeigen"
+      "show-all": "Alle Wertpapiere anzeigen",
+      "manage": "Gruppen verwalten",
+      "manage-title": "Gruppen der Watchlist",
+      "new-name": "Neue Gruppe, z. B. Dividendenaktien",
+      "create": "Gruppe hinzufügen",
+      "list": "Gruppen",
+      "name": "Name der Gruppe",
+      "duplicate": "Eine Gruppe mit diesem Namen gibt es bereits.",
+      "move": "{{name}} verschieben; mit den Pfeiltasten nach oben oder unten",
+      "rename": "{{name}} umbenennen",
+      "save-name": "Namen speichern",
+      "cancel-rename": "Umbenennen abbrechen",
+      "delete": "{{name}} löschen",
+      "delete-title": "Gruppe löschen",
+      "delete-message": "Möchten Sie die Gruppe {{name}} wirklich löschen? Ihre Wertpapiere bleiben auf der Watchlist.",
+      "entry-count": "Wertpapiere: {{count}}",
+      "none": "Es gibt noch keine Gruppen. Gruppen ordnen die Watchlist, z. B. nach Anlageidee.",
+      "close": "Schließen",
+      "created": "Die Gruppe wurde angelegt.",
+      "renamed": "Die Gruppe wurde umbenannt.",
+      "deleted": "Die Gruppe wurde gelöscht.",
+      "errors": {
+        "create": "Die Gruppe konnte nicht angelegt werden",
+        "rename": "Die Gruppe konnte nicht umbenannt werden",
+        "delete": "Die Gruppe konnte nicht gelöscht werden",
+        "reorder": "Die Reihenfolge der Gruppen konnte nicht gespeichert werden"
+      }
     }
   },
   "dialog": {

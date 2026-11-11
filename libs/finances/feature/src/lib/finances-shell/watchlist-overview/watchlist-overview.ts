@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, Injector } from '@angular/core';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
@@ -28,6 +28,7 @@ import {
   AddToWatchlistDialogData,
 } from '../../add-to-watchlist-dialog';
 import { parseRateDate } from '../../exchange-rate-dialog';
+import { WatchlistGroupsDialog } from './watchlist-groups-dialog';
 import { priceState } from './watchlist-model';
 import { WatchlistGroupFilter } from './watchlist-group-filter';
 import { UNGROUPED, WatchlistStore } from './watchlist.store';
@@ -82,6 +83,14 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
           (click)="onSynchronize()"
         >
           <vx-icon>sync</vx-icon> {{ t('sync-action') }}
+        </button>
+        <button
+          variant="outline"
+          vx-button
+          [disabled]="!store.watchlist.isSuccess()"
+          (click)="onManageGroups()"
+        >
+          <vx-icon>folder</vx-icon> {{ t('groups.manage') }}
         </button>
       </ng-container>
 
@@ -308,6 +317,7 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
   providers: [WatchlistStore],
 })
 export class WatchlistOverview {
+  private readonly injector = inject(Injector);
   private readonly dialogService = inject(Dialog);
   private readonly confirmationService = inject(ConfirmationService);
   protected readonly store = inject(WatchlistStore);
@@ -406,6 +416,13 @@ export class WatchlistOverview {
       })
       .closed.pipe(truthy())
       .subscribe(securityId => this.store.addMutation.mutate(securityId));
+  }
+
+  onManageGroups() {
+    this.dialogService.open<void>(WatchlistGroupsDialog, {
+      injector: this.injector,
+      width: '560px',
+    });
   }
 
   onSynchronize() {
