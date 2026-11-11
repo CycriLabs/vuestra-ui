@@ -33,6 +33,8 @@ describe('WatchlistApiService', () => {
           keyFigures: { marketCap: 2.81e11, currency: 'EUR' },
           lastSyncError: null,
           groupIds: ['group-1'],
+          notes: 'Buy below 200 €.\nWait for the Q3 earnings.',
+          notesUpdatedAt: '2026-11-10T18:30:00',
         },
       ],
       meta: { count: 1, filterCount: 1, totalCount: 1 },
@@ -83,6 +85,37 @@ describe('WatchlistApiService', () => {
       .flush(null);
 
     expect(await result).toBeNull();
+  });
+
+  it('should replace the note of an entry', async () => {
+    const payload = { metadata: {}, data: { notes: 'Buy below 200 €' } };
+    const entry = { id: '1', securityId: '123', notes: 'Buy below 200 €' };
+
+    const result = firstValueFrom(service.updateNotes('123', payload));
+
+    const request = httpController.expectOne({
+      method: 'PUT',
+      url: 'https://api.cycrilabs.com/api/business/command/accounting/watchlist/123/notes',
+    });
+    expect(request.request.body).toEqual(payload);
+    request.flush({ metadata: {}, data: entry });
+
+    expect(await result).toEqual(entry);
+  });
+
+  it('should clear the note of an entry', async () => {
+    const payload = { metadata: {}, data: { notes: null } };
+
+    const result = firstValueFrom(service.updateNotes('123', payload));
+
+    const request = httpController.expectOne({
+      method: 'PUT',
+      url: 'https://api.cycrilabs.com/api/business/command/accounting/watchlist/123/notes',
+    });
+    expect(request.request.body).toEqual(payload);
+    request.flush({ metadata: {}, data: { id: '1', securityId: '123' } });
+
+    expect(await result).toEqual({ id: '1', securityId: '123' });
   });
 
   describe('groups', () => {

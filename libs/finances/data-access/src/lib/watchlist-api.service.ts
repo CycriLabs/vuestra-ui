@@ -6,6 +6,7 @@ import {
   CreateWatchlistGroupDto,
   ReorderWatchlistGroupsDto,
   UpdateWatchlistEntryGroupsDto,
+  UpdateWatchlistEntryNotesDto,
   UpdateWatchlistGroupDto,
   WatchlistApi,
   WatchlistDto,
@@ -49,6 +50,19 @@ export class WatchlistApiService {
         ProcessResponseDto<WatchlistEntryDto>,
         ProcessRequestDto<UpdateWatchlistEntryGroupsDto>
       >(WatchlistApi.COMMAND_WATCHLIST_ENTRY_GROUPS, { value: payload }, { path: { securityId } })
+      .pipe(map(response => response.data));
+  }
+
+  /** Replaces the note of the watched security; `null` or blank clears it. */
+  updateNotes(
+    securityId: string,
+    payload: ProcessRequestDto<UpdateWatchlistEntryNotesDto>
+  ): Observable<WatchlistEntryDto> {
+    return this.rb
+      .put<
+        ProcessResponseDto<WatchlistEntryDto>,
+        ProcessRequestDto<UpdateWatchlistEntryNotesDto>
+      >(WatchlistApi.COMMAND_WATCHLIST_ENTRY_NOTES, { value: payload }, { path: { securityId } })
       .pipe(map(response => response.data));
   }
 
