@@ -262,6 +262,9 @@ export class ViewIssue {
 
   constructor() {
     injectBreadcrumbLabel(() => this.issueQuery.data()?.businessId);
+    injectBreadcrumbLabel(() => this.issueQuery.data()?.project.title, {
+      parent: true,
+    });
   }
 
   protected readonly attachmentsAdapter = computed(() => {

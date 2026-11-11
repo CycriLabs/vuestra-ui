@@ -57,9 +57,11 @@ export class ViewIssueStore {
   private readonly sprintsApiService = inject(ProjectSprintsApiService);
   private readonly personsRepository = inject(PersonsRepository);
 
-  private readonly projectSlug = injectParams<string>(PATH_PARAM_PROJECT_SLUG, {
-    required: true,
-  });
+  // the slug is a param of the parent route, which groups the project views
+  private readonly projectSlug = injectParams.global<string>(
+    PATH_PARAM_PROJECT_SLUG,
+    { required: true }
+  );
   private readonly businessId = injectParams<string>(PATH_PARAM_BUSINESS_ID, {
     required: true,
   });

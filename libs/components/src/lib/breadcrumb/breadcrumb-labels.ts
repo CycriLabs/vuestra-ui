@@ -44,11 +44,21 @@ export class BreadcrumbLabels {
  * breadcrumb while the calling component lives; the title is shown while the
  * label is empty, e.g. during loading.
  *
+ * With `parent`, the label replaces the title of the parent route, e.g. of a
+ * route that only groups the views of a record.
+ *
  * @example
  * injectBreadcrumbLabel(() => this.projectQuery.data()?.title);
+ * injectBreadcrumbLabel(() => this.issue()?.project.title, { parent: true });
  */
-export function injectBreadcrumbLabel(label: () => string | null | undefined) {
-  const route = inject(ActivatedRoute).routeConfig;
+export function injectBreadcrumbLabel(
+  label: () => string | null | undefined,
+  options: { parent?: boolean } = {}
+) {
+  const activatedRoute = inject(ActivatedRoute);
+  const route = options.parent
+    ? activatedRoute.parent?.routeConfig
+    : activatedRoute.routeConfig;
   const labels = inject(BreadcrumbLabels);
   if (!route) {
     return;

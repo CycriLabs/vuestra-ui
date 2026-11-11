@@ -10,7 +10,16 @@ const name = signal<string | undefined>('Mobile App');
 @Component({ template: '' })
 class ProjectPage {
   constructor() {
-    injectBreadcrumbLabel(() => name());
+    injectBreadcrumbLabel(() => name(), { parent: true });
+  }
+}
+
+/** An issue of a project, which also names the project route above it. */
+@Component({ template: '' })
+class IssuePage {
+  constructor() {
+    injectBreadcrumbLabel(() => 'MOB-1');
+    injectBreadcrumbLabel(() => name(), { parent: true });
   }
 }
 
@@ -38,7 +47,14 @@ describe('BreadcrumbComponent', () => {
             path: 'projects',
             title: 'projects',
             children: [
-              { path: ':slug', title: 'view', component: ProjectPage },
+              {
+                path: ':slug',
+                title: 'view',
+                children: [
+                  { path: 'issues/:key', title: 'view', component: IssuePage },
+                  { path: '', component: ProjectPage },
+                ],
+              },
             ],
           },
         ]),
@@ -46,9 +62,9 @@ describe('BreadcrumbComponent', () => {
     });
   });
 
-  async function labels() {
+  async function labels(url = '/projects/mobile-app') {
     const fixture = TestBed.createComponent(TestHost);
-    await TestBed.inject(Router).navigateByUrl('/projects/mobile-app');
+    await TestBed.inject(Router).navigateByUrl(url);
     await fixture.whenStable();
     return () =>
       Array.from(
@@ -67,5 +83,11 @@ describe('BreadcrumbComponent', () => {
     const read = await labels();
 
     expect(read()).toEqual(['Home', 'Projects', 'View']);
+  });
+
+  it('labels the parent route, e.g. the project above an issue', async () => {
+    const read = await labels('/projects/mobile-app/issues/MOB-1');
+
+    expect(read()).toEqual(['Home', 'Projects', 'Mobile App', 'MOB-1']);
   });
 });

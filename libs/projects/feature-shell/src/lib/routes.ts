@@ -27,68 +27,74 @@ export const routes = [
           ),
         title: 'projects.issues',
       },
-      {
-        path: `:${PATH_PARAM_PROJECT_SLUG}/issues/:${PATH_PARAM_BUSINESS_ID}`,
-        loadComponent: () =>
-          import('./view-issue/view-issue').then(m => m.ViewIssue),
-        title: 'projects.viewIssue',
-      },
+      // the project is a breadcrumb of its views and of its issues
       {
         path: `:${PATH_PARAM_PROJECT_SLUG}`,
-        loadComponent: () =>
-          import('./view-project/view-project').then(m => m.ViewProject),
         title: 'projects.viewProject',
         children: [
           {
-            path: 'details',
+            path: `issues/:${PATH_PARAM_BUSINESS_ID}`,
             loadComponent: () =>
-              import('./view-project/project-details').then(
-                m => m.ProjectDetails
-              ),
+              import('./view-issue/view-issue').then(m => m.ViewIssue),
+            title: 'projects.viewIssue',
           },
           {
-            path: 'milestones',
+            path: '',
             loadComponent: () =>
-              import('./view-project/project-milestones').then(
-                m => m.ProjectMilestones
-              ),
+              import('./view-project/view-project').then(m => m.ViewProject),
+            children: [
+              {
+                path: 'details',
+                loadComponent: () =>
+                  import('./view-project/project-details').then(
+                    m => m.ProjectDetails
+                  ),
+              },
+              {
+                path: 'milestones',
+                loadComponent: () =>
+                  import('./view-project/project-milestones').then(
+                    m => m.ProjectMilestones
+                  ),
+              },
+              {
+                path: 'workflow',
+                loadComponent: () =>
+                  import('./view-project/project-workflows').then(
+                    m => m.ProjectWorkflows
+                  ),
+              },
+              {
+                path: 'issues',
+                loadComponent: () =>
+                  import('./view-project/project-issue-table').then(
+                    m => m.ProjectIssueTable
+                  ),
+              },
+              {
+                path: 'backlog',
+                loadComponent: () =>
+                  import('./view-project/project-backlog').then(
+                    m => m.ProjectBacklog
+                  ),
+              },
+              {
+                path: 'sprint',
+                loadComponent: () =>
+                  import('./view-project/project-sprint-board').then(
+                    m => m.ProjectSprintBoard
+                  ),
+              },
+              {
+                path: 'boards',
+                loadComponent: () =>
+                  import('./view-project/project-boards').then(
+                    m => m.ProjectBoards
+                  ),
+              },
+              { path: '', pathMatch: 'full', redirectTo: 'details' },
+            ],
           },
-          {
-            path: 'workflow',
-            loadComponent: () =>
-              import('./view-project/project-workflows').then(
-                m => m.ProjectWorkflows
-              ),
-          },
-          {
-            path: 'issues',
-            loadComponent: () =>
-              import('./view-project/project-issue-table').then(
-                m => m.ProjectIssueTable
-              ),
-          },
-          {
-            path: 'backlog',
-            loadComponent: () =>
-              import('./view-project/project-backlog').then(
-                m => m.ProjectBacklog
-              ),
-          },
-          {
-            path: 'sprint',
-            loadComponent: () =>
-              import('./view-project/project-sprint-board').then(
-                m => m.ProjectSprintBoard
-              ),
-          },
-          {
-            path: 'boards',
-            loadComponent: () =>
-              import('./view-project/project-boards').then(
-                m => m.ProjectBoards
-              ),
-          },
-          { path: '', pathMatch: 'full', redirectTo: 'details' },
         ],
       },
       {

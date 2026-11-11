@@ -194,7 +194,10 @@ export class ViewProject {
   protected readonly projectQuery = this.store.projectQuery;
 
   constructor() {
-    injectBreadcrumbLabel(() => this.projectQuery.data()?.title);
+    // the project route groups its views and issues, see the routes
+    injectBreadcrumbLabel(() => this.projectQuery.data()?.title, {
+      parent: true,
+    });
   }
 
   private readonly url = toSignal(
