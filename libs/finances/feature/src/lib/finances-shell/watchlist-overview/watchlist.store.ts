@@ -12,6 +12,7 @@ import {
   CreateWatchlistGroupDto,
   ReorderWatchlistGroupsDto,
   SecurityPriceSyncDto,
+  UpdateWatchlistEntryGroupsDto,
   UpdateWatchlistGroupDto,
   WatchlistDto,
   WatchlistEntryDto,
@@ -117,11 +118,10 @@ export class WatchlistStore {
   );
 
   readonly addMutation = injectMutation(() => ({
-    mutationFn: (securityId: string) =>
-      lastValueFrom(
-        this.service.add(createPayload<AddWatchlistEntryDto>({ securityId })),
-        { defaultValue: undefined }
-      ),
+    mutationFn: (entry: AddWatchlistEntryDto) =>
+      lastValueFrom(this.service.add(createPayload(entry)), {
+        defaultValue: undefined,
+      }),
     onSuccess: () => {
       this.toastService.success({ message: `${I18N}.added` });
       this.reload();
@@ -156,6 +156,32 @@ export class WatchlistStore {
     onError: (error: ApiError) =>
       this.toastService.error({
         title: `${I18N}.errors.sync-start`,
+        message: error.message,
+      }),
+  }));
+
+  /** Replaces the groups of a watched security. */
+  readonly updateEntryGroupsMutation = injectMutation(() => ({
+    mutationFn: ({
+      entry,
+      groupIds,
+    }: {
+      entry: WatchlistEntryDto;
+      groupIds: string[];
+    }) =>
+      lastValueFrom(
+        this.service.updateEntryGroups(
+          entry.securityId,
+          createPayload<UpdateWatchlistEntryGroupsDto>({ groupIds })
+        )
+      ),
+    onSuccess: () => {
+      this.toastService.success({ message: `${I18N}.groups.assigned` });
+      this.reload();
+    },
+    onError: (error: ApiError) =>
+      this.toastService.error({
+        title: `${I18N}.groups.errors.assign`,
         message: error.message,
       }),
   }));

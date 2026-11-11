@@ -542,7 +542,10 @@
     "no-securities": "No securities found",
     "no-securities-description": "Create the security to add it to the watchlist.",
     "cancel": "Cancel",
-    "add": "Add"
+    "add": "Add",
+    "groups": "Groups",
+    "no-groups": "No group",
+    "groups-hint": "Optional. A security can belong to several groups."
   },
   "sec-exchange-rates": {
     "rates": "Exchange rates",
@@ -742,8 +745,15 @@
         "create": "The group could not be created",
         "rename": "The group could not be renamed",
         "delete": "The group could not be deleted",
-        "reorder": "The groups could not be reordered"
-      }
+        "reorder": "The groups could not be reordered",
+        "assign": "The groups of the security could not be saved"
+      },
+      "assign": "Edit the groups of {{ticker}}",
+      "assign-title": "Groups of {{ticker}}",
+      "assign-description": "Choose the groups in which {{name}} is listed. Without a group, it is listed under “Ungrouped”.",
+      "cancel": "Cancel",
+      "save": "Save",
+      "assigned": "The groups of the security were saved."
     }
   },
   "dialog": {

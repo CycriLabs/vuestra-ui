@@ -18,6 +18,7 @@ import { Tag, TagVariant } from '@vuestra/components/tag';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { TranslocoCurrencyPipe, TranslocoDatePipe } from '@vuestra/core/l10n';
 import {
+  AddWatchlistEntryDto,
   SecurityPriceSyncStatus,
   WatchlistEntryDto,
 } from '@vuestra/finances/api';
@@ -28,6 +29,10 @@ import {
   AddToWatchlistDialogData,
 } from '../../add-to-watchlist-dialog';
 import { parseRateDate } from '../../exchange-rate-dialog';
+import {
+  WatchlistEntryGroupsDialog,
+  WatchlistEntryGroupsDialogData,
+} from './watchlist-entry-groups-dialog';
 import { WatchlistGroupsDialog } from './watchlist-groups-dialog';
 import { priceState } from './watchlist-model';
 import { WatchlistGroupFilter } from './watchlist-group-filter';
@@ -279,18 +284,33 @@ const SYNC_STATUS_VARIANTS: Record<SecurityPriceSyncStatus, TagVariant> = {
             </ng-template>
 
             <ng-template let-entry vxCellDef="actions">
-              <button
-                variant="none"
-                vx-button
-                [attr.aria-label]="
-                  t('remove', { ticker: entry.security.ticker })
-                "
-                [disabled]="store.removeMutation.isPending()"
-                [loading]="removing(entry)"
-                (click)="onRemove(entry)"
-              >
-                <vx-icon>delete</vx-icon>
-              </button>
+              <span class="flex justify-end">
+                @if (store.groups().length > 0) {
+                  <button
+                    variant="none"
+                    vx-button
+                    [attr.aria-label]="
+                      t('groups.assign', { ticker: entry.security.ticker })
+                    "
+                    [loading]="assigning(entry)"
+                    (click)="onEditGroups(entry)"
+                  >
+                    <vx-icon>folder</vx-icon>
+                  </button>
+                }
+                <button
+                  variant="none"
+                  vx-button
+                  [attr.aria-label]="
+                    t('remove', { ticker: entry.security.ticker })
+                  "
+                  [disabled]="store.removeMutation.isPending()"
+                  [loading]="removing(entry)"
+                  (click)="onRemove(entry)"
+                >
+                  <vx-icon>delete</vx-icon>
+                </button>
+              </span>
             </ng-template>
 
             <ng-template let-entry vxRowDetailDef>
@@ -375,7 +395,7 @@ export class WatchlistOverview {
       header: `${I18N}.actions`,
       template: 'actions',
       align: 'end',
-      width: '4rem',
+      width: '6rem',
     },
   ];
 
@@ -406,16 +426,50 @@ export class WatchlistOverview {
     );
   }
 
+  protected assigning(entry: WatchlistEntryDto): boolean {
+    return (
+      this.store.updateEntryGroupsMutation.isPending() &&
+      this.store.updateEntryGroupsMutation.variables()?.entry.id === entry.id
+    );
+  }
+
+  /** Adds a security, in the group of the filter unless changed. */
   onAdd() {
+    const group = this.store.selectedGroup();
     this.dialogService
-      .open<string | null, AddToWatchlistDialogData>(AddToWatchlistDialog, {
-        data: {
-          watchedIds: this.store.entries().map(entry => entry.securityId),
-        },
-        width: '640px',
-      })
+      .open<AddWatchlistEntryDto | null, AddToWatchlistDialogData>(
+        AddToWatchlistDialog,
+        {
+          data: {
+            watchedIds: this.store.entries().map(entry => entry.securityId),
+            groups: this.store.groups(),
+            groupIds: group && group !== UNGROUPED ? [group] : [],
+          },
+          width: '640px',
+        }
+      )
       .closed.pipe(truthy())
-      .subscribe(securityId => this.store.addMutation.mutate(securityId));
+      .subscribe(entry => this.store.addMutation.mutate(entry));
+  }
+
+  onEditGroups(entry: WatchlistEntryDto) {
+    this.dialogService
+      .open<string[] | null, WatchlistEntryGroupsDialogData>(
+        WatchlistEntryGroupsDialog,
+        {
+          data: {
+            name: entry.security.name,
+            ticker: entry.security.ticker,
+            groups: this.store.groups(),
+            groupIds: entry.groupIds,
+          },
+          width: '480px',
+        }
+      )
+      .closed.pipe(truthy())
+      .subscribe(groupIds =>
+        this.store.updateEntryGroupsMutation.mutate({ entry, groupIds })
+      );
   }
 
   onManageGroups() {

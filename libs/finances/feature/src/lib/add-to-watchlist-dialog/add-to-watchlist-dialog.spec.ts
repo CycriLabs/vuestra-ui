@@ -7,7 +7,7 @@ import {
   settleFixture,
 } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
-import { SecurityDto } from '@vuestra/finances/api';
+import { SecurityDto, WatchlistGroupDto } from '@vuestra/finances/api';
 import { of } from 'rxjs';
 import en from '../../i18n/en.json';
 import { SecurityDialog } from '../security-dialog';
@@ -81,24 +81,27 @@ describe('AddToWatchlistDialog', () => {
         provideHttpTesting(),
         { provide: DialogRef, useValue: { close } },
         { provide: Dialog, useValue: { open: openDialog } },
-        {
-          provide: DIALOG_DATA,
-          useValue: {
-            watchedIds: ['sec-2'],
-          } satisfies AddToWatchlistDialogData,
-        },
       ],
     }).compileComponents();
+  });
 
+  function open(data: Partial<AddToWatchlistDialogData> = {}) {
+    TestBed.overrideProvider(DIALOG_DATA, {
+      useValue: {
+        watchedIds: ['sec-2'],
+        ...data,
+      } satisfies AddToWatchlistDialogData,
+    });
     httpController = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(AddToWatchlistDialog);
     element = fixture.nativeElement;
     fixture.detectChanges();
-  });
+  }
 
   afterEach(() => httpController.verify());
 
   it('lists the securities with the watched ones disabled', async () => {
+    open();
     await flushSecurities(SECURITIES_URL, SECURITIES);
 
     expect(text()).toContain('Apple Inc. USD · US0378331005');
@@ -109,16 +112,18 @@ describe('AddToWatchlistDialog', () => {
   });
 
   it('closes with the id of the selected security', async () => {
+    open();
     await flushSecurities(SECURITIES_URL, SECURITIES);
 
     radio('AAPL').click();
     await fixture.whenStable();
     button('Add').click();
 
-    expect(close).toHaveBeenCalledWith('sec-1');
+    expect(close).toHaveBeenCalledWith({ securityId: 'sec-1', groupIds: [] });
   });
 
   it('searches the securities by the entered term', async () => {
+    open();
     await flushSecurities(SECURITIES_URL, SECURITIES);
 
     const input = element.querySelector(
@@ -135,6 +140,7 @@ describe('AddToWatchlistDialog', () => {
   });
 
   it('offers to create a security if none is found', async () => {
+    open();
     await flushSecurities(SECURITIES_URL, []);
 
     expect(text()).toContain('No securities found');
@@ -142,6 +148,7 @@ describe('AddToWatchlistDialog', () => {
   });
 
   it('selects a created security', async () => {
+    open();
     await flushSecurities(SECURITIES_URL, []);
     const created = security({ id: 'sec-3', ticker: 'SAP', name: 'SAP SE' });
     openDialog.mockReturnValue({ closed: of(created) });
@@ -157,14 +164,62 @@ describe('AddToWatchlistDialog', () => {
     expect(text()).toContain('SAP SE');
     expect(radio('SAP').checked).toBe(true);
     button('Add').click();
-    expect(close).toHaveBeenCalledWith('sec-3');
+    expect(close).toHaveBeenCalledWith({ securityId: 'sec-3', groupIds: [] });
   });
 
   it('closes without a security when cancelled', async () => {
+    open();
     await flushSecurities(SECURITIES_URL, SECURITIES);
 
     button('Cancel').click();
 
     expect(close).toHaveBeenCalledWith(null);
+  });
+
+  describe('groups', () => {
+    const GROUPS: WatchlistGroupDto[] = [
+      {
+        id: 'group-dividends',
+        name: 'Dividend stocks',
+        position: 0,
+        entryCount: 2,
+      },
+      { id: 'group-growth', name: 'Growth', position: 1, entryCount: 0 },
+    ];
+    const groupSelect = () => element.querySelector('vx-select');
+
+    it('offers no groups while there are none', async () => {
+      open();
+      await flushSecurities(SECURITIES_URL, SECURITIES);
+
+      expect(groupSelect()).toBeNull();
+    });
+
+    it('closes with the groups chosen in advance', async () => {
+      open({ groups: GROUPS, groupIds: ['group-growth'] });
+      await flushSecurities(SECURITIES_URL, SECURITIES);
+
+      expect(groupSelect()?.textContent).toContain('Growth');
+      expect(groupSelect()?.textContent).not.toContain('Dividend stocks');
+      radio('AAPL').click();
+      await fixture.whenStable();
+      button('Add').click();
+
+      expect(close).toHaveBeenCalledWith({
+        securityId: 'sec-1',
+        groupIds: ['group-growth'],
+      });
+    });
+
+    it('drops chosen groups that do not exist', async () => {
+      open({ groups: GROUPS, groupIds: ['group-deleted'] });
+      await flushSecurities(SECURITIES_URL, SECURITIES);
+
+      radio('AAPL').click();
+      await fixture.whenStable();
+      button('Add').click();
+
+      expect(close).toHaveBeenCalledWith({ securityId: 'sec-1', groupIds: [] });
+    });
   });
 });

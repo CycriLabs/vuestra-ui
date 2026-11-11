@@ -27,6 +27,7 @@ import en from '../../../i18n/en.json';
 import { AddToWatchlistDialog } from '../../add-to-watchlist-dialog';
 import { priceState } from './watchlist-model';
 import { WatchlistOverview } from './watchlist-overview';
+import { WatchlistEntryGroupsDialog } from './watchlist-entry-groups-dialog';
 import { WatchlistGroupsDialog } from './watchlist-groups-dialog';
 import { PRICE_SYNC_RUNNING_INTERVAL, WatchlistStore } from './watchlist.store';
 
@@ -240,6 +241,9 @@ describe('WatchlistOverview', () => {
   let watchlistService: {
     read: ReturnType<typeof vi.fn<() => Observable<WatchlistDto>>>;
     deleteGroup: ReturnType<typeof vi.fn<(id: string) => Observable<void>>>;
+    updateEntryGroups: ReturnType<
+      typeof vi.fn<(id: string, payload: unknown) => Observable<unknown>>
+    >;
     add: ReturnType<typeof vi.fn<(payload: unknown) => Observable<void>>>;
     remove: ReturnType<typeof vi.fn<(id: string) => Observable<void>>>;
   };
@@ -304,6 +308,7 @@ describe('WatchlistOverview', () => {
       add: vi.fn(() => of(undefined)),
       remove: vi.fn(() => of(undefined)),
       deleteGroup: vi.fn(() => of(undefined)),
+      updateEntryGroups: vi.fn(() => of({})),
     };
     securitiesService = {
       priceSyncStatus: vi.fn(() => of(null)),
@@ -644,7 +649,9 @@ describe('WatchlistOverview', () => {
 
   it('adds the security selected in the dialog to the watchlist', async () => {
     await render(() => of(page(ENTRIES.slice(1))));
-    openDialog.mockReturnValue({ closed: of('security-sap') });
+    openDialog.mockReturnValue({
+      closed: of({ securityId: 'security-sap', groupIds: [] }),
+    });
     watchlistService.read.mockImplementation(() => of(page()));
 
     button('Add security').click();
@@ -655,11 +662,15 @@ describe('WatchlistOverview', () => {
       expect.objectContaining({
         data: {
           watchedIds: ENTRIES.slice(1).map(entry => entry.securityId),
+          groups: [],
+          groupIds: [],
         },
       })
     );
     expect(watchlistService.add).toHaveBeenCalledWith(
-      expect.objectContaining({ data: { securityId: 'security-sap' } })
+      expect.objectContaining({
+        data: { securityId: 'security-sap', groupIds: [] },
+      })
     );
     expect(toast.success).toHaveBeenCalled();
     expect(text()).toContain('SAP SE');
@@ -789,6 +800,105 @@ describe('WatchlistOverview', () => {
       expect(watchlistService.deleteGroup).toHaveBeenCalledWith('group-growth');
       expect(url()).toBe('/watchlist');
       expect(rowNames()).toHaveLength(5);
+    });
+
+    it('edits the groups of a security', async () => {
+      await render(() => of(groupedPage()));
+      openDialog.mockReturnValue({ closed: of(['group-growth']) });
+      watchlistService.read.mockImplementation(() => of(groupedPage()));
+
+      button('Edit the groups of SAP').click();
+      await settleFixture(fixture);
+
+      expect(openDialog).toHaveBeenCalledWith(
+        WatchlistEntryGroupsDialog,
+        expect.objectContaining({
+          data: {
+            name: 'SAP SE',
+            ticker: 'SAP',
+            groups: GROUPS,
+            groupIds: ['group-dividends'],
+          },
+        })
+      );
+      expect(watchlistService.updateEntryGroups).toHaveBeenCalledWith(
+        'security-sap',
+        expect.objectContaining({ data: { groupIds: ['group-growth'] } })
+      );
+      expect(toast.success).toHaveBeenCalledWith({
+        message: 'finances.sec-watchlist.groups.assigned',
+      });
+    });
+
+    it('keeps the groups of a security when the dialog is cancelled', async () => {
+      await render(() => of(groupedPage()));
+      openDialog.mockReturnValue({ closed: of(null) });
+
+      button('Edit the groups of SAP').click();
+      await settleFixture(fixture);
+
+      expect(watchlistService.updateEntryGroups).not.toHaveBeenCalled();
+    });
+
+    it('shows groups that could not be saved as toast', async () => {
+      await render(() => of(groupedPage()));
+      openDialog.mockReturnValue({ closed: of([]) });
+      watchlistService.updateEntryGroups.mockReturnValue(
+        throwError(() => new ApiError('Not Found', 404))
+      );
+
+      button('Edit the groups of SAP').click();
+      await settleFixture(fixture);
+
+      expect(toast.error).toHaveBeenCalledWith({
+        title: 'finances.sec-watchlist.groups.errors.assign',
+        message: 'Not Found',
+      });
+    });
+
+    it('offers no group action while there are no groups', async () => {
+      await render(() => of(page()));
+
+      expect(button('Edit the groups of SAP')).toBeUndefined();
+    });
+
+    it('adds a security to the group of the filter', async () => {
+      await render(() => of(groupedPage()), '/watchlist?group=group-growth');
+      openDialog.mockReturnValue({
+        closed: of({ securityId: 'security-new', groupIds: ['group-growth'] }),
+      });
+
+      button('Add security').click();
+      await settleFixture(fixture);
+
+      expect(openDialog).toHaveBeenCalledWith(
+        AddToWatchlistDialog,
+        expect.objectContaining({
+          data: expect.objectContaining({
+            groups: GROUPS,
+            groupIds: ['group-growth'],
+          }),
+        })
+      );
+      expect(watchlistService.add).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: { securityId: 'security-new', groupIds: ['group-growth'] },
+        })
+      );
+    });
+
+    it('adds a security without group from the ungrouped securities', async () => {
+      await render(() => of(groupedPage()), '/watchlist?group=ungrouped');
+      openDialog.mockReturnValue({ closed: of(null) });
+
+      button('Add security').click();
+
+      expect(openDialog).toHaveBeenCalledWith(
+        AddToWatchlistDialog,
+        expect.objectContaining({
+          data: expect.objectContaining({ groupIds: [] }),
+        })
+      );
     });
   });
 });
