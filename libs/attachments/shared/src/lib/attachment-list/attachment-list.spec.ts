@@ -1,15 +1,12 @@
-import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ApiError } from '@vuestra/core/http';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
-import { PersonAvatarLazy } from '@vuestra/persons/shared';
 import { AttachmentList, AttachmentListItem } from './attachment-list';
 
-@Component({ selector: 'person-avatar-lazy', template: '' })
-class PersonAvatarStub {
-  readonly personId = input.required<string>();
-}
+// jsdom lacks the popover API, without which the CDK skips inline overlays.
+HTMLElement.prototype.showPopover ??= () => undefined;
+HTMLElement.prototype.hidePopover ??= () => undefined;
 
 function attachment(id: string, mimeType = 'text/plain'): AttachmentListItem {
   return {
@@ -32,11 +29,6 @@ describe('AttachmentList', () => {
     });
     // the i18n scope requires the environment config, which is not needed here
     TestBed.overrideComponent(AttachmentList, { set: { providers: [] } });
-    // the avatar loads the person, which is not needed here
-    TestBed.overrideComponent(AttachmentList, {
-      remove: { imports: [PersonAvatarLazy] },
-      add: { imports: [PersonAvatarStub] },
-    });
 
     fixture = TestBed.createComponent(AttachmentList);
     await fixture.whenStable();
@@ -53,8 +45,18 @@ describe('AttachmentList', () => {
     return Array.from(fixture.nativeElement.querySelectorAll(selector));
   }
 
-  function buttons(row: number): HTMLButtonElement[] {
-    return Array.from(query('li')[row].querySelectorAll('button'));
+  /** Opens the ⋯ menu of a row and returns its items by value. */
+  async function menu(row: number): Promise<Record<string, HTMLElement>> {
+    const trigger = query('li')[row].querySelector<HTMLButtonElement>(
+      'button[aria-haspopup]'
+    ) as HTMLButtonElement;
+    trigger.click();
+    await fixture.whenStable();
+    return Object.fromEntries(
+      Array.from(
+        document.querySelectorAll<HTMLElement>('[vxMenuItem], [vxmenuitem]')
+      ).map(item => [item.getAttribute('value'), item])
+    );
   }
 
   it('should render a row per attachment', async () => {
@@ -67,8 +69,9 @@ describe('AttachmentList', () => {
     expect(rows[0].textContent).toContain('File 1');
     expect(rows[0].textContent).toContain('picture_as_pdf');
     expect(rows[0].textContent).toContain('2 KB');
-    expect(rows[0].querySelector('vx-date-time')?.textContent).toContain(
-      '2026'
+    expect(rows[0].textContent).toContain('Oct 21, 2026');
+    expect(rows[0].querySelector('[title]')?.getAttribute('title')).toBe(
+      'File 1'
     );
   });
 
@@ -82,10 +85,9 @@ describe('AttachmentList', () => {
     fixture.componentInstance.download.subscribe(downloaded);
     fixture.componentInstance.remove.subscribe(removed);
 
-    const [open, download, remove] = buttons(0);
-    open.click();
-    download.click();
-    remove.click();
+    (await menu(0))['open'].click();
+    (await menu(0))['download'].click();
+    (await menu(0))['remove'].click();
 
     expect(opened).toHaveBeenCalledWith(item);
     expect(downloaded).toHaveBeenCalledWith(item);
@@ -95,7 +97,7 @@ describe('AttachmentList', () => {
   it('should hide the remove action', async () => {
     await render({ attachments: [attachment('1')], removable: false });
 
-    expect(buttons(0)).toHaveLength(2);
+    expect(Object.keys(await menu(0))).toEqual(['open', 'download']);
   });
 
   it('should show skeletons while loading', async () => {
@@ -121,5 +123,23 @@ describe('AttachmentList', () => {
     query<HTMLButtonElement>('vx-empty-state button')[0].click();
 
     expect(added).toHaveBeenCalled();
+  });
+
+  it('should show a single line without the add action', async () => {
+    await render({ attachments: [], addable: false });
+
+    expect(query('vx-empty-state')).toHaveLength(0);
+    expect(query('p')[0].textContent?.trim()).toContain('no-attachments');
+  });
+
+  it('should open an attachment by its name', async () => {
+    const item = attachment('1');
+    await render({ attachments: [item] });
+    const opened = vi.fn();
+    fixture.componentInstance.open.subscribe(opened);
+
+    query<HTMLButtonElement>('li button[title]')[0].click();
+
+    expect(opened).toHaveBeenCalledWith(item);
   });
 });
