@@ -27,7 +27,8 @@ import en from '../../../i18n/en.json';
 import { AddToWatchlistDialog } from '../../add-to-watchlist-dialog';
 import { priceState } from './watchlist-model';
 import { WatchlistOverview } from './watchlist-overview';
-import { PRICE_SYNC_RUNNING_INTERVAL } from './watchlist.store';
+import { WatchlistGroupsDialog } from './watchlist-groups-dialog';
+import { PRICE_SYNC_RUNNING_INTERVAL, WatchlistStore } from './watchlist.store';
 
 const ENTRIES: WatchlistEntryDto[] = [
   {
@@ -234,9 +235,11 @@ describe('priceState', () => {
 
 describe('WatchlistOverview', () => {
   let fixture: ComponentFixture<unknown>;
+  let harness: RouterTestingHarness;
   let element: HTMLElement;
   let watchlistService: {
     read: ReturnType<typeof vi.fn<() => Observable<WatchlistDto>>>;
+    deleteGroup: ReturnType<typeof vi.fn<(id: string) => Observable<void>>>;
     add: ReturnType<typeof vi.fn<(payload: unknown) => Observable<void>>>;
     remove: ReturnType<typeof vi.fn<(id: string) => Observable<void>>>;
   };
@@ -279,7 +282,7 @@ describe('WatchlistOverview', () => {
 
   /** Opens the overview without waiting for the watchlist. */
   async function open(path = '/watchlist') {
-    const harness = await RouterTestingHarness.create();
+    harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(path, WatchlistOverview);
     fixture = harness.fixture;
     element = harness.routeNativeElement as HTMLElement;
@@ -300,6 +303,7 @@ describe('WatchlistOverview', () => {
       read: vi.fn(() => of(page())),
       add: vi.fn(() => of(undefined)),
       remove: vi.fn(() => of(undefined)),
+      deleteGroup: vi.fn(() => of(undefined)),
     };
     securitiesService = {
       priceSyncStatus: vi.fn(() => of(null)),
@@ -750,6 +754,39 @@ describe('WatchlistOverview', () => {
       button('Show all securities').click();
       await settleFixture(fixture);
 
+      expect(url()).toBe('/watchlist');
+      expect(rowNames()).toHaveLength(5);
+    });
+
+    it('opens the groups dialog with the store of the overview', async () => {
+      await render(() => of(groupedPage()));
+      openDialog.mockReturnValue({ closed: of(undefined) });
+
+      button('Manage groups').click();
+
+      expect(openDialog).toHaveBeenCalledWith(
+        WatchlistGroupsDialog,
+        expect.objectContaining({ injector: expect.anything() })
+      );
+      const injector = openDialog.mock.calls[0][1].injector;
+      expect(injector.get(WatchlistStore)).toBe(
+        harness.routeDebugElement?.injector.get(WatchlistStore)
+      );
+    });
+
+    it('shows all securities once the selected group was deleted', async () => {
+      await render(() => of(groupedPage()), '/watchlist?group=group-growth');
+      const store = harness.routeDebugElement?.injector.get(
+        WatchlistStore
+      ) as WatchlistStore;
+      watchlistService.read.mockImplementation(() =>
+        of(page(GROUPED_ENTRIES, { groups: [GROUPS[0], GROUPS[2]] }))
+      );
+
+      store.deleteGroupMutation.mutate(GROUPS[1]);
+      await settleFixture(fixture);
+
+      expect(watchlistService.deleteGroup).toHaveBeenCalledWith('group-growth');
       expect(url()).toBe('/watchlist');
       expect(rowNames()).toHaveLength(5);
     });

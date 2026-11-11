@@ -9,7 +9,11 @@ import {
 } from '@vuestra/core/http';
 import {
   AddWatchlistEntryDto,
+  CreateWatchlistGroupDto,
+  ReorderWatchlistGroupsDto,
   SecurityPriceSyncDto,
+  UpdateWatchlistGroupDto,
+  WatchlistDto,
   WatchlistEntryDto,
   WatchlistGroupDto,
 } from '@vuestra/finances/api';
@@ -30,6 +34,9 @@ export const PRICE_SYNC_RUNNING_INTERVAL = 2_000;
 
 /** Filter value of the securities that belong to no group. */
 export const UNGROUPED = 'ungrouped';
+
+/** HTTP status of a group name that another group has already. */
+export const DUPLICATE_GROUP_NAME = 409;
 
 /** A group id, {@link UNGROUPED}, or `null` for all securities. */
 export type GroupSelection = string | null;
@@ -153,6 +160,75 @@ export class WatchlistStore {
       }),
   }));
 
+  /**
+   * Creates a group after all others. A duplicate name is left to the caller,
+   * other errors are shown as toast.
+   */
+  readonly createGroupMutation = injectMutation(() => ({
+    mutationFn: (name: string) =>
+      lastValueFrom(
+        this.service.createGroup(
+          createPayload<CreateWatchlistGroupDto>({ name })
+        )
+      ),
+    onSuccess: () => {
+      this.toastService.success({ message: `${I18N}.groups.created` });
+      this.reload();
+    },
+    onError: (error: ApiError) => this.groupError('create', error),
+  }));
+
+  /** Renames a group; a duplicate name is left to the caller. */
+  readonly renameGroupMutation = injectMutation(() => ({
+    mutationFn: ({ group, name }: { group: WatchlistGroupDto; name: string }) =>
+      lastValueFrom(
+        this.service.updateGroup(
+          group.id,
+          createPayload<UpdateWatchlistGroupDto>({ name })
+        )
+      ),
+    onSuccess: () => {
+      this.toastService.success({ message: `${I18N}.groups.renamed` });
+      this.reload();
+    },
+    onError: (error: ApiError) => this.groupError('rename', error),
+  }));
+
+  /** Deletes a group; its securities stay on the watchlist. */
+  readonly deleteGroupMutation = injectMutation(() => ({
+    mutationFn: (group: WatchlistGroupDto) =>
+      lastValueFrom(this.service.deleteGroup(group.id), {
+        defaultValue: undefined,
+      }),
+    onSuccess: (_: void, group: WatchlistGroupDto) => {
+      this.toastService.success({ message: `${I18N}.groups.deleted` });
+      if (this.selectedGroup() === group.id) {
+        this.selectGroup(null);
+      }
+      this.reload();
+    },
+    onError: (error: ApiError) => this.groupError('delete', error),
+  }));
+
+  /** Orders the groups as given; shown right away, reloaded on failure. */
+  readonly reorderGroupsMutation = injectMutation(() => ({
+    mutationFn: (groupIds: string[]) =>
+      lastValueFrom(
+        this.service.reorderGroups(
+          createPayload<ReorderWatchlistGroupsDto>({ groupIds })
+        )
+      ),
+    onMutate: async (groupIds: string[]) => {
+      // a pending read would show the old order again
+      await this.queryClient.cancelQueries({ queryKey: WATCHLIST_KEYS.all() });
+      this.showGroupOrder(groupIds);
+    },
+    onError: (error: ApiError) => {
+      this.groupError('reorder', error);
+      this.reload();
+    },
+  }));
+
   /** Start of the run that was started here or seen running. */
   private followed: number | null = null;
 
@@ -191,6 +267,38 @@ export class WatchlistStore {
   /** Shows the securities of the group; `null` shows all. */
   selectGroup(group: GroupSelection) {
     this.groupParam.set(group);
+  }
+
+  private groupError(
+    action: 'create' | 'rename' | 'delete' | 'reorder',
+    error: ApiError
+  ) {
+    if (
+      (action === 'create' || action === 'rename') &&
+      error.status === DUPLICATE_GROUP_NAME
+    ) {
+      // shown by the form of the name; the other group may be new
+      this.reload();
+      return;
+    }
+    this.toastService.error({
+      title: `${I18N}.groups.errors.${action}`,
+      message: error.message,
+    });
+  }
+
+  private showGroupOrder(groupIds: string[]) {
+    this.queryClient.setQueryData<WatchlistDto>(
+      WATCHLIST_KEYS.all(),
+      watchlist =>
+        watchlist && {
+          ...watchlist,
+          groups: groupIds
+            .map(id => watchlist.groups.find(group => group.id === id))
+            .filter((group): group is WatchlistGroupDto => !!group)
+            .map((group, position) => ({ ...group, position })),
+        }
+    );
   }
 
   /** Shows a just started run and reads its status again. */

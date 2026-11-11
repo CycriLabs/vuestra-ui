@@ -717,7 +717,33 @@
       "empty-group": "No securities in this group",
       "empty-ungrouped": "No ungrouped securities",
       "empty-description": "Choose another group or show all securities.",
-      "show-all": "Show all securities"
+      "show-all": "Show all securities",
+      "manage": "Manage groups",
+      "manage-title": "Watchlist groups",
+      "new-name": "New group, e.g. Dividend stocks",
+      "create": "Add group",
+      "list": "Groups",
+      "name": "Name of the group",
+      "duplicate": "A group with this name exists already.",
+      "move": "Move {{name}}; use the arrow keys to move it up or down",
+      "rename": "Rename {{name}}",
+      "save-name": "Save the name",
+      "cancel-rename": "Cancel renaming",
+      "delete": "Delete {{name}}",
+      "delete-title": "Delete group",
+      "delete-message": "Do you really want to delete the group {{name}}? Its securities stay on the watchlist.",
+      "entry-count": "Securities: {{count}}",
+      "none": "There are no groups yet. Groups organize the watchlist, e.g. by investment idea.",
+      "close": "Close",
+      "created": "The group was created.",
+      "renamed": "The group was renamed.",
+      "deleted": "The group was deleted.",
+      "errors": {
+        "create": "The group could not be created",
+        "rename": "The group could not be renamed",
+        "delete": "The group could not be deleted",
+        "reorder": "The groups could not be reordered"
+      }
     }
   },
   "dialog": {
