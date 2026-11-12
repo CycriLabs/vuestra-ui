@@ -52,6 +52,16 @@ interface ToastOptions {
         </button>
       </demo-section>
 
+      <demo-section id="action" title="With Action">
+        <button variant="secondary" vxButton (click)="showWithAction()">
+          Show toast with action
+        </button>
+        <p>
+          An <code>action</code> adds a button to the toast, e.g. to open what
+          the toast is about. Running it dismisses the toast.
+        </p>
+      </demo-section>
+
       <demo-section id="duration" title="Duration & Programmatic Dismissal">
         <div class="flex flex-wrap gap-2">
           <button variant="secondary" vxButton (click)="showShort()">
@@ -132,6 +142,11 @@ interface ToastOptions {
             transloco for message and title interpolation.
           </li>
           <li>
+            <code>ToastData.action</code>: ToastAction (optional) - A button
+            with a <code>label</code> (translated with the params) that calls
+            <code>run()</code> and dismisses the toast.
+          </li>
+          <li>
             <code>ToastRef.dismiss()</code> - Dismisses the toast immediately.
           </li>
           <li>
@@ -185,6 +200,16 @@ export class ToastDocs {
     this.toastService.success({
       title: 'Saved',
       message: 'Your changes have been saved.',
+    });
+  }
+
+  showWithAction(): void {
+    this.toastService.success({
+      message: 'The report has been exported.',
+      action: {
+        label: 'Open report',
+        run: () => this.toastService.info({ message: 'Opening the report…' }),
+      },
     });
   }
 
