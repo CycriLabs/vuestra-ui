@@ -6,7 +6,8 @@
   "execution": "Batch execution",
   "tabs": {
     "jobs": "Jobs",
-    "executions": "Executions"
+    "executions": "Executions",
+    "schedules": "Schedules"
   },
   "execution-id": "Execution",
   "job-name": "Job",
@@ -14,11 +15,6 @@
   "start": "Start",
   "duration": "Duration",
   "status": "Status",
-  "name": "Name",
-  "cron-expression": "Cron expression",
-  "enabled": "Enabled",
-  "disabled": "Disabled",
-  "next-execution": "Next execution",
   "statuses": {
     "STARTING": "Starting",
     "STARTED": "Running",
@@ -56,7 +52,8 @@
       "load": "The batch jobs could not be loaded: {{ error }}"
     },
     "open-execution": "Open execution #{{ id }}",
-    "start": "Start"
+    "start": "Start",
+    "manage-schedules": "Manage schedules"
   },
   "sec-job-detail": {
     "refresh": "Refresh",
@@ -93,7 +90,6 @@
       "DATETIME": "Date and time"
     },
     "no-parameters": "This job has no parameters.",
-    "no-schedules": "This job has no schedules.",
     "no-executions": "This job has not been executed yet.",
     "not-found": "Job not found",
     "not-found-text": "There is no batch job \"{{ job }}\".",
@@ -101,7 +97,8 @@
       "load": "The batch job could not be loaded: {{ error }}"
     },
     "all-executions": "All executions",
-    "start": "Start"
+    "start": "Start",
+    "new-schedule": "New schedule"
   },
   "sec-executions": {
     "executions": "Executions",
@@ -182,7 +179,8 @@
     "not-found-text": "There is no batch execution \"{{ id }}\".",
     "errors": {
       "load": "The execution could not be loaded: {{ error }}"
-    }
+    },
+    "schedule-label": "Schedule"
   },
   "sec-execution-actions": {
     "stop-title": "Stop the execution?",
@@ -219,5 +217,133 @@
     "start": "Start",
     "started": "Execution #{{ id }} of {{ job }} has been started.",
     "show-execution": "Show execution"
+  },
+  "schedules": "Batch schedules",
+  "schedule": "Batch schedule",
+  "new-schedule": "New batch schedule",
+  "sec-schedules": {
+    "schedules": "Schedules",
+    "filters": "Filter the schedules",
+    "job": "Job",
+    "any-job": "All jobs",
+    "state": "State",
+    "any-state": "Enabled and disabled",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "new": "New schedule",
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "name": "Name",
+    "timing": "Timing",
+    "next-execution": "Next execution",
+    "last-execution": "Last execution",
+    "actions": "Actions",
+    "schedule-actions": "Actions of {{ schedule }}",
+    "open-execution": "Open execution #{{ id }}",
+    "never-executed": "Never executed",
+    "edit": "Edit",
+    "show-executions": "Show executions",
+    "execute-now": "Execute now",
+    "enable": "Enable",
+    "disable": "Disable",
+    "delete": "Delete",
+    "no-schedules": "There are no schedules.",
+    "no-job-schedules": "This job has no schedules.",
+    "no-matching-schedules": "No schedule matches the filters.",
+    "loading": "Loading the schedules…",
+    "errors": {
+      "load": "The schedules could not be loaded: {{ error }}"
+    }
+  },
+  "sec-schedule-actions": {
+    "enabled": "Schedule \"{{ schedule }}\" enabled.",
+    "disabled": "Schedule \"{{ schedule }}\" disabled.",
+    "executed": "Execution #{{ id }} of schedule \"{{ schedule }}\" started.",
+    "show-execution": "Show",
+    "deleted": "Schedule \"{{ schedule }}\" deleted.",
+    "execute-title": "Execute the schedule now?",
+    "execute-message": "The job \"{{ job }}\" is started right away with the parameters of the schedule \"{{ schedule }}\".",
+    "delete-title": "Delete the schedule?",
+    "delete-message": "The schedule \"{{ schedule }}\" no longer executes the job \"{{ job }}\". Its past executions are kept.",
+    "errors": {
+      "enable": "The schedule could not be enabled",
+      "disable": "The schedule could not be disabled",
+      "execute": "The schedule could not be executed",
+      "delete": "The schedule could not be deleted",
+      "not-found": "The schedule no longer exists."
+    }
+  },
+  "sec-schedule-form": {
+    "new-title": "New schedule",
+    "job": "Job",
+    "choose-job": "Choose the job to schedule",
+    "retry": "Retry",
+    "name": "Name",
+    "timing": "Timing",
+    "preset": "Executes",
+    "presets": {
+      "every-5-minutes": "Every 5 minutes",
+      "every-15-minutes": "Every 15 minutes",
+      "hourly": "Every hour",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "custom": "Custom cron expression"
+    },
+    "weekday": "Weekday",
+    "day-of-month": "Day of the month",
+    "day-of-month-hint": "1 to 28, so it occurs in every month",
+    "time": "Time",
+    "cron-expression": "Cron expression",
+    "cron-hint": "Quartz syntax: second minute hour day-of-month month day-of-week [year], e.g. 0 0 17 ? * MON-FRI",
+    "time-zone": "Time zone",
+    "time-zone-hint": "The times of the schedule are those of this time zone.",
+    "next-executions": "Next executions",
+    "calculating": "Calculating…",
+    "never": "The schedule never executes again.",
+    "no-preview": "Enter a valid cron expression to see the next executions.",
+    "local-times": "Shown in your time zone ({{ zone }}).",
+    "enabled": "Enabled",
+    "parameters": "Parameters",
+    "no-parameters": "This job has no parameters that a schedule can set.",
+    "fixed-parameters": "{{ count }} more parameters always use their default.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "create": "Create schedule",
+    "created": "Schedule \"{{ schedule }}\" created.",
+    "errors": {
+      "required": "Required",
+      "max-length": "At most {{ maxLength }} characters",
+      "day-of-month": "A day from 1 to 28",
+      "cron-fields": "A Quartz cron expression has 6 or 7 fields, starting with the second.",
+      "preview": "The next executions could not be calculated.",
+      "load-jobs": "The batch jobs could not be loaded: {{ error }}"
+    }
+  },
+  "sec-schedule-detail": {
+    "title": "Schedule",
+    "execute-now": "Execute now",
+    "executions": "Executions",
+    "enable": "Enable",
+    "disable": "Disable",
+    "delete": "Delete schedule",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "last-execution": "Last execution",
+    "next-execution": "Next execution",
+    "never-executed": "This schedule has never been executed.",
+    "never": "The cron expression does not fire again.",
+    "not-enabled": "The schedule is disabled.",
+    "settings": "Settings",
+    "loading-job": "Loading the job…",
+    "job-not-found": "The job \"{{ job }}\" no longer exists, so the schedule cannot be changed. You can delete it.",
+    "saved": "Schedule \"{{ schedule }}\" saved.",
+    "not-found": "Schedule not found",
+    "not-found-text": "The schedule does not exist or was deleted.",
+    "retry": "Retry",
+    "errors": {
+      "load": "The schedule could not be loaded: {{ error }}",
+      "load-job": "The job \"{{ job }}\" could not be loaded: {{ error }}"
+    }
   }
 }

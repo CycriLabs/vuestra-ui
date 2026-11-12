@@ -7,12 +7,8 @@ import { Input } from '@vuestra/components/input';
 import { Select } from '@vuestra/components/select';
 import { Switch } from '@vuestra/components/switch';
 import { TranslocoDirective } from '@vuestra/core/i18n';
+import { browserTimeZone } from '../shared';
 import { BatchParameterValue } from './batch-parameter-model';
-
-/** The time zone of the browser, e.g. `Europe/Berlin`. */
-function browserTimeZone(): string {
-  return Intl.DateTimeFormat().resolvedOptions().timeZone;
-}
 
 /**
  * The control of a job parameter, chosen by its type: a text field, a

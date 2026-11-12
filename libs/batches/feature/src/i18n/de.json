@@ -6,7 +6,8 @@
   "execution": "Batch-Ausführung",
   "tabs": {
     "jobs": "Jobs",
-    "executions": "Ausführungen"
+    "executions": "Ausführungen",
+    "schedules": "Zeitpläne"
   },
   "execution-id": "Ausführung",
   "job-name": "Job",
@@ -14,11 +15,6 @@
   "start": "Start",
   "duration": "Dauer",
   "status": "Status",
-  "name": "Name",
-  "cron-expression": "Cron-Ausdruck",
-  "enabled": "Aktiv",
-  "disabled": "Inaktiv",
-  "next-execution": "Nächste Ausführung",
   "statuses": {
     "STARTING": "Startet",
     "STARTED": "Läuft",
@@ -56,7 +52,8 @@
       "load": "Die Batch-Jobs konnten nicht geladen werden: {{ error }}"
     },
     "open-execution": "Ausführung #{{ id }} öffnen",
-    "start": "Starten"
+    "start": "Starten",
+    "manage-schedules": "Zeitpläne verwalten"
   },
   "sec-job-detail": {
     "refresh": "Aktualisieren",
@@ -93,7 +90,6 @@
       "DATETIME": "Datum und Uhrzeit"
     },
     "no-parameters": "Dieser Job hat keine Parameter.",
-    "no-schedules": "Dieser Job hat keine Zeitpläne.",
     "no-executions": "Dieser Job wurde noch nicht ausgeführt.",
     "not-found": "Job nicht gefunden",
     "not-found-text": "Es gibt keinen Batch-Job „{{ job }}“.",
@@ -101,7 +97,8 @@
       "load": "Der Batch-Job konnte nicht geladen werden: {{ error }}"
     },
     "all-executions": "Alle Ausführungen",
-    "start": "Starten"
+    "start": "Starten",
+    "new-schedule": "Neuer Zeitplan"
   },
   "sec-executions": {
     "executions": "Ausführungen",
@@ -182,7 +179,8 @@
     "not-found-text": "Es gibt keine Batch-Ausführung „{{ id }}“.",
     "errors": {
       "load": "Die Ausführung konnte nicht geladen werden: {{ error }}"
-    }
+    },
+    "schedule-label": "Zeitplan"
   },
   "sec-execution-actions": {
     "stop-title": "Ausführung stoppen?",
@@ -219,5 +217,133 @@
     "start": "Starten",
     "started": "Ausführung #{{ id }} von {{ job }} wurde gestartet.",
     "show-execution": "Ausführung anzeigen"
+  },
+  "schedules": "Batch-Zeitpläne",
+  "schedule": "Batch-Zeitplan",
+  "new-schedule": "Neuer Batch-Zeitplan",
+  "sec-schedules": {
+    "schedules": "Zeitpläne",
+    "filters": "Zeitpläne filtern",
+    "job": "Job",
+    "any-job": "Alle Jobs",
+    "state": "Status",
+    "any-state": "Aktive und inaktive",
+    "enabled": "Aktiv",
+    "disabled": "Inaktiv",
+    "new": "Neuer Zeitplan",
+    "refresh": "Aktualisieren",
+    "retry": "Erneut versuchen",
+    "name": "Name",
+    "timing": "Zeitpunkt",
+    "next-execution": "Nächste Ausführung",
+    "last-execution": "Letzte Ausführung",
+    "actions": "Aktionen",
+    "schedule-actions": "Aktionen für {{ schedule }}",
+    "open-execution": "Ausführung #{{ id }} öffnen",
+    "never-executed": "Nie ausgeführt",
+    "edit": "Bearbeiten",
+    "show-executions": "Ausführungen anzeigen",
+    "execute-now": "Jetzt ausführen",
+    "enable": "Aktivieren",
+    "disable": "Deaktivieren",
+    "delete": "Löschen",
+    "no-schedules": "Es gibt keine Zeitpläne.",
+    "no-job-schedules": "Dieser Job hat keine Zeitpläne.",
+    "no-matching-schedules": "Kein Zeitplan passt zu den Filtern.",
+    "loading": "Zeitpläne werden geladen…",
+    "errors": {
+      "load": "Die Zeitpläne konnten nicht geladen werden: {{ error }}"
+    }
+  },
+  "sec-schedule-actions": {
+    "enabled": "Zeitplan „{{ schedule }}“ aktiviert.",
+    "disabled": "Zeitplan „{{ schedule }}“ deaktiviert.",
+    "executed": "Ausführung #{{ id }} des Zeitplans „{{ schedule }}“ gestartet.",
+    "show-execution": "Anzeigen",
+    "deleted": "Zeitplan „{{ schedule }}“ gelöscht.",
+    "execute-title": "Zeitplan jetzt ausführen?",
+    "execute-message": "Der Job „{{ job }}“ wird sofort mit den Parametern des Zeitplans „{{ schedule }}“ gestartet.",
+    "delete-title": "Zeitplan löschen?",
+    "delete-message": "Der Zeitplan „{{ schedule }}“ führt den Job „{{ job }}“ nicht mehr aus. Seine bisherigen Ausführungen bleiben erhalten.",
+    "errors": {
+      "enable": "Der Zeitplan konnte nicht aktiviert werden",
+      "disable": "Der Zeitplan konnte nicht deaktiviert werden",
+      "execute": "Der Zeitplan konnte nicht ausgeführt werden",
+      "delete": "Der Zeitplan konnte nicht gelöscht werden",
+      "not-found": "Den Zeitplan gibt es nicht mehr."
+    }
+  },
+  "sec-schedule-form": {
+    "new-title": "Neuer Zeitplan",
+    "job": "Job",
+    "choose-job": "Job für den Zeitplan wählen",
+    "retry": "Erneut versuchen",
+    "name": "Name",
+    "timing": "Zeitpunkt",
+    "preset": "Ausführung",
+    "presets": {
+      "every-5-minutes": "Alle 5 Minuten",
+      "every-15-minutes": "Alle 15 Minuten",
+      "hourly": "Stündlich",
+      "daily": "Täglich",
+      "weekly": "Wöchentlich",
+      "monthly": "Monatlich",
+      "custom": "Eigener Cron-Ausdruck"
+    },
+    "weekday": "Wochentag",
+    "day-of-month": "Tag des Monats",
+    "day-of-month-hint": "1 bis 28, damit er in jedem Monat vorkommt",
+    "time": "Uhrzeit",
+    "cron-expression": "Cron-Ausdruck",
+    "cron-hint": "Quartz-Syntax: Sekunde Minute Stunde Tag Monat Wochentag [Jahr], z. B. 0 0 17 ? * MON-FRI",
+    "time-zone": "Zeitzone",
+    "time-zone-hint": "Die Zeiten des Zeitplans gelten in dieser Zeitzone.",
+    "next-executions": "Nächste Ausführungen",
+    "calculating": "Wird berechnet…",
+    "never": "Der Zeitplan wird nicht mehr ausgeführt.",
+    "no-preview": "Geben Sie einen gültigen Cron-Ausdruck ein, um die nächsten Ausführungen zu sehen.",
+    "local-times": "In Ihrer Zeitzone ({{ zone }}).",
+    "enabled": "Aktiv",
+    "parameters": "Parameter",
+    "no-parameters": "Dieser Job hat keine Parameter, die ein Zeitplan setzen kann.",
+    "fixed-parameters": "{{ count }} weitere Parameter verwenden immer ihren Standardwert.",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "create": "Zeitplan anlegen",
+    "created": "Zeitplan „{{ schedule }}“ angelegt.",
+    "errors": {
+      "required": "Pflichtfeld",
+      "max-length": "Höchstens {{ maxLength }} Zeichen",
+      "day-of-month": "Ein Tag von 1 bis 28",
+      "cron-fields": "Ein Quartz-Cron-Ausdruck hat 6 oder 7 Felder und beginnt mit der Sekunde.",
+      "preview": "Die nächsten Ausführungen konnten nicht berechnet werden.",
+      "load-jobs": "Die Batch-Jobs konnten nicht geladen werden: {{ error }}"
+    }
+  },
+  "sec-schedule-detail": {
+    "title": "Zeitplan",
+    "execute-now": "Jetzt ausführen",
+    "executions": "Ausführungen",
+    "enable": "Aktivieren",
+    "disable": "Deaktivieren",
+    "delete": "Zeitplan löschen",
+    "enabled": "Aktiv",
+    "disabled": "Inaktiv",
+    "last-execution": "Letzte Ausführung",
+    "next-execution": "Nächste Ausführung",
+    "never-executed": "Dieser Zeitplan wurde noch nie ausgeführt.",
+    "never": "Der Cron-Ausdruck löst nicht mehr aus.",
+    "not-enabled": "Der Zeitplan ist deaktiviert.",
+    "settings": "Einstellungen",
+    "loading-job": "Job wird geladen…",
+    "job-not-found": "Den Job „{{ job }}“ gibt es nicht mehr, daher kann der Zeitplan nicht geändert werden. Sie können ihn löschen.",
+    "saved": "Zeitplan „{{ schedule }}“ gespeichert.",
+    "not-found": "Zeitplan nicht gefunden",
+    "not-found-text": "Den Zeitplan gibt es nicht oder er wurde gelöscht.",
+    "retry": "Erneut versuchen",
+    "errors": {
+      "load": "Der Zeitplan konnte nicht geladen werden: {{ error }}",
+      "load-job": "Der Job „{{ job }}“ konnte nicht geladen werden: {{ error }}"
+    }
   }
 }

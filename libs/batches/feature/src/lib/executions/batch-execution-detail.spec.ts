@@ -134,6 +134,12 @@ describe('BatchExecutionDetail', () => {
     expect(scheduleLink?.getAttribute('href')).toBe(
       '/batches/executions?schedule=schedule-1'
     );
+    const schedulePage = Array.from(root().querySelectorAll('a')).find(
+      link => link.textContent?.trim() === 'Workdays'
+    );
+    expect(schedulePage?.getAttribute('href')).toBe(
+      '/batches/schedules/schedule-1'
+    );
     expect(text()).toContain('startDate');
     expect(text()).toContain('2026-11-01');
     expect(text()).toContain(

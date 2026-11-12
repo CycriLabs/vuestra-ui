@@ -11,7 +11,8 @@ import { BatchDurationPipe } from '../shared';
 
 /**
  * Job, origin, times and exit status of an execution, with links to its job,
- * the executions of its schedule and the execution it restarted.
+ * its schedule, the executions of the schedule and the execution it
+ * restarted.
  */
 @Component({
   selector: 'batch-execution-overview',
@@ -53,11 +54,21 @@ import { BatchDurationPipe } from '../shared';
             </span>
             @if (execution.scheduleId) {
               <span>
-                {{
-                  t('schedule', {
-                    schedule: execution.scheduleName ?? t('deleted-schedule'),
-                  })
-                }}
+                @if (execution.scheduleName) {
+                  {{ t('schedule-label') }}
+                  <a
+                    class="hover:underline"
+                    [routerLink]="[
+                      '/batches',
+                      'schedules',
+                      execution.scheduleId,
+                    ]"
+                  >
+                    {{ execution.scheduleName }}
+                  </a>
+                } @else {
+                  {{ t('schedule', { schedule: t('deleted-schedule') }) }}
+                }
                 ·
                 <a
                   class="hover:underline"

@@ -38,7 +38,13 @@
           }
         ],
         "scripts": [],
-        "allowedCommonJsDependencies": ["quill", "quill-delta", "flat", "pako"]
+        "allowedCommonJsDependencies": [
+          "quill",
+          "quill-delta",
+          "flat",
+          "pako",
+          "cronstrue"
+        ]
       },
       "configurations": {
         "production": {

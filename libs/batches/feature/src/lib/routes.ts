@@ -1,7 +1,11 @@
 import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@vuestra/components/dialog';
 import { DataRoutes } from '@vuestra/core/common';
 import { provideI18nFeatureScope } from '@vuestra/core/i18n';
-import { PATH_PARAM_EXECUTION_ID, PATH_PARAM_JOB_NAME } from './batches-params';
+import {
+  PATH_PARAM_EXECUTION_ID,
+  PATH_PARAM_JOB_NAME,
+  PATH_PARAM_SCHEDULE_ID,
+} from './batches-params';
 import { BatchesShell } from './batches-shell';
 
 export const routes = [
@@ -43,6 +47,30 @@ export const routes = [
             m => m.BatchExecutionDetail
           ),
         title: 'batches.execution',
+      },
+      {
+        path: 'schedules',
+        loadComponent: () =>
+          import('./schedules/batch-schedules-overview').then(
+            m => m.BatchSchedulesOverview
+          ),
+        title: 'batches.schedules',
+      },
+      {
+        path: 'schedules/new',
+        loadComponent: () =>
+          import('./schedules/batch-schedule-create').then(
+            m => m.BatchScheduleCreate
+          ),
+        title: 'batches.new-schedule',
+      },
+      {
+        path: `schedules/:${PATH_PARAM_SCHEDULE_ID}`,
+        loadComponent: () =>
+          import('./schedules/batch-schedule-detail').then(
+            m => m.BatchScheduleDetail
+          ),
+        title: 'batches.schedule',
       },
       {
         path: '',
