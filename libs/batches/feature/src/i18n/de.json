@@ -2,10 +2,14 @@
   "title": "Stapelverarbeitung",
   "jobs": "Batch-Jobs",
   "job": "Batch-Job",
+  "executions": "Batch-Ausführungen",
+  "execution": "Batch-Ausführung",
   "tabs": {
-    "jobs": "Jobs"
+    "jobs": "Jobs",
+    "executions": "Ausführungen"
   },
   "execution-id": "Ausführung",
+  "job-name": "Job",
   "source": "Auslöser",
   "start": "Start",
   "duration": "Dauer",
@@ -50,7 +54,8 @@
     "retry": "Erneut versuchen",
     "errors": {
       "load": "Die Batch-Jobs konnten nicht geladen werden: {{ error }}"
-    }
+    },
+    "open-execution": "Ausführung #{{ id }} öffnen"
   },
   "sec-job-detail": {
     "refresh": "Aktualisieren",
@@ -93,6 +98,101 @@
     "not-found-text": "Es gibt keinen Batch-Job „{{ job }}“.",
     "errors": {
       "load": "Der Batch-Job konnte nicht geladen werden: {{ error }}"
+    },
+    "all-executions": "Alle Ausführungen"
+  },
+  "sec-executions": {
+    "executions": "Ausführungen",
+    "filters": "Filter",
+    "job": "Job",
+    "any-job": "Alle Jobs",
+    "status": "Status",
+    "any-status": "Alle Status",
+    "source": "Auslöser",
+    "any-source": "Alle Auslöser",
+    "started-between": "Gestartet zwischen",
+    "from": "Von",
+    "to": "Bis",
+    "reset-filters": "Filter zurücksetzen",
+    "schedule-filter": "Zeitplan: {{ schedule }}",
+    "unknown-schedule": "gelöschter Zeitplan",
+    "remove-schedule-filter": "Ausführungen aller Zeitpläne anzeigen",
+    "actions": "Aktionen",
+    "execution-actions": "Aktionen für Ausführung #{{ id }}",
+    "show-details": "Details anzeigen",
+    "stop": "Stoppen",
+    "restart": "Neu starten",
+    "refresh": "Aktualisieren",
+    "retry": "Erneut versuchen",
+    "no-executions": "Es wurde noch kein Batch-Job ausgeführt.",
+    "no-matches": "Keine Ausführung passt zu den Filtern.",
+    "loading": "Ausführungen werden geladen…",
+    "errors": {
+      "load": "Die Ausführungen konnten nicht geladen werden: {{ error }}"
+    }
+  },
+  "sec-execution-detail": {
+    "title": "Ausführung #{{ id }}",
+    "stop": "Stoppen",
+    "restart": "Neu starten",
+    "refresh": "Aktualisieren",
+    "retry": "Erneut versuchen",
+    "overview": "Übersicht",
+    "job": "Job",
+    "execution-id": "Ausführung",
+    "source": "Auslöser",
+    "unknown-source": "Unbekannt",
+    "started-by": "gestartet von {{ user }}",
+    "schedule": "Zeitplan {{ schedule }}",
+    "deleted-schedule": "(gelöscht)",
+    "schedule-executions": "Ausführungen des Zeitplans",
+    "requested": "Angefordert",
+    "start": "Start",
+    "end": "Ende",
+    "duration": "Dauer",
+    "exit-status": "Exit-Status",
+    "restart-of": "Neustart von",
+    "parameters": "Parameter",
+    "no-parameters": "Die Ausführung hat keine Parameter.",
+    "failure": "Fehler",
+    "show-stack-trace": "Stacktrace anzeigen",
+    "hide-stack-trace": "Stacktrace ausblenden",
+    "statistics": "Statistik",
+    "fetched": "Abgerufen",
+    "processed": "Verarbeitet",
+    "failed": "Fehlgeschlagen",
+    "skipped-items": "Übersprungen",
+    "failed-items": "Fehlgeschlagene Geschäftsobjekte",
+    "failed-items-truncated": "Nur die ersten {{ count }} Fehler werden angezeigt.",
+    "reference": "Referenz",
+    "message": "Meldung",
+    "steps": "Schritte",
+    "no-steps": "Es wurde noch kein Schritt ausgeführt.",
+    "no-failure": "Der Schritt ist nicht fehlgeschlagen.",
+    "step": "Schritt",
+    "read": "Gelesen",
+    "written": "Geschrieben",
+    "filtered": "Gefiltert",
+    "skipped": "Übersprungen",
+    "commits": "Commits",
+    "rollbacks": "Rollbacks",
+    "not-found": "Ausführung nicht gefunden",
+    "not-found-text": "Es gibt keine Batch-Ausführung „{{ id }}“.",
+    "errors": {
+      "load": "Die Ausführung konnte nicht geladen werden: {{ error }}"
+    }
+  },
+  "sec-execution-actions": {
+    "stop-title": "Ausführung stoppen?",
+    "stop-message": "Ausführung #{{ id }} von {{ job }} wird angehalten, sobald der Job es zulässt. Eine gestoppte Ausführung kann neu gestartet werden.",
+    "restart-title": "Ausführung neu starten?",
+    "restart-message": "{{ job }} wird mit den Parametern der Ausführung #{{ id }} erneut ausgeführt.",
+    "stop-requested": "Ausführung #{{ id }} wird gestoppt.",
+    "restarted": "Ausführung #{{ id }} wurde gestartet.",
+    "errors": {
+      "stop": "Die Ausführung konnte nicht gestoppt werden",
+      "restart": "Die Ausführung konnte nicht neu gestartet werden",
+      "not-found": "Die Ausführung existiert nicht mehr."
     }
   }
 }

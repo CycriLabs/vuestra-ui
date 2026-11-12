@@ -119,10 +119,21 @@ const I18N = 'batches.sec-jobs';
             <ng-template let-job vxCellDef="lastExecution">
               @if (job.lastExecution; as execution) {
                 <div class="flex flex-col items-start gap-1">
-                  <batch-status-tag
-                    [exitStatus]="execution.exitStatus"
-                    [status]="execution.status"
-                  />
+                  <a
+                    [attr.aria-label]="
+                      t('open-execution', { id: execution.executionId })
+                    "
+                    [routerLink]="[
+                      '/batches',
+                      'executions',
+                      execution.executionId,
+                    ]"
+                  >
+                    <batch-status-tag
+                      [exitStatus]="execution.exitStatus"
+                      [status]="execution.status"
+                    />
+                  </a>
                   <span class="text-muted-foreground text-xs whitespace-nowrap">
                     <vx-date-time
                       class="inline"

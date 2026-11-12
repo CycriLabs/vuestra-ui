@@ -2,10 +2,14 @@
   "title": "Batch processing",
   "jobs": "Batch jobs",
   "job": "Batch job",
+  "executions": "Batch executions",
+  "execution": "Batch execution",
   "tabs": {
-    "jobs": "Jobs"
+    "jobs": "Jobs",
+    "executions": "Executions"
   },
   "execution-id": "Execution",
+  "job-name": "Job",
   "source": "Source",
   "start": "Start",
   "duration": "Duration",
@@ -50,7 +54,8 @@
     "retry": "Retry",
     "errors": {
       "load": "The batch jobs could not be loaded: {{ error }}"
-    }
+    },
+    "open-execution": "Open execution #{{ id }}"
   },
   "sec-job-detail": {
     "refresh": "Refresh",
@@ -93,6 +98,101 @@
     "not-found-text": "There is no batch job \"{{ job }}\".",
     "errors": {
       "load": "The batch job could not be loaded: {{ error }}"
+    },
+    "all-executions": "All executions"
+  },
+  "sec-executions": {
+    "executions": "Executions",
+    "filters": "Filters",
+    "job": "Job",
+    "any-job": "Any job",
+    "status": "Status",
+    "any-status": "Any status",
+    "source": "Source",
+    "any-source": "Any source",
+    "started-between": "Started between",
+    "from": "From",
+    "to": "To",
+    "reset-filters": "Reset filters",
+    "schedule-filter": "Schedule: {{ schedule }}",
+    "unknown-schedule": "deleted schedule",
+    "remove-schedule-filter": "Show the executions of all schedules",
+    "actions": "Actions",
+    "execution-actions": "Actions of execution #{{ id }}",
+    "show-details": "Show details",
+    "stop": "Stop",
+    "restart": "Restart",
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "no-executions": "No batch job has been executed yet.",
+    "no-matches": "No executions match the filters.",
+    "loading": "Loading the executions…",
+    "errors": {
+      "load": "The executions could not be loaded: {{ error }}"
+    }
+  },
+  "sec-execution-detail": {
+    "title": "Execution #{{ id }}",
+    "stop": "Stop",
+    "restart": "Restart",
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "overview": "Overview",
+    "job": "Job",
+    "execution-id": "Execution",
+    "source": "Source",
+    "unknown-source": "Unknown",
+    "started-by": "started by {{ user }}",
+    "schedule": "Schedule {{ schedule }}",
+    "deleted-schedule": "(deleted)",
+    "schedule-executions": "Executions of the schedule",
+    "requested": "Requested",
+    "start": "Start",
+    "end": "End",
+    "duration": "Duration",
+    "exit-status": "Exit status",
+    "restart-of": "Restart of",
+    "parameters": "Parameters",
+    "no-parameters": "The execution has no parameters.",
+    "failure": "Error",
+    "show-stack-trace": "Show stack trace",
+    "hide-stack-trace": "Hide stack trace",
+    "statistics": "Statistics",
+    "fetched": "Fetched",
+    "processed": "Processed",
+    "failed": "Failed",
+    "skipped-items": "Skipped",
+    "failed-items": "Failed business objects",
+    "failed-items-truncated": "Only the first {{ count }} failures are listed.",
+    "reference": "Reference",
+    "message": "Message",
+    "steps": "Steps",
+    "no-steps": "No step has been executed yet.",
+    "no-failure": "The step did not fail.",
+    "step": "Step",
+    "read": "Read",
+    "written": "Written",
+    "filtered": "Filtered",
+    "skipped": "Skipped",
+    "commits": "Commits",
+    "rollbacks": "Rollbacks",
+    "not-found": "Execution not found",
+    "not-found-text": "There is no batch execution \"{{ id }}\".",
+    "errors": {
+      "load": "The execution could not be loaded: {{ error }}"
+    }
+  },
+  "sec-execution-actions": {
+    "stop-title": "Stop the execution?",
+    "stop-message": "Execution #{{ id }} of {{ job }} is asked to stop and stops as soon as the job allows it. A stopped execution can be restarted.",
+    "restart-title": "Restart the execution?",
+    "restart-message": "{{ job }} is executed again with the parameters of execution #{{ id }}.",
+    "stop-requested": "Execution #{{ id }} is being stopped.",
+    "restarted": "Execution #{{ id }} has been started.",
+    "errors": {
+      "stop": "The execution could not be stopped",
+      "restart": "The execution could not be restarted",
+      "not-found": "The execution no longer exists."
     }
   }
 }
