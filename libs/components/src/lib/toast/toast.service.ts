@@ -42,7 +42,7 @@ export class ToastService {
 
   private open(
     type: ToastType,
-    { message, title, params, duration }: ToastData
+    { message, title, params, duration, action }: ToastData
   ): ToastRef {
     this.attachContainer();
 
@@ -51,6 +51,10 @@ export class ToastService {
       message: this.translate(message, params),
       title: this.translate(title || '', params),
       duration: duration ?? this.config.duration,
+      action: action && {
+        label: this.translate(action.label, params),
+        run: action.run,
+      },
     });
   }
 

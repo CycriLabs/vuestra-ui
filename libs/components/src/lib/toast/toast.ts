@@ -42,7 +42,7 @@ export const toastVariants = cva(
 
 /**
  * A single toast. Dismisses itself after the configured duration, pauses
- * while hovered and closes on click.
+ * while hovered and closes on click, also after running its action.
  */
 @Component({
   selector: 'vx-toast',
@@ -57,6 +57,15 @@ export const toastVariants = cva(
         <div class="font-semibold">{{ toast().title }}</div>
       }
       <div>{{ toast().message }}</div>
+      @if (toast().action; as action) {
+        <button
+          class="mt-1 font-semibold underline-offset-4 hover:underline"
+          type="button"
+          (click)="action.run()"
+        >
+          {{ action.label }}
+        </button>
+      }
     </div>
   `,
   host: {
