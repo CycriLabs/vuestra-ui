@@ -1,4 +1,5 @@
 import {
+  BulkIssuesResultDto,
   IssueDto,
   ProjectDto,
   WorkflowDto,
@@ -41,4 +42,33 @@ export function moveTargets(
         issues.some(issue => issue.workflowStateId !== state.id) &&
         issues.every(issue => canMove(issue.workflowStateId, state.id))
     );
+}
+
+/** Issues the bulk change or deletion failed for, in selection order. */
+export function failedIssues<T extends Pick<IssueDto, 'id'>>(
+  issues: readonly T[],
+  result: BulkIssuesResultDto
+): T[] {
+  const failed = new Set(result.failed.map(failure => failure.issueId));
+  return issues.filter(issue => failed.has(issue.id));
+}
+
+/**
+ * Business IDs of the failed issues for a message, e.g. `A-1, A-2 +3`; at
+ * most `max` are listed.
+ */
+export function failedIssueList(
+  issues: readonly Pick<IssueDto, 'id' | 'businessId'>[],
+  result: BulkIssuesResultDto,
+  max = 5
+): string {
+  const businessIds = new Map(
+    issues.map(issue => [issue.id, issue.businessId])
+  );
+  const keys = result.failed.map(
+    failure =>
+      businessIds.get(failure.issueId) ?? failure.businessId ?? failure.issueId
+  );
+  const listed = keys.slice(0, max).join(', ');
+  return keys.length > max ? `${listed} +${keys.length - max}` : listed;
 }

@@ -5,6 +5,8 @@ export class IssuesApi {
     '{api}/business/query/projects/issues/{id}/children';
 
   static readonly COMMAND_ISSUES = '{api}/business/command/projects/issues';
+  static readonly COMMAND_ISSUES_BULK_UPDATE =
+    '{api}/business/command/projects/issues/bulk-update';
   static readonly COMMAND_ISSUES_BULK_DELETE =
     '{api}/business/command/projects/issues/bulk-delete';
 }

@@ -400,21 +400,22 @@
         "action": "Move to state",
         "title": "Move issues",
         "success": "Issues moved: {{count}}",
-        "partial": "Moved {{count}} of {{total}} issues; the others could not be changed."
+        "partial": "Moved {{count}} of {{total}} issues. Not moved: {{issues}}"
       },
       "assign": {
         "action": "Assign",
         "unassign": "Unassigned",
         "title": "Assign issues",
         "success": "Issues assigned: {{count}}",
-        "partial": "Assigned {{count}} of {{total}} issues; the others could not be changed."
+        "partial": "Assigned {{count}} of {{total}} issues. Not assigned: {{issues}}"
       },
       "delete": {
         "action": "Delete",
         "title": "Delete issues",
         "success": "Issues deleted: {{count}}",
-        "error": "Deleting the issues failed. {{message}}"
-      }
+        "partial": "Deleted {{count}} of {{total}} issues. Not deleted: {{issues}}"
+      },
+      "error": "The issues could not be changed. {{message}}"
     }
   },
   "secViewIssue": {

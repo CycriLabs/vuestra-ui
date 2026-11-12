@@ -1,5 +1,14 @@
-import { IssueDto, WorkflowDto } from '@vuestra/projects/api';
-import { commonProject, moveTargets } from './bulk-actions';
+import {
+  BulkIssuesResultDto,
+  IssueDto,
+  WorkflowDto,
+} from '@vuestra/projects/api';
+import {
+  commonProject,
+  failedIssueList,
+  failedIssues,
+  moveTargets,
+} from './bulk-actions';
 
 function state(id: string, position: number) {
   return {
@@ -77,5 +86,46 @@ describe('commonProject', () => {
   it('returns null for issues of several projects', () => {
     expect(commonProject([issue('a'), issue('b')])).toBeNull();
     expect(commonProject([])).toBeNull();
+  });
+});
+
+describe('failed issues', () => {
+  const issues = ['1', '2', '3', '4'].map(id => ({
+    id,
+    businessId: `A-${id}`,
+  }));
+  const result = (...failed: string[]): BulkIssuesResultDto => ({
+    succeeded: [],
+    failed: failed.map(issueId => ({ issueId, reason: 'reason' })),
+  });
+
+  it('keeps the issues that failed in selection order', () => {
+    expect(failedIssues(issues, result('3', '1'))).toEqual([
+      issues[0],
+      issues[2],
+    ]);
+    expect(failedIssues(issues, result())).toEqual([]);
+  });
+
+  it('lists the business IDs of the failed issues', () => {
+    expect(failedIssueList(issues, result('2', '4'))).toBe('A-2, A-4');
+  });
+
+  it('falls back to the reported business ID and the ID', () => {
+    expect(
+      failedIssueList(issues, {
+        succeeded: [],
+        failed: [
+          { issueId: '9', businessId: 'B-9', reason: 'reason' },
+          { issueId: '8', reason: 'not found' },
+        ],
+      })
+    ).toBe('B-9, 8');
+  });
+
+  it('shortens long lists', () => {
+    expect(failedIssueList(issues, result('1', '2', '3', '4'), 2)).toBe(
+      'A-1, A-2 +2'
+    );
   });
 });

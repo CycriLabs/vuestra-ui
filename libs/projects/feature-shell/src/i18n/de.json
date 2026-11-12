@@ -400,21 +400,22 @@
         "action": "Status ändern",
         "title": "Issues verschieben",
         "success": "Verschobene Issues: {{count}}",
-        "partial": "{{count}} von {{total}} Issues verschoben; die übrigen konnten nicht geändert werden."
+        "partial": "{{count}} von {{total}} Issues verschoben. Nicht verschoben: {{issues}}"
       },
       "assign": {
         "action": "Zuweisen",
         "unassign": "Nicht zugewiesen",
         "title": "Issues zuweisen",
         "success": "Zugewiesene Issues: {{count}}",
-        "partial": "{{count}} von {{total}} Issues zugewiesen; die übrigen konnten nicht geändert werden."
+        "partial": "{{count}} von {{total}} Issues zugewiesen. Nicht zugewiesen: {{issues}}"
       },
       "delete": {
         "action": "Löschen",
         "title": "Issues löschen",
         "success": "Gelöschte Issues: {{count}}",
-        "error": "Das Löschen der Issues ist fehlgeschlagen. {{message}}"
-      }
+        "partial": "{{count}} von {{total}} Issues gelöscht. Nicht gelöscht: {{issues}}"
+      },
+      "error": "Die Issues konnten nicht geändert werden. {{message}}"
     }
   },
   "secViewIssue": {

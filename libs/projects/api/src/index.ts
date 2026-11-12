@@ -1,4 +1,9 @@
 export { type BulkDeleteIssuesDto } from './lib/bulk-delete-issues';
+export {
+  type BulkIssueFailureDto,
+  type BulkIssuesResultDto,
+} from './lib/bulk-issues-result';
+export { type BulkUpdateIssuesDto } from './lib/bulk-update-issues';
 export type { CreateIssueDto } from './lib/create-issue';
 export { type CreateIssueRelationshipDto } from './lib/create-issue-relationship';
 export type { CreateMilestoneDto } from './lib/create-milestone';
