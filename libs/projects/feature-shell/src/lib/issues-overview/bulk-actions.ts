@@ -44,13 +44,29 @@ export function moveTargets(
     );
 }
 
-/** Issues the bulk change or deletion failed for, in selection order. */
+/**
+ * Issues the bulk change or deletion failed for, in selection order. Issues
+ * that don't exist anymore (reported without business ID) are left out.
+ */
 export function failedIssues<T extends Pick<IssueDto, 'id'>>(
   issues: readonly T[],
   result: BulkIssuesResultDto
 ): T[] {
-  const failed = new Set(result.failed.map(failure => failure.issueId));
+  const failed = new Set(
+    result.failed
+      .filter(failure => failure.businessId)
+      .map(failure => failure.issueId)
+  );
   return issues.filter(issue => failed.has(issue.id));
+}
+
+/** The issues, each replaced by its version in `fresh` if there is one. */
+export function withFreshData<T extends Pick<IssueDto, 'id'>>(
+  issues: readonly T[],
+  fresh: readonly T[]
+): T[] {
+  const byId = new Map(fresh.map(issue => [issue.id, issue]));
+  return issues.map(issue => byId.get(issue.id) ?? issue);
 }
 
 /**

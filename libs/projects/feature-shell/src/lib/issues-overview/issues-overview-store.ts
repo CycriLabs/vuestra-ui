@@ -1,5 +1,5 @@
 import { computed, inject, Injector, signal } from '@angular/core';
-import { createPayload } from '@vuestra/backend/api';
+import { CollectionDto, createPayload } from '@vuestra/backend/api';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
@@ -30,6 +30,7 @@ import {
   failedIssueList,
   failedIssues,
   moveTargets,
+  withFreshData,
 } from './bulk-actions';
 
 const I18N = 'projects.secIssuesOverview';
@@ -196,7 +197,7 @@ export class IssuesOverviewStore {
     issues: readonly IssueDto[],
     result: BulkIssuesResultDto
   ) {
-    this.refresh(failedIssues(issues, result));
+    void this.refresh(failedIssues(issues, result));
     const title = translate(`${I18N}.bulk.${action}.title`);
     if (result.failed.length === 0) {
       this.toastService.success({
@@ -225,11 +226,28 @@ export class IssuesOverviewStore {
     });
   }
 
-  private refresh(selection: readonly IssueDto[] = []) {
+  /**
+   * Reloads the issues and selects the given ones; once reloaded, they are
+   * replaced by their current version, so e.g. the move targets fit their
+   * state.
+   */
+  private async refresh(selection: readonly IssueDto[] = []) {
     this.selection.set(selection);
-    this.queryClient.invalidateQueries({ queryKey: ISSUES_KEYS.all() });
-    this.queryClient.invalidateQueries({
-      queryKey: PROJECT_ISSUES_KEYS.all(),
-    });
+    await Promise.all([
+      this.queryClient.invalidateQueries({ queryKey: ISSUES_KEYS.all() }),
+      this.queryClient.invalidateQueries({
+        queryKey: PROJECT_ISSUES_KEYS.all(),
+      }),
+    ]);
+    if (selection.length === 0) {
+      return;
+    }
+
+    const fresh = this.queryClient
+      .getQueriesData<CollectionDto<IssueDto>>({
+        queryKey: [...ISSUES_KEYS.all(), 'criteria'],
+      })
+      .flatMap(([, data]) => data?.data ?? []);
+    this.selection.update(issues => withFreshData(issues, fresh));
   }
 }

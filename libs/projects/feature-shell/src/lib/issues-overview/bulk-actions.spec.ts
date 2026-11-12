@@ -8,6 +8,7 @@ import {
   failedIssueList,
   failedIssues,
   moveTargets,
+  withFreshData,
 } from './bulk-actions';
 
 function state(id: string, position: number) {
@@ -96,7 +97,11 @@ describe('failed issues', () => {
   }));
   const result = (...failed: string[]): BulkIssuesResultDto => ({
     succeeded: [],
-    failed: failed.map(issueId => ({ issueId, reason: 'reason' })),
+    failed: failed.map(issueId => ({
+      issueId,
+      businessId: `A-${issueId}`,
+      reason: 'reason',
+    })),
   });
 
   it('keeps the issues that failed in selection order', () => {
@@ -105,6 +110,18 @@ describe('failed issues', () => {
       issues[2],
     ]);
     expect(failedIssues(issues, result())).toEqual([]);
+  });
+
+  it('leaves out issues that do not exist anymore', () => {
+    expect(
+      failedIssues(issues, {
+        succeeded: [],
+        failed: [
+          { issueId: '1', businessId: 'A-1', reason: 'no transition' },
+          { issueId: '2', reason: 'not found' },
+        ],
+      })
+    ).toEqual([issues[0]]);
   });
 
   it('lists the business IDs of the failed issues', () => {
@@ -127,5 +144,20 @@ describe('failed issues', () => {
     expect(failedIssueList(issues, result('1', '2', '3', '4'), 2)).toBe(
       'A-1, A-2 +2'
     );
+  });
+});
+
+describe('withFreshData', () => {
+  it('replaces issues by their current version', () => {
+    const stale = [
+      { id: '1', workflowStateId: 'open' },
+      { id: '2', workflowStateId: 'open' },
+    ];
+    const fresh = [
+      { id: '2', workflowStateId: 'done' },
+      { id: '3', workflowStateId: 'open' },
+    ];
+
+    expect(withFreshData(stale, fresh)).toEqual([stale[0], fresh[0]]);
   });
 });
