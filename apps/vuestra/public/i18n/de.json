@@ -29,6 +29,8 @@
   "service-desk": "Service Desk",
   "tickets": "Tickets",
   "customers": "Kunden",
+  "system": "System",
+  "batch-jobs": "Batch-Jobs",
   "error": "Fehler",
   "not-found": "404 Nicht gefunden",
   "sec-nav": {
@@ -57,7 +59,8 @@
     "tooltip-desk-booking": "Einen Arbeitsplatz buchen",
     "tooltip-bookings": "Deine anstehenden und abgeschlossenen Arbeitsplatzbuchungen",
     "tooltip-office-presence": "Wer an einem Tag in Ihrer Organisation einen Arbeitsplatz gebucht hat",
-    "tooltip-colleagues": "Ihre bevorzugten Kolleg:innen und wo sie als Nächstes sitzen"
+    "tooltip-colleagues": "Ihre bevorzugten Kolleg:innen und wo sie als Nächstes sitzen",
+    "tooltip-batch-jobs": "Batch-Jobs starten, planen und überwachen"
   },
   "confirmationService": {
     "confirm": "Bestätigen",

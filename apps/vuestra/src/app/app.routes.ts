@@ -5,6 +5,12 @@ import { DataRoutes } from '@vuestra/core/common';
 
 export const appRoutes: DataRoutes = [
   {
+    path: 'batches',
+    loadChildren: () => import('@vuestra/batches/feature'),
+    title: 'batch-jobs',
+    canActivate: [AuthGuard],
+  },
+  {
     path: 'blog',
     loadChildren: () => import('@vuestra/blog/feature-shell'),
     title: 'blog',

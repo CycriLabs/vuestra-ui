@@ -81,6 +81,13 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
           </a>
 
           <div class="text-muted-foreground text-xs uppercase">
+            {{ t('system') }}
+          </div>
+          <a routerLink="/batches" variant="outline" vx-button>
+            {{ t('batch-jobs') }}
+          </a>
+
+          <div class="text-muted-foreground text-xs uppercase">
             {{ t('about') }}
           </div>
           <a routerLink="/blog" variant="outline" vx-button>
