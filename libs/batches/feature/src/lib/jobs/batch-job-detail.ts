@@ -31,6 +31,7 @@ import {
   BatchStatusTag,
   refetchWhileRunning,
 } from '../shared';
+import { BatchJobStarter } from '../start/batch-job-starter';
 import { BatchJobExecutions } from './batch-job-executions';
 import { BatchJobParameters } from './batch-job-parameters';
 import { BatchJobSchedules } from './batch-job-schedules';
@@ -71,6 +72,11 @@ import { BatchJobSchedules } from './batch-job-schedules';
       </ng-container>
 
       <ng-container *vxShellActions>
+        @if (job(); as job) {
+          <button vx-button (click)="starter.start(job)">
+            <vx-icon>play_arrow</vx-icon> {{ t('start') }}
+          </button>
+        }
         <button
           variant="outline"
           vx-button
@@ -216,11 +222,13 @@ import { BatchJobSchedules } from './batch-job-schedules';
       }
     </ng-container>
   `,
+  providers: [BatchJobStarter],
 })
 export class BatchJobDetail {
   private readonly transloco = inject(TranslocoService);
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(BatchJobsApiService);
+  protected readonly starter = inject(BatchJobStarter);
 
   protected readonly jobName = injectParams(PATH_PARAM_JOB_NAME);
 

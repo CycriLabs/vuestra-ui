@@ -1,6 +1,9 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
+import { Dialog } from '@vuestra/components/dialog';
+import { ToastService } from '@vuestra/components/toast';
+import { of } from 'rxjs';
 import {
   provideFeatureShellSlotsTesting,
   renderFeatureShellSlot,
@@ -22,10 +25,14 @@ describe('BatchJobsOverview', () => {
   let element: HTMLElement;
   let httpController: HttpTestingController;
   let actions: HTMLElement;
+  let openDialog: ReturnType<typeof vi.fn>;
+  let toast: { success: ReturnType<typeof vi.fn> };
 
   const text = () => textOf(element);
 
   beforeEach(async () => {
+    openDialog = vi.fn();
+    toast = { success: vi.fn() };
     await TestBed.configureTestingModule({
       imports: [BatchJobsOverview, batchesTranslocoTesting()],
       providers: [
@@ -33,6 +40,8 @@ describe('BatchJobsOverview', () => {
         provideHttpTesting(),
         provideFeatureShellSlotsTesting(),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
+        { provide: Dialog, useValue: { open: openDialog, openDialogs: [] } },
+        { provide: ToastService, useValue: toast },
       ],
     }).compileComponents();
 
@@ -122,5 +131,37 @@ describe('BatchJobsOverview', () => {
     await settleFixture(fixture);
 
     expect(text()).toContain('Exchange rate synchronization');
+  });
+
+  it('starts a job and offers to show the started execution', async () => {
+    await flush(JOBS_URL, list([job({})]));
+    await settleFixture(fixture);
+
+    const started = execution({ executionId: 13, status: 'STARTING' });
+    openDialog.mockReturnValue({ closed: of(started) });
+    (
+      fixture.componentInstance as unknown as {
+        starter: { start(job: unknown): void };
+      }
+    ).starter.start(job({}));
+
+    expect(openDialog).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ data: { job: job({}) } })
+    );
+    expect(toast.success).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: 'batches.sec-start.started',
+        params: { id: 13, job: 'Exchange rate synchronization' },
+      })
+    );
+    // the jobs show the new execution
+    await flush(JOBS_URL, list([job({ lastExecution: started })]));
+    await settleFixture(fixture);
+    expect(textOf(element)).toContain('Starting');
+
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
+    toast.success.mock.calls[0][0].action.run();
+    expect(navigate).toHaveBeenCalledWith(['/batches', 'executions', 13]);
   });
 });
