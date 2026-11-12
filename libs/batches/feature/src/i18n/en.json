@@ -55,7 +55,8 @@
     "errors": {
       "load": "The batch jobs could not be loaded: {{ error }}"
     },
-    "open-execution": "Open execution #{{ id }}"
+    "open-execution": "Open execution #{{ id }}",
+    "start": "Start"
   },
   "sec-job-detail": {
     "refresh": "Refresh",
@@ -99,7 +100,8 @@
     "errors": {
       "load": "The batch job could not be loaded: {{ error }}"
     },
-    "all-executions": "All executions"
+    "all-executions": "All executions",
+    "start": "Start"
   },
   "sec-executions": {
     "executions": "Executions",
@@ -194,5 +196,28 @@
       "restart": "The execution could not be restarted",
       "not-found": "The execution no longer exists."
     }
+  },
+  "parameters": {
+    "time-zone-hint": "In your time zone ({{ zone }})",
+    "errors": {
+      "required": "This parameter is required.",
+      "max-length": "Please enter at most {{ maxLength }} characters.",
+      "pattern": "Please enter a value in the format {{ pattern }}.",
+      "allowed-values": "Please choose one of {{ values }}.",
+      "integer": "Please enter a whole number.",
+      "min": "Please enter a value of at least {{ min }}.",
+      "max": "Please enter a value of at most {{ max }}.",
+      "min-date": "Please enter a date on or after {{ min }}.",
+      "max-date": "Please enter a date on or before {{ max }}."
+    }
+  },
+  "sec-start": {
+    "title": "Start {{ job }}",
+    "no-parameters": "The job has no parameters that can be set for a manual start; it runs with its defaults.",
+    "fixed-parameters": "{{ count }} further parameters keep their defaults.",
+    "cancel": "Cancel",
+    "start": "Start",
+    "started": "Execution #{{ id }} of {{ job }} has been started.",
+    "show-execution": "Show execution"
   }
 }

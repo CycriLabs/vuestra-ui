@@ -27,6 +27,7 @@ import {
   BatchStatusTag,
   refetchWhileRunning,
 } from '../shared';
+import { BatchJobStarter } from '../start/batch-job-starter';
 
 const I18N = 'batches.sec-jobs';
 
@@ -176,6 +177,10 @@ const I18N = 'batches.sec-jobs';
               </button>
               <vx-menu #jobMenu="ngMenu">
                 <ng-template ngMenuContent>
+                  <button value="start" vxMenuItem (click)="starter.start(job)">
+                    <vx-icon>play_arrow</vx-icon>
+                    <span>{{ t('start') }}</span>
+                  </button>
                   <button value="details" vxMenuItem (click)="openJob(job)">
                     <vx-icon>info</vx-icon>
                     <span>{{ t('show-details') }}</span>
@@ -188,12 +193,14 @@ const I18N = 'batches.sec-jobs';
       }
     </ng-container>
   `,
+  providers: [BatchJobStarter],
 })
 export class BatchJobsOverview {
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(BatchJobsApiService);
+  protected readonly starter = inject(BatchJobStarter);
 
   protected readonly I18N = I18N;
 
