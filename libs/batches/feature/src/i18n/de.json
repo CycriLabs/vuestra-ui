@@ -55,7 +55,8 @@
     "errors": {
       "load": "Die Batch-Jobs konnten nicht geladen werden: {{ error }}"
     },
-    "open-execution": "Ausführung #{{ id }} öffnen"
+    "open-execution": "Ausführung #{{ id }} öffnen",
+    "start": "Starten"
   },
   "sec-job-detail": {
     "refresh": "Aktualisieren",
@@ -91,7 +92,8 @@
     "errors": {
       "load": "Der Batch-Job konnte nicht geladen werden: {{ error }}"
     },
-    "all-executions": "Alle Ausführungen"
+    "all-executions": "Alle Ausführungen",
+    "start": "Starten"
   },
   "sec-executions": {
     "executions": "Ausführungen",
@@ -186,5 +188,28 @@
       "restart": "Die Ausführung konnte nicht neu gestartet werden",
       "not-found": "Die Ausführung existiert nicht mehr."
     }
+  },
+  "parameters": {
+    "time-zone-hint": "In Ihrer Zeitzone ({{ zone }})",
+    "errors": {
+      "required": "Dieser Parameter ist erforderlich.",
+      "max-length": "Bitte geben Sie höchstens {{ maxLength }} Zeichen ein.",
+      "pattern": "Bitte geben Sie einen Wert im Format {{ pattern }} ein.",
+      "allowed-values": "Bitte wählen Sie einen der Werte {{ values }}.",
+      "integer": "Bitte geben Sie eine ganze Zahl ein.",
+      "min": "Bitte geben Sie mindestens {{ min }} ein.",
+      "max": "Bitte geben Sie höchstens {{ max }} ein.",
+      "min-date": "Bitte geben Sie ein Datum ab {{ min }} ein.",
+      "max-date": "Bitte geben Sie ein Datum bis {{ max }} ein."
+    }
+  },
+  "sec-start": {
+    "title": "{{ job }} starten",
+    "no-parameters": "Der Job hat keine Parameter, die beim manuellen Start gesetzt werden können; er läuft mit seinen Standardwerten.",
+    "fixed-parameters": "{{ count }} weitere Parameter behalten ihre Standardwerte.",
+    "cancel": "Abbrechen",
+    "start": "Starten",
+    "started": "Ausführung #{{ id }} von {{ job }} wurde gestartet.",
+    "show-execution": "Ausführung anzeigen"
   }
 }
