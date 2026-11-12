@@ -1,33 +1,41 @@
 import { computed, inject, Injector, signal } from '@angular/core';
-import { createPayload } from '@vuestra/backend/api';
+import { CollectionDto, createPayload } from '@vuestra/backend/api';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
 import { ApiError, injectQuery, QueryClient } from '@vuestra/core/http';
 import { translate } from '@vuestra/core/i18n';
 import {
+  BulkIssuesResultDto,
+  BulkUpdateIssuesDto,
   IssueDto,
   IssuePriority,
   IssuesRequestParamDto,
   IssueType,
-  UpdateIssueDto,
 } from '@vuestra/projects/api';
 import {
   ISSUES_KEYS,
   IssuesApiService,
   PROJECT_ISSUES_KEYS,
   PROJECTS_KEYS,
-  ProjectIssuesApiService,
   ProjectsApiService,
   ProjectsRepository,
 } from '@vuestra/projects/data-access';
 import { PersonsRepository } from '@vuestra/persons/data-access';
 import { truthy } from '@vuestra/utilities/rxjs';
-import { catchError, forkJoin, lastValueFrom, map, of } from 'rxjs';
+import { lastValueFrom } from 'rxjs';
 import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
-import { commonProject, moveTargets } from './bulk-actions';
+import {
+  commonProject,
+  failedIssueList,
+  failedIssues,
+  moveTargets,
+  withFreshData,
+} from './bulk-actions';
 
 const I18N = 'projects.secIssuesOverview';
+
+type BulkAction = 'move' | 'assign' | 'delete';
 
 /** Selected values of the filter chips of the issues overview. */
 export interface IssueFilter {
@@ -61,7 +69,6 @@ export class IssuesOverviewStore {
   private readonly dialogService = inject(Dialog);
   private readonly toastService = inject(ToastService);
   private readonly issuesApiService = inject(IssuesApiService);
-  private readonly projectIssuesApiService = inject(ProjectIssuesApiService);
   private readonly projectsApiService = inject(ProjectsApiService);
   private readonly projectsRepository = inject(ProjectsRepository);
   private readonly personsRepository = inject(PersonsRepository);
@@ -154,73 +161,93 @@ export class IssuesOverviewStore {
 
   /** Assigns the selected issues to the person, or unassigns them. */
   assign(personId: string | null) {
-    this.updateIssues(this.selection(), { assignee: personId }, 'assign');
+    this.updateIssues(this.selection(), { assignee: personId ?? '' }, 'assign');
   }
 
   private updateIssues(
     issues: readonly IssueDto[],
-    payload: UpdateIssueDto,
+    change: Omit<BulkUpdateIssuesDto, 'issueIds'>,
     action: 'move' | 'assign'
   ) {
-    if (issues.length === 0) {
-      return;
-    }
-
-    forkJoin(
-      issues.map(issue =>
-        this.projectIssuesApiService
-          .update(issue.project.slug, issue.businessId, createPayload(payload))
-          .pipe(
-            map(() => true),
-            catchError(() => of(false))
-          )
+    this.issuesApiService
+      .bulkUpdate(
+        createPayload({ issueIds: issues.map(issue => issue.id), ...change })
       )
-    ).subscribe(results => {
-      const done = results.filter(Boolean).length;
-      this.refresh();
-      const params = { count: done, total: results.length };
-      if (done === results.length) {
-        this.toastService.success({
-          title: translate(`${I18N}.bulk.${action}.title`),
-          message: translate(`${I18N}.bulk.${action}.success`, params),
-        });
-      } else {
-        this.toastService.error({
-          title: translate(`${I18N}.bulk.${action}.title`),
-          message: translate(`${I18N}.bulk.${action}.partial`, params),
-        });
-      }
-    });
+      .subscribe({
+        next: ({ data }) => this.report(action, issues, data),
+        error: (err: ApiError) => this.reportError(action, err),
+      });
   }
 
   private deleteIssues(selection: readonly IssueDto[]) {
     this.issuesApiService
       .bulkDelete(createPayload({ issueIds: selection.map(issue => issue.id) }))
       .subscribe({
-        next: () => {
-          this.refresh();
-          this.toastService.success({
-            title: translate(`${I18N}.bulk.delete.title`),
-            message: translate(`${I18N}.bulk.delete.success`, {
-              count: selection.length,
-            }),
-          });
-        },
-        error: (err: ApiError) =>
-          this.toastService.error({
-            title: translate(`${I18N}.bulk.delete.title`),
-            message: translate(`${I18N}.bulk.delete.error`, {
-              message: err.message,
-            }),
-          }),
+        next: ({ data }) => this.report('delete', selection, data),
+        error: (err: ApiError) => this.reportError('delete', err),
       });
   }
 
-  private refresh() {
-    this.selection.set([]);
-    this.queryClient.invalidateQueries({ queryKey: ISSUES_KEYS.all() });
-    this.queryClient.invalidateQueries({
-      queryKey: PROJECT_ISSUES_KEYS.all(),
+  /**
+   * Refreshes the issues and keeps the ones the action failed for selected,
+   * so they stay visible in the table and the bar.
+   */
+  private report(
+    action: BulkAction,
+    issues: readonly IssueDto[],
+    result: BulkIssuesResultDto
+  ) {
+    void this.refresh(failedIssues(issues, result));
+    const title = translate(`${I18N}.bulk.${action}.title`);
+    if (result.failed.length === 0) {
+      this.toastService.success({
+        title,
+        message: translate(`${I18N}.bulk.${action}.success`, {
+          count: result.succeeded.length,
+        }),
+      });
+      return;
+    }
+
+    this.toastService.error({
+      title,
+      message: translate(`${I18N}.bulk.${action}.partial`, {
+        count: result.succeeded.length,
+        total: issues.length,
+        issues: failedIssueList(issues, result),
+      }),
     });
+  }
+
+  private reportError(action: BulkAction, err: ApiError) {
+    this.toastService.error({
+      title: translate(`${I18N}.bulk.${action}.title`),
+      message: translate(`${I18N}.bulk.error`, { message: err.message }),
+    });
+  }
+
+  /**
+   * Reloads the issues and selects the given ones; once reloaded, they are
+   * replaced by their current version, so e.g. the move targets fit their
+   * state.
+   */
+  private async refresh(selection: readonly IssueDto[] = []) {
+    this.selection.set(selection);
+    await Promise.all([
+      this.queryClient.invalidateQueries({ queryKey: ISSUES_KEYS.all() }),
+      this.queryClient.invalidateQueries({
+        queryKey: PROJECT_ISSUES_KEYS.all(),
+      }),
+    ]);
+    if (selection.length === 0) {
+      return;
+    }
+
+    const fresh = this.queryClient
+      .getQueriesData<CollectionDto<IssueDto>>({
+        queryKey: [...ISSUES_KEYS.all(), 'criteria'],
+      })
+      .flatMap(([, data]) => data?.data ?? []);
+    this.selection.update(issues => withFreshData(issues, fresh));
   }
 }

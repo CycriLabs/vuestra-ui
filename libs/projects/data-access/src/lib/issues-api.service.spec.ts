@@ -53,7 +53,51 @@ describe('IssuesApiService', () => {
     expect(await result).toEqual(response);
   });
 
+  it('should bulk update issues', async () => {
+    const response = {
+      data: { succeeded: ['1'], failed: [] },
+      metadata: {},
+    };
+
+    const result$ = service.bulkUpdate({
+      data: { issueIds: ['1'], workflowStateId: 'done' },
+      metadata: {},
+    });
+    const result = firstValueFrom(result$);
+
+    const req = httpController.expectOne({
+      method: 'POST',
+      url: `https://api.cycrilabs.com/api/business/command/projects/issues/bulk-update`,
+    });
+    expect(req.request.body.data).toEqual({
+      issueIds: ['1'],
+      workflowStateId: 'done',
+    });
+    req.flush(response);
+
+    expect(await result).toEqual(response);
+  });
+
+  it('should not bulk update without issue ids', async () => {
+    const result$ = service.bulkUpdate({
+      data: { issueIds: [], assignee: '' },
+      metadata: {},
+    });
+    const result = firstValueFrom(result$, { defaultValue: undefined });
+
+    httpController.expectNone(
+      `https://api.cycrilabs.com/api/business/command/projects/issues/bulk-update`
+    );
+
+    expect(await result).toBeUndefined();
+  });
+
   it('should bulk delete issues', async () => {
+    const response = {
+      data: { succeeded: ['1'], failed: [{ issueId: '2', reason: 'gone' }] },
+      metadata: {},
+    };
+
     const result$ = service.bulkDelete({
       data: { issueIds: ['1', '2'] },
       metadata: {},
@@ -65,9 +109,9 @@ describe('IssuesApiService', () => {
         method: 'POST',
         url: `https://api.cycrilabs.com/api/business/command/projects/issues/bulk-delete`,
       })
-      .flush(null);
+      .flush(response);
 
-    expect(await result).toBeNull();
+    expect(await result).toEqual(response);
   });
 
   it('should return empty observable when bulk delete has no issue ids', async () => {

@@ -3,15 +3,18 @@ import {
   CollectionDto,
   CollectionRequestDto,
   ProcessRequestDto,
+  ProcessResponseDto,
 } from '@vuestra/backend/api';
 import { RequestBuilder } from '@vuestra/core/http';
 import {
   BulkDeleteIssuesDto,
+  BulkIssuesResultDto,
+  BulkUpdateIssuesDto,
   IssueDto,
   IssuesApi,
   IssuesRequestParamDto,
 } from '@vuestra/projects/api';
-import { Observable, of } from 'rxjs';
+import { EMPTY, Observable } from 'rxjs';
 
 export const ISSUES_KEYS = {
   all: () => ['issues'] as const,
@@ -40,19 +43,38 @@ export class IssuesApiService {
     });
   }
 
-  bulkDelete(
-    payload: ProcessRequestDto<BulkDeleteIssuesDto>
-  ): Observable<void> {
+  /**
+   * Changes the state and/or assignee of the issues in one request; the
+   * result lists the issues the change failed for.
+   */
+  bulkUpdate(
+    payload: ProcessRequestDto<BulkUpdateIssuesDto>
+  ): Observable<ProcessResponseDto<BulkIssuesResultDto>> {
     if (payload.data.issueIds.length === 0) {
-      return of();
+      return EMPTY;
     }
 
-    return this.rb.post<void, ProcessRequestDto<BulkDeleteIssuesDto>>(
-      IssuesApi.COMMAND_ISSUES_BULK_DELETE,
-      {
-        value: payload,
-      }
-    );
+    return this.rb.post<
+      ProcessResponseDto<BulkIssuesResultDto>,
+      ProcessRequestDto<BulkUpdateIssuesDto>
+    >(IssuesApi.COMMAND_ISSUES_BULK_UPDATE, { value: payload });
+  }
+
+  /**
+   * Deletes the issues in one request; the result lists the issues that
+   * could not be deleted.
+   */
+  bulkDelete(
+    payload: ProcessRequestDto<BulkDeleteIssuesDto>
+  ): Observable<ProcessResponseDto<BulkIssuesResultDto>> {
+    if (payload.data.issueIds.length === 0) {
+      return EMPTY;
+    }
+
+    return this.rb.post<
+      ProcessResponseDto<BulkIssuesResultDto>,
+      ProcessRequestDto<BulkDeleteIssuesDto>
+    >(IssuesApi.COMMAND_ISSUES_BULK_DELETE, { value: payload });
   }
 
   readChildren(
