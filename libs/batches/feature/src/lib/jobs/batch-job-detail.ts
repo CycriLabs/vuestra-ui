@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { BatchJob } from '@vuestra/batches/api';
 import {
   BATCHES_KEYS,
@@ -56,6 +57,7 @@ import { BatchJobSchedules } from './batch-job-schedules';
     FeatureShellTitle,
     Icon,
     NotificationBox,
+    RouterLink,
     SkeletonDirective,
     Tag,
     TranslocoDirective,
@@ -179,6 +181,15 @@ import { BatchJobSchedules } from './batch-job-schedules';
           >
             <vx-card-header>
               <vx-card-title>{{ t('recent-executions') }}</vx-card-title>
+              <a
+                size="sm"
+                variant="outline"
+                vx-button
+                [queryParams]="{ job: job.jobName }"
+                [routerLink]="['/batches', 'executions']"
+              >
+                {{ t('all-executions') }}
+              </a>
             </vx-card-header>
             <batch-job-executions [jobName]="job.jobName" />
           </vx-card>

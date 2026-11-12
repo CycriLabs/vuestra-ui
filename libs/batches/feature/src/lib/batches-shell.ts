@@ -28,6 +28,7 @@ import { TranslocoDirective } from '@vuestra/core/i18n';
           [attr.aria-label]="t('title')"
         >
           <a routerLink="jobs" vxTabLink>{{ t('tabs.jobs') }}</a>
+          <a routerLink="executions" vxTabLink>{{ t('tabs.executions') }}</a>
         </nav>
       </ng-container>
     </vx-feature-shell-container>
