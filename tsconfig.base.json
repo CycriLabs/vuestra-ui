@@ -32,6 +32,10 @@
       ],
       "@vuestra/attachments/shared": ["./libs/attachments/shared/src/index.ts"],
       "@vuestra/backend/api": ["./libs/backend/api/src/index.ts"],
+      "@vuestra/batches/api": ["./libs/batches/api/src/index.ts"],
+      "@vuestra/batches/data-access": [
+        "./libs/batches/data-access/src/index.ts"
+      ],
       "@vuestra/blog/api": ["./libs/blog/api/src/index.ts"],
       "@vuestra/blog/data-access": ["./libs/blog/data-access/src/index.ts"],
       "@vuestra/blog/feature-shell": ["./libs/blog/feature-shell/src/index.ts"],
