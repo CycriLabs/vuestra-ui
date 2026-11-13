@@ -6,10 +6,8 @@ import { Input } from '@vuestra/components/input';
 import { Select } from '@vuestra/components/select';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
 import { BatchScheduleFormModel } from './batch-schedule-form-model';
-import { describeCron, SCHEDULE_PRESETS, WEEKDAYS } from './cron';
-
-/** A Monday, to name the weekdays in the user's language. */
-const MONDAY = new Date(2024, 0, 1);
+import { SCHEDULE_PRESETS, WEEKDAYS, weekdayName } from './cron';
+import { describeCronIn } from './cron-description';
 
 /**
  * When a schedule executes: a preset with the time, weekday or day of month
@@ -125,16 +123,18 @@ export class BatchScheduleTiming {
   });
 
   protected readonly weekdays = computed(() => {
-    const format = new Intl.DateTimeFormat(this.lang(), { weekday: 'long' });
-    return WEEKDAYS.map((value, index) => ({
+    const lang = this.lang();
+    return WEEKDAYS.map(value => ({
       value,
-      label: format.format(
-        new Date(MONDAY.getFullYear(), MONDAY.getMonth(), index + 1)
-      ),
+      label: weekdayName(value, lang),
     }));
   });
 
   protected readonly description = computed(() =>
-    describeCron(this.form().cronExpression().value(), this.lang())
+    describeCronIn(
+      this.transloco,
+      this.form().cronExpression().value(),
+      this.lang()
+    )
   );
 }

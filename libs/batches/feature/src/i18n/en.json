@@ -290,6 +290,14 @@
       "monthly": "Monthly",
       "custom": "Custom cron expression"
     },
+    "descriptions": {
+      "every-5-minutes": "Every 5 minutes",
+      "every-15-minutes": "Every 15 minutes",
+      "hourly": "Every hour, on the hour",
+      "daily": "Daily at {{ time }}",
+      "weekly": "Every {{ weekday }} at {{ time }}",
+      "monthly": "On day {{ day }} of every month at {{ time }}"
+    },
     "weekday": "Weekday",
     "day-of-month": "Day of the month",
     "day-of-month-hint": "1 to 28, so it occurs in every month",

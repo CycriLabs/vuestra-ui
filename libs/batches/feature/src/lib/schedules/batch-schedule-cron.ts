@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoService } from '@vuestra/core/i18n';
-import { describeCron } from './cron';
+import { describeCronIn } from './cron-description';
 
 /**
  * The timing of a schedule: the cron expression in words, the expression
@@ -31,6 +31,6 @@ export class BatchScheduleCron {
   readonly timeZone = input.required<string>();
 
   protected readonly description = computed(() =>
-    describeCron(this.cronExpression(), this.lang())
+    describeCronIn(this.transloco, this.cronExpression(), this.lang())
   );
 }

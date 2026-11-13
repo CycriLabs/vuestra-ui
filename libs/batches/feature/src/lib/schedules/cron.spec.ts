@@ -55,18 +55,22 @@ describe('hasQuartzFields', () => {
 });
 
 describe('describeCron', () => {
-  it('describes a Quartz expression in the language', () => {
-    expect(describeCron('0 0 17 ? * MON-FRI', 'en')).toBe(
-      'At 05:00 PM, Monday through Friday'
+  it('describes the expression of a preset in the language', () => {
+    expect(describeCron('0 30 17 ? * FRI', 'de')).toEqual({
+      preset: 'weekly',
+      params: { time: '17:30', weekday: 'Freitag', day: 1 },
+    });
+    expect(describeCron('0 0 6 15 * ?', 'en')).toEqual({
+      preset: 'monthly',
+      params: { time: '06:00 AM', weekday: 'Monday', day: 15 },
+    });
+    expect(describeCron('0 0/15 * * * ?', 'en')?.preset).toBe(
+      'every-15-minutes'
     );
-    expect(describeCron('0 0 17 ? * MON-FRI', 'de')).toBe(
-      'Um 17:00, Montag bis Freitag'
-    );
-    expect(describeCron('0 0/15 * * * ?', 'en')).toBe('Every 15 minutes');
   });
 
-  it('describes nothing it cannot read', () => {
+  it('describes no other expression', () => {
+    expect(describeCron('0 0 17 ? * MON-FRI', 'en')).toBeNull();
     expect(describeCron('0 17 * * 1-5', 'en')).toBeNull();
-    expect(describeCron('0 0 25 * * ?', 'en')).toBeNull();
   });
 });

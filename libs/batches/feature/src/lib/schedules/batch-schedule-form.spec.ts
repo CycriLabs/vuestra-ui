@@ -143,7 +143,7 @@ describe('BatchScheduleForm', () => {
     );
     expect(input('batch-schedule-cron').value).toBe('0 0 6 * * ?');
     expect(input('batch-schedule-cron').readOnly).toBe(true);
-    expect(text()).toContain(`At 06:00 AM (${BROWSER_ZONE})`);
+    expect(text()).toContain(`Daily at 06:00 AM (${BROWSER_ZONE})`);
     expect(input('batch-schedule-days').value).toBe('7');
     expect(input('batch-schedule-dryRun')).toBeNull();
     expect(text()).toContain('1 more parameters always use their default.');
@@ -157,7 +157,7 @@ describe('BatchScheduleForm', () => {
     form['time']().value.set('17:30');
     await settle();
     expect(input('batch-schedule-cron').value).toBe('0 30 17 ? * FRI');
-    expect(text()).toContain('At 05:30 PM, only on Friday');
+    expect(text()).toContain('Every Friday at 05:30 PM');
     await flushPreview('0 30 17 ? * FRI');
 
     await submit();
@@ -251,9 +251,7 @@ describe('BatchScheduleForm', () => {
     // no preset builds the expression
     expect(text()).toContain('Custom cron expression');
     expect(input('batch-schedule-cron').value).toBe('0 0 17 ? * MON-FRI');
-    expect(text()).toContain(
-      'At 05:00 PM, Monday through Friday (Europe/Berlin)'
-    );
+    expect(text()).toContain('Quartz syntax');
     expect(input('batch-schedule-days').value).toBe('3');
     await flushPreview('0 0 17 ? * MON-FRI');
 

@@ -112,7 +112,7 @@ describe('BatchSchedulesOverview', () => {
 
     expect(text()).toContain('Workdays');
     expect(text()).toContain('Exchange rate synchronization');
-    expect(text()).toContain('At 05:00 PM, Monday through Friday');
+    expect(text()).toContain('Every hour, on the hour');
     expect(text()).toContain('0 0 17 ? * MON-FRI');
     expect(text()).toContain('Europe/Berlin');
     expect(text()).toContain('Failed');

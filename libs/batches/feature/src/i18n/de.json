@@ -290,6 +290,14 @@
       "monthly": "Monatlich",
       "custom": "Eigener Cron-Ausdruck"
     },
+    "descriptions": {
+      "every-5-minutes": "Alle 5 Minuten",
+      "every-15-minutes": "Alle 15 Minuten",
+      "hourly": "Jede volle Stunde",
+      "daily": "Täglich um {{ time }}",
+      "weekly": "Jeden {{ weekday }} um {{ time }}",
+      "monthly": "Monatlich am {{ day }}. um {{ time }}"
+    },
     "weekday": "Wochentag",
     "day-of-month": "Tag des Monats",
     "day-of-month-hint": "1 bis 28, damit er in jedem Monat vorkommt",

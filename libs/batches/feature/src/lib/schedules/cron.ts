@@ -1,6 +1,3 @@
-import cronstrue from 'cronstrue';
-import 'cronstrue/locales/de';
-
 /** Ready-made timings of a schedule; `custom` takes any cron expression. */
 export const SCHEDULE_PRESETS = [
   'every-5-minutes',
@@ -112,34 +109,44 @@ export function hasQuartzFields(cron: string): boolean {
   return fields === 6 || fields === 7;
 }
 
-/** Languages cronstrue describes in; others fall back to English. */
-const CRON_LOCALES = ['en', 'de'];
+/** The name of a Quartz weekday, e.g. `MON`, in the language. */
+export function weekdayName(weekday: string, lang: string): string {
+  return new Intl.DateTimeFormat(lang, { weekday: 'long' }).format(
+    // 1 January 2024 is a Monday
+    new Date(2024, 0, 1 + WEEKDAYS.indexOf(weekday))
+  );
+}
 
-/** Whether the locale writes times with 24 hours, e.g. `17:00`. */
-function uses24Hours(locale: string): boolean {
-  const hourCycle = new Intl.DateTimeFormat(locale, {
-    hour: 'numeric',
-  }).resolvedOptions().hourCycle;
-  return hourCycle === 'h23' || hourCycle === 'h24';
+/** The parameters of the i18n description of a timing. */
+export interface TimingDescription {
+  preset: Exclude<SchedulePreset, 'custom'>;
+  params: { time: string; weekday: string; day: number | null };
 }
 
 /**
- * Describes a Quartz cron expression in words, e.g. `0 0 17 ? * MON-FRI` as
- * "At 05:00 PM, Monday through Friday"; `null` if it is no valid expression.
- * The times are those of the schedule's time zone.
+ * What describes an expression of a preset in words, e.g. `0 30 17 ? * FRI`
+ * as weekly on Friday at 17:30; `null` for any other expression. The times
+ * are those of the schedule's time zone.
  */
-export function describeCron(cron: string, lang: string): string | null {
-  if (!hasQuartzFields(cron)) {
+export function describeCron(
+  cron: string,
+  lang: string
+): TimingDescription | null {
+  const timing = detectTiming(cron);
+  if (timing.preset === 'custom') {
     return null;
   }
-  const locale = CRON_LOCALES.includes(lang) ? lang : 'en';
-  try {
-    return cronstrue.toString(cron.trim(), {
-      locale,
-      use24HourTimeFormat: uses24Hours(lang),
-      throwExceptionOnParseError: true,
-    });
-  } catch {
-    return null;
-  }
+  const [hour, minute] = timeParts(timing.time);
+  const time = new Intl.DateTimeFormat(lang, {
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date(2024, 0, 1, hour, minute));
+  return {
+    preset: timing.preset,
+    params: {
+      time,
+      weekday: weekdayName(timing.weekday, lang),
+      day: timing.dayOfMonth,
+    },
+  };
 }

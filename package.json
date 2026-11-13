@@ -62,7 +62,6 @@
     "@tanstack/angular-query-experimental": "^5.103.1",
     "angular-oauth2-oidc": "^22.0.2",
     "class-variance-authority": "^0.7.1",
-    "cronstrue": "^3.38.0",
     "date-fns": "^4.4.0",
     "express": "^4.21.2",
     "gridstack": "^13.3.0",
