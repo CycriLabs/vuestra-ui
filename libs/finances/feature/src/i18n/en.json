@@ -567,12 +567,6 @@
     "rate": "Rate",
     "source": "Source",
     "actions": "Actions",
-    "any-currency": "Any currency",
-    "any-source": "Any source",
-    "filter-start-date": "From date",
-    "filter-end-date": "Until date",
-    "filter-range": "The end date must not be before the start date.",
-    "reset-filters": "Reset filters",
     "sources": {
       "MANUAL": "Manual",
       "SYNCHRONIZED": "Synchronized"

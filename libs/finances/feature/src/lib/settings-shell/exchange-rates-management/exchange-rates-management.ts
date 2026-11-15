@@ -4,6 +4,7 @@ import { CardImports } from '@vuestra/components/card';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { FilterBar } from '@vuestra/components/filter-bar';
 import { Icon } from '@vuestra/components/icon';
 import { MenuImports } from '@vuestra/components/menu';
 import { NotificationBox } from '@vuestra/components/notification';
@@ -26,7 +27,6 @@ import {
   SyncExchangeRatesDialog,
   SyncExchangeRatesDialogData,
 } from '../../exchange-rate-dialog';
-import { ExchangeRateFilterBar } from './exchange-rate-filter-bar';
 import { ExchangeRateSyncPanel } from './exchange-rate-sync-panel';
 import { ExchangeRatesStore } from './exchange-rates.store';
 
@@ -45,9 +45,9 @@ const RATE_FORMAT: Intl.NumberFormatOptions = {
     CardImports,
     CellDef,
     DataTable,
-    ExchangeRateFilterBar,
     ExchangeRateSyncPanel,
     FeatureShellActions,
+    FilterBar,
     Icon,
     MenuImports,
     NotificationBox,
@@ -82,11 +82,7 @@ const RATE_FORMAT: Intl.NumberFormatOptions = {
 
         <vx-card class="gap-4" role="region" [attr.aria-label]="t('rates')">
           <vx-card-content>
-            <exchange-rate-filter-bar
-              [filter]="store.filterForm"
-              [filtered]="store.filtered()"
-              (resetFilter)="store.resetFilter()"
-            />
+            <vx-filter-bar [label]="t('filters')" [state]="store.filters" />
           </vx-card-content>
 
           @if (ratesError(); as error) {
@@ -112,7 +108,9 @@ const RATE_FORMAT: Intl.NumberFormatOptions = {
               [columns]="columns"
               [data]="store.entities()"
               [emptyLabel]="
-                store.filtered() ? I18N + '.no-matches' : I18N + '.no-rates'
+                store.filters.active()
+                  ? I18N + '.no-matches'
+                  : I18N + '.no-rates'
               "
               [loading]="store.rates.isFetching()"
               [loadingLabel]="I18N + '.loading'"

@@ -1,13 +1,13 @@
-import {
-  computed,
-  effect,
-  inject,
-  linkedSignal,
-  signal,
-  untracked,
-} from '@angular/core';
-import { form, validate } from '@angular/forms/signals';
+import { computed, effect, inject, signal, untracked } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { createPayload, SortParameter } from '@vuestra/backend/api';
+import { DateRange } from '@vuestra/components/date-picker';
+import {
+  dateRangeFilter,
+  filterState,
+  selectFilter,
+} from '@vuestra/components/filter-bar';
+import { FilterOption } from '@vuestra/components/filter-chip';
 import { TableState } from '@vuestra/components/table';
 import { ToastService } from '@vuestra/components/toast';
 import {
@@ -22,6 +22,7 @@ import {
   ExchangeRateDto,
   ExchangeRateQueryParams,
   ExchangeRateSource,
+  ExchangeRateSources,
   ExchangeRateSyncDto,
 } from '@vuestra/finances/api';
 import {
@@ -30,6 +31,7 @@ import {
   INVESTMENTS_KEYS,
   REPORTS_KEYS,
 } from '@vuestra/finances/data-access';
+import { currencyOptions } from '@vuestra/finances/ui';
 import { lastValueFrom } from 'rxjs';
 import { apiErrorMessage, formatRateDate } from '../../exchange-rate-dialog';
 
@@ -38,21 +40,14 @@ const I18N = 'finances.sec-exchange-rates';
 /** Interval to read the status of a running synchronization. */
 export const SYNC_RUNNING_INTERVAL = 2_000;
 
+/** The filters of the rates, as `toQueryParams` takes them. */
 export interface ExchangeRateFilter {
-  fromCurrency: string;
-  toCurrency: string;
-  startDate: Date | null;
-  endDate: Date | null;
+  fromCurrency: string | null;
+  toCurrency: string | null;
+  /** The days the rates are effective from. */
+  date: DateRange | null;
   source: ExchangeRateSource | null;
 }
-
-export const EMPTY_FILTER: ExchangeRateFilter = {
-  fromCurrency: '',
-  toCurrency: '',
-  startDate: null,
-  endDate: null,
-  source: null,
-};
 
 const INITIAL_STATE: TableState = {
   pageIndex: 1,
@@ -66,10 +61,12 @@ export function toQueryParams(
 ): ExchangeRateQueryParams {
   const { pageIndex, pageSize, sort } = state;
   return {
-    fromCurrency: filter.fromCurrency || undefined,
-    toCurrency: filter.toCurrency || undefined,
-    startDate: filter.startDate ? formatRateDate(filter.startDate) : undefined,
-    endDate: filter.endDate ? formatRateDate(filter.endDate) : undefined,
+    fromCurrency: filter.fromCurrency ?? undefined,
+    toCurrency: filter.toCurrency ?? undefined,
+    startDate: filter.date?.start
+      ? formatRateDate(filter.date.start)
+      : undefined,
+    endDate: filter.date?.end ? formatRateDate(filter.date.end) : undefined,
     source: filter.source ?? undefined,
     $top: pageSize,
     $skip: (pageIndex - 1) * pageSize,
@@ -85,47 +82,41 @@ export class ExchangeRatesStore {
   private readonly queryClient = inject(QueryClient);
   private readonly service = inject(ExchangeRatesApiService);
 
-  /** The filter as entered; applied while it is valid. */
-  readonly filter = signal<ExchangeRateFilter>(EMPTY_FILTER);
-  readonly filterForm = form(this.filter, schemaPath => {
-    validate(schemaPath.endDate, ({ value, valueOf }) => {
-      const startDate = valueOf(schemaPath.startDate);
-      const endDate = value();
-      return startDate && endDate && startDate > endDate
-        ? {
-            kind: 'range',
-            message: this.transloco.translate(`${I18N}.filter-range`),
-          }
-        : undefined;
-    });
-  });
-
-  readonly filtered = computed(
-    () => JSON.stringify(this.filter()) !== JSON.stringify(EMPTY_FILTER)
-  );
-
-  private readonly appliedFilter = linkedSignal<
-    { filter: ExchangeRateFilter; valid: boolean },
-    ExchangeRateFilter
-  >({
-    source: () => ({
-      filter: this.filter(),
-      valid: this.filterForm().valid(),
-    }),
-    computation: ({ filter, valid }, previous) =>
-      valid ? filter : (previous?.value ?? EMPTY_FILTER),
-    equal: (a, b) => JSON.stringify(a) === JSON.stringify(b),
+  private readonly lang = toSignal(this.transloco.langChanges$, {
+    initialValue: this.transloco.getActiveLang(),
   });
 
   /** Paging and sort; a changed filter starts at the first page again. */
-  readonly state = linkedSignal<ExchangeRateFilter, TableState>({
-    source: this.appliedFilter,
-    computation: (_, previous) =>
-      previous ? { ...previous.value, pageIndex: 1 } : INITIAL_STATE,
-  });
+  readonly state = signal<TableState>(INITIAL_STATE);
+
+  readonly filters = filterState(
+    {
+      fromCurrency: selectFilter({
+        label: `${I18N}.from-currency`,
+        options: () => this.currencies(),
+        searchable: true,
+        param: 'from',
+      }),
+      toCurrency: selectFilter({
+        label: `${I18N}.to-currency`,
+        options: () => this.currencies(),
+        searchable: true,
+        param: 'to',
+      }),
+      date: dateRangeFilter({ label: `${I18N}.effective-date` }),
+      source: selectFilter({
+        label: `${I18N}.source`,
+        options: () => this.sources(),
+        values: ExchangeRateSources,
+      }),
+    },
+    {
+      onChange: () => this.state.update(state => ({ ...state, pageIndex: 1 })),
+    }
+  );
 
   private readonly params = computed(() =>
-    toQueryParams(this.appliedFilter(), this.state())
+    toQueryParams(this.filters.value(), this.state())
   );
 
   readonly rates = injectQuery(() => {
@@ -190,10 +181,6 @@ export class ExchangeRatesStore {
     });
   }
 
-  resetFilter() {
-    this.filter.set(EMPTY_FILTER);
-  }
-
   setState(state: TableState) {
     this.state.set(state);
   }
@@ -233,6 +220,23 @@ export class ExchangeRatesStore {
       error,
       this.transloco.translate(`${I18N}.errors.unreachable`)
     );
+  }
+
+  /** The currencies, named in the language, e.g. "EUR – Euro". */
+  private currencies(): FilterOption<string>[] {
+    return currencyOptions(this.lang()).map(({ code, label }) => ({
+      value: code,
+      label,
+    }));
+  }
+
+  /** The sources, translated again when the language changes. */
+  private sources(): FilterOption<ExchangeRateSource>[] {
+    this.lang();
+    return ExchangeRateSources.map(value => ({
+      value,
+      label: this.transloco.translate(`${I18N}.sources.${value}`),
+    }));
   }
 
   private follow(run: ExchangeRateSyncDto) {

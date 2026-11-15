@@ -3,6 +3,7 @@ import {
   TestRequest,
 } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
 import {
@@ -21,7 +22,7 @@ import { ExchangeRateDto, ExchangeRateSyncDto } from '@vuestra/finances/api';
 import { of } from 'rxjs';
 import en from '../../../i18n/en.json';
 import { ExchangeRatesManagement } from './exchange-rates-management';
-import { toQueryParams } from './exchange-rates.store';
+import { ExchangeRatesStore, toQueryParams } from './exchange-rates.store';
 
 const API = 'https://api.cycrilabs.com/api/business';
 const RATES_URL = `${API}/query/accounting/exchange-rates`;
@@ -119,6 +120,7 @@ describe('ExchangeRatesManagement', () => {
       ],
       providers: [
         provideHttpTesting(),
+        provideRouter([]),
         provideFeatureShellSlotsTesting(),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: ToastService, useValue: toast },
@@ -151,6 +153,31 @@ describe('ExchangeRatesManagement', () => {
     expect(text()).toContain(
       'No synchronization has run since the server was started.'
     );
+  });
+
+  it('keeps the filters in the URL and shows their first page', async () => {
+    await flushRates();
+    await flush(SYNC_URL, null, { status: 404, statusText: 'Not Found' });
+    await settleFixture(fixture);
+    const store = fixture.debugElement.injector.get(ExchangeRatesStore);
+    store.setState({ ...store.state(), pageIndex: 2 });
+    await flush(`${RATES_URL}?$skip=25&$sort=date,desc&$top=25`, {
+      data: [],
+      meta: { count: 0, filterCount: 0, totalCount: 0 },
+    });
+
+    store.filters.set({ fromCurrency: 'EUR', source: 'MANUAL' });
+    await flush(
+      `${RATES_URL}?$skip=0&$sort=date,desc&$top=25&fromCurrency=EUR&source=MANUAL`,
+      {
+        data: [RATES[1]],
+        meta: { count: 1, filterCount: 1, totalCount: 1 },
+      }
+    );
+    await settleFixture(fixture);
+
+    expect(TestBed.inject(Router).url).toBe('/?from=EUR&source=MANUAL');
+    expect(store.state().pageIndex).toBe(1);
   });
 
   it('shows an error with a retry when the rates cannot be loaded', async () => {
@@ -307,9 +334,8 @@ describe('toQueryParams', () => {
       toQueryParams(
         {
           fromCurrency: 'EUR',
-          toCurrency: '',
-          startDate: new Date(2026, 9, 1),
-          endDate: null,
+          toCurrency: null,
+          date: { start: new Date(2026, 9, 1), end: null },
           source: 'MANUAL',
         },
         {
