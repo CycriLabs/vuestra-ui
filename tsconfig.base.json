@@ -36,6 +36,7 @@
       "@vuestra/batches/data-access": [
         "./libs/batches/data-access/src/index.ts"
       ],
+      "@vuestra/batches/feature": ["./libs/batches/feature/src/index.ts"],
       "@vuestra/blog/api": ["./libs/blog/api/src/index.ts"],
       "@vuestra/blog/data-access": ["./libs/blog/data-access/src/index.ts"],
       "@vuestra/blog/feature-shell": ["./libs/blog/feature-shell/src/index.ts"],

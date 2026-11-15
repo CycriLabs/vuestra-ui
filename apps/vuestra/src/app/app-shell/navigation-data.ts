@@ -216,6 +216,18 @@ export function createNavigationData(): Observable<NavigationData> {
             },
           ],
         },
+        {
+          title: 'system',
+          icon: 'settings_applications',
+          type: 'divider',
+          hidden: !user,
+        },
+        {
+          title: 'batch-jobs',
+          tooltip: 'sec-nav.tooltip-batch-jobs',
+          url: 'batches',
+          hidden: !user,
+        },
       ],
     }))
   );

@@ -1,0 +1,90 @@
+{
+  "title": "Stapelverarbeitung",
+  "jobs": "Batch-Jobs",
+  "job": "Batch-Job",
+  "tabs": {
+    "jobs": "Jobs"
+  },
+  "execution-id": "Ausführung",
+  "source": "Auslöser",
+  "start": "Start",
+  "duration": "Dauer",
+  "status": "Status",
+  "name": "Name",
+  "cron-expression": "Cron-Ausdruck",
+  "enabled": "Aktiv",
+  "disabled": "Inaktiv",
+  "next-execution": "Nächste Ausführung",
+  "statuses": {
+    "STARTING": "Startet",
+    "STARTED": "Läuft",
+    "STOPPING": "Wird gestoppt",
+    "STOPPED": "Gestoppt",
+    "FAILED": "Fehlgeschlagen",
+    "COMPLETED": "Abgeschlossen",
+    "COMPLETED_WITH_FAILURES": "Mit Fehlern abgeschlossen",
+    "ABANDONED": "Aufgegeben"
+  },
+  "sources": {
+    "MANUAL": "Manuell",
+    "SCHEDULED": "Zeitplan"
+  },
+  "errors": {
+    "unreachable": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+  },
+  "sec-jobs": {
+    "job": "Job",
+    "schedules": "Zeitpläne",
+    "last-execution": "Letzte Ausführung",
+    "next-execution": "Nächste Ausführung",
+    "actions": "Aktionen",
+    "job-actions": "Aktionen für {{ job }}",
+    "show-details": "Details anzeigen",
+    "no-schedules": "Keine Zeitpläne",
+    "active-schedules": "{{ enabled }} von {{ total }} aktiv",
+    "never-executed": "Noch nie ausgeführt",
+    "not-scheduled": "Nicht geplant",
+    "no-jobs": "Es gibt keine Batch-Jobs.",
+    "loading": "Batch-Jobs werden geladen…",
+    "refresh": "Aktualisieren",
+    "retry": "Erneut versuchen",
+    "errors": {
+      "load": "Die Batch-Jobs konnten nicht geladen werden: {{ error }}"
+    }
+  },
+  "sec-job-detail": {
+    "refresh": "Aktualisieren",
+    "retry": "Erneut versuchen",
+    "concurrent-allowed": "Parallele Ausführungen erlaubt",
+    "last-execution": "Letzte Ausführung",
+    "next-execution": "Nächste Ausführung",
+    "never-executed": "Dieser Job wurde noch nie ausgeführt.",
+    "not-scheduled": "Kein aktiver Zeitplan führt diesen Job aus.",
+    "parameters": "Parameter",
+    "schedules": "Zeitpläne",
+    "active-schedules": "{{ enabled }} von {{ total }} aktiv",
+    "recent-executions": "Letzte Ausführungen",
+    "parameter": "Parameter",
+    "type": "Typ",
+    "default-value": "Standardwert",
+    "constraints": "Einschränkungen",
+    "changeable": "Änderbar",
+    "required": "Pflichtfeld",
+    "manually-changeable": "Beim manuellen Start",
+    "schedulable": "In Zeitplänen",
+    "default-only": "Immer der Standardwert",
+    "constraint-min": "Mindestens {{ value }}",
+    "constraint-max": "Höchstens {{ value }}",
+    "constraint-max-length": "Höchstens {{ value }} Zeichen",
+    "constraint-pattern": "Format:",
+    "constraint-allowed-values": "Einer von {{ values }}",
+    "no-parameters": "Dieser Job hat keine Parameter.",
+    "no-schedules": "Dieser Job hat keine Zeitpläne.",
+    "no-executions": "Dieser Job wurde noch nicht ausgeführt.",
+    "not-found": "Job nicht gefunden",
+    "not-found-text": "Es gibt keinen Batch-Job „{{ job }}“.",
+    "errors": {
+      "load": "Der Batch-Job konnte nicht geladen werden: {{ error }}"
+    }
+  }
+}

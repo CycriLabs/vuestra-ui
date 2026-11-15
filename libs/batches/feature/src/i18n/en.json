@@ -1,0 +1,90 @@
+{
+  "title": "Batch processing",
+  "jobs": "Batch jobs",
+  "job": "Batch job",
+  "tabs": {
+    "jobs": "Jobs"
+  },
+  "execution-id": "Execution",
+  "source": "Source",
+  "start": "Start",
+  "duration": "Duration",
+  "status": "Status",
+  "name": "Name",
+  "cron-expression": "Cron expression",
+  "enabled": "Enabled",
+  "disabled": "Disabled",
+  "next-execution": "Next execution",
+  "statuses": {
+    "STARTING": "Starting",
+    "STARTED": "Running",
+    "STOPPING": "Stopping",
+    "STOPPED": "Stopped",
+    "FAILED": "Failed",
+    "COMPLETED": "Completed",
+    "COMPLETED_WITH_FAILURES": "Completed with failures",
+    "ABANDONED": "Abandoned"
+  },
+  "sources": {
+    "MANUAL": "Manual",
+    "SCHEDULED": "Scheduled"
+  },
+  "errors": {
+    "unreachable": "The server cannot be reached. Check your connection and try again."
+  },
+  "sec-jobs": {
+    "job": "Job",
+    "schedules": "Schedules",
+    "last-execution": "Last execution",
+    "next-execution": "Next execution",
+    "actions": "Actions",
+    "job-actions": "Actions of {{ job }}",
+    "show-details": "Show details",
+    "no-schedules": "No schedules",
+    "active-schedules": "{{ enabled }} of {{ total }} active",
+    "never-executed": "Never executed",
+    "not-scheduled": "Not scheduled",
+    "no-jobs": "There are no batch jobs.",
+    "loading": "Loading the batch jobs…",
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "errors": {
+      "load": "The batch jobs could not be loaded: {{ error }}"
+    }
+  },
+  "sec-job-detail": {
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "concurrent-allowed": "Concurrent executions allowed",
+    "last-execution": "Last execution",
+    "next-execution": "Next execution",
+    "never-executed": "This job has never been executed.",
+    "not-scheduled": "No enabled schedule executes this job.",
+    "parameters": "Parameters",
+    "schedules": "Schedules",
+    "active-schedules": "{{ enabled }} of {{ total }} active",
+    "recent-executions": "Recent executions",
+    "parameter": "Parameter",
+    "type": "Type",
+    "default-value": "Default",
+    "constraints": "Constraints",
+    "changeable": "Can be set",
+    "required": "Required",
+    "manually-changeable": "On manual start",
+    "schedulable": "In schedules",
+    "default-only": "Always the default",
+    "constraint-min": "At least {{ value }}",
+    "constraint-max": "At most {{ value }}",
+    "constraint-max-length": "At most {{ value }} characters",
+    "constraint-pattern": "Format:",
+    "constraint-allowed-values": "One of {{ values }}",
+    "no-parameters": "This job has no parameters.",
+    "no-schedules": "This job has no schedules.",
+    "no-executions": "This job has not been executed yet.",
+    "not-found": "Job not found",
+    "not-found-text": "There is no batch job \"{{ job }}\".",
+    "errors": {
+      "load": "The batch job could not be loaded: {{ error }}"
+    }
+  }
+}
