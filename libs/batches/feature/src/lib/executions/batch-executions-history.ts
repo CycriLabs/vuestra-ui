@@ -5,12 +5,12 @@ import {
   BATCHES_KEYS,
   BatchExecutionsApiService,
   BatchJobsApiService,
-  BatchSchedulesApiService,
 } from '@vuestra/batches/data-access';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { FilterBar } from '@vuestra/components/filter-bar';
 import { Icon } from '@vuestra/components/icon';
 import { NotificationBox } from '@vuestra/components/notification';
 import {
@@ -33,8 +33,8 @@ import {
   refetchWhileRunning,
 } from '../shared';
 import { BatchExecutionActions } from './batch-execution-actions';
-import { BatchExecutionFilterBar } from './batch-execution-filter-bar';
 import { BatchExecutionMenu } from './batch-execution-menu';
+import { BatchScheduleFilterTag } from './batch-schedule-filter-tag';
 import {
   batchExecutionsParams,
   toExecutionQueryParams,
@@ -51,14 +51,15 @@ const I18N = 'batches.sec-executions';
   selector: 'batch-executions-history',
   imports: [
     BatchDurationPipe,
-    BatchExecutionFilterBar,
     BatchExecutionMenu,
+    BatchScheduleFilterTag,
     BatchStatusTag,
     Button,
     CardImports,
     CellDef,
     DataTable,
     DateTimeDisplayComponent,
+    FilterBar,
     FeatureShellActions,
     Icon,
     NotificationBox,
@@ -82,15 +83,15 @@ const I18N = 'batches.sec-executions';
 
       <vx-card class="gap-4" role="region" [attr.aria-label]="t('executions')">
         <vx-card-content>
-          <batch-execution-filter-bar
-            [filter]="params.filter()"
-            [filtered]="params.filtered()"
-            [jobs]="jobs()"
-            [jobsLoading]="jobsQuery.isLoading()"
-            [scheduleName]="scheduleName()"
-            (changeFilter)="params.setFilter($event)"
-            (resetFilter)="params.resetFilter()"
-          />
+          <vx-filter-bar [label]="t('filters')" [state]="params.filters">
+            @if (params.filters.value().schedule; as scheduleId) {
+              <batch-schedule-filter-tag
+                [fallbackName]="scheduleName()"
+                [scheduleId]="scheduleId"
+                (removed)="params.filters.set({ schedule: null })"
+              />
+            }
+          </vx-filter-bar>
         </vx-card-content>
 
         @if (error(); as error) {
@@ -114,7 +115,9 @@ const I18N = 'batches.sec-executions';
             [columns]="columns"
             [data]="executions()"
             [emptyLabel]="
-              params.filtered() ? I18N + '.no-matches' : I18N + '.no-executions'
+              params.filters.active()
+                ? I18N + '.no-matches'
+                : I18N + '.no-executions'
             "
             [loading]="executionsQuery.isFetching()"
             [loadingLabel]="I18N + '.loading'"
@@ -199,13 +202,14 @@ export class BatchExecutionsHistory {
   private readonly queryClient = inject(QueryClient);
   private readonly executionsService = inject(BatchExecutionsApiService);
   private readonly jobsService = inject(BatchJobsApiService);
-  private readonly schedulesService = inject(BatchSchedulesApiService);
 
   protected readonly I18N = I18N;
-  protected readonly params = batchExecutionsParams();
+  protected readonly params = batchExecutionsParams(() =>
+    this.jobs().map(job => ({ value: job.jobName, label: job.displayName }))
+  );
 
   private readonly queryParams = computed(() =>
-    toExecutionQueryParams(this.params.filter(), this.params.state())
+    toExecutionQueryParams(this.params.filters.value(), this.params.state())
   );
 
   protected readonly executionsQuery = injectQuery(() => {
@@ -226,17 +230,6 @@ export class BatchExecutionsHistory {
     queryFn: () => lastValueFrom(this.jobsService.read()),
   }));
 
-  /** The schedule filtered by, for its name; it may have been deleted. */
-  private readonly scheduleQuery = injectQuery(() => {
-    const scheduleId = this.params.filter().scheduleId ?? '';
-    return {
-      queryKey: BATCHES_KEYS.schedule(scheduleId),
-      queryFn: () => lastValueFrom(this.schedulesService.readOne(scheduleId)),
-      enabled: !!scheduleId,
-      retry: false,
-    };
-  });
-
   protected readonly executions = computed(
     () => this.executionsQuery.data()?.data ?? []
   );
@@ -244,12 +237,11 @@ export class BatchExecutionsHistory {
     () => this.executionsQuery.data()?.meta.totalCount ?? 0
   );
   protected readonly jobs = computed(() => this.jobsQuery.data()?.data ?? []);
+  /** Name of a schedule of the page, while the filtered one is loaded. */
   protected readonly scheduleName = computed(
     () =>
-      this.scheduleQuery.data()?.name ??
       this.executions().find(execution => execution.scheduleName)
-        ?.scheduleName ??
-      null
+        ?.scheduleName ?? null
   );
 
   protected readonly error = computed(() => {

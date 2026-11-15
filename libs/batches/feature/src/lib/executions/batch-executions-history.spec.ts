@@ -46,7 +46,7 @@ describe('BatchExecutionsHistory', () => {
   const text = () => textOf(harness.routeNativeElement as HTMLElement);
   const history = () =>
     harness.routeDebugElement?.componentInstance as BatchExecutionsHistory & {
-      params: { setFilter(change: object): void };
+      params: { filters: { set(change: object): void } };
     };
 
   async function open(url: string) {
@@ -111,7 +111,7 @@ describe('BatchExecutionsHistory', () => {
 
   it('filters by the query parameters, e.g. of a schedule', async () => {
     await open(
-      '/batches/executions?job=exchange-rate-sync&status=FAILED&schedule=schedule-1&from=2026-11-01&to=2026-11-12&sort=status,asc&page=2'
+      '/batches/executions?job=exchange-rate-sync&status=FAILED&schedule=schedule-1&started=2026-11-01..2026-11-12&sort=status,asc&page=2'
     );
     const request = await flush(
       request =>
@@ -146,7 +146,7 @@ describe('BatchExecutionsHistory', () => {
     await flush(JOBS_URL, list([job({})]));
     await settleFixture(harness.fixture);
 
-    history().params.setFilter({ status: 'COMPLETED' });
+    history().params.filters.set({ status: 'COMPLETED' });
     await flush(
       `${EXECUTIONS_URL}?$skip=0&$sort=createTime,desc&$top=25&status=COMPLETED`,
       list([])
