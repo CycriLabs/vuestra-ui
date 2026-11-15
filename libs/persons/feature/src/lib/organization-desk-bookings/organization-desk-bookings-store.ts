@@ -1,7 +1,14 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { computed, inject, Injectable } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
+import {
+  dateRangeFilter,
+  filterState,
+  searchFilter,
+  selectFilter,
+} from '@vuestra/components/filter-bar';
+import { FilterOption } from '@vuestra/components/filter-chip';
 import { TableState } from '@vuestra/components/table';
 import { ToastService } from '@vuestra/components/toast';
 import {
@@ -14,10 +21,10 @@ import {
 import { TranslocoService } from '@vuestra/core/i18n';
 import {
   DeskBookingDto,
-  DeskBookingSlot,
-  DESK_TYPES,
-  DeskType,
+  DeskBookingSlotMapping,
   DeskBookingStatus,
+  DESK_TYPES,
+  DeskTypeMapping,
   OrganizationDeskBookingsRequestParamDto,
 } from '@vuestra/persons/api';
 import {
@@ -31,11 +38,13 @@ import {
 } from '@vuestra/persons/data-access';
 import { injectParams, linkedQueryParam } from '@vuestra/utilities/inject';
 import { truthy } from '@vuestra/utilities/rxjs';
-import { debounceTime, lastValueFrom, map, Observable, skip } from 'rxjs';
+import { lastValueFrom, map, Observable } from 'rxjs';
 import { saveFile } from '../desk-booking-changes/save-file';
 import {
   bookingErrorMessage,
   DESK_BOOKING_SLOTS,
+  isoDate,
+  personName,
 } from '../desk-booking/desk-booking-model';
 import {
   BOOKING_STATUS_PATHS,
@@ -43,22 +52,13 @@ import {
 } from '../my-desk-bookings/my-desk-bookings-store';
 import { PATH_PARAM_ORGANIZATION_ID } from '../organization-details/organization-details-store';
 
-/** Query parameters of the filter bar and the table. */
+/** Query parameters of the table; the filters keep their keys. */
 export const ORGANIZATION_DESK_BOOKINGS_PARAMS = {
-  floorPlan: 'floorPlan',
-  desk: 'desk',
-  person: 'person',
-  from: 'from',
-  to: 'to',
-  slot: 'slot',
-  type: 'type',
-  search: 'search',
   page: 'page',
   pageSize: 'pageSize',
 } as const;
 
 const I18N = 'persons.organizationDeskBookings';
-const SEARCH_DEBOUNCE = 300;
 const DEFAULT_PAGE_SIZE = 25;
 /** Employees offered by the person filter. */
 const MAX_EMPLOYEES = 500;
@@ -95,40 +95,6 @@ export class OrganizationDeskBookingsStore {
       : 'UPCOMING'
   );
 
-  readonly floorPlan = linkedQueryParam<string>(
-    ORGANIZATION_DESK_BOOKINGS_PARAMS.floorPlan
-  );
-  readonly desk = linkedQueryParam<string>(
-    ORGANIZATION_DESK_BOOKINGS_PARAMS.desk
-  );
-  readonly person = linkedQueryParam<string>(
-    ORGANIZATION_DESK_BOOKINGS_PARAMS.person
-  );
-  /** ISO date, inclusive. */
-  readonly from = linkedQueryParam<string>(
-    ORGANIZATION_DESK_BOOKINGS_PARAMS.from
-  );
-  /** ISO date, inclusive. */
-  readonly to = linkedQueryParam<string>(ORGANIZATION_DESK_BOOKINGS_PARAMS.to);
-  readonly slot = linkedQueryParam<DeskBookingSlot | null>(
-    ORGANIZATION_DESK_BOOKINGS_PARAMS.slot,
-    {
-      parse: value =>
-        DESK_BOOKING_SLOTS.includes(value as DeskBookingSlot)
-          ? (value as DeskBookingSlot)
-          : null,
-    }
-  );
-  readonly type = linkedQueryParam<DeskType | null>(
-    ORGANIZATION_DESK_BOOKINGS_PARAMS.type,
-    {
-      parse: value =>
-        DESK_TYPES.includes(value as DeskType) ? (value as DeskType) : null,
-    }
-  );
-  readonly search = linkedQueryParam<string>(
-    ORGANIZATION_DESK_BOOKINGS_PARAMS.search
-  );
   // set(null) removes the parameter, but leaves null in the signal
   private readonly pageParam = linkedQueryParam<number>(
     ORGANIZATION_DESK_BOOKINGS_PARAMS.page,
@@ -141,21 +107,6 @@ export class OrganizationDeskBookingsStore {
   /** The first page is 1. */
   readonly page = computed(() => Math.max(1, this.pageParam() || 1));
   readonly pageSize = computed(() => this.pageSizeParam() || DEFAULT_PAGE_SIZE);
-
-  /** What is typed into the search field; applied debounced. */
-  readonly searchInput = signal(this.search() ?? '');
-
-  readonly hasFilters = computed(
-    () =>
-      !!this.floorPlan() ||
-      !!this.desk() ||
-      !!this.person() ||
-      !!this.from() ||
-      !!this.to() ||
-      !!this.slot() ||
-      !!this.type() ||
-      !!this.search()
-  );
 
   readonly organizationsQuery = injectQuery(() => ({
     ...this.organizationsRepository.organizations(),
@@ -184,7 +135,7 @@ export class OrganizationDeskBookingsStore {
   /** The selected floor plan with its desks, for the desk filter. */
   readonly floorPlanQuery = injectQuery(() => {
     const id = this.organizationId();
-    const floorPlanId = this.floorPlan() ?? '';
+    const floorPlanId = this.filters.value().floorPlan ?? '';
     return {
       queryKey: FLOOR_PLANS_KEYS.floorPlan(id, floorPlanId),
       queryFn: () =>
@@ -193,7 +144,9 @@ export class OrganizationDeskBookingsStore {
     };
   });
   readonly desks = computed(() =>
-    this.floorPlan() ? (this.floorPlanQuery.data()?.desks ?? []) : []
+    this.filters.value().floorPlan
+      ? (this.floorPlanQuery.data()?.desks ?? [])
+      : []
   );
 
   readonly employeesQuery = injectQuery(() => {
@@ -207,18 +160,82 @@ export class OrganizationDeskBookingsStore {
   });
   readonly employees = computed(() => this.employeesQuery.data()?.data ?? []);
 
+  private readonly lang = toSignal(this.transloco.langChanges$, {
+    initialValue: this.transloco.getActiveLang(),
+  });
+
+  /**
+   * The filters of the bar; a change shows the first page, and changing the
+   * floor plan clears the desk of the previous one.
+   */
+  readonly filters = filterState(
+    {
+      search: searchFilter({
+        label: `${I18N}.filter.search`,
+        placeholder: `${I18N}.filter.searchPlaceholder`,
+      }),
+      person: selectFilter({
+        label: `${I18N}.filter.person`,
+        options: () =>
+          this.employees().map(employee => ({
+            value: employee.personId,
+            label: personName(employee),
+          })),
+        searchable: true,
+      }),
+      floorPlan: selectFilter({
+        label: `${I18N}.filter.floorPlan`,
+        options: () =>
+          this.floorPlans().map(floorPlan => ({
+            value: floorPlan.id,
+            label: `${floorPlan.name} · ${floorPlan.building}`,
+          })),
+      }),
+      desk: selectFilter({
+        label: `${I18N}.filter.desk`,
+        options: (): FilterOption<string>[] =>
+          this.desks().map(desk => ({ value: desk.id, label: desk.number })),
+        searchable: true,
+        // the desks are those of the floor plan
+        hidden: (): boolean => !this.filters.value().floorPlan,
+      }),
+      date: dateRangeFilter({ label: `${I18N}.filter.date` }),
+      slot: selectFilter({
+        label: `${I18N}.filter.slot`,
+        options: () =>
+          this.translatedOptions(DESK_BOOKING_SLOTS, DeskBookingSlotMapping),
+        values: DESK_BOOKING_SLOTS,
+      }),
+      type: selectFilter({
+        label: `${I18N}.filter.type`,
+        options: () => this.translatedOptions(DESK_TYPES, DeskTypeMapping),
+        values: DESK_TYPES,
+      }),
+    },
+    {
+      onChange: (changed: readonly string[]): void => {
+        if (changed.includes('floorPlan')) {
+          this.filters.set({ desk: null });
+        }
+        this.pageParam.set(null);
+      },
+    }
+  );
+
   readonly params = computed<OrganizationDeskBookingsRequestParamDto>(() => {
+    const { search, person, floorPlan, desk, date, slot, type } =
+      this.filters.value();
     const pageSize = this.pageSize();
     return {
       status: this.status(),
-      from: this.from() || undefined,
-      to: this.to() || undefined,
-      floorPlan: list(this.floorPlan()),
-      desk: list(this.desk()),
-      person: list(this.person()),
-      slot: list(this.slot()),
-      type: list(this.type()),
-      search: this.search() || undefined,
+      from: date?.start ? isoDate(date.start) : undefined,
+      to: date?.end ? isoDate(date.end) : undefined,
+      floorPlan: list(floorPlan),
+      desk: list(desk),
+      person: list(person),
+      slot: list(slot),
+      type: list(type),
+      search: search || undefined,
       $top: pageSize,
       $skip: (this.page() - 1) * pageSize,
     };
@@ -279,59 +296,6 @@ export class OrganizationDeskBookingsStore {
       }),
   }));
 
-  constructor() {
-    toObservable(this.searchInput)
-      .pipe(skip(1), debounceTime(SEARCH_DEBOUNCE))
-      .subscribe(search => this.setFilter(this.search, search.trim()));
-  }
-
-  /** Changing the floor plan clears the desk of the previous one. */
-  setFloorPlan(floorPlan: string | null) {
-    this.desk.set(null);
-    this.setFilter(this.floorPlan, floorPlan);
-  }
-
-  setDesk(desk: string | null) {
-    this.setFilter(this.desk, desk);
-  }
-
-  setPerson(person: string | null) {
-    this.setFilter(this.person, person);
-  }
-
-  setFrom(from: string | null) {
-    this.setFilter(this.from, from);
-  }
-
-  setTo(to: string | null) {
-    this.setFilter(this.to, to);
-  }
-
-  setSlot(slot: DeskBookingSlot | null) {
-    this.setFilter(this.slot, slot);
-  }
-
-  setType(type: DeskType | null) {
-    this.setFilter(this.type, type);
-  }
-
-  clearFilters() {
-    for (const param of [
-      this.floorPlan,
-      this.desk,
-      this.person,
-      this.from,
-      this.to,
-      this.search,
-    ]) {
-      param.set(null);
-    }
-    this.slot.set(null);
-    this.type.set(null);
-    this.searchInput.set('');
-    this.pageParam.set(null);
-  }
-
   setTableState(state: TableState) {
     this.pageParam.set(state.pageIndex > 1 ? state.pageIndex : null);
     this.pageSizeParam.set(
@@ -366,13 +330,16 @@ export class OrganizationDeskBookingsStore {
     this.cancelMutation.mutate(booking.id);
   }
 
-  /** Changing a filter shows its first page. */
-  private setFilter<T>(
-    param: { set: (value: T | null) => void },
-    value: T | null
-  ) {
-    param.set(value || null);
-    this.pageParam.set(null);
+  /** The options with their translations, again when the language changes. */
+  private translatedOptions<T extends string>(
+    values: readonly T[],
+    mapping: Record<T, string>
+  ): FilterOption<T>[] {
+    this.lang();
+    return values.map(value => ({
+      value,
+      label: this.transloco.translate(mapping[value]),
+    }));
   }
 }
 

@@ -760,18 +760,11 @@
       "search": "Suche",
       "searchPlaceholder": "Arbeitsplatz, Grundriss oder Person",
       "person": "Person",
-      "allPersons": "Alle Personen",
       "floorPlan": "Grundriss",
-      "allFloorPlans": "Alle Grundrisse",
       "desk": "Arbeitsplatz",
-      "allDesks": "Alle Arbeitsplätze",
-      "from": "Von",
-      "to": "Bis",
+      "date": "Datum",
       "slot": "Zeit",
-      "allSlots": "Alle Zeiten",
-      "clear": "Filter zurücksetzen",
-      "type": "Art",
-      "allTypes": "Alle Arten"
+      "type": "Art"
     },
     "newBooking": "Neue Buchung",
     "moreLabel": "Aktionen für die Buchung von {{person}} für Arbeitsplatz {{desk}} am {{date}}"
