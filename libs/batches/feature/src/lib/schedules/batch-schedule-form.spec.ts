@@ -5,7 +5,7 @@ import { By } from '@angular/platform-browser';
 import { HttpRequest } from '@angular/common/http';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { processErrorMapper } from '@vuestra/backend/api';
+import { queryErrorMapper } from '@vuestra/backend/api';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { provideFeatureShellSlotsTesting } from '@vuestra/components/feature-shell-container/testing';
 import { ToastService } from '@vuestra/components/toast';
@@ -13,7 +13,14 @@ import { provideHttpErrorMappers } from '@vuestra/core/http';
 import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { provideL10n } from '@vuestra/core/l10n';
 import { of } from 'rxjs';
-import { API, job, list, parameter, schedule } from '../testing/batch-fixtures';
+import {
+  API,
+  invalidRequest,
+  job,
+  list,
+  parameter,
+  schedule,
+} from '../testing/batch-fixtures';
 import {
   batchesTranslocoTesting,
   flush,
@@ -119,7 +126,7 @@ describe('BatchScheduleForm', () => {
           { path: '**', component: Empty },
         ]),
         provideHttpTesting(),
-        provideHttpErrorMappers(processErrorMapper),
+        provideHttpErrorMappers(queryErrorMapper),
         provideFeatureShellSlotsTesting(),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: ToastService, useValue: toast },
@@ -164,17 +171,14 @@ describe('BatchScheduleForm', () => {
     await submit();
     const request = httpController.expectOne(SCHEDULES_URL);
     expect(request.request.body).toEqual({
-      data: {
-        name: 'Exchange rate synchronization',
-        jobName: 'exchange-rate-sync',
-        cronExpression: '0 30 17 ? * FRI',
-        timeZone: BROWSER_ZONE,
-        enabled: true,
-        parameters: { days: 7 },
-      },
-      metadata: {},
+      name: 'Exchange rate synchronization',
+      jobName: 'exchange-rate-sync',
+      cronExpression: '0 30 17 ? * FRI',
+      timeZone: BROWSER_ZONE,
+      enabled: true,
+      parameters: { days: 7 },
     });
-    request.flush({ data: schedule({ id: 'schedule-9' }), metadata: {} });
+    request.flush(schedule({ id: 'schedule-9' }));
 
     await vi.waitFor(() =>
       expect(TestBed.inject(Router).url).toBe('/batches/schedules/schedule-9')
@@ -217,14 +221,7 @@ describe('BatchScheduleForm', () => {
     await settle();
     await flushPreview(
       '0 0 6 31 2 ?',
-      {
-        data: {
-          code: 'VALIDATION_ERROR',
-          message: 'Invalid cron expression "0 0 6 31 2 ?": never fires.',
-          details: [],
-        },
-        metadata: {},
-      },
+      invalidRequest('Invalid cron expression "0 0 6 31 2 ?": never fires.'),
       { status: 400, statusText: 'Bad Request' }
     );
     await vi.waitFor(async () => {
@@ -264,29 +261,17 @@ describe('BatchScheduleForm', () => {
     const request = httpController.expectOne(`${SCHEDULES_URL}/schedule-1`);
     expect(request.request.method).toBe('PUT');
     expect(request.request.body).toEqual({
-      data: {
-        name: 'Weekdays',
-        cronExpression: '0 0 17 ? * MON-FRI',
-        timeZone: 'Europe/Berlin',
-        enabled: true,
-        parameters: { days: 3 },
-      },
-      metadata: {},
+      name: 'Weekdays',
+      cronExpression: '0 0 17 ? * MON-FRI',
+      timeZone: 'Europe/Berlin',
+      enabled: true,
+      parameters: { days: 3 },
     });
     request.flush(
-      {
-        data: {
-          code: 'VALIDATION_ERROR',
-          message: 'Validation failed.',
-          details: [
-            {
-              detail: 'Parameter "days" must be at most 30.',
-              source: 'parameters.days',
-            },
-          ],
-        },
-        metadata: {},
-      },
+      invalidRequest({
+        detail: 'Parameter "days" must be at most 30.',
+        source: 'parameters.days',
+      }),
       { status: 400, statusText: 'Bad Request' }
     );
     await vi.waitFor(async () => {
@@ -303,7 +288,7 @@ describe('BatchScheduleForm', () => {
     await submit();
     httpController
       .expectOne(`${SCHEDULES_URL}/schedule-1`)
-      .flush({ data: schedule({ name: 'Weekdays' }), metadata: {} });
+      .flush(schedule({ name: 'Weekdays' }));
     await vi.waitFor(() =>
       expect(toast.success).toHaveBeenCalledWith(
         expect.objectContaining({

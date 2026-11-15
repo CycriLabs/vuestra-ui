@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { processErrorMapper } from '@vuestra/backend/api';
+import { queryErrorMapper } from '@vuestra/backend/api';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { provideFeatureShellSlotsTesting } from '@vuestra/components/feature-shell-container/testing';
 import { ToastService } from '@vuestra/components/toast';
@@ -13,7 +13,14 @@ import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { provideL10n } from '@vuestra/core/l10n';
 import { of } from 'rxjs';
 import { BatchSchedule } from '@vuestra/batches/api';
-import { API, execution, job, list, schedule } from '../testing/batch-fixtures';
+import {
+  API,
+  execution,
+  invalidRequest,
+  job,
+  list,
+  schedule,
+} from '../testing/batch-fixtures';
 import {
   batchesTranslocoTesting,
   flush,
@@ -81,7 +88,7 @@ describe('BatchSchedulesOverview', () => {
           { path: '**', component: Empty },
         ]),
         provideHttpTesting(),
-        provideHttpErrorMappers(processErrorMapper),
+        provideHttpErrorMappers(queryErrorMapper),
         provideFeatureShellSlotsTesting(),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: ToastService, useValue: toast },
@@ -148,10 +155,10 @@ describe('BatchSchedulesOverview', () => {
     await openSchedules([schedule({})]);
 
     actions().toggle(schedule({}));
-    await flush(`${COMMAND_URL}/schedule-1/disable`, {
-      data: schedule({ enabled: false }),
-      metadata: {},
-    });
+    await flush(
+      `${COMMAND_URL}/schedule-1/disable`,
+      schedule({ enabled: false })
+    );
     await vi.waitFor(() =>
       expect(toast.success).toHaveBeenCalledWith({
         message: 'batches.sec-schedule-actions.disabled',
@@ -179,7 +186,10 @@ describe('BatchSchedulesOverview', () => {
         },
       })
     );
-    const request = await flush(`${COMMAND_URL}/schedule-1`, null);
+    const request = await flush(`${COMMAND_URL}/schedule-1`, null, {
+      status: 204,
+      statusText: 'No Content',
+    });
     expect(request.request.method).toBe('DELETE');
     await flushRefresh([]);
     expect(text()).toContain('There are no schedules.');
@@ -189,10 +199,10 @@ describe('BatchSchedulesOverview', () => {
     await openSchedules([schedule({})]);
 
     actions().execute(schedule({}));
-    await flush(`${COMMAND_URL}/schedule-1/execute`, {
-      data: execution({ executionId: 14, status: 'STARTING' }),
-      metadata: {},
-    });
+    await flush(
+      `${COMMAND_URL}/schedule-1/execute`,
+      execution({ executionId: 14, status: 'STARTING' })
+    );
     await vi.waitFor(() =>
       expect(toast.success).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -214,15 +224,9 @@ describe('BatchSchedulesOverview', () => {
     actions().execute(schedule({}));
     await flush(
       `${COMMAND_URL}/schedule-1/execute`,
-      {
-        data: {
-          code: 'VALIDATION_ERROR',
-          message:
-            'Job "exchange-rate-sync" is already running (execution 12).',
-          details: [],
-        },
-        metadata: {},
-      },
+      invalidRequest(
+        'Job "exchange-rate-sync" is already running (execution 12).'
+      ),
       { status: 400, statusText: 'Bad Request' }
     );
     await vi.waitFor(() =>

@@ -11,7 +11,6 @@ import {
   untracked,
 } from '@angular/core';
 import { FieldTree, form, FormField, FormRoot } from '@angular/forms/signals';
-import { createPayload } from '@vuestra/backend/api';
 import { BatchJob, BatchSchedule } from '@vuestra/batches/api';
 import { BatchSchedulesApiService } from '@vuestra/batches/data-access';
 import { Button } from '@vuestra/components/button';
@@ -270,8 +269,8 @@ export class BatchScheduleForm implements OnInit {
     const schedule = this.schedule();
     const dto = toScheduleDto(job, this.model());
     return schedule
-      ? this.service.update(schedule.id, createPayload(dto))
-      : this.service.create(createPayload({ ...dto, jobName: job.jobName }));
+      ? this.service.update(schedule.id, dto)
+      : this.service.create({ ...dto, jobName: job.jobName });
   }
 
   /** Shows the errors at their fields, the others above the form. */
