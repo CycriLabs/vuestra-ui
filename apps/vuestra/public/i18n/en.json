@@ -71,6 +71,9 @@
     "loading": "Loading…",
     "expand": "Show details"
   },
+  "filterBar": {
+    "clear": "Clear filters"
+  },
   "filterChip": {
     "clear": "Clear filter",
     "noOptions": "Nothing to choose"

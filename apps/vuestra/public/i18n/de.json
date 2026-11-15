@@ -71,6 +71,9 @@
     "loading": "Wird geladen…",
     "expand": "Details anzeigen"
   },
+  "filterBar": {
+    "clear": "Filter zurücksetzen"
+  },
   "filterChip": {
     "clear": "Filter entfernen",
     "noOptions": "Keine Auswahl möglich"

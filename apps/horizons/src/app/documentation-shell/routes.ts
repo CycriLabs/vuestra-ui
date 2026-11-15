@@ -494,6 +494,18 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
+        path: 'filter-bar',
+        loadComponent: () =>
+          import('./documentation/components/filter-bar-docs').then(
+            m => m.FilterBarDocs
+          ),
+        title: 'Filter Bar',
+        data: {
+          description:
+            'Filter a page with chips defined as data and kept in the URL.',
+        },
+      },
+      {
         path: 'form-field',
         loadComponent: () =>
           import('./documentation/components/form-field-docs').then(

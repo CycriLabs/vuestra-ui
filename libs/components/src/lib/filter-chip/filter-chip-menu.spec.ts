@@ -8,6 +8,7 @@ import { FilterChipMenu, FilterOption } from './filter-chip-menu';
   template: `
     <vx-filter-chip-menu
       label="Type"
+      [multiple]="multiple()"
       [options]="options"
       [(selected)]="selected"
     />
@@ -20,6 +21,7 @@ class TestHost {
     { value: 'EPIC', label: 'Epic' },
   ];
   readonly selected = signal<readonly string[]>([]);
+  readonly multiple = signal(true);
 }
 
 // jsdom lacks the popover API, without which the CDK skips inline overlays.
@@ -99,6 +101,20 @@ describe('FilterChipMenu', () => {
 
     item('Clear filter').click();
     await fixture.whenStable();
+    expect(fixture.componentInstance.selected()).toEqual([]);
+  });
+
+  it('replaces the selected option in the single selection', async () => {
+    const { fixture, chip } = await create();
+    fixture.componentInstance.multiple.set(false);
+    await fixture.whenStable();
+
+    await choose(fixture, chip, 'Story');
+    expect(item('Story').getAttribute('role')).toBe('menuitemradio');
+    await choose(fixture, chip, 'Epic');
+    expect(fixture.componentInstance.selected()).toEqual(['EPIC']);
+
+    await choose(fixture, chip, 'Epic');
     expect(fixture.componentInstance.selected()).toEqual([]);
   });
 });

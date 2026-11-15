@@ -128,6 +128,18 @@
     "loading": "Loading…",
     "expand": "Show details"
   },
+  "filterBarDocs": {
+    "search": "Search",
+    "searchPlaceholder": "Search issues",
+    "status": "Status",
+    "type": "Type",
+    "organization": "Organization",
+    "due": "Due",
+    "created": "Created"
+  },
+  "filterBar": {
+    "clear": "Clear filters"
+  },
   "filterChip": {
     "clear": "Clear filter",
     "noOptions": "Nothing to choose"
