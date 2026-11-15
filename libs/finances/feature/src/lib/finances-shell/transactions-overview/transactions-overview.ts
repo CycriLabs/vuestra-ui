@@ -3,6 +3,7 @@ import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { Dialog } from '@vuestra/components/dialog';
 import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { FilterBar } from '@vuestra/components/filter-bar';
 import { Icon } from '@vuestra/components/icon';
 import { NotificationBox } from '@vuestra/components/notification';
 import { PageEvent } from '@vuestra/components/paginator';
@@ -27,7 +28,7 @@ import {
 import { injectTransactionCategoryUpdate } from '../../transaction-category-update';
 import { TransactionDetailsComponent } from '../../transaction-details';
 import { TransactionStats } from './transaction-stats';
-import { TransactionsFilterBar } from './transactions-filter-bar';
+import { TransactionsSearch } from './transactions-search';
 import { TransactionsStore } from './transactions.store';
 
 @Component({
@@ -38,13 +39,14 @@ import { TransactionsStore } from './transactions.store';
     CardImports,
     Icon,
     FeatureShellActions,
+    FilterBar,
     NotificationBox,
     SidePanel,
     SidePanelHeadless,
-    TransactionsFilterBar,
     TransactionDetailsComponent,
     TransactionList,
     TransactionStats,
+    TransactionsSearch,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
@@ -93,11 +95,17 @@ import { TransactionsStore } from './transactions.store';
               {{ transactionsError() }}
             </vx-notification-box>
           } @else {
-            <transactions-filter-bar
-              [activeDescendant]="list.activeId()"
-              [controls]="list.listboxId"
-              (navigate)="list.handleKeydown($event)"
-            />
+            <div class="flex flex-wrap items-center gap-2">
+              <transactions-search
+                [activeDescendant]="list.activeId()"
+                [controls]="list.listboxId"
+                (navigate)="list.handleKeydown($event)"
+              />
+              <vx-filter-bar
+                [label]="t('sec-transactions.filter')"
+                [state]="filters"
+              />
+            </div>
 
             <transaction-list
               #list
@@ -148,6 +156,7 @@ export class TransactionsOverview {
   protected readonly transactionsLoading = this.store.loading;
   protected readonly transactionsError = this.store.error;
   protected readonly selectedTransaction = this.store.selectedEntity;
+  protected readonly filters = this.store.filters;
   protected readonly categoryUpdate = injectTransactionCategoryUpdate();
 
   addTransaction() {

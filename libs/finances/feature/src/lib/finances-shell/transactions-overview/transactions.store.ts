@@ -1,60 +1,126 @@
 import { computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { addDays, DateRange } from '@vuestra/components/date-picker';
 import {
-  composeMixins,
-  DateRange,
-  Pagination,
-} from '@vuestra/core/data-access';
+  dateRangeFilter,
+  filterState,
+  formatDay,
+  multiSelectFilter,
+  searchFilter,
+} from '@vuestra/components/filter-bar';
+import { FilterOption } from '@vuestra/components/filter-chip';
+import { composeMixins, Pagination } from '@vuestra/core/data-access';
 import { injectQuery, QueryClient } from '@vuestra/core/http';
-import { CategoryDto, TransactionDto } from '@vuestra/finances/api';
+import { TranslocoService } from '@vuestra/core/i18n';
+import { endOfQuarter, startOfQuarter } from '@vuestra/core/time';
 import {
+  CategoryDto,
+  TransactionDto,
+  TransactionQueryParams,
+} from '@vuestra/finances/api';
+import {
+  CATEGORIES_KEYS,
+  CategoriesApiService,
   TRANSACTIONS_KEYS,
   TransactionsApiService,
 } from '@vuestra/finances/data-access';
 import { linkedQueryParam } from '@vuestra/utilities/inject';
 import { lastValueFrom } from 'rxjs';
 
-export class TransactionsStore extends composeMixins(Pagination, DateRange) {
-  private readonly queryClient = inject(QueryClient);
-  private readonly service = inject(TransactionsApiService);
+const I18N = 'finances.sec-transactions';
+/** Category filter value of the transactions without category. */
+export const UNCATEGORIZED = 'uncategorized';
 
+/** The days of the current quarter, shown until other days are picked. */
+export function currentQuarter(): DateRange {
+  const now = new Date();
+  const end = endOfQuarter(now);
+  return {
+    start: startOfQuarter(now),
+    end: new Date(end.getFullYear(), end.getMonth(), end.getDate()),
+  };
+}
+
+/** The start of a local day, as the server takes it, e.g. `2026-11-12T00:00:00`. */
+function startOfDayParam(day: Date): string {
+  return `${formatDay(day)}T00:00:00`;
+}
+
+/**
+ * The transactions of all accounts, filtered by description, category and
+ * the days they were issued, which are the current quarter until others are
+ * picked. Filters and page are kept in the query parameters.
+ */
+export class TransactionsStore extends composeMixins(Pagination) {
+  private readonly queryClient = inject(QueryClient);
+  private readonly transloco = inject(TranslocoService);
+  private readonly service = inject(TransactionsApiService);
+  private readonly categoriesService = inject(CategoriesApiService);
+
+  private readonly lang = toSignal(this.transloco.langChanges$, {
+    initialValue: this.transloco.getActiveLang(),
+  });
   private readonly queryParamTransactionId =
     linkedQueryParam<string>('transaction');
-  readonly descriptionFilter = linkedQueryParam<string>('description', {
-    defaultValue: '',
-  });
-  readonly categoryFilter = linkedQueryParam<string[]>('category', {
-    parse: value => (value ? value.split(',') : []),
-    stringify: (value: string[]) => value.join(','),
-  });
 
-  readonly transactions = injectQuery(() => ({
-    queryKey: TRANSACTIONS_KEYS.criteria(
-      this.startDate(),
-      this.endDate(),
-      this.descriptionFilter(),
-      this.categoryFilter(),
-      this.pageSize(),
-      this.pageIndex()
-    ),
-    queryFn: () =>
-      lastValueFrom(
-        this.service.read({
-          $skip: this.offset(),
-          $top: this.pageSize(),
-          ...this.filterParams(),
-        })
-      ),
+  private readonly categoriesQuery = injectQuery(() => ({
+    queryKey: CATEGORIES_KEYS.all(),
+    queryFn: () => lastValueFrom(this.categoriesService.read()),
   }));
 
-  readonly totals = injectQuery(() => ({
-    queryKey: TRANSACTIONS_KEYS.totals(
-      this.startDate(),
-      this.endDate(),
-      this.descriptionFilter(),
-      this.categoryFilter()
-    ),
-    queryFn: () => lastValueFrom(this.service.readTotals(this.filterParams())),
-  }));
+  readonly filters = filterState(
+    {
+      // shown by the page, as it moves through the results
+      description: searchFilter({
+        label: `${I18N}.search-placeholder`,
+        hidden: () => true,
+      }),
+      category: multiSelectFilter({
+        label: `${I18N}.category`,
+        options: () => this.categoryOptions(),
+        searchable: true,
+      }),
+      issued: dateRangeFilter({
+        label: `${I18N}.issue-date`,
+        defaultValue: currentQuarter,
+      }),
+    },
+    { onChange: () => this.pageIndex.set(this.getFirstPage()) }
+  );
+
+  /** The request of the filters; the end day is included. */
+  private readonly filterParams = computed<TransactionQueryParams>(() => {
+    const { description, category, issued } = this.filters.value();
+    return {
+      description: description || undefined,
+      category: category.length > 0 ? [...category] : undefined,
+      startDate: issued?.start ? startOfDayParam(issued.start) : undefined,
+      // the server takes the transactions before the end
+      endDate: issued?.end
+        ? startOfDayParam(addDays(issued.end, 1))
+        : undefined,
+    };
+  });
+
+  readonly transactions = injectQuery(() => {
+    const params = {
+      ...this.filterParams(),
+      $skip: this.offset(),
+      $top: this.pageSize(),
+    };
+    return {
+      queryKey: TRANSACTIONS_KEYS.criteria(params),
+      queryFn: () => lastValueFrom(this.service.read(params)),
+    };
+  });
+
+  readonly totals = injectQuery(() => {
+    const params = this.filterParams();
+    return {
+      queryKey: TRANSACTIONS_KEYS.totals(params),
+      queryFn: () => lastValueFrom(this.service.readTotals(params)),
+    };
+  });
 
   readonly entities = computed(() => this.transactions.data()?.data || []);
   readonly totalCount = computed(
@@ -69,15 +135,6 @@ export class TransactionsStore extends composeMixins(Pagination, DateRange) {
       ? this.transactions.data()?.data.find(entity => entity.id === id) || null
       : null;
   });
-
-  private filterParams() {
-    return {
-      startDate: this.startDate().toISOString().slice(0, -1),
-      endDate: this.endDate().toISOString().slice(0, -1),
-      category: this.categoryFilter(),
-      description: this.descriptionFilter(),
-    };
-  }
 
   selectEntity(entity: TransactionDto) {
     this.queryParamTransactionId.update(current =>
@@ -95,11 +152,36 @@ export class TransactionsStore extends composeMixins(Pagination, DateRange) {
     });
   }
 
-  setCategoryFilter(categories: CategoryDto[]) {
-    this.categoryFilter.set(categories.map(c => c.id));
+  /**
+   * The categories with their translated names, listed under their parent,
+   * after the transactions without category.
+   */
+  private categoryOptions(): FilterOption<string>[] {
+    // translated again when the language changes
+    this.lang();
+    const categories = this.categoriesQuery.data()?.data ?? [];
+    const names = new Map(
+      categories.map(category => [category.id, this.categoryName(category)])
+    );
+    return [
+      {
+        value: UNCATEGORIZED,
+        label: this.transloco.translate(`finances.category.${UNCATEGORIZED}`),
+      },
+      ...categories
+        .map(category => ({
+          value: category.id,
+          label: names.get(category.id) ?? category.name,
+          group: category.parentId ? names.get(category.parentId) : undefined,
+        }))
+        .sort((a, b) => a.label.localeCompare(b.label)),
+    ];
   }
 
-  setDescriptionFilter(description: string) {
-    this.descriptionFilter.set(description);
+  /** The translation of a default category, the name of others. */
+  private categoryName(category: CategoryDto): string {
+    const key = `finances.category.${category.name}`;
+    const translation = this.transloco.translate(key);
+    return translation === key ? category.name : translation;
   }
 }
