@@ -1,10 +1,5 @@
 import { inject, Service } from '@angular/core';
-import {
-  CollectionDto,
-  createPayload,
-  ProcessRequestDto,
-  ProcessResponseDto,
-} from '@vuestra/backend/api';
+import { CollectionDto } from '@vuestra/backend/api';
 import {
   BatchesApi,
   BatchExecution,
@@ -13,8 +8,6 @@ import {
 } from '@vuestra/batches/api';
 import { RequestBuilder } from '@vuestra/core/http';
 import { map, Observable } from 'rxjs';
-
-type EmptyCommand = ProcessRequestDto<Record<string, never>>;
 
 @Service()
 export class BatchExecutionsApiService {
@@ -40,19 +33,18 @@ export class BatchExecutionsApiService {
   stop(executionId: number): Observable<void> {
     return this.rb
       .post<
-        ProcessResponseDto<null>,
-        EmptyCommand
-      >(BatchesApi.COMMAND_STOP_EXECUTION, { value: createPayload({}) }, { path: { executionId } })
+        unknown,
+        undefined
+      >(BatchesApi.COMMAND_STOP_EXECUTION, { value: undefined }, { path: { executionId } })
       .pipe(map(() => undefined));
   }
 
   /** Restarts a failed or stopped execution and returns the new execution. */
   restart(executionId: number): Observable<BatchExecution> {
-    return this.rb
-      .post<
-        ProcessResponseDto<BatchExecution>,
-        EmptyCommand
-      >(BatchesApi.COMMAND_RESTART_EXECUTION, { value: createPayload({}) }, { path: { executionId } })
-      .pipe(map(response => response.data));
+    return this.rb.post<BatchExecution, undefined>(
+      BatchesApi.COMMAND_RESTART_EXECUTION,
+      { value: undefined },
+      { path: { executionId } }
+    );
   }
 }

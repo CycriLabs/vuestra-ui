@@ -45,8 +45,7 @@ describe('BatchJobsApiService', () => {
   it('starts a job with its parameters', async () => {
     const result = firstValueFrom(
       service.start('exchange-rate-sync', {
-        data: { parameters: { startDate: '2026-11-01' } },
-        metadata: {},
+        parameters: { startDate: '2026-11-01' },
       })
     );
 
@@ -55,10 +54,9 @@ describe('BatchJobsApiService', () => {
       url: `${API}/command/batches/jobs/exchange-rate-sync/start`,
     });
     expect(request.request.body).toEqual({
-      data: { parameters: { startDate: '2026-11-01' } },
-      metadata: {},
+      parameters: { startDate: '2026-11-01' },
     });
-    request.flush({ data: { executionId: 12, status: 'STARTING' } });
+    request.flush({ executionId: 12, status: 'STARTING' });
 
     expect(await result).toEqual({ executionId: 12, status: 'STARTING' });
   });

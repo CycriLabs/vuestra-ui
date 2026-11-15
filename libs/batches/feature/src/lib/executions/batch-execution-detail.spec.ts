@@ -166,10 +166,10 @@ describe('BatchExecutionDetail', () => {
     expect(button(actions, 'Stop')).toBeUndefined();
     button(actions, 'Restart')?.click();
     expect(confirm).toHaveBeenCalled();
-    await flush(`${API}/command/batches/executions/12/restart`, {
-      data: execution({ executionId: 13, status: 'STARTING' }),
-      metadata: {},
-    });
+    await flush(
+      `${API}/command/batches/executions/12/restart`,
+      execution({ executionId: 13, status: 'STARTING' })
+    );
     // the restarted execution is read again before the new one is opened
     await flush(EXECUTION_URL, { ...FAILED, restartable: false });
     await flush(
