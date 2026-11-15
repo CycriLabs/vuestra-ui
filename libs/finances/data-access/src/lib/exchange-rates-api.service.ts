@@ -74,14 +74,12 @@ export class ExchangeRatesApiService {
    * its progress is read with {@link readSync}.
    */
   synchronize(
-    payload: ProcessRequestDto<SyncExchangeRatesDto>
+    payload: SyncExchangeRatesDto = {}
   ): Observable<ExchangeRateSyncDto> {
-    return this.rb
-      .post<
-        ProcessResponseDto<ExchangeRateSyncDto>,
-        ProcessRequestDto<SyncExchangeRatesDto>
-      >(ExchangeRatesApi.COMMAND_SYNC_EXCHANGE_RATES, { value: payload })
-      .pipe(map(response => response.data));
+    return this.rb.post<ExchangeRateSyncDto, SyncExchangeRatesDto>(
+      ExchangeRatesApi.COMMAND_SYNC_EXCHANGE_RATES,
+      { value: payload }
+    );
   }
 
   delete(id: string, payload: ProcessRequestDto<unknown>): Observable<void> {
