@@ -600,6 +600,8 @@
       "load": "Die Wechselkurse konnten nicht geladen werden: {{error}}",
       "delete": "Der Wechselkurs konnte nicht gelöscht werden",
       "sync-status": "Der Status der Synchronisierung konnte nicht geladen werden: {{error}}",
+      "sync-running": "Es läuft bereits eine Synchronisierung der Wechselkurse.",
+      "sync-disabled": "Die Synchronisierung der Wechselkurse ist deaktiviert.",
       "unreachable": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
     },
     "sync": "Synchronisierung",

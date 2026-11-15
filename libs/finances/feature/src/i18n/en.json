@@ -600,6 +600,8 @@
       "load": "The exchange rates could not be loaded: {{error}}",
       "delete": "The exchange rate could not be deleted",
       "sync-status": "The status of the synchronization could not be loaded: {{error}}",
+      "sync-running": "An exchange rate synchronization is already running.",
+      "sync-disabled": "The synchronization of the exchange rates is disabled.",
       "unreachable": "The server cannot be reached. Check your connection and try again."
     },
     "sync": "Synchronization",
