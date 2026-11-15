@@ -1,5 +1,12 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
-import { toObservable } from '@angular/core/rxjs-interop';
+import { computed, inject, Injectable } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import {
+  dateRangeFilter,
+  filterState,
+  searchFilter,
+  selectFilter,
+} from '@vuestra/components/filter-bar';
+import { FilterOption } from '@vuestra/components/filter-chip';
 import { TableState } from '@vuestra/components/table';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { ToastService } from '@vuestra/components/toast';
@@ -13,10 +20,10 @@ import {
 import { TranslocoService } from '@vuestra/core/i18n';
 import {
   DeskBookingDto,
-  DeskBookingSlot,
-  DESK_TYPES,
-  DeskType,
+  DeskBookingSlotMapping,
   DeskBookingStatus,
+  DESK_TYPES,
+  DeskTypeMapping,
   MyDeskBookingsRequestParamDto,
 } from '@vuestra/persons/api';
 import {
@@ -28,11 +35,12 @@ import {
 } from '@vuestra/persons/data-access';
 import { injectParams, linkedQueryParam } from '@vuestra/utilities/inject';
 import { truthy } from '@vuestra/utilities/rxjs';
-import { debounceTime, lastValueFrom, Observable, skip } from 'rxjs';
+import { lastValueFrom, Observable } from 'rxjs';
 import {
   bookingErrorMessage,
   canCancel,
   DESK_BOOKING_SLOTS,
+  isoDate,
   lastCancellationDate,
 } from '../desk-booking/desk-booking-model';
 
@@ -44,20 +52,13 @@ export const BOOKING_STATUS_PATHS: Record<DeskBookingStatus, string> = {
   COMPLETED: 'completed',
 };
 
-/** Query parameters of the filter bar and the table. */
+/** Query parameters of the table; the filters keep their keys. */
 export const MY_DESK_BOOKINGS_PARAMS = {
-  organization: 'organization',
-  from: 'from',
-  to: 'to',
-  slot: 'slot',
-  type: 'type',
-  search: 'search',
   page: 'page',
   pageSize: 'pageSize',
 } as const;
 
 const I18N = 'persons.myDeskBookings';
-const SEARCH_DEBOUNCE = 300;
 const DEFAULT_PAGE_SIZE = 25;
 
 /**
@@ -82,30 +83,6 @@ export class MyDeskBookingsStore {
       : 'UPCOMING'
   );
 
-  readonly organization = linkedQueryParam<string>(
-    MY_DESK_BOOKINGS_PARAMS.organization
-  );
-  /** ISO date, inclusive. */
-  readonly from = linkedQueryParam<string>(MY_DESK_BOOKINGS_PARAMS.from);
-  /** ISO date, inclusive. */
-  readonly to = linkedQueryParam<string>(MY_DESK_BOOKINGS_PARAMS.to);
-  readonly slot = linkedQueryParam<DeskBookingSlot | null>(
-    MY_DESK_BOOKINGS_PARAMS.slot,
-    {
-      parse: value =>
-        DESK_BOOKING_SLOTS.includes(value as DeskBookingSlot)
-          ? (value as DeskBookingSlot)
-          : null,
-    }
-  );
-  readonly type = linkedQueryParam<DeskType | null>(
-    MY_DESK_BOOKINGS_PARAMS.type,
-    {
-      parse: value =>
-        DESK_TYPES.includes(value as DeskType) ? (value as DeskType) : null,
-    }
-  );
-  readonly search = linkedQueryParam<string>(MY_DESK_BOOKINGS_PARAMS.search);
   // set(null) removes the parameter, but leaves null in the signal
   private readonly pageParam = linkedQueryParam<number>(
     MY_DESK_BOOKINGS_PARAMS.page,
@@ -118,19 +95,6 @@ export class MyDeskBookingsStore {
   /** The first page is 1. */
   readonly page = computed(() => Math.max(1, this.pageParam() || 1));
   readonly pageSize = computed(() => this.pageSizeParam() || DEFAULT_PAGE_SIZE);
-
-  /** What is typed into the search field; applied debounced. */
-  readonly searchInput = signal(this.search() ?? '');
-
-  readonly hasFilters = computed(
-    () =>
-      !!this.organization() ||
-      !!this.from() ||
-      !!this.to() ||
-      !!this.slot() ||
-      !!this.type() ||
-      !!this.search()
-  );
 
   /** All organizations, to name the organization of past bookings as well. */
   readonly organizationsQuery = injectQuery(() => ({
@@ -147,18 +111,53 @@ export class MyDeskBookingsStore {
       )
   );
 
+  private readonly lang = toSignal(this.transloco.langChanges$, {
+    initialValue: this.transloco.getActiveLang(),
+  });
+
+  /** The filters of the bar; a change shows the first page. */
+  readonly filters = filterState(
+    {
+      search: searchFilter({
+        label: `${I18N}.filter.search`,
+        placeholder: `${I18N}.filter.searchPlaceholder`,
+      }),
+      organization: selectFilter({
+        label: `${I18N}.filter.organization`,
+        options: () =>
+          this.organizations().map(organization => ({
+            value: organization.id,
+            label: organization.name,
+          })),
+        hidden: () => this.organizations().length < 2,
+      }),
+      date: dateRangeFilter({ label: `${I18N}.filter.date` }),
+      slot: selectFilter({
+        label: `${I18N}.filter.slot`,
+        options: () =>
+          this.translatedOptions(DESK_BOOKING_SLOTS, DeskBookingSlotMapping),
+        values: DESK_BOOKING_SLOTS,
+      }),
+      type: selectFilter({
+        label: `${I18N}.filter.type`,
+        options: () => this.translatedOptions(DESK_TYPES, DeskTypeMapping),
+        values: DESK_TYPES,
+      }),
+    },
+    { onChange: () => this.pageParam.set(null) }
+  );
+
   private readonly params = computed<MyDeskBookingsRequestParamDto>(() => {
-    const organization = this.organization();
-    const slot = this.slot();
+    const { search, organization, date, slot, type } = this.filters.value();
     const pageSize = this.pageSize();
     return {
       status: this.status(),
-      from: this.from() || undefined,
-      to: this.to() || undefined,
+      from: date?.start ? isoDate(date.start) : undefined,
+      to: date?.end ? isoDate(date.end) : undefined,
       organization: organization ? [organization] : undefined,
       slot: slot ? [slot] : undefined,
-      type: this.type() ? [this.type() as DeskType] : undefined,
-      search: this.search() || undefined,
+      type: type ? [type] : undefined,
+      search: search || undefined,
       $top: pageSize,
       $skip: (this.page() - 1) * pageSize,
     };
@@ -246,12 +245,6 @@ export class MyDeskBookingsStore {
       }),
   }));
 
-  constructor() {
-    toObservable(this.searchInput)
-      .pipe(skip(1), debounceTime(SEARCH_DEBOUNCE))
-      .subscribe(search => this.setFilter(this.search, search.trim()));
-  }
-
   organizationName(booking: DeskBookingDto): string {
     return this.organizationsById().get(booking.organizationId)?.name ?? '–';
   }
@@ -267,37 +260,6 @@ export class MyDeskBookingsStore {
       this.status() === 'UPCOMING' &&
       this.organizationsById().get(booking.organizationId)?.status === 'ACTIVE'
     );
-  }
-
-  setOrganization(organization: string | null) {
-    this.setFilter(this.organization, organization);
-  }
-
-  setFrom(from: string | null) {
-    this.setFilter(this.from, from);
-  }
-
-  setTo(to: string | null) {
-    this.setFilter(this.to, to);
-  }
-
-  setSlot(slot: DeskBookingSlot | null) {
-    this.setFilter(this.slot, slot);
-  }
-
-  setType(type: DeskType | null) {
-    this.setFilter(this.type, type);
-  }
-
-  clearFilters() {
-    this.organization.set(null);
-    this.from.set(null);
-    this.to.set(null);
-    this.slot.set(null);
-    this.type.set(null);
-    this.search.set(null);
-    this.searchInput.set('');
-    this.pageParam.set(null);
   }
 
   setTableState(state: TableState) {
@@ -329,12 +291,15 @@ export class MyDeskBookingsStore {
     this.cancelMutation.mutate(booking.id);
   }
 
-  /** Changing a filter shows its first page. */
-  private setFilter<T>(
-    param: { set: (value: T | null) => void },
-    value: T | null
-  ) {
-    param.set(value || null);
-    this.pageParam.set(null);
+  /** The options with their translations, again when the language changes. */
+  private translatedOptions<T extends string>(
+    values: readonly T[],
+    mapping: Record<T, string>
+  ): FilterOption<T>[] {
+    this.lang();
+    return values.map(value => ({
+      value,
+      label: this.transloco.translate(mapping[value]),
+    }));
   }
 }

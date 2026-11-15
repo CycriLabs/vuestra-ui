@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { FilterBar } from '@vuestra/components/filter-bar';
 import { Icon } from '@vuestra/components/icon';
 import { Dialog } from '@vuestra/components/dialog';
 import { MenuImports } from '@vuestra/components/menu';
@@ -36,7 +37,6 @@ import { CalendarFeedDialog } from '../calendar-feed/calendar-feed-dialog';
 import { personName } from '../desk-booking/desk-booking-model';
 import { rangeLabel } from '../desk-booking/room-timeline-model';
 import { DeskBookingActions } from '../desk-booking-changes/desk-booking-actions';
-import { MyDeskBookingsFilterBar } from './my-desk-bookings-filter-bar';
 import {
   BOOKING_STATUS_PATHS,
   MY_DESK_BOOKINGS_PARAMS,
@@ -64,9 +64,9 @@ const I18N = 'persons.myDeskBookings';
     CellDef,
     DataTable,
     FeatureShellActions,
+    FilterBar,
     Icon,
     MenuImports,
-    MyDeskBookingsFilterBar,
     TabNavImports,
     Tag,
     Tooltip,
@@ -119,7 +119,7 @@ const I18N = 'persons.myDeskBookings';
           </a>
         </nav>
 
-        <my-desk-bookings-filter-bar />
+        <vx-filter-bar [label]="t('filter.label')" [state]="store.filters" />
 
         <vx-card class="py-0">
           @if (store.bookingsQuery.isError()) {
@@ -342,7 +342,7 @@ export class MyDeskBookings {
   );
   protected readonly emptyLabel = computed(() => {
     const kind = this.store.status() === 'UPCOMING' ? 'Upcoming' : 'Completed';
-    return `${I18N}.${this.store.hasFilters() ? 'emptyFiltered' : `empty${kind}`}`;
+    return `${I18N}.${this.store.filters.active() ? 'emptyFiltered' : `empty${kind}`}`;
   });
 
   protected readonly rowId = (booking: DeskBookingDto) => booking.id;
