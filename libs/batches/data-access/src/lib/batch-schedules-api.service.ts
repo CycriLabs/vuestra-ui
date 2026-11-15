@@ -1,10 +1,5 @@
 import { inject, Service } from '@angular/core';
-import {
-  CollectionDto,
-  createPayload,
-  ProcessRequestDto,
-  ProcessResponseDto,
-} from '@vuestra/backend/api';
+import { CollectionDto } from '@vuestra/backend/api';
 import {
   BatchesApi,
   BatchExecution,
@@ -17,8 +12,6 @@ import {
 } from '@vuestra/batches/api';
 import { RequestBuilder } from '@vuestra/core/http';
 import { map, Observable } from 'rxjs';
-
-type EmptyCommand = ProcessRequestDto<Record<string, never>>;
 
 @Service()
 export class BatchSchedulesApiService {
@@ -53,27 +46,22 @@ export class BatchSchedulesApiService {
     );
   }
 
-  create(
-    payload: ProcessRequestDto<CreateBatchScheduleDto>
-  ): Observable<BatchSchedule> {
-    return this.rb
-      .post<
-        ProcessResponseDto<BatchSchedule>,
-        ProcessRequestDto<CreateBatchScheduleDto>
-      >(BatchesApi.COMMAND_SCHEDULES, { value: payload })
-      .pipe(map(response => response.data));
+  create(payload: CreateBatchScheduleDto): Observable<BatchSchedule> {
+    return this.rb.post<BatchSchedule, CreateBatchScheduleDto>(
+      BatchesApi.COMMAND_SCHEDULES,
+      { value: payload }
+    );
   }
 
   update(
     id: string,
-    payload: ProcessRequestDto<UpdateBatchScheduleDto>
+    payload: UpdateBatchScheduleDto
   ): Observable<BatchSchedule> {
-    return this.rb
-      .put<
-        ProcessResponseDto<BatchSchedule>,
-        ProcessRequestDto<UpdateBatchScheduleDto>
-      >(BatchesApi.COMMAND_SCHEDULE, { value: payload }, { path: { id } })
-      .pipe(map(response => response.data));
+    return this.rb.put<BatchSchedule, UpdateBatchScheduleDto>(
+      BatchesApi.COMMAND_SCHEDULE,
+      { value: payload },
+      { path: { id } }
+    );
   }
 
   delete(id: string): Observable<void> {
@@ -102,11 +90,10 @@ export class BatchSchedulesApiService {
   }
 
   private command<T>(path: string, id: string): Observable<T> {
-    return this.rb
-      .post<
-        ProcessResponseDto<T>,
-        EmptyCommand
-      >(path, { value: createPayload({}) }, { path: { id } })
-      .pipe(map(response => response.data));
+    return this.rb.post<T, undefined>(
+      path,
+      { value: undefined },
+      { path: { id } }
+    );
   }
 }

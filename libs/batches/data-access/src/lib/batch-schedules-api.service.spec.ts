@@ -81,16 +81,14 @@ describe('BatchSchedulesApiService', () => {
   });
 
   it('creates a schedule', async () => {
-    const result = firstValueFrom(
-      service.create({ data: SCHEDULE, metadata: {} })
-    );
+    const result = firstValueFrom(service.create(SCHEDULE));
 
     const request = httpController.expectOne({
       method: 'POST',
       url: `${API}/command/batches/schedules`,
     });
-    expect(request.request.body).toEqual({ data: SCHEDULE, metadata: {} });
-    request.flush({ data: { id: 's-1', ...SCHEDULE }, metadata: {} });
+    expect(request.request.body).toEqual(SCHEDULE);
+    request.flush({ id: 's-1', ...SCHEDULE });
 
     expect(await result).toEqual({ id: 's-1', ...SCHEDULE });
   });
@@ -103,16 +101,14 @@ describe('BatchSchedulesApiService', () => {
       enabled: SCHEDULE.enabled,
       parameters: SCHEDULE.parameters,
     };
-    const result = firstValueFrom(
-      service.update('s-1', { data: update, metadata: {} })
-    );
+    const result = firstValueFrom(service.update('s-1', update));
 
     const request = httpController.expectOne({
       method: 'PUT',
       url: `${API}/command/batches/schedules/s-1`,
     });
-    expect(request.request.body).toEqual({ data: update, metadata: {} });
-    request.flush({ data: { id: 's-1', ...SCHEDULE }, metadata: {} });
+    expect(request.request.body).toEqual(update);
+    request.flush({ id: 's-1', ...SCHEDULE });
 
     expect(await result).toEqual({ id: 's-1', ...SCHEDULE });
   });
@@ -125,7 +121,7 @@ describe('BatchSchedulesApiService', () => {
       url: `${API}/command/batches/schedules/s-1`,
     });
     expect(request.request.body).toBeNull();
-    request.flush({ data: null, metadata: {} });
+    request.flush(null, { status: 204, statusText: 'No Content' });
 
     expect(await result).toBeUndefined();
   });
@@ -141,8 +137,8 @@ describe('BatchSchedulesApiService', () => {
       method: 'POST',
       url: `${API}/command/batches/schedules/s-1/${path}`,
     });
-    expect(request.request.body).toEqual({ data: {}, metadata: {} });
-    request.flush({ data: { id: 'result' }, metadata: {} });
+    expect(request.request.body).toBeNull();
+    request.flush({ id: 'result' });
 
     expect(await result).toEqual({ id: 'result' });
   });
