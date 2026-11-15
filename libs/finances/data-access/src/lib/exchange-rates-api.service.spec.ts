@@ -132,23 +132,20 @@ describe('ExchangeRatesApiService', () => {
   });
 
   it('should start a synchronization', async () => {
-    const response = { data: { status: 'RUNNING' } };
+    const response = { status: 'RUNNING' };
 
     const result = firstValueFrom(
-      service.synchronize({ data: { startDate: '2026-10-01' }, metadata: {} })
+      service.synchronize({ startDate: '2026-10-01' })
     );
 
     const request = httpController.expectOne({
       method: 'POST',
       url: `https://api.cycrilabs.com/api/business/command/accounting/exchange-rates/sync`,
     });
-    expect(request.request.body).toEqual({
-      data: { startDate: '2026-10-01' },
-      metadata: {},
-    });
+    expect(request.request.body).toEqual({ startDate: '2026-10-01' });
     request.flush(response);
 
-    expect(await result).toEqual(response.data);
+    expect(await result).toEqual(response);
   });
 
   it('should delete an exchange rate', async () => {

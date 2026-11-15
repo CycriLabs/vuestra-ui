@@ -1,16 +1,11 @@
 import { inject, Service } from '@angular/core';
-import {
-  createPayload,
-  ProcessRequestDto,
-  ProcessResponseDto,
-} from '@vuestra/backend/api';
 import { ApiError, RequestBuilder } from '@vuestra/core/http';
 import {
   DividendsApi,
   DividendSyncDto,
   SyncDividendsDto,
 } from '@vuestra/finances/api';
-import { catchError, map, Observable, of, throwError } from 'rxjs';
+import { catchError, Observable, of, throwError } from 'rxjs';
 
 export const DIVIDENDS_KEYS = {
   all: () => ['dividends'] as const,
@@ -45,13 +40,9 @@ export class DividendsApiService {
    * if no dividend data provider is available.
    */
   sync(force = false): Observable<DividendSyncDto> {
-    return this.rb
-      .post<
-        ProcessResponseDto<DividendSyncDto>,
-        ProcessRequestDto<SyncDividendsDto>
-      >(DividendsApi.COMMAND_SYNC_DIVIDENDS, {
-        value: createPayload<SyncDividendsDto>({ force }),
-      })
-      .pipe(map(response => response.data));
+    return this.rb.post<DividendSyncDto, SyncDividendsDto>(
+      DividendsApi.COMMAND_SYNC_DIVIDENDS,
+      { value: { force } }
+    );
   }
 }
