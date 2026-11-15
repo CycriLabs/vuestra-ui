@@ -55,7 +55,8 @@
     "errors": {
       "load": "The batch jobs could not be loaded: {{ error }}"
     },
-    "open-execution": "Open execution #{{ id }}"
+    "open-execution": "Open execution #{{ id }}",
+    "start": "Start"
   },
   "sec-job-detail": {
     "refresh": "Refresh",
@@ -91,7 +92,8 @@
     "errors": {
       "load": "The batch job could not be loaded: {{ error }}"
     },
-    "all-executions": "All executions"
+    "all-executions": "All executions",
+    "start": "Start"
   },
   "sec-executions": {
     "executions": "Executions",
@@ -186,5 +188,14 @@
       "restart": "The execution could not be restarted",
       "not-found": "The execution no longer exists."
     }
+  },
+  "sec-start": {
+    "title": "Start {{ job }}",
+    "no-parameters": "The job has no parameters that can be set for a manual start; it runs with its defaults.",
+    "fixed-parameters": "{{ count }} further parameters keep their defaults.",
+    "cancel": "Cancel",
+    "start": "Start",
+    "started": "Execution #{{ id }} of {{ job }} has been started.",
+    "show-execution": "Show execution"
   }
 }
