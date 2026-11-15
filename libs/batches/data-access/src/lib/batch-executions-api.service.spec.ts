@@ -62,8 +62,8 @@ describe('BatchExecutionsApiService', () => {
       method: 'POST',
       url: `${API}/command/batches/executions/12/stop`,
     });
-    expect(request.request.body).toEqual({ data: {}, metadata: {} });
-    request.flush({ data: null, metadata: {} });
+    expect(request.request.body).toBeNull();
+    request.flush(null, { status: 204, statusText: 'No Content' });
 
     expect(await result).toBeUndefined();
   });
@@ -75,8 +75,8 @@ describe('BatchExecutionsApiService', () => {
       method: 'POST',
       url: `${API}/command/batches/executions/12/restart`,
     });
-    expect(request.request.body).toEqual({ data: {}, metadata: {} });
-    request.flush({ data: { executionId: 13 }, metadata: {} });
+    expect(request.request.body).toBeNull();
+    request.flush({ executionId: 13 });
 
     expect(await result).toEqual({ executionId: 13 });
   });

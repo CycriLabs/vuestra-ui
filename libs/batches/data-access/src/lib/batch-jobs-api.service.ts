@@ -1,9 +1,5 @@
 import { inject, Service } from '@angular/core';
-import {
-  CollectionDto,
-  ProcessRequestDto,
-  ProcessResponseDto,
-} from '@vuestra/backend/api';
+import { CollectionDto } from '@vuestra/backend/api';
 import {
   BatchesApi,
   BatchExecution,
@@ -11,7 +7,7 @@ import {
   StartBatchJobDto,
 } from '@vuestra/batches/api';
 import { RequestBuilder } from '@vuestra/core/http';
-import { map, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Service()
 export class BatchJobsApiService {
@@ -33,13 +29,12 @@ export class BatchJobsApiService {
    */
   start(
     jobName: string,
-    payload: ProcessRequestDto<StartBatchJobDto>
+    payload: StartBatchJobDto
   ): Observable<BatchExecution> {
-    return this.rb
-      .post<
-        ProcessResponseDto<BatchExecution>,
-        ProcessRequestDto<StartBatchJobDto>
-      >(BatchesApi.COMMAND_START_JOB, { value: payload }, { path: { jobName } })
-      .pipe(map(response => response.data));
+    return this.rb.post<BatchExecution, StartBatchJobDto>(
+      BatchesApi.COMMAND_START_JOB,
+      { value: payload },
+      { path: { jobName } }
+    );
   }
 }
