@@ -1,6 +1,6 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { processErrorMapper } from '@vuestra/backend/api';
+import { queryErrorMapper } from '@vuestra/backend/api';
 import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
 import { provideHttpErrorMappers } from '@vuestra/core/http';
 import { provideHttpTesting } from '@vuestra/core/http/testing';
@@ -56,7 +56,7 @@ describe('SyncExchangeRatesDialog', () => {
       ],
       providers: [
         provideHttpTesting(),
-        provideHttpErrorMappers(processErrorMapper),
+        provideHttpErrorMappers(queryErrorMapper),
         { provide: DialogRef, useValue: { close } },
         {
           provide: DIALOG_DATA,
@@ -89,8 +89,8 @@ describe('SyncExchangeRatesDialog', () => {
     expect(button('Start synchronization').disabled).toBe(true);
     const request = httpController.expectOne(SYNC_URL);
     expect(request.request.method).toBe('POST');
-    expect(request.request.body).toEqual({ data: {}, metadata: {} });
-    request.flush({ data: RUN, metadata: {} });
+    expect(request.request.body).toEqual({});
+    request.flush(RUN);
 
     await vi.waitFor(() => expect(close).toHaveBeenCalledWith(RUN));
   });
@@ -99,23 +99,71 @@ describe('SyncExchangeRatesDialog', () => {
     button('Start synchronization').click();
     await fixture.whenStable();
 
-    httpController.expectOne(SYNC_URL).flush(
-      {
-        data: {
-          code: 'CONFLICT',
-          message: 'A synchronization of the exchange rates is already running',
-        },
-        metadata: {},
-      },
-      { status: 409, statusText: 'Conflict' }
-    );
+    httpController
+      .expectOne(SYNC_URL)
+      .flush(
+        apiError(409, 'Conflict', 'Exchange-rate synchronization in progress'),
+        { status: 409, statusText: 'Conflict' }
+      );
     await vi.waitFor(async () => {
       await fixture.whenStable();
       expect(text()).toContain(
-        'A synchronization of the exchange rates is already running'
+        'An exchange rate synchronization is already running.'
       );
     });
     expect(button('Start synchronization').disabled).toBe(false);
     expect(close).not.toHaveBeenCalled();
   });
+
+  it('explains that the synchronization is disabled', async () => {
+    button('Start synchronization').click();
+    await fixture.whenStable();
+
+    httpController
+      .expectOne(SYNC_URL)
+      .flush(
+        apiError(
+          503,
+          'Service Unavailable',
+          'Exchange-rate synchronization is disabled'
+        ),
+        { status: 503, statusText: 'Service Unavailable' }
+      );
+    await vi.waitFor(async () => {
+      await fixture.whenStable();
+      expect(text()).toContain(
+        'The synchronization of the exchange rates is disabled.'
+      );
+    });
+    expect(close).not.toHaveBeenCalled();
+  });
+
+  it('shows the message of other rejections', async () => {
+    button('Start synchronization').click();
+    await fixture.whenStable();
+
+    httpController.expectOne(SYNC_URL).flush(
+      {
+        statusCode: 400,
+        reasonPhrase: 'Bad Request',
+        family: 'CLIENT_ERROR',
+        message: 'The start date is after the end date',
+        details: [{ detail: 'The start date is after the end date' }],
+      },
+      { status: 400, statusText: 'Bad Request' }
+    );
+    await vi.waitFor(async () => {
+      await fixture.whenStable();
+      expect(text()).toContain('The start date is after the end date');
+    });
+  });
 });
+
+function apiError(statusCode: number, reasonPhrase: string, message: string) {
+  return {
+    statusCode,
+    reasonPhrase,
+    family: statusCode >= 500 ? 'SERVER_ERROR' : 'CLIENT_ERROR',
+    message,
+  };
+}
