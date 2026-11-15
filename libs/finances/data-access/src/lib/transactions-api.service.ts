@@ -11,36 +11,15 @@ import { Observable } from 'rxjs';
 
 export const TRANSACTIONS_KEYS = {
   all: () => ['transactions'],
-  criteria: (
-    startDate: Date,
-    endDate: Date,
-    descriptionFilter: string,
-    categoryFilter: string[],
-    pageSize: number,
-    pageIndex: number
-  ) => [
+  /** A page of the filtered transactions. */
+  criteria: (params: TransactionQueryParams) => [
     ...TRANSACTIONS_KEYS.all(),
-    startDate,
-    endDate,
-    descriptionFilter,
-    categoryFilter,
-    pageSize,
-    pageIndex,
+    params,
   ],
   /** Totals of the filtered transactions; independent of the page. */
   totals: (
-    startDate: Date,
-    endDate: Date,
-    descriptionFilter: string,
-    categoryFilter: string[]
-  ) => [
-    ...TRANSACTIONS_KEYS.all(),
-    'totals',
-    startDate,
-    endDate,
-    descriptionFilter,
-    categoryFilter,
-  ],
+    params: Omit<TransactionQueryParams, keyof CollectionRequestDto>
+  ) => [...TRANSACTIONS_KEYS.all(), 'totals', params],
   /** The latest transactions, regardless of their date. */
   recent: (top: number) => [...TRANSACTIONS_KEYS.all(), 'recent', top],
 };
