@@ -34,6 +34,8 @@ export interface SelectFilter<T extends string> extends BaseFilter<T | null> {
   readonly kind: 'select';
   /** The options; read in a reactive context, e.g. from a query. */
   readonly options: () => readonly FilterOption<T>[];
+  /** Offers a search field above the options, for long lists. */
+  readonly searchable?: boolean;
 }
 
 /** Any number of the options, shown as a chip with a menu. */
@@ -43,6 +45,8 @@ export interface MultiSelectFilter<T extends string> extends BaseFilter<
   readonly kind: 'multiSelect';
   /** The options; read in a reactive context, e.g. from a query. */
   readonly options: () => readonly FilterOption<T>[];
+  /** Offers a search field above the options, for long lists. */
+  readonly searchable?: boolean;
 }
 
 /** A day, shown as a chip with a calendar. */
@@ -89,6 +93,8 @@ interface FilterConfig {
 
 interface OptionsConfig<T extends string> extends FilterConfig {
   options: () => readonly FilterOption<T>[];
+  /** Offers a search field above the options, for long lists. */
+  searchable?: boolean;
   /**
    * The known values; others in the URL are ignored. Leave out for values
    * that are only known later, e.g. IDs.

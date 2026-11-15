@@ -36,6 +36,14 @@ class TestHost {
           { value: 'STORY', label: 'Story' },
         ],
       }),
+      person: selectFilter({
+        label: 'person',
+        options: () => [
+          { value: 'alice', label: 'Alice' },
+          { value: 'bob', label: 'Bob' },
+        ],
+        searchable: true,
+      }),
       organization: selectFilter({
         label: 'organization',
         options: this.organizations,
@@ -51,6 +59,7 @@ class TestHost {
 // jsdom lacks the popover API, without which the CDK skips inline overlays.
 HTMLElement.prototype.showPopover ??= () => undefined;
 HTMLElement.prototype.hidePopover ??= () => undefined;
+Element.prototype.scrollIntoView ??= () => undefined;
 
 describe('FilterBar', () => {
   async function create() {
@@ -62,6 +71,7 @@ describe('FilterBar', () => {
               search: 'Search',
               status: 'Status',
               type: 'Type',
+              person: 'Person',
               organization: 'Organization',
               created: 'Created',
               filterBar: { clear: 'Clear filters' },
@@ -117,14 +127,20 @@ describe('FilterBar', () => {
     expect(
       bar.querySelector('input[type="search"]')?.getAttribute('aria-label')
     ).toBe('Search');
-    expect(chips(bar)).toEqual(['Status', 'Type', 'Created']);
+    expect(chips(bar)).toEqual(['Status', 'Type', 'Person', 'Created']);
 
     fixture.componentInstance.organizations.update(organizations => [
       ...organizations,
       { value: 'org-2', label: 'Globex' },
     ]);
     await fixture.whenStable();
-    expect(chips(bar)).toEqual(['Status', 'Type', 'Organization', 'Created']);
+    expect(chips(bar)).toEqual([
+      'Status',
+      'Type',
+      'Person',
+      'Organization',
+      'Created',
+    ]);
   });
 
   it('applies picked options', async () => {
@@ -141,7 +157,27 @@ describe('FilterBar', () => {
 
     expect(filters.value().status).toBe('DONE');
     expect(filters.value().type).toEqual(['BUG']);
-    expect(chips(bar)).toEqual(['Status Done', 'Type Bug', 'Created']);
+    expect(chips(bar)).toEqual([
+      'Status Done',
+      'Type Bug',
+      'Person',
+      'Created',
+    ]);
+  });
+
+  it('offers a search field for searchable filters', async () => {
+    const { fixture, bar, filters } = await create();
+
+    expect(bar.querySelector('vx-filter-chip-search')).not.toBeNull();
+    button(bar, 'Person').click();
+    await fixture.whenStable();
+    expect(document.querySelector('[data-test="popup"] input')).not.toBeNull();
+    Array.from(document.querySelectorAll<HTMLElement>('[role="option"]'))
+      .find(option => option.textContent?.includes('Bob'))
+      ?.click();
+    await fixture.whenStable();
+
+    expect(filters.value().person).toBe('bob');
   });
 
   it('applies the search after a pause', async () => {

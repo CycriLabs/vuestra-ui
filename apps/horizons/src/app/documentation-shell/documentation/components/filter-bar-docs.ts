@@ -27,6 +27,19 @@ const TYPES: FilterOption<string>[] = [
   { value: 'EPIC', label: 'Epic' },
 ];
 
+const ASSIGNEES: FilterOption<string>[] = [
+  'Ada Lovelace',
+  'Alan Turing',
+  'Barbara Liskov',
+  'Donald Knuth',
+  'Edsger Dijkstra',
+  'Grace Hopper',
+  'John McCarthy',
+  'Ken Thompson',
+  'Margaret Hamilton',
+  'Niklaus Wirth',
+].map(name => ({ value: name.toLowerCase().replace(' ', '-'), label: name }));
+
 const DEFINITION_EXAMPLE = `readonly filters = filterState(
   {
     search: searchFilter({ label: 'issues.search' }),
@@ -36,6 +49,12 @@ const DEFINITION_EXAMPLE = `readonly filters = filterState(
       values: ISSUE_STATUSES,
     }),
     type: multiSelectFilter({ label: 'issues.type', options: () => types }),
+    // a search field above long lists
+    assignee: multiSelectFilter({
+      label: 'issues.assignee',
+      options: () => this.assigneeOptions(),
+      searchable: true,
+    }),
     created: dateRangeFilter({ label: 'issues.created' }),
     // set by links from other pages, shown by the page itself
     milestone: valueFilter(),
@@ -176,6 +195,10 @@ const TEMPLATE_EXAMPLE = `<vx-filter-bar [label]="t('filterIssues')" [state]="fi
             <code>values</code>: readonly T[] - Known values of select and value
             filters; others in the URL are ignored
           </li>
+          <li>
+            <code>searchable</code>: boolean - A search field above the options
+            of select filters, for long lists like persons
+          </li>
         </ul>
         <h3 class="font-semibold">filterState(definitions, options)</h3>
         <ul>
@@ -184,8 +207,9 @@ const TEMPLATE_EXAMPLE = `<vx-filter-bar [label]="t('filterIssues')" [state]="fi
             (default) or in memory
           </li>
           <li>
-            <code>onChange</code>: () =&gt; void - Called after a change, e.g.
-            to show the first page
+            <code>onChange</code>: (changed: string[]) =&gt; void - Called after
+            a change with the keys of the changed filters, e.g. to show the
+            first page or clear a dependent filter
           </li>
           <li>
             Returns <code>value</code>, <code>activeCount</code>,
@@ -229,6 +253,11 @@ export class FilterBarDocs {
       type: multiSelectFilter({
         label: 'filterBarDocs.type',
         options: () => TYPES,
+      }),
+      assignee: multiSelectFilter({
+        label: 'filterBarDocs.assignee',
+        options: () => ASSIGNEES,
+        searchable: true,
       }),
       organization: selectFilter({
         label: 'filterBarDocs.organization',

@@ -4,6 +4,7 @@ import { Button } from '../button';
 import { DateRange } from '../date-picker/date-utils';
 import { FilterChipDate } from '../filter-chip/filter-chip-date';
 import { FilterChipMenu, FilterOption } from '../filter-chip/filter-chip-menu';
+import { FilterChipSearch } from '../filter-chip/filter-chip-search';
 import { Icon } from '../icon';
 import { Filter, FilterDefinitions, FilterValues } from './filter-definitions';
 import { FilterSearch } from './filter-search';
@@ -25,6 +26,7 @@ type FilterItem =
       label: string;
       options: readonly FilterOption<string>[];
       selected: readonly string[];
+      searchable: boolean;
     }
   | { kind: 'date'; key: string; label: string; date: Date | null }
   | { kind: 'dateRange'; key: string; label: string; range: DateRange | null };
@@ -52,6 +54,7 @@ function toItem(
         label,
         options: filter.options(),
         selected: value ? [value as string] : [],
+        searchable: !!filter.searchable,
       };
     case 'multiSelect':
       return {
@@ -60,6 +63,7 @@ function toItem(
         label,
         options: filter.options(),
         selected: value as readonly string[],
+        searchable: !!filter.searchable,
       };
     case 'date':
       return { kind: 'date', key, label, date: value as Date | null };
@@ -90,6 +94,7 @@ function toItem(
     Button,
     FilterChipDate,
     FilterChipMenu,
+    FilterChipSearch,
     FilterSearch,
     Icon,
     TranslocoPipe,
@@ -122,13 +127,23 @@ function toItem(
           />
         }
         @default {
-          <vx-filter-chip-menu
-            [label]="item.label | transloco"
-            [multiple]="item.kind === 'multiSelect'"
-            [options]="options(item)"
-            [selected]="selected(item)"
-            (selectedChange)="onSelected(item, $event)"
-          />
+          @if (searchable(item)) {
+            <vx-filter-chip-search
+              [label]="item.label | transloco"
+              [multiple]="item.kind === 'multiSelect'"
+              [options]="options(item)"
+              [selected]="selected(item)"
+              (selectedChange)="onSelected(item, $event)"
+            />
+          } @else {
+            <vx-filter-chip-menu
+              [label]="item.label | transloco"
+              [multiple]="item.kind === 'multiSelect'"
+              [options]="options(item)"
+              [selected]="selected(item)"
+              (selectedChange)="onSelected(item, $event)"
+            />
+          }
         }
       }
     }
@@ -168,6 +183,10 @@ export class FilterBar {
 
   protected options(item: FilterItem): readonly FilterOption<string>[] {
     return 'options' in item ? item.options : [];
+  }
+
+  protected searchable(item: FilterItem): boolean {
+    return 'searchable' in item && item.searchable;
   }
 
   protected selected(item: FilterItem): readonly string[] {
