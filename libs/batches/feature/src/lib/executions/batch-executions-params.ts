@@ -1,4 +1,5 @@
-import { computed } from '@angular/core';
+import { computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { SortParameter } from '@vuestra/backend/api';
 import {
   BatchExecutionQueryParams,
@@ -7,18 +8,23 @@ import {
   BatchExecutionStatus,
   BatchExecutionStatuses,
 } from '@vuestra/batches/api';
+import {
+  dateRangeFilter,
+  filterState,
+  FilterValues,
+  selectFilter,
+  valueFilter,
+} from '@vuestra/components/filter-bar';
+import { FilterOption } from '@vuestra/components/filter-chip';
 import { TableSort, TableState } from '@vuestra/components/table';
-import { addDays, format, isValid, parse } from 'date-fns';
+import { TranslocoService } from '@vuestra/core/i18n';
 import { linkedQueryParam } from '@vuestra/utilities/inject';
+import { addDays } from 'date-fns';
 
-/** Names of the query parameters of the execution history. */
+const I18N = 'batches.sec-executions';
+
+/** Names of the query parameters of the page and sort of the history. */
 export const EXECUTIONS_PARAMS = {
-  job: 'job',
-  status: 'status',
-  source: 'source',
-  schedule: 'schedule',
-  from: 'from',
-  to: 'to',
   page: 'page',
   pageSize: 'pageSize',
   sort: 'sort',
@@ -40,46 +46,38 @@ export const DEFAULT_SORT: TableSort = {
 };
 export const DEFAULT_PAGE_SIZE = 25;
 
-/** Format of the days of the date filter in the URL, e.g. `2026-11-12`. */
-const DAY_FORMAT = 'yyyy-MM-dd';
-
-/** The filters of the history as kept in the URL. */
-export interface BatchExecutionFilter {
-  jobName: string | null;
-  status: BatchExecutionStatus | null;
-  source: BatchExecutionSource | null;
-  scheduleId: string | null;
-  /** First local day of the creation, inclusive. */
-  from: Date | null;
-  /** Last local day of the creation, inclusive. */
-  to: Date | null;
+/** The options of the filters, translated or loaded by the page. */
+export interface BatchExecutionFilterOptions {
+  jobs: () => readonly FilterOption<string>[];
+  statuses: () => readonly FilterOption<BatchExecutionStatus>[];
+  sources: () => readonly FilterOption<BatchExecutionSource>[];
 }
 
-export const EMPTY_FILTER: BatchExecutionFilter = {
-  jobName: null,
-  status: null,
-  source: null,
-  scheduleId: null,
-  from: null,
-  to: null,
-};
-
-function oneOf<T extends string>(values: readonly T[]) {
-  return (value: string | null): T | null =>
-    values.find(candidate => candidate === value) ?? null;
+/**
+ * The filters of the history: job, status, source, the days the executions
+ * were started and the schedule, which links from a schedule set.
+ */
+export function batchExecutionFilters(options: BatchExecutionFilterOptions) {
+  return {
+    job: selectFilter({ label: `${I18N}.job`, options: options.jobs }),
+    status: selectFilter({
+      label: `${I18N}.status`,
+      options: options.statuses,
+      values: BatchExecutionStatuses,
+    }),
+    source: selectFilter({
+      label: `${I18N}.source`,
+      options: options.sources,
+      values: BatchExecutionSources,
+    }),
+    started: dateRangeFilter({ label: `${I18N}.started` }),
+    schedule: valueFilter(),
+  };
 }
 
-export function parseDay(value: string | null): Date | null {
-  if (!value) {
-    return null;
-  }
-  const day = parse(value, DAY_FORMAT, new Date());
-  return isValid(day) ? day : null;
-}
-
-export function formatDay(day: Date): string {
-  return format(day, DAY_FORMAT);
-}
+export type BatchExecutionFilter = FilterValues<
+  ReturnType<typeof batchExecutionFilters>
+>;
 
 export function parseSort(value: string | null): TableSort | null {
   const [columnId, direction] = value?.split(',') ?? [];
@@ -99,13 +97,14 @@ export function toExecutionQueryParams(
   state: TableState
 ): BatchExecutionQueryParams {
   const { pageIndex, pageSize, sort } = state;
+  const { start, end } = filter.started ?? {};
   return {
-    jobName: filter.jobName ?? undefined,
+    jobName: filter.job ?? undefined,
     status: filter.status ?? undefined,
     source: filter.source ?? undefined,
-    scheduleId: filter.scheduleId ?? undefined,
-    createdFrom: filter.from ? filter.from.toISOString() : undefined,
-    createdTo: filter.to ? addDays(filter.to, 1).toISOString() : undefined,
+    scheduleId: filter.schedule ?? undefined,
+    createdFrom: start ? start.toISOString() : undefined,
+    createdTo: end ? addDays(end, 1).toISOString() : undefined,
     $top: pageSize,
     $skip: (pageIndex - 1) * pageSize,
     $sort: sort
@@ -118,28 +117,29 @@ export function toExecutionQueryParams(
  * Filters, page and sort of the execution history, kept in the query
  * parameters so the history can be linked, e.g. filtered by a schedule.
  * Defaults are left out of the URL. Call in an injection context.
+ *
+ * @param jobs the jobs to filter by, e.g. loaded by the page
  */
-export function batchExecutionsParams() {
+export function batchExecutionsParams(
+  jobs: () => readonly FilterOption<string>[]
+) {
+  const transloco = inject(TranslocoService);
+  const lang = toSignal(transloco.langChanges$, {
+    initialValue: transloco.getActiveLang(),
+  });
+  // translated again when the language changes
+  const translated =
+    <T extends string>(values: readonly T[], group: string) =>
+    () => {
+      lang();
+      return values.map(value => ({
+        value,
+        label: transloco.translate(`batches.${group}.${value}`),
+      }));
+    };
+
   // set(null) removes a parameter, but leaves null in the signal; the
   // defaults are therefore applied by the computed signals below
-  const job = linkedQueryParam<string | null>(EXECUTIONS_PARAMS.job);
-  const status = linkedQueryParam<BatchExecutionStatus | null>(
-    EXECUTIONS_PARAMS.status,
-    { parse: oneOf(BatchExecutionStatuses) }
-  );
-  const source = linkedQueryParam<BatchExecutionSource | null>(
-    EXECUTIONS_PARAMS.source,
-    { parse: oneOf(BatchExecutionSources) }
-  );
-  const schedule = linkedQueryParam<string | null>(EXECUTIONS_PARAMS.schedule);
-  const from = linkedQueryParam<Date | null>(EXECUTIONS_PARAMS.from, {
-    parse: parseDay,
-    stringify: (value: Date | null) => (value ? formatDay(value) : null),
-  });
-  const to = linkedQueryParam<Date | null>(EXECUTIONS_PARAMS.to, {
-    parse: parseDay,
-    stringify: (value: Date | null) => (value ? formatDay(value) : null),
-  });
   const pageParam = linkedQueryParam<number | null>(EXECUTIONS_PARAMS.page, {
     parse: value => Number(value) || null,
   });
@@ -153,33 +153,20 @@ export function batchExecutionsParams() {
       value ? `${value.columnId},${value.direction}` : null,
   });
 
-  const filter = computed<BatchExecutionFilter>(() => ({
-    jobName: job() || null,
-    status: status() ?? null,
-    source: source() ?? null,
-    scheduleId: schedule() || null,
-    from: from() ?? null,
-    to: to() ?? null,
-  }));
+  /** Changing a filter shows the first page. */
+  const options: BatchExecutionFilterOptions = {
+    jobs,
+    statuses: translated(BatchExecutionStatuses, 'statuses'),
+    sources: translated(BatchExecutionSources, 'sources'),
+  };
+  const filters = filterState(batchExecutionFilters(options), {
+    onChange: () => pageParam.set(null),
+  });
   const state = computed<TableState>(() => ({
     pageIndex: Math.max(1, pageParam() ?? 1),
     pageSize: pageSizeParam() ?? DEFAULT_PAGE_SIZE,
     sort: sortParam() ?? DEFAULT_SORT,
   }));
-  const filtered = computed(
-    () => JSON.stringify(filter()) !== JSON.stringify(EMPTY_FILTER)
-  );
-
-  /** Changing a filter shows its first page. */
-  function setFilter(change: Partial<BatchExecutionFilter>) {
-    if ('jobName' in change) job.set(change.jobName || null);
-    if ('status' in change) status.set(change.status ?? null);
-    if ('source' in change) source.set(change.source ?? null);
-    if ('scheduleId' in change) schedule.set(change.scheduleId || null);
-    if ('from' in change) from.set(change.from ?? null);
-    if ('to' in change) to.set(change.to ?? null);
-    pageParam.set(null);
-  }
 
   function setState({ pageIndex, pageSize, sort }: TableState) {
     pageParam.set(pageIndex > 1 ? pageIndex : null);
@@ -193,12 +180,5 @@ export function batchExecutionsParams() {
     );
   }
 
-  return {
-    filter,
-    state,
-    filtered,
-    setFilter,
-    setState,
-    resetFilter: () => setFilter(EMPTY_FILTER),
-  };
+  return { filters, state, setState };
 }

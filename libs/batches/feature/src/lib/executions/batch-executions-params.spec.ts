@@ -1,9 +1,4 @@
-import {
-  EMPTY_FILTER,
-  parseDay,
-  parseSort,
-  toExecutionQueryParams,
-} from './batch-executions-params';
+import { parseSort, toExecutionQueryParams } from './batch-executions-params';
 
 describe('toExecutionQueryParams', () => {
   it('maps the filter, page and sort', () => {
@@ -13,12 +8,11 @@ describe('toExecutionQueryParams', () => {
     expect(
       toExecutionQueryParams(
         {
-          jobName: 'exchange-rate-sync',
+          job: 'exchange-rate-sync',
           status: 'FAILED',
           source: 'SCHEDULED',
-          scheduleId: 'schedule-1',
-          from,
-          to,
+          schedule: 'schedule-1',
+          started: { start: from, end: to },
         },
         {
           pageIndex: 3,
@@ -42,11 +36,20 @@ describe('toExecutionQueryParams', () => {
 
   it('leaves out an empty filter', () => {
     expect(
-      toExecutionQueryParams(EMPTY_FILTER, {
-        pageIndex: 1,
-        pageSize: 25,
-        sort: null,
-      })
+      toExecutionQueryParams(
+        {
+          job: null,
+          status: null,
+          source: null,
+          schedule: null,
+          started: null,
+        },
+        {
+          pageIndex: 1,
+          pageSize: 25,
+          sort: null,
+        }
+      )
     ).toEqual({
       jobName: undefined,
       status: undefined,
@@ -71,15 +74,5 @@ describe('parseSort', () => {
 
   it.each([null, 'duration,asc', 'status', 'status,up'])('rejects %s', value =>
     expect(parseSort(value)).toBeNull()
-  );
-});
-
-describe('parseDay', () => {
-  it('reads a local day', () => {
-    expect(parseDay('2026-11-12')).toEqual(new Date(2026, 10, 12));
-  });
-
-  it.each([null, '', '12.11.2026', '2026-13-01'])('rejects %s', value =>
-    expect(parseDay(value)).toBeNull()
   );
 });
