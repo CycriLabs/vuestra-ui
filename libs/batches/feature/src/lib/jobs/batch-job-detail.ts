@@ -31,10 +31,10 @@ import {
   BatchStatusTag,
   refetchWhileRunning,
 } from '../shared';
+import { BatchScheduleList } from '../schedules/batch-schedule-list';
 import { BatchJobStarter } from '../start/batch-job-starter';
 import { BatchJobExecutions } from './batch-job-executions';
 import { BatchJobParameters } from './batch-job-parameters';
-import { BatchJobSchedules } from './batch-job-schedules';
 
 /**
  * A batch job with its parameter definitions, schedules and newest
@@ -46,7 +46,7 @@ import { BatchJobSchedules } from './batch-job-schedules';
     BatchDurationPipe,
     BatchJobExecutions,
     BatchJobParameters,
-    BatchJobSchedules,
+    BatchScheduleList,
     BatchStatusTag,
     Button,
     CardImports,
@@ -176,8 +176,17 @@ import { BatchJobSchedules } from './batch-job-schedules';
                   })
                 }}
               </vx-card-subtitle>
+              <a
+                size="sm"
+                variant="outline"
+                vx-button
+                [queryParams]="{ job: job.jobName }"
+                [routerLink]="['/batches', 'schedules', 'new']"
+              >
+                <vx-icon>add</vx-icon> {{ t('new-schedule') }}
+              </a>
             </vx-card-header>
-            <batch-job-schedules [jobName]="job.jobName" />
+            <batch-schedule-list [jobName]="job.jobName" />
           </vx-card>
 
           <vx-card

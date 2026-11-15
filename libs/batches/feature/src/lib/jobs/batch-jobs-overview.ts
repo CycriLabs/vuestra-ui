@@ -181,6 +181,14 @@ const I18N = 'batches.sec-jobs';
                     <vx-icon>play_arrow</vx-icon>
                     <span>{{ t('start') }}</span>
                   </button>
+                  <button
+                    value="schedules"
+                    vxMenuItem
+                    (click)="openSchedules(job)"
+                  >
+                    <vx-icon>event_repeat</vx-icon>
+                    <span>{{ t('manage-schedules') }}</span>
+                  </button>
                   <button value="details" vxMenuItem (click)="openJob(job)">
                     <vx-icon>info</vx-icon>
                     <span>{{ t('show-details') }}</span>
@@ -238,6 +246,12 @@ export class BatchJobsOverview {
 
   protected reload() {
     this.queryClient.invalidateQueries({ queryKey: BATCHES_KEYS.jobs() });
+  }
+
+  protected openSchedules(job: BatchJob) {
+    this.router.navigate(['/batches', 'schedules'], {
+      queryParams: { job: job.jobName },
+    });
   }
 
   protected openJob(job: BatchJob) {
