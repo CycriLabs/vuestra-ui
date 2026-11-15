@@ -173,7 +173,7 @@ describe('SecuritiesApiService', () => {
   });
 
   it('should start a price synchronization of the watchlist', async () => {
-    const response = { data: { status: 'RUNNING' } };
+    const response = { status: 'RUNNING' };
 
     const result = firstValueFrom(service.syncPrices());
 
@@ -181,14 +181,14 @@ describe('SecuritiesApiService', () => {
       method: 'POST',
       url: `https://api.cycrilabs.com/api/business/command/accounting/securities/prices/sync`,
     });
-    expect(request.request.body).toEqual({ data: {}, metadata: {} });
+    expect(request.request.body).toEqual({});
     request.flush(response);
 
-    expect(await result).toEqual(response.data);
+    expect(await result).toEqual(response);
   });
 
   it('should start a price synchronization of the given securities', async () => {
-    const response = { data: { status: 'RUNNING' } };
+    const response = { status: 'RUNNING' };
 
     const result = firstValueFrom(service.syncPrices(['123', '456']));
 
@@ -196,12 +196,9 @@ describe('SecuritiesApiService', () => {
       method: 'POST',
       url: `https://api.cycrilabs.com/api/business/command/accounting/securities/prices/sync`,
     });
-    expect(request.request.body).toEqual({
-      data: { securityIds: ['123', '456'] },
-      metadata: {},
-    });
+    expect(request.request.body).toEqual({ securityIds: ['123', '456'] });
     request.flush(response);
 
-    expect(await result).toEqual(response.data);
+    expect(await result).toEqual(response);
   });
 });

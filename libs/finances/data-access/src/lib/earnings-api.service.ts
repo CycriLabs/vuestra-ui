@@ -1,9 +1,4 @@
 import { inject, Service } from '@angular/core';
-import {
-  createPayload,
-  ProcessRequestDto,
-  ProcessResponseDto,
-} from '@vuestra/backend/api';
 import { ApiError, RequestBuilder } from '@vuestra/core/http';
 import {
   EarningsApi,
@@ -13,7 +8,7 @@ import {
   EarningsSyncDto,
   SyncEarningsDto,
 } from '@vuestra/finances/api';
-import { catchError, map, Observable, of, throwError } from 'rxjs';
+import { catchError, Observable, of, throwError } from 'rxjs';
 
 export const EARNINGS_KEYS = {
   all: () => ['earnings'] as const,
@@ -67,13 +62,9 @@ export class EarningsApiService {
    * if no earnings data provider is available.
    */
   sync(force = false): Observable<EarningsSyncDto> {
-    return this.rb
-      .post<
-        ProcessResponseDto<EarningsSyncDto>,
-        ProcessRequestDto<SyncEarningsDto>
-      >(EarningsApi.COMMAND_SYNC_EARNINGS, {
-        value: createPayload<SyncEarningsDto>({ force }),
-      })
-      .pipe(map(response => response.data));
+    return this.rb.post<EarningsSyncDto, SyncEarningsDto>(
+      EarningsApi.COMMAND_SYNC_EARNINGS,
+      { value: { force } }
+    );
   }
 }

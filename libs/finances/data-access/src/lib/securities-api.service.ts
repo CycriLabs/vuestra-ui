@@ -1,7 +1,6 @@
 import { inject, Service } from '@angular/core';
 import {
   CollectionDto,
-  createPayload,
   ProcessRequestDto,
   ProcessResponseDto,
 } from '@vuestra/backend/api';
@@ -122,13 +121,9 @@ export class SecuritiesApiService {
    * Its progress is read with {@link priceSyncStatus}.
    */
   syncPrices(securityIds?: string[]): Observable<SecurityPriceSyncDto> {
-    return this.rb
-      .post<
-        ProcessResponseDto<SecurityPriceSyncDto>,
-        ProcessRequestDto<SyncSecurityPricesDto>
-      >(SecuritiesApi.COMMAND_SYNC_SECURITY_PRICES, {
-        value: createPayload(securityIds ? { securityIds } : {}),
-      })
-      .pipe(map(response => response.data));
+    return this.rb.post<SecurityPriceSyncDto, SyncSecurityPricesDto>(
+      SecuritiesApi.COMMAND_SYNC_SECURITY_PRICES,
+      { value: securityIds ? { securityIds } : {} }
+    );
   }
 }
