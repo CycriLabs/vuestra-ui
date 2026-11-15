@@ -15,15 +15,14 @@ import { LoadingButtonDirective } from '@vuestra/components/loading-button';
 import { NotificationBox } from '@vuestra/components/notification';
 import { ApiError } from '@vuestra/core/http';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
-import { TranslocoLocaleService } from '@vuestra/core/l10n';
+import { PropertyValues } from '@vuestra/properties/api';
+import { PropertyForm } from '@vuestra/properties/ui';
 import { lastValueFrom } from 'rxjs';
 import {
-  BatchParameterForm,
   batchParametersSchema,
-  BatchParameterValue,
   createParameterValues,
   toParameterServerErrors,
-  toParameterStrings,
+  toParameterValues,
 } from '../parameters';
 
 export interface BatchStartDialogData {
@@ -38,13 +37,13 @@ export interface BatchStartDialogData {
 @Component({
   selector: 'batch-start-dialog',
   imports: [
-    BatchParameterForm,
     Button,
     DialogImports,
     FormRoot,
     Icon,
     LoadingButtonDirective,
     NotificationBox,
+    PropertyForm,
     TranslocoDirective,
   ],
   template: `
@@ -64,10 +63,10 @@ export interface BatchStartDialogData {
             <p class="text-muted-foreground text-sm">{{ job.description }}</p>
           }
           @if (parameters.length > 0) {
-            <batch-parameter-form
+            <property-form
               idPrefix="batch-start"
+              [definitions]="parameters"
               [field]="form.parameters"
-              [parameters]="parameters"
             />
             @if (fixedParameters > 0) {
               <span class="text-muted-foreground text-xs">
@@ -106,7 +105,6 @@ export interface BatchStartDialogData {
 export class BatchStartDialog {
   private readonly service = inject(BatchJobsApiService);
   private readonly transloco = inject(TranslocoService);
-  private readonly localeService = inject(TranslocoLocaleService);
   protected readonly dialogRef =
     inject<DialogRef<BatchExecution | null>>(DialogRef);
   private readonly data = inject<BatchStartDialogData>(DIALOG_DATA);
@@ -126,18 +124,7 @@ export class BatchStartDialog {
 
   protected readonly form = form(
     this.model,
-    path =>
-      apply(
-        path.parameters,
-        batchParametersSchema(this.parameters, {
-          translate: (key, params) => this.transloco.translate(key, params),
-          formatDate: (date, withTime) =>
-            this.localeService.localizeDate(date, undefined, {
-              dateStyle: 'medium',
-              timeStyle: withTime ? 'short' : undefined,
-            }),
-        })
-      ),
+    path => apply(path.parameters, batchParametersSchema(this.parameters)),
     {
       submission: {
         action: async f => {
@@ -147,7 +134,7 @@ export class BatchStartDialog {
               this.service.start(
                 this.job.jobName,
                 createPayload({
-                  parameters: toParameterStrings(
+                  parameters: toParameterValues(
                     this.parameters,
                     f().value().parameters
                   ),
@@ -169,24 +156,21 @@ export class BatchStartDialog {
    * Shows the errors about a parameter at its control, the others (e.g. that
    * the job is running already) above the form.
    */
-  private serverErrors(
-    error: ApiError,
-    fields: FieldTree<Record<string, BatchParameterValue>>
-  ) {
+  private serverErrors(error: ApiError, fields: FieldTree<PropertyValues>) {
     const errors = toParameterServerErrors(
       error,
       this.parameters,
-      this.transloco.translate('batches.errors.unreachable')
+      (key, params) => this.transloco.translate(key, params)
     );
-    const general = errors.filter(({ name }) => !name);
+    const general = errors.filter(({ key }) => !key);
     this.error.set(general.map(({ message }) => message).join(' '));
     return errors
-      .filter(({ name }) => !!name)
-      .map(({ name, message }) => ({
+      .filter(({ key }) => !!key)
+      .map(({ key, message }) => ({
         kind: 'server',
         message,
         fieldTree: (fields as unknown as Record<string, FieldTree<unknown>>)[
-          name as string
+          key as string
         ],
       }));
   }
