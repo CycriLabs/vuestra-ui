@@ -28,8 +28,20 @@ type FilterItem =
       selected: readonly string[];
       searchable: boolean;
     }
-  | { kind: 'date'; key: string; label: string; date: Date | null }
-  | { kind: 'dateRange'; key: string; label: string; range: DateRange | null };
+  | {
+      kind: 'date';
+      key: string;
+      label: string;
+      date: Date | null;
+      clearable: boolean;
+    }
+  | {
+      kind: 'dateRange';
+      key: string;
+      label: string;
+      range: DateRange | null;
+      clearable: boolean;
+    };
 
 function toItem(
   key: string,
@@ -65,14 +77,22 @@ function toItem(
         selected: value as readonly string[],
         searchable: !!filter.searchable,
       };
+    // a default value has no query parameter and can't be cleared
     case 'date':
-      return { kind: 'date', key, label, date: value as Date | null };
+      return {
+        kind: 'date',
+        key,
+        label,
+        date: value as Date | null,
+        clearable: filter.stringify(value as Date | null) !== null,
+      };
     case 'dateRange':
       return {
         kind: 'dateRange',
         key,
         label,
         range: value as DateRange | null,
+        clearable: filter.stringify(value as DateRange | null) !== null,
       };
     case 'value':
       return null;
@@ -113,6 +133,7 @@ function toItem(
         }
         @case ('date') {
           <vx-filter-chip-date
+            [clearable]="item.clearable"
             [date]="item.date"
             [label]="item.label | transloco"
             (dateChange)="set(item.key, $event)"
@@ -121,6 +142,7 @@ function toItem(
         @case ('dateRange') {
           <vx-filter-chip-date
             selectionMode="range"
+            [clearable]="item.clearable"
             [label]="item.label | transloco"
             [range]="item.range"
             (rangeChange)="set(item.key, $event)"

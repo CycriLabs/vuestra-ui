@@ -8,7 +8,11 @@ import { FilterChipDate } from './filter-chip-date';
 @Component({
   imports: [FilterChipDate],
   template: `
-    <vx-filter-chip-date label="Due" [(date)]="date" />
+    <vx-filter-chip-date
+      label="Due"
+      [clearable]="clearable()"
+      [(date)]="date"
+    />
     <vx-filter-chip-date
       label="Created"
       selectionMode="range"
@@ -19,6 +23,7 @@ import { FilterChipDate } from './filter-chip-date';
 class TestHost {
   readonly date = signal<Date | null>(null);
   readonly range = signal<DateRange | null>(null);
+  readonly clearable = signal(true);
 }
 
 // jsdom lacks the popover API, without which the CDK skips inline overlays.
@@ -126,5 +131,18 @@ describe('FilterChipDate', () => {
 
     expect(host.date()).toBeNull();
     expect(due.classList).toContain('border-dashed');
+  });
+
+  it("doesn't offer to clear a default value", async () => {
+    const { fixture, host, due } = await create();
+    host.date.set(new Date(2026, 10, 1));
+    host.clearable.set(false);
+    await fixture.whenStable();
+
+    due.click();
+    await fixture.whenStable();
+
+    expect(clearButton()).toBeUndefined();
+    expect(due.textContent).toContain('Nov 1, 2026');
   });
 });

@@ -158,12 +158,27 @@ export function dateFilter(config: FilterConfig): DateFilter {
  * Kept in the URL as local days, e.g. `2026-11-01..2026-11-12`; either end
  * may be left open, e.g. `2026-11-01..`.
  */
-export function dateRangeFilter(config: FilterConfig): DateRangeFilter {
+export function dateRangeFilter(
+  config: FilterConfig & {
+    /**
+     * The range without query parameter, e.g. the current quarter; read when
+     * the filter is read. It isn't kept in the URL, doesn't count as set and
+     * is shown again once the filter is cleared.
+     */
+    defaultValue?: () => DateRange;
+  }
+): DateRangeFilter {
+  const { defaultValue, ...rest } = config;
   return {
-    ...config,
+    ...rest,
     kind: 'dateRange',
-    parse: parseDayRange,
-    stringify: formatDayRange,
+    parse: raw => parseDayRange(raw) ?? defaultValue?.() ?? null,
+    stringify: value => {
+      const formatted = formatDayRange(value);
+      return defaultValue && formatted === formatDayRange(defaultValue())
+        ? null
+        : formatted;
+    },
   };
 }
 

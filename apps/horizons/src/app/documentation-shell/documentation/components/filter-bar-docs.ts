@@ -199,6 +199,11 @@ const TEMPLATE_EXAMPLE = `<vx-filter-bar [label]="t('filterIssues')" [state]="fi
             <code>searchable</code>: boolean - A search field above the options
             of select filters, for long lists like persons
           </li>
+          <li>
+            <code>defaultValue</code>: () =&gt; DateRange - The range of a date
+            range filter without query parameter, e.g. the current quarter; not
+            kept in the URL, not counted as set and shown again when cleared
+          </li>
         </ul>
         <h3 class="font-semibold">filterState(definitions, options)</h3>
         <ul>

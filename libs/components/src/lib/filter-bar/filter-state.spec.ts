@@ -112,4 +112,64 @@ describe('filterState', () => {
     expect(filters.value().status).toBe('DONE');
     expect(router.url).toBe('/page');
   });
+
+  describe('with a default range', () => {
+    const quarter = {
+      start: new Date(2026, 9, 1),
+      end: new Date(2026, 11, 31),
+    };
+
+    @Component({ template: '' })
+    class DefaultPage {
+      readonly filters = filterState({
+        issued: dateRangeFilter({
+          label: 'issued',
+          defaultValue: () => quarter,
+        }),
+      });
+    }
+
+    async function createDefault(url: string) {
+      TestBed.configureTestingModule({
+        providers: [provideRouter([{ path: 'page', component: DefaultPage }])],
+      });
+      const harness = await RouterTestingHarness.create();
+      const page = await harness.navigateByUrl(url, DefaultPage);
+      return { harness, filters: page.filters, router: TestBed.inject(Router) };
+    }
+
+    it('gives the default without parameter, not counted as set', async () => {
+      const { filters } = await createDefault('/page');
+
+      expect(filters.value().issued).toEqual(quarter);
+      expect(filters.active()).toBe(false);
+    });
+
+    it('keeps other ranges in the URL and the default out of it', async () => {
+      const { harness, filters, router } = await createDefault('/page');
+
+      filters.set({
+        issued: { start: new Date(2026, 10, 1), end: new Date(2026, 10, 30) },
+      });
+      await harness.fixture.whenStable();
+      expect(router.url).toBe('/page?issued=2026-11-01..2026-11-30');
+      expect(filters.active()).toBe(true);
+
+      filters.set({ issued: quarter });
+      await harness.fixture.whenStable();
+      expect(router.url).toBe('/page');
+    });
+
+    it('returns to the default when cleared', async () => {
+      const { harness, filters, router } = await createDefault(
+        '/page?issued=2026-11-01..2026-11-30'
+      );
+
+      filters.reset();
+      await harness.fixture.whenStable();
+
+      expect(router.url).toBe('/page');
+      expect(filters.value().issued).toEqual(quarter);
+    });
+  });
 });
