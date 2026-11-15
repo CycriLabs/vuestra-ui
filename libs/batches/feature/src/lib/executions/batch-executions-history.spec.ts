@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { processErrorMapper } from '@vuestra/backend/api';
+import { queryErrorMapper } from '@vuestra/backend/api';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { provideFeatureShellSlotsTesting } from '@vuestra/components/feature-shell-container/testing';
 import { ToastService } from '@vuestra/components/toast';
@@ -11,7 +11,14 @@ import { provideHttpErrorMappers } from '@vuestra/core/http';
 import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { provideL10n } from '@vuestra/core/l10n';
 import { of } from 'rxjs';
-import { API, execution, job, list, schedule } from '../testing/batch-fixtures';
+import {
+  API,
+  execution,
+  invalidRequest,
+  job,
+  list,
+  schedule,
+} from '../testing/batch-fixtures';
 import {
   batchesTranslocoTesting,
   flush,
@@ -59,7 +66,7 @@ describe('BatchExecutionsHistory', () => {
           { path: '**', component: Empty },
         ]),
         provideHttpTesting(),
-        provideHttpErrorMappers(processErrorMapper),
+        provideHttpErrorMappers(queryErrorMapper),
         provideFeatureShellSlotsTesting(),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         { provide: ToastService, useValue: toast },
@@ -188,10 +195,11 @@ describe('BatchExecutionsHistory', () => {
         params: { id: 12, job: 'Exchange rate synchronization' },
       })
     );
-    const stop = await flush(`${API}/command/batches/executions/12/stop`, {
-      data: null,
-      metadata: {},
-    });
+    const stop = await flush(
+      `${API}/command/batches/executions/12/stop`,
+      null,
+      { status: 204, statusText: 'No Content' }
+    );
     expect(stop.request.method).toBe('POST');
     await flush(FIRST_PAGE, list([execution({ status: 'STOPPING' })]));
     await flush(JOBS_URL, list([job({})]));
@@ -215,13 +223,9 @@ describe('BatchExecutionsHistory', () => {
       .restart(execution({ status: 'FAILED' }));
     await flush(
       `${API}/command/batches/executions/12/restart`,
-      {
-        data: {
-          code: 'VALIDATION_ERROR',
-          message: 'Execution 12 is not the newest execution of its instance.',
-        },
-        metadata: {},
-      },
+      invalidRequest(
+        'Execution 12 is not the newest execution of its instance.'
+      ),
       { status: 400, statusText: 'Bad Request' }
     );
     await settleFixture(harness.fixture);
