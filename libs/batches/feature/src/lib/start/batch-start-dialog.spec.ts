@@ -1,11 +1,17 @@
 import { HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { processErrorMapper } from '@vuestra/backend/api';
+import { queryErrorMapper } from '@vuestra/backend/api';
 import { DIALOG_DATA, DialogRef } from '@vuestra/components/dialog';
 import { provideHttpErrorMappers } from '@vuestra/core/http';
 import { provideHttpTesting } from '@vuestra/core/http/testing';
 import { provideL10n } from '@vuestra/core/l10n';
-import { API, execution, job, parameter } from '../testing/batch-fixtures';
+import {
+  API,
+  execution,
+  invalidRequest,
+  job,
+  parameter,
+} from '../testing/batch-fixtures';
 import { batchesTranslocoTesting, textOf } from '../testing/batch-testing';
 import { BatchStartDialog } from './batch-start-dialog';
 
@@ -77,7 +83,7 @@ describe('BatchStartDialog', () => {
       providers: [
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         provideHttpTesting(),
-        provideHttpErrorMappers(processErrorMapper),
+        provideHttpErrorMappers(queryErrorMapper),
         { provide: DialogRef, useValue: { close } },
         { provide: DIALOG_DATA, useValue: data },
       ],
@@ -131,13 +137,10 @@ describe('BatchStartDialog', () => {
 
     const request = httpController.expectOne(START_URL);
     expect(request.request.body).toEqual({
-      data: {
-        parameters: { days: 14, currency: 'EUR', dryRun: false },
-      },
-      metadata: {},
+      parameters: { days: 14, currency: 'EUR', dryRun: false },
     });
     const started = execution({ executionId: 13, status: 'STARTING' });
-    request.flush({ data: started, metadata: {} });
+    request.flush(started);
 
     await vi.waitFor(() => expect(close).toHaveBeenCalledWith(started));
   });
@@ -165,25 +168,15 @@ describe('BatchStartDialog', () => {
     await submit();
 
     httpController.expectOne(START_URL).flush(
-      {
-        data: {
-          code: 'VALIDATION_ERROR',
-          message: 'Validation failed.',
-          details: [
-            {
-              errorCode: 'PROPERTY_OUT_OF_RANGE',
-              detail: 'The value of "Days" is not between 1 and 30.',
-              source: 'parameters.days',
-              value: 31,
-            },
-            {
-              detail:
-                'Job "exchange-rate-sync" is already running (execution 12).',
-            },
-          ],
+      invalidRequest(
+        {
+          errorCode: 'PROPERTY_OUT_OF_RANGE',
+          detail: 'The value of "Days" is not between 1 and 30.',
+          source: 'parameters.days',
+          value: 31,
         },
-        metadata: {},
-      },
+        'Job "exchange-rate-sync" is already running (execution 12).'
+      ),
       { status: 400, statusText: 'Bad Request' }
     );
     await vi.waitFor(async () => {
@@ -201,9 +194,7 @@ describe('BatchStartDialog', () => {
 
     expect(text()).toContain('it runs with its defaults');
     await submit();
-    httpController
-      .expectOne(START_URL)
-      .flush({ data: execution({}), metadata: {} });
+    httpController.expectOne(START_URL).flush(execution({}));
     await vi.waitFor(() => expect(close).toHaveBeenCalled());
   });
 });

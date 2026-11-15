@@ -1,6 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
 import { apply, FieldTree, form, FormRoot } from '@angular/forms/signals';
-import { createPayload } from '@vuestra/backend/api';
 import { BatchExecution, BatchJob } from '@vuestra/batches/api';
 import { BatchJobsApiService } from '@vuestra/batches/data-access';
 import { Button } from '@vuestra/components/button';
@@ -131,15 +130,12 @@ export class BatchStartDialog {
           this.error.set('');
           try {
             const execution = await lastValueFrom(
-              this.service.start(
-                this.job.jobName,
-                createPayload({
-                  parameters: toParameterValues(
-                    this.parameters,
-                    f().value().parameters
-                  ),
-                })
-              )
+              this.service.start(this.job.jobName, {
+                parameters: toParameterValues(
+                  this.parameters,
+                  f().value().parameters
+                ),
+              })
             );
             this.dialogRef.close(execution);
             return undefined;
