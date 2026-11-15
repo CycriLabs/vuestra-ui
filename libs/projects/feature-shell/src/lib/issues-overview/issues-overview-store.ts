@@ -2,6 +2,8 @@ import { computed, inject, Injector, signal } from '@angular/core';
 import { CollectionDto, createPayload } from '@vuestra/backend/api';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
+import { filterState, multiSelectFilter } from '@vuestra/components/filter-bar';
+import { FilterOption } from '@vuestra/components/filter-chip';
 import { ToastService } from '@vuestra/components/toast';
 import { ApiError, injectQuery, QueryClient } from '@vuestra/core/http';
 import { translate } from '@vuestra/core/i18n';
@@ -10,8 +12,10 @@ import {
   BulkUpdateIssuesDto,
   IssueDto,
   IssuePriority,
+  IssuePriorityMapping,
   IssuesRequestParamDto,
   IssueType,
+  IssueTypeMapping,
 } from '@vuestra/projects/api';
 import {
   ISSUES_KEYS,
@@ -22,6 +26,7 @@ import {
   ProjectsRepository,
 } from '@vuestra/projects/data-access';
 import { PersonsRepository } from '@vuestra/persons/data-access';
+import { personName } from '@vuestra/projects/shared';
 import { truthy } from '@vuestra/utilities/rxjs';
 import { lastValueFrom } from 'rxjs';
 import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
@@ -37,30 +42,24 @@ const I18N = 'projects.secIssuesOverview';
 
 type BulkAction = 'move' | 'assign' | 'delete';
 
-/** Selected values of the filter chips of the issues overview. */
-export interface IssueFilter {
-  project: readonly string[];
-  state: readonly string[];
-  assignee: readonly string[];
-  priority: readonly IssuePriority[];
-  type: readonly IssueType[];
-}
-
-const EMPTY_FILTER: IssueFilter = {
-  project: [],
-  state: [],
-  assignee: [],
-  priority: [],
-  type: [],
-};
-
 /** Leaves out empty filters, so they don't end up in the query. */
-export function toRequestParams(filter: IssueFilter): IssuesRequestParamDto {
+export function toRequestParams(
+  filter: Record<string, readonly string[]>
+): IssuesRequestParamDto {
   return Object.fromEntries(
     Object.entries(filter)
       .filter(([, values]) => values.length > 0)
       .map(([key, values]) => [key, [...values]])
   );
+}
+
+function mappingOptions<T extends string>(
+  mapping: Record<T, string>
+): FilterOption<T>[] {
+  return (Object.entries(mapping) as [T, string][]).map(([value, label]) => ({
+    value,
+    label: translate(label),
+  }));
 }
 
 export class IssuesOverviewStore {
@@ -74,8 +73,6 @@ export class IssuesOverviewStore {
   private readonly personsRepository = inject(PersonsRepository);
   private readonly queryClient = inject(QueryClient);
 
-  readonly filter = signal<IssueFilter>(EMPTY_FILTER);
-  readonly requestParams = computed(() => toRequestParams(this.filter()));
   readonly selection = signal<readonly IssueDto[]>([]);
 
   /** Projects to filter by. */
@@ -90,6 +87,64 @@ export class IssuesOverviewStore {
   /** Persons to filter the assignee by. */
   readonly personsQuery = injectQuery(() =>
     this.personsRepository.persons({ $top: 100, $skip: 0 })
+  );
+
+  private readonly priorityOptions =
+    mappingOptions<IssuePriority>(IssuePriorityMapping);
+  private readonly typeOptions = mappingOptions<IssueType>(IssueTypeMapping);
+  private readonly projectOptions = computed<FilterOption<string>[]>(() =>
+    (this.projectsQuery.data()?.data ?? []).map(project => ({
+      value: project.id,
+      label: project.title,
+    }))
+  );
+  private readonly stateOptions = computed<FilterOption<string>[]>(() =>
+    (this.workflowsQuery.data()?.data ?? []).flatMap(workflow =>
+      [...workflow.states]
+        .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+        .map(state => ({
+          value: state.id,
+          label: state.name,
+          group: workflow.name,
+        }))
+    )
+  );
+  private readonly assigneeOptions = computed<FilterOption<string>[]>(() =>
+    (this.personsQuery.data()?.data ?? [])
+      .map(person => ({ value: person.id, label: personName(person) }))
+      .sort((a, b) => a.label.localeCompare(b.label))
+  );
+
+  /** The filter chips; a change clears the selection. */
+  readonly filters = filterState(
+    {
+      project: multiSelectFilter({
+        label: `${I18N}.project`,
+        options: this.projectOptions,
+      }),
+      state: multiSelectFilter({
+        label: `${I18N}.state`,
+        options: this.stateOptions,
+      }),
+      assignee: multiSelectFilter({
+        label: `${I18N}.assignee`,
+        options: this.assigneeOptions,
+      }),
+      priority: multiSelectFilter({
+        label: `${I18N}.priority`,
+        options: () => this.priorityOptions,
+        values: this.priorityOptions.map(option => option.value),
+      }),
+      type: multiSelectFilter({
+        label: `${I18N}.type`,
+        options: () => this.typeOptions,
+        values: this.typeOptions.map(option => option.value),
+      }),
+    },
+    { onChange: () => this.selection.set([]) }
+  );
+  readonly requestParams = computed<IssuesRequestParamDto>(() =>
+    toRequestParams(this.filters.value())
   );
 
   /** Project of all selected issues; bulk changes need a single project. */
@@ -114,11 +169,6 @@ export class IssuesOverviewStore {
       enabled: !!slug,
     };
   });
-
-  setFilter<K extends keyof IssueFilter>(key: K, values: IssueFilter[K]) {
-    this.filter.update(filter => ({ ...filter, [key]: values }));
-    this.selection.set([]);
-  }
 
   openCreateIssueDialog() {
     if (this.dialogService.openDialogs.length > 0) {

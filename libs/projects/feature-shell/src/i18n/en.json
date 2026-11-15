@@ -384,6 +384,7 @@
     "creator": "Creator",
     "assignee": "Assignee",
     "project": "Project",
+    "filters": "Filter issues",
     "count": "{{count}} issues",
     "countOne": "1 issue",
     "columns": "Columns",

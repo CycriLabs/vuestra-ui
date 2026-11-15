@@ -2,35 +2,20 @@ import { Component, computed, inject } from '@angular/core';
 import { Button } from '@vuestra/components/button';
 import { Card } from '@vuestra/components/card';
 import { FeatureShellSlotImports } from '@vuestra/components/feature-shell-container';
-import { FilterChipMenu, FilterOption } from '@vuestra/components/filter-chip';
+import { FilterBar } from '@vuestra/components/filter-bar';
 import { isTypingInForm } from '@vuestra/components/hotkeys';
 import { Icon } from '@vuestra/components/icon';
 import { MenuImports } from '@vuestra/components/menu';
 import { QueryClient } from '@vuestra/core/http';
-import { translate, TranslocoDirective } from '@vuestra/core/i18n';
-import {
-  IssuePriority,
-  IssuePriorityMapping,
-  IssueType,
-  IssueTypeMapping,
-} from '@vuestra/projects/api';
+import { TranslocoDirective } from '@vuestra/core/i18n';
 import { ISSUES_KEYS } from '@vuestra/projects/data-access';
 import { IssueTable, personName } from '@vuestra/projects/shared';
 import { WorkflowStateLabel } from '@vuestra/projects/ui';
 import { defined } from '@vuestra/utilities/rxjs';
-import { IssueFilter, IssuesOverviewStore } from './issues-overview-store';
+import { IssuesOverviewStore } from './issues-overview-store';
 
 /** Value of the menu item that unassigns the selected issues. */
 const UNASSIGN = { unassign: true } as const;
-
-function options<T extends string>(
-  mapping: Record<T, string>
-): FilterOption<T>[] {
-  return (Object.entries(mapping) as [T, string][]).map(([value, label]) => ({
-    value,
-    label: translate(label),
-  }));
-}
 
 @Component({
   selector: 'issues-overview',
@@ -39,7 +24,7 @@ function options<T extends string>(
     Button,
     Card,
     FeatureShellSlotImports,
-    FilterChipMenu,
+    FilterBar,
     Icon,
     MenuImports,
     IssueTable,
@@ -56,38 +41,7 @@ function options<T extends string>(
         </button>
       </ng-container>
 
-      <div class="mb-4 flex flex-wrap items-center gap-2">
-        <vx-filter-chip-menu
-          [label]="t('project')"
-          [options]="projectOptions()"
-          [selected]="filter().project"
-          (selectedChange)="onFilterChange('project', $event)"
-        />
-        <vx-filter-chip-menu
-          [label]="t('state')"
-          [options]="stateOptions()"
-          [selected]="filter().state"
-          (selectedChange)="onFilterChange('state', $event)"
-        />
-        <vx-filter-chip-menu
-          [label]="t('assignee')"
-          [options]="assigneeOptions()"
-          [selected]="filter().assignee"
-          (selectedChange)="onFilterChange('assignee', $event)"
-        />
-        <vx-filter-chip-menu
-          [label]="t('priority')"
-          [options]="priorityOptions"
-          [selected]="filter().priority"
-          (selectedChange)="onFilterChange('priority', $event)"
-        />
-        <vx-filter-chip-menu
-          [label]="t('type')"
-          [options]="typeOptions"
-          [selected]="filter().type"
-          (selectedChange)="onFilterChange('type', $event)"
-        />
-      </div>
+      <vx-filter-bar class="mb-4" [label]="t('filters')" [state]="filters" />
 
       @if (selection().length > 0) {
         <div
@@ -189,51 +143,19 @@ export class IssuesOverview {
   private readonly store = inject(IssuesOverviewStore);
   private readonly queryClient = inject(QueryClient);
 
-  protected readonly filter = this.store.filter;
+  protected readonly filters = this.store.filters;
   protected readonly requestParams = this.store.requestParams;
   protected readonly selection = this.store.selection;
   protected readonly selectionProject = this.store.selectionProject;
   protected readonly moveTargets = this.store.moveTargets;
   protected readonly unassign = UNASSIGN;
 
-  protected readonly priorityOptions =
-    options<IssuePriority>(IssuePriorityMapping);
-  protected readonly typeOptions = options<IssueType>(IssueTypeMapping);
-  protected readonly projectOptions = computed<FilterOption<string>[]>(() =>
-    (this.store.projectsQuery.data()?.data ?? []).map(project => ({
-      value: project.id,
-      label: project.title,
-    }))
-  );
-  protected readonly stateOptions = computed<FilterOption<string>[]>(() =>
-    (this.store.workflowsQuery.data()?.data ?? []).flatMap(workflow =>
-      [...workflow.states]
-        .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
-        .map(state => ({
-          value: state.id,
-          label: state.name,
-          group: workflow.name,
-        }))
-    )
-  );
-  protected readonly assigneeOptions = computed<FilterOption<string>[]>(() =>
-    (this.store.personsQuery.data()?.data ?? [])
-      .map(person => ({ value: person.id, label: personName(person) }))
-      .sort((a, b) => a.label.localeCompare(b.label))
-  );
   protected readonly assignees = computed(() =>
     (this.store.selectionAssigneesQuery.data()?.data ?? []).map(person => ({
       id: person.id,
       name: personName(person),
     }))
   );
-
-  protected onFilterChange<K extends keyof IssueFilter>(
-    key: K,
-    values: IssueFilter[K]
-  ) {
-    this.store.setFilter(key, values);
-  }
 
   protected onMoveToState(stateId: unknown) {
     this.store.moveToState(stateId as string);
