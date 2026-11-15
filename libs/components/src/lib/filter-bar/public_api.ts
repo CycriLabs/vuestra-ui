@@ -5,6 +5,7 @@ export {
   formatDay,
   multiSelectFilter,
   parseDay,
+  SEARCH_DEBOUNCE,
   searchFilter,
   selectFilter,
   valueFilter,

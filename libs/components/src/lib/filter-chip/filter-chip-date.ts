@@ -2,6 +2,7 @@ import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { CdkConnectedOverlay } from '@angular/cdk/overlay';
 import {
   afterRenderEffect,
+  booleanAttribute,
   Component,
   computed,
   ElementRef,
@@ -96,7 +97,7 @@ let nextId = 0;
             (selectionDone)="close(true)"
           />
         }
-        @if (active()) {
+        @if (active() && clearable()) {
           <button size="sm" variant="none" vx-button (click)="clear()">
             {{ 'filterChip.clear' | transloco }}
           </button>
@@ -123,6 +124,8 @@ export class FilterChipDate {
   readonly date = model<Date | null>(null);
   /** The picked range in the range selection mode. */
   readonly range = model<DateRange | null>(null);
+  /** Offers to clear a picked value; off for a default value. */
+  readonly clearable = input(true, { transform: booleanAttribute });
 
   protected readonly popupId = `vx-filter-chip-date-${nextId++}`;
   protected readonly popupClass = DATE_PICKER_POPUP_CLASS;
