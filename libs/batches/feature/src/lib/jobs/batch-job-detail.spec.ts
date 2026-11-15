@@ -70,15 +70,24 @@ describe('BatchJobDetail', () => {
       job({
         parameters: [
           parameter({
-            name: 'days',
-            label: 'Days',
-            type: 'INTEGER',
+            key: 'days',
+            name: 'Days',
+            type: 'NUMBER',
             required: true,
-            defaultValue: '7',
-            min: '1',
-            max: '30',
+            defaultValue: 7,
+            min: 1,
+            max: 30,
+            step: 1,
+            unit: 'days',
             schedulable: false,
             manuallyChangeable: true,
+          }),
+          parameter({
+            key: 'force',
+            name: 'Force',
+            type: 'CHECKBOX',
+            defaultValue: false,
+            position: 1,
           }),
         ],
       })
@@ -92,7 +101,10 @@ describe('BatchJobDetail', () => {
 
     expect(textOf(title)).toContain('Exchange rate synchronization');
     expect(text()).toContain('Days');
-    expect(text()).toContain('Integer');
+    expect(text()).toContain('Number');
+    expect(text()).toContain('7 days');
+    expect(text()).toContain('Yes/no');
+    expect(text()).toContain('No');
     expect(text()).toContain('At least 1');
     expect(text()).toContain('At most 30');
     expect(text()).toContain('On manual start');

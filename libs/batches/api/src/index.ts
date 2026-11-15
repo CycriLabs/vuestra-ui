@@ -12,12 +12,10 @@ export {
   type BatchFailedItem,
   type BatchStepExecution,
 } from './lib/batch-execution';
-export {
-  BatchJobParameterTypes,
-  type BatchJob,
-  type BatchJobParameter,
-  type BatchJobParameterType,
-  type StartBatchJobDto,
+export type {
+  BatchJob,
+  BatchJobParameter,
+  StartBatchJobDto,
 } from './lib/batch-job';
 export type {
   BatchNextExecutionsQueryParams,
