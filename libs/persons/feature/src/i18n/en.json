@@ -712,14 +712,9 @@
       "search": "Search",
       "searchPlaceholder": "Desk or floor plan",
       "organization": "Organization",
-      "allOrganizations": "All organizations",
-      "from": "From",
-      "to": "To",
+      "date": "Date",
       "slot": "Time",
-      "allSlots": "All times",
-      "clear": "Clear filters",
-      "type": "Type",
-      "allTypes": "All types"
+      "type": "Type"
     },
     "cancelUntil": "Cancellation was possible until {{date}}",
     "moreLabel": "Actions for desk {{desk}} on {{date}}",

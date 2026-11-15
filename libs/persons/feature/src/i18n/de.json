@@ -712,14 +712,9 @@
       "search": "Suche",
       "searchPlaceholder": "Arbeitsplatz oder Grundriss",
       "organization": "Organisation",
-      "allOrganizations": "Alle Organisationen",
-      "from": "Von",
-      "to": "Bis",
+      "date": "Datum",
       "slot": "Zeit",
-      "allSlots": "Alle Zeiten",
-      "clear": "Filter zurücksetzen",
-      "type": "Art",
-      "allTypes": "Alle Arten"
+      "type": "Art"
     },
     "cancelUntil": "Stornieren war bis {{date}} möglich",
     "moreLabel": "Aktionen für Arbeitsplatz {{desk}} am {{date}}",

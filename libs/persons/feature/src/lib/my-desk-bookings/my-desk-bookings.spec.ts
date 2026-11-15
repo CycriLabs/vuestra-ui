@@ -66,6 +66,7 @@ describe('MyDeskBookings', () => {
           langs: {
             en: {
               persons: en,
+              filterBar: { clear: 'Clear filters' },
               'deskBookingSlot.fullDay': 'Full day',
               'deskBookingSlot.morning': 'Morning',
               'deskBookingSlot.afternoon': 'Afternoon',
@@ -205,6 +206,14 @@ describe('MyDeskBookings', () => {
     expect(text()).toContain('Clear filters');
   });
 
+  it('filters by the days of the URL', async () => {
+    const day = (days: number) =>
+      format(addDays(startOfDay(new Date()), days), 'yyyy-MM-dd');
+    await open(`/bookings/upcoming?date=${day(5)}..${day(9)}`, 0);
+
+    expect(text()).toContain('Clear filters');
+  });
+
   it('pages by the URL', async () => {
     await open('/bookings/completed?pageSize=1&page=2', 1);
 
@@ -215,8 +224,9 @@ describe('MyDeskBookings', () => {
     await open('/bookings/upcoming', 2);
 
     const search = element.querySelector<HTMLInputElement>(
-      '#my-desk-bookings-search'
+      'input[type="search"]'
     )!;
+    expect(search.getAttribute('aria-label')).toBe('Search');
     search.value = 'b-1';
     search.dispatchEvent(new Event('input'));
 
