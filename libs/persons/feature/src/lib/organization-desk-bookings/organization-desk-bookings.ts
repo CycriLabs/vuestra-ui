@@ -3,6 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { FeatureShellActions } from '@vuestra/components/feature-shell-container';
+import { FilterBar } from '@vuestra/components/filter-bar';
 import { Icon } from '@vuestra/components/icon';
 import { MenuImports } from '@vuestra/components/menu';
 import { LoadingButtonDirective } from '@vuestra/components/loading-button';
@@ -36,7 +37,6 @@ import { DeskBookingActions } from '../desk-booking-changes/desk-booking-actions
 import { personName } from '../desk-booking/desk-booking-model';
 import { DESK_BOOKING_PARAMS } from '../desk-booking/desk-booking-store';
 import { BOOKING_STATUS_PATHS } from '../my-desk-bookings/my-desk-bookings-store';
-import { OrganizationDeskBookingsFilterBar } from './organization-desk-bookings-filter-bar';
 import {
   ORGANIZATION_DESK_BOOKINGS_PARAMS,
   OrganizationDeskBookingsStore,
@@ -60,10 +60,10 @@ const I18N = 'persons.organizationDeskBookings';
     CellDef,
     DataTable,
     FeatureShellActions,
+    FilterBar,
     Icon,
     LoadingButtonDirective,
     MenuImports,
-    OrganizationDeskBookingsFilterBar,
     RouterLink,
     TabNavImports,
     Tag,
@@ -128,7 +128,7 @@ const I18N = 'persons.organizationDeskBookings';
           </a>
         </nav>
 
-        <organization-desk-bookings-filter-bar />
+        <vx-filter-bar [label]="t('filter.label')" [state]="store.filters" />
 
         <vx-card class="py-0">
           @if (store.bookingsQuery.isError()) {
@@ -341,7 +341,7 @@ export class OrganizationDeskBookings {
   );
   protected readonly emptyLabel = computed(() => {
     const kind = this.store.status() === 'UPCOMING' ? 'Upcoming' : 'Completed';
-    return `${I18N}.${this.store.hasFilters() ? 'emptyFiltered' : `empty${kind}`}`;
+    return `${I18N}.${this.store.filters.active() ? 'emptyFiltered' : `empty${kind}`}`;
   });
 
   protected readonly rowId = (booking: DeskBookingDto) => booking.id;
@@ -362,7 +362,7 @@ export class OrganizationDeskBookings {
   /** The booking page for the organization and the filtered person. */
   protected readonly newBookingParams = computed(() => ({
     [DESK_BOOKING_PARAMS.organization]: this.store.organizationId(),
-    [DESK_BOOKING_PARAMS.person]: this.store.person() || null,
+    [DESK_BOOKING_PARAMS.person]: this.store.filters.value().person,
   }));
 
   constructor() {

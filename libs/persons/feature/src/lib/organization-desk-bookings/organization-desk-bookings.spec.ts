@@ -26,6 +26,7 @@ import { FakeDeskBookings } from '../testing/fake-desk-bookings';
 import { TEST_ORGANIZATIONS } from '../testing/test-data';
 import { testFloorPlanList, testFloorPlans } from '../testing/test-floor-plans';
 import { OrganizationDeskBookings } from './organization-desk-bookings';
+import { OrganizationDeskBookingsStore } from './organization-desk-bookings-store';
 
 const [OWNED, EMPLOYED] = TEST_ORGANIZATIONS;
 const HQ = testFloorPlans(OWNED.id)[0];
@@ -58,6 +59,10 @@ describe('OrganizationDeskBookings', () => {
     );
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
   const url = () => TestBed.inject(Router).url;
+  const chips = () =>
+    Array.from(element.querySelectorAll('[vx-filter-chip]')).map(
+      chip => chip.textContent?.replace(/add|expand_more/g, '').trim() ?? ''
+    );
   const cancelButtons = () =>
     Array.from(element.querySelectorAll('tbody button')).filter(
       button => button.textContent?.trim() === 'Cancel'
@@ -81,6 +86,7 @@ describe('OrganizationDeskBookings', () => {
           langs: {
             en: {
               persons: en,
+              filterBar: { clear: 'Clear filters' },
               'deskBookingSlot.fullDay': 'Full day',
               'deskBookingSlot.morning': 'Morning',
               'deskBookingSlot.afternoon': 'Afternoon',
@@ -190,9 +196,33 @@ describe('OrganizationDeskBookings', () => {
     );
 
     expect(rows()[0].textContent).toContain('B-1');
-    expect(element.querySelector('#organization-desk-bookings-desk')).not.toBe(
-      null
+    expect(chips()).toContain('Desk B-1');
+  });
+
+  it('clears the desk when the floor plan changes', async () => {
+    const desk = HQ.desks!.find(candidate => candidate.number === 'B-1')!;
+    await open(
+      `/${OWNED.id}/desk-bookings/upcoming?floorPlan=${HQ.id}&desk=${desk.id}&page=2`,
+      0
     );
+
+    harness.routeDebugElement?.injector
+      .get(OrganizationDeskBookingsStore)
+      .filters.set({ floorPlan: null });
+    await settleFixture(harness.fixture);
+
+    expect(url()).toBe(`/${OWNED.id}/desk-bookings/upcoming`);
+    expect(chips()).not.toContain('Desk');
+    expect(rows()).toHaveLength(5);
+  });
+
+  it('filters by the days of the URL', async () => {
+    await open(
+      `/${OWNED.id}/desk-bookings/upcoming?date=2000-01-01..2000-01-02`,
+      0
+    );
+
+    expect(text()).toContain('Clear filters');
   });
 
   it('cancels a booking once confirmed, naming the person', async () => {

@@ -760,18 +760,11 @@
       "search": "Search",
       "searchPlaceholder": "Desk, floor plan or person",
       "person": "Person",
-      "allPersons": "All persons",
       "floorPlan": "Floor plan",
-      "allFloorPlans": "All floor plans",
       "desk": "Desk",
-      "allDesks": "All desks",
-      "from": "From",
-      "to": "To",
+      "date": "Date",
       "slot": "Time",
-      "allSlots": "All times",
-      "clear": "Clear filters",
-      "type": "Type",
-      "allTypes": "All types"
+      "type": "Type"
     },
     "newBooking": "New booking",
     "moreLabel": "Actions for the booking of {{person}} for desk {{desk}} on {{date}}"
