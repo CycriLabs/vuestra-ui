@@ -91,15 +91,16 @@ describe('filterState', () => {
     expect(filters.active()).toBe(false);
   });
 
-  it('reports changes, but not unchanged values', async () => {
+  it('reports the changed filters, but not unchanged values', async () => {
     const onChange = vi.fn();
     const { filters } = await create('/page?status=OPEN', { onChange });
 
     filters.set({ status: 'OPEN' });
     expect(onChange).not.toHaveBeenCalled();
 
-    filters.set({ status: 'DONE' });
+    filters.set({ status: 'OPEN', type: ['BUG'], search: 'desk' });
     expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith(['type', 'search']);
   });
 
   it('keeps the values in memory without URL', async () => {

@@ -76,7 +76,9 @@
   },
   "filterChip": {
     "clear": "Clear filter",
-    "noOptions": "Nothing to choose"
+    "noOptions": "Nothing to choose",
+    "search": "Search",
+    "noMatches": "No matches"
   },
   "datePicker": {
     "chooseMonth": "Choose month and year",

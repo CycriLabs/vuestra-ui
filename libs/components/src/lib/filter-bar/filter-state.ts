@@ -8,8 +8,11 @@ export interface FilterStateOptions {
    * be linked; defaults are left out of the URL. `true` by default.
    */
   url?: boolean;
-  /** Called after a change of the values, e.g. to show the first page. */
-  onChange?: () => void;
+  /**
+   * Called after a change of the values with the keys of the changed filters,
+   * e.g. to show the first page or to clear a filter that depends on another.
+   */
+  onChange?: (changed: readonly string[]) => void;
 }
 
 /** The values of a set of filters; bind it to `vx-filter-bar`. */
@@ -75,16 +78,16 @@ export function filterState<const D extends FilterDefinitions>(
   });
 
   function apply(change: Partial<Record<keyof D, string | null>>) {
-    let changed = false;
-    for (const key of Object.keys(change) as (keyof D)[]) {
+    const changed: string[] = [];
+    for (const key of Object.keys(change) as (keyof D & string)[]) {
       const next = change[key] ?? null;
       if (raw[key]() !== next) {
         raw[key].set(next);
-        changed = true;
+        changed.push(key);
       }
     }
-    if (changed) {
-      options.onChange?.();
+    if (changed.length > 0) {
+      options.onChange?.(changed);
     }
   }
 

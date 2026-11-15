@@ -133,6 +133,7 @@
     "searchPlaceholder": "Search issues",
     "status": "Status",
     "type": "Type",
+    "assignee": "Assignee",
     "organization": "Organization",
     "due": "Due",
     "created": "Created"
@@ -142,6 +143,8 @@
   },
   "filterChip": {
     "clear": "Clear filter",
-    "noOptions": "Nothing to choose"
+    "noOptions": "Nothing to choose",
+    "search": "Search",
+    "noMatches": "No matches"
   }
 }

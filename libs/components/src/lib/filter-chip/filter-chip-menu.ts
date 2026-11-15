@@ -18,6 +18,23 @@ export interface FilterOption<T> {
   group?: string;
 }
 
+/**
+ * The selected option, or the first one and how many more, e.g. `Bug +2`;
+ * empty without selection.
+ */
+export function filterSummary<T>(
+  options: readonly FilterOption<T>[],
+  selected: readonly T[]
+): string {
+  if (selected.length === 0) {
+    return '';
+  }
+  const first =
+    options.find(option => option.value === selected[0])?.label ??
+    String(selected[0]);
+  return selected.length === 1 ? first : `${first} +${selected.length - 1}`;
+}
+
 /** Value of the item that clears the filter. */
 const CLEAR = { clear: true } as const;
 
@@ -101,16 +118,9 @@ export class FilterChipMenu<T> {
     return [...groups].map(([name, options]) => ({ name, options }));
   });
 
-  protected readonly summary = computed(() => {
-    const selected = this.selected();
-    if (selected.length === 0) {
-      return '';
-    }
-    const first =
-      this.options().find(option => option.value === selected[0])?.label ??
-      String(selected[0]);
-    return selected.length === 1 ? first : `${first} +${selected.length - 1}`;
-  });
+  protected readonly summary = computed(() =>
+    filterSummary(this.options(), this.selected())
+  );
 
   protected isSelected(value: T): boolean {
     return this.selected().includes(value);
