@@ -83,14 +83,6 @@
     "constraint-max-length": "Höchstens {{ value }} Zeichen",
     "constraint-pattern": "Format:",
     "constraint-allowed-values": "Einer von {{ values }}",
-    "parameter-types": {
-      "STRING": "Text",
-      "INTEGER": "Ganzzahl",
-      "DECIMAL": "Dezimalzahl",
-      "BOOLEAN": "Ja/Nein",
-      "DATE": "Datum",
-      "DATETIME": "Datum und Uhrzeit"
-    },
     "no-parameters": "Dieser Job hat keine Parameter.",
     "no-schedules": "Dieser Job hat keine Zeitpläne.",
     "no-executions": "Dieser Job wurde noch nicht ausgeführt.",

@@ -1,12 +1,16 @@
 import { TestRequest } from '@angular/common/http/testing';
 import { expectRequest } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
+import { PROPERTIES_TEST_TRANSLATIONS } from '@vuestra/properties/ui';
 import en from '../../i18n/en.json';
 
-/** Translations of the batch management for specs. */
+/**
+ * Translations of the batch management and the global property texts it uses,
+ * for specs.
+ */
 export function batchesTranslocoTesting() {
   return TranslocoTestingModule.forRoot({
-    langs: { en: { batches: en } },
+    langs: { en: { batches: en, ...PROPERTIES_TEST_TRANSLATIONS } },
     translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
   });
 }
