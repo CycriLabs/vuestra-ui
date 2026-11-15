@@ -1,4 +1,10 @@
-import { Component, computed, input, model } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  input,
+  model,
+} from '@angular/core';
 import { TranslocoPipe } from '@vuestra/core/i18n';
 import { Icon } from '../icon';
 import { MenuImports } from '../menu';
@@ -17,8 +23,8 @@ const CLEAR = { clear: true } as const;
 
 /**
  * A filter chip that opens a menu to pick any number of options, optionally
- * grouped. Shows the selected option, or the first one and how many more, in
- * the chip.
+ * grouped, or a single one with `[multiple]="false"`. Shows the selected
+ * option, or the first one and how many more, in the chip.
  *
  * @example
  * <vx-filter-chip-menu label="Type" [options]="types" [(selected)]="selectedTypes" />
@@ -48,9 +54,9 @@ const CLEAR = { clear: true } as const;
         }
         @for (option of group.options; track option.value) {
           <div
-            role="menuitemcheckbox"
             vxMenuItem
             [attr.aria-checked]="isSelected(option.value)"
+            [role]="multiple() ? 'menuitemcheckbox' : 'menuitemradio'"
             [value]="option.value"
           >
             <span class="grow truncate">{{ option.label }}</span>
@@ -81,6 +87,8 @@ export class FilterChipMenu<T> {
   readonly label = input.required<string>();
   readonly options = input<readonly FilterOption<T>[]>([]);
   readonly selected = model<readonly T[]>([]);
+  /** Any number of options; otherwise picking one replaces the selected. */
+  readonly multiple = input(true, { transform: booleanAttribute });
 
   protected readonly clear = CLEAR;
 
@@ -117,7 +125,9 @@ export class FilterChipMenu<T> {
     this.selected.update(selected =>
       selected.includes(option)
         ? selected.filter(item => item !== option)
-        : [...selected, option]
+        : this.multiple()
+          ? [...selected, option]
+          : [option]
     );
   }
 }
