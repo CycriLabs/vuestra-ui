@@ -384,6 +384,7 @@
     "creator": "Ersteller",
     "assignee": "Zugewiesen",
     "project": "Projekt",
+    "filters": "Issues filtern",
     "count": "{{count}} Issues",
     "countOne": "1 Issue",
     "columns": "Spalten",
