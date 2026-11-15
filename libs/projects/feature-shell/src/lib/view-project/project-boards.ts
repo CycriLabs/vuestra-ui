@@ -1,4 +1,4 @@
-import { Component, computed, inject, Signal, signal } from '@angular/core';
+import { Component, computed, inject, Signal } from '@angular/core';
 import {
   VpBoard,
   VpBoardCardDef,
@@ -7,14 +7,14 @@ import {
   BoardMove,
 } from '@vuestra/pro/board';
 import { Button } from '@vuestra/components/button';
+import { FilterBar } from '@vuestra/components/filter-bar';
 import { Icon } from '@vuestra/components/icon';
 import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
 import { MenuImports } from '@vuestra/components/menu';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { translateSignal, TranslocoDirective } from '@vuestra/core/i18n';
-import { IssueType } from '@vuestra/projects/api';
 import { IssueCard, IssueCardModel } from '@vuestra/projects/ui';
-import { assigneeOptions, BoardFilterBar } from './board-filter-bar';
+import { assigneeOptions, boardFilters, issueFilter } from './board-filters';
 import {
   isKanbanTransition,
   kanbanColumnOf,
@@ -52,7 +52,7 @@ interface KanbanCard {
     NotificationBox,
     SkeletonDirective,
     IssueCard,
-    BoardFilterBar,
+    FilterBar,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewBoards'">
@@ -101,13 +101,7 @@ interface KanbanCard {
               }
             </vx-menu>
 
-            <board-filter-bar
-              class="min-w-0 flex-1"
-              [assigneeOptions]="assigneeOptions()"
-              [(assignees)]="assignees"
-              [(query)]="query"
-              [(types)]="types"
-            />
+            <vx-filter-bar class="min-w-0 flex-1" [state]="filters" />
 
             <span class="text-muted-foreground text-sm">
               {{
@@ -189,9 +183,7 @@ export class ProjectBoards {
   protected readonly moving: Signal<boolean> =
     this.store.moveIssueMutation.isPending;
 
-  protected readonly query = signal('');
-  protected readonly assignees = signal<string[]>([]);
-  protected readonly types = signal<IssueType[]>([]);
+  protected readonly filters = boardFilters(() => this.assigneeOptions());
 
   // Resolved within the `projects` scope of the routes.
   private readonly defaultSwimlaneTitle = translateSignal(
@@ -272,11 +264,7 @@ export class ProjectBoards {
         businessId: card.issue.businessId,
         type: card.issue.type,
       })),
-      {
-        assignees: this.assignees(),
-        types: this.types(),
-        query: this.query(),
-      }
+      issueFilter(this.filters.value())
     )
   );
 
