@@ -1,5 +1,4 @@
 import { Component, inject, signal } from '@angular/core';
-import { createPayload } from '@vuestra/backend/api';
 import { Button } from '@vuestra/components/button';
 import {
   DIALOG_DATA,
@@ -11,10 +10,7 @@ import { LoadingButtonDirective } from '@vuestra/components/loading-button';
 import { NotificationBox } from '@vuestra/components/notification';
 import { ApiError } from '@vuestra/core/http';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
-import {
-  ExchangeRateSyncDto,
-  SyncExchangeRatesDto,
-} from '@vuestra/finances/api';
+import { ExchangeRateSyncDto } from '@vuestra/finances/api';
 import { ExchangeRatesApiService } from '@vuestra/finances/data-access';
 import { lastValueFrom } from 'rxjs';
 import { syncScope, toServerErrors } from './exchange-rate-model';
@@ -110,21 +106,29 @@ export class SyncExchangeRatesDialog {
     this.starting.set(true);
     this.error.set('');
     try {
-      const run = await lastValueFrom(
-        this.service.synchronize(createPayload<SyncExchangeRatesDto>({}))
-      );
+      const run = await lastValueFrom(this.service.synchronize());
       this.dialogRef.close(run);
     } catch (err: unknown) {
-      this.error.set(
-        toServerErrors(
-          err as ApiError,
-          this.transloco.translate(`${I18N}.errors.unreachable`)
-        )
-          .map(error => error.message)
-          .join(' ')
-      );
+      this.error.set(this.message(err as ApiError));
     } finally {
       this.starting.set(false);
+    }
+  }
+
+  /** Another run in progress (409) and a disabled synchronization (503) are known states. */
+  private message(error: ApiError): string {
+    switch (error.status) {
+      case 409:
+        return this.transloco.translate(`${I18N}.errors.sync-running`);
+      case 503:
+        return this.transloco.translate(`${I18N}.errors.sync-disabled`);
+      default:
+        return toServerErrors(
+          error,
+          this.transloco.translate(`${I18N}.errors.unreachable`)
+        )
+          .map(({ message }) => message)
+          .join(' ');
     }
   }
 }

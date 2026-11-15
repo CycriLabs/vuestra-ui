@@ -50,7 +50,7 @@ describe('DividendsApiService', () => {
   });
 
   it('should start a sync', async () => {
-    const response = { data: { status: 'RUNNING' } };
+    const response = { status: 'RUNNING' };
 
     const result = firstValueFrom(service.sync(true));
 
@@ -58,10 +58,10 @@ describe('DividendsApiService', () => {
       method: 'POST',
       url: `https://api.cycrilabs.com/api/business/command/accounting/dividends/sync`,
     });
-    expect(request.request.body.data).toEqual({ force: true });
+    expect(request.request.body).toEqual({ force: true });
     request.flush(response);
 
-    expect(await result).toEqual(response.data);
+    expect(await result).toEqual(response);
   });
 
   it('should not force a sync by default', async () => {
@@ -71,8 +71,8 @@ describe('DividendsApiService', () => {
       method: 'POST',
       url: `https://api.cycrilabs.com/api/business/command/accounting/dividends/sync`,
     });
-    expect(request.request.body.data).toEqual({ force: false });
-    request.flush({ data: {} });
+    expect(request.request.body).toEqual({ force: false });
+    request.flush({});
 
     expect(await result).toEqual({});
   });
