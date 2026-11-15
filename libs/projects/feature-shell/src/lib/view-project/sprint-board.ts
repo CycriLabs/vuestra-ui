@@ -4,10 +4,10 @@ import {
   computed,
   input,
   output,
-  signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button } from '@vuestra/components/button';
+import { FilterBar } from '@vuestra/components/filter-bar';
 import { Card } from '@vuestra/components/card';
 import { Icon } from '@vuestra/components/icon';
 import { Progress } from '@vuestra/components/progress';
@@ -20,7 +20,7 @@ import {
   VpBoard,
   VpBoardCardDef,
 } from '@vuestra/pro/board';
-import { IssueType, SprintDto, WorkflowDto } from '@vuestra/projects/api';
+import { SprintDto, WorkflowDto } from '@vuestra/projects/api';
 import {
   formatEstimation,
   IssueCard,
@@ -28,7 +28,7 @@ import {
   SprintEndTag,
 } from '@vuestra/projects/ui';
 import { parseISO } from 'date-fns';
-import { assigneeOptions, BoardFilterBar } from './board-filter-bar';
+import { assigneeOptions, boardFilters, issueFilter } from './board-filters';
 import {
   isKanbanTransition,
   kanbanColumnOf,
@@ -64,7 +64,7 @@ import {
     Progress,
     SprintEndTag,
     Tag,
-    BoardFilterBar,
+    FilterBar,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewSprint'">
@@ -117,13 +117,7 @@ import {
         </div>
       </vx-card>
 
-      <board-filter-bar
-        class="mb-3"
-        [assigneeOptions]="assigneeOptions()"
-        [(assignees)]="assignees"
-        [(query)]="query"
-        [(types)]="types"
-      >
+      <vx-filter-bar class="mb-3" [state]="filters">
         <a
           class="text-primary ms-auto flex items-center gap-1 text-sm hover:underline"
           [routerLink]="backlogLink()"
@@ -131,7 +125,7 @@ import {
           {{ t('planInBacklog') }}
           <vx-icon size="s">arrow_forward</vx-icon>
         </a>
-      </board-filter-bar>
+      </vx-filter-bar>
 
       <vp-board
         class="min-h-0 flex-1"
@@ -172,9 +166,7 @@ export class SprintBoard {
 
   protected readonly dateFormat = { dateStyle: 'medium' } as const;
 
-  protected readonly query = signal('');
-  protected readonly assignees = signal<string[]>([]);
-  protected readonly types = signal<IssueType[]>([]);
+  protected readonly filters = boardFilters(() => this.assigneeOptions());
 
   // Resolved within the `projects` scope of the routes.
   protected readonly noIssues = translateSignal('board.noIssues');
@@ -194,11 +186,7 @@ export class SprintBoard {
   );
 
   protected readonly filteredIssues = computed(() =>
-    filterIssues(this.issues(), {
-      assignees: this.assignees(),
-      types: this.types(),
-      query: this.query(),
-    })
+    filterIssues(this.issues(), issueFilter(this.filters.value()))
   );
 
   private readonly doneStateIds = computed(

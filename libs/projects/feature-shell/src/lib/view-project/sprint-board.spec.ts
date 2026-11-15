@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { BoardCell, BoardMove } from '@vuestra/pro/board';
 import { I18N_SCOPE, TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
@@ -89,9 +89,13 @@ describe('SprintBoard', () => {
   const component = () =>
     fixture.componentInstance as unknown as {
       canDrop: (issue: ScrumIssue, to: BoardCell) => boolean;
-      assignees: { set(ids: string[]): void };
-      query: { set(query: string): void };
-      types: { set(types: IssueType[]): void };
+      filters: {
+        set(change: {
+          assignee?: string[];
+          type?: IssueType[];
+          search?: string;
+        }): void;
+      };
     };
   const text = () => element.textContent?.replace(/\s+/g, ' ') ?? '';
   const columnTitles = () =>
@@ -241,19 +245,20 @@ describe('SprintBoard', () => {
   it('filters the issues by assignee and type', async () => {
     await setup(new Date(2026, 9, 24));
 
-    component().assignees.set(['p-1', 'p-2']);
+    component().filters.set({ assignee: ['p-1', 'p-2'] });
     await fixture.whenStable();
     expect(cardIds()).toEqual(['EAM-1', 'EAM-2']);
 
-    component().types.set(['BUG']);
+    component().filters.set({ type: ['BUG'] });
     await fixture.whenStable();
     expect(cardIds()).toEqual(['EAM-1']);
+    expect(TestBed.inject(Router).url).toBe('/?assignee=p-1,p-2&type=BUG');
   });
 
   it('filters the cards by text', async () => {
     await setup(new Date(2026, 9, 24));
 
-    component().query.set('eam-2');
+    component().filters.set({ search: 'eam-2' });
     await fixture.whenStable();
 
     expect(cardIds()).toEqual(['EAM-2']);
