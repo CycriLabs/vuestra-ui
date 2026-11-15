@@ -1,44 +1,23 @@
+import { PropertyDefinition, PropertyValues } from '@vuestra/properties/api';
 import { BatchExecution } from './batch-execution';
 
-export const BatchJobParameterTypes = [
-  'STRING',
-  'INTEGER',
-  'DECIMAL',
-  'BOOLEAN',
-  'DATE',
-  'DATETIME',
-] as const;
-export type BatchJobParameterType = (typeof BatchJobParameterTypes)[number];
-
 /**
- * Definition of a parameter of a batch job. Values of all types are strings:
- * INTEGER `'42'`, DECIMAL `'12.5'`, BOOLEAN `'true'`/`'false'`, DATE
- * `'2026-11-12'` and DATETIME an instant with offset, e.g.
- * `'2026-11-12T08:00:00Z'`.
+ * Definition of a parameter of a batch job: a property definition whose `key`
+ * is the parameter name (e.g. `startDate`) and whose `name` is its label.
+ * Values are typed like property values: texts, numbers, booleans, ISO dates
+ * (`'2026-11-12'`) and lists of option values.
  */
-export interface BatchJobParameter {
-  /** Key of the parameter in the parameter maps. */
-  name: string;
-  label: string;
-  description?: string | null;
-  type: BatchJobParameterType;
-  required: boolean;
-  defaultValue?: string | null;
-  /** Inclusive lower bound of numbers, dates and instants, as a value. */
-  min?: string | null;
-  /** Inclusive upper bound of numbers, dates and instants, as a value. */
-  max?: string | null;
-  /** Only for STRING. */
-  maxLength?: number | null;
-  /** Only for STRING: a Java regular expression the whole value must match. */
-  pattern?: string | null;
-  /** Only for STRING: the values to choose from; empty for any value. */
-  allowedValues: string[];
+export type BatchJobParameter = PropertyDefinition & {
   /** Whether a schedule can set it; otherwise its default is used. */
   schedulable: boolean;
   /** Whether a manual start can set it; otherwise its default is used. */
   manuallyChangeable: boolean;
-}
+  /**
+   * Only for TEXT: a Java regular expression the whole value must match, e.g.
+   * a comma-separated list of UUIDs.
+   */
+  pattern?: string | null;
+};
 
 /** A batch job of the catalog with its schedules and last execution. */
 export interface BatchJob {
@@ -58,8 +37,8 @@ export interface BatchJob {
 
 /**
  * Starts a job manually. Only parameters that can be changed manually are
- * sent; a blank value uses the default.
+ * sent; an empty value uses the default.
  */
 export interface StartBatchJobDto {
-  parameters: Record<string, string>;
+  parameters: PropertyValues;
 }
