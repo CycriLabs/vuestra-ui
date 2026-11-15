@@ -81,14 +81,6 @@
     "constraint-max-length": "Höchstens {{ value }} Zeichen",
     "constraint-pattern": "Format:",
     "constraint-allowed-values": "Einer von {{ values }}",
-    "parameter-types": {
-      "STRING": "Text",
-      "INTEGER": "Ganzzahl",
-      "DECIMAL": "Dezimalzahl",
-      "BOOLEAN": "Ja/Nein",
-      "DATE": "Datum",
-      "DATETIME": "Datum und Uhrzeit"
-    },
     "no-parameters": "Dieser Job hat keine Parameter.",
     "no-executions": "Dieser Job wurde noch nicht ausgeführt.",
     "not-found": "Job nicht gefunden",
@@ -193,20 +185,6 @@
       "stop": "Die Ausführung konnte nicht gestoppt werden",
       "restart": "Die Ausführung konnte nicht neu gestartet werden",
       "not-found": "Die Ausführung existiert nicht mehr."
-    }
-  },
-  "parameters": {
-    "time-zone-hint": "In Ihrer Zeitzone ({{ zone }})",
-    "errors": {
-      "required": "Dieser Parameter ist erforderlich.",
-      "max-length": "Bitte geben Sie höchstens {{ maxLength }} Zeichen ein.",
-      "pattern": "Bitte geben Sie einen Wert im Format {{ pattern }} ein.",
-      "allowed-values": "Bitte wählen Sie einen der Werte {{ values }}.",
-      "integer": "Bitte geben Sie eine ganze Zahl ein.",
-      "min": "Bitte geben Sie mindestens {{ min }} ein.",
-      "max": "Bitte geben Sie höchstens {{ max }} ein.",
-      "min-date": "Bitte geben Sie ein Datum ab {{ min }} ein.",
-      "max-date": "Bitte geben Sie ein Datum bis {{ max }} ein."
     }
   },
   "sec-start": {

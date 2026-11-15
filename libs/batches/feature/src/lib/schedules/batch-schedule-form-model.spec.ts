@@ -6,10 +6,16 @@ import {
   toScheduleServerErrors,
 } from './batch-schedule-form-model';
 
-const DAYS = parameter({ name: 'days', type: 'INTEGER', defaultValue: '7' });
+const DAYS = parameter({
+  key: 'days',
+  name: 'Days',
+  type: 'NUMBER',
+  defaultValue: 7,
+});
 const DRY_RUN = parameter({
-  name: 'dryRun',
-  type: 'BOOLEAN',
+  key: 'dryRun',
+  name: 'Dry run',
+  type: 'CHECKBOX',
   schedulable: false,
 });
 const JOB = job({ displayName: 'Exchange rates', parameters: [DAYS, DRY_RUN] });
@@ -39,7 +45,7 @@ describe('createScheduleFormModel', () => {
         cronExpression: '0 0 17 ? * FRI',
         timeZone: 'Europe/Berlin',
         enabled: false,
-        parameters: { days: '3', dryRun: 'true' },
+        parameters: { days: 3, dryRun: true },
       })
     );
 
@@ -79,22 +85,25 @@ describe('toScheduleDto', () => {
 });
 
 describe('toScheduleServerErrors', () => {
-  const unreachable = 'Unreachable';
+  const translate = (key: string) => key;
 
   it('assigns the messages to the fields they are about', () => {
     const error = new ApiError('Bad request', 400, [
       { message: 'Invalid cron expression "x": bad' },
-      { message: 'Parameter "days" must be at most 30.' },
+      {
+        message: 'The value of "Days" is not between 1 and 30.',
+        source: 'parameters.days',
+      },
       { message: 'must not be blank', source: 'data.name' },
       { message: 'Unknown time zone "Mars/Base"' },
       { message: 'Something else' },
     ]);
 
-    expect(toScheduleServerErrors(error, [DAYS], unreachable)).toEqual([
+    expect(toScheduleServerErrors(error, [DAYS], translate)).toEqual([
       { field: 'cronExpression', message: 'Invalid cron expression "x": bad' },
       {
         field: 'parameters.days',
-        message: 'Parameter "days" must be at most 30.',
+        message: 'The value of "Days" is not between 1 and 30.',
       },
       { field: 'name', message: 'must not be blank' },
       { field: 'timeZone', message: 'Unknown time zone "Mars/Base"' },
@@ -104,7 +113,7 @@ describe('toScheduleServerErrors', () => {
 
   it('reports an unreachable server for the request', () => {
     expect(
-      toScheduleServerErrors(new ApiError('', 0), [DAYS], unreachable)
-    ).toEqual([{ field: null, message: unreachable }]);
+      toScheduleServerErrors(new ApiError('', 0), [DAYS], translate)
+    ).toEqual([{ field: null, message: 'batches.errors.unreachable' }]);
   });
 });

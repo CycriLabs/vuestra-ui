@@ -5,6 +5,7 @@ import {
   UpdateBatchScheduleDto,
 } from '@vuestra/batches/api';
 import { ApiError } from '@vuestra/core/http';
+import { PropertyValues } from '@vuestra/properties/api';
 import {
   apply,
   max,
@@ -16,12 +17,10 @@ import {
   validate,
 } from '@angular/forms/signals';
 import {
-  BatchParameterMessages,
   batchParametersSchema,
-  BatchParameterValues,
   createParameterValues,
   toParameterServerErrors,
-  toParameterStrings,
+  toParameterValues,
 } from '../parameters';
 import { browserTimeZone } from '../shared';
 import {
@@ -36,6 +35,9 @@ import { CronObjection } from './next-executions-preview';
 
 const ERRORS = 'batches.sec-schedule-form.errors';
 
+/** Translates a key of the translations with its parameters. */
+type Translate = (key: string, params?: Record<string, unknown>) => string;
+
 /** The values of the schedule form. */
 export interface BatchScheduleFormModel extends ScheduleTiming {
   name: string;
@@ -43,7 +45,7 @@ export interface BatchScheduleFormModel extends ScheduleTiming {
   cronExpression: string;
   timeZone: string;
   enabled: boolean;
-  parameters: BatchParameterValues;
+  parameters: PropertyValues;
 }
 
 /** Longest name of a schedule. */
@@ -97,10 +99,7 @@ export function toScheduleDto(
     cronExpression: normalizeCron(model.cronExpression),
     timeZone: model.timeZone,
     enabled: model.enabled,
-    parameters: toParameterStrings(
-      schedulableParameters(job),
-      model.parameters
-    ),
+    parameters: toParameterValues(schedulableParameters(job), model.parameters),
   };
 }
 
@@ -114,10 +113,10 @@ const TIMED_PRESETS = ['daily', 'weekly', 'monthly'];
  */
 export function batchScheduleSchema(
   parameters: readonly BatchJobParameter[],
-  messages: BatchParameterMessages,
+  translate: Translate,
   cronObjection: () => CronObjection | null
 ): SchemaFn<BatchScheduleFormModel> {
-  const t = messages.translate;
+  const t = translate;
   const requiredMessage = { message: () => t(`${ERRORS}.required`) };
   return path => {
     required(path.name, requiredMessage);
@@ -154,7 +153,7 @@ export function batchScheduleSchema(
         : undefined;
     });
     required(path.timeZone, requiredMessage);
-    apply(path.parameters, batchParametersSchema(parameters, messages));
+    apply(path.parameters, batchParametersSchema(parameters));
   };
 }
 
@@ -192,15 +191,15 @@ function fieldOfMessage(message: string): ScheduleErrorField | null {
 export function toScheduleServerErrors(
   error: ApiError,
   parameters: readonly BatchJobParameter[],
-  unreachable: string
+  translate: Translate
 ): BatchScheduleServerError[] {
   const sources = error.details.map(({ source }) =>
     typeof source === 'string' ? source.split('.').pop() : undefined
   );
-  return toParameterServerErrors(error, parameters, unreachable).map(
-    ({ name, message }, index) => {
-      if (name) {
-        return { field: `parameters.${name}` as const, message };
+  return toParameterServerErrors(error, parameters, translate).map(
+    ({ key, message }, index) => {
+      if (key) {
+        return { field: `parameters.${key}` as const, message };
       }
       if (error.status === 0) {
         return { field: null, message };

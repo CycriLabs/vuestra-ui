@@ -28,18 +28,19 @@ const SCHEDULES_URL = `${API}/command/batches/schedules`;
 const JOB = job({
   parameters: [
     parameter({
-      name: 'days',
-      label: 'Days',
-      type: 'INTEGER',
+      key: 'days',
+      name: 'Days',
+      type: 'NUMBER',
       required: true,
-      defaultValue: '7',
-      max: '30',
+      defaultValue: 7,
+      max: 30,
     }),
     parameter({
-      name: 'dryRun',
-      label: 'Dry run',
-      type: 'BOOLEAN',
+      key: 'dryRun',
+      name: 'Dry run',
+      type: 'CHECKBOX',
       schedulable: false,
+      position: 1,
     }),
   ],
 });
@@ -169,7 +170,7 @@ describe('BatchScheduleForm', () => {
         cronExpression: '0 30 17 ? * FRI',
         timeZone: BROWSER_ZONE,
         enabled: true,
-        parameters: { days: '7' },
+        parameters: { days: 7 },
       },
       metadata: {},
     });
@@ -242,7 +243,7 @@ describe('BatchScheduleForm', () => {
     await open('/batches/schedules/schedule-1');
     await flush(
       `${API}/query/batches/schedules/schedule-1`,
-      schedule({ parameters: { days: '3', dryRun: 'true' } })
+      schedule({ parameters: { days: 3, dryRun: true } })
     );
     await flush(`${API}/query/batches/jobs/exchange-rate-sync`, JOB);
     await settle();
@@ -268,7 +269,7 @@ describe('BatchScheduleForm', () => {
         cronExpression: '0 0 17 ? * MON-FRI',
         timeZone: 'Europe/Berlin',
         enabled: true,
-        parameters: { days: '3' },
+        parameters: { days: 3 },
       },
       metadata: {},
     });
@@ -277,7 +278,12 @@ describe('BatchScheduleForm', () => {
         data: {
           code: 'VALIDATION_ERROR',
           message: 'Validation failed.',
-          details: [{ detail: 'Parameter "days" must be at most 30.' }],
+          details: [
+            {
+              detail: 'Parameter "days" must be at most 30.',
+              source: 'parameters.days',
+            },
+          ],
         },
         metadata: {},
       },

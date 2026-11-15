@@ -27,9 +27,8 @@ import { Select } from '@vuestra/components/select';
 import { Switch } from '@vuestra/components/switch';
 import { ApiError } from '@vuestra/core/http';
 import { TranslocoDirective, TranslocoService } from '@vuestra/core/i18n';
-import { TranslocoLocaleService } from '@vuestra/core/l10n';
+import { PropertyForm } from '@vuestra/properties/ui';
 import { lastValueFrom } from 'rxjs';
-import { BatchParameterForm } from '../parameters';
 import { timeZones } from '../shared';
 import {
   BatchScheduleFormModel,
@@ -56,7 +55,6 @@ const I18N = 'batches.sec-schedule-form';
 @Component({
   selector: 'batch-schedule-form',
   imports: [
-    BatchParameterForm,
     BatchSchedulePreview,
     BatchScheduleTiming,
     Button,
@@ -67,6 +65,7 @@ const I18N = 'batches.sec-schedule-form';
     Input,
     LoadingButtonDirective,
     NotificationBox,
+    PropertyForm,
     Select,
     Switch,
     TranslocoDirective,
@@ -130,10 +129,10 @@ const I18N = 'batches.sec-schedule-form';
           {{ t('parameters') }}
         </legend>
         @if (parameters().length > 0) {
-          <batch-parameter-form
+          <property-form
             idPrefix="batch-schedule"
+            [definitions]="parameters()"
             [field]="form.parameters"
-            [parameters]="parameters()"
           />
         } @else {
           <p class="text-muted-foreground text-sm">{{ t('no-parameters') }}</p>
@@ -173,7 +172,10 @@ export class BatchScheduleForm implements OnInit {
   private readonly injector = inject(Injector);
   private readonly service = inject(BatchSchedulesApiService);
   private readonly transloco = inject(TranslocoService);
-  private readonly localeService = inject(TranslocoLocaleService);
+  private readonly translate = (
+    key: string,
+    params?: Record<string, unknown>
+  ) => this.transloco.translate(key, params);
 
   /** The job of the schedule; the form is created for its parameters. */
   readonly job = input.required<BatchJob>();
@@ -240,18 +242,9 @@ export class BatchScheduleForm implements OnInit {
   }
 
   private createForm() {
-    const messages = {
-      translate: (key: string, params?: Record<string, unknown>) =>
-        this.transloco.translate(key, params),
-      formatDate: (date: Date, withTime: boolean) =>
-        this.localeService.localizeDate(date, undefined, {
-          dateStyle: 'medium',
-          timeStyle: withTime ? 'short' : undefined,
-        }),
-    };
     return form(
       this.model,
-      batchScheduleSchema(this.parameters(), messages, () =>
+      batchScheduleSchema(this.parameters(), this.translate, () =>
         this.preview.objection()
       ),
       {
@@ -289,7 +282,7 @@ export class BatchScheduleForm implements OnInit {
     const errors = toScheduleServerErrors(
       error,
       this.parameters(),
-      this.transloco.translate('batches.errors.unreachable')
+      this.translate
     );
     this.error.set(
       errors

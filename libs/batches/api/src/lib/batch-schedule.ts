@@ -1,3 +1,4 @@
+import { PropertyValues } from '@vuestra/properties/api';
 import { BatchExecution } from './batch-execution';
 
 /** A schedule that executes a job with fixed parameters. */
@@ -14,7 +15,8 @@ export interface BatchSchedule {
   /** IANA time zone the cron expression is evaluated in. */
   timeZone: string;
   enabled: boolean;
-  parameters: Record<string, string>;
+  /** Values of the schedulable parameters; others get their default. */
+  parameters: PropertyValues;
   /** `null` if disabled or the cron expression never fires again. */
   nextExecutionAt?: string | null;
   lastExecution?: BatchExecution | null;
@@ -30,7 +32,8 @@ export interface UpdateBatchScheduleDto {
   cronExpression: string;
   timeZone: string;
   enabled: boolean;
-  parameters: Record<string, string>;
+  /** Values of the schedulable parameters; empty values use the default. */
+  parameters: PropertyValues;
 }
 
 export interface CreateBatchScheduleDto extends UpdateBatchScheduleDto {
