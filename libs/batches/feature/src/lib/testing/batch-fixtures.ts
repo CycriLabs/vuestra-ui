@@ -12,22 +12,17 @@ export const API = 'https://api.cycrilabs.com/api/business';
 
 export const parameter = (
   extra: Partial<BatchJobParameter>
-): BatchJobParameter => ({
-  name: 'startDate',
-  label: 'Start date',
-  description: null,
-  type: 'DATE',
-  required: false,
-  defaultValue: null,
-  min: null,
-  max: null,
-  maxLength: null,
-  pattern: null,
-  allowedValues: [],
-  schedulable: true,
-  manuallyChangeable: true,
-  ...extra,
-});
+): BatchJobParameter =>
+  ({
+    key: 'startDate',
+    name: 'Start date',
+    type: 'DATE',
+    required: false,
+    position: 0,
+    schedulable: true,
+    manuallyChangeable: true,
+    ...extra,
+  }) as BatchJobParameter;
 
 export const execution = (extra: Partial<BatchExecution>): BatchExecution => ({
   executionId: 12,
@@ -66,8 +61,8 @@ export const job = (extra: Partial<BatchJob>): BatchJob => ({
   description: 'Reads the exchange rates of the configured currencies.',
   concurrentExecutionAllowed: false,
   parameters: [
-    parameter({ name: 'startDate', label: 'Start date' }),
-    parameter({ name: 'endDate', label: 'End date' }),
+    parameter({ key: 'startDate', name: 'Start date' }),
+    parameter({ key: 'endDate', name: 'End date', position: 1 }),
   ],
   lastExecution: null,
   scheduleCount: 1,
