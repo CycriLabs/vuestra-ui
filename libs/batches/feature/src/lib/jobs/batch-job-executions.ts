@@ -1,4 +1,5 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   BatchExecution,
   BatchExecutionQueryParams,
@@ -39,6 +40,7 @@ export const RECENT_EXECUTIONS = 10;
     CellDef,
     DataTable,
     DateTimeDisplayComponent,
+    RouterLink,
     TranslocoDirective,
   ],
   template: `
@@ -58,7 +60,12 @@ export const RECENT_EXECUTIONS = 10;
           [rowId]="rowId"
         >
           <ng-template let-execution vxCellDef="executionId">
-            <span class="tabular-nums">#{{ execution.executionId }}</span>
+            <a
+              class="font-medium tabular-nums hover:underline"
+              [routerLink]="['/batches', 'executions', execution.executionId]"
+            >
+              #{{ execution.executionId }}
+            </a>
           </ng-template>
           <ng-template let-execution vxCellDef="source">
             @if (execution.source) {

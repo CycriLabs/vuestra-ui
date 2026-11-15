@@ -5,7 +5,7 @@ import {
   BatchJobParameter,
   BatchSchedule,
 } from '@vuestra/batches/api';
-import { CollectionDto } from '@vuestra/backend/api';
+import { ApiErrorDetailDto, CollectionDto } from '@vuestra/backend/api';
 
 /** Base URL of the business endpoints in specs. */
 export const API = 'https://api.cycrilabs.com/api/business';
@@ -95,3 +95,28 @@ export const list = <T>(data: T[]): CollectionDto<T> => ({
     totalCount: data.length,
   },
 });
+
+type InvalidRequestDetail = Partial<ApiErrorDetailDto> & { detail: string };
+
+/**
+ * The answer to a rejected batch command (status 400): the platform's API
+ * error with one detail per problem.
+ */
+export const invalidRequest = (
+  ...details: (string | InvalidRequestDetail)[]
+) => {
+  const all = details.map(detail =>
+    typeof detail === 'string' ? { detail } : detail
+  );
+  return {
+    statusCode: 400,
+    reasonPhrase: 'Bad Request',
+    family: 'CLIENT_ERROR',
+    errorCode: 'INVALID_BATCH_REQUEST',
+    message: all.map(({ detail }) => detail).join(' '),
+    details: all.map(detail => ({
+      errorCode: 'INVALID_BATCH_REQUEST',
+      ...detail,
+    })),
+  };
+};
