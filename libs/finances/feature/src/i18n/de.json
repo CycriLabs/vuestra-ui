@@ -567,12 +567,6 @@
     "rate": "Kurs",
     "source": "Quelle",
     "actions": "Aktionen",
-    "any-currency": "Alle Währungen",
-    "any-source": "Alle Quellen",
-    "filter-start-date": "Ab Datum",
-    "filter-end-date": "Bis Datum",
-    "filter-range": "Das Enddatum darf nicht vor dem Startdatum liegen.",
-    "reset-filters": "Filter zurücksetzen",
     "sources": {
       "MANUAL": "Manuell",
       "SYNCHRONIZED": "Synchronisiert"
