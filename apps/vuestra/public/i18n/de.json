@@ -67,6 +67,9 @@
     "cancel": "Abbrechen"
   },
   "table": {
+    "columns": "Spalten",
+    "moveColumn": "{{column}} verschieben",
+    "resetColumns": "Standardspalten anzeigen",
     "empty": "Keine Daten",
     "loading": "Wird geladen…",
     "expand": "Details anzeigen"

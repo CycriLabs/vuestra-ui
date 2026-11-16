@@ -260,11 +260,14 @@ const STATUS_VARIANTS: Record<Status, TagVariant> = {
         <p><code>vx-data-table</code>:</p>
         <ul>
           <li>
-            <code>columns</code>: TableColumn[] (required) - The columns, best
-            built with <code>textColumn</code>,
-            <code>numberColumn</code> (right-aligned, two decimals),
-            <code>dateColumn</code>, <code>linkColumn</code> or
+            <code>columns</code>: TableColumn[] - The columns, best built with
+            <code>textColumn</code>, <code>numberColumn</code> (right-aligned,
+            two decimals), <code>dateColumn</code>, <code>linkColumn</code> or
             <code>templateColumn</code>
+          </li>
+          <li>
+            <code>store</code>: TableStore - Columns chosen by the user, page
+            and sort, with a Columns menu in the footer; see Table Store
           </li>
           <li><code>data</code>: T[] - The rows</li>
           <li>

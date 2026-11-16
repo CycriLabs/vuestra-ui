@@ -45,6 +45,13 @@ export interface TableColumn<T> {
    */
   readonly sticky?: boolean;
   readonly stickyEnd?: boolean;
+  /**
+   * Always shown at its place, e.g. the name of a row; the other columns of a
+   * table with a store can be shown, hidden and moved by the user.
+   */
+  readonly required?: boolean;
+  /** Hidden until the user shows it, in a table with a store. */
+  readonly hidden?: boolean;
 }
 
 /** Reads the value of `column` from `row`. */
