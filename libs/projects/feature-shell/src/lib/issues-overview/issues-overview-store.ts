@@ -2,7 +2,7 @@ import { computed, inject, Injector, signal } from '@angular/core';
 import { CollectionDto, createPayload } from '@vuestra/backend/api';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
-import { filterState, multiSelectFilter } from '@vuestra/components/filter-bar';
+import { multiSelectFilter } from '@vuestra/components/filter-bar';
 import { FilterOption } from '@vuestra/components/filter-chip';
 import { ToastService } from '@vuestra/components/toast';
 import { ApiError, injectQuery, QueryClient } from '@vuestra/core/http';
@@ -26,7 +26,7 @@ import {
   ProjectsRepository,
 } from '@vuestra/projects/data-access';
 import { PersonsRepository } from '@vuestra/persons/data-access';
-import { personName } from '@vuestra/projects/shared';
+import { issueTableState, personName } from '@vuestra/projects/shared';
 import { truthy } from '@vuestra/utilities/rxjs';
 import { lastValueFrom } from 'rxjs';
 import { CreateIssueDialog } from '../dialogs/create-issue-dialog';
@@ -115,9 +115,12 @@ export class IssuesOverviewStore {
       .sort((a, b) => a.label.localeCompare(b.label))
   );
 
-  /** The filter chips; a change clears the selection. */
-  readonly filters = filterState(
-    {
+  /**
+   * Filters, page, sort and columns of the issues; a change of the filters,
+   * page or sort clears the selection.
+   */
+  readonly table = issueTableState({
+    filters: {
       project: multiSelectFilter({
         label: `${I18N}.project`,
         options: this.projectOptions,
@@ -141,8 +144,9 @@ export class IssuesOverviewStore {
         values: this.typeOptions.map(option => option.value),
       }),
     },
-    { onChange: () => this.selection.set([]) }
-  );
+    onChange: () => this.selection.set([]),
+  });
+  readonly filters = this.table.filters;
   readonly requestParams = computed<IssuesRequestParamDto>(() =>
     toRequestParams(this.filters.value())
   );

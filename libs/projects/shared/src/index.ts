@@ -3,7 +3,11 @@ export {
   IssueStatePicker,
   type IssueStateTransitionOption,
 } from './lib/issue-state-picker';
-export { DEFAULT_ISSUE_COLUMNS, type IssueColumnId } from './lib/issue-columns';
+export {
+  ISSUE_COLUMNS,
+  ISSUE_TABLE_ID,
+  issueTableState,
+} from './lib/issue-columns';
 export { IssueTable } from './lib/issue-table';
 export { IssueTypePicker } from './lib/issue-type-picker';
 export { MilestonePicker } from './lib/milestone-picker';
