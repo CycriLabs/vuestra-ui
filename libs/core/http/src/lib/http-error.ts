@@ -28,7 +28,7 @@ export class ApiError extends Error {
   }
 }
 
-declare module '@tanstack/angular-query-experimental' {
+declare module '@tanstack/angular-query' {
   interface Register {
     defaultError: ApiError;
   }

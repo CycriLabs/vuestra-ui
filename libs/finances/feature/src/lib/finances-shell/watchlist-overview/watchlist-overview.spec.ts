@@ -417,7 +417,8 @@ describe('WatchlistOverview', () => {
     const pending = new Subject<WatchlistDto>();
     watchlistService.read.mockReturnValue(pending);
     await open();
-    await fixture.whenStable();
+    // whenStable() would wait for the watchlist query, which is still loading
+    fixture.detectChanges();
 
     expect(text()).toContain('Loading the watchlist…');
     expect(button('Synchronize prices').disabled).toBe(true);

@@ -203,7 +203,7 @@ describe('ProjectBoards', () => {
   }
 
   async function load() {
-    await create();
+    create();
     await flushBoards();
     await flush('GET', WORKFLOW_URL, WORKFLOW);
     await flush('GET', ASSIGNEES_URL, {
@@ -283,10 +283,11 @@ describe('ProjectBoards', () => {
     httpController = TestBed.inject(HttpTestingController);
   });
 
-  async function create() {
+  function create() {
     fixture = TestBed.createComponent(ProjectBoards);
     element = fixture.nativeElement;
-    await fixture.whenStable();
+    // whenStable() would wait for the queries, whose requests the tests flush
+    fixture.detectChanges();
   }
 
   afterEach(() => httpController.verify());
@@ -557,7 +558,7 @@ describe('ProjectBoards', () => {
 
   it('asks for a workflow if the project has none', async () => {
     project.set({ slug: 'eam' });
-    await create();
+    create();
     await settleFixture(fixture);
 
     expect(element.textContent).toContain('No workflow');
@@ -565,7 +566,7 @@ describe('ProjectBoards', () => {
   });
 
   it('offers to create a board if the project has none', async () => {
-    await create();
+    create();
     await flushBoards([]);
     await flush('GET', WORKFLOW_URL, WORKFLOW);
     await flush('GET', ASSIGNEES_URL, { data: [], meta: {} });
@@ -577,7 +578,7 @@ describe('ProjectBoards', () => {
   });
 
   it('shows the error if the issues of a board cannot be loaded', async () => {
-    await create();
+    create();
     await flushBoards();
     await flush('GET', WORKFLOW_URL, WORKFLOW);
     await flush('GET', ASSIGNEES_URL, { data: [], meta: {} });

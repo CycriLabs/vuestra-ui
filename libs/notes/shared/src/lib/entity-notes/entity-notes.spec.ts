@@ -37,7 +37,7 @@ describe('EntityNotes', () => {
   let httpController: HttpTestingController;
   let confirm: ReturnType<typeof vi.fn>;
 
-  beforeEach(async () => {
+  beforeEach(() => {
     confirm = vi.fn(() => of(true));
 
     TestBed.configureTestingModule({
@@ -57,7 +57,9 @@ describe('EntityNotes', () => {
     fixture.componentRef.setInput('businessModule', 'ACCOUNTING');
     fixture.componentRef.setInput('businessType', 'ACCOUNT_TRANSACTION');
     fixture.componentRef.setInput('businessIdentifier', 'tx-1');
-    await fixture.whenStable();
+    // whenStable() would wait for the notes query, whose request is flushed
+    // by the tests
+    fixture.detectChanges();
   });
 
   afterEach(() => {

@@ -161,14 +161,15 @@ describe('Scrum views', () => {
     return request;
   }
 
-  async function create(component: Type<unknown>) {
+  function create(component: Type<unknown>) {
     fixture = TestBed.createComponent(component);
     element = fixture.nativeElement;
-    await fixture.whenStable();
+    // whenStable() would wait for the queries, whose requests the tests flush
+    fixture.detectChanges();
   }
 
   async function load(component: Type<unknown>) {
-    await create(component);
+    create(component);
     await flush('GET', SPRINTS_URL, collection([PLANNED, ACTIVE]));
     await flush('GET', WORKFLOW_URL, WORKFLOW);
     await flush('GET', ASSIGNEES_URL, {
@@ -257,7 +258,7 @@ describe('Scrum views', () => {
 
     it('asks to enable Scrum for other projects', async () => {
       project.set({ slug: 'eam', workflowId: 'wf-1', scrumEnabled: false });
-      await create(ProjectBacklog);
+      create(ProjectBacklog);
 
       expect(text()).toContain('Scrum is not enabled for the project.');
     });
@@ -434,7 +435,7 @@ describe('Scrum views', () => {
     });
 
     it('starts a planned sprint with its issues', async () => {
-      await create(ProjectBacklog);
+      create(ProjectBacklog);
       await flush('GET', SPRINTS_URL, collection([PLANNED]));
       await flush('GET', WORKFLOW_URL, WORKFLOW);
       await flush('GET', ASSIGNEES_URL, { data: [], meta: {} });

@@ -6,7 +6,7 @@ import {
   makeEnvironmentProviders,
   Type,
 } from '@angular/core';
-import { MutationCache } from '@tanstack/angular-query-experimental';
+import { MutationCache } from '@tanstack/angular-query';
 
 /**
  * A notification shown after a mutation, declared in the mutation's
@@ -55,7 +55,7 @@ export const MUTATION_NOTIFIER = new InjectionToken<MutationNotifier>(
   '[@vuestra/core/http] Mutation Notifier'
 );
 
-declare module '@tanstack/angular-query-experimental' {
+declare module '@tanstack/angular-query' {
   interface Register {
     mutationMeta: {
       notify?: MutationNotifications;
