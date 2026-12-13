@@ -65,7 +65,7 @@ Shared cross-domain libraries:
 
 **HTTP / data access**: All HTTP calls go through `RequestBuilder` from `@vuestra/core/http`. Clients are `@Injectable({ providedIn: 'root' })` services that inject `RequestBuilder` and expose typed Observables. Query key factories (e.g. `PERSONS_KEYS`) are co-located in the client file.
 
-**State**: Components use Angular signals (`signal`, `computed`). For server state, `@tanstack/angular-query-experimental` is used (injected via `injectQuery`).
+**State**: Components use Angular signals (`signal`, `computed`). For server state, `@tanstack/angular-query` is used (injected via `injectQuery`).
 
 **Routing**: All routes use lazy loading via `loadChildren`/`loadComponent`. Feature-shells own their sub-routes. `AuthGuard` from `@vuestra/core/auth` protects authenticated routes.
 

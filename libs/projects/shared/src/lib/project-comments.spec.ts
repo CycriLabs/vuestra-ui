@@ -52,7 +52,7 @@ describe('ProjectComments', () => {
     return Array.from(fixture.nativeElement.querySelectorAll(selector));
   }
 
-  it('should link each comment to its issue', async () => {
+  it('should link each comment to its issue', () => {
     fixture.componentRef.setInput('comments', {
       data: [
         comment('1', 'PRJ-1', 'First comment'),
@@ -60,7 +60,8 @@ describe('ProjectComments', () => {
       ],
       meta: { count: 2, filterCount: 2, totalCount: 2 },
     });
-    await fixture.whenStable();
+    // whenStable() would wait for the avatar queries, which stay unanswered
+    fixture.detectChanges();
 
     const links = query<HTMLAnchorElement>('a');
     expect(links.map(link => link.getAttribute('href'))).toEqual([
@@ -71,12 +72,13 @@ describe('ProjectComments', () => {
     expect(query('p.text-muted-foreground')).toHaveLength(0);
   });
 
-  it('should show a muted line without comments', async () => {
+  it('should show a muted line without comments', () => {
     fixture.componentRef.setInput('comments', {
       data: [],
       meta: { count: 0, filterCount: 0, totalCount: 0 },
     });
-    await fixture.whenStable();
+    // whenStable() would wait for the avatar queries, which stay unanswered
+    fixture.detectChanges();
 
     expect(query('p.text-muted-foreground')).toHaveLength(1);
   });

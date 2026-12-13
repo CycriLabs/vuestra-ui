@@ -34,7 +34,7 @@ export default [
               notDependOnLibsWithTags: ['scope:components', 'scope:pro'],
               bannedExternalImports: [
                 '@jsverse/transloco',
-                '@tanstack/angular-query-experimental',
+                '@tanstack/angular-query',
               ],
             },
             {
@@ -43,7 +43,7 @@ export default [
               notDependOnLibsWithTags: ['scope:components', 'scope:pro'],
               bannedExternalImports: [
                 '@jsverse/transloco',
-                '@tanstack/angular-query-experimental',
+                '@tanstack/angular-query',
               ],
             },
             {
@@ -57,7 +57,7 @@ export default [
               notDependOnLibsWithTags: ['scope:components', 'scope:pro'],
               bannedExternalImports: [
                 '@jsverse/transloco',
-                '@tanstack/angular-query-experimental',
+                '@tanstack/angular-query',
               ],
             },
             {
@@ -70,7 +70,7 @@ export default [
               ],
               bannedExternalImports: [
                 '@jsverse/transloco',
-                '@tanstack/angular-query-experimental',
+                '@tanstack/angular-query',
               ],
             },
             {
@@ -85,7 +85,7 @@ export default [
               ],
               bannedExternalImports: [
                 '@jsverse/transloco',
-                '@tanstack/angular-query-experimental',
+                '@tanstack/angular-query',
               ],
             },
             {
@@ -100,7 +100,7 @@ export default [
               ],
               bannedExternalImports: [
                 '@jsverse/transloco',
-                '@tanstack/angular-query-experimental',
+                '@tanstack/angular-query',
               ],
             },
             {
@@ -116,7 +116,7 @@ export default [
               ],
               bannedExternalImports: [
                 '@jsverse/transloco',
-                '@tanstack/angular-query-experimental',
+                '@tanstack/angular-query',
               ],
             },
             {

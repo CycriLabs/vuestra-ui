@@ -5,14 +5,12 @@ import {
 } from '@angular/common/http';
 import {
   EnvironmentProviders,
+  inject,
   InjectionToken,
   makeEnvironmentProviders,
 } from '@angular/core';
-import {
-  provideTanStackQuery,
-  QueryClient,
-} from '@tanstack/angular-query-experimental';
-import { withDevtools } from '@tanstack/angular-query-experimental/devtools';
+import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query';
+import { withDevtools } from '@tanstack/angular-query-devtools/production';
 import {
   API_GATEWAY,
   API_URL,
@@ -79,7 +77,7 @@ export function provideHttp(config: HttpConfigOptions): EnvironmentProviders {
     },
     provideHttpClient(withInterceptorsFromDi()),
     provideTanStackQuery(
-      QUERY_CLIENT,
+      () => inject(QUERY_CLIENT),
       withDevtools(() => ({ loadDevtools: config.devtools ?? 'auto' }))
     ),
     HttpConfiguration,

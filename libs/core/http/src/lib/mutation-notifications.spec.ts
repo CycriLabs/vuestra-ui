@@ -1,9 +1,6 @@
 import { Service } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import {
-  MutationObserver,
-  QueryClient,
-} from '@tanstack/angular-query-experimental';
+import { MutationObserver, QueryClient } from '@tanstack/angular-query';
 import {
   createMutationCache,
   MutationNotifications,
