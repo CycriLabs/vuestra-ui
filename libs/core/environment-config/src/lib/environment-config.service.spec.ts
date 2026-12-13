@@ -23,7 +23,7 @@ describe('EnvironmentConfigService', () => {
     },
     auth: {
       iamServer: 'https://auth.example.com',
-      clientId: 'eam-js',
+      clientId: 'vuestra-ui',
       forceLogin: false,
       realm: 'default',
     },
@@ -42,7 +42,7 @@ describe('EnvironmentConfigService', () => {
     },
     auth: {
       iamServer: 'https://default-auth.example.com',
-      clientId: 'eam-js',
+      clientId: 'vuestra-ui',
       forceLogin: false,
       realm: 'default',
     },

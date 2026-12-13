@@ -11,8 +11,8 @@
   },
   "auth": {
     "iamServer": "http://localhost:8080",
-    "clientId": "eam-js",
-    "realm": "eam",
+    "clientId": "vuestra-ui",
+    "realm": "vuestra",
     "forceLogin": false,
     "requireHttps": false
   }
