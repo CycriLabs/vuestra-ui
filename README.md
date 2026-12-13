@@ -25,24 +25,24 @@ npm run affected:test
 All app are built and tested with Node.js 20.x. It is recommended to run each of
 them with same version.
 
-The application is backed by Keycloak for identity & authentication management.
-As a database, Postgres is used. The environment can be brought up via
-`docker-compose` with the environment defined in the `dev-env` repository.
+The application is backed by Keycloak for identity & authentication management
+and by the [vuestra](https://github.com/CycriLabs/vuestra) backend. Start Postgres
+and Keycloak with [vuestra-platform](https://github.com/CycriLabs/vuestra-platform),
+then the backend as described in its README:
 
-#### API
+```bash
+./setup.sh --keycloak-configure
+```
 
-The frontend requires the API Gateway service of the Vuestra platform. The service
-can be started manually together with all backend services manually only for the
-moment.
-
-#### Frontend
-
-The frontend is started as follows and depends on the API running as described
-above:
+The frontend is then started on port 4200:
 
 ```bash
 npm start
 ```
+
+It reads the URLs of the backend and Keycloak as well as the realm and client from
+`apps/vuestra/public/config.json`. For more details on the local setup, head over
+to the [Docs](https://github.com/CycriLabs/vuestra-docs/blob/main/development.md).
 
 ## Building
 
