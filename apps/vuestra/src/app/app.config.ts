@@ -1,6 +1,7 @@
 import { OVERLAY_DEFAULT_CONFIG } from '@angular/cdk/overlay';
 import {
   EnvironmentProviders,
+  inject,
   isDevMode,
   makeEnvironmentProviders,
   provideBrowserGlobalErrorListeners,
@@ -9,8 +10,9 @@ import {
 import { provideRouter, TitleStrategy } from '@angular/router';
 import { processErrorMapper, queryErrorMapper } from '@vuestra/backend/api';
 import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@vuestra/components/dialog';
+import { TABLE_SETTINGS_USER } from '@vuestra/components/table';
 import { provideToast, ToastService } from '@vuestra/components/toast';
-import { provideAuth } from '@vuestra/core/auth';
+import { AuthService, provideAuth } from '@vuestra/core/auth';
 import { AppTitleStrategy, provideCore } from '@vuestra/core/common';
 import {
   EnvironmentConfig,
@@ -86,5 +88,13 @@ export function provideApp(config: EnvironmentConfig): EnvironmentProviders {
       },
     },
     DEFAULT_DIALOG_CONFIG_PROVIDER,
+    // the columns chosen in tables are kept per user
+    {
+      provide: TABLE_SETTINGS_USER,
+      useFactory: () => {
+        const auth = inject(AuthService);
+        return () => auth.user()?.id ?? '';
+      },
+    },
   ]);
 }

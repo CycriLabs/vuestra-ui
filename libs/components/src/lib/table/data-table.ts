@@ -36,6 +36,8 @@ import {
 import { RowDetailDef } from './row-detail-def';
 import { SelectionModel } from './selection-model';
 import { TableImports } from './table';
+import { TableColumns } from './table-columns';
+import { TableStore } from './table-store';
 
 /** Id of the implicit selection checkbox column. */
 const SELECT_COLUMN = '__select';
@@ -57,7 +59,11 @@ let nextId = 0;
  * renders the details below an expanded row.
  *
  * Content marked with `vxTableFooter` is shown at the start of the footer, in
- * front of the paginator, e.g. a summary or a columns menu.
+ * front of the paginator, e.g. a summary.
+ *
+ * With a `store` (see `tableState()`), the table shows the columns the user
+ * chose, offers a menu to choose them in the footer and takes page and sort
+ * from the store, which it updates on every change.
  *
  * With `navigable`, the arrow keys move an active row anywhere on the page
  * (unless a button, link or menu has the focus), Enter emits it through
@@ -73,6 +79,7 @@ let nextId = 0;
     Checkbox,
     Icon,
     Paginator,
+    TableColumns,
   ],
   template: `
     <div
@@ -148,7 +155,7 @@ let nextId = 0;
           </ng-container>
         }
 
-        @for (column of columns(); track column.id) {
+        @for (column of shownColumns(); track column.id) {
           <ng-container
             [cdkColumnDef]="column.id"
             [sticky]="!!column.sticky"
@@ -237,23 +244,30 @@ let nextId = 0;
       </table>
     </div>
 
-    @if (showPaginator()) {
+    @if (showFooter()) {
       <div
         class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t px-3 py-2"
       >
         <ng-content select="[vxTableFooter]" />
-        <vx-paginator
-          #paginator
-          align="end"
-          class="ms-auto"
-          showPageSizeSelector
-          [currentPage]="currentPage()"
-          [disabled]="loading()"
-          [pageSize]="currentPageSize()"
-          [pageSizeOptions]="pageSizeOptions()"
-          [totalItems]="total()"
-          (page)="onPage($event)"
-        />
+        @if (store(); as store) {
+          @if (store.columnChoices().length > 0) {
+            <vx-table-columns [store]="store" />
+          }
+        }
+        @if (showPaginator()) {
+          <vx-paginator
+            #paginator
+            align="end"
+            class="ms-auto"
+            showPageSizeSelector
+            [currentPage]="currentPage()"
+            [disabled]="loading()"
+            [pageSize]="currentPageSize()"
+            [pageSizeOptions]="pageSizeOptions()"
+            [totalItems]="total()"
+            (page)="onPage($event)"
+          />
+        }
       </div>
     }
   `,
@@ -263,7 +277,10 @@ let nextId = 0;
   },
 })
 export class DataTable<T> {
-  readonly columns = input.required<readonly TableColumn<T>[]>();
+  /** The columns; taken from the store, if there is one. */
+  readonly columns = input<readonly TableColumn<T>[]>([]);
+  /** Columns, page and sort, chosen by the user; see `tableState()`. */
+  readonly store = input<TableStore<T>>();
   readonly data = input<readonly T[]>([]);
 
   /**
@@ -319,9 +336,21 @@ export class DataTable<T> {
 
   private readonly serverSide = computed(() => this.totalItems() !== undefined);
 
-  protected readonly currentPage = linkedSignal(() => this.pageIndex());
-  protected readonly currentPageSize = linkedSignal(() => this.pageSize());
-  protected readonly currentSort = linkedSignal(() => this.sort());
+  protected readonly shownColumns = computed(
+    () => this.store()?.columns() ?? this.columns()
+  );
+  private readonly storeState = computed(() => this.store()?.state());
+
+  protected readonly currentPage = linkedSignal(
+    () => this.storeState()?.pageIndex ?? this.pageIndex()
+  );
+  protected readonly currentPageSize = linkedSignal(
+    () => this.storeState()?.pageSize ?? this.pageSize()
+  );
+  protected readonly currentSort = linkedSignal(() => {
+    const state = this.storeState();
+    return state ? state.sort : this.sort();
+  });
 
   protected readonly total = computed(
     () => this.totalItems() ?? this.data().length
@@ -353,7 +382,7 @@ export class DataTable<T> {
   });
 
   protected readonly displayedColumns = computed(() => {
-    const ids = this.columns().map(column => column.id);
+    const ids = this.shownColumns().map(column => column.id);
 
     return [
       ...(this.selectable() ? [SELECT_COLUMN] : []),
@@ -364,6 +393,11 @@ export class DataTable<T> {
 
   protected readonly showPaginator = computed(
     () => this.paginate() && this.total() > 0
+  );
+  // the columns can be chosen without rows, e.g. while nothing matches
+  protected readonly showFooter = computed(
+    () =>
+      this.showPaginator() || (this.store()?.columnChoices().length ?? 0) > 0
   );
 
   private readonly selection = computed(
@@ -551,7 +585,7 @@ export class DataTable<T> {
 
   private sortedRows(data: readonly T[]): T[] {
     const sort = this.currentSort();
-    const column = this.columns().find(
+    const column = this.shownColumns().find(
       candidate => candidate.id === sort?.columnId
     );
 
@@ -559,10 +593,12 @@ export class DataTable<T> {
   }
 
   private emitState(): void {
-    this.stateChange.emit({
+    const state: TableState = {
       pageIndex: this.currentPage(),
       pageSize: this.currentPageSize(),
       sort: this.currentSort(),
-    });
+    };
+    this.store()?.setState(state);
+    this.stateChange.emit(state);
   }
 }

@@ -238,6 +238,18 @@ export const componentGroups: ComponentGroup[] = [
         },
       },
       {
+        path: 'table-store',
+        loadComponent: () =>
+          import('./documentation/components/table-store-docs').then(
+            m => m.TableStoreDocs
+          ),
+        title: 'Table Store',
+        data: {
+          description:
+            'Filters, page, sort and the columns users choose for a data table.',
+        },
+      },
+      {
         path: 'tag',
         loadComponent: () =>
           import('./documentation/components/tag-docs').then(m => m.TagDocs),

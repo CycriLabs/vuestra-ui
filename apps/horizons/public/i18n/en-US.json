@@ -124,6 +124,9 @@
     "close": "to close"
   },
   "table": {
+    "columns": "Columns",
+    "moveColumn": "Move {{column}}",
+    "resetColumns": "Show the default columns",
     "empty": "No data",
     "loading": "Loading…",
     "expand": "Show details"

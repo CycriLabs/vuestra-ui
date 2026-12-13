@@ -387,7 +387,6 @@
     "filters": "Issues filtern",
     "count": "{{count}} Issues",
     "countOne": "1 Issue",
-    "columns": "Spalten",
     "deleteDialog": {
       "title": "Issues löschen",
       "message": "Die ausgewählten Issues ({{count}}) löschen? Das lässt sich nicht rückgängig machen."

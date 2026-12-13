@@ -127,6 +127,7 @@ const UNASSIGN = { unassign: true } as const;
         <issue-table
           class="min-h-0 flex-1"
           [filter]="requestParams()"
+          [table]="table"
           [(selected)]="selection"
         />
       </vx-card>
@@ -144,6 +145,7 @@ export class IssuesOverview {
   private readonly queryClient = inject(QueryClient);
 
   protected readonly filters = this.store.filters;
+  protected readonly table = this.store.table;
   protected readonly requestParams = this.store.requestParams;
   protected readonly selection = this.store.selection;
   protected readonly selectionProject = this.store.selectionProject;

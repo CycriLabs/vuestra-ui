@@ -21,6 +21,21 @@ export {
 export { DataTable } from './data-table';
 export { RowDetailDef } from './row-detail-def';
 export { SelectionModel, type RowIdFn } from './selection-model';
+export { TableColumns } from './table-columns';
+export {
+  LocalTableSettingsStorage,
+  TABLE_SETTINGS_USER,
+  TableSettingsStorage,
+  type TableColumnSettings,
+} from './table-settings';
+export {
+  TABLE_PARAMS,
+  tableState,
+  type ColumnChoice,
+  type NoFilters,
+  type TableStore,
+  type TableStoreConfig,
+} from './table-store';
 export {
   Cell,
   TableImports,

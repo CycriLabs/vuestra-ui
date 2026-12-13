@@ -387,7 +387,6 @@
     "filters": "Filter issues",
     "count": "{{count}} issues",
     "countOne": "1 issue",
-    "columns": "Columns",
     "deleteDialog": {
       "title": "Delete issues",
       "message": "Delete the selected issues ({{count}})? This can't be undone."
