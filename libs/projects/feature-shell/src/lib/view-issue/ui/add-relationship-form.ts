@@ -6,7 +6,11 @@ import {
   DataLoader,
 } from '@vuestra/components/collection-select';
 import { LoadingButtonDirective } from '@vuestra/components/loading-button';
-import { Select } from '@vuestra/components/select';
+import {
+  Select,
+  SelectLabelDef,
+  SelectOptionDef,
+} from '@vuestra/components/select';
 import { translate, TranslocoDirective } from '@vuestra/core/i18n';
 import {
   CreateIssueRelationshipDto,
@@ -15,6 +19,7 @@ import {
   IssueRelationshipTypeMapping,
 } from '@vuestra/projects/api';
 import { IssuesApiService } from '@vuestra/projects/data-access';
+import { IssueKey } from '@vuestra/projects/ui';
 
 export interface UiBtxRequest<T> {
   payload: T;
@@ -32,6 +37,9 @@ export interface UiBtxRequest<T> {
     CollectionSelectComponent,
     LoadingButtonDirective,
     Select,
+    SelectLabelDef,
+    SelectOptionDef,
+    IssueKey,
   ],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.secViewIssue'">
@@ -54,7 +62,20 @@ export interface UiBtxRequest<T> {
               [dataLoader]="issueLoader"
               [formField]="relationshipForm.issue"
               [placeholder]="t('selectIssue')"
-            />
+            >
+              <ng-template let-item vxSelectLabel>
+                <span class="flex min-w-0 items-center gap-2">
+                  <issue-key plain [issue]="item" />
+                  <span class="truncate">{{ item.title }}</span>
+                </span>
+              </ng-template>
+              <ng-template let-item vxSelectOption>
+                <span class="flex min-w-0 items-center gap-2">
+                  <issue-key plain [issue]="item" />
+                  <span class="truncate">{{ item.title }}</span>
+                </span>
+              </ng-template>
+            </vx-collection-select>
           </div>
 
           <div class="flex justify-end gap-2">
