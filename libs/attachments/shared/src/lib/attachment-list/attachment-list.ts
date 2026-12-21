@@ -105,7 +105,7 @@ export interface AttachmentListItem {
               </span>
               <div class="flex min-w-0 grow flex-col">
                 <button
-                  class="truncate text-left text-sm font-medium hover:underline"
+                  class="cursor-pointer truncate text-left text-sm font-medium hover:underline"
                   type="button"
                   [attr.aria-label]="t('open', name)"
                   [title]="attachment.displayName"
