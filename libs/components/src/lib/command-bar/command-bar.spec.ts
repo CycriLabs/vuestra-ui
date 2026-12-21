@@ -5,8 +5,8 @@ import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { CommandBar } from './command-bar';
 import { CommandBarButton } from './command-bar-button';
 import { CommandBarService } from './command-bar.service';
-import { CommandItem } from './models';
-import { COMMAND_CLIENT, CommandClient } from './providers';
+import { CommandItem, CommandMode, CommandQuery } from './models';
+import { COMMAND_CLIENT, CommandClient, provideCommandMode } from './providers';
 
 @Component({
   imports: [CommandBar, CommandBarButton],
@@ -20,6 +20,30 @@ import { COMMAND_CLIENT, CommandClient } from './providers';
   `,
 })
 class Host {}
+
+const searchCommands = vi.fn<CommandMode['search']>();
+const searchEntities = vi.fn<CommandMode['search']>();
+
+class CommandsMode implements CommandMode {
+  readonly prefix = '>';
+  readonly label = 'Commands';
+  readonly description = 'Run a command';
+  readonly icon = 'bolt';
+  readonly minLength = 0;
+  search(query: CommandQuery) {
+    return searchCommands(query);
+  }
+}
+
+class EntitiesMode implements CommandMode {
+  readonly prefix = '#';
+  readonly label = 'Search';
+  readonly minLength = 2;
+  readonly debounceMs = 0;
+  search(query: CommandQuery) {
+    return searchEntities(query);
+  }
+}
 
 describe('CommandBar', () => {
   const runTheme = vi.fn();
@@ -43,6 +67,16 @@ describe('CommandBar', () => {
         item.title.toLowerCase().includes(query.toLowerCase())
       )
     );
+    searchCommands.mockReset().mockResolvedValue([items[2]]);
+    searchEntities.mockReset().mockResolvedValue([items[1]]);
+  });
+
+  afterEach(() => {
+    TestBed.inject(CommandBarService).close();
+    document.body.innerHTML = '';
+  });
+
+  async function setup({ modes = true } = {}) {
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
@@ -55,6 +89,8 @@ describe('CommandBar', () => {
                 empty: 'No results for “{{query}}”',
                 error: 'The search failed.',
                 count: '{{count}} results',
+                minLength: 'Type at least {{count}} characters',
+                help: { label: 'Help', group: 'Modes' },
               },
             },
           },
@@ -65,16 +101,10 @@ describe('CommandBar', () => {
       providers: [
         provideRouter([]),
         { provide: COMMAND_CLIENT, useValue: { search } },
+        modes ? [provideCommandMode(CommandsMode)] : [],
+        modes ? [provideCommandMode(EntitiesMode)] : [],
       ],
     });
-  });
-
-  afterEach(() => {
-    TestBed.inject(CommandBarService).close();
-    document.body.innerHTML = '';
-  });
-
-  async function setup() {
     const fixture = TestBed.createComponent(Host);
     document.body.appendChild(fixture.nativeElement);
     await fixture.whenStable();
@@ -109,7 +139,16 @@ describe('CommandBar', () => {
       );
       await fixture.whenStable();
     };
-    return { fixture, input, options, open, type, key };
+    /** Types without waiting for the default search. */
+    const enter = async (text: string) => {
+      const field = input() as HTMLInputElement;
+      field.value = text;
+      field.dispatchEvent(new Event('input'));
+      await fixture.whenStable();
+    };
+    const mode = () =>
+      document.querySelector('[data-test="command-mode"]')?.textContent?.trim();
+    return { fixture, input, options, open, type, key, enter, mode };
   }
 
   it('opens with Ctrl+K and shows the quick links until something is typed', async () => {
@@ -258,5 +297,134 @@ describe('CommandBar', () => {
 
     TestBed.inject(CommandBarService).close();
     await vi.waitFor(() => expect(input()).toBeNull());
+  });
+
+  describe('modes', () => {
+    const titles = (options: HTMLElement[]) =>
+      options.map(option =>
+        option.querySelector('vx-command-highlight')?.textContent?.trim()
+      );
+
+    it('enters a mode with its prefix and searches right away with a minimum length of 0', async () => {
+      const { input, options, open, enter, mode } = await setup();
+      await open();
+
+      await enter('>');
+
+      expect(mode()).toBe('Commands');
+      expect(input()?.value).toBe('');
+      expect(input()?.getAttribute('aria-describedby')).toBe(
+        document.querySelector('[data-test="command-mode"]')?.id
+      );
+      await vi.waitFor(() =>
+        expect(titles(options())).toEqual(['Switch theme'])
+      );
+      expect(searchCommands).toHaveBeenLastCalledWith({ query: '' });
+      expect(search).not.toHaveBeenCalled();
+    });
+
+    it('keeps the text after the prefix as the query', async () => {
+      const { input, open, enter, mode } = await setup();
+      await open();
+
+      await enter('>theme');
+
+      expect(mode()).toBe('Commands');
+      expect(input()?.value).toBe('theme');
+      await vi.waitFor(() =>
+        expect(searchCommands).toHaveBeenLastCalledWith({ query: 'theme' })
+      );
+    });
+
+    it('leaves the mode with Backspace in the empty field', async () => {
+      const { input, open, enter, key, mode } = await setup();
+      await open();
+      await enter('>t');
+
+      await key('Backspace');
+      expect(mode()).toBe('Commands');
+
+      await enter('');
+      await key('Backspace');
+      expect(mode()).toBeUndefined();
+      expect(input()?.getAttribute('aria-describedby')).toBeNull();
+    });
+
+    it('treats a prefix after the first character as text', async () => {
+      const { open, type, mode } = await setup();
+      await open();
+
+      await type('a>');
+
+      expect(mode()).toBeUndefined();
+      expect(search).toHaveBeenLastCalledWith({ query: 'a>' });
+    });
+
+    it('waits for the minimum length of a mode', async () => {
+      const { open, enter, options } = await setup();
+      await open();
+
+      await enter('#p');
+      expect(
+        document.querySelector('[data-test="hint"]')?.textContent
+      ).toContain('Type at least 2 characters');
+      expect(searchEntities).not.toHaveBeenCalled();
+
+      await enter('pr');
+      await vi.waitFor(() => expect(titles(options())).toEqual(['Projects']));
+      expect(searchEntities).toHaveBeenLastCalledWith({ query: 'pr' });
+    });
+
+    it('lists the modes with ? and enters the picked one', async () => {
+      const { input, options, open, enter, mode } = await setup();
+      await open();
+
+      await enter('?');
+      await vi.waitFor(() =>
+        expect(titles(options())).toEqual(['Commands', 'Search'])
+      );
+      expect(
+        options().map(option => option.querySelector('vx-kbd')?.textContent)
+      ).toEqual(['>', '#']);
+
+      options()[1].click();
+      await vi.waitFor(() => expect(mode()).toBe('Search'));
+      expect(input()).not.toBeNull();
+      expect(document.activeElement).toBe(input());
+    });
+
+    it('filters the modes in the help', async () => {
+      const { options, open, enter } = await setup();
+      await open();
+
+      await enter('?comm');
+
+      await vi.waitFor(() => expect(titles(options())).toEqual(['Commands']));
+    });
+
+    it('clears the mode with the query', async () => {
+      const { input, open, enter, mode } = await setup();
+      await open();
+      await enter('>theme');
+
+      document
+        .querySelector<HTMLButtonElement>(
+          'button[aria-label="Clear the search"]'
+        )
+        ?.click();
+      await vi.waitFor(() => expect(mode()).toBeUndefined());
+      expect(input()?.value).toBe('');
+    });
+
+    it('has no help without modes', async () => {
+      const { open, type, mode } = await setup({ modes: false });
+      await open();
+
+      await type('?');
+
+      expect(mode()).toBeUndefined();
+      expect(search).toHaveBeenLastCalledWith({ query: '?' });
+      expect(document.querySelector('[data-test="help-hint"]')).toBeNull();
+    });
   });
 });

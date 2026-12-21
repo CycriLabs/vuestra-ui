@@ -53,6 +53,19 @@ import { DemoComponents } from '../../../../components/demo-components';
         <docs-code-block language="ts" [code]="clientExample" />
       </demo-section>
 
+      <demo-section id="modes" title="Modes">
+        <p class="mb-3 text-sm">
+          A mode searches something else than the client, e.g. only commands or
+          the backend. Typing its prefix as the first character enters it; the
+          mode is shown as a tag in front of the search field, and
+          <code>Backspace</code> in the empty field leaves it. Register modes
+          with <code>provideCommandMode</code> next to the client. With at least
+          one mode, <code>?</code> lists them. Try <code>&gt;</code> in the
+          command bar of Horizons, which lists its actions.
+        </p>
+        <docs-code-block language="ts" [code]="modeExample" />
+      </demo-section>
+
       <api-docs>
         <p><code>vx-command-bar</code>:</p>
         <ul>
@@ -79,9 +92,33 @@ import { DemoComponents } from '../../../../components/demo-components';
             and group may be translation keys
           </li>
           <li><code>icon</code> - Name of a <code>vx-icon</code></li>
+          <li><code>shortcut</code> - Shown as a key at the end of the row</li>
           <li>
             <code>url</code> - Navigates there when picked; <code>run</code> -
             Called when picked
+          </li>
+        </ul>
+        <p class="mt-2"><code>CommandMode</code>:</p>
+        <ul>
+          <li>
+            <code>prefix</code> (required) - The character that enters the mode
+          </li>
+          <li>
+            <code>label</code> (required), <code>description</code>,
+            <code>placeholder</code> - May be translation keys; the description
+            is shown in the help and while nothing is typed
+          </li>
+          <li><code>icon</code> - Name of a <code>vx-icon</code></li>
+          <li>
+            <code>minLength</code> - Searches start at this many characters,
+            default 1; 0 searches right away
+          </li>
+          <li>
+            <code>debounceMs</code> - Waits this long after typing, default 150
+          </li>
+          <li>
+            <code>search(query)</code> (required) - Gets the text after the
+            prefix
           </li>
         </ul>
         <p class="mt-2">
@@ -131,6 +168,30 @@ export class CommandBarDocs {
   providers: [{ provide: COMMAND_CLIENT, useClass: AppCommandClient }],
 })
 export class AppShell {}`;
+
+  protected readonly modeExample = `export class CommandsMode implements CommandMode {
+  readonly prefix = '>';
+  readonly label = 'Commands';
+  readonly description = 'Run a command';
+  // lists all commands as soon as the mode is entered
+  readonly minLength = 0;
+
+  private readonly commands: CommandItem[] = [/* ... */];
+
+  search({ query }: CommandQuery): Promise<CommandItem[]> {
+    return Promise.resolve(
+      this.commands.filter(command =>
+        command.title.toLowerCase().includes(query.toLowerCase())
+      )
+    );
+  }
+}
+
+// next to vx-command-bar
+providers: [
+  { provide: COMMAND_CLIENT, useClass: AppCommandClient },
+  provideCommandMode(CommandsMode),
+],`;
 
   protected readonly clientExample = `export class AppCommandClient implements CommandClient {
   private readonly http = inject(HttpClient);
