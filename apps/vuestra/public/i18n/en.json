@@ -366,7 +366,9 @@
       "pages": "Pages",
       "commands": "Commands",
       "projects": "Projects",
-      "issues": "Issues"
+      "issues": "Issues",
+      "organizations": "Organizations",
+      "people": "People"
     },
     "modes": {
       "commands": {
@@ -378,6 +380,11 @@
         "label": "Search",
         "description": "Find projects and issues",
         "placeholder": "Search projects and issues"
+      },
+      "people": {
+        "label": "People",
+        "description": "Find your organizations and their employees",
+        "placeholder": "Search organizations and people"
       }
     },
     "commands": {

@@ -366,7 +366,9 @@
       "pages": "Seiten",
       "commands": "Befehle",
       "projects": "Projekte",
-      "issues": "Aufgaben"
+      "issues": "Aufgaben",
+      "organizations": "Organisationen",
+      "people": "Personen"
     },
     "modes": {
       "commands": {
@@ -378,6 +380,11 @@
         "label": "Suchen",
         "description": "Projekte und Aufgaben finden",
         "placeholder": "Projekte und Aufgaben durchsuchen"
+      },
+      "people": {
+        "label": "Personen",
+        "description": "Ihre Organisationen und deren Mitarbeiter finden",
+        "placeholder": "Organisationen und Personen durchsuchen"
       }
     },
     "commands": {
