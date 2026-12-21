@@ -1,6 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { SettingsFacade } from '@vuestra/core/common';
-import { AppearanceService, type ColorSchemePreference } from '@vuestra/styles';
+import {
+  AppearanceService,
+  type ColorSchemePreference,
+  type DensityPreset,
+  type RadiusPreset,
+} from '@vuestra/styles';
 import { LayoutForm } from './ui/layout-form';
 import { ThemesForm } from './ui/themes-form';
 
@@ -10,8 +15,12 @@ import { ThemesForm } from './ui/themes-form';
   template: `
     <themes-form
       [colorScheme]="appearance.colorScheme()"
+      [density]="appearance.density()"
+      [radius]="appearance.radius()"
       [theme]="appearance.theme()"
       (selectColorScheme)="onColorSchemeSelect($event)"
+      (selectDensity)="onDensitySelect($event)"
+      (selectRadius)="onRadiusSelect($event)"
       (selectTheme)="onThemeSelect($event)"
     />
 
@@ -28,6 +37,14 @@ export class AppearanceSettings {
 
   onColorSchemeSelect($event: ColorSchemePreference) {
     this.appearance.setColorScheme($event);
+  }
+
+  onRadiusSelect($event: RadiusPreset) {
+    this.appearance.setRadius($event);
+  }
+
+  onDensitySelect($event: DensityPreset) {
+    this.appearance.setDensity($event);
   }
 
   onToggleRtl($event: boolean) {
