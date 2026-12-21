@@ -1,0 +1,29 @@
+{
+  "defaultName": "Mein Dashboard",
+  "loading": "Wird geladen…",
+  "selectDashboard": "Dashboard auswählen",
+  "editMode": "Bearbeitungsmodus",
+  "actions": {
+    "save": "Speichern",
+    "discard": "Verwerfen",
+    "addWidget": "Widget hinzufügen",
+    "create": "Erstellen"
+  },
+  "emptyState": {
+    "title": "Kein Dashboard",
+    "text": "Sie haben noch kein Dashboard.",
+    "create": "Dashboard erstellen"
+  },
+  "notifications": {
+    "dashboardCreated": {
+      "title": "Dashboard erstellt",
+      "message": "Ihr neues Dashboard ist bereit.",
+      "errorTitle": "Dashboard konnte nicht erstellt werden"
+    },
+    "dashboardUpdated": {
+      "title": "Dashboard gespeichert",
+      "message": "Ihre Änderungen am Dashboard wurden gespeichert.",
+      "errorTitle": "Dashboard konnte nicht gespeichert werden"
+    }
+  }
+}

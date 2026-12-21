@@ -1,6 +1,7 @@
 import { computed, inject, linkedSignal } from '@angular/core';
 import { Router } from '@angular/router';
 import { injectMutation, injectQuery } from '@vuestra/core/http';
+import { TranslocoService } from '@vuestra/core/i18n';
 import {
   CreateDashboardDto,
   DashboardDto,
@@ -19,6 +20,7 @@ import { PATH_PARAM_DASHBOARD_ID } from '../routes';
 export class DashboardStore {
   readonly router = inject(Router);
   readonly repository = inject(DashboardsRepository);
+  private readonly transloco = inject(TranslocoService);
 
   private readonly dashboardId = injectParams<string>(PATH_PARAM_DASHBOARD_ID);
   readonly editMode = linkedQueryParam('editMode', {
@@ -56,7 +58,8 @@ export class DashboardStore {
 
   createDefaultDashboard() {
     const defaultDashboard = {
-      name: 'My Dashboard',
+      // stored as data, so it keeps the language it was created in
+      name: this.transloco.translate('dashboards.defaultName'),
       widgets: [
         { type: 'projects', x: 0, y: 0, w: 6, h: 4, config: {} },
         { type: 'project-issues', x: 6, y: 0, w: 6, h: 4, config: {} },

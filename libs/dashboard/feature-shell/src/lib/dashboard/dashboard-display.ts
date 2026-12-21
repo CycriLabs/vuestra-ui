@@ -46,7 +46,7 @@ import { DashboardStore } from './dashboard.store';
               [disabled]="!dirty()"
               (click)="onSave()"
             >
-              Save
+              {{ t('dashboards.actions.save') }}
             </button>
             <button
               variant="outline"
@@ -54,31 +54,31 @@ import { DashboardStore } from './dashboard.store';
               [disabled]="!dirty()"
               (click)="onDiscard()"
             >
-              Discard
+              {{ t('dashboards.actions.discard') }}
             </button>
             <button variant="outline" vxButton (click)="onAddWidget()">
-              Add Widget
+              {{ t('dashboards.actions.addWidget') }}
             </button>
           } @else {
             <button variant="outline" vxButton (click)="onCreateDashboard()">
-              Create
+              {{ t('dashboards.actions.create') }}
             </button>
           }
 
           <label class="flex items-center" for="edit-mode" vxLabel>
             <vx-switch class="mr-2" id="edit-mode" [(checked)]="editMode" />
-            Edit mode
+            {{ t('dashboards.editMode') }}
           </label>
 
           @if (dashboardsQuery.isLoading()) {
-            Loading ...
+            {{ t('dashboards.loading') }}
           } @else if (dashboardsQuery.isError()) {
             <vx-api-error-box [query]="dashboardsQuery" />
           } @else if (dashboardsQuery.isSuccess()) {
             <vx-select
               bindLabel="name"
-              placeholder="Select Dashboard"
               [items]="dashboardsQuery.data().data"
+              [placeholder]="t('dashboards.selectDashboard')"
               [style.width.px]="200"
               [value]="dashboardQuery.data()"
               (valueChange)="onSelect($event)"
@@ -91,7 +91,7 @@ import { DashboardStore } from './dashboard.store';
         <div class="p-3">
           <div class="dashboard-container rounded-md p-1">
             @if (dashboardQuery.isLoading()) {
-              Loading....
+              {{ t('dashboards.loading') }}
             } @else if (dashboardQuery.isError()) {
               <vx-api-error-box [query]="dashboardQuery" />
             }
@@ -107,12 +107,12 @@ import { DashboardStore } from './dashboard.store';
       } @else {
         <vx-empty-state
           icon="dashboard"
-          text="You do not have a dashboard yet."
-          title="No Dashboard"
+          [text]="t('dashboards.emptyState.text')"
+          [title]="t('dashboards.emptyState.title')"
         >
           <ng-container slot="actions">
             <button vxButton (click)="onCreateDashboard()">
-              <vx-icon>add</vx-icon> Create dashboard
+              <vx-icon>add</vx-icon> {{ t('dashboards.emptyState.create') }}
             </button>
           </ng-container>
         </vx-empty-state>
