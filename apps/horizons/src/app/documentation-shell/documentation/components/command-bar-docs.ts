@@ -66,6 +66,21 @@ import { DemoComponents } from '../../../../components/demo-components';
         <docs-code-block language="ts" [code]="modeExample" />
       </demo-section>
 
+      <demo-section id="registry" title="Entries of a view">
+        <p class="mb-3 text-sm">
+          A view adds entries while it is shown with
+          <code>registerCommands</code>, e.g. the tabs of a project. Clients and
+          modes read them from the <code>CommandRegistry</code>; the entries
+          registered last, i.e. of the current view, come first.
+          <code>COMMAND_MODE</code> holds the prefixes of the usual modes, so a
+          feature can add commands without knowing the app.
+          <code>filterCommands</code> matches title, description and
+          <code>keywords</code>; texts are translated if they are translation
+          keys and shown as they are otherwise.
+        </p>
+        <docs-code-block language="ts" [code]="registryExample" />
+      </demo-section>
+
       <api-docs>
         <p><code>vx-command-bar</code>:</p>
         <ul>
@@ -93,6 +108,7 @@ import { DemoComponents } from '../../../../components/demo-components';
           </li>
           <li><code>icon</code> - Name of a <code>vx-icon</code></li>
           <li><code>shortcut</code> - Shown as a key at the end of the row</li>
+          <li><code>keywords</code> - More words the item is found by</li>
           <li>
             <code>url</code> - Navigates there when picked; <code>run</code> -
             Called when picked
@@ -192,6 +208,28 @@ providers: [
   { provide: COMMAND_CLIENT, useClass: AppCommandClient },
   provideCommandMode(CommandsMode),
 ],`;
+
+  protected readonly registryExample = `export class ProjectView {
+  private readonly project = input.required<Project>();
+
+  constructor() {
+    registerCommands({
+      group: 'Project',
+      items: () => [
+        {
+          id: 'project:issues',
+          title: 'Issues',
+          url: \`/projects/\${this.project().slug}/issues\`,
+        },
+      ],
+    });
+  }
+}
+
+// in the client or a mode
+const items = filterCommands(inject(CommandRegistry).items(), query, text =>
+  translateCommandText(transloco, text)
+);`;
 
   protected readonly clientExample = `export class AppCommandClient implements CommandClient {
   private readonly http = inject(HttpClient);

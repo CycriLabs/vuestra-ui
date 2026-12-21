@@ -3,6 +3,19 @@ import { CommandItem, CommandMode } from './models';
 /** The prefix of the help, which lists the modes. */
 export const COMMAND_HELP_PREFIX = '?';
 
+/**
+ * The prefixes of the usual modes, so that features can register entries for
+ * a mode the app provides, e.g. `registerCommands({ mode: COMMAND_MODE.commands })`.
+ */
+export const COMMAND_MODE = {
+  /** Actions, e.g. switching the theme. */
+  commands: '>',
+  /** Records such as projects and issues. */
+  search: '#',
+  /** Organizations and people. */
+  people: '@',
+} as const;
+
 const HELP_ITEM_ID = 'vx-command-mode:';
 
 /**
