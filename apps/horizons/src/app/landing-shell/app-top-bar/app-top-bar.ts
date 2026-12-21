@@ -7,10 +7,11 @@ import {
   CommandBar,
   CommandBarButton,
   CommandBarService,
+  provideCommandMode,
 } from '@vuestra/components/command-bar';
 import { Icon } from '@vuestra/components/icon';
 import { AppearanceService } from '@vuestra/styles';
-import { DocsCommandClient } from './docs-command-client';
+import { DocsActionsMode, DocsCommandClient } from './docs-command-client';
 
 @Component({
   selector: 'app-top-bar',
@@ -82,7 +83,10 @@ import { DocsCommandClient } from './docs-command-client';
       <vx-appearance-menu />
     </div>
   `,
-  providers: [{ provide: COMMAND_CLIENT, useClass: DocsCommandClient }],
+  providers: [
+    { provide: COMMAND_CLIENT, useClass: DocsCommandClient },
+    provideCommandMode(DocsActionsMode),
+  ],
 })
 export class AppTopBar {
   private readonly appearance = inject(AppearanceService);

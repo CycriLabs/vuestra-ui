@@ -350,7 +350,18 @@
     "count": "{{count}} Ergebnisse",
     "select": "zum Auswählen",
     "navigate": "zum Navigieren",
-    "close": "zum Schließen"
+    "close": "zum Schließen",
+    "placeholderWithHelp": "Suchen oder ? für Hilfe eingeben",
+    "nothing": "Nichts gefunden",
+    "minLength": "Geben Sie mindestens {{count}} Zeichen ein",
+    "leaveMode": "zum Verlassen des Modus",
+    "help": {
+      "label": "Hilfe",
+      "description": "Zeigt die Modi der Befehlsleiste",
+      "placeholder": "Modi durchsuchen",
+      "group": "Modi",
+      "hint": "für Hilfe"
+    }
   },
   "office-presence": "Wer ist im Büro",
   "colleagues": "Meine Kolleg:innen",

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { AppearanceService } from '@vuestra/styles';
-import { DocsCommandClient } from './docs-command-client';
+import { DocsActionsMode, DocsCommandClient } from './docs-command-client';
 
 describe('DocsCommandClient', () => {
   const appearance = {
@@ -53,5 +53,20 @@ describe('DocsCommandClient', () => {
 
     expect(appearance.toggleDarkMode).toHaveBeenCalled();
     expect(appearance.setTheme).toHaveBeenCalledWith('ocean');
+  });
+
+  it('lists the actions in the actions mode right away', async () => {
+    create();
+    const mode = TestBed.runInInjectionContext(() => new DocsActionsMode());
+
+    const all = await mode.search({ query: '' });
+    const filtered = await mode.search({ query: 'ocean' });
+
+    expect(mode.minLength).toBe(0);
+    expect(all.map(item => item.id)).toEqual([
+      'action:dark-mode',
+      'action:theme:ocean',
+    ]);
+    expect(filtered.map(item => item.id)).toEqual(['action:theme:ocean']);
   });
 });

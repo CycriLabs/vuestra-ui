@@ -350,7 +350,18 @@
     "count": "{{count}} results",
     "select": "to select",
     "navigate": "to navigate",
-    "close": "to close"
+    "close": "to close",
+    "placeholderWithHelp": "Search, or type ? for help",
+    "nothing": "Nothing found",
+    "minLength": "Type at least {{count}} characters",
+    "leaveMode": "to leave the mode",
+    "help": {
+      "label": "Help",
+      "description": "Shows the modes of the command bar",
+      "placeholder": "Search modes",
+      "group": "Modes",
+      "hint": "for help"
+    }
   },
   "office-presence": "Who is in the office",
   "colleagues": "My colleagues",

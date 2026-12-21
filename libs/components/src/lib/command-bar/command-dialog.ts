@@ -12,15 +12,21 @@ import {
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { TranslocoPipe } from '@vuestra/core/i18n';
-import { from, switchMap, timer } from 'rxjs';
+import { TranslocoPipe, TranslocoService } from '@vuestra/core/i18n';
+import { from, of, switchMap, timer } from 'rxjs';
 import { Button } from '../button';
 import { DIALOG_DATA, DialogRef } from '../dialog';
 import { Icon } from '../icon';
-import { KbdComponent } from '../kbd';
-import { CommandHighlight } from './command-highlight';
-import { CommandItem } from './models';
-import { COMMAND_CLIENT } from './providers';
+import { Tag } from '../tag';
+import { CommandFooter } from './command-footer';
+import { createHelpMode, modeOfHelpItem } from './command-help';
+import {
+  commandOptionId,
+  CommandResults,
+  groupCommands,
+} from './command-results';
+import { CommandItem, CommandMode } from './models';
+import { COMMAND_CLIENT, COMMAND_MODES } from './providers';
 
 /** Waits for typing to pause before searching. */
 export const COMMAND_SEARCH_DEBOUNCE_MS = 150;
@@ -30,14 +36,10 @@ export interface CommandDialogData {
   quickLinks?: TemplateRef<unknown>;
 }
 
-interface CommandEntry {
-  item: CommandItem;
-  index: number;
-}
-
-interface CommandGroup {
-  label: string;
-  entries: CommandEntry[];
+/** A search to run: the default mode (`mode` null) or a mode, and the text. */
+interface CommandRequest {
+  mode: CommandMode | null;
+  query: string;
 }
 
 let nextId = 0;
@@ -47,20 +49,30 @@ let nextId = 0;
  * of results (combobox pattern). The active result is announced through
  * `aria-activedescendant`, so focus stays in the field while moving through
  * the results with the arrow keys.
+ *
+ * A prefix typed as the first character enters its mode (`COMMAND_MODES`),
+ * shown as a tag in front of the field; Backspace in the empty field leaves
+ * it. With at least one mode, `?` lists the modes.
  */
 @Component({
   selector: 'vx-command-dialog',
   imports: [
     Button,
-    CommandHighlight,
+    CommandFooter,
+    CommandResults,
     Icon,
-    KbdComponent,
     NgTemplateOutlet,
+    Tag,
     TranslocoPipe,
   ],
   template: `
     <div class="flex items-center gap-2 border-b px-3">
       <vx-icon aria-hidden="true" class="text-muted-foreground">search</vx-icon>
+      @if (mode(); as mode) {
+        <vx-tag class="shrink-0" data-test="command-mode" [id]="modeId">
+          {{ mode.label | transloco }}
+        </vx-tag>
+      }
       <input
         #input
         aria-autocomplete="list"
@@ -73,14 +85,15 @@ let nextId = 0;
         type="text"
         [attr.aria-activedescendant]="activeId()"
         [attr.aria-controls]="listId"
+        [attr.aria-describedby]="mode() ? modeId : null"
         [attr.aria-expanded]="entries().length > 0"
         [attr.aria-label]="'commandBar.label' | transloco"
-        [placeholder]="'commandBar.placeholder' | transloco"
+        [placeholder]="placeholder() | transloco"
         [value]="query()"
         (input)="onInput($event)"
         (keydown)="onKeydown($event)"
       />
-      @if (query()) {
+      @if (query() || mode()) {
         <button
           size="icon-xs"
           type="button"
@@ -93,67 +106,29 @@ let nextId = 0;
         </button>
       }
     </div>
-
     <div class="max-h-[min(28rem,60dvh)] overflow-y-auto p-2">
-      <ul
-        role="listbox"
-        [attr.aria-label]="'commandBar.results' | transloco"
-        [hidden]="!entries().length"
-        [id]="listId"
-      >
-        @for (group of groups(); track group.label) {
-          <li role="presentation">
-            @if (group.label) {
-              <div
-                class="text-muted-foreground px-2 pt-2 pb-1 text-xs font-medium"
-                [id]="groupId($index)"
-              >
-                {{ group.label | transloco }}
-              </div>
-            }
-            <ul
-              role="group"
-              [attr.aria-labelledby]="group.label ? groupId($index) : null"
-            >
-              @for (entry of group.entries; track entry.item.id) {
-                <!-- focus stays in the search field (aria-activedescendant), which handles the keys -->
-                <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
-                <li
-                  class="flex cursor-pointer items-center gap-3 rounded-(--command-bar-item-radius) px-2 py-2 aria-selected:bg-(--command-bar-item-active-background)"
-                  data-test="command-option"
-                  role="option"
-                  [attr.aria-selected]="entry.index === activeIndex()"
-                  [id]="optionId(entry.index)"
-                  (click)="pick(entry.item)"
-                  (mousemove)="activeIndex.set(entry.index)"
-                >
-                  <vx-icon aria-hidden="true" class="text-muted-foreground">
-                    {{ entry.item.icon ?? (entry.item.url ? 'link' : 'bolt') }}
-                  </vx-icon>
-                  <span class="flex min-w-0 grow flex-col">
-                    <vx-command-highlight
-                      class="truncate text-sm"
-                      [query]="query()"
-                      [text]="entry.item.title | transloco"
-                    />
-                    @if (entry.item.description) {
-                      <span
-                        class="text-muted-foreground truncate text-xs"
-                        data-test="description"
-                      >
-                        {{ entry.item.description | transloco }}
-                      </span>
-                    }
-                  </span>
-                </li>
-              }
-            </ul>
-          </li>
-        }
-      </ul>
-
-      @if (!searchedQuery()) {
-        @if (data?.quickLinks; as quickLinks) {
+      <vx-command-results
+        [activeIndex]="activeIndex()"
+        [groups]="groups()"
+        [listId]="listId"
+        [query]="query()"
+        (activated)="activeIndex.set($event)"
+        (picked)="pick($event)"
+      />
+      @if (!request()) {
+        @if (mode(); as mode) {
+          <p
+            class="text-muted-foreground p-3 text-center text-sm"
+            data-test="hint"
+          >
+            {{
+              (searchedQuery() || !mode.description
+                ? 'commandBar.minLength'
+                : mode.description
+              ) | transloco: { count: mode.minLength ?? 1 }
+            }}
+          </p>
+        } @else if (data?.quickLinks; as quickLinks) {
           <ng-container [ngTemplateOutlet]="quickLinks" />
         }
       } @else if (results.error()) {
@@ -165,38 +140,19 @@ let nextId = 0;
           class="text-muted-foreground p-3 text-center text-sm"
           data-test="empty"
         >
-          {{
-            (results.isLoading() ? 'commandBar.searching' : 'commandBar.empty')
-              | transloco: { query: searchedQuery() }
-          }}
+          {{ emptyKey() | transloco: { query: searchedQuery() } }}
         </p>
       }
     </div>
-
-    <footer
-      aria-hidden="true"
-      class="text-muted-foreground flex flex-wrap items-center gap-4 border-t px-3 py-2 text-xs"
-    >
-      <span class="flex items-center gap-1">
-        <vx-kbd size="xs">↵</vx-kbd>{{ 'commandBar.select' | transloco }}
-      </span>
-      <span class="flex items-center gap-1">
-        <vx-kbd size="xs">↑</vx-kbd><vx-kbd size="xs">↓</vx-kbd>
-        {{ 'commandBar.navigate' | transloco }}
-      </span>
-      <span class="flex items-center gap-1">
-        <vx-kbd size="xs">Esc</vx-kbd>{{ 'commandBar.close' | transloco }}
-      </span>
-    </footer>
-
+    <vx-command-footer [hasHelp]="modes.length > 0" [inMode]="!!mode()" />
     <div aria-live="polite" class="sr-only" data-test="status">
-      @if (searchedQuery() && !results.isLoading()) {
+      @if (request() && !results.isLoading()) {
         {{
           (results.error()
             ? 'commandBar.error'
             : entries().length
               ? 'commandBar.count'
-              : 'commandBar.empty'
+              : emptyKey()
           ) | transloco: { count: entries().length, query: searchedQuery() }
         }}
       }
@@ -215,46 +171,69 @@ export class CommandDialog {
   protected readonly data = inject<CommandDialogData | null>(DIALOG_DATA, {
     optional: true,
   });
+  protected readonly modes = inject(COMMAND_MODES, { optional: true }) ?? [];
+  /** The modes a prefix enters; the help only exists next to other modes. */
+  private readonly prefixModes = this.modes.length
+    ? [this.createHelpMode(), ...this.modes]
+    : [];
+
   protected readonly listId = `vx-command-list-${nextId++}`;
+  protected readonly modeId = `${this.listId}-mode`;
+  protected readonly mode = signal<CommandMode | null>(null);
   protected readonly query = signal('');
   protected readonly searchedQuery = computed(() => this.query().trim());
-
-  protected readonly results = rxResource({
-    params: () => this.searchedQuery() || undefined,
-    stream: ({ params }) =>
-      timer(COMMAND_SEARCH_DEBOUNCE_MS).pipe(
-        switchMap(() => from(this.client.search({ query: params })))
-      ),
-  });
-
+  protected readonly placeholder = computed(
+    () =>
+      this.mode()?.placeholder ??
+      (this.mode() || !this.modes.length
+        ? 'commandBar.placeholder'
+        : 'commandBar.placeholderWithHelp')
+  );
   /**
-   * The last results stay while the next search runs (the resource drops its
-   * value when the query changes), so the list doesn't empty and jump while
-   * typing.
+   * The search to run; undefined while nothing is typed in the default mode,
+   * or less than the mode's minimum length.
+   */
+  protected readonly request = computed<CommandRequest | undefined>(() => {
+    const mode = this.mode();
+    const query = this.searchedQuery();
+    const minLength = mode ? (mode.minLength ?? 1) : 1;
+    return query.length < minLength ? undefined : { mode, query };
+  });
+  protected readonly emptyKey = computed(() =>
+    this.searchedQuery() ? 'commandBar.empty' : 'commandBar.nothing'
+  );
+  protected readonly results = rxResource({
+    params: () => this.request(),
+    stream: ({ params: { mode, query } }) => {
+      const debounceMs = mode?.debounceMs ?? COMMAND_SEARCH_DEBOUNCE_MS;
+      return (debounceMs ? timer(debounceMs) : of(0)).pipe(
+        switchMap(() => from((mode ?? this.client).search({ query })))
+      );
+    },
+  });
+  /**
+   * The last results stay while the next search of the same mode runs (the
+   * resource drops its value when the query changes), so the list doesn't
+   * empty and jump while typing.
    */
   private readonly items = linkedSignal({
     source: () => ({
+      mode: this.mode(),
       status: this.results.status(),
       items: this.results.hasValue() ? this.results.value() : undefined,
     }),
-    computation: ({ status, items }, previous?: { value: CommandItem[] }) =>
-      items ?? (status === 'loading' ? (previous?.value ?? []) : []),
+    computation: (
+      { mode, status, items },
+      previous?: { source: { mode: CommandMode | null }; value: CommandItem[] }
+    ) =>
+      items ??
+      (status === 'loading' && previous?.source.mode === mode
+        ? previous.value
+        : []),
   });
 
   /** The results in the order they are shown, i.e. grouped. */
-  protected readonly groups = computed<CommandGroup[]>(() => {
-    const items = this.items();
-    const groups = new Map<string, CommandItem[]>();
-    for (const item of items) {
-      const label = item.group ?? '';
-      groups.set(label, [...(groups.get(label) ?? []), item]);
-    }
-    let index = 0;
-    return [...groups].map(([label, groupItems]) => ({
-      label,
-      entries: groupItems.map(item => ({ item, index: index++ })),
-    }));
-  });
+  protected readonly groups = computed(() => groupCommands(this.items()));
   protected readonly entries = computed(() =>
     this.groups().flatMap(group => group.entries)
   );
@@ -264,7 +243,9 @@ export class CommandDialog {
     computation: () => 0,
   });
   protected readonly activeId = computed(() =>
-    this.entries().length ? this.optionId(this.activeIndex()) : null
+    this.entries().length
+      ? commandOptionId(this.listId, this.activeIndex())
+      : null
   );
 
   constructor() {
@@ -278,16 +259,16 @@ export class CommandDialog {
     });
   }
 
-  protected optionId(index: number): string {
-    return `${this.listId}-option-${index}`;
-  }
-
-  protected groupId(index: number): string {
-    return `${this.listId}-group-${index}`;
-  }
-
   protected onInput(event: Event): void {
-    this.query.set((event.target as HTMLInputElement).value);
+    const value = (event.target as HTMLInputElement).value;
+    const mode = this.mode()
+      ? undefined
+      : this.prefixModes.find(({ prefix }) => value.startsWith(prefix));
+    if (mode) {
+      this.enterMode(mode, value.slice(mode.prefix.length));
+    } else {
+      this.query.set(value);
+    }
   }
 
   protected onKeydown(event: KeyboardEvent): void {
@@ -309,19 +290,49 @@ export class CommandDialog {
         }
         break;
       }
+      case 'Backspace':
+        if (this.mode() && !this.input().nativeElement.value) {
+          event.preventDefault();
+          this.mode.set(null);
+        }
+        break;
     }
   }
 
   protected clear(): void {
-    this.query.set('');
+    this.mode.set(null);
+    this.setQuery('');
     this.input().nativeElement.focus();
   }
 
   protected pick(item: CommandItem): void {
+    const mode = modeOfHelpItem(item, this.modes);
+    if (mode) {
+      this.enterMode(mode);
+      this.input().nativeElement.focus();
+      return;
+    }
+
     this.dialogRef.close();
     if (item.url) {
       void this.router.navigateByUrl(item.url);
     }
     item.run?.();
+  }
+
+  private enterMode(mode: CommandMode, query = ''): void {
+    this.mode.set(mode);
+    this.setQuery(query);
+  }
+
+  /** Sets the query and the field, which keeps a typed prefix otherwise. */
+  private setQuery(query: string): void {
+    this.query.set(query);
+    this.input().nativeElement.value = query;
+  }
+
+  private createHelpMode(): CommandMode {
+    const transloco = inject(TranslocoService);
+    return createHelpMode(this.modes, key => transloco.translate(key));
   }
 }
