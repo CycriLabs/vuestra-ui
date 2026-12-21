@@ -1,0 +1,29 @@
+{
+  "defaultName": "My Dashboard",
+  "loading": "Loading…",
+  "selectDashboard": "Select dashboard",
+  "editMode": "Edit mode",
+  "actions": {
+    "save": "Save",
+    "discard": "Discard",
+    "addWidget": "Add widget",
+    "create": "Create"
+  },
+  "emptyState": {
+    "title": "No dashboard",
+    "text": "You do not have a dashboard yet.",
+    "create": "Create dashboard"
+  },
+  "notifications": {
+    "dashboardCreated": {
+      "title": "Dashboard created",
+      "message": "Your new dashboard is ready.",
+      "errorTitle": "Dashboard could not be created"
+    },
+    "dashboardUpdated": {
+      "title": "Dashboard saved",
+      "message": "Your changes to the dashboard have been saved.",
+      "errorTitle": "Dashboard could not be saved"
+    }
+  }
+}

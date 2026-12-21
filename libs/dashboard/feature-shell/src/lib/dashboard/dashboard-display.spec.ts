@@ -2,6 +2,10 @@ import { HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import {
+  EnvironmentConfig,
+  provideEnvironmentConfig,
+} from '@vuestra/core/environment-config';
 import { QueryClient } from '@vuestra/core/http';
 import {
   expectRequest,
@@ -12,6 +16,7 @@ import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { DashboardDto } from '@vuestra/dashboard/api';
 import { DASHBOARDS_KEYS } from '@vuestra/dashboard/data-access';
 import { GridHTMLElement } from 'gridstack';
+import en from '../../i18n/en.json';
 import { routes } from '../routes';
 
 const COMMAND_URL =
@@ -48,8 +53,19 @@ describe('DashboardDisplay', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [TranslocoTestingModule.forRoot({ langs: { en: {} } })],
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { en: { dashboards: en } },
+          translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
+          preloadLangs: true,
+        }),
+      ],
       providers: [
+        // the i18n scope of the dashboard routes reads the languages
+        provideEnvironmentConfig({
+          languages: ['en'],
+          defaultLanguage: 'en',
+        } as EnvironmentConfig),
         provideHttpTesting(),
         provideRouter([{ path: 'dashboard', children: routes }]),
       ],
