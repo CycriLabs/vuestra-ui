@@ -364,13 +364,20 @@
     },
     "groups": {
       "pages": "Pages",
-      "commands": "Commands"
+      "commands": "Commands",
+      "projects": "Projects",
+      "issues": "Issues"
     },
     "modes": {
       "commands": {
         "label": "Commands",
         "description": "Run a command, e.g. create an issue or switch the theme",
         "placeholder": "Search commands"
+      },
+      "search": {
+        "label": "Search",
+        "description": "Find projects and issues",
+        "placeholder": "Search projects and issues"
       }
     },
     "commands": {

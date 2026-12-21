@@ -18,4 +18,6 @@ export interface IssuesRequestParamDto extends CollectionRequestDto {
   backlog?: boolean;
   /** Issues in a workflow state of one of the categories. */
   category?: WorkflowStateCategory[];
+  /** Issues whose title or key (e.g. `VUE-12`) contains the text. */
+  search?: string;
 }
