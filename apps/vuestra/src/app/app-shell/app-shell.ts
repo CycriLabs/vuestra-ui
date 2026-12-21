@@ -32,6 +32,7 @@ import { AppCommandBarLinks } from './app-command-bar-links';
 import { registerAppCommands } from './app-commands';
 import { CustomCommandClient } from './command-client';
 import { CommandsMode } from './commands-mode';
+import { PeopleMode } from './people-mode';
 import { SearchMode } from './search-mode';
 import { CustomNavigationClient } from './navigation-client';
 
@@ -203,6 +204,7 @@ const mobileBreakpoint = 993;
     },
     provideCommandMode(CommandsMode),
     provideCommandMode(SearchMode),
+    provideCommandMode(PeopleMode),
   ],
 })
 export class AppShell {
