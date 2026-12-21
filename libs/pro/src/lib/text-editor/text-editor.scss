@@ -4,6 +4,12 @@
 .vp-text-editor {
   display: block;
 
+  // same border as inputs and buttons instead of Quill's fixed #ccc
+  .ql-toolbar.ql-snow,
+  .ql-container.ql-snow {
+    border-color: var(--border);
+  }
+
   &.vp-text-editor-invalid {
     .ql-container,
     .ql-toolbar {

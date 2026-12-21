@@ -29,10 +29,10 @@ export const tagInputVariants = cva(
     variants: {
       state: {
         enabled:
-          'border-input focus-within:border-ring focus-within:ring-ring/50 cursor-text focus-within:ring-[3px]',
+          'border-border focus-within:border-ring focus-within:ring-ring/50 cursor-text focus-within:ring-[3px]',
         invalid:
           'border-destructive focus-within:ring-destructive/20 dark:focus-within:ring-destructive/40 cursor-text focus-within:ring-[3px]',
-        disabled: 'border-input cursor-not-allowed opacity-50',
+        disabled: 'border-border cursor-not-allowed opacity-50',
       },
     },
     defaultVariants: {

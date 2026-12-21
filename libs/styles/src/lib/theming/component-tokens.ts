@@ -303,7 +303,8 @@ export const COMPONENT_TOKENS = {
   input: {
     radius: '{radius.md}',
     background: '{background}',
-    border: '{input}',
+    // same border as buttons and cards
+    border: '{border}',
     focusBorder: '{ring}',
     focusRing: 'color-mix(in oklab, {ring} 50%, transparent)',
     shadow: 'var(--shadow-xs)',
