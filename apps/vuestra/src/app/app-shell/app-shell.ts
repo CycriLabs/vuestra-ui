@@ -32,6 +32,7 @@ import { AppCommandBarLinks } from './app-command-bar-links';
 import { registerAppCommands } from './app-commands';
 import { CustomCommandClient } from './command-client';
 import { CommandsMode } from './commands-mode';
+import { SearchMode } from './search-mode';
 import { CustomNavigationClient } from './navigation-client';
 
 export const IS_SIDENAV_OPEN = new InjectionToken('[@vuestra] Sidenav Open', {
@@ -201,6 +202,7 @@ const mobileBreakpoint = 993;
       useFactory: () => new CustomCommandClient(),
     },
     provideCommandMode(CommandsMode),
+    provideCommandMode(SearchMode),
   ],
 })
 export class AppShell {
