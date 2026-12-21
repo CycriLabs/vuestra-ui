@@ -29,6 +29,7 @@ import { ProjectTypeMapping } from '@vuestra/projects/api';
 import { ProjectStatusTag, ProjectTypeTag } from '@vuestra/projects/ui';
 import { parseISO } from 'date-fns';
 import { filter, map } from 'rxjs';
+import { registerProjectCommands } from './project-commands';
 import { ViewProjectStore } from './view-project-store';
 
 /**
@@ -198,6 +199,10 @@ export class ViewProject {
     injectBreadcrumbLabel(() => this.projectQuery.data()?.title, {
       parent: true,
     });
+    registerProjectCommands(
+      () => this.projectQuery.data(),
+      project => this.store.openCreateIssueDialog(project)
+    );
   }
 
   private readonly url = toSignal(

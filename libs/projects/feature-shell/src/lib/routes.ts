@@ -1,6 +1,6 @@
 import { DEFAULT_DIALOG_CONFIG_PROVIDER } from '@vuestra/components/dialog';
 import { DataRoutes } from '@vuestra/core/common';
-import { provideI18nFeatureScope } from '@vuestra/core/i18n';
+import { provideProjectsI18nScope } from './i18n';
 import { ProjectsShell } from './projects-shell';
 
 export const PATH_PARAM_PROJECT_SLUG = 'projectSlug';
@@ -11,13 +11,7 @@ export const routes = [
     path: '',
     pathMatch: 'prefix',
     component: ProjectsShell,
-    providers: [
-      DEFAULT_DIALOG_CONFIG_PROVIDER,
-      provideI18nFeatureScope(
-        'projects',
-        lang => import(`../i18n/${lang}.json`)
-      ),
-    ],
+    providers: [DEFAULT_DIALOG_CONFIG_PROVIDER, provideProjectsI18nScope()],
     children: [
       {
         path: 'issues',

@@ -503,5 +503,9 @@
     "title": "Titel",
     "cancel": "Abbrechen",
     "save": "Speichern"
+  },
+  "commands": {
+    "group": "Projekt {{title}}",
+    "createIssueIn": "Aufgabe in {{title}} erstellen"
   }
 }
