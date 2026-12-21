@@ -82,7 +82,7 @@ interface PropertySettings {
           {{ def.name }}
         </label>
         <input
-          class="border-input h-9 w-16 cursor-pointer rounded-md border bg-transparent p-1"
+          class="border-border h-9 w-16 cursor-pointer rounded-md border bg-transparent p-1"
           type="color"
           [formField]="stringField()"
           [id]="controlId()"
