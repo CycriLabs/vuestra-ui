@@ -14,6 +14,7 @@ import {
   COMMAND_CLIENT,
   CommandBar,
   CommandBarButton,
+  provideCommandMode,
 } from '@vuestra/components/command-bar';
 import { Icon } from '@vuestra/components/icon';
 import { NavMenu, provideNavigation } from '@vuestra/components/navigation';
@@ -28,7 +29,9 @@ import { SkipLink, SkipLinks } from '@vuestra/components/skip-links';
 import { AuthService } from '@vuestra/core/auth';
 import { LoggedInUserMenu } from '@vuestra/users/shared';
 import { AppCommandBarLinks } from './app-command-bar-links';
+import { registerAppCommands } from './app-commands';
 import { CustomCommandClient } from './command-client';
+import { CommandsMode } from './commands-mode';
 import { CustomNavigationClient } from './navigation-client';
 
 export const IS_SIDENAV_OPEN = new InjectionToken('[@vuestra] Sidenav Open', {
@@ -197,6 +200,7 @@ const mobileBreakpoint = 993;
       provide: COMMAND_CLIENT,
       useFactory: () => new CustomCommandClient(),
     },
+    provideCommandMode(CommandsMode),
   ],
 })
 export class AppShell {
@@ -212,4 +216,8 @@ export class AppShell {
       : []),
     { target: 'app-header', label: 'Skip to header' },
   ]);
+
+  constructor() {
+    registerAppCommands();
+  }
 }

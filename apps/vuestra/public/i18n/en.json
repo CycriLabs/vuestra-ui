@@ -361,6 +361,34 @@
       "placeholder": "Search modes",
       "group": "Modes",
       "hint": "for help"
+    },
+    "groups": {
+      "pages": "Pages",
+      "commands": "Commands"
+    },
+    "modes": {
+      "commands": {
+        "label": "Commands",
+        "description": "Run a command, e.g. create an issue or switch the theme",
+        "placeholder": "Search commands"
+      }
+    },
+    "commands": {
+      "current": "Current setting",
+      "createIssue": {
+        "title": "Create issue",
+        "keywords": "new issue task ticket bug"
+      },
+      "theme": {
+        "light": "Theme: Light",
+        "dark": "Theme: Dark",
+        "auto": "Theme: System",
+        "keywords": "color scheme dark mode light mode appearance"
+      },
+      "language": {
+        "title": "Language: {{name}}",
+        "keywords": "language translation"
+      }
     }
   },
   "office-presence": "Who is in the office",

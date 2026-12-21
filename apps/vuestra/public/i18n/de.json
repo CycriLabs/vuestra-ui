@@ -361,6 +361,34 @@
       "placeholder": "Modi durchsuchen",
       "group": "Modi",
       "hint": "für Hilfe"
+    },
+    "groups": {
+      "pages": "Seiten",
+      "commands": "Befehle"
+    },
+    "modes": {
+      "commands": {
+        "label": "Befehle",
+        "description": "Einen Befehl ausführen, z. B. eine Aufgabe erstellen oder das Design wechseln",
+        "placeholder": "Befehle durchsuchen"
+      }
+    },
+    "commands": {
+      "current": "Aktuelle Einstellung",
+      "createIssue": {
+        "title": "Aufgabe erstellen",
+        "keywords": "neue Aufgabe Issue Ticket Fehler"
+      },
+      "theme": {
+        "light": "Design: Hell",
+        "dark": "Design: Dunkel",
+        "auto": "Design: System",
+        "keywords": "Farbschema Dunkelmodus Hellmodus Darstellung Theme"
+      },
+      "language": {
+        "title": "Sprache: {{name}}",
+        "keywords": "Sprache Übersetzung"
+      }
     }
   },
   "office-presence": "Wer ist im Büro",
