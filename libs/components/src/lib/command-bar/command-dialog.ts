@@ -19,6 +19,7 @@ import { DIALOG_DATA, DialogRef } from '../dialog';
 import { Icon } from '../icon';
 import { Tag } from '../tag';
 import { CommandFooter } from './command-footer';
+import { CommandTextPipe, translateCommandText } from './command-text';
 import { createHelpMode, modeOfHelpItem } from './command-help';
 import {
   commandOptionId,
@@ -60,6 +61,7 @@ let nextId = 0;
     Button,
     CommandFooter,
     CommandResults,
+    CommandTextPipe,
     Icon,
     NgTemplateOutlet,
     Tag,
@@ -70,7 +72,7 @@ let nextId = 0;
       <vx-icon aria-hidden="true" class="text-muted-foreground">search</vx-icon>
       @if (mode(); as mode) {
         <vx-tag class="shrink-0" data-test="command-mode" [id]="modeId">
-          {{ mode.label | transloco }}
+          {{ mode.label | vxCommandText }}
         </vx-tag>
       }
       <input
@@ -88,7 +90,7 @@ let nextId = 0;
         [attr.aria-describedby]="mode() ? modeId : null"
         [attr.aria-expanded]="entries().length > 0"
         [attr.aria-label]="'commandBar.label' | transloco"
-        [placeholder]="placeholder() | transloco"
+        [placeholder]="placeholder() | vxCommandText"
         [value]="query()"
         (input)="onInput($event)"
         (keydown)="onKeydown($event)"
@@ -125,7 +127,7 @@ let nextId = 0;
               (searchedQuery() || !mode.description
                 ? 'commandBar.minLength'
                 : mode.description
-              ) | transloco: { count: mode.minLength ?? 1 }
+              ) | vxCommandText: { count: mode.minLength ?? 1 }
             }}
           </p>
         } @else if (data?.quickLinks; as quickLinks) {
@@ -333,6 +335,8 @@ export class CommandDialog {
 
   private createHelpMode(): CommandMode {
     const transloco = inject(TranslocoService);
-    return createHelpMode(this.modes, key => transloco.translate(key));
+    return createHelpMode(this.modes, text =>
+      translateCommandText(transloco, text)
+    );
   }
 }

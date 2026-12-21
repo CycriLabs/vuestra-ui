@@ -1,6 +1,7 @@
 /**
  * An entry of the command bar: either a link (`url`) or an action (`run`).
- * `title`, `description` and `group` may be translation keys.
+ * `title`, `description`, `group` and `keywords` are translated if they are
+ * translation keys, and shown as they are otherwise, e.g. a project title.
  */
 export interface CommandItem {
   id: string;
@@ -10,6 +11,11 @@ export interface CommandItem {
   icon?: string;
   /** Heading of the section the item is listed in. */
   group?: string;
+  /**
+   * More words the item is found by, e.g. `dark mode` for a theme; may be
+   * translation keys.
+   */
+  keywords?: string[];
   /** Shown as a key at the end of the row, e.g. the prefix of a mode. */
   shortcut?: string;
   /** Navigates to the URL when picked. */
@@ -30,7 +36,7 @@ export interface CommandQuery {
 /**
  * A mode of the command bar, entered by typing its prefix as the first
  * character, e.g. `>` for commands. `label`, `description` and `placeholder`
- * may be translation keys.
+ * are translated if they are translation keys.
  */
 export interface CommandMode {
   /** The character that enters the mode, e.g. `>`. */

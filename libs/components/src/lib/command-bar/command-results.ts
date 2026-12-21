@@ -3,6 +3,7 @@ import { TranslocoPipe } from '@vuestra/core/i18n';
 import { Icon } from '../icon';
 import { KbdComponent } from '../kbd';
 import { CommandHighlight } from './command-highlight';
+import { CommandTextPipe } from './command-text';
 import { CommandItem } from './models';
 
 export interface CommandEntry {
@@ -43,7 +44,13 @@ export function commandOptionId(listId: string, index: number): string {
  */
 @Component({
   selector: 'vx-command-results',
-  imports: [CommandHighlight, Icon, KbdComponent, TranslocoPipe],
+  imports: [
+    CommandHighlight,
+    CommandTextPipe,
+    Icon,
+    KbdComponent,
+    TranslocoPipe,
+  ],
   template: `
     <ul
       role="listbox"
@@ -58,7 +65,7 @@ export function commandOptionId(listId: string, index: number): string {
               class="text-muted-foreground px-2 pt-2 pb-1 text-xs font-medium"
               [id]="groupId($index)"
             >
-              {{ group.label | transloco }}
+              {{ group.label | vxCommandText }}
             </div>
           }
           <ul
@@ -84,14 +91,14 @@ export function commandOptionId(listId: string, index: number): string {
                   <vx-command-highlight
                     class="truncate text-sm"
                     [query]="query()"
-                    [text]="entry.item.title | transloco"
+                    [text]="entry.item.title | vxCommandText"
                   />
                   @if (entry.item.description) {
                     <span
                       class="text-muted-foreground truncate text-xs"
                       data-test="description"
                     >
-                      {{ entry.item.description | transloco }}
+                      {{ entry.item.description | vxCommandText }}
                     </span>
                   }
                 </span>
