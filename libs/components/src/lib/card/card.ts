@@ -54,7 +54,8 @@ export class CardSubtitle {}
 @Component({
   selector: `vx-card-header`,
   template: `
-    <div class="grow">
+    <!-- min-w-0, so a truncated title or subtitle can shrink -->
+    <div class="min-w-0 grow">
       <ng-content
         select="vx-card-title, vx-card-subtitle,
       [vx-card-title], [vx-card-subtitle],

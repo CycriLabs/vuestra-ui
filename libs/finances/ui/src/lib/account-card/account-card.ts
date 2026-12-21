@@ -101,7 +101,7 @@ import { AccountAvatar } from '../account-type';
           }
 
           @if (account().description) {
-            <p class="text-muted-foreground line-clamp-2 text-xs">
+            <p class="text-muted-foreground line-clamp-2 text-xs break-words">
               {{ account().description }}
             </p>
           }
@@ -109,7 +109,8 @@ import { AccountAvatar } from '../account-type';
       </vx-card>
     </ng-container>
   `,
-  host: { class: 'block' },
+  // min-w-0, so the card fits its grid column instead of its longest text
+  host: { class: 'block min-w-0' },
 })
 export class AccountCard {
   readonly account = input.required<AccountDto>();
