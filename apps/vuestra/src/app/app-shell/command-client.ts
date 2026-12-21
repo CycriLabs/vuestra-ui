@@ -1,17 +1,27 @@
 import { computed, inject } from '@angular/core';
 import {
+  COMMAND_MODE,
   CommandClient,
   CommandItem,
   CommandQuery,
+  CommandRegistry,
+  filterCommands,
+  translateCommandText,
 } from '@vuestra/components/command-bar';
 import {
   NavigationFacade,
   NavigationNode,
 } from '@vuestra/components/navigation';
-import { translate } from '@vuestra/core/i18n';
+import { TranslocoService } from '@vuestra/core/i18n';
 
+/**
+ * The default mode of the command bar: the entries of the current view, the
+ * pages of the navigation and the commands (`>`), all in the browser.
+ */
 export class CustomCommandClient implements CommandClient {
   private readonly navigationFacade = inject(NavigationFacade);
+  private readonly registry = inject(CommandRegistry);
+  private readonly transloco = inject(TranslocoService);
 
   private readonly navigationNodes = computed(() =>
     this.calculateNavList([
@@ -21,19 +31,16 @@ export class CustomCommandClient implements CommandClient {
     ])
   );
 
-  search(params: CommandQuery): Promise<CommandItem[]> {
-    return Promise.resolve(this.filterItems(this.navigationNodes(), params));
-  }
-
-  private filterItems(result: CommandItem[], params: CommandQuery) {
-    return result.filter(
-      node =>
-        translate(node.title)
-          .toLowerCase()
-          .includes(params.query.toLowerCase()) ||
-        translate(node.description ?? '')
-          .toLowerCase()
-          .includes(params.query.toLowerCase())
+  search({ query }: CommandQuery): Promise<CommandItem[]> {
+    const items = [
+      ...this.registry.items(),
+      ...this.navigationNodes(),
+      ...this.registry.items(COMMAND_MODE.commands),
+    ];
+    return Promise.resolve(
+      filterCommands(items, query, text =>
+        translateCommandText(this.transloco, text)
+      )
     );
   }
 
@@ -63,6 +70,7 @@ export class CustomCommandClient implements CommandClient {
       icon: 'document_search',
       title: node.title || '',
       description: node.tooltip || '',
+      group: 'commandBar.groups.pages',
       url: node.url || '',
     };
   }
