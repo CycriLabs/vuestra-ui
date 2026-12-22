@@ -6,7 +6,7 @@ import { ToastService } from '@vuestra/components/toast';
 import { provideHttpTesting, settleFixture } from '@vuestra/core/http/testing';
 import { TranslocoTestingModule } from '@vuestra/core/i18n';
 import { provideL10n } from '@vuestra/core/l10n';
-import { defer, of, throwError } from 'rxjs';
+import { defer, of, Subject, throwError } from 'rxjs';
 import {
   AttachmentList,
   AttachmentListItem,
@@ -173,6 +173,25 @@ describe('EntityAttachments', () => {
 
     expect(adapter.upload).toHaveBeenCalledWith(report, 'Report');
     expect(names()).toEqual(['File 1', 'Report']);
+  });
+
+  it('should show the files while they are uploaded', async () => {
+    const response = new Subject<undefined>();
+    adapter.upload.mockReturnValue(response);
+    openDialog.mockReturnValue({ closed: of({ files: [report] }) });
+
+    query<HTMLButtonElement>('button')[0].click();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(query('li[role="status"]')).toHaveLength(1);
+    });
+    expect(query('li[role="status"]')[0].textContent).toContain('report.pdf');
+
+    response.next(undefined);
+    response.complete();
+    await settleFixture(fixture);
+
+    expect(query('li[role="status"]')).toHaveLength(0);
   });
 
   it('should not upload when the dialog is cancelled', async () => {

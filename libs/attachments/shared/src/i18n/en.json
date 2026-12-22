@@ -1,5 +1,6 @@
 {
   "add": "Add attachment",
+  "uploading": "Uploading…",
   "open": "Open \"{{ name }}\"",
   "download": "Download \"{{ name }}\"",
   "remove": "Remove \"{{ name }}\"",
