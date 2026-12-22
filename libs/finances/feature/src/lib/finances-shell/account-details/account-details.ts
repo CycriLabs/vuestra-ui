@@ -209,7 +209,7 @@ export class AccountDetails {
   protected readonly transactions = this.store.entities;
   protected readonly transactionsLoading = this.store.loading;
   protected readonly selectedTransaction = this.store.selectedEntity;
-  protected readonly transactionUpdater = () => this.store.reload();
+  protected readonly transactionUpdater = () => this.refresh();
   protected readonly categoryUpdate = injectTransactionCategoryUpdate();
 
   private readonly valuationsQuery = injectAccountValuations(() =>
@@ -289,11 +289,7 @@ export class AccountDetails {
         data: { from: this.entity() },
       })
       .closed.pipe(truthy())
-      .subscribe(() => {
-        // both balances change
-        this.accountsStore.reload();
-        this.refresh();
-      });
+      .subscribe(() => this.refresh());
   }
 
   addReceipt() {
@@ -313,7 +309,9 @@ export class AccountDetails {
     this.data.reload();
   }
 
+  /** Reloads the balances of the accounts as well. */
   refresh() {
+    this.accountsStore.reload();
     this.store.reload();
     this.data.reload();
   }

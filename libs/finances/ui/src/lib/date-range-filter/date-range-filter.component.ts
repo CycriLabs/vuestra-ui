@@ -1,4 +1,10 @@
-import { Component, computed, input, output } from '@angular/core';
+import {
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  output,
+} from '@angular/core';
 import {
   DateRangePicker,
   DateRange as PickedRange,
@@ -10,6 +16,10 @@ export interface DateRange {
   end: Date;
 }
 
+/**
+ * A date range that reports a change when a range was picked in the calendar,
+ * or typed and confirmed with Enter or by leaving the field.
+ */
 @Component({
   selector: 'date-range-filter',
   imports: [DateRangePicker, TranslocoDirective],
@@ -19,8 +29,10 @@ export interface DateRange {
       class="w-72"
       [endLabel]="t('end')"
       [startLabel]="t('start')"
-      [value]="range()"
-      (valueChange)="onRangeChange($event)"
+      [value]="draft()"
+      (keydown.enter)="commit()"
+      (touch)="commit()"
+      (valueChange)="draft.set($event)"
     />
   `,
 })
@@ -35,10 +47,14 @@ export class DateRangeFilterComponent {
     end: this.end() ?? null,
   }));
 
-  protected onRangeChange(range: PickedRange | null) {
-    const start = range?.start;
-    const end = range?.end;
-    if (!start || !end) {
+  /** The range while it is typed; it is incomplete or reversed in between. */
+  protected readonly draft = linkedSignal<PickedRange | null>(() =>
+    this.range()
+  );
+
+  protected commit() {
+    const { start, end } = this.draft() ?? {};
+    if (!start || !end || start > end) {
       return;
     }
     if (isSameTime(start, this.start()) && isSameTime(end, this.end())) {
