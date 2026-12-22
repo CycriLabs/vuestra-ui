@@ -26,6 +26,7 @@ import {
 import { SelectButtonImports } from '@vuestra/components/select-button';
 import { ApiError } from '@vuestra/core/http';
 import { TranslocoDirective } from '@vuestra/core/i18n';
+import { format } from '@vuestra/core/time';
 import {
   AccountDto,
   CategoryDto,
@@ -293,7 +294,8 @@ export class CreateTransactionDialog {
           createPayload({
             ...payload,
             amount: direction === 'EXPENSE' ? -amount : amount,
-            issueDate: payload.issueDate.toISOString(),
+            // local time, as the server ignores the offset of a UTC time
+            issueDate: format(payload.issueDate, "yyyy-MM-dd'T'HH:mm:ss"),
             categoryId: payload.category?.id ?? null,
             items: [],
           })
