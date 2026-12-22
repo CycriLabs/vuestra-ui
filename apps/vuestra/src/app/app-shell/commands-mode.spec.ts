@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { PermissionsService } from '@vuestra/access/data-access';
 import { COMMAND_MODE, CommandRegistry } from '@vuestra/components/command-bar';
 import { SettingsFacade } from '@vuestra/core/common';
 import {
@@ -23,6 +24,9 @@ describe('CommandsMode', () => {
   const appearance = { colorScheme, setColorScheme: vi.fn() };
   const language = signal('en');
   const settings = { language, selectLanguage: vi.fn() };
+  const canCreateIssues = signal(true);
+
+  beforeEach(() => canCreateIssues.set(true));
 
   function setup() {
     TestBed.configureTestingModule({
@@ -62,6 +66,10 @@ describe('CommandsMode', () => {
         } as EnvironmentConfig),
         { provide: AppearanceService, useValue: appearance },
         { provide: SettingsFacade, useValue: settings },
+        {
+          provide: PermissionsService,
+          useValue: { has: () => canCreateIssues() },
+        },
       ],
     });
     TestBed.createComponent(Shell);
@@ -109,6 +117,13 @@ describe('CommandsMode', () => {
     ]);
     expect(await titles('deutsch')).toEqual(['command:language:de']);
     expect(await titles('task')).toEqual(['command:create-issue']);
+  });
+
+  it('offers creating an issue only with the permission', async () => {
+    const mode = setup();
+    canCreateIssues.set(false);
+
+    expect(await mode.search({ query: 'task' })).toEqual([]);
   });
 
   it('switches the theme and the language', async () => {

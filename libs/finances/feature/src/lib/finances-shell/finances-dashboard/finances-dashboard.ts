@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { HasPermission } from '@vuestra/access/shared';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { Dialog } from '@vuestra/components/dialog';
@@ -48,6 +49,7 @@ export class AiNexusCommandService implements AiCommandService {
 @Component({
   selector: 'finances-dashboard',
   imports: [
+    HasPermission,
     RouterLink,
     Button,
     CardImports,
@@ -80,7 +82,10 @@ export class AiNexusCommandService implements AiCommandService {
       </ng-container>
 
       <div class="flex flex-col gap-6">
-        <ai-command-field [placeholder]="t('ai.placeholder')" />
+        <ai-command-field
+          *hasPermission="'ai-nexus.chat.create'"
+          [placeholder]="t('ai.placeholder')"
+        />
 
         <section class="flex flex-col gap-3">
           <header class="flex items-center gap-2">

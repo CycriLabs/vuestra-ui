@@ -26,6 +26,9 @@
     "allowUnreachableCode": false,
     "noUncheckedSideEffectImports": true,
     "paths": {
+      "@vuestra/access/api": ["./libs/access/api/src/index.ts"],
+      "@vuestra/access/data-access": ["./libs/access/data-access/src/index.ts"],
+      "@vuestra/access/shared": ["./libs/access/shared/src/index.ts"],
       "@vuestra/attachments/api": ["./libs/attachments/api/src/index.ts"],
       "@vuestra/attachments/data-access": [
         "./libs/attachments/data-access/src/index.ts"

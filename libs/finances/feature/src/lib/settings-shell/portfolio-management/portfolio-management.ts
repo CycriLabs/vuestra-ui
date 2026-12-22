@@ -1,4 +1,5 @@
 import { Component, effect, inject } from '@angular/core';
+import { HasPermission } from '@vuestra/access/shared';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
 import { Dialog } from '@vuestra/components/dialog';
@@ -22,6 +23,7 @@ import {
 @Component({
   selector: 'portfolio-management',
   imports: [
+    HasPermission,
     TranslocoDirective,
     ApiErrorBox,
     Button,
@@ -37,7 +39,11 @@ import {
   template: `
     <ng-container *transloco="let t; prefix: 'finances'">
       <ng-container *vxShellActions>
-        <button vx-button (click)="onCreate()">
+        <button
+          *hasPermission="'accounting.accounts.create'"
+          vx-button
+          (click)="onCreate()"
+        >
           <vx-icon>add</vx-icon> {{ t('sec-settings.add-account') }}
         </button>
         <button
@@ -62,7 +68,11 @@ import {
                 [title]="t('sec-settings.no-accounts')"
               >
                 <div class="flex gap-2" slot="actions">
-                  <button vx-button (click)="onCreate()">
+                  <button
+                    *hasPermission="'accounting.accounts.create'"
+                    vx-button
+                    (click)="onCreate()"
+                  >
                     <vx-icon>add</vx-icon>
                     {{ t('sec-settings.add-account') }}
                   </button>

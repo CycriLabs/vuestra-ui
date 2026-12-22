@@ -5,6 +5,7 @@ import {
 import { signal, Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { PermissionsService } from '@vuestra/access/data-access';
 import { BoardMove } from '@vuestra/pro/board';
 import { ConfirmationService } from '@vuestra/components/confirmation-dialog';
 import { Dialog } from '@vuestra/components/dialog';
@@ -224,6 +225,7 @@ describe('Scrum views', () => {
       ],
       providers: [
         provideHttpTesting(),
+        { provide: PermissionsService, useValue: { has: () => true } },
         provideRouter([]),
         provideL10n({ langToLocaleMapping: { en: 'en-US' } }),
         // The project routes provide the `projects` scope.

@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { HasPermission } from '@vuestra/access/shared';
 import { ChartComponent, ChartConfig, ChartData } from '@vuestra/charts';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
@@ -48,6 +49,7 @@ import { AccountDetailsStore } from './account-details.store';
 @Component({
   selector: 'account-details',
   imports: [
+    HasPermission,
     TranslocoDirective,
     CardImports,
     ChartComponent,
@@ -78,7 +80,12 @@ import { AccountDetailsStore } from './account-details.store';
           <vx-icon>swap_horiz</vx-icon>
           {{ t('sec-transactions.add-transfer') }}
         </button>
-        <button variant="outline" vx-button (click)="addReceipt()">
+        <button
+          *hasPermission="'ai-nexus.receipts.parse'"
+          variant="outline"
+          vx-button
+          (click)="addReceipt()"
+        >
           <vx-icon>add</vx-icon> {{ t('sec-transactions.add-receipt') }}
         </button>
         <button

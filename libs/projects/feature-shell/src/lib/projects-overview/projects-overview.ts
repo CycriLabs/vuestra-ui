@@ -1,4 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
+import { PermissionsService } from '@vuestra/access/data-access';
+import { HasPermission } from '@vuestra/access/shared';
 import { Button } from '@vuestra/components/button';
 import { Card } from '@vuestra/components/card';
 import { EmptyState } from '@vuestra/components/empty-state';
@@ -17,6 +19,7 @@ import { ProjectsOverviewStore } from './projects-overview-store';
 @Component({
   selector: 'project-overview',
   imports: [
+    HasPermission,
     TranslocoDirective,
     ApiErrorBox,
     Button,
@@ -34,7 +37,11 @@ import { ProjectsOverviewStore } from './projects-overview-store';
       <ng-container *vxShellDescription>{{ t('description') }}</ng-container>
 
       <ng-container *vxShellActions>
-        <button vx-button (click)="onCreateProject($event)">
+        <button
+          *hasPermission="'projects.create'"
+          vx-button
+          (click)="onCreateProject($event)"
+        >
           <vx-icon>add</vx-icon> {{ t('newProject') }}
         </button>
       </ng-container>
@@ -55,7 +62,11 @@ import { ProjectsOverviewStore } from './projects-overview-store';
             [title]="t('noProjectsTitle')"
           >
             <div class="flex gap-2" slot="actions">
-              <button vx-button (click)="onCreateProject($event)">
+              <button
+                *hasPermission="'projects.create'"
+                vx-button
+                (click)="onCreateProject($event)"
+              >
                 <vx-icon>add</vx-icon>
                 {{ t('newProject') }}
               </button>
@@ -85,6 +96,7 @@ import { ProjectsOverviewStore } from './projects-overview-store';
 })
 export class ProjectsOverview {
   private readonly store = inject(ProjectsOverviewStore);
+  private readonly permissions = inject(PermissionsService);
 
   protected readonly projectsQuery = this.store.projectsQuery;
   readonly totalCount = computed(
@@ -100,7 +112,7 @@ export class ProjectsOverview {
   }
 
   onCreateProject($event: Event) {
-    if (isTypingInForm($event)) {
+    if (isTypingInForm($event) || !this.permissions.has('projects.create')) {
       return true;
     }
 

@@ -97,7 +97,7 @@ Commits are enforced by commitlint (conventional commits + custom scope + ticket
 <type>(<scope>): <subject> (#<ticket-number>)
 ```
 
-Valid scopes: `*`, `vuestra`, `horizons`, `attachments`, `batches`, `blog`, `charts`, `comments`, `components`, `core`, `dashboard`, `documents`, `finances`, `notes`, `persons`, `pro`, `projects`, `settings`, `styles`, `tickets`, `users`, `utilities`.
+Valid scopes: `*`, `vuestra`, `horizons`, `access`, `attachments`, `batches`, `blog`, `charts`, `comments`, `components`, `core`, `dashboard`, `documents`, `finances`, `notes`, `persons`, `pro`, `projects`, `settings`, `styles`, `tickets`, `users`, `utilities`.
 
 Example: `feat(projects): add milestone filter to project list (#42)`
 

@@ -1,4 +1,5 @@
 import { inject, Injector } from '@angular/core';
+import { PermissionsService } from '@vuestra/access/data-access';
 import {
   COMMAND_MODE,
   CommandItem,
@@ -34,21 +35,26 @@ export function registerAppCommands(): void {
   const appearance = inject(AppearanceService);
   const settings = inject(SettingsFacade);
   const config = injectEnvironmentConfig();
+  const permissions = inject(PermissionsService);
 
   registerCommands({
     mode: COMMAND_MODE.commands,
     group: GROUP,
     items: (): CommandItem[] => [
-      {
-        id: 'command:create-issue',
-        title: 'commandBar.commands.createIssue.title',
-        icon: 'add_task',
-        keywords: ['commandBar.commands.createIssue.keywords'],
-        run: () =>
-          void import('@vuestra/projects/feature-shell').then(m =>
-            m.openCreateIssueDialog(injector)
-          ),
-      },
+      ...(permissions.has('issues.create')
+        ? [
+            {
+              id: 'command:create-issue',
+              title: 'commandBar.commands.createIssue.title',
+              icon: 'add_task',
+              keywords: ['commandBar.commands.createIssue.keywords'],
+              run: () =>
+                void import('@vuestra/projects/feature-shell').then(m =>
+                  m.openCreateIssueDialog(injector)
+                ),
+            },
+          ]
+        : []),
       ...COLOR_SCHEMES.map(([colorScheme, icon]) => ({
         id: `command:color-scheme:${colorScheme}`,
         title: `commandBar.commands.theme.${colorScheme}`,

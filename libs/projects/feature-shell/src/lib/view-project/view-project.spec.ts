@@ -1,6 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { PermissionsService } from '@vuestra/access/data-access';
 import {
   provideFeatureShellSlotsTesting,
   renderFeatureShellSlot,
@@ -34,6 +35,7 @@ describe('ViewProject', () => {
       providers: [
         provideRouter([]),
         provideFeatureShellSlotsTesting(),
+        { provide: PermissionsService, useValue: { has: () => true } },
         provideI18n({
           config: {
             availableLangs: ['en', 'de'],
