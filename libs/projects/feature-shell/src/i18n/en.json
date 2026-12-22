@@ -16,74 +16,74 @@
   "viewIssue": "View issue",
   "notifications": {
     "projectCreated": {
-      "title": "Project Created",
+      "title": "Project created",
       "message": "Project has been created successfully.",
-      "errorTitle": "Project Not Created"
+      "errorTitle": "Project not created"
     },
     "projectUpdated": {
-      "title": "Project Updated",
+      "title": "Project updated",
       "message": "Project has been updated successfully.",
-      "errorTitle": "Project Not Updated"
+      "errorTitle": "Project not updated"
     },
     "deleteProject": {
-      "title": "Delete Project",
+      "title": "Delete project",
       "message": "Are you sure you want to delete the project '{{project.title}}'?"
     },
     "projectDeleted": {
-      "title": "Project Deleted",
+      "title": "Project deleted",
       "message": "Project '{{project.title}}' has been deleted successfully.",
-      "errorTitle": "Project Not Deleted"
+      "errorTitle": "Project not deleted"
     },
     "issueCreated": {
-      "title": "Issue Created",
+      "title": "Issue created",
       "message": "The issue '{{issue.title}}' was created successfully."
     },
     "milestoneCreated": {
-      "title": "Milestone Created",
+      "title": "Milestone created",
       "message": "The milestone '{{milestone.version}}' was created successfully.",
-      "errorTitle": "Milestone Not Created"
+      "errorTitle": "Milestone not created"
     },
     "milestoneUpdated": {
-      "title": "Milestone Updated",
+      "title": "Milestone updated",
       "message": "The milestone '{{milestone.version}}' was updated successfully.",
-      "errorTitle": "Milestone Not Updated"
+      "errorTitle": "Milestone not updated"
     },
     "milestoneFinished": {
-      "title": "Milestone Finished",
+      "title": "Milestone finished",
       "message": "The milestone '{{milestone.version}}' was finished.",
-      "errorTitle": "Milestone Not Finished"
+      "errorTitle": "Milestone not finished"
     },
     "milestoneReopened": {
-      "title": "Milestone Reopened",
+      "title": "Milestone reopened",
       "message": "The milestone '{{milestone.version}}' was reopened.",
-      "errorTitle": "Milestone Not Reopened"
+      "errorTitle": "Milestone not reopened"
     },
     "deleteMilestone": {
-      "title": "Delete Milestone",
+      "title": "Delete milestone",
       "message": "Are you sure you want to delete the milestone '{{milestone.version}}'?"
     },
     "milestoneDeleted": {
-      "title": "Milestone Deleted",
+      "title": "Milestone deleted",
       "message": "The milestone '{{milestone.version}}' was deleted successfully.",
-      "errorTitle": "Milestone Not Deleted"
+      "errorTitle": "Milestone not deleted"
     },
     "issueMoved": {
-      "errorTitle": "Issue Not Moved"
+      "errorTitle": "Issue not moved"
     },
     "attachmentUploaded": {
-      "title": "Attachment Uploaded",
+      "title": "Attachment uploaded",
       "message": "The attachment '{{attachment.displayName}}' was uploaded successfully.",
-      "errorTitle": "Attachment Not Uploaded"
+      "errorTitle": "Attachment not uploaded"
     },
     "attachmentDeleted": {
-      "title": "Attachment Deleted",
+      "title": "Attachment deleted",
       "message": "The attachment '{{attachment.displayName}}' was deleted successfully.",
-      "errorTitle": "Attachment Not Deleted"
+      "errorTitle": "Attachment not deleted"
     },
     "deleteSprint": {
-      "title": "Delete Sprint",
+      "title": "Delete sprint",
       "message": "Are you sure you want to delete the sprint '{{sprint.name}}'? Its issues are moved into the backlog.",
-      "errorTitle": "Sprint Not Deleted"
+      "errorTitle": "Sprint not deleted"
     }
   },
   "attachmentErrors": {
@@ -252,10 +252,10 @@
     "created": "Created",
     "updated": "Updated",
     "noProjectDescription": "No project description provided. Click to edit.",
-    "recentIssues": "Recent Issues",
+    "recentIssues": "Recent issues",
     "noIssuesTitle": "No Issues",
     "noIssuesDescription": "There are no issues for this project.",
-    "recentComments": "Recent Comments",
+    "recentComments": "Recent comments",
     "attachments": "Attachments",
     "addAttachment": "Add attachment",
     "noCommentsDescription": "There are no comments on the issues of this project yet.",
@@ -305,7 +305,7 @@
     "all": "All",
     "finished": "Finished",
     "open": "Open",
-    "noMilestones": "No milestones yet."
+    "noMilestones": "No milestones yet"
   },
   "secViewBoards": {
     "selectBoard": "Select board",
