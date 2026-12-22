@@ -18,7 +18,7 @@ import { ViewProjectStore } from './view-project-store';
 
 /**
  * Description, people, dates and planning of a project. Without a manager,
- * "Set manager" opens the edit dialog.
+ * "Set manager" opens the edit dialog on that field.
  */
 @Component({
   selector: 'project-about-card',
@@ -56,7 +56,7 @@ import { ViewProjectStore } from './view-project-store';
               @if (p.manager) {
                 <person-avatar-lazy showName [personId]="p.manager" />
               } @else {
-                <button vx-filter-chip (click)="onEditProject(p)">
+                <button vx-filter-chip (click)="onSetManager(p)">
                   {{ t('setManager') }}
                 </button>
               }
@@ -107,8 +107,8 @@ export class ProjectAboutCard {
     this.repository.updateProject()
   );
 
-  onEditProject(project: ProjectDto) {
-    this.store.openEditProjectDialog(project);
+  onSetManager(project: ProjectDto) {
+    this.store.openEditProjectDialog(project, 'manager');
   }
 
   /** Plans the project in sprints (Scrum), which shows the Scrum views. */

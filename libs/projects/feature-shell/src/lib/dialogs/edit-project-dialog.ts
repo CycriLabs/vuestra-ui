@@ -19,7 +19,11 @@ import { Icon } from '@vuestra/components/icon';
 import { Input } from '@vuestra/components/input';
 import { LoadingButtonDirective } from '@vuestra/components/loading-button';
 import { ApiErrorBox } from '@vuestra/components/notification';
-import { Select } from '@vuestra/components/select';
+import {
+  Select,
+  SelectLabelDef,
+  SelectOptionDef,
+} from '@vuestra/components/select';
 import { injectMutation, QueryClient } from '@vuestra/core/http';
 import { translate, TranslocoDirective } from '@vuestra/core/i18n';
 import { PersonDto } from '@vuestra/persons/api';
@@ -33,6 +37,7 @@ import {
   UpdateProjectDto,
 } from '@vuestra/projects/api';
 import { ProjectsRepository } from '@vuestra/projects/data-access';
+import { personName } from '@vuestra/projects/shared';
 import { format, parseISO, startOfDay } from 'date-fns';
 
 export interface EditProjectDialogData {
@@ -72,6 +77,8 @@ function fromLocalDateTime(date: string | null | undefined): Date | null {
     Input,
     LoadingButtonDirective,
     Select,
+    SelectLabelDef,
+    SelectOptionDef,
   ],
   template: `
     <form
@@ -126,7 +133,18 @@ function fromLocalDateTime(date: string | null | undefined): Date | null {
             [formField]="form.manager"
             [placeholder]="t('managerPlaceholder')"
             [showClear]="false"
-          />
+          >
+            <ng-template let-person vxSelectLabel>
+              {{ name(person) }}
+            </ng-template>
+            <!-- with the email, which is what the search looks for -->
+            <ng-template let-person vxSelectOption>
+              {{ name(person) }}
+              <span class="text-muted-foreground text-xs">
+                {{ person.email }}
+              </span>
+            </ng-template>
+          </vx-collection-select>
         </vx-form-field>
 
         <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
@@ -224,6 +242,7 @@ export class EditProjectDialog {
     .filter(([value]) => value !== 'UNKNOWN')
     .map(([value, label]) => ({ value, label: translate(label) }));
 
+  protected readonly name = personName;
   protected readonly personLoader: DataLoader<PersonDto> = params =>
     this.personsClient.read({ ...params });
 
