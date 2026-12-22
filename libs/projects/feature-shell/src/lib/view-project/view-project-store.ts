@@ -97,10 +97,18 @@ export class ViewProjectStore {
     const creator = this.projectQuery.data()?.creator ?? '';
     return { ...this.personsRepository.person(creator), enabled: !!creator };
   });
-  /** Full name of the creator, or the ID while it's unknown. */
+  /**
+   * Full name of the creator, `undefined` until it is loaded; the ID if the
+   * person can't be loaded.
+   */
   readonly creatorName = computed(() => {
     const person = this.creatorQuery.data();
-    return person ? personName(person) : this.projectQuery.data()?.creator;
+    if (person) {
+      return personName(person);
+    }
+    return this.creatorQuery.isError()
+      ? this.projectQuery.data()?.creator
+      : undefined;
   });
 
   readonly commentsQuery = injectQuery(() =>
