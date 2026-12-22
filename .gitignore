@@ -49,6 +49,7 @@ Thumbs.db
 .claude/settings.local.json
 .claude/worktrees
 .playwright-mcp
+/ui-reviews
 
 vite.config.*.timestamp*
 vitest.config.*.timestamp*
