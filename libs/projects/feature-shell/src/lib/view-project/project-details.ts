@@ -8,6 +8,7 @@ import { ApiErrorBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { Stat, Stats } from '@vuestra/components/stat';
 import { Tag } from '@vuestra/components/tag';
+import { Tooltip } from '@vuestra/components/tooltip';
 import { translate, TranslocoDirective } from '@vuestra/core/i18n';
 import { ProjectComments } from '@vuestra/projects/shared';
 import { ProjectAttachmentsAdapters } from '../attachments/project-attachments-adapters';
@@ -38,6 +39,7 @@ import { ViewProjectStore } from './view-project-store';
     Stat,
     Stats,
     Tag,
+    Tooltip,
     ProjectAboutCard,
     ProjectComments,
     ProjectRecentIssues,
@@ -124,16 +126,20 @@ import { ViewProjectStore } from './view-project-store';
             @if (attachmentsAdapter(); as adapter) {
               <vx-card>
                 <vx-card-header>
-                  <vx-card-title>{{ t('attachments') }}</vx-card-title>
+                  <vx-card-title class="truncate">
+                    {{ t('attachments') }}
+                  </vx-card-title>
                   <button
-                    size="sm"
+                    class="shrink-0"
+                    size="icon-s"
                     variant="outline"
                     vx-button
+                    [attr.aria-label]="t('addAttachment')"
                     [disabled]="attachments.uploading()"
+                    [vxTooltip]="t('addAttachment')"
                     (click)="attachments.add()"
                   >
                     <vx-icon size="s">add</vx-icon>
-                    {{ t('addAttachment') }}
                   </button>
                 </vx-card-header>
                 <vx-card-content>
