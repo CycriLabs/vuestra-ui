@@ -5,6 +5,7 @@ import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { TranslocoDirective } from '@vuestra/core/i18n';
 import { ProjectScrumStore } from './project-scrum-store';
 import { ProjectSprintActions } from './project-sprint-actions';
+import { ViewProjectStore } from './view-project-store';
 import { ScrumIssue } from './scrum-layout';
 import { SprintBoard } from './sprint-board';
 
@@ -30,7 +31,7 @@ import { SprintBoard } from './sprint-board';
         <div *vxSkeleton="true; height: '300px'"></div>
       } @else if (!store.scrumEnabled()) {
         <vx-notification-box type="info">
-          {{ t('scrumDisabled') }}
+          {{ t(canEdit() ? 'scrumDisabled' : 'scrumDisabledReadonly') }}
         </vx-notification-box>
       } @else if (!store.workflowId()) {
         <vx-notification-box type="info">
@@ -49,6 +50,7 @@ import { SprintBoard } from './sprint-board';
           [disabled]="store.moving()"
           [issues]="store.activeSprintIssues()"
           [projectSlug]="store.projectSlug()"
+          [readonly]="!canEdit()"
           [sprint]="sprint"
           [workflow]="workflowQuery.data()"
           (completeSprint)="actions.openCompleteDialog($event)"
@@ -56,7 +58,7 @@ import { SprintBoard } from './sprint-board';
         />
       } @else {
         <vx-notification-box type="info">
-          {{ t('noActiveSprint') }}
+          {{ t(canEdit() ? 'noActiveSprint' : 'noActiveSprintReadonly') }}
         </vx-notification-box>
       }
     </ng-container>
@@ -69,6 +71,7 @@ import { SprintBoard } from './sprint-board';
 export class ProjectSprintBoard {
   protected readonly store = inject(ProjectScrumStore);
   protected readonly actions = inject(ProjectSprintActions);
+  protected readonly canEdit = inject(ViewProjectStore).canEdit;
   protected readonly projectQuery = this.store.projectQuery;
   protected readonly workflowQuery = this.store.workflowQuery;
 

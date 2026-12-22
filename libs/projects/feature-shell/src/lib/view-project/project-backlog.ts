@@ -1,5 +1,4 @@
 import { Component, computed, inject } from '@angular/core';
-import { PermissionsService } from '@vuestra/access/data-access';
 import { ApiErrorBox, NotificationBox } from '@vuestra/components/notification';
 import { SkeletonDirective } from '@vuestra/components/skeleton';
 import { TranslocoDirective } from '@vuestra/core/i18n';
@@ -31,7 +30,11 @@ import { ViewProjectStore } from './view-project-store';
         <div *vxSkeleton="true; height: '300px'"></div>
       } @else if (!store.scrumEnabled()) {
         <vx-notification-box type="info">
-          {{ t('scrumDisabled') }}
+          {{
+            t(
+              projectStore.canEdit() ? 'scrumDisabled' : 'scrumDisabledReadonly'
+            )
+          }}
         </vx-notification-box>
       } @else if (store.failedQuery(); as query) {
         <vx-api-error-box [query]="query" />
@@ -39,13 +42,14 @@ import { ViewProjectStore } from './view-project-store';
         <div *vxSkeleton="true; height: '300px'"></div>
       } @else {
         <backlog-sections
-          actions
+          [actions]="projectStore.canEdit()"
           [assigneeNames]="store.assigneeNames()"
-          [canAddIssue]="permissions.has('issues.create')"
+          [canAddIssue]="projectStore.canCreateIssues()"
           [canStart]="!store.activeSprint()"
           [disabled]="store.moving()"
           [doneStateIds]="store.doneStateIds()"
           [projectSlug]="store.projectSlug()"
+          [readonly]="!projectStore.canEdit()"
           [sections]="sections()"
           [states]="states()"
           (addIssue)="onAddIssue()"
@@ -64,10 +68,9 @@ import { ViewProjectStore } from './view-project-store';
 export class ProjectBacklog {
   protected readonly store = inject(ProjectScrumStore);
   protected readonly actions = inject(ProjectSprintActions);
-  protected readonly permissions = inject(PermissionsService);
   protected readonly projectQuery = this.store.projectQuery;
 
-  private readonly projectStore = inject(ViewProjectStore);
+  protected readonly projectStore = inject(ViewProjectStore);
 
   protected readonly sections = computed(() =>
     backlogSections(this.store.sprints(), this.store.issues())

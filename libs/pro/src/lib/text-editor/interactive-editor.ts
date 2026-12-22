@@ -1,4 +1,11 @@
-import { Component, input, linkedSignal, output, signal } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  input,
+  linkedSignal,
+  output,
+  signal,
+} from '@angular/core';
 import { form, FormField, required, submit } from '@angular/forms/signals';
 import { Button } from '@vuestra/components/button';
 import { VpEditorView } from './editor-view';
@@ -33,7 +40,7 @@ import { VpTextEditor } from './text-editor';
       </form>
     } @else {
       <vp-editor-view
-        class="cursor-pointer"
+        [class.cursor-pointer]="!readonly()"
         [content]="content()"
         [height]="height()"
         (click)="onEdit()"
@@ -44,6 +51,9 @@ import { VpTextEditor } from './text-editor';
 export class VpInteractiveEditor {
   readonly content = input<string>('');
   readonly height = input<string>('200px');
+
+  /** Shows the content without the possibility to edit it. */
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   readonly edited = output<string>();
 
@@ -60,7 +70,9 @@ export class VpInteractiveEditor {
   protected readonly isEditing = signal(false);
 
   onEdit() {
-    this.isEditing.set(true);
+    if (!this.readonly()) {
+      this.isEditing.set(true);
+    }
   }
 
   onSave(event: Event) {

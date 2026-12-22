@@ -1,6 +1,8 @@
 import { HttpContext } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { includesPermission } from '@vuestra/access/api';
+import { PermissionsService } from '@vuestra/access/data-access';
 import { createPayload } from '@vuestra/backend/api';
 import { ToastService } from '@vuestra/components/toast';
 import { ViewState } from '@vuestra/components/view-container';
@@ -41,6 +43,7 @@ import { lastValueFrom } from 'rxjs';
 import { PATH_PARAM_BUSINESS_ID, PATH_PARAM_PROJECT_SLUG } from '../routes';
 
 export class ViewIssueStore {
+  private readonly permissions = inject(PermissionsService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly toastService = inject(ToastService);
@@ -79,6 +82,22 @@ export class ViewIssueStore {
         )
       ),
   }));
+
+  /** The project of the issue only has the permission if loaded itself. */
+  private readonly projectQuery = injectQuery(() =>
+    this.projectsRepository.project(this.projectSlug())
+  );
+  /** Whether the user may change the issue, which the project decides. */
+  readonly canEdit = computed(() =>
+    includesPermission(this.projectQuery.data()?.myPermission, 'WRITE')
+  );
+  /** Whether the issue, or what the user may do with it, isn't known yet. */
+  readonly loading = computed(
+    () => this.issueQuery.isLoading() || this.projectQuery.isLoading()
+  );
+  readonly canCreateIssues = computed(
+    () => this.canEdit() && this.permissions.has('issues.create')
+  );
 
   private readonly creatorQuery = injectQuery(() => {
     const creator = this.issueQuery.data()?.creator ?? '';

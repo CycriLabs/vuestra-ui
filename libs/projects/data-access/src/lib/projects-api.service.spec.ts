@@ -115,6 +115,43 @@ describe('ProjectsApiService', () => {
     expect(await result).toEqual(response);
   });
 
+  it('should read and change the access of a project', async () => {
+    const url = 'https://api.cycrilabs.com/api/business';
+    const access = { visibility: 'PRIVATE', entries: [] };
+
+    const read = firstValueFrom(service.readAccess('my-project'));
+    httpController
+      .expectOne({
+        method: 'GET',
+        url: `${url}/query/projects/my-project/access`,
+      })
+      .flush(access);
+    expect(await read).toEqual(access);
+
+    const update = firstValueFrom(
+      service.updateAccess('my-project', { visibility: 'PRIVATE', entries: [] })
+    );
+    const updateRequest = httpController.expectOne({
+      method: 'PUT',
+      url: `${url}/command/projects/my-project/access`,
+    });
+    expect(updateRequest.request.body).toEqual(access);
+    updateRequest.flush(access);
+    await update;
+
+    const owner = { ownerType: 'PERSON', ownerId: 'bob' } as const;
+    const transfer = firstValueFrom(
+      service.transferOwnership('my-project', owner)
+    );
+    const transferRequest = httpController.expectOne({
+      method: 'PUT',
+      url: `${url}/command/projects/my-project/access/owner`,
+    });
+    expect(transferRequest.request.body).toEqual(owner);
+    transferRequest.flush(access);
+    await transfer;
+  });
+
   it('should fetch project assignees', async () => {
     const response = {};
 

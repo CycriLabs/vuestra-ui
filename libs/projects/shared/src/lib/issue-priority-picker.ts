@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { booleanAttribute, Component, input, output } from '@angular/core';
 import { Icon } from '@vuestra/components/icon';
 import { MenuImports } from '@vuestra/components/menu';
 import { TranslocoDirective } from '@vuestra/core/i18n';
@@ -18,31 +18,41 @@ const PRIORITY_OPTIONS: IssuePriority[] = ['URGENT', 'HIGH', 'NORMAL', 'LOW'];
   imports: [TranslocoDirective, Icon, MenuImports, IssuePriorityLabel],
   template: `
     <ng-container *transloco="let t; prefix: 'projects.labels'">
-      <button
-        class="hover:bg-secondary -mx-1.5 inline-flex cursor-pointer items-center rounded-md px-1.5 py-0.5"
-        type="button"
-        [attr.aria-label]="t('changePriority')"
-        [vxMenuTrigger]="menu"
-      >
+      @if (readonly()) {
         <issue-priority-label [priority]="priority()" />
-      </button>
-      <vx-menu #menu="ngMenu">
-        <ng-template ngMenuContent>
-          @for (option of options; track option) {
-            <button vxMenuItem [value]="option" (click)="selected.emit(option)">
-              <issue-priority-label [priority]="option" />
-              @if (option === priority()) {
-                <vx-icon class="ms-auto" size="s">check</vx-icon>
-              }
-            </button>
-          }
-        </ng-template>
-      </vx-menu>
+      } @else {
+        <button
+          class="hover:bg-secondary -mx-1.5 inline-flex cursor-pointer items-center rounded-md px-1.5 py-0.5"
+          type="button"
+          [attr.aria-label]="t('changePriority')"
+          [vxMenuTrigger]="menu"
+        >
+          <issue-priority-label [priority]="priority()" />
+        </button>
+        <vx-menu #menu="ngMenu">
+          <ng-template ngMenuContent>
+            @for (option of options; track option) {
+              <button
+                vxMenuItem
+                [value]="option"
+                (click)="selected.emit(option)"
+              >
+                <issue-priority-label [priority]="option" />
+                @if (option === priority()) {
+                  <vx-icon class="ms-auto" size="s">check</vx-icon>
+                }
+              </button>
+            }
+          </ng-template>
+        </vx-menu>
+      }
     </ng-container>
   `,
 })
 export class IssuePriorityPicker {
   readonly priority = input.required<IssuePriority>();
+
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   readonly selected = output<IssuePriority>();
 

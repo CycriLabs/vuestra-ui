@@ -122,41 +122,45 @@ import { ViewIssueStore } from './view-issue-store';
       </span>
 
       <ng-container *vxShellActions>
-        @if (issueQuery.isSuccess()) {
-          <button
-            size="icon"
-            variant="outline"
-            vx-button
-            [attr.aria-label]="t('moreActions')"
-            [vxMenuTrigger]="actionsMenu"
-          >
-            <vx-icon size="s">more_horiz</vx-icon>
-          </button>
-          <vx-menu #actionsMenu="ngMenu">
-            <ng-template ngMenuContent>
-              <button
-                value="delete"
-                variant="destructive"
-                vxMenuItem
-                (click)="onDeleteIssue($event)"
-              >
-                <vx-icon size="s">delete</vx-icon>
-                <span>{{ t('delete') }}</span>
-              </button>
-            </ng-template>
-          </vx-menu>
+        @if (issueQuery.isSuccess() && !store.loading()) {
+          @if (canEdit()) {
+            <button
+              size="icon"
+              variant="outline"
+              vx-button
+              [attr.aria-label]="t('moreActions')"
+              [vxMenuTrigger]="actionsMenu"
+            >
+              <vx-icon size="s">more_horiz</vx-icon>
+            </button>
+            <vx-menu #actionsMenu="ngMenu">
+              <ng-template ngMenuContent>
+                <button
+                  value="delete"
+                  variant="destructive"
+                  vxMenuItem
+                  (click)="onDeleteIssue($event)"
+                >
+                  <vx-icon size="s">delete</vx-icon>
+                  <span>{{ t('delete') }}</span>
+                </button>
+              </ng-template>
+            </vx-menu>
+          }
           <button variant="outline" vx-button (click)="onCopyLink()">
             <vx-icon size="s">link</vx-icon> {{ t('copyLink') }}
           </button>
-          <button vx-button (click)="onEdit()">
-            <vx-icon size="s">edit</vx-icon> {{ t('edit') }}
-          </button>
+          @if (canEdit()) {
+            <button vx-button (click)="onEdit()">
+              <vx-icon size="s">edit</vx-icon> {{ t('edit') }}
+            </button>
+          }
         }
       </ng-container>
 
       @if (issueQuery.isError()) {
         <vx-api-error-box [query]="issueQuery" />
-      } @else if (issueQuery.isLoading()) {
+      } @else if (store.loading()) {
         <view-issue-skeleton />
       } @else if (issueQuery.isSuccess()) {
         @let issue = issueQuery.data();
@@ -166,6 +170,7 @@ import { ViewIssueStore } from './view-issue-store';
           <div class="flex min-w-0 flex-col gap-4">
             <issue-description
               [issue]="issue"
+              [readonly]="!canEdit()"
               (updateDescription)="onUpdateDescription($event)"
             />
 
@@ -175,22 +180,25 @@ import { ViewIssueStore } from './view-issue-store';
               <vx-card>
                 <vx-card-header>
                   <vx-card-title>{{ t('attachments') }}</vx-card-title>
-                  <button
-                    size="sm"
-                    variant="outline"
-                    vx-button
-                    [disabled]="attachments.uploading()"
-                    (click)="attachments.add()"
-                  >
-                    <vx-icon size="s">add</vx-icon>
-                    {{ t('addAttachment') }}
-                  </button>
+                  @if (canEdit()) {
+                    <button
+                      size="sm"
+                      variant="outline"
+                      vx-button
+                      [disabled]="attachments.uploading()"
+                      (click)="attachments.add()"
+                    >
+                      <vx-icon size="s">add</vx-icon>
+                      {{ t('addAttachment') }}
+                    </button>
+                  }
                 </vx-card-header>
                 <vx-card-content>
                   <entity-attachments
                     #attachments="entityAttachments"
                     [adapter]="adapter"
                     [addButton]="false"
+                    [removable]="canEdit()"
                   />
                 </vx-card-content>
               </vx-card>
@@ -205,6 +213,7 @@ import { ViewIssueStore } from './view-issue-store';
             <issue-details-panel
               [issue]="issue"
               [loggedMinutes]="loggedMinutes()"
+              [readonly]="!canEdit()"
               [sprintName]="sprintQuery.data()?.name"
               [workflow]="workflowQuery.data()"
               (addTimeLog)="onAddTimeLog()"
@@ -235,6 +244,7 @@ export class ViewIssue {
   private readonly attachmentsAdapters = inject(ProjectAttachmentsAdapters);
 
   protected readonly issueQuery = this.store.issueQuery;
+  protected readonly canEdit = this.store.canEdit;
   protected readonly issueParentQuery = this.store.issueParentQuery;
   protected readonly timeLogsSummaryQuery = this.store.timeLogsSummaryQuery;
   protected readonly workflowQuery = this.store.workflowQuery;
@@ -341,7 +351,7 @@ export class ViewIssue {
   }
 
   onDeleteIssue($event: Event): boolean {
-    if (isTypingInForm($event)) {
+    if (isTypingInForm($event) || !this.canEdit()) {
       return true;
     }
 

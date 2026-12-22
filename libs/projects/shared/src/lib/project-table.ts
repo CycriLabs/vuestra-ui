@@ -1,4 +1,5 @@
 import { Component, inject, input, output } from '@angular/core';
+import { includesPermission } from '@vuestra/access/api';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Avatar } from '@vuestra/components/avatar';
 import { Button } from '@vuestra/components/button';
@@ -133,32 +134,36 @@ export function projectInitials(title: string): string {
       </ng-template>
 
       <ng-template let-project vxCellDef="actions">
-        <button
-          size="icon-s"
-          variant="none"
-          vx-button
-          [attr.aria-label]="t('moreActions', { project: project.title })"
-          [vxMenuTrigger]="menu"
-        >
-          <vx-icon size="s">more_horiz</vx-icon>
-        </button>
-        <vx-menu #menu="ngMenu">
-          <ng-template ngMenuContent>
-            <button value="edit" vxMenuItem (click)="edit.emit(project)">
-              <vx-icon size="s">edit</vx-icon>
-              <span>{{ t('edit') }}</span>
-            </button>
-            <button
-              value="delete"
-              variant="destructive"
-              vxMenuItem
-              (click)="delete.emit(project)"
-            >
-              <vx-icon size="s">delete</vx-icon>
-              <span>{{ t('delete') }}</span>
-            </button>
-          </ng-template>
-        </vx-menu>
+        @if (canEdit(project)) {
+          <button
+            size="icon-s"
+            variant="none"
+            vx-button
+            [attr.aria-label]="t('moreActions', { project: project.title })"
+            [vxMenuTrigger]="menu"
+          >
+            <vx-icon size="s">more_horiz</vx-icon>
+          </button>
+          <vx-menu #menu="ngMenu">
+            <ng-template ngMenuContent>
+              <button value="edit" vxMenuItem (click)="edit.emit(project)">
+                <vx-icon size="s">edit</vx-icon>
+                <span>{{ t('edit') }}</span>
+              </button>
+              @if (canManage(project)) {
+                <button
+                  value="delete"
+                  variant="destructive"
+                  vxMenuItem
+                  (click)="delete.emit(project)"
+                >
+                  <vx-icon size="s">delete</vx-icon>
+                  <span>{{ t('delete') }}</span>
+                </button>
+              }
+            </ng-template>
+          </vx-menu>
+        }
       </ng-template>
     </vx-data-table>
   `,
@@ -182,6 +187,14 @@ export class ProjectTable {
   protected readonly columns = COLUMNS;
   protected readonly dateOptions: DateFormatOptions = { dateStyle: 'medium' };
   protected readonly rowId = (project: ProjectDto) => project.slug;
+
+  protected canEdit(project: ProjectDto): boolean {
+    return includesPermission(project.myPermission, 'WRITE');
+  }
+
+  protected canManage(project: ProjectDto): boolean {
+    return includesPermission(project.myPermission, 'MANAGE');
+  }
 
   protected initials(title: string): string {
     return projectInitials(title);

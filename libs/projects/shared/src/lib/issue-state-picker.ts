@@ -1,4 +1,11 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { Tag } from '@vuestra/components/tag';
 import { ClickOutside } from '@vuestra/components/click-outside';
 import {
@@ -24,7 +31,9 @@ export interface IssueStateTransitionOption {
         tabindex="0"
         type="button"
         [attr.aria-expanded]="selectMode()"
-        [attr.aria-label]="'Change state from ' + (state()?.name ?? '')"
+        [attr.aria-label]="
+          readonly() ? null : 'Change state from ' + (state()?.name ?? '')
+        "
         [disabled]="!transitionOptions().length"
         (click)="onSelectMode()"
         (keydown.enter)="onSelectMode()"
@@ -77,6 +86,8 @@ export class IssueStatePicker {
   readonly stateId = input<string>();
   readonly state = input<WorkflowStateDto>();
   readonly workflow = input<WorkflowDto>();
+  /** Shows the state without the possibility to change it. */
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   /**
    * Emits the id of the selected target state.
@@ -89,7 +100,7 @@ export class IssueStatePicker {
     () => {
       const stateId = this.stateId();
       const workflow = this.workflow();
-      if (!workflow) {
+      if (!workflow || this.readonly()) {
         return [];
       }
 

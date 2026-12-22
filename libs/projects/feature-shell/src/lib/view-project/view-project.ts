@@ -7,8 +7,6 @@ import {
   RouterLink,
   RouterOutlet,
 } from '@angular/router';
-import { PermissionsService } from '@vuestra/access/data-access';
-import { HasPermission } from '@vuestra/access/shared';
 import { injectBreadcrumbLabel } from '@vuestra/components/breadcrumb';
 import { Button } from '@vuestra/components/button';
 import {
@@ -43,7 +41,6 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
 @Component({
   selector: 'view-project',
   imports: [
-    HasPermission,
     RouterLink,
     RouterOutlet,
     TranslocoDirective,
@@ -101,40 +98,53 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
       <ng-container *vxShellActions>
         @let loading = projectQuery.isLoading();
         @let unavailable = !projectQuery.isSuccess();
-        <button
-          *vxSkeleton="loading; type: 'vx-btn'"
-          size="icon"
-          variant="outline"
-          vx-button
-          [attr.aria-label]="t('moreActions')"
-          [vxMenuTrigger]="projectMenu"
-          [vxMenuTriggerDisabled]="unavailable"
-        >
-          <vx-icon size="s">more_horiz</vx-icon>
-        </button>
-        <vx-menu #projectMenu="ngMenu">
-          <ng-template ngMenuContent>
-            <button
-              value="delete"
-              variant="destructive"
-              vxMenuItem
-              (click)="onDeleteProject($event)"
-            >
-              <vx-icon size="s">delete</vx-icon>
-              <span>{{ t('delete') }}</span>
-            </button>
-          </ng-template>
-        </vx-menu>
-        <button
-          *vxSkeleton="loading; type: 'vx-btn'"
-          variant="outline"
-          vx-button
-          [disabled]="unavailable"
-          (click)="onEditProject()"
-        >
-          <vx-icon>edit</vx-icon> {{ t('edit') }}
-        </button>
-        <ng-container *hasPermission="'issues.create'">
+        @if (loading || canManage()) {
+          <button
+            *vxSkeleton="loading; type: 'vx-btn'"
+            size="icon"
+            variant="outline"
+            vx-button
+            [attr.aria-label]="t('moreActions')"
+            [vxMenuTrigger]="projectMenu"
+            [vxMenuTriggerDisabled]="unavailable"
+          >
+            <vx-icon size="s">more_horiz</vx-icon>
+          </button>
+          <vx-menu #projectMenu="ngMenu">
+            <ng-template ngMenuContent>
+              <button
+                value="delete"
+                variant="destructive"
+                vxMenuItem
+                (click)="onDeleteProject($event)"
+              >
+                <vx-icon size="s">delete</vx-icon>
+                <span>{{ t('delete') }}</span>
+              </button>
+            </ng-template>
+          </vx-menu>
+          <button
+            *vxSkeleton="loading; type: 'vx-btn'"
+            variant="outline"
+            vx-button
+            [disabled]="unavailable"
+            (click)="onShareProject()"
+          >
+            <vx-icon>group_add</vx-icon> {{ t('share') }}
+          </button>
+        }
+        @if (loading || canEdit()) {
+          <button
+            *vxSkeleton="loading; type: 'vx-btn'"
+            variant="outline"
+            vx-button
+            [disabled]="unavailable"
+            (click)="onEditProject()"
+          >
+            <vx-icon>edit</vx-icon> {{ t('edit') }}
+          </button>
+        }
+        @if (loading || canCreateIssues()) {
           <button
             *vxSkeleton="loading; type: 'vx-btn'"
             vx-button
@@ -144,7 +154,7 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
           >
             <vx-icon>add</vx-icon> {{ t('newIssue') }}
           </button>
-        </ng-container>
+        }
       </ng-container>
 
       <nav
@@ -182,7 +192,7 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
 
       @if (projectQuery.isSuccess() && !projectQuery.data().workflowId) {
         <vx-notification-box class="mb-4" type="info">
-          {{ t('no-workflow-assigned') }}
+          {{ t(canEdit() ? 'no-workflow-assigned' : 'noWorkflowReadonly') }}
         </vx-notification-box>
       }
 
@@ -210,12 +220,14 @@ const TABS_WITH_PRIMARY = ['backlog', 'sprint', 'milestones'];
 })
 export class ViewProject {
   private readonly store = inject(ViewProjectStore);
-  private readonly permissions = inject(PermissionsService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly locale = injectLocale();
 
   protected readonly projectQuery = this.store.projectQuery;
+  protected readonly canEdit = this.store.canEdit;
+  protected readonly canManage = this.store.canManage;
+  protected readonly canCreateIssues = this.store.canCreateIssues;
 
   constructor() {
     // the project route groups its views and issues, see the routes
@@ -284,8 +296,15 @@ export class ViewProject {
     }
   }
 
+  onShareProject() {
+    const project = this.projectQuery.data();
+    if (project) {
+      this.store.openShareDialog(project);
+    }
+  }
+
   onDeleteProject($event: Event) {
-    if (isTypingInForm($event)) {
+    if (isTypingInForm($event) || !this.canManage()) {
       return true;
     }
 
@@ -299,7 +318,7 @@ export class ViewProject {
   }
 
   onCreateIssue($event: Event) {
-    if (isTypingInForm($event) || !this.permissions.has('issues.create')) {
+    if (isTypingInForm($event) || !this.canCreateIssues()) {
       return true;
     }
 

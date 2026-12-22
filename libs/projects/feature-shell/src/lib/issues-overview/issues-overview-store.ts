@@ -35,6 +35,7 @@ import {
   failedIssueList,
   failedIssues,
   moveTargets,
+  projectSlugs,
   withFreshData,
 } from './bulk-actions';
 
@@ -154,12 +155,40 @@ export class IssuesOverviewStore {
   /** Project of all selected issues; bulk changes need a single project. */
   readonly selectionProject = computed(() => commonProject(this.selection()));
 
+  /** The project of an issue only has the permission if loaded itself. */
+  private readonly selectionProjectsQuery = injectQuery(() => {
+    const slugs = projectSlugs(this.selection());
+    return {
+      queryKey: [...PROJECTS_KEYS.all(), 'selection', slugs],
+      queryFn: () =>
+        Promise.all(
+          slugs.map(slug =>
+            this.queryClient.fetchQuery(this.projectsRepository.project(slug))
+          )
+        ),
+      enabled: slugs.length > 0,
+    };
+  });
+  /** Whether the user can only view the project of some selected issues. */
+  readonly selectionReadonly = computed(
+    () =>
+      this.selectionProjectsQuery
+        .data()
+        ?.some(project => project.myPermission === 'READ') ?? false
+  );
+  /** Whether the selected issues can't be changed, or it isn't known yet. */
+  readonly selectionLocked = computed(
+    () => this.selectionProjectsQuery.isLoading() || this.selectionReadonly()
+  );
+
   private readonly selectionWorkflowQuery = injectQuery(() =>
     this.projectsRepository.workflow(this.selectionProject()?.workflowId ?? '')
   );
   /** States all selected issues can be moved to. */
   readonly moveTargets = computed(() =>
-    moveTargets(this.selectionWorkflowQuery.data(), this.selection())
+    this.selectionLocked()
+      ? []
+      : moveTargets(this.selectionWorkflowQuery.data(), this.selection())
   );
 
   /** Members of the project of the selected issues, to assign them. */
@@ -186,7 +215,7 @@ export class IssuesOverviewStore {
 
   openDeleteIssuesDialog(): boolean {
     const selection = this.selection();
-    if (selection.length === 0) {
+    if (selection.length === 0 || this.selectionLocked()) {
       return true;
     }
 

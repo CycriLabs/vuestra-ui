@@ -58,8 +58,9 @@ import { PersonAvatarLazy } from './person-avatar-lazy';
       />
     } @else {
       <button
-        class="flex max-w-full cursor-pointer items-center"
+        class="flex max-w-full cursor-pointer items-center disabled:cursor-default"
         type="button"
+        [disabled]="readonly()"
         (click)="onSelectMode()"
       >
         <ng-content select="[personPickerEmpty]">
@@ -80,6 +81,9 @@ export class PersonPicker {
   readonly showInfo = input(false, { transform: booleanAttribute });
   /** Shows the name next to the avatar, with the email as tooltip. */
   readonly showName = input(false, { transform: booleanAttribute });
+
+  /** Shows the person without the possibility to pick another one. */
+  readonly readonly = input(false, { transform: booleanAttribute });
 
   readonly selected = output<PersonDto | undefined>();
 
@@ -103,7 +107,9 @@ export class PersonPicker {
     this.client.read({ ...params });
 
   onSelectMode() {
-    this.selectMode.set(true);
+    if (!this.readonly()) {
+      this.selectMode.set(true);
+    }
   }
 
   onSelect(selectedItems: PersonDto | undefined) {

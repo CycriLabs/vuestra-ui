@@ -78,7 +78,7 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
                 role="list"
                 [attr.aria-label]="section.sprint?.name ?? t('backlog')"
                 [cdkDropListData]="section"
-                [cdkDropListDisabled]="disabled()"
+                [cdkDropListDisabled]="disabled() || readonly()"
                 (cdkDropListDropped)="onDrop($event)"
               >
                 @for (issue of section.issues; track issue.id) {
@@ -88,8 +88,9 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
                     role="listitem"
                     [assigneeName]="assigneeName(issue)"
                     [cdkDragData]="issue"
-                    [class.cursor-grab]="!disabled()"
+                    [class.cursor-grab]="!disabled() && !readonly()"
                     [issue]="issue"
+                    [movable]="!readonly()"
                     [projectSlug]="projectSlug()"
                     [state]="stateOf(issue)"
                   />
@@ -97,7 +98,7 @@ const sectionKey = (section: BacklogSection) => section.id ?? 'backlog';
                   <p
                     class="text-muted-foreground m-3 flex min-h-12 items-center justify-center rounded-lg border border-dashed text-sm"
                   >
-                    {{ t('noIssues') }}
+                    {{ t(readonly() ? 'noIssuesReadonly' : 'noIssues') }}
                   </p>
                 }
               </div>
@@ -142,6 +143,8 @@ export class BacklogSections {
   readonly assigneeNames = input<ReadonlyMap<string, string>>(new Map());
   /** Disables drag & drop, e.g. while a move is saved. */
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** Shows the issues without the possibility to move them. */
+  readonly readonly = input(false, { transform: booleanAttribute });
   /** Shows the actions of the sprints: start, complete, edit and delete. */
   readonly actions = input(false, { transform: booleanAttribute });
   /** Whether the actions include adding issues to the backlog. */

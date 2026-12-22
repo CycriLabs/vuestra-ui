@@ -9,6 +9,7 @@ import { DateFormatOptions } from '@vuestra/core/l10n';
 import { formatEstimation, SprintEndTag } from '@vuestra/projects/ui';
 import { ProjectScrumStore } from './project-scrum-store';
 import { ProjectSprintActions } from './project-sprint-actions';
+import { ViewProjectStore } from './view-project-store';
 import { remainingDays, sprintProgress } from './scrum-layout';
 
 /**
@@ -56,14 +57,16 @@ import { remainingDays, sprintProgress } from './scrum-layout';
                 </span>
               }
             </vx-card-subtitle>
-            <button
-              size="sm"
-              variant="outline"
-              vx-button
-              (click)="sprintActions.openCompleteDialog(sprint)"
-            >
-              {{ t('completeSprint') }}
-            </button>
+            @if (canEdit()) {
+              <button
+                size="sm"
+                variant="outline"
+                vx-button
+                (click)="sprintActions.openCompleteDialog(sprint)"
+              >
+                {{ t('completeSprint') }}
+              </button>
+            }
           </vx-card-header>
           <vx-card-content>
             <vx-progress
@@ -83,6 +86,7 @@ import { remainingDays, sprintProgress } from './scrum-layout';
 })
 export class ProjectSprintCard {
   private readonly scrumStore = inject(ProjectScrumStore);
+  protected readonly canEdit = inject(ViewProjectStore).canEdit;
   protected readonly sprintActions = inject(ProjectSprintActions);
 
   protected readonly dateOptions: DateFormatOptions = { dateStyle: 'medium' };

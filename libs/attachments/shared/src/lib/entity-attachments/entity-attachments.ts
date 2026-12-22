@@ -88,6 +88,7 @@ export interface AttachmentsAdapter {
         [attachments]="attachments()"
         [error]="error()"
         [loading]="query.isPending()"
+        [removable]="removable()"
         [uploading]="uploadingNames()"
         (add)="add()"
         (download)="download($event)"
@@ -107,6 +108,8 @@ export class EntityAttachments {
   readonly adapter = input.required<AttachmentsAdapter>();
   /** Shows the add button above the list and in the empty state. */
   readonly addButton = input(true, { transform: booleanAttribute });
+  /** Allows to remove attachments. */
+  readonly removable = input(true, { transform: booleanAttribute });
 
   private readonly queryClient = inject(QueryClient);
   private readonly dialog = inject(Dialog);

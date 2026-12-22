@@ -1,0 +1,41 @@
+{
+  "me": "Ich",
+  "unknownPerson": "Unbekannte Person",
+  "unknownOrganization": "Unbekannte Organisation",
+  "permission": {
+    "READ": "Kann ansehen",
+    "WRITE": "Kann bearbeiten",
+    "MANAGE": "Kann verwalten"
+  },
+  "visibilityLabel": "Sichtbarkeit",
+  "visibility": {
+    "PRIVATE": "Privat",
+    "AUTHENTICATED": "Alle registrierten Benutzer"
+  },
+  "visibilityHint": {
+    "PRIVATE": "Nur der Eigentümer sowie Personen und Organisationen, für die es freigegeben ist.",
+    "AUTHENTICATED": "Alle angemeldeten Benutzer können es ansehen."
+  },
+  "newEntity": {
+    "owner": "Eigentümer",
+    "organizationRead": "Alle in der Organisation können es ansehen, und Sie können es verwalten. Das lässt sich später unter \"Teilen\" ändern.",
+    "organizationWrite": "Alle in der Organisation können es bearbeiten, und Sie können es verwalten. Das lässt sich später unter \"Teilen\" ändern."
+  },
+  "shareDialog": {
+    "title": "\"{{name}}\" teilen",
+    "owner": "Eigentümer",
+    "noOwner": "Kein Eigentümer",
+    "changeOwner": "Ändern",
+    "keepOwner": "Eigentümer beibehalten",
+    "newOwner": "Neuer Eigentümer",
+    "previousOwner": "{{name}} kann es danach weiterhin verwalten.",
+    "sharedWith": "Geteilt mit",
+    "notShared": "Noch mit niemandem geteilt.",
+    "add": "Person oder Organisation hinzufügen",
+    "addHint": "Suchen Sie Kollegen und Ihre Organisationen nach Namen, alle anderen über die genaue E-Mail-Adresse.",
+    "permissionOf": "Berechtigung von {{name}}",
+    "remove": "{{name}} entfernen",
+    "cancel": "Abbrechen",
+    "save": "Speichern"
+  }
+}

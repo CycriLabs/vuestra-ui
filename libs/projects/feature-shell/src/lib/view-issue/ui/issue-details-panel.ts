@@ -1,6 +1,13 @@
-import { Component, computed, input, output } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  computed,
+  input,
+  output,
+} from '@angular/core';
 import { Button } from '@vuestra/components/button';
 import { CardImports } from '@vuestra/components/card';
+import { DateTimeDisplayComponent } from '@vuestra/components/date-time-display';
 import { Icon } from '@vuestra/components/icon';
 import { InteractiveDatepicker } from '@vuestra/components/interactive-datepicker';
 import { InteractiveInput } from '@vuestra/components/interactive-input';
@@ -37,6 +44,7 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
     TranslocoDirective,
     TranslocoPipe,
     Button,
+    DateTimeDisplayComponent,
     InteractiveDatepicker,
     InteractiveInput,
     PersonAvatarLazy,
@@ -60,6 +68,7 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
           <dt>{{ t('state') }}</dt>
           <dd>
             <issue-state-picker
+              [readonly]="readonly()"
               [state]="issue().workflowState"
               [stateId]="issue().workflowStateId"
               [workflow]="workflow()"
@@ -71,6 +80,7 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
           <dd>
             <issue-priority-picker
               [priority]="issue().priority"
+              [readonly]="readonly()"
               (selected)="onPriority($event)"
             />
           </dd>
@@ -78,6 +88,7 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
           <dt>{{ t('type') }}</dt>
           <dd>
             <issue-type-picker
+              [readonly]="readonly()"
               [type]="issue().type"
               (selected)="onType($event)"
             />
@@ -88,6 +99,7 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
             <person-picker
               showName
               [personId]="issue().assignee"
+              [readonly]="readonly()"
               (selected)="onAssignee($event)"
             >
               <span
@@ -116,6 +128,7 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
               [milestone]="issue().milestone"
               [placeholder]="t('selectMilestone')"
               [projectSlug]="issue().project.slug"
+              [readonly]="readonly()"
               (selected)="onMilestone($event)"
             />
           </dd>
@@ -127,18 +140,32 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
 
           <dt>{{ t('startDate') }}</dt>
           <dd>
-            <vx-interactive-datepicker
-              [value]="startDate()"
-              (valueChange)="onStartDate($event)"
-            />
+            @if (!readonly()) {
+              <vx-interactive-datepicker
+                [placeholder]="t('selectDate')"
+                [value]="startDate()"
+                (valueChange)="onStartDate($event)"
+              />
+            } @else if (startDate(); as date) {
+              <vx-date-time [date]="date" [options]="dateOptions" />
+            } @else {
+              <span class="text-muted-foreground">—</span>
+            }
           </dd>
 
           <dt>{{ t('dueDate') }}</dt>
           <dd>
-            <vx-interactive-datepicker
-              [value]="dueDate()"
-              (valueChange)="onDueDate($event)"
-            />
+            @if (!readonly()) {
+              <vx-interactive-datepicker
+                [placeholder]="t('selectDate')"
+                [value]="dueDate()"
+                (valueChange)="onDueDate($event)"
+              />
+            } @else if (dueDate(); as date) {
+              <vx-date-time [date]="date" [options]="dateOptions" />
+            } @else {
+              <span class="text-muted-foreground">—</span>
+            }
           </dd>
 
           <dt>{{ t('estimate') }}</dt>
@@ -147,6 +174,7 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
               type="number"
               [ariaLabel]="t('estimation')"
               [format]="formatMinutes"
+              [readonly]="readonly()"
               [value]="issue().estimation"
               (valueChange)="onEstimation($event)"
             />
@@ -155,15 +183,17 @@ import { format, isValid, parseISO, startOfDay } from 'date-fns';
           <dt>{{ t('timeLogged') }}</dt>
           <dd class="gap-2">
             <span class="tabular-nums">{{ logged() }}</span>
-            <button
-              size="sm"
-              variant="none"
-              vx-button
-              (click)="addTimeLog.emit()"
-            >
-              <vx-icon size="s">add</vx-icon>
-              {{ t('addTimeLog') }}
-            </button>
+            @if (!readonly()) {
+              <button
+                size="sm"
+                variant="none"
+                vx-button
+                (click)="addTimeLog.emit()"
+              >
+                <vx-icon size="s">add</vx-icon>
+                {{ t('addTimeLog') }}
+              </button>
+            }
           </dd>
         </dl>
       </vx-card-content>
@@ -177,6 +207,11 @@ export class IssueDetailsPanel {
   readonly sprintName = input<string>();
   /** Minutes logged on the issue. */
   readonly loggedMinutes = input(0);
+
+  /** Shows the values without the possibility to change them. */
+  readonly readonly = input(false, { transform: booleanAttribute });
+
+  protected readonly dateOptions = { dateStyle: 'medium' } as const;
 
   /** Changes of the state, priority, type, milestone, dates or estimate. */
   readonly update = output<UpdateIssueDto>();

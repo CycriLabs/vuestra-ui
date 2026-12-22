@@ -14,6 +14,13 @@ export function commonProject(issues: readonly IssueDto[]): ProjectDto | null {
     : null;
 }
 
+/** The projects of the issues, each once and always in the same order. */
+export function projectSlugs(issues: readonly IssueDto[]): string[] {
+  return [
+    ...new Set(issues.map(issue => issue.project?.slug).filter(Boolean)),
+  ].sort();
+}
+
 /**
  * States of the workflow every issue can be moved to: issues without state
  * and issues already in the state are fine, the others need a transition

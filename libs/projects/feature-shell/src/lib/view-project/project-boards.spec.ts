@@ -5,7 +5,6 @@ import {
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { PermissionsService } from '@vuestra/access/data-access';
 import { BoardCell, BoardMove } from '@vuestra/pro/board';
 import { Dialog } from '@vuestra/components/dialog';
 import { ToastService } from '@vuestra/components/toast';
@@ -137,6 +136,7 @@ describe('ProjectBoards', () => {
   let toastError: ReturnType<typeof vi.fn>;
   let openDialog: ReturnType<typeof vi.fn>;
 
+  const canEdit = signal(true);
   const project = signal<{ slug: string; workflowId?: string }>({
     slug: 'eam',
     workflowId: 'wf-1',
@@ -266,13 +266,16 @@ describe('ProjectBoards', () => {
       ],
       providers: [
         provideHttpTesting(),
-        { provide: PermissionsService, useValue: { has: () => true } },
         provideRouter([]),
         // The project routes provide the `projects` scope.
         { provide: I18N_SCOPE, useValue: 'projects', multi: true },
         {
           provide: ViewProjectStore,
-          useValue: { projectQuery } as unknown as ViewProjectStore,
+          useValue: {
+            projectQuery,
+            canEdit,
+            canCreateIssues: canEdit,
+          } as unknown as ViewProjectStore,
         },
         {
           provide: ToastService,
@@ -312,6 +315,22 @@ describe('ProjectBoards', () => {
       expect(add.map(button => button.getAttribute('aria-label'))).toEqual([
         'New issue, To Do',
       ]);
+    });
+
+    it('offers no changes for a project the user can only view', async () => {
+      canEdit.set(false);
+      await fixture.whenStable();
+      const buttons = Array.from(element.querySelectorAll('button')).map(
+        button => button.textContent ?? ''
+      );
+      const add = element.querySelectorAll('[role="columnheader"] button');
+      canEdit.set(true);
+
+      expect(columnTitles()).toHaveLength(3);
+      expect(add).toHaveLength(0);
+      expect(
+        buttons.some(text => /Edit board|New board|Create board/.test(text))
+      ).toBe(false);
     });
 
     it('shows the visible workflow states in order with their WIP limits', () => {

@@ -1,3 +1,4 @@
+import { Permission, PrincipalType, Visibility } from '@vuestra/access/api';
 import { CollectionRequestDto } from '@vuestra/backend/api';
 
 export type ProjectType = 'SOFTWARE' | 'MARKETING' | 'BUSINESS';
@@ -30,6 +31,10 @@ export interface CreateProjectDto {
   description: string | null;
   state: ProjectState;
   type: ProjectType;
+  /** The owning organization; missing for the current person. */
+  organizationId?: string;
+  /** `PRIVATE` if missing. */
+  visibility?: Visibility;
 }
 
 export interface CreateProjectPayloadDto {
@@ -58,6 +63,15 @@ export interface ProjectDto {
   workflowId?: string;
   /** Whether the project is planned in sprints (Scrum). */
   scrumEnabled: boolean;
+  /** Missing for projects without owner. */
+  ownerType?: PrincipalType | null;
+  ownerId?: string | null;
+  visibility?: Visibility | null;
+  /**
+   * What the current user may do; missing where the project is part of another
+   * entity, e.g. an issue.
+   */
+  myPermission?: Permission | null;
   creator: string;
   created: string;
   updated: string;
@@ -80,8 +94,12 @@ export class ProjectsApi {
   static readonly QUERY_PROJECT = '{api}/business/query/projects/{slug}';
   static readonly QUERY_ASSIGNEES =
     '{api}/business/query/projects/{slug}/assignees';
+  static readonly QUERY_ACCESS = '{api}/business/query/projects/{slug}/access';
 
   static readonly CMD_CREATE = '{api}/business/command/projects';
   static readonly CMD_UPDATE = '{api}/business/command/projects/{slug}';
   static readonly CMD_DELETE = '{api}/business/command/projects/{slug}';
+  static readonly CMD_ACCESS = '{api}/business/command/projects/{slug}/access';
+  static readonly CMD_ACCESS_OWNER =
+    '{api}/business/command/projects/{slug}/access/owner';
 }

@@ -55,7 +55,7 @@ import { ViewProjectStore } from './view-project-store';
                 </button>
               }
             </create-project-workflow>
-          } @else {
+          } @else if (canEdit() || attachedWorkflowId()) {
             @if (showDoneWarning()) {
               <vx-notification-box class="mb-4" type="warning">
                 <span class="font-medium">{{ w('noDoneTitle') }}</span>
@@ -80,38 +80,40 @@ import { ViewProjectStore } from './view-project-store';
                     </span>
                   </div>
                 }
-                <div class="ms-auto flex flex-wrap items-center gap-2">
-                  @if (workflowsQuery.isError()) {
-                    <vx-api-error-box [query]="workflowsQuery" />
-                  } @else {
-                    <vx-select
-                      bindLabel="name"
-                      bindValue="id"
-                      class="w-56"
-                      [ariaLabel]="w('changeWorkflow')"
-                      [clearable]="false"
-                      [items]="workflows()"
-                      [placeholder]="t('select-workflow')"
-                      [(value)]="selectedWorkflowId"
-                    />
-                  }
-                  @if (canAttach()) {
+                @if (canEdit()) {
+                  <div class="ms-auto flex flex-wrap items-center gap-2">
+                    @if (workflowsQuery.isError()) {
+                      <vx-api-error-box [query]="workflowsQuery" />
+                    } @else {
+                      <vx-select
+                        bindLabel="name"
+                        bindValue="id"
+                        class="w-56"
+                        [ariaLabel]="w('changeWorkflow')"
+                        [clearable]="false"
+                        [items]="workflows()"
+                        [placeholder]="t('select-workflow')"
+                        [(value)]="selectedWorkflowId"
+                      />
+                    }
+                    @if (canAttach()) {
+                      <button
+                        variant="outline"
+                        vx-button
+                        (click)="onAttach(project)"
+                      >
+                        {{ t('attach') }}
+                      </button>
+                    }
                     <button
                       variant="outline"
                       vx-button
-                      (click)="onAttach(project)"
+                      (click)="creating.set(true)"
                     >
-                      {{ t('attach') }}
+                      <vx-icon size="s">add</vx-icon> {{ t('new-workflow') }}
                     </button>
-                  }
-                  <button
-                    variant="outline"
-                    vx-button
-                    (click)="creating.set(true)"
-                  >
-                    <vx-icon size="s">add</vx-icon> {{ t('new-workflow') }}
-                  </button>
-                </div>
+                  </div>
+                }
               </div>
 
               @if (workflowQuery.isError()) {
@@ -146,6 +148,7 @@ export class ProjectWorkflows {
   private readonly store = inject(ViewProjectStore);
 
   protected readonly projectQuery = this.store.projectQuery;
+  protected readonly canEdit = this.store.canEdit;
   protected readonly workflowsQuery = this.store.workflowsQuery;
 
   protected readonly attachedWorkflowId = computed(
@@ -158,7 +161,9 @@ export class ProjectWorkflows {
   );
 
   /** Opens the editor for projects without a workflow and leaves it once one is attached. */
-  protected readonly creating = linkedSignal(() => !this.attachedWorkflowId());
+  protected readonly creating = linkedSignal(
+    () => this.canEdit() && !this.attachedWorkflowId()
+  );
 
   protected readonly workflowQuery = injectQuery(() =>
     this.repository.workflow(this.selectedWorkflowId() ?? '')

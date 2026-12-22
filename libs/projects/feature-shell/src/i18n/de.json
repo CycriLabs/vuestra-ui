@@ -84,6 +84,10 @@
       "title": "Sprint löschen",
       "message": "Möchten Sie den Sprint '{{sprint.name}}' wirklich löschen? Seine Aufgaben werden ins Backlog verschoben.",
       "errorTitle": "Sprint nicht gelöscht"
+    },
+    "projectShared": {
+      "title": "Projekt geteilt",
+      "message": "Eigentümer, Sichtbarkeit und Berechtigungen wurden gespeichert."
     }
   },
   "attachmentErrors": {
@@ -125,7 +129,8 @@
     "description": "Beschreiben Sie das Problem im Detail...",
     "cancel": "Abbrechen",
     "create": "Erstellen",
-    "createMoreIssues": "Weitere Aufgaben erstellen"
+    "createMoreIssues": "Weitere Aufgaben erstellen",
+    "projectReadonly": "Sie können dieses Projekt nur ansehen und darin keine Aufgaben erstellen."
   },
   "milestoneDialog": {
     "createTitle": "Neuen Meilenstein erstellen",
@@ -210,7 +215,7 @@
   },
   "secOverview": {
     "projects": "Projekte",
-    "description": "Alle Projekte Ihrer Organisation mit Typ, Status und Leitung.",
+    "description": "Alle Projekte, auf die Sie Zugriff haben, mit Typ, Status und Leitung.",
     "newProject": "Neues Projekt",
     "search": "Projekte suchen",
     "filters": "Projekte filtern",
@@ -260,6 +265,7 @@
     "addAttachment": "Anhang hinzufügen",
     "noCommentsDescription": "Zu den Aufgaben dieses Projekts gibt es noch keine Kommentare.",
     "no-workflow-assigned": "Kein Workflow zugewiesen. Bitte weisen Sie einen Workflow zu, um Aufgaben zu erstellen.",
+    "noWorkflowReadonly": "Kein Workflow zugewiesen, daher kann es noch keine Aufgaben geben.",
     "attach": "Zuweisen",
     "new-workflow": "Neuer Aufgaben-Ablauf",
     "select-workflow": "Aufgaben-Ablauf auswählen",
@@ -305,7 +311,9 @@
     "all": "Alle",
     "finished": "Abgeschlossen",
     "open": "Offen",
-    "noMilestones": "Noch keine Meilensteine"
+    "noMilestones": "Noch keine Meilensteine",
+    "share": "Teilen",
+    "noDescription": "Keine Projektbeschreibung vorhanden."
   },
   "secViewBoards": {
     "selectBoard": "Board auswählen",
@@ -313,7 +321,7 @@
     "createBoard": "Neues Board",
     "editBoard": "Board bearbeiten",
     "noBoards": "Das Projekt hat noch keine Boards.",
-    "noWorkflow": "Weise dem Projekt einen Workflow zu, um Boards zu verwenden.",
+    "noWorkflow": "Für Boards braucht das Projekt einen zugewiesenen Workflow.",
     "swimlanes": "Swimlanes: {{ names }}",
     "noSwimlanes": "Keine"
   },
@@ -333,7 +341,9 @@
     "otherSprintActive": "Schließen Sie zuerst den aktiven Sprint ab.",
     "sprintActions": "Aktionen für {{ sprint }}",
     "edit": "Bearbeiten",
-    "delete": "Löschen"
+    "delete": "Löschen",
+    "noIssuesReadonly": "Keine Aufgaben",
+    "scrumDisabledReadonly": "Scrum ist für das Projekt nicht aktiviert."
   },
   "secViewSprint": {
     "active": "Aktiv",
@@ -344,7 +354,10 @@
     "complete": "Sprint abschließen",
     "noActiveSprint": "Es gibt keinen aktiven Sprint. Starten Sie einen Sprint im Backlog.",
     "scrumDisabled": "Scrum ist für das Projekt nicht aktiviert. Aktivieren Sie es in den Projektdetails, um Arbeit in Sprints zu planen.",
-    "noWorkflow": "Weisen Sie dem Projekt einen Workflow zu, um das Sprint-Board zu nutzen."
+    "noWorkflow": "Für das Sprint-Board braucht das Projekt einen zugewiesenen Workflow.",
+    "openBacklog": "Backlog öffnen",
+    "scrumDisabledReadonly": "Scrum ist für das Projekt nicht aktiviert.",
+    "noActiveSprintReadonly": "Es gibt keinen aktiven Sprint."
   },
   "secViewMilestones": {
     "newMilestone": "Neuer Meilenstein",
@@ -415,7 +428,9 @@
         "success": "Gelöschte Aufgaben: {{count}}",
         "partial": "{{count}} von {{total}} Aufgaben gelöscht. Nicht gelöscht: {{issues}}"
       },
-      "error": "Die Aufgaben konnten nicht geändert werden. {{message}}"
+      "error": "Die Aufgaben konnten nicht geändert werden. {{message}}",
+      "readonly": "Sie können dieses Projekt nur ansehen",
+      "someReadonly": "Einige der Aufgaben gehören zu Projekten, die Sie nur ansehen können"
     }
   },
   "secViewIssue": {
@@ -433,6 +448,7 @@
     "noChildren": "Noch keine Unteraufgaben",
     "addChild": "Unteraufgabe hinzufügen",
     "relationships": "Verknüpfungen",
+    "noComments": "Noch keine Kommentare",
     "noRelationships": "Noch keine Verknüpfungen",
     "relationshipTypes": {
       "BLOCKS": "Blockiert",
@@ -476,7 +492,8 @@
     "moreRowActions": "Weitere Aktionen für {{ key }}",
     "estimated": "Geschätzt",
     "logged": "Protokolliert",
-    "remaining": "Verbleibend"
+    "remaining": "Verbleibend",
+    "selectDate": "Datum auswählen"
   },
   "board": {
     "filterCards": "Karten filtern",

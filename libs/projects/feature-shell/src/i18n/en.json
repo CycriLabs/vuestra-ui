@@ -84,6 +84,10 @@
       "title": "Delete sprint",
       "message": "Are you sure you want to delete the sprint '{{sprint.name}}'? Its issues are moved into the backlog.",
       "errorTitle": "Sprint not deleted"
+    },
+    "projectShared": {
+      "title": "Project shared",
+      "message": "Owner, visibility and permissions have been saved."
     }
   },
   "attachmentErrors": {
@@ -125,7 +129,8 @@
     "description": "Describe the issue in detail...",
     "cancel": "Cancel",
     "create": "Create",
-    "createMoreIssues": "Create more issues"
+    "createMoreIssues": "Create more issues",
+    "projectReadonly": "You can only view this project, so you cannot create issues in it."
   },
   "milestoneDialog": {
     "createTitle": "Create New Milestone",
@@ -210,7 +215,7 @@
   },
   "secOverview": {
     "projects": "Projects",
-    "description": "All projects of your organization, their type, status and manager.",
+    "description": "All projects you have access to, their type, status and manager.",
     "newProject": "New project",
     "search": "Search projects",
     "filters": "Filter projects",
@@ -260,6 +265,7 @@
     "addAttachment": "Add attachment",
     "noCommentsDescription": "There are no comments on the issues of this project yet.",
     "no-workflow-assigned": "No workflow assigned. Please assign a workflow to create issues.",
+    "noWorkflowReadonly": "No workflow assigned, so there can't be any issues yet.",
     "attach": "Attach",
     "new-workflow": "New workflow",
     "select-workflow": "Select workflow",
@@ -305,7 +311,9 @@
     "all": "All",
     "finished": "Finished",
     "open": "Open",
-    "noMilestones": "No milestones yet"
+    "noMilestones": "No milestones yet",
+    "share": "Share",
+    "noDescription": "No project description provided."
   },
   "secViewBoards": {
     "selectBoard": "Select board",
@@ -313,7 +321,7 @@
     "createBoard": "New board",
     "editBoard": "Edit board",
     "noBoards": "The project has no boards yet.",
-    "noWorkflow": "Assign a workflow to the project to use boards.",
+    "noWorkflow": "Boards need a workflow assigned to the project.",
     "swimlanes": "Swimlanes: {{ names }}",
     "noSwimlanes": "None"
   },
@@ -333,7 +341,9 @@
     "otherSprintActive": "Complete the active sprint first.",
     "sprintActions": "Actions of {{ sprint }}",
     "edit": "Edit",
-    "delete": "Delete"
+    "delete": "Delete",
+    "noIssuesReadonly": "No issues",
+    "scrumDisabledReadonly": "Scrum is not enabled for the project."
   },
   "secViewSprint": {
     "active": "Active",
@@ -344,7 +354,10 @@
     "complete": "Complete sprint",
     "noActiveSprint": "There is no active sprint. Start a sprint in the backlog.",
     "scrumDisabled": "Scrum is not enabled for the project. Enable it in the project details to plan work in sprints.",
-    "noWorkflow": "Assign a workflow to the project to use the sprint board."
+    "noWorkflow": "The sprint board needs a workflow assigned to the project.",
+    "openBacklog": "Open backlog",
+    "scrumDisabledReadonly": "Scrum is not enabled for the project.",
+    "noActiveSprintReadonly": "There is no active sprint."
   },
   "secViewMilestones": {
     "newMilestone": "New milestone",
@@ -415,7 +428,9 @@
         "success": "Issues deleted: {{count}}",
         "partial": "Deleted {{count}} of {{total}} issues. Not deleted: {{issues}}"
       },
-      "error": "The issues could not be changed. {{message}}"
+      "error": "The issues could not be changed. {{message}}",
+      "readonly": "You can only view this project",
+      "someReadonly": "Some of the issues belong to projects you can only view"
     }
   },
   "secViewIssue": {
@@ -433,6 +448,7 @@
     "noChildren": "No child issues yet",
     "addChild": "Add child issue",
     "relationships": "Relationships",
+    "noComments": "No comments yet",
     "noRelationships": "No relationships yet",
     "relationshipTypes": {
       "BLOCKS": "Blocks",
@@ -476,7 +492,8 @@
     "moreRowActions": "More actions for {{ key }}",
     "estimated": "Estimated",
     "logged": "Logged",
-    "remaining": "Remaining"
+    "remaining": "Remaining",
+    "selectDate": "Select date"
   },
   "board": {
     "filterCards": "Filter cards",
