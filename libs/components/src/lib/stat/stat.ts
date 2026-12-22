@@ -1,6 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
-  booleanAttribute,
   Component,
   contentChild,
   Directive,
@@ -8,7 +7,6 @@ import {
   TemplateRef,
   ViewEncapsulation,
 } from '@angular/core';
-import { SkeletonComponent } from '../skeleton';
 
 @Component({
   selector: 'vx-stats',
@@ -44,28 +42,14 @@ export class Stats {
 @Directive({ selector: '[vxStatActions]' })
 export class StatActions {}
 
-/**
- * A number with a title and an optional description. While `loading`,
- * placeholders of the same height take the place of value and description; a
- * `null` value is shown as a dash.
- */
 @Component({
   selector: 'vx-stat',
-  imports: [NgTemplateOutlet, SkeletonComponent],
+  imports: [NgTemplateOutlet],
   template: `
     <div class="stat-title">{{ title() }}</div>
-    @if (loading()) {
-      <div class="stat-value">
-        <vx-skeleton height="1.5rem" width="3rem" />
-      </div>
-      <div class="stat-description">
-        <vx-skeleton height="0.75rem" width="70%" />
-      </div>
-    } @else {
-      <div class="stat-value">{{ value() ?? '—' }}</div>
-      @if (description()) {
-        <div class="stat-description">{{ description() }}</div>
-      }
+    <div class="stat-value">{{ value() }}</div>
+    @if (description()) {
+      <div class="stat-description">{{ description() }}</div>
     }
     @if (actions()) {
       <div class="stat-actions">
@@ -95,7 +79,6 @@ export class StatActions {}
         }
 
         .stat-value {
-          min-height: 2rem;
           font-size: 1.5rem;
           line-height: 2rem;
           font-weight: 700;
@@ -106,7 +89,6 @@ export class StatActions {}
         }
 
         .stat-description {
-          min-height: 1rem;
           color: var(--muted-foreground);
           font-size: 0.75rem;
           line-height: 1rem;
@@ -121,14 +103,12 @@ export class StatActions {}
   encapsulation: ViewEncapsulation.None,
   host: {
     class: 'vx-stat',
-    '[attr.aria-busy]': 'loading() || null',
   },
 })
 export class Stat {
   readonly title = input.required<string>();
   readonly value = input.required<string | number | null>();
   readonly description = input<string>('');
-  readonly loading = input(false, { transform: booleanAttribute });
 
   protected readonly actions = contentChild(StatActions, { read: TemplateRef });
 }

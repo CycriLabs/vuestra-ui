@@ -56,31 +56,32 @@ import { ViewProjectStore } from './view-project-store';
       >
         <vx-stats>
           <vx-stat
+            *vxSkeleton="openIssuesQuery.isLoading(); height: statHeight"
             [description]="openDescription()"
-            [loading]="openIssuesQuery.isLoading()"
             [title]="t('openIssues')"
-            [value]="openCount()"
+            [value]="openCount() ?? '—'"
           />
           <vx-stat
-            [description]="t('ofIssues', { total: totalCount() ?? '—' })"
-            [loading]="
-              openIssuesQuery.isLoading() || doneIssuesQuery.isLoading()
+            *vxSkeleton="
+              openIssuesQuery.isLoading() || doneIssuesQuery.isLoading();
+              height: statHeight
             "
+            [description]="t('ofIssues', { total: totalCount() ?? '—' })"
             [title]="t('done')"
-            [value]="doneCount()"
+            [value]="doneCount() ?? '—'"
           />
           <vx-stat
+            *vxSkeleton="openIssuesQuery.isLoading(); height: statHeight"
             [class]="overdueClass()"
             [description]="overdueDescription()"
-            [loading]="openIssuesQuery.isLoading()"
             [title]="t('overdue')"
-            [value]="overdueCount()"
+            [value]="overdueCount() ?? '—'"
           />
           <vx-stat
+            *vxSkeleton="milestonesQuery.isLoading(); height: statHeight"
             [description]="milestoneDescription()"
-            [loading]="milestonesQuery.isLoading()"
             [title]="t('milestones')"
-            [value]="milestoneCount()"
+            [value]="milestoneCount() ?? '—'"
           />
         </vx-stats>
 
@@ -207,6 +208,9 @@ export class ProjectDetails {
   protected readonly openIssuesQuery = this.store.openIssuesQuery;
   protected readonly doneIssuesQuery = this.store.doneIssuesQuery;
   protected readonly milestonesQuery = this.store.milestonesQuery;
+
+  /** Height of a stat with a one-line description, for its placeholder. */
+  protected readonly statHeight = '98px';
 
   private readonly today = new Date();
 
